@@ -116,6 +116,8 @@ export const ROUTES = [
   { name: "forms", at: "forms" },
   { name: "forms-outside", at: "forms-outside" },
   { name: "form", from: "forms" },
+  { name: "konsekvens", at: "konsekvens" },
+  { name: "konsekvens-paragraf", from: "konsekvens", address: "konsekvens", kind: "konsekvens" },
   { name: "lab", at: "lab" },
   { name: "lab-chosen", from: "lab", address: "lab", kind: "lab" },
   { name: "utforsk", at: "utforsk", over: true },   // lies over the whole page, so the header's controls are out of reach

@@ -55,7 +55,7 @@ const coming = (() => {
       more.length ? el("details", {}, el("summary", {}, (mine.length ? "Andre deler som endres (" : "Vis flere deler (") + number(more.length) + ")"), el("ul", { class: "coming-parts" }, more.map(p => partLine(p)))) : null,
       t ? kiBlock("summary", t, { about: "om endringen i " + nameOf(e) }, el("h4", {}, t.title), el("p", {}, kiTag("analyse"), " ", t.what), el("p", { class: "ki-refs" }, "Bygger på: ", groundsOf(e, 4)), clarify(t),
         chosen.includes(e) ? el("p", {}, jumpTo("ke-valg-" + idOf(e), "Se ulike veier KI foreslår")) : null) : null,
-      own ? null : words(e, scope));
+      own ? null : words(e, scope), consequence.ofChange(e.parts.map(p => p.section_id).filter(Boolean)));
   }
   // What a text rests on, where the reader can check it: the sections that change, and the act that changes them or the document's own page at Lovdata.
   function groundsOf(e, most) {

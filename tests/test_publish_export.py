@@ -148,7 +148,7 @@ def test_no_file_of_the_folder_is_larger_than_the_limit_and_the_sites_own_files_
     (tmp_path / "own").mkdir()
     (tmp_path / "own" / "index.html").write_text("<!doctype html>", "utf-8")
     (tmp_path / "own" / "stor.txt").write_text("x" * 400_000, "utf-8")
-    monkeypatch.setattr(module, "MAX_FILE_BYTES", 300_000)
+    monkeypatch.setattr(module, "MAX_FILE_BYTES", 350_000)   # above build.json, which lists every route, and below stor.txt
     with pytest.raises(ExportError, match="stor.txt is 400000 bytes"):
         export(database, tmp_path / "too-large", tmp_path / "own")
 

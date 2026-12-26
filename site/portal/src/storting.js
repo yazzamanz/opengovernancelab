@@ -134,7 +134,7 @@ async function changedSectionsView(on) {
     const body = await api("/changed-sections", { limit: 100, after, ...(on ? { on } : {}) });
     list.append(...body.data.map(r => el("li", {}, r.in_force ? el("span", { class: "tag" }, day(r.in_force)) : null, link("section/" + enc(r.section_id), sectionWords(r)),
       " i ", link("document/" + enc(r.document_id), docName(r.title, r.short_title)),
-      el("div", { class: "soft" }, "Noten nevner " + changeWords("law", r.act_href) + roleWords(r.roles) + ". ", restsOn(r)))));
+      el("div", { class: "soft" }, "Noten nevner " + changeWords("law", r.act_href) + roleWords(r.roles) + ". ", restsOn(r)), consequence.way(r.section_id))));
     if (button) button.remove();
     const next = more(body, load); if (next) wrap.append(next);
     return body;
@@ -164,7 +164,8 @@ async function changedDocumentView(id) {
     first ? el("p", { class: "lead" }, "Lovdatas noter nevner ", [...new Set(body.data.map(r => r.act_href))].map((href, i) => [i ? ", " : "", announced(href, changeWords("law", href))]), " under " + number(body.data.length)
         + (body.data.length === 1 ? " paragraf" : " paragrafer") + (first.in_force ? ". Endringen gjelder fra " + day(first.in_force) + "." : "."))
       : el("p", { class: "lead" }, "Ingen note under en paragraf nevner lovens siste endring. Det sier ikke at ingenting ble endret: en paragraf som er opphevet helt, kan være borte fra filene, og notene under forskrifter er ikke lest."),
-    el("ul", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionWords(r)), roleWords(r.roles) ? el("span", { class: "soft" }, " (nevnt" + roleWords(r.roles) + ")") : null, restsOn(r) ? el("div", { class: "soft" }, restsOn(r)) : null))),
+    el("ul", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionWords(r)), roleWords(r.roles) ? el("span", { class: "soft" }, " (nevnt" + roleWords(r.roles) + ")") : null, restsOn(r) ? el("div", { class: "soft" }, restsOn(r)) : null, consequence.way(r.section_id)))),
+    body.data.length ? consequence.ofChange(body.data.map(r => r.section_id)) : null,
     caveats(body));
   foot(body);
 }

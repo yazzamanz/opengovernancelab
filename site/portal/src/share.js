@@ -54,6 +54,7 @@ const PLAIN_LISTS = {
   "forms-outside": "skjemaer",
   "kommende-endringer": "kommende-endringer",
   kommune: "kommuner",
+  konsekvens: "lovlab",
   "kostra-functions": "tjenesteomrader",
   lab: "lovlab",
   "law-decisions": "stortinget",
@@ -80,16 +81,16 @@ function plainAddress(hash, documentId) {
     : name === "departementer" && args[0] ? ministryPage(args[0])
     : name === "mulige-feil" && args[0] === "hos" && args[1] ? "mulige-feil-" + faultSlug(args.slice(1).join("/"))
     : name === "service-area" && args[0] ? "tjenesteomrade/" + file(args[0]) : name === "service-type" && args[0] ? "tjeneste/" + file(args[0])
-    : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : name === "document" && args[0] ? whole(args.join("/"))
+    : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : (name === "document" && args[0]) || (name === "konsekvens" && /^(law|forskrift):/.test(args[0])) ? whole(args.join("/"))
     : ["duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args[0])
-    : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
+    : ["konsekvens", "lab", "section"].includes(name) && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
   // A document that shows no section of its own has none, and stands on one page with the others of its year.
   const date = name === "document" ? (args[0] || "").split(":")[1] || "" : "", bare = date && !view.querySelector("a[href^='#section/section%3A" + date + "%3A']");
   return FOLDER + "les/" + (bare ? "dokument/uten-paragrafer-" + date.slice(0, 4) + ".html#" + args[0].replace(/:/g, "-") : (page || "index") + ".html");
 }
 // The document a section's page belongs to: the section's id holds its date and number, and the page links to the document itself.
 function documentHere() {
-  const at = /^#(?:section|lab)\/section(?::|%3A)(\d{4}-\d{2}-\d{2}-[^:%]+)/i.exec(location.hash);
+  const at = /^#(?:section|lab|konsekvens)\/section(?::|%3A)(\d{4}-\d{2}-\d{2}-[^:%]+)/i.exec(location.hash);
   const ids = at ? [...view.querySelectorAll("a[href^='#document/']")].map(a => decodeURIComponent(a.getAttribute("href").slice(10))) : [];
   return ids.find(id => id.endsWith(":" + at[1])) || null;
 }
@@ -135,6 +136,7 @@ const ASSISTANT_TASKS = {
   document: ["Lag en oversikt over hva som viser til loven og hva som er gitt med hjemmel i den, slik det står i utdraget."],
   "law-decision": ["Lag en tidslinje fra forslag til vedtak slik utdraget viser den.", "Gjengi voteringene med tallene slik de står."],
   "changed-sections": ["Skriv et kort varsel til dem som eier skjemaene og tjenestene som er nevnt, om hvilke paragrafer som er endret."],
+  konsekvens: ["Skriv et utkast til avsnittet om konsekvenser for kommunene, og si tydelig hva utdraget ikke har tall for.", "Lag en liste over tjenestene som må sjekkes, og hvem som bør få vite om endringen."],
   "kommende-endringer": ["Lag en liste over endringene med dato, paragraf og hvem i kommunen som bør få vite om dem, slik de står i utdraget.", "Skriv et kort notat til kommuneledelsen om hva som må være klart før neste dato, og hva som er KI-tekst som ikke er kontrollert."],
   changes: ["Lag en liste over endringene som kan angå en kommune, slik de står i utdraget."],
   reporting: ["Lag en årsplan for rapporteringen: plikt, mottaker og hvor ofte, slik det står i utdraget."],
@@ -293,6 +295,7 @@ const MENU_OF = {
   horinger: "horinger",
   "kommende-endringer": "kommune",
   kommune: "kommune",
+  konsekvens: "lovlab",
   "kor-duty": "kommune",
   "kostra-functions": "tjenester",
   krav: "kommune",
@@ -420,6 +423,7 @@ function route() {
     : name === "horinger" ? hearingsView(args[0])
     : name === "kommende-endringer" ? coming.view(args[0], args[1], args[2])
     : name === "kommune" ? kommuneView(args[0])
+    : name === "konsekvens" ? consequence.view(args.join("/"))
     : name === "kor-duty" ? korDutyView(args.join("/"))
     : name === "kostra-functions" ? kostraFunctionsView(args[0])
     : name === "krav" ? demandsView(args[0], args[1], args[2])
@@ -492,6 +496,7 @@ const AREA_OF = {
   horinger: "horing",
   "kommende-endringer": "endringer",
   kommune: "kommune",
+  konsekvens: "lab",
   "kostra-functions": "kostnad",
   krav: "kommune",
   lab: "lab",

@@ -59,6 +59,7 @@ function faultCard(r) {
     r.coming_nb ? el("p", { class: "note" }, r.coming_nb) : null,
     el("dl", { class: "facts" }, el("dt", {}, "Hvem kan rette det"), el("dd", {}, r.responsible.map((name, i) => [i ? ", " : "", link(faultBody(name), name)])),
       el("dt", {}, "Hvor sikkert er det"), el("dd", {}, FAULT_BASES[r.basis] + ". " + FAULT_BASIS_MEANS[r.basis]), el("dt", {}, "Status"), el("dd", {}, faultStatus(r))),
+    r.section_id && r.state === "open" ? consequence.way(r.section_id) : null,
     el("p", { class: "soft" }, faultWrote(r) + " Ikke validert. ", link(faultAt(r), "Lenke til denne feilen"), " · ", el("a", { href: "#feedback" }, "Si fra hvis vi tar feil")));
 }
 // A line that opens. The card is made the first time it is opened, so that a long list is quick to draw.

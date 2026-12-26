@@ -638,6 +638,10 @@
     .takeaway details { flex: 0 1 auto; }
     .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }
   }
+  /* if this provision is changed (consequence.js): four questions, one card each */
+  .consequence{margin:20px 0 28px;overflow-wrap:anywhere} .consequence .four{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(40%,min(100%,27rem)),1fr));gap:16px;margin:14px 0} .consequence .answer{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:12px 18px 14px;min-width:0}
+  .consequence .answer>:is(h3,h4,h5){margin:4px 0;font-size:1.05rem} .consequence .answer>.figure{margin:4px 0 8px;font-size:1.4rem} .consequence .source{font-size:.9rem} .consequence select{max-width:100%} .consequence .assume{background:var(--panel);border-radius:8px;padding:8px 14px;margin:12px 0 0} .consequence .assume p{margin:8px 0} .consequence .assume input{width:6rem}
+  #view .consequence .list{display:block} .consequence [aria-busy]{opacity:.6}   /* a card is one column wide, also where a list on the page has more */
   /* the KI block (issue #307): the one box for text a language model wrote */
   .coming{border:1px solid var(--line);border-radius:8px;padding:14px 20px 6px;margin:0 0 14px;overflow-wrap:anywhere} .coming h3{font-size:1.15rem;margin:0 0 2px} .coming h4{font-size:1.02rem;margin:14px 0 4px}
   .coming-parts{padding-left:20px;margin:6px 0 10px} .coming-parts li{padding:3px 0} .coming>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}

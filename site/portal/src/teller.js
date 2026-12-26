@@ -46,7 +46,7 @@ const PAGE_WORDS = {
   catalogue: "Tjenestekatalogen", "changed-doc": "Endringer i én lov eller forskrift", "changed-sections": "Endrede paragrafer", changes: "Sist endrede lover og forskrifter", decision: "En beslutning i kommunen",
   departementer: "Departementene", document: "En lov eller forskrift", duties: "Kommunens plikter", "duties-doc": "Pliktene i én lov", "duty-services": "Plikter og tjenester", "eu-act": "En EU-rettsakt",
   farekart: "Farekartet", folkevalgt: "Kommunen, for folkevalgte", form: "Et skjema", formotet: "Før møtet i kommunestyret", forms: "Skjemaer", "forms-outside": "Skjemaer med hjemmel utenfor dataene",
-  horinger: "Høringer", "kommende-endringer": "Kommende regelendringer", kommune: "En kommunes side", "kor-duty": "En rapporteringsplikt", "kostra-functions": "KOSTRA-funksjoner", krav: "Lovkrav til et tjenesteområde",
+  horinger: "Høringer", "kommende-endringer": "Kommende regelendringer", kommune: "En kommunes side", konsekvens: "Hvis en bestemmelse endres", "kor-duty": "En rapporteringsplikt", "kostra-functions": "KOSTRA-funksjoner", krav: "Lovkrav til et tjenesteområde",
   lab: "Lovlab", landet: "Hele landet", "law-decision": "Et lovvedtak", "law-decisions": "Stortingets lovvedtak", lesertall: "Hva leses mest", lover: "Lover", "more-duties": "Flere mulige plikter",
   "mulige-feil": "Feil i lovverket", "om-dataene": "Om dataene", "om-prosjektet": "Om prosjektet", "outdated-references": "Mulige utdaterte henvisninger", personvern: "Personvern", produksjon: "Hva tjenestene koster å drive",
   regelide: "Tjenester i Regel-IDE", reporting: "Rapportering", screening: "Hva som viser til lover og forskrifter", "screening-doc": "Hva som viser til ett dokument", "screening-forskrift": "Hva som viser til forskrifter",

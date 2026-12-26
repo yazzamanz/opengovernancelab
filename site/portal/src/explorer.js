@@ -330,6 +330,8 @@ async function section(id) {
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
+    // The owner's question (26 Dec 2026): if this provision is changed, which kommuner, how many people, what it costs and which services.
+    consequence.block({ sections: [s.id], name: sectionHead(s.number) }, { id: "liste-konsekvens" }),
     // Then everything around it, how much and where on the page, so that nobody has to scroll to learn what is there.
     impact, whoCanChange(s, power),
     commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
@@ -514,6 +516,7 @@ async function documentView(id) {
     origin && origin.data.origin ? el("p", { id: "opphav" }, el("span", { class: "tag draft" }, "Stortingets vedtak"), " Loven kom fra: ", originLine(origin.data.origin)) : null,
     origin && !origin.data.origin && beforeOrigin(d.id) ? el("p", { class: "soft", id: "opphav" }, "Loven er kunngjort før " + ORIGIN_FROM + ". Stortingets vedtak bak den er ikke i dataene.") : null,
     heard,
+    d.sections ? consequence.fold({ document: d.id, name: itOf(d)[0] }, { bare: true, words: "Hvis " + itOf(d)[0] + " endres: hvem påvirkes, og hva koster det?", id: "liste-konsekvens" }) : null,
     hasPicture ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Dokumentet og det det henger sammen med"),
       el("p", { class: "soft with-graph" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
       into.cut ? el("p", { class: "soft with-graph" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,

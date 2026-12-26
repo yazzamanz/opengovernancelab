@@ -23,7 +23,8 @@ function kommuneSigns(h) {
   for (const s of h.service_words) parts.push(["«" + s.word + "» kan høre til tjenesten ", link("service-type/" + enc(s.service_type_id), s.label)]);
   const laws = h.laws.map(l => [link("document/" + enc(l.document_id), l.as_written),
     l.duty_sections ? [" (", link("duties-doc/" + enc(l.document_id), number(l.duty_sections) + (l.duty_sections === 1 ? " mulig kommuneplikt" : " mulige kommuneplikter")), ")"] : null]);
-  const list = laws.length ? el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".", h.may_concern_kommuner ? null : [" ", notReviewed()]) : null;
+  const list = laws.length ? [el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".", h.may_concern_kommuner ? null : [" ", notReviewed()]),
+    el("div", { class: "soft not-in-note" }, "Hvem påvirkes, og hva koster tjenestene, hvis loven endres? ", h.laws.map((l, i) => [i ? ", " : "", link("konsekvens/" + enc(l.document_id), l.as_written)]))] : null;
   if (!h.may_concern_kommuner) return list;
   return [el("div", { class: "soft" }, el("strong", {}, "Kan angå kommuner"), " ", notReviewed(), " ",
     parts.length ? [parts.map((p, i) => [i ? "; " : "", p]), ".", h.service_words.length ? " Tjenestelisten er skrevet av KI (" + aiWrote(h.service_words) + ")." : null] : "teksten nevner en lov med mange mulige kommuneplikter."), list];
