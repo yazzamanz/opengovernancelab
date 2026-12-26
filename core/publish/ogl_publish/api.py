@@ -2546,7 +2546,7 @@ FOUND_BY_HEADING = {"link_class": "suggested", "review_status": "unreviewed", "m
                     "meaning": "the text is the ministry's own; this project's program tied it to the section by the act the bill led to, the law the headings name and the number, and no person has reviewed the tie"}
 REQUIREMENTS_ARE = ("A row is one requirement a circular or a supervision guide puts on the kommune, in the document's own words. It is not a duty in a law or regulation and is never counted with those. "
                     "Two AI models read each one. asks and difference are the first model's words; stands_in says where both found it: in the law too (law), in the law but with the document going further "
-                    "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). No person has "
+                    "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). A few rows were read again later beside more of the law; later_reading says by which model and when, and stands_in follows it. No person has "
                     "reviewed it. It says where the words stand, never whether a requirement is lawful. For the ministries' circulars both models also said whether the law of today still says what the circular presupposes (law_today). Only 22 documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024, three circulars from Helsedirektoratet (of its comments to helse- og omsorgstjenesteloven only chapters 1 to 4) and 16 from the ministries at regjeringen.no. R-35 is given as it was last changed on 8 December 2026. "
                     "Where models_read_edition is set, the models read the requirement in that older edition, and a program found the same words in today's.")
 FOUND_BY_TWO_MODELS = {"link_class": "suggested", "review_status": "unreviewed", "method": "read_by_claude_fable_5_2_and_again_by_claude_opus_5_6, version 1",
@@ -2585,7 +2585,7 @@ def section_preparatory_works(request: Request) -> Answer:
 
 
 def requirement_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {**row, **{k: json.loads(row[k]) for k in ("raised_by_ks", "generated_by", "checked_by") if isinstance(row[k], str)}}
+    return {**row, **{k: json.loads(row[k]) for k in ("raised_by_ks", "later_reading", "generated_by", "checked_by") if isinstance(row[k], str)}}
 
 
 def section_circular_requirements(request: Request) -> Answer:
@@ -3325,7 +3325,7 @@ NORWEGIAN: dict[str, str] = {
                   "har tolket paragrafen. Om en avgjørelse fortsatt gir uttrykk for gjeldende rett, må en jurist vurdere."),
     REQUIREMENTS_ARE: ("En rad er ett krav et rundskriv eller en tilsynsveileder stiller til kommunen, med dokumentets egne ord. Det er ikke en plikt i lov eller forskrift, og det telles aldri sammen med slike. "
                        "To KI-modeller har lest hvert krav. Setningen om hva kommunen skal gjøre, og setningen om forskjellen, er skrevet av den første. Begge har sagt om kravet også står i loven, om dokumentet går "
-                       "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
+                       "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Noen få krav er lest på nytt senere mot mer av loven; da gjelder det svaret, og det står ved kravet. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
                        "For departementenes rundskriv har begge også svart på om loven i dag sier det rundskrivet bygger på. Svaret er KIs lesning, og det sier ikke når loven ble endret. "
                        "Bare 22 dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024, tre rundskriv fra Helsedirektoratet (av kommentarene til helse- og omsorgstjenesteloven bare kapittel 1 til 4) og 16 fra departementene på regjeringen.no. R-35 gjengis slik det var etter endringen 8. desember 2026. Der det står, leste KI kravet i utgaven fra 2020, og et program fant de samme ordene i dagens tekst."),
     BILLS_ARE: ("En rad er det departementet skrev om en paragraf i regjeringens lovforslag, ord for ord, lest i Kudos, DFØs åpne samling av offentlige dokumenter. Det er regjeringens forslag og ikke loven: "

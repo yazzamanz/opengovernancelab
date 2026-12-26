@@ -19,6 +19,9 @@ sentence presupposes (``law_today``). Where the two do not say the same, the row
 by looking in the laws the two had not been given, and four were put right after the second reader said that the quote
 or the sentence was not faithful; ``settled_by`` names the model.
 
+A requirement can be read again later beside more of the law. What that reading said is in ``later_reading``, with its model and its
+day, and ``stands_in`` of the row follows it. The two models' answers stay as they were.
+
 What a program can check, this step checks: that the law's words still stand in the section, that every section is in the
 build, and that each line says who read it and that nobody has reviewed it; a line that does not say so stops the build. That the quote stands in the document was
 checked against the document's text when the file was made; the documents are not in the build. Whether a requirement is
@@ -199,7 +202,8 @@ CIRCULAR_REQUIREMENT = Table(
         Column("asks", nullable=False, description="what it asks of the kommune, in one sentence an AI model wrote"),
         Column("stands_in", nullable=False, description="law: the law says the same; sharper: the law has a duty or a power on the matter and the document goes further than its words; "
                                                          "circular: not found in the laws it was held against; elsewhere: the document names another law; models_differ: the two models do not agree"),
-        Column("first_reading", nullable=False), Column("second_reading", nullable=False),
+        Column("first_reading", nullable=False, description="what the first model answered"), Column("second_reading", nullable=False, description="what the second model answered"),
+        Column("later_reading", "json", description="set when a model read the row again later beside more of the law: stands_in, generated_by and read_on; stands_in, the law's words and difference of the row then follow it"),
         Column("law_section_id", description="the section the duty or the power stands in"), Column("law_section_number"), Column("law_document_id"), Column("law_document_title"),
         Column("law_quote", description="the law's own words"),
         Column("elsewhere", description="the law the document names, in the AI model's words"), Column("difference", description="what the document adds, in one sentence an AI model wrote"),
@@ -236,6 +240,24 @@ def badly_marked(record: Mapping[str, Any]) -> bool:
     return bool(set(marking_faults(record)) - {"id"}) or record.get("kind") != KIND or not (second.get("model") and second.get("version")) or second == record["generated_by"]
 
 
+def later_badly_marked(record: Mapping[str, Any]) -> bool:
+    """Whether a later reading lacks its model, its day, or the law's words where it says that the law has them."""
+    later = record.get("later_reading")
+    if not later:
+        return False
+    model = later.get("generated_by") or {}
+    return (not (model.get("model") and model.get("version")) or not re.fullmatch(r"\d{4}-\d\d-\d\d", later.get("read_on") or "") or later["read_on"] < record["written_on"]
+            or later.get("stands_in") != "law" or not (later.get("law_section_id") and later.get("law_quote")))
+
+
+def as_it_stands(record: Mapping[str, Any]) -> dict[str, Any]:
+    """The reading with what a later one found in its place: the law says the same, so there is no difference to tell. The two models' answers are not in here."""
+    later = record.get("later_reading")
+    agreed = record["stands_in"] if record["stands_in"] == record["second_reading"] else "models_differ"
+    return {"stands_in": "law", "law_section_id": later["law_section_id"], "law_quote": later["law_quote"], "difference": None} if later else {
+        "stands_in": agreed, **{k: record[k] for k in ("law_section_id", "law_quote", "difference")}}
+
+
 def says_who_read_it(row: Mapping[str, Any]) -> bool:
     """Whether a row has the document's own words and their place, two models' names, and is unreviewed."""
     return bool(row["quote"] and "#" in row["read_from"] and all(row[k].get("model") and row[k].get("version") for k in ("generated_by", "checked_by"))
@@ -263,14 +285,16 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     titles = {d["id"]: d["short_title"] or d["title"] for d in build.rows("document")}
     records = readings(build.input(INPUT).path)
     build.check_none("circular requirements: every reading names both models and its day, and is unreviewed", [r.get("id") for r in records if badly_marked(r)])
-    records = [r for r in records if not badly_marked(r)]
+    build.check_none("circular requirements: a later reading names its model and its day, and has the law's own words", [r.get("id") for r in records if not badly_marked(r) and later_badly_marked(r)])
+    records = [r for r in records if not badly_marked(r) and not later_badly_marked(r)]
     rows, no_section, changed = [], [], []
     for place, r in enumerate(records, start=1):
-        about, law = sections.get(r["section_id"]), sections.get(r["law_section_id"]) if r["law_section_id"] else None
+        now = as_it_stands(r)
+        about, law = sections.get(r["section_id"]), sections.get(now["law_section_id"]) if now["law_section_id"] else None
         if about is None or about.get("status") == "repealed":
             no_section.append(r["id"])
             continue
-        if r["law_section_id"] and (law is None or not _says(law["text"], r["law_quote"])):
+        if now["law_section_id"] and (law is None or not _says(law["text"], now["law_quote"])):
             changed.append(r["id"])  # the law has got other words since the readings: what they say of it no longer holds
             continue
         of, ks = DOCUMENTS[r["document"]], r["raised_by_ks"]
@@ -279,9 +303,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "edition": of["edition"], "edition_is": of["edition_is"], "saved_on": of.get("saved_on"), "publisher_url": of["publisher_url"], "read_from": _place(of, r), "held_against": of["held_against"],
             "models_read_edition": _earlier(of, r["written_on"]).get("edition"), "models_read_url": _earlier(of, r["written_on"]).get("url"),
             "section_id": r["section_id"], "section_document_id": about["document_id"], "under": r["under"], "quote": r["quote"], "strength": r["strength"], "asks": r["asks"],
-            "stands_in": r["stands_in"] if r["stands_in"] == r["second_reading"] else "models_differ", "first_reading": r["stands_in"], "second_reading": r["second_reading"],
-            "law_section_id": r["law_section_id"], "law_section_number": law and law["number"], "law_document_id": law and law["document_id"], "law_document_title": law and titles.get(law["document_id"]),
-            "law_quote": r["law_quote"], "elsewhere": r["elsewhere"], "difference": r["difference"], "law_today": r.get("law_today"), "law_today_why": r.get("law_today_why"),
+            "stands_in": now["stands_in"], "first_reading": r["stands_in"], "second_reading": r["second_reading"],
+            "later_reading": {k: r["later_reading"][k] for k in ("stands_in", "generated_by", "read_on")} if r.get("later_reading") else None,
+            "law_section_id": now["law_section_id"], "law_section_number": law and law["number"], "law_document_id": law and law["document_id"], "law_document_title": law and titles.get(law["document_id"]),
+            "law_quote": now["law_quote"], "elsewhere": r["elsewhere"], "difference": now["difference"], "law_today": r.get("law_today"), "law_today_why": r.get("law_today_why"),
             "raised_by_ks": {"code": ks["code"], "proposes": ks["proposes"], "url": f"{KS_REPORT}#page={ks['pdf_page']}"} if ks else None,
             "generated_by": r["generated_by"], "checked_by": r["checked_by"], "settled_by": r["settled_by"], "read_on": r["written_on"], "review_status": r["review_status"],
         })
@@ -300,7 +325,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.notes["circular_requirements"] = {
         "documents": sorted(DOCUMENTS), "read": len(records), "shown": len(rows), "sections": len({r["section_id"] for r in rows}),
         "by_document": {d: dict(sorted(Counter(r["stands_in"] for r in rows if r["circular_id"] == d).items())) for d in sorted({r["circular_id"] for r in rows})},
-        "the_two_models_agree": sum(r["stands_in"] == r["second_reading"] for r in records), "raised_by_ks": sum(bool(r["raised_by_ks"]) for r in rows), "the_law_is_another_today": sum(r["law_today"] == "changed" for r in rows),
+        "the_two_models_agree": sum(r["stands_in"] == r["second_reading"] for r in records), "read_again_later": sum(bool(r["later_reading"]) for r in rows), "raised_by_ks": sum(bool(r["raised_by_ks"]) for r in rows), "the_law_is_another_today": sum(r["law_today"] == "changed" for r in rows),
         "left_out_since_the_section_is_gone": no_section, "left_out_since_the_law_has_other_words": changed, "reviewed": 0,
         "what_is_not_here": "all other circulars; whether a requirement is lawful",
     }

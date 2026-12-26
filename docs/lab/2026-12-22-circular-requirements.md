@@ -152,7 +152,7 @@ The method is the same: Claude Fable 5.2 read each circular whole beside the law
 
 ## A third reading of 87 rows from the health circular, 25 December 2026
 
-In issue #706 an outside agent (Claude Fable 5.2, the same model as the first reader, which did not see its answers) read again the 87 rows where the first reader said that the health circular goes further than the law's words ([its note](2026-12-25-third-reading-health-circular-sharper.md)). All 87 quotes stood on the page that day. It agreed on 70, disagreed on 16 and could not tell on one. Claude Opus 5.6 looked at the 17 beside the law's text, knowing all the answers, and changed five to "the law says the same" (`settled_by`):
+In issue #706 an outside agent (Claude Fable 5.2, the same model as the first reader, which did not see its answers) read again the 87 rows where the first reader said that the health circular goes further than the law's words ([its note](2026-12-25-third-reading-health-circular-sharper.md)). All 87 quotes stood on the page that day. It agreed on 70, disagreed on 16 and could not tell on one. Claude Opus 5.6 looked at the 17 beside the law's text, knowing all the answers, and found that in five the law says the same. That answer stands in `later_reading`, and the two first models' answers are kept:
 
 | Row | Where the law says it |
 |---|---|
@@ -161,5 +161,7 @@ In issue #706 an outside agent (Claude Fable 5.2, the same model as the first re
 | `572:1` meet those who stay in the kommune | § 3-9 c; who the kommune answers for stands in § 3-1, which the circular names |
 | `605:1` the patient, with relatives, takes part when a service is changed | kvalitetsforskriften (27 June 2003 no. 792) § 3 |
 | `608:1` respect for self-determination and dignity | the same regulation § 1; the reader had pointed to the regulation for the elderly alone |
+
+Three of the five are close to the line. Kvalitetsforskriften (`605:1`, `608:1`) covers nursing and care services, while the circular speaks of all the services, and its § 1 says what the regulation is for. In `504:1` the law puts the duty on health personnel, not on the kommune. A jurist may put these back.
 
 The other twelve stay as they were. There the law has the duty, but the circular adds a word that is not in it: "kapasitet", "samlet", that routines must say who answers for the patient. That is what "goes further than the law's words" means here, and a jurist may draw the line in another place. The table under "How" is from before this; the health circular now has 75 that go further, 116 where the law says the same, 13 where the models do not agree and 7 that name another law.
