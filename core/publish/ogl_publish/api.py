@@ -2358,8 +2358,8 @@ def notice_texts(request: Request) -> Answer:
 # do about a building in a zone, and what it can ask itself first. Drafts of kind proposal in model_text, as above: hazard-way-<kind>-<for|against> and hazard-question-<kind>.
 HAZARD_WAY_ID, HAZARD_QUESTION_ID = "hazard-way-", "hazard-question-"
 HAZARD_WAYS = ("plan", "survey", "protect", "move")
-HAZARD_QUESTIONS = ("known", "plan", "measure")
-HAZARD_TEXTS_ARE = ("What speaks for and against each thing a kommune can do about a school or a nursing home in a hazard zone, and the questions to ask first, are written by a language model before the build, "
+HAZARD_QUESTIONS = ("known", "plan", "measure", "critical", "cutoff")
+HAZARD_TEXTS_ARE = ("What speaks for and against each thing a kommune can do about a school, a nursing home or another place in a hazard zone, and the questions to ask first, are written by a language model before the build, "
                     "on the sections they cite, and are not reviewed by anyone. They are the same for every kommune and say nothing about one building. No way is ranked or called the best. People decide.")
 HAZARD_TEXTS_SAY = CHANGE_ALTERNATIVES_SAY
 
@@ -3611,7 +3611,7 @@ NORWEGIAN: dict[str, str] = {
                       "Rekkefølgen er ikke en rangering, og ingen vei er pekt ut som best. Det er mennesker som bestemmer."),
     NOTICE_TEXTS_ARE: ("Hva som taler for og mot hver handlemåte når en paragraf bak et skjema er endret, og spørsmålene til etaten, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
                        "Ingen har validert det. Teksten er den samme for alle endringer. Den er ikke med i varselet til kunden og sier ikke hva en kunde må gjøre. Rekkefølgen er ikke en rangering. Det er mennesker som bestemmer."),
-    HAZARD_TEXTS_ARE: ("Hva som taler for og mot hvert tiltak når en skole eller et sykehjem ligger i en faresone, og spørsmålene kommunen kan stille først, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
+    HAZARD_TEXTS_ARE: ("Hva som taler for og mot hvert tiltak når en skole, et sykehjem eller et annet viktig sted ligger i en faresone, og spørsmålene kommunen kan stille først, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
                        "Ingen har validert det. Teksten er den samme for alle kommuner og sier ikke noe om ett bestemt bygg. Rekkefølgen er ikke en rangering. Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
                           "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "
@@ -4230,7 +4230,7 @@ ROUTES: tuple[Route, ...] = (
           "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/background-texts", "What a language model says for and against each thing Stortinget can do about a section, and questions to the minister, unreviewed, each with the "
           "sections it cites (issue #163)", background_texts, (), CHANGE_ALTERNATIVE_TABLES),
-    Route("/v1/hazard-texts", "What a language model says for and against each thing a kommune can do about a school or a nursing home in a hazard zone, and questions to ask first, "
+    Route("/v1/hazard-texts", "What a language model says for and against each thing a kommune can do about a school, a nursing home or another place in a hazard zone, and questions to ask first, "
           "unreviewed, each with the sections it cites (issue #769)", hazard_texts, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/notice-texts", "What a language model says for and against each way to go when a section a reporting form rests on is changed, and questions to the agency, unreviewed, "
           "each with the sections it cites (issue #163)", notice_texts, (), CHANGE_ALTERNATIVE_TABLES),

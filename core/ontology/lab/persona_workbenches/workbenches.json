@@ -636,7 +636,7 @@
    "id": "kommunejurist",
    "name": "Kommunejurist",
    "issue_number": 163,
-   "state": "not built",
+   "state": "built",
    "key_issue": "Must answer for what the kommune is bound to do, with no complete list and no notice when it changes. About half of the kommuner employ no jurist.",
    "evidence": [
     {
@@ -653,12 +653,12 @@
    "decision": "Which possible duties are real duties for this kommune, and who follows each up.",
    "outcome": "A list of duties checked once by a person, that can be trusted, and a notice when one changes.",
    "paste_into": "The kommune's quality and internal control system",
-   "text_kind": "Pliktoversikt, checked by the reader, as a table",
+   "text_kind": "Pliktoversikt (utkast), as tables",
    "steps": {
-    "issue": "One service area or law whose duties are to be checked, and how many are not yet looked at.",
-    "analysis": "Each possible duty with the sentence, kind, level, section and what changed, beside the law's own text.",
-    "alternatives": "For each: is a duty, is not a duty, does not concern us, or must be looked at more; and for follow-up: a routine, a named role, or a control.",
-    "text": "A table with the reader's verdict, date, section and address, and a list of what is left."
+    "issue": "One law or central regulation whose possible duties are to be gone through, how many a program and AI have found in it, and what share the program finds in a test.",
+    "analysis": "Each section with the words that made it a possible duty, the whole section when asked for, and four answers: a duty for us, must be looked at more, not a duty, does not concern us. What AI found stands in AI's frame.",
+    "alternatives": "For each duty the reader has marked: a routine, a role, a control, or nothing more than today, and which one in the reader's own words. AI has written nothing here, and the page says so.",
+    "text": "Tables with the section, its words, the reader's verdict, the day, the follow-up, who found it and the address; then what is not judged, and what the list does not show."
    },
    "cases": [
     {
@@ -702,33 +702,38 @@
     },
     {
      "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "the reader cannot mark a duty",
-     "state": "missing",
-     "issue": 409
+     "route": "arbeidsbenk/jurist",
+     "needs": "[Bb]arnehageloven",
+     "says": "the workbench opens from the list of laws, and the reader marks each section",
+     "state": "in the build",
+     "issue": null
     }
    ],
    "missing": [
     {
-     "what": "The reader's own marks kept in the browser",
-     "today": "not built",
-     "issue": 409
-    },
-    {
      "what": "The list as a file",
-     "today": "not built",
+     "today": "copied as tables, which a spreadsheet takes; no file to download",
      "issue": 409
     },
     {
      "what": "A notice when a duty changes",
-     "today": "not built",
+     "today": "none is sent; when the reader opens the list again, a section whose quoted words have changed since the verdict is marked",
      "issue": 120
     },
     {
-     "what": "Four of ten duties in laws are not found by the program",
-     "today": "measured; the text must say so",
+     "what": "Duties the program and AI have not found",
+     "today": "measured; the page and the text say the share, and that the list is not complete",
      "issue": 327
+    },
+    {
+     "what": "The marks shared between colleagues",
+     "today": "kept in one browser only; the list is shared by copying it",
+     "issue": null
+    },
+    {
+     "what": "Local regulations, and most circulars",
+     "today": "not in the build; the text says so",
+     "issue": null
     }
    ]
   },
