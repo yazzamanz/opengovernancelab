@@ -346,7 +346,7 @@ class NotWhole(ValueError):
 
 def counts(lines: list[Mapping[str, Any]]) -> dict[str, int]:
     records = [r for r in lines if not r.get("left_out")]  # a page that was not read does not count as one that was
-    return {"records": len(records), "documents": len({r["document_url"] for r in records}),
+    return {"records": len(records), "left_out": len(lines) - len(records), "lines": len(lines), "documents": len({r["document_url"] for r in records}),
             "section_signs": sum(p["text"].count("§") for r in records for p in r["passages"])}
 
 
@@ -354,7 +354,7 @@ def too_short(name: str, now: Mapping[str, int], before: Mapping[str, int] | Non
     """Why a list is taken to be short, or None. Fewer than four fifths of what the copy from before holds is short."""
     if now["records"] < FEWEST[name]:
         return f"{now['records']} records; the build needs at least {FEWEST[name]}"
-    fell = [f"{now[k]} {k.replace('_', ' ')}, {before[k]} before" for k in now if now[k] < LEAST_KEPT * before[k]] if before else []
+    fell = [f"{now[k]} {k.replace('_', ' ')}, {before[k]} before" for k in ("records", "documents", "section_signs") if now[k] < LEAST_KEPT * before[k]] if before else []
     return "far fewer than before: " + "; ".join(fell) if fell else None
 
 
@@ -527,7 +527,8 @@ def report(index: Mapping[str, Any], today: str) -> list[str]:
             lines.append(f"{source.input}: NOT IN THE COPY; the build is made without it" + (f" ({why})" if why else ""))
             continue
         days = (date.fromisoformat(today) - date.fromisoformat(entry["fetched_on"])).days
-        lines.append(f"{source.input}: {entry['counts']['records']} records, fetched {entry['fetched_on']}, {days} days ago"
+        not_read = entry["counts"].get("left_out")  # a copy from before issue #694 does not say
+        lines.append(f"{source.input}: {entry['counts']['records']} records" + (f" and {not_read} listed and not read" if not_read else "") + f", fetched {entry['fetched_on']}, {days} days ago"
                      + (f"; {entry['pages_not_asked_for']} pages had not changed and were not asked for" if entry.get("pages_not_asked_for") else "")
                      + (f"; OLD: more than {OLD_DAYS} days" if days > OLD_DAYS else "") + (f"; the last run kept it from before ({why})" if why else ""))
     return lines

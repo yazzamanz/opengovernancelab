@@ -95,7 +95,16 @@ def test_a_passage_that_cites_nothing_is_not_in_the_copy_and_the_binding_sentenc
 
 def test_a_page_that_was_not_read_is_kept_whole_and_not_counted():
     line = {"id": "bufdir:x:y", "document_url": "u", "document_title": None, "left_out": "no_answer"}
-    assert pd.stored_record(line) == line and pd.counts([line]) == {"records": 0, "documents": 0, "section_signs": 0}
+    assert pd.stored_record(line) == line and pd.counts([line]) == {"records": 0, "left_out": 1, "lines": 1, "documents": 0, "section_signs": 0}
+
+
+def test_the_counts_of_the_index_add_up_to_the_lines_of_the_file(tmp_path):
+    not_read = {"id": "bufdir:x", "document_url": "https://www.bufdir.no/x/", "document_title": None, "left_out": "no_answer"}
+    copy, _, now = run(tmp_path, None, source("bufdir_documents", [*records(230), not_read]))
+    counted = now["bufdir_documents"]["counts"]
+    written = len(pd.unpack(copy)[1]["bufdir_documents.jsonl"].splitlines())
+    assert (counted["records"], counted["left_out"], counted["lines"]) == (230, 1, written)
+    assert "230 records and 1 listed and not read, fetched" in "\n".join(pd.report(pd.unpack(copy)[0], "2026-12-27"))
 
 
 def test_a_connector_that_writes_two_sources_is_run_once_also_when_it_fails():
