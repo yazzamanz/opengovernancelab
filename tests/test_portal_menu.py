@@ -72,6 +72,28 @@ def test_about_the_project_says_who_made_it_and_that_no_public_body_did_and_the_
         assert text.count(mark) == 1 and not re.search("claude|anthropic", text.replace(mark, ""), re.I)
 
 
+def test_how_it_is_built_keeps_today_and_later_apart_and_says_the_same_in_all_three_places():
+    page = (SRC / "built.js").read_text("utf-8")
+    plain = (ROOT / "core" / "publish" / "ogl_publish" / "plainpages.py").read_text("utf-8")
+    told = plain[plain.index("def _built("):].split("\n\n\n", 1)[0]
+    assert 'name === "slik-er-det-bygget" ? builtView()' in ROUTER and 'link("slik-er-det-bygget", "Slik er det bygget")' in (SRC / "about.js").read_text("utf-8")
+    assert page.index('"Skrevet av KI"') < page.index('part("')
+    later = page[page.index('"Senere, når vi trenger det", "later"'):page.index("Portalen bygges hver gang")]
+    today = page[page.index('"Når vi bygger", "now"'):page.index('"Senere, når vi trenger det"')]
+    assert "PostgreSQL" in later and "Oxigraph" in later and "PostgreSQL" not in today and "Oxigraph" not in today
+    for words in ("verken trenger en database eller KI mens du leser", "Vi har valgt det enkleste som virker, og vi vet hva som kommer når vi vokser ut av det.", "Vi kjenner ikke til at uavhengige utviklere har gått gjennom den",
+                  "Ikke validert.", "passer ikke til innlogging, saksbehandling eller data som endrer seg hvert sekund", "Oxigraph få en kopi som andre kan spørre i"):
+        assert words in page and words in told, words
+    for text, mark in ((page, 'model: "Claude Opus 5.6"'), (told, "Skrevet av KI (Claude Opus 5.6, ")):   # the model in the AI mark, and nowhere else
+        assert text.count(mark) == 1 and not re.search("claude|anthropic", text.replace(mark, ""), re.I)
+    # The figures of the store test are those of docs/architecture.md, rounded.
+    note = (ROOT / "docs" / "architecture.md").read_text("utf-8")
+    for row in ("| Load | 31.5 s | 9.5 s | 9.7 s |", "| 0.5 ms | 0.2 ms | 97 ms |", "| 1.0 ms | 46.8 s | 61.8 min |", "| 0.2 ms | 23 ms | 699 ms |", "| 265 ms | 532 ms | 743 ms |", "## What runs today, and why it is built this way"):
+        assert row in note, row
+    assert re.findall(r'^  \["[^"]+", (.+)\],$', page, re.M) == ['"31,5 s", "9,5 s"', '"0,0005 s", "0,0002 s"', '"0,001 s", "46,8 s"', '"0,0002 s", "0,02 s"', '"0,3 s", "0,5 s"']
+    assert "Apache AGE" not in page + told and "skissen" not in page + told   # the owner, 26 Dec 2026: no need to refer to the first sketch's architecture
+
+
 # Hosts and packages of language models. The page about the project says that the portal, and the build that makes it, run without AI.
 AI_SERVICES = re.compile(r"api\.anthropic\.com|api\.openai\.com|api\.mistral\.ai|generativelanguage\.googleapis|openrouter\.ai|huggingface\.co|/v1/messages\b|/chat/completions"
                          r"|^\s*(?:import|from)\s+(?:anthropic|openai|mistralai|litellm|langchain\w*|transformers|torch|ollama)\b|@anthropic-ai/|[\"'](?:anthropic|openai|mistralai|litellm|langchain|transformers|torch|ollama)\s*[\[<>=~\"']", re.M)
@@ -104,7 +126,7 @@ frame.addEventListener("load", async () => {
 });
 </script>
 """
-WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "horinger", "forms-outside", "lab", "om-prosjektet", "om-dataene", "bidra", "utforsk"]
+WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "horinger", "forms-outside", "lab", "om-prosjektet", "slik-er-det-bygget", "om-dataene", "bidra", "utforsk"]
 
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to walk the menu")
@@ -118,6 +140,6 @@ def test_one_item_is_marked_on_each_address_and_the_house_on_the_front_page(tmp_
     out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
     assert out["front"] == ["Forside=page"] and out["back"] == ["Forside=page"]
     assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Høringer=page"], ["Skjemaer=page"],
-                                      ["Lovlab=page"], ["Om prosjektet=page"], ["Om dataene=page"], ["Bidra=page"], ["Tvillingen=page"]]
+                                      ["Lovlab=page"], ["Om prosjektet=page"], ["Om prosjektet=page"], ["Om dataene=page"], ["Bidra=page"], ["Tvillingen=page"]]
     assert out["underForm"] == ["Skjemaer=page"]   # the form lies under the view that is shown
     assert out["opened"] and out["chosen"] == [False, "Hva skal etatene prioritere, og hva kan bli enklere?"]   # the menu folds away, so the role's page is seen

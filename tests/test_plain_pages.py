@@ -91,10 +91,11 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
     assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
 
 
-def test_the_page_about_the_project_has_the_model_and_the_day_of_the_view(folder):
-    """Issue #802: the plain page is a shorter form of about.js, and its AI mark says the same, with the day as everywhere else."""
-    written, model = re.search(r'ABOUT_TEXT = \{ written: "([\d-]+)", model: "([^"]+)" \}', (ROOT / "site/portal/src/about.js").read_text("utf-8")).groups()
-    assert f"Skrevet av KI ({model}, {day_nb(written)})." in (folder / "les" / "om-prosjektet.html").read_text("utf-8")
+@pytest.mark.parametrize("part, name, page", [("about.js", "ABOUT_TEXT", "om-prosjektet.html"), ("built.js", "BUILT_TEXT", "slik-er-det-bygget.html")])
+def test_a_page_about_the_project_has_the_model_and_the_day_of_the_view(folder, part, name, page):
+    """Issue #802: the plain page is a shorter form of the view, and its AI mark says the same, with the day as everywhere else."""
+    written, model = re.search(name + r' = \{ written: "([\d-]+)", model: "([^"]+)" \}', (ROOT / "site/portal/src" / part).read_text("utf-8")).groups()
+    assert f"Skrevet av KI ({model}, {day_nb(written)})." in (folder / "les" / page).read_text("utf-8")
 
 
 def test_an_address_the_site_does_not_have_answers_in_norwegian_with_ways_on(folder):
@@ -296,7 +297,7 @@ def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
     for path in (folder / "les").rglob("*.html"):
         text = path.read_text("utf-8")
         assert "Lover per " in text and text.count("<h1>") == 1 and "undefined" not in text and ">None<" not in text
-        if path.name not in ("index.html", "om-prosjektet.html"):   # the page about the project shows nothing from a source
+        if path.name not in ("index.html", "om-prosjektet.html", "slik-er-det-bygget.html"):   # the pages about the project show nothing from a source
             assert "Åpne kilden: " in text, path
     core = (SITE / "src" / "core.js").read_text("utf-8")
     listed = re.findall(r'^  \["([^"]+)", "([^"]+)", "([^"]+)"\],$', core[core.index("const SOURCE_PAGES"):core.index("const sourcePage")], re.M)

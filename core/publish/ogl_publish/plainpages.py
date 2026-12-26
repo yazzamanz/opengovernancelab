@@ -18,7 +18,7 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/utdaterte-henvisninger.html  possible outdated references in laws   les/utdaterte-henvisninger-forskrifter-<n>.html
     les/mulige-feil.html           possible faults in the rules, those that matter most   les/mulige-feil-<body>.html
     les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/om-dataene.html,
-    les/om-prosjektet.html
+    les/om-prosjektet.html, les/slik-er-det-bygget.html
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
 does. No model is asked anything here: the texts one has written about the coming changes are in the data, and stand here with
@@ -106,7 +106,7 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
 VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommende-endringer", "kommune", "kostra-functions", "lab", "law-decisions",
-         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "produksjon", "service-areas", "service-types")
+         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "produksjon", "service-areas", "service-types", "slik-er-det-bygget")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
@@ -1298,6 +1298,7 @@ WAYS_IN = [
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
     ("om-prosjektet.html", "Om prosjektet", "hvem som har laget portalen, hvorfor og hvordan"),
+    ("slik-er-det-bygget.html", "Slik er det bygget", "delene portalen består av, og hvorfor vi valgte dem"),
 ]
 
 
@@ -1324,6 +1325,7 @@ def _index(pages: _Pages) -> None:
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen der utgiveren oppgir en, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
     _project(pages)
+    _built(pages)
 
 
 def _project(pages: _Pages) -> None:
@@ -1346,6 +1348,28 @@ def _project(pages: _Pages) -> None:
         p("Vi er et lag av ett menneske og flere KI-er, og vi er stolte av det vi har bygget sammen."),
         ul([a(repo, "Koden på GitHub") + ", med lisensen Apache 2.0", a(linkedin, "Jan Eivind på LinkedIn"),
             a("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video: A Day with a Cognite Fellow: Jan Eivind Danielsen") + " (YouTube, fra Cognite)"])], (), "om-prosjektet")
+
+
+def _built(pages: _Pages) -> None:
+    """How the portal is built and why: a shorter form of built.js, which holds the whole text. AI's words, and marked so."""
+    docs = "https://github.com/yazzamanz/opengovernancelab/blob/main/docs"
+    pages.write("slik-er-det-bygget.html", "Slik er det bygget", [
+        p("Skrevet av KI (Claude Opus 5.6, 26.12.2026). Ikke validert."),
+        p("Åpne data går inn. Et program kobler sammen lover, tjenester, mennesker og penger. Ut kommer et raskt nettsted som verken trenger en database eller KI mens du leser."),
+        "<h2>Fra kilde til skjerm</h2>",
+        ul(["Kildene: Lovdata, Stortinget, SSB og flere. Hver kilde har sitt eget lille program som henter dataene.",
+            "Python leser lovene, finner henvisningene og kobler alt sammen. Tekster KI har skrevet på forhånd, legges inn med merke.",
+            "Kontrollene: Feiler en av dem, stopper byggingen. Da blir den forrige utgaven liggende.",
+            "SQLite er en database i én fil. Den lages på nytt hver gang og endres aldri etterpå.",
+            "Databasen skrives ut som ferdige filer. Nettleseren henter dem og viser dem med HTML og JavaScript."]),
+        "<h2>Hvorfor Python?</h2>",
+        p("Oppgaven vår er å lese, koble sammen og kontrollere åpne data. Det er Python godt egnet til. Vi har valgt det enkleste som virker, og vi vet hva som kommer når vi vokser ut av det."),
+        p("Python er tregere enn mange andre språk. Det betyr lite her, for arbeidet er gjort før du kommer. Løsningen passer ikke til innlogging, saksbehandling eller data som endrer seg hvert sekund."),
+        p("Koden er ung, og KI har skrevet det meste. Vi kjenner ikke til at uavhengige utviklere har gått gjennom den. Svaret vårt er åpen kode, over 7 000 automatiske tester og en egen tester."),
+        "<h2>Det som kan komme senere</h2>",
+        p("Verken PostgreSQL eller Oxigraph er i bruk i dag. PostgreSQL trenger vi når portalen skal ta vare på noe som flere skriver inn, for eksempel fagfolks godkjenning, lagrede simuleringer eller historikk. "
+          "Oxigraph trenger vi når andre skal stille sine egne spørsmål til lovgrafen fra sine systemer. Den bruker de åpne standardene RDF og SPARQL. PostgreSQL skal ta vare på dataene, og Oxigraph få en kopi som andre kan spørre i."),
+        ul([a(f"{docs}/architecture.md", "Teknisk beskrivelse, med testen av databasene") + " (på engelsk)", a("https://github.com/yazzamanz/opengovernancelab", "Koden på GitHub")])], (), "slik-er-det-bygget")
 
 
 def front(page: str) -> str:
