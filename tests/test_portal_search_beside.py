@@ -7,13 +7,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
 from ogl_ontology.services import read_drafts
 
 from test_portal_failed_fetch import needs_chrome, used  # noqa: F401  (the fixture that uses the page while requests fail)
-from test_rundskriv_comments_portal import needs_node, render, text
+from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONT = (ROOT / "site" / "portal" / "src" / "front.js").read_text("utf-8")
@@ -136,9 +137,24 @@ def test_no_hits_is_never_a_dead_end():
     assert "Prøv også «sykehjem»." in text(render("noHits", {"__args": ["section", "sjukeheim", areas, {}]}))
 
 
+@needs_node
+def test_a_hit_outside_the_sections_says_in_which_law_and_under_which_headings_it_stands():
+    """Issue #619: an annex, an EU act or remarks. The hits have a list of their own, with a heading that says what they are."""
+    hit = {"id": "outside_text:forskrift:2001-02-03-4:vedlegg-1", "document_id": "forskrift:2001-02-03-4", "document_title": "Forskrift om prøving", "document_short_title": None, "title": "Del A",
+           "headings_above": ["Vedlegg 1", "Satser"], "part": 1, "snippet": "Gebyr for [prøving]", "document_in_force_state": "in_force", "document_in_force_decree": None}
+    drawn = render("outsideHits", {"data": [hit]})
+    words = text(drawn)
+    assert "1 treff utenfor paragrafene" in words and "Gebyr for prøving" in words and "Står i Forskrift om prøving › Vedlegg 1 › Satser" in words
+    assert [a["attrs"]["href"] for a in find(drawn, "a")] == ["#section/" + quote(hit["id"], safe=""), "#document/" + quote(hit["document_id"], safe="")]
+    assert "Vis 2 til" in text(render("outsideHits", {"data": [{**hit, "id": f"{hit['id']}-{n}"} for n in range(7)]})) and render("outsideHits", {"data": []}) is None
+    # Without hits anywhere the page says what was searched; it says that the annexes were not only when the build could not search them.
+    assert "ikke med i dette søket" not in text(render("noHits", {"__args": ["section", "xyzzy", [], None]}))
+    assert "Vedlegg og annen tekst utenfor paragrafene er ikke med i dette søket." in text(render("noHits", {"__args": ["section", "xyzzy", [], None, True]}))
+
+
 @needs_chrome
 def test_services_that_could_not_be_fetched_are_told_as_that_and_a_new_try_shows_them(used):  # noqa: F811
-    assert "Vi fikk ikke hentet tjenestene og kommunene akkurat nå." in used["beside"] and "treff i lovteksten" in used["beside"]
+    assert "Vi fikk ikke hentet tjenestene og kommunene akkurat nå." in used["beside"] and "treff i paragrafene" in used["beside"]
     assert used["besideAgain"].startswith("Tjenester") and "Prøving for barn" in used["besideAgain"]
     assert used["cited"] is False   # a citation has said which section it wants
 

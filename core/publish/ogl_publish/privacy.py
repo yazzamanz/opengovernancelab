@@ -175,7 +175,7 @@ _WORDS = re.compile(r"[a-z]+")
 _CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 _FIELD = re.compile(r"[A-Za-zÆØÅæøå][\wæøå -]*")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-_WORD_FILE = re.compile(r"w-[a-z0-9æøå_]{1,3}\.json")
+_WORD_FILE = re.compile(r"[wo]-[a-z0-9æøå_]{1,3}\.json")
 _NUMBER = re.compile(r"-?\d+(?:[.,]\d+)?")
 _CODE = re.compile(r"[a-z0-9æøå][a-z0-9æøå_:.-]{0,59}")
 
@@ -278,7 +278,7 @@ def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterabl
 
 def place_of(relative: str) -> str:
     """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
-    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/kommune_topics/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-"), ("data/topics/", "")):
+    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/kommune_topics/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-"), ("data/search/", "o-"), ("data/search/", "t-"), ("data/topics/", "")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
     for folder in ("les/dokument/", "les/tjeneste/", "les/skjemaer/"):
@@ -306,9 +306,9 @@ def file_faults(path: Path, relative: str) -> Iterator[str]:
         value = json.loads(text)
         # The word index: its names of fields are the words of the law, each with the numbers of the sections it stands in,
         # and in the list of its files the first letters of a word ("ip", "tro"), each with the name of a file or nothing.
-        if place == "data/search/w-*.json" and all(isinstance(found, list) and all(isinstance(n, int) for n in found) for found in value.values()):
+        if place in ("data/search/w-*.json", "data/search/o-*.json") and all(isinstance(found, list) and all(isinstance(n, int) for n in found) for found in value.values()):
             return
-        if place == "data/search/index.json" and all(name is None or _WORD_FILE.fullmatch(name) for name in value["files"].values()):
+        if place in ("data/search/index.json", "data/search/outside.json") and all(name is None or _WORD_FILE.fullmatch(name) for name in value["files"].values()):
             value = {**value, "files": None}
         yield from value_faults(place, value, from_readers(relative))
     elif path.suffix == ".xml":

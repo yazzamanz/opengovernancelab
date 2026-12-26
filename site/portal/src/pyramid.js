@@ -251,7 +251,7 @@ const pyramidView = (() => {
     const some = (heading, rows) => rows.length ? [el("h3", {}, `${heading} (${count(rows.length)})`), el("ul", {}, rows.slice(0, 5).map(see)), rows.length > 5 ? el("p", { class: "xnote" }, `Viser 5 av ${count(rows.length)}. Du ser alle i listen når du lukker vinduet.`) : null] : null;
     const together = [some(n.layer === 1 ? "Gitt med hjemmel i" : "Viser til", above), LAYERS.slice(0, 3).map((l, layer) => some(l.many + " under", under.filter(o => o.layer === layer))), some("Skjemaer under", under.filter(o => o.t === "form"))].flat(9).filter(Boolean);
     exploreView.window(n.name, [el("p", { class: "kind" }, about(n), marks(n)),
-      n.layer < 2 && n.changed ? el("p", {}, "Siste endring gjelder fra " + day(n.changed) + ".") : null, listedText(n), n.layer > 1 && n.m.length ? el("p", { class: "xnote" }, placedText(n)) : null,
+      n.layer < 2 && n.changed ? el("p", {}, "Siste endring gjelder fra " + day(n.changed) + ".") : null, listedText(n), n.pictures ? pictureNote({ kind: n.t, eli: n.eli }, n) : null, n.layer > 1 && n.m.length ? el("p", { class: "xnote" }, placedText(n)) : null,
       pyramidWindow.aiPart(n, above, under, pyramidGroups.who(n, true)),
       el("h2", {}, "Hva det henger sammen med"), together.length ? together : el("p", {}, under.length ? "Bare tjenestene over." : "Vi har ikke funnet noen koblinger i dataene."),
       el("h2", {}, "Kilder"), sourceOf(n), openableSources(sourcesOf(n)),
@@ -342,7 +342,7 @@ const pyramidView = (() => {
     if (q.length < 2) { if (!q) overview(); return; }
     const starts = n => n.name.toLowerCase().startsWith(q), hits = nodes.filter(n => (n.name + " " + (n.number || "")).toLowerCase().includes(q)).sort((a, b) => a.layer - b.layer || starts(b) - starts(a) || byUse(a, b)).map(n => n.i);
     show(el("h3", { id: "xp-pname", tabindex: "-1" }, hits.length ? `${count(hits.length)} treff på «${words}»` : `Ingen treff på «${words}»`), hits.length ? list(hits, undefined, 20) : null,
-      el("p", {}, el("a", { href: "#search/section/" + enc(words) }, "Søk etter «" + words + "» i teksten i paragrafene")));
+      el("p", {}, el("a", { href: "#search/section/" + enc(words) }, "Søk etter «" + words + "» i teksten i lovene og forskriftene")));
   }
   const heading = () => { const h = $("pname"); if (h) h.focus({ preventScroll: true }); };  // the button that was pressed is gone, so the focus goes to what it opened
 
