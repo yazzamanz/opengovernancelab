@@ -73,7 +73,7 @@ def let_in(build: Build, table: Table, words: str, figures: Any, more: tuple[str
     # What was written is read again, apart from the code that let it in.
     build.check_none(f"{words}: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r[key] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
-                                                             and r["mark"] == mark("summary", r["generated_by"], r["written_on"]))])
+                                                             and r["mark"] == mark("summary", r["generated_by"], r["written_on"], r.get("edited_on")))])
     build.check_none(f"{words}: every statement rests on a fact with a publisher and an address",
                      [r[key] for r in rows if any(not set(names) or not set(names) <= {f["id"] for f in r["facts"] if f["publisher"] and f["url"]} for names in _named(r))])
     build.notes[table.name] = {

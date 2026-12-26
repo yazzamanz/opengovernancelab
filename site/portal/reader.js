@@ -155,13 +155,16 @@ async function sectionsOf(word, beginning) {
   const left = index.too_common.filter(w => w.startsWith(word));
   return { tooCommon: false, sections, words, leftOut: left };
 }
+// The texts outside the sections a word stands in (issue #619): one file per first letter, and no word is left out.
+async function textsOf(word, beginning) {
+  const name = (await file("search/outside.json")).files[keyOf(word, 1)], part = name ? await file("search/" + name) : {};
+  const found = beginning ? Object.entries(part).filter(([w]) => w.startsWith(word)).map(([, packed]) => packed) : Object.hasOwn(part, word) ? [part[word]] : [];
+  return { tooCommon: false, sections: new Set(found.flatMap(opened)) };
+}
 const TITLE_FIRST_AMONG = 3000;
-async function searchSections(q, limit) {
-  const asked = (q.match(/[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*\*?/gu) || []).slice(0, 12);
-  if (!asked.length) throw new Error("Skriv minst ett ord");
-  const notes = [];
-  if (q.includes("§")) notes.push(["The sign § is not searched for, and a number is found wherever it stands in the text.", "Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten.",
-    "Tegnet § søkes det ikke etter; slå opp paragrafen på dokument og nummer."]);
+const askedWords = q => { const asked = (q.match(/[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*\*?/gu) || []).slice(0, 12); if (!asked.length) throw new Error("Skriv minst ett ord"); return asked; };
+// The numbers every word asked for stands in, in rising order. `standsIn` says where one word stands; `notes` gets what the reader must know.
+async function numbersWith(asked, standsIn, notes) {
   let hits = null;
   for (const raw of asked) {
     const beginning = raw.endsWith("*");
@@ -169,13 +172,41 @@ async function searchSections(q, limit) {
     for (const [i, word] of parts.entries()) {
       const last = i === parts.length - 1;
       if (beginning && last && word.length < 2) throw new Error("Skriv minst to bokstaver foran stjernen");
-      const found = await sectionsOf(word, beginning && last);
+      const found = await standsIn(word, beginning && last);
       if (found.tooCommon) { notes.push(["The word '" + word + "' stands in too many sections to be searched for and was left out.", "Ordet «" + word + "» står i for mange paragrafer til å søkes etter, og er holdt utenfor.", "Ordet «" + word + "» står i for mange paragrafer og er holdt utenfor."]); continue; }
       if (found.leftOut && found.leftOut.length) notes.push(["Words that begin with '" + word + "' and stand in too many sections are not counted: " + found.leftOut.join(", ") + ".", "Ord som begynner med «" + word + "» og står i for mange paragrafer, er ikke regnet med: " + found.leftOut.join(", ") + ".", "Noen ord som begynner med «" + word + "», er ikke regnet med."]);
       hits = hits === null ? found.sections : new Set([...hits].filter(n => found.sections.has(n)));
     }
   }
-  const numbers = [...(hits || [])].sort((x, y) => x - y);
+  return [...(hits || [])].sort((x, y) => x - y);
+}
+const plainWords = asked => asked.map(w => w.replace(/\*$/, "").toLowerCase());
+// Those with the words in the title first; otherwise the order they came in.
+function titlesFirst(rows, asked) {
+  const inTitle = r => { const t = wordsOf(r.title); return plainWords(asked).filter(w => t.some(x => x === w || (asked.includes(w + "*") && x.startsWith(w)))).length; };
+  return rows.sort((x, y) => inTitle(y) - inTitle(x));
+}
+// Words from the source around the first hit, with the words asked for in square brackets. `skip` are words that were not searched for.
+function snippetOf(source, asked, skip = []) {
+  const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), text = (source || "").replace(/\s+/g, " "), lower = text.toLowerCase();
+  let at = -1;
+  for (const end of ["(?![\\p{L}\\p{N}_])", ""]) for (const w of plainWords(asked)) if (at < 0 && !skip.includes(w)) at = lower.search(new RegExp("(?<![\\p{L}\\p{N}_])" + esc(w) + end, "u"));   // the word itself before one that only begins so
+  if (at < 0) return text.slice(0, 160);
+  let from = Math.max(0, at - 70);
+  if (from > 0) { const space = text.indexOf(" ", from); if (space >= 0 && space < at) from = space + 1; }  // start at a word, not inside one
+  let to = Math.min(text.length, at + 110);
+  if (to < text.length) { const space = text.lastIndexOf(" ", to); if (space > at) to = space; }
+  let out = (from ? "… " : "") + text.slice(from, to) + (to < text.length ? " …" : "");
+  for (const raw of asked) {  // a whole word as asked for; with * also the words that begin so
+    const w = esc(raw.replace(/\*$/, "").toLowerCase());
+    out = out.replace(new RegExp("(?<![\\p{L}\\p{N}_\\[])(" + w + (raw.endsWith("*") ? "[\\p{L}\\p{N}_]*" : "") + ")(?![\\p{L}\\p{N}_])", "giu"), "[$1]");
+  }
+  return out;
+}
+const signNote = q => q.includes("§") ? [["The sign § is not searched for, and a number is found wherever it stands in the text.", "Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten.",
+  "Tegnet § søkes det ikke etter; slå opp paragrafen på dokument og nummer."]] : [];
+async function searchSections(q, limit) {
+  const asked = askedWords(q), notes = signNote(q), numbers = await numbersWith(asked, sectionsOf, notes);
   const index = await file("search/index.json"), docs = await documents();
   const candidates = numbers.slice(0, TITLE_FIRST_AMONG);
   const rows = await Promise.all(candidates.map(async n => {
@@ -184,30 +215,12 @@ async function searchSections(q, limit) {
     const d = docs.rows[docIndex];
     return { id, document_id: d[0], document_title: d[3], document_short_title: d[4], document_in_force_state: d[9] ?? null, document_in_force_decree: d[11] ?? null, number, title, status: null, snippet: null };
   }));
-  const plain = asked.map(w => w.replace(/\*$/, "").toLowerCase());
-  const inTitle = r => { const t = wordsOf(r.title); return plain.filter(w => t.some(x => x === w || (asked.includes(w + "*") && x.startsWith(w)))).length; };
-  rows.sort((x, y) => inTitle(y) - inTitle(x));  // sections with the words in the title first; otherwise the order of the files
-  const shown = rows.slice(0, limit);
-  const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const shown = titlesFirst(rows, asked).slice(0, limit);
   await Promise.all(shown.slice(0, 20).map(async row => {  // words from the source around the first hit, for the first twenty
     const doc = await file("doc/" + fileName(row.document_id) + ".json");
     const section = doc.sections.find(s => s.id === row.id);
     row.status = section ? section.status : null;
-    const text = section && section.text ? section.text.replace(/\s+/g, " ") : "";
-    const lower = text.toLowerCase();
-    let at = -1;
-    for (const w of plain) { if (index.too_common.includes(w)) continue; at = lower.search(new RegExp("(?<![\\p{L}\\p{N}_])" + esc(w), "u")); if (at >= 0) break; }
-    if (at < 0) { row.snippet = text.slice(0, 160); return; }
-    let from = Math.max(0, at - 70);
-    if (from > 0) { const space = text.indexOf(" ", from); if (space >= 0 && space < at) from = space + 1; }  // start at a word, not inside one
-    let to = Math.min(text.length, at + 110);
-    if (to < text.length) { const space = text.lastIndexOf(" ", to); if (space > at) to = space; }
-    let out = (from ? "… " : "") + text.slice(from, to) + (to < text.length ? " …" : "");
-    for (const raw of asked) {  // a whole word as asked for; with * also the words that begin so
-      const w = esc(raw.replace(/\*$/, "").toLowerCase());
-      out = out.replace(new RegExp("(?<![\\p{L}\\p{N}_\\[])(" + w + (raw.endsWith("*") ? "[\\p{L}\\p{N}_]*" : "") + ")(?![\\p{L}\\p{N}_])", "giu"), "[$1]");
-    }
-    row.snippet = out;
+    row.snippet = snippetOf(section && section.text, asked, index.too_common);
   }));
   if (numbers.length > shown.length) notes.push([numbers.length + " sections hold all the words; the first " + shown.length + " are shown.", numbers.length + " paragrafer har alle ordene; de første " + shown.length + " vises.", numbers.length + " paragrafer har alle ordene; bare de første " + shown.length + " vises."]);
   if (numbers.length > TITLE_FIRST_AMONG) notes.push(["Sections with the words in the title are put first among the first " + TITLE_FIRST_AMONG + " hits only.", "Paragrafer med ordene i tittelen er satt først bare blant de første " + TITLE_FIRST_AMONG + " treffene.",
@@ -215,6 +228,21 @@ async function searchSections(q, limit) {
   const body = await envelope(shown, "search", null, notes);
   body.total = numbers.length;
   return body;
+}
+// The texts outside the sections, each with the document it stands in and the headings above it (issue #619).
+async function searchOutside(q, limit) {
+  const asked = askedWords(q), notes = signNote(q), numbers = await numbersWith(asked, textsOf, notes), index = await file("search/outside.json"), docs = await documents();
+  const rows = await Promise.all(numbers.map(async n => {
+    const [id, docIndex, title, part, headings_above] = (await file("search/t-" + Math.floor(n / index.texts_per_file) + ".json"))[n % index.texts_per_file], d = docs.rows[docIndex];
+    return { id, document_id: d[0], document_title: d[3], document_short_title: d[4], document_in_force_state: d[9] ?? null, document_in_force_decree: d[11] ?? null, title, headings_above, part, snippet: null };
+  }));
+  const shown = titlesFirst(rows, asked).slice(0, limit);
+  await Promise.all(shown.slice(0, 10).map(async row => {  // the words of a long annex are a large file, so only the first ten are fetched
+    const name = "outside_text/" + fileName(row.document_id) + ".json"; row.snippet = snippetOf((await sameBuild(await file(name), name)).texts[row.id], asked); }));
+  if (numbers.length > shown.length) notes.push([numbers.length + " texts outside the sections hold all the words; the first " + shown.length + " are shown.", numbers.length + " tekster utenfor paragrafene har alle ordene; de første " + shown.length + " vises.", numbers.length + " tekster utenfor paragrafene har ordene; de første " + shown.length + " vises."]);
+  const body = await envelope(shown, "search_outside", null, notes);
+  body.total = numbers.length;
+  return withDecrees(body, shown.some(r => r.document_in_force_decree));
 }
 // Titles: a word is found as a whole word of the title or short title, or by its beginning with * at the end. That is
 // what the API does. The order differs: here documents with the words in the short title come first, then laws before
@@ -737,7 +765,8 @@ async function staticApi(path, params) {
   }
   if (parts[0] === "cite") return staticCite(params.q || "");
   if (parts[0] === "search") {
-    return (params.in || "section") === "section" ? searchSections(params.q || "", Number(params.limit || 50)) : searchTitles(params.q || "", Number(params.limit || 50));
+    const search = { section: searchSections, outside_text: searchOutside }[params.in || "section"] || searchTitles;
+    return search(params.q || "", Number(params.limit || 50));
   }
   if (parts[0] === "section-versions") return envelope(await versionDays(), "law_graph");   // what changed, day by day, without the texts
   if (parts[0] === "sections") {

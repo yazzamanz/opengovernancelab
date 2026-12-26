@@ -70,7 +70,8 @@ def served(tmp_path_factory, build) -> tuple[Path, Api]:
 # --- from SSB ----------------------------------------------------------------------------------------------------
 
 def test_the_connector_asks_for_exactly_the_figures_the_topics_use():
-    assert {f.cell for f in load_figures()} == connector.expected()
+    used = {cell for f in load_figures() for cell in (f.cell, f.share_of) if cell}
+    assert used <= connector.expected() and {tuple(c.split(":")[:2]) for c in used} == {tuple(c.split(":")[:2]) for c in connector.expected()}
     assert {f.topic for f in load_figures()} == {t.id for t in load_topics()} and len({f.id for f in load_figures()}) == len(load_figures())
 
 
@@ -206,7 +207,7 @@ def pages(served) -> dict[str, str]:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         out = {}
-        for at in ("folkevalgt/0301/vann-og-avfall", "folkevalgt/1807/vann-og-avfall", "folkevalgt/1806/skole", "folkevalgt/1805/skole", "folkevalgt/0301", "folkevalgt/landet/vann-og-avfall", "folkevalgt", "folkevalgt/9999/skole", "for/folkevalgt"):
+        for at in ("folkevalgt/0301/vann-og-avfall", "folkevalgt/1807/vann-og-avfall", "folkevalgt/1806/skole", "folkevalgt/1805/skole", "folkevalgt/0301", "folkevalgt/landet/vann-og-avfall", "folkevalgt", "folkevalgt/9999/skole", "for/folkevalgt", "folkevalgt/0301/brann-og-beredskap"):
             done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--virtual-time-budget=20000", "--dump-dom", f"http://127.0.0.1:{server.server_port}/#{at}"], capture_output=True, text=True, timeout=120)
             out[at] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.search(r'<main.*?</main>', re.sub(r"<(script|style)\b.*?</\1>", "", done.stdout, flags=re.S), re.S).group(0)))
         return out
@@ -236,8 +237,40 @@ def test_a_figure_that_cannot_be_right_and_one_that_is_missing_are_told_as_what_
 
 
 def test_a_kommune_alone_a_topic_alone_and_no_choice_each_have_a_page(pages):
-    assert "Prøve 13, tema for tema" in pages["folkevalgt/0301"] and "Høyt: drikkevann som lekker ut" in pages["folkevalgt/0301"] and "Slik brukte kommunen pengene i 2025" in pages["folkevalgt/0301"]
+    assert "Slik står det til i Prøve 13" in pages["folkevalgt/0301"] and "Høyt: drikkevann som lekker ut" in pages["folkevalgt/0301"] and "Slik brukte kommunen pengene i 2025" in pages["folkevalgt/0301"]
     country = pages["folkevalgt/landet/vann-og-avfall"]
     assert "Vann, avløp og avfall i hele landet" in country and "Landet og kommuner på hver størrelse" in country and "13 av 13 rader" in country and "Prøve 7" in country
     assert "Temaene i hele landet" in pages["folkevalgt"] and "Velg kommune, tema eller begge" in pages["for/folkevalgt"]
     assert "Vi fant ingen kommune med nummer 9999" in pages["folkevalgt/9999/skole"]
+
+
+def test_a_kommune_opens_with_status_then_what_to_look_into_then_what_it_can_do(pages):
+    page = pages["folkevalgt/0301"]
+    assert page.index("Status nå") < page.rindex("Dette bør du se på") < page.rindex("Spørsmål du kan stille") < page.rindex("Muligheter") < page.index("Tema for tema") < page.index("Slik brukte kommunen pengene")
+    look = page[page.rindex("Dette bør du se på"):page.rindex("Spørsmål du kan stille")]
+    assert "vann, avløp og avfall: drikkevann som lekker ut" in look.lower() and "Høyere" not in look.split("Slik er de valgt")[0] and "høyere enn i ni av ti kommuner" in look and "Regelen vet ikke hva som er viktigst hos dere" in look
+    assert "Slik var det også året før" in look   # the same place the year before is not told as news
+    assert not re.search(r"undefined|NaN|\[object|innsparing", page)
+
+
+def test_the_page_on_preparedness_brings_in_hazards_and_crises_and_a_missing_map_is_no_safe_place(pages):
+    page = pages["folkevalgt/0301/brann-og-beredskap"]
+    assert "Beredskap og brann i Prøve 13" in page and "Vi har ikke laget farekartet for Prøve 13 ennå. Det betyr ikke at det er trygt overalt." in page
+    assert "Hvilke av disse kan ramme oss" in page and "Kvikkleireskred i by" in page and "ikke varsler" in page
+
+
+def test_every_crisis_is_one_of_dsbs_twenty_five_and_stands_once():
+    source = (ROOT / "site/portal/src/status.js").read_text("utf-8")
+    listed = re.findall(r'\["([^"\[]+)", (\d+)\]', source.split("const SCENARIOS")[1].split("const crises")[0])
+    assert len(listed) == 25 == len({name for name, _ in listed}) == len({page for _, page in listed})
+
+
+def test_a_share_is_one_figure_of_the_table_divided_by_another_for_the_years_both_have():
+    assert topics.share({"2024": 50, "2025": 91148, "2026": 3}, {"2024": 0, "2025": 79635}, 0) == {"2025": 114}
+    jobs = next(f for f in load_figures() if f.id == "arbeidsplasser")
+    assert jobs.contents == ["SysselEtterArbste", "SysselEtterBoste"] and jobs.choices == {"NACE2007": ["00-99"], "Sektor": ["ALLE"]} and jobs.cell == "13472:SysselEtterArbste:00-99:ALLE"
+
+
+def test_no_space_is_used_to_say_that_a_kommune_is_not_in_the_register():
+    source = (ROOT / "site/portal/src/status.js").read_text("utf-8")
+    assert "sto i ROBEK" in source and "ikke i ROBEK" not in source and "page.robek.listed ? page.robek : null" in source

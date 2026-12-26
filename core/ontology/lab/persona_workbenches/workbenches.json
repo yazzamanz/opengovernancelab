@@ -984,6 +984,20 @@
       "W-12"
      ],
      "passes": "The choice leads to the kommune's own figures from SSB beside kommuner of its size. A question from AI stands only where a figure stands out, no figure is called good or bad, and the topic alone gives the whole country."
+    },
+    {
+     "id": "WB-V4",
+     "task": "Hva er status i kommunen min, hva bør jeg bry meg om, og hvilke muligheter har vi?",
+     "given": "A kommune chosen on the role's page, on a phone",
+     "proves": [
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-10",
+      "W-11",
+      "W-12"
+     ],
+     "passes": "The page opens with the kommune's status: economy, residents, money from the state, work, preparedness, climate and services, each with its source. Then at most five things to look into, chosen by a rule the page states, with questions from AI. Then ways to go with for and against in AI's frame. The topic of preparedness has the hazards, the kommune's own answers and DSB's crisis scenarios."
     }
    ],
    "ground": [

@@ -113,10 +113,10 @@ function besideBlock(found, q) {
 // Word hits, but no service and no kommune: one line says so, with the ways on.
 const nothingBeside = () => el("p", { class: "soft" }, "Vi fant ingen tjeneste eller kommune med disse ordene. ", link("service-types", "Se alle tjenestene"), " · ", link("kommune", "Finn en kommune"));
 // No word hits: what to try, and, when nothing stands above either, the ways in. Never a dead end.
-function noHits(where, q, areas, near) {
+function noHits(where, q, areas, near, sectionsOnly) {
   const words = tellingWords(q), again = [...words.filter(w => ALSO_WRITTEN[w]).map(w => ALSO_WRITTEN[w]), ...(wordsIn(q).length > 1 ? words.filter(w => !ALSO_WRITTEN[w]) : [])];
   return el("div", { class: "nohits" },
-    el("p", {}, "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik. Vedlegg og annen tekst utenfor paragrafene er ikke med i søket."),
+    el("p", {}, "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik." + (sectionsOnly ? " Vedlegg og annen tekst utenfor paragrafene er ikke med i dette søket." : "")),
     again.length ? el("p", {}, again.length > 1 ? "Prøv ett ord om gangen: " : "Prøv også ", again.map((w, i) => [i ? ", " : "", link("search/" + where + "/" + enc(w), "«" + w + "»")]), ".") : null,
     near ? null : el("p", {}, "Eller velg herfra:"),
     near ? null : el("ul", { class: "list" }, areas.map(a => el("li", {}, link("service-area/" + enc(a.id), a.label))),

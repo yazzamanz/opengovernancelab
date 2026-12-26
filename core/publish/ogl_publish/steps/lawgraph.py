@@ -124,7 +124,7 @@ OUTSIDE_TEXT = Table(
     name="outside_text", sources=(INPUT,),
     description="Text of a document that stands outside its sections (issue #515): an annex, an EU act, remarks, words before, between or after "
                 "the sections. One row per run of text under one heading, in the order of the source. It is not a section and is in no count of sections.",
-    key=("id",), indexes=(("document_id", "ordinal"),),
+    key=("id",), indexes=(("document_id", "ordinal"),), search=("title", "text"),
     columns=(
         Column("id", nullable=False, description="outside_text:{document id}:{the source's anchor}, with --2 and so on when a section or a heading divides the text"),
         Column("document_id", nullable=False),
