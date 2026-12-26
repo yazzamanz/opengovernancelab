@@ -311,7 +311,7 @@ What stays: the decision first, the four steps, the labels, the no-change altern
 
 **The høringsinstans as built** (`site/portal/src/workbench_hearing.js`). It opens from "Lag et svar" on the list of consultations, `#horinger`, which has the deadlines. Two things differ from the table above. The possible duties come from the service area the reader picks and from the laws the consultation names, not from a section search. There is a fourth view, comments without taking a side. No AI text is written: the consultation paper itself is not read, so what speaks for and against is the reader's own to write, and the page says so.
 
-Build order: høringsinstans second, skjemaeier third, utreder fourth, stortingsrådgiver fifth and næringsrådgiver sixth (all built), and the kommunejurist as a build of its own.
+Build order: høringsinstans second, skjemaeier third, utreder fourth, stortingsrådgiver fifth, næringsrådgiver sixth and folkevalgt seventh (all built), and the kommunejurist as a build of its own.
 
 ### 5.1 The skjemaeier's workbench, as built (23 Dec 2026)
 
@@ -369,6 +369,19 @@ Build order: høringsinstans second, skjemaeier third, utreder fourth, stortings
 - **4. Teksten** is a `KUNDEVARSEL (UTKAST)` of about 200 words for a section with one form. Nothing in it is written by AI. It has the source's facts and the reader's own words on what is changed and what to do, and says that it does not tell what the client's duty is. A reader who chooses to ask or to propose gets a letter to the agency instead, where a question from AI is marked as that.
 
 **Open:** what each change was (#151); regulations, which are often what a form rests on in practice, and proposals that are not decided (#120).
+
+### 5.9 The folkevalgt's check of a case paper, as built (26 Dec 2026)
+
+A member of a kommunestyre has two ways (#753). Where the kommune has a finished matter, `#formotet/<matter>` has the matter, the choices, the questions and the rights. In every kommune, `#arbeidsbenk/motet/<kommune>` helps the member check the paper they have got (#468). The code is `site/portal/src/workbench_case.js`.
+
+- **1. Saken** says whether there is a finished matter, and that nobody here has seen the paper. No text is made up where there is none.
+- **2. Sjekk saken** has the six questions of utredningsinstruksen punkt 2-1 in everyday words, each with `Svart på`, `Delvis svart på` or `Mangler` and none chosen. The page says that the instruction binds the state, and that using it here is our proposal. This step stands before the figures, since it is the task.
+- **3. Tallene og loven** has the kommune's own cost and residents, the possible duties, and what a member can do before, in and after the meeting (`/v1/meeting-steps`, in AI's frame).
+- **4. Teksten** is `SPØRSMÅL TIL MØTET (UTKAST)`: what is missing with the member's own words, what is answered, what is not looked at, the figures, the rights and the sources. There is no score and no verdict on the paper.
+
+- **The way in** is the choice of kommune, topic or both, `#folkevalgt/<kommune>/<topic>` (`site/portal/src/topics.js`), which links to the check for that kommune.
+
+**Open:** a trial with elected members (#585), and a finished matter for more kommuner.
 
 ## 6. Testing the design
 

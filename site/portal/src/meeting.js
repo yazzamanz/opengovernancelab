@@ -63,6 +63,7 @@ async function meetingList() {
   const sheets = (body ? body.data : []).filter(s => s.region_code && kiMarked(s)), name = Object.fromEntries((all ? all.data : []).map(k => [k.region_code, k.region_name]));
   const one = s => el("li", {}, link(meetingAddress(s), s.question), el("div", { class: "soft" }, name[s.region_code] || "")), own = home ? sheets.filter(s => s.region_code === home.code) : [], others = sheets.filter(s => !own.includes(s));
   show(el("p", { class: "overline" }, "For deg som er folkevalgt"), el("h1", { class: "small" }, "Før møtet"), el("p", { class: "lead" }, "Få saken kort, spørsmål å ta med, og hva du kan gjøre i møtet."),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Sjekk saken du har fått"), el("p", {}, "Gå gjennom sakspapirene med seks spørsmål, og få en tekst med det du vil spørre om. Det virker i alle kommuner."), el("p", { class: "go" }, link(caseAt(home ? home.code : ""), "Sjekk saken" + (home && home.name ? " i " + home.name : "")))),
     !sheets.length ? el("p", {}, "Ingen saker er skrevet ennå.") : null,
     home && sheets.length ? el("section", { class: "group" }, el("h2", { class: "small" }, home.name), own.length ? el("ul", { class: "list" }, own.map(one)) : el("p", {}, "Vi har ingen sak for " + home.name + " ennå. ", link("kommune/" + enc(home.code), "Se hva som er på vei i kommunen"))) : null,
     others.length ? el("section", { class: "group" }, el("h2", { class: "small" }, home ? "Saker i andre kommuner" : "Velg en sak"), el("ul", { class: "list" }, others.map(one))) : null,

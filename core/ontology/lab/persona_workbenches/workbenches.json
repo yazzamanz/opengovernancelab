@@ -899,6 +899,126 @@
      "issue": null
     }
    ]
+  },
+  {
+   "id": "folkevalgt",
+   "name": "Folkevalgt",
+   "issue_number": 753,
+   "state": "built",
+   "key_issue": "Must vote on a case paper others have written, and must find what is missing in it before the meeting.",
+   "evidence": [
+    {
+     "says": "Two of three case papers discuss no alternatives",
+     "source": "KS FoU on case papers, October 2025",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "The kommunedirektør answers for that matters put before elected bodies are properly examined",
+     "source": "kommuneloven § 13-1",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "What to ask before the vote, and whether to propose something else or ask for more time.",
+   "outcome": "A short list of questions put before or in the meeting, each tied to what the paper lacks, with the kommune's own figures and the member's rights.",
+   "paste_into": "The member's own notes or an e-mail to the administration",
+   "text_kind": "Spørsmål til møtet (utkast)",
+   "steps": {
+    "issue": "One matter: a finished one from the portal where the kommune has it, otherwise the paper the member has got. The page says which, and that it has not seen the paper.",
+    "analysis": "Six questions from utredningsinstruksen in everyday words, each with three answers and none given beforehand. The page says that the instruction binds the state, and that using it here is our proposal.",
+    "alternatives": "The second question asks whether the paper has real choices and going on as today. Beside it stands the way to other matters and ideas in the kommune, and for a finished matter its choices.",
+    "text": "What the member asks about, what is answered, what is not looked at, the kommune's figures, possible duties the reader picked, what a member can do and when, uncertainty and sources."
+   },
+   "cases": [
+    {
+     "id": "WB-V1",
+     "task": "Hva skal avgjøres, hva kan vi velge mellom, og hva bør jeg spørre om?",
+     "given": "A kommune with a finished matter, on a phone",
+     "proves": [
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-11"
+     ],
+     "passes": "On a phone the matter, its choices, at least one question to ask and what a member can do, with the section and its words, are found from the role's page. Everything AI wrote stands in AI's frame."
+    },
+    {
+     "id": "WB-V2",
+     "task": "Kommunen min har ingen ferdig sak. Hjelp meg å sjekke sakspapirene jeg har fått.",
+     "given": "A kommune without a finished matter",
+     "proves": [
+      "W-04",
+      "W-05",
+      "W-06",
+      "W-08",
+      "W-09",
+      "W-10",
+      "W-12",
+      "W-13"
+     ],
+     "passes": "The page says that there is no finished matter and that it has not seen the paper, and makes up no text in its place. The member's marks and words become a list of questions with the kommune's own figures and the member's rights, and no verdict on the paper."
+    },
+    {
+     "id": "WB-V3",
+     "task": "Hva skiller seg ut i kommunen min på ett tema, og hva bør jeg spørre om?",
+     "given": "A kommune and a topic, chosen on the role's page, on a phone",
+     "proves": [
+      "W-01",
+      "W-02",
+      "W-10",
+      "W-11",
+      "W-12"
+     ],
+     "passes": "The choice leads to the kommune's own figures from SSB beside kommuner of its size. A question from AI stands only where a figure stands out, no figure is called good or bad, and the topic alone gives the whole country."
+    }
+   ],
+   "ground": [
+    {
+     "step": "issue",
+     "route": "formotet",
+     "needs": "Sjekk saken",
+     "says": "the finished matters and the way to check a paper stand on one page",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "analysis",
+     "route": "arbeidsbenk/motet",
+     "needs": "kommune",
+     "says": "the check opens for any kommune",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "alternatives",
+     "route": "for/folkevalgt",
+     "needs": "spørre",
+     "says": "the role's page leads to both",
+     "state": "in the build",
+     "issue": null
+    }
+   ],
+   "missing": [
+    {
+     "what": "A finished matter for each kommune",
+     "today": "written for a few kommuner; the check works in all",
+     "issue": 585
+    },
+    {
+     "what": "The paper itself",
+     "today": "never read: nothing is uploaded, and the page says so",
+     "issue": null
+    },
+    {
+     "what": "The kommune's own rules for the council",
+     "today": "not in the data; the page says that the kommune can have its own rules",
+     "issue": null
+    },
+    {
+     "what": "A trial with elected members",
+     "today": "none has tried it",
+     "issue": 585
+    }
+   ]
   }
  ]
 }

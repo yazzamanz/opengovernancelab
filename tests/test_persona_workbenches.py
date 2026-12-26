@@ -20,11 +20,15 @@ from pathlib import Path
 
 import pytest
 
+from ogl_publish.decisionsheet import sections_fingerprint
 from ogl_publish.export import export
+from ogl_publish.steps import decisionsheet
 from ogl_publish.store import load
 
 from test_accessibility_check import NODE, Quiet, needs_browser
+from test_decision_sheet import sheet as decision_sheet
 from test_kommune_brief import held, with_briefs
+from test_meeting import on_small_build
 from test_service_ideas import idea
 from test_rundskriv_comments_portal import find, needs_node, render, text
 
@@ -38,7 +42,7 @@ STEPS = {"issue", "analysis", "alternatives", "text"}
 
 
 def test_every_persona_has_an_issue_a_decision_an_outcome_the_four_steps_and_its_cases():
-    assert [p["issue_number"] for p in PERSONAS] == [160, 161, 162, 163, 163, 163, 163, 647]
+    assert [p["issue_number"] for p in PERSONAS] == [160, 161, 162, 163, 163, 163, 163, 647, 753]
     needs = [r["id"] for r in LIST["requirements"]]
     assert needs == [f"W-{n:02}" for n in range(1, len(needs) + 1)] and {r["step"] for r in LIST["requirements"]} >= STEPS
     for p in PERSONAS:
@@ -57,7 +61,7 @@ def test_the_list_is_marked_as_an_unreviewed_draft_and_says_that_the_outcomes_ar
 def test_a_workbench_is_called_built_only_when_every_case_of_it_is_walked_and_together_they_prove_every_requirement():
     walked = set(re.findall(r'async "(WB-[A-Z]\d)"', CODE))
     built = [p for p in PERSONAS if p["state"] == "built"]
-    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "stortingsradgiver", "naeringsradgiver", "skjemaeier"]
+    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "stortingsradgiver", "naeringsradgiver", "skjemaeier", "folkevalgt"]
     assert {w for c in built[0]["cases"] for w in c["proves"]} == {r["id"] for r in LIST["requirements"]}
     for p in PERSONAS:
         assert p["state"] == "built" or (p["state"] == "not built" and {g["step"] for g in p["ground"]} >= {"issue", "analysis", "alternatives"}), p["id"]
@@ -139,7 +143,14 @@ FAULTS = {
     "the reader's reasons sent to the client": ('if (filled(s.due)) mine(", når", s.due, "due");', 'if (filled(s.due)) mine(", når", s.due, "due"); mine("", s.why, "due");', "WB-N2", "why the reader chose this"),
     "a form left out without a word": ('if (m.forms && forms.length && forms.length < m.forms.length)', 'if (false)', "WB-N2", "a form that is taken out"),
     "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
-    "the figures lost from an answer": ('if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'if', "WB-H2", "the text has the kommune's own figures"),
+    "the figures lost from an answer": ('p("Tallene gjelder " + m.kommune + ".", "kostnad"); if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'p("Tallene gjelder " + m.kommune + ".", "kostnad"); if', "WB-H2", "the text has the kommune's own figures"),
+    "a check that claims to have read the paper": ('const NOT_READ = "Forvaltningstvilling Norge har ikke sett sakspapirene. Svarene er dine egne.";', 'const NOT_READ = "Vi har gått gjennom sakspapirene.";', "WB-V2", "the page and the text say that nobody has seen the paper"),
+    "an answer given beforehand": ('said: forEach("")', 'said: { ...forEach(""), ways: "no" }', "WB-V2", "W-04 none of the six"),
+    "a question the reader marked lost from the text": ('ask = withVerdict(s, "no", "part")', 'ask = withVerdict(s, "part")', "WB-V2", "what is missing in the paper"),
+    "a kommune without a matter that is not told so": ('"Vi har ingen ferdig sak for " + name + ". Bruk', '"Bruk', "WB-V2", "a kommune without a finished matter"),
+    "a figure of the kommune changed on the way": ('plain(own1.value, f), groupOf', 'plain(own1.value + 1, f), groupOf', "WB-V3", "every figure the build has for the kommune"),
+    "a verdict on the paper": ('p("Teksten sier ikke om saken er godt nok utredet.', 'p("Saken er ikke godt nok utredet.', "WB-V2", "W-12 no score"),
+    "the member's rights without the law's words": ('PROOF.law), ": ", quoted(x.quote)', 'PROOF.law), ": ", ""', "WB-V1", "what the member can do"),
     "a promise on the receiver's behalf": ('"Selve høringsnotatet er ikke lest', '"Departementet vil lytte. Selve høringsnotatet er ikke lest', "WB-H2", "nothing says what the receiver will do"),
 }
 
@@ -150,10 +161,21 @@ def alternatives() -> list[dict]:
     return [{**r, "claims": [{**c, "citations": [{"citation": "Prøveloven § 1"}]} for c in r["claims"]]} for r in rows]
 
 
+def a_sheet() -> dict:
+    """A matter for the council of the first kommune of the small build, resting on a section and a page, and on no figure."""
+    said = "Loven skal sikre prøving."
+    sheet = decision_sheet(id="proving-2030", region_code="0301", figures_sha256=None, sections_sha256=sections_fingerprint({"section:2001-01-01-1:paragraf-1": {"text": said + " Andre ledd."}}))
+    sheet["headline"] = {"kind": "analyse", "text": "Kommunen mangler folk til prøvingen.", "facts": ["plan"]}
+    sheet["facts"] = {"duty": {"from": "section", "statement": "Loven skal sikre prøving.", "citations": [{"citation": "Prøveloven § 1", "quote": said, "role": "must"}]}, "plan": sheet["facts"]["plan"]}
+    return sheet
+
+
 @pytest.fixture(scope="module")
 def runs(tmp_path_factory) -> dict:
     tmp = tmp_path_factory.mktemp("workbench")
-    export(load(with_briefs(tmp, held(), *alternatives(), idea(id="service-idea-first"), idea(id="service-idea-second", title="Prøv hjelp på skjerm", way="digital", areas=["service_area:proving"])).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    build = with_briefs(tmp, held(), a_sheet(), *on_small_build(), *alternatives(), idea(id="service-idea-first"), idea(id="service-idea-second", title="Prøv hjelp på skjerm", way="digital", areas=["service_area:proving"]))
+    decisionsheet.run(build, {})
+    export(load(build.write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
     page = (tmp / "dist" / "index.html").read_text("utf-8")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -182,14 +204,14 @@ def runs(tmp_path_factory) -> dict:
 def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict):
     code, said, out = runs["as it is"]
     assert code == 0, said
-    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHNSF"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-N1", "WB-N2", "WB-S1", "WB-S2", "WB-F1", "WB-F2")}
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHNSFV"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-N1", "WB-N2", "WB-S1", "WB-S2", "WB-F1", "WB-F2", "WB-V1", "WB-V2", "WB-V3")}
 
 
 @needs_browser
 def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
     _, said, out = runs["as it is"]
-    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHNSF"} == {"not built"}
-    assert "16 of 20 cases pass, 0 fail, 0 not judged, 4 not built. A pass means that the task can be done, not that it helps a real reader." in said
+    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHNSFV"} == {"not built"}
+    assert "19 of 23 cases pass, 0 fail, 0 not judged, 4 not built. A pass means that the task can be done, not that it helps a real reader." in said
 
 
 @needs_browser
@@ -542,3 +564,30 @@ def test_missing_forms_and_missing_changes_are_told_as_what_they_are():
     assert "Vi har ikke data om skjemaene nå." in notice("letter()", [act(1)], forms=None)
     assert "Ingen skjemaer i Oppgaveregisteret oppgir paragrafen som hjemmel." in notice("letter()", [act(1)])
     assert "Endringer av paragrafer i forskrifter er ikke med i dataene." in notice("letter()", changes=None, isLaw=False)
+
+
+# --- the check of a case paper, on the plain functions ---------------------------------------------------------------------
+
+def paper(then: str, **more):
+    check = re.search(r"const caseCheck = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_case.js").read_text("utf-8"), re.S).group(0)
+    d = {"name": "Prøveby", "steps": [], "duty": None, "asks": None, "figures": None, "duties": None, "code": "", "areas": [], "lawSource": {}, **more}
+    return section_report(f"""(() => {{ const STEPS_FOR = "Prøve.", MEETING_WHEN = {{ before: "Før møtet" }}, kiMarked = r => !!r.mark; {check}
+      const k = {json.dumps(d)}, a = caseCheck.empty(), words = () => caseCheck.textOf(k, a, "2026-12-26").map(b => (b.label ? b.label + ": " : "") + b.text); return {then}; }})()""")
+
+
+@needs_node
+def test_the_text_asks_only_about_what_the_reader_marked_and_says_what_is_not_looked_at():
+    said = paper('(a.said.ways = "no", a.said.needs = "part", a.said.problem = "yes", a.notes.ways = "Hva med naboen?", words())')
+    ask, done, left = said.index("DETTE SPØR JEG OM"), said.index("DETTE ER SVART PÅ"), said.index("DETTE ER IKKE SETT PÅ")
+    assert [x for x in said[ask:done] if x.endswith("?")] == ["Hvilke valg finnes? Er «som i dag» ett av dem?", "Vår tekst: Hva med naboen?", "Hva må være på plass for at det skal virke?"]
+    assert said[done + 1] == "Hva er problemet, og hva vil vi oppnå?" and len([x for x in said[left:said.index("TALL FRA KOMMUNEN")] if x.endswith("?")]) == 3
+    assert paper("caseCheck.missingOf(k, a)") == ["Du har ikke skrevet hva saken gjelder.", "Du har ikke svart på 6 av de seks spørsmålene."]
+
+
+@needs_node
+def test_a_right_without_a_section_in_the_build_or_without_ais_mark_is_left_out():
+    row = {"id": "before", "mark": "m", "written_on": "2026-12-24", "generated_by": {"model": "Prøvemodell", "version": "1"}, "steps": [
+        {"text": "Med.", "sections": [{"section_id": s, "section_number": "1", "document_id": "law:x", "document_title": "Prøveloven", "document_short_title": None} for s in ("s1", "s1")]},
+        {"text": "Uten.", "sections": [{"section_id": "s2", "section_number": "2", "document_id": "law:x", "document_title": "Prøveloven", "document_short_title": None}]}]}
+    said = paper(f'caseCheck.stepsOf({json.dumps([row, {**row, "mark": None}])}, new Map([["s1", "https://lovdata.no/x"]]), () => "I dag").map(r => r.rows.map(x => [x.text, x.refs.length]))')
+    assert said == [[["Med.", 1]]]
