@@ -148,5 +148,7 @@ def test_the_page_says_what_is_not_checked_and_where_a_document_is_placed():
     assert "`Veiledning, nyeste først (${count(guides.length)})`" in js   # a guide that names no law is found from its side, not only by its dot
     # one publisher with 251 documents has its own count, and the page makes no measure of it (issue #721)
     assert "byPublisher(guides)" in js and "Antallet sier ikke hvor mye veiledning noen gir" in js and "av dem er normaler" in js
+    # the table that sets the ministries side by side says it too, right under the figures (issue #720)
+    assert 'count(n))))))), guidanceWords(),' in js and "Det måler ikke hvor mye veiledning et departement gir" in js
     assert "Statens vegvesen skriver at vegnormalene er kravdokumenter" in js and "outside(NORMALS_PAGE," in js
     assert "taken = [key]" in js   # no name is drawn under the list of the layers

@@ -334,6 +334,13 @@ const pyramidView = (() => {
     return el("p", { class: crossing ? "pcross" : null }, `${count(cross)} av ${count(on)} forskrifter med hjemmel i lov bygger bare på lover som andre departementer har ansvar for.`, crossing ? " De er røde i pyramiden." : ["  ", el("button", { type: "button", class: "lnk", "data-pcross": "1" }, "Vis dem")]);
   }
   const OLDER = "Rundskriv og veiledere fra før 2016 er stort sett ikke med, og vi har ikke kontrollert om de som er med, fortsatt gjelder.";
+  // The table sets the ministries side by side, so it says itself that the count of guidance is no measure of a ministry (issue #720). The publisher with the most is named.
+  function guidanceWords() {
+    const guides = nodes.filter(n => n.layer === 2), of = new Map();
+    for (const n of guides) of.set(n.issuer, (of.get(n.issuer) || 0) + 1);
+    const [most, many] = [...of].sort((a, b) => b[1] - a[1])[0] || [];
+    return most ? el("p", { class: "xnote" }, `«Veil.» er antall dokumenter vi har hentet, også fra etatene under departementet. Det måler ikke hvor mye veiledning et departement gir: ${count(many)} av ${count(guides.length)} er fra ${most}. Velg et departement for å se antallet per utgiver.`) : null;
+  }
   function overview() {
     chosen = side = group = source = -1;
     if (money || income) { show(pyramidMoney.overview(sides, money, income)); ask(); return; }
@@ -341,7 +348,7 @@ const pyramidView = (() => {
     show(el("h3", { id: "xp-pname", tabindex: "-1" }, "Én side per departement, med lovene øverst"),
       el("p", {}, "Dra for å snu pyramiden. Velg et departement eller et punkt for å se hva det bygger på, og hva som står under. Knappene over bildet viser og skjuler delene."), widthWords(), pyramidMoney.there ? el("p", {}, el("button", { type: "button", class: "btn", "data-pay": "1" }, "Se budsjettet: utgifter og inntekter")) : null, openableSources(body.provenance || []), crossingWords(),
       el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Departement"), LAYERS.map(l => el("th", { scope: "col", class: "num" }, l.column)))),
-        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), s.amount === null ? null : el("small", { class: "pshare" }, shareOf(s) + " av utgiftene")), s.n.map(n => el("td", { class: "num" }, count(n))))))),
+        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), s.amount === null ? null : el("small", { class: "pshare" }, shareOf(s) + " av utgiftene")), s.n.map(n => el("td", { class: "num" }, count(n))))))), guidanceWords(),
       pyramidGroups.overview(nodes.filter(n => n.layer === 0).length),
       el("h2", {}, "Hva er fakta, og hva har vi regnet ut?"),
       el("p", { class: "xnote" }, "Fakta: Lovdata oppgir departementet for hver lov og forskrift, og hvilken lov en forskrift bygger på."),
