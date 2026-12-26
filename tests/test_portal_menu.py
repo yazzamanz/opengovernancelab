@@ -27,7 +27,8 @@ ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function r
 
 def test_the_menu_names_the_seven_things_then_the_two_tools_and_the_project_stands_apart():
     main = PAGE[PAGE.index('<nav aria-label="Hovedmeny"'):PAGE.index('<form id="search"')]
-    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Mulige feil", "Utforsk", "Lovlab"]
+    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Mulige feil", "Tvillingen", "Lovlab"]
+    assert '<li class="home"><a href="#" data-menu="forside" title="Forside">' in main and "<span>Forside</span>" in main   # the brand opens Tvillingen, so the way home is an item of its own
     second = PAGE[PAGE.index('<nav aria-label="Om prosjektet"'):PAGE.index('<span class="status"')]
     assert re.findall(r">([^<>]+)</a>", second) == ["Om prosjektet", "Om dataene", "Si fra", "Bidra"]
     assert "Bruksområder" not in PAGE
@@ -129,7 +130,7 @@ WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommun
 
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to walk the menu")
-def test_one_item_is_marked_on_each_address_and_none_on_the_front_page(tmp_path: Path):
+def test_one_item_is_marked_on_each_address_and_the_house_on_the_front_page(tmp_path: Path):
     (tmp_path / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', ""), "utf-8")
     (tmp_path / "run.html").write_text(RUN % json.dumps(WALK), "utf-8")
     done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", f"--user-data-dir={tmp_path / 'profile'}",
@@ -137,8 +138,8 @@ def test_one_item_is_marked_on_each_address_and_none_on_the_front_page(tmp_path:
     found = re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S)
     assert found, done.stderr[-2000:]
     out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
-    assert out["front"] == [] and out["back"] == []
+    assert out["front"] == ["Forside=page"] and out["back"] == ["Forside=page"]
     assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Høringer=page"], ["Skjemaer=page"],
-                                      ["Lovlab=page"], ["Om prosjektet=page"], ["Om prosjektet=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
+                                      ["Lovlab=page"], ["Om prosjektet=page"], ["Om prosjektet=page"], ["Om dataene=page"], ["Bidra=page"], ["Tvillingen=page"]]
     assert out["underForm"] == ["Skjemaer=page"]   # the form lies under the view that is shown
     assert out["opened"] and out["chosen"] == [False, "Hva skal etatene prioritere, og hva kan bli enklere?"]   # the menu folds away, so the role's page is seen

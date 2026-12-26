@@ -267,6 +267,7 @@ const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 // The menu names the five things the data holds and the two tools (issue #297). Every address the page knows belongs to
 // one item, and that item is marked as the current one, so a reader sees where they stand. The front page belongs to none.
 const MENU_OF = {
+  "": "forside",
   accuracy: "om",
   arbeidsbenk: "kommune",
   assistant: "om",
@@ -451,17 +452,13 @@ function route() {
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }
-document.getElementById("search").addEventListener("submit", event => {
-  event.preventDefault();
-  location.hash = "search/" + document.getElementById("in").value + "/" + enc(document.getElementById("q").value.trim());
-});
 let suggested = "";   // the text the form has put in for the reader (aboutReference below)
 // The page a report is about is the one where the reader pressed "Si fra", or began to write in the form at the foot of it. The link
 // changes the address to #feedback while the view stays, so the page is remembered here. Whoever follows up looks at that page first.
 let standing = "", begun = null;
 const whereNow = () => {
   const heading = view.querySelector("h1") || view.querySelector("h2");
-  return { page: standing || "#", view: /^#utforsk(\/|$)/.test(standing) ? "Utforsk" : heading ? heading.textContent : "" };   // Utforsk lies over a view that is not what the reader saw
+  return { page: standing || "#", view: /^#utforsk(\/|$)/.test(standing) ? "Tvillingen" : heading ? heading.textContent : "" };   // Utforsk lies over a view that is not what the reader saw
 };
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
 const AREA_OF = {
