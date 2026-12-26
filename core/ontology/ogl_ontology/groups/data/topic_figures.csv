@@ -59,7 +59,7 @@ energikroner,bygg-og-energi,12190:KOSkrm20000,Energiutgifter per kvadratmeter ko
 driftsresultat,okonomi,12143:KOSbelopbrinv0000:KOKartkap0000=AGD23,Netto driftsresultat av inntektene,prosent,1,,,no,,
 sparepenger,okonomi,12143:KOSbelopbrinv0000:KOKartkap0000=56,Sparepenger (disposisjonsfond) av inntektene,prosent,1,,,no,,
 gjeld,okonomi,12143:KOSbelopbrinv0000:KOKartkap0000=KG31,Netto lånegjeld av inntektene,prosent,1,,,no,,
-nettoinnflytting,befolkning-og-levekar,11820:KOSnettoinn0000,"Flere som flyttet inn enn ut, per 1 000 innbyggere",innbyggere,1,,,no,1000,
+nettoinnflytting,befolkning-og-levekar,11820:KOSnettoinn0000,Innflytting minus utflytting per 1 000 innbyggere,innbyggere,1,,,no,1000,
 fodte,befolkning-og-levekar,11820:KOSandelfodde0000,Fødte per 1 000 innbyggere,barn,1,0,,no,,
 lavinntekt-barn,befolkning-og-levekar,08764:EUskala60,Barn under 18 år i familier med lav inntekt (under 60 prosent av det midterste i landet),prosent,1,0,100,yes,,
 ufore,befolkning-og-levekar,11820:KOSandelufor0000,Innbyggere 18 til 66 år som får uføretrygd,prosent,1,0,100,yes,,
