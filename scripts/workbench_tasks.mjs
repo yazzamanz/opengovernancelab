@@ -99,7 +99,6 @@ async function toFinding(go, page) {   // from the ministry to the first report 
   await page.locator("#view .list a").filter({ hasText: held.title }).first().click(); await ready(page); await page.evaluate(() => document.querySelectorAll("#wb-analysen details").forEach(d => { d.open = true; }));
   return held;
 }
-const narrow = page => page.evaluate(() => { document.querySelectorAll(".wb details").forEach(d => { d.open = true; }); return { over: document.documentElement.scrollWidth - innerWidth, bare: [...document.querySelectorAll(".wb input, .wb select, .wb textarea:not([hidden])")].filter(e => !e.labels.length && !e.getAttribute("aria-label")).length }; });
 // The tables of a list of duties, each under its heading: the rows as they stand in the plain text.
 const tablesOf = plain => { const out = {}; let at = null; for (const l of plain.split("\n").map(x => x.trim()).filter(Boolean)) { if (/^[A-ZÆØÅ ,]+$/.test(l) || l === "KILDER") { at = l; out[at] = []; } else if (at && l.includes("\t") && !l.startsWith("Paragraf\t")) out[at].push(l.split("\t").map(c => c.trim())); } return out; };
 async function lostAndBack(page) {   // the duties do not get through once: the page says that, and the reader's choice is there after "Prøv igjen"

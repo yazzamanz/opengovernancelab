@@ -65,7 +65,7 @@ def test_the_list_is_marked_as_an_unreviewed_draft_and_says_that_the_outcomes_ar
 def test_a_workbench_is_called_built_only_when_every_case_of_it_is_walked_and_together_they_prove_every_requirement():
     walked = set(re.findall(r'async "(WB-[A-Z]\d)"', CODE))
     built = [p for p in PERSONAS if p["state"] == "built"]
-    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "stortingsradgiver", "naeringsradgiver", "kommunejurist", "skjemaeier", "folkevalgt", "departementsleder"]
+    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "stortingsradgiver", "naeringsradgiver", "kommunejurist", "skjemaeier", "departementsleder", "folkevalgt"]
     assert {w for c in built[0]["cases"] for w in c["proves"]} == {r["id"] for r in LIST["requirements"]}
     for p in PERSONAS:
         assert p["state"] == "built" or (p["state"] == "not built" and {g["step"] for g in p["ground"]} >= {"issue", "analysis", "alternatives"}), p["id"]
@@ -791,7 +791,7 @@ def test_only_ideas_that_rest_on_the_same_report_are_offered():
 def test_the_figure_ahead_is_a_sum_of_ours_unless_ssb_has_projected_it():
     line = {"id": "x", "title": "Døgn", "table": "1", "url": "https://www.ssb.no/x", "year": "2025", "value": 60, "means": "døgn", "ahead": [{"alternative": "MMM", "year": "2035", "value": 80}]}
     ours, theirs = (assignment(f"ministryTask.figureOf({json.dumps({**line, 'kind': kind})}).facts.map(x => x.label + ': ' + x.text)") for kind in ("use", "right"))
-    assert ours[1].startswith("Regnestykke fra Lovgraf Norge: ") and "ikke en prognose" in ours[1] and theirs[1].startswith("Fakta: SSB venter 80")
+    assert ours[1].startswith("Regnestykke fra Forvaltningstvilling Norge: ") and "ikke en prognose" in ours[1] and theirs[1].startswith("Fakta: SSB venter 80")
 
 
 @needs_node
