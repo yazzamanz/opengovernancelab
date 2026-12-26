@@ -54,5 +54,6 @@ function dutyServiceBlock(found) {
 // One line on a law's own page, and on its page of candidates.
 const dutyServiceLine = (found, id) => !found || !found.page.duties ? null : el("p", {}, el("span", { class: "tag draft merke-ki" }, "Lest av KI"), notReviewed(), " ",
   found.page.service ? number(found.page.service) + (found.page.service === 1 ? " paragraf" : " paragrafer") + " i loven ber kommunen gi en tjeneste. " + (found.page.service_not_found ? "For " + number(found.page.service_not_found) + " av dem fant vi ingen tjeneste på listen vår. " : "Vi fant en tjeneste til alle. ") : "KI fant ingen paragraf i loven som ber kommunen gi en tjeneste. ",
-  link("duty-services/" + enc(id), "Se plikter og tjenester i loven"));
-const dutyServicesOf = id => api("/duty-services", { document: id, limit: 1 }).catch(notThere);   // null when the build has none
+  el("span", { class: "soft" }, dutyServiceBy(found.data) + ". "), link("duty-services/" + enc(id), "Se plikter og tjenester i loven"));
+// Every row of the law, so that the line names all who read it. Without a law only one row: then the question is just whether the build has any.
+const dutyServicesOf = id => (id ? everyRow("/duty-services", { document: id }) : api("/duty-services", { limit: 1 })).catch(notThere);   // null when the build has none

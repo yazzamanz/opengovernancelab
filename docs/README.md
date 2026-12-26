@@ -17,6 +17,7 @@ docs/
   lab/                          # lab reports
   contract/                     # data contract, planned by issue #3
   notes/                        # reference material and project knowledge bases
+  adopt/                        # the guide for starting the project in another country
 ```
 
 Keep `docs/adr/` and `docs/lab/`. The folders `docs/design/`, `docs/research/`, `docs/contract/` and `docs/notes/` are part of the same convention. `docs/notes/` holds reference material and project knowledge bases.
@@ -51,7 +52,7 @@ sources:
 
 `docs/INDEX.md` lists each document: path, type, status, date, and related issues and pull requests. The status in the index is the status in the document.
 
-`docs/architecture.md`, this file, and `docs/INDEX.md` sit outside those folders. They are not given this front matter.
+`docs/architecture.md`, this file, `docs/INDEX.md` and the guide in `docs/adopt/` sit outside those folders. They are not given this front matter.
 
 ## Status
 

@@ -1,0 +1,457 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag og formannskapets innstilling til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Formannskapets flertall vil senke skatten med gevinster ingen har pekt ut ennå.",
+  "facts": [
+   "sy-skatt",
+   "sy-gevinst"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Flertallet i formannskapet vil holde eiendomsskatten uendret i 2027 og senke den hvert år til 2030. Det krever gevinster som ikke er fordelt på tjenester.",
+   "facts": [
+    "sy-innst",
+    "sy-skatt",
+    "sy-gevinst"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har lite å gå på. Sparepengene er tappet etter to år med underskudd, og resultatet er nær null både i 2027 og 2028.",
+   "facts": [
+    "sy-fond",
+    "sy-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Samtidig går tallet på innbyggere på 80 år og eldre fra {pop:80+:2026} til {pop:80+:2030} allerede i 2030. Den veksten lå ikke i kommunedirektørens forslag.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "sy-eldre"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Lavere eiendomsskatt enn foreslått",
+   "when": "Fra 2027 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren la inn høyere sats. Formannskapets flertall sa nei. Et ekstra utbytte fra Sykkylven Energi er med på å dekke det i 2027.",
+    "facts": [
+     "sy-skatt",
+     "sy-skatt2",
+     "sy-utbytte"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det ekstra utbyttet ligger bare inne i 2027, men skattekuttet skal vare. Fra 2028 må pengene komme fra lavere utgifter.",
+    "facts": [
+     "sy-utbytte",
+     "sy-gevinst"
+    ]
+   }
+  },
+  {
+   "title": "Mye mer hjelp i hjemmet",
+   "when": "Allerede i gang",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Timene i hjemmetjenestene økte med mer enn en tredel på ett år. Budsjettforslaget for 2027 tar høyde for det.",
+    "facts": [
+     "sy-hjemme"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fortsetter veksten i samme fart, sprekker planen fort. Følg timetallet hver måned, ikke bare regnskapet.",
+    "facts": [
+     "sy-hjemme",
+     "sy-res"
+    ]
+   }
+  },
+  {
+   "title": "Hvem skal ha ansvaret for legevakten?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et statlig utvalg anbefaler at spesialisthelsetjenesten tar over legevakt. Dere er vertskommune for legevakten sammen med Stranda.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "sy-legevakt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere er en av dem som må vite hva forslaget betyr for bemanning og reisetid.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "sy-legevakt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Halvparten så mange per eldre",
+   "kind": "analyse",
+   "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. I 2040 er det {per80:2040}. Dere har allerede få søkere, og særlig natten er vanskelig å fylle.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "sy-buas",
+    "sy-natt"
+   ]
+  },
+  {
+   "title": "Omstillingspengene tar slutt når arbeidskraften krymper",
+   "kind": "analyse",
+   "text": "SSB venter {diff:19-66:2026:2040} færre fra 19 til 66 år fram til 2040. Bedriftene og kommunen vil lete etter de samme folkene. Den nye næringsplanen bør handle om det.",
+   "facts": [
+    "diff:19-66:2026:2040",
+    "sy-omst"
+   ]
+  },
+  {
+   "title": "Skolen er bygd, men barnetallet faller",
+   "kind": "analyse",
+   "text": "Aure skole er den største grunnen til at gjelden har vokst. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Rommene kan også brukes av andre.",
+   "facts": [
+    "sy-gjeld",
+    "pop:6-15:2026",
+    "pop:6-15:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal gevinstene komme fra?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Målet for gevinster vokser hvert år til 2030, men er ikke fordelt. Lønnsveksten var heller ikke dekket fullt ut i kommunedirektørens forslag.",
+    "facts": [
+     "sy-gevinst",
+     "sy-lonn"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La KI sortere post og skrive utkast til notater",
+     "gives": "Kan frigjøre tid i mange tjenester.",
+     "costs": "Frigjort tid blir først penger når dere bemanner annerledes.",
+     "facts": [
+      "sy-plan",
+      "sy-gevinst"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagfolk og systemer med Stranda",
+     "gives": "Bygger på samarbeid dere allerede har.",
+     "costs": "Stranda kan ville noe annet, og avtaler tar tid å lage.",
+     "facts": [
+      "sy-legevakt",
+      "sy-plan"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Senk skatten først når gevinsten er målt",
+     "gives": "Dere unngår hull i budsjettet.",
+     "costs": "Innbyggerne må vente på lavere skatt.",
+     "facts": [
+      "sy-skatt",
+      "sy-gevinst"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan hjelper dere flere eldre uten flere plasser?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "BUAS er tungt å drive, og det var ikke rom for flere plasser. Nye store bygg er det heller ikke penger til.",
+    "facts": [
+     "sy-buas",
+     "sy-eldre",
+     "sy-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Bygg videre på samarbeidet om boliger i sentrum",
+     "gives": "Flere kan klare seg selv lenger, uten nye kommunale lån.",
+     "costs": "Boligene må være til å betale for dem som trenger dem.",
+     "facts": [
+      "sy-bolig"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk nattsensorer der faste runder kan falle bort",
+     "gives": "Kan lette vaktene som er vanskeligst å fylle.",
+     "costs": "Noen må fortsatt kunne rykke ut raskt.",
+     "facts": [
+      "sy-natt",
+      "sy-buas"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi trening hjemme tidlig etter sykdom eller fall",
+     "gives": "Kan dempe veksten i timer.",
+     "costs": "Krever fagfolk nå, og virkningen på utgiftene er ikke sikker.",
+     "facts": [
+      "sy-hjemme"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva svarer dere om legevakten?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et svar med egne tall veier mer enn et generelt svar.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "sy-legevakt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Høring",
+     "title": "Skriv svaret sammen med Stranda",
+     "gives": "To kommuner med samme legevakt gir ett tydelig råd.",
+     "costs": "Kort tid til å bli enige.",
+     "facts": [
+      "nou12",
+      "nou-frist",
+      "sy-legevakt"
+     ]
+    },
+    {
+     "field": "Beredskap",
+     "title": "Lag en egen plan for legevakten, uansett hva staten velger",
+     "gives": "Innbyggerne vet hva de har i årene før en endring.",
+     "costs": "Arbeid som kan bli overflødig.",
+     "facts": [
+      "sy-legevakt",
+      "nou12",
+      "nou-frist"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunedirektørens forslag og formannskapets innstilling, ikke kommunestyrets vedtak fra desember 2026.",
+  "Utbytte, skatteanslag og gevinster i innstillingen skulle kvalitetssikres før vedtaket. Tallene kan være endret.",
+  "Folketallene er framskrivinger fra SSB."
+ ],
+ "own_facts": {
+  "sy-innst": {
+   "source": "n",
+   "statement": "Et fellesforslag fikk flertall i formannskapet 26. november 2026. Kommunestyret skulle vedta budsjettet 14. desember.",
+   "quotes": [
+    "Formannskapet behandla forslag til budsjett for 2027 og økonomiplan 2027-2030 torsdag 26. november.",
+    "Den samla tilrådinga frå FrP og Høgre fekk fleirtal.",
+    "Kommunestyret vedtek det endelege budsjettet og økonomiplanen mandag 14. desember."
+   ]
+  },
+  "sy-skatt": {
+   "source": "f",
+   "statement": "Formannskapets flertall vil holde satsen for eiendomsskatt uendret i 2027 og senke den hvert år til 2030. Det er på vilkår av at gevinster blir hentet ut.",
+   "quotes": [
+    "Satsen vert fastsett til 3,1 promille i 2027, som i 2026. Mål: 3,0 i 2028, 2,9 i 2029 og 2,8 i 2030, under føresetnad av realiserte gevinstar."
+   ]
+  },
+  "sy-skatt2": {
+   "source": "i",
+   "statement": "Kommunedirektøren hadde lagt inn en økning av eiendomsskatten til fire promille.",
+   "quotes": [
+    "Det betyr at auken i eigedomsskatt til 4 promille"
+   ]
+  },
+  "sy-gevinst": {
+   "source": "f",
+   "statement": "Planen har mål om gevinster fra 2028 som dobles fram til 2030. De er ikke fordelt på tjenester og må gjøres konkrete.",
+   "quotes": [
+    "Mål for netto effektiviseringsgevinst 0 6,674 10,674 13,674",
+    "Gevinstmål 2028-2030 må konkretiserast."
+   ]
+  },
+  "sy-plan": {
+   "source": "f",
+   "statement": "Kommunedirektøren skal lage en plan for bedre bruk av ressursene, med enklere arbeid, digitalisering og ny teknologi. Den skal ha målbare gevinster og årlig rapport til kommunestyret.",
+   "quotes": [
+    "gjennom organisasjonsutvikling, forenkling av arbeidsprosessar, digitalisering og ny teknologi.",
+    "Planen skal ha konkrete, målbare netto gevinstmål og årleg rapportering til kommunestyret."
+   ]
+  },
+  "sy-utbytte": {
+   "source": "f",
+   "statement": "Et ekstraordinært utbytte fra Sykkylven Energi er med på å betale for uendret eiendomsskatt i 2027. Utbyttet er satt klart lavere fra 2028.",
+   "quotes": [
+    "Det ekstraordinære utbyttet medverkar til finansiering av uendra",
+    "Utbytte 17 000 2 500 19 500 12 000 0 12 000 12 000 0 12 000 12 000 0 12 000"
+   ]
+  },
+  "sy-res": {
+   "source": "f",
+   "statement": "Netto driftsresultat er nær null i 2027 og 2028. Kommunens mål for resultatet nås først i 2030, og målet for sparepengene nås ikke i planen.",
+   "quotes": [
+    "Netto driftsresultat i prosent 0,39 % 0,17 % 1,33 % 1,80 %",
+    "fondsmålet er framleis ikkje nådd"
+   ]
+  },
+  "sy-fond": {
+   "source": "i",
+   "statement": "Disposisjonsfondet er tappet fra knapt femti til om lag tjueåtte millioner kroner etter to år med underskudd. Etter tre kvartaler i 2026 lå kommunen an til merforbruk.",
+   "quotes": [
+    "bygde disposisjonsfondet til knappe 50 million kroner. I åra 2024 – 2025 har kommune hatt økonomiske negative resultat og tappa disposisjonsfondet til ca 28 million kroner",
+    "viser pr Q3 eit meirforbruk"
+   ]
+  },
+  "sy-lonn": {
+   "source": "i",
+   "statement": "Kommunedirektørens forslag dekket ikke hele den ventede lønnsveksten i 2027.",
+   "quotes": [
+    "Det er ikkje teke fullt ut høgde for forventa lønnsoppgjeret i 2027"
+   ]
+  },
+  "sy-eldre": {
+   "source": "i",
+   "statement": "Veksten i tallet på innbyggere over 80 år ligger ikke inne i kommunedirektørens budsjettforslag. Det var ikke rom for flere plasser ved bo- og aktivitetssenteret BUAS.",
+   "quotes": [
+    "skulle ein ynskje at ein hadde funne eit rom for å auke heimebasert omsorg, avlastning og tal på plassar ved BUAS",
+    "Denne auken ligg ikkje inne i budsjettframlegget."
+   ]
+  },
+  "sy-hjemme": {
+   "source": "s",
+   "statement": "Tallet på timer i hjemmetjenestene økte med mer enn en tredel fra oktober 2025 til oktober 2026. Budsjettforslaget for 2027 tar høyde for denne veksten.",
+   "quotes": [
+    "Tal for oktober 2025 viser 556 utførte tenestetimar per veke, medan tilsvarande tal for oktober 2026 er 749 timar per veke, ein auke på om lag 35 prosent.",
+    "Budsjettforslaget for 2027 tek høgd for denne veksten"
+   ]
+  },
+  "sy-buas": {
+   "source": "s",
+   "statement": "BUAS er krevende å drive. Lange avstander i bygget gir mer tidsbruk og større behov for ansatte, og det er få kvalifiserte søkere til ledige stillinger.",
+   "quotes": [
+    "lange avstandar mellom bebuarrom, fellesareal, kjøkken og avdelingar fører til auka tidsbruk og behov for bemanning",
+    "Rekrutteringsutfordringar med få kvalifiserte søkjarar til ledige stillingar"
+   ]
+  },
+  "sy-natt": {
+   "source": "h",
+   "statement": "Det er ikke satt av penger til vikarbyrå i helse, men kommunen har vansker med å rekruttere, særlig til nattarbeid.",
+   "quotes": [
+    "Det er ikkje budsjettert for bruk av vikarbyrå, men ein har rekrutteringsutfordringar og då særlig på natt."
+   ]
+  },
+  "sy-bolig": {
+   "source": "v",
+   "statement": "Privat næringsliv, Husbanken og kommunen har sammen gitt vel førti nye sentrumsnære boliger. Kommunen er ikke økonomisk involvert.",
+   "quotes": [
+    "Husbanken og Sykkylven kommune har gitt/gir Sykkylven kommune vel 40 nye bustader",
+    "kommunen ikkje er økonomisk involvert i"
+   ]
+  },
+  "sy-gjeld": {
+   "source": "v",
+   "statement": "Lånegjelden har økt mye etter flere store bygg, særlig Aure skole. Kommunedirektøren mener gjelden er for høy, og vil ikke starte nye prosjekter som ikke betaler for seg selv.",
+   "quotes": [
+    "Lånegjelda har auka med opp mot ca 400 million dei siste åra. Det er sjølvsagt Aure skule som er den største investeringa",
+    "Det er såleis ikkje forsvarleg å gå vidare med investeringsprosjekt som ikkje er sjølvfinansierande",
+    "Lånegjelda er for høg slik den er no"
+   ]
+  },
+  "sy-legevakt": {
+   "source": "s",
+   "statement": "Sykkylven er vertskommune for legevakten, som er felles med Stranda.",
+   "quotes": [
+    "Sykkylven kommune er vertskommune for den interkommunale legevakta i samarbeid med Stranda kommune"
+   ]
+  },
+  "sy-omst": {
+   "source": "o",
+   "statement": "Omstillingsprogrammet for næringslivet er avsluttet etter seks år, og de særskilte pengene følger ikke med videre. En ny næringsplan for 2027–2030 er under arbeid.",
+   "quotes": [
+    "Dei særskilde omstillingsmidlane blir ikkje med vidare",
+    "Arbeidet med ny strategisk næringsplan for 2027–2030 er ein del av dette."
+   ]
+  }
+ },
+ "own_sources": {
+  "f": {
+   "publisher": "Sykkylven kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, fellesforslaget som fikk flertall i formannskapet 26. november 2026",
+   "url": "https://www.sykkylven.kommune.no/_f/p1/i28849cfa-2af6-48aa-97e9-b8ed6999c2cc/budsjett_2027_2030_frp_hogre_revidert_26_november.pdf",
+   "read_on": "2026-12-24"
+  },
+  "n": {
+   "publisher": "Sykkylven kommune",
+   "title": "Formannskapet si innstilling til budsjett 2027 og økonomiplan 2027–2030, publisert 27. november 2026",
+   "url": "https://www.sykkylven.kommune.no/aktuelt/formannskapet-si-innstilling-til-budsjett-2027-og-okonomiplan-2027-2030.16396.aspx",
+   "read_on": "2026-12-24"
+  },
+  "i": {
+   "publisher": "Sykkylven kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Innledning",
+   "url": "https://pub.framsikt.net/2027/sykkylven/bm-2027-okplan27_dir#/generic/summary/introduction/e3d0b968-f770-4112-b3b3-fee47fadaf38-cn",
+   "read_on": "2026-12-24"
+  },
+  "v": {
+   "publisher": "Sykkylven kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Investeringar i økonomiplanen",
+   "url": "https://pub.framsikt.net/2027/sykkylven/bm-2027-okplan27_dir#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "h": {
+   "publisher": "Sykkylven kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/sykkylven/bm-2027-okplan27_dir#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-24"
+  },
+  "s": {
+   "publisher": "Sykkylven kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Helse og omsorg, status og utfordringar",
+   "url": "https://pub.framsikt.net/2027/sykkylven/bm-2027-okplan27_dir#/generic/orgstructuremain/4/40",
+   "read_on": "2026-12-24"
+  },
+  "o": {
+   "publisher": "Sykkylven kommune",
+   "title": "Seks år med omstilling er gjennomført, publisert 18. desember 2026",
+   "url": "https://www.sykkylven.kommune.no/aktuelt/seks-ar-med-omstilling-er-gjennomfort-naringsarbeidet-held-fram.16460.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

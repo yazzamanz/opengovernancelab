@@ -1,0 +1,475 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Reserven er brukt opp. Ett nytt år med stor svikt gir statlig kontroll.",
+  "facts": [
+   "k-reserve",
+   "k-robek"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Ved utgangen av 2022 hadde kommunen godt over hundre millioner i sparepenger. I kommunedirektørens forslag er det nesten ingenting igjen etter 2027. Kommer det et nytt år med svikt som i 2024, må kommunen meldes inn i ROBEK, der staten kontrollerer budsjett og lån.",
+   "facts": [
+    "k-reserve",
+    "k-robek"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Utgiftene til drift må ned med minst hundre millioner kroner innen 2030. Under en fjerdedel er lagt inn. Bystyret skal få en samlet sak i juni 2027.",
+   "facts": [
+    "k-omst",
+    "k-juni"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Samtidig planlegger dere både nytt sykehjem og ny skole. Driften av sykehjemmet er ikke med i planen, og kommunedirektøren skriver at det ikke er rom for den i dag.",
+   "facts": [
+    "k-to",
+    "k-drift"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Minus tre år på rad",
+   "when": "2027–2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget gir negativt netto driftsresultat i tre år. Det er det som er igjen når drift, renter og avdrag er betalt. Bare én av bystyrets fire egne regler for økonomien blir fulgt.",
+    "facts": [
+     "k-minus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bufferen kan ikke ta imot nye overraskelser. En overskridelse i én tjeneste må hentes inn samme år.",
+    "facts": [
+     "k-reserve",
+     "k-robek"
+    ]
+   }
+  },
+  {
+   "title": "Nytt sykehjem på Rensvik",
+   "when": "Innflytting i 2031",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Sykehjemmet gir flere plasser enn kommunen har i dag, og erstatter to eldre tilbud. Kommunen anslår at de årlige utgiftene øker med over åtti millioner kroner, også når innsparinger er trukket fra.",
+    "facts": [
+     "k-sykeh",
+     "k-netto"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bygget kan være ferdig før dere har penger til å fylle det. Anslaget skal regnes på nytt i vinter og vår.",
+    "facts": [
+     "k-drift",
+     "k-nyreg"
+    ]
+   }
+  },
+  {
+   "title": "Ny barneskole i Omsundet",
+   "when": "Ved årsskiftet etter 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Skolen skal erstatte Rensvik og Bjerkelund skoler. Kontrakt er ventet i februar 2027. Forslaget har en høyere kostnadsramme enn før, og den er usikker til tilbudene er kommet.",
+    "facts": [
+     "k-skole",
+     "k-skole2",
+     "k-ramme"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Sykehjemmet skal stå på tomten til Rensvik skole. Blir den nye skolen forsinket, blir også sykehjemmet det.",
+    "facts": [
+     "k-tomt",
+     "k-avh"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Renter og avdrag spiser overskuddet",
+   "kind": "analyse",
+   "text": "Gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Hele overskuddet fra driften går til å betale gjeld, og regningen vokser fram til 2030.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "k-renter"
+   ]
+  },
+  {
+   "title": "De eldste blir mange flere før sykehjemmet åpner",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Sykehjemmet er klart først i 2031. Imens foreslo kommunedirektøren å kjøpe flere sykehjemsplasser.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "k-sykeh",
+    "k-kjop"
+   ]
+  },
+  {
+   "title": "Færre barn, men flere store valg om skoler",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Kommunen skriver at grunnskolen ikke kan spare mer uten å endre skolestrukturen. Neste sak gjelder Innlandet og Allanengen.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "k-grense",
+    "k-innl"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal omstillingssaken i juni inneholde?",
+   "when": "Juni 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Mesteparten av innsparingen mangler innhold. Kommunen skriver at det dyreste er å vente.",
+    "facts": [
+     "k-omst",
+     "k-juni",
+     "k-vente"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Krev en liste med beløp, dato og ansvarlig for hvert tiltak",
+     "gives": "Dere ser tidlig hva som ikke virker.",
+     "costs": "Vanskelige valg blir synlige rett før valget.",
+     "facts": [
+      "k-juni",
+      "k-omst"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Ta sykefraværet først: finn årsakene og lag bedre vaktplaner",
+     "gives": "Kan gi mindre innleie og en roligere hverdag.",
+     "costs": "Virker sakte, og effekten er vanskelig å love i kroner.",
+     "facts": [
+      "k-syk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La KI skrive utkast til referater og svar som ansatte retter",
+     "gives": "Gir mer tid til fagarbeid.",
+     "costs": "Krever opplæring, kontroll og godt personvern.",
+     "facts": [
+      "k-ki"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere ha råd til å drive det nye sykehjemmet?",
+   "when": "Før byggestart i 2029",
+   "why": {
+    "kind": "analyse",
+    "text": "Byggingen er lagt inn i planen, men ikke driften. Da bør driften avklares før kontrakten.",
+    "facts": [
+     "k-drift",
+     "k-bygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Tegn sykehjemmet slik at avdelinger kan åpnes trinnvis",
+     "gives": "Utgiftene kan vokse sammen med behovet.",
+     "costs": "Faste utgifter til bygget løper også for tomme rom.",
+     "facts": [
+      "k-sykeh",
+      "k-netto"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv digitalt tilsyn i dagens sykehjem før bemanningen settes",
+     "gives": "Dere får egne erfaringer å regne med.",
+     "costs": "Utstyr og opplæring må betales nå.",
+     "facts": [
+      "k-digi"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommunene om å dele plasser og fagfolk",
+     "gives": "Kan gi flere å dele utgiftene på.",
+     "costs": "Dere får færre plasser til egne innbyggere.",
+     "facts": [
+      "k-kjop"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis skolen i Omsundet blir dyrere eller forsinket?",
+   "when": "Vinteren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolen og sykehjemmet henger sammen, og begge skal betales med lån.",
+    "facts": [
+     "k-avh",
+     "k-to"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Avtal på forhånd hvilken pris som gir ny behandling i bystyret",
+     "gives": "Gjør det lettere å si nei i tide.",
+     "costs": "En ny runde kan forsinke begge byggene.",
+     "facts": [
+      "k-skole2"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lag en plan for hvor elevene kan gå hvis Rensvik må tømmes tidligere",
+     "gives": "Sykehjemmet blir mindre avhengig av skolen.",
+     "costs": "Midlertidige løsninger koster og gir uro for elevene.",
+     "facts": [
+      "k-avh"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Bystyret skulle behandle budsjettet 10. desember 2026. Vi har ikke funnet vedtaket. Teksten bygger på kommunedirektørens forslag.",
+  "Anslaget for driften av sykehjemmet er fra høsten 2025. Kommunen skriver at det skal regnes mer på.",
+  "Kommunens egne tekster er ikke helt like på når resultatet blir positivt igjen. Vi har brukt saken til bystyret."
+ ],
+ "own_facts": {
+  "k-reserve": {
+   "source": "sak",
+   "statement": "Disposisjonsfondet var godt over hundre millioner kroner ved utgangen av 2022. Kommunen går inn i 2027 med under tjue millioner kroner, og etter 2027 er det bare noen få millioner igjen i kommunedirektørens forslag.",
+   "quotes": [
+    "Det viktigste som skiller årets forslag fra fjorårets, er at reserven er brukt.",
+    "Disposisjonsfondet var 139 millioner kroner ved utgangen av 2022.",
+    "Deretter er fondet under 3 millioner kroner."
+   ]
+  },
+  "k-robek": {
+   "source": "sak",
+   "statement": "Et nytt år med svikt som i 2024 kan ikke dekkes, og kommunen vil da bli meldt inn i ROBEK, med statlig kontroll av budsjett og låneopptak.",
+   "quotes": [
+    "Til sammenligning måtte kommunen dekke et merforbruk på 66 millioner kroner i 2024. Et nytt år med tilsvarende svikt kan ikke dekkes, og kommunen vil da bli meldt inn i ROBEK, med statlig kontroll av budsjett og låneopptak."
+   ]
+  },
+  "k-omst": {
+   "source": "sak",
+   "statement": "Netto driftsutgifter skal ned med minst hundre millioner kroner i perioden 2027–2030. Under en fjerdedel er tatt inn i forslaget.",
+   "quotes": [
+    "skal redusere kommunens netto driftsutgifter med minst 100 millioner kroner i løpet av perioden 2027–2030",
+    "Om lag 23 millioner kroner av beløpet måtte tas inn allerede i dette handlingsprogrammet"
+   ]
+  },
+  "k-juni": {
+   "source": "sak",
+   "statement": "Resten av innsparingen skal finnes i 2027. Bystyret får en samlet sak om omstillingen i juni 2027.",
+   "quotes": [
+    "Resten må finnes gjennom omstillingsprosessen i 2027. Bystyret vil få en samlet sak om omstillingen i juni 2027."
+   ]
+  },
+  "k-vente": {
+   "source": "sak",
+   "statement": "Kommunedirektøren skriver at det å utsette omstillingen er det dyreste alternativet.",
+   "quotes": [
+    "Å utsette omstillingen er det dyreste alternativet."
+   ]
+  },
+  "k-minus": {
+   "source": "sak",
+   "statement": "Forslaget gir negativt netto driftsresultat i 2027, 2028 og 2029, og følger én av bystyrets fire handlingsregler i planperioden.",
+   "quotes": [
+    "Forslaget gir negativt netto driftsresultat i 2027, 2028 og 2029 og overholder én av bystyrets fire handlingsregler i planperioden."
+   ]
+  },
+  "k-to": {
+   "source": "sak",
+   "statement": "Nytt sykehjem og ny barneskole i Omsundet ligger inne i planperioden, og låneopptaket er beregnet for begge.",
+   "quotes": [
+    "Nytt sykehjem og ny barneskole på Omsundet ligger inne i planperioden, og låneopptaket er dimensjonert for begge."
+   ]
+  },
+  "k-drift": {
+   "source": "sak",
+   "statement": "Kostnadene ved å drive det nye sykehjemmet fra 2031 er ikke med i planen, og med dagens drift har kommunen ikke rom for dem.",
+   "quotes": [
+    "Kostnadene ved å drive det nye sykehjemmet fra 2031 er ikke innarbeidet, og med dagens driftsnivå har kommunen ikke rom for dem."
+   ]
+  },
+  "k-renter": {
+   "source": "sak",
+   "statement": "Renter og avdrag øker med nær hundre millioner kroner fra 2025 til 2030. Hele driftsoverskuddet fra tjenestene går til å betale gjeld.",
+   "quotes": [
+    "Renter og avdrag øker fra 348 millioner kroner i 2025 til 444 millioner kroner i 2030, og hele",
+    "driftsoverskuddet fra tjenesteproduksjonen går med til å betjene gjeld."
+   ]
+  },
+  "k-sykeh": {
+   "source": "hp",
+   "statement": "Det nye sykehjemmet gir flere plasser enn i dag og erstatter Frei sykehjem og sykehjemsavdelingen på Barmanhaugen. Det skal stå ferdig i 2030, med innflytting i 2031.",
+   "quotes": [
+    "sykehjemmet representerer en reell økning i antall sykehjemsplasser i kommunen, samt at nåværende Frei sykehjem og sykehjemsavdelingen på Barmanhaugen skal avvikles. Sykehjemmet skal ha 140 plasser, bygningsmessig stå ferdig i 2030, og skal innflyttes i 2031."
+   ]
+  },
+  "k-bygg": {
+   "source": "hp",
+   "statement": "Byggestart for sykehjemmet er planlagt i 2029.",
+   "quotes": [
+    "Fremdriftsplanen legger opp til byggestart i 2029, overtakelse av bygget i 2030 og innflytting i 2031."
+   ]
+  },
+  "k-netto": {
+   "source": "spm",
+   "statement": "Kommunen anslår at drift og finansiering av det nye sykehjemmet gir en årlig økning på over åtti millioner kroner etter at innsparinger er trukket fra.",
+   "quotes": [
+    "Fratrukket avvikling/nedskalering drift på andre avdelinger, gir dette en årlig økning i drifts- og finanskostnader på 83,6 MNOK."
+   ]
+  },
+  "k-nyreg": {
+   "source": "spm",
+   "statement": "Kommunen skal arbeide mer med beregningene av bemanning og drift i vinter og vår.",
+   "quotes": [
+    "Vi kommer til å jobbe mer med bemanning/driftskostnader utover vinter/vår basert på hvilken fase prosjektet nå er i"
+   ]
+  },
+  "k-skole": {
+   "source": "hp",
+   "statement": "Den nye skolen skal erstatte Rensvik og Bjerkelund skoler. Endelig tilbud er ventet i januar 2027, og skolen er planlagt åpnet ved årsskiftet 2028–2029.",
+   "quotes": [
+    "Prosjektet som skal erstatte Rensvik og Bjerkelund skoler går inn i en viktig fase.",
+    "Endelig tilbud landes i januar 2027, med planlagt åpning av skolen ved årsskiftet 2028/29."
+   ]
+  },
+  "k-skole2": {
+   "source": "hp",
+   "statement": "Kontrakt om skolen er ventet i februar 2027. Kostnadsrammen er revidert i forslaget, og kan være usikker til tilbudene foreligger.",
+   "quotes": [
+    "Revidert kostnadsramme i prosjektet ligger nå på totalt 453 millioner kroner.",
+    "Tildeling av oppdrag og kontraktsinngåelser er forventet i februar 2027. Det kan være en viss usikkerhet om den økonomiske rammen fram til tilbud fra entreprenører foreligger."
+   ]
+  },
+  "k-ramme": {
+   "source": "rap",
+   "statement": "Månedsrapporten for september ventet at skolen blir flere titalls millioner kroner dyrere enn gjeldende ramme.",
+   "quotes": [
+    "September 412 500 13 781 398 719 453 500"
+   ]
+  },
+  "k-tomt": {
+   "source": "hp",
+   "statement": "Bystyret har valgt Rensvik skole som tomt for det nye sykehjemmet. Skolen i Omsundet og sykehjemmet må derfor planlegges sammen.",
+   "quotes": [
+    "Bystyret har valgt Rensvik skole som tomt for et nytt sykehjem med 140 plasser. Planleggingen av sykehjemmet og den nye skolen i Omsundet må derfor ses i sammenheng."
+   ]
+  },
+  "k-avh": {
+   "source": "rap",
+   "statement": "Rensvik skole skal være i drift til skolen i Omsundet er ferdig. Blir skolen forsinket, får sykehjemsprosjektet tomten senere.",
+   "quotes": [
+    "Det er forutsatt at Rensvik barneskole skal være i drift helt fram til Omsundet skole er ferdig. Forsinkelser i skoleprosjektet vil",
+    "medføre senere tilgang på tomten for sykehjemsprosjektet."
+   ]
+  },
+  "k-kjop": {
+   "source": "hp",
+   "statement": "Kommunen kjøper sykehjemsplasser i andre kommuner. Forslaget har penger til flere kjøpte plasser.",
+   "quotes": [
+    "kjøp av sykehjemsplasser i andre kommuner",
+    "Samtidig er området styrket med 12,6 millioner kroner for kjøp av 9 nye sykehjemsplasser."
+   ]
+  },
+  "k-grense": {
+   "source": "hp",
+   "statement": "Kommunen skriver at grunnskolen har nådd en økonomisk grense hvis skolestrukturen ikke endres.",
+   "quotes": [
+    "I grunnskolen har vi nådd en økonomisk grense, dersom vi ikke gjennomfører strukturendringer."
+   ]
+  },
+  "k-innl": {
+   "source": "hp",
+   "statement": "Kommunedirektøren foreslo ytterligere strukturendring for Innlandet og Allanengen. Planlegging og medvirkning skal skje før endelig vedtak.",
+   "quotes": [
+    "Prosess rundt Innlandet og Allanengen: På grunn av den stramme kommuneøkonomien foreslås det ytterligere strukturendring.",
+    "Det prioriteres nå å gjennomføre planleggings- og formelle medvirkningsprosesser i 2027/28 før endelig vedtak."
+   ]
+  },
+  "k-syk": {
+   "source": "hp",
+   "statement": "Kommunen kaller det høye sykefraværet en betydelig utfordring som påvirker ansatte, tjenester og økonomi.",
+   "quotes": [
+    "Kommunens høye sykefravær er en betydelig utfordring. Det påvirker medarbeiderne, kontinuiteten i tjenestene, kvaliteten og økonomien."
+   ]
+  },
+  "k-ki": {
+   "source": "hp",
+   "statement": "Forslaget sier at helse og omsorg skal ta i bruk kunstig intelligens for å gjøre arbeidet enklere og få mer tid til faglige vurderinger.",
+   "quotes": [
+    "Vi skal ta i bruk kunstig intelligens (KI), digitale verktøy og nye arbeidsformer for å forenkle arbeidsprosesser, redusere dobbeltarbeid og frigjøre tid til faglige vurderinger."
+   ]
+  },
+  "k-digi": {
+   "source": "hp",
+   "statement": "I 2027 vil kommunen satse på blant annet signalsystem og digitalt tilsyn på sykehjem.",
+   "quotes": [
+    "Sykehjem: signalsystem/digitale tilsyn",
+    "I 2027 vil det satses på"
+   ]
+  }
+ },
+ "own_sources": {
+  "sak": {
+   "publisher": "Kristiansund kommune",
+   "title": "Saksframlegg: Handlingsprogram 2027–2030",
+   "url": "https://www.kristiansund.kommune.no/_f/p1/ia5d9d566-d3dd-4435-9930-7351c1ed3c1d/handlingsprogram-2027-2030.pdf",
+   "read_on": "2026-12-24"
+  },
+  "hp": {
+   "publisher": "Kristiansund kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag",
+   "url": "https://www.kristiansund.kommune.no/_f/p1/i1b1bb1d8-8484-45f2-bec5-dfff851c7913/handlingsprogram-2027-2030-kommunedirektorens-forslag.pdf",
+   "read_on": "2026-12-24"
+  },
+  "spm": {
+   "publisher": "Kristiansund kommune",
+   "title": "Budsjett 2027: spørsmål og svar",
+   "url": "https://www.kristiansund.kommune.no/tjenester/politikk/budsjett-2027-og-kommunedirektorens-forslag/",
+   "read_on": "2026-12-24"
+  },
+  "rap": {
+   "publisher": "Kristiansund kommune",
+   "title": "Månedsrapport for store investeringsprosjekter, september 2026",
+   "url": "https://www.kristiansund.kommune.no/_f/p1/i4e1af92a-3cd6-4344-9222-25d8bfbf58ff/manedsrapport-store-investeringsprosjekter-september-2026.pdf",
+   "read_on": "2026-12-24"
+  }
+ }
+}

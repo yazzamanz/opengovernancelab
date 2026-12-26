@@ -16,7 +16,7 @@ from .country import CODE
 from .kommunebrief import CARE, KEY, SCHOOL, Figure, amount, money, number
 
 KIND = "country_brief"
-OWN = "Lovgraf Norge"
+OWN = "Forvaltningstvilling Norge"
 COUNTRY = "0"   # SSB's code for the whole country in its tables of residents
 LINES = {"omsorg": ("Omsorgstjenestene", CARE), "skole": ("Grunnskole og SFO", SCHOOL)}
 _BOTH = "kommunen eller fylkeskommunen"

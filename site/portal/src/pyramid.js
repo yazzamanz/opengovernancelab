@@ -10,10 +10,12 @@ const pyramidView = (() => {
   const KIND = { law: "Lov", forskrift: "Forskrift", guidance: "Veiledning", service: "Tjeneste", form: "Skjema" };
   // The order round the pyramid is this view's own: ministries whose work meets often stand beside each other. One that is not here comes last.
   const ORDER = ["Helse", "Barne", "Kunnskap", "Kultur", "Arbeids", "Kommunal", "Digital", "Statsminister", "Stortinget", "Utenriks", "Forsvar", "Justis", "Finans", "Nærings", "Landbruk", "Klima", "Energi", "Samferdsel"];
+  // A side takes its ministry's share of the state budget of the way round. One narrower than this could not be seen or pressed, so it gets this much.
+  const LEAST = 6 / 360, FOLD = Math.PI / 9;
   const BANDS = [[0.07, 0.36], [0.4, 0.76], [0.8, 0.88], [0.92, 1.1]], TOP = "law:1814-05-17-0", TURN = Math.PI * 2, SIDE = 0.42, ABOVE = Math.PI / 2;
   const $ = id => document.getElementById("xp-" + id), count = n => n.toLocaleString("nb-NO"), cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let box = null, ready = null, body = null, nodes = [], sides = [], up = [], down = [], top = -1, named = [];
+  let box = null, ready = null, body = null, nodes = [], sides = [], folds = [], up = [], down = [], top = -1, named = [];
   let cam = { turn: 0, tilt: SIDE, zoom: 1 }, goal = null, frame = 0, chosen = -1, side = -1, crossing = false;
   let W = 0, H = 0, colour = {}, drawn = [], facing = new Set(), names = [];
 
@@ -35,22 +37,38 @@ const pyramidView = (() => {
     sides = all.map((name, i) => ({ i, whole: name, name: shortName(name), n: LAYERS.map((_, layer) => nodes.filter(n => n.side === i && n.layer === layer).length) }));
     place();
   }
-  function set(n, s, r, angle) {  // a side is flat, so a point's distance from the middle grows towards the edges of its side
-    const d = r * Math.cos(s.half) / Math.cos(angle - s.mid);
-    n.angle = angle; n.x = d * Math.sin(angle); n.z = d * Math.cos(angle); n.y = 0.78 - 1.3 * r;
+  // A wide side is folded into flat parts. One flat side over a third of the way round would cut so far in that it looked much smaller than its share.
+  const foldAt = (s, angle) => folds[s.first + Math.max(0, Math.min(s.many - 1, Math.floor((angle - s.from) / (s.to - s.from) * s.many)))];
+  function set(n, f, r, angle) {  // a part is flat, so a point's distance from the middle grows towards the edges of its part
+    const d = r * Math.cos(f.half) / Math.cos(angle - f.mid);
+    n.fold = f.at; n.angle = angle; n.x = d * Math.sin(angle); n.z = d * Math.cos(angle); n.y = 0.78 - 1.3 * r;
   }
-  const corner = (s, r, angle) => { const p = {}; set(p, s, r, angle); return p; };
+  const corner = (f, r, angle) => { const p = {}; set(p, f, r, angle); return p; };
+  // The part of the way round each side takes: its share of the budget, and the least for those below it. Without a budget in the build, by how much stands on it.
+  function shareOut() {
+    const paid = body.data.budget, amount = s => (paid && paid.amounts[s.i]) || 0, all = sides.reduce((sum, s) => sum + amount(s), 0);
+    for (const s of sides) { s.amount = paid ? paid.amounts[s.i] ?? null : null; s.share = s.amount === null ? null : s.amount / all; s.widened = false; }
+    if (!paid) { const size = s => Math.sqrt(s.n.reduce((a, b) => a + b)) + 6, whole = sides.reduce((sum, s) => sum + size(s), 0); for (const s of sides) s.part = size(s) / whole; return; }
+    for (let more = true; more;) {
+      const wide = sides.filter(s => !s.widened), rest = 1 - (sides.length - wide.length) * LEAST, pool = wide.reduce((sum, s) => sum + amount(s), 0);
+      for (const s of sides) s.part = s.widened ? LEAST : amount(s) / pool * rest;
+      const thin = wide.filter(s => s.part < LEAST); more = thin.length > 0; for (const s of thin) s.widened = true;
+    }
+  }
   function place() {
     const rank = s => { const at = ORDER.findIndex(o => s.whole.startsWith(o)); return at < 0 ? ORDER.length : at; };
-    const width = s => Math.sqrt(s.n.reduce((a, b) => a + b)) + 6, total = sides.reduce((sum, s) => sum + width(s), 0);
-    let angle = 0;
-    for (const s of [...sides].sort((a, b) => rank(a) - rank(b) || a.i - b.i)) { s.from = angle; angle += width(s) / total * TURN; s.to = angle; s.mid = (s.from + s.to) / 2; s.half = (s.to - s.from) / 2; }
+    shareOut();
+    let angle = 0; folds = [];
+    for (const s of [...sides].sort((a, b) => rank(a) - rank(b) || a.i - b.i)) {
+      s.from = angle; angle += s.part * TURN; s.to = angle; s.mid = (s.from + s.to) / 2; s.half = (s.to - s.from) / 2; s.first = folds.length; s.many = Math.ceil((s.to - s.from) / FOLD - 1e-9);
+      for (let k = 0, step = (s.to - s.from) / s.many; k < s.many; k++) folds.push({ at: folds.length, s, from: s.from + k * step, to: s.from + (k + 1) * step, mid: s.from + (k + 0.5) * step, half: step / 2 });
+    }
     named = [];
     for (const s of sides) for (let layer = 0; layer < LAYERS.length; layer++) {
       const list = nodes.filter(n => n.side === s.i && n.layer === layer && n.i !== top), [inner, outer] = BANDS[layer], span = s.half * 1.8;
       if (!list.length) continue;
       const rows = Math.max(1, Math.round((outer - inner) / Math.sqrt((outer ** 2 - inner ** 2) / 2 * span / list.length)));
-      const put = (n, row, part) => set(n, s, inner + (outer - inner) * (row + 0.5) / rows, s.from + s.half * 0.1 + part * span);
+      const put = (n, row, part) => { const angle = s.from + s.half * 0.1 + part * span; set(n, foldAt(s, angle), inner + (outer - inner) * (row + 0.5) / rows, angle); };
       if (layer === 0) {  // the laws with most under them stand highest
         list.sort((a, b) => down[b.i].length - down[a.i].length || a.i - b.i);
         list.slice(0, 9).forEach((n, k) => { n.rank = k; named.push(n); });
@@ -92,10 +110,13 @@ const pyramidView = (() => {
     if (canvas.width !== Math.round(W * dots) || canvas.height !== Math.round(H * dots)) { canvas.width = Math.round(W * dots); canvas.height = Math.round(H * dots); }
     g.setTransform(dots, 0, 0, dots, 0, 0); g.clearRect(0, 0, W, H);
     const see = lens(), related = chosen < 0 ? null : new Set([chosen, ...up[chosen], ...down[chosen]]);
-    const faces = sides.map(s => { const q = BANDS.map(([a, b]) => [corner(s, a, s.from), corner(s, b, s.from), corner(s, b, s.to), corner(s, a, s.to)].map(see)); return { s, q, front: turned(q[1]) }; });
-    facing = new Set(faces.filter(f => f.front).map(f => f.s.i));
+    const quad = (f, a, b) => [corner(f, a, f.from), corner(f, b, f.from), corner(f, b, f.to), corner(f, a, f.to)].map(see);
+    facing = new Set(folds.filter(f => turned(quad(f, ...BANDS[1]))).map(f => f.at));
+    const faces = [];  // the parts of one side that turn the same way, as one face
+    for (const f of folds) { const last = faces.at(-1), front = facing.has(f.at); if (last && last.s === f.s && last.front === front) last.parts.push(f); else faces.push({ s: f.s, front, parts: [f] }); }
+    for (const f of faces) f.q = BANDS.map(([a, b]) => { const line = r => [corner(f.parts[0], r, f.parts[0].from), ...f.parts.map(p => corner(p, r, p.to))].map(see); return [...line(b), ...line(a).reverse()]; });
     drawn = nodes.map(see);
-    const isFront = n => n.i === top || facing.has(n.side), dim = n => side >= 0 && n.side !== side && n.i !== top;
+    const isFront = n => n.i === top || facing.has(n.fold), dim = n => side >= 0 && n.side !== side && n.i !== top;
     const seen = p => p[0] > -9 && p[0] < W + 9 && p[1] > -9 && p[1] < H + 9;
     for (const front of [false, true]) {  // what is behind first, faint
       for (const f of faces) if (f.front === front) for (const q of f.q) {
@@ -116,15 +137,15 @@ const pyramidView = (() => {
     }
     g.globalAlpha = 1; names = [];
     // The list of the layers lies over the canvas. A name under it could not be read, so its place is taken from the start.
-    const layers = $("players"), key = [layers.offsetLeft, layers.offsetTop, layers.offsetLeft + layers.offsetWidth, layers.offsetTop + layers.offsetHeight], taken = [key];
-    function label(text, x, y, o = {}) {  // o: size, bold, middle, colour, always
+    const layers = $("players"), key = [layers.offsetLeft, layers.offsetTop, layers.offsetLeft + layers.offsetWidth, layers.offsetTop + layers.offsetHeight], taken = [key], floor = $("ptools").offsetTop;
+    function label(text, x, y, o = {}) {  // o: size, bold, middle (it stands under a side, and is moved in from the edge), colour, always
       const size = o.size || 13; g.font = (o.bold ? "600 " : "") + size + "px Inter, system-ui, sans-serif";
       const w = g.measureText(text).width, at = o.middle ? x - w / 2 : x, b = [at - 3, y - size, at + w + 3, y + 5];
+      if (o.always || o.middle) { const shift = b[0] < 2 ? 2 - b[0] : b[2] > W - 2 ? W - 2 - b[2] : 0; b[0] += shift; b[2] += shift; }
       if (o.always) {
-        const shift = b[0] < 2 ? 2 - b[0] : b[2] > W - 2 ? W - 2 - b[2] : 0; b[0] += shift; b[2] += shift;
         if (b[0] < key[2] && b[2] > key[0] && b[1] < key[3] && b[3] > key[1]) { const by = key[3] + 2 - b[1]; y += by; b[1] += by; b[3] += by; }
       }
-      else if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2 || taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return null;
+      else if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > floor - 2 || taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return null;
       taken.push(b); g.globalAlpha = 0.86; g.fillStyle = colour.ground; g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
       g.globalAlpha = 1; g.fillStyle = o.colour || colour.ink; g.fillText(text, b[0] + 3, y); return b;
     }
@@ -141,11 +162,12 @@ const pyramidView = (() => {
         if (j === chosen) { g.strokeStyle = colour.ink; g.lineWidth = 2.5; g.stroke(); } }
       label(cut(nodes[chosen].name, 44) + (nodes[chosen].unreviewed ? " · ikke validert" : ""), from[0] + 12, from[1] - 10, { bold: true, size: 15, always: true });
     }
-    const feet = faces.filter(f => f.front).map(f => [f, see(corner(f.s, 1.14, f.s.mid))]).sort((a, b) => b[1][1] - a[1][1]);  // the nearest side gets its name first
+    const feet = faces.filter(f => f.front).map(f => { const part = f.parts[f.parts.length >> 1], middle = (f.parts[0].from + f.parts.at(-1).to) / 2; return [f, see(corner(part, 1.14, middle))]; }).sort((a, b) => (b[0].s.i === side) - (a[0].s.i === side) || a[0].s.widened - b[0].s.widened || b[1][1] - a[1][1]);  // the chosen side gets its name first, then the nearest, and the narrowest sides last
     for (const [f, p] of feet) {
-      const low = f.q[3];
-      if (side !== f.s.i && Math.hypot(low[1][0] - low[2][0], low[1][1] - low[2][1]) < 26) continue;
-      const b = label(f.s.name, p[0], p[1] + 4, { middle: true, bold: side === f.s.i, size: W < 500 ? 12 : 14, colour: side === f.s.i ? colour.accent : colour.ink });
+      const low = f.q[3], end = low[f.parts.length], size = W < 500 ? 12 : 14;
+      if (side !== f.s.i && Math.hypot(low[0][0] - end[0], low[0][1] - end[1]) < (f.s.widened ? 9 : 26)) continue;
+      let b = null;  // narrow sides stand close, so a name with no room goes a line or two down, or up
+      for (const line of [0, 1, 2, -1, -2]) if (!b) b = label(f.s.name, p[0], p[1] + 4 + line * (size + 7), { middle: true, bold: side === f.s.i, size, colour: side === f.s.i ? colour.accent : colour.ink });
       if (b) names.push([b, f.s.i]);
     }
     if (related) { for (const j of up[chosen].slice(0, 8)) label(cut(nodes[j].name, 30), drawn[j][0] + 8, drawn[j][1] + 4); return; }
@@ -190,7 +212,7 @@ const pyramidView = (() => {
   function sourceOf(n) {
     const page = PAGE_OF(n);
     const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null;
-    return el("div", { class: "xsrc" }, n.t === "guidance" ? outside(n.url, n.listed_in === "Kudos" ? "Åpne dokumentet i Kudos (DFØ)" : n.listed_in ? "Åpne dokumentet på " + n.listed_in : "Åpne dokumentet hos utgiveren") : [at ? at.children[0] : null, el("a", { href: "#" + page[0] + enc(n.id) }, "Åpne " + page[1] + " i Lovgraf")]);
+    return el("div", { class: "xsrc" }, n.t === "guidance" ? outside(n.url, n.listed_in === "Kudos" ? "Åpne dokumentet i Kudos (DFØ)" : n.listed_in ? "Åpne dokumentet på " + n.listed_in : "Åpne dokumentet hos utgiveren") : [at ? at.children[0] : null, el("a", { href: "#" + page[0] + enc(n.id) }, "Åpne " + page[1] + " i portalen")]);
   }
   // The sections a service rests on, each with its role. The pyramid draws whole documents only, so they stand here.
   function sectionsOf(n) {
@@ -217,7 +239,10 @@ const pyramidView = (() => {
   }
   // The build's inputs behind one kind of point. A document we only know from a list names that list.
   const sourcesOf = n => { const from = { law: /^lovdata/, forskrift: /^lovdata/, form: /oppgaveregisteret/, service: /^lovdata/ }[n.t]; return from ? (body.provenance || []).filter(p => from.test(p.source || "")) : []; };
-  const listedText = n => n.listed_in ? el("p", {}, `Utgitt ${publishedOn(n)}. Vi har hentet tittel, dato og lenke fra listen ${n.listed_in === "Kudos" ? "i Kudos (DFØ)" : "på " + n.listed_in}, men ikke lest dokumentet. Vi har ikke kontrollert om det fortsatt gjelder.`) : null;
+  const foundIn = n => (n.named_in || ["title"]).map(place => ({ title: "tittelen", description: "beskrivelsen i Kudos" })[place]).join(" og ");
+  // Statens vegvesen's normals stand in Kudos' list as guidelines, but set requirements. The page says so in the words of Statens vegvesen, and claims no more.
+  const normalText = n => n.kind === "normal" ? el("p", {}, "Dette er en normal, etter tittelen. Statens vegvesen skriver at vegnormalene er kravdokumenter, og at veiledninger er hjelpedokumenter. ", outside(NORMALS_PAGE, "Les hva Statens vegvesen skriver om håndbøkene")) : null;
+  const listedText = n => n.listed_in ? [normalText(n), el("p", {}, `Utgitt ${publishedOn(n)}. Vi har hentet tittel, dato og lenke fra listen ${n.listed_in === "Kudos" ? "i Kudos (DFØ)" : "på " + n.listed_in}, men ikke lest dokumentet. Vi har ikke kontrollert om det fortsatt gjelder.`)] : null;
   function choose(i, turnTo) {
     const n = nodes[i], under = down[i], places = new Set([n, ...under.map(j => nodes[j])].flatMap(o => o.m));
     chosen = i; if (side >= 0 && side !== n.side) side = -1;
@@ -226,7 +251,7 @@ const pyramidView = (() => {
       el("p", {}, el("button", { type: "button", class: "btn pri", "data-pmore": "1" }, "Se detaljer, KI-analyse og kilder")), listedText(n),
       n.t === "service" && n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype skrevet av KI (" + aiWrote([n]) + "). Ingen jurist har vurdert det.") : null,
       n.tied_by_ai ? el("p", { class: "xnote" }, "KI har lest dokumentet og funnet hvilke lover og forskrifter det handler om: " + readByModels([n]) + "Ingen jurist har kontrollert det.") : null,
-      n.tied_by_program ? el("p", { class: "xnote" }, `Et program har funnet henvisningene til lover og forskrifter i ${n.listed_in ? "tittelen" : "teksten"}. Ingen har kontrollert dem.`) : null,
+      n.tied_by_program ? el("p", { class: "xnote" }, `Et program har funnet henvisningene til lover og forskrifter i ${n.listed_in ? foundIn(n) : "teksten"}. Ingen har kontrollert dem.${n.listed_in ? " Et eldre dokument kan mene en tidligere lov eller forskrift med samme navn." : ""}`) : null,
       n.layer > 1 ? el("p", { class: "xnote" }, placedText(n)) : null,
       n.layer < 2 ? el("p", {}, under.length ? (under.length === 1 ? "Ett dokument, én tjeneste eller ett skjema står rett under" : count(under.length) + " dokumenter, tjenester og skjemaer står rett under") + (places.size > 1 ? ", og de er fordelt på " + places.size + " departementer." : ", hos samme departement.") : "Ingenting i dataene står rett under.") : null,
       n.t === "service" ? sectionsOf(n) : null,
@@ -235,18 +260,35 @@ const pyramidView = (() => {
     ask();
   }
   const byUse = (a, b) => down[b.i].length - down[a.i].length || a.i - b.i;
+  // One publisher with many documents would hide the others, so each has its own count and list. In the order of the alphabet: a count says nothing of how much guidance there is.
+  function byPublisher(guides) {
+    const from = [...new Set(guides.map(n => n.issuer))].sort((a, b) => a.localeCompare(b, "nb")).map(issuer => [issuer, guides.filter(n => n.issuer === issuer)]);
+    if (from.length < 2) return list(guides.map(n => n.i), undefined, 6);
+    return [el("p", { class: "xnote" }, "Fordelt på hvem som har utgitt dokumentene. Antallet sier ikke hvor mye veiledning noen gir: et dokument kan være på noen få ark eller en hel bok."),
+      from.map(([issuer, own]) => { const normals = own.filter(n => n.kind === "normal").length;
+        return el("details", { class: "more" }, el("summary", {}, `${issuer} (${count(own.length)}${normals ? `, ${count(normals)} av dem er normaler` : ""})`), list(own.map(n => n.i), undefined, 6)); })];
+  }
   function face(i) {
     const s = sides[i], here = nodes.filter(n => n.side === i), laws = here.filter(n => n.layer === 0).sort(byUse), cross = here.filter(n => n.crosses).sort(byUse),
       guides = here.filter(n => n.layer === 2).sort((a, b) => (b.published || "").localeCompare(a.published || "") || a.i - b.i);
-    side = i; chosen = -1; move({ turn: s.mid, zoom: 1.06 });
+    side = i; chosen = -1; move({ turn: s.mid, zoom: 1 });
     show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, s.whole),
       el("p", { class: "kind" }, `${count(s.n[0])} lover, ${count(s.n[1])} forskrifter, ${count(s.n[2])} veiledninger og ${count(s.n[3])} tjenester og skjemaer`),
+      s.amount === null ? null : el("p", {}, `${kroner(s.amount / 1000)} i statsbudsjettet for ${body.data.budget.year}, ${shareOf(s)} av utgiftene. `, s.widened ? "Siden er tegnet bredere enn det, så den kan ses. " : "", el("a", { href: "#departementer/" + enc(s.whole) + "/budsjett" }, "Se budsjettet")),
       s.n[2] ? null : el("p", {}, "Vi har ikke hentet veiledning på dette området ennå. Det betyr ikke at den ikke finnes."),
       here.some(n => n.listed_in) ? el("p", { class: "xnote" }, "Veiledningen her er ikke komplett. " + OLDER) : null,
       laws.length ? [el("h2", {}, "Lover, de med mest under seg først"), list(laws.map(n => n.i), undefined, 12)] : el("p", {}, "Ingen lover ligger her."),
-      guides.length ? [el("h2", {}, `Veiledning, nyeste først (${count(guides.length)})`), list(guides.map(n => n.i), undefined, 6)] : null,
+      guides.length ? [el("h2", {}, `Veiledning, nyeste først (${count(guides.length)})`), byPublisher(guides)] : null,
       cross.length ? [el("h2", {}, `Forskrifter som bare bygger på andres lover (${count(cross.length)})`), list(cross.map(n => n.i), undefined, 6)] : null);
     ask();
+  }
+  const shareOf = s => (Math.round(s.share * 1000) / 10).toLocaleString("nb-NO", { minimumFractionDigits: 1 }) + " %";
+  // What the width of a side means, what is counted, and which sides are drawn wider than their share.
+  function widthWords() {
+    const paid = body.data.budget, all = sides.filter(s => s.amount !== null), thin = all.filter(s => s.widened), none = sides.filter(s => s.amount === null && body.data.ministries.includes(s.whole)), loose = sides.find(s => !body.data.ministries.includes(s.whole)), names = some => some.map(s => s.name).join(", ").replace(/, ([^,]*)$/, " og $1");
+    if (!paid) return el("p", { class: "xnote" }, "Vi fikk ikke hentet statsbudsjettet. Bredden på hver side følger derfor hvor mye som ligger på den.");
+    return [el("p", {}, `Bredden på hver side viser hvor stor del av statsbudsjettet for ${paid.year} departementet har. Budsjettet er på ${kroner(all.reduce((sum, s) => sum + s.amount, 0) / 1000)}. Pensjoner og andre utgifter i folketrygden er med. Lån og overføringen til oljefondet er ikke med. Bredden sier bare hvor mye penger departementet har på budsjettet. Den sier ikke hvor viktig departementet er, eller hvor mye regelverk det har.`),
+      thin.length || none.length || loose ? el("p", { class: "xnote" }, thin.length ? `${names(thin)} er tegnet bredere enn andelen sin, så de kan ses og trykkes på.` : "", none.length ? ` ${names(none)} har ikke eget tall her, og er tegnet like smalt. Utgiftene står hos Finansdepartementet i statsregnskapet.` : "", loose ? ` «${loose.name}» er ikke et departement, og er også tegnet like smalt.` : "") : null];
   }
   function crossingWords() {
     const on = nodes.filter(n => n.onLaw).length, cross = nodes.filter(n => n.crosses).length;
@@ -257,9 +299,9 @@ const pyramidView = (() => {
     chosen = side = -1;
     const left = body.data.left_out, sources = [...new Set((body.provenance || []).map(p => p.attribution).filter(Boolean))];
     show(el("h3", { id: "xp-pname", tabindex: "-1" }, "Én side per departement, med lovene øverst"),
-      el("p", {}, "Dra for å snu pyramiden. Velg et departement eller et punkt for å se hva det bygger på, og hva som står under."), openableSources(body.provenance || []), crossingWords(),
+      el("p", {}, "Dra for å snu pyramiden. Velg et departement eller et punkt for å se hva det bygger på, og hva som står under."), widthWords(), openableSources(body.provenance || []), crossingWords(),
       el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Departement"), LAYERS.map(l => el("th", { scope: "col", class: "num" }, l.column)))),
-        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name)), s.n.map(n => el("td", { class: "num" }, count(n))))))),
+        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), s.amount === null ? null : el("small", { class: "pshare" }, shareOf(s) + " av budsjettet")), s.n.map(n => el("td", { class: "num" }, count(n))))))),
       el("h2", {}, "Hva er fakta, og hva har vi regnet ut?"),
       el("p", { class: "xnote" }, "Fakta: Lovdata oppgir departementet for hver lov og forskrift, og hvilken lov en forskrift bygger på."),
       el("p", { class: "xnote" }, "Regnet ut av oss: Tjenester og skjemaer ligger hos departementet for det de viser mest til. Veiledning ligger hos departementet som har utgitt den, eller som utgiveren hører til i statsbudsjettet. Vet vi ikke det, ligger den hos departementet for det den viser mest til. Koblingene fra veiledning og tjenester er ikke validert."),
@@ -291,7 +333,7 @@ const pyramidView = (() => {
   function nearest(x, y) {
     let best = -1, least = (matchMedia("(pointer: coarse)").matches ? 22 : 12) ** 2;
     for (const n of nodes) {
-      if (n.i !== top && (!facing.has(n.side) || (side >= 0 && chosen < 0 && n.side !== side))) continue;
+      if (n.i !== top && (!facing.has(n.fold) || (side >= 0 && chosen < 0 && n.side !== side))) continue;
       let d = (drawn[n.i][0] - x) ** 2 + (drawn[n.i][1] - y) ** 2;
       if (chosen >= 0 && (up[chosen].includes(n.i) || down[chosen].includes(n.i))) d *= 0.3;  // what is lit is easier to hit than what is faded
       if (d < least) { least = d; best = n.i; }
@@ -347,7 +389,9 @@ const pyramidView = (() => {
       $("pbody").replaceChildren(el("p", { class: "xnote", role: "status" }, "Henter …"));
       ready = Promise.all([api("/pyramid"), also]).then(([answer]) => {
         read(answer); shell(); colours(); bind();
-        cam.turn = (sides.find(s => s.whole.startsWith("Helse")) || sides[0]).mid; cam.tilt = still() ? SIDE : ABOVE;
+        const most = sides.reduce((a, b) => b.part > a.part ? b : a);
+        cam.turn = body.data.budget ? most.from : (sides.find(s => s.whole.startsWith("Helse")) || sides[0]).mid;  // the edge of the widest side, so that it and smaller ones are seen at once
+         cam.tilt = still() ? SIDE : ABOVE;
         overview(); tilt(SIDE); return true;
       }).catch(error => { ready = null; $("pbody").replaceChildren(el("p", { class: "error xfail", role: "alert" }, "Det gikk ikke å hente pyramiden: " + error.message, " ", el("a", { href: "#" }, "Tilbake til forsiden"))); return false; });
     }
@@ -360,8 +404,8 @@ const pyramidView = (() => {
   const listed = n => n.listed_in ? `utgitt ${publishedOn(n)}, ikke kontrollert om det fortsatt gjelder` : null;
   const remarks = n => [listed(n), n.unreviewed ? "Ikke validert: " + madeBy(n) : null, waits(n)].filter(Boolean).join("; ");
   const items = () => nodes.map(n => {
-    const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null, source = n.t === "guidance" ? [n.url, n.listed_in || n.issuer] : at ? [n.eli, "Lovdata"] : ["#" + PAGE_OF(n)[0] + enc(n.id), "Lovgraf"];
-    return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null, listed(n) ? el("span", { class: "kind" }, " " + listed(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Lovgraf" };
+    const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null, source = n.t === "guidance" ? [n.url, n.listed_in || n.issuer] : at ? [n.eli, "Lovdata"] : ["#" + PAGE_OF(n)[0] + enc(n.id), "Portalen"];
+    return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null, listed(n) ? el("span", { class: "kind" }, " " + listed(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Portalen" };
   });
   const sources = () => openableSources(body.provenance || []);
   return { open, show: pick, items, sources };

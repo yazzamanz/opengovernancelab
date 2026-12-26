@@ -252,7 +252,7 @@ def test_every_ground_goes_with_the_text_and_no_word_of_kis_is_called_a_fact():
     s["headline"]["facts"] = ["tall", "lov", "plan", "eget"]
     note = draft_of(s)
     assert "Tall fra SSB, gjengitt av KI: Prøver i dag: 7. [" in note
-    assert "Regnestykke fra Lovgraf Norge, gjengitt av KI: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
+    assert "Regnestykke fra Forvaltningstvilling Norge, gjengitt av KI: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
     assert "Gjengitt av KI fra kilden: Kommunen skal prøve. Loven sier: «… skal prøve …» [" in note and "Gjengitt av KI fra kilden: Kommunen mangler folk. Kilden sier: «Vi mangler folk.» [" in note
     assert "Fakta" not in note
     assert 'm.sheet ? inBox("summary", b, "om tallene saken bygger på"' in BENCH   # on the page they stand in AI's own frame

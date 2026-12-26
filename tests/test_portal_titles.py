@@ -28,7 +28,7 @@ from test_publish import LAW, S1, S2
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
-SITE = "Lovgraf Norge – se hva en lovbestemmelse henger sammen med"
+SITE = "Forvaltningstvilling Norge – se hva en lovbestemmelse henger sammen med"
 pytestmark = pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to open the page")
 
 # Every name the router knows, with an address the small build can answer or, where it has no such data, cannot: a view that
@@ -83,8 +83,8 @@ def test_the_tab_says_the_views_heading_and_the_front_page_keeps_the_sites_title
         if view in ("", "finnes-ikke"):
             continue
         row = found[view]
-        assert row["title"].endswith(" – Lovgraf Norge") and row["title"] != SITE, view
-        assert row["h1"][0].startswith(row["title"][:-len(" – Lovgraf Norge")][:20]), (view, row)
+        assert row["title"].endswith(" – Forvaltningstvilling Norge") and row["title"] != SITE, view
+        assert row["h1"][0].startswith(row["title"][:-len(" – Forvaltningstvilling Norge")][:20]), (view, row)
     titles = [found[view]["title"] for view in VIEWS if found[view]["h1"] != ["Det gikk ikke"]]
     # Some views share a heading today: a law's page, its duty candidates and its changed sections are all headed by the law's
     # name, and the screening lists by one question. The tab cannot tell those apart yet; most views it can.
@@ -130,9 +130,9 @@ def test_focus_stands_on_the_content_after_a_change_of_view_and_not_on_the_front
 def test_the_search_field_keeps_the_words_on_the_search_page_and_is_emptied_on_another(found):
     walk = found["__walk"]
     assert walk["before"]["q"] == "barnehage*" and "treff på «barnehage*»" in walk["before"]["title"]
-    assert walk["after"] == {"q": "", "title": "Bidra til Lovgraf Norge – Lovgraf Norge"} and walk["home"] == SITE
+    assert walk["after"] == {"q": "", "title": "Bidra til Forvaltningstvilling Norge – Forvaltningstvilling Norge"} and walk["home"] == SITE
     assert walk["anchor"] == {"q": "", "title": SITE}   # a place on the front page shows the front page
-    assert walk["about"] == {"q": "", "title": "Hvor opplysningene kommer fra – Lovgraf Norge"}
+    assert walk["about"] == {"q": "", "title": "Hvor opplysningene kommer fra – Forvaltningstvilling Norge"}
     assert walk["form"]["q"] == "barnehage*" and "treff på «barnehage*»" in walk["form"]["h1"]   # the form lies under the search, which is still shown
 
 
@@ -140,3 +140,11 @@ def test_the_waiting_line_is_a_status_and_a_failure_is_an_alert():
     assert 'show(el("p", { class: "soft", role: "status" }, "Henter …"));' in ROUTER
     fail = (SRC / "core.js").read_text("utf-8").split("function fail(error) {")[1].split("\n}")[0]
     assert '"Vi fikk ikke hentet siden" : "Det gikk ikke"' in fail and 'el("p", { class: "error", role: "alert" }' in fail and ": error.message)" in fail
+
+
+def test_a_report_names_the_page_where_the_reader_pressed_si_fra(found):
+    """The link to the form changes the address to #feedback, and that address was what the report carried."""
+    sent = [(report["page"], report["view"]) for report in found["__walk"]["sent"]]
+    assert [page for page, _ in sent] == ["#bidra", "#om-dataene", "#lover", "#utforsk"]
+    assert sent[3][1] == "Utforsk" and all(view for _, view in sent) and sent[0][1] != sent[2][1]
+    assert found["__walk"]["sent"][2]["area"] == found["__walk"]["sent"][0]["area"] == ""

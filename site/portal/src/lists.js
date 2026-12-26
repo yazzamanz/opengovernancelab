@@ -815,6 +815,7 @@ function requirementItem(r) {
     r.law_quote ? el("p", {}, "Loven sier: ", el("q", {}, r.law_quote), " ", link("section/" + enc(r.law_section_id), sectionName(r.law_section_number) + (r.law_document_id === r.section_document_id ? "" : " i " + short(r.law_document_title, 40)))) : null,
     r.elsewhere ? el("p", { class: "soft" }, "Annen kilde, notert av KI: " + r.elsewhere) : null,
     r.stands_in === "models_differ" ? el("p", { class: "soft" }, "Første modell: " + READING[r.first_reading] + ". Andre modell: " + READING[r.second_reading] + ".") : null,
+    r.later_reading ? el("p", { class: "soft" }, "Lest på nytt av " + modelName(r.later_reading.generated_by) + " " + day(r.later_reading.read_on) + ", mot mer av loven: " + READING[r.later_reading.stands_in] + ". Før det svarte første modell: " + READING[r.first_reading] + ", og andre modell: " + READING[r.second_reading] + ".") : null,
     r.difference ? el("p", { class: "soft" }, "KI om forskjellen: " + r.difference) : null,
     r.raised_by_ks ? el("p", {}, el("span", { class: "tag strong" }, "KS-rapport foreslår endring"), " ", outside(r.raised_by_ks.url, KS_ASKS[r.raised_by_ks.proposes] + " (punkt " + r.raised_by_ks.code + ")")) : null);
 }
@@ -850,12 +851,15 @@ function requirementsBlock(body) {
 // On a law's page: how many requirements circulars add, in all and under each section, the sections with most beyond the law first.
 function askedSections(body) {
   const rows = [...body.data].sort((a, b) => (b.sharper + b.circular) - (a.sharper + a.circular)), sum = key => rows.reduce((n, r) => n + r[key], 0);
+  // Only the kinds there are any of: the counts shown still add up to the total (issue #766).
+  const stands = [["sharper", n => n + " går lenger enn lovens ord ifølge KI"], ["circular", n => n + " fant KI ikke i loven"], ["law", n => n + " står ifølge KI også i loven"],
+    ["elsewhere", n => n + " bygger ifølge KI på en annen lov eller forskrift"], ["models_differ", n => "om " + n + " er KI-modellene uenige"]].filter(([key]) => sum(key)).map(([key, says], i) => { const said = says(number(sum(key))); return i ? said : said[0].toUpperCase() + said.slice(1); });
   const item = r => el("li", {}, link("section/" + enc(r.section_id), sectionNameWithTitle(r.section_number, r.section_title)), ": " + requirementsWords(r.requirements) + ", " + number(r.sharper + r.circular) + " ut over lovens ord ifølge KI", r.law_changed ? ". Om " + number(r.law_changed) + " sier loven noe annet i dag, ifølge KI" : null,
     r.raised_by_ks ? el("span", { class: "tag strong", style: "margin-left:8px" }, "KS-rapport foreslår endring") : null);
   return el("section", { class: "group", id: "liste-rundskrivkrav", tabindex: "-1", "aria-label": "Krav til kommunen som står i rundskriv" },
     el("h3", {}, "Krav til kommunen som står i rundskriv (" + number(sum("requirements")) + ") ", notReviewed()),
     el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " Rundskrivene som er lest, stiller " + requirementsWords(sum("requirements")) + " under " + number(rows.length) + (rows.length === 1 ? " paragraf" : " paragrafer") + " her. " +
-      number(sum("sharper")) + " går lenger enn lovens ord ifølge KI, " + number(sum("circular")) + " fant KI ikke i loven, og " + number(sum("law")) + " står ifølge KI også i loven. " + number(sum("elsewhere")) + " bygger ifølge KI på en annen lov eller forskrift. Om " + number(sum("models_differ")) + " er KI-modellene uenige."),
+      stands.join(", ").replace(/, ([^,]*)$/, ", og $1") + "."),
     sum("law_changed") ? el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " For " + requirementsWords(sum("law_changed")) + " sier loven noe annet i dag enn det rundskrivet bygger på, ifølge KI.") : null,
     el("p", { class: "soft" }, "Dette er ikke plikter i lov eller forskrift. " + readByModels(rows) + "Ingen jurist har kontrollert det. Paragrafene med flest krav ut over lovens ord, slik KI leser dem, står først."),
     el("ul", { class: "list" }, rows.slice(0, 10).map(item)),

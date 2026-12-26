@@ -1,0 +1,461 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparepengene er nesten brukt opp i 2027. Kuttene som skal ta over, er ikke bestemt.",
+  "facts": [
+   "he-fond",
+   "he-kutt",
+   "he-gjennom"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettforslaget for 2027 går i hop med sparepenger. Fra 2028 regner det med sju prosent færre årsverk og tretti prosent mindre areal. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er minus i 2027.",
+   "facts": [
+    "he-fond",
+    "he-kutt",
+    "he-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Hva som skal bort, er ikke avgjort. Saken skal etter planen opp i juni 2027. Venter dere til etter valget 13. september, er det kort tid igjen før kuttene skal virke.",
+   "facts": [
+    "he-gjennom",
+    "he-kutt",
+    "valg"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Forslaget gir helse og omsorg færre årsverk, mens tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} på fire år.",
+   "facts": [
+    "he-omskutt",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatt også på boliger",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet gikk inn for skatt på faste eiendommer i hele kommunen. Boliger får én promille og et bunnfradrag. Fritidsboliger er fritatt i 2027.",
+    "facts": [
+     "he-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folk får en ny regning samme år som de hører om kutt. Vis hva pengene går til, og hva som skjer med hyttene i 2028.",
+    "facts": [
+     "he-skatt",
+     "he-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Kommunen overtar boligstiftelsen",
+   "when": "1. januar 2027",
+   "status": "vedtatt",
+   "until": "2027-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt å oppheve Hemnes boligstiftelse. Kommunen overtar boligene, tomtene og alle lånene.",
+    "facts": [
+     "he-bolig"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere får flere bygg å ta vare på samtidig som dere vil ha mindre areal. Etterslepet på vedlikehold er stort fra før.",
+    "facts": [
+     "he-bolig",
+     "he-etter",
+     "he-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Oppvekstsenter i Bleikvassli og to klubber mindre",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget vil etablere oppvekstsenter i Bleikvassli og legge ned ungdomsklubbene i Bleikvassli og Finneidfjord.",
+    "facts": [
+     "he-blei"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bleikvassli får to endringer på én gang. Klubbene brukes av langt flere unge her enn i landet, så dere bør vite hvor de unge skal gå i stedet.",
+    "facts": [
+     "he-blei",
+     "he-klubb"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Forrige runde med åpne kutt virket ikke",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skriver at uspesifiserte kutt i forrige budsjett var vanskelige å gjennomføre. Nå står nye kutt uten innhold i planen fra 2028. SSB viser {key:free_reserve:2025} prosent i sparepenger i 2025. Planen ender på om lag én prosent i 2027.",
+   "facts": [
+    "key:free_reserve:2025",
+    "he-ifjor",
+    "he-kutt",
+    "he-disp"
+   ]
+  },
+  {
+   "title": "For mange ansatte nå, for få om noen år",
+   "kind": "analyse",
+   "text": "Kommunen kan måtte si opp folk i 2028. Samtidig er det vanskelig å få tak i folk til omsorgen, og tallet på innbyggere fra 19 til 66 år går fra {pop:19-66:2026} til {pop:19-66:2040} i 2040. De som slutter, kan bli vanskelige å få tilbake.",
+   "facts": [
+    "he-kutt",
+    "he-folk",
+    "pop:19-66:2026",
+    "pop:19-66:2040"
+   ]
+  },
+  {
+   "title": "Færre barn, men ikke færre steder",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Barna er fordelt på flere tettsteder, og små enheter er sårbare når noen blir syke. Færre elever gir derfor ikke lavere utgifter av seg selv.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "he-smaa"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke bygg og steder skal dere gi slipp på?",
+   "when": "Juni 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Gjennomgangen skal være ferdig 1. mars. Sier dere nei til ett forslag, trengs et annet. Kommunen skriver at den havner på ROBEK, statens liste over kommuner med økonomi i ubalanse, hvis underskuddene fortsetter.",
+    "facts": [
+     "he-gjennom",
+     "he-disp",
+     "he-robek",
+     "he-kutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Samle flere tjenester i ett hus i hvert tettsted",
+     "gives": "Folk beholder et sted å gå til, og dere varmer opp færre bygg.",
+     "costs": "Ombygging koster, og gjelden er alt over målet.",
+     "facts": [
+      "he-kutt",
+      "he-gjeld"
+     ]
+    },
+    {
+     "field": "Transport",
+     "title": "La tjenester reise ut på faste dager",
+     "gives": "Tilbudet kan leve videre uten eget bygg.",
+     "costs": "Færre åpningsdager og mer tid i bil for de ansatte.",
+     "facts": [
+      "he-kutt",
+      "he-smaa"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Tilby lag og klubber å drive hus og møteplasser",
+     "gives": "De unge kan beholde et sted å være.",
+     "costs": "Lagene må ha folk og penger nok.",
+     "facts": [
+      "he-klubb",
+      "he-blei"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan kutter dere årsverk uten å miste dem omsorgen trenger?",
+   "when": "Før sommeren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "De største kuttene kommer fra 2028. Da blir de eldste flere, og en rapport venter behov for flere årsverk.",
+    "facts": [
+     "he-omskutt",
+     "he-behov",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Kartlegg hvem som slutter av seg selv før noen sies opp",
+     "gives": "Færre oppsigelser og mindre uro.",
+     "costs": "De som slutter, jobber ikke alltid der det er lettest å være færre.",
+     "facts": [
+      "he-kutt"
+     ]
+    },
+    {
+     "field": "Utdanning",
+     "title": "Tilby ansatte som mister oppgaven, fagutdanning i helse",
+     "gives": "Folk som alt bor her, kan bli i kommunen.",
+     "costs": "Tar tid, og ikke alle vil bytte yrke.",
+     "facts": [
+      "he-folk",
+      "he-kutt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommuner om felles fagfolk og vakter",
+     "gives": "Små fagmiljøer blir mindre sårbare.",
+     "costs": "Dere bestemmer mindre alene.",
+     "facts": [
+      "he-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere bruke boligene dere overtar, til?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Boligene kommer med lån og vedlikehold. Samtidig er det ventet behov for flere omsorgsboliger.",
+    "facts": [
+     "he-bolig",
+     "he-etter",
+     "he-behov"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Selg boliger som ikke trengs, og la leieboere få tilbud først",
+     "gives": "Mindre lån og færre bygg å holde i stand.",
+     "costs": "Salget kan ikke gjøres om hvis behovet kommer tilbake.",
+     "facts": [
+      "he-bolig",
+      "he-gjeld"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Undersøk om noen kan bygges om til omsorgsboliger",
+     "gives": "Kan gi plasser uten nytt bygg.",
+     "costs": "Eldre bygg kan være dyre å tilpasse.",
+     "facts": [
+      "he-behov",
+      "he-etter"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest formannskapets innstilling. Kommunestyret skulle behandle den 17. desember 2026, men vi har ikke funnet vedtaket. Noe kan være endret.",
+  "Vi har ikke lest høringssvarene. Folk i tettstedene kan vite noe planen ikke sier.",
+  "Folketallene er framskrivinger. I en liten kommune kan noen få familier endre bildet."
+ ],
+ "own_facts": {
+  "he-fond": {
+   "source": "inn",
+   "statement": "Budsjettforslaget for 2027 går i hop bare fordi det bruker sparepenger. Etter det er det nesten slutt på dem.",
+   "quotes": [
+    "Budsjettet for 2027 er saldert gjennom bruk av fondsmidler størrelsesorden 20 millioner.",
+    "Etter dette er det nesten helt slutt på sparepenger"
+   ]
+  },
+  "he-kutt": {
+   "source": "inn",
+   "statement": "Forslaget regner med sju prosent færre årsverk og tretti prosent mindre areal fra 2028. Kommunedirektøren skriver at det med stor sannsynlighet betyr oppsigelser.",
+   "quotes": [
+    "fra 2028 inne et totalt nedtrekk på ca. 7% i årsverk og en reduksjon i areal på 30 %.",
+    "Dette vil bety nedbemanning og med stor sannsynlighet oppsigelser."
+   ]
+  },
+  "he-ifjor": {
+   "source": "inn",
+   "statement": "Kommunedirektøren skriver at kuttene i forrige budsjett ikke ga varige endringer, og at uspesifiserte kutt var vanskelige å gjennomføre.",
+   "quotes": [
+    "tiltakene som ble satt i verk ga ikke varige endringer.",
+    "la inn udefinerte kutt som det var vanskelig å gjennomføre uten strukturelle endringer."
+   ]
+  },
+  "he-res": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er minus i 2027 og så vidt pluss fra 2028 i planen, langt under kommunens eget mål.",
+   "quotes": [
+    "-3,60 % | 0,40 % | 0,40 % | 0,70 %",
+    "Det anses som krevende å klare å oppnå målet om et netto driftsresultat på 1,75 prosent"
+   ]
+  },
+  "he-disp": {
+   "source": "utv",
+   "statement": "Disposisjonsfondet er om lag én prosent av inntektene ved utgangen av 2027 i planen. Kommunens eget mål er fire og en halv prosent.",
+   "quotes": [
+    "4,10 % | 1,00 % | 1,30 % | 1,70 % | 2,40 %",
+    "disposisjonsfond skal være i størrelsesorden 4,5 prosent av driftsinntektene for Hemnes kommune."
+   ]
+  },
+  "he-robek": {
+   "source": "utv",
+   "statement": "Kommunen skriver at fondet går tomt og at den havner på ROBEK hvis underskuddene ikke snus.",
+   "quotes": [
+    "Om ikke vil fondet gå tomt, og kommunen vil havne på ROBEK."
+   ]
+  },
+  "he-gjeld": {
+   "source": "utv",
+   "statement": "Lånegjelden er over kommunestyrets eget mål i hele planen.",
+   "quotes": [
+    "Kommunens lånegjeld ligger i hele økonomiplanperioden over kommunestyret vedtatte måltall."
+   ]
+  },
+  "he-skatt": {
+   "source": "fsk",
+   "statement": "Formannskapet gikk inn for eiendomsskatt i hele kommunen fra 2027, også på boliger, med én promille og et bunnfradrag. Fritidsboliger er fritatt i 2027, men kan få skatt fra 2028.",
+   "quotes": [
+    "med sikte på eventuell utskriving fra skatteåret 2028",
+    "For 2027 blir eiendomsskatteområdet utvidet til faste eiendommer i hele kommunen",
+    "For boliger og fritidsboliger er eiendomsskattesatsen 1 promille",
+    "Fritidsboliger er fritatt for eiendomsskatt i 2027"
+   ]
+  },
+  "he-bolig": {
+   "source": "fsk",
+   "statement": "Kommunestyret har vedtatt å oppheve Hemnes boligstiftelse fra 1. januar 2027. Kommunen overtar boligene, tomtene og alle lånene.",
+   "quotes": [
+    "Hemnes kommunestyre har vedtatt å oppheve boligstiftelsen med virkning fra 01.01.2027",
+    "Hemnes kommune overtar fra 01.01.2027 samtlige eiendeler, rettigheter og forpliktelser",
+    "Alle lån, herunder Husbank, Kommunalbanken og Sparebank 1 Helgeland"
+   ]
+  },
+  "he-etter": {
+   "source": "sam",
+   "statement": "Kommunen skriver at boliger, andre bygg og veier har et stort etterslep på vedlikehold.",
+   "quotes": [
+    "Stort vedlikeholdsetterslep på kommunens boligmasse (både formålsbygg og boliger) samt kommunale veier."
+   ]
+  },
+  "he-gjennom": {
+   "source": "att",
+   "statement": "Alle tjenester og alt areal skal gjennomgås. Arbeidet skal være ferdig 1. mars 2027, med mål om politisk behandling i juni 2027.",
+   "quotes": [
+    "Det gjennomføres en helhetlig gjennomgang av alle tjenester og alt tilgjengelig areal",
+    "1. mars 2027 med mål om saker til poltisk behandling juni 2027."
+   ]
+  },
+  "he-blei": {
+   "source": "opp",
+   "statement": "Forslaget vil etablere et oppvekstsenter i Bleikvassli og legge ned ungdomsklubbene i Finneidfjord og Bleikvassli.",
+   "quotes": [
+    "Etablere oppvekstsenter Bleikvassli",
+    "Avvikle Finneidfjord ungdomsklubb",
+    "Avvikle ungdomsklubb Bleikvassli"
+   ]
+  },
+  "he-klubb": {
+   "source": "opp",
+   "statement": "Kommunen har fire ungdomsklubber. Langt flere unge bruker dem enn i landet.",
+   "quotes": [
+    "Ungdomsklubbene er lokalisert i Bleikvasslia, Korgen, Finneidfjord og Hemnesberget.",
+    "69 prosent av ungdommene i Hemnes at de hadde vært på en fritidsklubb den siste måneden, mot 30 prosent på landsbasis."
+   ]
+  },
+  "he-smaa": {
+   "source": "opp",
+   "statement": "Kommunen skriver at spredte steder og små avdelinger koster mer, og at mangel på vikarer rammer små enheter ekstra hardt.",
+   "quotes": [
+    "Mangel på vikarer ved fravær skaper store utfordringer for drift og kvalitet, særlig i små enheter",
+    "Små avdelinger har høyere kostnader",
+    "spredte tjenestesteder gir økte kostnader"
+   ]
+  },
+  "he-behov": {
+   "source": "hel",
+   "statement": "En rapport kommunen viser til, sier at Hemnes vil trenge flere plasser på institusjon, flere omsorgsboliger og flere årsverk i omsorgen i 2040 hvis tjenesten drives som i dag.",
+   "quotes": [
+    "vil kommunen trenge 19 flere institusjonsplasser og om lag 7 flere heldøgns omsorgsboliger",
+    "om vi drifter som i dag trenger vi 36,6 flere årsverk i 2040"
+   ]
+  },
+  "he-omskutt": {
+   "source": "hel",
+   "statement": "Forslaget har også færre årsverk i helse og omsorg fra 2027, og mer fra 2028.",
+   "quotes": [
+    "Helhetlig omstilling av helse- og omsorgstjenestene - reduksjon i antall årsverk",
+    "-1 500 | -6 015 | -6 035 | -6 035"
+   ]
+  },
+  "he-folk": {
+   "source": "hel",
+   "statement": "Kommunen skriver at den har store vansker med å få tak i folk til helse og omsorg.",
+   "quotes": [
+    "Store rekrutteringsutfordringer med bakgrunn i demografiske endringer."
+   ]
+  }
+ },
+ "own_sources": {
+  "inn": {
+   "publisher": "Hemnes kommune",
+   "title": "Formannskapets innstilling til økonomiplan 2027–2030 og årsbudsjett 2027: kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/hemnes/bm-2027-hop2027-2030formannskapetsinnstilling#/generic/summary/introduction/6655f419-3b92-49ea-8e96-51a7251072fd-cn",
+   "read_on": "2026-12-24"
+  },
+  "fsk": {
+   "publisher": "Hemnes kommune",
+   "title": "Formannskapets innstilling til økonomiplan 2027–2030 og årsbudsjett 2027: innstillingen",
+   "url": "https://pub.framsikt.net/2027/hemnes/bm-2027-hop2027-2030formannskapetsinnstilling#/generic/summary/introduction/a22282ad-c607-422c-9dd8-e3c65748798d-cn",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "publisher": "Hemnes kommune",
+   "title": "Formannskapets innstilling til økonomiplan 2027–2030 og årsbudsjett 2027: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/hemnes/bm-2027-hop2027-2030formannskapetsinnstilling#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "opp": {
+   "publisher": "Hemnes kommune",
+   "title": "Formannskapets innstilling til økonomiplan 2027–2030 og årsbudsjett 2027: oppvekst og familie",
+   "url": "https://pub.framsikt.net/2027/hemnes/bm-2027-hop2027-2030formannskapetsinnstilling#/budsa/orgstructuremain/03",
+   "read_on": "2026-12-24"
+  },
+  "hel": {
+   "publisher": "Hemnes kommune",
+   "title": "Formannskapets innstilling til økonomiplan 2027–2030 og årsbudsjett 2027: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/hemnes/bm-2027-hop2027-2030formannskapetsinnstilling#/budsa/orgstructuremain/05",
+   "read_on": "2026-12-24"
+  },
+  "sam": {
+   "publisher": "Hemnes kommune",
+   "title": "Formannskapets innstilling til økonomiplan 2027–2030 og årsbudsjett 2027: samfunn",
+   "url": "https://pub.framsikt.net/2027/hemnes/bm-2027-hop2027-2030formannskapetsinnstilling#/budsa/orgstructuremain/04",
+   "read_on": "2026-12-24"
+  },
+  "att": {
+   "publisher": "Hemnes kommune",
+   "title": "Formannskapets innstilling til økonomiplan 2027–2030 og årsbudsjett 2027: attraktiv og inkluderende",
+   "url": "https://pub.framsikt.net/2027/hemnes/bm-2027-hop2027-2030formannskapetsinnstilling#/generic/summary/focusarea/2812",
+   "read_on": "2026-12-24"
+  }
+ }
+}

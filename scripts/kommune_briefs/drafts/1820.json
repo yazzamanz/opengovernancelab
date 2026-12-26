@@ -1,0 +1,577 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett for 2027",
+  "dated": "2026-11-25"
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparepengene er snart brukt opp, og planen regner med penger som sviktet i 2026",
+  "facts": [
+   "al-buffer",
+   "al-fond27",
+   "al-prog",
+   "al-hk",
+   "al-hk27"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen venter merforbruk og tapte inntekter på over tjue millioner kroner i 2026. Det må dekkes av sparepengene (disposisjonsfondet).",
+   "facts": [
+    "al-prog"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Formannskapet vil bruke omtrent like mye av sparepengene i 2027. Etter vår utregning er det da lite igjen, og for lite til det planen vil bruke i 2029.",
+   "facts": [
+    "al-buffer",
+    "al-prog",
+    "al-fond27"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "3. februar 2027 skal kommunestyret behandle nye skolekretser. Budsjettet for 2027 regner alt med innsparingen fra to barneskoler i sentrum, men byggene er ikke klare før i 2028.",
+   "facts": [
+    "al-skoledato",
+    "al-skolebud",
+    "al-bygg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Sandnes skole kan bli lagt ned",
+   "when": "Høringsfrist 10. januar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Ura og Bjarnetjønna skal ta første til sjuende trinn. Nedleggelsen og nye skolekretser er på høring. Kommunestyret behandler skolekretsene 3. februar 2027.",
+    "facts": [
+     "al-skole",
+     "al-skoledato"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Foreldre sier at de mangler opplysninger. Det er heller ikke sikkert når elevene flytter. Gi dem et klart svar på hvem, når og hvor.",
+    "facts": [
+     "al-foreldre",
+     "al-flytt"
+    ]
+   }
+  },
+  {
+   "title": "Drift med underskudd i tre år",
+   "when": "2027 til 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I formannskapets innstilling er netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, negativt i 2027, 2028 og 2029. Først i 2030 er det pluss.",
+    "facts": [
+     "al-ndr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Plusset i 2030 hviler blant annet på et høyt anslag for Havbruksfondet det året. Svikter det, må dere finne pengene et annet sted.",
+    "facts": [
+     "al-ndr",
+     "al-havbruk"
+    ]
+   }
+  },
+  {
+   "title": "Ny idrettshall er den største investeringen",
+   "when": "2027 og 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Hallen med klatrehall står for rundt en tredel av investeringene i økonomiplanen. Kommunens egen analyse sier at den rentebærende gjelden ikke bør økes nevneverdig.",
+    "facts": [
+     "al-hall",
+     "al-gjeld"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hallen skal delvis betales med tilskudd og gi leieinntekter. Be likevel om å få se hva den koster i drift og renter hvert år.",
+    "facts": [
+     "al-hall",
+     "al-leie",
+     "al-gjeld"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Pengene som skulle komme, kom ikke",
+   "kind": "analyse",
+   "text": "Havbruksfondet og Helgeland Kraft ser ut til å gi langt mindre enn budsjettert i 2026. Planen setter likevel opp fullt utbytte hvert år og et stort hopp fra Havbruksfondet i 2028. Bufferen som skulle tåle en ny svikt, er snart borte.",
+   "facts": [
+    "al-hk",
+    "al-hk27",
+    "al-havbruk",
+    "al-prog",
+    "al-fond27"
+   ]
+  },
+  {
+   "title": "Flere eldre møter en tjeneste som alt er stram",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Helse og velferd ligger an til å bruke mer enn budsjettet i 2026, blant annet på kjøp av sykehjemsplasser. Videre innsparing krever nye måter å arbeide på, skriver kommunen.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "al-helse",
+    "al-stram"
+   ]
+  },
+  {
+   "title": "Mindre vedlikehold, større reparasjoner",
+   "kind": "analyse",
+   "text": "Kommunedirektøren foreslo å kutte i vedlikeholdet. Samtidig må fasaden på Kulturbadet tas ned på grunn av byggefeil, og flere andre bygg trenger reparasjon. For lite vedlikehold kan gi større regninger senere, advarer kommunen.",
+   "facts": [
+    "al-vedl",
+    "al-kultur",
+    "al-vedl2"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis sparepengene tar slutt før planen er over?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Etter vår utregning rekker ikke bufferen til og med 2029. Regnskapet for 2026 gir svaret.",
+    "facts": [
+     "al-buffer",
+     "al-prog",
+     "al-fond27"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta en regel om at usikre inntekter ikke kan betale fast drift",
+     "gives": "Et dårlig år for oppdrett eller kraft rammer ikke tjenestene.",
+     "costs": "Gapet blir synlig med en gang og må dekkes på andre måter.",
+     "facts": [
+      "al-hk",
+      "al-havbruk"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Gå gjennom investeringene på nytt og avgjør hva som kan vente",
+     "gives": "Lavere renter og avdrag.",
+     "costs": "Bygg som venter, kan bli dyrere, og tilskudd kan glippe.",
+     "facts": [
+      "al-hall",
+      "al-gjeld"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Utvid samarbeidet med naboene om økonomi, helse og systemer",
+     "gives": "Dere deler allerede barnevern og legevakt med andre.",
+     "costs": "Tar tid, og hver kommune styrer mindre alene.",
+     "facts": [
+      "al-samarbeid",
+      "al-legevakt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan drives skolene før byggene er klare?",
+   "when": "3. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Budsjettet regner med to skoler i 2027. Etter foreløpig plan er Bjarnetjønna ferdig i januar 2028 og Ura sommeren 2028. Innsparingen kan komme senere enn planen sier.",
+    "facts": [
+     "al-skolebud",
+     "al-bygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Slå sammen ledelse og kontor først, og flytt elevene når byggene er klare",
+     "gives": "Noe av innsparingen kommer uten hastverk for barna.",
+     "costs": "Ansatte får én ledelse over flere bygg en periode.",
+     "facts": [
+      "al-skolebud",
+      "al-bygg"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Regn ut hva et halvt års forsinkelse koster, og sett av til det",
+     "gives": "Ingen overraskelse midt i skoleåret.",
+     "costs": "Pengene må finnes i et stramt år.",
+     "facts": [
+      "al-skolebud",
+      "al-fond27"
+     ]
+    },
+    {
+     "field": "Trafikk",
+     "title": "Gjør skoleveiene trygge før skolekretsene endres",
+     "gives": "Svarer på en bekymring fra møtet i desember.",
+     "costs": "Tiltakene må planlegges raskt og koster.",
+     "facts": [
+      "al-trafikk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva må løses før et nytt helsehus står klart?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere utreder et helsehus med korttidsplasser. Det er {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre nå, og SSB venter {per80:2040} i 2040. Et bygg alene gir ikke flere ansatte.",
+    "facts": [
+     "al-hus",
+     "per80:2026",
+     "per80:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk sensorer og medisindispensere i hjemmetjenesten nå",
+     "gives": "Kan gi mer tid til dem som trenger det mest.",
+     "costs": "Krever opplæring og trygge løsninger.",
+     "facts": [
+      "al-stram"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Bygg ut hverdagsrehabilitering og Frisklivssentralen før huset er ferdig",
+     "gives": "Flere kan klare seg selv lenger.",
+     "costs": "Det er usikkert hvor mye det sparer.",
+     "facts": [
+      "al-hus",
+      "al-frisk"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Lag en vei inn i helsearbeid for folk som står utenfor arbeidslivet",
+     "gives": "Kommunen kaller dem selv en viktig ressurs.",
+     "costs": "Krever veiledning fra ansatte som har det travelt.",
+     "facts": [
+      "al-utenfor"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest formannskapets innstilling fra 25. november 2026, men ikke funnet vedtaket fra kommunestyrets møte 10. desember. Noe kan være endret.",
+  "At sparepengene ikke rekker, er vår utregning. Kommunen sier at resultatet for 2026 er usikkert.",
+  "Tidsplanen for skolebyggene er foreløpig, og tallene for eldre er en framskriving fra SSB."
+ ],
+ "own_facts": {
+  "al-buffer": {
+   "source": "al-mal",
+   "statement": "Kommunens disposisjonsfond, altså sparepengene, var litt over femti millioner kroner ved utgangen av 2025. Det er under kommunens eget mål.",
+   "quotes": [
+    "Kommunens disposisjonsfond pr. 31.12.2025 er kr 51,2 millioner, dvs. 4,8 % av driftsinntektene, eller kr 37,5 millioner under måltallet."
+   ]
+  },
+  "al-prog": {
+   "source": "al-okt",
+   "statement": "Kommunen venter et samlet merforbruk og netto tapte inntekter på over tjue millioner kroner i 2026. Det må dekkes av disposisjonsfondet. Tallet er usikkert.",
+   "quotes": [
+    "Samlet prognose for merforbruk og netto redusert inntekt utgjør kr 23,3 millioner, men det er fortsatt mye usikkerhet knyttet til årets resultat. Merforbruk må dekkes inn ved bruk av disposisjonsfond, og vil påvirke neste års budsjett og økonomiplanperioden."
+   ]
+  },
+  "al-hk": {
+   "source": "al-okt2",
+   "statement": "Helgeland Kraft betalte ut langt mindre i ordinært utbytte i 2026 enn kommunen hadde budsjettert med. Utbetalingen fra Havbruksfondet ventes å bli under halvparten av budsjettet.",
+   "quotes": [
+    "Det er budsjettert med kr 10 millioner i ordinært utbytte fra Helgelands Kraft A/S, men selskapet har kun utbetalt kr 2,5 millioner.",
+    "Prognosen for utbetaling er da kr 9,7 millioner mot budsjettert kr 26 millioner, som gir en samlet reduksjon på kr 16,3 millioner."
+   ]
+  },
+  "al-hk27": {
+   "source": "al-hoved",
+   "statement": "Forslaget til økonomiplan regner med fullt utbytte fra Helgeland Kraft hvert år. Eierne har vedtatt en strategi som skal gjøre utbyttet mer forutsigbart.",
+   "quotes": [
+    "Det er budsjettert med 10 millioner i årlig utbytte fra Helgelandskraft A/S. Det årlige utbyttet har variert tidligere år, men et flertall av eierkommunene har i 2025 vedtatt en strategi for utbyttegaranti slik at inntekten blir mer forutsigbar."
+   ]
+  },
+  "al-havbruk": {
+   "source": "al-hoved",
+   "statement": "Forslaget regner med mer enn dobbelt så mye fra Havbruksfondet i 2028 som i 2027, og høyest beløp i 2030. For 2027 og 2028 bygger anslaget på at det kommer mer fisk på dagens lokaliteter og en ny lokalitet.",
+   "quotes": [
+    "For 2027 og 2028 er det lagt til grunn en biomasseutvidelse på eksisterende lokalitet, samt en ny lokalitet. År Inntekter (1000 kr) 2027 8 200 2028 21 700 2029 8 200 2030 25 200"
+   ]
+  },
+  "al-fond27": {
+   "source": "al-innst",
+   "statement": "Formannskapets innstilling bruker over tjue millioner kroner av disposisjonsfondet i 2027, et mindre beløp i 2028 og rundt ti millioner kroner i 2029.",
+   "quotes": [
+    "Bruk av disposisjonsfond -21 789 -464 -22 253 -2 655 -383 -3 038 -9 754 -373 -10 127 0 -373 -373"
+   ]
+  },
+  "al-ndr": {
+   "source": "al-innst",
+   "statement": "I formannskapets innstilling er netto driftsresultat negativt i 2027, 2028 og 2029 og positivt i 2030.",
+   "quotes": [
+    "Netto driftsresultat 24 767 464 25 231 3 937 383 4 320 8 416 373 8 789 -22 731 373 -22 358"
+   ]
+  },
+  "al-skole": {
+   "source": "al-horing",
+   "statement": "Kommunen har sendt forslag om å legge ned Sandnes skole, gjøre Ura og Bjarnetjønna til skoler fra første til sjuende trinn og endre skolekretsene på høring. Fristen er 10. januar 2027.",
+   "quotes": [
+    "Høringsfristen er 10. januar 2027.",
+    "nedleggelse av Sandnes skole og endring av Ura og Bjarnetjønna til 1-7 skoler og"
+   ]
+  },
+  "al-skoledato": {
+   "source": "al-ref",
+   "statement": "Formannskapet skal behandle de nye skolekretsene 27. januar 2027 og kommunestyret 3. februar 2027.",
+   "quotes": [
+    "27. januar 2027 Behandling i formannskapet",
+    "3. februar 2027 Behandling i kommunestyret"
+   ]
+  },
+  "al-skolebud": {
+   "source": "al-ref",
+   "statement": "Budsjettet for 2027 forutsetter to barneskoler i sentrum i stedet for tre. Det betyr ikke nødvendigvis at alle elevene er flyttet i løpet av 2027.",
+   "quotes": [
+    "Kommunen opplyste at budsjettet for 2027 forutsetter en organisering med to skoler for 1.-7. trinn i sentrum i stedet for tre.",
+    "at alle elever fysisk er flyttet til nye skolelokaler i løpet av 2027."
+   ]
+  },
+  "al-bygg": {
+   "source": "al-ref",
+   "statement": "Etter den foreløpige planen er arbeidet på Bjarnetjønna skole ferdig i januar 2028 og på Ura skole sommeren 2028.",
+   "quotes": [
+    "Januar 2028 Foreløpig planlagt ferdigstillelse",
+    "Sommeren 2028 ombygging av Ura skole"
+   ]
+  },
+  "al-foreldre": {
+   "source": "al-ref",
+   "statement": "På møtet 15. desember 2026 var flere bekymret for at det var for lite informasjon til å gi gode høringssvar.",
+   "quotes": [
+    "Flere deltakere uttrykte bekymring for at det foreligger for lite informasjon til å kunne gi gode"
+   ]
+  },
+  "al-flytt": {
+   "source": "al-ref",
+   "statement": "Kommunen sier at tidspunktet for full gjennomføring er usikkert og avhenger av byggene.",
+   "quotes": [
+    "Kommunen opplyste at tidspunktet for full gjennomføring fortsatt er usikkert og avhenger av framdriften i de bygningsmessige tilpasningene."
+   ]
+  },
+  "al-trafikk": {
+   "source": "al-ref",
+   "statement": "På møtet var det bekymring for trafikken ved Bjarnetjønna skole, blant annet fordi det mangler gangfelt.",
+   "quotes": [
+    "Det ble særlig uttrykt bekymring for trafikksituasjonen ved Bjarnetjønna skole, blant annet knyttet til manglende gangfelt"
+   ]
+  },
+  "al-hall": {
+   "source": "al-vedt",
+   "statement": "Kommunedirektørens forslag har en idrettshall med klatrehall i 2027 og 2028. Den er størst på lista og står for rundt en tredel av investeringene fra 2027 til 2030. Planen regner også med tilskudd fra andre.",
+   "quotes": [
+    "Idrettshall med klatrehall | 572 | 20 000 | 90 615 | 58 000 | 0 | 0 | 148 615",
+    "Investeringer i varige driftsmidler | 102 749 | 93 472 | 201 695 | 148 309 | 51 976 | 35 100 | 437 080",
+    "Tilskudd fra andre | -4 804 | -3 780 | -53 500 | -30 580 | 0 | 0"
+   ]
+  },
+  "al-leie": {
+   "source": "al-opp",
+   "statement": "Forslaget regner med leieinntekter fra fylkeskommunen for den nye hallen fra 2028.",
+   "quotes": [
+    "Leieinntekter NFK - Ny hallLenke åpnes i sprettoppvindu | | OPPVEKST OG KULTUR | 0 | -1 230 | -2 460 | -2 460"
+   ]
+  },
+  "al-gjeld": {
+   "source": "al-analyse",
+   "statement": "Kommunens økonomiske analyse høsten 2026 sier at kommunen ikke bør øke den rentebærende gjelden nevneverdig.",
+   "quotes": [
+    "kommunen øke den rentebærende lånegjelda nevneverdig."
+   ]
+  },
+  "al-helse": {
+   "source": "al-okt",
+   "statement": "Helse og velferd ventes å bruke mer enn budsjettet i 2026. Merkostnadene er i hovedsak lønn, kjøp av sykehjemsplasser og sosialhjelp.",
+   "quotes": [
+    "Merkostnadene fordeler seg i hovedsak på sosialhjelp kr 1 million, kjøp av sykehjemsplasser kr 2,2 millioner og lønn kr 5,3 millioner."
+   ]
+  },
+  "al-stram": {
+   "source": "al-helsekap",
+   "statement": "Kommunen skriver at helse og velferd alt har stram drift, og at videre innsparing krever omstilling sammen med blant annet teknologi og kompetanse.",
+   "quotes": [
+    "Videre innsparing vil kreve strukturelle grep og omstilling, og kan medføre risiko for redusert tjenestekvalitet dersom det ikke kombineres med innovasjon, teknologi og kompetanseheving."
+   ]
+  },
+  "al-frisk": {
+   "source": "al-helsekap",
+   "statement": "Kommunen har flere forebyggende tiltak, blant annet Frisklivssentralen og dagsenter.",
+   "quotes": [
+    "Kommunen har etablert flere forebyggende tiltak, blant annet Frisklivssentralen og dagsenterdrift."
+   ]
+  },
+  "al-legevakt": {
+   "source": "al-helsekap",
+   "statement": "Alstahaug og Leirfjord samarbeider om legevakt.",
+   "quotes": [
+    "Det er legevaktsamarbeid mellom Alstahaug og Leirfjord."
+   ]
+  },
+  "al-samarbeid": {
+   "source": "al-helsekap",
+   "statement": "Leirfjord, Alstahaug, Herøy og Dønna har felles barnevern, med Leirfjord som vertskommune.",
+   "quotes": [
+    "Barnevernstjenesten ytre Helgeland er en interkommunal tjeneste med Leirfjord som vertskommune, og ivaretar barnevernsoppgavene for kommunene Leirfjord, Alstahaug, Herøy og Dønna."
+   ]
+  },
+  "al-vedl": {
+   "source": "al-pres",
+   "statement": "Kommunedirektøren la i oktober 2026 fram at vedlikeholdsbudsjettet må reduseres.",
+   "quotes": [
+    "Vedlikeholdsbudsjettet må reduseres med 2 millioner"
+   ]
+  },
+  "al-vedl2": {
+   "source": "al-pres",
+   "statement": "Kommunen skriver at for lite vedlikehold over tid kan gi høyere driftskostnader og større behov for investeringer.",
+   "quotes": [
+    "kan et for lavt vedlikeholdsnivå føre til økt verdiforringelse, høyere driftskostnader og større investeringsbehov."
+   ]
+  },
+  "al-kultur": {
+   "source": "al-inv",
+   "statement": "Det er funnet byggefeil på Kulturbadet, og fasaden må tas ned. Forslaget har også penger til blant annet rådhuset, Stamneshallen og Helgelandshallen.",
+   "quotes": [
+    "Det er avdekket byggefeil på kulturbadet, der det er for lite lufting bak fasadeplatene. Fasaden må tas ned",
+    "Utbedringer i henhold til tilstandsrapport etter påbegynt renovering i 2024.",
+    "Bør prioriteres for å unngå større skader."
+   ]
+  },
+  "al-hus": {
+   "source": "al-inv",
+   "statement": "Kommunen utreder et helsehus med korttidsplasser, legetjeneste, helsestasjon, hverdagsrehabilitering og frisklivssentral.",
+   "quotes": [
+    "Helsehuset skal samle sentrale helse- og omsorgstjenester under ett tak",
+    "12 Korttidsplasser med fleksibel bruk til rehabilitering",
+    "Fysioterapi, hverdagsrehabilitering og frisklivssentral med helsefremmende og forebyggende tilbud."
+   ]
+  },
+  "al-utenfor": {
+   "source": "al-forord",
+   "statement": "Kommunedirektøren skriver at mange i yrkesaktiv alder på Helgeland og i Alstahaug står utenfor arbeidslivet, og at de er en viktig ressurs.",
+   "quotes": [
+    "de som står utenfor arbeidslivet, er en viktig ressurs som må inkluderes"
+   ]
+  }
+ },
+ "own_sources": {
+  "al-mal": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjett 2027, kommunedirektørens forslag: Finansielle måltall",
+   "url": "https://pub.framsikt.net/2027/alstahaug/bm-2027-budsjett_2027_forslag_kom_dir#/generic/summary/f79cc05c-6c8e-4a7e-a2de-2196db6a08a3-cn",
+   "read_on": "2026-12-24"
+  },
+  "al-okt": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjettoppfølging per oktober 2026: Sammendrag",
+   "url": "https://pub.framsikt.net/2026/alstahaug/mr-202610-budsjettoppf_okt#/generic/summary/foreword-2",
+   "read_on": "2026-12-24"
+  },
+  "al-okt2": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjettoppfølging per oktober 2026: Økonomirapportering drift",
+   "url": "https://pub.framsikt.net/2026/alstahaug/mr-202610-budsjettoppf_okt#/generic/summary/centralstatusandintroduction",
+   "read_on": "2026-12-24"
+  },
+  "al-hoved": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjett 2027, kommunedirektørens forslag: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/alstahaug/bm-2027-budsjett_2027_forslag_kom_dir#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "al-innst": {
+   "publisher": "Alstahaug kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030, 25. november 2026",
+   "url": "https://www.alstahaug.kommune.no/download/18.92f14401a217c88b21c5/1795702084521/Formannskapets%20innstilling%20fra%20m%C3%B8te%20den%2025.11.2026.pdf",
+   "read_on": "2026-12-24"
+  },
+  "al-horing": {
+   "publisher": "Alstahaug kommune",
+   "title": "Høring: Ny skolestruktur i sentrum og nye skolekretsgrenser",
+   "url": "https://www.alstahaug.kommune.no/tjenester/barn-og-opplaering/arkiv-for-barn-og-opplaering/2026-11-10-horing---ny-skolestruktur-i-sentrum-og-nye-skolekretsgrenser",
+   "read_on": "2026-12-24"
+  },
+  "al-ref": {
+   "publisher": "Alstahaug kommune",
+   "title": "Referat fra informasjonsmøte om ny skolestruktur 15. desember 2026",
+   "url": "https://www.alstahaug.kommune.no/download/18.3ba80ba81a274159f6c977/1797422995312/Referat%20fra%20infom%C3%B8te%20i%20Kulturbadet%2015.12.26.pdf",
+   "read_on": "2026-12-24"
+  },
+  "al-vedt": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjett 2027, kommunedirektørens forslag: Bevilgningsoversikter",
+   "url": "https://pub.framsikt.net/2027/alstahaug/bm-2027-budsjett_2027_forslag_kom_dir#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "al-opp": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjett 2027, kommunedirektørens forslag: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/alstahaug/bm-2027-budsjett_2027_forslag_kom_dir#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-24"
+  },
+  "al-helsekap": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjett 2027, kommunedirektørens forslag: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/alstahaug/bm-2027-budsjett_2027_forslag_kom_dir#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-24"
+  },
+  "al-inv": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjett 2027, kommunedirektørens forslag: Investeringer",
+   "url": "https://pub.framsikt.net/2027/alstahaug/bm-2027-budsjett_2027_forslag_kom_dir#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "al-forord": {
+   "publisher": "Alstahaug kommune",
+   "title": "Budsjett 2027: Forord fra kommunedirektøren",
+   "url": "https://pub.framsikt.net/2027/alstahaug/bm-2027-budsjett_2027_forslag_kom_dir#/generic/summary/0d9c7f1c-136c-4bc1-b24a-86d1fcdad1cc-cn",
+   "read_on": "2026-12-24"
+  },
+  "al-analyse": {
+   "publisher": "Alstahaug kommune",
+   "title": "Kommunaløkonomisk analyse høst 2026",
+   "url": "https://www.alstahaug.kommune.no/download/18.3b3be8f21a18c46e9d58f/1793363558799/Kommunal%C3%B8konomisk%20analyse%20h%C3%B8st%202026.pdf",
+   "read_on": "2026-12-24"
+  },
+  "al-pres": {
+   "publisher": "Alstahaug kommune",
+   "title": "Kommunedirektørens presentasjon av budsjettet 28. oktober 2026",
+   "url": "https://www.alstahaug.kommune.no/download/18.61f044a31a18c741b241618/1793695226587/Presentasjon%20kommunestyret%2028.10.26.pdf",
+   "read_on": "2026-12-24"
+  }
+ }
+}
