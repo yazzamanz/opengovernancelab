@@ -3,7 +3,8 @@
     python -m hazard_map make --out FOLDER [--before FILE] [--cache FOLDER] [--minutes N]
     python -m hazard_map read --out FOLDER [--address URL]
 
-**make** is run by the workflow ``hazard-map``, once a week. It asks NVE, Kartverket, Udir and Brønnøysundregistrene, and writes one file,
+**make** is run by the workflow ``hazard-map``, once a week. It asks NVE, Kartverket, Udir, Brønnøysundregistrene, DSB,
+Avinor, Bane NOR and Statens vegvesen, and writes one file,
 ``hazard_map.jsonl.gz``: a first line about the whole, one line for each kommune, and last what NVE's coarse maps answered, which the
 next run is given with ``--before`` so that an answer less than ``OLD_COARSE`` days old for the same points is not asked for again.
 
@@ -19,6 +20,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import math
 import sys
 import time
 import urllib.error
@@ -29,7 +31,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
-from . import __version__, base, geo, registers, web, zones
+from . import __version__, base, geo, infrastructure, registers, web, zones
 
 STORED = "https://github.com/yazzamanz/opengovernancelab/releases/download/hazard-map/hazard_map.jsonl.gz"
 FILE = "hazard_map.jsonl.gz"
@@ -39,6 +41,9 @@ MARGIN = 400.0
 DRAWN = 8.0  # metres: how much a zone's line may be moved where it is drawn
 HAZARDS = ("flood", "surge", "slide", "clay")
 STATES = ("in", "beyond", "near", "coarse", "open", "unknown", "clear")
+KINDS = ("school", "nursing_home", "hospital", "fire_station", "police", "town_hall", "airport")
+LEAST = {"school": 2800, "nursing_home": 650, "hospital": 60, "fire_station": 550, "police": 150, "town_hall": 300, "airport": 38}  # fewer than this, and a source has not answered in full
+LEAST_KM = {"rail": 3500, "road": 8000}
 SOURCES = [
     {"id": "nve-flomsoner", "publisher": "NVE", "title": "Flomsoner", "url": "https://kartkatalog.geonorge.no/metadata/flomsoner/e95008fc-0945-4d66-8bc9-e50ab3f50401", "licence": "NLOD"},
     {"id": "nve-skred", "publisher": "NVE", "title": "Faresonekart for skred i bratt terreng", "url": "https://kartkatalog.geonorge.no/metadata/faresonekart-for-skred-i-bratt-terreng/d4a61153-3a21-4593-900c-1587b5b1c42d", "licence": "NLOD"},
@@ -49,6 +54,15 @@ SOURCES = [
     {"id": "kartverket-n250", "publisher": "Kartverket", "title": "N250 Kartdata (bakgrunnskartet)", "url": "https://kartkatalog.geonorge.no/metadata/n250-kartdata/442cae64-b447-478d-b384-545bc1d9ab48", "licence": "CC BY 4.0"},
     {"id": "udir-nsr", "publisher": "Utdanningsdirektoratet", "title": "Nasjonalt skoleregister", "url": "https://nsr.udir.no/", "licence": None},
     {"id": "brreg", "publisher": "Brønnøysundregistrene", "title": "Enhetsregisteret, sykehjemstjenester", "url": "https://data.brreg.no/enhetsregisteret/oppslag/underenheter?naeringskode=87.102", "licence": "NLOD"},
+    {"id": "brreg-sykehus", "publisher": "Brønnøysundregistrene", "title": "Enhetsregisteret, somatiske sykehus", "url": "https://data.brreg.no/enhetsregisteret/oppslag/underenheter?naeringskode=86.101", "licence": "NLOD"},
+    {"id": "brreg-politi", "publisher": "Brønnøysundregistrene", "title": "Enhetsregisteret, politi", "url": "https://data.brreg.no/enhetsregisteret/oppslag/underenheter?naeringskode=84.240", "licence": "NLOD"},
+    {"id": "brreg-kommuner", "publisher": "Brønnøysundregistrene", "title": "Enhetsregisteret, kommuner", "url": "https://data.brreg.no/enhetsregisteret/oppslag/enheter?organisasjonsform=KOMM", "licence": "NLOD"},
+    {"id": "dsb-brannstasjoner", "publisher": "DSB", "title": "Brannstasjoner", "url": "https://kartkatalog.geonorge.no/metadata/brannstasjoner/0ccce81d-a72e-46ca-8bd9-57b362376485", "licence": "NLOD"},
+    {"id": "avinor-lufthavn", "publisher": "Avinor", "title": "Lufthavn-punkt Avinor", "url": "https://kartkatalog.geonorge.no/metadata/lufthavn-punkt-avinor/22485273-dc0c-4484-a8be-357105d65689", "licence": None},
+    {"id": "banenor-banenettverk", "publisher": "Bane NOR", "title": "Jernbane, banenettverk", "url": "https://kartkatalog.geonorge.no/metadata/jernbane-banenettverk/c3da3591-cded-4584-a4b1-bc61b7d1f4f2", "licence": "NLOD"},
+    {"id": "vegvesen-nvdb", "publisher": "Statens vegvesen", "title": "Nasjonal vegdatabank, europaveier og riksveier", "url": "https://dataut.vegvesen.no/dataset/nasjonal-vegdatabank", "licence": "NLOD"},
+    {"id": "nve-nettanlegg", "publisher": "NVE", "title": "Nettanlegg utbygd (bare antallet for hele landet)", "url": "https://kartkatalog.geonorge.no/metadata/nettanlegg-utbygd/9f71a24b-9997-409f-8e42-ce6f0c62e073", "licence": "NLOD"},
+    {"id": "dsb-kritiske-funksjoner", "publisher": "DSB", "title": "Samfunnets kritiske funksjoner (2016)", "url": "https://www.dsb.no/siteassets/rapporter-og-publikasjoner/rapporter/kiks-2_januar.pdf", "licence": None},
 ]
 
 
@@ -94,10 +108,10 @@ def judge_all(places: Sequence[dict[str, Any]], judge: zones.Judge, before: Mapp
 
 
 def tally(places: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """How many schools and nursing homes are in each state, for each hazard, how many are in a zone of any kind (and the pupils of
+    """How many of each kind of place are in each state, for each hazard, how many are in a zone of any kind (and the pupils of
     those schools, as Udir has them), and how many stand where a coarse map says there can be danger and nobody has surveyed the place in full."""
     out: dict[str, Any] = {}
-    for kind in ("school", "nursing_home"):
+    for kind in KINDS:
         own = [p for p in places if p["kind"] == kind]
         inside = [p for p in own if any(h["state"] == "in" for h in p["hazards"].values())]
         out[kind] = {"all": len(own), "in_any": len(inside), "pupils_in": sum(p.get("pupils") or 0 for p in inside),
@@ -107,14 +121,33 @@ def tally(places: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def assemble(whole: Mapping[str, Any], places: Sequence[Mapping[str, Any]], nve: Mapping[str, Any], surge: Mapping[str, Any], meta: Mapping[str, Any], lost: Sequence[Mapping[str, Any]] = ()) -> list[dict[str, Any]]:
-    """The lines of the file: the whole country, and each kommune."""
+def whole_lines(rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """The rows of each railway line and road, added up over the kommuner it goes through."""
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in rows:
+        whole = out.setdefault((row["kind"], row["name"]), {"kind": row["kind"], "name": row["name"]})
+        for key, value in row.items():
+            if key not in ("kind", "name", "kommune"):
+                whole[key] = whole.get(key, 0) + value
+    return [out[key] for key in sorted(out)]
+
+
+def assemble(whole: Mapping[str, Any], places: Sequence[Mapping[str, Any]], nve: Mapping[str, Any], surge: Mapping[str, Any], meta: Mapping[str, Any], lost: Sequence[Mapping[str, Any]] = (),
+             network: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
+    """The lines of the file: the whole country, and each kommune. ``network`` is what ``read_network`` gives: the railway and the main roads."""
+    network = network or {"rows": [], "exposed": [], "rail": [], "power": None}
     drawn = zones.display({"flood": [*nve["flood"]["20"], *nve["flood"]["200"], *nve["flood"]["200k"]], "flood_rare": [*nve["flood"]["1000"], *nve["flood"]["1000k"]],
                            "slide": [r for rows in nve["slide"].values() for r in rows], "clay": nve["clay"], "surge": [r for rows in surge.values() for r in rows]}, DRAWN)
     mapped = zones.display({"flood": nve["flood_mapped"], "slide": nve["slide_mapped"]}, 25.0)
     of: dict[str, list[Mapping[str, Any]]] = {}
     for p in places:
         of.setdefault(p["kommune"], []).append(p)
+    rows_of: dict[str, list[dict[str, Any]]] = {}
+    for row in network["rows"]:
+        rows_of.setdefault(row["kommune"], []).append({k: v for k, v in row.items() if k != "kommune"})
+    exposed_of: dict[str, list[Any]] = {}
+    for code, kind, hazard, line in network["exposed"]:
+        exposed_of.setdefault(code, []).append((kind, hazard, line))
     lines = []
     for code, entry in sorted(whole["kommuner"].items()):
         own = of.get(code, [])
@@ -125,10 +158,14 @@ def assemble(whole: Mapping[str, Any], places: Sequence[Mapping[str, Any]], nve:
         def cut(rows: Sequence[tuple[geo.Box, Any]]) -> list[list[list[int]]]:
             return [[geo.flat(r, origin) for r in rings] for at, rings in rows if geo.meet(at, box)]
         lines.append({"code": code, "name": entry["name"], "size": [round(box[2] - box[0]), round(box[3] - box[1])], "origin": [int(box[0]), int(box[1])], "outline": [geo.flat(r, origin) for r in entry["rings"]],
-                      "base": base.of_kommune(whole, box), "zones": {name: cut(rows) for name, rows in drawn.items()}, "mapped": {name: cut(rows) for name, rows in mapped.items()},
+                      "base": {**base.of_kommune(whole, box), "rail": [geo.flat(line, origin) for at, line in network["rail"] if geo.meet(at, box)]},
+                      "network": rows_of.get(code, []), "exposed": [[kind, hazard, geo.flat(line, origin)] for kind, hazard, line in exposed_of.get(code, [])], "zones": {name: cut(rows) for name, rows in drawn.items()}, "mapped": {name: cut(rows) for name, rows in mapped.items()},
                       "places": [{"id": p["id"], "kind": p["kind"], "name": p["name"], "others": p["others"], "pupils": p.get("pupils"), "from_building": p["from_building"], "at": [[round(x - box[0]), round(y - box[1])] for x, y in sorted(p["points"])],
                                   "hazards": p["hazards"]} for p in sorted(own, key=lambda p: (p["kind"], p["name"], p["id"]))], "tally": tally(own), "lost": [{"kind": p["kind"], "name": p["name"]} for p in lost if p["kommune"] == code]})
-    country = {**meta, "without_place": {kind: sum(p["kind"] == kind for p in lost) for kind in ("school", "nursing_home")}, "tally": tally(places), "kommuner": [{"code": line["code"], "name": line["name"], "at": [line["origin"][0] + line["size"][0] // 2, line["origin"][1] + line["size"][1] // 2], "tally": line["tally"]} for line in lines],
+    country = {**meta, "without_place": {kind: sum(p["kind"] == kind for p in lost) for kind in KINDS}, "tally": tally(places), "kommuner": [{"code": line["code"], "name": line["name"], "at": [line["origin"][0] + line["size"][0] // 2, line["origin"][1] + line["size"][1] // 2], "tally": line["tally"],
+               "network_in": {kind: sum(row["any"] for row in line["network"] if row["kind"] == kind) for kind in infrastructure.LINES}} for line in lines],
+               "network": whole_lines(network["rows"]), "power": network["power"],
+               "exposed": [[hazard, geo.flat(geo.simplify(line, 60.0), (0, 0))] for _, _, hazard, line in network["exposed"] if len(line) > 1 and math.dist(line[0], line[-1]) > 200],
                "in_zone": [[round(p["points"][0][0]), round(p["points"][0][1]), p["kind"], p["kommune"], [h for h in HAZARDS if p["hazards"][h]["state"] == "in"]] for p in places if any(h["state"] == "in" for h in p["hazards"].values())],
                "outline": [geo.flat(r, (0, 0)) for entry in whole["kommuner"].values() for ring in entry["rings"] if (r := geo.simple_ring(ring, 1500.0)) and geo.area_of(r) > 2e7]}
     return [country, *lines]
@@ -140,24 +177,37 @@ def checks(lines: Sequence[Mapping[str, Any]], before: Mapping[str, Any] | None)
     wrong = []
     if len(kommuner) != 357:
         wrong.append(f"{len(kommuner)} kommuner, not 357")
-    for kind, least in (("school", 2800), ("nursing_home", 650)):
+    for kind, least in LEAST.items():
         if country["tally"][kind]["all"] < least:
             wrong.append(f"only {country['tally'][kind]['all']} of {kind}")
     if country["tally"]["school"]["in_any"] == 0 or any(not country["tally"]["school"][h].get("in") for h in HAZARDS):
         wrong.append("a hazard with no school in any zone: the zones were not read")
-    everyone = sum(country["tally"][k]["all"] for k in ("school", "nursing_home"))
-    silent = sum(country["tally"][k][h].get("unknown", 0) for k in ("school", "nursing_home") for h in HAZARDS)
+    for kind, least_km in LEAST_KM.items():
+        if (km := sum(row["metres"] for row in country["network"] if row["kind"] == kind) / 1000) < least_km:
+            wrong.append(f"only {km:.0f} km of {kind}")
+    if not country["power"] or country["power"]["all"] < 1000:
+        wrong.append("the transformer stations were not read")
+    everyone = sum(country["tally"][k]["all"] for k in KINDS)
+    silent = sum(country["tally"][k][h].get("unknown", 0) for k in KINDS for h in HAZARDS)
     if silent > everyone * 0.1:
         wrong.append(f"the coarse maps did not answer {silent} times")
     if len({p["id"] for line in kommuner for p in line["places"]}) != everyone:
-        wrong.append("a school or nursing home is in no kommune on the map, or in two")
+        wrong.append("a place is in no kommune on the map, or in two")
     if before:
-        for kind in ("school", "nursing_home"):
+        for kind in (k for k in KINDS if k in before["tally"]):  # a file from before a kind was added has nothing to say of it
             for name in ("all", "in_any"):
                 now, had = country["tally"][kind][name], before["tally"][kind][name]
-                if now < had * 0.8:
+                if now < had * 0.8 and had - now > 3:  # of the kinds there are few of, one or two can go without anything being wrong
                     wrong.append(f"{kind} {name}: {now}, and {had} last time")
     return wrong
+
+
+def read_network(whole: Mapping[str, Any], nve: Mapping[str, Any], cache: Path | None) -> dict[str, Any]:
+    where = infrastructure.Kommuner(whole)
+    rail, roads = infrastructure.railway(where, cache=cache), infrastructure.main_roads(cache=cache)
+    rows, exposed = infrastructure.held([*rail, *roads], nve, where)
+    thin = base.joined([(None, "rail", row["line"]) for row in rail])
+    return {"rows": rows, "exposed": exposed, "rail": [(at, line) for at, _, line in thin], "power": infrastructure.power_stations(nve, cache=cache)}
 
 
 def pack(lines: Sequence[Mapping[str, Any]], answers: Mapping[str, Any]) -> bytes:
@@ -188,18 +238,26 @@ def make(out: Path, before: Path | None, cache: Path | None, minutes: float, tod
     say(f"{len(schools)} schools, {len(lost_schools)} without a place")
     homes, lost_homes = registers.nursing_homes()
     say(f"{len(homes)} nursing homes, {len(lost_homes)} addresses not found")
-    stock = registers.buildings([t for lists in registers.TYPES.values() for types in lists for t in types], cache=cache)
-    places = [*schools, *homes]
-    alone = registers.give_buildings(places, stock)
     whole = base.read(cache)
+    where = infrastructure.Kommuner(whole)
+    halls, lost_halls = infrastructure.town_halls()
+    hospitals, lost_hospitals = infrastructure.hospitals()
+    police, lost_police = infrastructure.police_stations()
+    fire, airports = infrastructure.fire_stations(where, cache=cache), infrastructure.airports(where, cache=cache)
+    say(f"{len(hospitals)} hospitals, {len(fire)} fire stations, {len(police)} police stations, {len(halls)} town halls, {len(airports)} airports; {len(lost_halls) + len(lost_hospitals) + len(lost_police)} addresses not found")
+    stock = registers.buildings([t for lists in registers.TYPES.values() for types in lists for t in types], cache=cache)
+    places = [*schools, *homes, *hospitals, *fire, *police, *halls, *airports]
+    alone = registers.give_buildings(places, stock)
     say(f"{len(stock)} buildings, {alone} of them near no school or nursing home in the registers; {len(whole['kommuner'])} kommuner")
     nve = zones.read_nve(cache=cache)
     surge = zones.read_surge([p for place in places for p in place["points"]])
     say(f"zones read; {sum(map(len, surge.values()))} storm surge areas hold a building")
     known = judge_all(places, zones.Judge(nve, surge), answers, today, minutes, say=say)
+    network = read_network(whole, nve, cache)
+    say(f"railway and roads: {len(network['exposed'])} stretches in a zone")
     meta = {"read_on": today, "made_by": f"hazard_map {__version__}", "sources": SOURCES, "near_metres": zones.NEAR, "reach_metres": registers.REACH, "drawn_metres": DRAWN,
             "buildings_alone": alone}
-    lines = assemble(whole, places, nve, surge, meta, [*lost_schools, *lost_homes])
+    lines = assemble(whole, places, nve, surge, meta, [*lost_schools, *lost_homes, *lost_hospitals, *lost_police, *lost_halls], network)
     if wrong := checks(lines, first):
         print("error: " + "; ".join(wrong) + ". Nothing is written.", file=sys.stderr)
         return 1

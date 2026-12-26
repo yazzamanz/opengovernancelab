@@ -21,7 +21,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from hazard_map import geo, registers, web, zones
+from hazard_map import geo, infrastructure, registers, web, zones
 from hazard_map.__main__ import FILE, HAZARDS, STORED, assemble, checks, judge_all, pack, read, tally, unpack
 from ogl_publish.export import ExportError, _hazard_files, _Writer, export
 from ogl_publish.store import load
@@ -135,9 +135,9 @@ def test_buildings_go_to_the_nearest_place_of_their_kind_and_without_one_the_add
     assert a["points"] == [(100.0, 0.0)] and a["from_building"] and b["points"] == [(400.0, 0.0)] and not b["from_building"] and not home["from_building"] and left == 1
 
 
-def file_of(places: list[dict]) -> list[dict]:
+def file_of(places: list[dict], network: dict | None = None) -> list[dict]:
     whole = {"kommuner": {"4032": {"name": "Fyresdal", "rings": square(-2000, -2000, 9000)}}, "sea": [], "lakes": [], "built": [], "roads": [], "names": [(10.0, 10.0, 1, "Prøvebygda")]}
-    return assemble(whole, places, NVE, SURGE, {"read_on": "2026-12-26", "sources": [], "near_metres": 50}, [{"kind": "nursing_home", "name": "Hjemmet uten adresse", "kommune": "4032"}])
+    return assemble(whole, places, NVE, SURGE, {"read_on": "2026-12-26", "sources": [], "near_metres": 50}, [{"kind": "nursing_home", "name": "Hjemmet uten adresse", "kommune": "4032"}], network)
 
 
 def test_the_file_counts_each_place_once_and_can_be_read_again():
@@ -183,6 +183,77 @@ def test_the_export_writes_a_file_for_the_country_and_one_for_each_kommune(tmp_p
         _hazard_files(tmp_path / FILE, _Writer(tmp_path / "other"))
 
 
+# ---- critical infrastructure (issue #820) ----
+
+LAND = {"kommuner": {"4032": {"name": "Fyresdal", "rings": square(-2000, -2000, 9000)}}}
+
+
+def line(kind: str, name: str, *points: tuple[float, float], medium: str | None = None) -> dict:
+    return {"kind": kind, "name": name, "kommune": "4032" if kind == "road" else None, "medium": medium, "line": list(points)}
+
+
+def network_of(*lines: dict) -> dict:
+    rows, exposed = infrastructure.held(lines, NVE, infrastructure.Kommuner(LAND))
+    return {"rows": rows, "exposed": exposed, "rail": [(geo.box_of([row["line"]]), row["line"]) for row in lines if row["kind"] == "rail"], "power": {"all": 7, "flood": 2, "slide": 0, "clay": 1, "in_any": 3}}
+
+
+def test_the_metres_of_a_line_in_a_zone_are_counted_without_the_tunnels_and_what_is_not_mapped_is_known():
+    made = network_of(line("rail", "Prøvebanen", (-500, 100), (1500, 100)), line("rail", "Prøvebanen", (1500, 100), (1600, 100), medium="U"), line("road", "E1", (3000, 3000), (4000, 3000)))
+    rail, road = made["rows"]
+    assert (rail["kommune"], rail["metres"], rail["tunnel"], rail["flood"], rail["any"]) == ("4032", 2100, 100, 210, 210)   # the 200 year flood with the climate of 2100, and not the one of 1000 years
+    assert rail["flood_mapped"] == 2000 and road["flood_mapped"] == 0 and road["any"] == 0
+    ((code, kind, hazard, drawn),) = made["exposed"]
+    assert (code, kind, hazard) == ("4032", "rail", "flood") and drawn[0][0] == pytest.approx(0, abs=10) and drawn[-1][0] == pytest.approx(210, abs=10)
+
+
+def test_quick_answers_for_many_places_in_a_box_are_the_same_as_the_slow_ones():
+    rings = [square(0, 0, 100)[0], square(20, 20, 30)[0], [(150, 0), (300, 80), (160, 190)]]
+    box = (10.0, 10.0, 250.0, 120.0)
+    sides = geo.facing(rings, box)
+    assert all(geo.crossed((x, y), sides) == geo.inside((x, y), rings) for x in range(10, 251, 7) for y in range(10, 121, 7))
+
+
+def test_nothing_about_one_transformer_station_leaves_the_connector(tmp_path: Path):
+    at = "".join(f'<wfs:member><app:EL_Transformatorstasjon xmlns:app="x"><app:navn>HEMMELIG {i}</app:navn><gml:pos>{x} {x}</gml:pos></app:EL_Transformatorstasjon></wfs:member>' for i, x in enumerate((50, 650, 3000)))
+    body = f'<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:gml="http://www.opengis.net/gml/3.2">{at}</wfs:FeatureCollection>'.encode()
+    counts = infrastructure.power_stations(NVE, lambda address, timeout: body)
+    assert counts == {"all": 3, "flood": 1, "slide": 0, "clay": 1, "in_any": 2}
+    lines = file_of([], {**network_of(), "power": counts})
+    assert lines[0]["power"] == counts and "power" not in lines[1] and "HEMMELIG" not in json.dumps(lines)
+
+
+def test_nobody_who_is_registered_under_their_own_name_is_taken_for_a_hospital_or_the_police():
+    names = ["KARI OG OLA NORDMANN", "BYEN SYKEHUS HF SOMATIKK", "BYEN SYKEHUS HF ADMINISTRASJON", "SYKEHUSINNKJØP HF BYEN", "BYEN POLITISTASJON", "POLITIETS FELLESTJENESTER BYEN POLITISTASJON", "NAMSFOGDEN I BYEN"]
+
+    def get(url: str) -> dict:
+        code = "86.101" if "86.101" in url else "84.240"
+        return {"_embedded": {"underenheter": [{"organisasjonsnummer": str(i), "navn": n, "naeringskode1": {"kode": code}, "beliggenhetsadresse": {"kommunenummer": "4032"}} for i, n in enumerate(names)]}, "page": {"totalPages": 1}}
+    assert [p["name"] for p in infrastructure.hospitals(get)[1]] == ["Byen sykehus HF"] and [p["name"] for p in infrastructure.police_stations(get)[1]] == ["Byen politistasjon"]
+
+
+def test_a_piece_of_railway_belongs_to_its_line():
+    assert [infrastructure.rail_name(n) for n in ("Rørosbanen spor mot Solørbanen", "Østfoldbanen vestre linje spor mot østre linje", "Flåmsbana", "Oslo S mot Follobanen", None)] == ["Rørosbanen", "Østfoldbanen vestre linje", "Flåmsbana", "Spor ved Oslo S og Alnabru", "Andre spor"]
+
+
+def test_a_storm_surge_question_that_runs_out_of_time_is_asked_in_halves():
+    asked = []
+
+    def fetch(address: str) -> bytes:
+        asked.append(address.count("gml%3APoint+"))
+        if asked[-1] > 5:
+            raise web.SourceError("timed out")
+        return b"<wfs:FeatureCollection xmlns:wfs='http://www.opengis.net/wfs/2.0'/>"
+    assert zones.read_surge([(float(i), 0.0) for i in range(12)], fetch, 1) == {level: [] for level in zones.SURGE_LAYERS}
+    assert max(asked) == 12 and asked.count(3) == 4 * 4
+    with pytest.raises(web.SourceError):
+        zones.read_surge([(0.0, 0.0)], lambda address: (_ for _ in ()).throw(web.SourceError("down")), 1)
+
+
+def test_what_must_work_in_a_crisis_is_held_against_the_rarer_flood_and_a_town_hall_is_an_office():
+    (fire, hall), _ = judged(place("brann", (300, 300), kind="fire_station"), place("rådhus", (300, 300), kind="town_hall"))
+    assert (fire["hazards"]["flood"]["state"], hall["hazards"]["flood"]["state"]) == ("in", "beyond")
+
+
 def test_a_ring_is_thinned_and_cut_without_losing_what_is_inside():
     ring = square(0, 0, 100)[0]
     assert geo.inside((50, 50), [ring]) and not geo.inside((150, 50), [ring])
@@ -191,7 +262,7 @@ def test_a_ring_is_thinned_and_cut_without_losing_what_is_inside():
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to draw the page")
 def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when_there_is_no_map(tmp_path: Path):
-    lines = file_of(judged(place("Skolen i sonen", (10, 10)), place("Skolen ingen har kartlagt", (3000, 3000)))[0])
+    lines = file_of(judged(place("Skolen i sonen", (10, 10)), place("Skolen ingen har kartlagt", (3000, 3000)), place("Prøve brannstasjon", (20, 20), kind="fire_station"))[0], network_of(line("rail", "Prøvebanen", (-500, 100), (1500, 100)), line("road", "E1", (3000, 3000), (4000, 3000))))
     (tmp_path / FILE).write_bytes(pack(lines, {}))
     export(load(with_briefs(tmp_path, *alternatives()).write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", ROOT / "site" / "portal", hazard_map=tmp_path / FILE)
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp_path / "dist")))
@@ -204,6 +275,10 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
         return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", main[:main.index("</main>")])))
     try:
         one, country = words("farekart/4032"), words("farekart")
+        for name in ("farekart.json", "farekart/4032.json"):   # the file from the last run before the infrastructure was read
+            kept = json.loads((tmp_path / "dist/data" / name).read_text("utf-8"))
+            (tmp_path / "dist/data" / name).write_text(json.dumps({k: v for k, v in kept.items() if k not in ("network", "exposed", "power")}), "utf-8")
+        old, old_country = words("farekart/4032"), words("farekart")
         for name in ("farekart.json", "farekart/4032.json"):
             (tmp_path / "dist/data" / name).unlink()
         without = words("farekart")
@@ -216,6 +291,9 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
     assert one.count("Forslag fra KI") >= 2 and "Ikke validert" in one and "Taler for" in one and "Taler mot" in one
     assert "1 skole og 0 sykehjem i Norge ligger i en faresone." in country and "«Ikke kartlagt» betyr ikke trygt." in country
     assert "Mangler på kartet" in one and "Hjemmet uten adresse (sykehjem)" in one and "1 skoler og sykehjem er ikke med" in country
+    assert "Viktig infrastruktur: 1 brannstasjon og 0,2 km jernbane ligger i en kartlagt faresone." in one and "Vei og jernbane i faresoner" in one and "tallene er et minstemål" in one
+    assert "Kraftforsyning 3 av 7 transformatorstasjoner Vi sier ikke hvilke eller hvor." in country and "Elektroniske kommunikasjonsnett og -tjenester Vises ikke." in country and "Hva de nasjonale risikoanalysene sier" in country
+    assert "1 skole i Fyresdal ligger i en faresone" in old and "Viktig infrastruktur" not in old + old_country and "1 skole og 0 sykehjem i Norge" in old_country
     assert "Farekartet er ikke med på siden akkurat nå." in without and "ligger i en faresone" not in without
 
 

@@ -5,7 +5,7 @@ Two kinds of maps are kept apart all the way to the reader:
 * **Mapped zones.** Somebody has calculated or surveyed the place. NVE also publishes which areas have been mapped, so "outside the zone"
   and "never mapped" are two answers and not one.
 * **Coarse maps** (NVE's aktsomhetskart). Made by a computer for the whole country from the terrain. A place in one is to be looked into. They are too
-  large to fetch, so each school and nursing home is asked for by its own points.
+  large to fetch, so each place is asked for by its own points.
 """
 
 from __future__ import annotations
@@ -37,8 +37,11 @@ COARSE = {"flood": {"flom": ("Flomaktsomhet", 1)}, "clay": {"kvikkleire": ("Kvik
 
 # How rare an event the building rules ask a NEW building of this kind to stand (TEK17 §§ 7-2 and 7-3, with DiBK's guidance: a school is in flood class F2
 # and a nursing home in F3; both are in landslide class S3). The rules do not apply to a building that already stands; they are used as the yardstick.
-ASKED = {"school": {"flood": ("20", "200", "200k"), "surge": ("200", "200k"), "slide": ("100", "1000", "5000")},
-         "nursing_home": {"flood": ("20", "200", "200k", "1000", "1000k"), "surge": ("200", "200k", "1000", "1000k"), "slide": ("100", "1000", "5000")}}
+# The same guidance puts hospitals, fire stations, police stations and other infrastructure of great importance to society in F3, and an office building,
+# which a town hall is, in F2. A building that decides preparedness for a region or the country is not to stand in a flood zone at all.
+F2 = {"flood": ("20", "200", "200k"), "surge": ("200", "200k"), "slide": ("100", "1000", "5000")}
+F3 = {"flood": (*F2["flood"], "1000", "1000k"), "surge": (*F2["surge"], "1000", "1000k"), "slide": F2["slide"]}
+ASKED = {"school": F2, "nursing_home": F3, "hospital": F3, "fire_station": F3, "police": F3, "town_hall": F2, "airport": F3}
 NEAR = 50.0  # metres: a building is one point here, so its walls can stand in a zone that the point is beside
 
 Query = Callable[[str, Mapping[str, Any]], Any]
@@ -97,6 +100,16 @@ def read_surge(points: Sequence[geo.Point], fetch: Callable[..., bytes] = web.fe
     """The storm surge areas that hold one of the points, for each level. The whole country is four gigabytes, so only these are asked for."""
     batch = 20
 
+    def requests(level: str, some: Sequence[geo.Point]) -> list[bytes]:
+        """The answer, in halves when the service could not give it in one: some areas are very large, and it then runs out of time."""
+        try:
+            return [request(level, some)]
+        except web.SourceError:
+            if len(some) == 1:
+                raise
+            half = len(some) // 2
+            return [*requests(level, some[:half]), *requests(level, some[half:])]
+
     def request(level: str, some: Sequence[geo.Point]) -> bytes:
         holds = "".join(f'<fes:Intersects><fes:ValueReference>app:område</fes:ValueReference><gml:Point gml:id="p{i}" srsName="urn:ogc:def:crs:EPSG::25833"><gml:pos>{x:.1f} {y:.1f}</gml:pos></gml:Point></fes:Intersects>'
                         for i, (x, y) in enumerate(some))
@@ -109,9 +122,10 @@ def read_surge(points: Sequence[geo.Point], fetch: Callable[..., bytes] = web.fe
     jobs = [(level, ordered[i:i + batch]) for level in SURGE_LAYERS for i in range(0, len(ordered), batch)]
     found: dict[str, dict[str, Any]] = {level: {} for level in SURGE_LAYERS}
     with ThreadPoolExecutor(at_once) as pool:
-        for (level, _), answer in zip(jobs, pool.map(lambda job: request(*job), jobs)):
-            for node in gml.features(io.BytesIO(answer), frozenset({SURGE_LAYERS[level]})):
-                found[level][gml.word(node, "lokalId")] = (gml.lines(node), {})
+        for (level, _), answers in zip(jobs, pool.map(lambda job: requests(*job), jobs)):
+            for answer in answers:
+                for node in gml.features(io.BytesIO(answer), frozenset({SURGE_LAYERS[level]})):
+                    found[level][gml.word(node, "lokalId")] = (gml.lines(node), {})
     return {level: [rows[name] for name in sorted(rows)] for level, rows in found.items()}
 
 
@@ -160,7 +174,7 @@ class Judge:
         if close:
             return {"state": "near", "level": min(close)[1], "metres": round(min(close)[0]), **out}, []
         # Mapped in full: somebody looked at events as rare as the yardstick asks about, here.
-        rarest = {"5000"} if hazard == "slide" else {"1000", "1000k"} if kind == "nursing_home" else {"200", "200k", "1000", "1000k"}
+        rarest = {"5000"} if hazard == "slide" else {"1000", "1000k"} if ASKED[kind] is F3 else {"200", "200k", "1000", "1000k"}
         open_ = [p for p in points if not any(a["levels"] & rarest for a in self.mapped[hazard].holding(p))]
         partly = any(self.mapped[hazard].holding(p) for p in open_)
         return {"state": "clear" if not open_ else "open", **({"partly": True} if partly else {}), **out}, open_
