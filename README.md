@@ -2,7 +2,7 @@
 
 Open Governance Lab — an open-source, AI-driven, human-in-the-loop policy stack. It connects official data (stats & laws), runs transparent simulations, checks legal/equity constraints, and provides an open UI for proposals, evidence, and critique — closing the loop via Outcome Accounts and Decision Records. Deployable anywhere: inject laws and regulations, hook up your stats, and go governance.
 
-**See it running:** [forvaltningstvilling.no](https://forvaltningstvilling.no), the portal "Lovgraf Norge" (in Norwegian). It is a private initiative, not a public body's service, started and owned by [Jan Eivind Raa Danielsen](https://www.linkedin.com/in/danielsenconsulting).
+**See it running:** [forvaltningstvilling.no](https://forvaltningstvilling.no), the portal "Forvaltningstvilling Norge" (in Norwegian). It is a private initiative, not a public body's service, started and owned by [Jan Eivind Raa Danielsen](https://www.linkedin.com/in/danielsenconsulting).
 
 **Want to help?** You are welcome, by hand or with your own coding agent.
 
@@ -12,6 +12,7 @@ Open Governance Lab — an open-source, AI-driven, human-in-the-loop policy stac
 | Check drafts in a field you know, such as law or kommune services | [CONTRIBUTING.md, section 2](CONTRIBUTING.md#2-review-the-drafts-if-you-know-the-field) |
 | Take a task | Issues marked [`agent-ready`](https://github.com/yazzamanz/opengovernancelab/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready), and how to do one: [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Point your coding agent at a task | [AGENTS.md](AGENTS.md) |
+| Start the same in your own country | [docs/adopt](docs/adopt/README.md): what to take over, what to replace, and how the agents work |
 
 Code, issues and pull requests are in English. Text on the portal is in Norwegian (bokmål); if you do not write Norwegian, say so in the pull request and we help with the wording.
 

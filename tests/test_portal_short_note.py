@@ -57,7 +57,7 @@ def test_the_short_note_is_short_and_carries_its_heading_and_source(notes, page)
     short = notes[page]["short"]
     answer = re.split(r"\n\n(?:Tallene sier ikke hva loven krever|Les dette først:|Kilder?: )", short)[0]
     assert len(answer) <= 1500 and len(short) <= 2600 and short.startswith("# ")
-    assert "Lovgraf Norge, et privat initiativ: http" in short and "ikke en juridisk vurdering" in short
+    assert "Forvaltningstvilling Norge, et privat initiativ: http" in short and "ikke en juridisk vurdering" in short
     assert "Kjenner du fagfeltet" not in short and "undefined" not in short
 
 

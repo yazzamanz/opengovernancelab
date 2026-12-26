@@ -42,7 +42,7 @@ const hearingAnswer = (() => {
     duties(s, workbench.lawNames(m), s.area || m.laws.length ? "Vi har ikke lest etter mulige plikter i lovene." : "Tjenesteområde er ikke valgt, så mulige plikter i loven er ikke med.");
     head("USIKKERHET");
     if (m.figures) p("Framskrivingen av innbyggere er usikker, mest for små kommuner.");
-    p("Selve høringsnotatet er ikke lest av Lovgraf Norge. Kontroller mot det før svaret sendes.");
+    p("Selve høringsnotatet er ikke lest av Forvaltningstvilling Norge. Kontroller mot det før svaret sendes.");
     p("Opplysninger kan mangle eller være endret. Kontroller kildene før svaret sendes.");
     return list();
   }

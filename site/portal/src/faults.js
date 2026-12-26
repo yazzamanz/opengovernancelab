@@ -67,7 +67,7 @@ function faultLine(r, open) {
   if (open) fill(); else node.addEventListener("toggle", fill);
   return node;
 }
-const faultsText = (rows, name) => ["Mulige feil i regelverket" + (name ? ", " + name : ""), "Funnet av KI. Ikke validert, og ikke kontrollert av jurist. Kilde: Lovgraf Norge.", "",
+const faultsText = (rows, name) => ["Mulige feil i regelverket" + (name ? ", " + name : ""), "Funnet av KI. Ikke validert, og ikke kontrollert av jurist. Kilde: Forvaltningstvilling Norge.", "",
   ...rows.map((r, i) => [(i + 1) + ". " + (r.source_kind === "other" ? r.title + ", " + r.place : r.title + " " + r.place), "Det står: «" + r.quote + "»", "Analyse fra KI: " + r.wrong_nb, "Forslag fra KI: " + (r.amendment_nb || r.fix_nb), faultWrote(r) + " Ikke validert.", "Kilde: " + r.url, ""].join("\n"))].join("\n");
 // The same rows for a spreadsheet. A cell that begins as a formula would is kept as words.
 function faultsCsv(rows) {

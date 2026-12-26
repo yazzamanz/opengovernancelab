@@ -313,7 +313,7 @@ def test_the_page_keeps_to_the_rules_for_a_public_norwegian_site():
     import re
 
     page = portal_page(ROOT / "site" / "portal")
-    assert '<html lang="nb">' in page and "<title>Lovgraf Norge" in page and '<meta name="viewport"' in page
+    assert '<html lang="nb">' in page and "<title>Forvaltningstvilling Norge" in page and '<meta name="viewport"' in page
     assert page.index('class="skip" href="#view"') < page.index("<header") < page.index("<nav") < page.index("<main") < page.index("<footer")
     assert 'aria-label="Hovedmeny"' in page and 'role="search"' in page and '<label for="q">' in page and 'aria-describedby="q-hint"' in page
     assert "prefers-reduced-motion" in page and "prefers-color-scheme: dark" in page and ":focus-visible" in page
@@ -330,10 +330,10 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     """What can be read from the source of the view: every node is a link, the same content stands as lists, and the
     count of what a change touches says what it is and what it leaves out."""
     page = portal_page(ROOT / "site" / "portal")
-    assert "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet." in page
-    assert '<span class="beta">Beta</span>' in page and "Dette er en betaversjon. " in page
-    # the owner asked on 20 Dec 2026 to be named as the private person behind it, and to thank Aker ASA
-    assert 'utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ' in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
+    assert "Betaversjon. Forvaltningstvilling Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet." in page
+    assert '<strong>TEST / BETA</strong> <span>Ferdig versjon er planlagt til andre halvår 2027</span>' in page and "Dette er en betaversjon. " in page
+    # the owner asked on 20 Dec 2026 to be named as the private person behind it; the thanks to Aker ASA went on 26 Dec 2026, also at the owner's word
+    assert 'utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ' in page and "Aker ASA" not in page
     assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
     assert 'body.data.tables.some(t => t.table === "form")' in page and "foot(body, register)" in page   # the front page's footer names the register
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister på siden" in page
@@ -404,8 +404,8 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
     assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page
     assert "Behold merkingen [Ikke validert] når du gjengir noe som har den." in page and "Kall ikke et lavere tall en innsparing." in page
-    assert "Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste." in page and "Utdraget er ikke en juridisk vurdering." in page
-    assert "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar." in page
+    assert "Forvaltningstvilling Norge er et privat initiativ og ikke en offentlig tjeneste." in page and "Utdraget er ikke en juridisk vurdering." in page
+    assert "Forvaltningstvilling Norge sender ingenting til noen assistent, og skriver ingen svar." in page
     take = page[page.index("// ---- take it with you"):page.index("// ---- how to contribute")]
     assert "fetch(" not in take and not re.search(r"https?://", take)                       # the page calls no assistant and links none
     assert "Teksten står i boksen under: merk den og kopier selv." in take                  # where the browser will not copy
@@ -416,7 +416,7 @@ def test_llms_txt_names_only_files_the_export_writes_and_carries_the_rules():
 
     text = (ROOT / "site" / "portal" / "llms.txt").read_text("utf-8")
     export = (ROOT / "core" / "publish" / "ogl_publish" / "export.py").read_text("utf-8")
-    assert text.startswith("# Lovgraf Norge\n") and "not a service from a public body" in text
+    assert text.startswith("# Forvaltningstvilling Norge\n") and "not a service from a public body" in text
     for name in re.findall(r"\]\(data/([a-z_]+\.(?:json|txt))\)", text):
         assert name in export, name
     assert "feed/changes.xml" in text and "changes.xml" in export
