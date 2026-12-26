@@ -424,7 +424,7 @@
    "id": "stortingsradgiver",
    "name": "Stortingsrådgiver",
    "issue_number": 163,
-   "state": "not built",
+   "state": "built",
    "key_issue": "Little time and thin background when a bill, a question or a proposal must be written.",
    "evidence": [
     {
@@ -443,10 +443,10 @@
    "paste_into": "A word processor, or the form for written questions",
    "text_kind": "Bakgrunnsnotat with questions to the minister",
    "steps": {
-    "issue": "One section or law decision: what is at stake and where in Stortinget it stands.",
-    "analysis": "The changes to the section by date with the decision behind each, the vote as Stortinget gives it, what refers to it, and services and cost.",
-    "alternatives": "Ask the minister, ask for an assessment, propose a change, or support as it stands, each with for and against. Never which party should do what.",
-    "text": "Background with sources, open questions, and the reader's own proposal."
+    "issue": "One section: what it is, which ministry it belongs to, what changed it last, and where the case behind that stands in Stortinget. Why it is taken up is the reader's own to write.",
+    "analysis": "The changes to the section by date, newest first, with the proposal, the recommendation and the decision behind each; the votes as Stortinget gives them, for the sessions that are read; what refers to it, services and cost, as counts that can be taken in whole.",
+    "alternatives": "Ask the minister, ask for an assessment, propose a change, or keep the rule, each with for and against; and questions to the minister, each beside what the data does not say of the section. Never which party should do what.",
+    "text": "A short note with sources, the questions the reader has picked, and the reader's own proposal. The page tells how many words it has."
    },
    "cases": [
     {
@@ -491,27 +491,37 @@
     },
     {
      "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "no alternatives are written",
-     "state": "missing",
+     "route": "arbeidsbenk/stortinget",
+     "needs": "spørsmål til statsråden",
+     "says": "the workbench opens from the section; AI has written the questions and what speaks for and against each way forward, the same for every section",
+     "state": "in the build",
      "issue": null
     }
    ],
    "missing": [
     {
      "what": "Votes per party",
-     "today": "not in the build; the page says so",
+     "today": "not in the build; the note says so",
      "issue": null
     },
     {
-     "what": "Preparatory works",
-     "today": "not in the build",
+     "what": "What each change did, and the whole text of the propositions",
+     "today": "not in the build; only what the ministry wrote of the section in its bill, and the recommendations that name the section, are",
      "issue": 151
     },
     {
-     "what": "AI text for the alternatives",
-     "today": "not written",
+     "what": "Whether a proposal about the section lies in Stortinget now",
+     "today": "not in the build; the note says so",
+     "issue": null
+    },
+    {
+     "what": "Cases and votes from other sessions than those that are read",
+     "today": "not in the build; the note names the sessions",
+     "issue": null
+    },
+    {
+     "what": "Questions and reasons written for the section at hand, or reviewed",
+     "today": "written by AI, not reviewed, and the same for every section",
      "issue": null
     }
    ]
@@ -520,7 +530,7 @@
    "id": "naeringsradgiver",
    "name": "Næringsrådgiver",
    "issue_number": 163,
-   "state": "not built",
+   "state": "built",
    "key_issue": "A change in the law that brings a new or changed reporting duty must be caught for many clients at once.",
    "evidence": [
     {
@@ -537,12 +547,12 @@
    "decision": "Which clients to warn, about what, and by when.",
    "outcome": "An early warning to each client the change concerns.",
    "paste_into": "E-mail or the client system",
-   "text_kind": "Kundevarsel (utkast)",
+   "text_kind": "Kundevarsel (utkast), or a letter to the agency",
    "steps": {
-    "issue": "One changed section that a reporting form rests on, with the date of the change.",
-    "analysis": "The forms that rest on it, who must report as the register states it, how often, and what changed.",
-    "alternatives": "Warn now, wait until the date is set, or ask the agency, each with for and against; and for an organisation: propose that a form is simplified.",
-    "text": "A short notice in plain words: what is changed, whom it concerns, what to do, and where it stands."
+    "issue": "One changed section that a reporting form rests on, with the day the change applies as Lovdata's note under the section gives it: a day to come, no day set, or a change that applies already.",
+    "analysis": "The act that made the change, the forms that rest on the section, who must report and how often as the register states it, and what the agency says a form takes. What the change was is not in the data, and the page says so.",
+    "alternatives": "Warn now, wait, ask the agency first, or propose that a form is simplified, each with for and against; and the reader's own. The choice decides whether the text is a notice to clients or a letter to the agency.",
+    "text": "A short notice in plain words: what is changed, when, whom it may concern, what to do in the reader's own words, and where it stands. No word of AI's is in it. Or a letter to the agency with the reader's questions or proposal."
    },
    "cases": [
     {
@@ -587,18 +597,28 @@
     },
     {
      "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "no alternatives are written",
-     "state": "missing",
+     "route": "arbeidsbenk/naering",
+     "needs": "[Vv]arsle kundene",
+     "says": "the workbench opens from the changed section; AI has written what speaks for and against each way and the questions to the agency, the same for every change",
+     "state": "in the build",
      "issue": null
     }
    ],
    "missing": [
     {
-     "what": "Dates for changes to come",
-     "today": "only in part in the data",
+     "what": "What the change was",
+     "today": "not in the build; the reader writes it, and the page leads to the act",
+     "issue": 151
+    },
+    {
+     "what": "Changes to regulations, and proposals that are not decided",
+     "today": "not in the build; the page says that regulations are not in the list",
      "issue": 120
+    },
+    {
+     "what": "Whether a form itself is changed",
+     "today": "the register does not say; the notice says so",
+     "issue": null
     },
     {
      "what": "Which client has which duty",
@@ -606,8 +626,8 @@
      "issue": null
     },
     {
-     "what": "AI text for the alternatives",
-     "today": "not written",
+     "what": "Reasons and questions written for the change at hand, or reviewed",
+     "today": "written by AI, not reviewed, and the same for every change",
      "issue": null
     }
    ]

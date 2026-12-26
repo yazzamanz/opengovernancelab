@@ -155,3 +155,26 @@ def test_what_a_follow_up_retells_of_the_first_audit_is_not_what_it_found():
     earlier = "<Seksjon><Tittel>Opprinnelig undersøkelse om prøver</Tittel><Seksjon><Tittel>Riksrevisjonens konklusjoner og anbefalinger</Tittel><Liste><Pkt><A>Funnet i 2022.</A></Pkt></Liste></Seksjon></Seksjon>"
     body = text().decode().replace("<Seksjon><Tittel>Anbefalinger", earlier + "<Seksjon><Tittel>Anbefalinger", 1).encode()
     assert audits.read(body, 7, "2025-2026")["conclusions"] == ["Prøvene tar for lang tid.", "Ingen har oversikt."]
+
+
+@pytest.mark.parametrize("after", ["Særmerknad fra medlemmet Prøve:", "Medlemmet Per Prøve har følgende merknad i kollegiemøte 1. februar 2025", "Statsrådens svar av 1. mai 2025 til Riksrevisjonen er vedlagt Riksrevisjonens dokument.",
+                                   "Dokument 3:7 (2025−2026) Riksrevisjonen si undersøking vart sendt til statsråden til fråsegn. Svaret frå statsråden følgjer i vedlegg 2.", "Riksrevisjonen har ingen fleire merknader i saka."])
+def test_a_members_own_remark_and_the_lines_on_the_answer_are_not_riksrevisjonens(after: str):
+    """They stand last under the same heading as the advice, and the remark carries the member's name."""
+    advice = "<Tittel>Anbefalinger</Tittel><A>Riksrevisjonen anbefaler departementet å:</A><Liste><Pkt><A>følge med på ventetiden</A></Pkt></Liste>"
+    body = text().decode()
+    assert advice in body
+    found = audits.read(body.replace(advice, advice + f"<A>{after}</A><A>I tillegg bør det rettes en anbefaling til.</A><Liste><Pkt><A>og et punkt</A></Pkt></Liste>").encode(), 7, "2025-2026")
+    assert found == audits.read(text(), 7, "2025-2026")
+
+
+def test_advice_that_speaks_of_what_is_sent_or_has_no_advice_is_kept():
+    for words in ("Riksrevisjonen har ingen anbefalinger.", "Riksrevisjonen anbefaler at saken er lagt fram for Stortinget før jul."):
+        assert [a["text"] for a in audits.read(text().replace("Riksrevisjonen anbefaler departementet å:".encode(), words.encode()), 7, "2025-2026")["advice"]] == [words, "følge med på ventetiden"]
+
+
+def test_the_ministers_answer_under_a_heading_inside_the_conclusions_is_not_a_conclusion():
+    inside = "<Seksjon><Tittel>Konklusjoner og anbefalinger</Tittel><A>Systemet svikter.</A><Seksjon><Tittel>Statsrådens svar</Tittel><A>Statsråden er enig.</A></Seksjon><Seksjon><Tittel>Riksrevisjonens uttalelse til statsrådens svar</Tittel><A>Ingen merknad.</A></Seksjon></Seksjon>"
+    body = text().decode()
+    start, end = body.index("<Seksjon><Tittel>Konklusjoner"), body.index("<Seksjon><Tittel>Overordnet")
+    assert audits.read((body[:start] + inside + body[end:]).encode(), 7, "2025-2026")["conclusions"] == ["Systemet svikter."]

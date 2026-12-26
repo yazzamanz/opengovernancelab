@@ -335,6 +335,11 @@ def test_a_site_without_robots_txt_has_no_rule_and_one_that_refuses_it_is_not_re
         pd.Asked(lambda address, agent: (403, "")).fetcher(_Connector, "a", "https://www.nav.no", tmp_path, lambda address: "page")
 
 
+def test_a_byte_order_mark_does_not_hide_the_first_rule():
+    rules = pd.Asked(lambda address, agent: (200, "\ufeffUser-agent: *\nDisallow: /")).rules_of("https://www.nav.no", "a")
+    assert not rules.can_fetch("a", "https://www.nav.no/b")
+
+
 def test_robots_txt_is_not_followed_to_another_address(server, no_wait):
     folder, address = server
     (folder / "elsewhere").mkdir()   # the server answers 301 to the same address with a slash
