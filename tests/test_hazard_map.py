@@ -37,6 +37,11 @@ from test_portal_layout import CHROME, Quiet
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.fixture(autouse=True)
+def no_waiting(monkeypatch):
+    monkeypatch.setattr(web, "WAITS", (0.0, 0.0))   # a source that fails in a test is not waited for
+
+
 def square(x: float, y: float, side: float) -> list:
     return [[(x, y), (x + side, y), (x + side, y + side), (x, y + side), (x, y)]]
 
@@ -306,6 +311,23 @@ def test_a_run_without_storm_surge_for_a_county_is_kept_and_one_without_any_zone
     assert any(said in w for w in checks(lines, None))
     lines[0]["surge_missing"] = [{"county": "40", "name": "Telemark", "reason": "x", "on": "2026-12-26"}]
     assert not any(said in w or "coarse maps" in w for w in checks(lines, None))
+
+
+def test_a_source_that_is_down_for_some_minutes_does_not_stop_the_run():
+    waited, answers = [], [web.SourceError("504 Gateway Timeout"), web.SourceError("504 Gateway Timeout"), b"<airports/>"]
+
+    def get() -> bytes:
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+    assert web.kept(None, "airports.gml", get) == b"<airports/>"
+    answers[:] = [web.SourceError("504 Gateway Timeout"), b"<airports/>"]
+    assert web.again(get, waited.append) == b"<airports/>" and len(waited) == 1
+    answers[:] = [web.SourceError("gone")] * 4
+    with pytest.raises(web.SourceError, match="gone"):   # and one that stays away does
+        web.again(get)
+    assert len(answers) == 1
 
 
 def test_a_large_file_that_breaks_off_is_fetched_again(tmp_path: Path, monkeypatch):

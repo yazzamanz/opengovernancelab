@@ -26,7 +26,7 @@ Give `hazard_map.jsonl.gz` (not committed) to `python -m ogl_publish export … 
 | Statens vegvesen, NVDB's open interface | E roads and riksveier. It asks for the name of the program in `X-Client`. |
 | NVE, `wfs.nettanlegg` | How many transformer stations stand in a zone, for the whole country. |
 
-None of them needs a key.
+None of them needs a key. A source that does not answer is asked again after one minute and after five more; if it is still silent the run stops and the file from before stands.
 
 ## What is said of a place
 
