@@ -13,7 +13,7 @@
 // --json  write everything that was found. --log appends one line with the counts per route, to follow them over time.
 //
 // Each route is opened at 1920, 2560 and 375 px, by day and by night. On each one:
-//   keyboard  Tab from the top of the page to its end: every visible control is reached, the search and "Vis som" among
+//   keyboard  Tab from the top of the page to its end: every visible control is reached, the search and "Rolle" among
 //             them, each shows that it has focus, is inside the window then and is not covered by something else (a header
 //             that stays at the top), and the keyboard is never caught.
 //   tables    every table has header cells, and every header cell has scope.
@@ -123,6 +123,7 @@ export const ROUTES = [
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
   { name: "om-prosjektet", at: "om-prosjektet" },
+  { name: "slik-er-det-bygget", at: "slik-er-det-bygget" },
   { name: "accuracy", at: "accuracy" },
   { name: "tilgjengelighet", at: "tilgjengelighet" },
   { name: "personvern", at: "personvern" },
@@ -225,7 +226,7 @@ async function walk(page, route) {
   for (let n = 0; n < count; n++) if (!reached.has(n)) missed.push(await page.evaluate(i => window.battery.name(i), n));
   if (missed.length) say(missed.length + " controls not reached with Tab: " + missed.slice(0, 5).join(", "));
   if (!route.over) {
-    for (const [what, selector] of [["the search field", "[role=search] input"], ["«Vis som»", "#vis-som"]]) {
+    for (const [what, selector] of [["the search field", "[role=search] input"], ["«Rolle»", "#vis-som"]]) {
       if (!reached.has(await page.evaluate(s => window.battery.numberOf(s), selector))) say(what + " is not reached with Tab");
     }
   }

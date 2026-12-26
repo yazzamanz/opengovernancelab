@@ -68,8 +68,8 @@ def listed(text: str) -> list[dict[str, Any]]:
     return sorted((bill for _, bill in found.values()), key=lambda b: (b["session"], b["series"] == "prop", b["number"]), reverse=True)
 
 
-def _kept(found: Mapping[str, Any]) -> dict[str, Any]:
-    text = [p for p in found["text"] if not people.names_a_person(p)]
+def _kept(found: Mapping[str, Any], document: str) -> dict[str, Any]:
+    text = [p for p in found["text"] if not people.names_a_person(p, document=document)]
     return {"heading": found["heading"], "under": found["under"], "page": found["page"], "text": "\n\n".join(text), "paragraphs_left_out": len(found["text"]) - len(text)}
 
 
@@ -94,19 +94,20 @@ def read(bill: Mapping[str, Any], body: bytes) -> dict[str, Any]:
     """The bill with the ministry's remarks to each section. Raises ``pdf.NotRead`` when the file gives no text."""
     page = lines(body)
     found = remarks.remarks(page)
-    kept = [_kept(r) for r in found if remarks.is_remark(r)]
-    passages = [k for k in kept if not people.names_a_person(k["heading"])]
+    document = people.document_of(bill)
+    kept = [_kept(r, document) for r in found if remarks.is_remark(r)]
+    passages = [k for k in kept if not people.names_a_person(k["heading"], document=document)]
     return marked({**bill, "read_by": READER, "pages": page[-1].page, "proposed": remarks.proposed(page), "passages": passages, "headings_that_name_a_person": len(kept) - len(passages),
                    "headings_elsewhere": len(found) - len(kept), "file_sha256": hashlib.sha256(body).hexdigest()})
 
 
 def cleaned(record: Mapping[str, Any]) -> dict[str, Any]:
     """A record of an earlier run by today's rule for names, so that a stricter rule takes effect in the next run and not when the file is read again."""
-    passages = []
+    passages, document = [], people.document_of(record)
     for old in record["passages"]:
-        kept = _kept({**old, "text": old["text"].split("\n\n") if old["text"] else []})
+        kept = _kept({**old, "text": old["text"].split("\n\n") if old["text"] else []}, document)
         passages.append({**kept, "paragraphs_left_out": kept["paragraphs_left_out"] + old["paragraphs_left_out"]})
-    named = [p for p in passages if people.names_a_person(p["heading"])]
+    named = [p for p in passages if people.names_a_person(p["heading"], document=document)]
     return marked({**record, "passages": [p for p in passages if p not in named]} | ({"headings_that_name_a_person": record["headings_that_name_a_person"] + len(named)} if named else {}))
 
 

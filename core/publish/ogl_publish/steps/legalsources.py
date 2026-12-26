@@ -189,11 +189,11 @@ def _ties(mentions: Iterable[Any], changed: Mapping[str, set[str]], numbers: Map
     return out
 
 
-def held_back(passage: Mapping[str, Any]) -> bool:
+def held_back(passage: Mapping[str, Any], document: str = "") -> bool:
     """Whether a paragraph seems to name a private person, itself or in its heading. The connector says which name members of
     Stortinget only; a party in a case is held back whatever it says."""
     texts = (passage["text"], passage["heading"] or "")
-    return any(map(people.parties, texts)) or (not passage.get("names_members_only") and any(map(people.names_a_person, texts)))
+    return any(map(people.parties, texts)) or (not passage.get("names_members_only") and any(people.names_a_person(t, document=document) for t in texts))
 
 
 def _remarks(build: Build, linker: citedin.Linker) -> list[dict[str, Any]]:
@@ -216,7 +216,7 @@ def _remarks(build: Build, linker: citedin.Linker) -> list[dict[str, Any]]:
             before = len(rows)
             for place, passage in enumerate(record["passages"], start=1):
                 ties = _ties(sources.mentions(passage["text"]), changed, numbers)
-                if ties and held_back(passage):
+                if ties and held_back(passage, people.document_of(record)):
                     held.add((record["publication_id"], place))
                     continue
                 for section in sorted(ties):

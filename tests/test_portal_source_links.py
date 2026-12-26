@@ -65,7 +65,7 @@ def test_every_window_and_the_details_in_utforsk_begin_with_the_way_to_the_sourc
 def test_the_battery_looks_at_every_route_and_asks_no_other_host():
     assert 'import { ROUTES } from "./accessibility_check.mjs"' in CODE and "r.abort()" in CODE
     inside = CODE[CODE.index("NO_SOURCE = {"):CODE.index("export const documentOf")]
-    assert set(re.findall(r"([\w-]+)\"?: \"", inside)) == {"assistant", "tilgjengelighet", "personvern", "bidra", "om-prosjektet"} <= set(ROUTES)
+    assert set(re.findall(r"([\w-]+)\"?: \"", inside)) == {"assistant", "tilgjengelighet", "personvern", "bidra", "om-prosjektet", "slik-er-det-bygget"} <= set(ROUTES)
 
 
 VIEW = '<h1>Side</h1><p class="sources">Kilde: <a href="https://api.lovdata.no/">Lovdata</a></p>'

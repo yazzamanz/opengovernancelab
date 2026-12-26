@@ -9,7 +9,7 @@
     --accent:#0062ba; --accent-strong:#004e95; --on-accent:#ffffff; --link:#0062ba;
     --ok:#0a6b1d; --okbg:#e6f3e8; --okline:#9fd0a8; --info:#0b4f91; --infobg:#e9f1fa; --infoline:#a9c9ea;
     --wait:#4f5562; --waitbg:#f4f5f6; --mark:#fff0a6; --warn:#5c3d00; --warnbg:#fff6e0; --warnline:#e6c877; --error:#b3251e;
-    --focus:#1e2b3c;
+    --focus:#1e2b3c; --logo-1:#0b192c; --logo-2:#0066cc; --logo-3:#0d9488;
     --g-henviser:#6b7280; --g-endrer:#b3251e; --g-ut:#8a6100; --g-eu:#0a6b1d; --g-skjema:#6b3fa0;
     --v-eldre:#d9591b; --v-skole:#257de0; --v-barnehage:#079375; --v-helse:#a87800;   /* the four services in the sack, and the way ahead (outlook.js) */
     --fk-flood:#1c5fc4; --fk-slide:#d9591b; --fk-surge:#0d8f7c; --fk-clay:#8b2f8f; --fk-water:#d5e6f3; --fk-built:#e4e2dc; --fk-road:#b9b6ad;   /* the hazard map (hazardmap.js) */
@@ -22,7 +22,7 @@
     --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
     --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
     --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
-    --focus:#ffffff;
+    --focus:#ffffff; --logo-1:#ffffff; --logo-2:#6fb9f5; --logo-3:#00d2c4;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
     --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
@@ -34,7 +34,7 @@
     --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
     --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
     --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
-    --focus:#ffffff;
+    --focus:#ffffff; --logo-1:#ffffff; --logo-2:#6fb9f5; --logo-3:#00d2c4;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
     --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
@@ -63,14 +63,17 @@
   .overline { color: var(--accent); font-size: .9rem; font-weight: 500; margin: 0; }
   code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
 
-  /* topp (issue #298). The header holds the brand, the menu, the search, "Vis som", day/night, the links about the project
+  /* topp (issue #298). The header holds the brand, the menu, the search, the role, day/night, the links about the project
      and the day of the data. The order in the page is the order on the screen at every width, so the keyboard goes the way
      the eye does: nothing here is moved with order or placed in a grid cell out of turn. On a wide screen the header stays
      at the top when the page scrolls. On a phone the menu and the tools fold behind one button. */
   .top { border-bottom: 1px solid var(--line); background: var(--bg); }
   .top .wrap { display:flex; align-items:center; gap: 6px 20px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 8px; }
   .brand { display:flex; align-items:center; gap: 12px; text-decoration:none; color: var(--ink); }
-  .brand .mark { width: 36px; height: 36px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
+  /* The logo, chosen by the owner on 26 Dec 2026: the solid shape turns into its digital twin in one loop. On a phone the square
+     icon stands in its place (the same drawing as favicon.svg), because the wide one would push the name onto a second line. */
+  .brand .mark { flex: none; } .brand .mark svg { display: block; } .brand .mark .wide { height: 34px; width: 54px; } .brand .mark .small { display: none; width: 30px; height: 30px; }
+  .mark .l1 { stop-color: var(--logo-1); } .mark .l2 { stop-color: var(--logo-2); } .mark .l3 { stop-color: var(--logo-3); } .mark .dots { fill: var(--logo-3); } .mark .net { fill: none; stroke: var(--logo-3); stroke-width: 4; }
   .brand strong { display:block; font-weight: 600; line-height: 1.2; }
   .brand span span { display:block; font-size: .82rem; color: var(--soft); }
   /* How far the portal has come, in a band of its own over the header: the name leaves no room for it beside the menu, and the
@@ -82,6 +85,8 @@
   nav a { display:inline-block; padding: 10px 2px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
   nav a:hover { border-bottom-color: var(--line); }
   nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 600; }
+  /* The way home: a house on a wide screen, and the word beside it in the phone's menu. The brand opens "Tvillingen". */
+  #meny .home a { display: inline-flex; align-items: center; gap: 8px; min-width: 28px; height: 100%; } #meny .home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   nav li.tool a { color: var(--link); } nav li.tool.first { border-left: 1px solid var(--line); padding-left: 14px; margin-left: 2px; }
   nav.second a { font-size: .88rem; color: var(--soft); padding-top: 4px; padding-bottom: 4px; }
   .status { display:inline-flex; align-items:center; gap:6px; font-size:.8rem; padding: 2px 10px; border-radius: 4px; border: 1px solid var(--okline); background: var(--okbg); color: var(--ok); }
@@ -91,87 +96,109 @@
   .about-row { display:flex; align-items:center; gap: 4px 16px; flex-wrap: wrap; }
   .about-row ul { gap: 2px 16px; }
 
-  /* søk: in the header. The label is for a screen reader and the field says what it is for; the hint opens under the field
-     while the reader is in it. */
-  #search { display:flex; gap: 6px; min-width: 0; margin: 0; align-items: center; position: relative; flex: 1 0 24rem; }
-  #search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  #search input[type=search] { flex: 1 1 8rem; min-width: 5rem; min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
-  #search select, #search button { min-height: 44px; padding-top: 8px; padding-bottom: 8px; flex: none; }
-  #search .hint { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; margin: 0; padding: 10px 12px; max-width: none;
-                  background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
-  #search:focus-within .hint { display: block; }
-  /* The field's own words are set a little smaller than what the reader types, so they show whole beside the choice and the
-     button also with a wider font than Inter. Below 126rem (an office screen of 1920 pixels too, since the menu has nine items) the field is short, and its words are the short ones
-     (core.js sets them): "Lov, forskrift". */
-  #search input[type=search]::placeholder { font-size: .88rem; }
-  /* A wide screen: the brand and the menu on the first row; the search, "Vis som", day/night and the project's links on the
+  /* The search bar, in the header and on the start pages: one field with rounded ends, a cross that empties it while there is
+     something in it, and the button with the magnifying glass. The list of suggestions opens under it. In the header the
+     label is for a screen reader and the field says what it is for. */
+  .finder { position: relative; min-width: 0; }
+  .finder .bar { position: relative; height: 44px; }
+  .finder .bar input[type=search] { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; border-radius: 22px; padding: 0 40px 0 18px; font-size: 1rem; appearance: none; -webkit-appearance: none; text-overflow: ellipsis; }
+  .finder .bar input[type=search]:not(:placeholder-shown) { padding-right: 84px; } .finder .bar input:hover { border-color: var(--accent); } .finder .bar input:focus-visible { border-radius: 22px; box-shadow: none; }
+  .finder input[type=search]::-webkit-search-cancel-button { display: none; }
+  .finder input[type=search]::placeholder { font-size: .92rem; color: var(--soft); opacity: 1; }
+  .finder .bar button { position: absolute; right: 1px; top: 1px; display: grid; place-items: center; width: 44px; height: 42px; min-height: 0; padding: 0; border: 0; border-radius: 0 21px 21px 0; background: none; color: var(--link); }
+  .finder .bar button:hover { background: var(--tint); } .finder .bar .clear { right: 45px; width: 36px; border-radius: 21px; color: var(--soft); } .finder .bar input:placeholder-shown ~ .clear { display: none; }
+  .finder .clear::before, .finder .clear::after { content: ""; grid-row: 1; grid-column: 1; width: 16px; border-top: 2px solid currentColor; transform: rotate(45deg); } .finder .clear::after { transform: rotate(-45deg); }
+  .glass { position: relative; width: 20px; height: 20px; } .glass::before { content: ""; box-sizing: border-box; position: absolute; left: 1px; top: 1px; width: 14px; height: 14px; border: 2px solid currentColor; border-radius: 50%; }
+  .glass::after { content: ""; position: absolute; left: 13px; top: 12px; width: 8px; border-top: 2px solid currentColor; transform-origin: 0 0; transform: rotate(45deg); }
+  .suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; max-height: min(34rem, calc(100vh - 12rem)); overflow-y: auto; overscroll-behavior: contain;
+             background: var(--bg); border: 1px solid var(--soft); border-radius: 14px; padding: 6px 0; }
+  .suggest[hidden], .lens [role=menu][hidden] { display: none; }
+  .suggest .head { padding: 8px 18px 2px; font-size: .8rem; color: var(--soft); }
+  .suggest a { display: flex; align-items: baseline; gap: 10px; min-height: 40px; padding: 7px 18px; color: var(--ink); text-decoration: none; line-height: 1.4; }
+  .suggest .name { min-width: 0; overflow-wrap: anywhere; } .suggest b { font-weight: 650; } .suggest a .soft { margin-left: auto; flex: 0 1 auto; max-width: 50%; text-align: right; font-size: .84rem; }
+  .suggest a:hover { background: var(--panel); } .suggest a[aria-selected="true"] { background: var(--tint); box-shadow: inset 4px 0 0 var(--accent); }
+  .suggest [aria-label="Søk"] a { color: var(--link); border-top: 1px solid var(--line); margin-top: 4px; }
+  .suggest > p { margin: 0; padding: 4px 18px 6px; font-size: .82rem; }
+  @media (forced-colors: active) { .suggest a[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+  @media (max-width: 40rem) { .suggest a { min-height: 44px; } }
+  .hidden-says, #search > label { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #search { margin: 0; flex: 1 0 24rem; }
+  .searchkinds { margin-bottom: 18px; } .searchkinds ul { gap: 0 20px; border-bottom: 1px solid var(--line); } .searchkinds a { font-size: .95rem; padding: 8px 0; } .searchkinds a[aria-current] { border-bottom-color: var(--accent); font-weight: 600; }
+  /* A wide screen: the brand and the menu on the first row; the search, the role, day/night and the project's links on the
      second. The menu asks for the rest of the first row, so the search always starts the second. */
   @media (min-width: 72rem) {
     .top { position: sticky; top: 0; z-index: 20; }
     html { scroll-padding-top: 8rem; }
     .top .wrap { gap: 4px 16px; }
     .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 10px; font-size: .94rem; }   /* nine items keep one row from 1152 pixels */
-    #search { max-width: 46rem; } .about-row { flex-wrap: nowrap; }   /* the search takes the room that is left; an auto margin on the links would take it first */
+    #search { max-width: 40rem; } .about-row { flex-wrap: nowrap; }   /* the search takes the room that is left; an auto margin on the links would take it first */
   }
   /* Two rows (issue #367): the search field is at least 320 pixels wide, so a whole citation shows as it is typed. The
-     search asks for 35rem, which is the field's 320 pixels and the choice and the button in a wide font. The links and the
+     search asks for 28rem, which is the field's 320 pixels, the cross and the button. The links and the
      day of the data ask only for the room of the wider of the two, and then stand as two short lines within the height of
      the row; the search takes the room that is left first, and when it is full the links and the day get one line again.
      Where the second row has no room for them they take a third row of their own, as before, in one slim line. */
-  @media (min-width: 72rem) and (max-width: 109.99rem) {
-    #search { flex: 1000 0 35rem; }
+  @media (min-width: 72rem) and (max-width: 117.99rem) {
+    #search { flex: 1000 0 28rem; }
     .about-row { flex: 1 1 0; flex-wrap: wrap; row-gap: 0; } .about-row ul { flex-wrap: nowrap; } .about-row li { display: flex; }   /* a link is as tall as its own line, 24 pixels */
     .about-row nav.second a { padding-top: 0; padding-bottom: 0; white-space: nowrap; }
     .about-row .status { white-space: nowrap; line-height: 1.2; padding-top: 1px; padding-bottom: 1px; }
   }
-  /* A very wide screen, the office screen the portal is made for: the search, "Vis som" and day/night stand in the first row
+  /* The narrowest screens with this layout: the row goes nearer the edges, so that the house and ten items stand in one row. */
+  @media (min-width: 72rem) and (max-width: 82rem) { .top .wrap { max-width: none; } .top nav.fold ul { gap: 4px 8px; font-size: .9rem; } nav li.tool.first { padding-left: 9px; } }
+  /* A very wide screen, the office screen the portal is made for: the search, the role and day/night stand in the first row
      too, and the second row is only the slim line of links and the day of the data. */
-  @media (min-width: 110rem) {
-    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 8px; }   /* nine items and "Departementsleder" in "Vis som" keep one row at 1920 pixels also in a font wider than Inter */
-    .top nav.fold { flex: 0 1 auto; } #search { max-width: none; }
+  @media (min-width: 118rem) {
+    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 8px; }   /* the items and "Departementsleder" as the role keep one row at 1920 pixels also in a font wider than Inter */
+    .top nav.fold { flex: 0 1 auto; } #search { flex: 1 1 14rem; max-width: none; }
     .about-row { flex-basis: 100%; justify-content: flex-end; margin-top: -2px; }
   }
-  /* Between a phone and a wide screen the parts wrap in their order: the brand, the menu, the search on a row of its own,
-     then the tools. */
+  /* Between a phone and a wide screen the parts wrap in their order: the brand, the menu, then the search
+     and the tools on one row. */
   @media (max-width: 71.99rem) {
-    .brand { margin-right: auto; } #search { flex: 1 0 100%; }
+    .brand { margin-right: auto; } #search { flex: 1 1 24rem; }
     .top nav.fold ul { gap: 4px 12px; }   /* nine items stand in one row under the brand on a tablet on its side */
   }
-  /* A phone: the brand and "Meny" on one row, the search on the next, and the day of the data under it. The button opens
-     the menu between the two rows, where it stands in the page, and "Vis som", day/night and the project's links under the
-     search. */
+  /* A phone: the brand and "Meny" on one row, the search on the next, and the day of the data under it. The role is an
+     icon beside the search. "Meny" opens the menu between the two rows, where it stands in the page, and day/night and the
+     project's links under the search. */
   @media (max-width: 40rem) {
     .top .wrap { gap: 6px 12px; padding-top: 8px; padding-bottom: 6px; }
     .stage .wrap { padding-top: 5px; padding-bottom: 5px; } .stage span { font-size: .95rem; }
     /* The button and the sign are a little smaller to leave the name room on one line. On the narrowest phones, or in a wider
        font, the name takes a second line; it never runs in under the button. */
-    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; }
+    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark .wide { display: none; } .brand .mark .small { display: block; }
     .brand span span { font-size: .74rem; line-height: 1.25; }
     #meny-knapp { display: inline-flex; align-items: center; padding: 8px 12px; }
     .top nav.fold { display: none; flex-basis: 100%; } .top.open nav.fold { display: block; }
-    .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; }
+    .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; } .top.open #meny .home a { display: flex; } .top.open #meny .home span { position: static; width: auto; height: auto; clip-path: none; }
     nav li.tool.first { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--line); }
-    /* The field, the choice and the button show their words whole: nothing is cut to make them fit. */
-    #search { gap: 4px; flex: 1 1 100%; } #search input[type=search] { min-width: 0; padding-left: 8px; padding-right: 6px; }
-    #search select { padding-left: 6px; padding-right: 4px; font-size: 1rem; } #search button { padding-left: 10px; padding-right: 10px; font-size: 1rem; }
-
-    .tools { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 6px 16px; align-items: center; }
-    .tools .lens, .tools #tema, .about-row nav { display: none; } .top.open .tools .lens, .top.open .tools #tema, .top.open .about-row nav { display: revert; }
-    .top.open .tools .lens { display: inline-flex; } .top.open .tools #tema { display: inline-flex; }
+    #search { flex: 1 1 calc(100% - 58px); } .finder .bar input[type=search] { padding-left: 14px; } #search input[type=search]::placeholder { font-size: .88rem; } #search .suggest { right: -58px; }   /* the list is as wide as the row, also under the role */
+    .top .lens .rolename, .top .lens .chevron { display: none; } .lens #vis-som { width: 46px; padding: 0; justify-content: center; }
+    .tools #tema, .about-row nav { display: none; } .top.open .tools #tema { display: inline-flex; } .top.open .about-row nav { display: revert; }
     .about-row { flex-basis: 100%; } .status { font-size: .74rem; padding: 1px 8px; }
   }
   input[type=text], input[type=url], input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
   select { max-width: 100%; }
   button { font: inherit; font-weight: 500; min-height: 48px; padding: 11px 18px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
   button:hover { border-color: var(--soft); }
-  button.primary, #search button, #feedback-form button { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  button.primary:hover, #search button:hover, #feedback-form button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  button.primary, #feedback-form button { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  button.primary:hover, #feedback-form button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   button[disabled] { opacity: .6; cursor: default; }
 
   main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; }
   .hero { padding: 12px 0 8px; }
-  .lens { font-size: .92rem; color: var(--soft); display:inline-flex; align-items:center; gap: 8px; }
-  .lens select { min-height: 44px; padding: 6px 10px; max-width: 12rem; }
+  /* the menu "Rolle" (rolemenu.js) */
+  .lens { position: relative; flex: none; }
+  .lens #vis-som { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 12px; border-radius: 22px; font-size: .92rem; white-space: nowrap; }
+  .lens #vis-som:not([value=""]) { border-color: var(--accent); background: var(--tint); }
+  .roleicon { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--link); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .chevron { width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); } [aria-expanded="true"] > .chevron { transform: translateY(2px) rotate(225deg); }
+  .lens [role=menu] { position: absolute; left: 0; top: calc(100% + 6px); z-index: 31; width: 16rem; max-height: calc(100vh - 11rem); overflow-y: auto; background: var(--bg); border: 1px solid var(--soft); border-radius: 14px; padding: 6px; }
+  .lens [role=menu].end { left: auto; right: 0; }
+  .lens [role=menu] button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px; background: none; font-weight: 400; text-align: left; }
+  .lens [role=menu] button:hover { background: var(--panel); } .lens [role=menu] button:focus-visible { outline-offset: -3px; box-shadow: none; }
+  .lens [role=menu] button[aria-checked="true"] { background: var(--tint); font-weight: 600; } .lens [role=menu] button[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--link); }
   #tema { min-height: 44px; padding: 6px 12px; font-size: .92rem; display:inline-flex; align-items:center; gap: 8px; }
   #tema[aria-pressed="true"] { background: var(--panel); border-color: var(--line); color: var(--ink); }
   .workspace { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; margin: 8px 0 4px; display:grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
@@ -236,10 +263,9 @@
   .rolecards li { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--bg); } .rolecards p { margin: 8px 0 0; font-size: .95rem; }
   details.roles { margin: 10px 0 0; } details.roles > div { margin-top: 10px; }
   .roles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .startsearch { display:flex; flex-wrap: wrap; gap: 8px; align-items: end; max-width: 52rem; margin: 18px 0 8px; }
-  .startsearch label { flex-basis: 100%; font-weight: 500; } .startsearch input[type=search] { flex: 1 1 16rem; min-height: 56px; font-size: 1.15rem; }
-  .startsearch button { min-height: 56px; padding-left: 26px; padding-right: 26px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .startsearch button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  .startsearch { max-width: 44rem; margin: 18px 0 8px; } .startsearch label { display: block; font-weight: 500; margin-bottom: 6px; }
+  .startsearch .bar { height: 52px; } .startsearch .bar button { height: 50px; width: 52px; border-radius: 0 25px 25px 0; } .startsearch .bar .clear { right: 53px; width: 40px; border-radius: 25px; }
+  .startsearch .bar input[type=search], .startsearch .bar input:focus-visible { border-radius: 26px; } .startsearch .bar input[type=search] { font-size: 1.1rem; padding-right: 54px; } .startsearch .bar input[type=search]:not(:placeholder-shown) { padding-right: 96px; }
   .examples { margin: 0 0 8px; }
   .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
   @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(4, 1fr); } }   /* seven groups: four and three, not five and two; wider than this the lines would grow too long */
@@ -520,6 +546,10 @@
   .fv-out { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; background: var(--bg); min-width: 0; } .fv-out h3 { margin: 0 0 6px; font-size: 1.05rem; } .fv-out p { margin: 6px 0 0; } .fv-out ul { margin: 6px 0 0; padding-left: 20px; } .fv-value strong { font-size: 1.35rem; }
   .fv-band { display: block; width: 100%; height: 28px; margin: 6px 0 0; } .fv-line { stroke: var(--soft); stroke-width: 1; } .fv-half { fill: var(--soft); opacity: .45; } .fv-mid { stroke: var(--ink); stroke-width: 2; } .fv-here { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
   .fv-ask > li { margin: 0 0 14px; max-width: 70ch; } .fv-way { border-top: 1px solid var(--line); padding: 4px 0 8px; } .fv-short .ki-points li { max-width: 75ch; } .fv-short .ki-points ul { margin: 4px 0 0; padding-left: 20px; } .fv-short .ki-points ul li { border: 0; padding: 3px 0; }
+  .fv-status { margin: 0; } .fv-status > div { border-top: 1px solid var(--line); padding: 14px 0; } .fv-status dt { font-weight: 500; color: var(--soft); } .fv-status dd { margin: 2px 0 0; max-width: 70ch; } .fv-status dd > strong { font-size: 1.08rem; } .fv-status p { margin: 4px 0 0; } .fv-links { font-size: .95rem; } .fv-links button { border: 0; background: none; padding: 0; min-height: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+  @media (min-width: 48rem) { .fv-status > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 20px; } .fv-status dd { margin: 0; } }
+  .fv-watch { margin: 8px 0 0; padding-left: 1.6rem; } .fv-watch > li { margin: 0 0 18px; max-width: 70ch; padding-left: 4px; } .fv-watch h3 { margin: 0; font-size: 1.08rem; } .fv-watch p { margin: 4px 0 0; } .fv-watch ul { margin: 4px 0 0; padding-left: 20px; }
+  .fv-crises { display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); } .fv-crises ul { margin: 4px 0 0; padding-left: 20px; } .fv-crises li { padding: 3px 0; } .fv-crises h3 { font-size: 1.05rem; margin: 10px 0 0; }
   .fv-jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .fv-short, .fv-short ~ section { margin-top: 28px; } .fv-choose :is(input, select) { height: 50px; } .fv-choose { margin-bottom: 28px; }
   .wb-claims{margin:0 0 12px;padding-left:20px} .wb-claims li{margin:0 0 8px;overflow-wrap:anywhere} .ki-body h4{margin:12px 0 4px} .wb-alt h4,.wb-alt h3{margin:12px 0 4px;font-size:1rem}
   .wb-table{overflow-x:auto;margin:0 0 12px} .wb-table table{border-collapse:collapse;font-size:.85rem;min-width:44rem} .wb-table th,.wb-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:break-word}
@@ -695,3 +725,10 @@
      screen reader says for the arrow; a browser that does not know them takes the line before. The small numbered references have
      no room for an arrow and say it in their aria-label. Not on paper, where nothing opens. */
   @media screen{a[target="_blank"]::after{content:"\00a0↗";content:"\00a0↗" / " (åpnes i nytt vindu)"} .ki-refs a[target="_blank"]::after{content:none}}
+
+  /* The drawing on "Slik er det bygget": the parts in order, two stages in use and one, with a broken frame, that is not. */
+  .built { display: grid; gap: 16px; margin: 16px 0 20px; } .bstage { border: 2px solid var(--accent); border-radius: 8px; padding: 14px 16px 16px; background: var(--tint); } .bstage.later { border: 2px dashed var(--soft); background: var(--bg); }
+  .bstage h3 { margin: 0 0 12px; } .bstage ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; } .bstage li { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .bstage li strong, .bstage li span { display: block; } .bstage li span { font-size: .95rem; } .bstage.later ol { gap: 12px; }
+  .bstage.now li + li::before { content: "↓"; content: "↓" / ""; position: absolute; left: 0; right: 0; top: -30px; text-align: center; font-size: 1.2rem; line-height: 28px; color: var(--accent); }
+  @media (min-width: 60rem) { .bstage ol { grid-auto-flow: column; grid-auto-columns: 1fr; } .bstage.now li + li::before { content: "→"; content: "→" / ""; top: 0; bottom: 0; left: -30px; right: auto; width: 28px; display: grid; place-items: center; } }

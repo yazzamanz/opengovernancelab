@@ -37,15 +37,15 @@ SSB_FROM = {"source_url": "https://data.ssb.no/api/prove"}
 
 
 def dfo(year: int, chapter: str, of: str, adopted: int, group: str = "operations", side: str = "expenditure") -> dict:
-    return {"year": year, "kapittel": chapter, "kapittel_name": f"Kapittel {chapter}", "fagdepartement": {"name": of}, "post_group": group, "adopted": adopted, "adopted_rows": 1, "side": side}
+    return {"year": year, "kapittel": chapter, "kapittel_name": f"Kapittel {chapter}", "fagdepartement": {"name": of}, "post_group": group, "post": {APART: "90", "transfers_to_others": "70"}.get(group, "01"), "post_name": "Post", "adopted": adopted, "adopted_rows": 1, "side": side}
 
 
 def decided(chapter: str, post: str, amount: int) -> dict:
-    return {"kapittel": chapter, "kapittel_name": f"Kapittel {chapter}", "post": post, "amount": amount}
+    return {"kapittel": chapter, "kapittel_name": f"Kapittel {chapter}", "post": post, "post_name": "Post ...", "amount": amount}
 
 
 DFO = [*(dfo(y, c, m, 1000) for m, c in NAMES.items() for y in (2025, 2026)), dfo(2026, "2670", AID, 9000, "transfers_to_others"), dfo(2026, "0712", HOD, 50), dfo(2026, "0714", HOD, 50),
-       dfo(2026, "2800", FIN, 7000), dfo(2026, "2650", FIN, 300, APART), dfo(2026, "3010", FIN, 99, side="income")]
+       dfo(2026, "2800", FIN, 7000), dfo(2026, "2650", FIN, 300, APART), dfo(2026, "3010", FIN, -99, side="income")]
 DECISIONS = [{"kind": "budget", "session": "2026-2027", "provenance": {"source_page": "https://www.stortinget.no/vedtak"},
               "appropriations": [*(decided(c, "01", 1100) for c in NAMES.values()), decided("2670", "70", 12000), decided("0713", "70", 40), decided("0799", "01", 5), decided("2950", "01", 5), decided("3010", "01", 99)]},
              {"kind": "request_to_government", "session": "2026-2027", "provenance": {}, "appropriations": []}]

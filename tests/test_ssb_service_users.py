@@ -20,7 +20,7 @@ WITHHELD = ("12003", "3101", "KOKalder0000=F067-079")  # one cell SSB gives no f
 
 
 def number(table, region, contents, others):
-    return (int(table) % 97) * 1000 + REGIONS.index(region) * 100 + sum(map(ord, contents + "".join(others))) % 89
+    return (int(table) % 97) * 1000 + REGIONS.index(users.NATIONAL if region == "0" else region) * 100 + sum(map(ord, contents + "".join(others))) % 89
 
 
 class FakeSsb:
@@ -37,20 +37,21 @@ class FakeSsb:
         table = parsed.path.split("/tables/")[1].split("/")[0]
         query = {k[len("valueCodes["):-1]: v[0] for k, v in parse_qs(parsed.query).items() if k.startswith("valueCodes[")}
         five = table in ("12143", "12051", "11906", *topics.TABLES)
-        assert query["Tid"] in (("top(5)",) if five and table not in {*users.TABLES, *production.COUNTS} else ("top(5)", "top(1)") if five else ("top(1)",)) and query[users.REGION] == "*"
-        other_names = [n for n in query if n not in (users.REGION, "ContentsCode", "Tid")]
-        dims = {users.REGION: self.regions, **{n: ["202", "373", "FGK9"] if query[n] == "*" else query[n].split(",") for n in other_names},
+        assert query["Tid"] in (("top(5)",) if five and table not in {*users.TABLES, *production.COUNTS} else ("top(5)", "top(1)") if five else ("top(1)",)) and "*" in (query.get(users.REGION), query.get("Region"))
+        region = users.REGION if users.REGION in query else "Region"   # what the tables outside KOSTRA call it
+        other_names = [n for n in query if n not in (region, "ContentsCode", "Tid")]
+        dims = {region: [topics.region_of(table)[1] if r == users.NATIONAL else r for r in self.regions] if region == "Region" else self.regions, **{n: ["202", "373", "FGK9"] if query[n] == "*" else query[n].split(",") for n in other_names},
                 "ContentsCode": query["ContentsCode"].split(","), "Tid": ["2024", "2025"] if query["Tid"] == "top(5)" else ["2025"]}
         names = list(dims)
         values, status = [], {}
         for position, key in enumerate(product(*dims.values())):
             cell = dict(zip(names, key))
             others = [f"{n}={cell[n]}" for n in other_names]
-            if (table, cell[users.REGION]) == WITHHELD[:2] and WITHHELD[2] in others and "KOKTenesteGrp0000=B" in others:
+            if (table, cell[region]) == WITHHELD[:2] and WITHHELD[2] in others and "KOKTenesteGrp0000=B" in others:
                 values.append(None)
                 status[str(position)] = ":"
             else:
-                values.append(number(table, cell[users.REGION], cell["ContentsCode"], others))
+                values.append(number(table, cell[region], cell["ContentsCode"], others))
         return {"class": "dataset", "label": f"{table}: test", "updated": "2026-06-15T06:00:00Z", "id": names,
                 "size": [len(dims[n]) for n in names], "value": values, "status": status,
                 "dimension": {n: {"category": {"index": {c: i for i, c in enumerate(dims[n])},
