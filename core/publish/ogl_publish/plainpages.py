@@ -95,6 +95,7 @@ SOURCE_PAGES = [
     ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
     ("folkehelsestatistikk", "Helsedirektoratet, folkehelsestatistikk", "https://statistikk.fhi.no/nokkel"),
+    ("kommune_own_sites", "Kommunenes egne nettsteder", "https://github.com/yazzamanz/opengovernancelab/blob/main/core/publish/sources/kommune_sources.jsonl"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
 DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
@@ -752,6 +753,10 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             "<h2>Tjenestene kort</h2>", ul(short),
             p("<strong>Tallene sier ikke hva loven krever.</strong> Regnskapet viser hva kommunen brukte, ikke det laveste nivået loven tillater. Et lavere tall er ikke en innsparing noen har funnet."),
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
+            *(p(f'<a href="{escape(own["url"])}">Politiske møter og sakspapirer i {escape(names[code])}</a>, på kommunens egne nettsider eller i systemet den bruker. Lenken er funnet av et program {own["read_on"]} {DRAFT}.')
+              for own in whole.get("own_sources", []) if own["kind"] == "meetings"),
+            *([p(f"Vi har ikke funnet hvor {escape(names[code])} legger ut møteplan og sakspapirer. Det betyr ikke at de mangler.")]
+              if whole and not any(own["kind"] == "meetings" for own in whole.get("own_sources", [])) else []),
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
             *_climate(pages, here, whole.get("outlook") or [], names[code]),

@@ -1271,13 +1271,14 @@ KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune wi
               "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
               "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on. The outlook is what named "
               "publishers say of the kommune: basis tells how each figure is known, and self_reported is the kommune's own answer, not a finding from "
-              "supervision. A sentence of law beside an answer is this project's tie, not reviewed, and does not say that the law is broken.")
+              "supervision. A sentence of law beside an answer is this project's tie, not reviewed, and does not say that the law is broken. The kommune's own sources are addresses only, found by a program or tipped by a "
+              "reader: a kommune without one is one we have found no address for, not one that publishes nothing.")
 ROBEK_IS = ("ROBEK is the state's register of kommuner whose budget and loans it controls (kommuneloven chapter 28). The list is one edition of the ministry's page, with its day beside it, read from a copy that is named. A kommune can "
             "have come in or gone out since. SSB's figure for overspending counts the kommune with its enterprises, and the law counts the kommune's own accounts alone, so the figure does not decide whether a kommune belongs in the register.")
 STATE_GRANTS_ARE = ("The amounts are the ministry's own (KDD), in 1,000 kroner, from annex 1 to its circular after Stortinget voted the budget. The general grant is money the kommune decides on itself; tax comes besides and is not here. "
                     "The proposal is the government's of October. The ministry then found an error in it, and the correction is a line of its own. What the state hands out during the year is not in the amounts. "
                     "The grant is not compared with this year's, since tasks and tax may have changed.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "kommune_outlook_measure", "kommune_outlook_figure", "kommune_outlook_tie", "robek_register", "robek_kommune", "state_grant_year", "state_grant_kommune")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "kommune_outlook_measure", "kommune_outlook_figure", "kommune_outlook_tie", "robek_register", "robek_kommune", "state_grant_year", "state_grant_kommune", "kommune_source")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1290,7 +1291,7 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "outlook": [], "robek": None, "state_grants": None, "key_figures": [], "population": [], "buildings": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "outlook": [], "robek": None, "state_grants": None, "own_sources": [], "key_figures": [], "population": [], "buildings": []})
             kommune[name].append({f: row[f] for f in fields})
     if _has_table(db, "kommune_buildings"):
         for row in db.execute(f'SELECT * FROM "kommune_buildings" {where} ORDER BY region_code, year', args):
@@ -1330,6 +1331,10 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         for row in db.execute(f'SELECT * FROM "state_grant_kommune" {where} ORDER BY region_code', args):
             if row["region_code"] in found:
                 found[row["region_code"]]["state_grants"] = {**year, **{k: row[k] for k in stategrants.AMOUNTS}, "all_kommuner": whole}
+    if _has_table(db, "kommune_source"):
+        for row in db.execute(f'SELECT * FROM "kommune_source" {where} ORDER BY region_code, kind', args):
+            if row["region_code"] in found:
+                found[row["region_code"]]["own_sources"].append({**{f: row[f] for f in ("kind", "url", "found_on", "read_on", "review_status")}, "closed_to_programs": bool(row["closed_to_programs"])})
     return found
 
 

@@ -47,6 +47,7 @@ def _build(args: argparse.Namespace) -> int:
         inforcedecrees,
         kommunebrief,
         kommuneoutlook,
+        kommunesources,
         kor,
         kostrafunctions,
         kostraindicators,
@@ -140,6 +141,10 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, retrieved_at=servicecosts.read_on(args.kommune_costs), content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+        # Where each kommune publishes its own meetings (issue #605): addresses only, kept in the repository. No publisher states a licence for them.
+        inputs.append(Input(name=kommunesources.INPUT, path=str(kommunesources.FILE), source=kommunesources.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
+                            attribution=kommunesources.ATTRIBUTION))
+        steps.append(kommunesources.run)  # after service costs: it keeps the kommuner that have figures of their own
         steps.append(topics.run)  # after service costs: it takes residents and spending from its tables
         # The state's register of kommuner with an economy out of balance (ROBEK), kept in the repository with the day of the edition and where it was read.
         inputs.append(Input(name=robek.INPUT, path=str(robek.FILE), source=robek.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=robek.ATTRIBUTION))

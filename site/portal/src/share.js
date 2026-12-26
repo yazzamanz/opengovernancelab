@@ -518,7 +518,7 @@ const AREA_OF = {
   // A report that the content is right or wrong needs a source; the other kinds do not (issue #536). The function that
   // takes the report holds the same rule. A field that is not shown is turned off, so that it cannot stop the form.
   const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
-  const ask = () => { const needed = ["feil", "vurdering"].includes(form.elements.kind.value); proof.hidden = !needed; address.disabled = form.elements.says.disabled = !needed; };
+  const ask = () => { const needed = ["feil", "vurdering", "kilde"].includes(form.elements.kind.value), own = form.elements.kind.value === "kilde"; proof.hidden = !needed; for (const id of ["feedback-why", "feedback-link-help"]) document.getElementById(id).hidden = own; document.getElementById("feedback-why-own").hidden = !own; address.disabled = form.elements.says.disabled = !needed; };
   form.addEventListener("change", ask); ask();
   form.addEventListener("focusin", () => { if (!begun || !form.elements.message.value.trim()) begun = whereNow(); });   // begun on one page and sent from another: the first is kept
   aboutReference(null);
@@ -562,8 +562,10 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
   event.preventDefault();
   const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button[type=submit]");
   const from = begun || whereNow();
+  const at = /^#kommune\/(\d{4})$/.exec(from.page);   // which kommune a tip is about, when it is sent from the kommune's own page
   const report = { kind: form.elements.kind.value, area: form.elements.area.value, message: form.elements.message.value, website: form.elements.website.value,
                    page: from.page, view: from.view || whereNow().view, build: (document.querySelector("#foot code") || {}).textContent || "",
+                   ...(at ? { kommune: at[1] } : {}),
                    ...(form.elements.row.value ? { row: form.elements.row.value, answer: form.elements.answer.value, page: "#outdated-references/" + form.elements.row.value } : {}),
                    ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }),
                    ...(form.elements.credit.checked ? { credit: "yes" } : {}), ...(form.elements.kudos.checked ? { kudos: "yes" } : {}) };
@@ -585,7 +587,7 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
     } else throw new Error(body.error || "ikke tilgjengelig");
   } catch (error) {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
-    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + (wishes ? "\nSier ja til " + wishes : "") + "\n\n" + report.message;
+    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.kommune ? "\nKommunenummer: " + report.kommune : "") + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + (wishes ? "\nSier ja til " + wishes : "") + "\n\n" + report.message;
     result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).");
