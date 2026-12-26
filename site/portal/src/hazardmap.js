@@ -250,5 +250,6 @@ async function all(says) {
   foot(build, texts, sourcesAsProvenance(country));
 }
 const sourcesAsProvenance = c => ({ provenance: c.sources.map(s => ({ attribution: s.publisher + ", " + s.title, licence: s.licence, licence_verified: Boolean(s.licence), reuse_basis: s.licence ? null : "offentleglova/vidarebruk", page: [s.id, s.publisher + ", " + s.title, s.url] })) });
-return { open: code => code ? one(code) : all(), one: code => data("farekart/" + code + ".json"), summary: kommuneSummary };   // the last two for the page of a member of a kommunestyre (status.js)
+const oneKommune = code => data("farekart/" + code + ".json");
+return { open: code => code ? one(code) : all(), one: oneKommune, summary: kommuneSummary };   // the last two for the page of a member of a kommunestyre (status.js)
 })();
