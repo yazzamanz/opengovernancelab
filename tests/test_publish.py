@@ -2540,6 +2540,7 @@ def test_hearings_come_by_deadline_and_a_feed_that_was_not_read_is_not_an_empty_
 @pytest.mark.parametrize("change, check", [
     ({"text": "N.N. | Date of birth: 1 January 1900"}, "a text about private persons is withheld"),
     ({"withheld": "private_persons"}, "a text about private persons is withheld"),
+    ({"names_left_out": 1}, "a text with a name taken out says so in each place"),
     ({"after_sections": 3}, "after no more sections than it has"),
     ({"lovdata_url": "https://lovdata.no/lov/1999-01-01-1/KAPITTEL_1", "lovdata_url_built_by": "connector"}, "the address of a text outside the sections at Lovdata"),
 ])
