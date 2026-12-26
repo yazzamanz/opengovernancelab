@@ -170,10 +170,10 @@ function kommuneMap(k, pressed) {
 // ---- one kommune ----------------------------------------------------------------------------------------------
 function kommuneSummary(k) {
   const t = k.tally, hits = Object.keys(HAZARDS).filter(h => k.places.some(p => p.hazards[h].state === "in")), inside = both(t, "in_any"), blank = k.places.filter(p => unmapped(p).length).length, look = both(t, "look_into"), all = both(t, "all");
-  if (!all) return [el("p", { class: "lead" }, "Vi finner ingen skoler eller sykehjem i " + k.name + " i registrene.")];
+  if (!all) return [el("p", { class: "lead" }, "Vi har ikke fått plassert noen skoler eller sykehjem i " + k.name + " på kartet.")];
   const parts = ["school", "nursing_home"].filter(kind => t[kind].in_any).map(kind => several(t[kind].in_any, kind));
   return [el("p", { class: "lead" }, inside ? words(parts) + " i " + k.name + " ligger i en faresone for " + words(hits.map(h => HAZARDS[h].toLowerCase())) + "." : "Ingen av skolene eller sykehjemmene i " + k.name + " ligger i en sone som er kartlagt nøye."),
-    el("p", {}, t.school.pupils_in ? "Skolene i sone har til sammen " + number(t.school.pupils_in) + " elever. " : "", look ? number(look) + (inside ? " til" : "") + " bør noen se nærmere på. " : "",
+    el("p", {}, t.school.pupils_in ? "Skolene i sone har til sammen minst " + number(t.school.pupils_in) + " elever. " : "", look ? number(look) + (inside ? " til" : "") + " bør noen se nærmere på. " : "",
       both(t, "not_surveyed") ? "For " + number(both(t, "not_surveyed")) + " av " + number(all) + " sier et grovt kart at det kan være fare, men ingen har kartlagt stedet nøye. " : "",
       blank ? (blank === all ? (all === 1 ? "Stedet" : "Ingen av stedene") + (all === 1 ? " er ikke" : " er") : number(blank) + " av " + number(all) + " er ikke") + " kartlagt nøye for både flom og skred, så vi vet ikke om " + (blank === 1 ? "det er trygt." : "de er trygge.") : ""),
     el("p", {}, el("strong", {}, "Dette må kommunen ta stilling til: "), inside ? "Er stedene vurdert, og finnes det en plan for å få alle ut?" : look || blank ? "Skal stedene kartlegges nøyere?" : "Er dere enige i det kartene viser?")];
@@ -198,6 +198,7 @@ async function one(code) {
     el("section", {}, el("h2", {}, "Kartet"), map.node),
     rows.length ? el("section", { class: "fk-list" }, el("h2", {}, "Sted for sted"), el("p", {}, "Trykk på et navn for å se hva hvert kart sier."), GROUPS.map(([name, about], i) => { const own = rows.filter(p => order(p) === i);
       return own.length ? el("details", { class: "more", open: own.length <= 8 && i < 3 ? "" : null }, el("summary", {}, name + " (" + number(own.length) + ")"), el("p", { class: "soft" }, about), table(own)) : null; })) : null,
+    k.lost.length ? el("section", {}, el("h2", {}, "Mangler på kartet"), el("p", {}, "Disse står i registrene, men vi fant ikke adressen. Vi vet derfor ikke om de ligger i en faresone."), el("ul", {}, k.lost.map(p => el("li", {}, p.name + " (" + KINDS[p.kind][0] + ")")))) : null,
     aiPart(texts), yardstick(), el("p", {}, link("kommune/" + enc(k.code), "Gå til siden om " + k.name), " · ", link("farekart", "Se hele landet")), sourceList(k));
   foot(build, texts, sourcesAsProvenance(k));
 }
@@ -235,7 +236,7 @@ async function all(says) {
   const t = country.tally, lost = country.without_place.school + country.without_place.nursing_home, sites = both(t, "all");
   const by = Object.keys(HAZARDS).map(h => el("li", {}, el("strong", {}, HAZARDS[h] + ": "), several(t.school[h].in || 0, "school") + " og " + several(t.nursing_home[h].in || 0, "nursing_home")));
   show(trailBar(), el("p", { class: "overline" }, "Farekart"), el("h1", { class: "small" }, "Skoler og sykehjem i faresoner for flom, skred og stormflo"), sourceLine(country),
-    el("p", { class: "lead" }, several(t.school.in_any, "school") + " og " + several(t.nursing_home.in_any, "nursing_home") + " i Norge ligger i en faresone. Skolene har til sammen " + number(t.school.pupils_in) + " elever."),
+    el("p", { class: "lead" }, several(t.school.in_any, "school") + " og " + several(t.nursing_home.in_any, "nursing_home") + " i Norge ligger i en faresone. Skolene har til sammen minst " + number(t.school.pupils_in) + " elever."),
     el("p", {}, "Det største hullet er kartleggingen. For " + number(both(t, "not_surveyed")) + " av " + number(sites) + " skoler og sykehjem sier et grovt kart at det kan være fare, men ingen har kartlagt stedet nøye."),
     el("p", {}, el("strong", {}, "Dette må hver kommune ta stilling til: "), "Er stedene vurdert, finnes det en plan for å få alle ut, og hva bør kartlegges nøyere?"),
     chooser(country, says), twoTraps(),
@@ -245,7 +246,7 @@ async function all(says) {
       { head: "Kommune", value: k => k.name, cell: k => link("farekart/" + enc(k.code), k.name) }, { head: "Skoler i sone", number: true, value: k => k.tally.school.in_any }, { head: "Sykehjem i sone", number: true, value: k => k.tally.nursing_home.in_any },
       { head: "Flere å se nærmere på", number: true, value: k => both(k.tally, "look_into") }, { head: "Kan være utsatt, ikke kartlagt nøye", number: true, value: k => both(k.tally, "not_surveyed") }, { head: "Skoler og sykehjem i alt", number: true, value: k => both(k.tally, "all") }],
       country.kommuner, { id: "farekart", label: "Finn en kommune", hint: "Skriv navnet", sort: 0 })),
-    yardstick(), lost ? el("p", { class: "soft" }, number(lost) + " skoler og sykehjem er ikke med, fordi vi ikke fant adressen på kartet.") : null, sourceList(country));
+    yardstick(), lost ? el("p", { class: "soft" }, number(lost) + " skoler og sykehjem er ikke med, fordi vi ikke fant adressen på kartet. De står på siden for kommunen.") : null, sourceList(country));
   foot(build, texts, sourcesAsProvenance(country));
 }
 const sourcesAsProvenance = c => ({ provenance: c.sources.map(s => ({ attribution: s.publisher + ", " + s.title, licence: s.licence, licence_verified: Boolean(s.licence), reuse_basis: s.licence ? null : "offentleglova/vidarebruk", page: [s.id, s.publisher + ", " + s.title, s.url] })) });

@@ -130,7 +130,7 @@ def test_buildings_go_to_the_nearest_place_of_their_kind_and_without_one_the_add
 
 def file_of(places: list[dict]) -> list[dict]:
     whole = {"kommuner": {"4032": {"name": "Fyresdal", "rings": square(-2000, -2000, 9000)}}, "sea": [], "lakes": [], "built": [], "roads": [], "names": [(10.0, 10.0, 1, "Prøvebygda")]}
-    return assemble(whole, places, NVE, SURGE, {"read_on": "2026-12-26", "sources": [], "near_metres": 50, "without_place": {"school": 0, "nursing_home": 0}})
+    return assemble(whole, places, NVE, SURGE, {"read_on": "2026-12-26", "sources": [], "near_metres": 50}, [{"kind": "nursing_home", "name": "Hjemmet uten adresse", "kommune": "4032"}])
 
 
 def test_the_file_counts_each_place_once_and_can_be_read_again():
@@ -208,6 +208,7 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
     assert "1 av 2 er ikke kartlagt nøye for både flom og skred, så vi vet ikke om det er trygt." in one
     assert one.count("Forslag fra KI") >= 2 and "Ikke validert" in one and "Taler for" in one and "Taler mot" in one
     assert "1 skole og 0 sykehjem i Norge ligger i en faresone." in country and "«Ikke kartlagt» betyr ikke trygt." in country
+    assert "Mangler på kartet" in one and "Hjemmet uten adresse (sykehjem)" in one and "1 skoler og sykehjem er ikke med" in country
     assert "Farekartet er ikke med på siden akkurat nå." in without and "ligger i en faresone" not in without
 
 

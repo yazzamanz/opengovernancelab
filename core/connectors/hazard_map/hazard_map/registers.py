@@ -64,8 +64,8 @@ def at_address(get: Get, street: str | None, kommune: str | None) -> geo.Point |
     return None
 
 
-def schools(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], int]:
-    """Every active school in Udir's register that is in Norway, and how many could not be placed: neither by the register nor by their address."""
+def schools(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Every active school in Udir's register that is in Norway, and those that could not be placed: neither by the register nor by their address."""
     listed = {e["Organisasjonsnummer"]: e for c in SCHOOL_CATEGORIES for e in get(f"{SCHOOLS}/enheter/skolekategori/{c}")["EnhetListe"]
               if e["ErAktiv"] and e["ErSkole"] and not e["Kommunenummer"].startswith(("25", "21", "99"))}
     with ThreadPoolExecutor(AT_ONCE) as pool:
@@ -78,10 +78,11 @@ def schools(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], int]:
         return at_address(get, _street([address.get("Adresse") or ""]), e["Kommune"]["Kommunenummer"]) if address.get("Land") in (None, "Norge") else None
     with ThreadPoolExecutor(AT_ONCE) as pool:
         places = list(pool.map(locate, whole))
-    out, without = [], 0
+    out: list[dict[str, Any]] = []
+    without: list[dict[str, Any]] = []
     for e, place in zip(whole, places):
         if place is None:
-            without += 1
+            without.append({"kind": "school", "name": e["Navn"], "kommune": e["Kommune"]["Kommunenummer"]})
             continue
         out.append({"id": e["Organisasjonsnummer"], "kind": "school", "name": e["Navn"], "kommune": e["Kommune"]["Kommunenummer"], "place": place, "others": 0,
                     "pupils": e.get("Elevtall") or None})
@@ -92,8 +93,8 @@ def _street(lines: Sequence[str]) -> str | None:
     return next((line.strip() for line in lines if re.search(r"\d", line) and not re.match(r"(?i)\s*(postboks|pb\b)", line)), None)
 
 
-def nursing_homes(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], int]:
-    """Every unit registered as a nursing home, at the place of its address, and how many addresses could not be placed.
+def nursing_homes(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Every unit registered as a nursing home, at the place of its address, and those whose address could not be placed.
 
     Several units at one address (wards, a kitchen) are one place on the map, with the count of the others.
     """
@@ -122,7 +123,7 @@ def nursing_homes(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], int]
             same["others"] += 1
         else:
             out.append({"id": unit["organisasjonsnummer"], "kind": "nursing_home", "name": plain_name(unit["navn"]), "kommune": kommune, "place": place, "others": 0, "pupils": None})
-    return out, sum(p is None for p in places)
+    return out, [{"kind": "nursing_home", "name": plain_name(u["navn"]), "kommune": (u.get("beliggenhetsadresse") or {}).get("kommunenummer")} for u, p in zip(units, places) if p is None]
 
 
 SMALL = {"og", "i", "på", "for", "av", "til", "ved"}

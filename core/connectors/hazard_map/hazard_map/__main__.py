@@ -107,7 +107,7 @@ def tally(places: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def assemble(whole: Mapping[str, Any], places: Sequence[Mapping[str, Any]], nve: Mapping[str, Any], surge: Mapping[str, Any], meta: Mapping[str, Any]) -> list[dict[str, Any]]:
+def assemble(whole: Mapping[str, Any], places: Sequence[Mapping[str, Any]], nve: Mapping[str, Any], surge: Mapping[str, Any], meta: Mapping[str, Any], lost: Sequence[Mapping[str, Any]] = ()) -> list[dict[str, Any]]:
     """The lines of the file: the whole country, and each kommune."""
     drawn = zones.display({"flood": [*nve["flood"]["20"], *nve["flood"]["200"], *nve["flood"]["200k"]], "flood_rare": [*nve["flood"]["1000"], *nve["flood"]["1000k"]],
                            "slide": [r for rows in nve["slide"].values() for r in rows], "clay": nve["clay"], "surge": [r for rows in surge.values() for r in rows]}, DRAWN)
@@ -127,8 +127,8 @@ def assemble(whole: Mapping[str, Any], places: Sequence[Mapping[str, Any]], nve:
         lines.append({"code": code, "name": entry["name"], "size": [round(box[2] - box[0]), round(box[3] - box[1])], "origin": [int(box[0]), int(box[1])], "outline": [geo.flat(r, origin) for r in entry["rings"]],
                       "base": base.of_kommune(whole, box), "zones": {name: cut(rows) for name, rows in drawn.items()}, "mapped": {name: cut(rows) for name, rows in mapped.items()},
                       "places": [{"id": p["id"], "kind": p["kind"], "name": p["name"], "others": p["others"], "pupils": p.get("pupils"), "from_building": p["from_building"], "at": [[round(x - box[0]), round(y - box[1])] for x, y in sorted(p["points"])],
-                                  "hazards": p["hazards"]} for p in sorted(own, key=lambda p: (p["kind"], p["name"], p["id"]))], "tally": tally(own)})
-    country = {**meta, "tally": tally(places), "kommuner": [{"code": line["code"], "name": line["name"], "at": [line["origin"][0] + line["size"][0] // 2, line["origin"][1] + line["size"][1] // 2], "tally": line["tally"]} for line in lines],
+                                  "hazards": p["hazards"]} for p in sorted(own, key=lambda p: (p["kind"], p["name"], p["id"]))], "tally": tally(own), "lost": [{"kind": p["kind"], "name": p["name"]} for p in lost if p["kommune"] == code]})
+    country = {**meta, "without_place": {kind: sum(p["kind"] == kind for p in lost) for kind in ("school", "nursing_home")}, "tally": tally(places), "kommuner": [{"code": line["code"], "name": line["name"], "at": [line["origin"][0] + line["size"][0] // 2, line["origin"][1] + line["size"][1] // 2], "tally": line["tally"]} for line in lines],
                "in_zone": [[round(p["points"][0][0]), round(p["points"][0][1]), p["kind"], p["kommune"], [h for h in HAZARDS if p["hazards"][h]["state"] == "in"]] for p in places if any(h["state"] == "in" for h in p["hazards"].values())],
                "outline": [geo.flat(r, (0, 0)) for entry in whole["kommuner"].values() for ring in entry["rings"] if (r := geo.simple_ring(ring, 1500.0)) and geo.area_of(r) > 2e7]}
     return [country, *lines]
@@ -185,9 +185,9 @@ def make(out: Path, before: Path | None, cache: Path | None, minutes: float, tod
         lines, answers = unpack(before.read_bytes())
         first = lines[0]
     schools, lost_schools = registers.schools()
-    say(f"{len(schools)} schools, {lost_schools} without a place")
+    say(f"{len(schools)} schools, {len(lost_schools)} without a place")
     homes, lost_homes = registers.nursing_homes()
-    say(f"{len(homes)} nursing homes, {lost_homes} addresses not found")
+    say(f"{len(homes)} nursing homes, {len(lost_homes)} addresses not found")
     stock = registers.buildings([t for lists in registers.TYPES.values() for types in lists for t in types], cache=cache)
     places = [*schools, *homes]
     alone = registers.give_buildings(places, stock)
@@ -198,8 +198,8 @@ def make(out: Path, before: Path | None, cache: Path | None, minutes: float, tod
     say(f"zones read; {sum(map(len, surge.values()))} storm surge areas hold a building")
     known = judge_all(places, zones.Judge(nve, surge), answers, today, minutes, say=say)
     meta = {"read_on": today, "made_by": f"hazard_map {__version__}", "sources": SOURCES, "near_metres": zones.NEAR, "reach_metres": registers.REACH, "drawn_metres": DRAWN,
-            "without_place": {"school": lost_schools, "nursing_home": lost_homes}, "buildings_alone": alone}
-    lines = assemble(whole, places, nve, surge, meta)
+            "buildings_alone": alone}
+    lines = assemble(whole, places, nve, surge, meta, [*lost_schools, *lost_homes])
     if wrong := checks(lines, first):
         print("error: " + "; ".join(wrong) + ". Nothing is written.", file=sys.stderr)
         return 1
