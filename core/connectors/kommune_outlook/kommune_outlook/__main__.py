@@ -13,14 +13,13 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 from . import common
 
 # Each is a module here with read() -> common.Found.
-SOURCES = ("dsb",)
+SOURCES = ("dsb", "climate")
 
 
 def run(source: str, out: Path, retrieved_at: str | None = None) -> dict:
@@ -47,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[outlook] {source}: {len(found['measures'])} measures, {len(found['rows'])} rows, {len({r['region_code'] for r in found['rows']})} kommuner")
         except (common.SourceError, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError) as error:
             missed += 1
-            print(f"error: {source}: {type(error).__name__}: {error}", file=sys.stderr)
+            print(f"[outlook] {source} could not be read: {type(error).__name__}: {error}")   # the build's log keeps the lines that start like this
     return 1 if missed else 0
 
 

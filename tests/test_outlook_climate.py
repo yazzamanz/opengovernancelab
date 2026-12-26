@@ -1,0 +1,114 @@
+"""Norsk klimaservicesenter's climate profiles: the real answers of 24 December 2026, cut to a few kommuner and to the parts that are read."""
+
+from __future__ import annotations
+
+import copy
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from kommune_outlook import climate, common
+
+from test_kommune_outlook import SHOWN
+from test_rundskriv_comments_portal import NODE, needs_node
+
+ANSWERS = json.loads((Path(__file__).parent / "fixtures/kommune_outlook/climate.json").read_text("utf-8"))
+
+
+@pytest.fixture(autouse=True)
+def few(monkeypatch):
+    monkeypatch.setattr(common, "KOMMUNER", len(ANSWERS["list"]))
+
+
+def read(answers=ANSWERS):
+    return climate.read(lambda address: answers["list"] if address == climate.API else answers["profiles"][address.rsplit("/", 1)[1]])
+
+
+def given(found, kommune):
+    return {(r.measure.removeprefix("climate-"), r.period): r.text if r.value is None else r.value for r in found.rows if r.region_code == kommune}
+
+
+def test_the_figures_are_those_on_the_kommunes_own_page():
+    found = read()
+    assert given(found, "4032") == {
+        ("rain-allowance", climate.CENTURY): "30 eller 40 %", ("flood-allowance", climate.CENTURY): "20 eller 40 %",
+        ("temperature", "2071-2100"): 3.0, ("precipitation", "2071-2100"): 11,
+        ("heavy-rain-days", "1991-2020"): 10, ("heavy-rain-days", "2071-2100"): "12–16 dager per år",
+        ("landslide", climate.CENTURY): "Flere jord- og flomskred som følge av mer regn, og flere sørpeskred, særlig i høyereliggende områder",
+        ("drought", climate.CENTURY): "Tørkeperiodene kan bli lengre", ("snow-season", "2071-2100"): "1–3 måneder"}
+    bergen, oslo = given(found, "4601"), given(found, "0301")
+    assert (bergen["sea-level", "2100"], bergen["storm-surge-200", "2100"], bergen["storm-surge-upper", "2100"]) == (60, "210–230 cm", "270–290 cm")
+    assert (oslo["sea-level", "2100"], oslo["storm-surge-200", "2100"]) == (30, "240 cm") and found.notes["sea_level_models_span"]["0301"] == "0–50 cm"
+    assert given(found, "5610")["flood-allowance", climate.CENTURY] == "0, 20 eller 40 %"
+    assert climate.NO_SNOW in {r.text for r in found.rows} and "Ingen endring i tørkeperioder" in {r.text for r in found.rows}
+
+
+def test_only_the_coast_has_the_sea_and_the_checks_accept_it_all():
+    found = read()
+    assert {r.region_code for r in found.rows if r.measure == climate.SEA}.isdisjoint({"4032", "5610"})
+    document = common.document(found, "2026-12-24T00:00:00Z")
+    assert [f for f in document["failures"] if "no word of why" not in f] == []   # the few kommuner here are fewer than 300
+    assert all(m.covers for m in found.measures if m.id in (climate.SEA, climate.SURGE_200, climate.SURGE_UPPER))
+    assert not found.licence_verified
+
+
+def test_each_figure_links_to_its_place_on_the_kommunes_page():
+    urls = {(r.region_code, r.measure): r.url for r in read().rows}
+    at = "https://klimaservicesenter.no/kss/klimaprofiler/kommune/"
+    assert urls["5610", climate.FLOOD] == at + "karasjohka/flom" and urls["1508", climate.RAIN] == at + "alesund/overvann"
+    assert urls["1515", climate.SEA] == at + "heroy-i-more-og-romsdal/havniva" and urls["1818", climate.SEA] == at + "heroy-i-nordland/havniva"
+    assert urls["4032", climate.SLIDES] == at + "fyresdal"
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ("klimaprofil-v1", "klimaprofil-v2"), ("20 eller 40 %", "30 eller 50 %"), ("(2071–2100)", "(2041–2070)"),
+    ("høyt utslippsscenario", "lavt utslippsscenario"), ("+50\u00a0cm", "+70\u00a0cm"), ("Minst 20 mm", "Minst 30 mm"), ("Økning i årlig nedbørmengde", "Økning i nedbør om vinteren"),
+    ("Sikkerhetsklasse F2", "Sikkerhetsklasse F4"), ("Tørkeperiodene kan bli lengre.", "Noe annet"), ("Skisesongen forkortes med", "Skisesongen forlenges med"),
+    ("3–24 timer", "3–48 timer"), ('"id": "landslide"', '"id": "slides"')])
+def test_an_answer_that_has_changed_stops_the_run(old, new):
+    whole = json.dumps(ANSWERS, ensure_ascii=False)
+    assert old in whole
+    with pytest.raises(common.SourceError):
+        read(json.loads(whole.replace(old, new)))
+
+
+def test_a_kommune_too_few_or_another_ones_profile_stops_the_run():
+    fewer, wrong = copy.deepcopy(ANSWERS), copy.deepcopy(ANSWERS)
+    fewer["list"].pop()
+    wrong["profiles"]["4032"] = wrong["profiles"]["0301"]
+    for answers in (fewer, wrong):
+        with pytest.raises(common.SourceError):
+            read(answers)
+
+
+def test_what_the_states_guidelines_ask_bears_on_every_kommune():
+    ties = [t for m in read().measures for t in m.ties]
+    assert [(t.kind, t.document, t.section, t.answers) for t in ties] == [("law", "FOR-2024-12-20-3359", "kap5.3", ())] * 2
+
+
+def test_a_source_that_fails_says_why_on_a_line_the_builds_log_keeps(tmp_path, monkeypatch, capsys):
+    from kommune_outlook import __main__ as command
+
+    def down():
+        raise common.SourceError("no answer")
+
+    monkeypatch.setattr(climate, "read", down)
+    assert command.main(["climate", "--out", str(tmp_path)]) == 1
+    assert capsys.readouterr().out == "[outlook] climate could not be read: SourceError: no answer\n" and not list(tmp_path.iterdir())
+
+
+@needs_node
+def test_the_page_says_what_to_plan_for_and_that_it_is_computed():
+    found = read()
+    measures = [{**vars(m), "ties": [{**vars(t), "document_title": "Retningslinjer", "document_short_title": None, "section_id": "s", "section_number": t.section} for t in m.ties]} for m in found.measures]
+    outlook = lambda code: [{**m, "figures": f} for m in measures if (f := [vars(r) for r in found.rows if (r.region_code, r.measure) == (code, m["id"])])]  # noqa: E731
+    parts = "".join((Path(__file__).resolve().parents[1] / "site/portal/src" / name).read_text("utf-8") for name in ("prepared.js", "climate.js"))
+    code = SHOWN + parts + f"\nconsole.log(JSON.stringify([{json.dumps(outlook('4601'))}, {json.dumps(outlook('4032'))}, []].map(o => {{ const n = climateOf(o, 'Kommunen'); return n && flat(n); }})));"
+    coast, inland, nothing = json.loads(subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True, timeout=30).stdout)
+    assert "Mot slutten av århundret kan det bli 3 grader varmere i Kommunen, og falle 11 prosent mer nedbør i året." in inland and "Havet" not in inland.split("Alle klimatallene")[0]
+    assert "Havet kan stige 60 centimeter fram mot 2100, men det er svært usikkert hvor mye." in coast and "210–230 cm" in coast
+    for text in (coast, inland):
+        assert "De er ikke målt" in text and "beregnet for høye utslipp" in text and "skal høye alternativer" in text and "[Ikke validert]" in text and "undefined" not in text
+    assert nothing is None

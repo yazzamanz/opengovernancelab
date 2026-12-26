@@ -10,6 +10,7 @@ python -m kommune_outlook dsb --out data/derived/outlook   # one source
 | Source | What | Requests |
 |---|---|---|
 | `dsb` | 14 questions from DSB's Kommuneundersøkelsen 2026: risk analysis, emergency plan, exercises, preparedness council, and how to reach people without power and phones. The kommune's own answers | 1 |
+| `climate` | Norsk klimaservicesenter's climate profile of each kommune: 11 figures computed for high emissions, such as how much to add for heavy rain and floods, and the sea level on the coast. The interface behind the pages has no documentation, so an answer in another shape stops the source | 358, four at a time |
 
 A source that cannot be read, or whose answer is not in the shape it had, leaves no file. Exit code 1 says that at least one is missing; the others are written.
 
