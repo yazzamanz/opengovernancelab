@@ -114,7 +114,7 @@ def refusals(build: Build) -> dict[str, list[str]]:
 def test_a_text_by_a_model_is_shown_only_while_the_words_it_rests_on_stand(tmp_path: Path):
     good = draft(tmp_path)
     (row,) = build_of(tmp_path, [good]).rows("change_text")
-    assert row["review_status"] == "unreviewed" and row["mark"] == "Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert." and row["generated_by"]["model"] == "Prøvemodell"
+    assert row["review_status"] == "unreviewed" and row["mark"] == "Oppsummert av KI (Prøvemodell 1, 24.12.2026). Ikke validert." and row["generated_by"]["model"] == "Prøvemodell"
     # Lovdata moves the day: the change the text is about is no longer there
     moved = build_of(tmp_path, [good], note1="Endres ved lov 19 juni 2026 nr. 35 (i kraft 1 feb 2027).")
     assert moved.rows("change_text") == [] and refusals(moved) == {good["id"]: ["change_not_in_build"]}
