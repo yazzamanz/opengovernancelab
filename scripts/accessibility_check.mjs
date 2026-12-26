@@ -79,6 +79,8 @@ export const ROUTES = [
   { name: "for-departement", at: "for/departement" },
   { name: "arbeidsbenk-stortinget", at: "arbeidsbenk/stortinget" },
   { name: "arbeidsbenk-bakgrunn", from: "arbeidsbenk-stortinget", address: "arbeidsbenk", kind: "arbeidsbenk/stortinget" },
+  { name: "arbeidsbenk-naering", at: "arbeidsbenk/naering" },
+  { name: "arbeidsbenk-varsel", from: "arbeidsbenk-naering", address: "arbeidsbenk", kind: "arbeidsbenk/naering" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
