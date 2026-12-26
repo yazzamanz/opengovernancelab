@@ -304,5 +304,5 @@ const labBench = (() => {
     const start = () => { letIn(); powersOf(s, links).then(p => { if (p.length) for (const l of links) if (l.kind === "basis") l.powers = p; }).catch(error => { for (const l of links) if (l.kind === "basis") l.notFetched = true; }).then(() => load(FIRST_DOCUMENTS)); };
     return { node, start };
   }
-  return { bench, keptSections };
+  return { bench, keptSections, linksOf, powersOf, STATE, press, area, changedWords, fill, mark, upper, plural };   // the last ones are also the field page's (lab_field.js)
 })();

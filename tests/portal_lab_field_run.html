@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Uses the page for several laws the way a reader does, at the width of a phone, and writes what it shows.
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:375px;height:800px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const at = s => frame.contentDocument && frame.contentDocument.querySelector(s), every = s => [...frame.contentDocument.querySelectorAll(s)], words = n => n ? n.textContent.replace(/\s+/g, " ").trim() : null;
+const press = text => { const b = every("#view button").find(x => words(x).startsWith(text)); if (!b) throw new Error("no button " + text); b.click(); };
+const tell = (field, value) => { field.value = value; field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true })); };
+const open = async hash => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + hash; document.body.append(frame); }); };
+const field = async () => { await open("#FIELD"); await wait(() => at("#felt-finn") && !words(at("#view")).includes("Sammenligner"), "the field"); };
+const copied = async text => { let got = null; Object.defineProperty(frame.contentWindow.navigator, "clipboard", { configurable: true, value: { writeText: t => { got = t; return Promise.resolve(); } } }); press(text); await wait(() => got !== null, "the copy of " + text); return got; };
+async function run() {
+  localStorage.clear();
+  await open("#lab/felt"); await wait(() => at("#felt-lov"), "the start page"); out.start = words(at("#view"));
+  await field(); out.fresh = words(at("#view")); out.wide = frame.contentDocument.documentElement.scrollWidth;
+  tell(at("#felt-ord"), "WORD"); at("#felt-finn form").requestSubmit(); await wait(() => at("#felt-finn form ~ div li"), "the hits");
+  every("#felt-finn button").find(b => words(b).startsWith("Ta med")).click(); await wait(() => at(".field-section textarea"), "the words");
+  const box = at(".field-section textarea"); tell(box, box.value + " Noe nytt."); await wait(() => !words(at("#felt-igjen")).includes("henter"), "the links");
+  out.edited = words(at("#felt-igjen")); out.wording = words(at("#felt-sammen .text")); out.pack = await copied("Kopier pakken");
+  const quote = /\[K1\] [^\n]*\n([^\n]{10,40})/.exec(out.pack)[1];
+  tell(at("#felt-svar"), "```json\n" + JSON.stringify({ lovlab: 2, modell: "<b>Modell</b> 1", funn: [{ kilde: "K1", sitat: quote, virkning: "<img src=x onerror=alert(1)> Noe skjer." }, { kilde: "K1", sitat: "dette står ingen steder", virkning: "Oppdiktet." }], forslag: [{ navn: "Et forslag", endringer: [{ kilde: "K1", ledd: ["Helt ny tekst fra modellen."] }], for: "Enkelt", mot: "Kort" }] }) + "\n```");
+  press("Les svaret inn"); out.ai = words(at("#lab-ki")); out.injected = every("#lab-ki img, #lab-ki b").length;
+  press("Prøv denne"); out.tried = words(at("#felt-endre .lab-origin")); out.compared = words(at("#felt-sammen table")); out.paper = await copied("Kopier forsøket");
+  tell(at(".field-section textarea"), "Endret av meg."); out.after = words(at("#felt-endre .lab-origin")); out.paper_after = await copied("Kopier forsøket");
+  await field(); out.kept = every("#felt-endre .lab-tries button[aria-pressed]").map(words); out.wide_after = frame.contentDocument.documentElement.scrollWidth;
+  await open("#lab"); await wait(() => words(at("#view")).includes("flere lover samtidig"), "Lovlab"); out.home = every("#view a").map(a => a.getAttribute("href")).filter(h => h.includes("lab/felt"));
+}
+run().catch(e => { out.error = String(e && e.stack || e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); document.title = "done"; });
+</script>
