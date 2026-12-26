@@ -686,6 +686,9 @@ async function staticApi(path, params) {
     const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));
     return envelope(sheets, "decision_sheets", { left_out });
   }
+  if (parts[0] === "kostra-functions" && parts[1]) {  // what the spending on one of them is made of, and what it contains
+    return envelope(await file("kostra_functions/" + encodeURIComponent(parts[1]) + ".json").catch(missing("Vi har ingen oppdeling av KOSTRA-funksjonen " + parts[1])), "kostra_function");
+  }
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
     return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");
   }

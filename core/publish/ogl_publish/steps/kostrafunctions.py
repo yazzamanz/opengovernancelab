@@ -57,7 +57,8 @@ KOSTRA_FUNCTION = Table(
         Column("source_url", nullable=False, description="the address the figures were read from"),
         Column("table_updated", description="when SSB last updated the table"),
     ))
-COUNT = "service_count"   # the type of a record that counts people in a service; the others are spending
+COUNT = "service_count"   # the type of a record that counts people in a service
+SPENDING = None           # a record of what was spent on a function has no type; ``kostraparts`` reads those that take it apart
 FYLKE_TABLE = "12368"   # SSB's table for the fylkeskommuner's accounts
 KOSTRA_FUNCTION_FYLKE = replace(
     KOSTRA_FUNCTION, name="kostra_function_fylkeskommune",
@@ -164,9 +165,9 @@ def _service_counts(build: Build, records: list[Mapping[str, Any]], lines: list[
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
     lines = _lines(build.input(INPUT).path)
-    records = [r for r in lines if r.get("type") != COUNT]
+    records = [r for r in lines if r.get("type") is SPENDING]
     count_ties = drafts_of(build, TIE_LINE)
-    if count_ties and len(lines) > len(records) and "service_type" in build.tables:
+    if count_ties and any(r.get("type") == COUNT for r in lines) and "service_type" in build.tables:
         _service_counts(build, [r for r in lines if r.get("type") == COUNT], count_ties)
     named: dict[str, list[str]] = {}
     if "service_type" in build.tables:

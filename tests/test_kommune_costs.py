@@ -10,7 +10,7 @@ from ogl_ontology import groups
 from ogl_ontology.groups import costs
 from ssb_pxweb import accounts, users
 from ssb_pxweb.__main__ import ACCOUNTS_FILE, ACCOUNTS_MANIFEST, run_accounts
-from test_ssb_service_users import FakeSsb, number
+from test_ssb_service_users import REGIONS, FakeSsb, number
 
 BASE = {"region_klass": 131, "region_name": "Testvik", "region_valid_from": "2024-01-01", "status": {}}
 
@@ -164,6 +164,15 @@ def test_connector_writes_accounts(tmp_path):
     assert json.loads((tmp_path / ACCOUNTS_MANIFEST).read_text())["klass_date"] == "2026-01-01"
     records = costs.kommune_costs([json.loads(l) for l in lines])
     assert len(records) == 2 and all(l["gross"] is not None for r in records for l in r["lines"])
+
+
+def test_a_kommune_missing_in_two_kinds_of_tables_is_one_failure(tmp_path):
+    whole, short = FakeSsb(), FakeSsb([r for r in REGIONS if r != "3101"])
+    missing_in = {"12364", "12160"}   # one of the accounts, and one of the counts of what the services deliver
+    manifest = run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", lambda url: (short if any(f"/tables/{t}/" in url for t in missing_in) else whole)(url))
+    for kind in ("tables", "production_tables"):
+        assert any(t["kommuner_not_in_table"] for t in manifest[kind].values()), kind
+    assert manifest["failures"] == ["kommune_missing_in_table"] and not manifest["ok"]
 
 
 def spending(*cells):

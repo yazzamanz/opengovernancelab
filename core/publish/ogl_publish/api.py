@@ -2102,6 +2102,10 @@ KOSTRA_FUNCTIONS_ARE = ("The figures are SSB's sum for the whole country of what
 KOSTRA_TIES_ARE = ("The service types beside a function are the project's draft: each names the function itself, and none is reviewed. A function "
                    "no service type names is only not described yet; nothing more is said of it. The share of net spending on functions with a "
                    "service type is a count in kroner, not a score.")
+KOSTRA_PARTS_ARE = ("The figures are SSB's, for the whole country and one year. What a function is made of is split as far as SSB splits it: into the kinds of expenditure, "
+                    "and for buildings and roads into some of the work. Where SSB gives no kroner for the tasks inside a function, there is a count or nothing; a count is never "
+                    "turned into kroner. What the function contains is the ministry's own text from its guide to the accounts. Which functions one of SSB's groups has is this "
+                    "project's list, shown only while the functions add up to SSB's sum. A part is not a saving and not a judgement of what the service should cost.")
 KOSTRA_STATEMENTS = {"link_class": "asserted", "review_status": None,
                      "meaning": "the figures and the names of the functions are SSB's own; the service types beside each function are this project's "
                                 "unreviewed draft (review_status on each)"}
@@ -2137,6 +2141,52 @@ def kostra_functions(request: Request) -> Answer:
     """What the kommuner in the whole country spent on each KOSTRA function, and the draft service types that name it (issue #191)."""
     _has_kostra_functions(request.db)
     return Answer(kostra_functions_of(request.db), kostra_tables(request.db), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_FUNCTIONS_ARE, KOSTRA_TIES_ARE))
+
+
+KOSTRA_PART_TABLES = ("kostra_function", "kostra_area_function", "kostra_function_part", "kostra_function_count", "kostra_function_content")
+_PART_FIELDS = ("split", "part", "inside", "label", "ssb_label", "amount", "year", "ssb_table")
+_COUNT_FIELDS = ("part", "label", "ssb_label", "value")
+
+
+def kostra_parts_all(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """Every function and group of SSB's by its code: the areas it is in, or the functions it has; what the spending is made of; what SSB counts inside; and what the guide says it contains."""
+    order = {"kostra_function": "code", "kostra_area_function": "area, function", "kostra_function_part": "function, split DESC, ordinal", "kostra_function_count": "function, count_id DESC, ordinal", "kostra_function_content": "function, ordinal"}
+    rows = {name: [dict(r) for r in db.execute(f'SELECT * FROM "{name}" ORDER BY {order[name]}')] for name in KOSTRA_PART_TABLES}
+    listed = {r["code"]: {k: r[k] for k in ("code", "label", "kind", "year", "gross_operating_expenditure", "net_operating_expenditure")} for r in rows["kostra_function"]}
+    services = {f["code"]: f["service_types"] for f in kostra_functions_of(db)["functions"]}
+    members: dict[str, list[str]] = {}
+    for r in rows["kostra_area_function"]:
+        members.setdefault(r["area"], []).append(r["function"])
+    whole = [{**listed[area], "functions": sorted((listed[code] for code in codes), key=lambda f: (-f["gross_operating_expenditure"], f["code"]))} for area, codes in members.items()]
+    split = {r["function"] for r in rows["kostra_function_part"]}   # below, SSB's area of all buildings (FGK6a) comes after the service the building is for
+    found = {code: {"function": listed[code], "areas": sorted((a for a in whole if code == a["code"] or code in members[a["code"]]), key=lambda a: a["code"] == "FGK6a"), "parts": [], "counts": [], "content": None, "service_types": services.get(code, [])}
+             for code in listed if code in split or code in members}
+    for r in rows["kostra_function_part"]:
+        found[r["function"]]["parts"].append({k: r[k] for k in _PART_FIELDS})
+    for r in rows["kostra_function_count"]:
+        counts = found[r["function"]]["counts"] if r["function"] in found else []
+        group = next((c for c in counts if c["id"] == r["count_id"]), None)
+        if group is None:
+            group = {"id": r["count_id"], **{k: r[k] for k in ("title", "unit", "note", "year", "ssb_table")}, "of_a_whole": bool(r["of_a_whole"]), "parts": []}
+            counts.append(group)
+        group["parts"].append({k: r[k] for k in _COUNT_FIELDS})
+    for r in rows["kostra_function_content"]:
+        if r["function"] in found:
+            if found[r["function"]]["content"] is None:
+                found[r["function"]]["content"] = {**{k: r[k] for k in ("guide", "edition", "publisher", "guide_url", "read_on")}, "paragraphs": []}
+            found[r["function"]]["content"]["paragraphs"].append({k: r[k] for k in ("level", "text")})
+    return found
+
+
+def kostra_function(request: Request) -> Answer:
+    """What the spending on one KOSTRA function is made of in the whole country, and what the function contains."""
+    code = request.path_args["code"]
+    if not _has_table(request.db, "kostra_function_part"):
+        raise ApiError(404, "this build has no breakdown of the KOSTRA functions")
+    found = kostra_parts_all(request.db).get(code)
+    if found is None:
+        raise ApiError(404, f"no breakdown of the KOSTRA function {code}")
+    return Answer(found, (*KOSTRA_PART_TABLES, "service_type"), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_PARTS_ARE, KOSTRA_TIES_ARE))
 
 
 DECISION_SHEETS_ARE = ("A decision sheet is written by a language model before the build and is not reviewed by anyone. It says for each statement whether it is a fact from a "
@@ -3706,6 +3756,10 @@ NORWEGIAN: dict[str, str] = {
                                 "tall står det om SSBs egen tekst nevner paragrafen, eller om prosjektet har satt de to ved siden av hverandre."),
     KOSTRA_INDICATOR_GAPS: ("En kommune uten tall telles for seg og leses aldri som null. SSBs egne tegn står i stedet: «.» at det ikke er mulig å oppgi tall, «..» at "
                             "tallgrunnlaget mangler eller er for usikkert til å publiseres, «:» at tallet er holdt tilbake. Summen er prosjektets egen, over kommunene som har et tall."),
+    KOSTRA_PARTS_ARE: ("Tallene er SSBs, for hele landet og ett år. Utgiftene er delt opp så langt SSB deler dem: etter hva pengene er brukt til, og for bygg og veier også etter noen av "
+                       "oppgavene. Der SSB ikke oppgir kroner for oppgavene, står det et antall eller ingenting. Et antall er aldri gjort om til kroner. Teksten om hva tjenesten omfatter, er "
+                       "departementets egen, fra veilederen til regnskapet. Hvilke tjenester som hører til et område, er vår liste, og den vises bare når tjenestene summerer til SSBs eget tall. "
+                       "En del av utgiften er ikke en innsparing, og den sier ikke hva tjenesten burde koste."),
     KOSTRA_TIES_ARE: ("Tjenestetypene ved en funksjon er prosjektets utkast: hver av dem nevner selv funksjonen, og ingen er validert. En funksjon som "
                       "ingen tjenestetype nevner, er bare ikke beskrevet ennå; noe mer sies ikke om den. Andelen av netto driftsutgifter på funksjoner "
                       "med en tjenestetype er en telling i kroner, ikke en poengsum."),
@@ -4090,6 +4144,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     OUTSIDE_TEXT_IS: "Teksten står utenfor paragrafene, og navn eller tekst som kan gjelde privatpersoner, holdes tilbake når et program finner det.",
     DECREES_ARE: "Forskriftene er funnet på tittelen, uten å lese paragrafene; en lov uten treff kan likevel være satt i kraft.",
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
+    KOSTRA_PARTS_ARE: "Tallene er SSBs, delt opp så langt SSB deler dem, og et antall er aldri gjort om til kroner.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
     RULINGS_ARE: "Bare Høyesterett fra november 2021 er med; ingen har kontrollert koblingen eller om avgjørelsen fortsatt gjelder.",
     REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader står for seg.",
@@ -4334,6 +4389,8 @@ ROUTES: tuple[Route, ...] = (
           "each with the sections it cites (issue #163)", notice_texts, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
+    Route("/v1/kostra-functions/{code}", "What the spending on one function, or one of SSB's groups of functions, is made of in the whole country, what SSB counts inside it, and what it contains "
+          "in the words of the ministry's guide", kostra_function, (), (*KOSTRA_PART_TABLES, "service_type")),
     Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "
           "(issue #198)", accuracy, (), ACCURACY_TABLES),
     Route("/v1/sections/{id}/kostra-indicators", "What SSB's KOSTRA counts for the duty in a section, with table number, year and the figure of each kommune; the tie to "

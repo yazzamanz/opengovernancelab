@@ -31,6 +31,7 @@ NOT_NAMED = {
     **{("topic_figure", name): "SSB's code for the figure: it is in the link to the figure at SSB, which the page has beside it" for name in ("contents_code",)},
     ("topic_figure", "own_arithmetic"): "divided_by says the same and how, and the page shows that",
     ("kor_link", "duty_id"): _ID, ("checklist_reading", "point_id"): _ID, ("checklist_doubt", "point_id"): _ID, ("checklist_doubt", "should_be_section_id"): _ANOTHER,
+    ("kostra_function_count", "count_id"): _ID,
     **{(table, name): "a part of the grant the page gives whole; the change is the same" for table, name in (("state_grant_year", "proposed_innbyggertilskudd"), ("state_grant_year", "innbyggertilskudd"),
                                                                                                              ("state_grant_kommune", "proposed_innbyggertilskudd"), ("state_grant_kommune", "innbyggertilskudd"))},
     ("rule_power", "method_version"): _VERSION,

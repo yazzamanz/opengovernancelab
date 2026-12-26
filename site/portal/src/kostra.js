@@ -14,13 +14,14 @@ function kostraFigure(name, r, field) {
   return el("div", {}, name + ": " + number(value) + " (1000\u00a0kr), det vil si " + kostraKroner(value) + ".");
 }
 function kostraItem(r) {
-  return el("li", {}, el("strong", {}, r.code + " " + r.label),
+  return el("li", {}, el("strong", {}, r.gross_operating_expenditure && !/^17[0-3]$|^FGK1c$/.test(r.code) ? link("kostra-functions/" + enc(r.code), r.code + " " + r.label) : r.code + " " + r.label),
     kostraFigure("Netto driftsutgifter", r, "net_operating_expenditure"), kostraFigure("Brutto driftsutgifter", r, "gross_operating_expenditure"),
     r.kind === "group" ? null : r.service_types.length
       ? el("div", {}, "Tjenestetyper som nevner funksjonen: ", r.service_types.flatMap((t, i) => [i ? ", " : "", link("service-type/" + enc(t.id), t.label || t.id)]), " ", typesByAi(r.service_types))
       : el("div", { class: "soft" }, "Tjenestetype: ikke beskrevet ennå."));
 }
 async function kostraFunctionsView(shown) {
+  if (kostraParts.has(shown)) return kostraParts.open(shown);   // one function, or one of SSB's areas, taken apart
   const body = await api("/kostra-functions");
   const { functions, groups, totals } = body.data;
   shown = KOSTRA_SHOW[shown] ? shown : "all";
