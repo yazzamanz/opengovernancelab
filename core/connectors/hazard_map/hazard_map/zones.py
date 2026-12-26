@@ -5,7 +5,7 @@ Two kinds of maps are kept apart all the way to the reader:
 * **Mapped zones.** Somebody has calculated or surveyed the place. NVE also publishes which areas have been mapped, so "outside the zone"
   and "never mapped" are two answers and not one.
 * **Coarse maps** (NVE's aktsomhetskart). Made by a computer for the whole country from the terrain. A place in one is to be looked into. They are too
-  large to fetch, so each school and nursing home is asked for by its own points.
+  large to fetch, so each place is asked for by its own points.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from __future__ import annotations
 import io
 import json
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
@@ -37,8 +38,11 @@ COARSE = {"flood": {"flom": ("Flomaktsomhet", 1)}, "clay": {"kvikkleire": ("Kvik
 
 # How rare an event the building rules ask a NEW building of this kind to stand (TEK17 §§ 7-2 and 7-3, with DiBK's guidance: a school is in flood class F2
 # and a nursing home in F3; both are in landslide class S3). The rules do not apply to a building that already stands; they are used as the yardstick.
-ASKED = {"school": {"flood": ("20", "200", "200k"), "surge": ("200", "200k"), "slide": ("100", "1000", "5000")},
-         "nursing_home": {"flood": ("20", "200", "200k", "1000", "1000k"), "surge": ("200", "200k", "1000", "1000k"), "slide": ("100", "1000", "5000")}}
+# The same guidance puts hospitals, fire stations, police stations and other infrastructure of great importance to society in F3, and an office building,
+# which a town hall is, in F2. A building that decides preparedness for a region or the country is not to stand in a flood zone at all.
+F2 = {"flood": ("20", "200", "200k"), "surge": ("200", "200k"), "slide": ("100", "1000", "5000")}
+F3 = {"flood": (*F2["flood"], "1000", "1000k"), "surge": (*F2["surge"], "1000", "1000k"), "slide": F2["slide"]}
+ASKED = {"school": F2, "nursing_home": F3, "hospital": F3, "fire_station": F3, "police": F3, "town_hall": F2, "airport": F3}
 NEAR = 50.0  # metres: a building is one point here, so its walls can stand in a zone that the point is beside
 
 Query = Callable[[str, Mapping[str, Any]], Any]
@@ -93,9 +97,30 @@ def link(address: str | None) -> str | None:
     return address if re.fullmatch(r"https?://[^\s<>\"]+", address) else None
 
 
-def read_surge(points: Sequence[geo.Point], fetch: Callable[..., bytes] = web.fetch, at_once: int = 4) -> dict[str, list[tuple[list[geo.Ring], dict[str, Any]]]]:
-    """The storm surge areas that hold one of the points, for each level. The whole country is four gigabytes, so only these are asked for."""
-    batch = 20
+def read_surge(points: Sequence[geo.Point], fetch: Callable[..., bytes] = web.fetch, at_once: int = 2, sleep: Callable[[float], None] = time.sleep,
+               minutes: float = 40, clock: Callable[[], float] = time.monotonic) -> dict[str, list[tuple[list[geo.Ring], dict[str, Any]]]]:
+    """The storm surge areas that hold one of the points, for each level. The whole country is four gigabytes, so only these are asked for.
+
+    The service stops answering a program that asks for much at once (seen twice on 26 December 2026, after some 1,400 questions). So it is asked by two at a
+    time, and not for what is known: a place outside the 1000 year level is outside the 200 year level of the same climate too, and only the others are asked for that.
+    When it has not answered everything in ``minutes``, the run stops: a file without some of the areas would call places clear that are not.
+    """
+    batch, until = 20, clock() + minutes * 60
+
+    def requests(level: str, some: Sequence[geo.Point]) -> list[bytes]:
+        """The answer. When there is none, the service is given time; and a question it runs out of time on is then asked in halves."""
+        for pause in (60, 180, None):
+            if clock() > until:
+                raise web.SourceError(f"{SURGE} had not answered everything after {minutes:.0f} minutes")
+            try:
+                return [request(level, some)]
+            except web.SourceError as error:
+                if pause is not None:
+                    sleep(pause)
+                elif len(some) == 1 or "timed out" not in str(error):
+                    raise
+        half = len(some) // 2
+        return [*requests(level, some[:half]), *requests(level, some[half:])]
 
     def request(level: str, some: Sequence[geo.Point]) -> bytes:
         holds = "".join(f'<fes:Intersects><fes:ValueReference>app:område</fes:ValueReference><gml:Point gml:id="p{i}" srsName="urn:ogc:def:crs:EPSG::25833"><gml:pos>{x:.1f} {y:.1f}</gml:pos></gml:Point></fes:Intersects>'
@@ -105,13 +130,18 @@ def read_surge(points: Sequence[geo.Point], fetch: Callable[..., bytes] = web.fe
         if b"FeatureCollection" not in answer[:4000]:
             raise web.SourceError(f"{SURGE} did not answer with areas: {answer[:200]!r}")
         return answer
-    ordered = sorted(set(points))  # neighbours are asked for together
-    jobs = [(level, ordered[i:i + batch]) for level in SURGE_LAYERS for i in range(0, len(ordered), batch)]
     found: dict[str, dict[str, Any]] = {level: {} for level in SURGE_LAYERS}
+    asked = sorted(set(points))  # neighbours are asked for together
     with ThreadPoolExecutor(at_once) as pool:
-        for (level, _), answer in zip(jobs, pool.map(lambda job: request(*job), jobs)):
-            for node in gml.features(io.BytesIO(answer), frozenset({SURGE_LAYERS[level]})):
-                found[level][gml.word(node, "lokalId")] = (gml.lines(node), {})
+        for rare, often in (("1000", "200"), ("1000k", "200k")):
+            for level, ordered in ((rare, asked), (often, None)):
+                if ordered is None:
+                    held = geo.Index(found[rare].values())
+                    ordered = [p for p in asked if held.holding(p)]
+                for answers in pool.map(lambda some: requests(level, some), [ordered[i:i + batch] for i in range(0, len(ordered), batch)]):
+                    for answer in answers:
+                        for node in gml.features(io.BytesIO(answer), frozenset({SURGE_LAYERS[level]})):
+                            found[level][gml.word(node, "lokalId")] = (gml.lines(node), {})
     return {level: [rows[name] for name in sorted(rows)] for level, rows in found.items()}
 
 
@@ -160,7 +190,7 @@ class Judge:
         if close:
             return {"state": "near", "level": min(close)[1], "metres": round(min(close)[0]), **out}, []
         # Mapped in full: somebody looked at events as rare as the yardstick asks about, here.
-        rarest = {"5000"} if hazard == "slide" else {"1000", "1000k"} if kind == "nursing_home" else {"200", "200k", "1000", "1000k"}
+        rarest = {"5000"} if hazard == "slide" else {"1000", "1000k"} if ASKED[kind] is F3 else {"200", "200k", "1000", "1000k"}
         open_ = [p for p in points if not any(a["levels"] & rarest for a in self.mapped[hazard].holding(p))]
         partly = any(self.mapped[hazard].holding(p) for p in open_)
         return {"state": "clear" if not open_ else "open", **({"partly": True} if partly else {}), **out}, open_
