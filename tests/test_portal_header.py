@@ -32,6 +32,12 @@ def test_the_search_keeps_its_label_its_hint_and_its_role_for_a_screen_reader():
     assert '<span>Privat initiativ · ikke en offentlig tjeneste</span>' in PAGE
 
 
+def test_the_band_over_the_header_says_how_far_the_portal_has_come_and_the_header_has_the_name():
+    band = PAGE[PAGE.index('<aside class="stage"'):PAGE.index("</aside>")]
+    assert "<strong>TEST / BETA</strong>" in band and "andre halvår 2027" in band and PAGE.index("</aside>") < PAGE.index('<header class="top">')
+    assert "<strong>Forvaltningstvilling Norge</strong>" in PAGE and "Lovgraf Norge" not in PAGE
+
+
 RUN = """
 <!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
 const wait = ms => new Promise(r => setTimeout(r, ms));
