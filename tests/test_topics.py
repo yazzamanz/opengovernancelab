@@ -253,6 +253,21 @@ def test_a_kommune_opens_with_status_then_what_to_look_into_then_what_it_can_do(
     assert not re.search(r"undefined|NaN|\[object|innsparing", page)
 
 
+def test_a_topic_that_stands_out_is_on_the_list_also_where_no_question_is_written_and_the_rule_on_the_page_says_so(pages):
+    page = pages["folkevalgt/0301"]
+    look = page[page.rindex("Dette bør du se på"):page.rindex("Spørsmål du kan stille")]
+    assert "Skole og SFO: barn 6 til 9 år som går i SFO" in look and "topic-ask-sfo-high" not in {d["id"] for d in DRAFTS} and "Et tall uten spørsmål kommer også med." in look
+    assert "tar vi et tall KI har skrevet et spørsmål til, når det finnes" in look
+    source = (ROOT / "site/portal/src/status.js").read_text("utf-8")
+    assert "from = asked.length ? asked : out;" in source and "tar vi et tall KI har skrevet et spørsmål til" in source
+
+
+def test_the_row_on_preparedness_says_that_ai_tied_the_answers_to_the_law_and_the_advice():
+    source = (ROOT / "site/portal/src/status.js").read_text("utf-8")
+    row = source[source.index('rows.push(["Beredskapen"'):source.index("const weather")]
+    assert "KI har koblet svarene til paragrafene og rådene" in row and "notReviewed()" in row and "answered.length ? [" in row
+
+
 def test_the_page_on_preparedness_brings_in_hazards_and_crises_and_a_missing_map_is_no_safe_place(pages):
     page = pages["folkevalgt/0301/brann-og-beredskap"]
     assert "Beredskap og brann i Prøve 13" in page and "Vi har ikke laget farekartet for Prøve 13 ennå. Det betyr ikke at det er trygt overalt." in page
