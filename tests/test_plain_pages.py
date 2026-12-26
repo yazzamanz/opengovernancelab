@@ -42,7 +42,8 @@ def folder(tmp_path_factory) -> Path:
     # issue #544: a list of acts at the top of the letter, and text from one of them under it
     graph["nodes"] += [{**letter, "id": f"outside_text:{LETTER}:kapittel-1", "ordinal": 3, "title": "Konsolidert forordning", "source_anchor": "kapittel-1",
                         "text": "►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)\n►MZ Forordning (EU) 2026/196"},
-                       {**letter, "id": f"outside_text:{LETTER}:kapittel-1-kapittel-1", "ordinal": 4, "title": "Vedlegg I", "source_anchor": "kapittel-1-kapittel-1", "text": "►MZ Furan ◄MZ"}]
+                       {**letter, "id": f"outside_text:{LETTER}:kapittel-1-kapittel-1", "ordinal": 4, "title": "Vedlegg I", "source_anchor": "kapittel-1-kapittel-1", "text": "►MZ Furan ◄MZ"},
+                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-2", "ordinal": 5, "title": "Vedlegg 2", "source_anchor": "vedlegg-2", "text": "Anlegg 7 | [navn utelatt]", "names_left_out": 1}]
     export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
@@ -90,10 +91,11 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
     assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
 
 
-def test_the_page_about_the_project_has_the_model_and_the_day_of_the_view(folder):
-    """Issue #802: the plain page is a shorter form of about.js, and its AI mark says the same, with the day as everywhere else."""
-    written, model = re.search(r'ABOUT_TEXT = \{ written: "([\d-]+)", model: "([^"]+)" \}', (ROOT / "site/portal/src/about.js").read_text("utf-8")).groups()
-    assert f"Skrevet av KI ({model}, {day_nb(written)})." in (folder / "les" / "om-prosjektet.html").read_text("utf-8")
+@pytest.mark.parametrize("part, name, page", [("about.js", "ABOUT_TEXT", "om-prosjektet.html"), ("built.js", "BUILT_TEXT", "slik-er-det-bygget.html")])
+def test_a_page_about_the_project_has_the_model_and_the_day_of_the_view(folder, part, name, page):
+    """Issue #802: the plain page is a shorter form of the view, and its AI mark says the same, with the day as everywhere else."""
+    written, model = re.search(name + r' = \{ written: "([\d-]+)", model: "([^"]+)" \}', (ROOT / "site/portal/src" / part).read_text("utf-8")).groups()
+    assert f"Skrevet av KI ({model}, {day_nb(written)})." in (folder / "les" / page).read_text("utf-8")
 
 
 def test_an_address_the_site_does_not_have_answers_in_norwegian_with_ways_on(folder):
@@ -255,6 +257,7 @@ def test_documents_without_sections_stand_on_one_page_a_year(folder):
     assert not (folder / "les" / "dokument" / f"{anchor}.html").exists()
     own = text[text.index(f'<h2 id="{LETTER.replace(":", "-")}">'):]
     assert own.count("som ikke vises her") == 1   # not on the text that is held back
+    assert own.count("Et navn er tatt ut av teksten her") == 1 and re.search(r'<h3>Vedlegg 2</h3>\n<p>Et navn er tatt ut .{0,120}<a href="https://lovdata.no/eli/forskrift/2003/04/04/4"[^>]*>Les hele teksten hos Lovdata</a></p>\n<p>Anlegg 7 \| \[navn utelatt\]</p>', own)   # issue #546
     assert "<p>Vi viser til &lt;søknad&gt;.</p>\n<p>Unntak gis.</p>\n<h3>Vedlegg 1</h3>\n<p>Teksten vises ikke, fordi den kan navngi privatpersoner.</p>" in own
     assert f'href="dokument/uten-paragrafer-2003.html#{anchor}"' in (folder / "les" / "forskrifter-2003.html").read_text("utf-8")
 
@@ -264,9 +267,10 @@ def test_the_portals_own_address_for_a_document_is_a_page_that_is_there(folder):
     share = (SITE / "src" / "share.js").read_text("utf-8")
     script = """const document = { getElementById: () => ({}) }, location = { origin: "", pathname: "/" };
 const view = { querySelector: s => s.includes("2001-01-01-1") ? {} : null };\n""" + share[share.index("const PLAIN_LISTS"):share.index("// The document a section's page")] + """
-console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift%3A2003-03-03-3"].map(h => plainAddress(h, null))));"""
-    whole, bare = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift%3A2003-03-03-3", "#screening-doc/law%3A2001-01-01-1/regulations_under"].map(h => plainAddress(h, null))));"""
+    whole, bare, counted = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
     assert (folder / whole.lstrip("/")).is_file()
+    assert counted == whole   # what is counted stands after the document in the address and is no part of the page's name
     file, anchor = bare.lstrip("/").split("#")
     assert f'id="{anchor}"' in (folder / file).read_text("utf-8")
 
@@ -293,7 +297,7 @@ def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
     for path in (folder / "les").rglob("*.html"):
         text = path.read_text("utf-8")
         assert "Lover per " in text and text.count("<h1>") == 1 and "undefined" not in text and ">None<" not in text
-        if path.name not in ("index.html", "om-prosjektet.html"):   # the page about the project shows nothing from a source
+        if path.name not in ("index.html", "om-prosjektet.html", "slik-er-det-bygget.html"):   # the pages about the project show nothing from a source
             assert "Åpne kilden: " in text, path
     core = (SITE / "src" / "core.js").read_text("utf-8")
     listed = re.findall(r'^  \["([^"]+)", "([^"]+)", "([^"]+)"\],$', core[core.index("const SOURCE_PAGES"):core.index("const sourcePage")], re.M)
@@ -370,3 +374,14 @@ def test_a_section_under_a_list_links_to_where_the_documents_last_page_names_the
                     '<a href="../dokument/x-3.html#utenfor-paragrafene">Listen står blant tekstene utenfor paragrafene</a>.</p>')
     assert pages.links == [("dokument/x.html", "dokument/x-3.html#utenfor-paragrafene")]   # the export checks that the address is there
     assert plainpages._later_lines({**row, "id": "outside_text:x:kapittel-1"}, lambda _: "never asked") == []
+
+
+def test_every_page_names_an_icon_that_is_there(folder):
+    """Without one a browser asks for /favicon.ico, which the folder does not hold. An SVG is text, so the privacy check can read it."""
+    pages = [folder / "index.html", *(folder / "les").rglob("*.html")]
+    assert len(pages) > 5
+    for path in pages:
+        icon = re.search(r'<link rel="icon" href="([^"]+)"', path.read_text("utf-8"))
+        assert icon and (path.parent / icon[1]).resolve() == (folder / "favicon.svg").resolve(), path
+    assert (folder / "favicon.svg").read_text("utf-8").startswith("<svg ")
+    assert '<link rel="icon" href="/favicon.svg"' in (folder / "404.html").read_text("utf-8")

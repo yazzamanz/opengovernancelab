@@ -163,7 +163,7 @@ def test_the_banner_is_the_kommuneleders_own(used: dict):
 
 @needs_chrome
 def test_the_roles_are_buttons_on_the_start_page_and_the_same_choice_as_in_the_header(used: dict):
-    """The owner did not find the roles on a phone, where "Vis som" lies behind "Meny" (22 Dec 2026)."""
+    """The owner did not find the roles on a phone, where the choice of role lay behind "Meny" (22 Dec 2026)."""
     roles = used["roles"]
     assert roles["names"] == ["Alle", "Kommuneleder", "Folkevalgt", "Departementsleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"] and roles["before"]
     assert roles["start"]["pressed"] == ["Alle"] and roles["start"]["header"] == "" and roles["start"]["banner"] is None

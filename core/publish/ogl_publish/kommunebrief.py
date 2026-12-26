@@ -349,7 +349,8 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
             reasons.append(f"figure_not_among_its_facts: {where}: {', '.join(strange)}")
     reasons += [f"figure_not_among_its_facts: unsure: {n}" for text in brief["unsure"] for n in _PLACE.findall(text)]
     reasons += [f"figure_typed_in: {', '.join(loose)}: {text[:60]}" for text in _texts(brief) if (loose := loose_digits(text))]
-    if not any(r.startswith("fact_not_held") for r in reasons) and (now := fingerprint({n: f.value for n, f in read.items()})) != brief["figures_sha256"]:
+    as_read = getattr(figures, "as_read", lambda _, value: value)   # the country's own counts are held to their first digits (ogl_publish.countrybrief)
+    if not any(r.startswith("fact_not_held") for r in reasons) and (now := fingerprint({n: as_read(n, f.value) for n, f in read.items()})) != brief["figures_sha256"]:
         reasons.append(f"figures_changed: {now}")
     for p in brief["patterns"]:
         if len({comes_from[n] for n in p["facts"] if n in comes_from}) < 2:

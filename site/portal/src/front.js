@@ -75,9 +75,9 @@ const NOW = [
     go: ["law-decisions", "Se lovvedtakene, nyeste først"],
     limits: "Bare de to nyeste sesjonene er lest. Hvem som stemte hva, er ikke med, og departementets høring før forslaget er ikke koblet på ennå." },
   { thing: "verktoy", title: "Hva berøres hvis en paragraf endres eller oppheves?", roles: ["utreder", "kommuneleder", "horingsinstans", "departement"], draft: true,
-    text: "Velg en paragraf og se lag for lag hva som er koblet til den: forskrifter, henvisninger, skjemaer, kommunenes tjenester, brukere og kostnad. Sett inn din egen forutsetning og se hva den utgjør i kroner, for landet og for én kommune.",
+    text: "Skriv en endring rett i lovteksten og se med en gang hvilke forskrifter, henvisninger, veiledere og tjenester den treffer. Vurder hver av dem, la din egen KI se på det, og sammenlign flere forsøk. Der det finnes regnskap, kan du regne på kostnaden også.",
     go: ["lab", "Åpne lovlaben"],
-    limits: "Laben regner ikke ut hva en lovendring vil bety, og foreslår ingen endring. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },
+    limits: "Laben viser hva noen må se på, og avgjør ikke hva endringen vil bety. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },
   { thing: "kommune", title: "Hva bør jeg spørre om før kommunestyret stemmer?", roles: ["folkevalgt"], draft: true,
     text: "Én sak om gangen: hva som skal avgjøres, det som ikke er vurdert, hva som er åpent for dere, og hva du kan gjøre før, i og etter møtet. To sider å skrive ut, med kilder.",
     go: ["formotet", "Gjør deg klar til møtet"],
@@ -170,18 +170,12 @@ const ROLES = {
 };
 const ISSUES_BY = "Utfordringene er skrevet av KI (Claude Opus 5.6, 24.12.2026) ut fra offentlige rapporter. Ikke validert.";   // stands wherever `issue` and `choice` do
 const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
-{
-  const pick = document.getElementById("vis-som");
-  pick.append(el("option", { value: "" }, "alle"), ...Object.entries(ROLES).map(([key, r]) => el("option", { value: key }, r.name)));
-  pick.value = lens();
-  pick.addEventListener("change", () => { keep.set("rolle", pick.value); if (location.hash.replace(/^#/, "") === "") route(); else location.hash = ""; });
-}
-// The roles on the start page. On a phone "Vis som" lies behind "Meny", and a reader who did not open the menu never saw that there
+// The roles on the start page. On a phone the choice of role lay behind "Meny", and a reader who did not open the menu never saw that there
 // are roles (the owner, 22 Dec 2026). The owner still did not see the personas and their challenges (24 Dec), so before a role is chosen
 // each stands with what makes the work hard and what has to be decided. Once one is chosen the others lie one press away, so that
-// the page opens with what it says to that role. The buttons and "Vis som" are one choice, and the keyboard stays on what was pressed.
+// the page opens with what it says to that role. The buttons and the menu "Rolle" (rolemenu.js) are one choice, and the keyboard stays on what was pressed.
 function roleChoice(now) {
-  const choose = key => { keep.set("rolle", key); document.getElementById("vis-som").value = key;
+  const choose = key => { keep.set("rolle", key); showRole(key);
     if (location.hash) history.pushState(null, "", location.pathname);   // from #for/<role> to the start page, which shows the role chosen now
     route(); const b = document.getElementById("rolle-" + (key || "alle")), at = b && b.closest("details:not([open])") ? document.getElementById("rolle-bytt") : b; if (at) at.focus({ preventScroll: true }); };
   const button = (key, name) => el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name), roles = Object.entries(ROLES);
@@ -210,17 +204,18 @@ function taskGroups(tasks, first) {
     return mine.length ? el("section", { class: "group" + (key === first ? " first" : ""), "aria-labelledby": "gruppe-" + key },
       el("h3", { id: "gruppe-" + key }, start ? link(start, name) : name), el("ul", {}, mine.map(taskItem))) : null; }));
 }
-// The search as the start page's main act. It sends the words to the same search as the field in the header.
+// The search as the start page's main act: the same bar as in the header, with the same suggestions (suggest.js).
 function startSearch(id, examples) {
-  const field = el("input", { type: "search", id, autocomplete: "off", required: "", placeholder: "Søk i lover og forskrifter" });
-  const form = el("form", { class: "startsearch", role: "search", "aria-label": "Søk fra denne siden" },
-    el("label", { for: id }, "Finn en lov, en paragraf eller et ord"), field, el("button", { type: "submit" }, "Søk"));
-  form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
+  const field = el("input", { type: "search", id, autocomplete: "off", autocapitalize: "none", spellcheck: "false", enterkeyhint: "search", placeholder: "Søk lov, tjeneste, kommune" });
+  const form = el("form", { class: "startsearch finder", role: "search", "aria-label": "Søk fra denne siden" },
+    el("label", { for: id }, "Finn en lov, en paragraf, en tjeneste eller en kommune"),
+    el("div", { class: "bar" }, field, el("button", { type: "button", class: "clear", "aria-label": "Tøm søkefeltet" }), el("button", { type: "submit", class: "go", "aria-label": "Søk" }, el("span", { class: "glass", "aria-hidden": "true" }))));
+  suggestFor(form, field, id);
   return [form,
     el("p", { class: "soft examples" }, "Prøv: ", examples.map(([hash, words], i) => [i ? " · " : "", link(hash, words)]))];
 }
-const EXAMPLES = [["search/section/" + encodeURIComponent("matloven § 7"), "matloven § 7"], ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "rett til plass i barnehage"],
-  ["search/document/" + encodeURIComponent("barnehageloven"), "barnehageloven, i titler"]];
+const EXAMPLES = [["search/alt/" + encodeURIComponent("matloven § 7"), "matloven § 7"], ["search/alt/" + encodeURIComponent("rett til plass i barnehage"), "rett til plass i barnehage"],
+  ["search/alt/" + encodeURIComponent("barnehageloven"), "barnehageloven"]];
 // "Sist sett": the pages the reader has looked at, newest first, from their own browser. Shown only when there are any, and the
 // reader can empty the list. It is the reader's history and nothing else: no count, and nothing from the data.
 function seenList() {
@@ -281,8 +276,8 @@ async function lawsView() {
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   if (body) { const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
-    if (rows.rule_fault !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Mulige feil i regelverket", draft: true, go: ["mulige-feil", "Se feilene og hvem som kan rette dem"],
-      limits: "KI har funnet steder der lover, forskrifter og rundskriv ikke passer sammen, viser til noe som er borte, eller er skrevet feil. Ingen jurist har kontrollert dem." }));
+    if (rows.rule_fault !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Feil i lovverket", draft: true, go: ["mulige-feil", "Se feilene og hvem som kan rette dem"],
+      limits: "Dette er mulige feil, ikke bekreftede feil. KI har funnet steder der lover, forskrifter og rundskriv ser ut til å ikke passe sammen, vise til noe som er borte, eller være skrevet feil. Ingen jurist har kontrollert dem." }));
     if (rows.outdated_reference !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Hjelp til med å finne utdaterte henvisninger", draft: true, go: ["outdated-references", "Se listen og si hva som er riktig"],
       limits: "Et program har funnet henvisninger som kan vise til opphevede regler. Det er mulige feil, ikke påviste. Du trenger ingen konto, men en lenke til kilden." }));
     counts.replaceChildren(number(rows.document) + " lover og sentrale forskrifter med " + number(rows.section) + " paragrafer, lest fra Lovdatas åpne datasett. Tallet er alle dokumentene i datagrunnlaget, også de som er vedtatt og ikke trådt i kraft; det står på dokumentet. Et dokument som ikke er her, er ikke dermed opphevet."); }
@@ -433,8 +428,20 @@ function outsideHits(body) {
     el("p", { class: "soft" }, "Vedlegg, EU-rettsakter, merknader og annet som står i loven eller forskriften, men ikke i en paragraf. Tekst som kan gjelde privatpersoner, er ikke med."),
     el("ul", { class: "list" }, body.data.slice(0, FEW).map(item)), rest.length ? el("details", {}, el("summary", {}, "Vis " + number(rest.length) + " til"), el("ul", { class: "list" }, rest.map(item))) : null);
 }
-async function search(where, q) {
-  document.getElementById("q").value = q; document.getElementById("in").value = where;
+// The laws and regulations with the words in their names, above the hits in the text when everything is searched.
+function nameHits(found, q) {
+  if (!found.data.length) return null;
+  return el("section", { "aria-labelledby": "funn-navn" }, el("h2", { id: "funn-navn" }, "Lover og forskrifter"),
+    el("ul", { class: "list" }, found.data.map(r => el("li", {}, el("span", { class: "tag" }, KIND[r.kind] || r.kind), link("document/" + enc(r.id), r.title), " ", inForceTag(r.in_force_state, null, r.kind, r.in_force_decree)))),
+    found.more ? el("p", {}, link("search/document/" + enc(halfWritten(q)), "Se alle med disse ordene i navnet")) : null);
+}
+// Where the hits come from is chosen here, on the page with the hits, and not in the bar before the search.
+const SEARCHED = [["alt", "Alt"], ["document", "Navn på lover og forskrifter"], ["section", "Lovteksten"]];
+const searchKinds = (where, q) => el("nav", { class: "searchkinds", "aria-label": "Hva søket viser" }, el("ul", {}, SEARCHED.map(([key, name]) =>
+  el("li", {}, el("a", { href: "#search/" + key + "/" + enc(q), "aria-current": key === where ? "true" : null }, name)))));
+async function search(asked, q) {   // asked: "alt" (everything), "section" (the text) or "document" (the names)
+  const all = asked !== "section" && asked !== "document", where = asked === "document" ? "document" : "section", shown = all ? "alt" : where;
+  document.getElementById("q").value = q;
   // A citation is looked up beside the word search; an answer without one leaves the word hits alone. A lookup that did not
   // get through says so in its own place, with a button that asks again (issue #449), and the word hits still stand.
   const lookUp = () => api("/cite", { q }).catch(error => error && error.failed ? { failed: true } : null);
@@ -451,21 +458,26 @@ async function search(where, q) {
   const asideOf = found => { if (!found || !found.failed) return found ? outsideHits(found) : null;
     const node = notFetched("treffene utenfor paragrafene", async () => { const now = asideOf(await lookOutside()); now ? node.replaceWith(now) : node.remove(); }); return node; };
   const lookingOutside = where === "section" ? lookOutside() : null;
+  // The names, when everything is searched. A citation has said which law it wants, and gets no list of names.
+  const lookNames = () => lawNames(q, FEW).catch(error => error && error.failed ? { failed: true } : null);
+  const namesOf = found => { if (!found || !found.failed) return found ? nameHits(found, q) : null;
+    const node = notFetched("lovene og forskriftene med disse ordene i navnet", async () => { const now = namesOf(await lookNames()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const lookingNames = all && !citing ? lookNames() : null;
   const body = await api("/search", { q, in: where, limit: 50 });
   const cited = citing ? block(await citing) : null;
-  const found = looking ? await looking : null, near = beside(found), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
+  const found = looking ? await looking : null, near = beside(found), named = await lookingNames, names = namesOf(named), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
-  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = near || many;
-  show(cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), near,
+  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = near || names || many;
+  show(searchKinds(shown, q), cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), named && named.named ? [names, near] : [near, names],   // the law that is called what was asked for stands first
     split ? el("h2", {}, count + (where === "section" ? " i paragrafene" : " blant navnene på lover og forskrifter")) : null,
     many && body.data.length ? el("p", {}, el("button", { type: "button", class: "jump", onclick: () => { aside.scrollIntoView(); aside.focus({ preventScroll: true }); } }, "Se også " + hitCount(apart.data) + " i vedlegg og annen tekst utenfor paragrafene")) : null,
     !near && found && body.data.length && found.types.length ? nothingBeside() : null,
-    near ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
-    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(where, q, (found && found.areas) || [], near, where === "section" && !(apart && apart.data)), aside, caveats(body));
+    near || names ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
+    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(shown, q, (found && found.areas) || [], near || names, where === "section" && !(apart && apart.data)), aside, caveats(body));
   foot(body, apart && apart.data ? apart : null);
 }
 

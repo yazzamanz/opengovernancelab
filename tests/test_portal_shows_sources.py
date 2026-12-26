@@ -28,7 +28,8 @@ _VERSION = "which version of this project's reader made the row; the build is st
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
 NOT_NAMED = {
     ("topic_figure", "topic_id"): _ID, ("topic_figure_kommune", "topic_id"): _ID, ("topic_figure_kommune", "figure_id"): _ID, ("topic_figure_size", "figure_id"): _ID,
-    **{("topic_figure", name): "SSB's code for the figure: it is in the link to the figure at SSB, which the page has beside it" for name in ("contents_code", "dimension_value")},
+    **{("topic_figure", name): "SSB's code for the figure: it is in the link to the figure at SSB, which the page has beside it" for name in ("contents_code",)},
+    ("topic_figure", "own_arithmetic"): "divided_by says the same and how, and the page shows that",
     ("kor_link", "duty_id"): _ID, ("checklist_reading", "point_id"): _ID, ("checklist_doubt", "point_id"): _ID, ("checklist_doubt", "should_be_section_id"): _ANOTHER,
     **{(table, name): "a part of the grant the page gives whole; the change is the same" for table, name in (("state_grant_year", "proposed_innbyggertilskudd"), ("state_grant_year", "innbyggertilskudd"),
                                                                                                              ("state_grant_kommune", "proposed_innbyggertilskudd"), ("state_grant_kommune", "innbyggertilskudd"))},
@@ -81,6 +82,7 @@ NOT_NAMED = {
     ("link_status", "carried_by"): "where the address stands, for the one who mends it; the note stands at the link itself",
     ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
     ("ministry_budget", "post_group"): "the page has the sums, one for each kind of expense",
+    ("state_budget_post", "post_group"): "the same kind of expense, for Lovlab and the simulators that read the shared file",
     ("ministry_budget", "ministry_from"): "how a new chapter got its ministry; the caveat on the page says it in words",
     ("ministry_staff", "employees"): _ANOTHER, ("ministry_staff", "data_url"): _ID, ("ministry_line", "data_url"): _ID,
     ("ministry_line", "position"): "the order the page shows the lines in",

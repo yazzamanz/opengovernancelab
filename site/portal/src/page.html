@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forvaltningstvilling Norge – se hva en lovbestemmelse henger sammen med</title>
 <meta name="description" content="Betaversjon. Et privat initiativ og åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- plain pages: head -->
 <style>
 <!-- include: styles.css -->
@@ -16,36 +17,42 @@
 <aside class="stage" aria-label="Testversjon"><div class="wrap"><strong>TEST / BETA</strong> <span>Ferdig versjon er planlagt til andre halvår 2027</span></div></aside>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">
-      <span class="mark" aria-hidden="true">F</span>
+    <a class="brand" href="#utforsk">
+      <span class="mark" aria-hidden="true">
+        <svg class="wide" viewBox="4 5 143 90" focusable="false"><linearGradient id="logo-w" gradientUnits="userSpaceOnUse" x1="11" x2="108" y1="0" y2="0"><stop class="l1" offset=".25"/><stop class="l2" offset=".62"/><stop class="l3" offset="1"/></linearGradient><path fill="url(#logo-w)" d="M63.1 47L72.3 37L43.3 5.4L4.2 28.1V71.9L43.3 94.6L80 54.6L109.5 15.3L106.5 12.7L70 45.4L40.7 77.4L17.8 64.1V35.9L40.7 22.6Z"/><g class="net"><path d="M82.3 58L108 86L139 68V32L108 14"/><path stroke-width="2.8" d="M108 14L111 50L108 86M139 32L111 50L139 68"/></g><g class="dots"><circle cx="108" cy="14" r="6.6"/><circle cx="139" cy="32" r="6.6"/><circle cx="139" cy="68" r="6.6"/><circle cx="108" cy="86" r="6.6"/><circle cx="111" cy="50" r="6.6"/></g></svg>
+        <svg class="small" viewBox="0 0 32 32" focusable="false"><linearGradient id="logo-s" gradientUnits="userSpaceOnUse" x1="3.6" x2="23" y1="0" y2="0"><stop offset=".25" stop-color="#fff"/><stop offset=".62" stop-color="#6fb9f5"/><stop offset="1" stop-color="#00d2c4"/></linearGradient><rect width="32" height="32" rx="7" fill="#0b192c"/><g transform="translate(1.28 1.28) scale(.92)"><path fill="url(#logo-s)" d="M12.7 15.13L15.29 11.99L9.34 4.76L1.6 10.49V21.51L9.34 27.24L17.54 17.27L23.77 8.14L22.23 6.86L14.46 14.73L8.66 21.76L5.6 19.49V12.51L8.66 10.24Z"/><path fill="none" stroke="#00d2c4" stroke-width="2" d="M18 18.4L23 24.5L28.4 20.5V11.5L23 7.5"/><g fill="#00d2c4"><circle cx="23" cy="7.5" r="2.5"/><circle cx="28.4" cy="11.5" r="2.5"/><circle cx="28.4" cy="20.5" r="2.5"/><circle cx="23" cy="24.5" r="2.5"/></g></g></svg>
+      </span>
       <span><strong>Forvaltningstvilling Norge</strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
     </a>
     <button type="button" id="meny-knapp" aria-expanded="false" aria-controls="meny-nav meny-mer">Meny</button>
     <nav aria-label="Hovedmeny" class="fold" id="meny-nav">
       <ul id="meny">
+        <li class="home"><a href="#" data-menu="forside" title="Forside"><svg viewBox="0 0 24 24" class="roleicon" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.5v11h4.5v-6h3v6H18v-11"/></svg><span>Forside</span></a></li>
         <li><a href="#lover" data-menu="lover">Lover</a></li>
         <li><a href="#service-types" data-menu="tjenester">Tjenester</a></li>
         <li><a href="#kommune" data-menu="kommune">Kommune</a></li>
         <li><a href="#law-decisions" data-menu="stortinget">Stortinget</a></li>
         <li><a href="#horinger" data-menu="horinger">Høringer</a></li>
         <li><a href="#forms" data-menu="skjemaer">Skjemaer</a></li>
-        <li><a href="#mulige-feil" data-menu="feil">Mulige feil</a></li>
-        <li class="tool first"><a href="#utforsk" data-menu="utforsk">Utforsk</a></li>
+        <li><a href="#mulige-feil" data-menu="feil">Feil i lovverket</a></li>
+        <li class="tool first"><a href="#utforsk" data-menu="utforsk">Tvillingen</a></li>
         <li class="tool"><a href="#lab" data-menu="lovlab">Lovlab</a></li>
       </ul>
     </nav>
-    <form id="search" role="search" aria-label="Søk i lover og forskrifter">
-      <label for="q">Søk i gjeldende lover og sentrale forskrifter</label>
-      <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint" placeholder="Lov, forskrift">
-      <select id="in" aria-label="Hvor det søkes">
-        <option value="section">i teksten</option>
-        <option value="document">i titler</option>
-      </select>
-      <button type="submit">Søk</button>
-      <p class="soft hint" id="q-hint">Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></p>
+    <form id="search" class="finder" role="search" aria-label="Søk i hele portalen">
+      <label for="q">Søk i lover, forskrifter, tjenester og kommuner</label>
+      <div class="bar">
+        <input id="q" type="search" name="q" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-describedby="q-hint" placeholder="Søk lov, tjeneste, kommune">
+        <button type="button" class="clear" aria-label="Tøm søkefeltet"></button>
+        <button type="submit" class="go" aria-label="Søk"><span class="glass" aria-hidden="true"></span></button>
+      </div>
+      <p id="q-hint" hidden>Forslag kommer mens du skriver. Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten. En stjerne til slutt finner ord som begynner slik: barnehage*</p>
     </form>
     <div class="fold tools" id="meny-mer">
-      <label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>
+      <div class="lens">
+        <button type="button" id="vis-som" aria-haspopup="menu" aria-expanded="false" aria-controls="rolle-meny"></button>
+        <div id="rolle-meny" role="menu" aria-label="Velg rolle" hidden></div>
+      </div>
       <button type="button" id="tema" aria-pressed="false"><span aria-hidden="true"></span><span></span></button>
       <div class="about-row">
       <nav aria-label="Om prosjektet" class="second">
@@ -104,7 +111,7 @@
       <option value="lab">Lovlab (prøv en endring)</option>
       <option value="endringer">Endringer og varsel</option>
       <option value="assistent">Ta med videre og KI-assistent</option>
-      <option value="roller">Roller («Vis som») og forsiden</option>
+      <option value="roller">Roller og forsiden</option>
       <option value="data">Dataene, kilder og lisens</option>
     </select>
     </div>
@@ -143,12 +150,13 @@
   <p class="soft">Vil du vise det med bilder, ett av hvordan det er i dag og ett av hvordan du ønsker det? Bilder kan ikke legges ved her. <span id="feedback-pictures"></span> <a href="#bidra">Se også hvordan du kan bidra.</a> <a href="#personvern">Hva som skjer med det du sender.</a></p>
   <p id="feedback-result" role="status" aria-live="polite"></p>
 </div></section>
-<footer><div class="wrap soft" id="foot"></div><p class="wrap soft"><a href="#om-prosjektet">Om prosjektet</a> · <a href="#tilgjengelighet">Tilgjengelighetserklæring</a> · <a href="#personvern">Personvern</a></p></footer>
+<footer><div class="wrap soft" id="foot"></div><p class="wrap soft"><a href="#om-prosjektet">Om prosjektet</a> · <a href="#tilgjengelighet">Tilgjengelighetserklæring</a> · <a href="#personvern">Personvern</a> · <a href="#lesertall">Hva leses mest</a></p></footer>
 
 <script src="reader.js"></script>
 <script>
 <!-- include: core.js -->
 <!-- include: front.js -->
+<!-- include: rolemenu.js -->
 <!-- include: history.js -->
 <!-- include: find.js -->
 <!-- include: lists.js -->
@@ -161,6 +169,7 @@
 <!-- include: explore.js -->
 <!-- include: pyramid_window.js -->
 <!-- include: pyramid_groups.js -->
+<!-- include: pyramid_money.js -->
 <!-- include: pyramid.js -->
 <!-- include: services.js -->
 <!-- include: buildbasis.js -->
@@ -184,6 +193,7 @@
 <!-- include: health.js -->
 <!-- include: country.js -->
 <!-- include: topics.js -->
+<!-- include: status.js -->
 <!-- include: ministry.js -->
 <!-- include: hazardmap.js -->
 <!-- include: production.js -->
@@ -194,11 +204,16 @@
 <!-- include: workbench_storting.js -->
 <!-- include: workbench_notice.js -->
 <!-- include: workbench_case.js -->
+<!-- include: lab_model.js -->
+<!-- include: lab_view.js -->
 <!-- include: workbench_duties.js -->
 <!-- include: lab.js -->
 <!-- include: accessibility.js -->
+<!-- include: teller.js -->
 <!-- include: privacy.js -->
 <!-- include: about.js -->
+<!-- include: built.js -->
+<!-- include: suggest.js -->
 <!-- include: share.js -->
 <!-- include: note.js -->
 </script>

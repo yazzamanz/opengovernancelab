@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from law_graph_agent.eu_markers import acts_listed, later_marks, without_markers, without_markers_by_line
-from law_graph_agent.private_persons import is_about_private_persons
+from law_graph_agent.private_persons import NAME_LEFT_OUT, is_about_private_persons
 
 from .. import inforce
 from ..build import Build
@@ -142,6 +142,7 @@ OUTSIDE_TEXT = Table(
         Column("tables", "integer", nullable=False, description="how many tables the text has"),
         Column("pictures", "integer", nullable=False, description="how many pictures the source has here (issue #516). They are not carried: a page says so and links to Lovdata"),
         Column("withheld", description="why the text is not carried: private_persons when it reads as a list of private persons, has a birth date, a passport number or a national id in it, names an applicant not shown to be an organisation, or has what looks like a name that nobody has read; else null"),
+        Column("names_left_out", "integer", nullable=False, description="in how many places \"[navn utelatt]\" stands for a name that may be a private person's (issue #546); a page says so and links to Lovdata"),
         Column("source_anchor"),
         Column("lovdata_url", description="its address at Lovdata, for a reader to open; built and left empty as for a section"),
         Column("lovdata_url_built_by", description="connector when lovdata_url is set"),
@@ -316,7 +317,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "headings_above": [without_markers(h) for h in n.get("headings_above") or []], "part": n.get("part") or 1, "text": outside_words[n["id"]] or None,
         "characters": len(outside_words[n["id"]]), "only_eu_markers": bool(n.get("text")) and not outside_words[n["id"]], "eu_markers_removed": outside_words[n["id"]] != (n.get("text") or "") or without_markers(n.get("title") or "") != (n.get("title") or ""),
         "later_acts": _later_acts(outside_words[n["id"]], n.get("source_anchor"), lists[n["law_id"]]),
-        "tables": n.get("tables") or 0, "pictures": n.get("pictures") or 0, "withheld": n.get("withheld"), "source_anchor": n.get("source_anchor"),
+        "tables": n.get("tables") or 0, "pictures": n.get("pictures") or 0, "withheld": n.get("withheld"), "names_left_out": n.get("names_left_out") or 0, "source_anchor": n.get("source_anchor"),
         "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
     } for n in nodes.values() if n["type"] == "outside_text"))
     build.add(REFERENCE, references)
@@ -339,6 +340,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("lawgraph: a text about private persons is withheld, and what is withheld has no text",
                      (r["id"] for r in outside if (r["withheld"] and r["text"]) or is_about_private_persons(r["title"] or "", r["text"] or "", r["tables"], r["id"])
                       and not r["withheld"]))
+    build.check_none("lawgraph: a text with a name taken out says so in each place",
+                     (r["id"] for r in outside if (r["text"] or "").count(NAME_LEFT_OUT) < r["names_left_out"]))
     for whose, rows_of in (("a section's address", build.rows("section")), ("the address of a text outside the sections", outside)):
         addressed = [r for r in rows_of if r["lovdata_url"] is not None or r["lovdata_url_built_by"] is not None]
         # Two parts of the text under one heading have that heading's address; two headings, or two sections, never share one.
@@ -376,7 +379,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                                                                "documents_without_sections", "resolved_reference_edges",
                                                                "links_whose_words_fit_an_own_section", "links_outside_sections", "links_to_a_later_act_left_out")}
     build.notes["law_graph"]["texts_outside_sections"] = {"texts": len(outside), "documents": len({r["document_id"] for r in outside}),
-                                                         "characters": sum(r["characters"] for r in outside), "withheld": sorted(r["id"] for r in outside if r["withheld"])}
+                                                         "characters": sum(r["characters"] for r in outside), "withheld": sorted(r["id"] for r in outside if r["withheld"]),
+                                                         "partly_withheld": sorted(r["id"] for r in outside if r["names_left_out"])}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
     build.notes["law_graph"]["documents_without_a_ministry"] = sum(1 for r in build.rows("document") if r["ministries"] is None)
     build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
