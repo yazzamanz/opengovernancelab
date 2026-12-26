@@ -111,7 +111,7 @@ def test_the_page_opens_with_the_laws_and_names_one_that_is_not_in_the_data(used
 
 
 def test_the_example_says_that_an_ai_picked_the_laws(used):
-    assert "KI har valgt dem ut. Ikke validert" in used["start"] and "lab/felt" in " ".join(used["home"])
+    assert "KI (Claude Opus 5.6, 26.12.2026) har valgt dem ut. Ikke validert" in used["start"] and "lab/felt" in " ".join(used["home"])
 
 
 def test_a_change_is_followed_and_goes_with_the_package(used):

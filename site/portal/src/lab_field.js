@@ -1,11 +1,12 @@
 // ---- the laboratory for a whole field, on the page: several laws and regulations beside each other, and one try that changes them together -----
-// The address names the laws: #lab/felt/<document id>+<document id>. The way through it: see where the laws say nearly the same with different numbers,
+// The address names the laws: #lab/felt/<document id>+<document id>. The way through it: see where the laws are written nearly alike with different numbers,
 // take the sections in, write one change over all of them, see what is left behind, and let your own AI answer for the whole field in one paste.
 // All the reckoning is labModel's and labFieldModel's. What the reader writes is kept in this browser alone ("lovgraf.labfelt.").
 const labField = (() => {
   const M = labModel, F = labFieldModel, KEPT_AS = "labfelt.", MOST_LAWS = 12, MOST_TRIES = 6, SHOWN = 8;
   // The first field to try. An AI model picked the six; the page says so where it offers them.
-  const EXAMPLE = { title: "Reglene om alkohol", what: "alkoholloven, serveringsloven, særavgiftsloven og tre forskrifter", docs: ["law:1989-06-02-27", "law:1997-06-13-55", "forskrift:2005-06-08-538", "forskrift:2005-06-08-539", "law:2026-06-19-41", "forskrift:2026-11-30-2613"] };
+  const EXAMPLE = { title: "Reglene om alkohol", what: "alkoholloven, serveringsloven, særavgiftsloven og tre forskrifter", docs: ["law:1989-06-02-27", "law:1997-06-13-55", "forskrift:2005-06-08-538", "forskrift:2005-06-08-539", "law:2026-06-19-41", "forskrift:2026-11-30-2613"], by: "Claude Opus 5.6", on: "2026-12-26" };
+  const picker = () => "KI (" + EXAMPLE.by + ", " + day(EXAMPLE.on) + ")";
   const hashOf = docs => "lab/felt/" + enc(docs.join("+"));
 
   // ---- what the reader has kept -----------------------------------------------------------------------------------------------------
@@ -14,10 +15,10 @@ const labField = (() => {
   const keptFields = () => { try { return Object.keys(localStorage).filter(k => k.startsWith("lovgraf." + KEPT_AS)).map(k => k.slice(("lovgraf." + KEPT_AS).length).split("+")).map(docs => ({ docs, kept: readKept(docs) })).filter(k => k.kept && k.kept.sections.length); } catch (error) { return []; } };
   const freshTry = name => ({ name, goal: "", parts: {} }), freshState = () => ({ v: 1, now: 0, sections: [], ai: [], ideas: [], tries: [freshTry("Forsøk 1")] });
 
-  const example = () => el("p", {}, link(hashOf(EXAMPLE.docs), EXAMPLE.title), ": " + EXAMPLE.what + ". KI har valgt dem ut. ", notReviewed());
+  const example = () => el("p", {}, link(hashOf(EXAMPLE.docs), EXAMPLE.title), ": " + EXAMPLE.what + ". " + picker() + " har valgt dem ut. ", notReviewed());
   // The way in from Lovlab's first page.
   const wayIn = () => { const mine = keptFields();
-    return el("section", { class: "group" }, el("h2", { class: "small" }, "Eller se på flere lover samtidig"), el("p", {}, "Finn ut hvor lovene sier ulike ting om det samme, og prøv én samlet endring."), example(), el("p", {}, link("lab/felt", "Velg lovene selv")),
+    return el("section", { class: "group" }, el("h2", { class: "small" }, "Eller se på flere lover samtidig"), el("p", {}, "Finn regler som er skrevet nesten likt, med ulike tall, og prøv én samlet endring."), example(), el("p", {}, link("lab/felt", "Velg lovene selv")),
       mine.length ? [el("h3", {}, "Det du har begynt på"), el("ul", { class: "list" }, mine.map(k => el("li", {}, link(hashOf(k.docs), k.kept.title || k.docs.join(", ")), " (" + number(k.kept.tries.length) + " forsøk)")))] : null); };
 
   // Finds a law or regulation by its name. `take` gets the one the reader chooses.
@@ -53,7 +54,7 @@ const labField = (() => {
     visit("Lab: flere lover");
     const top = [trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")), el("p", { class: "crumbs" }, link("lab", "Lovlab"), docs.length ? [" › ", link("lab/felt", "Flere lover")] : "")];
     if (!docs.length) {
-      show(top, el("h1", { class: "small" }, "Se på flere lover samtidig"), el("p", { class: "lead" }, "Lovlab viser hvor lovene sier nesten det samme med ulike tall, og lar deg prøve én samlet endring."),
+      show(top, el("h1", { class: "small" }, "Se på flere lover samtidig"), el("p", { class: "lead" }, "Lovlab viser hvor to lover er skrevet nesten likt, med ulike tall, og lar deg prøve én samlet endring."),
         el("section", { class: "group" }, el("h2", { class: "small" }, "Start med et eksempel"), example()), el("section", { class: "group" }, el("h2", { class: "small" }, "Eller velg selv"), lawSearch([], id => { location.hash = hashOf([id]); })));
       foot(null); return;
     }
@@ -96,7 +97,7 @@ const labField = (() => {
     const move = to => { const known = readKept(to), used = known && known.tries.some(t => Object.keys(t.parts).length); if (to.length && !used) keep.set(KEPT_AS + to.join("+"), JSON.stringify(st)); location.hash = to.length ? hashOf(to) : "lab/felt"; };
     const lawsBox = el("section", { class: "group" }, el("h2", { class: "small" }, "1. Lovene du ser på"),
       el("ul", { class: "list" }, laws.map(l => el("li", {}, link("document/" + enc(l.id), l.name), " (" + plural(l.sections.length, "paragraf", "paragrafer") + ") ", press("Ta bort", () => move(docs.filter(d => d !== l.id)), { class: "field-small not-in-note", "aria-label": "Ta bort " + l.name })))),
-      docs.join("+") === EXAMPLE.docs.join("+") ? el("p", { class: "soft" }, "KI har valgt ut disse seks. Det kan mangle noen. ", notReviewed()) : null, docs.length < MOST_LAWS ? lawSearch(docs, id => move([...docs, id])) : el("p", { class: "soft" }, "Du kan ha " + number(MOST_LAWS) + " lover og forskrifter om gangen."));
+      docs.join("+") === EXAMPLE.docs.join("+") ? el("p", { class: "soft" }, picker() + " har valgt ut disse seks. Det kan mangle noen. ", notReviewed()) : null, docs.length < MOST_LAWS ? lawSearch(docs, id => move([...docs, id])) : el("p", { class: "soft" }, "Du kan ha " + number(MOST_LAWS) + " lover og forskrifter om gangen."));
 
     // ---- 2. rules that should be seen together ------------------------------------------------------------------------------------------------
     const summary = el("p", { class: "lead", role: "status" }, "Sammenligner reglene …"), pairBox = el("div", {}), hits = el("div", {}), told = el("p", { role: "status" });
@@ -112,8 +113,8 @@ const labField = (() => {
     function drawPairs() {
       if (!found) return;
       const across = found.filter(p => p.across && p.differ), inside = found.filter(p => !p.across && p.differ), first = allShown ? across : across.slice(0, SHOWN);
-      fill(summary, across.length ? "Vi fant " + plural(across.length, "sted", "steder") + " der to av disse lovene eller forskriftene sier nesten det samme, men med ulike tall." : laws.length > 1 ? "Vi fant ingen steder der to av disse sier nesten det samme med ulike tall." : "Legg til en lov til, så ser vi etter regler som ligner.");
-      fill(pairBox, across.length ? [el("h3", {}, "Nesten like regler med ulike tall"), pairList(first), across.length > first.length ? press("Vis alle " + number(across.length), () => { allShown = true; drawPairs(); }) : null] : null,
+      fill(summary, across.length ? "Vi fant " + plural(across.length, "sted", "steder") + " der to av disse lovene eller forskriftene er skrevet nesten likt, med ulike tall." : laws.length > 1 ? "Vi fant ingen steder der to av disse er skrevet nesten likt, med ulike tall." : "Legg til en lov til, så ser vi etter regler som ligner.");
+      fill(pairBox, across.length ? [el("h3", {}, "Skrevet nesten likt, med ulike tall"), pairList(first), across.length > first.length ? press("Vis alle " + number(across.length), () => { allShown = true; drawPairs(); }) : null] : null,
         inside.length ? el("details", {}, el("summary", {}, "Vis også " + plural(inside.length, "sted", "steder") + " der én og samme lov gjør det"), pairList(inside)) : null,
         across.length || inside.length ? el("p", { class: "soft" }, "Et program har sammenlignet ordene, setning for setning. Det sier ikke om forskjellen er ment. Det kan være gode grunner til den.") : null);
     }
@@ -254,7 +255,7 @@ const labField = (() => {
 
     const step3 = el("section", { class: "group", id: "felt-endre" }, el("h2", { class: "small" }, "3. Skriv én samlet endring"), el("p", { class: "soft" }, "Ett forsøk kan endre flere lover. Det du skriver, blir bare lagret i nettleseren din."), changedLaw.length ? el("p", { class: "note" }, "Loven er endret siden sist: " + [...new Set(changedLaw)].join(", ") + ". Se over forsøkene dine.") : null, tries, origin, editors);
     const node = [summary, lawsBox,
-      el("section", { class: "group", id: "felt-finn" }, el("h2", { class: "small" }, "2. Finn regler som bør ses sammen"), told, pairBox, form, hits), step3,
+      el("section", { class: "group", id: "felt-finn" }, el("h2", { class: "small" }, "2. Finn regler som ligner"), told, pairBox, form, hits), step3,
       el("section", { class: "group", id: "felt-igjen" }, el("h2", { class: "small" }, "4. Se hva som står igjen"), effects),
       el("section", { class: "group not-in-note", id: "lab-ki" }, el("h2", { class: "small" }, "5. La din egen KI foreslå en løsning"), el("p", {}, "Kopier pakken og lim den inn i Copilot, ChatGPT, Claude, Gemini eller en KI virksomheten din har godkjent. Utvikle ideen der. Lim hele svaret inn her, så fordeler laben det på riktig paragraf. Funn uten et ekte sitat slipper ikke inn."),
         el("p", {}, el("label", { for: "felt-maal" }, "Hva vil du oppnå? (valgfritt, men gir bedre svar)")), goal, el("fieldset", { class: "lab-tasks" }, el("legend", {}, "Hvordan vil du jobbe?"), ways), size, el("p", {}, copyPack), packed,
