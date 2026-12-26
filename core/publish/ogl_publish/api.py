@@ -851,7 +851,7 @@ def marking_caveat(year: str | None) -> tuple[str, str, str]:
     added = ("A section's history is the acts the note under it names, and the acts that mark the section, in their own text in Norsk Lovtidend, "
              "as one they change while the note does not name them; those have source act_marking and no words of a note. ")
     added_nb = ("Historikken til en paragraf er lovene noten under den nevner, og lovene som i sin egen tekst i Norsk Lovtidend merker paragrafen "
-                "som en de endrer uten at noten nevner dem; de har kilde act_marking og ingen ord fra en note. ")
+                "som en de endrer uten at noten nevner dem. De siste står uten ord fra en note. ")
     limits = ("Not checked this way: a section whose number an act has moved since, a section that is not in today's law, and a change marked on "
               "a chapter or a whole law. A section with no note and no marking is not thereby unchanged.")
     limits_nb = ("Ikke kontrollert slik: en paragraf som en lov har flyttet nummeret til siden, en paragraf som ikke står i loven i dag, og en "
@@ -3511,7 +3511,7 @@ NORWEGIAN: dict[str, str] = {
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
                    "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv. "
-                   "Noen av tekstene er i stedet et rundskriv fra et departement, som selv sier hvilken paragraf det gjelder."),
+                   "En tekst kan i stedet være et rundskriv fra et departement, som selv sier hvilken paragraf det gjelder."),
     GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. Vi vet det enten fra "
                   "utgiverens egen lenke til paragrafen, eller fra en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
                   "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "

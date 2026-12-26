@@ -30,7 +30,7 @@ def test_a_short_form_is_one_sentence(short: str):
     assert short.endswith(".") and not re.search(r"[.!?]\s+[A-ZÆØÅ«]", short), short
 
 
-@pytest.mark.parametrize("said", [*api.NORWEGIAN.values(), *api.NORWEGIAN_SHORT.values()])
+@pytest.mark.parametrize("said", [*api.NORWEGIAN.values(), *api.NORWEGIAN_SHORT.values(), *api.marking_caveat(None)[1:], *api.marking_caveat("2024")[1:]])
 def test_a_note_to_the_reader_names_no_column_or_module(said: str):
     """Issue #763: the reader sees no columns, so "link_basis er names_the_section" tells them nothing."""
     assert re.findall(r"\w+_\w+|\bquote\b", said) == []
