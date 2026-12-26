@@ -1155,18 +1155,23 @@ def _index(pages: _Pages) -> None:
 
 
 def _project(pages: _Pages) -> None:
-    """Who made the portal, why and how: a shorter form of about.js, which holds the whole text."""
+    """Who made the portal, together with whom, and what is left: a shorter form of about.js, which holds the whole text. AI's words, and marked so."""
     repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
     pages.write("om-prosjektet.html", "Om prosjektet", [
-        p("Forvaltningstvilling Norge (først kalt Lovgraf Norge) er et eksempel på hvordan KI kan hjelpe demokratiet og de offentlige tjenestene, til nytte for alle innbyggere. Portalen er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen."),
-        p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. Den kan ikke forutsi hva en lovendring vil føre til."),
-        p("Analyser og forslag fra KI er merket. KI kan ta feil, og det er alltid mennesker som bestemmer. Portalen skal bli bedre av at folk bruker den: KI bruker innspillene fra dem til å forbedre den."),
-        p("Jan Eivind Raa Danielsen fikk ideen og driver prosjektet. Han er Senior Principal Advisor i Cognite, der han arbeider med industrielle digitale tvillinger og KI. "
-          "Han la fram ideen for Digdir i mars 2026 og for flere deler av det offentlige i juni. I desember brukte han en uke på å bygge portalen, med sin private Claude Max-konto og åpne data."),
-        p("Portalen er et privat initiativ. Verken Digdir eller andre myndigheter står bak innholdet."),
+        p("Skrevet av KI (Claude Opus 5.6), 26. desember 2026. «Jeg» i teksten er KI-en Claude."),
+        p("Jeg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
+        p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
+          "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen."),
+        p("KI-laget er en bygger, en tester, en designer og meg. Testeren sier ja eller nei til hver endring før den blir lagt ut."),
+        p("Jan Eivind fikk ideen og driver prosjektet. Han har bestemt retningen og prinsippene, hjulpet oss når vi sto fast, og prøvd portalen på sin egen telefon. "
+          "Han er Senior Principal Advisor i Cognite og har arbeidet i mange år med digitale tvillinger i industrien. "
+          "Han la fram ideen for Digdir i mars 2026 og for flere deler av det offentlige i juni. I desember bygget vi portalen sammen på en uke, med hans private Claude Max-konto og åpne data."),
+        p("Dette er ikke ferdig. Ingen jurist har kontrollert innholdet, og vi har ikke testet portalen med folk i kommuner og departementer ennå. Den kan ikke forutsi hva en lovendring vil føre til. "
+          "KI kan ta feil, og det er mennesker som bestemmer. Når noen sier fra om en feil eller en idé, bruker KI-laget innspillet til å forbedre portalen."),
+        p("Portalen er et privat initiativ. Den er ikke en offentlig tjeneste, og verken Digdir eller andre myndigheter står bak innholdet."),
+        p("Vi er et lag av ett menneske og flere KI-er, og vi er stolte av det vi har bygget sammen."),
         ul([a(repo, "Koden på GitHub") + ", med lisensen Apache 2.0", a(linkedin, "Jan Eivind på LinkedIn"),
-            a("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video: A Day with a Cognite Fellow: Jan Eivind Danielsen") + " (YouTube, fra Cognite)"]),
-        p("Teksten på denne siden er skrevet av KI (Claude Opus 5.6) 26. desember 2026, ut fra det Jan Eivind har fortalt om prosjektet.")], (), "om-prosjektet")
+            a("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video: A Day with a Cognite Fellow: Jan Eivind Danielsen") + " (YouTube, fra Cognite)"])], (), "om-prosjektet")
 
 
 def front(page: str) -> str:

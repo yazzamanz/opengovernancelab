@@ -58,9 +58,11 @@ def test_about_the_data_is_a_view_of_its_own_with_what_the_front_page_held():
 def test_about_the_project_says_who_made_it_and_that_no_public_body_did_and_the_plain_page_says_the_same():
     page, plain = (SRC / "about.js").read_text("utf-8"), (ROOT / "core" / "publish" / "ogl_publish" / "plainpages.py").read_text("utf-8")
     assert 'name === "om-prosjektet" ? projectView()' in ROUTER
+    assert page.index('"Skrevet av KI"') < page.index('part("')   # an AI tells it, and the page says so before the story begins
     assert '<a href="#om-prosjektet">' in PAGE[PAGE.index("<footer>"):PAGE.index("</footer>")]
-    for words in ("Portalen er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen.", "Jan Eivind Raa Danielsen fikk ideen og driver prosjektet.", "erken Digdir eller andre myndigheter står bak innholdet",
-                  "Den kan ikke forutsi hva en lovendring vil føre til.", "https://www.linkedin.com/in/danielsenconsulting", "https://www.youtube.com/watch?v=VBG6SRoD7wg", "er skrevet av KI ("):
+    for words in ("eg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget", "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen.", "Jan Eivind fikk ideen og driver prosjektet.",
+                  "erken Digdir eller andre myndigheter står bak innholdet", "Ingen jurist har kontrollert innholdet", "i har ikke testet portalen med folk i kommuner og departementer ennå", "en kan ikke forutsi hva en lovendring vil føre til",
+                  "https://www.linkedin.com/in/danielsenconsulting", "https://www.youtube.com/watch?v=VBG6SRoD7wg", "Skrevet av KI"):
         assert words in page and words in plain, words
 
 
