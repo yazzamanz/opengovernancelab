@@ -36,7 +36,7 @@ async function builtView() {
         stage("Senere, når vi trenger det", "later",
           box("PostgreSQL", "Når flere skal skrive og lagre samtidig."),
           box("Oxigraph", "Når andre systemer skal stille egne spørsmål til lovgrafen."))),
-      el("p", {}, "Portalen bygges hver gang vi endrer noe. 26. desember 2026 tok det 10 til 12 minutter. Det eneste som kjører på en server når du bruker portalen, er et lite program som tar imot det du skriver i ", el("a", { href: "#feedback" }, "Si fra"), ".")),
+      el("p", {}, "Portalen bygges hver gang vi endrer noe. 26. desember 2026 tok det 10 til 12 minutter. Når du bruker portalen, kjører bare små hjelpeprogrammer på en server, for eksempel det som tar imot det du skriver i ", el("a", { href: "#feedback" }, "Si fra"), ". Hva som lagres, står under ", link("personvern", "Personvern"), ".")),
     part("Prinsippene",
       items([first("Regler først, KI etterpå. ", "Vanlig kode leser hvordan lovene er bygd opp, og hva de viser til. KI legger til sammendrag, koblinger og forslag, og de er merket."),
         first("Kildene er synlige. ", "Du skal kunne åpne kilden og kontrollere det vi skriver. ", link("om-dataene", "Se kildene"), "."),

@@ -35,7 +35,7 @@ owner, 26 December 2026).
 | Checks | Hard checks in the build. When one fails, the earlier site stays up | ADR 0002 |
 | Database | One SQLite file per build, made once and then only read | [ADR 0002](adr/0002-builds-read-only-database-and-read-api.md) |
 | Website | Plain HTML, JavaScript and JSON files on a static host | [ADR 0003](adr/0003-static-export-for-hosts-without-a-server.md) |
-| On a server while someone reads | Only the function that receives a reader's report (`netlify/functions/feedback.mjs`) | issue #131 |
+| On a server while someone reads | Only small functions in `netlify/functions/`, such as the one that receives a reader's report. What they keep is said in the privacy statement (`#personvern`) | issue #131 |
 | **Not in use yet** | PostgreSQL and Oxigraph | below |
 
 ### Why Python
