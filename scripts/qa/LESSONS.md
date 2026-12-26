@@ -396,3 +396,9 @@ To swap a PR in the queue, I stopped the waiter task, which had already started 
 2. Stop the queue that holds it, by its process group. It was started with setsid, so kill `-PGID`.
 3. Remove its worktree.
 4. Requeue the batches with the new heads.
+
+## 26 Dec 2026: a machine restart stops even a setsid queue
+
+At about 15:18 the container restarted (`uptime` 0 min), and queue Y27i4 disappeared with an empty log. setsid protects a queue from TaskStop, but not from a restart.
+
+**Check:** at the start of each round, run `uptime`. If it shows minutes, check that every queue you expect appears in `ps -eo args | grep "[q]ueue.sh"`. Requeue any that are missing, with the current heads, after `git worktree prune`.
