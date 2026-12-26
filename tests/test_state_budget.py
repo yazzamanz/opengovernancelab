@@ -60,7 +60,7 @@ def test_a_figure_that_is_lost_shows_in_the_balance():
 def test_a_line_joins_on_chapter_and_post_and_names_its_source():
     found = statebudget.of(statebudget.post_rows(OLD, NEW, {"0100": "Kunnskapsdepartementet"}))
     first = found["spending_lines"][0]
-    assert first == {"chapter": "0100", "post": 1, "chapter_title": "Kapittel 0100", "post_title": "Post, kan overføres", "ministry": "Kunnskapsdepartementet", "post_group": "operations", "part": "ordinary", "receiver": "state",
+    assert first == {"chapter": "0100", "post": 1, "chapter_title": "Kapittel 0100", "post_title": "Post, kan overføres", "ministry": "Kunnskapsdepartementet", "post_group": "operations", "part": "ordinary", "receiver": "state", "receiver_by": statebudget.RECEIVERS_BY,
                      "before": 100, "now": 200, "source": "stortinget", "source_url": "https://www.stortinget.no/vedtak", "source_url_before": statebudget.post_rows(OLD, [])[0]["source_url"]}
     assert first["source_url_before"] != first["source_url"]
     assert {line["part"] for line in found["income_lines"]} == set(statebudget.PARTS) and all(line["now"] > 0 for line in found["income_lines"])
@@ -184,13 +184,24 @@ def test_who_gets_the_money_first(chapter, post, group, name, to):
 def test_every_receiver_carries_the_mark_and_a_build_where_one_does_not_is_stopped(tmp_path, monkeypatch):
     found = statebudget.of(statebudget.post_rows(OLD, NEW))
     assert found["receivers"] and all(not marking_faults(r) and r["generated_by"] == found["receivers_by"]["generated_by"] for r in found["receivers"])
+    lines = found["spending_lines"]
+    assert any(line["receiver"] for line in lines) and all(line["receiver_by"] == (found["receivers_by"] if line["receiver"] else None) for line in lines), "a line read alone is marked too"
     assert (STATE_BUDGET_STATEMENTS["link_class"], STATE_BUDGET_STATEMENTS["review_status"]) == ("mixed", "unreviewed")
     failed = lambda build: [c["check"] for c in build.checks if not c["passed"] and "who gets the money first" in c["check"]]  # noqa: E731
-    for name in ("marked", "unmarked"):
+    for name in ("marked", "unmarked", "one-line"):
         (tmp_path / name).mkdir()
     assert not failed(made(tmp_path / "marked"))
     monkeypatch.setattr(statebudget, "RECEIVERS_BY", {**statebudget.RECEIVERS_BY, "review_status": "reviewed"})
     assert failed(made(tmp_path / "unmarked"))
+    monkeypatch.undo()
+    whole = statebudget.of
+
+    def one_line_bare(rows):
+        budget = whole(rows)
+        next(line for line in budget["spending_lines"] if line["receiver"])["receiver_by"] = None
+        return budget
+    monkeypatch.setattr(statebudget, "of", one_line_bare)
+    assert failed(made(tmp_path / "one-line"))
 
 
 def test_the_receivers_add_up_to_what_the_state_spends():

@@ -217,7 +217,10 @@ def of(rows: Iterable[Mapping[str, Any]] | None) -> dict[str, Any] | None:
     def line(held: list[Mapping[str, Any]]) -> dict[str, Any]:
         newest = max(held, key=lambda r: r["year"])
         kind = "income_group" if newest["side"] == INCOME else "post_group"
-        to = {} if newest["side"] == INCOME else {"receiver": receiver(newest["chapter"], newest["post"], newest["post_group"], newest["ministry"])}
+        to: dict[str, Any] = {}
+        if newest["side"] != INCOME:   # the sorting is a model's, so each line that has it says so itself: a line read alone is marked too
+            to["receiver"] = receiver(newest["chapter"], newest["post"], newest["post_group"], newest["ministry"])
+            to["receiver_by"] = RECEIVERS_BY if to["receiver"] else None
         return {**{k: newest[k] for k in ("chapter", "post", "chapter_title", "post_title", "ministry", kind, "part")}, **to, **both(held), "source": newest["source"], "source_url": newest["source_url"], "source_url_before": next((r["source_url"] for r in held if r["year"] == before), None)}
 
     def side(which: str) -> list[dict[str, Any]]:
