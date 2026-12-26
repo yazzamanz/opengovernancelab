@@ -562,7 +562,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
     """What a language model has written about one kommune, or one ministry, as brief.js shows it. Every line of it has its mark in front, since a tool
     may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source, and says so."""
     facts = {f["id"]: f for f in brief["facts"]}
-    by = f"{escape(brief['generated_by']['model'])} {escape(brief['generated_by']['version'])}, {day(brief['written_on'])}"
+    by = f"{escape(brief['generated_by']['model'])} {escape(brief['generated_by']['version'])}, {day(brief['written_on'])}" + (f", endret av KI {day(brief['edited_on'])}" if brief.get("edited_on") else "")
 
     def source(fact: dict[str, Any], words: str = "") -> str:
         # A ministry's own sums give the portal's view of them as their address ("#departementer/<name>/budsjett"). On this page the same

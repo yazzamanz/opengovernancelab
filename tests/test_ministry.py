@@ -445,3 +445,19 @@ def test_a_brief_changed_after_it_was_written_says_when_in_its_mark(tmp_path: Pa
     assert failed(build) == [] and build.notes["ministry_brief"]["shown"] == 1
     assert build.rows("ministry_brief")[0]["mark"] == "Oppsummert av KI (Prøvemodell 1, 24.12.2026), endret av KI 26.12.2026. Ikke validert."
     assert marking_faults({**brief(), "edited_on": "i går"}) == ["edited_on"]
+
+
+@needs_node
+def test_the_head_the_copied_text_and_the_plain_page_of_a_changed_brief_say_when_ai_changed_it(tmp_path: Path):
+    """QA on issue #709: the mark stands in four places, and a printed or copied line carries the same words as the foot of the box."""
+    build = built(tmp_path, edited_on="2026-12-26")
+    database = load(build.write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist", ROOT / "site" / "portal")
+    shown = get(Api(database), "/v1/ministries/" + quote(HOD))["data"]["brief"]
+    assert shown["edited_on"] == "2026-12-26"
+    box = render('(b => brief.draw(b, "Prøve", "2026-12-27", null, [], { build: "tall", figures: "" }))', {"__args": [shown]})
+    head = text(next(n for n in find(box, "p") if n["attrs"].get("class") == "ki-head"))
+    assert "24.12.2026, endret av KI 26.12.2026" in head
+    assert box["attrs"]["data-short"].startswith("Oppsummert av KI, Prøvemodell 1, 24.12.2026, endret av KI 26.12.2026. [Ikke validert]")
+    page = (tmp_path / "dist" / "les" / plainpages.ministry_file(HOD)).read_text("utf-8")
+    assert "Skrevet av KI (Prøvemodell 1, 24.12.2026, endret av KI 26.12.2026)" in page

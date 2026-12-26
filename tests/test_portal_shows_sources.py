@@ -86,7 +86,6 @@ NOT_NAMED = {
     ("ministry_line", "position"): "the order the page shows the lines in",
     ("ministry_line", "bands"): "the age groups behind the arithmetic, for one who wants to do it again; the page says how it is done",
     ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
-    ("ministry_brief", "edited_on"): "said in the mark beside the text, which the page shows",
     ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
 }
