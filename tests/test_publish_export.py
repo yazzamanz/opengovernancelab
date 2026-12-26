@@ -134,7 +134,7 @@ def test_the_export_stops_when_the_folder_would_not_fit_a_host(tmp_path: Path, m
     monkeypatch.setattr(module, "MAX_FILES", 3)
     with pytest.raises(ExportError, match="more than 3 files"):
         export(database, tmp_path / "a")
-    monkeypatch.setattr(module, "MAX_FILES", 18_000)
+    monkeypatch.setattr(module, "MAX_FILES", 30_000)
     monkeypatch.setattr(module, "MAX_FILE_BYTES", 100)
     with pytest.raises(ExportError, match="the limit is 100"):
         export(database, tmp_path / "b")

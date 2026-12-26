@@ -180,6 +180,7 @@
   .workspace p { margin: 4px 0; }
   .tabs { display:flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .tabs button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  .tabs a.open { min-height: 44px; padding: 8px 14px; border-radius: 999px; }   /* a way to another page, in the same row and of the same size as the jumps */
   /* the kommune page (issue #303): the choice of kommune, the field that finds a service, and the folded groups */
   .kommunevalg { display:flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0; }
   .kommunevalg label { font-weight: 500; } .kommunevalg input { flex: 0 1 18rem; min-width: 0; } .kommunevalg p { flex-basis: 100%; margin: 0; } .kommunevalg p:empty { display: none; }
@@ -198,7 +199,7 @@
   .figures th div.soft, .figures td div.soft { font-size: .84rem; }
   @media (max-width: 60rem) { table.rows.areas thead th { white-space: normal; } table.rows.areas th, table.rows.areas td { padding: 10px 6px; } }   /* a tablet: the heads fold before the page grows wider than the screen */
   @media (max-width: 46rem) {
-    .tabs.row { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 3px 20px 6px 3px; } .tabs.row button { flex: none; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
+    .tabs.row { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 3px 20px 6px 3px; } .tabs.row > * { flex: none; white-space: nowrap; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
     table.areas tbody td.law { display: inline-block; margin-right: 14px; line-height: 44px; vertical-align: top; } table.areas tbody th a { font-size: 1.15rem; }
     table.areas .law a { min-height: 44px; min-width: 44px; line-height: 44px; }
   }
@@ -476,6 +477,9 @@
   .o-honest{flex:1 1 26em;font-size:.92rem;color:var(--soft);line-height:1.5}
   /* The workbench (docs/design/2026-12-22-persona-workbenches.md): the work to the left and the text to the right, one under the other where there is no room. */
   .wb{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 48px;margin-top:20px} .wb-work>section{margin:0 0 44px} .wb h2:focus{outline:none} .wb h2:focus-visible{outline:3px solid var(--focus)}
+  /* A phone: what is to be decided, when and why begin on the first screen, under the site's own head. The number of a step stands in the button's name, and the first heading is still read out. */
+  @media (max-width:30rem){.wb-steps{display:grid;grid-template-columns:repeat(4,auto);gap:4px;margin:8px 0} .wb-steps button{padding:0 4px;font-size:.8rem;min-height:44px} .wb-steps .wb-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wb{margin-top:8px}
+    #wb-saken>h2:not(:focus),.overline:has(~ .wb-steps){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wb .ki{margin:4px 0} #view .wb .ki-body{padding:8px 16px 12px} #view .wb .ki-body>:is(h2,h3):first-child{margin:0 0 4px;font-size:1.15rem} .wb .ki-head{padding:6px 16px;gap:2px 12px} .wb .ki-head>:nth-child(2){order:1} #view .sources:has(~ .wb-steps){font-size:.85rem;margin:6px 0} #view .wb-when{font-size:1rem;margin:4px 0}}
   .wb-when{font-size:1.1rem} .wb .ki{margin:12px 0} .wb .ki-body{padding-top:14px} .ki h2.small{font-size:1.4rem;font-weight:600} .wb-list{padding-left:20px} .wb-list li{padding:8px 0}
   .wb .ki-kind{background:none;color:var(--ink);border:1px solid var(--soft);margin:0 4px 0 0;white-space:normal} .wb .ki-analyse{border-style:dashed} .wb .ki-forslag{border-style:dotted;border-width:2px} .wb .wb-sum{border:3px double var(--soft)} .wb .wb-retold{border-style:dashed dashed dashed solid;border-width:1px 1px 1px 5px} .wb .wb-maybe{border-style:dotted} .wb .wb-own{border:2px solid var(--ink)}
   .wb-facts{list-style:none;padding:0;margin:0 0 12px;max-width:none} .wb-facts li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;max-width:none} .wb-source{font-size:.9rem;color:var(--soft)}

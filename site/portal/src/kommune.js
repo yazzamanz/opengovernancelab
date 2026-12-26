@@ -185,6 +185,17 @@ function aheadOf(whole, name, areas, own) {
     el("p", {}, "SSBs framskriving av innbyggere, ikke kommunens egen. Den er usikker, og mest for små kommuner. Tallene sier hvor mange innbyggerne kan bli. De sier ikke hva budsjettet blir."), people,
     people ? el("p", { class: "soft" }, "Barn under ett år er bare med i «Alle».") : null, money, money ? ssbTables("07459", "14746", "12367") : ssbTables("07459", "14746"));
 }
+// Where the kommune itself publishes its meetings, as a link and no more: case papers can name private persons, so nothing is copied here (issue #605).
+function ownSources(name, sources) {
+  const meetings = (sources || []).find(s => s.kind === "meetings"), form = () => document.getElementById("feedback-form");
+  const tip = el("a", { href: "#feedback", onclick: () => { const r = form().querySelector('input[value="kilde"]'); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } }, "Tips oss om en kilde fra kommunen");
+  return el("section", { class: "group", id: "k-kilder", tabindex: "-1" }, el("h2", { class: "small" }, "Fra kommunens egne nettsider"),
+    meetings ? [el("p", {}, outside(meetings.url, "Politiske møter og sakspapirer i " + name)),
+        el("p", { class: "soft" }, "Et program fant lenken på ", outside(meetings.found_on, "kommunens nettsted"), " " + day(meetings.read_on) + ". ", notReviewed(), " Vi viser bare lenken, fordi sakspapirer kan navngi privatpersoner." +
+          (meetings.closed_to_programs ? " Systemet kommunen bruker, slipper ikke programmer inn. Derfor kan denne siden ikke si fra om nye saker." : ""))]
+      : el("p", {}, "Vi har ikke funnet hvor " + name + " legger ut møteplan og sakspapirer. Det betyr ikke at de mangler."),
+    el("p", { class: "not-in-note" }, "Arbeider du i kommunen, eller kjenner du den godt? ", tip, ": sakslister, budsjett, planer, lokale forskrifter eller en side som er flyttet."));
+}
 // Most kommuner have no summary from AI (issue #635). The page says so first, in one line, and leads to what it does have.
 const noSummary = (name, code) => el("p", { class: "soft not-in-note", id: "k-uten-ki" }, "Siden har ikke en oppsummering fra KI for " + name + " nå. Du kan ",
   link("landet", "se hvordan det står til i alle kommuner"), " eller ", link(workbench.address(code), "lage en sak med tallene for kommunen"), ".");

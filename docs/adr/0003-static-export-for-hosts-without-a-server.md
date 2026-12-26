@@ -17,7 +17,12 @@ sources:
     title: "Cloudflare Pages: limits"
     url: https://developers.cloudflare.com/pages/platform/limits/
     kind: vendor
-    note: "20,000 files per site and 25 MiB per file on the free plan, as the builder remembers the page; not read again on 20 Dec 2026"
+    note: "20,000 files per site on the free plan, 100,000 on a paid one, and 25 MiB per file; read on 26 Dec 2026"
+  - id: netlify-file-limit
+    title: "Netlify's support on its forum: the limit of 54,000 files is per directory"
+    url: https://answers.netlify.com/t/is-there-a-storage-or-file-count-limit-for-business-plan-hosting/118172
+    kind: vendor
+    note: "An answer of 9 May 2024; read on 26 Dec 2026"
   - id: measured
     title: "Our own export of the build of the pinned packs, 20 Dec 2026"
     url: https://github.com/yazzamanz/opengovernancelab/tree/main/core/publish
@@ -58,7 +63,7 @@ Deploying is uploading the folder. No build runs on the host.
 ## Why this shape
 
 - **One build, three ways to read it.** The files are read from the build's database file, not computed anew, and carry the build id. A comparison on the full build found no difference between the files and the API (below).
-- **It fits any static host.** 7,276 files, the largest 1.2 MB. The export stops with an error if a file would pass 20 MB or the folder 18,000 files, which keeps it inside Cloudflare Pages' limits as I know them [cloudflare-pages-limits].
+- **It fits any static host.** 7,276 files, the largest 1.2 MB. The export stops with an error if a file would pass 20 MB or the folder 30,000 files. The limit was 18,000 until 26 Dec 2026, inside Cloudflare Pages' free plan [cloudflare-pages-limits]; the portal had by then grown to about 17,800 files, and Netlify, where it is, takes more [netlify-file-limit]. Past 20,000 files, moving to Cloudflare Pages would need a paid plan.
 - **It scales with readers at no cost in servers.** Every request is a file from a content network. A reader who opens a section fetches one document file.
 - **It scales with value cases the same way as ADR 0002.** A case adds its tables in a step; the export adds them to the document file or writes a file of its own.
 - **No third-party code.** The page and the search are our own, with no library to load.
@@ -107,6 +112,8 @@ The script is not tied to Netlify. Cloudflare Pages takes the same command and t
 **Stortinget is asked once a day, not in every build** (issue #432). It takes about 300 calls one after another, longer than all the computing before the build, and the service does not say which cases have changed. The nightly build asks for every case. A build by day takes the answers an earlier build got the same day in UTC, and never older ones (`scripts/same_day.py`). The portal says on which day Stortinget was read. That day is a part of the build, so builds of different days have different ids.
 
 **When a source does not answer** (issue #432). Oppgaveregisteret, KOR, Regel-IDE and Helsedirektoratet are asked again at most twice, after 15 and 60 seconds or as long as they ask for in `Retry-After`, and only when there was no answer or it was 429 or 5xx. A refusal is never asked again. If Helsedirektoratet's comments still cannot be read, those of an earlier build are used, at most 14 days old, and the portal shows the day they were read. **SSB** is asked once more after a 400, which it at times answers to a request that is right, and the same holds for its figures: those of an earlier build are used, at most 14 days old, and the portal shows the day (issue #547). A 401 or 403 from SSB stops the build. Any other source that cannot be read stops the build at the next step, and the live site stays as it is. The last line of the log gives the step, the exit code, the memory the container says was used, and the source.
+
+**When the portal's own domain does not answer** (issue #729), the build reads the live site at `main--forvaltningstvilling.netlify.app`, the branch address of `main`. The older `forvaltningstvilling.netlify.app` forwards to the domain, so it cannot stand in for it. If neither answers, the last line before the build stops names both addresses and why.
 
 **What the build before made is taken again when nothing it rests on has changed** (issue #432). Each step that only computes is run through `scripts/step_store.py`, which records every file the step opens and every folder it lists, and keeps the output with their checksums. A missing or damaged store gives a full build and never another result; the checks, the build itself and everything that asks a source always run. The log says for each step whether it was reused or why it was run, and in one line how many were (`[store] reused 7 of 10 steps`). The published `data/store.json` says the same, for those who cannot read the host's log. On Netlify the store is in the build cache, which needs no token. `OGL_STORE_DIR=` (empty) builds everything anew.
 

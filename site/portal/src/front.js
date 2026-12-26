@@ -421,6 +421,18 @@ function citationBlock(cite) {
     el("p", { class: "soft" }, "Lest som en henvisning til " + readAs + ". Treffene under er fra ordsøket."));
 }
 
+const hitCount = rows => rows.length + (rows.length === 50 ? " første treff" : " treff");
+// The hits in the texts outside the sections (issue #619): each says in which law or regulation it stands, and under which headings.
+function outsideHits(body) {
+  if (!body.data.length) return null;
+  const item = t => el("li", {}, link("section/" + enc(t.id), outsideName(t)), inForceTag(t.document_in_force_state, null, kindOfId(t.document_id), t.document_in_force_decree),
+    t.snippet ? el("div", { class: "soft" }, marked(t.snippet)) : null,
+    el("div", { class: "crumbs" }, "Står i ", link("document/" + enc(t.document_id), docName(t.document_title, t.document_short_title)), t.headings_above.map(h => [" › ", short(h, 80)])));
+  const rest = body.data.slice(FEW);
+  return el("section", { id: "funn-utenfor", tabindex: "-1", "aria-label": "Treff utenfor paragrafene" }, el("h2", {}, hitCount(body.data) + " utenfor paragrafene"),
+    el("p", { class: "soft" }, "Vedlegg, EU-rettsakter, merknader og annet som står i loven eller forskriften, men ikke i en paragraf. Tekst som kan gjelde privatpersoner, er ikke med."),
+    el("ul", { class: "list" }, body.data.slice(0, FEW).map(item)), rest.length ? el("details", {}, el("summary", {}, "Vis " + number(rest.length) + " til"), el("ul", { class: "list" }, rest.map(item))) : null);
+}
 async function search(where, q) {
   document.getElementById("q").value = q; document.getElementById("in").value = where;
   // A citation is looked up beside the word search; an answer without one leaves the word hits alone. A lookup that did not
@@ -434,21 +446,27 @@ async function search(where, q) {
   const beside = found => { if (!found || !found.failed) return found ? besideBlock(found, q) : null;
     const node = notFetched("tjenestene og kommunene", async () => { const now = beside(await lookThere()); now ? node.replaceWith(now) : node.remove(); }); return node; };
   const looking = citing ? null : lookThere();
+  // The texts outside the sections are searched beside the sections and stand in a list of their own (issue #619). null: a build that cannot search them.
+  const lookOutside = () => api("/search", { q, in: "outside_text", limit: 50 }).catch(error => error && error.failed ? { failed: true } : null);
+  const asideOf = found => { if (!found || !found.failed) return found ? outsideHits(found) : null;
+    const node = notFetched("treffene utenfor paragrafene", async () => { const now = asideOf(await lookOutside()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const lookingOutside = where === "section" ? lookOutside() : null;
   const body = await api("/search", { q, in: where, limit: 50 });
   const cited = citing ? block(await citing) : null;
-  const found = looking ? await looking : null, near = beside(found);
+  const found = looking ? await looking : null, near = beside(found), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
-  const count = body.data.length + (body.data.length === 50 ? " første treff" : " treff");
-  show(cited, el("h1", { class: "small" }, near ? "Søk på «" + q + "»" : count + " på «" + q + "»"), near,
-    near ? el("h2", {}, count + (where === "section" ? " i lovteksten" : " blant navnene på lover og forskrifter")) : null,
+  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = near || many;
+  show(cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), near,
+    split ? el("h2", {}, count + (where === "section" ? " i paragrafene" : " blant navnene på lover og forskrifter")) : null,
+    many && body.data.length ? el("p", {}, el("button", { type: "button", class: "jump", onclick: () => { aside.scrollIntoView(); aside.focus({ preventScroll: true }); } }, "Se også " + hitCount(apart.data) + " i vedlegg og annen tekst utenfor paragrafene")) : null,
     !near && found && body.data.length && found.types.length ? nothingBeside() : null,
     near ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
-    body.data.length ? el("ul", { class: "list" }, items) : noHits(where, q, (found && found.areas) || [], near), caveats(body));
-  foot(body);
+    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(where, q, (found && found.areas) || [], near, where === "section" && !(apart && apart.data)), aside, caveats(body));
+  foot(body, apart && apart.data ? apart : null);
 }
 
 function referenceItem(row, incoming) {
