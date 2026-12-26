@@ -37,6 +37,7 @@ function auditsPart(name, audits) {
       a.graded_sentences.length ? [el("h4", {}, "Slik ordlegger Riksrevisjonen kritikken"), el("ul", {}, a.graded_sentences.map(quoted))] : null,
       a.other_graded_sentences.length ? [el("h4", {}, "Kritikk i rapporten som ikke navngir dette departementet"), el("ul", {}, a.other_graded_sentences.map(quoted))] : null,
       a.ministries.length > 1 ? el("p", { class: "soft" }, "Rapporten gjelder også ", a.ministries.filter(x => x !== name).map((x, i) => [i ? ", " : "", link(at(x), x)]), ".") : null,
+      el("p", { class: "go" }, link("arbeidsbenk/departement/" + enc(name) + "/" + enc(a.id.split(":").pop()), "Lag et oppdrag eller et notat om dette")),
       el("p", {}, a.recommendation_url ? [outside(a.recommendation_url, "Les Stortingets behandling"), " · "] : null, outside(a.document_url, "Les hele rapporten"), " · ", outside(a.case_url, "Se saken"))));
   const rows = [...audits].sort((a, b) => strength(a) - strength(b)), shown = rows.slice(0, 4), rest = rows.slice(4);
   return el("section", { class: "d-audits" }, heading("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre"),
@@ -139,7 +140,7 @@ async function openMinistry(...args) {
     m.brief ? brief.draw(m.brief, name, null, null, [], { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : null, absent(name, m),
     parts.length ? el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link(at(name, id), words))))) : null,
     held ? auditsPart(name, m.audits) : null, heard, held ? [linesPart(m.lines), budgetPart(m.budget), staffPart(m.staff)] : null,
-    el("section", {}, heading("lover", "Lover og forskrifter"), ministryLaws(m, name)), held ? unknown(m) : null, caveats(body), el("p", {}, link("departementer", "Se alle departementene")), reviewIt()));
+    el("section", {}, heading("lover", "Lover og forskrifter"), ministryLaws(m, name), m.own_page && m.documents.some(d => d.duty_candidates) ? el("p", { class: "go" }, link("arbeidsbenk/departement/" + enc(name) + "/kommunekrav", "Se hvilke krav til kommunene som kan bli enklere")) : null), held ? unknown(m) : null, caveats(body), el("p", {}, link("departementer", "Se alle departementene")), reviewIt()));
   foot(body);
   const jump = () => setTimeout(() => { const target = document.getElementById("d-" + place); if (target) { target.scrollIntoView(); target.focus({ preventScroll: true }); } }, 0);   // after the route has put the reader at the top
   const filled = heard ? putHearings(heard, name, m.documents) : Promise.resolve();
@@ -161,5 +162,5 @@ function waiting(rows) {
   return !rows || !rows.length ? null : el("section", {}, el("h2", {}, "Rapporter Stortinget ikke er ferdig med"), el("p", {}, "Riksrevisjonen har levert disse. Vi viser funnene på siden til departementet når komiteen har behandlet dem."),
     el("ul", {}, rows.map(a => el("li", {}, outside(a.document_url, a.title), " ", el("span", { class: "soft" }, auditName(a) + ". "), outside(a.case_url, "Se saken")))));
 }
-return { open: openMinistry, cards, waiting, glance, auditsPart, hearingsPart, linesPart, budgetPart, staffPart, absent, NOTHING };
+return { open: openMinistry, amountOf, auditName, gradeWords, cards, waiting, glance, auditsPart, hearingsPart, linesPart, budgetPart, staffPart, absent, NOTHING };
 })();

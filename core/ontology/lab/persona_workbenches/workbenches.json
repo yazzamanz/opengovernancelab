@@ -807,7 +807,7 @@
    "id": "departementsleder",
    "name": "Departementsleder",
    "issue_number": 647,
-   "state": "not built",
+   "state": "built",
    "key_issue": "Answers for agencies, for the laws the ministry owns and for what it asks of kommuner, without systematic information on what the money gives.",
    "evidence": [
     {
@@ -831,10 +831,10 @@
    "paste_into": "The ministry's case and archive system, as a draft of the letter to the agency (tildelingsbrev) or a note to the political leadership",
    "text_kind": "Utkast til tildelingsbrev eller notat",
    "steps": {
-    "issue": "One finding from Riksrevisjonen, one figure that will grow, or one law the ministry owns, as something to decide before the letter is sent.",
-    "analysis": "What was found, in Riksrevisjonen's words; whom the service is for and what the ages alone will bring; the budget; the laws and what they ask of kommuner.",
-    "alternatives": "Going on as today, steering, simpler rules, digital help or AI, and shared solutions between agencies, each with for and against, and the reader's own.",
-    "text": "Bakgrunn, funn, mål, styringsparametere, oppdrag, rapportering, usikkerhet and kilder."
+    "issue": "One of Riksrevisjonen's reports on the ministry, or what the ministry's laws and regulations may ask of kommuner, as something to decide before the letter to the agency is sent.",
+    "analysis": "What was found and advised, word for word as the committee of Stortinget renders it, with a source; the figures on whom the services are for and what the ages alone will bring; the patterns AI saw, in AI's frame. For demands: each law and regulation with what a program and AI have found in it, not validated.",
+    "alternatives": "For a finding: going on as today, asking the agency to show whether it gets better, ordering an evaluation, asking for simpler rules, and the reader's own, each with for and against, and AI's ideas that rest on the same report. For demands: going on as today, less reporting, aims instead of methods, supervision seen together, and the reader's own.",
+    "text": "For the letter: bakgrunn, funn, anbefalinger, mål, styringsparameter, oppdrag, rapportering, what we do not know and kilder. A note to the leadership also weighs the alternatives. For demands: the rules it is about, what is to be looked at, the task and the deadline."
    },
    "cases": [
     {
@@ -847,7 +847,7 @@
       "W-05",
       "W-06"
      ],
-     "passes": "The finding stands in Riksrevisjonen's own words with its source, at least two ways to follow it up stand beside going on as today, and nothing says what the ministry has done unless a source says it."
+     "passes": "The finding stands word for word as the committee of Stortinget renders it, with its source, at least two ways to follow it up stand beside going on as today, and nothing says what the ministry has done unless a source says it."
     },
     {
      "id": "WB-D2",
@@ -880,28 +880,38 @@
     },
     {
      "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "the reader cannot weigh alternatives for a finding yet",
-     "state": "missing",
-     "issue": 647
+     "route": "arbeidsbenk/departement",
+     "needs": "Helse- og omsorgsdepartementet",
+     "says": "the workbench opens from the list of ministries, and the reader weighs the ways to follow up",
+     "state": "in the build",
+     "issue": null
     }
    ],
    "missing": [
     {
-     "what": "Riksrevisjonen's findings, the budget and the users per ministry",
-     "today": "in pull request 646",
-     "issue": 634
-    },
-    {
-     "what": "The workbench itself",
-     "today": "not built",
-     "issue": 647
-    },
-    {
-     "what": "What the ministry has done after a finding",
-     "today": "not in the data",
+     "what": "What the ministry or the agency has done after a finding",
+     "today": "not in the data; the page and the text say so",
      "issue": null
+    },
+    {
+     "what": "Which agency a finding is about",
+     "today": "the reader writes it; the data name only the ministry",
+     "issue": null
+    },
+    {
+     "what": "The budget of the agency",
+     "today": "on the ministry's page per chapter, not in the text",
+     "issue": null
+    },
+    {
+     "what": "What a demand costs the kommuner",
+     "today": "not in the data; the text says so",
+     "issue": null
+    },
+    {
+     "what": "Text from AI on one law or one finding",
+     "today": "for and against is the same for every report and every law; the ideas are written for the ministry",
+     "issue": 647
     }
    ]
   },

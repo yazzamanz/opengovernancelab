@@ -365,7 +365,7 @@ function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
   // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.
-  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", stortinget: "law-decisions", naering: "forms", motet: "kommune", jurist: "duties", paragraf: "lab" }[args[0]] || name : name);
+  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", stortinget: "law-decisions", naering: "forms", motet: "kommune", jurist: "duties", departement: "departementer", paragraf: "lab" }[args[0]] || name : name);
   if (name === "utforsk") { exploreView.open(args[0]); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") {
@@ -384,7 +384,7 @@ function route() {
   let shown = name;
   // One address to a line, in alphabetical order, here and in the lists above and below: two changes that each add a page then seldom meet (issue #620).
   const go = name === "accuracy" ? accuracyView()
-    : name === "arbeidsbenk" ? workbench.open(args[0], args[1])
+    : name === "arbeidsbenk" ? workbench.open(...args)
     : name === "assistant" ? assistantView()
     : name === "bidra" ? contributeView()
     : name === "build-basis" ? buildBasisView()
