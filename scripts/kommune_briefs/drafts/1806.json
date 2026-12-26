@@ -1,0 +1,487 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Industrien kommer til Narvik, men kommunen har nesten ingen buffer å møte veksten med",
+  "facts": [
+   "mulighet",
+   "fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren peker på ny industri, Forsvaret og ski-VM i 2029 som en stor mulighet. Samtidig har den underliggende driften høyere kostnader enn inntekter.",
+   "facts": [
+    "mulighet",
+    "drift"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "I forslaget for 2027 er sparepengene under halvparten av kommunens eget mål, og gjelden er langt over målet. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er under målet alle fire årene.",
+   "facts": [
+    "fond",
+    "gjeld",
+    "resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Helse og omsorg er det tyngste punktet. Området ble foreslått styrket, men må likevel endre tilbudet for å holde budsjettet.",
+   "facts": [
+    "helse",
+    "tilbud"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "To nye skoler åpner, og regningen følger med",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Oppvekstsenteret i Kjøpsvik og Frydenlund skole skal etter planen være ferdige i 2027. Da kommer renter og avdrag inn i driften for fullt, og kommunedirektøren råder dere til å vente noen år med nye, store investeringer.",
+    "facts": [
+     "skoler",
+     "rente"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Frydenlund ble dyrere enn planlagt. Et ja til flere store prosjekter nå vil binde penger dere trenger som buffer.",
+    "facts": [
+     "skoler",
+     "rente",
+     "fond"
+    ]
+   }
+  },
+  {
+   "title": "Mer hjelp i gruppe og mindre én til én",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren skriver at innbyggerne må godta et mindre tilbud i 2027, særlig ved at hjelp som gis til én og én, i stedet gis i gruppe.",
+    "facts": [
+     "tilbud"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Innsparingene er ikke fullt ut på plass. Nye forslag er varslet etter årets fire første måneder, altså få måneder før valget.",
+    "facts": [
+     "ufullt",
+     "valg"
+    ]
+   }
+  },
+  {
+   "title": "Ny runde om skoler og barnehager",
+   "when": "Tidlig 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Neste del av saken om skolestruktur skal til kommunestyret tidlig i 2028. Kommunen venter også å legge ned noen barnehager og erstatte noen av dem med nye.",
+    "facts": [
+     "fase2",
+     "barnehage"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Saken kommer like etter valget. Velgerne bør få vite nå at den er på vei.",
+    "facts": [
+     "fase2",
+     "valg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Framskrivingen peker ned, mens folketallet går opp",
+   "kind": "analyse",
+   "text": "SSB venter at innbyggertallet går fra {pop:all:2026} til {pop:all:2040} i 2040. Men høsten 2026 var folketallet det høyeste på over seks år, mest på grunn av innvandring. Bygg og tjenester bør planlegges for begge muligheter.",
+   "facts": [
+    "pop:all:2026",
+    "pop:all:2040",
+    "vekst"
+   ]
+  },
+  {
+   "title": "Boligprisene går ut over helsetjenestene",
+   "kind": "analyse",
+   "text": "Bedrifter kjøper og leier boliger til høyere pris enn folk flest kan betale. Kommunen skriver at det rammer rekruttering og ferievikarer. Samtidig er tallet på sysselsatte i Narvik ventet å falle mye mer enn kommunens behov for ansatte.",
+   "facts": [
+    "bolig",
+    "tf"
+   ]
+  },
+  {
+   "title": "Nye bygg får penger, gamle forfaller",
+   "kind": "analyse",
+   "text": "Gjelden øker for nye bygg, mens kommunen i praksis ikke gjør planlagt vedlikehold på de gamle. Den advarer om at bygg i verste fall må stenge.",
+   "facts": [
+    "gjeld",
+    "vedlikehold"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan kan helse og omsorg gi hjelp med færre vakter?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre i dag, og SSB venter {per80:2040} i 2040.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "helse"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Del vikarer på tvers av kommunen, og sett vakter etter behovet",
+     "gives": "Mindre overtid og innleie.",
+     "costs": "Ansatte må godta nye arbeidssteder og vaktlengder.",
+     "facts": [
+      "turnus"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk flere sensorer og medisindispensere",
+     "gives": "Utstyret er prøvd her, og plattformen er på plass.",
+     "costs": "Opplæring tar tid, og ikke alle brukere passer for det.",
+     "facts": [
+      "teknologi"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi flere trening og hjelp til å klare seg selv",
+     "gives": "Folk kan klare seg hjemme lenger.",
+     "costs": "Virkningen på utgiftene er usikker og kommer sent.",
+     "facts": [
+      "mestring"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal ansatte og vikarer bo?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen vil ikke gå inn i det private boligmarkedet, men trenger boliger til egne folk.",
+    "facts": [
+     "bolig",
+     "bolig-rolle"
+    ]
+   },
+   "options": [
+    {
+     "field": "Næring",
+     "title": "Avtal med de store bedriftene hvordan de skal huse sine arbeidere",
+     "gives": "Mindre press på leiemarkedet.",
+     "costs": "Avtalen må bygge på frivillighet, og bedriftene kan si nei.",
+     "facts": [
+      "bolig",
+      "mulighet"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Undersøk om tomme kommunale bygg kan bli boliger for vikarer",
+     "gives": "Bygg som koster penger, kan komme til nytte.",
+     "costs": "Mange er i dårlig stand, og ombygging kan bli dyrt.",
+     "facts": [
+      "tomme",
+      "vedlikehold"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Klargjør tomter for flere leiligheter med livsløpsstandard",
+     "gives": "Eldre kan flytte, og eneboliger blir ledige.",
+     "costs": "Det tar år før noen flytter inn.",
+     "facts": [
+      "leilighet"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke bygg skal dere beholde?",
+   "when": "Før skolesaken i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er vanskelig å velge skole og barnehage uten å vite hva hvert bygg koster å holde ved like.",
+    "facts": [
+     "fase2",
+     "vedlikehold"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Selg bygg som ikke er i bruk",
+     "gives": "Kommunen slipper utgifter til tomme hus.",
+     "costs": "Salg kan ikke gjøres om hvis byen vokser.",
+     "facts": [
+      "tomme"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "La flere tjenester og lag dele samme bygg",
+     "gives": "Bygg dere beholder, blir brukt hele dagen.",
+     "costs": "Krever klare avtaler om ansvar og renhold.",
+     "facts": [
+      "sambruk"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak på nett. Budsjettet skulle behandles 3. desember 2026. Teksten bygger på kommunedirektørens forslag, og kommunestyret kan ha endret det.",
+  "Hvor mange arbeidsplasser industrien gir, og når, er ikke tallfestet i det vi har lest.",
+  "SSBs tall for befolkningen er en framskriving. Store etableringer kan endre den."
+ ],
+ "own_facts": {
+  "mulighet": {
+   "source": "nyhet",
+   "statement": "Kommunedirektøren peker på at Narvik har en historisk mulighet med industri og KI-etableringer, Forsvarets satsing og VM i 2029, men at driften er krevende.",
+   "quotes": [
+    "Kommunedirektøren peker på at Narvik står i et historisk mulighetsrom med industri- og KI-etableringer, Forsvarets satsing og VM i 2029, men understreker samtidig at den underliggende kommunale driften er krevende"
+   ]
+  },
+  "drift": {
+   "source": "lys",
+   "statement": "Kommunedirektøren oppgir at den underliggende driften har høyere kostnader enn inntekter.",
+   "quotes": [
+    "Underliggende drift har høyere kostnader enn inntekter"
+   ]
+  },
+  "fond": {
+   "source": "utv",
+   "statement": "Sparepengene er i forslaget under halvparten av kommunens eget mål i 2027, og fortsatt under målet i 2030.",
+   "quotes": [
+    "Narvik kommune | 5,2 % | 5,1 % | 3,0 % | 2,3 % | 1,0 % | 1,9 % | 2,5 % | 3,2 % | 4,1 %\nHandlingsregel | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 %"
+   ]
+  },
+  "gjeld": {
+   "source": "utv",
+   "statement": "Netto lånegjeld er i forslaget klart større enn ett års inntekter fra 2027 til 2030, og langt over kommunens eget mål. Den er høyere enn i årene før 2026.",
+   "quotes": [
+    "Narvik kommune | 104,5 % | 112,7 % | 104,8 % | 96,2 % | 117,3 % | 125,4 % | 127,5 % | 125,9 % | 123,4 %\nHandlingsregel | 80,0 %"
+   ]
+  },
+  "resultat": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er i forslaget positivt, men under kommunens eget mål hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Narvik kommune | 2,61 % | -0,24 % | -1,70 % | -0,23 % | -1,30 % | 1,20 % | 0,90 % | 1,00 % | 1,20 %\nHandlingsregel | 1,75 %"
+   ]
+  },
+  "helse": {
+   "source": "innl",
+   "statement": "Kommunedirektøren foreslo å styrke helse og omsorg med flere titalls millioner kroner i 2027, men ikke så mye som merforbruket i 2026 tilsier. Området må fortsatt gjennom tøffe omstillinger.",
+   "quotes": [
+    "Styrkingen av Helse og Omsorg er ikke i størrelsesordenen som merforbruket for 2026 tilsier. Dette innebærer at det også i 2027 vil være tøffe administrative omstillinger som må gjøres i sektoren.",
+    "styrking av budsjettet for Helse og Omsorg på kr 30 millioner"
+   ]
+  },
+  "tilbud": {
+   "source": "innl",
+   "statement": "Kommunedirektøren skriver at innbyggerne i 2027 må akseptere en reduksjon i tjenestetilbudet, særlig der individuelle tjenester kan gis i gruppe.",
+   "quotes": [
+    "I 2027 vil kommunens innbyggere måtte akseptere en reduksjon i tjenestetilbudet. Dette vil spesielt gjelde for tjenester som kan gis gruppevis, der det i dag gis individuelle tjenester."
+   ]
+  },
+  "ufullt": {
+   "source": "helse",
+   "statement": "Helse og omsorg har ikke nok konkrete innsparingstiltak til å dekke hele behovet. Flere detaljer om tiltak skal komme ved rapporten etter første tertial 2027.",
+   "quotes": [
+    "Men det er ikke, på nåværende tidspunkt, utmeislet tilstrekkelig med konkrete innsparingstiltak som fullt ut kan dekke inn hele beløpet",
+    "Det vil bli nødvendig å komme tilbake ved tertial 1/2027 med ytterligere detaljer på tiltak."
+   ]
+  },
+  "skoler": {
+   "source": "inv",
+   "statement": "Kjøpsvik oppvekstsenter skal etter planen være ferdig i andre kvartal 2027 og Frydenlund barneskole i tredje kvartal 2027. For Frydenlund søkes det om en høyere kostnadsramme.",
+   "quotes": [
+    "Byggearbeidene pågår. Estimert ferdigstillelse iht plan 3.kv.2027. Kostnadsrammen søkes økt",
+    "Byggearbeidene pågår. Estimert ferdigstillelse iht plan 2.kv.2027."
+   ]
+  },
+  "rente": {
+   "source": "utv",
+   "statement": "Når de to skolene er ferdige i 2027, kommer kapitalkostnadene inn i driften for fullt. Kommunen bør vente noen år med nye, store investeringer, skriver kommunedirektøren.",
+   "quotes": [
+    "Når disse ferdigstilles i 2027, slår kapitalkostnadene inn i driftsbudsjettet for fullt.",
+    "Kommunen bør derfor avvente noen år med å gjøre nye, store investeringer"
+   ]
+  },
+  "fase2": {
+   "source": "lys",
+   "statement": "Første del av ny skolestruktur gjelder fra 1. august 2026. Andre del skal legges fram for kommunestyret i første kvartal 2028.",
+   "quotes": [
+    "Fase 2 av skolestruktursaken vil bli\n  lagt frem til politisk behandling i kommunestyret Q1 2028."
+   ]
+  },
+  "barnehage": {
+   "source": "tek",
+   "statement": "Kommunen ser for seg å legge ned noen barnehager i planperioden og erstatte noen av dem med nye.",
+   "quotes": [
+    "I planperioden ser en derfor for seg at det vil bli behov for å legge ned et antall barnehager og erstatte noen av disse med nye."
+   ]
+  },
+  "vekst": {
+   "source": "folk",
+   "statement": "Ved utgangen av tredje kvartal 2026 hadde Narvik det høyeste innbyggertallet på over seks år. Det er først og fremst innvandring som gir flere tilflyttere enn fraflyttere.",
+   "quotes": [
+    "Narvik har nå det høyeste innbyggertallet på over seks år.",
+    "Det er først og fremst innvandring fra utlandet som bidrar til overskuddet på flyttestrømmen."
+   ]
+  },
+  "bolig": {
+   "source": "lys",
+   "statement": "Boligprisene steg mye det siste året. Bedrifter kjøper boliger til høyere pris enn privatpersoner og leier det som finnes. Det går ut over etableringer, rekruttering og ferievikarer, skriver kommunen.",
+   "quotes": [
+    "14% prisvekst på boliger siste år",
+    "Bedrifter kjøper opp objektene til høyere pris enn privatpersoner",
+    "Går ut over etableringer/rekruttering/ferievikarer",
+    "Tilgjengelighet og pris i markedet går ut over våre lovpålagte tjenester"
+   ]
+  },
+  "bolig-rolle": {
+   "source": "lys",
+   "statement": "Kommunen mener den ikke skal gå inn i det private boligmarkedet, men legge til rette for omsorgsboliger slik at private boliger blir ledige.",
+   "quotes": [
+    "Kommunens rolle er ikke å gå inn i det private boligmarkedet",
+    "Kommunen skal legge til rette for omsorgsboliger for å frigjøre private boliger"
+   ]
+  },
+  "vedlikehold": {
+   "source": "tek",
+   "statement": "Godt over halvparten av arealet i kommunens bygg er i dårlig eller utilfredsstillende stand. Kommunen gjør i praksis ikke planlagt vedlikehold, og skriver at bygg i ytterste konsekvens må stenge.",
+   "quotes": [
+    "Narvik kommune kommer vesentlig dårligst ut med 62% av areal i dårlig/utilfredsstillende tilstand",
+    "utfører Narvik kommune i praksis ikke planlagt vedlikehold på kommunale bygg",
+    "i ytterste konsekvens at kommunen må stenge formålsbygg"
+   ]
+  },
+  "tomme": {
+   "source": "tek",
+   "statement": "Kommunen har ekstra kostnader til uavklarte og fraflyttede bygg, og vil selge bygg den ikke lenger bruker.",
+   "quotes": [
+    "påføres eiendomsforvaltningen store ekstrakostnader og \"tomgangskjøring\" på uavklarte og fraflyttede bygg",
+    "realisere salg og avhending av bygg og eiendommer som ikke lenger driftes av Narvik kommune"
+   ]
+  },
+  "sambruk": {
+   "source": "tek",
+   "statement": "Kommunen vil bruke arealene bedre ved at flere virksomheter deler dem.",
+   "quotes": [
+    "Sambruk av arealer for flere virksomheter, bedring av logistikk eller samhandel mellom flere forvaltere gir nødvendig effektivisering"
+   ]
+  },
+  "turnus": {
+   "source": "helse",
+   "statement": "En ressursenhet skal formidle vikarer på tvers. Bemanningen skal planlegges etter behovet, med flere lange vakter.",
+   "quotes": [
+    "Tjenestestyrt bemanningsplanlegging handler om å på en systematisk måte planlegge, iverksette og evaluere den bemanningen tjenesten til enhver tid har behov for.",
+    "Det planlegges for større volum av langvakter",
+    "I tillegg til å være en helhetlig vikarformidler"
+   ]
+  },
+  "teknologi": {
+   "source": "helse",
+   "statement": "Sensorer, medisindispensere og GPS er i bruk, men i for lite omfang. Kommunen har en solid plattform for trygghetsalarmer.",
+   "quotes": [
+    "Nattugle, sensorer, medisindispensere og GPS er i bruk, men fremdeles i et for beskjedent omfang. Kommunen har nå en solid plattform for trygghetsalarmer"
+   ]
+  },
+  "mestring": {
+   "source": "helse",
+   "statement": "Hverdagsmestring og innsatsteam har fått flere årsverk og kan nå tilbys i en større del av kommunen.",
+   "quotes": [
+    "Etter økning i årsverk innen Hverdagsmestring og Innsatsteam kan dette nå tilbys også i en større del av kommunen."
+   ]
+  },
+  "leilighet": {
+   "source": "helse",
+   "statement": "Kommunen vil få fram flere leiligheter som passer for eldre. Det kan også hjelpe på mangelen på boliger for unge og tilflyttere.",
+   "quotes": [
+    "pådriver overfor aktører i boligmarkedet slik at det etableres flere universelt utformede leiligheter for eie eller leie",
+    "Flere leiligheter for eldre vil også hjelpe på den knapphet på boliger generelt"
+   ]
+  }
+ },
+ "own_sources": {
+  "nyhet": {
+   "publisher": "Narvik kommune",
+   "title": "Budsjettforslaget for 2027, oktober 2026",
+   "url": "https://www.narvik.kommune.no/nyheter/budsjettforslaget-for-2027-millionomfordeling-til-helse-og-omsorg.12079.aspx",
+   "read_on": "2026-12-24"
+  },
+  "lys": {
+   "publisher": "Narvik kommune",
+   "title": "Presentasjon av budsjett og økonomiplan 2027–2030, 30. oktober 2026",
+   "url": "https://www.narvik.kommune.no/_f/p1/i68aff8df-9ae2-4bd3-b6f2-2cc52904fd6d/presentasjon-budsjett-2027.pdf",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "publisher": "Narvik kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/narvik/bm-2027-budsjett_og_okplan_2027_2030_narvikkommune#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "innl": {
+   "publisher": "Narvik kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/narvik/bm-2027-budsjett_og_okplan_2027_2030_narvikkommune#/generic/summary/1acc2931-2dfa-49b2-969f-6994895ab5be-cn",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "publisher": "Narvik kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/narvik/bm-2027-budsjett_og_okplan_2027_2030_narvikkommune#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "tek": {
+   "publisher": "Narvik kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030: Plan, næring og teknisk",
+   "url": "https://pub.framsikt.net/2027/narvik/bm-2027-budsjett_og_okplan_2027_2030_narvikkommune#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-24"
+  },
+  "inv": {
+   "publisher": "Narvik kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/narvik/bm-2027-budsjett_og_okplan_2027_2030_narvikkommune#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "folk": {
+   "publisher": "Narvik kommune",
+   "title": "Sterkeste befolkningsvekst på seks år, 20. november 2026",
+   "url": "https://www.narvik.kommune.no/nyheter/sterkeste-befolkningsvekst-pa-seks-ar.12154.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

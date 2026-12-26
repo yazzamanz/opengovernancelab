@@ -1,0 +1,438 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Kraftpengene går til drift. Nå venter skole- og helsebygg som kan sprenge gjeldstaket.",
+  "facts": [
+   "x-kraft",
+   "x-gjeld",
+   "x-helsebygg",
+   "x-skolekost"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettet for 2027 er vedtatt med overskudd. Men kommunedirektøren advarer: Kraftinntektene svinger, og alle brukes i drift.",
+   "facts": [
+    "x-pluss",
+    "x-kraft"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Gjelden når nesten deres eget tak i 2030, før nye skole- og helsebygg er regnet med. Overslagene for de byggene er samlet på flere hundre millioner kroner.",
+   "facts": [
+    "x-gjeld",
+    "x-vent",
+    "x-helsebygg",
+    "x-skolekost"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere kan ikke vente lenge med å velge retning. Veksten i eldre ventes rundt 2032, og byggene slites mens dere venter.",
+   "facts": [
+    "x-2032",
+    "x-slit"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Rapporten om helse og velferd kommer",
+   "when": "Februar 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Den endelige rapporten er planlagt til kommunestyret i februar. Norconsult har tilrådd å samle mye i Åbødalsvegen og ha hjemmetjeneste og dagtilbud på Hølland.",
+    "facts": [
+     "x-rapport",
+     "x-helsebygg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Da kan dere velge retning for både helse og skole. Til det er gjort, har dere selv satt stopp for annet enn forprosjekter.",
+    "facts": [
+     "x-stopp",
+     "x-rapport"
+    ]
+   }
+  },
+  {
+   "title": "Strammere lønnsbudsjett tross overskudd",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Lønnsbudsjettet er tatt ned med et tosifret millionbeløp, fordelt på alle sektorene. Kommunen har brukt mindre på lønn enn budsjettert i tidligere år.",
+    "facts": [
+     "x-kutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Går det ikke som ventet, merkes det først i lønnsutgiftene. Be om å få se dem gjennom året, ikke bare ved årsslutt.",
+    "facts": [
+     "x-kutt"
+    ]
+   }
+  },
+  {
+   "title": "IT-samarbeidet i Ryfylke kan ta slutt",
+   "when": "Ikke avklart",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Sauda deler IT-drift med Strand, Suldal og Hjelmeland. Høsten 2026 var dere de eneste som ville fortsette som i dag.",
+    "facts": [
+     "x-it"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere kan måtte finne nye partnere. Det berører alle tjenester som bruker datasystemene.",
+    "facts": [
+     "x-it"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Taket er nesten nådd før byggingen",
+   "kind": "analyse",
+   "text": "Dagens plan gir liten plass under gjeldstaket i 2030. Lånes hele summen til skole og helse, havner dere etter vår utregning langt over. Sparepenger, rekkefølge og størrelse må avgjøres sammen.",
+   "facts": [
+    "x-gjeld",
+    "x-helsebygg",
+    "x-skolekost"
+   ]
+  },
+  {
+   "title": "Skolen planlegges for flere elever enn dere venter",
+   "kind": "analyse",
+   "text": "Felles barneskole planlegges for like mange elever som i dag, og kan utvides. Kommunen venter færre alt i 2030. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2040} i 2040.",
+   "facts": [
+    "x-skolevalg",
+    "x-elev",
+    "pop:6-15:2026",
+    "pop:6-15:2040"
+   ]
+  },
+  {
+   "title": "Hjemmetjenesten må vokse mens arbeidsstyrken krymper",
+   "kind": "analyse",
+   "text": "Norconsult mener det trengs minst dobbelt så mange på dagtid. SSB venter samtidig {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år i 2040. Nye bygg løser ikke dette alene.",
+   "facts": [
+    "x-hjemme",
+    "diff:19-66:2026:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal bygges først, og hvor stort?",
+   "when": "2027, når rapportene er klare",
+   "why": {
+    "kind": "analyse",
+    "text": "Skole og helse skal ses i sammenheng. Begge deler får ikke plass under dagens gjeldstak med lån alene.",
+    "facts": [
+     "x-stopp",
+     "x-gjeld",
+     "x-helsebygg",
+     "x-skolekost"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn, og bestem på forhånd hva som utløser neste trinn",
+     "gives": "Dere kan stanse eller endre når tallene endrer seg.",
+     "costs": "Lengre byggetid, og noen må jobbe i gamle bygg lenger.",
+     "facts": [
+      "x-helsebygg",
+      "x-2032"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for lån og en fast del som betales av sparepenger",
+     "gives": "Gjeld og renter blir lettere å styre.",
+     "costs": "Bufferen blir mindre hvis kraftinntektene faller.",
+     "facts": [
+      "x-gjeld",
+      "x-kraft"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Tegn rom som skole, helse og lag kan dele",
+     "gives": "Mindre areal å bygge og varme opp.",
+     "costs": "Krever at begge prosjektene planlegges i samme takt.",
+     "facts": [
+      "x-stopp",
+      "x-vent"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mye kraftpenger skal driften få bruke?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kraften for 2027 er solgt til fast og god pris. Det gir et år til å lage en regel før prisen igjen er åpen.",
+    "facts": [
+     "x-fastpris",
+     "x-kraft"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem et fast beløp til drift og sett resten av til bygg og buffer",
+     "gives": "Driften tåler dårlige kraftår bedre.",
+     "costs": "Driften må tilpasses et lavere beløp.",
+     "facts": [
+      "x-kraft"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Bruk den nye gevinstplanen også på større tiltak i drift",
+     "gives": "Dere ser hva som faktisk ble spart.",
+     "costs": "Mer arbeid for ledere i en liten kommune.",
+     "facts": [
+      "x-gevinst"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal hjemmetjenesten klare flere brukere?",
+   "when": "Neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Arbeidsmåten må endres før toppen kommer.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2040",
+     "x-hjemme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Prøv medisindispensere, digitalt tilsyn og ruteplanlegging nå",
+     "gives": "Færre kjøreturer og mer tid hos dem som trenger det.",
+     "costs": "Opplæring tar tid, og ikke alle kan bruke utstyret.",
+     "facts": [
+      "x-hjemme"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi trening hjemme tidlig, før behovet blir stort",
+     "gives": "Flere kan klare mer selv.",
+     "costs": "Virkningen på utgiftene er usikker.",
+     "facts": [
+      "x-2032"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Del oppgavene på nytt, så fagfolk får bruke tiden på fag",
+     "gives": "Lettere å bruke folk med ulik bakgrunn.",
+     "costs": "Krever opplæring og tydelig ansvar.",
+     "facts": [
+      "x-hjemme"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke sett hva kommunestyret eventuelt vedtok om helserapporten i desember 2026.",
+  "Overslagene for skole og helse er tidlige og laget av to ulike firmaer. De kan endre seg mye, og salg av bygg er ikke regnet med for helse.",
+  "Hvor mye gjelden øker, avhenger av hvor mye dere betaler av sparepenger.",
+  "Tallene for 2040 er framskrivinger. I en liten kommune kan flytting endre bildet."
+ ],
+ "own_facts": {
+  "x-kraft": {
+   "source": "x-bud",
+   "statement": "Kommunedirektøren skriver at kommunen er svært avhengig av kraftinntektene og bruker alle i drift, og at det er en risiko å betale varige utgifter med inntekter som svinger.",
+   "quotes": [
+    "Kommunen er fortsatt svært avhengig av sine kraftinntekter og bruker",
+    "Å finansiere varige driftsutgifter med usikre og svingende kraftinntekter er ikke"
+   ]
+  },
+  "x-fastpris": {
+   "source": "x-bud",
+   "statement": "Konsesjonskraften for 2027 er solgt til fast pris, høyere enn i 2026.",
+   "quotes": [
+    "Konsesjonskraften for 2027 er solgt til fastpris, til en relativt gunstig og høyere pris enn i 2026."
+   ]
+  },
+  "x-kutt": {
+   "source": "x-bud",
+   "statement": "Lønnsbudsjettet for 2027 er tatt ned med et tosifret millionbeløp, fordelt på de fire sektorene. Kommunen begrunner det med at de faktiske lønnsutgiftene har vært lavere enn budsjettert.",
+   "quotes": [
+    "nedtrekk på 10 millioner har blitt fordelt forholdsmessig i de fire sektorene",
+    "viser at de faktiske utgiftene gjennom tidligere år"
+   ]
+  },
+  "x-pluss": {
+   "source": "x-bud",
+   "statement": "Budsjettet for 2027 er vedtatt med et netto driftsresultat over kommunens eget mål.",
+   "quotes": [
+    "driftsresultat utgjør 2,31 %.",
+    "Måltall 1: Netto driftsresultat skal være minimum 1,75% av brutto"
+   ]
+  },
+  "x-gjeld": {
+   "source": "x-bud",
+   "statement": "I økonomiplanen stiger gjelden til like under kommunens eget tak i 2030. Kommunedirektøren skriver at store investeringer i vann og avløp, og eventuelt i skole og helse, vil øke gjelden.",
+   "quotes": [
+    "Netto lånegjeld skal ikke overstige 80% av brutto",
+    "Resultat i %  75,63  76,71  77,74  78,72",
+    "oppvekst og helse og velferd. Dette vil bidra til at gjeldsgraden totalt sett vil øke."
+   ]
+  },
+  "x-vent": {
+   "source": "x-bud",
+   "statement": "Større prosjekter for helse-, barnehage- og skolebygg er satt på vent til det er avklart hva kommunen skal gjøre.",
+   "quotes": [
+    "skolebygg er foreløpig satt på vent i påvente av beslutninger og avklaringer"
+   ]
+  },
+  "x-slit": {
+   "source": "x-bud",
+   "statement": "Kommunen har i fem år utsatt større vedlikehold på skole- og helsebygg i påvente av valg. Tilstanden blir stadig dårligere, og det bør ikke fortsette.",
+   "quotes": [
+    "flere større vedlikeholds- og investeringstiltak på skole- og helsebygg i påvente av fremtidige",
+    "til å begrense investeringene på kort sikt, men bør ikke videreføres over tid. Byggenes tilstand"
+   ]
+  },
+  "x-stopp": {
+   "source": "x-bud",
+   "statement": "Kommunestyret vedtok at pengene til skole- og helseprosjektene skal ses i sammenheng, og at det bare skal brukes penger på forprosjekt før det har vedtatt retning.",
+   "quotes": [
+    "samlet (ref. sak KOM 72/2026). Det skal ikke brukes midler ut over forprosjektering før",
+    "kommunestyret har vedtatt retning for framtidas oppvekst og helse."
+   ]
+  },
+  "x-gevinst": {
+   "source": "x-bud",
+   "statement": "Fra budsjettet for 2028 skal større investeringer legges fram med en plan som viser kostnad, drift før og etter, og hvilken gevinst som ventes.",
+   "quotes": [
+    "Investeringsprosjekter over 2 mill. kr skal ha en gevinstplan når de legges fram i budsjett og",
+    "Ordningen skal gjelde fra og med budsjett 2028 og økonomiplan 2028–2031."
+   ]
+  },
+  "x-it": {
+   "source": "x-bud",
+   "statement": "Sauda, Strand, Suldal og Hjelmeland driver IT sammen. Høsten 2026 var Sauda den eneste som ville fortsette med dagens samarbeid. Derfor ses det på andre løsninger.",
+   "quotes": [
+    "organisert som et kommunalt oppgavefellesskap, der kommunene Strand, Sauda, Suldal og",
+    "Sauda har som eneste kommune pekt på en videreføring av RitS som foretrukkent alternativ.",
+    "Det er derfor igangsatt prosesser hvor det sees på andre oppgavefellesskap og"
+   ]
+  },
+  "x-elev": {
+   "source": "x-bud",
+   "statement": "Barneskolene har færre elever enn for ti år siden. Kommunen venter at tallet faller med mer enn en tidel fra i dag til høsten 2030.",
+   "quotes": [
+    "I 2026/27 er det 226 barn i barnehagene og 350 elever i barneskolene. Det er ca. 70 færre elever",
+    "barnehagealder og 309 elever i barneskolene ved barnehage- og skolestart 30/31."
+   ]
+  },
+  "x-helsebygg": {
+   "source": "x-helse",
+   "statement": "Norconsult tilrår å samle mye av helsetjenestene i Åbødalsvegen og ha hjemmetjeneste og dagtilbud på Hølland. Overslaget er på flere hundre millioner kroner, uten regulering, tomt og salgsinntekter.",
+   "quotes": [
+    "Norconsult tilrår Konsept 2",
+    "Konsept 2 – Mykje samlokalisering",
+    "Overslag etter mva.-kompensasjon og tilskot. Regulering, tomt og VA utanfor tomta kjem i tillegg. Salsinntekter er ikkje med.",
+    "Åbødalsvegen. Enklare å byggje ut stegvis etter behov og økonomi.",
+    "412  mill. kr 373  mill. kr 39 mill. kr lågare netto investering"
+   ]
+  },
+  "x-hjemme": {
+   "source": "x-helse",
+   "statement": "Norconsult regner med at hjemmetjenesten trenger minst dobbelt så mange ansatte på dagtid som i dag.",
+   "quotes": [
+    "Behov: 26–30 tilsette på dagtid mot 13 i dag."
+   ]
+  },
+  "x-2032": {
+   "source": "x-helse",
+   "statement": "Tallet på innbyggere over 80 år begynner ifølge Norconsult å vokse for alvor rundt 2032. Rådet er å bygge før behovet kommer.",
+   "quotes": [
+    "Fleire 80 år og eldre tek til å vekse rundt 2032 og framover"
+   ]
+  },
+  "x-skolekost": {
+   "source": "x-skolekost",
+   "statement": "En felles barneskole er regnet til mellom nær hundre og godt over halvannet hundre millioner kroner, etter hvilken tomt som velges. Å oppgradere dagens tre skoler ligger mellom de to ytterpunktene.",
+   "quotes": [
+    "SUM Austarheim samlet skule (bygg og utomhus) 350 96 218 298",
+    "SUM Veslefrikk samlet skule (bygg og utomhus) 350 175 650 257",
+    "SUM 3-skoleløsning 350 barn 350 9875 148 452 101"
+   ]
+  },
+  "x-skolevalg": {
+   "source": "x-skolevedtak",
+   "statement": "Kommunestyret arbeider videre med tre tomter for en felles barneskole. Den skal planlegges for omtrent like mange elever som barneskolene har nå, med mulighet for utvidelse.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren jobbe videre med tomtene 3 Fløgstad skule, 11 Austarheim skule og 13 Veslefrikk.",
+    "skal det legges til grunn elevtal på 350 elever, med mulighet for utvidelse til 400 elever"
+   ]
+  },
+  "x-rapport": {
+   "source": "x-plan",
+   "statement": "Den endelige rapporten om helse og velferd er planlagt lagt fram for kommunestyret i februar 2027.",
+   "quotes": [
+    "Endelig rapport planlegges presentert for kommunestyret februar 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "x-bud": {
+   "publisher": "Sauda kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt 9. desember 2026 i sak 122/2026",
+   "url": "https://www.sauda.kommune.no/planer-og-kunngjoringer/okonomiplan/budsjett-og-okonomiplan-2027-2030/",
+   "read_on": "2026-12-24"
+  },
+  "x-helse": {
+   "publisher": "Sauda kommune",
+   "title": "Framtidas helse og velferd 2050, presentert av Norconsult i kommunestyret 28. oktober 2026",
+   "url": "https://www.sauda.kommune.no/_f/p14/i3a79f615-becf-4f54-b9de-5a7260feee1f/framtidas-helse-og-velferd-2050-omstilling-og-samlokalisering-presentert-av-norconsult-i-kommunestyret-28-oktober.pdf",
+   "read_on": "2026-12-24"
+  },
+  "x-skolekost": {
+   "publisher": "Sauda kommune",
+   "title": "Oppvekst fase 2: oppsummering av alle kostnader, laget av AFRY 30. april 2026",
+   "url": "https://www.sauda.kommune.no/_f/p14/i1f00f3f0-5c09-4757-9d51-1eec82f67179/oppsummering-alle-kostnader-alternativer_300426.pdf",
+   "read_on": "2026-12-24"
+  },
+  "x-skolevedtak": {
+   "publisher": "Sauda kommune",
+   "title": "Politiske vedtak i saken Framtidas oppvekst",
+   "url": "https://www.sauda.kommune.no/tjenester/oppvekst/framtidas-oppvekst/politiske-vedtak-i-saka-framtidas-oppvekst/",
+   "read_on": "2026-12-24"
+  },
+  "x-plan": {
+   "publisher": "Sauda kommune",
+   "title": "Fremdriftsplan for Framtidas helse og velferd",
+   "url": "https://www.sauda.kommune.no/tjenester/helse-og-velferd/framtidas-helse-og-velferd/fremdriftsplan/",
+   "read_on": "2026-12-24"
+  }
+ }
+}

@@ -443,6 +443,14 @@
   "esa": {
    "source": "esa",
    "statement": "ESA har godkjent ordningen med differensiert arbeidsgiveravgift for perioden 2022–2027. Godkjenningen går ut 31. desember 2027."
+  },
+  "nou12": {
+   "source": "nou12",
+   "statement": "Utvalget bak NOU 2026: 12 anbefaler at ansvaret for legevakt og legevaktsentraler flyttes til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene."
+  },
+  "nou-frist": {
+   "source": "hf-nord",
+   "statement": "NOU 2026: 12 er på høring med frist 2. februar 2027."
   }
  },
  "sources": {
@@ -493,6 +501,18 @@
    "title": "Referat fra Stortinget 15. desember 2026, voteringer",
    "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2026-2027/refs-202627-12-15/voteringer",
    "read_on": "2026-12-25"
+  },
+  "nou12": {
+   "publisher": "Helsereformutvalget, i kopi hos YS",
+   "title": "NOU 2026: 12 Én helsetjeneste",
+   "url": "https://ys.no/wp-content/uploads/2026/11/NOU-2026-12-En-helsetjeneste.pdf",
+   "read_on": "2026-12-26"
+  },
+  "hf-nord": {
+   "publisher": "Helsefellesskapet Nord",
+   "title": "Helsereformutvalget",
+   "url": "https://helsefellesskapet-nord.no/aktuelt/helsereformutvalget.46584.aspx",
+   "read_on": "2026-12-26"
   }
  },
  "kommuner": {

@@ -1,0 +1,480 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Laksepengene holder driften oppe. Nå blir de færre, og sparepengene krymper.",
+  "facts": [
+   "havbruk",
+   "fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen venter langt mindre fra Havbruksfondet de neste fire årene enn i forrige plan. Ser man bort fra fondet og svingninger i pensjon, er utgiftene til drift større enn inntektene.",
+   "facts": [
+    "havbruk",
+    "usunn"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Sparepengene er store i dag, men faller i forslaget til under kommunens eget mål i 2029. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er negativt i 2027 og i snitt for hele planen.",
+   "facts": [
+    "fond",
+    "resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere skal ta de vanskelige valgene i et valgår, samtidig som både kommunedirektør og økonomisjef skal ansettes.",
+   "facts": [
+    "sjef",
+    "okosjef",
+    "valg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Innsparing i alle deler av kommunen",
+   "when": "2027 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Alle sektorer må spare hvert år, og mer i 2028 enn i 2027. Kommunedirektøren mener det kan gjøres uten store følger, og uten oppsigelser, men skriver at antall stillinger må ned.",
+    "facts": [
+     "nedtrekk",
+     "stillinger"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Innsparingen skal dekke det meste av tapet fra Havbruksfondet. Den løser ikke at driften er for dyr fra før.",
+    "facts": [
+     "nedtrekk",
+     "usunn",
+     "nemnd"
+    ]
+   }
+  },
+  {
+   "title": "Ny kommunedirektør og ny økonomisjef",
+   "when": "Søknadsfrister i januar 2027",
+   "status": "pågår",
+   "until": "2027-01-17",
+   "fact": {
+    "kind": "fakta",
+    "text": "Begge stillingene er lyst ut. Fristen er 4. januar 2027 for økonomisjef og 17. januar for kommunedirektør.",
+    "facts": [
+     "sjef",
+     "okosjef"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De nye lederne må lage budsjettet for 2028 uten å ha vært med på de forrige rundene. Få skrevet ned hva som er prøvd, og hvorfor det stoppet.",
+    "facts": [
+     "sjef",
+     "okosjef",
+     "nemnd"
+    ]
+   }
+  },
+  {
+   "title": "Ny brannstasjon og boliger betales mest med sparepenger",
+   "when": "2027 og 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Brannstasjonen på Terråk oppfyller ikke dagens krav til arbeidsmiljø. En ny stasjon og et boligprosjekt er de to største investeringene i planen, og det meste betales med oppsparte midler.",
+    "facts": [
+     "brann",
+     "fondinv"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Begge kan være riktige. Sammen tar de mye av bufferen akkurat i årene når inntektene svikter.",
+    "facts": [
+     "brann",
+     "fondinv",
+     "havbruk"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Færre barn, to skoler og tre barnehager",
+   "kind": "analyse",
+   "text": "Tallet på barn fra 1 til 5 år er ventet å gå fra {pop:1-5:2026} til {pop:1-5:2030} i 2030. Barna er fordelt på tre barnehager, og elevene på en kommunal og en privat skole. Små fagmiljøer blir sårbare når noen er borte.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "barnehager",
+    "toskoler"
+   ]
+  },
+  {
+   "title": "Mangel på boliger gjør mangelen på folk større",
+   "kind": "analyse",
+   "text": "Tallet på sysselsatte i Bindal er ventet å falle mer enn kommunens behov for ansatte. Samtidig skriver kommunen at få ledige boliger gjør det vanskeligere å skaffe folk.",
+   "facts": [
+    "tf",
+    "bolig"
+   ]
+  },
+  {
+   "title": "Pengene kommer i rykk, utgiftene hvert år",
+   "kind": "analyse",
+   "text": "Havbruksfondet gir mye annethvert år. Lønn og omsorg må betales hvert år, og tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2040} i 2040.",
+   "facts": [
+    "havbruk",
+    "rykk",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor mye av laksepengene skal gå til drift?",
+   "when": "Budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at for mye går til drift, og at en endring i ordningen vil ramme hardt.",
+    "facts": [
+     "usunn",
+     "sarbar"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for hvor mye driften kan bruke hvert år",
+     "gives": "Dårlige lakseår gir ikke brå kutt.",
+     "costs": "Driften må ned raskere enn i dagens plan.",
+     "facts": [
+      "usunn",
+      "rykk"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "La budsjettnemnda bli enig om to eller tre områder før sommeren",
+     "gives": "Folkevalgte og tillitsvalgte eier valget sammen.",
+     "costs": "Nemnda kom ikke fram til noe konkret i 2026.",
+     "facts": [
+      "nemnd"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kan legevakten deles med naboene?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Legetjenesten er dyr, blant annet fordi dere ikke samarbeider om legevakt. Et statlig utvalg vil at staten tar over legevakt.",
+    "facts": [
+     "lege",
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommunene om felles legevakt på kveld og natt",
+     "gives": "Flere å dele vaktene på, og lavere utgifter.",
+     "costs": "Lengre vei til lege for noen.",
+     "facts": [
+      "lege",
+      "nabo"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk mer lege på skjerm før pasienten må reise",
+     "gives": "Kan spare reiser og vakter.",
+     "costs": "Krever godt nett og passer ikke når det haster mest.",
+     "facts": [
+      "skjerm"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "La en erfaren sykepleier ta mer av oppfølgingen",
+     "gives": "Legene får tid til dem som trenger lege.",
+     "costs": "Stillingen er et prosjekt og trenger fast betaling.",
+     "facts": [
+      "aks"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skole og barnehage se ut når barna er færre?",
+   "when": "Før valget i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på barn fra 6 til 15 år er ventet å gå fra {pop:6-15:2026} til {pop:6-15:2040} i 2040. Kommunen ser behov for å utrede hvordan oppvekst skal organiseres.",
+    "facts": [
+     "utred",
+     "pop:6-15:2026",
+     "pop:6-15:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "La lærere og barnehagelærere arbeide på flere steder",
+     "gives": "Barna beholder et tilbud nær hjemmet.",
+     "costs": "Mer kjøring, og det kan bli vanskeligere å få folk.",
+     "facts": [
+      "utred",
+      "barnehager"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lag en plan for når et bygg kan få ny bruk",
+     "gives": "Foreldre og ansatte vet hva som gjelder.",
+     "costs": "Kan skape uro i bygdene lenge før noe skjer.",
+     "facts": [
+      "barnehager",
+      "utred"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret hadde møte 15. desember 2026. Vi har ikke funnet budsjettvedtaket på nett. Teksten bygger på kommunedirektørens forslag, og formannskapet eller kommunestyret kan ha endret det.",
+  "Inntektene fra Havbruksfondet er et anslag fra et analyseselskap og har svingt mye før.",
+  "Bindal er liten. Noen få familier kan endre tallene for barn."
+ ],
+ "own_facts": {
+  "havbruk": {
+   "source": "innl",
+   "statement": "Anslaget for inntekter fra Havbruksfondet i 2027 til 2030 er langt lavere enn i forrige økonomiplan. Med dagens drift går nesten hele fondet til drift.",
+   "quotes": [
+    "noe som er en reduksjon på hele 19,1 millioner kroner fra eksisterende økonomiplan",
+    "Med dagens driftsnivå vil dette innebære at nesten hele havbruksfondet brukes for å dekke kommunens drift."
+   ]
+  },
+  "rykk": {
+   "source": "innl",
+   "statement": "Utbetalingene fra Havbruksfondet er høyere annethvert år.",
+   "quotes": [
+    "Svingninger skyldes at det annen hvert år er høyere utbetalinger fra havbruksfondet"
+   ]
+  },
+  "usunn": {
+   "source": "hoved",
+   "statement": "Kommunen bruker for mye av midlene fra Havbruksfondet til drift. Ser man bort fra dem og fra premieavvik på pensjon, er driftsutgiftene større enn driftsinntektene.",
+   "quotes": [
+    "Bindal kommune bruker for mye av midlene fra Havbruksfondet til å dekke driftsutgifter. Dersom man ser bort fra inntekter fra Havbruksfondet og premieavvik pensjon, er kommunens driftsutgifter større enn driftsinntektene."
+   ]
+  },
+  "sarbar": {
+   "source": "innl",
+   "statement": "Kommunen er for avhengig av Havbruksfondet. En endring i ordningen eller lavere inntekter vil være svært negativt, skriver kommunedirektøren.",
+   "quotes": [
+    "Vi er for avhengige av havbruksfondet. En endring i denne ordningen eller reduserte inntekter vil være svært negativ for oss."
+   ]
+  },
+  "fond": {
+   "source": "utv",
+   "statement": "Disposisjonsfondet var nær halvparten av årets inntekter i 2025. I forslaget faller det til under kommunens eget mål i 2029, og stiger over målet igjen i 2030.",
+   "quotes": [
+    "Bindal | 49,7 % | 52,9 % | 51,6 % | 45,0 % | 29,8 % | 12,1 % | 10,6 % | 5,9 % | 14,0 %\nHandlingsregel | 10,0 %"
+   ]
+  },
+  "resultat": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er i forslaget negativt i 2027 og 2029 og positivt i 2028 og 2030. Snittet for perioden er negativt og under kommunestyrets mål.",
+   "quotes": [
+    "I planperioden 2027-2030 er netto driftsresultat både negativt og positivt, men snittet i perioden er på -0,9 % og derfor ikke innefor den rammen kommunestyret har vedtatt.",
+    "Bindal | 8,9 % | 8,3 % | 5,0 % | -2,6 % | -4,1 % | -5,2 % | 3,0 % | -6,4 % | 7,7 %"
+   ]
+  },
+  "nedtrekk": {
+   "source": "innl",
+   "statement": "Alle fire sektorer får nedtrekk hvert år fra 2027 til 2030, lavest i 2027. Kommunedirektøren mener det kan gjennomføres uten konsekvenser av større betydning.",
+   "quotes": [
+    "SUM | 2000 | 5000 | 3000 | 5000 | 15000",
+    "noe som kommunedirektøren ser som gjennomførbart uten konsekvenser av større betydning"
+   ]
+  },
+  "stillinger": {
+   "source": "innl",
+   "statement": "Det meste av utgiftene går til stillinger, og antallet må reduseres uten oppsigelser, skriver kommunedirektøren.",
+   "quotes": [
+    "Størstedelen av våre utgifter gjelder stillinger, og antallet må reduseres. Dette uten at det skal skje oppsigelser."
+   ]
+  },
+  "nemnd": {
+   "source": "innl",
+   "statement": "En budsjettnemnd med formannskapet, tillitsvalgte og ledere skal forankre økonomiske grep. Arbeidet i 2026 ga ikke noe konkret, skriver kommunedirektøren.",
+   "quotes": [
+    "budsjettnemnd bestående av formannskapet, to representanter fra tillitsvalgte og kommunens lederforum",
+    "Det er en kjensgjerning at det ikke er kommet noe konkret ut av budsjettnemndas arbeid i 2026."
+   ]
+  },
+  "sjef": {
+   "source": "kd",
+   "statement": "Stillingen som kommunedirektør er lyst ut med søknadsfrist 17. januar.",
+   "quotes": [
+    "Det er ledig stilling som kommunedirektør, med tiltredelse etter avtale. Søknadsfristen er 17. januar"
+   ]
+  },
+  "okosjef": {
+   "source": "os",
+   "statement": "Stillingen som økonomisjef er lyst ut med søknadsfrist 4. januar 2027.",
+   "quotes": [
+    "Bindal kommune søker økonomisjef i en fast 100 % stilling.",
+    "Søknadsfrist 4. januar 2027."
+   ]
+  },
+  "brann": {
+   "source": "inv",
+   "statement": "Dagens brannstasjon på Terråk oppfyller ikke kravene til helse, miljø og sikkerhet. En ny brannstasjon og et boligbyggingsprosjekt er de to største investeringene i forslaget for 2027 og 2028.",
+   "quotes": [
+    "Dagens brannstasjon tilfredsstiller ikke dagens HMS-krav til en brannstasjon.",
+    "BrannstasjonLenke åpnes i Sprettoppvindu | 15 000 | 12 000 | 0 | 0 | 27 000",
+    "Boligbyggingsprosjekt fra 2025Lenke åpnes i Sprettoppvindu | 20 250 | 10 000 | 0 | 0 | 30 250"
+   ]
+  },
+  "fondinv": {
+   "source": "innl",
+   "statement": "Det er foreslått å bruke flere titalls millioner kroner fra disposisjonsfondet til investeringer i 2027, og mer i 2028.",
+   "quotes": [
+    "I investeringsbudsjettet er det budsjettert med bruk av disposisjonsfond til investering på kr 38 652 000 i 2027 og kr 13 987 000 i 2028."
+   ]
+  },
+  "barnehager": {
+   "source": "opp",
+   "statement": "Kommunen driver tre barnehager: Bindalseidet, Kjella og Terråk. To av dem har også SFO.",
+   "quotes": [
+    "Kommunen driver tre barnehager som skal gi barna et trygt, inkluderende og utviklende tilbud. To av barnehagene tilbyr også SFO"
+   ]
+  },
+  "toskoler": {
+   "source": "opp",
+   "statement": "Et lite og synkende elevtall er fordelt på en kommunal og en privat skole. Små fagmiljøer og fravær gjør noen tjenester sårbare.",
+   "quotes": [
+    "Tilstedeværelsen av både en kommunal og en privat grunnskole gir familiene valgmuligheter. Samtidig innebærer det at et begrenset og synkende elevgrunnlag fordeles mellom to skoler",
+    "Små fagmiljøer, rekrutteringsutfordringer og fravær gjør enkelte tjenester sårbare."
+   ]
+  },
+  "utred": {
+   "source": "opp",
+   "statement": "Kommunen skriver at færre barn og vansker med å skaffe folk gjør det nødvendig å se på hvordan oppvekst skal organiseres.",
+   "quotes": [
+    "gjør det nødvendig å se på hvordan oppvekstsektoren i Bindal kommune skal organiseres i framtiden"
+   ]
+  },
+  "bolig": {
+   "source": "tek",
+   "statement": "Boligmarkedet er lite, og få ledige boliger gjør det vanskeligere å rekruttere og få tilflyttere.",
+   "quotes": [
+    "Boligmarkedet i Bindal er lite, og det er få tilgjengelige boliger når behovet oppstår. Dette gjør det vanskeligere å rekruttere arbeidskraft og legge til rette for tilflytting."
+   ]
+  },
+  "lege": {
+   "source": "helse",
+   "statement": "Legetjenesten har høye kostnader, mye på grunn av manglende samarbeid med andre kommuner om legevakt, dyre vaktordninger og vansker med å skaffe folk.",
+   "quotes": [
+    "Legetjenesten i Bindal preges av høye driftskostnader, som i stor grad skyldes mangel på interkommunalt legevaktsamarbeid, kostnadskrevende turnusordninger og rekrutteringsutfordringer."
+   ]
+  },
+  "nabo": {
+   "source": "helse",
+   "statement": "Pasienter fra nabokommunene Nærøysund og Leka bruker også legekontoret. Kommunen vil se på mulighetene for mer samarbeid om legevakt.",
+   "quotes": [
+    "Pasienter fra nabokommunene Nærøysund og Leka benytter også tjenestene.",
+    "Se på mulighetene for mer interkommunalt samarbeid i legevakt og kommuneoverlegetjenester"
+   ]
+  },
+  "skjerm": {
+   "source": "helse",
+   "statement": "Legekontoret arbeider for mer bruk av digitale konsultasjoner.",
+   "quotes": [
+    "blant annet gjennom firedelt turnus og økt bruk av digitale konsultasjoner"
+   ]
+  },
+  "aks": {
+   "source": "helse",
+   "statement": "Legekontoret har en sykepleier med utvidet utdanning i prosjektstilling, med egen timebok og oppfølging av pasienter.",
+   "quotes": [
+    "AKS sykepleier i prosjektstilling, med timebok og oppgaver knyttet til pasientoppfølging og overganger i legeturnusen."
+   ]
+  }
+ },
+ "own_sources": {
+  "innl": {
+   "publisher": "Bindal kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/bindal/bm-2027-hp_2027#/generic/summary/4b12fcd3-e785-4c7d-9fc7-075200a9dcd8-cn",
+   "read_on": "2026-12-24"
+  },
+  "hoved": {
+   "publisher": "Bindal kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030: Hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/bindal/bm-2027-hp_2027#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "publisher": "Bindal kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/bindal/bm-2027-hp_2027#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "inv": {
+   "publisher": "Bindal kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/bindal/bm-2027-hp_2027#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "opp": {
+   "publisher": "Bindal kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/bindal/bm-2027-hp_2027#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "publisher": "Bindal kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/bindal/bm-2027-hp_2027#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "tek": {
+   "publisher": "Bindal kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030: Samfunn og teknikk",
+   "url": "https://pub.framsikt.net/2027/bindal/bm-2027-hp_2027#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-24"
+  },
+  "kd": {
+   "publisher": "Bindal kommune",
+   "title": "Ledig stilling: Kommunedirektør, desember 2026",
+   "url": "https://www.bindal.kommune.no/aktuelt/ledig-stilling-kommunedirektor.11928.aspx",
+   "read_on": "2026-12-24"
+  },
+  "os": {
+   "publisher": "Bindal kommune",
+   "title": "Ledig stilling: Økonomisjef, desember 2026",
+   "url": "https://www.bindal.kommune.no/aktuelt/ledig-stilling-okonomisjef.11926.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

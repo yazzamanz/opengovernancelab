@@ -355,7 +355,7 @@ async function kommuneView(asked) {
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d), sheetsOf(sheets, chosen.code)) : null;
     const onTheWay = coming.onKommune(comingBody);
-    const alike = side ? sameFuture(side, chosen) : null, ready = whole ? preparednessOf(whole.data.outlook, chosen.name) : null, climate = whole ? climateOf(whole.data.outlook, chosen.name, whole.provenance) : null;
+    const alike = side ? sameFuture(side, chosen) : null, ready = whole ? preparednessOf(whole.data.outlook, chosen.name) : null, climate = whole ? climateOf(whole.data.outlook, chosen.name, whole.provenance) : null, health = whole ? healthOf(whole.data.outlook, chosen.name) : null;
     const jumps = el("p", { class: "tabs row" },
       whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null,
       el("a", { class: "open", href: "#farekart/" + enc(chosen.code) }, "Skoler og sykehjem i faresoner"),
@@ -365,6 +365,7 @@ async function kommuneView(asked) {
       economy ? jump("k-okonomi", "Økonomi") : null,
       ready ? jump("k-beredskap", "Beredskap") : null,
       climate ? jump("k-klima", "Klima") : null,
+      health ? jump("k-folkehelse", "Folkehelse") : null,
       onTheWay ? jump("k-kommende", "På vei") : null,
       jump("k-omrader", "Tjenesteområder"),
       houses ? jump("k-bygg", "Bygg") : null,
@@ -383,6 +384,7 @@ async function kommuneView(asked) {
       picture || jumps,
       ready,
       climate,
+      health,
       onTheWay,
       areaTable,
       houses,

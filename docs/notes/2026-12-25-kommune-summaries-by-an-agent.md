@@ -43,6 +43,8 @@ Each role is a fresh agent that has not seen the others' notes. Give the reader 
 
 To keep the cost down: one agent takes three or four kommuner; it reads `show`, which has the words around each quote, and opens a whole document only when that is not enough; the program finds missing quotes, typed figures, projections without an owner and texts that are too long, so no reader looks for those.
 
+**The drafts that lie in `drafts/` as `unread`** (59, from 25 December) were written before some of these rules. `rests_on` and `council_unread` were set from the titles and from what the draft says it has not found, not from a new reading of the budget: the second reader confirms both, and looks once more for the council's decision. Mend what `check` finds first. Most often it is a projection without its owner ("SSB venter"), a fact with four quotes or more (split it, or keep the three that carry it), or a pattern that rests on one document.
+
 ## 3. The writer
 
 1. `sheet CODE`. Then read the kommune's own budget for 2027 and plan for 2027–2030: the council's decision, the introduction, the economy chapter, the table of the kommune's own targets, the table of savings, investments, and the largest services. Read the decision and the tables to the end before choosing what to tell.
@@ -63,6 +65,26 @@ No proposal is told as decided.
 - A Framsikt chapter named "Budsjettvedtak" is written as if decided also when the publication is only a recommendation. The front page, the introduction and the kommune's own page tell the truth.
 - An edition after the vote keeps the kommunedirektør's old text in most chapters. What was changed stands in the decision and in rows named "Politisk vedtak".
 - After the budget meeting has been held, write "foreslo", not "foreslår".
+
+### The kommune's own answers on preparedness
+
+`sheet` lists what the kommune answered DSB in its yearly survey, each with an id (`dsb-ku-exercise`) you may name like any national fact. Three things hold:
+
+- It is what the kommune answered. Write "Kommunen svarer selv at …", never that it is so.
+- A question the kommune did not answer is not in the list. That is never a "no".
+- The rule or advice beside an answer was tied to it by AI and nobody has checked it. No answer shows that the law is broken, so do not say so.
+
+### The climate
+
+`sheet` lists what Norsk klimaservicesenter has computed for the kommune (`climate-sea-level` and the like). Three things hold:
+
+- The figures are computed for a scenario with high emissions. They are not measured, and no forecast for a given year. Say whose they are and for what scenario.
+- The rise of the sea is very uncertain. Say so where you use it.
+- The allowance for heavy rain is advice, and the same in the whole country. It says nothing special about this kommune, so it is no pattern on its own.
+
+### The committee on the health service (NOU 2026: 12)
+
+`nou12` (emergency primary care to the specialist health service, and small kommuner merging) and `nou-frist` (the deadline, 2 February 2027) are national facts. For a small kommune the merging is the heavier of the two: say it in the title and ask what they will answer.
 
 ### Sites that refuse programs
 

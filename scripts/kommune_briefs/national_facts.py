@@ -35,11 +35,13 @@ CENTRAL = {1: "er blant de mest sentrale kommunene", 2: "er i den nest mest sent
 WORDS = {"valg": ["mandag 13. september 2027"], "esa": ["from 1 January 2022 to 31 December 2027"],
          "avlop": ["1. januar 2025", "31. juli 2027"],
          "sfo": ["12 timer gratis SFO på 4. trinn i sentralitetssone 4, 5 og 6 fra 1. august", "Flertallet vil vurdere behovet for lovfesting", "60 Innbyggertilskudd 214 243 977 000"],
+         "nou12": ["ansvaret for legevakt og legevaktsentraler overføres til spesialisthelsetjenesten", "Utvalget mener at små kommuner må slå seg sammen og bli vesentlig større dersom kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene"],
+         "nou-frist": ["Frist for å gi høringssvar; 2 februar 2027"],
          "sfo-vedtak": ["60 Innbyggertilskudd 214 243 977 000", "Tilrådinga frå komiteen vart vedteken med 53 mot 49 røyster"]}
 
 
-def pdf_text(body: bytes) -> str:
-    return subprocess.run(["pdftotext", "-layout", "-", "-"], input=body, capture_output=True, check=True).stdout.decode("utf-8", "replace")
+def pdf_text(body: bytes, *how: str) -> str:
+    return subprocess.run(["pdftotext", *how, "-", "-"], input=body, capture_output=True, check=True).stdout.decode("utf-8", "replace")
 
 
 def report(text: str) -> dict[str, tuple[int, float, float]]:
@@ -115,7 +117,7 @@ def made(names: dict[str, str], staff: dict[str, Any], zones: dict[str, set[str]
 def main(argv: list[str]) -> int:
     held = json.loads(FILE.read_text("utf-8"))
     sources, kommuner = held["sources"], held["kommuner"]
-    staff = report(pdf_text(asking.get(sources["tf"]["url"])))
+    staff = report(pdf_text(asking.get(sources["tf"]["url"]), "-layout"))
     zones: dict[str, set[str]] = {}
     for row in csv.DictReader(io.StringIO(asking.get(ZONES).decode("utf-8-sig")), delimiter="\t"):
         zones.setdefault(row["Kommunenr."].zfill(4), set()).add(row["Sone"].strip())
@@ -134,7 +136,7 @@ def main(argv: list[str]) -> int:
             kommune["facts"], kommune["least_central"] = facts[code], central
     for name, words in WORDS.items():
         body = asking.get(sources[held["for_all"][name]["source"]]["url"])
-        page = re.sub(r"[\s|]+", " ", pdf_text(body) if body[:5] == b"%PDF-" else framsikt.plain(body.decode("utf-8", "replace")))
+        page = re.sub(r"[\s|]+", " ", pdf_text(body, "-layout") + pdf_text(body) if body[:5] == b"%PDF-" else framsikt.plain(body.decode("utf-8", "replace")))
         for missing in (w for w in words if w not in page):
             wrong += 1
             print(f"{name}: the page does not say «{missing}»")

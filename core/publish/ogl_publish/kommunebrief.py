@@ -264,7 +264,7 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
 
 
 _DECIDED = re.compile(r"(?:\b|budsjett)ved(?:tatt|tak|tok|teke|tekne)\w*", re.I)
-_NOT_DECIDED = re.compile(r"forsl[aå]g|framlegg|innstilling|\binnst\b|tilråding|formannskap|kommunedirektør|rådm[aåe]nn|(?:til|for|før) vedtak|vedtak skjer", re.I)
+_NOT_DECIDED = re.compile(r"forsl[aå]g|framlegg|innstilling|\binnst\b|tilråding|formannskap|kommunedirektør|rådm[aåe]nn|(?:til|for|før) vedtak|vedtak skjer|forventet vedtak|vedtak(?:es|ast)\b|(?:vert|blir) ved(?:teke|tatt)", re.I)
 _BUDGET_YEAR = re.compile(r"budsjett\w*(?: for)? (20\d\d)", re.I)
 _PLAN_FROM = re.compile(r"(?:økonomiplan|økonomi- og handlingsplan|handlingsprogram)\w*(?: for)? (20\d\d)\s*[-–]", re.I)   # asked only where no budget year stands: a plan can begin the year after its budget
 _MINUTES = re.compile(r"(?:protokoll|møtebok)\b.*(?:kommunestyr|bystyr|heradsstyr).*(?:oktober |november |desember |\b\d\d?\.\s?1[0-2]\.\s?)(20\d\d)", re.I)
