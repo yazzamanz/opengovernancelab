@@ -136,6 +136,8 @@ def main(argv: list[str]) -> int:
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'kommune_population'").fetchone():
             whole += [(f"/kommuner/{row[0]}", {}) for row in db.execute('SELECT DISTINCT region_code FROM "kommune_population" ORDER BY region_code LIMIT 3')]
             whole += [("/kommuner", {})]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_production'").fetchone():
+            whole += [("/service-production", {}), *((f"/service-production/{row[0]}", {}) for row in db.execute('SELECT DISTINCT region_code FROM "service_production_kommune" ORDER BY region_code LIMIT 3'))]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_type'").fetchone():
             a_type, on = db.execute('SELECT service_type_id, section_id FROM "service_type_basis" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
             body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]

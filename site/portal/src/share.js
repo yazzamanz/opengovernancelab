@@ -62,6 +62,7 @@ const PLAIN_LISTS = {
   "om-dataene": "om-dataene",
   "om-prosjektet": "om-prosjektet",
   "outdated-references": "utdaterte-henvisninger",
+  produksjon: "drift",
   "service-areas": "tjenesteomrader",
   "service-types": "tjenester",
 };
@@ -73,7 +74,7 @@ function plainAddress(hash, documentId) {
   if (!document.getElementById("plain-pages")) return null;
   const [name, ...rest] = hash.replace(/^#/, "").split("/"), args = rest.map(decodeURIComponent);
   const file = id => id.replace(/^[^:]*:/, "").replace(/[^A-Za-z0-9_-]+/g, "-"), whole = id => "dokument/" + id.replace(/:/g, "-");
-  const code = name === "kommune" ? args[0] : name === "service-area-kommune" ? args[1] : null;
+  const code = name === "kommune" || name === "produksjon" ? args[0] : name === "service-area-kommune" ? args[1] : null;
   const page = /^\d{4}$/.test(code || "") ? "kommune/" + code
     : name === "departementer" && args[0] ? ministryPage(args[0])
     : name === "mulige-feil" && args[0] === "hos" && args[1] ? "mulige-feil-" + faultSlug(args.slice(1).join("/"))
@@ -125,6 +126,7 @@ const ASSISTANT_TASKS = {
   kommune: ["Skriv et utkast til et notat til kommunestyret om tjenestene kommunen yter etter loven og hva de kostet, med forbeholdene.", "Lag en tabell over tjenestene med paragraf, hvem tjenesten gjelder, og kostnad der den står.", "Hvilke spørsmål bør jeg stille fagleder for hvert tjenesteområde?"],
   landet: ["Skriv et utkast til et notat til en stortingskomité om kravene til kommunene og økonomien deres, med forbeholdene.", "Lag fem spørsmål til statsråden ut fra tallene, og si hva utdraget ikke gir svar på.", "Hvilke av alternativene i oppsummeringen kan virke sammen, og hva taler mot hvert av dem?"],
   "service-area-kommune": ["Forklar regnskapstallene og framskrivingen i klart språk til et saksframlegg, med forutsetningene.", "Lag tre spørsmål økonomiplanen bør svare på ut fra tallene."],
+  produksjon: ["Skriv et avsnitt til økonomiplanen om hva det koster å drive tjenestene, med drift og utbetaling hver for seg og forbeholdene.", "Hvilke spørsmål bør vi stille om tjenestene som skiller seg fra like store kommuner?"],
   "service-type": ["Hvilke deler av tjenesten kan automatiseres, og hvilke må en saksbehandler ta?", "Skriv et notat til ledelsen: hva tjenesten er, hva vi må avklare, og hvilke løsninger som finnes."],
   "service-area": ["Forklar hva tjenesteområdet er, og hva tallene viser og ikke viser, i klart språk.", "Lag en tabell jeg kan lime inn i et notat."],
   section: ["Lag en liste over forskrifter og bestemmelser som må gås gjennom hvis paragrafen endres, slik de står i utdraget.", "Forklar i klart språk hva paragrafen henger sammen med, uten å tolke innholdet i loven."],
@@ -302,6 +304,7 @@ const MENU_OF = {
   "om-prosjektet": "prosjektet",
   "outdated-references": "lover",
   personvern: "om",
+  produksjon: "kommune",
   regelide: "tjenester",
   reporting: "kommune",
   screening: "lover",
@@ -423,6 +426,7 @@ function route() {
     : name === "om-prosjektet" ? projectView()
     : name === "outdated-references" ? outdatedView(args.join("/"))
     : name === "personvern" ? privacyView()
+    : name === "produksjon" ? productionView(args[0])
     : name === "regelide" ? regelideView()
     : name === "reporting" ? reportingView()
     : name === "screening" ? screeningView(args[0], null)
@@ -491,6 +495,7 @@ const AREA_OF = {
   "more-duties": "kommune",
   "mulige-feil": "paragraf",
   "outdated-references": "paragraf",
+  produksjon: "kostnad",
   regelide: "kommune",
   screening: "paragraf",
   search: "sok",

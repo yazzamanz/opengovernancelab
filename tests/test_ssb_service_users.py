@@ -10,7 +10,7 @@ import pytest
 
 from ogl_ontology import groups
 from ogl_ontology.groups import users as user_layer
-from ssb_pxweb import topics, users
+from ssb_pxweb import production, topics, users
 from ssb_pxweb.__main__ import USERS_FILE, USERS_MANIFEST, run_service_users
 
 KOMMUNER = [{"code": "0301", "name": "Oslo - Oslove", "valid_from": "2026-01-01"},
@@ -37,7 +37,7 @@ class FakeSsb:
         table = parsed.path.split("/tables/")[1].split("/")[0]
         query = {k[len("valueCodes["):-1]: v[0] for k, v in parse_qs(parsed.query).items() if k.startswith("valueCodes[")}
         five = table in ("12143", "12051", "11906", *topics.TABLES)
-        assert query["Tid"] in (("top(5)",) if five and table not in users.TABLES else ("top(5)", "top(1)") if five else ("top(1)",)) and "*" in (query.get(users.REGION), query.get("Region"))
+        assert query["Tid"] in (("top(5)",) if five and table not in {*users.TABLES, *production.COUNTS} else ("top(5)", "top(1)") if five else ("top(1)",)) and "*" in (query.get(users.REGION), query.get("Region"))
         region = users.REGION if users.REGION in query else "Region"   # what the tables outside KOSTRA call it
         other_names = [n for n in query if n not in (region, "ContentsCode", "Tid")]
         dims = {region: [topics.region_of(table)[1] if r == users.NATIONAL else r for r in self.regions] if region == "Region" else self.regions, **{n: ["202", "373", "FGK9"] if query[n] == "*" else query[n].split(",") for n in other_names},
