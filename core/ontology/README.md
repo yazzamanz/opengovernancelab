@@ -105,6 +105,7 @@ python core/ontology/lab/run_kommune_costs.py --accounts /tmp/ssb/ssb_kommune_ac
 - These are accounts for the latest year, not budgets.
 - The general grant and tax are not earmarked, so nothing of them is attributed to a service. The record says what share of the kommune's net operating expenditure each line takes.
 - Cost per resident is given only where the law sets an age. Care services are divided by users of all ages instead.
+- `production` on each record is what it costs to run each of 22 services apart from what is paid out, against how much is delivered. `groups/data/service_production.csv` says which functions, payouts and counts belong to a service, and why some have no figure per unit. It is the project's own list, not reviewed.
 - Benefits the state pays to households, tax deductions and the state budget are not in yet.
 
 ## `budget/` (issues #10 and #12, first part)

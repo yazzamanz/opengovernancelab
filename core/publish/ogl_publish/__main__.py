@@ -16,7 +16,7 @@ KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
-SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003) og befolkning."
+SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003, 11758, 11970, 11975, 12160, 12269, 12292, 12596, 12597, 12870, 13995, 14523) og befolkning."
 REGJERINGEN = "Kilde: regjeringen.no"
 SSB_STATE = "Kilde: Statistisk sentralbyrå (statens ansatte, brukere av statlige tjenester, folkemengde og framskriving)."
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
@@ -71,6 +71,7 @@ def _build(args: argparse.Namespace) -> int:
         screening,
         servicecosts,
         serviceideas,
+        serviceproduction,
         services,
         stategrants,
         supervision,
@@ -141,6 +142,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, retrieved_at=servicecosts.read_on(args.kommune_costs), content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+        steps.append(serviceproduction.run)
         # Where each kommune publishes its own meetings (issue #605): addresses only, kept in the repository. No publisher states a licence for them.
         inputs.append(Input(name=kommunesources.INPUT, path=str(kommunesources.FILE), source=kommunesources.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
                             attribution=kommunesources.ATTRIBUTION))
