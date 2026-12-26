@@ -16,7 +16,7 @@ async function labHome() {
   const form = el("form", { role: "search", "aria-label": "Finn en paragraf til laben" }, el("label", { for: "lab-q" }, "Finn en paragraf i lovteksten"), el("p", {}, field, " ", el("button", { type: "submit" }, "Søk")));
   form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
   const kept = labBench.keptSections();
-  const steps = [["Se", "hva paragrafen henger sammen med, over og under i lovpyramiden"], ["Prøv", "en ny ordlyd, ledd for ledd, og se hvilke koblinger som slår ut"], ["Vurder", "hver kobling: må den endres, eller kan den stå?"], ["Spør din egen KI", "om det programmet ikke ser, og få svaret sjekket mot kildene"], ["Sammenlign", "forsøkene dine, og ta dem med videre"]];
+  const steps = [["Se", "hva paragrafen henger sammen med, over og under i lovpyramiden"], ["Prøv", "en ny ordlyd, ledd for ledd, og se hvilke koblinger som slår ut"], ["Vurder", "hver kobling: må den endres, eller kan den stå?"], ["Se pengene", "i statsbudsjettet som ligger nærmest paragrafen, i år og neste år"], ["Spør din egen KI", "om det programmet ikke ser, og få svaret sjekket mot kildene"], ["Sammenlign", "forsøkene dine, og ta dem med videre"]];
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
     el("p", { class: "overline" }, "Lovlab · prøv en endring"), el("h1", { class: "small" }, "Hva berøres hvis en paragraf endres?"),
     el("p", { class: "lead" }, "Lovlab er en prøvebenk for lover og forskrifter. Du skriver en endring, og laben viser med en gang hva i regelverket noen må se på."),
@@ -123,7 +123,8 @@ async function labView(id, asked) {
     { n: amended.length, title: "Endret før", is: d.kind === "law" ? (amended.length ? "Noten under paragrafen nevner " + (amended.length === 1 ? "én lov eller forskrift" : number(amended.length) + " lover og forskrifter") + " som har endret den." : "Noten under paragrafen nevner ingen endring.") : "Notene i forskrifter er ikke lest." },
   ].filter(Boolean);
   const list = el("ol", { class: "layers" }, layers.map(l => el("li", {}, el("span", { class: "figure" }, number(l.n)), el("span", {}, el("strong", {}, l.title + ". "), l.draft ? [notReviewed(), " "] : null, l.is))));
-  const bench = labBench.bench({ section: s, incoming: incoming.data, outgoing: outgoing.data, acts: acts.data, forms: forms && forms.data, types: types && types.data, comments, circulars, rulings });
+  const money = labMoney.panel({ section: s, areas: areas ? areas.data : [], lines });
+  const bench = labBench.bench({ section: s, incoming: incoming.data, outgoing: outgoing.data, acts: acts.data, forms: forms && forms.data, types: types && types.data, comments, circulars, rulings, money });
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
     el("p", { class: "crumbs" }, link("lab", "Lovlab"), " › ", link("section/" + enc(s.id), law + " " + name)),
     el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
@@ -135,9 +136,9 @@ async function labView(id, asked) {
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
     el("p", {}, link("arbeidsbenk/paragraf/" + enc(id), "Lag et utkast til konsekvenskapittel om paragrafen")),
     lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
-    el("p", { class: "soft" }, "Ikke med: lokale forskrifter, avgjørelser fra Høyesterett før november 2021, dommer fra andre domstoler, forarbeider og statens utgifter. Steder som bygger på paragrafen uten å vise til den, finner laben ikke."),
+    el("p", { class: "soft" }, "Ikke med: lokale forskrifter, avgjørelser fra Høyesterett før november 2021, dommer fra andre domstoler og forarbeider. Steder som bygger på paragrafen uten å vise til den, finner laben ikke."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);
-  bench.start();
+  bench.start(); money.start();
   foot(body, forms, areas && areas.data.length ? areas : null);
 }
 // ---- for a kommune (issues #23 and #18): what it must deliver, why (the law) and how (procedure, and how it is produced today) ----

@@ -68,3 +68,15 @@ LexImpact, for the French parliament, lets members change figures in tax and ben
 - A link that carries a try to another person. Today it is copied as text.
 - An MCP server, so that an assistant outside the browser can ask the lab. It needs a function on the host, and that is the owner's decision.
 - Places that build on a section without naming it are not found, and local regulations are not in the data.
+
+## The money (added 26 December 2026)
+
+The owner asked for the lab to use the same money figures as the pyramid. Step 4, "Se pengene", shows this year, next year, the change and the share of the state budget, at three levels with the closest first:
+
+1. **The posts that pay for what the section is about.** 51 pairs of law and budget made by an AI model, unreviewed. The reader can try a percent and see kroner and the new share.
+2. **What the kommuner pay**, from their accounts, beside the state's general grant. The budget does not say how much of the grant goes to one service, and the page says so.
+3. **The ministry's whole budget**, said to be the ministry's and not the section's.
+
+None of the three is the cost of a section. The lab does not guess what a change of the text costs: the percent is the reader's own.
+
+A trap found on the way: the older pairs in `core/ontology/ogl_ontology/budget/data/state_budget_links.csv` tie opplæringslova § 4-5 to chapter 225 post 62 as free half days in SFO. In the budgets for 2026 and 2027 that post is a grant to SFO in areas with poor living conditions, and the free hours are paid through the general grant. So each new pair names the titles it was made for, and the build drops it when the titles change.

@@ -164,7 +164,7 @@ const labModel = (() => {
   const cut = text => text.length > MOST_LETTERS ? text.slice(0, MOST_LETTERS) + " […]" : text;
   // The sources are numbered in the order of the links, so the same section in the same data gives the same numbers when the answer comes back.
   const numbered = (name, base, links) => [{ no: "K1", name: name + ", slik den er i dag", text: base.join("\n") }, ...links.filter(l => l.text).slice(0, MOST_SOURCES - 1).map((l, i) => ({ no: "K" + (i + 2), key: l.key, name: l.label + (l.sub ? ", " + l.sub : ""), text: l.text }))];
-  function pack({ section, name, task, goal, base, change, amended, sources, links, unread, date, writtenBy }) {
+  function pack({ section, name, task, goal, base, change, amended, sources, links, unread, date, writtenBy, money }) {
     const t = TASKS[task] || TASKS.find, judged = links.filter(l => l.verdict.state === "break");
     return ["Du hjelper meg i Lovlab, en åpen prøvebenk for norsk regelverk. Jeg prøver ut en endring i " + name + ".", "",
       "REGLER", "1. Bygg bare på kildene under. Mangler du noe, skriver du det under «mangler» i stedet for å gjette.",
@@ -176,6 +176,7 @@ const labModel = (() => {
       "La «forslag» eller «funn» være en tom liste når oppgaven ikke ber om det.", "",
       "FORSØKET MITT" + (change.any ? "" : " (ikke endret noe ennå)"), ...(change.any && writtenBy ? [writtenBy] : []), change.any ? amended : "Jeg har ikke skrevet noe forslag ennå.", "",
       ...(judged.length ? ["DETTE HAR PROGRAMMET ALT FUNNET", ...judged.map(l => "- " + l.label + (l.sub ? ", " + l.sub : "") + ": " + l.verdict.why.join(" ")), ""] : []),
+      ...(money && money.length ? ["PENGENE, FRA DET VEDTATTE STATSBUDSJETTET OG KOMMUNENES REGNSKAP (beløpene er ikke det paragrafen koster)", ...money.map(m => "- " + m), ""] : []),
       "KILDER", ...sources.flatMap(s => ["", "[" + s.no + "] " + s.name, cut(s.text)]), "",
       ...(unread ? [unread + " koblinger er ikke med i pakken, fordi vi ikke har teksten deres eller fordi den ble for lang.", ""] : []), "Hentet fra Forvaltningstvilling Norge " + date + ". Kilden til lovteksten er Lovdata."].join("\n");
   }

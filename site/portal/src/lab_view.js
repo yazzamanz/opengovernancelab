@@ -78,6 +78,7 @@ const labBench = (() => {
   const plural = (n, one, many) => number(n) + " " + (n === 1 ? one : many);
 
   function bench(d) {
+    const money = d.money;
     const s = d.section, name = sectionName(s.number), law = docName(s.document.title, s.document.short_title), whole = law + " " + name;
     const { ledd: base, sure } = M.split(s.text, s.ledd), links = linksOf(d), down = links.filter(l => l.kind !== "up");
     const kept = readKept(s.id, base), st = kept || { v: 1, title: whole, base, now: 0, tries: [fresh(base, "Forsøk 1")] };
@@ -237,7 +238,7 @@ const labBench = (() => {
     const goal = area({ id: "lab-maal", rows: "2", maxlength: "600", placeholder: "For eksempel: flere barn skal kunne gå på SFO uten at kommunen får mer papirarbeid" }, now().goal);
     goal.addEventListener("input", () => { now().goal = goal.value; save(); });
     const sourcesNow = () => M.numbered(whole, base, links.filter(l => l.kind !== "up"));
-    const packed = () => { const sources = sourcesNow(); return M.pack({ section: s.id, name: whole, task, goal: now().goal.trim(), base, change, writtenBy: plainMark(now()), amended: M.amendment(name, change), sources, links: judged, unread: down.length - (sources.length - 1), date: new Date().toLocaleDateString("nb-NO") }); };
+    const packed = () => { const sources = sourcesNow(); return M.pack({ section: s.id, name: whole, task, goal: now().goal.trim(), base, change, writtenBy: plainMark(now()), money: money ? money.said() : [], amended: M.amendment(name, change), sources, links: judged, unread: down.length - (sources.length - 1), date: new Date().toLocaleDateString("nb-NO") }); };
     const told = el("div", { role: "status" }), answer = el("textarea", { id: "lab-svar", rows: "5", placeholder: "Lim inn svaret her" }), byHand = el("textarea", { rows: "8", readonly: "", hidden: "", "aria-label": "Pakken til KI-en" });
     function takeIn(text) {
       const got = M.readAnswer(text, s.id, sourcesNow());
@@ -257,7 +258,7 @@ const labBench = (() => {
       const text = packed(), ok = await toClipboard(text); byHand.hidden = ok; if (!ok) { byHand.value = text; byHand.select(); }
       fill(told, el("p", {}, ok ? "Kopiert, " + number(text.length) + " tegn med " + plural(sourcesNow().length, "kilde", "kilder") + ". Lim den inn i KI-en du bruker, og kom tilbake med svaret." : "Nettleseren ville ikke kopiere. Pakken står i boksen under: merk den og kopier selv."));
     }, { class: "primary" });
-    const ki = el("section", { class: "group not-in-note", id: "lab-ki" }, el("h2", { class: "small" }, "4. La din egen KI se på det"),
+    const ki = el("section", { class: "group not-in-note", id: "lab-ki" }, el("h2", { class: "small" }, "5. La din egen KI se på det"),
       el("p", {}, "Du får en pakke med forsøket ditt, lovteksten og tekstene som er koblet til den. Lim den inn i Copilot, ChatGPT, Claude, Gemini eller en KI virksomheten din har godkjent. Lim svaret inn her, så legger laben hvert funn på riktig plass. Funn uten et ekte sitat slipper ikke inn."),
       el("p", {}, el("label", { for: "lab-maal" }, "Hva vil du oppnå? (valgfritt, men gir bedre svar)")), goal, el("fieldset", { class: "lab-tasks" }, el("legend", {}, "Hva skal KI-en gjøre?"), ask), el("p", {}, copyPack), byHand,
       el("p", {}, el("label", { for: "lab-svar" }, "2. Svaret fra KI-en")), answer, el("p", {}, press("Les svaret inn i laben", () => { if (!answer.value.trim()) { fill(told, el("p", {}, "Lim inn svaret først.")); return; } if (!takeIn(answer.value).error) answer.value = ""; })), told,
@@ -283,7 +284,7 @@ const labBench = (() => {
       if (map.isConnected) { reckon(); drawMap(); drawEffects(); drawSigns(); drawTries(); }
     }
     const taken = el("p", { role: "status" });
-    const paper = () => { const t = now(); return ["Forsøk i Lovlab: " + t.name + ", " + whole, t.by ? plainMark(t) : null, "", t.goal ? "Mål: " + t.goal + "\n" : null, t.by ? "Endringen, foreslått av KI og skrevet som i en endringslov (ikke validert):" : "Endringen, skrevet som i en endringslov (utkast, ikke validert):", "", M.amendment(name, change) || "Ingen endring.", "", "Det som må vurderes:", ...dueNow().map(l => { const j = judgementOf(l.key); return "- " + STATE[l.verdict.state][1] + ": " + l.label + (l.sub ? ", " + l.sub : "") + (l.draft ? " [Ikke validert]" : "") + ". " + l.verdict.why.join(" ") + (j.v ? " Min vurdering: " + JUDGED.find(x => x[0] === j.v)[1] + (j.note ? ". " + j.note : "") + "." : "") + fromAi(l.key).map(f => "\n  Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect + " Sitat: «" + f.quote + "»").join(""); }), ...fromAi(null).map(f => "- Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect), "", sourceLine()].filter(l => l !== null).join("\n"); };
+    const paper = () => { const t = now(); return ["Forsøk i Lovlab: " + t.name + ", " + whole, t.by ? plainMark(t) : null, "", t.goal ? "Mål: " + t.goal + "\n" : null, t.by ? "Endringen, foreslått av KI og skrevet som i en endringslov (ikke validert):" : "Endringen, skrevet som i en endringslov (utkast, ikke validert):", "", M.amendment(name, change) || "Ingen endring.", "", "Det som må vurderes:", ...dueNow().map(l => { const j = judgementOf(l.key); return "- " + STATE[l.verdict.state][1] + ": " + l.label + (l.sub ? ", " + l.sub : "") + (l.draft ? " [Ikke validert]" : "") + ". " + l.verdict.why.join(" ") + (j.v ? " Min vurdering: " + JUDGED.find(x => x[0] === j.v)[1] + (j.note ? ". " + j.note : "") + "." : "") + fromAi(l.key).map(f => "\n  Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect + " Sitat: «" + f.quote + "»").join(""); }), ...fromAi(null).map(f => "- Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect), ...(money && money.said().length ? ["", "Pengene:", ...money.said().map(m => "- " + m)] : []), "", sourceLine()].filter(l => l !== null).join("\n"); };
 
     reckon();
     const node = [
@@ -295,8 +296,9 @@ const labBench = (() => {
         el("section", { class: "group not-in-note", id: "lab-endre" }, el("h2", { class: "small" }, "2. Prøv en endring"), el("p", { class: "soft" }, "Skriv rett i teksten. Kartet endrer seg mens du skriver. Det du skriver, blir bare lagret i nettleseren din."), tries, origin, base.length ? editor : el("p", {}, "Vi har ikke teksten til denne paragrafen, så den kan ikke endres her."), signsBox,
           sure || !base.length ? null : el("p", { class: "soft" }, "Vi kan ikke telle leddene i denne paragrafen sikkert. Laben sier derfor ikke om en henvisning treffer feil ledd."))),
       el("section", { class: "group", id: "lab-folger" }, el("h2", { class: "small" }, "3. Vurder det som berøres"), sum, effects, el("p", { class: "soft" }, "«Må rettes» betyr at noe koblingen oppgir, ikke stemmer lenger: leddet, paragrafen eller setningen er borte eller flyttet. Hva endringen betyr i praksis, er det du som vurderer.")),
+      money ? money.node : null,
       ki,
-      el("section", { class: "group", id: "lab-sammen" }, el("h2", { class: "small" }, "5. Sammenlign og ta med"), compare, wording, el("p", {}, press("Kopier forsøket som tekst", async () => { const text = paper(), ok = await toClipboard(text); taken.textContent = ok ? "Kopiert: endringen, det som må vurderes, og vurderingene dine." : "Nettleseren ville ikke kopiere."; }, { class: "primary" })), taken),
+      el("section", { class: "group", id: "lab-sammen" }, el("h2", { class: "small" }, "6. Sammenlign og ta med"), compare, wording, el("p", {}, press("Kopier forsøket som tekst", async () => { const text = paper(), ok = await toClipboard(text); taken.textContent = ok ? "Kopiert: endringen, det som må vurderes, og vurderingene dine." : "Nettleseren ville ikke kopiere."; }, { class: "primary" })), taken),
     ];
     drawEditor(); drawMap(); drawEffects(); drawSigns(); drawTries();
     const start = () => { letIn(); powersOf(s, links).then(p => { if (p.length) for (const l of links) if (l.kind === "basis") l.powers = p; }).catch(error => { for (const l of links) if (l.kind === "basis") l.notFetched = true; }).then(() => load(FIRST_DOCUMENTS)); };

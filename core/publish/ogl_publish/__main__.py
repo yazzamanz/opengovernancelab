@@ -31,6 +31,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
     from .steps import (  # one to a line, in alphabetical order (issue #620)
+        budgetties,
         buildbasis,
         changedsections,
         changes,
@@ -206,6 +207,9 @@ def _build(args: argparse.Namespace) -> int:
                                 retrieved_at=kostrafunctions.read_on(path), content_sha256=kostrafunctions.records_sha256(path), sha256_covers=kostrafunctions.COVERS))
     if args.state_budget or args.state_services or args.storting_audits:
         steps.append(ministries.run)
+    if args.state_budget:   # which posts pay for what a law is about; the pairs travel with the code, the amounts are the budget's
+        inputs.append(Input(name=budgetties.INPUT, path=str(budgetties.FILE), source=budgetties.SOURCE, licence="Apache-2.0", licence_verified=False, attribution=budgetties.ATTRIBUTION))
+        steps.append(budgetties.run)
     if args.regelide:
         # Regel-IDE's open service catalogue (issue #209), read by the connector at a pinned commit. The catalogue states NLOD 2.0 in its
         # own data, so the licence is verified; the step checks the statement again. The owner said yes to the source on 21 December 2026.
