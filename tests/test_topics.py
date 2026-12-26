@@ -184,7 +184,9 @@ def test_the_routes_and_the_files_give_the_same(served):
     assert all(c in NORWEGIAN and c in NORWEGIAN_SHORT for c in (TOPICS_ARE, TOPIC_TEXTS_ARE))
     water = next(t for t in whole["topics"] if t["id"] == "vann-og-avfall")
     loss = next(f for f in water["figures"] if f["id"] == "lekkasje")
-    assert loss["exact"].count("{code}") == 1 and "2021,2022,2023,2024,2025" in loss["exact"] and loss["ask"]["high"]["review_status"] == "unreviewed" and "low" not in loss["ask"]
+    assert loss["exact"].count("{code}") == 1 and loss["exact"].endswith("=2024,2025") and loss["ask"]["high"]["review_status"] == "unreviewed" and "low" not in loss["ask"]
+    # SSB answers 400 to a year the table does not have (#801), so the link asks for no year the build has no figure for.
+    assert all(set(f["exact"].rsplit("=", 1)[1].split(",")) <= {"2024", "2025"} for t in whole["topics"] for f in t["figures"])
     assert [w["id"] for w in water["ways"]] == ["anew", "together", "money"] and all(w["what"] and w["for"] and w["against"] for w in water["ways"])
     assert [k["region_code"] for k in bodies[1]["data"]["kommuner"]] == sorted(k["region_code"] for k in bodies[1]["data"]["kommuner"])   # in the order of the number, never of a figure
     assert bodies[2]["data"]["figures"]["lekkasje"]["place"] == "highest"
