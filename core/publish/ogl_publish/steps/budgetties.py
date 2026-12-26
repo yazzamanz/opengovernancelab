@@ -68,7 +68,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     known = [r for r in rows if any(covers(r, r["document_id"], n) for n in numbers.get(r["document_id"], []))]
     renamed: list[str] = []
     if BUDGET in build.tables:
-        titles = {(p["chapter"], p["post"]): (p["chapter_title"], p["post_title"]) for p in build.rows(BUDGET) if p["side"] == "spending" and p["now"]}
+        spending = [p for p in build.rows(BUDGET) if p["side"] == "spending"]   # one row per year
+        newest = max((p["year"] for p in spending), default=None)
+        titles = {(p["chapter"], p["post"]): (p["chapter_title"], p["post_title"]) for p in spending if p["year"] == newest and p["amount"]}
         renamed = [r["id"] for r in known if titles_gone(r, titles)]
     build.add(BUDGET_TIE, [r for r in known if r["id"] not in renamed])
     build.notes[INPUT] = {"pairs": len(known) - len(renamed), "law_or_section_not_in_the_build": [r["id"] for r in rows if r not in known], "the_budget_has_other_titles": renamed}

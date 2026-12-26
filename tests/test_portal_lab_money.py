@@ -59,8 +59,10 @@ def test_every_pair_in_the_file_names_its_model_is_unreviewed_and_is_for_a_law_o
     assert "betaler ikke de gratis timene" in sfo["why"] and sfo["posts"][0]["title"] == "Tilskudd til SFO i levekårsutsatte områder"
 
 
-def built(folder: Path, *ties: dict, about: dict = SOURCE["about"]):
+def built(folder: Path, *ties: dict, about: dict = SOURCE["about"], budget: list[dict] | None = None):
     build = make_build(folder)
+    if budget is not None:
+        build.tables[budgetties.BUDGET], build._rows[budgetties.BUDGET] = None, budget
     path = folder / "ties.json"
     path.write_text(json.dumps({"about": about, "ties": list(ties)}), "utf-8")
     build.inputs.append(Input(name=budgetties.INPUT, path=str(path), source=budgetties.SOURCE, licence="Apache-2.0", licence_verified=False, attribution=budgetties.ATTRIBUTION))
@@ -89,6 +91,12 @@ def test_a_pair_is_left_out_when_the_number_of_the_post_is_used_for_something_el
     budget = {("0100", 1): ("Tiltak", "Drift"), ("0100", 2): ("Tiltak", "Annet")}
     assert not budgetties.titles_gone(TIE, budget) and budgetties.titles_gone({**TIE, "posts": [{"post": 1, "title": "Tilskudd"}]}, budget)
     assert not budgetties.titles_gone({**TIE, "posts": None}, budget) and budgetties.titles_gone({**TIE, "posts": None, "chapter_title": "Noe annet"}, budget)
+
+
+def test_the_titles_are_read_from_the_newest_year_only(tmp_path: Path):
+    row = {"chapter": "0100", "post": 1, "side": "spending", "chapter_title": "Tiltak", "amount": 5}
+    build = built(tmp_path, TIE, budget=[{**row, "year": 2026, "post_title": "Drift"}, {**row, "year": 2027, "post_title": "Tilskudd"}])
+    assert build.notes["budget_ties"]["the_budget_has_other_titles"] == [TIE["id"]] and build.rows("budget_tie") == []
 
 
 def test_the_page_says_what_the_money_is_and_marks_the_pairs():
