@@ -362,6 +362,19 @@ def test_every_outside_link_of_the_export_is_collected_with_the_page_that_carrie
     assert links["https://register.example.no/1"].forms == []
 
 
+def test_an_address_the_page_builds_itself_is_in_the_list_as_a_reader_would_open_it(dist):
+    """Issue #767: a slot for the kommune is filled in for one, and the SSB tables a source line names are those the plain pages link to."""
+    table, figure = "https://www.ssb.no/statbank/table/12368", "https://data.ssb.no/api/pxwebapi/v2/tables/07459/data?valueCodes%5BRegion%5D={code}"
+    (dist / "data" / "kommuner.json").write_text(json.dumps({"exact": {"all": [figure]}}), "utf-8")
+    (dist / "les" / "kommune").mkdir(parents=True)
+    for code in ("0301", "5610"):
+        (dist / "les" / "kommune" / f"{code}.html").write_text(f'<p>Tabell <a href="{table}">12368</a> og <a href="{table}">12368</a>, <a href="https://annet.example.no/x">annet</a></p>', "utf-8")
+    links = outsidelinks.collect(dist)
+    assert figure.replace("{code}", "0301") in links and not any("{" in url for url in links)
+    assert links[table].places == 2 and links[table].carried_by[0]["file"] == "les/kommune/0301.html"
+    assert "https://annet.example.no/x" not in links   # the other links of the plain pages come from the data files, which are read
+
+
 def test_the_list_does_not_grow_with_the_sections_of_the_laws(dist):
     """Every section has its address at Lovdata: with those in it the list was 31.5 MB and no build could be deployed."""
     before = outsidelinks.rows(outsidelinks.collect(dist))
