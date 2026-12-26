@@ -8,6 +8,7 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/kommuner.html              every kommune with figures            les/kommune/<number>.html
     les/tjenester.html             the draft service types               les/tjeneste/<id>.html
     les/tjenesteomrader.html       service areas with cost and users     les/tjenesteomrade/<id>.html, les/kostnad/<line>.html
+    les/drift.html                 what each service costs to run, apart from what is paid out
     les/lover.html                 laws by first letter                  les/lover-<letter>.html
     les/forskrifter.html           regulations by year                   les/forskrifter-<year>.html
     les/dokument/<id>.html         one law or regulation with its text; a long one goes on in <id>-2.html and so on
@@ -105,7 +106,7 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
 VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommende-endringer", "kommune", "kostra-functions", "lab", "law-decisions",
-         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "service-areas", "service-types")
+         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "produksjon", "service-areas", "service-types")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
@@ -537,6 +538,28 @@ def _planning_note(area: dict[str, Any], line: dict[str, Any]) -> str:
             "tjenestene, og kostnaden gjelder brukere i alle aldre. Beløpet per innbygger i gruppen er derfor ikke det en eldre innbygger koster.")
 
 
+PRODUCTION_HEADS = ["Tjeneste", "Betalt ut, 1000 kr", "Drift, 1000 kr", "Antall", "Drift per stykk, kr"]
+
+
+def _production_row(service: dict[str, Any], figures: dict[str, Any]) -> list[str]:
+    count = f"{number(figures['count'])} {service['count_label']}" if service["count_label"] and figures["count"] is not None else "ikke oppgitt"
+    return [escape(service["label"]), number(figures["payouts"]) if service["payout_label"] else "ingen", number(figures["operations"]), escape(count), number(figures["kroner_per_unit"])]
+
+
+def _production(pages: _Pages) -> None:
+    """What each service costs to run, apart from what is paid out: the country. A kommune's own figures stand on its page."""
+    services = pages.data("service_production.json", [])
+    if not services:
+        return
+    notes = [p(f"<strong>{escape(s['label'])}.</strong> ", escape(" ".join(x for x in (s["note"], s["no_count_reason"]) if x))) for s in services if s["note"] or s["no_count_reason"]]
+    pages.write("drift.html", "Hva det koster å drive tjenestene", [
+        p("Drift er det kommunene bruker på å lage tjenesten. Det som betales ut til folk, står for seg. Drift per stykk er driften delt på det SSB teller."),
+        p(f"Hvilke regnskapsposter og tellinger som hører til hver tjeneste, er prosjektets egen liste {DRAFT}."),
+        p("Et lavt tall betyr ikke at tjenesten er god, og det er ikke en innsparing."),
+        table(f"Alle kommuner med tall lagt sammen, regnskap {services[0]['year']} (SSB KOSTRA) {DRAFT}", PRODUCTION_HEADS, [_production_row(s, s) for s in services]),
+        "<h2>Hva tallene omfatter</h2>", *notes, p(pages.to("drift.html", "kommuner.html", "Velg en kommune"), " for å se dens egne tall.")], ["service_production"], "produksjon/alle", ["service_production.json"])
+
+
 # kommune.js ECONOMY, and ki.js KI_STATEMENTS; a test holds both alike.
 ECONOMY = {"net_operating_result": ("Netto driftsresultat", "Det som er igjen av inntektene når driften, renter og avdrag er betalt."),
            "free_reserve": ("Disposisjonsfond", "Penger kommunen har satt av og kan bruke fritt."),
@@ -596,6 +619,29 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
                                             for f in brief["facts"]),
              p(f"Slutt på teksten fra KI ({by}). {DRAFT}")]
     return body
+
+
+STOPPED = {
+    "system": "Systemet som kommunen bruker til møter og saker, stenger for programmer.",
+    "leads_on": "Kommunens møteside fører videre til et system som stenger for programmer.",
+    "own_site": "Kommunens nettsted stenger møtesiden for programmer.",
+}
+
+
+def _meetings(whole: dict[str, Any], name: str) -> list[str]:
+    """The kommune's political meetings (issue #822), or in words that programs are turned away. Days are as they stood when the calendar was read."""
+    rows = whole.get("meetings") or []
+    stopped = next((own["stopped_by"] for own in whole.get("own_sources", []) if own["kind"] == "meetings" and own.get("stopped_by")), None)
+    if not rows:
+        return [p(f"{STOPPED[stopped]} Derfor kan vi ikke vise hvilke saker som kommer opp i {escape(name)}.")] if stopped else []
+
+    def line(m: dict[str, Any]) -> str:
+        count = f" {m['matters_listed']} {'sak' if m['matters_listed'] == 1 else 'saker'} på sakslisten." if m["matters_listed"] else ""
+        few = f" {len(m['matters'])} av dem vises her: " + escape("; ".join(m["matters"])) + "." if m["matters"] else ""
+        return f'<a href="{escape(m["url"])}">{escape(m["body"])}</a>, {m["held_on"]}{" kl. " + m["starts_at"].replace(":", ".") if m["starts_at"] else ""}.{count}{few}'
+    coming, held = [m for m in rows if m["kind"] == "coming"], [m for m in rows if m["kind"] == "held" and m["matters"]]
+    return [f'<h2 id="moter">Politiske møter i {escape(name)}</h2>', p(f"Lest i kommunens egen møtekalender {rows[0]['read_on']}. Møter kan være flyttet siden. Et program velger hvilke saker som vises {DRAFT}."),
+            *([p("Neste møter:"), ul([line(m) for m in coming])] if coming else []), *([p("Nylig behandlet:"), ul([line(m) for m in held])] if held else [])]
 
 
 def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
@@ -703,11 +749,13 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
     names = {row["region_code"]: row["region_name"] for rows in figures.values() for row in rows}
     of = {(cost, row["region_code"]): row for cost, rows in figures.items() for row in rows}
     in_order = sorted(names, key=lambda code: (names[code].lower(), code))
+    production = {s["id"]: s for s in pages.data("service_production.json", [])}
     wholes = {code: pages.data(f"kommune/{code}.json", {}) for code in in_order}  # empty in a build without the kommuner's own figures
     briefed = [code for code in in_order if wholes[code].get("brief")]
     pages.write("kommuner.html", "Kommuner", [
         p(f"{number(len(names))} kommuner med regnskapstall fra SSB. Hver side viser hva kommunen brukte på {number(len(lines))} tjenester, brukerne, og SSBs framskriving av innbyggerne."),
         p("Tjenestene er de samme for alle kommuner, og står i ", pages.to("kommuner.html", "tjenester.html", "listen over tjenester"), "."),
+        p(pages.to("kommuner.html", "drift.html", "Hva det koster å drive tjenestene"), " i hele landet, uten det som betales ut.") if production else "",
         p(f"KI har skrevet en oppsummering {DRAFT} for {number(len(briefed))} av kommunene: hva som skjer, hva de må ta stilling til, og alternativer. De er merket i listen.") if briefed else "",
         ul(pages.to("kommuner.html", f"kommune/{code}.html", names[code]) + f" ({code})" + (", med oppsummering fra KI" if code in briefed else "") for code in in_order)], ["service_area_kommuner"], "kommune/alle", ["service_areas.json"])
     for code in in_order:
@@ -748,6 +796,10 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
                 blocks.append(p("Ingen framskriving for denne linjen."))
             short.append(escape(said + "."))
         whole = wholes[code]
+        own = pages.data(f"service_production/{code[:2]}.json", {}).get(code) if production else None
+        if own:
+            blocks += ['<h2 id="drift">Hva det koster å drive tjenestene ' + DRAFT + "</h2>", p("Drift og det som er betalt ut, hver for seg. Et lavt tall betyr ikke at tjenesten er god. ", pages.to(here, "drift.html", "Hva tallene omfatter"), "."),
+                       table(f"{names[code]}, regnskap (SSB KOSTRA) {DRAFT}", PRODUCTION_HEADS, [_production_row(production[x["production_id"]], x) for x in own["lines"]])]
         pages.write(here, f"{names[code]}: tjenester, kostnad og framskriving", [
             *(_brief(pages, whole["brief"], names[code]) if whole.get("brief") else [p("KI har ikke skrevet noen oppsummering for denne kommunen.")] if briefed else []),
             "<h2>Tjenestene kort</h2>", ul(short),
@@ -757,11 +809,12 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
               for own in whole.get("own_sources", []) if own["kind"] == "meetings"),
             *([p(f"Vi har ikke funnet hvor {escape(names[code])} legger ut møteplan og sakspapirer. Det betyr ikke at de mangler.")]
               if whole and not any(own["kind"] == "meetings" for own in whole.get("own_sources", [])) else []),
+            *_meetings(whole or {}, names[code]),
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
             *_climate(pages, here, whole.get("outlook") or [], names[code]),
             *_health(whole.get("outlook") or [], names[code]),
-            *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
+            *blocks], ["service_area_kommune", *(["kommune"] if whole else []), *(["service_production_kommune"] if own else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else []), *([f"service_production/{code[:2]}.json"] if own else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))
         note = _planning_note(area, line)
@@ -1315,6 +1368,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     counted = _documents(pages, documents, {s["section_id"] for x in areas for s in x["sections"]})
     _lists_of_documents(pages, documents)
     _service_areas(pages, areas)
+    _production(pages)
     _kommuner(pages, areas, services["kommuner"])
     _ministries(pages)
     _service_types(pages, areas)

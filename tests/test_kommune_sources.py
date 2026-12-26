@@ -25,7 +25,7 @@ def test_the_file_holds_addresses_and_nothing_from_the_pages():
 @pytest.mark.parametrize(("change", "why"), [
     ({"url": "http://www.oslo.kommune.no/innsyn/"}, "address"), ({"url": "javascript:alert(1)"}, "address"), ({"found_on": None}, "address"),
     ({"url": "https://a:b@oslo.kommune.no/"}, "address"), ({"region_code": "301"}, "kommune or kind"), ({"kind": "people"}, "kommune or kind"),
-    ({"read_on": "i dag"}, "day"), ({"title": "Sak om en person"}, "fields"),
+    ({"read_on": "i dag"}, "day"), ({"title": "Sak om en person"}, "fields"), ({"stopped_by": "noe annet"}, "fields"),
 ])
 def test_a_line_that_is_not_two_public_addresses_and_a_day_is_refused(change, why):
     assert step.fault(GOOD) is None and step.fault({**GOOD, **change}) == why
@@ -41,7 +41,7 @@ def test_the_kommune_gets_its_own_link_and_one_without_a_line_gets_none(tmp_path
     found = api.kommuner_of(api.open_readonly(load(build.write(tmp_path / "builds"), tmp_path / "served")))
     (own,) = found["0301"]["own_sources"]
     assert own == {"kind": "meetings", "url": "https://prod01.elementscloud.no/publikum/1/Dmb", "found_on": GOOD["found_on"], "read_on": "2026-12-24",
-                   "review_status": "unreviewed", "closed_to_programs": True}
+                   "review_status": "unreviewed", "stopped_by": "system"}
     assert all(whole["own_sources"] == [] for code, whole in found.items() if code != "0301") and len(found) > 1
 
 
