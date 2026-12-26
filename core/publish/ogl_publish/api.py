@@ -2246,6 +2246,122 @@ def notice_texts(request: Request) -> Answer:
     return Answer(notice_texts_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=NOTICE_TEXTS_SAY, caveats=(NOTICE_TEXTS_ARE,))
 
 
+# A topic a member of a kommunestyre chooses (issue #753): SSB's figures for it, where a kommune stands among those of its size, and what a language model asks and proposes. The texts
+# are drafts of kind proposal in model_text, found by their id: topic-ask-<figure>-<high|low> (the question first, then what can lie behind the figure),
+# topic-way-<topic>-<kind>-<what|for|against> and topic-decides-<topic>.
+TOPIC_ID, TOPIC_ASK_ID, TOPIC_WAY_ID, TOPIC_DECIDES_ID = "topic-", "topic-ask-", "topic-way-", "topic-decides-"
+TOPIC_SIDES, TOPIC_WAYS, TOPIC_WAY_PARTS = ("high", "low"), ("anew", "together", "offer", "money"), ("what", "for", "against")
+TOPICS_ARE = ("The topics are this project's own division of KOSTRA functions and laws. The figures are SSB's key figures (KOSTRA), which the kommuner report themselves; where own_arithmetic is true, this project divided "
+              "the figure by the residents. A kommune is compared with the kommuner in the same of five groups of size, which are this project's and not SSB's. That a figure is lower or higher than in nine of ten of them is no "
+              "judgement and no ranking: need, distances, age and how accounts are kept count too, and in a small kommune a few people move a figure much from one year to the next. A figure that cannot be right, "
+              "such as a share above 100 per cent, is shown as SSB has it, is marked doubtful and is compared with nothing. Without a figure means that SSB has none, not that it is zero.")
+TOPIC_TEXTS_ARE = ("What kommunestyret decides, the questions beside a figure, and the ways to go with what speaks for and against, are written by a language model before the build, on the sections they cite, and are not "
+                   "reviewed by anyone. They are written for every kommune and not for one: the model has not read the kommune's own papers. A question is shown where the figure is among the highest or lowest for kommuner of the size. "
+                   "No way is ranked or called the best. People decide.")
+TOPIC_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables on topics this project has defined; the texts are a language model's, carry their own mark and are unreviewed"}
+TOPIC_TABLES = ("topic", "topic_figure", "topic_figure_size", "topic_figure_kommune", "kommune_population", "model_text", "section", "document")
+
+
+def has_topics(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "topic_figure")
+
+
+def topic_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return tuple(t for t in TOPIC_TABLES if _has_table(db, t))
+
+
+def topic_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    with_text = _has_table(db, "model_text") and db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', (TOPIC_ID + "%",)).fetchone()
+    return (TOPICS_ARE, *((TOPIC_TEXTS_ARE,) if with_text else ()))
+
+
+def _topic_residents(db: sqlite3.Connection) -> dict[str, tuple[str, int, str]]:
+    return {r["region_code"]: (r["region_name"], r["residents"], r["year"]) for r in db.execute("SELECT * FROM \"kommune_population\" WHERE group_id = 'group:age:all' AND series = 'registered'")}
+
+
+def topics_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """Every topic with its figures for the country and per group of size, its laws, and what a language model wrote for it."""
+    texts = _drafts_named(db, TOPIC_ID) if _has_table(db, "model_text") else {}
+    laws = {r["id"]: dict(r) for r in db.execute('SELECT id, title, short_title FROM "document" WHERE id IN (SELECT value FROM "topic", json_each("topic".laws))')}
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for r in db.execute('SELECT * FROM "topic_figure_size" ORDER BY figure_id, size'):
+        groups.setdefault(r["figure_id"], []).append({k: r[k] for k in r.keys() if k != "figure_id"})
+    functions = {t["id"]: json.loads(t["functions"]) for t in db.execute('SELECT id, functions FROM "topic"')}
+
+    def text(key: str) -> dict[str, Any] | None:
+        return {"claims": texts[key]["claims"], **texts[key]["marked"]} if key in texts else None
+
+    def figure(r: sqlite3.Row) -> dict[str, Any]:
+        cell = ssbexact.spending(_ANY, functions[r["topic_id"]], "net", r["year"], 0) if r["contents_code"] == "KOSbelop0000" else ssbexact.topic_figure(_ANY, r["table_number"], r["contents_code"], r["dimension_value"], r["year"])
+        return {**{k: r[k] for k in ("id", "label", "unit", "decimals", "table_number", "year", "country", "kommuner", "table_updated")}, "country_years": json.loads(r["country_years"]), "own_arithmetic": bool(r["own_arithmetic"]), "exact": _for_any(cell),
+                "sizes": groups.get(r["id"], []), "ask": {side: found for side in TOPIC_SIDES if (found := text(f"ask-{r['id']}-{side}"))}}
+
+    figures: dict[str, list[dict[str, Any]]] = {}
+    for r in db.execute('SELECT * FROM "topic_figure" ORDER BY ordinal'):
+        figures.setdefault(r["topic_id"], []).append(figure(r))
+    out = []
+    for t in db.execute('SELECT * FROM "topic" ORDER BY ordinal'):
+        ways = []
+        for kind in TOPIC_WAYS:
+            parts = {part: text(f"way-{t['id']}-{kind}-{part}") for part in TOPIC_WAY_PARTS}
+            if all(parts.values()):   # all three have the same mark: steps/modeltext.py holds it
+                ways.append({"id": kind, **{part: parts[part]["claims"] for part in TOPIC_WAY_PARTS}, **texts[f"way-{t['id']}-{kind}-what"]["marked"]})
+        out.append({**{k: t[k] for k in ("id", "label", "covers", "service_area_id")}, "functions": functions[t["id"]], "laws": [laws[law] for law in json.loads(t["laws"]) if law in laws],
+                    "figures": figures.get(t["id"], []), "decides": text(f"decides-{t['id']}"), "ways": ways})
+    people = _topic_residents(db)
+    return {"topics": out, "sizes": [words for _, words in country.SIZES], "residents_year": max((y for _, _, y in people.values()), default=None)}
+
+
+def topic_kommuner_of(db: sqlite3.Connection, topic: str) -> dict[str, Any] | None:
+    """One topic, kommune by kommune, in the order of the number: ``values`` has a figure's value, its place and whether it is doubtful."""
+    if not db.execute('SELECT 1 FROM "topic" WHERE id = ?', (topic,)).fetchone():
+        return None
+    people, rows = _topic_residents(db), {}
+    for r in db.execute('SELECT * FROM "topic_figure_kommune" WHERE topic_id = ? ORDER BY region_code, figure_id', (topic,)):
+        if r["region_code"] in people:
+            residents = people[r["region_code"]][1]
+            row = rows.setdefault(r["region_code"], {"region_code": r["region_code"], "region_name": r["region_name"], "residents": residents, "size": country.size_of(residents), "values": {}})
+            if r["value"] is not None:
+                row["values"][r["figure_id"]] = [r["value"], r["place"], bool(r["doubtful"])]
+    return {"topic": topic, "kommuner": list(rows.values())}
+
+
+def kommune_topics_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, dict[str, Any]]:
+    """Every figure of the topics for one kommune (or for all, each by its number), with the years before."""
+    where, args = ("WHERE region_code = ?", (code,)) if code is not None else ("", ())
+    people, found = _topic_residents(db), {}
+    for r in db.execute(f'SELECT * FROM "topic_figure_kommune" {where} ORDER BY region_code, figure_id', args):
+        if r["region_code"] in people:
+            residents = people[r["region_code"]][1]
+            row = found.setdefault(r["region_code"], {"region_code": r["region_code"], "region_name": r["region_name"], "residents": residents, "size": country.size_of(residents), "figures": {}})
+            row["figures"][r["figure_id"]] = {"value": r["value"], "place": r["place"], "place_before": r["place_before"], "doubtful": bool(r["doubtful"]), "years": json.loads(r["years"])}
+    return found
+
+
+def topics(request: Request) -> Answer:
+    """The topics a member of a kommunestyre can choose, with SSB's figures for them (issue #753)."""
+    if not has_topics(request.db):
+        raise ApiError(404, "this build has no figures for topics")
+    return Answer(topics_of(request.db), topic_tables(request.db), statements=TOPIC_STATEMENTS, caveats=topic_caveats(request.db))
+
+
+def topic_kommuner(request: Request) -> Answer:
+    """One topic, kommune by kommune."""
+    found = topic_kommuner_of(request.db, request.path_args["id"]) if has_topics(request.db) else None
+    if found is None:
+        raise ApiError(404, f"no topic {request.path_args['id']!r} in this build")
+    return Answer(found, topic_tables(request.db), statements=TOPIC_STATEMENTS, caveats=(TOPICS_ARE,))
+
+
+def kommune_topics(request: Request) -> Answer:
+    """Every topic's figures for one kommune."""
+    code = request.path_args["code"]
+    found = kommune_topics_of(request.db, code) if has_topics(request.db) else {}
+    if code not in found:
+        raise ApiError(404, f"no kommune {code!r} has figures for the topics in this build")
+    return Answer(found[code], topic_tables(request.db), statements=TOPIC_STATEMENTS, caveats=(TOPICS_ARE,))
+
+
 LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
              "the reverse. That a link is dead does not say that the page, the form or the duty is withdrawn: the address is the one the source gives. "
              "Only an answer of 404 or 410 is called dead. refused means that the site does not let a program look, not that the link is dead. lovdata.no is never asked.")
@@ -3347,6 +3463,13 @@ NORWEGIAN: dict[str, str] = {
     BACKGROUND_TEXTS_ARE: ("Spørsmålene til statsråden, og hva som taler for og mot hver handlemåte, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                            "Teksten er den samme for alle paragrafer. Et spørsmål blir bare foreslått ved siden av det dataene ikke sier om paragrafen. Rekkefølgen er ikke en rangering, og ingen partier får råd. "
                            "Det er mennesker som bestemmer."),
+    TOPICS_ARE: ("Temaene er prosjektets egen inndeling av KOSTRA-funksjoner og lover. Tallene er SSBs nøkkeltall (KOSTRA), som kommunene selv rapporterer. Der det står at vi har regnet, har vi delt tallet på antall innbyggere. "
+                 "Kommunen er sammenlignet med kommunene i samme av fem størrelsesgrupper. Gruppene er prosjektets, ikke SSBs. At et tall er lavere eller høyere enn i ni av ti av dem, er ingen dom og ingen rangering: "
+                 "Behov, avstander, alder og måten regnskapet føres på betyr også noe, og i en liten kommune kan noen få personer flytte tallet mye fra år til år. Et tall som ikke kan stemme, for eksempel over 100 prosent, "
+                 "vises slik SSB har det, er merket, og er ikke sammenlignet med noe. At et tall mangler, betyr at SSB ikke har det, ikke at det er null."),
+    TOPIC_TEXTS_ARE: ("Hva kommunestyret bestemmer, spørsmålene ved siden av et tall og veiene videre med hva som taler for og mot, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
+                      "Teksten er skrevet for alle kommuner og ikke for én: KI har ikke lest kommunens egne saker. Et spørsmål vises der tallet er blant de høyeste eller laveste for kommuner på samme størrelse. "
+                      "Rekkefølgen er ikke en rangering, og ingen vei er pekt ut som best. Det er mennesker som bestemmer."),
     NOTICE_TEXTS_ARE: ("Hva som taler for og mot hver handlemåte når en paragraf bak et skjema er endret, og spørsmålene til etaten, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
                        "Ingen har validert det. Teksten er den samme for alle endringer. Den er ikke med i varselet til kunden og sier ikke hva en kunde må gjøre. Rekkefølgen er ikke en rangering. Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
@@ -3805,6 +3928,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SERVICE_IDEAS_ARE: "Ideene er skrevet av KI og ikke validert, og det som virket ett sted, trenger ikke å virke et annet.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
     BACKGROUND_TEXTS_ARE: "Spørsmålene og hva som taler for og mot, er skrevet av KI og ikke validert av noen.",
+    TOPICS_ARE: "Tallene er SSBs, størrelsesgruppene er prosjektets, og høyt eller lavt er ingen dom over kommunen.",
+    TOPIC_TEXTS_ARE: "Spørsmålene og hva som taler for og mot, er skrevet av KI for alle kommuner og ikke validert av noen.",
     NOTICE_TEXTS_ARE: "Hva som taler for og mot, og spørsmålene til etaten, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
@@ -3965,6 +4090,10 @@ ROUTES: tuple[Route, ...] = (
           kommuner, (), SIDE_BY_SIDE_TABLES),
     Route("/v1/kommuner/{code}", "One kommune as a whole: SSB's key figures of its economy beside the country's, and its residents today and projected",
           kommune, (), KOMMUNE_TABLES),
+    Route("/v1/topics", "The topics a member of a kommunestyre can choose: SSB's key figures for the country and for kommuner of each size, the laws, and what a language model asks and proposes, "
+          "unreviewed (issue #753)", topics, (), TOPIC_TABLES),
+    Route("/v1/topics/{id}/kommuner", "One topic, kommune by kommune: each figure and where it stands among kommuner of the same size, which is no ranking (issue #753)", topic_kommuner, (), TOPIC_TABLES),
+    Route("/v1/kommuner/{code}/topics", "Every topic's figures for one kommune, five years where SSB has them (issue #753)", kommune_topics, (), TOPIC_TABLES),
     Route("/v1/sections/{id}/service-areas", "The service areas the project has linked from a section", section_service_areas, (), SERVICE_TABLES),
     Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
           ("storting_case_decision", "storting_case")),

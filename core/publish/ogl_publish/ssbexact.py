@@ -94,6 +94,13 @@ def key_figure(region: str, figure: str, year: str, value: float) -> dict[str, A
             "value": value, "rows": 1}
 
 
+def topic_figure(region: str, table: str, contents: str, choice: str | None, year: str) -> dict[str, Any]:
+    """One key figure of a topic for the five years to ``year``. ``choice`` is the value of the key figure table's own variable. No value is given: the reader sees several years."""
+    years = ",".join(str(int(year) - back) for back in range(4, -1, -1))
+    return {"label": f"Tallet de siste årene, til {year}", "value": None, "rows": 5,
+            "url": _address(table, [("valueCodes[KOKkommuneregion0000]", region), *([("valueCodes[KOKartkap0000]", choice)] if choice else []), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", years)])}
+
+
 def maintenance(region: str, year: str, value: float) -> dict[str, Any]:
     """What the kommune spent on maintenance per square metre of the buildings it owns, in kroner."""
     return {"label": f"Vedlikehold per kvadratmeter, {year}", "value": value, "rows": 1,
