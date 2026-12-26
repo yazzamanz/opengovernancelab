@@ -197,7 +197,7 @@ async function one(code) {
     kommuneSummary(k), twoTraps(),
     el("section", {}, el("h2", {}, "Kartet"), map.node),
     rows.length ? el("section", { class: "fk-list" }, el("h2", {}, "Sted for sted"), el("p", {}, "Trykk på et navn for å se hva hvert kart sier."), GROUPS.map(([name, about], i) => { const own = rows.filter(p => order(p) === i);
-      return own.length ? el("details", { class: "more", open: own.length <= 8 && i < 3 ? "" : null }, el("summary", {}, name + " (" + number(own.length) + ")"), el("p", { class: "soft" }, about), table(own)) : null; })) : null,
+      return own.length ? el("details", { class: "more", open: !i || own.length <= 8 && i < 3 ? "" : null }, el("summary", {}, name + " (" + number(own.length) + ")"), el("p", { class: "soft" }, about), table(own)) : null; })) : null,
     k.lost.length ? el("section", {}, el("h2", {}, "Mangler på kartet"), el("p", {}, "Disse står i registrene, men vi fant ikke adressen. Vi vet derfor ikke om de ligger i en faresone."), el("ul", {}, k.lost.map(p => el("li", {}, p.name + " (" + KINDS[p.kind][0] + ")")))) : null,
     aiPart(texts), yardstick(), el("p", {}, link("kommune/" + enc(k.code), "Gå til siden om " + k.name), " · ", link("farekart", "Se hele landet")), sourceList(k));
   foot(build, texts, sourcesAsProvenance(k));
