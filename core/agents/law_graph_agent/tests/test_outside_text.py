@@ -170,7 +170,7 @@ def test_a_mark_is_of_the_whole_name():
 def test_every_line_of_the_list_says_why():
     assert not set(NAMES_HELD) & set(NAMES_READ) and all(len(why) > 20 for why in NAMES_HELD.values())
     for key, (why, marks) in NAMES_READ.items():
-        assert why[:3] in ("a: ", "b: ", "c: ", "o: ", "n: ") and len(why) > 6 and marks and key.startswith(("law:", "forskrift:")), key
+        assert why[:3] in ("a: ", "b: ", "c: ", "o: ", "n: ") and len(why) > 6 and marks and key.startswith(("law:", "forskrift:", "prop:", "ot_prp:", "innst:")), key
 
 
 def _held_for_a_name_alone(item: tuple[str, str]) -> list[str]:

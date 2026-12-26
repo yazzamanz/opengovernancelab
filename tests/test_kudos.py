@@ -6,6 +6,7 @@ from __future__ import annotations
 import gzip
 import io
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -398,3 +399,43 @@ def test_every_record_without_a_remark_says_why_also_one_kept_from_before_and_th
     before = [{**whole[0], "passages": [], "headings_elsewhere": 0, "headings_that_name_a_person": 0}]  # as the copy of 25 Dec 2026 holds it
     manifest, records = run(tmp_path / "c", server(ROWS[:1])[0], before=before)
     assert [r["no_remarks"] for r in records] == ["no_section_headings"] and manifest["without_remarks"] == {"no_section_headings": 1}
+
+
+# An author cited by surname alone (issue #656). The names are made up, but for those on the list of allowed names.
+@pytest.mark.parametrize("text", [
+    "Se Testesen (2010) s. 400.", "Jf. Testesen og Prøvesen: Arverett (2017) side 400.", "Jf. Testesen: Tilbakekall (2009) side 100.", "Se Testesen: Personretten (Oslo, 1959) side 69.",
+    "Jf. Testesen, Obligasjonsrett, 2. utgave på side 350.", "Jf. Testesen s. 111.", "Se Testesen mfl. s. 795.", "Jf. Testesen/Prøvesen, Kjøpsloven 1988, 1995, s. 97.",
+    "Se Testesen «Konkurs» 2009 side 231.", "Se Testesen og Prøvesen Adopsjonsloven med kommentarer s. 348.", "Se Testesen m.fl. Inkassoloven Kommentarutgave.", "Jf. Testesen: Personretten.",
+    "Professorene Testesen (DN, 12. mai 2016) hevder dette.", "Jf. Lødrup og Testesen: Arverett (2017) side 400."])
+def test_a_surname_with_a_year_or_a_work_is_held_back_until_someone_has_read_it(text):
+    assert people.authors(text) and people.names_a_person(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Jf. Utvalget (2010) og Departementet (2012).", "Se Losloven (2014) og Ot.prp. nr. 90 (2003-2004) side 432.", "Avgjørelsen i Rt. 1985 side 475 viser det.", "Jf. NOU 2001: 32 Bind A s. 579.",
+    "Av meldingen på s. 387 fremgår det.", "Kystverket (2009) har sagt det.", "Jf. Lundutvalget side 98.", "Jf. Straffelovkommentaren I side 396.",
+    "Veileder: Hvordan kommunene kan bygge boliger (2026)", "Modell: Tilgjengelige boliger for eldre (2022)"])
+def test_a_law_a_report_a_body_or_an_opening_word_is_no_author(text):
+    assert not people.authors(text) and not people.names_a_person(text)
+
+
+# The three remarks of issue #656 (Prop. 107 L (2017–2018), pages 290, 298 and 304), as far as the citations go.
+@pytest.mark.parametrize("text, names", [
+    ("jf. blant annet Lødrup og Asland: Arverett (2017) side 400.", {"Lødrup", "Asland"}),
+    ("jf. Hambro: Tilbakekall (2009) side 100.", {"Hambro"}),
+    ("Se om dette blant annet Lødrup og Asland: Arverett (2017) side 231–235.", {"Lødrup", "Asland"})])
+def test_the_authors_the_bills_cite_that_someone_has_read_stand_as_the_bill_gives_them(text, names, monkeypatch):
+    assert people.authors(text) == names and not people.names_a_person(text)
+    kept = {"heading": "Til § 24", "under": [], "page": 1, "text": text, "paragraphs_left_out": 0}
+    [only] = bills.cleaned({"id": "x", "passages": [kept], "headings_that_name_a_person": 0})["passages"]
+    assert only["text"] == text and only["paragraphs_left_out"] == 0
+    monkeypatch.setattr(people, "NAMES_READ", {})  # without their lines on the list, each is held back
+    assert people.names_a_person(text)
+
+
+def test_a_read_author_does_not_open_for_another_form_of_the_name():
+    assert people.names_a_person("Jf. saken Hambro mot Norge.") and people.names_a_person("Se Kari Hambro (2009).")
+
+
+def test_a_name_that_is_allowed_is_not_asked_for_as_an_author():
+    assert not people.names_a_person("Se Testesen (2010).", re.compile("Testesen"))

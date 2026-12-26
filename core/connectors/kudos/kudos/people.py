@@ -2,17 +2,22 @@
 
 The ministry's remarks seldom name anyone: a party in a case, an author of a textbook, a member of a committee. The test is a
 given name followed by a word with a capital, or a party in a case, in one of the forms cases are cited in (``_FORMS``). It
-lets bodies, places and foreign words through, and cannot promise to catch a rare given name or a surname alone.
+lets bodies, places and foreign words through, and cannot promise to catch a rare given name, or a surname alone with no year
+or work beside it.
+
+**An author cited by surname** with a year or a work (``_CITED``) is held back until someone has read the name and given it a
+line in ``NAMES_READ``, the one list of names that may be shown. The list holds marks, never the names.
 
 **A name in the place of a party is taken for a person's unless ``_NO_PRIVATE_PARTY`` has it.** That list holds states, bodies,
 companies, trade marks and places, so no private name has to stand in this file. A company it lacks is held back until someone
-has read it and added it. Letters alone ("A mot Norge", "I.M. mot Frankrike") name nobody. Authors of published works are not
-looked for here (issue #656). The official title of a statute stays whole (``_STATUTE_TITLE``). Committees' recommendations (the connector ``stortinget``) are held to the same rule.
+has read it and added it. Letters alone ("A mot Norge", "I.M. mot Frankrike") name nobody. The official title of a statute stays whole (``_STATUTE_TITLE``). Committees' recommendations (the connector ``stortinget``) are held to the same rule.
 """
 
 from __future__ import annotations
 
 import re
+
+from law_graph_agent.private_persons import NAMES_READ, mark_of
 
 GIVEN_NAMES = frozenset("""
 aage adam agnes aksel aleksander alexander alf alice ali amalie anders andreas ane anette anita ann anna anne annette anniken anton antonio are arild arne arnfinn arnt arve asbjørn ask asle aslak
@@ -44,6 +49,7 @@ _COMPANIES = ("Actif|Adidas|Airtours|Allseas|Anheuser-Busch|Arthur et Félicie|B
               "Hartwall|Hauck|Heidelberger Bauchemie|Henkel|Impala|Jernbanebetenkningen|La Mer Technology|Le Chef DE CUISINE|Leidseplein Beheer|Levi Strauss|Libertel|Linde|Lindt|L‘Oréal|Malaysia Dairy|Matratzen Concord|Max Manus|Merck|Minimax|Paranova|Peak Holding|Pedagogisk-Psykologisk Distriktssenter|"
               "Philips|Postkantoor|Rolex|Sabel|Safariland|Sebago|Selsøyvik Havbruk|Senior|Shell|Shield Mark|Søtt & Salt|Tine|Tre Traktörer|Upjohn|Van Doren|Vitafruit|Windsurfing Chiemsee|Zino Davidoff")
 _PLACES = "Bremanger|Dublin|Eigersund|Elverum|Engebø|Fosen|Fusa|Kamskjell|Korssjøfjell|Kårstø|Mortensrud|Selbu|Storskog|Sunnfjord|Tampa|Torghatten|Vangestadmyra|World Trade|Østmarka"
+_AUTHOR_OF = "b: author"  # the lines of ``NAMES_READ`` that are about authors of published works
 _CASE_WORD = r"(?:saken|saka|sakene|dommen|dommene|kjennelsen|avgjørelsen)"
 _NO_PRIVATE_PARTY = re.compile(rf"(?<!\w)(?:{_STATES}|{_BODIES}|{_COMPANIES.replace('.', '[.]')}|{_PLACES})(?=\W|$|s?{_CASE_WORD}\b)")
 # What is done against someone, and words that open a sentence before a case: "Etterretningsaktivitet mot Norge", "Sak C-1/02".
@@ -79,6 +85,57 @@ _FORMS = tuple(re.compile(form) for form in (
 _COMPLAINT = re.compile(r"\b(?:klagen|klager|klageren|saksøker|saksøkeren) [A-ZÆØÅ][a-zæøåéüö]+ [A-ZÆØÅ][a-zæøåéüö]+")
 
 
+# An author cited by surname alone (issue #656): one or more surnames, then a year or a work. "Testesen (2010)", "Testesen og Prøvesen:
+# Arverett (2017)", "Testesen, Obligasjonsrett, 2. utgave", "Testesen s. 111". Such an author may stand once someone has read the name:
+# ``law_graph_agent.private_persons.NAMES_READ``, the one list of names that may be shown.
+_SURNAME = rf"{_CAPITAL}[a-zß-öø-ÿčćšžł]+(?:-{_CAPITAL}[a-zß-öø-ÿčćšžł]+)*"
+_AND = r"(?: og | and | ?& ?|/)"
+_JOIN = rf"(?:{_AND}|, (?={_SURNAME}(?:, {_SURNAME})*{_AND}{_SURNAME}))"  # a comma joins names only in a list that ends in "og"
+_ET_AL = r"(?: (?:m\. ?fl\.|mfl\.|med flere|et al\.?))"
+_YEAR = r"(?:19|20)\d\d"
+_PAGE = r"(?:(?:på )?(?:s\.|side) ?\d)"
+_EDITION = r"(?:\d{1,2}\. ?(?:utg|utgave|utgåve|utgåva|oppl)\b|utgave\b)"
+_IN_YEAR = rf"\((?:{_EDITION}[^()]{{0,30}}?|[A-ZÆØÅ][A-Za-zÆØÅæøå]{{1,20}},? (?:\d{{1,2}}\. [a-z]+ )?)?{_YEAR}\)"  # "(2010)", "(Oslo, 1959)", "(DN, 12. mai 2016)"
+_SHOWS = rf"(?:{_IN_YEAR}|{_PAGE}|{_EDITION})"  # what shows that a work is cited
+_TITLE_WORD = rf"{_CAPITAL}[\w-]*?(?:rett|retten|loven|lova|kommentar\w*|prosess\w*)\b"
+_REST = r"(?:(?![.;!?] +[A-ZÆØÅ])[^;\n])"  # the rest of the sentence
+_LEAD = r"(?:[Jj]f[r]?\.|[Ss]e|[Ss]jå|alia|annet|dessuten|også|eksempel|hos)"
+_AUTHORS = rf"(?<![\w-])(?<!: )(?P<names>{_SURNAME}(?:{_JOIN}{_SURNAME})*){_ET_AL}?"  # after "Testesen: " stands the title
+_SEVERAL = rf"(?<![\w-])(?P<names>{_SURNAME}(?:(?:{_JOIN}{_SURNAME})+{_ET_AL}?|{_ET_AL}))"  # these need no comma before the title
+_TITLE = rf"[«\"']?{_CAPITAL}{_REST}{{0,130}}?"
+_CITED = tuple(re.compile(form) for form in (
+    rf"{_AUTHORS},? {_IN_YEAR}",
+    rf"{_AUTHORS},? (?:jf\. )?{_PAGE}",
+    rf"{_AUTHORS}(?: ?:|,) {_TITLE}{_SHOWS}",
+    rf"{_SEVERAL} {_TITLE}{_SHOWS}",
+    rf"{_SEVERAL} {_TITLE_WORD}",
+    rf"{_AUTHORS} i {_TITLE}{_EDITION}",
+    rf"{_AUTHORS},? [«\"']{_CAPITAL}[^»\"'.]{{1,60}}[»\"'],? {_YEAR}",
+    rf"{_LEAD} {_AUTHORS} ?: [«\"']?{_CAPITAL}",
+    rf"{_AUTHORS}(?: ?:|,) [«\"']?{_TITLE_WORD}",
+))
+# What stands there and is no surname: a law, a report, a register, a body, a word that opens a sentence.
+_NO_SURNAME = re.compile(
+    r"(?i:\w*(?:lov|lova|loven|forskrift(?:en|a)?|utvalget|utvalet|utvalg|utgreiinga|utredningen|rapport(?:en)?|meldinga|meldingen|verket|konvensjon(?:en)?|direktiv(?:et)?|forordning(?:en)?|kommentar|kommentaren|kommentarer|kommentarutgave|utgave|ombudets|\w*tilsynets|"
+    r"rett|retten|register|registeret|tidende|avtale|avtalen|foretak|boken|boka|kapittel|vedlegg|dommen|saken))|"
+    r"På|Side|Report|Marketing|Inf|Rt|Ds|Se|Jf|Prop|Ot|Innst|Meld|Dok|TemaNord|Barneloven|Oslo|Bergen|Norge|Lov|Note|Tabell|Figur|Punkt|Kapittel|Forslaget|Forslag|Utvalget|Departementet|Komiteen|Flertallet|Mindretallet|"
+    r"Veileder|Veiledning|Veiledar|Modell|Håndbok|Bruprosjektering|Strategi|Notat|Av|For|Om|Som|Ifølge|Del|Bind|Norsk|Kristelig|Rettens|Uttalelsen|Avgjørelsen|Avgjørelsene|Saksforholdet|Saksforholdene|Betraktningene|Henvisninger|Explanatory|Consumer|European|Polluter|Delutredning|Budsjettinnstilling|Högsta|Prioriteringsområde")
+
+
+def _read_authors() -> frozenset[str]:
+    return frozenset(mark for why, marks in NAMES_READ.values() if why.startswith(_AUTHOR_OF) for mark in marks.split())
+
+
+def authors(text: str) -> frozenset[str]:
+    """The surnames that are cited with a year or a work, whether or not someone has read them."""
+    out = set()
+    for form in _CITED:
+        for found in form.finditer(text):
+            out.update(name for name in re.split(rf", |{_AND}", re.sub(_ET_AL, "", found["names"]))
+                       if not (_NO_SURNAME.fullmatch(name) or _NO_NAME.fullmatch(name) or _NO_PRIVATE_PARTY.match(name)))
+    return frozenset(out)
+
+
 def parties(text: str) -> frozenset[str]:
     """The names that stand in the place of a private party in a case."""
     text = _STATUTE_TITLE.sub("…", text)
@@ -101,4 +158,6 @@ def names_a_person(text: str, allowed: re.Pattern[str] | None = None) -> bool:
         return True
     rest = _STATUTE_TITLE.sub("…", text)
     rest = allowed.sub("…", rest) if allowed else rest
+    if (found := authors(rest)) and not {mark_of(name) for name in found} <= _read_authors():
+        return True
     return any(found[1].lower() in GIVEN_NAMES and not _NO_PERSON.match(rest, found.start()) for found in _PAIR.finditer(rest))
