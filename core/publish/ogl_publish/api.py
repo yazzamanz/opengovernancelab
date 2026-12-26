@@ -1917,6 +1917,9 @@ PYRAMID_IS = ("The pyramid is every law and central regulation in the build, wit
               "and an AI model found some of them. Most of the guidance is known by title, day and address only, and tied to a law or regulation only when its title or its description in the list names it, from regjeringen.no's list of circulars and DFØ's list "
               "in Kudos, from 2016 on: the documents are not read, and nobody has checked that they still hold. regjeringen.no turns our program away, so the ministries' circulars could not be read there by the build, and new ones are not fetched. The lists are not complete, so an empty place does not mean that there is none. A form or service that names no document in the build is "
               "counted in left_out and not drawn. budget is what Stortinget granted each ministry for the newest year, and the picture gives each side its share of it. Nothing is scored or ranked.")
+PYRAMID_GROUPS_ARE = ("groups says which broad groups of people and organisations a law puts duties on or gives something, and whom a service is for, as a language model read it before the build. Each tie rests on words "
+                      "in one section, or in what our list of services says about who gets the service, and the build looks those words up. No tie is reviewed. Laws without a tie may concern a group all the same, and a law may say more "
+                      "about a group than the words shown. The number in a group is SSB's count of the people or organisations named beside it, which is not always the whole group.")
 PYRAMID_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
                       "meaning": "the ministry of a law or regulation and its basis are asserted by Lovdata's header, and a form's basis by the register; the place of guidance, services and "
                                  "forms is worked out by this project, and the ties of guidance and services are unreviewed"}
@@ -1927,7 +1930,7 @@ def pyramid(request: Request) -> Answer:
     from . import pyramid as whole
     found = whole.of(request.db, decrees_in_force(request.db))
     tables, said = _decrees_said(any(n.get("in_force_decree") for n in found["nodes"]))
-    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, *((MINISTRY_BUDGET_IS,) if found["budget"] else ()), SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, *((MINISTRY_BUDGET_IS,) if found["budget"] else ()), *((PYRAMID_GROUPS_ARE,) if found["groups"] else ()), SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
 CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
@@ -3614,6 +3617,9 @@ NORWEGIAN: dict[str, str] = {
                  "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
+    PYRAMID_GROUPS_ARE: ("Boblene rundt pyramiden viser hvilke grupper av folk og virksomheter en lov gir plikter eller rettigheter, og hvem en tjeneste er for, slik KI har lest det før siden ble bygd. Hver kobling bygger på ord "
+                         "i én paragraf, eller i det tjenestelisten vår sier om hvem som får tjenesten, og et program har sjekket at ordene står der. Ingen har validert koblingene. En lov uten kobling kan gjelde en gruppe "
+                         "likevel, og en lov kan si mer om gruppen enn ordene som vises. Tallet på en gruppe er SSBs tall for dem som er nevnt ved siden av, og det er ikke alltid hele gruppen."),
     PYRAMID_IS: ("Pyramiden viser alle lover og sentrale forskrifter i bygget, med veiledningen, tjenestene og skjemaene som er knyttet til dem, i lag og med én side per departement. "
                  "Departementet for en lov eller forskrift er det Lovdata oppgir; står det flere der, er dokumentet tegnet hos det første. Tjenester og skjemaer er lagt "
                  "hos departementet for dokumentene de viser mest til. Det har prosjektet regnet ut. Veiledning er lagt hos departementet som har utgitt den, eller som utgiveren hører til i statsbudsjettet for 2026. "
@@ -3951,6 +3957,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",
+    PYRAMID_GROUPS_ARE: "KI har lest hvilke grupper lovene og tjenestene gjelder; koblingene er ikke validert, og listen er ikke komplett.",
     PYRAMID_IS: "Lovdata oppgir departementet for lover og forskrifter; resten har prosjektet plassert, og ingen har kontrollert om veiledningen fortsatt gjelder.",
     NOT_LEGAL_ADVICE: "Dette er lest av et program, og er ikke juridisk rådgivning eller en uttalelse om gjeldende rett.",
     CURRENT_LAW_ONLY: "Bare gjeldende lover, noen ikke i kraft ennå, og sentrale forskrifter er med; mangler noe, er det ikke dermed opphevet.",

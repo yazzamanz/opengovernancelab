@@ -5,7 +5,7 @@
   #xp{--line:light-dark(#d9dde2,#2c3e5a);
    --bg:light-dark(#f3f6fa,#050d1c);--bg2:light-dark(#ffffff,#0b1a30);--panel:light-dark(#ffffffe8,#101f36e8);--solid:light-dark(#fff,#101f36);
    --accent2:var(--accent-strong);--on:var(--on-accent);
-   --law:light-dark(#0062ba,#56c8ff);--reg:light-dark(#6a4bb0,#b39cf0);--svc:light-dark(#d4520f,#ff9a62);--chg:light-dark(#b3251e,#ff8a80);}
+   --law:light-dark(#0062ba,#56c8ff);--reg:light-dark(#6a4bb0,#b39cf0);--svc:light-dark(#d4520f,#ff9a62);--chg:light-dark(#b3251e,#ff8a80);--duty:light-dark(#a3216f,#f58ac4);--gives:light-dark(#0b7f86,#5fd6d8);}
   #xp *{box-sizing:border-box;min-width:0}
   /* The page's own element rules stop at the view's edge. */
   #xp a{text-underline-offset:3px}
@@ -114,6 +114,9 @@
   #xp #xp-ppanel th{font-weight:600}
   #xp #xp-ppanel .num{text-align:right;font-variant-numeric:tabular-nums}
   #xp #xp-ppanel td .lnk{min-height:36px}
+  #xp .xdot.striped{background-image:repeating-linear-gradient(135deg,transparent 0 2px,var(--bg2) 2px 3px)}
+  #xp .gwords{margin:2px 6px 10px;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+  #xp .gwho{list-style:none;margin:0 0 8px;padding:0}
   #xp #xp-ppanel .pshare{display:block;color:var(--soft)}
   #xp #xp-table td .lnk,#xp #xp-table th .lnk{min-height:28px}
   @media(max-width:900px){#xp{overflow:auto}#xp #xp-app{position:static;display:block}#xp #xp-pyramid{display:block}#xp #xp-table{overflow:visible}#xp #xp-pbody{display:block}#xp #xp-pstage{height:62vh;min-height:360px}#xp #xp-pcanvas{touch-action:pan-y}#xp #xp-pside-panel{margin:12px;overflow:visible}#xp .news{flex-wrap:wrap;height:auto;min-height:44px}#xp .news>b{flex:1 0 100%;height:38px}#xp .tick{flex:1 0 100%;order:3;padding:7px 0}#xp .news .hear{height:38px}}

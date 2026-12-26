@@ -46,11 +46,11 @@ const pyramidWindow = (() => {
     return [];
   }
   // The part that is filled when the answers are here.
-  function aiPart(n, up, down) {
+  function aiPart(n, up, down, who) {
     const inside = el("div", {}, el("p", { class: "xnote", role: "status" }, "Henter …"));
-    const fill = () => byAi(n, up, down).then(parts => inside.replaceChildren(...(parts.length ? parts : [el("p", {}, "Vi har ingen KI-analyse av " + NONE[n.t] + " ennå.")]))).catch(() => inside.replaceChildren(notFetched("KI-analysen", fill)));
+    const fill = () => byAi(n, up, down).then(parts => inside.replaceChildren(...(parts.length ? parts : [el("p", {}, "Vi har ingen " + (who ? "annen " : "") + "KI-analyse av " + NONE[n.t] + " ennå.")]))).catch(() => inside.replaceChildren(notFetched("KI-analysen", fill)));
     fill();
-    return el("section", { class: "xai", "aria-labelledby": "xp-wai" }, el("h2", { id: "xp-wai" }, "Hva KI har funnet"), inside);
+    return el("section", { class: "xai", "aria-labelledby": "xp-wai" }, el("h2", { id: "xp-wai" }, "Hva KI har funnet"), who || null, inside);
   }
   return { aiPart };
 })();
