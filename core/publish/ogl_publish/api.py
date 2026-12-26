@@ -310,19 +310,19 @@ MINISTRY_PARTS = ("budget", "staff", "lines", "audits", "brief")
 def ministry_pages(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     """What a ministry's page shows beside its laws (issue #634), by ministry: budget, staff, lines, audits and the brief a model wrote. A part the build lacks is None."""
     rows = ministry_figures.rows_of(db)
-    briefs = {r["ministry"]: {f: r[f] if f in ("written_on", "review_status", "mark") else json.loads(r[f]) for f in (*_BRIEF, *ministrybrief.MORE)}
+    briefs = {r["ministry"]: {f: r[f] if f in ("written_on", "review_status", "mark") else json.loads(r[f]) for f in (*_BRIEF, *ministrybrief.MORE)} | {"edited_on": r["edited_on"]}
               for r in db.execute(f'SELECT * FROM "{ministrybrief.KIND}"')} if _has_table(db, ministrybrief.KIND) else {}
     held = {name: rows(name) for name in ministry_figures.TABLES}   # read once for all sixteen
     return {m: {**ministry_figures.landing_of(held.get, m), "brief": briefs.get(m)} for m in ministry_figures.MINISTRIES}
 
 
 def ministry_in_short(page: Mapping[str, Any] | None) -> dict[str, Any]:
-    """What the list of ministries says of one: the budget, the staff, the strongest grade of criticism, and the headline of the brief."""
+    """What the list of ministries says of one: the budget, the staff, the number of audits, and the headline of the brief. No grade: that is the audit's."""
     if page is None:
         return {"budget": None, "fte": None, "audits": None, "headline": None}
     budget, staff, audits, brief = page["budget"], page["staff"], page["audits"], page["brief"]
     return {"budget": budget and {k: budget[k] for k in ("year_before", "year", "before", "now")}, "fte": staff and staff["fte"][max(staff["fte"])],
-            "audits": None if audits is None else {"read": len(audits), "sharpest": sum("sterkt kritikkverdig" in a["own_grades"] for a in audits)},
+            "audits": None if audits is None else {"read": len(audits)},
             "headline": brief and {**brief["headline"], "mark": brief["mark"]}}
 
 

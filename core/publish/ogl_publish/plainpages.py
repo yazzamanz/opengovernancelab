@@ -563,7 +563,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
     """What a language model has written about one kommune, or one ministry, as brief.js shows it. Every line of it has its mark in front, since a tool
     may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source, and says so."""
     facts = {f["id"]: f for f in brief["facts"]}
-    by = f"{escape(brief['generated_by']['model'])} {escape(brief['generated_by']['version'])}, {day(brief['written_on'])}"
+    by = f"{escape(brief['generated_by']['model'])} {escape(brief['generated_by']['version'])}, {day(brief['written_on'])}" + (f", endret av KI {day(brief['edited_on'])}" if brief.get("edited_on") else "")
 
     def source(fact: dict[str, Any], words: str = "") -> str:
         # A ministry's own sums give the portal's view of them as their address ("#departementer/<name>/budsjett"). On this page the same
@@ -790,6 +790,14 @@ def _quoted(passage: dict[str, Any]) -> str:
     return escape(passage["text"]) + (ul(map(escape, passage["items"])) if passage["items"] else "")
 
 
+def _overall(o: dict[str, Any] | None) -> list[str]:
+    """The audit's overall grade, as ministry.js says it (issue #709): under its own name, with the sentence that names the ministry responsible."""
+    if not o:
+        return []
+    return [p(f"Riksrevisjonens samlede vurdering av undersøkelsen: {escape(o['grade'])}"), ul(map(_quoted, o["passages"])) if o["passages"] else "",
+            "" if any(o["responsible"] in x["text"] for x in o["passages"]) else p(f"Om ansvaret står det: «{escape(o['responsible'])}»")]
+
+
 def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[str]:
     """One ministry as ministry.js shows it: the AI summary, Riksrevisjonen's findings, whom the services are for, the budget and the staff."""
     body = _brief(pages, m["brief"], name, "departementet", "tall fra denne siden") if m["brief"] else [p("KI-oppsummeringen er ikke med denne gangen. Den vises bare når alle tallene den bygger på, er hentet og uendret.")]
@@ -805,10 +813,10 @@ def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[st
                  else p("Vi har ikke funnet noen rapport som retter kritikk eller råd til dette departementet, blant dem Stortinget har behandlet siden høsten 2023.")]
         for r in m["audits"]:
             body += [f"<h3>{escape(r['title'])}</h3>",
-                     p(f"Dokument 3:{r['number']} ({escape(r['session'])}). ", f"Kritikk: {escape(', '.join(r['own_grades']))}. " if r["own_grades"] else "Karakteren i rapporten navngir ikke dette departementet. " if r["grades"] else "Ingen karakter. ",
-                       pages.web(r["recommendation_url"], "Stortingets behandling"), ", ", pages.web(r["document_url"], "hele rapporten"), "."),
+                     p(f"Dokument 3:{r['number']} ({escape(r['session'])}). ", pages.web(r["recommendation_url"], "Stortingets behandling"), ", ", pages.web(r["document_url"], "hele rapporten"), "."),
+                     *_overall(r["overall"]),
                      (p("Dette fant Riksrevisjonen:") + ul(map(escape, r["conclusions"]))) if r["conclusions"] else "",
-                     (p("Slik ordlegger Riksrevisjonen kritikken:") + ul(map(_quoted, r["graded_sentences"]))) if r["graded_sentences"] else "",
+                     (p("Slik gjengir kontrollkomiteen kritikken:") + ul(map(_quoted, r["graded_sentences"]))) if r["graded_sentences"] else "",
                      (p("Kritikk i rapporten som ikke navngir dette departementet:") + ul(map(_quoted, r["other_graded_sentences"]))) if r["other_graded_sentences"] else "",
                      (p("Dette anbefaler Riksrevisjonen:") + ul(escape(x["text"]) for x in r["advice"])) if r["advice"] else ""]
     if m["lines"] is None:

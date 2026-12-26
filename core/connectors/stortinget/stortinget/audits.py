@@ -16,6 +16,10 @@ kritikkverdig." with the paragraph it sums up, and "Det er kritikkverdig at" wit
 introduction as the ones the audit is of. ``ministries_from`` says which. A ministry that has changed its name is given today's, by the
 table ``SUCCESSORS``; one that was split has no row there and is kept as it is written.
 
+**The overall grade is the audit's** (``overall_of``), never a ministry's: the one its heading "Overordnet vurdering: …" gives, else the one in a
+"samlet sett" sentence, else the single grade standing as a label under that heading. ``responsible`` holds, per ministry, Riksrevisjonen's own
+sentence that names it as responsible; a page shows the overall grade beside that sentence and not without it.
+
 **A grade is one ministry's only when the graded passage names it** (``grades_of``), or when the audit is of that ministry alone. In an audit of
 several, a passage that names none of them gives none of them the grade; the passage itself is kept. An audit that names one ministry but criticises
 "departementene" is of several.
@@ -38,8 +42,9 @@ REFERENCE = re.compile(r"Dokument (?P<series>3):(?P<number>\d+) \((?P<first>\d{4
 RECOMMENDATION = re.compile(r"Innst\.\s*(?P<number>\d+)\s*S\s*\((?P<first>\d{4})\s*[-–−]\s*(?P<second>\d{4})\)")
 YEARLY = (1, 2)   # Dokument 3:1 follows up earlier audits and 3:2 is on the companies the state owns; each is many cases
 # Strongest first. Riksrevisjonen has three grades of criticism; nynorsk texts have their own form of the mildest.
-# "Kritikkverdige" before a noun only speaks of what was criticised; it gives no grade.
-GRADES = (("sterkt kritikkverdig", re.compile(r"\bsterkt kritikkverdig(?:e(?!\s+\w))?\b", re.I)), ("kritikkverdig", re.compile(r"(?<!sterkt )(?<!ikke )(?<!ikkje )\bkritikkverdig(?:e(?!\s+\w))?\b", re.I)),
+# "Kritikkverdige" before a noun only speaks of what was criticised; it gives no grade. Before "og må …" no noun can follow, so it does.
+_PLURAL = r"(?:e(?!\s+(?!(?:og|men)\s+(?:må|bør|skal|det|de|har)\b|fordi\b)\w))?\b"
+GRADES = (("sterkt kritikkverdig", re.compile(r"\bsterkt kritikkverdig" + _PLURAL, re.I)), ("kritikkverdig", re.compile(r"(?<!sterkt )(?<!ikke )(?<!ikkje )\bkritikkverdig" + _PLURAL, re.I)),
           ("ikke tilfredsstillende", re.compile(r"\bikk?j?e (?:er )?tilfredss?till(?:ende|ande)", re.I)))
 MINISTRIES = ("Arbeids- og inkluderingsdepartementet", "Barne- og familiedepartementet", "Digitaliserings- og forvaltningsdepartementet", "Energidepartementet", "Finansdepartementet",
               "Forsvarsdepartementet", "Helse- og omsorgsdepartementet", "Justis- og beredskapsdepartementet", "Klima- og miljødepartementet", "Kommunal- og distriktsdepartementet",
@@ -63,6 +68,19 @@ _OTHER_SPEAKER = re.compile(r"\b(?:\w*departementet|statsråden|ministeren|regje
                             r"(?:understrek|men(?:er|te)\b|mein(?:er|te)\b|sier|seier|skriv|uttal|opplys|påpek|pek(?:er|te)\b|vis(?:er|te)\b|erkjenn|vurder(?:er|te)\b|svar(?:er|te)\b|fremhev|framhev)"
                             r"|\better (?:\w*departementets|statsrådens|komit[eé]ens)\b", re.I)
 _CONCEDED = re.compile(r"^(?:Selv|Sjølv) om\b[^,]*$", re.I)   # "Selv om Riksrevisjonen vurderer forholdene som ikke tilfredsstillende, er det positivt …": the criticism is given elsewhere
+# "Selv om departementet viser til …, mener Riksrevisjonen at …": what follows the comma is Riksrevisjonen speaking again.
+_BACK_TO_AUDITOR = re.compile(r",\s*(?:så\s+)?(?=(?:mener|meiner|vurderer) Riksrevisjonen\b|Riksrevisjonen (?:mener|meiner|vurderer)\b)", re.I)
+_CONCESSIVE = re.compile(r"^(?:Selv|Sjølv) om\b", re.I)
+# The audit's overall grade, and the sentences that say who is responsible.
+_OVERALL_HEADING = re.compile(r"\bvurdering(?:a)?(?: for denne undersøkelsen)?\s*:\s*(?P<grade>.+)$", re.I)
+_OVERALL_SENTENCE = re.compile(r"\b(?:samlet|samla) sett\b|\b(?:samlet|samla|samlede) vurdering", re.I)
+_LIST = rf"(?P<of>(?:{_NAMES.pattern})(?:(?:, | og )(?:{_NAMES.pattern}))*)"
+_WORDS = r"(?:(?!(?:ikke|ikkje|ingen)\b)[\w-]+,?\s+)"   # "det faglige, budsjettmessige og administrative ansvaret"
+_RESPONSIBLE = tuple(re.compile(pattern) for pattern in (
+    _LIST + r"(?: \([A-ZÆØÅ]+\))?\s+(?:har|hadde)(?:,[^,]*,|\s+som\s+[\w-]+(?:\s+og\s+[\w-]+)?)?\s+" + _WORDS + r"{0,5}?[\w-]*ansvar",   # "X har det overordnede ansvaret"
+    r"\b(?:har|hadde)\s+" + _LIST + r"\s+" + _WORDS + r"{0,3}?[\w-]*ansvar",                          # "Videre har X et særlig ansvar"
+    _LIST + r"\s+(?:er\s+" + _WORDS + r"{0,2}?|som\s+(?:overordnet\s+)?)ansvarlig",                      # "X er ansvarlig", "mot X som overordnet ansvarlig"
+    _LIST + r"s\s+(?:overordne\w*\s+[\w-]*ansvar|[\w-]+ansvar)"))                                        # "X' overordnede ansvar", "Xs samordningsansvar"
 _LEANS, _SAYS_WHAT = re.compile(r"\b(?:dette|disse|desse)\b", re.I), re.compile(r"^(?:\s+\w+){0,4}\s+at\b")
 _SENTENCE = re.compile(r"(?<=[.!?»])\s+(?=[A-ZÆØÅ«])")
 
@@ -128,7 +146,10 @@ def _ministries(texts: list[str]) -> list[str]:
 def given(sentence: str) -> list[str]:
     """The grades Riksrevisjonen gives in this sentence, the strongest first; none when someone else is speaking in it, or when it only concedes the grade."""
     found = [(name, m) for name, pattern in GRADES if (m := pattern.search(sentence))]
-    return [name for name, m in found if not _OTHER_SPEAKER.search(sentence[: m.start()]) and not _CONCEDED.search(sentence[: m.start()])]
+
+    def own(before: str) -> str:
+        return _BACK_TO_AUDITOR.split(before)[-1] if _CONCESSIVE.search(before) else before
+    return [name for name, m in found if not _OTHER_SPEAKER.search(own(sentence[: m.start()])) and not _CONCEDED.search(own(sentence[: m.start()]))]
 
 
 def _leans(sentence: str) -> bool:
@@ -190,6 +211,47 @@ def grades_of(ministries: list[str], grades: list[str], graded: list[dict[str, A
     return [{"ministry": m, "grades": [name for name, _ in GRADES if any(name in held[n] for n in own[m])], "sentences": own[m]} for m in ministries]
 
 
+def _sentences(passage: Mapping[str, Any]) -> list[str]:
+    return [s for text in _whole(passage) for s in _SENTENCE.split(text)]
+
+
+def _responsible(sentence: str) -> list[str]:
+    """The ministries this sentence names as responsible. A question, a "not" or another speaker's words name none."""
+    if sentence.rstrip().endswith("?") or _OTHER_SPEAKER.search(sentence):
+        return []
+    return _ministries([m["of"] for pattern in _RESPONSIBLE for m in pattern.finditer(sentence)])
+
+
+def overall_of(ministries: list[str], headings: list[str], graded: list[dict[str, Any]], texts: list[str]) -> dict[str, Any] | None:
+    """The audit's overall grade, or None when the text does not say which grade that is.
+
+    ``sentences`` are the places in ``graded`` that give it; ``responsible`` lists, per ministry, the first sentence of ``texts`` that names it as
+    responsible, else the overall sentence itself when it names the ministry."""
+    said = [s for p in graded for s in _sentences(p) if _OVERALL_SENTENCE.search(s)]
+    by_heading = [g for h in headings if (m := _OVERALL_HEADING.search(h)) for g in given(m["grade"])]
+    labels = [g for h in headings if _label(h) for g in given(h)]
+    for found in (by_heading, [g for s in said for g in given(s)], labels):
+        if found:
+            break
+    if len(set(found)) != 1:
+        return None
+    grade = found[0]
+    own = [s for s in said if grade in given(s)]
+    carries = [n for n, p in enumerate(graded) if any((_OVERALL_SENTENCE.search(s) or _OVERALL_HEADING.search(s) or _label(s)) and grade in given(s) for s in _sentences(p))]
+    responsible: list[dict[str, str]] = []   # a list, not ministry names as keys: the build reads a key like "Helse- og …" as a field about health
+    for ministry in ministries:
+        by_words = next((s for text in texts for s in _SENTENCE.split(text) if ministry in _responsible(s)), None)
+        if sentence := by_words or next((s for s in own if ministry in _ministries([s])), None):
+            responsible.append({"ministry": ministry, "sentence": sentence})
+    return {"grade": grade, "sentences": carries, "responsible": responsible}
+
+
+def _elaboration(headings: tuple[str, ...]) -> bool:
+    """Whether a passage is Riksrevisjonen's summary or its elaboration of the conclusions: not findings to quote, but it says who is responsible."""
+    others = any(_COMMITTEE.search(h) or (_NOT_FINDINGS.search(h) and not h.startswith("Utdyping")) for h in headings)
+    return not others and any(h.startswith(("Sammendrag", "Utdyping")) for h in headings)
+
+
 def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     """Riksrevisjonen's conclusions, graded sentences and advice on one audit, word for word."""
     try:
@@ -201,6 +263,7 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     kept: dict[str, list[tuple[str, str]]] = {place: [] for place in _HEADING}
     grade_headings: list[str] = []
     assessment: list[tuple[tuple[str, ...], str, str]] = []
+    elaboration: list[str] = []
     whole = list(_walk(root, ()))
     others_from: tuple[str, ...] | None = None   # the heading under which someone else has begun to speak
     parts = {(int(m[1]), m[2]) for headings, _, _ in whole for h in headings[:2] if (m := _PART.search(h)) and not _COMMITTEE.search(h)}
@@ -209,6 +272,8 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
         if len(parts) > 1 and of != (number, session[:4]):
             continue   # the other audit in the same recommendation, or what the committee says of both
         place = _place(headings)
+        if _elaboration(headings) and not _FROM_HERE_OTHERS.search(text):
+            elaboration.append(text)
         if place and kind == "paragraph" and _FROM_HERE_OTHERS.search(text):
             others_from = headings
         if place and headings != others_from and not _OF_THE_CASE.search(text):
@@ -225,4 +290,6 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     source = "findings" if named else None
     if not named and (named := _ministries([t for _, t in kept["scope"] if _SUBJECT.search(t)])):
         source = "scope"
-    return {"conclusions": points, "grades": grades, "grades_of": grades_of(named, grades, graded), "graded_sentences": graded, "advice": advice, "ministries": named, "ministries_from": source}
+    texts = [t for place in ("assessment", "scope", "conclusions") for _, t in kept[place]] + elaboration
+    headings = list(dict.fromkeys([*(h for hs, _, _ in assessment for h in hs), *grade_headings]))
+    return {"conclusions": points, "overall": overall_of(named, headings, graded, texts), "grades": grades, "grades_of": grades_of(named, grades, graded), "graded_sentences": graded, "advice": advice, "ministries": named, "ministries_from": source}
