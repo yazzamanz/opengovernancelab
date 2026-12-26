@@ -75,7 +75,7 @@ const NOW = [
     go: ["law-decisions", "Se lovvedtakene, nyeste først"],
     limits: "Bare de to nyeste sesjonene er lest. Hvem som stemte hva, er ikke med, og departementets høring før forslaget er ikke koblet på ennå." },
   { thing: "verktoy", title: "Hvis vi endrer denne bestemmelsen, hvem påvirkes, og hva koster det?", roles: ["storting", "utreder", "departement", "kommuneleder", "folkevalgt", "jurist", "horingsinstans"], draft: true,
-    text: "Velg en paragraf. Se hvilke kommuner som påvirkes, hvor mange innbyggere det gjelder, hva tjenestene koster i dag, og hvilke tjenester som må sjekkes. Sett inn din egen prosent og se beløpet for landet og for én kommune.",
+    text: "Velg en paragraf. Se hvilke kommuner som kan bli påvirket, hvor mange innbyggere det gjelder, hva tjenestene koster i dag, og hvilke tjenester som må sjekkes. Sett inn din egen prosent og se beløpet for landet og for én kommune.",
     go: ["konsekvens", "Velg en paragraf"],
     limits: "Viser hva som bygger på paragrafen i dag, ikke hva en endring vil føre til. KI har koblet tjenestene til paragrafene, og det er ikke validert. Tallene gjelder hele tjenester. For mange paragrafer mangler koblingen, og da sier siden det." },
   { thing: "verktoy", title: "Hva berøres hvis en paragraf endres eller oppheves?", roles: ["utreder", "kommuneleder", "horingsinstans", "departement"], draft: true,

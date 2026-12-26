@@ -7,7 +7,7 @@
 //   consequence.facts(target)       what the answer is made of, and consequence.statements(facts): the four answers as plain data with their
 //                                   sources ({ id, question, answer, text, refs, by }), for a text the reader copies into another system
 const consequence = (() => {
-  const QUESTIONS = { kommuner: "Hvilke kommuner påvirkes?", people: "Hvor mange innbyggere berøres?", cost: "Hva koster det?", services: "Hvilke tjenester må oppdateres?" };
+  const QUESTIONS = { kommuner: "Hvilke kommuner kan bli påvirket?", people: "Hvor mange innbyggere kan bli berørt?", cost: "Hva koster det?", services: "Hvilke tjenester må oppdateres?" };
   const SHOWN = 6, table = (n, title, year) => ({ publisher: "SSB", title: "Tabell " + n + ": " + title, url: "https://www.ssb.no/statbank/table/" + n, date: "Tall for " + year });
   const once = (rows, key) => [...new Map(rows.map(r => [key(r), r])).values()], count = (n, one, many) => number(n) + " " + (n === 1 ? one : many);
   const listed = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " og " + words[words.length - 1];
@@ -41,7 +41,7 @@ const consequence = (() => {
       add("kommuner", all ? "Alle de " + number(g.kommuner.length) + " kommunene" : number(with_.length) + " av " + number(g.kommuner.length) + " kommuner",
         "Så mange hadde utgifter eller inntekter på dette i regnskapet for " + g.year + ", regnet etter " + (g.own.length === 1 ? "KOSTRA-funksjonen " : "KOSTRA-funksjonene ") + few(g.own.map(r => quotes(r.label))) + "." + (all ? "" : " En kommune uten utgift kan likevel være berørt, for eksempel når en annen kommune gjør oppgaven for den.") + (g.county.length ? " Fylkeskommunene har også slike tjenester." : "") + notRead, accounts, ties);
     } else if (services.length) add("kommuner", levels.has("kommune") ? (levels.has("fylkeskommune") ? "Kommunene og fylkeskommunene" : "Kommunene") : "Fylkeskommunene", "De yter tjenesten. Vi har ikke tall for hver av dem." + notRead, county, ties);
-    else if (f.duties.kommune || f.duties.fylkeskommune) add("kommuner", f.duties.kommune ? "Trolig kommunene" : "Trolig fylkeskommunene", (whole(t) ? count(Math.max(f.duties.kommune, f.duties.fylkeskommune), "paragraf har", "paragrafer har") : "Paragrafen har") + " ord som kan legge en plikt på dem. Ingen har validert det." + notRead);
+    else if (f.duties.kommune || f.duties.fylkeskommune) add("kommuner", f.duties.kommune ? "Kan gjelde kommunene" : "Kan gjelde fylkeskommunene", (whole(t) ? count(Math.max(f.duties.kommune, f.duties.fylkeskommune), "paragraf har", "paragrafer har") : "Paragrafen har") + " ord som kan legge en plikt på dem. Ingen har validert det." + notRead);
     else add("kommuner", "Det kan vi ikke svare på", "Vi har ikke funnet ord som legger en plikt på kommunen, og ikke koblet " + it + " til en tjeneste. Det betyr ikke at ingen kommuner påvirkes.");
 
     const recipients = once(services.filter(s => s.recipients), s => s.recipients).map(s => s.recipients);
@@ -52,7 +52,7 @@ const consequence = (() => {
 
     if (g && (g.own.length || g.county.length)) {
       const parts = [g.own.length ? "kommunene brukte " + kroner(net(g.own)) : null, g.county.length ? "fylkeskommunene brukte " + kroner(net(g.county)) : null].filter(Boolean), year = (g.own[0] || g.county[0]).year;
-      add("cost", kroner(g.own.length ? net(g.own) : net(g.county)) + " i året i dag", "Det er netto driftsutgifter i " + year + ": " + listed(parts) + ". Beløpet gjelder hele KOSTRA-funksjoner (" + few([...g.own, ...g.county].map(r => quotes(r.label))) + "), ikke " + it + " alene. Hva en endring vil koste, finnes det ikke tall for.", [...accounts, ...county], ties);
+      add("cost", kroner(g.own.length ? net(g.own) : net(g.county)) + " i året i dag", "Det er netto driftsutgifter i " + year + ": " + listed(parts) + ". Beløpet gjelder hele KOSTRA-funksjoner (" + few([...g.own, ...g.county].sort((a, b) => b.net - a.net).map((r, i, all) => quotes(r.label) + (all.length > 1 ? " " + kroner(r.net) : ""))) + "), ikke " + it + " alene. Hva en endring vil koste, finnes det ikke tall for.", [...accounts, ...county], ties);
     } else add("cost", services.length ? "Vi har ikke tallet" : "Det kan vi ikke svare på", services.length ? "SSB har ikke et regnskapstall for " + names + " som egen tjeneste." : "Vi trenger en tjeneste med regnskapstall, og den koblingen mangler.", [], services.length ? ties : []);
 
     const further = f.further.length ? " " + count(f.further.length, "annen tjeneste", "andre tjenester") + " henger sammen med " + it + " gjennom en annen bestemmelse." : "";
@@ -152,7 +152,7 @@ const consequence = (() => {
     if (!asked) {
       const examples = (await Promise.all(EXAMPLES.map(([id, words]) => api("/sections/" + enc(id)).then(b => ({ id, words, title: sectionOwnTitle(b.data.number, b.data.title), body: b }), notThere)))).filter(Boolean);
       visit("Konsekvenser");
-      show(...top("Velg en paragraf. Du får vite hvilke kommuner som påvirkes, hvor mange innbyggere det gjelder, hva tjenestene koster i dag, og hvilke tjenester som må sjekkes. Det vi ikke vet, sier vi."), find(),
+      show(...top("Velg en paragraf. Du får vite hvilke kommuner som kan bli påvirket, hvor mange innbyggere det gjelder, hva tjenestene koster i dag, og hvilke tjenester som må sjekkes. Det vi ikke vet, sier vi."), find(),
         examples.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Eller prøv en av disse"), el("ul", { class: "list" }, examples.map(e => el("li", {}, link("konsekvens/" + enc(e.id), e.words), e.title ? el("div", { class: "soft" }, e.title) : null)))) : null);
       foot(examples.length ? examples[0].body : await api("/build"));
       return;

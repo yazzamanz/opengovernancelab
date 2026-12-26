@@ -35,7 +35,7 @@ def figures(**more) -> dict:
 def test_the_four_questions_are_answered_in_the_owners_order_with_the_source_of_each_figure():
     found = answers([SERVICE], figures(people=[{"id": "n", "n": 1234, "words": "personer prøvd", "year": "2024", "table": "12345", "label": "Prøvde"}]))
     assert list(found) == ["kommuner", "people", "cost", "services"]
-    assert [row["question"] for row in found.values()] == ["Hvilke kommuner påvirkes?", "Hvor mange innbyggere berøres?", "Hva koster det?", "Hvilke tjenester må oppdateres?"]
+    assert [row["question"] for row in found.values()] == ["Hvilke kommuner kan bli påvirket?", "Hvor mange innbyggere kan bli berørt?", "Hva koster det?", "Hvilke tjenester må oppdateres?"]
     assert found["kommuner"]["answer"] == "2 av 3 kommuner" and found["kommuner"]["refs"][0]["url"].endswith("/12367")
     assert found["people"]["answer"].endswith("234 personer prøvd") and found["people"]["refs"][0]["url"].endswith("/12345") and "hele tjenesten, ikke § 1" in found["people"]["text"]
     assert found["cost"]["answer"] == "3 mrd. kr i året i dag" and "ikke § 1 alene" in found["cost"]["text"] and "Hva en endring vil koste, finnes det ikke tall for" in found["cost"]["text"]
@@ -47,13 +47,19 @@ def test_without_a_tie_the_answer_says_that_it_cannot_be_given_and_that_this_is_
     assert found["kommuner"]["answer"] == found["people"]["answer"] == found["cost"]["answer"] == "Det kan vi ikke svare på"
     assert "Det betyr ikke at ingen kommuner påvirkes" in found["kommuner"]["text"] and "Listen over tjenester er ikke fullstendig" in found["services"]["text"]
     duty = answers([], None, duties={"kommune": 1, "fylkeskommune": 0})["kommuner"]
-    assert duty["answer"] == "Trolig kommunene" and "Ingen har validert det" in duty["text"]
+    assert duty["answer"] == "Kan gjelde kommunene" and "Ingen har validert det" in duty["text"]
 
 
 def test_a_service_without_figures_says_that_the_figure_is_missing():
     found = answers([{**SERVICE, "spending": []}], figures(own=[], kommuner=None, year=None))
     assert found["cost"]["answer"] == found["people"]["answer"] == "Vi har ikke tallet"
     assert found["kommuner"]["answer"] == "Kommunene" and "den som skal prøves" in found["people"]["text"]
+
+
+def test_a_sum_of_several_functions_names_each_with_its_amount_the_largest_first():
+    own = [*SERVICE["spending"], {"code": "202", "label": "Grunnskole", "level": "kommune", "net": 9000000, "year": "2025"}]
+    said = answers([{**SERVICE, "spending": own}], figures(own=own))["cost"]
+    assert said["answer"].startswith("12 mrd. kr") and "«Grunnskole» 9 mrd. kr og «Prøving og testing» 3 mrd. kr" in said["text"]
 
 
 def test_figures_that_can_count_one_person_twice_are_never_added():
