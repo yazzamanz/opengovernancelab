@@ -332,6 +332,7 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
         facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact), "passages": [],
                       "worked_out": not figure.given if figure.given is not None else name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact),
                       **({"calculated": True} if figure.calculated else {})})
+    reasons += getattr(figures, "faults", lambda _: [])(brief)   # what one kind of brief may not say (ogl_publish.ministrybrief)
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")

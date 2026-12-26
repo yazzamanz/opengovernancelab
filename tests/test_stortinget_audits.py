@@ -178,3 +178,51 @@ def test_the_ministers_answer_under_a_heading_inside_the_conclusions_is_not_a_co
     body = text().decode()
     start, end = body.index("<Seksjon><Tittel>Konklusjoner"), body.index("<Seksjon><Tittel>Overordnet")
     assert audits.read((body[:start] + inside + body[end:]).encode(), 7, "2025-2026")["conclusions"] == ["Systemet svikter."]
+
+
+def test_a_grade_riksrevisjonen_gives_after_conceding_what_the_ministry_says_counts():
+    """Issue #709: the sentence is Riksrevisjonen's own, whoever its first clause quotes."""
+    for words in (f"Selv om {HOD} viser til at køen er kortere, mener Riksrevisjonen at det er kritikkverdig.",
+                  "Sjølv om departementet viser til tiltaka, meiner Riksrevisjonen at det er kritikkverdig."):
+        assert audits.given(words) == ["kritikkverdig"], words
+    assert audits.given("Selv om departementet mener det er kritikkverdig, går arbeidet sakte.") == []
+
+
+def test_the_plural_of_a_grade_counts_when_it_is_said_of_what_stands_before():
+    assert audits.given("Manglene er kritikkverdige og må rettes.") == ["kritikkverdig"]
+    assert audits.given("Manglene er sterkt kritikkverdige og må rettes.") == ["sterkt kritikkverdig"]
+    assert audits.given("Riksrevisjonen viser til de kritikkverdige og alvorlige forholdene.") == []
+
+
+FIN, DFD = "Finansdepartementet", "Digitaliserings- og forvaltningsdepartementet"
+KDD = "Kommunal- og distriktsdepartementet"
+
+
+def several(assessment: str, heading: str = "Overordnet vurdering: Ikke tilfredsstillende", background: str = "") -> dict:
+    body = f"""<Innstilling><Kapittel><Tittel>Riksrevisjonens undersøkelse av ressursbruk, Dokument 3:15 (2025–2026)</Tittel>
+      <Seksjon><Tittel>Bakgrunn</Tittel><A>{background}</A></Seksjon>
+      <Seksjon><Tittel>Overordnet vurdering</Tittel></Seksjon><Seksjon><Tittel>{heading}</Tittel>{assessment}</Seksjon></Kapittel></Innstilling>""".encode()
+    return audits.read(body, 15, "2025-2026")
+
+
+def test_the_overall_grade_is_the_audits_and_a_ministry_has_it_only_with_the_sentence_that_names_it_responsible():
+    """Issue #709, Dokument 3:15 (2025–2026): «Samlet sett vurderer Riksrevisjonen dette som ikke tilfredsstillende.» names no ministry."""
+    responsible = f"{DFD} og {FIN} har et særlig ansvar for virkemidlene."
+    found = several(f"<A>{responsible}</A><A>Informasjon mangler. Samlet sett vurderer Riksrevisjonen dette som ikke tilfredsstillende.</A>"
+                    f"<A>{KDD} skal bidra til samordning. Det er ikke tilfredsstillende at det mangler en mekanisme.</A>")
+    assert found["overall"]["grade"] == "ikke tilfredsstillende" and found["overall"]["sentences"] == [0]
+    assert found["overall"]["responsible"] == [{"ministry": DFD, "sentence": responsible}, {"ministry": FIN, "sentence": responsible}]
+
+
+def test_a_ministry_is_named_responsible_only_by_a_sentence_that_says_so():
+    sentence = f"{HOD} har det overordnede ansvaret for politikken."
+    assert several("<A>Køen er lang. Samlet sett er dette kritikkverdig.</A>", "Overordnet vurdering", sentence)["overall"] == {"grade": "kritikkverdig", "sentences": [0], "responsible": []}, "the audit names no ministry outside the background"
+    for words, named in ((sentence, True), (f"{HOD} har ikke tatt ansvaret.", False), (f"Har {HOD} et ansvar?", False), (f"{HOD} skal bidra til samordning.", False)):
+        found = several(f"<A>Det er ikke tilfredsstillende at {HOD} venter.</A>", background=words)
+        assert (HOD in [r["ministry"] for r in found["overall"]["responsible"]]) is named, words
+
+
+def test_an_audit_without_an_overall_grade_is_given_none():
+    assert several("<A>Det er kritikkverdig at køen er lang.</A>", "Overordnet vurdering")["overall"] is None
+    of_two = f"<A>Riksrevisjonen mener det samlet sett er kritikkverdig at {HOD} venter.</A>"
+    assert several(of_two, "Overordnet vurdering")["overall"]["responsible"] == [{"ministry": HOD, "sentence": f"Riksrevisjonen mener det samlet sett er kritikkverdig at {HOD} venter."}]

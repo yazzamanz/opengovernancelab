@@ -7,7 +7,8 @@ outside fact, with the address of the recommendation it is read in.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Mapping
+import re
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from typing import Any
 
 from .kommunebrief import NBSP, STATBANK, Figure, amount, number
@@ -40,12 +41,38 @@ def whole(value: float, unit: str) -> str:
     return in_words(value, unit) + (" prosent" if unit == "prosent" else "")
 
 
+# A grade belongs to Riksrevisjonen's audit, never to a ministry (issue #709). A brief is on a ministry's page, so it says what was found and
+# gives no grade: not to the ministry, not as the overall one, and not by calling it the strongest.
+_AS_GRADE = (
+    re.compile(r"departement(?:et|ene)\b[^.]{0,60}?\b(?:fikk|får|har fått)\s+(?:\w+\s+){0,2}?(?:kritikk(?:en)?\b|karakter(?:en)?\b|«?(?:sterkt )?kritikkverdig|«?ikke tilfredsstillende)", re.I),
+    re.compile(r"\b(?:samlet|samla|samlede)\s+(?:vurdering|sett)\b[^.]*?(?:kritikkverdig|tilfredss?till)", re.I),
+    re.compile(r"\b(?:kritikk|karakter)\w*\b[^.]*\bstrengeste\b|\bstrengeste\s+(?:kritikk|karakter)", re.I),
+)
+
+
+def _said(part: Any) -> Iterator[str]:
+    if isinstance(part, str):
+        yield part
+    elif isinstance(part, (Mapping, list)):
+        for value in part.values() if isinstance(part, Mapping) else part:
+            yield from _said(value)
+
+
+def grade_faults(brief: Mapping[str, Any]) -> list[str]:
+    """The sentences of a brief that read as a grade of the ministry."""
+    return list(dict.fromkeys(text for text in _said(brief) if any(pattern.search(text) for pattern in _AS_GRADE)))
+
+
 class MinistryFigures:
     """The figures of ``ministry.landing_of`` by id, each with the sentence that says what it is a figure of."""
 
     def __init__(self, rows: Callable[[str], Iterable[Mapping[str, Any]] | None]) -> None:
         self.rows = rows
         self.pages: dict[str, dict[str, Any]] = {}
+
+    def faults(self, brief: Mapping[str, Any]) -> list[str]:
+        """What the gate refuses in a brief of a ministry beside what it refuses in every brief."""
+        return [f"grade_told_of_ministry: {text[:80]}" for text in grade_faults(brief)]
 
     def of(self, name: str, ministry: str) -> Figure | None:
         """The figure ``name`` of the ministry, or None when the build does not hold it."""
