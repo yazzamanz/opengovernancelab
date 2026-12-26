@@ -12,7 +12,7 @@ pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is ne
 
 TEXT = {"id": "change-brief-a", "title": "Prøving hvert år", "what": "Kommunen må prøve hvert år.", "clarify": ["Hvem prøver?"],
         "choice": {"question": "Hvordan prøver kommunen?", "ways": [{"way": "Selv", "for": "Nær.", "against": "Dyrt."}, {"way": "Sammen", "for": "Billig.", "against": "Avtale trengs."}]},
-        "written_on": "2026-12-24", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed", "mark": "Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert."}
+        "written_on": "2026-12-24", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed", "mark": "Oppsummert av KI (Prøvemodell 1, 24.12.2026). Ikke validert."}
 
 
 def part(**more) -> dict:
