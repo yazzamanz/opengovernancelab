@@ -20,6 +20,9 @@ function faultSources(rows) {
   for (const r of rows) if (r.source_kind === "other" && !read.has(name(r))) read.set(name(r), rows.length === 1 ? r.url : FAULT_HOMES[name(r)] || r.url.split("#")[0]);
   return el("p", { class: "soft sources" }, read.size === 1 ? "Kilde: " : "Kilder: ", [...read].map(([words, href], i) => [i ? " · " : "", outside(href, words)]));
 }
+// The menu calls the page "Feil i lovverket", so the page itself says first that nothing on it is confirmed. The words go along when the list is copied.
+const FAULTS_ARE_POSSIBLE = "Dette er mulige feil, ikke bekreftede feil.";
+const faultsPossible = () => el("p", {}, el("strong", {}, FAULTS_ARE_POSSIBLE));
 const faultCount = n => number(n) + (n === 1 ? " mulig feil" : " mulige feil");
 // The quote with the words to change marked. The first of them is marked; a quote is cut so short that there is seldom a second.
 function faultQuote(r) {
@@ -67,7 +70,7 @@ function faultLine(r, open) {
   if (open) fill(); else node.addEventListener("toggle", fill);
   return node;
 }
-const faultsText = (rows, name) => ["Mulige feil i regelverket" + (name ? ", " + name : ""), "Funnet av KI. Ikke validert, og ikke kontrollert av jurist. Kilde: Forvaltningstvilling Norge.", "",
+const faultsText = (rows, name) => ["Feil i lovverket" + (name ? ", " + name : ""), FAULTS_ARE_POSSIBLE + " Funnet av KI. Ikke validert, og ikke kontrollert av jurist. Kilde: Forvaltningstvilling Norge.", "",
   ...rows.map((r, i) => [(i + 1) + ". " + (r.source_kind === "other" ? r.title + ", " + r.place : r.title + " " + r.place), "Det står: «" + r.quote + "»", "Analyse fra KI: " + r.wrong_nb, "Forslag fra KI: " + (r.amendment_nb || r.fix_nb), faultWrote(r) + " Ikke validert.", "Kilde: " + r.url, ""].join("\n"))].join("\n");
 // The same rows for a spreadsheet. A cell that begins as a formula would is kept as words.
 function faultsCsv(rows) {
@@ -131,8 +134,8 @@ async function faultsView(first, ...rest) {
   if (first) return faultAlone(first, body, rows);
   const top = open.filter(r => r.weight === 1), said = open.filter(r => r.basis === "source_says").length, seen = open.filter(r => r.basis === "text_shows").length, closed = rows.filter(r => r.state === "fixed").length, changed = rows.filter(r => r.state === "text_changed").length;
   const list = faultList(rows), others = el("div", {}, top.slice(FAULTS_FIRST).map(r => faultLine(r)));
-  visit("Mulige feil i regelverket");
-  show(trailBar(), faultMarks(), el("p", { class: "overline" }, "Feiljakt i lover, forskrifter og rundskriv"), el("h1", { class: "small" }, "Mulige feil i regelverket"), faultSources(rows),
+  visit("Feil i lovverket");
+  show(trailBar(), faultMarks(), el("p", { class: "overline" }, "Feiljakt i lover, forskrifter og rundskriv"), el("h1", { class: "small" }, "Feil i lovverket"), faultsPossible(), faultSources(rows),
     el("p", { class: "lead" }, "KI har funnet " + number(open.length) + " steder der teksten i norske regler ser ut til å være feil eller ikke passer med en annen regel. " + number(top.length) + " av dem kan gi feil svar til den som følger teksten. Hver feil har lenke til stedet og et forslag til retting."),
     el("ul", { class: "stats", "aria-label": "Tall for listen" }, figureTile("Kilden sier det selv", number(said), "fotnote hos Lovdata, eller den ansvarlige har sagt fra"), figureTile("Teksten viser det", number(seen), "du ser det ved å lese de to tekstene"),
       figureTile("KI mener det", number(open.length - said - seen), "to KI-modeller er enige"), figureTile("Rettet", number(closed), changed ? number(changed) + " til er endret og må leses på nytt" : "siden listen ble laget")),
@@ -150,7 +153,7 @@ async function faultsView(first, ...rest) {
 function faultsOf(name, body, rows) {
   const own = rows.filter(r => r.responsible.includes(name)), open = own.filter(r => r.state === "open"), top = open.filter(r => r.weight === 1).length, ready = open.filter(r => r.amendment_nb);
   visit(short("Mulige feil: " + name, 30));
-  show(trailBar(), faultMarks(), el("p", { class: "overline" }, "Mulige feil i regelverket"), el("h1", { class: "small" }, name), own.length ? faultSources(own) : null,
+  show(trailBar(), faultMarks(), el("p", { class: "overline" }, "Feil i lovverket"), el("h1", { class: "small" }, name), faultsPossible(), own.length ? faultSources(own) : null,
     !own.length ? el("p", {}, "Vi har ikke funnet noen feil her. Det betyr ikke at det ikke er noen.")
       : [el("p", { class: "lead" }, "KI har funnet " + faultCount(open.length) + " i regler og veiledning som " + name + " kan se på. " + (top ? number(top) + " av dem kan gi feil svar til den som følger teksten. " : "") + (ready.length ? "For " + number(ready.length) + " er endringsteksten skrevet ferdig." : "")),
         el("p", {}, "Listen er et forslag. Ingen jurist har kontrollert den. Alt kan åpnes i kilden, og dere avgjør hva som er riktig."), faultsWhoAmends(),
@@ -161,7 +164,7 @@ function faultsOf(name, body, rows) {
 function faultAlone(id, body, rows) {
   const r = rows.find(x => x.id === "rule-fault-" + id);
   visit(r ? short(faultPlace(r), 30) : "Mulig feil");
-  show(trailBar(), faultMarks(), el("p", { class: "overline" }, "Mulig feil i regelverket"), el("h1", { class: "small" }, r ? faultPlace(r) : "Vi fant ikke denne feilen"), r ? faultSources([r]) : null,
+  show(trailBar(), faultMarks(), el("p", { class: "overline" }, "Feil i lovverket"), el("h1", { class: "small" }, r ? faultPlace(r) : "Vi fant ikke denne feilen"), r ? el("p", {}, el("strong", {}, "Dette er en mulig feil, ikke en bekreftet feil.")) : null, r ? faultSources([r]) : null,
     r ? [el("p", { class: "lead" }, "Analyse fra KI: " + r.wrong_nb), el("p", {}, el("span", { class: "tag" }, FAULT_TYPES[r.type][0]), el("span", { class: "tag" + (r.weight === 1 ? " strong" : "") }, FAULT_WEIGHTS[r.weight]), el("span", { class: "tag" }, FAULT_STATES[r.state])), faultCard(r)] : el("p", {}, "Den er ikke på listen. Adressen kan være skrevet feil."),
     el("p", {}, link("mulige-feil", "Se hele listen")), caveats(body));
   foot(body);

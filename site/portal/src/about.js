@@ -24,7 +24,7 @@ async function projectView() {
         [link("departementer", "En side for hvert departement"), " med budsjettet, funn fra Riksrevisjonen og forslag til forbedring."],
         [link("lab", "Lovlab"), ", der du velger en paragraf og ser hva som berøres hvis den endres."],
         [link("utforsk", "Lovpyramiden"), ", som viser hvordan lover, forskrifter og veiledning bygger på hverandre."],
-        [link("mulige-feil", "En liste over mulige feil i regelverket"), ", med forslag til retting."],
+        [link("mulige-feil", "Feil i lovverket"), ", en liste over mulige feil med forslag til retting."],
         [link("horinger", "Høringer"), " og ", link("law-decisions", "vedtak i Stortinget"), ", med lenker til sakene."]]),
       el("p", {}, "Under ligger åpne data fra blant andre Lovdata, Stortinget og SSB. ", link("om-dataene", "Se alle kildene"), ".")),
     part("Slik arbeider KI-laget",

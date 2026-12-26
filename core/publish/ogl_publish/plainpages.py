@@ -1192,7 +1192,7 @@ def _fault(pages: _Pages, here: str, r: dict[str, Any]) -> str:
 
 def _rule_faults(pages: _Pages) -> None:
     """The possible faults in the rules: those that matter most on the first page, and one page for each body that can see to a correction."""
-    here, title, rows = "mulige-feil.html", "Mulige feil i regelverket", pages.data("rule_faults.json", [])
+    here, title, rows = "mulige-feil.html", "Feil i lovverket", pages.data("rule_faults.json", [])
     if not rows:
         pages.write(here, title, [p("Dette bygget har ingen slik liste.")], ["section"])
         return
@@ -1200,15 +1200,15 @@ def _rule_faults(pages: _Pages) -> None:
     first, names = [r for r in still if r["weight"] == 1], sorted({name for r in rows for name in r["responsible"]})
     of = {name: [r for r in rows if name in r["responsible"]] for name in names}
     pages.write(here, title, [
-        p(f"KI har funnet {number(len(still))} steder der teksten i norske regler ser ut til å være feil eller ikke passer med en annen regel. {number(len(first))} av dem kan gi feil svar til den som følger teksten. "
+        p(f"<strong>Dette er mulige feil, ikke bekreftede feil.</strong> KI har funnet {number(len(still))} steder der teksten i norske regler ser ut til å være feil eller ikke passer med en annen regel. {number(len(first))} av dem kan gi feil svar til den som følger teksten. "
           "Ingen jurist og ingen av de ansvarlige har kontrollert listen. Det er de som avgjør om noe er feil."),
         "<h2>Hvem kan rette dem</h2>\n" + ul(pages.to(here, f"mulige-feil-{body_slug(name)}.html", name) + f" ({number(len(of[name]))})" for name in names),
         "<h2>De som kan gi feil svar</h2>\n" + ul(_fault(pages, here, r) for r in first) if first else "",
         "<h2>Rettet</h2>\n" + ul(_fault(pages, here, r) for r in rows if r["state"] == "fixed") if any(r["state"] == "fixed" for r in rows) else ""], says, "mulige-feil", files)
     for name in names:
         page = f"mulige-feil-{body_slug(name)}.html"
-        pages.write(page, f"Mulige feil i regelverket: {name}", [
-            p(f"{number(len(of[name]))} funnet av KI i regler og veiledning som {escape(name)} kan se på. En lov må endres av Stortinget, og departementet lager forslaget. ", pages.to(page, here, "Hva listen er, og alle de andre"), "."),
+        pages.write(page, f"Feil i lovverket: {name}", [
+            p(f"<strong>Dette er mulige feil, ikke bekreftede feil.</strong> {number(len(of[name]))} funnet av KI i regler og veiledning som {escape(name)} kan se på. En lov må endres av Stortinget, og departementet lager forslaget. ", pages.to(page, here, "Hva listen er, og alle de andre"), "."),
             ul(_fault(pages, page, r) for r in of[name])], says, "mulige-feil/hos/" + quote(name, safe=""), files)
 
 
@@ -1227,7 +1227,7 @@ WAYS_IN = [
     ("plikter.html", "Plikter", "paragrafer som kan gi kommunen en plikt"),
     ("endringer.html", "Endringer", "lover og forskrifter som sist ble endret"),
     ("kommende-endringer.html", "Kommende endringer", "vedtatte regelendringer som berører mulige kommuneplikter, etter dato"),
-    ("mulige-feil.html", "Mulige feil i regelverket", "steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
+    ("mulige-feil.html", "Feil i lovverket", "mulige feil: steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
     ("om-prosjektet.html", "Om prosjektet", "hvem som har laget portalen, hvorfor og hvordan"),
