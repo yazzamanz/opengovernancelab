@@ -78,7 +78,8 @@ function plainAddress(hash, documentId) {
     : name === "departementer" && args[0] ? ministryPage(args[0])
     : name === "mulige-feil" && args[0] === "hos" && args[1] ? "mulige-feil-" + faultSlug(args.slice(1).join("/"))
     : name === "service-area" && args[0] ? "tjenesteomrade/" + file(args[0]) : name === "service-type" && args[0] ? "tjeneste/" + file(args[0])
-    : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : ["document", "duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args.join("/"))
+    : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : name === "document" && args[0] ? whole(args.join("/"))
+    : ["duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args[0])
     : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
   // A document that shows no section of its own has none, and stands on one page with the others of its year.
   const date = name === "document" ? (args[0] || "").split(":")[1] || "" : "", bare = date && !view.querySelector("a[href^='#section/section%3A" + date + "%3A']");

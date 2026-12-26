@@ -47,6 +47,7 @@ ADR 0002 gives a build, a database file per build, and a read API [adr-0002]. Th
 | File | What it holds |
 | --- | --- |
 | `index.html` | the portal page |
+| `favicon.svg` | the icon in the browser's tab. Every page names it, so no browser asks for `/favicon.ico` |
 | `_headers` | cache and safety headers, in the form both Cloudflare Pages and Netlify read |
 | `_redirects` | only when the folder is built for `https://forvaltningstvilling.no`: the earlier address, `forvaltningstvilling.netlify.app`, forwards each page to the same page there; `/api/*` is not forwarded, so «Si fra» also works from the earlier address |
 | `404.html` | what the host shows for an address the folder does not have: in Norwegian, with ways on. Netlify and Cloudflare Pages both use a file of this name |
