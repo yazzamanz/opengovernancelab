@@ -25,9 +25,9 @@ MENU_OF = dict(re.findall(r'"?([a-z-]+)"?: "([a-z]+)"', ROUTER[ROUTER.index("con
 ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function route()"):])) - {"feedback", "for"}   # a role's page belongs to the start page, not to one thing
 
 
-def test_the_menu_names_the_six_things_then_the_two_tools_and_the_project_stands_apart():
+def test_the_menu_names_the_seven_things_then_the_two_tools_and_the_project_stands_apart():
     main = PAGE[PAGE.index('<nav aria-label="Hovedmeny"'):PAGE.index('<form id="search"')]
-    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Utforsk", "Lovlab"]
+    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Mulige feil", "Utforsk", "Lovlab"]
     second = PAGE[PAGE.index('<nav aria-label="Om prosjektet"'):PAGE.index('<span class="status"')]
     assert re.findall(r">([^<>]+)</a>", second) == ["Om dataene", "Si fra", "Bidra"]
     assert "Bruksområder" not in PAGE
