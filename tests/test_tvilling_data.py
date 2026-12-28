@@ -149,6 +149,11 @@ def test_every_kostra_function_has_one_group():
     assert len(functions) == len(set(functions)) and kommuner.ADMINISTRATION not in functions
 
 
+@pytest.mark.parametrize(("own", "said"), [({"robek": {"listed": True}}, True), ({"robek": {"listed": False}}, False), ({"robek": None}, None), ({}, None)])
+def test_a_register_nobody_read_does_not_say_a_kommune_is_not_on_it(own: dict[str, Any], said: bool | None):
+    assert kommuner.on_robek(own) is said
+
+
 # --- the day a source was read
 
 def test_a_publisher_has_a_day_only_when_every_input_has_one(tmp_path: Path):

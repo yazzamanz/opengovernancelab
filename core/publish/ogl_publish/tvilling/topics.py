@@ -6,7 +6,7 @@ from collections import defaultdict
 from typing import Any
 
 from .common import Files, Source
-from .kommuner import Kommuner
+from .kommuner import Kommuner, on_robek
 
 # A short name for a figure, for the head of a column. A new figure without one gets the name of its topic.
 SHORT = {
@@ -162,7 +162,7 @@ def _one(k: Kommuner, code: str, years: list[str], measures: dict[str, list[Any]
     place = lambda name: PLACES.index(name) if name in PLACES else -1  # noqa: E731
     grants, buildings = own["state_grants"] or {}, (own["buildings"] or [None])[-1]
     return {"z": topics["size"], "f": {i: [place(f["place"]), place(f["place_before"]), [f["years"].get(year) for year in years], int(bool(f["doubtful"])), f["value"]] for i, f in topics["figures"].items()},
-            "o": outlook, "g": [grants.get(name) for name in ("rammetilskudd", "change", "per_resident", "page_url")], "rb": bool((own["robek"] or {}).get("listed")),
+            "o": outlook, "g": [grants.get(name) for name in ("rammetilskudd", "change", "per_resident", "page_url")], "rb": on_robek(own),
             "b": [buildings[name] for name in ("year", "owned_m2", "maintenance_per_m2", "maintenance_per_m2_without_oslo")] if buildings else None}
 
 
