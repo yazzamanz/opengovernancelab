@@ -32,6 +32,7 @@ from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, m
 
 from . import VERSION, citedin, country, countrybrief, ssbexact
 from . import ministry as ministry_figures
+from . import overhead as overheads
 from . import ministrybrief, ministryissue, ministrywork, serviceuse, simulator, statebudget
 from .rulefaults import STATES as RULE_FAULT_STATES, stands_in
 from .rulepower import passes_on
@@ -845,12 +846,28 @@ def past_year_changes(request: Request) -> Answer:
     return Answer(past_year_of(request.db), ("past_year_change",), statements=PAST_YEAR_STATEMENTS, caveats=(PAST_YEAR_IS, PAST_YEAR_FROM))
 
 
+OVERHEAD_TABLES = (overheads.SPENDING, overheads.OCCUPATION, overheads.SERVICE)
 LAW_STACK_IS = ("A law that has applied at some time since 1 January 2001. Acts that only change other laws are not here, nor laws made for a time only, nor laws that have not begun to apply. The day a law went is the day the act that repeals it began to apply, by the act itself or the decree that starts it. Where that is in parts or not known, the day is not sure, and the law says so. "
                 "Where no such act was found the law is left out, so there may have been a few more laws in the early years.")
 LAW_STACK_LENGTHS = ("The length of a section is counted in characters. It is worked out from today and back: from the law as it was announced, the new wording in each act that changed it, and the notes under it. Where only a part of a section was given a new wording, "
                      "the act does not say how long the old part was, and the section keeps its length. Laws announced before 2001 and repealed since have no text in the open files, and their length is not known.")
 LAW_STACK_STATEMENTS = {"link_class": "derived", "review_status": None, "derivation": "worked_out_by_the_program",
                         "meaning": "the acts, the days and the texts are Lovdata's own; which laws are counted and how long a section was before today is this project's own reckoning, not reviewed by anyone"}
+
+
+OVERHEAD_IS = ("What the public sector spends by kind is SSB's own accounts for one year. The kinds add up to SSB's total. What the state gives the kommuner is in the state's figures, and not in those of the whole public sector.")
+OVERHEAD_SORTED = ("A language model sorted the occupations into groups, and nobody has reviewed it. The wages and hours are SSB's sums, shared over the occupations by how many work in each and their average pay. Paperwork done by nurses, teachers and others who work with people is not counted as administration. "
+                   "The sum of administration is the size of a field to look in, and not a possible saving. It cannot be set against the budget of another year.")
+OVERHEAD_SERVICES = ("How many do administration in a service is SSB's count of the roles named beside it. The services count in different ways, so they cannot be compared or added.")
+OVERHEAD_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "derivation": "worked_out_by_the_program",
+                       "meaning": "the kroner, the hours and the number of people are SSB's; which occupation is in which group is a language model's sorting, and which roles are counted in a service is this project's choice, neither reviewed by anyone"}
+
+
+def overhead(request: Request) -> Answer:
+    """What the public sector spends by kind, how much of the pay is administration, and administration in six services."""
+    if not _has_table(request.db, overheads.OCCUPATION):
+        raise ApiError(404, "this build has no picture of administration")
+    return Answer(overheads.of(request.db), OVERHEAD_TABLES, statements=OVERHEAD_STATEMENTS, caveats=(OVERHEAD_IS, OVERHEAD_SORTED, OVERHEAD_SERVICES))
 
 
 def law_stack_of(db: sqlite3.Connection) -> dict[str, Any]:
@@ -4813,6 +4830,10 @@ NORWEGIAN: dict[str, str] = {
                     "Der vi ikke kjenner dagen en endring begynte å gjelde, står den på dagen den ble vedtatt, og det står ved den. Endringer der det ikke er bestemt når de begynner å gjelde, er ikke med."),
     BUDGET_YEARS_ARE: ("Hvert budsjett er det Stortinget vedtok i desember året før, i kroner for det året og uten justering for prisstigning. Alle årene er sortert etter de samme reglene, og et kapittel står hos departementet som har det i dag. "
                        "Før 2019 skiller ikke budsjettet alle skatter og bostøtten fra hverandre slik det gjør nå, så noen få grupper kan ikke sammenlignes med senere år. KI har sortert hvem som får pengene, og det er ikke validert."),
+    OVERHEAD_IS: "Hva det offentlige bruker penger på, er SSBs eget regnskap for ett år. Delene blir til sammen SSBs sum. Det staten gir kommunene, er med i statens tall, og ikke i tallene for hele det offentlige.",
+    OVERHEAD_SORTED: ("KI har sortert yrkene i grupper, og ingen har kontrollert det. Lønn og timer er SSBs summer, fordelt på yrkene etter hvor mange som jobber i hvert og hva de tjener i snitt. Papirarbeidet sykepleiere, lærere og andre gjør selv, er ikke regnet som administrasjon. "
+                      "Summen er størrelsen på et område å lete i, og ikke en mulig innsparing. Den kan ikke måles mot budsjettet for et annet år."),
+    OVERHEAD_SERVICES: "Hvor mange som driver med administrasjon i en tjeneste, er SSBs telling av stillingene som er nevnt ved den. Tjenestene teller på ulike måter, så de kan ikke sammenlignes eller legges sammen.",
     LAW_STACK_IS: ("En lov som har vært i kraft en gang siden 1. januar 2001. Lover som bare endrer andre lover, er ikke med, og heller ikke midlertidige lover eller lover som ikke har trådt i kraft. Dagen en lov gikk ut, er dagen loven som opphevet den, begynte å gjelde, slik loven selv eller forskriften om ikraftsetting sier. Begynte den å gjelde i flere omganger, eller kjenner vi ikke dagen, er dagen usikker, og det står ved loven. "
                    "Finner vi ikke en slik lov, er den ikke med. Det kan derfor ha vært noen flere lover i de første årene."),
     LAW_STACK_LENGTHS: ("Lengden på en paragraf er talt i tegn. Den er regnet ut fra i dag og bakover: fra loven slik den ble kunngjort, den nye teksten i hver endringslov og notene under paragrafen. Når bare en del av en paragraf fikk ny tekst, "
@@ -5020,6 +5041,9 @@ NORWEGIAN: dict[str, str] = {
 NORWEGIAN_SHORT: dict[str, str] = {
     SINCE_2014_IS: "Eldre år ser roligere ut enn de var, for noen endringer er ikke i dataene.",
     BUDGET_YEARS_ARE: "Budsjettene er ikke justert for prisstigning, og KI har sortert hvem som får pengene.",
+    OVERHEAD_IS: "Tallene er SSBs regnskap for ett år.",
+    OVERHEAD_SORTED: "KI har sortert yrkene. Ikke kontrollert av fagfolk, og ikke en mulig innsparing.",
+    OVERHEAD_SERVICES: "Tjenestene teller administrasjon på ulike måter og kan ikke sammenlignes.",
     LAW_STACK_IS: "Midlertidige lover og lover som bare endrer andre, er ikke med.",
     LAW_STACK_LENGTHS: "Hvor lange paragrafene var før i tiden, er regnet ut og ikke kontrollert av fagfolk.",
     OUTSIDE_TEXT_IS: "Teksten står utenfor paragrafene, og navn eller tekst som kan gjelde privatpersoner, holdes tilbake når et program finner det.",
@@ -5371,6 +5395,7 @@ ROUTES: tuple[Route, ...] = (
           ("past_year_change",)),
     Route("/v1/twin-time", "Every change in the laws and central regulations since 2014 the build knows of, and every state budget since 2014 in the same groups, for the time line of the Twin", twin_time, (),
           ("law_change_since_2014",)),
+    Route("/v1/overhead", "What the public sector spends by kind, how much of the pay is administration by an AI model's sorting of the occupations (unreviewed), and administration in six services", overhead, (), OVERHEAD_TABLES),
     Route("/v1/law-stack", "Every law since 2001 with the day it came, the day it was repealed, and how long each of its sections was after each change", law_stack, (), ("law_sheet", "law_sheet_section")),
     Route("/v1/documents/{id}/later-law", "A later law with the same name that is made and not in force, or null (issue #202)", later_law, (), ("document",)),
     Route("/v1/eu-changes", "EU acts of the last three years on their way to Norway: marked as relevant for the EEA and not named by a Norwegian document yet, with the laws and regulations they touch", eu_changes, (),

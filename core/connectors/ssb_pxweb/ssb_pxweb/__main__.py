@@ -19,7 +19,8 @@ country's net and gross expenditure on every KOSTRA function, latest year (issue
 speak to a duty of the kommuner, latest year (issue #233).
 ``state-services`` writes ``ssb_state_services.jsonl`` and ``ssb_state_services.manifest.json``: whom the state's own services reach,
 the state's staff per ministry, the residents of every age, registered and projected (issue #634), one figure for the whole country on what
-it has, how people fare and what it lives by (``country_figures``), and what SIM Norge starts from.
+it has, how people fare and what it lives by (``country_figures``), what SIM Norge starts from, and what the public sector spends by kind and
+whom it pays (``public_work``).
 ``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
@@ -47,7 +48,7 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, breakdown, catalogue, counts, country_figures, indicators, klass, population, production, pxweb, regions, service_use, simulation, state_services, together, topics, users
+from . import __version__, accounts, breakdown, catalogue, counts, country_figures, indicators, klass, population, production, public_work, pxweb, regions, service_use, simulation, state_services, together, topics, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -254,7 +255,14 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     except SourceError as error:
         use_failed = str(error)
         print(f"[figures] no users of the services by age in this run: {error}", file=sys.stderr)
-    records = [*lines, *staff, *ages, *country, *start, *people, *used]
+    # And what the public sector spends by kind and whom it pays (issue #1088), on the same terms.
+    work, work_failed = [], None
+    try:
+        work = public_work.read(retrieved_at, get)
+    except SourceError as error:
+        work_failed = str(error)
+        print(f"[figures] no figures for administration in the public sector in this run: {error}", file=sys.stderr)
+    records = [*lines, *staff, *ages, *country, *start, *people, *used, *work]
     failures = []
     if len({r["id"] for r in records}) != len(records):
         failures.append("duplicate_ids")
@@ -268,7 +276,7 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     manifest = {
         "connector": "ssb_pxweb", "connector_version": __version__, "retrieved_at": retrieved_at, "records": len(records), "lines": len(state_services.SERIES), "lines_without_a_figure": empty,
         "newest_year_by_line": {r["line"]: max((y for y, v in r["years"].items() if v is not None), default=None) for r in lines}, "staff_units": len(staff), "ages": len(ages), "simulation_figures": len(start), "simulation_ages": len(people), "simulation_failed": simulation_failed,
-        "service_use": len(used), "service_use_failed": use_failed,
+        "service_use": len(used), "service_use_failed": use_failed, "public_work": len(work), "public_work_failed": work_failed,
         "licence": population.LICENCE, "outputs": {STATE_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}}, "failures": failures, "ok": not failures,
     }
     out.mkdir(parents=True, exist_ok=True)

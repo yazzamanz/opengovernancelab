@@ -75,6 +75,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/hearings.json         the hearings of Stortinget's committees and the ministries' newest consultations
     data/past_year_changes.json  what changed in the last twelve months, rule by rule, and where each change came from
     data/twin_time.json       the changes and the state budgets since 2014, for the time line of the Twin
+    data/overhead.json        what the public sector spends by kind, and how much of the pay is administration
     data/law_stack.json       every law since 2001, when it came and went, and how long its sections were after each change
     data/eu_changes.json       EU acts on their way to Norway, with the Norwegian laws and regulations they touch (unreviewed ties)
     data/pending_bills.json    the bills Stortinget has not finished, and those it has passed that no announced act names yet
@@ -509,6 +510,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_pending = api._has_table(db, "pending_bill")
     if has_pending:
         writer.write("data/pending_bills.json", api.pending_bills_of(db))
+    has_overhead = api._has_table(db, api.overheads.OCCUPATION)
+    if has_overhead:
+        writer.write("data/overhead.json", api.overheads.of(db))
     has_stack = api._has_table(db, "law_sheet")
     if has_stack:
         writer.write("data/law_stack.json", api.law_stack_of(db))
@@ -833,6 +837,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "hearings": ([api.HEARINGS_ARE, api.HEARINGS_READING] if has_hearings else []),
         **({"past_year_changes": [api.PAST_YEAR_IS, api.PAST_YEAR_FROM], "twin_time": [api.SINCE_2014_IS, api.BUDGET_YEARS_ARE]} if has_past_year else {}),
+        **({"overhead": [api.OVERHEAD_IS, api.OVERHEAD_SORTED, api.OVERHEAD_SERVICES]} if has_overhead else {}),
         **({"law_stack": [api.LAW_STACK_IS, api.LAW_STACK_LENGTHS]} if has_stack else {}),
         **({"eu_changes": [api.EU_CHANGES_ARE, api.EU_CHANGES_STATE, api.EU_CHANGES_TIE]} if has_eu_changes else {}),
         **({"pending_bills": [api.PENDING_BILLS_ARE, api.PENDING_BILLS_READING]} if has_pending else {}),
@@ -954,6 +959,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "country": provenance(*api.country_tables(db)),
                        **({"hearings": provenance(*api.hearing_tables(db))} if has_hearings else {}),
                        **({"past_year_changes": provenance("past_year_change"), "twin_time": provenance(*api.twin_time_tables(db))} if has_past_year else {}),
+                       **({"overhead": provenance(*api.OVERHEAD_TABLES)} if has_overhead else {}),
                        **({"law_stack": provenance("law_sheet", "law_sheet_section")} if has_stack else {}),
                        **({"eu_changes": provenance("eu_change")} if has_eu_changes else {}),
                        **({"pending_bills": provenance(*api.PENDING_BILL_TABLES)} if has_pending else {}),
@@ -1133,6 +1139,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             **({"pending_bills": api.HEARINGS_STATEMENTS} if has_pending else {}),
             **({"eu_changes": api.EU_CHANGES_STATEMENTS} if has_eu_changes else {}),
             **({"past_year_changes": api.PAST_YEAR_STATEMENTS, "twin_time": api.TWIN_TIME_STATEMENTS} if has_past_year else {}),
+            **({"overhead": api.OVERHEAD_STATEMENTS} if has_overhead else {}),
             **({"law_stack": api.LAW_STACK_STATEMENTS} if has_stack else {}),
             **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks},
         },

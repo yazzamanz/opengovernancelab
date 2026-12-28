@@ -14,7 +14,7 @@ count (issue #198), the decision sheets (issue #464), the kommuner's briefs and 
 Regel-IDE's catalogue and its list of kommune services (issues #209, #866), the sources of each service on the list, the build bases and their list of solutions (issue #191), the list of services (issue #495),
 the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
 circulars (issue #152), the readings of DiBK's checklists and the doubts about them (issue #637), the demos (issue #638), the
-possible faults in the rules (issue #697), and what SIM Norge takes for granted. ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
+possible faults in the rules (issue #697), what SIM Norge takes for granted, and which occupations are administration (issue #1088). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
 without that check, passed, the table is stopped too.
 """
 
@@ -38,6 +38,7 @@ from .. import (  # one to a line, in alphabetical order (issue #620)
     ministrybrief,
     ministryissue,
     ministrywork,
+    overhead,
     perspectives,
     rolebrief,
     serviceideas,
@@ -86,7 +87,7 @@ from .topics import SPENT
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
-OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, ministryissue.KIND: ministryissue.TABLE, ministrywork.KIND: ministrywork.TABLE, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, groups.KIND: groups.KIND, perspectives.TIE: perspectives.TIE, perspectives.BRIEF: perspectives.BRIEF,
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, ministryissue.KIND: ministryissue.TABLE, ministrywork.KIND: ministrywork.TABLE, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, groups.KIND: groups.KIND, perspectives.TIE: perspectives.TIE, perspectives.BRIEF: perspectives.BRIEF, overhead.KIND: overhead.OCCUPATION,
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_source": "service_type_source", "service_type_field": "service_type", "kommune_service": "service_type_kommune", "state_service": "service_type_state", "state_service_more": "state_service_more", "state_service_basis": "state_service_more", "appeal_rule": "service_type_appeal", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
@@ -148,6 +149,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                        "of the law goes through check_claim, and steps/serviceideas.py holds every row unreviewed, with model, version and day.",
     groups.KIND: "which groups a law or a service is about: ids and the source's own words, no sentence a model wrote. steps/groups.py looks the words up and holds every row "
                  "unreviewed, with model, version and day.",
+    overhead.OCCUPATION: "which group an occupation is in, for the picture of administration in the Twin (issue #1088): an id and SSB's name and figures, no sentence a model wrote. "
+                         "steps/overhead.py holds every row unreviewed, with model, version, day and the AI mark.",
     perspectives.TIE: "which laws carry a theme of the Twin: ids and the law's own words, no sentence a model wrote. steps/perspectives.py looks the words up and holds every row "
                       "unreviewed, with model, version and day.",
     perspectives.BRIEF: "what a model makes of SSB's figures for one perspective of the Twin: it rests on figures and not on law, so it has a gate of its own, "
@@ -221,6 +224,7 @@ MARKS_HELD_BY: dict[str, str] = {
     rolebrief.KIND: "role brief: every row carries generated_by, review_status unreviewed and the AI mark",
     serviceideas.KIND: "service ideas: every row carries generated_by, review_status unreviewed and the AI mark",
     groups.KIND: "group ties: every row carries generated_by, review_status unreviewed and the AI mark",
+    overhead.OCCUPATION: "occupations: every row carries generated_by, review_status unreviewed and the AI mark",
     perspectives.TIE: "perspective ties: every row carries generated_by, review_status unreviewed and the AI mark",
     perspectives.BRIEF: "perspective briefs: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,

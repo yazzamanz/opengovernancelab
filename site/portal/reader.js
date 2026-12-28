@@ -842,6 +842,7 @@ async function staticApi(path, params) {
     return envelope(shown, "law_decisions", { ...page, sessions_read: all.sessions_read, law_decisions: all.decisions.length });
   }
   if (parts[0] === "hearings") return envelope(await file("hearings.json").catch(missing("Dette bygget har ingen høringer")), "hearings");
+  if (parts[0] === "overhead") return envelope(await file("overhead.json").catch(missing("Dette bygget har ikke bildet av administrasjon")), "overhead");
   if (parts[0] === "law-stack") return envelope(await file("law_stack.json").catch(missing("Dette bygget har ingen stabel av lover")), "law_stack");
   if (parts[0] === "past-year-changes") return envelope(await file("past_year_changes.json").catch(missing("Dette bygget har ingen liste over det siste årets endringer")), "past_year_changes");
   if (parts[0] === "twin-time") return envelope(await file("twin_time.json").catch(missing("Dette bygget har ingen tidslinje for lovene og budsjettet")), "twin_time");

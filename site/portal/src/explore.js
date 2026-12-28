@@ -14,6 +14,9 @@ const exploreView = (() => {
   // The view has one address. The three parts had one each before they stood on one page, and those lead to the part itself.
   // What is chosen and searched for stands behind #utforsk/valg, one part each: #utforsk/valg/utgift=pension/ord=barnehage.
   const PARTS = [["utforsk", "Pyramide", "stage"], ["utforsk/budsjett", "Inntekter og utgifter", "rstage"], ["utforsk/tabell", "Søk og tabell", "table"]];
+  // The Twin has two views: the laws with the budget, and what the public sector's pay goes to (overhead.js, issue #1088). The second stands alone, and nothing of the first is fetched for it.
+  const OVERHEAD = "administrasjon", VIEWS = [["utforsk", "Lover og budsjett"], ["utforsk/" + OVERHEAD, "Administrasjon"]];
+  const inOverhead = () => root.classList.contains("overhead");
   const KINDS = ["punkt", "departement", "inntekt", "utgift", "tema", "begge"], FILTERS = ["ord", "type", "niva", "bygger", "krysser", "under", "endret", "kilde"];
   // The filters after the search, one for each column of the table. `test`: whether a row stays.
   const TESTS = { type: (r, v) => r.type === v, niva: (r, v) => r.level === v, bygger: (r, v) => v === "0" ? !r.up : r.up >= +v, krysser: r => r.crosses, under: (r, v) => v === "0" ? !r.down : r.down >= +v, endret: (r, v) => String(r.changed || "").startsWith(v), kilde: (r, v) => r.source[1] === v };
@@ -125,6 +128,7 @@ const exploreView = (() => {
   }
   // A choice is a step the browser can go back from. Words that are being typed are not.
   function writeAddress(step) {
+    if (inOverhead()) return;   // the time line may still be running behind the other view
     const parts = [sel && sel.kind !== "syn" ? sel.kind + "=" + enc(sel.id) : null, ...FILTERS.map(key => narrow[key] ? key + "=" + enc(narrow[key]) : null), twinTime.key() ? "tid=" + twinTime.key() : null].filter(Boolean);
     const at = "#utforsk" + (parts.length ? "/valg/" + parts.join("/") : sel ? "/" + sel.id : "");
     if (at !== location.hash) try { history[step ? "pushState" : "replaceState"](history.state, "", at); } catch (e) { /* a page in a frame may not write its address; the choice stands without it */ }
@@ -210,8 +214,9 @@ const exploreView = (() => {
         el("div", { id: "xp-pyramid" },
           el("div", { id: "xp-top" },
             el("h1", { id: "xp-title", tabindex: "-1" }, "Tvillingen"),
+            el("nav", { class: "xviews", "aria-label": "Visninger i Tvillingen" }, VIEWS.map(([at, words]) => el("a", { href: "#" + at }, words))),
             el("div", { id: "xp-chosen" }, el("p", { id: "xp-said", role: "status" }), button("why", "Se hvorfor", "btn", true), button("reset", "Vis alt", "btn pri", true))),
-          el("div", { id: "xp-body" }, el("div", { id: "xp-view" }, el("nav", { class: "pictures", "aria-label": "Gå til en del av siden" }, PARTS.map(([at, words]) => el("a", { href: "#" + at, onclick: e => { e.preventDefault(); $(PARTS.find(p => p[0] === at)[2]).scrollIntoView({ block: "start" }); } }, words))),
+          el("div", { id: "xp-overhead" }), el("div", { id: "xp-body" }, el("div", { id: "xp-view" }, el("nav", { class: "pictures", "aria-label": "Gå til en del av siden" }, PARTS.map(([at, words]) => el("a", { href: "#" + at, onclick: e => { e.preventDefault(); $(PARTS.find(p => p[0] === at)[2]).scrollIntoView({ block: "start" }); } }, words))),
           el("section", { id: "xp-time", "aria-label": "Tidslinje" }, el("p", { class: "xnote", role: "status" }, "Henter tidslinjen …")), el("div", { id: "xp-parts" }, el("button", { type: "button", class: "btn", id: "xp-mparts", "aria-expanded": "false", "aria-controls": "xp-parts" }, "Vis og skjul deler"), el("div", { id: "xp-rtop" }), el("div", { id: "xp-prow" })), el("div", { id: "xp-stage" }, el("div", { id: "xp-pbody" }), el("div", { id: "xp-rstage" })),
           el("div", { id: "xp-tnote" }), el("div", { id: "xp-table" }, el("h2", { class: "thead", id: "xp-tname" }, "Tabellen"),
             el("div", { class: "tbar", role: "search" }, el("label", { class: "tfind", for: "xp-pq" }, "Søk i lover, tjenester og budsjett", el("input", { id: "xp-pq", type: "search", autocomplete: "off", placeholder: "F.eks. barnehage" })),
@@ -305,7 +310,10 @@ const exploreView = (() => {
       for (const node of document.body.children) if (node !== root) node.inert = true;  // the page under the view is out of reach until it closes
       document.documentElement.style.overflow = "hidden";
     }
-    document.title = "Tvillingen: lovene, pengene og tjenestene – Forvaltningstvilling Norge";
+    const other = picture === OVERHEAD, turned = other !== inOverhead(); root.classList.toggle("overhead", other);
+    root.querySelectorAll(".xviews a").forEach((a, i) => { if ((i === 1) === other) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.title = (other ? "Tvillingen: administrasjon i det offentlige" : "Tvillingen: lovene, pengene og tjenestene") + " – Forvaltningstvilling Norge";
+    if (other) { if (opened) $("title").focus({ preventScroll: true }); if (opened || turned) root.scrollTop = 0; return overheadView.open($("overhead")); }
     ready = ready || start().then(ok => { if (!ok) ready = null; return ok; });
     ready.then(ok => {
       if (root.hidden || location.hash !== address) return;  // the reader has gone on while it was fetched
@@ -316,7 +324,7 @@ const exploreView = (() => {
       }
       const part = PARTS.find(([to]) => to === "utforsk/" + picture);
       if (opened) $("title").focus({ preventScroll: true });  // the keyboard and a screen reader start at its top
-      if (part) $(root.classList.contains("small") ? part[2] : part[2] === "table" ? "table" : "stage").scrollIntoView({ block: "start" }); else if (opened) root.scrollTop = 0;
+      if (part) $(root.classList.contains("small") ? part[2] : part[2] === "table" ? "table" : "stage").scrollIntoView({ block: "start" }); else if (opened || turned) root.scrollTop = 0;
     });
     return ready;
   }

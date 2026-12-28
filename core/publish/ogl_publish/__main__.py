@@ -76,6 +76,7 @@ def _build(args: argparse.Namespace) -> int:
         outdatedreferences,
         pastyear,
         pendingbills,
+        overhead,
         perspectives,
         publishedguidance,
         regelide,
@@ -410,6 +411,7 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(groups.run)  # after the law graph and the services, which its words are looked up in
         steps.append(budgetties.run)  # after the state budget, whose titles it checks
         steps.append(perspectives.run)  # after the law graph; SSB's figures come from an input
+        steps.append(overhead.run)  # SSB's figures come from the same input, and which occupation is administration from the drafts
         inputs.append(Input(name=scenariolaws.CHOICES, path=str(scenariolaws.FILE), source=scenariolaws.SOURCE, licence="Apache-2.0", licence_verified=False, attribution=scenariolaws.ATTRIBUTION))
         steps.append(scenariolaws.run)  # after the law graph, which its words are looked up in
         inputs.append(Input(name=labcases.SOURCES, path=str(labcases.FILE), source=labcases.SOURCE, licence=None, licence_verified=False, reuse_basis=SHORT_QUOTES, attribution=labcases.ATTRIBUTION))
