@@ -31,6 +31,5 @@ each other's files, and several add to `data.json`, so the order matters. That o
 | `oil.py` | `oil.json` | Sokkeldirektoratet |
 | `kabel.py` | `lag-kabel.json` | energy-charts.info (Fraunhofer ISE), NVE-RME |
 
-`fare-*.json` (hazard zones for ten kommuner) have no program here, and how the draft made them is not written down.
-They should be made again from the connector `hazard_map`.
+The folder `earlier/` holds the steps before these: the first figures for the kommuner, the map, `fare-*.json`, and what fetched from outside. Its README names every address.
 `src/sim_model.js` in the page folder is a copy of `site/portal/src/sim_model.js`; the live page should read the one file.

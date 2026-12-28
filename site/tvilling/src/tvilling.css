@@ -5641,6 +5641,7 @@ td .kiw,
   border-top: 1px solid var(--line);
 }
 #kin .kim {
+  display: inline-block;
   width: 22px;
   height: 14px;
   vertical-align: -3px;
