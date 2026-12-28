@@ -3,7 +3,8 @@
 The portal's source is a few files under ``site/portal/src/``: ``page.html`` holds the page itself, and each line
 ``<!-- include: NAME -->`` in it stands for the whole of ``src/NAME``. Joining them gives the one page that is served
 and published, ``index.html``, with no script or style from another site. The parts exist only so that a change
-touches one smaller file.
+touches one smaller file. The page in ``site/tvilling/src/`` is joined the same way. There ``<!-- include: portal/NAME -->`` stands for a
+part of the portal, so that what both pages use is one file (issue #1153).
 
 Some parts are large and few readers open them: the Twin, SIM Norge, the bench in Lovlab and the workbenches. They stand between
 ``<!-- later: NAME -->`` and ``<!-- later ends -->`` in ``page.html`` (issue #1072). ``split`` gives the page without them and each as a
@@ -19,7 +20,7 @@ import re
 from pathlib import Path
 
 PARTS = "parts"  # the folder of the parts that come later
-INCLUDE = re.compile(r"^<!-- include: ([A-Za-z0-9_-]+\.(?:css|js)) -->\n", re.M)
+INCLUDE = re.compile(r"^<!-- include: ((?:portal/)?[A-Za-z0-9_-]+\.(?:css|js)) -->\n", re.M)
 LATER = re.compile(r"^<!-- later: ([a-z]+) -->\n(.*?)^<!-- later ends -->\n", re.M | re.S)
 LATER_MARK = re.compile(r"^<!-- later(?:: [a-z]+| ends) -->\n", re.M)
 LATER_LIST = "const LATER = {};\n"  # in core.js: where the page keeps the names of the files
@@ -64,7 +65,7 @@ def _included(src: Path) -> str:
         if name in seen:
             raise ValueError(f"portal part {name} is included twice")
         seen.add(name)
-        text = (src / name).read_text("utf-8")
+        text = (src.parents[1] / "portal" / "src" / name[7:] if name.startswith("portal/") else src / name).read_text("utf-8")
         return text if text.endswith("\n") else text + "\n"
 
     joined = INCLUDE.sub(part, page)

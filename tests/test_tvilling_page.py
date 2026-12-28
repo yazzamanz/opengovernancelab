@@ -1,11 +1,21 @@
-"""The new surfaces (issue #1153) load nothing from another service, and is joined from readable parts."""
+"""The page of the new surfaces (issue #1153) is joined from readable parts, asks no other service, and says so when its data does not come."""
 
 from __future__ import annotations
 
+import functools
+import json
 import re
+import shutil
+import subprocess
+import threading
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+import pytest
+
 from ogl_publish.portal import served
+
+from test_portal_layout import Quiet
 
 SITE = Path(__file__).resolve().parents[1] / "site" / "tvilling"
 PAGE, LATER = served(SITE)
@@ -16,6 +26,11 @@ def test_the_page_is_whole_and_asks_for_no_script_or_style():
     """Every part is included once (``served`` fails otherwise), and nothing is left for the browser to fetch but data."""
     assert "<!-- include" not in PAGE and LATER == {}
     assert not re.search(r'<script[^>]*\bsrc=|<link[^>]*\brel="stylesheet"', PAGE)
+
+
+def test_the_model_is_the_portals_own_file():
+    model = (SITE.parent / "portal" / "src" / "sim_model.js").read_text("utf-8")
+    assert "<!-- include: portal/sim_model.js -->" in PARTS["page.html"] and PAGE.count(model) == 1 and "sim_model.js" not in PARTS
 
 
 def test_the_page_loads_nothing_from_another_service():
@@ -39,3 +54,43 @@ def test_a_part_can_be_read_in_one_sitting():
 def test_the_page_is_a_page_of_the_portal_and_not_the_draft():
     assert '<html lang="nb">' in PAGE and "Forvaltningstvilling Norge</title>" in PAGE
     assert "claude.ai" not in PAGE
+
+
+LOOK = """
+const { chromium } = require("playwright");
+(async () => {
+  const browser = await chromium.launch(), said = {};
+  for (const width of [375, 1920]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 } }), errors = [], hosts = new Set();
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("request", r => { if (/^https?:/.test(r.url())) hosts.add(new URL(r.url()).host); });
+    await page.goto(process.argv[2] + "#lover");
+    await page.waitForTimeout(1500);
+    let reached = 0;
+    for (let i = 0; i < 5; i++) { await page.keyboard.press("Tab"); reached += await page.evaluate(() => document.activeElement !== document.body); }
+    said[width] = { errors, hosts: [...hosts], reached, words: (await page.evaluate(() => document.body.innerText)).trim(), wide: await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), headings: await page.locator("h1:visible").count() };
+  }
+  console.log(JSON.stringify(said));
+  await browser.close();
+})();
+"""
+
+
+def test_without_its_data_the_page_says_so_and_nothing_else(tmp_path: Path):
+    """What a reader meets when the files do not come: one sentence. No error in the code, no control that does nothing, and no request to anyone else."""
+    node = shutil.which("node")
+    if not node or subprocess.run([node, "-e", "require('playwright')"], cwd=tmp_path, capture_output=True).returncode:
+        pytest.skip("Playwright is not here")
+    (tmp_path / "index.html").write_text(PAGE, "utf-8")
+    (tmp_path / "look.js").write_text(LOOK, "utf-8")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp_path)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        done = subprocess.run([node, str(tmp_path / "look.js"), f"http://127.0.0.1:{server.server_port}/"], capture_output=True, text=True, timeout=120)
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert done.returncode == 0, done.stderr[-800:]
+    for width, said in json.loads(done.stdout).items():
+        assert said["errors"] == [] and said["hosts"] == [f"127.0.0.1:{server.server_port}"] and said["wide"] <= 0 and said["reached"] == 0 and said["headings"] == 1, (width, said)
+        assert re.sub(r"\s+", " ", said["words"]) == "Forvaltningstvilling Norge Dataene kom ikke fram. Last siden på nytt.", (width, said)
