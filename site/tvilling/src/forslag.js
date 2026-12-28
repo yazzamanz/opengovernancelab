@@ -68,12 +68,6 @@ function next() {
   if ($("app").classList.contains("arr") === on) return;
   $("app").classList.toggle("arr", on);
   act();
-  if (false) {
-    const R = $("rail"),
-      a = $("act"),
-      o = a.offsetTop + a.offsetHeight - R.offsetTop + 14 - R.clientHeight;
-    R.scrollTo({ top: Math.max(0, Math.min(o, a.offsetTop - R.offsetTop - 8)), behavior: calm ? "auto" : "smooth" });
-  }
 }
 function act() {
   const me = A.id === "kommune" ? lockR() : null,
