@@ -823,7 +823,7 @@ function setDay() {
   if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);
   DEP = DATA.dep;
   CLOCK.money = DATA.money.years.map(String);
-  [QS, GMAP, ASET, ASRT].forEach(fillYears);
+  [QS, ASET, ASRT].forEach(fillYears);
   U = surfaces().filter((u) => u.id !== "administrasjon");
   U.push(kommuneSurface());
   try {

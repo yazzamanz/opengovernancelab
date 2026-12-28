@@ -62,6 +62,7 @@ let KOM = null,
 const aspOf = (c) => c.g || (c.g = ASP.find((a) => GMAP[a]?.includes(c.h)) || "Annet");
 function addAspects() {
   if (!KOM) return;
+  fillYears(GMAP); // before any column is put in its group, which goes by the column's name
   const T = surf("tvillingen"),
     V = surf("tjenester"),
     docs = DATA.docs,
