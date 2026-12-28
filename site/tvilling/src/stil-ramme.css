@@ -224,12 +224,6 @@ p {
 #top > span {
   flex: 1 0 8px;
 }
-#top .fold {
-  border: 1px solid #ffffff40;
-  font-size: 14px;
-  padding: 0 10px;
-  font-weight: 400;
-}
 #rail {
   grid-area: rail;
   overflow: auto;
@@ -915,14 +909,6 @@ details p {
 #srcs {
   margin-top: 12px;
 }
-.chk {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  margin-top: 12px;
-  font-size: 14.5px;
-  cursor: pointer;
-}
 #bar {
   align-items: center;
 }
@@ -1240,14 +1226,6 @@ dialog::backdrop {
   min-height: 38px;
   border-radius: 19px;
   padding: 0 14px;
-}
-#tab #bar #aplace {
-  width: auto;
-  max-width: 170px;
-  min-height: 38px;
-  border-radius: 19px;
-  padding: 0 12px;
-  font-size: 14px;
 }
 .tog[aria-pressed="true"] {
   background: var(--tint);

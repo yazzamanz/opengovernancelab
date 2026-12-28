@@ -483,3 +483,39 @@ def test_a_file_that_did_not_come_is_said():
         pytest.skip("comes with a later part")
     code = _code("om.js")
     assert "console.error(e); lost = true;" in code and 'if (lost) toast("Noe av innholdet kom ikke fram. Last siden på nytt.");' in code
+
+
+# How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
+SAID = {
+    "detaljer.js": 2,
+    "flere-bilder.js": 5,
+    "flere-valg.js": 3,
+    "forslag.js": 4,
+    "kommune.js": 12,
+    "om.js": 3,
+    "pyramide.js": 1,
+    "roller.js": 4,
+    "samme-tid.js": 3,
+    "tilstand.js": 1,
+    "trykk.js": 2,
+    "vindu-innhold.js": 6,
+    "vindu-ramme.js": 2,
+}
+
+
+def test_no_mark_goes_unseen():
+    here = {path.name: len(re.findall(r"\b(?:kib|kibT|sayMark)\(", _code(path.name))) for path in SRC.glob("*.js")}
+    assert {name: n for name, n in here.items() if n} == SAID
+
+
+def test_the_mark_beside_a_picture_is_there_on_a_small_screen():
+    """The heading over a picture is hidden where there is no room for it. The words that say what AI made are not."""
+    if not (SRC / "stil-flater.css").is_file():
+        pytest.skip("comes with a later part")
+    style = re.sub(r"\s+", " ", (SRC / "stil-flater.css").read_text("utf-8"))
+    small = style[style.rindex("@media (max-width: 1100px) { #say:has(.saym),"):]
+    assert small.startswith("@media (max-width: 1100px) { #say:has(.saym), .folk #say:has(.saym) { display: block;")
+    for rule in re.findall(r"([^{}]*(?:\.saym|\.kiw|\.kig)[^{}]*)\{([^{}]*)\}", style):
+        if "display: none" in rule[1]:   # what is left out: the longer words on a phone, the headings beside the mark, and in a table and on the page about the marks, where the words stand below
+            assert rule[0].strip().split("*/")[-1].strip() in {".saym .how", "#say:has(.saym) > :not(.saym)", "td .kiw, .omk .kiw"}, rule[0]
+    assert "#lead, .omd footer { flex-wrap: wrap;" in style, "the summary over a ministry stands beside its sign, with the words under both"
