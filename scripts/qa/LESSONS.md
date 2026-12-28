@@ -500,3 +500,8 @@ In #1058, two quotes from Dokument 3 PDFs stood only in the minister's reply let
 test_a_build_that_is_ended_from_outside_still_writes_its_last_line[1-129] failed once on GitHub. The test takes stderr's last line, but bash printed its own job note ("Hangup … step_store.py …") after the trap's "build stopped:" line. Y30d touched neither the script nor the test, and the same test passed on the 14 main runs before it and in QA's chain.
 - The check is that a red `tests` on main is retried once with rerun-failed-jobs, and that a second red stops the publish.
 - The test should look for the "build stopped:" line among the last lines, not take the last line alone. That is a fix for the builder.
+
+## 28 Dec 2026: a finding whose own words deny the quote beside it (#1080)
+The new rule-fault finding for TD4 said the reader "ser ikke av adressen at den går til Altinn", but the quote shown right above it held `www.altinn.no` in readable form. The quote check passed: the quote stood word for word in the register. Only the claim around it was wrong.
+- For a new finding, read its `why_nb` against the quote shown beside it, not only the quote against the source.
+- For a URL fix, try one malformed address (a bracket in the host) through the new code: `urlsplit` raises ValueError, and a step that does not catch it stops the build.
