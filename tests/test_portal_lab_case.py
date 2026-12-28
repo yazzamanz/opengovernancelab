@@ -59,7 +59,7 @@ def test_the_answers_are_the_same_from_the_service_and_the_files(tmp_path: Path)
     assert body["data"] == json.loads((tmp_path / "dist" / "data" / "lab_cases.json").read_text("utf-8")) and body["caveats_nb"]
     (case,) = body["data"]
     (law,) = case["laws"]
-    assert case["quoted"] == [REPORT] and law["change"]["words"] == "Nytt ledd." and law["section_number"] and case["mark"] == law["mark"] == "Skrevet av KI (Prøvemodell 1, 2026-12-27). Ikke validert."
+    assert case["quoted"] == [REPORT] and law["change"]["words"] == "Nytt ledd." and law["section_number"] and case["mark"] == law["mark"] == "Skrevet av KI (Prøvemodell 1, 27.12.2026). Ikke validert."
 
 
 @pytest.mark.parametrize("section", [{"quote": "Dette står ikke i paragrafen."}, {"change": {"as": "line", "after": "x. står ikke der", "words": "y. ny"}}])

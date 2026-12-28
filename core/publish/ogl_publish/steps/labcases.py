@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from ..build import OPEN_DOCUMENTS, SHORT_QUOTES, Build
-from ..modeltext import REVIEW_STATUS, marking_faults
+from ..modeltext import REVIEW_STATUS, day_nb, marking_faults
 from ..tables import Column, Table
 from .modeltext import INPUT, drafts_of, sources_of
 from .moreduties import _spaces
@@ -80,7 +80,7 @@ TABLES = (CASE, SECTION)
 
 
 def mark(line: Mapping[str, Any]) -> str:
-    return f"Skrevet av KI ({line['generated_by']['model']} {line['generated_by']['version']}, {line['written_on']}). Ikke validert."
+    return f"Skrevet av KI ({line['generated_by']['model']} {line['generated_by']['version']}, {day_nb(line['written_on'])}). Ikke validert."
 
 
 def claims_of(case: Mapping[str, Any]) -> Iterator[Mapping[str, Any]]:

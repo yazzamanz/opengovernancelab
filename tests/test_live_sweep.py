@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from ogl_publish import plainpages
+from ogl_publish.steps import labcases
 from ogl_publish.steps.forms import plain_address
 from test_rundskriv_comments_portal import needs_node, render, text
 
@@ -44,3 +45,8 @@ def test_regions_with_one_name_are_numbered_and_stay_so_when_the_view_changes():
 def test_a_chip_in_lovlab_is_named_by_the_words_on_it():
     view = (SRC / "lab_view.js").read_text("utf-8")
     assert 'class: "lab-name" }, l.label)' in view and '"aria-label": l.label' not in view
+
+
+def test_a_lab_cases_ai_mark_writes_the_day_as_the_portal_does():
+    said = labcases.mark({"generated_by": {"model": "testmodell", "version": "1"}, "written_on": "2026-12-07"})
+    assert said == "Skrevet av KI (testmodell 1, 7.12.2026). Ikke validert."   # issue #1081
