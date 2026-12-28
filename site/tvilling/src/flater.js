@@ -232,7 +232,7 @@ function surfaces() {
           what:
             F.map((f) => f.length && (F.length > 1 ? f[1] + ": " : "") + f[2]).join(" ") +
             (ids[0] === "tax_people" || ids[0] === "tax_companies"
-              ? " Fram til 2018 er det meste av skatten fra selskaper regnet med hos folk, for regnskapet skiller dem ikke."
+              ? " Fram til 2018 er det meste av skatten fra selskaper regnet med hos folk, for budsjettet skiller dem ikke."
               : ""),
           a: V[0].map((_, k) => V.reduce((m, v) => m + v[k], 0)),
         };
@@ -260,7 +260,7 @@ function surfaces() {
       title: "Hvordan henger lover, penger og tjenester sammen?",
       about:
         "Lovene står øverst. Forskrifter, veiledning, tjenester og skjemaer bygger på dem. Til venstre kommer statens penger inn, til høyre går de ut.",
-      src: "Lovdata, regjeringen.no, Stortinget, DFØ og tjenesteeierne. Pengene for 2026 og 2027 er vedtatt budsjett, årene før er regnskap. KI har sortert hvem pengene går til og foreslått tjenestene.",
+      src: "Lovdata, regjeringen.no, Stortinget, DFØ og tjenesteeierne. Pengene er vedtatt budsjett for alle årene, ikke det staten faktisk brukte. KI har sortert hvem pengene går til og foreslått tjenestene.",
       rows: docRows,
       kinds: KIND.slice(0, 5),
       from: Y10,

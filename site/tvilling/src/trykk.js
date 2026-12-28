@@ -38,7 +38,7 @@ const moneySrc = (r) =>
       "li",
       {},
       out("https://statsregnskapet.dfo.no/", "DFØ, statsregnskapet"),
-      el("span", { class: "soft" }, " Regnskapet for 2014 til 2025 og budsjettet for 2026"),
+      el("span", { class: "soft" }, " Vedtatt budsjett, 2014 til 2026"),
     ),
     SSBM(r).map(([w, u]) =>
       el(
@@ -105,7 +105,7 @@ Object.assign(WT2, {
       ],
       src: g[0].find((c) => c[4] >= 0) ? [BUDL.u[g[0].find((c) => c[4] >= 0)[4]], "Åpne vedtaket hos Stortinget"] : null,
       more: [
-        ["https://statsregnskapet.dfo.no/", "Statsregnskapet hos DFØ"],
+        ["https://statsregnskapet.dfo.no/", "Bevilgningene hos DFØ"],
         ...SSBM(r)
           .slice(0, 1)
           .map(([w, u]) => [u, "Sammenlign hos SSB"]),
@@ -165,7 +165,7 @@ Object.assign(WT2, {
                   "p",
                   { class: "soft" },
                   c[6] ? c[6] + ". " : "",
-                  c[4] >= 0 ? out(BUDL.u[c[4]], "Vedtaket hos Stortinget") : out("https://statsregnskapet.dfo.no/", "Regnskapet hos DFØ"),
+                  c[4] >= 0 ? out(BUDL.u[c[4]], "Vedtaket hos Stortinget") : out("https://statsregnskapet.dfo.no/", "Bevilgningen hos DFØ"),
                 ),
               ),
             ),
@@ -190,7 +190,7 @@ Object.assign(WT2, {
           "År for år",
           y.length,
           [
-            el("p", { class: "soft" }, "Regnskap til og med 2025, vedtatt budsjett for 2026 og 2027. Ikke justert for prisstigning."),
+            el("p", { class: "soft" }, "Vedtatt budsjett for alle årene, ikke det som faktisk ble brukt. Ikke justert for prisstigning."),
             el(
               "ul",
               { class: "wl" },

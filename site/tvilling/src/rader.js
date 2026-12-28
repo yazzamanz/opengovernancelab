@@ -787,7 +787,7 @@ const SRC2 = [
   ["regjeringen.no", "https://www.regjeringen.no/", "Rundskriv og veiledning"],
   ["EUR-Lex", "https://eur-lex.europa.eu/", "EU-regler fra 2024 til nå"],
   ["SSB", "https://www.ssb.no/statbank", "Folketall, framskrivinger, kommunenes økonomi og tjenester"],
-  ["DFØ", "https://statsregnskapet.dfo.no/", "Statsregnskapet fra 2014"],
+  ["DFØ", "https://statsregnskapet.dfo.no/", "Statsbudsjettet fra 2014, slik Stortinget vedtok det"],
   ["Brønnøysundregistrene", "https://data.brreg.no/", "Skjemaer og timer i året, fra Oppgaveregisteret"],
   ["Kartverket og Geonorge", "https://www.geonorge.no/", "Kart, grenser og grunnkretser"],
   ["NVE", "https://www.nve.no/", "Flom, skred, kvikkleire og kraft"],

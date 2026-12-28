@@ -400,13 +400,11 @@ function mark() {
   $("now").replaceChildren(
     el("b", {}, A.measures ? A.yr(S.t) : A.yearly ? iso(S.t).slice(0, 4) : say(S.t)),
     A.clk === "work"
-      ? +iso(S.t).slice(0, 4) > 2025
+      ? +iso(S.t).slice(0, 4) > SIX.hours.to
         ? "Regnet fram"
         : "Målt av SSB"
       : A.clk === "money"
-        ? +iso(S.t).slice(0, 4) > 2025
-          ? "Vedtatt budsjett"
-          : "Regnskap"
+        ? "Vedtatt budsjett"
         : (isFolk() || isFM()) && !A.sim
           ? "SSBs framskriving, hovedalternativet"
           : A.measures
