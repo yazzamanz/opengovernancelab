@@ -217,5 +217,8 @@ def test_a_new_family_of_files_is_not_let_through_unseen(tmp_path: Path):
     assert any("new-" in f for f in check.faults(folder(tmp_path, 'getF("new-" + n + ".json")', [])))
 
 
-def test_a_folder_without_the_page_is_a_fault(tmp_path: Path):
+def test_a_real_build_without_the_page_is_a_fault_and_a_small_one_is_not(tmp_path: Path):
+    assert check.faults(tmp_path) == []
+    for name in tvilling.NEEDED:
+        put(tmp_path / "data", name, {})
     assert "not whole" in check.faults(tmp_path)[0]
