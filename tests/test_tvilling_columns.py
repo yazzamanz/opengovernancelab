@@ -135,3 +135,17 @@ def test_the_column_of_money_stands_under_the_economy():
     done = subprocess.run([node, "-e", program], capture_output=True, text=True, timeout=30)
     assert done.returncode == 0, done.stderr[-800:]
     assert json.loads(done.stdout) == [["Økonomi"] * 4 + ["Annet"], "2031", "{Y}", {"Kroner i 2031": ["2030", 1]}]
+
+
+def test_today_and_what_follows_from_it_are_never_typed_in():
+    for path in sorted(SRC.glob("*.js")):
+        code = _code(path.name)
+        assert not re.search(r'setToday\(\s*["\'`]|\b(?:TODAY|YA|Y5|Y10|Y20|NY|OLD) = num\(\s*["\'`]', code), path.name
+        for text in re.findall(STRING, code):
+            assert not re.search(r"Hentet \d|\b[Dd]e \d+ departement|gjelder? fra 1\. januar 20|endres 1\. januar 20", text), f"{path.name}: {text[:80]}"
+    assert code_of_today("grunn.js") == {"TODAY": "num(day)", "NY": 'num((m === 1 ? y : y + 1) + "-01-01")', "OLD": 'num(y - 29 + "-01-01")'}
+
+
+def code_of_today(name: str) -> dict[str, str]:
+    """What the days are worked out from, in ``setToday``."""
+    return {m[1]: m[2] for m in re.finditer(r"\b(TODAY|NY|OLD) = (.+?);", _code(name))}
