@@ -565,3 +565,9 @@ QA merged a docs-only PR without the mark at 13:12 UTC as an "extra" publish, bu
 - **Check:** before merging a publisher, check that every file it changes is page-side:
   `bash scripts/qa/page_side.sh PR_REF` (prints "page-side" or the files that are not).
 - A docs/ or tests/ PR can publish. A PR that changes data never can.
+
+## 28 Dec 2026: a stack crossed Linux's 128 KiB argument limit (Z29a)
+- **What happened:** tests/test_persona_workbenches.py pastes whole portal parts into one `node -e` argument. Each PR passed alone. Stacked, the argument passed MAX_ARG_STRLEN (131,072 bytes), and node failed with «Argument list too long». The pasted blocks were 126,691 bytes; #1129's +1.7 KB tipped it over.
+- **Check:** in a review, flag any test that passes source code as a command-line argument; it must use stdin (`[NODE, "-"], input=…`).
+  - Find them: `grep -rn '"-e"' tests/`.
+  - When a stack fails with E2BIG, bisect by leaving out the PR that grows the pasted files, and send the test fix to that PR.
