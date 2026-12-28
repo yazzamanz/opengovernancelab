@@ -540,3 +540,8 @@ After the 10:00 publish, #arbeidsbenk/innbygger showed "Det gikk ikke. Cannot re
 #1117 (merged) added a test that builds its script from find.js and workbench.js. #1105 moves workbench helpers into workbench_ways.js. Each was green on its own; the stack failed with "workbenchWays is not defined", and the 13:00 batch lost 35 minutes.
 - A PR that moves code between files must bring main in again just before its batch, and run every test that assembles page files by name (grep tests/ for `(SRC / "`).
 - When a stack fails on a test new to main, drop the PR that moves files and rerun at once, rather than hunting in the stack.
+
+## 28 Dec 2026: a fast-lane publish carried data (#1135)
+QA merged a docs-only PR without the mark at 13:12 UTC as an "extra" publish, but main held five data PRs merged with [skip netlify] that morning. A publish always takes everything on main, so this was a data publish outside 07/13/19, which the owner's fast lane (page-only) does not cover. The 13:00 count had already been used.
+- Before any merge without the mark, list what main holds since the last live build: `git log --format='%h %s' <live commit>..origin/main`. If any of it changes data (core/, a source file, an export), it is a data publish: only at 07, 13 or 19, or under an ADR 0004 exception.
+- Merge data with [skip netlify] only after the day's last page-only publish, or keep page-only publishes before the data batch lands.
