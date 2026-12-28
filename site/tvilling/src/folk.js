@@ -14,7 +14,7 @@ const LAGS = [
     [3, "Sykehjem", ["nursing_home"]],
     [3, "Hjemmetjeneste", ["home_care"]],
     [3, "Uten daglig omsorg", null],
-    [2, "Omsorg under 67 år", ["nursing_home", "home_care"]],
+    [2, "Omsorg", ["nursing_home", "home_care"]],
     [2, "Studerer", ["university", "upper_secondary"]],
     [2, "Resten", null],
     [1, "Grunnskole", ["school"]],
@@ -78,13 +78,7 @@ function pathOf(code, y0 = FOLK.y) {
           return [v.id, by];
         }),
       );
-      const rooms = ROOM.map(([k, , h]) =>
-        h
-          ? add(h, (id) =>
-              k === 2 && (id === "nursing_home" || id === "home_care") ? use.get(id)[0] + use.get(id)[1] + use.get(id)[2] : use.get(id)[k],
-            )
-          : 0,
-      );
+      const rooms = ROOM.map(([k, , h]) => (h ? add(h, (id) => use.get(id)[k]) : 0));
       ROOM.forEach(([k, , h], q) => {
         if (!h) rooms[q] = Math.max(0, layers[k] - add(ROOM.map((x, z) => (x[0] === k && x[2] ? rooms[z] : 0))));
       });
@@ -132,7 +126,9 @@ const folkNow = () => {
       y = clamp(+A.yr(S.t) - P[0].y, 0, P.length - 1);
     return { P, first: P[0], now: P[y], code, name: code ? gk.name : "Norge" };
   },
-  money = (n) => (n >= 1e9 ? nf(n / 1e9, n < 2e10 ? 1 : 0) + " mrd. kr" : nf(n / 1e6) + " mill. kr"),
+  money = (n) => (n >= 1e9 ? nf(n / 1e9, n < 2e10 ? 1 : 0) + " mrd. kr" : nf(n / 1e6, n < 1e7 ? 1 : 0) + " mill. kr"),
+  /* Sums that stand side by side have one unit, by how large they are together: a small kommune has no billions */
+  sums = (all) => (all >= 1e10 ? [" mrd.", (n) => nf(n / 1e9, n < 1e10 ? 1 : 0)] : [" mill.", (n) => nf(n / 1e6, n < 1e7 ? 1 : 0)]),
   krn = (n) => (n >= 1e6 ? nf(n / 1e6, 2) + " mill. kr" : nf(Math.round(n / 100) * 100) + " kr"),
   pct = (a, b) => {
     const p = Math.round((b / a - 1) * 100);
@@ -366,6 +362,7 @@ function drawRooms(f) {
     xi = ax - 2,
     xo = ax + 2,
     late = now.y > first.y,
+    [unit1, sum1] = sums(now.kr),
     src = [
       ["SSB, tabell 10942", "https://www.ssb.no/statbank/table/10942"],
       ["SSB, tabell 14746", "https://www.ssb.no/statbank/table/14746"],
@@ -382,13 +379,13 @@ function drawRooms(f) {
     halo: C.stage,
   });
   {
-    const t1 = (sm ? "Ut " : "Tjenester ") + nf(now.kr / 1e9),
-      t2 = " + pensjon " + nf(add(now.pen) / 1e9) + (sm ? "" : " mrd.");
+    const t1 = (sm ? "Ut " : "Tjenester ") + sum1(now.kr),
+      t2 = " + pensjon " + sum1(add(now.pen)) + unit1;
     write(t1, xo + 8, hy, { b: 1, z: hd, c: "out", halo: C.stage });
     g.font = "600 " + hd + "px system-ui,sans-serif";
     const w1 = g.measureText(t1).width;
     if (w1 + g.measureText(t2).width + 8 <= co + 12) write(t2, xo + 8 + w1, hy, { b: 1, z: hd, c: "sol", halo: C.stage });
-    else write(" + pensjon " + nf(add(now.pen) / 1e9), xo + 8 + w1, hy, { b: 1, z: hd, c: "sol", halo: C.stage });
+    else write(" + pensjon " + sum1(add(now.pen)), xo + 8 + w1, hy, { b: 1, z: hd, c: "sol", halo: C.stage });
   }
   LAGS.forEach(([n, ages, , , cc], k) => {
     const b = band[k],
@@ -436,10 +433,10 @@ function drawRooms(f) {
         ])
         .sort((a, b) => b[1] - a[1]),
       parts = L.map(([, v], q) => [v * px, [0.95, 0.72, 0.55, 0.42][Math.min(q, 3)]]).filter((p) => p[0] > 0.6);
-    if (G2 > 1e8) parts.push([G2 * px, 0.85, null, C.sol]);
+    if (G2 > 0) parts.push([G2 * px, 0.85, null, C.sol]);
     moneyBar(xo, y, w, bh, "out", late ? KG0 * px : null, C.out, parts);
-    const tw = T > 1e8 ? money(T) : "Ingen",
-      e1 = T > 1e8 ? each2(T, ppl) : "",
+    const tw = T > 0 ? money(T) : "Ingen",
+      e1 = T > 0 ? each2(T, ppl) : "",
       e2 = each2(KG, ppl);
     g.font = "600 " + z + "px system-ui,sans-serif";
     write(tw, xi - 5, ly, { ...o, al: "right", b: 1, z });
@@ -457,8 +454,8 @@ function drawRooms(f) {
         [...L, ["Pensjon og uføretrygd", G2]]
           .sort((a, b) => b[1] - a[1])
           .slice(0, 2)
-          .map((q) => q[0] + " " + nf(q[1] / 1e9))
-          .join(", "),
+          .map((q) => q[0] + " " + sum1(q[1]))
+          .join(", ") + unit1,
         xo + 5,
         y + bh + 16,
         { ...o, z: 12.5, soft: 1, w: co },
@@ -497,7 +494,7 @@ function drawRooms(f) {
         facts: [
           ["Koster i alt", money(KG) + cmp(KG, KG0)],
           ["I snitt for hver", krn(KG / ppl)],
-          ...(G2 > 1e8 ? [["Pensjon og uføretrygd", money(G2) + cmp(G2, first.pen[k])]] : []),
+          ...(G2 > 0 ? [["Pensjon og uføretrygd", money(G2) + cmp(G2, first.pen[k])]] : []),
           [nf(FOLK.s.length) + " tjenester", money(K)],
           ...now.rows
             .filter((x) => x.by[k] * x.v.one > K * 0.01)

@@ -2834,6 +2834,7 @@ td .kib {
 .aih,
 .kq,
 #ain,
+#lead,
 .omd footer {
   flex-wrap: wrap;
 }
@@ -2841,6 +2842,7 @@ td .kib {
 .aih > h3,
 .kq > span:not(.kig),
 .kq > div,
+#lead > span:not(.kig),
 #ain > span:not(.kig) {
   flex: 1 1 0;
   min-width: 0;

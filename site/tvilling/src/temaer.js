@@ -594,23 +594,22 @@ function aspBar() {
   if (A.alt || A.dept || A.id === "tvillingen") return kindChips(b);
   if (rowsMode()) return altChips(b);
   b.className = "";
+  const has = ASP.slice(2, 6).filter((a) => aspCols(a).length); // one theme alone is no choice
   b.replaceChildren(
-    ...ASP.slice(2, 6)
-      .filter((a) => aspCols(a).length)
-      .map((a) =>
-        el(
-          "button",
-          {
-            type: "button",
-            class: "chip",
-            "aria-pressed": aspOn(a),
-            style: "--c:var(--" + ASPI[a] + ")",
-            title: (aspOn(a) ? "Skjul" : "Vis") + " det viktigste om " + a.toLowerCase(),
-            onclick: () => toggleAsp(a),
-          },
-          a,
-        ),
+    ...(has.length > 1 ? has : []).map((a) =>
+      el(
+        "button",
+        {
+          type: "button",
+          class: "chip",
+          "aria-pressed": aspOn(a),
+          style: "--c:var(--" + ASPI[a] + ")",
+          title: (aspOn(a) ? "Skjul" : "Vis") + " det viktigste om " + a.toLowerCase(),
+          onclick: () => toggleAsp(a),
+        },
+        a,
       ),
+    ),
   );
 }
 /* ---- which columns to show, by theme, and in what order ---- */

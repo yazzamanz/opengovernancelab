@@ -27,10 +27,6 @@ function sixSurfaces() {
       ["Kart", "map", "Velg en kommune på kartet, så viser tabellen det som gjelder der."],
     ],
     kpis: (rows, s) => {
-      const k = clamp(+iso(s.t).slice(0, 4) - 2013, 0, 13),
-        ok = (q) => DATA.stack.filter((l) => l[2][q] != null).length,
-        A2 = [...Array(14).keys()],
-        n = (t) => rows.filter((r) => r.kind === t).length;
       return [
         ...(() => {
           const c = lawSum(rows, s),
@@ -110,7 +106,7 @@ function sixSurfaces() {
     from: sessionOf() - 30,
     to: TODAY + 184,
     min: sessionOf() - 273,
-    max: num("2027-12-31"),
+    max: NY + 364, // the end of the coming year
     kpis: (rows) => [
       [nf(rows.length), "lovforslag i Stortinget", null, "law"],
       [nf(rows.filter((r) => r.next).length), "har en dato foran seg", null, "svc"],
@@ -121,7 +117,7 @@ function sixSurfaces() {
       { h: "Hvor det er", v: (r) => r.st },
       { h: "Det neste som skjer", v: (r) => (r.next ? EV[r.next[0]] || r.next[2] : "Ikke fastsatt") },
       { h: "Dag", n: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "–" : say(r.changed)) },
-      { h: "Kan angå kommuner", v: (r) => (r.kom ? "Ja" : "–") },
+      { h: "Kan angå kommuner", pr: 1, v: (r) => (r.kom ? "Ja" : "–") },
       { h: "Nummer", off: 1, v: (r) => r.ref },
       SOURCE,
     ],
@@ -245,14 +241,14 @@ function sixSurfaces() {
         rows: (r) => r.doc && r.doc.size >= 50,
         fact: (L) => nf(L.length) + " av feilene står i lover og forskrifter med minst 50 dokumenter under seg.",
         read: "En feil her kan bli kopiert videre til veiledere, skjemaer og vedtak.",
-        ask: "Rett disse først. Mange er små nok til å tas i neste samlelov.",
+        ask: "Rett disse først. De små kan tas i neste samlelov.",
       },
       {
         id: "klar",
         name: (L) => nf(L.length) + " feil har en ny tekst klar",
         rows: (r) => !!r.b,
         fact: (L) => "KI har skrevet den nye teksten, ord for ord, for " + nf(L.length) + " feil.",
-        read: "Det meste er henvisninger til regler som har byttet navn eller nummer. De krever lite utredning.",
+        read: "En henvisning til en regel som har byttet navn eller nummer, krever lite utredning.",
         ask: "La en jurist gå gjennom en bunke om gangen i Lovlab, og send dem samlet.",
       },
       {
@@ -359,7 +355,7 @@ function sixSurfaces() {
         name: (L) => nf(L.length) + " rettelser gjelder regler mye bygger på",
         rows: (r) => r.kind === 2 && r.size >= 100,
         fact: (L) => nf(L.length) + " ferdige rettelser står i lover og forskrifter med minst 100 dokumenter under seg.",
-        read: "Rettelsene er små, men mange leser dem.",
+        read: "Mange andre tekster bygger på disse reglene.",
         ask: "Gå gjennom dem én for én, og last ned bunken når den er klar.",
       },
     ],
@@ -455,7 +451,7 @@ function sixSurfaces() {
         rows: (r) => topF.has(r),
         fact: (L) =>
           "De ti største tar " + nf(L.reduce((n, r) => n + r.hours, 0) / 1e6, 1) + " av " + nf(hrs / 1e6, 1) + " millioner timer i året.",
-        read: "Litt mindre arbeid i noen få skjemaer kan spare mer tid enn å fjerne hundrevis av små.",
+        read: "Litt mindre arbeid i noen få skjemaer kan bety mer enn å fjerne hundrevis av små.",
         ask: "Start med de ti. Spør hvilke felt etaten alt kan hente fra andre registre.",
       },
       {
@@ -527,7 +523,7 @@ function sixSurfaces() {
       { h: "Lover", n: 1, v: (r) => r.laws },
       { h: "Forskrifter", n: 1, v: (r) => r.regs },
       { h: "Tjenester", n: 1, ki: 1, off: 1, v: (r) => r.svcs },
-      { h: "Feil funnet av KI", n: 1, off: 1, v: (r) => r.faults },
+      { h: "Feil funnet av KI", n: 1, ki: 1, off: 1, v: (r) => r.faults },
     ],
     sort: 0,
     views: [
@@ -580,7 +576,13 @@ function sixSurfaces() {
       { ...T.actions.find((a) => a.id === "drift"), found: null },
     ],
   };
-  const LAYDEP = { 3: ["oil", "hydro", "grid"], 13: ["farm", "fish", "gear"], 8: ["spawn"], 7: ["flood", "slide"] };
+  // which layers of the map belong to which ministry, by its name in the data
+  const LAYDEP = {
+    Energi: ["oil", "hydro", "grid"],
+    "Nærings- og fiskeri": ["farm", "fish", "gear"],
+    "Klima- og miljø": ["spawn"],
+    "Justis- og beredskaps": ["flood", "slide"],
+  };
   const single = deps.map((d) => {
     const m = d.m,
       L = docs.filter((r) => r.dep === m.d),
@@ -618,7 +620,7 @@ function sixSurfaces() {
       river: null,
       noDep: 1,
       dept: d,
-      over: LAYDEP[m.d] || [],
+      over: LAYDEP[DATA.dep[m.d]] || [],
       pyr: 7,
       order: [6, 0, 1, 2, 3, 4, 5],
       tree: (r) => (r.chap ? [r.b, r.w] : null),
@@ -837,8 +839,9 @@ const AS1 = {
 };
 const levWord = (k, v) => (v === 1 && AS1[LEV2[k][2]]) || nf(v, LEV2[k][1]) + LEV2[k][2];
 function simSurface() {
-  const ys = Array.from({ length: 35 }, (_, i) => String(2026 + i)),
-    yi2 = (t) => clamp(+iso(t).slice(0, 4) - 2026, 0, 34),
+  const { START, END, YEARS } = simModel, // the first and the last year of the model
+    ys = Array.from({ length: YEARS + 1 }, (_, i) => String(START + i)),
+    yi2 = (t) => clamp(+iso(t).slice(0, 4) - START, 0, YEARS),
     keys = LGR.flatMap(([g, K, c], q) => K.map((k) => [k, g, c, q])),
     rows = keys.map(([k, g, c, q]) => ({
       id: "v" + k,
@@ -860,19 +863,21 @@ function simSurface() {
     name: "SIM Norge",
     title: "Hva skjer med Norge hvis vi velger annerledes?",
     about:
-      "Velg en vei, eller dra i valgene. Modellen regner år for år til 2060. Årene framover er modellens framskriving, ikke en prognose fra noen myndighet.",
+      "Velg en vei, eller dra i valgene. Modellen regner år for år til " +
+      END +
+      ". Årene framover er modellens framskriving, ikke en prognose fra noen myndighet.",
     src: "Modellen bygger på tall fra SSB, Stortinget, Sokkeldirektoratet, NVE og Havforskningsinstituttet, og på antakelser KI har laget.",
     rows,
     kinds: LGR.map((g) => [g[0], g[2]]),
     kindLabel: "Slags valg",
     noDep: 1,
     yearly: ys,
-    from: D31(2026),
-    to: D31(2046),
-    min: D31(2026),
-    max: D31(2060),
+    from: D31(START),
+    to: D31(START + 20),
+    min: D31(START),
+    max: D31(END),
     sim: 1,
-    yr: (t) => String(2026 + yi2(t)),
+    yr: (t) => String(START + yi2(t)),
     kpis: (_, s) => {
       const { path, base } = simRun(),
         i = yi2(s.t),
@@ -882,7 +887,7 @@ function simSurface() {
             d = m[3](path[i]) - m[3](base[i]);
           return [
             nf(m[3](path[i]), m[4]) + (k === "fundpp" ? " mill. kr" : " %"),
-            w + " i " + (2026 + i) + (Math.abs(d) >= 0.05 ? ". " + sg(d, 1) + " mot dagens kurs" : ""),
+            w + " i " + (START + i) + (Math.abs(d) >= 0.05 ? ". " + sg(d, 1) + " mot dagens kurs" : ""),
             path.map(m[3]),
             c,
             i,
@@ -906,7 +911,7 @@ function simSurface() {
       ["Hovedtall", "lines", "Hel strek er veien du har valgt. Stiplet strek er dagens kurs."],
       ["Tusen mennesker", "rooms", ""],
       ["Landskapet", "land", ""],
-      ["Statsbudsjettet", "money", "Pengene inn og ut dette året, i milliarder kroner. Den tynne streken er 2027."],
+      ["Statsbudsjettet", "money", "Pengene inn og ut dette året, i milliarder kroner. Den tynne streken er " + (START + 1) + "."],
       ["Fem mål", "goals", "Hvor godt veien når fem mål, fra 0 til 100. Hva som teller, er et valg."],
       ["Kart", "map", ""],
     ],
@@ -952,11 +957,13 @@ function simSurface() {
         idea: 1,
         name: () => {
           const { base } = simRun();
-          return "Omsorgen tar " + nf(base[34].share, 1) + " % av alt arbeid i 2060";
+          return "Omsorgen tar " + nf(base[YEARS].share, 1) + " % av alt arbeid i " + END;
         },
         fact: () => {
           const { base } = simRun();
-          return "Med dagens kurs går andelen fra " + nf(base[0].share, 1) + " til " + nf(base[34].share, 1) + " prosent, regner modellen.";
+          return (
+            "Med dagens kurs går andelen fra " + nf(base[0].share, 1) + " til " + nf(base[YEARS].share, 1) + " prosent, regner modellen."
+          );
         },
         read: "Det blir færre til alt annet, som skole, bygg og industri.",
         ask: "Prøv tre veier: mer teknologi, lengre arbeidsliv eller flere som kommer hit.",

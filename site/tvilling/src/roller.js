@@ -45,7 +45,14 @@ function addRoles() {
   T.cols.splice(
     at,
     0,
-    ...RO.map(([h], i) => ({ h, multi: 1, off: i === 0 ? 1 : undefined, vs: (r) => roOf(r, i), v: (r) => roOf(r, i).join(", ") })),
+    ...RO.map(([h], i) => ({
+      h: h,
+      ki: 1,
+      multi: 1,
+      off: i === 0 ? 1 : undefined,
+      vs: (r) => roOf(r, i),
+      v: (r) => roOf(r, i).join(", "),
+    })),
   );
   T.sort = T.cols.findIndex((c) => c.h === sh);
   T.views.splice(1, 0, ["Hvem gjør hva", "who", ""]);
@@ -376,6 +383,12 @@ function lawRoles(L, k, V) {
     [
       el(
         "div",
+        { class: "aih" },
+        kib("KI har koblet tjenestene til loven og lest klagereglene. Et program har funnet setningene om tilsyn i lovteksten."),
+        el("h3", {}, "Fire roller, og hva de bygger på"),
+      ),
+      el(
+        "div",
         { class: "rocs" },
         roCard(
           "a",
@@ -437,7 +450,12 @@ function deptRoles(m) {
         el("button", { type: "button", class: "lnk", onclick: () => pickWho([RO[i][0], k]) }, k + " (" + nf(c) + ")"),
       );
   return [
-    el("h3", {}, "Rollene departementet har"),
+    el(
+      "div",
+      { class: "aih" },
+      kib("KI har koblet tjenestene til lovene og lest klagereglene. Et program har funnet tilsynet i lovteksten."),
+      el("h3", {}, "Rollene departementet har"),
+    ),
     el(
       "ul",
       {},
@@ -447,7 +465,7 @@ function deptRoles(m) {
         el("span", { class: "soft" }, "Ansvarlig for: "),
         nf(docs) + " lover og forskrifter, og reglene bak " + nf(own.length) + " tjenester",
       ),
-      el("li", {}, el("span", { class: "soft" }, "Gir selv: "), nf(f(1)) + " av de 722 tjenestene"),
+      el("li", {}, el("span", { class: "soft" }, "Gir selv: "), nf(f(1)) + " av de " + nf(V.length) + " tjenestene"),
       f(3) ? ln("Fører tilsyn etter loven bak", 3, n, f(3)) : null,
     ),
     top2(1).length ? el("h3", {}, "De som utfører") : null,

@@ -365,6 +365,8 @@ function addAlts() {
             sv: 1,
             t: "text",
             tip: c.tip,
+            ki: c.ki,
+            pr: c.pr,
             v: (r) => {
               const q = sv(r);
               return q ? String(c.v(q) ?? "–") : "–";

@@ -55,7 +55,7 @@ function newClock() {
 }
 /* What the pictures of people and services rest on, in words where they stand. In SIM Norge the surface itself says it. */
 const sayMark = (what, how) => el("span", { class: "saym" }, kib(what), how ? el("small", { class: "kiw how" }, how) : null),
-  HOW = "Regnet etter hva hver alder bruker i hele landet i dag.",
+  HOW = "KI har valgt regnemåten: hver alder bruker det samme som i hele landet i dag.",
   folkMark = () => (A.sim ? "" : sayMark("KI har valgt regnemåten. Tallene er SSBs.", HOW));
 /* Which laws hold for each of the eleven services. Matched by a model; the laws themselves are Lovdata's. */
 const HOLDS = {
@@ -131,6 +131,7 @@ function drawCalc() {
     wa = x[1] - x[0] - (sm ? 60 : 110),
     wb = x[2] - x[1] - 24,
     wc = W - x[2] - (sm ? 44 : 80),
+    [unit1, sum1] = sums(add(L, (q) => q.n * q.v.one)),
     dear = Math.max(...FOLK.s.map((v) => v.one)),
     mk = Math.max(...L.map((q) => q.n * q.v.one), ...F.map((q) => q.n * q.v.one));
   $("say").replaceChildren(
@@ -141,7 +142,7 @@ function drawCalc() {
   [
     ["Hvor mange", x[0]],
     ["× én koster", x[1]],
-    ["= mrd. kr", x[2]],
+    ["=" + unit1 + " kr", x[2]],
   ].forEach(([w, a]) => write(w, a, top - 12, { b: 1, z: 13.5, halo: C.stage }));
   L.forEach((q, i) => {
     const f = F.find((o) => o.v === q.v),
@@ -172,7 +173,7 @@ function drawCalc() {
       vc = toward("cv" + q.v.id, (wc * v) / mk);
     tile2(x[2], y, vc, bh, C.accent, 0.85, 3);
     dash(() => g.roundRect(x[2] - 1.5, y - 2.5, (wc * f.n * f.v.one) / mk + 3, bh + 5, 4));
-    write(nf(v / 1e9, v < 1e10 ? 1 : 0), Math.max(x[2] + vc, x[2] + (wc * f.n * f.v.one) / mk) + 9, y + bh * 0.7, {
+    write(sum1(v), Math.max(x[2] + vc, x[2] + (wc * f.n * f.v.one) / mk) + 9, y + bh * 0.7, {
       b: 1,
       z: 14.5,
       halo: C.stage,
@@ -270,7 +271,10 @@ function drawWeave() {
   $("say").replaceChildren(
     el("b", {}, "Fra behov til lov, " + name + ", " + now.y),
     "Folk etter alder, tjenestene de trenger, lovene bak og departementet med ansvaret. Bredden er kroner.",
-    sayMark("KI har koblet tjenestene til lovene og valgt regnemåten. Tallene er SSBs, og lovene er Lovdatas.", HOW),
+    sayMark(
+      "KI har koblet tjenestene til lovene og valgt regnemåten. Tallene er SSBs, og lovene er Lovdatas.",
+      "KI har koblet lovene til tjenestene og valgt regnemåten.",
+    ),
   );
   [["Hvem trenger det", X[0]], ["Tjenesten", X[1]], ["Loven", X[2]], ...(wide ? [["Departementet", X[3]]] : [])].forEach(([w, x], i) =>
     write(w, x + (i === 0 && !sm ? bw : 0), top - 14, { b: 1, z: 13.5, al: i === 0 && !sm ? "right" : "left", halo: C.stage }),
@@ -593,7 +597,10 @@ function drawWork() {
   $("say").replaceChildren(
     el("b", {}, y > last ? (mis > 0 ? nf(mis) + " årsverk mangler i " + y : "Hendene rekker i " + y) : "Alt betalt arbeid i Norge, " + y),
     "Timer i uken for hver innbygger. Målt av SSB til " + last + ". Etter det: alle bruker tjenestene som i dag, og vi jobber like mye.",
-    sayMark("KI har valgt regnemåten for årene etter " + last + ". Tallene fram til " + last + " er SSBs."),
+    sayMark(
+      "KI har valgt regnemåten for årene etter " + last + ". Tallene fram til " + last + " er SSBs.",
+      "KI har valgt regnemåten etter " + last + ".",
+    ),
   );
   g.save();
   g.beginPath();
@@ -699,7 +706,7 @@ function drawWork() {
   g.arc(to, top - 6, 5, 0, 7);
   g.fill();
 }
-/* The least cuts in emissions since 1990 that the climate act asks for, §§ 3, 4 and 5 (lov/2017-06-16-60). Between those years the line is straight. */
+/* The least cuts in emissions since 1990 that the climate act asks for, §§ 3, 4 and 5 (lov/2017-06-16-60). The act sets a goal for these years only. The straight line between them is AI's choice, and the page says so. */
 const GOALS = [
     [2030, 55],
     [2035, 70],
@@ -718,7 +725,7 @@ const ILL = [
   ["For få hender i omsorgen", "% av alt arbeid", (a) => Math.max(0, a.short), 0.05, 1],
   ["Staten bruker for mye", "% av økonomien", (a) => Math.max(0, a.gap), 0.05, 1],
   ["Vi kjøper mer enn vi selger", "mrd. kr", (a) => Math.max(0, a.buy - a.sell), 1, 0],
-  ["Utslippene er for høye", "prosentpoeng over det klimaloven krever", (a, p) => Math.max(0, goalAt(a.y, p) - a.cutEm), 1, 0],
+  ["Utslippene er for høye", "prosentpoeng over linjen mot klimalovens mål", (a, p) => Math.max(0, goalAt(a.y, p) - a.cutEm), 1, 0],
   ["For lite kraft", "TWh for lite i et vanlig år", (a) => Math.max(0, -a.bal), 0.5, 0],
   ["Dårligere råd", "tusen kr mindre enn i {0}", (a, p) => Math.max(0, p[0].room - a.room), 1, 0],
   ["Skader fra vær", "mrd. kr mer enn i {0}", (a, p) => Math.max(0, a.dmg - p[0].dmg), 0.3, 1],
@@ -744,7 +751,18 @@ function drawIlls() {
     top = 66,
     cw = (W - 20) / cols,
     ch = (H - top - 8) / rows;
-  $("say").replaceChildren(el("b", {}, "Hva som kan gå galt, og når"), "Rødt er problemet med valgene dine. Grønt er det valgene løser.");
+  $("say").replaceChildren(
+    el("b", {}, "Hva som kan gå galt, og når"),
+    "Rødt er problemet med valgene dine. Grønt er det valgene løser.",
+    sayMark(
+      "KI har valgt hva som er et problem, og trukket linjen mellom målene for utslipp.",
+      "Klimaloven §§ 3–5 har mål for " +
+        GOALS.map((o) => o[0])
+          .join(", ")
+          .replace(/, (\d+)$/, " og $1") +
+        ". Linjen mellom dem har KI trukket.",
+    ),
+  );
   L.forEach((o, i) => {
     const x = 10 + (i % cols) * cw,
       y = top + Math.floor(i / cols) * ch,

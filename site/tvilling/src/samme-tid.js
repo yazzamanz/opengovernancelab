@@ -64,7 +64,7 @@ async function buildMin(c) {
         dev: v != null && s && s[2] ? ((v - s[2]) / Math.abs(s[2])) * 100 : null,
         far: v != null && s && !q[3] ? Math.abs(v - s[2]) / (s[3] - s[1] || Math.abs(s[2]) || 1) : null,
         pl: q?.[0] ?? -1,
-        d21: w[0] && w[4] != null ? (w[4] / w[0] - 1) * 100 : null,
+        since: w[0] && w.at(-1) != null ? (w.at(-1) / w[0] - 1) * 100 : null,
         ask: a ? a[0][0] : null,
         here: fval(id, v),
         links: [null, KMD.f[id].u.replace("{code}", c)],
@@ -81,6 +81,7 @@ async function buildMin(c) {
     const n = at.get(DATA.services[j][4]),
       u = n != null ? KLINK[c]?.[n] : null;
     row("a-s-" + DATA.services[j][4], 1, r.name, {
+      ai: 1, // the tie between the page and the service, and the rules behind it
       temas: byA.get(r.area) || [r.area],
       svc: r,
       here: n != null && pg.has(n) ? "Har nettside" : n != null && fm.has(n) ? "Har skjema" : none ? "Ikke lest" : "Ikke funnet",
@@ -236,7 +237,16 @@ async function buildMin(c) {
     off = { off: 1 };
   const cols = [
       { h: "Slags", g: G, role: "kind", v: (r) => MK[r.kind] },
-      { h: "Tema", g: G, multi: 1, wd: 190, vs: (r) => r.temas, v: (r) => r.temas.join(", ") },
+      {
+        h: "Tema",
+        g: G,
+        ki: 1,
+        multi: 1,
+        wd: 190,
+        tip: "KI og et program har koblet tallene, tjenestene og reglene til temaer. Ikke kontrollert.",
+        vs: (r) => r.temas,
+        v: (r) => r.temas.join(", "),
+      },
       {
         h: "Hos kommunen",
         g: G,
@@ -256,7 +266,11 @@ async function buildMin(c) {
         (x, r) => (r.pl < 0 ? "–" : ["Blant de laveste", "Lavere", "Omtrent likt", "Høyere", "Blant de høyeste"][r.pl]),
         { wd: 160, tip: "Hvor langt tallet ligger fra midten av kommuner på samme størrelse. Et avvik er ikke en feil." },
       ),
-      n2("Siden 2021", (r) => r.d21 ?? null, pc, { ...off, wd: 115 }),
+      n2("Endring over tid", (r) => r.since ?? null, pc, {
+        ...off,
+        wd: 115,
+        tip: "Fra det første til det siste året vi har tall for: " + yrsW(KMD.t[0].f[0]) + ".",
+      }),
       dy("Endres neste gang", (r) => r.next ?? null, {
         tip: "Den første vedtatte endringen i regelen, eller i en av reglene tjenesten bygger på.",
       }),
@@ -268,7 +282,7 @@ async function buildMin(c) {
         ...off,
         ki: 1,
         wd: 120,
-        tip: "Hvor mange tjenester som bygger på regelen.",
+        tip: "Hvor mange tjenester som bygger på regelen. KI har koblet dem.",
       }),
       n2("Mulige plikter", (r) => (r.di != null ? KOM.duty[r.di] || null : null), 0, {
         ...off,
@@ -381,7 +395,7 @@ async function buildMin(c) {
     val: (r) => (r.kind === 0 && r.far != null ? clamp((r.val < r.mid ? -1 : 1) * r.far, -4, 4) : null),
     fmt: (v) => (v < -1.5 ? "Mye lavere" : v < -0.5 ? "Lavere" : v <= 0.5 ? "Som de andre" : v <= 1.5 ? "Høyere" : "Mye høyere"),
     mid: () => 0,
-    yr: () => "2025",
+    yr: () => yrs(KMD.t[0].f[0]).at(-1),
     name: "Min kommune",
     title: nm,
     about: "",
@@ -699,7 +713,7 @@ function card(r, M, c, mode, kc, pick) {
         );
       if (r.ask)
         out2.push(
-          el("div", { class: "kq" }, kib("Forslag fra KI til spørsmål. Ikke kontrollert.", KMD.t[r.k].mark), el("span", {}, r.ask)),
+          el("div", { class: "kq" }, kibT("Forslag fra KI til spørsmål. Ikke kontrollert.", KMD.t[r.k].mark), el("span", {}, r.ask)),
         );
     } else if (mode === "tid") out2.push(lineBig(M, r.fid));
     else out2.push(others(r, c, kc));
@@ -777,7 +791,7 @@ function lineBig(M, id) {
   if (a.filter((v) => v != null).length < 2) return el("p", { class: "soft" }, "Bare ett år i dataene.");
   const lo = Math.min(...all),
     hi = Math.max(...all),
-    X = (j) => 26 + j * 62,
+    X = (j) => 26 + (j * 248) / Math.max(1, a.length - 1),
     Y = (v) => 104 - ((v - lo) / (hi - lo || 1)) * 82,
     ns = "http://www.w3.org/2000/svg",
     g = document.createElementNS(ns, "svg"),
@@ -793,7 +807,7 @@ function lineBig(M, id) {
   g.setAttribute("role", "img");
   g.setAttribute(
     "aria-label",
-    "2021 til 2025: " + a.map((v) => fval(id, v)).join(", ") + ". Landet: " + b.map((v) => fval(id, v)).join(", "),
+    yrsW(id) + ": " + a.map((v) => fval(id, v)).join(", ") + ". Landet: " + b.map((v) => fval(id, v)).join(", "),
   );
   for (const [L, c2] of [
     [b, "p2"],
@@ -811,10 +825,10 @@ function lineBig(M, id) {
   a.forEach((v, j) => {
     if (v == null) return;
     ad("circle", { cx: X(j), cy: Y(v), r: 3.5 }, "pd");
-    if (j === 0 || j === 4 || a.slice(j + 1).every((z) => z == null))
+    if (j === 0 || j === a.length - 1 || a.slice(j + 1).every((z) => z == null))
       ad("text", { x: X(j), y: Y(v) - 9, "text-anchor": j === 0 ? "start" : "middle" }, "tv", fval(id, v));
   });
-  [2021, 2022, 2023, 2024, 2025].forEach((y, j) => ad("text", { x: X(j), y: 128, "text-anchor": "middle" }, "ty", y));
+  yrs(id).forEach((y, j) => ad("text", { x: X(j), y: 128, "text-anchor": "middle" }, "ty", y));
   return el("div", {}, g, el("p", { class: "soft" }, "Stiplet er landet."));
 }
 function others(r, c, kc) {
@@ -949,7 +963,7 @@ Object.assign(WT2, {
           "om",
           "Fakta",
           0,
-          [factList(x.o.facts), el("p", { class: "soft" }, "1. januar 2026. Grunnkretser er de minste områdene SSB teller folk i.")],
+          [factList(x.o.facts), el("p", { class: "soft" }, "Grunnkretser er de minste områdene SSB teller folk i. " + lagRead("kpop"))],
         ],
       ],
     };
@@ -1015,7 +1029,7 @@ Object.assign(WT2, {
         ["Landet", fval(x.id, KMD.f[x.id].c)],
       ],
       acts: [el("button", { type: "button", class: "btn", onclick: () => openWin({ t: "tema", k: x.k, c: x.c }) }, "Hele temaet")],
-      raw: { kommune: komName(x.c), hva: f[2], aar: [2021, 2022, 2023, 2024, 2025], verdier: m?.[2], landet: KMD.f[x.id].cy },
+      raw: { kommune: komName(x.c), hva: f[2], aar: yrs(x.id), verdier: m?.[2], landet: KMD.f[x.id].cy },
       tabs: [
         ["tall", "Tallet", 0, [figBox(x.id, M, T, x.c, 1), lineBig(M, x.id)]],
         [
@@ -1112,7 +1126,8 @@ Object.assign(WT2, {
               ? el(
                   "p",
                   {},
-                  "Kravet står i ",
+                  kib("KI har koblet tallet til loven.", "desember 2026", MIXED),
+                  " Kravet står i ",
                   wbtn(lawN2(DATA.docs[d[7][0]][0]) + " " + parN(d[7][1]), { t: "law", k: WK(0, DATA.docs[d[7][0]]) }),
                   ".",
                 )

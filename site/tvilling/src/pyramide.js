@@ -363,7 +363,9 @@ function coneKey() {
   coneKey.k = k;
   $("say").replaceChildren(
     el("b", {}, "Norge i ett bilde"),
-    ribs.length ? sayMark("KI har sortert pengene etter hvem de kommer fra og går til. Beløpene er statens egne.") : "",
+    ribs.length
+      ? sayMark("KI har sortert pengene etter hvem de kommer fra og går til. Beløpene er statens egne.", "KI har sortert pengene.")
+      : "",
     el(
       "span",
       { class: "ck3" },

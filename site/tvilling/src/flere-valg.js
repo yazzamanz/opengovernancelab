@@ -177,7 +177,7 @@ function drawTree() {
 }
 function drawLines() {
   const { path, base } = simRun(),
-    yi = clamp(+A.yr(S.t) - 2026, 0, 34),
+    yi = clamp(+A.yr(S.t) - simModel.START, 0, simModel.YEARS),
     sm = W < 640,
     cols = sm ? 2 : 4,
     rw = 8 / cols,
@@ -192,7 +192,7 @@ function drawLines() {
       lo0 = Math.min(...vals),
       hi = Math.max(...vals),
       lo = k === "gap" || k === "bal" ? Math.min(0, lo0) : Math.max(0, lo0 - (hi - lo0) * 0.4),
-      X = (j) => x + (j / 34) * (w - 8) + 2,
+      X = (j) => x + (j / simModel.YEARS) * (w - 8) + 2,
       y1 = y + 56,
       y2 = y + ch - 16,
       Y = (v) => y2 - ((v - lo) / (hi - lo || 1)) * (y2 - y1),
@@ -222,9 +222,9 @@ function drawLines() {
       g.stroke();
       g.setLineDash([]);
     };
-    ln2(base, 34, C.soft, 1);
+    ln2(base, simModel.YEARS, C.soft, 1);
     g.globalAlpha = 0.25;
-    ln2(path, 34, C.accent);
+    ln2(path, simModel.YEARS, C.accent);
     g.globalAlpha = 1;
     ln2(path, yi, C.accent);
     g.fillStyle = C.accent;
@@ -241,7 +241,7 @@ function drawLines() {
       {
         id: "x" + k,
         ghost: 1,
-        name: n + " i " + (2026 + yi) + ": " + nf(f(path[yi]), d) + (Math.abs(dd) >= 0.05 ? ". Dagens kurs: " + nf(b, d) : ""),
+        name: n + " i " + (simModel.START + yi) + ": " + nf(f(path[yi]), d) + (Math.abs(dd) >= 0.05 ? ". Dagens kurs: " + nf(b, d) : ""),
       },
     ]);
   });
@@ -254,7 +254,7 @@ const BUDN = () => ({
 });
 function drawMoney() {
   const { path } = simRun(),
-    yi = clamp(+A.yr(S.t) - 2026, 0, 34),
+    yi = clamp(+A.yr(S.t) - simModel.START, 0, simModel.YEARS),
     b = SM.budget(path[yi]),
     b0 = SM.budget(path[1]),
     N = BUDN(),
@@ -296,7 +296,8 @@ function drawMoney() {
         {
           id: "y" + k,
           ghost: 1,
-          name: (N[k] || k) + ": " + nf(v) + " mrd. kr i " + (2026 + yi) + ", mot " + nf(b0[k] || 0) + bY(" i {Y}"),
+          name:
+            (N[k] || k) + ": " + nf(v) + " mrd. kr i " + (simModel.START + yi) + ", mot " + nf(b0[k] || 0) + " i " + (simModel.START + 1),
         },
       ]);
     });
@@ -305,7 +306,7 @@ function drawMoney() {
 function drawGoals() {
   const { goals, bg } = simRun(),
     sm = W < 640,
-    lw = sm ? 120 : 210,
+    lw = sm ? 132 : 210,
     top = 84,
     rh = Math.min(74, (H - top - 20) / 5),
     w = W - lw - 70,
@@ -348,7 +349,7 @@ function drawGoals() {
       },
     ]);
   });
-  write("Strek: dagens kurs.   Prikker: planer laget av KI.", lw, top + rh * 5 + 12, { z: 12.5, soft: 1 });
+  write("Strek: dagens kurs.   Prikker: planer laget av KI.", sm ? 12 : lw, top + rh * 5 + 12, { z: 12.5, soft: 1 });
 }
 /* ---- Lovlab: the words of today beside a draft the reader can change ---- */
 function drawLab() {
@@ -576,7 +577,7 @@ const MK = ["Tall", "Tjeneste", "Egen forskrift", "Lov og forskrift", "Utsikt", 
   ],
   MSET = {
     "": ["Slags", "Tema", "Hos kommunen", "Midten", "Skiller seg ut", "Endres neste gang", "KI spør"],
-    0: ["Tema", "Hos kommunen", "Midten", "Landet", "Avvik fra midten", "Skiller seg ut", "Siden 2021", "KI spør"],
+    0: ["Tema", "Hos kommunen", "Midten", "Landet", "Avvik fra midten", "Skiller seg ut", "Endring over tid", "KI spør"],
     1: ["Tema", "Hos kommunen", "Regler", "Viktigste lov", "Endres neste gang", "Klage til", "Tilsyn", "Hvem er den for"],
     2: ["Tema", "Kunngjort", "Bygger på"],
     3: ["Tema", "Hos kommunen", "Egne forskrifter", "Tjenester bak", "Mulige plikter", "Endres neste gang", "Sist endret", "Departement"],

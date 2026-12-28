@@ -33,14 +33,15 @@ const lockR = () => (store.lock ? KS.rows.find((r) => r.id === "k" + store.lock)
     "høyere enn de fleste på samme størrelse",
     "blant de høyeste på samme størrelse",
   ],
-  SZ = (z) =>
-    ({
-      0: "under 3 000 innbyggere",
-      1: "3 000 til 9 999 innbyggere",
-      2: "10 000 til 19 999 innbyggere",
-      3: "20 000 til 49 999 innbyggere",
-      4: "50 000 innbyggere eller flere",
-    })[z];
+  SZ = (z) => KMD.z[z].replace(" og flere", "") + " innbyggere" + (/ og flere$/.test(KMD.z[z]) ? " eller flere" : ""),
+  /* The years a figure has, and the first and the last of them in words */
+  yrs = (id) => KMD.f[id].y,
+  yrsW = (id) => yrs(id)[0] + " til " + yrs(id).at(-1),
+  /* The mark that comes with each topic, "Forslag fra KI (model, 26.12.2026). Ikke validert.", in the page's own form */
+  kibT = (what, mark) => {
+    const m = /\(([^,()]+), (\d+)\.(\d+)\.(\d{4})\)/.exec(mark || "");
+    return m ? kib(what, say(num([m[4], m[3].padStart(2, "0"), m[2].padStart(2, "0")].join("-"))), m[1]) : kib(what);
+  };
 async function getKm(c) {
   KMD ||= await getF("km.json");
   const k = c.slice(0, 2);
@@ -188,10 +189,10 @@ function spark(M, id) {
     Y = (v) => 24 - ((v - lo) / (hi - lo || 1)) * 20,
     ns = "http://www.w3.org/2000/svg",
     g = document.createElementNS(ns, "svg");
-  g.setAttribute("viewBox", "0 0 120 28");
+  g.setAttribute("viewBox", "0 0 " + (8 + (a.length - 1) * 28) + " 28");
   g.setAttribute("class", "spk");
   g.setAttribute("role", "img");
-  g.setAttribute("aria-label", "2021 til 2025: " + a.map((v) => fval(id, v)).join(", "));
+  g.setAttribute("aria-label", yrsW(id) + ": " + a.map((v) => fval(id, v)).join(", "));
   for (const [L, c] of [
     [b, "p2"],
     [a, "p1"],
@@ -291,6 +292,12 @@ function deskDraw() {
         { class: "soft" },
         [r.fylke, nf(r.people) + " innbyggere", "sammenlignes med kommuner med " + SZ(M.z)].filter(Boolean).join(" · "),
       ),
+      el(
+        "span",
+        { class: "saym" },
+        kib("KI har koblet sidene og reglene til tjenestene og temaene. Tallene er kildenes egne.", "desember 2026", MIXED),
+        el("small", { class: "kiw how" }, "KI har koblet sidene og reglene til tjenestene."),
+      ),
     ),
     el(
       "p",
@@ -331,7 +338,7 @@ function deskDraw() {
                     ? el(
                         "div",
                         { class: "kq" },
-                        kib("Forslag fra KI til spørsmål. Ikke kontrollert.", KMD.t[q.k].mark),
+                        kibT("Forslag fra KI til spørsmål. Ikke kontrollert.", KMD.t[q.k].mark),
                         el("span", {}, a[0][0]),
                       )
                     : null,
@@ -505,13 +512,13 @@ const figBox = (id, M, T, code, plain) => {
           out(KMD.f[id].u.replace("{code}", code), "SSB, tabell " + f[8]),
         ),
       ),
-      plain ? null : el("div", {}, spark(M, id), spark(M, id) ? el("p", { class: "soft" }, "2021–2025. Stiplet er landet.") : null),
+      plain ? null : el("div", {}, spark(M, id), spark(M, id) ? el("p", { class: "soft" }, yrsW(id) + ". Stiplet er landet.") : null),
     ),
     ask
       ? el(
           "div",
           { class: "kq" },
-          kib("Forslag fra KI. Ikke kontrollert.", T.mark),
+          kibT("Forslag fra KI. Ikke kontrollert.", T.mark),
           el(
             "div",
             {},
@@ -550,7 +557,12 @@ Object.assign(WT2, {
       type: nm,
       name: T.n,
       sub: T.cov,
-      ai: null,
+      ai: [
+        "",
+        "KI har koblet sidene og reglene til tjenestene, og skrevet spørsmålene, det dere avgjør og veivalgene. Tallene er kildenes egne.",
+        "desember 2026",
+        MIXED,
+      ],
       facts: [
         ["Tall", nf(T.f.length)],
         ["Tjenester funnet", nf(fnd.length) + " av " + nf(q.sv.length)],
@@ -564,7 +576,7 @@ Object.assign(WT2, {
         tema: T.n,
         tall: T.f.map((id) => ({
           hva: fdef(id)[2],
-          aar: [2021, 2022, 2023, 2024, 2025],
+          aar: yrs(id),
           verdier: M.f[id]?.[2],
           enhet: fdef(id)[5],
           midt_i_storrelsesgruppen: KMD.f[id].s[M.z]?.[2],
@@ -593,10 +605,10 @@ Object.assign(WT2, {
             el(
               "div",
               { class: "aih" },
-              kib("Skrevet av KI fra lovene. Ikke kontrollert.", T.mark),
+              kibT("Skrevet av KI fra lovene. Ikke kontrollert.", T.mark),
               el("h3", {}, "Dette kan kommunestyret avgjøre"),
             ),
-            el("p", { class: "soft" }, T.mark + " Gjelder alle kommuner."),
+            el("p", { class: "soft" }, "Det gjelder alle kommuner."),
             el(
               "ul",
               { class: "wl" },
@@ -609,8 +621,8 @@ Object.assign(WT2, {
           "Veivalg",
           T.ways.length,
           [
-            el("div", { class: "aih" }, kib("Forslag fra KI. Ikke kontrollert.", T.mark), el("h3", {}, "Ulike veier å gå")),
-            el("p", { class: "soft" }, "Forslag fra KI, ikke validert. De gjelder alle kommuner og er ikke laget for " + nm + " alene."),
+            el("div", { class: "aih" }, kibT("Forslag fra KI. Ikke kontrollert.", T.mark), el("h3", {}, "Ulike veier å gå")),
+            el("p", { class: "soft" }, "De gjelder alle kommuner og er ikke laget for " + nm + " alene."),
             ...T.ways.map((w) =>
               el(
                 "section",
@@ -651,11 +663,12 @@ Object.assign(WT2, {
               q.sv.length,
               [
                 el(
-                  "p",
-                  { class: "soft" },
-                  "KI har koblet sidene til tjenestene. «Ikke funnet» betyr at vi ikke har funnet den, ikke at den mangler.",
+                  "div",
+                  { class: "aih" },
+                  kib("KI har koblet sidene til tjenestene.", "desember 2026", MIXED),
+                  el("h3", {}, "Funnet hos " + nm + " (" + nf(fnd.length) + ")"),
                 ),
-                el("h3", {}, "Funnet hos " + nm + " (" + nf(fnd.length) + ")"),
+                el("p", { class: "soft" }, "«Ikke funnet» betyr at vi ikke har funnet den, ikke at den mangler."),
                 ulist(
                   fnd,
                   (s) => [
@@ -677,7 +690,12 @@ Object.assign(WT2, {
           [
             el("h3", {}, "Kommunens egne forskrifter (" + nf(lok.length) + ")"),
             ulist(lok, (l) => [out("https://lovdata.no/dokument/" + l[2], l[0]), el("span", { class: "soft" }, " " + dn(l[1]))], 15),
-            el("h3", {}, "Lover og forskrifter bak (" + nf(q.rules.length) + ")"),
+            el(
+              "div",
+              { class: "aih" },
+              kib("KI har koblet reglene til tjenestene. Et program har funnet de mulige pliktene.", "desember 2026", MIXED),
+              el("h3", {}, "Lover og forskrifter bak (" + nf(q.rules.length) + ")"),
+            ),
             ulist(
               [...q.rules].sort((a, b) => docRow(b).size - docRow(a).size),
               (d) => [
@@ -726,6 +744,14 @@ Object.assign(WT2, {
               "Utsikter og beredskap",
               O.length,
               [
+                O.some((o) => KMD.o[o[0]][7])
+                  ? el(
+                      "div",
+                      { class: "aih" },
+                      kib("KI har koblet tallene til lovene. Tallene er kildenes egne.", "desember 2026", MIXED),
+                      el("h3", {}, "Tallene, og kravet i loven"),
+                    )
+                  : null,
                 el(
                   "ul",
                   { class: "wl" },
@@ -775,6 +801,12 @@ Object.assign(WT2, {
       A,
       type: nm,
       name: "Reglene i " + nm,
+      ai: [
+        "",
+        "KI har koblet reglene til kommunale tjenester. Forskriftene og det de bygger på, er fra Norsk Lovtidend.",
+        "desember 2026",
+        MIXED,
+      ],
       go: [],
       facts: [
         ["Lokale forskrifter", nf(L.length)],
@@ -812,6 +844,12 @@ Object.assign(WT2, {
           "Det som kommer",
           com.length,
           [
+            el(
+              "div",
+              { class: "aih" },
+              kib("KI har koblet reglene til tjenestene.", "desember 2026", MIXED),
+              el("h3", {}, "Regler som endres"),
+            ),
             el(
               "p",
               { class: "soft" },
@@ -861,13 +899,13 @@ function deskKpis() {
     [nf(r.people), "innbyggere" + (P != null ? ", " + (P >= 0 ? "+" : "−") + nf(Math.abs(P), 1) + " % til 2040" : ""), null, "law"],
     [
       nf(m.old[c]["2040"], 1) + " %",
-      "er 80 år eller eldre i 2040, " + nf(m.old[c]["2026"], 1) + " % i dag",
+      "er 80 år eller eldre i 2040, " + nf(m.old[c][Object.keys(m.old[c]).sort()[0]], 1) + " % i dag",
       Object.keys(m.old[c])
         .sort()
         .map((y) => m.old[c][y]),
       "svc",
     ],
-    v != null ? [nf(v, 1) + " %", "i sparepenger, av inntektene i 2025", null, "in"] : ["0", "", null, "in"],
+    v != null ? [nf(v, 1) + " %", "i sparepenger, av inntektene i " + fdef("sparepenger")[7], null, "in"] : ["0", "", null, "in"],
     [nf(L ? L[Object.keys(L).sort().pop()] : 0), "lokale forskrifter", null, "reg"],
     [nf(new Set([...KOM.page[i], ...KOM.form[i]]).size), "tjenester vi har funnet", null, "guide"],
   ];
