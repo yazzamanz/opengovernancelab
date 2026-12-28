@@ -51,8 +51,7 @@ const OVER = [
         "gear",
         "Der det fiskes",
         ["Fiskeridirektoratet og BarentsWatch", "https://portal.fiskeridir.no/portal/apps/sites/#/yggdrasil"],
-        (L) =>
-          nf(LAG.gear.total) + " meldinger om garn, line og andre redskap som står i sjøen, fra 2023 til september 2026. Trål er ikke med.",
+        (L) => nf(LAG.gear.total) + " meldinger om garn, line og andre redskap som står i sjøen. Trål er ikke med.",
         [],
       ],
       ["spawn", "Gyteområder", FD, (L) => nf(L.length) + " områder der fisken gyter. Trykk på et område for å se art og måneder.", []],
@@ -626,7 +625,13 @@ function oilOf(r) {
     p: MAP.s[r.id].p,
     facts: OS.facts(r),
     link: r.links[1],
-    series: { name: "Produksjon", unit: "mill. Sm³", y: 1971, last: 2025, v: [...Array(55)].map((_, i) => r.prod[1971 + i]?.[4] ?? 0) },
+    series: {
+      name: "Produksjon",
+      unit: "mill. Sm³",
+      y: OS.whole.from,
+      last: OS.whole.to,
+      v: years2(OS.whole.from, OS.whole.to).map((y) => r.prod[y]?.[4] ?? 0),
+    },
   };
 }
 function months(v) {

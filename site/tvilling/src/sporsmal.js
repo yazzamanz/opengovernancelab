@@ -40,7 +40,7 @@ const QS = {
         "Sparepenger",
         "Netto driftsresultat",
         "Netto lånegjeld",
-        "Rammetilskudd fra staten 2027, kr per innb.",
+        "Rammetilskudd fra staten {Y}, kr per innb.",
         "Skole og SFO, kr per innb.",
         "Barnehage, kr per innb.",
         "Eldre og omsorg, kr per innb.",

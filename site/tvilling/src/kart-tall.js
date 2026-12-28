@@ -19,7 +19,7 @@ const makeMeas = () =>
     ["care", "Omsorg, kroner per innbygger", "kr", 0, "Hjemmetjenester, institusjon og aktivisering, netto.", SSBt("12367")],
     [
       "grant",
-      "Rammetilskudd 2027: endret i Stortinget, kroner per innbygger",
+      bY("Rammetilskudd {Y}: endret i Stortinget, kroner per innbygger"),
       "kr",
       0,
       "Endringen fra forslaget til vedtatt budsjett.",
@@ -85,7 +85,7 @@ const makeMeas = () =>
     .concat([
       [
         "rt",
-        "Rammetilskudd fra staten 2027, kroner per innbygger",
+        bY("Rammetilskudd fra staten {Y}, kroner per innbygger"),
         "kr",
         0,
         "Penger kommunen får fra statsbudsjettet, slik Stortinget vedtok det.",
@@ -97,7 +97,7 @@ const makeMeas = () =>
       ],
       [
         "rtsum",
-        "Rammetilskudd fra staten 2027, millioner kroner",
+        bY("Rammetilskudd fra staten {Y}, millioner kroner"),
         "mill. kr",
         0,
         "Det staten har satt av til kommunen.",

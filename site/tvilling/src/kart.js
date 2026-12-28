@@ -656,7 +656,8 @@ function glyphs(c, rect, taken, lev) {
     y = GEO().yr(S.t),
     wide = lev === "k" && s < 1.45,
     kind = S.glyph,
-    py = lev === "b" ? (ys.includes(y) ? y : "2026") : +y < 2026 ? "2026" : y;
+    P0 = KS.now, // the first year of the projection
+    py = lev === "b" ? (ys.includes(y) ? y : P0) : +y < +P0 ? P0 : y;
   const show = A.measures ? new Set(vis) : null;
   let U = wide
     ? [...MAP.fy.values()]

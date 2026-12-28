@@ -84,9 +84,20 @@ YEARS = {
         'ganger på sykehus. KI har koblet lovene til tjenestene."',
     },
     "start.js": set(),
-    "tidslinje.js": None,   # its years are those of the timeline; only the words about the money are asked about
+    "tidslinje.js": {'"http://www.w3.org/2000/svg"', '"2050"'},   # a name every drawing has, and the last year of the thousand people
+    "kart.js": set(),
+    "kart-lag.js": {'"http://www.w3.org/2000/svg"'},
+    # Statistics Norway's projection for 2040, and the population the column is named after
+    "olje.js": {
+        '"2040"', '"Innbyggere 2026"', '"80 år og eldre i 2040"', '" kommuner får minst 12 % over 80 år i 2040"',
+        '" kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det "',
+    },
+    # the same column names, and the day AI wrote the questions
+    "sporsmal.js": {
+        '"18–66 år i 2040"', '"28. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"EU-regler fra 2024 til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge."', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
+    },
 }
-NUMBERS = {"flater.js": ["2023", "2025"], "temaer.js": ["2026", "2040"], "start.js": []}
+NUMBERS = {"flater.js": ["2023", "2025"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"]}   # olje.js: the number of the petroleum law
 STRING = r"\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`"
 BY = 'const bY = (text) => text.replaceAll("{Y}", DATA.money.years.at(-1)).replaceAll("{Y-1}", DATA.money.years.at(-1) - 1);'
 
@@ -97,12 +108,17 @@ def test_the_years_of_the_money_come_from_the_data():
     for name, allowed in YEARS.items():
         code = _code(name)
         said = {text for text in re.findall(STRING, code) if re.search(r"(?:19|20)\d\d", text)}
-        if allowed is None:
-            assert not [text for text in said if re.search("budsjett|kroner|regnskap", text, re.I)], name
-            continue
         assert said == allowed, f"{name}: {sorted(said ^ allowed)}"
-        assert re.findall(r"\b(?:19|20)\d\d\b", re.sub(STRING, '""', code)) == NUMBERS[name], name
-        assert not re.search(r"Math\.min\(\s*\d", code), f"{name}: how many years there are comes from the data"
+        assert re.findall(r"\b(?:19|20)\d\d\b", re.sub(STRING, '""', code)) == NUMBERS.get(name, []), name
+        if name == "flater.js":   # a list of years is as long as the data says
+            assert not re.search(r"Math\.(?:min|max)\((?:1[1-9]\b|[^;]{0,60}?, 1[1-9]\))|clamp\([^;]{0,60}?, 0, 1[1-9]\)", code), name
+
+
+def test_the_states_money_is_never_called_accounts():
+    """The figures are what Stortinget adopted, for every year. "Regnskapsområde" and the kommuner's own accounts are something else."""
+    for path in sorted(SRC.glob("*.js")):
+        for text in re.findall(STRING, _code(path.name)):
+            assert not re.fullmatch(r"[\"'`]\s*Regnskap(?:et)?\s*[\"'`]", text) and not re.search("årene før er regnskap|[Rr]egnskap(?:et)? (?:til og med|for 20)|for regnskapet", text), f"{path.name}: {text}"
 
 
 def test_the_column_of_money_stands_under_the_economy():

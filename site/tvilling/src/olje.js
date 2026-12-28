@@ -2,8 +2,15 @@
 let OS = null;
 function oilSurface() {
   const O = OIL,
-    y1 = [...Array(56)].map((_, i) => String(1971 + i)),
-    y2 = [...Array(22)].map((_, i) => String(2004 + i)),
+    span = (q) => {
+      const Y = O.f.flatMap((f) => Object.keys(f[q])).map(Number);
+      return years2(Math.min(...Y), Math.max(...Y));
+    },
+    y1 = span(10), // the years with production, and with reserves
+    y2 = span(11),
+    left = y2.at(-1),
+    soFar = y1.at(-1) === iso(TODAY).slice(0, 4), // this year is not over, so its figure is not a whole year's
+    whole = soFar ? y1.at(-2) : y1.at(-1),
     SD = ["Sokkeldirektoratet", "https://factpages.sodir.no/"];
   let A0;
   const M = [
@@ -12,7 +19,7 @@ function oilSurface() {
       name: "Produksjon i året",
       unit: "mill. Sm³",
       dec: 1,
-      note: "Olje og gass regnet om til samme mål (oljeekvivalenter). 2026 er året hittil.",
+      note: "Olje og gass regnet om til samme mål (oljeekvivalenter)." + (soFar ? " " + y1.at(-1) + " er året hittil." : ""),
       years: y1,
     },
     {
@@ -72,7 +79,7 @@ function oilSurface() {
     hits: [],
     links: [null, f[8]],
     get left() {
-      return this.res["2025"]?.[1] || 0;
+      return this.res[left]?.[1] || 0;
     },
     get size() {
       return this.left;
@@ -97,14 +104,15 @@ function oilSurface() {
     },
     top = (n) => [...rows].sort((a, b) => b.left - a.left).slice(0, n),
     allLeft = sum(rows, (r) => r.left),
-    low = (r) => r.status === "I produksjon" && r.res["2025"] && r.res["2025"][0] > 0 && r.res["2025"][1] / r.res["2025"][0] < 0.1;
+    low = (r) => r.status === "I produksjon" && r.res[left] && r.res[left][0] > 0 && r.res[left][1] / r.res[left][0] < 0.1;
   const law = U.find((u) => u.id === "tvillingen").rows.find((r) => /1996-11-29-72$/.test(r.links[0] || ""));
   return (OS = A0 =
     {
       id: "olje",
+      whole: { from: +y1[0], to: +whole }, // the years with a whole year's production
       name: "Olje og gass",
       title: "Hvor mye olje og gass er igjen, og hvor?",
-      about: "Sirklene er felt på norsk sokkel. Spill av fra 1971 for å se produksjonen vokse fram og flytte seg.",
+      about: "Sirklene er felt på norsk sokkel. Spill av fra " + y1[0] + " for å se produksjonen vokse fram og flytte seg.",
       src: "Sokkeldirektoratet, faktasidene. Reserver er det en regner med å få opp fra felt som er vedtatt utbygd. Funn som ikke er vedtatt, og det som ikke er funnet, er ikke med. Kart: © Kartverket (N1000). Nabolandene: Natural Earth.",
       rows,
       kinds: [
@@ -144,29 +152,35 @@ function oilSurface() {
       peak: () => (A0.m === "prod" ? 60 : A0.m === "left" ? 1200 : 100),
       sliceC: ["oil", "gas", "m0"],
       slices: (r, y) => {
-        const v = r.res[y] || r.res["2025"];
+        const v = r.res[y] || r.res[left];
         return v ? [v[2], v[3], Math.max(0, v[0] - v[1])] : [0, 0, 0];
       },
       kpis: (L, s) => {
         const y = yr(s.t),
           Y = y1.indexOf(y),
-          z = y2.includes(y) ? y : +y < 2004 ? "2004" : "2025",
+          z = y2.includes(y) ? y : +y < +y2[0] ? y2[0] : left,
           P = y1.map((q) => sum(L, (r) => r.prod[q]?.[4])),
           R2 = y2.map((q) => sum(L, (r) => r.res[q]?.[1]));
         return [
-          [nf(sum(L, (r) => r.prod[y]?.[4])) + " mill. Sm³", "tatt opp i " + y + (y === "2026" ? " (hittil)" : ""), P, "gas", Y],
+          [
+            nf(sum(L, (r) => r.prod[y]?.[4])) + " mill. Sm³",
+            "tatt opp i " + y + (soFar && y === y1.at(-1) ? " (hittil)" : ""),
+            P,
+            "gas",
+            Y,
+          ],
           [nf(sum(L, (r) => r.res[z]?.[1])) + " mill. Sm³", "igjen i feltene ved slutten av " + z, R2, "oil", y2.indexOf(z)],
           [nf(OIL.money[bY("{Y}")]) + " mrd. kr", bY("regner staten med å få fra olje og gass i {Y}"), null, "in"],
         ];
       },
       cols: [
         { h: "Tallet på kartet", n: 1, v: (r) => val(r), f: (r) => fmt(val(r)) },
-        { h: "Igjen 2025, mill. Sm³", n: 1, v: (r) => r.left, f: (r) => nf(r.left, 1) },
+        { h: "Igjen " + left + ", mill. Sm³", n: 1, v: (r) => r.left, f: (r) => nf(r.left, 1) },
         {
           h: "Andel igjen",
           n: 1,
-          v: (r) => (r.res["2025"]?.[0] ? (r.res["2025"][1] / r.res["2025"][0]) * 100 : null),
-          f: (r) => (r.res["2025"]?.[0] ? nf((r.res["2025"][1] / r.res["2025"][0]) * 100) + " %" : "–"),
+          v: (r) => (r.res[left]?.[0] ? (r.res[left][1] / r.res[left][0]) * 100 : null),
+          f: (r) => (r.res[left]?.[0] ? nf((r.res[left][1] / r.res[left][0]) * 100) + " %" : "–"),
         },
         { h: "Hva", v: (r) => r.hct },
         { h: "Status", v: (r) => r.status },
@@ -181,7 +195,7 @@ function oilSurface() {
       views: [
         ["Kart", "map", ""],
         ["Utvikling", "years", "Produksjonen for hvert år. Olje nederst, så gass, så annet."],
-        ["Felt", "bubbles", "Størrelsen er det som er igjen i 2025, samlet etter hav."],
+        ["Felt", "bubbles", "Størrelsen er det som er igjen i " + left + ", samlet etter hav."],
       ],
       group: (r) => r.sea,
       weight: (r) => r.left,
@@ -192,13 +206,13 @@ function oilSurface() {
         ["Hav", r.sea],
         ["Operatør", r.op],
         ["Funnet", String(r.found)],
-        ...(r.res["2025"]
+        ...(r.res[left]
           ? [
-              ["Igjen ved slutten av 2025", nf(r.res["2025"][1], 1) + " av " + nf(r.res["2025"][0], 1) + " mill. Sm³"],
-              ["Av det som er igjen", nf(r.res["2025"][2], 1) + " olje og " + nf(r.res["2025"][3], 1) + " gass"],
+              ["Igjen ved slutten av " + left, nf(r.res[left][1], 1) + " av " + nf(r.res[left][0], 1) + " mill. Sm³"],
+              ["Av det som er igjen", nf(r.res[left][2], 1) + " olje og " + nf(r.res[left][3], 1) + " gass"],
             ]
           : []),
-        ...(r.prod["2025"] ? [["Tatt opp i 2025", nf(r.prod["2025"][4], 1) + " mill. Sm³"]] : []),
+        ...(r.prod[whole] ? [["Tatt opp i " + whole, nf(r.prod[whole][4], 1) + " mill. Sm³"]] : []),
       ],
       lists: (r) => [
         ["Loven som styrer", law ? [law] : []],
@@ -216,7 +230,9 @@ function oilSurface() {
             nf(sum(L, (r) => r.left)) +
             " av " +
             nf(allLeft) +
-            " mill. Sm³ i reservene ved slutten av 2025.",
+            " mill. Sm³ i reservene ved slutten av " +
+            left +
+            ".",
           read: "Statens inntekter hviler på få felt. Et langt stopp ett sted kan merkes i statsbudsjettet.",
           ask: "Se dem sammen med oljepengene i Tvillingen, og prøv et bortfall i SIM Norge.",
         },
@@ -254,11 +270,17 @@ function kommuneSurface() {
   const K = DATA.kom,
     MEAS = makeMeas();
   let A0;
+  // The first year of the population is registered, the rest are projected. The other two are the last year each figure is for.
+  const yearsOf = (id) => [...new Set(Object.values(K.m[id]).flatMap(Object.keys))].sort(),
+    now = yearsOf("old")[0],
+    fund = yearsOf("free_reserve").at(-1),
+    asked = yearsOf("ros").at(-1),
+    stale = asked - 4;
   const col = (f) => Object.fromEntries(K.rows.map((r, i) => [r[0], f(i)]).filter((x) => x[1]));
-  K.m.rt = col((i) => ({ 2027: Math.round((DATA.geo.grant[i] * 1000) / K.rows[i][3]) }));
-  K.m.rtsum = col((i) => ({ 2027: Math.round(DATA.geo.grant[i] / 1000) }));
+  K.m.rt = col((i) => ({ [DATA.money.years.at(-1)]: Math.round((DATA.geo.grant[i] * 1000) / K.rows[i][3]) }));
+  K.m.rtsum = col((i) => ({ [DATA.money.years.at(-1)]: Math.round(DATA.geo.grant[i] / 1000) }));
   K.m.local = col((i) => Object.fromEntries(DATA.geo.year[i].map((n, y) => [DATA.money.years[0] + y, n])));
-  DATA.geo.fn.forEach((f) => (K.m["f" + f[0]] = col((i) => (f[2][i] == null ? null : { 2025: f[2][i] }))));
+  DATA.geo.fn.forEach((f) => (K.m["f" + f[0]] = col((i) => (f[2][i] == null ? null : { [yearsOf("care").at(-1)]: f[2][i] }))));
   const OWN = {
     id: "own",
     name: "",
@@ -266,7 +288,7 @@ function kommuneSurface() {
     dec: 0,
     note: "",
     src: ["Lovdata", "https://lovdata.no"],
-    years: ["2026"],
+    years: [iso(TODAY).slice(0, 4)],
     breaks: [1, 2, 3, 4],
     level: "k",
     v: {},
@@ -341,6 +363,7 @@ function kommuneSurface() {
   return (KS = A0 =
     {
       id: "kommune",
+      now,
       name: "Kommune",
       title: "Hvordan står det til i kommunene, og hva kommer?",
       about: "Velg hva du vil se på kartet. Zoom inn på en kommune for å se flom, skred, kvikkleire og stormflo på samme kart.",
@@ -364,12 +387,12 @@ function kommuneSurface() {
       },
       get from() {
         const Y = m().years,
-          p = Y.filter((y) => +y <= 2026);
+          p = Y.filter((y) => +y <= +now);
         return yd(p.length > 1 ? p[Math.max(0, p.length - 11)] : Y[0]);
       },
       get to() {
         const Y = m().years,
-          p = Y.filter((y) => +y <= 2026);
+          p = Y.filter((y) => +y <= +now);
         return yd(p.length > 1 ? p.at(-1) : Y.length > 21 ? Y[20] : Y.at(-1));
       },
       get min() {
@@ -395,7 +418,7 @@ function kommuneSurface() {
           [nf(v.length) + " av " + nf(L.length), (x.level === "b" ? "bydeler" : "kommuner") + " har tall", null, "law"],
           home && home.level === x.level
             ? [fmt(val(home)), home.name + " i " + y, x.years.map((z) => val(home, x.id, z) ?? mid(L, z)), "svc", q]
-            : [nf(L.reduce((n, r) => n + r.people, 0)), "innbyggere i 2026", null, "law"],
+            : [nf(L.reduce((n, r) => n + r.people, 0)), "innbyggere i " + now, null, "law"],
         ];
       },
       cols: [
@@ -411,12 +434,12 @@ function kommuneSurface() {
           f: (r) => (r.level === "k" ? nf(K.m.old[r.code]["2040"], 1) + " %" : "–"),
         },
         {
-          h: "Disposisjonsfond 2025",
+          h: "Disposisjonsfond " + fund,
           n: 1,
           off: 1,
-          v: (r) => K.m.free_reserve[r.code]?.["2025"] ?? null,
+          v: (r) => K.m.free_reserve[r.code]?.[fund] ?? null,
           f: (r) => {
-            const v = K.m.free_reserve[r.code]?.["2025"];
+            const v = K.m.free_reserve[r.code]?.[fund];
             return v == null ? "–" : nf(v, 1) + " %";
           },
         },
@@ -427,7 +450,7 @@ function kommuneSurface() {
       views: [
         ["Kart", "map", ""],
         ["Sammenlign", "swarm", "Hver prikk er en kommune eller bydel. Jo lenger til høyre, jo høyere tall. Streken er den i midten."],
-        ["Folketall", "bubbles", "Størrelsen er innbyggere i 2026, samlet etter fylke. Fargen er tallet du har valgt."],
+        ["Folketall", "bubbles", "Størrelsen er innbyggere i " + now + ", samlet etter fylke. Fargen er tallet du har valgt."],
         ["Tusen mennesker", "rooms", ""],
         ["Landskapet", "land", ""],
       ],
@@ -436,7 +459,7 @@ function kommuneSurface() {
       unit: " innbyggere",
       facts: (r) => [
         [r.level === "k" ? "Fylke" : "By", r.fylke],
-        ["Innbyggere", nf(r.people) + " i 2026"],
+        ["Innbyggere", nf(r.people) + " i " + now],
         ...(r.robek ? [["Økonomi", "Står på ROBEK-listen, statens register over kommuner i ubalanse"]] : []),
         ...MEAS.filter((x) => x.level === r.level && x.part !== "Hva tjenestene koster" && x.part !== "fig")
           .map((x) => {
@@ -472,7 +495,7 @@ function kommuneSurface() {
             " av " +
             nf(rows.filter((r) => r.level === "k").length) +
             " kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det " +
-            nf(rows.filter((r) => r.level === "k" && K.m.old[r.code]["2026"] >= 12).length || "ingen") +
+            nf(rows.filter((r) => r.level === "k" && K.m.old[r.code][now] >= 12).length || "ingen") +
             ".",
           read: "Flere trenger hjelp, og færre kan gi den. Grensen på 12 prosent er KIs valg.",
           ask: "Se hvilke naboer som får samme utvikling, og ta opp samarbeid om omsorg nå.",
@@ -481,10 +504,12 @@ function kommuneSurface() {
           id: "okonomi",
           m: "free_reserve",
           name: (L) => nf(L.length) + " kommuner har lite å gå på",
-          rows: (r) => r.level === "k" && (K.m.free_reserve[r.code]?.["2025"] ?? 99) < 3,
+          rows: (r) => r.level === "k" && (K.m.free_reserve[r.code]?.[fund] ?? 99) < 3,
           fact: (L) =>
             nf(L.length) +
-            " kommuner hadde disposisjonsfond under 3 prosent av driftsinntektene i 2025. " +
+            " kommuner hadde disposisjonsfond under 3 prosent av driftsinntektene i " +
+            fund +
+            ". " +
             nf(L.filter((r) => r.robek).length) +
             " av dem står på ROBEK-listen.",
           read: "Med lite på bok kan én dårlig vinter eller én dyr sak gi kutt i tjenestene. Grensen på 3 prosent er KIs valg.",
@@ -493,13 +518,15 @@ function kommuneSurface() {
         {
           id: "ros",
           m: "ros",
-          name: (L) => nf(L.length) + " kommuner har en risikoanalyse fra 2022 eller før",
-          rows: (r) => r.level === "k" && (K.m.ros[r.code]?.["2026"] ?? 9999) <= 2022,
+          name: (L) => nf(L.length) + " kommuner har en risikoanalyse fra " + stale + " eller før",
+          rows: (r) => r.level === "k" && (K.m.ros[r.code]?.[asked] ?? 9999) <= stale,
           fact: (L) =>
             nf(L.length) +
             " av " +
             nf(Object.keys(K.m.ros).length) +
-            " kommuner med svar har oppgitt til DSB at den siste helhetlige analysen er fra 2022 eller tidligere.",
+            " kommuner med svar har oppgitt til DSB at den siste helhetlige analysen er fra " +
+            stale +
+            " eller tidligere.",
           read: "Ekstremvær og en ny sikkerhetssituasjon kan ha endret bildet siden da.",
           ask: "Sjekk om analysen dekker det farekartet viser, og avtal når den skal fornyes.",
         },
