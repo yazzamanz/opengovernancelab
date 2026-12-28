@@ -520,3 +520,8 @@ A note under a section can name the same amending act twice: once for the part a
 #1105 moved parts of the page to `parts/<name>-<hash>.js`. The check scripts that take `--page` (workbench_tasks, persona_tasks, accessibility_check, source_links) swap in only `/` and `/reader.js` from the folder, so the new page asked a published site for parts it doesn't have, and the checks timed out as "not judged".
 - When a PR changes which files the page fetches, run each `--page` script with the PR's page over main's export, as well as with matching page and data.
 - When disk is short, an export can run in /dev/shm. Don't run test_step_store with a basetemp there, because it fails on tmpfs.
+
+## 28 Dec 2026: testers share one scratch folder
+- A tester deleted pw1113 while another used the axe.min.js in it. Each tester copies axe into its own folder, from $S/axe4141/package/.
+- `python -I` ignores PYTHONPATH: rule-replay scripts that need the repo's packages must run without -I, or put the paths into sys.path themselves.
+- An export copies tables such as twin_time.json straight from the release database. A PR that changes a build step shows only in a step replay, not in an export.
