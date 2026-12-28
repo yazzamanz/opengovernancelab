@@ -776,6 +776,7 @@ function drawBills() {
 /* ---- About the project, the data, how to contribute and who to write to, in one window. And the reader's report. ---- */
 const REPO2 = "https://github.com/yazzamanz/opengovernancelab",
   LINKIN = "https://www.linkedin.com/in/danielsenconsulting",
+  OMAIL = "DanielsenDigital@gmail.com",
   LIVE = "https://forvaltningstvilling.no";
 const SRC2 = [
   [
