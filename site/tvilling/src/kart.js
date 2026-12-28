@@ -102,6 +102,7 @@ async function getMap() {
       land: area(m.land),
       in: m.in,
       files: new Set(m.files),
+      read: m.read, // the day the hazard map was read
       lines: LAYERS.map(([k]) => {
         const p = new Path2D();
         m.lines.filter((l) => l[0] === k).forEach((l) => ring(p, l[1]));
@@ -678,7 +679,8 @@ function glyphs(c, rect, taken, lev) {
         (lev !== "o" || u.people > 0) && u.x > rect[0] - 10 && u.x < rect[0] + rect[2] + 10 && u.y > rect[1] && u.y < rect[1] + rect[3],
     )
     .sort((a, b) => b.people - a.people);
-  const mx = wide ? 728714 : lev === "b" ? 64920 : lev === "o" ? A.peak() : Math.max(60000, U[0]?.people || 0),
+  const most = (l) => Math.max(...KS.rows.filter((r) => r.level === l).map((r) => r.people)), // the largest kommune or bydel, for the size of a sign
+    mx = wide ? most("k") : lev === "b" ? most("b") : lev === "o" ? A.peak() : Math.max(60000, U[0]?.people || 0),
     R = (u) =>
       kind === "sirkler" || kind === "kake"
         ? clamp(
@@ -1161,13 +1163,15 @@ function drawMap(now) {
   const code = gs() && (gs().level === "b" ? gs().code.slice(0, 4) : gs().code),
     inZ = code && hz ? MAP.in.filter((p) => p[3] === code).length : 0;
   let txt = "";
-  if (hz && !code) txt = "Prikkene er skoler, sykehjem og andre viktige bygg i en faresone. Velg en kommune for å se sonene.";
+  if (hz && !code)
+    txt = "Prikkene er skoler, sykehjem og andre viktige bygg i en faresone. Velg en kommune for å se sonene. " + lagRead("flood");
   else if (hz && code && !panels.length)
     txt = MAP.files.has(code)
       ? (inZ
           ? nf(inZ) + (inZ === 1 ? " viktig bygg i kommunen ligger" : " viktige bygg i kommunen ligger") + " i en faresone."
           : "Ingen av byggene vi kjenner i kommunen, ligger i en kartlagt sone.") +
-        " Der ingen har kartlagt, er det tomt. Det betyr ikke trygt."
+        " Der ingen har kartlagt, er det tomt. Det betyr ikke trygt. " +
+        dayRead(fare[code]?.read || MAP.read)
       : "Vi har ikke sonene for denne kommunen nå. Her vises bare byggene og strekningene.";
   else if (lev === "o")
     txt =

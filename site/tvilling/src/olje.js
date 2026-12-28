@@ -113,7 +113,7 @@ function oilSurface() {
       name: "Olje og gass",
       title: "Hvor mye olje og gass er igjen, og hvor?",
       about: "Sirklene er felt på norsk sokkel. Spill av fra " + y1[0] + " for å se produksjonen vokse fram og flytte seg.",
-      src: "Sokkeldirektoratet, faktasidene. Reserver er det en regner med å få opp fra felt som er vedtatt utbygd. Funn som ikke er vedtatt, og det som ikke er funnet, er ikke med. Kart: © Kartverket (N1000). Nabolandene: Natural Earth.",
+      src: "Sokkeldirektoratet, faktasidene. Reserver er det en regner med å få opp fra felt som er vedtatt utbygd. Funn som ikke er vedtatt, og det som ikke er funnet, er ikke med. Statens inntekt fra olje og gass: statsbudsjettet, vedtatt av Stortinget. Kart: © Kartverket (N1000). Nabolandene: Natural Earth.",
       rows,
       kinds: [
         ["I produksjon", "guide"],
@@ -260,7 +260,8 @@ function oilSurface() {
             " mill. Sm³, eller " +
             nf((sum(L, (r) => r.left) / allLeft) * 100) +
             " prosent av det som er igjen.",
-          read: "De nye feltene er små mot det som tas opp i løpet av et år.",
+          // Both figures, so that the reader compares them and nothing is said that a later year could make wrong.
+          read: "I " + whole + " ble det tatt opp " + nf(sum(rows, (r) => r.prod[whole]?.[4])) + " mill. Sm³ fra alle feltene.",
           ask: "Hold summen mot årets produksjon før noen regner med at nye felt erstatter de gamle.",
         },
       ],

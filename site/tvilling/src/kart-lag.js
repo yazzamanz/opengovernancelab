@@ -93,7 +93,8 @@ const OVER = [
     ],
   ],
 ];
-const LAG = {},
+const NOLAG = new Set(), // the layers that did not come
+  LAG = {},
   ov = (k) => OVER.flatMap((g) => g[1]).find((l) => l[0] === k),
   sets = (o) => ({
     layers: new Set(["flood", "slide", "clay", "surge"].filter((k) => o.has(k))),
@@ -111,6 +112,7 @@ async function getLag(k) {
   }
   if (LAG[k] || k === "oil" || ["flood", "slide", "clay", "surge"].includes(k)) return;
   LAG[k] = { L: [], wait: 1 };
+  NOLAG.delete(k);
   try {
     const get = async (f) => (await fetch("lag-" + f + ".json")).json(),
       raw = await get(k),
@@ -279,7 +281,8 @@ async function getLag(k) {
       all: L[0]?.p && k !== "gear" && k !== "zone" ? L.reduce((a, o) => (a.addPath(o.p), a), new Path2D()) : null,
     };
   } catch {
-    delete LAG[k];
+    delete LAG[k]; // asked for again the next time it is chosen
+    NOLAG.add(k);
   }
   lagInfo();
   wake();
@@ -335,6 +338,10 @@ const tale = (x) =>
   x.last +
   (x.last - x.y < x.v.length - 1 ? ", ventet " + nf(x.v.at(-1)) + " i " + (x.y + x.v.length - 1) : "") +
   ".";
+// The day a layer was read: the hazard map has its own, the others came with the pack of outside sources.
+const HAZ4 = ["flood", "slide", "clay", "surge"],
+  dayRead = (d) => (d ? "Lest " + say(num(d)) + "." : "Vi mangler dato for når det ble lest."),
+  lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_read_on);
 function lagInfo() {
   for (const [, L] of OVER)
     for (const [k, , src, say, refs] of L) {
@@ -345,7 +352,7 @@ function lagInfo() {
       const D = k === "oil" ? { L: [] } : LAG[k];
       b.replaceChildren(
         ...[
-          say ? (D && !D.wait ? say(D.L) + " " : "Henter … ") : null,
+          say ? (D && !D.wait ? say(D.L) + " " : NOLAG.has(k) ? "Dette laget mangler akkurat nå. " : "Henter … ") : null,
           ...refs
             .filter((q) => REF?.[q])
             .flatMap((q) => [
@@ -354,7 +361,7 @@ function lagInfo() {
               refs.at(-1) === q ? el("div", {}, "Tallene: ", out(REF[q].src[1], REF[q].src[0])) : null,
             ]),
           ["oil", "wind", "farm"].includes(k) ? BUD() : null,
-          el("div", {}, "Kartet: ", out(src[1], src[0])),
+          el("div", {}, "Kartet: ", out(src[1], src[0]), ". ", lagRead(k)),
         ].filter(Boolean),
       );
     }
@@ -395,17 +402,7 @@ function lagMenu() {
             type: "checkbox",
             checked: S.over.has(k) ? "" : null,
             onchange: (e) => {
-              return overOn(k, e.target.checked);
-              if (osel?.k === k) {
-                osel = null;
-                detail();
-              }
-              Object.assign(S, sets(S.over));
-              lagLoad();
-              lagInfo();
-              frameTo();
-              keep();
-              wake();
+              overOn(k, e.target.checked);
             },
           }),
           w,
@@ -692,6 +689,7 @@ function lagBody(o) {
     ),
     ...(o.mon ? [el("h3", {}, "Når på året"), months(o.mon)] : []),
     ...(o.series && Math.max(...o.series.v) > 0 ? [el("h3", {}, "Produksjon år for år"), curve(o.series)] : []),
+    el("p", { class: "soft" }, lagRead(o.k)),
     el("div", { class: "acts" }, out(o.link || src[1], src[0])),
   ];
 }
