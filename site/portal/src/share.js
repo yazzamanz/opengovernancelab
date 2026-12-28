@@ -166,7 +166,8 @@ function takeAway(name) {
     byHand.hidden = ok; if (!ok) { byHand.value = text; byHand.focus(); byHand.select(); }
   };
   const note = el("button", { type: "button", class: "primary" }, view.querySelector('[data-short^="## "]') ? "Kopier notat til saken" : "Kopier kort notat");   // a note with heads is a case paper, and not short
-  note.addEventListener("click", async () => { const text = shortText(), late = notCome().length; done(await toClipboard(text, shortHtml()), text, "Kopiert, " + number(text.length) + " tegn: det viktigste først, med merker og kilde. Lim inn i saken din.", late); });
+  note.addEventListener("click", async () => { const text = shortText(), late = notCome().length, any = shortGroups(view).groups.length;   // a note with nothing from the page does not say it has the most important (issue #1098)
+    done(await toClipboard(text, shortHtml()), text, "Kopiert, " + number(text.length) + " tegn" + (any ? ": det viktigste først, med merker og kilde. Lim inn i saken din." : ". Notatet har bare overskriften og kilden, ikke innholdet på siden. Bruk «Kopier alt på siden» for å få med det."), late); });
   const all = el("button", { type: "button" }, "Kopier alt på siden");
   all.addEventListener("click", async () => { const text = noteText(), late = notCome().length; done(await toClipboard(text, noteHtml()), text, "Kopiert, " + number(text.length) + " tegn. Overskrifter, tabeller, forbehold og kilde følger med.", late); });
   const tasks = ASSISTANT_TASKS[name] || ASSISTANT_TASKS.other;

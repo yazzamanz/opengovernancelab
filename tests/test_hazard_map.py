@@ -14,6 +14,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -23,6 +24,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+
+from urllib.parse import quote
 
 import pytest
 import yaml
@@ -425,6 +428,30 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
     assert gap_one.count("Stormflo kunne ikke leses for Telemark (26.12.2026).") == 2 and gap_country.count("Stormflo kunne ikke leses for Telemark (26.12.2026).") == 2   # in the summary, and next to the layer
     assert gap_one.count("Stormflo: ikke kjent") == 3 and "Stormflo kunne ikke leses" not in one + country and "Stormflo: ikke kjent" not in one
     assert "Farekartet er ikke med på siden akkurat nå." in without and "ligger i en faresone" not in without
+
+
+@pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to copy the note")
+def test_the_short_note_of_the_hazard_map_says_what_stands_on_the_page(tmp_path: Path):
+    """Issue #1098: the note held only the names of AI's two blocks."""
+    lines = file_of(judged(place("Skolen i sonen", (10, 10)))[0], network_of(line("rail", "Prøvebanen", (-500, 100), (1500, 100))))
+    (tmp_path / FILE).write_bytes(pack(lines, {}))
+    export(load(with_briefs(tmp_path, *alternatives()).write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", ROOT / "site" / "portal", hazard_map=tmp_path / FILE)
+    shutil.copy(ROOT / "tests" / "portal_short_note_run.html", tmp_path / "dist" / "run.html")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp_path / "dist")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        pages = quote(json.dumps({"one": "farekart/4032", "country": "farekart"}))
+        done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", f"--user-data-dir={tmp_path / 'profile'}", "--virtual-time-budget=90000",
+                               "--dump-dom", f"http://127.0.0.1:{server.server_port}/run.html#{pages}"], capture_output=True, text=True, timeout=120)
+    finally:
+        server.shutdown()
+        server.server_close()
+    out = json.loads(html.unescape(re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S).group(1)))
+    assert "error" not in out, out["error"]
+    one, country = out["one"]["short"], out["country"]["short"]
+    assert "1 skole i Fyresdal ligger i en faresone" in one and "«Ikke kartlagt» betyr ikke trygt." in one and "Dette må kommunen ta stilling til:" in one
+    assert "1 skole og 0 sykehjem i Norge ligger i en faresone." in country and "Dette må hver kommune ta stilling til:" in country
+    assert "Vis på kartet" not in one and "Vis steder i sone for" not in country   # the map and its choices are not text
 
 
 def test_a_night_without_the_hazard_map_still_publishes(tmp_path: Path):

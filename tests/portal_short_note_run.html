@@ -18,6 +18,7 @@ async function run() {
     const short = await press("Kopier kort notat"), all = await press("Kopier alt på siden");
     out[name] = { short: short[0], shortHtml: short[1] || "", all: all[0], allHtml: all[1] || "" };
   }
+  const copied = []; frame.contentWindow.navigator.clipboard.writeText = async t => { copied.push(t); }; frame.contentWindow.navigator.clipboard.write = async items => { copied.push(items[0]["text/plain"].words); };
   // Parts of a page put together here, with the page's own functions: a list of facts, and an AI block that fits or does not (issue #1026).
   const w = frame.contentWindow;
   out.parts = {};
@@ -39,6 +40,16 @@ async function run() {
         el("section", {}, el("h3", {}, "Sammenheng"), el("ul", {}, el("li", {}, "En sak til: ", el("a", { href: "#section/x" }, "se paragrafen"))))));
     return { short: shortText(), all: asText(view) };
   })()`);
+  // A heading in a part of its own, as on several pages, one part deep and two, and a page with nothing but its heading and source (issue #1098).
+  out.parts.wrapped = w.eval(`(() => {
+    view.replaceChildren(el("div", {}, el("div", { class: "hero" }, el("p", { class: "overline" }, "Over tittelen."), el("h1", {}, "Tittel"), el("p", { class: "lead" }, "Ingressen.")),
+      el("section", {}, el("p", {}, "Under delen.")), el("div", { class: "note" }, el("strong", {}, "Les dette først"), el("p", {}, "Forbeholdet."))));
+    return { short: shortText() };
+  })()`);
+  w.eval(`view.replaceChildren(el("div", {}, el("h1", {}, "Bare tittel"), el("p", { class: "sources" }, "Kilde: SSB."))); takeAway("annet")`);
+  copied.length = 0; [...w.document.querySelectorAll(".takeaway button")].find(b => b.textContent === "Kopier kort notat").click();
+  const status = () => w.document.querySelector(".takeaway [role=status]").textContent;
+  await wait(() => status(), "the answer to the copy"); out.parts.bare = { said: status(), short: copied[0] };
 }
 run().catch(e => { out.error = String(e) + " on " + Object.keys(out).length + " done; faults: " + (frame.contentWindow.faults || []).join(" | "); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
 </script>

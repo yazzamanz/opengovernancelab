@@ -90,8 +90,8 @@ const sectionName = s => docName(s.document_title, s.document_short_title) + " �
 const WAYS = { plan: "Lag og øv på en plan for å få alle ut", survey: "Få stedet kartlagt nøye", protect: "Sikre bygget eller området", move: "Velg et tryggere sted neste gang dere bygger" };
 function aiPart(texts) {
   const { questions, ways } = texts ? texts.data : { questions: [], ways: [] };
-  return [questions.length ? kiBlock("proposal", questions[0], { id: "fk-sporsmal", about: "til hva kommunen bør avklare", short: "Avklar først" }, el("h2", { class: "small" }, "Avklar dette først"), claims(questions)) : null,
-    ways.length ? kiBlock("proposal", ways[0], { id: "fk-tiltak", about: "til hva kommunen kan gjøre", short: "Mulige tiltak" }, el("h2", { class: "small" }, "Fire ting kommunen kan gjøre"),
+  return [questions.length ? kiBlock("proposal", questions[0], { id: "fk-sporsmal", about: "til hva kommunen bør avklare" }, el("h2", { class: "small" }, "Avklar dette først"), claims(questions)) : null,
+    ways.length ? kiBlock("proposal", ways[0], { id: "fk-tiltak", about: "til hva kommunen kan gjøre" }, el("h2", { class: "small" }, "Fire ting kommunen kan gjøre"),
       el("p", {}, "Tiltakene kan brukes sammen. Rekkefølgen sier ikke hva som er best, og teksten er den samme for alle kommuner."),
       el("div", { class: "fk-ways" }, ways.map(w => el("section", {}, el("h3", {}, WAYS[w.id]), el("p", { class: "fk-side" }, "Taler for"), claims(w.for), el("p", { class: "fk-side" }, "Taler mot"), claims(w.against))))) : null];
 }
@@ -242,7 +242,7 @@ async function one(code) {
   const map = kommuneMap(k, p => { const at = lines.get(p.id), fold = at.closest("details"), press = at.querySelector(".openline"); if (fold) fold.open = true; if (press.getAttribute("aria-expanded") !== "true") press.click(); at.scrollIntoView({ block: "center" }); press.focus({ preventScroll: true }); });
   show(trailBar(), el("p", { class: "overline" }, link("farekart", "Farekart")), el("h1", { class: "small" }, (k.network ? "Skoler, sykehjem og viktig infrastruktur i faresoner: " : "Skoler og sykehjem i faresoner: ") + k.name), sourceLine(k),
     kommuneSummary(k), twoTraps(),
-    el("section", {}, el("h2", {}, "Kartet"), map.node),
+    el("section", { class: "not-in-note" }, el("h2", {}, "Kartet"), map.node),
     rows.length ? el("section", { class: "fk-list" }, el("h2", {}, "Sted for sted"), el("p", {}, "Trykk på et navn for å se hva hvert kart sier."), GROUPS.map(([name, about], i) => { const own = rows.filter(p => order(p) === i);
       return own.length ? el("details", { class: "more", open: !i || own.length <= 8 && i < 3 ? "" : null }, el("summary", {}, name + " (" + number(own.length) + ")"), el("p", { class: "soft" }, about), table(own)) : null; })) : null,
     netTable(k.network, "Vei og jernbane i faresoner", "Bare det som ligger i " + k.name + ". Mye av veien og banen er ikke kartlagt nøye, så tallene er et minstemål."),
@@ -266,7 +266,7 @@ function countryMap(country) {
   map.box.classList.add("fk-tall");
   const choices = el("fieldset", { class: "fk-choices fk-only" }, el("legend", {}, "Vis steder i sone for"), Object.entries(HAZARDS).map(([h, name]) => el("label", {}, el("input", { type: "checkbox", checked: "", value: h }), el("span", {}, name))));
   choices.addEventListener("change", () => { const on = [...choices.querySelectorAll("input:checked")].map(i => i.value); for (const m of [...dots, ...nets.children]) m.style.display = m.hazards.some(h => on.includes(h)) ? "" : "none"; });
-  return el("div", {}, choices, map.box, map.tools, el("ul", { class: "fk-key" }, markKey("school", "in", "Skole i sone"), markKey("nursing_home", "in", "Sykehjem i sone"), country.network ? [markKey("hospital", "in", "Sykehus, brannstasjon, politi, rådhus eller flyplass i sone"), lineKey(["fk-hit", "fk-hit fk-in fk-flood"], "Vei eller bane i flomsone"), lineKey(["fk-hit", "fk-hit fk-in fk-slide"], "Vei eller bane i skredsone"), lineKey(["fk-hit", "fk-hit fk-in fk-clay"], "Vei eller bane i kvikkleiresone")] : null), el("p", { class: "soft" }, "Trykk på et merke for å åpne kartet over kommunen."));
+  return el("div", { class: "not-in-note" }, choices, map.box, map.tools, el("ul", { class: "fk-key" }, markKey("school", "in", "Skole i sone"), markKey("nursing_home", "in", "Sykehjem i sone"), country.network ? [markKey("hospital", "in", "Sykehus, brannstasjon, politi, rådhus eller flyplass i sone"), lineKey(["fk-hit", "fk-hit fk-in fk-flood"], "Vei eller bane i flomsone"), lineKey(["fk-hit", "fk-hit fk-in fk-slide"], "Vei eller bane i skredsone"), lineKey(["fk-hit", "fk-hit fk-in fk-clay"], "Vei eller bane i kvikkleiresone")] : null), el("p", { class: "soft" }, "Trykk på et merke for å åpne kartet over kommunen."));
 }
 function chooser(country, says) {
   const mine = mineKommune(), field = el("input", { type: "text", id: "fk-kommune", list: "fk-navn", autocomplete: "off", placeholder: "Skriv navnet" }), answer = el("p", { class: "soft", role: "status" }, says || "");

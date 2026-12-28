@@ -27,7 +27,7 @@ const lawChanges = (() => {
     const titled = rows => rows.filter(r => (!kommune || r.may_concern_kommuner) && (!area || tied.titled(r).has(area)));
     const bills = titled(given.bills).map(b => ({ ...b, next: b.events.filter(e => e.date > today).sort((x, y) => x.date.localeCompare(y.date))[0] || null, last: b.events.filter(e => e.date <= today).pop() || null }));
     const eu = (given.eu ? given.eu.acts : []).filter(r => (!kommune || r.may_concern_kommuner) && (!area || tied.eu(r).has(area)));
-    return { today, tied, eu, euNames: given.eu ? given.eu.documents : {}, dated: changes.filter(e => e.date), undated: changes.filter(e => !e.date), passed: bills.filter(b => b.state === "not_announced"),
+    return { today, now, tied, eu, euNames: given.eu ? given.eu.documents : {}, dated: changes.filter(e => e.date), undated: changes.filter(e => !e.date), passed: bills.filter(b => b.state === "not_announced"),
       bills: bills.filter(b => b.state === "in_storting").sort((x, y) => (x.next ? x.next.date : "9999").localeCompare(y.next ? y.next.date : "9999") || x.case_id.localeCompare(y.case_id)),
       open: titled(openOnes(given.hearings, now)), sentWithoutDeadline: titled(undated(given.hearings)) };
   }
@@ -72,7 +72,7 @@ const lawChanges = (() => {
     return el("li", {}, b.last && b.last.step ? el("span", { class: "tag strong" }, b.last.step) : null, " ", outside(b.url, matter(b.title)),
       el("div", { class: "soft" }, b.next ? ["Neste dato hos Stortinget: ", el("strong", {}, day(b.next.date)), b.next.step ? " (" + b.next.step.toLowerCase() + ")" : "", ". "] : "Stortinget har ikke satt opp neste dato. ",
         papers.map((d, i) => [i ? " · " : "", outside(d.url, d.text)])),
-      hearing ? el("div", {}, el("strong", {}, "Du kan si din mening: "), outside(hearing.url, hearing.written ? "skriftlig høring" : "muntlig høring"), ", " + hearingDate(hearing, true).toLowerCase() + " (" + daysLeft(hearingEnd(hearing), now) + "). ", el("a", { href: "#arbeidsbenk/horing/" + enc(hearing.id), "aria-label": "Lag et svar: " + matter(b.title) }, "Lag et svar")) : null,
+      hearing ? el("div", {}, el("strong", {}, "Du kan si din mening: "), outside(hearing.url, hearing.written ? "skriftlig høring" : "muntlig høring"), ", " + hearingDate(hearing, true).toLowerCase() + " (" + daysLeft(hearingEnd(hearing), now) + "). ", requestTag(hearing, now), " ", el("a", { href: "#arbeidsbenk/horing/" + enc(hearing.id), "aria-label": "Lag et svar: " + matter(b.title) }, "Lag et svar")) : null,
       kommuneSigns(b));
   }
 
@@ -150,7 +150,7 @@ const lawChanges = (() => {
   function draw({ given, bodies, scope, area, chosen, kommuner, own, now, unknown, lostNames, lostCost }) {
     const [comingBody, billsBody, hearingsBody, , euBody] = bodies, s = sorted(given, scope, area, now), kommune = scope !== "alle", here = area ? given.areas.find(a => a.id === area).label : null;
     const lost = (body, what, none) => !body ? el("p", { class: "soft" }, none) : body.failed ? notFetched(what, () => route()) : null, there = b => b && !b.failed;
-    const when = dates(s.dated, now), sent = given.hearings.ministry_consultations, soon = s.open.filter(h => daysBetween(s.today, hearingEnd(h)) <= 14);
+    const when = dates(s.dated, now), sent = given.hearings.ministry_consultations, soon = s.open.filter(h => daysBetween(s.today, nextDeadline(h, now)) <= 14);
     const to = (id, words, attrs = {}) => el("button", { type: "button", ...attrs, onclick: () => { const at = document.getElementById(id); at.scrollIntoView(); at.focus({ preventScroll: true }); } }, words);
     const step = (i, body, n, name, more) => el("li", {}, to(STEPS[i], [el("strong", {}, name), el("span", { class: "le-n" }, there(body) ? number(n) : "–"), el("span", {}, there(body) ? more : "ikke hentet")]));
     const nextBill = s.bills.find(b => b.next), section = (i, title, ...inside) => el("section", { class: "group le-step", id: STEPS[i], tabindex: "-1" }, el("h2", { class: "small" }, title), ...inside);
@@ -168,7 +168,7 @@ const lawChanges = (() => {
         there(billsBody) ? (s.bills.length ? number(s.bills.length) : "Ingen") + " lovforslag" + ending + (here && kommune ? "," : "") + " er til behandling i Stortinget. " : null,
         there(hearingsBody) ? (s.open.length ? plural(s.open.length, "høring er åpen", "høringer er åpne") : "Ingen høringer er åpne") + (soon.length ? ", og " + number(soon.length) + " av dem har frist innen to uker" : "") + ". " : null, there(euBody) ? s.eu.length ? "Vi fant " + plural(s.eu.length, "ny EU-regel", "nye EU-regler") + " som ingen norsk lov eller forskrift lenker til." : "Vi fant ingen nye EU-regler." : null),
       el("ol", { class: "le-steps", "aria-label": "Fra nærmest til lengst unna" }, step(0, comingBody, s.dated.length, "Trer i kraft", when.days.length ? "neste dato " + day(when.days[0]) : "ingen datoer"), step(1, comingBody, s.undated.length, "Vedtatt uten dato", "datoen er ikke bestemt"),
-        step(2, billsBody, s.bills.length, "I Stortinget", nextBill ? "neste dato " + day(nextBill.next.date) : "til behandling"), step(3, hearingsBody, s.open.length, "På høring", s.open.length ? "første frist " + day(hearingEnd(s.open[0])) : "ingen åpne frister"), euBody ? step(4, euBody, s.eu.length, "På vei fra EU", "ikke funnet i norske regler") : null),
+        step(2, billsBody, s.bills.length, "I Stortinget", nextBill ? "neste dato " + day(nextBill.next.date) : "til behandling"), step(3, hearingsBody, s.open.length, "På høring", s.open.length ? "første frist " + day(nextDeadline(s.open[0], now)) : "ingen åpne frister"), euBody ? step(4, euBody, s.eu.length, "På vei fra EU", "ikke funnet i norske regler") : null),
       el("p", { class: "le-say not-in-note" }, el("a", { class: "le-button", href: "#horinger" + (kommune ? "/kommune" : "") }, "Si din mening om et forslag"), " ", el("span", { class: "soft" }, "Alle kan svare på en høring.")),
       el("p", {}, el("strong", {}, "Vis: "), scopes, area ? [" · ", link(address(scope), "alle områder")] : null), choices(scope, area, chosen, kommuner, given.areas)), picture && picture.node),
       lostNames ? notFetched("kommunene og tjenesteområdene", () => route()) : null, lostCost ? notFetched("alle beløpene for " + chosen.name, () => route()) : null, ki, kommune ? table : null, severalPart(several(s), kommune || area),

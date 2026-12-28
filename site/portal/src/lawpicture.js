@@ -19,7 +19,7 @@ const lawPicture = (() => {
     const named = r => r.laws.map(l => l.document_id);
     return [...s.dated.map(change("dated")), ...s.undated.map(change("undated")),
       ...s.bills.map(b => ({ step: "bills", from: "storting", date: b.next ? b.next.date : null, title: lawChanges.matter(b.title), lands: named(b), kommune: !!b.may_concern_kommuner, ministry: null, row: b })),
-      ...s.open.map(h => ({ step: "open", from: h.cases ? "storting" : "ministry", date: hearingEnd(h).slice(0, 10), title: hearingTitle(h), lands: named(h), kommune: !!h.may_concern_kommuner, ministry: h.ministry || null, row: h })),
+      ...s.open.map(h => ({ step: "open", from: h.cases ? "storting" : "ministry", date: nextDeadline(h, s.now).slice(0, 10), title: hearingTitle(h), lands: named(h), kommune: !!h.may_concern_kommuner, ministry: h.ministry || null, row: h })),
       ...s.eu.map(r => ({ step: "eu", from: "eu", date: null, title: r.designation + (r.subject ? ": " + r.subject : ""), lands: r.documents, kommune: !!r.may_concern_kommuner, ministry: null, row: r }))].map((d, i) => ({ ...d, i }));
   }
   // The columns of the calendar: the nearest day and the day with the most by themselves, and the time between in quarters. Seven at most, none empty.

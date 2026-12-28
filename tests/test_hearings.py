@@ -155,7 +155,7 @@ def test_an_oral_hearing_says_which_deadline_is_which_and_when_one_is_over(tmp_p
            "committee": "Helsekomiteen", "url": "https://www.stortinget.no/h", "cases": [{"title": "Sak", "reference": None, "url": None}], **READER.read("Endringer i straffeloven")}
     third, fifth = 1798930800000, 1799103600000   # midnight in Oslo at the start of 3 and of 5 January 2027
     shown = view(tmp_path, "stortingItem", row, third)
-    assert "Frist for skriftlig innspill 8.1.2027 kl. 10.00" in shown and "muntlig høring 12.1.2027, be om å delta innen 4.1.2027 kl. 10.00" in shown
+    assert "Frist for skriftlig innspill 8.1.2027 kl. 10.00" in shown and "Be om å delta innen 4.1.2027 kl. 10.00 (i morgen)" in shown and "muntlig høring 12.1.2027" in shown
     assert "fristen for å be om å delta var 4.1.2027 kl. 10.00" in view(tmp_path, "stortingItem", row, fifth)
     assert "Holdes 12.1.2027" in view(tmp_path, "stortingItem", {**row, "input_deadline": None}, third)
     # The names of laws are the program's reading too, also on a row that is not marked for kommuner.
@@ -457,3 +457,35 @@ def test_the_kommune_page_says_that_ai_made_the_link_when_a_summary_is_why_a_hea
     assert "Rollag og Fyresdal (Prøvemodell 1, 26.12.2026, endret av KI 27.12.2026; Prøvemodell 1, 26.12.2026)." in re.sub(r"\s+", " ", changed)   # issue #841: both days
     assert "Rollag, Fyresdal, Karasjok og 1 kommune til" in re.sub(r"\s+", " ", four) and "mange mulige kommuneplikter" not in two
     assert "ut fra ordene i tittelen og omtalen og fra KI-oppsummeringene av kommuner." in two and "KI-oppsummeringene" not in view(tmp_path, ON_KOMMUNE, body(0), None, {}, TODAY)
+
+
+# --- the order by the nearest deadline still ahead, and the way to the closed ones (issue #1025) ----------------------------------
+
+def oral(number: int, title: str, request: str, input_deadline: str) -> dict:
+    return open_hearing(number, title, input_deadline, written=False, request_deadline=request, start="2027-01-12T00:00:00+01:00")
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_an_oral_hearing_stands_by_its_request_deadline_while_that_is_ahead(tmp_path: Path):
+    rows = [open_hearing(1, "Endringer i tolloven", "2027-01-05T10:00:00+01:00"), oral(2, "Endringer i straffeloven", "2027-01-04T10:00:00+01:00", "2027-01-08T10:00:00+01:00")]
+    body = {"data": {"storting_hearings": rows, "ministry_consultations": None, "sessions_read": ["2026-2027"]}}
+    third, fifth = TODAY, 1799103600000   # midnight in Oslo at the start of 3 and of 5 January 2027
+    before = view(tmp_path, NOW, body, False, third)
+    assert before.index("straffeloven") < before.index("tolloven") and "Be om å delta innen 4.1.2027 kl. 10.00 (i morgen)" in before
+    after = view(tmp_path, NOW, {"data": {**body["data"], "storting_hearings": [{**rows[0], "input_deadline": "2027-01-07T10:00:00+01:00"}, rows[1]]}}, False, fifth)
+    assert after.index("tolloven") < after.index("straffeloven") and "Be om å delta innen" not in after   # on 8.1 again, after 7.1
+    kommune = view(tmp_path, "(function (h, now) { return el('p', {}, dayAndHour(nextDeadline(h, now)) + forAsking(h, now) + '|' + hearingOpen(h, now)); })", rows[1], third)
+    assert kommune == "4.1.2027 kl. 10.00 for å be om å delta i en muntlig høring|true"
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_the_closed_hearings_can_all_be_shown_50_at_a_time(tmp_path: Path):
+    pressed = """(function (n) { let press = null, focused = null; const create = document.createElement;
+      document.createElement = tag => { const node = create(tag); node.focus = () => { focused = node; }; if (tag === 'button') node.addEventListener = (_, f) => { press = f; }; return node; };
+      const parts = inSteps([...Array(n).keys()], 50, i => el('li', {}, 'rad ' + (i + 1) + ';')), box = el('div', {}, parts), seen = () => box.querySelectorAll('li').length;
+      const button = press && box.querySelectorAll('button')[0], words = () => button ? button.childNodes.map(c => c.text).join('') : '';
+      const log = [seen() + ' ' + words()]; while (press && !button.hidden) { press(); log.push(seen() + ' ' + (button.hidden ? 'ferdig' : words())); }
+      return el('p', {}, log.join('|') + (focused ? '|fokus ' + focused.childNodes.map(c => c.text).join('') : '')); })"""
+    assert view(tmp_path, pressed, 60) == "50 Vis 10 til|60 ferdig|fokus rad 51;"
+    assert view(tmp_path, pressed, 120) == "50 Vis 50 til|100 Vis 20 til|120 ferdig|fokus rad 101;"
+    assert view(tmp_path, pressed, 50) == "50 "

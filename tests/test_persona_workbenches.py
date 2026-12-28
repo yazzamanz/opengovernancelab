@@ -191,7 +191,9 @@ FAULTS = {
     "a calculation told as a fact": ('label: LABEL.sum, refs: [m.rules[d.rule]', 'label: LABEL.fact, refs: [m.rules[d.rule]', "WB-I1", "the last day is worked out"),
     "a complaint that says who is right": ('p("Teksten sier ikke at du har rett til tjenesten,', 'p("Du har rett til tjenesten."); p("Teksten sier ikke at du har rett til tjenesten,', "WB-I1", "nothing but the reader's own words"),
     "a month that ends on a day that is not there": ('Math.min(d, days)', 'd', "WB-I2", "the law's words on time"),
-    "a promise on the receiver's behalf": ('"Selve høringsnotatet er ikke lest', '"Departementet vil lytte. Selve høringsnotatet er ikke lest', "WB-H2", "nothing says what the receiver will do"),
+    "an empty field told of in an answer that is to be sent": ('if (wrote(words)) mine(more, words, at);', 'mine(more, words, at);', "WB-H2", "an answer with only a sender and a view"),
+    "an answer with nowhere to send it": ('outside(m.url, "høringens egen side hos "', '("høringens egen side hos "', "WB-H2", "the way to answer is on the consultation's own page"),
+    "a promise on the receiver's behalf": ('p("Hva forslaget vil koste, har', 'p("Departementet vil lytte. Hva forslaget vil koste, har', "WB-H2", "nothing says what the receiver will do"),
 }
 
 
@@ -380,6 +382,59 @@ def test_the_day_an_oral_hearing_is_held_is_never_called_a_deadline(change: dict
     assert done.returncode == 0, done.stderr[-800:]
     assert json.loads(done.stdout)[:2] == [heading, says]
     assert "Fristen for å be om å delta er" not in done.stdout   # it has passed
+
+
+def answer_to(consultation: dict, fields: dict, matter: dict = {}) -> dict:
+    """The plain text of an answer, what the page says is missing, and what stands by the copy button with its links."""
+    part = {name: (ROOT / "site/portal/src" / f"{name}.js").read_text("utf-8") for name in ("workbench", "workbench_hearing", "hearings")}
+    shared = WAYS + re.search(r"const workbench = .+?\n}\)\(\);\n", part["workbench"], re.S).group(0)
+    script = """const day = w => { const [y, m, d] = w.slice(0, 10).split("-").map(Number); return d + "." + m + "." + y; }, number = String, linkNote = () => null, andList = l => l.join(" og "), docName = (t, s) => s || t, sectionHead = n => "§ " + n, sectionLabel = (n, t) => "§ " + n + " " + t, sectionOwnTitle = (n, t) => t, lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1);
+      const el = (tag, attrs, ...kids) => ({ tag, attrs, kids: kids.flat(9).filter(Boolean) }), outside = (href, words) => el("a", { href }, words);
+      const wordsOf = n => typeof n === "string" ? n : n.kids.map(wordsOf).join(""), linksOf = n => typeof n === "string" ? [] : [...(n.tag === "a" ? [n.attrs.href] : []), ...n.kids.flatMap(linksOf)];
+      """ + part["hearings"] + shared + part["workbench_hearing"] + f"""
+      const m = {{ ...hearingAnswer.matterOf({json.dumps(consultation)}, Date.parse('2026-12-28T12:00:00+01:00')), kommune: "", figures: null, duties: null, lawSource: {{}}, ...{json.dumps(matter)} }}, s = {{ ...hearingAnswer.empty(), ...{json.dumps(fields)} }}, by = hearingAnswer.besideOf(m, s);
+      console.log(JSON.stringify({{ text: workbench.plainOf(hearingAnswer.textOf(m, s, "2026-12-28")), missing: hearingAnswer.missingOf(m, s), beside: by.map(wordsOf).join(" "), links: by.flatMap(linksOf) }}));"""
+    done = subprocess.run([NODE, "-e", script], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-1500:]
+    return json.loads(done.stdout)
+
+
+FROM_MINISTRY = {"id": "regjeringen:consultation:1", "title": "Prøveforslag", "summary": "Prøve av et forslag.", "ministry": None, "published": "2026-12-01", "deadline": None, "url": "https://www.regjeringen.no/no/dokumenter/prove/id1/", "laws": []}
+FROM_STORTINGET = {"id": "storting:hearing:1", "written": True, "cancelled": False, "input_deadline": "2027-01-08T10:00:00+01:00", "request_deadline": None, "start": None, "committee": "Prøvekomiteen", "url": "https://www.stortinget.no/prove/1", "cases": [{"title": "Prøvesak"}], "laws": []}
+NOT_FOR_THE_RECEIVER = ("ikke fylt ut", "er ikke valgt", "før svaret sendes", "ikke lest")
+
+
+@needs_node
+@pytest.mark.parametrize(("consultation", "at"), [(FROM_MINISTRY, "regjeringen.no"), (FROM_STORTINGET, "Stortinget")])
+def test_an_answer_with_only_a_sender_and_a_view_can_be_sent_as_it_is(consultation: dict, at: str):
+    """Issue #1024: what is empty is left out of the text, and what is missing or must be checked stands on the page beside it."""
+    got = answer_to(consultation, {"answer": "alone", "from": "Prøvelaget", "view": "for"})
+    assert not [w for w in NOT_FOR_THE_RECEIVER if w in got["text"]], got["text"]
+    assert [line for line in got["text"].splitlines() if line.isupper()] == ["HØRINGSSVAR (UTKAST)", "OM HØRINGEN", "VÅRT SYN", "KILDER"]
+    assert "Vår tekst: Vi støtter forslaget." in got["text"] and "Fakta: " in got["text"] and "Prøvelaget. Laget 28.12.2026" in got["text"]
+    assert got["links"] == [consultation["url"]] and f"høringens egen side hos {at} hvordan svaret sendes" in got["beside"] and "Selve høringsnotatet er ikke lest" in got["beside"] and "kontroller kildene" in got["beside"]
+
+
+@needs_node
+def test_what_is_left_out_of_an_answer_is_told_on_the_page():
+    nothing = answer_to(FROM_MINISTRY, {})
+    assert not [w for w in NOT_FOR_THE_RECEIVER if w in nothing["text"]] and "VÅRT SYN" not in nothing["text"]
+    assert nothing["missing"] == ["Dere har ikke valgt om dere vil svare.", "Fristen er ikke fylt ut.", "Avsender er ikke fylt ut.", "Dere har ikke valgt hva dere mener."]
+    half = answer_to(FROM_STORTINGET, {"answer": "with", "from": "Prøvelaget", "view": "changes"})
+    assert half["missing"] == ["Dere har ikke skrevet hvem dere svarer sammen med.", "Dere har ikke skrevet hvilke endringer dere ber om."] and "ENDRINGER VI BER OM" not in half["text"]
+    no = answer_to(FROM_STORTINGET, {"answer": "no", "from": "Prøvelaget"})
+    assert no["missing"] == ["Dere har ikke skrevet hvorfor dere ikke svarer."] and "Vi svarer ikke på denne høringen." in no["text"] and "ikke fylt ut" not in no["text"] and no["links"] == []
+
+
+@needs_node
+def test_a_chapter_comes_into_the_answer_when_there_is_something_in_it():
+    duty = {"section_id": "s1", "document_id": "d1", "document_title": "Prøveloven", "document_short_title": "Prøveloven", "section_number": "1", "section_title": "Prøve", "statements": [{"sentence": "Kommunen skal prøve."}]}
+    matter = {"duties": [duty], "lawSource": {"d1": {"publisher": "Lovdata", "title": "Prøveloven", "url": "https://lovdata.no/eli/lov/2001/01/01/1", "date": "Prøve"}}}
+    fields = {"answer": "alone", "from": "Prøvelaget", "view": "for", "gives": "Prøvegrunn"}
+    none, one = answer_to(FROM_STORTINGET, fields, matter), answer_to(FROM_STORTINGET, {**fields, "duties": ["s1"]}, matter)
+    assert "PLIKTER I LOVENE I DAG" not in none["text"] and "er ikke valgt" not in none["text"]
+    assert "PLIKTER I LOVENE I DAG" in one["text"] and "Mulig plikt, ikke validert" in one["text"] and "Kommunen skal prøve." in one["text"] and "Listen er ikke komplett" in one["text"]
+    assert "Vår tekst, for forslaget: Prøvegrunn" in one["text"] and "mot forslaget" not in one["text"] and "FAKTA VI BYGGER PÅ" not in one["text"]
 
 
 def form_source() -> str:

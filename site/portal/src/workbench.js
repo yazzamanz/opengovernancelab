@@ -225,7 +225,7 @@ const workbench = (() => {
 
   // ---- BENCH: what every workbench has in common. It holds the draft, the text beside the fields, the copying, and the area with its
   // figures and possible duties. `o` is one persona's own part: `m` the matter, `first` an empty draft, `textOf` and `missingOf` the text,
-  // `parts` its three first steps, `words` whether the length is told, `into` the system the text is for, `pick` what is said without figures, and hooks for its own controls.
+  // `parts` its three first steps, `besideOf` what stands by the copy button and not in the text, `words` whether the length is told, `into` the system the text is for, `pick` what is said without figures, and hooks for its own controls.
   async function bench(o) {
     const movedOn = pageWatch();
     const { key, m, first, textOf, missingOf, areas } = o, steps = o.steps || STEPS, now = new Date().toLocaleDateString("sv-SE"), stored = read(key, first());
@@ -243,8 +243,10 @@ const workbench = (() => {
     // --- the text
     const missing = el("ul", { class: "wb-missing", "aria-label": "Dette mangler i teksten" }), size = el("p", { class: "soft", hidden: o.words ? null : "" }), says = el("p", { role: "status", class: "wb-says" }), byHand = el("textarea", { rows: "8", readonly: "", hidden: "", class: "wb-field", "aria-label": "Teksten som skulle kopieres" });
     const preview = el("div", { class: "wb-preview", role: "region", "aria-label": "Teksten slik den blir kopiert", tabindex: "0" });
+    const beside = el("div", { class: "wb-beside", hidden: o.besideOf ? null : "" });
     let blocks = [];
     function draw(at) {
+      if (o.besideOf) beside.replaceChildren(...o.besideOf(m, s));
       blocks = textOf(m, s, now); preview.replaceChildren(...drawn(blocks, true));
       const lacks = [...missingOf(m, s), m.lost ? "Vi fikk ikke hentet tallene og lovkravene. Prøv igjen under «Analysen»." : null].filter(Boolean); missing.replaceChildren(...lacks.map(t => el("li", {}, t))); missing.hidden = !lacks.length; byHand.hidden = true;
       size.textContent = "Teksten er på " + number(wordsIn(blocks)) + " ord, uten kildelisten.";
@@ -332,7 +334,7 @@ const workbench = (() => {
     const step = (id, words) => { const [, n, name] = /^(\d\. )(.*)$/.exec(words), go = el("button", { type: "button" }, el("span", { class: "wb-n" }, n), name); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
     const part = (id, words, ...nodes) => el("section", { id, class: id === "wb-teksten" ? "wb-text" : null }, el("h2", { tabindex: "-1" }, words), nodes);
     const [saken, analysen, alternativene] = o.parts(ui).map((nodes, i) => part(["wb-saken", "wb-analysen", "wb-alternativene"][i], (i + 1) + ". " + steps[i], nodes));
-    const teksten = part("wb-teksten", "4. " + steps[3], missing, size, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
+    const teksten = part("wb-teksten", "4. " + steps[3], missing, size, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, beside, preview,
       el("p", { class: "soft" }, "Det du skriver, lagres bare i denne nettleseren. Andre som bruker samme nettleser, kan se det. Skriv ikke navn på privatpersoner eller noe som er taushetsbelagt."), el("p", { class: "wb-copy" }, remove, " ", again));
     const page = el("div", { class: "wb" }, el("div", { class: "wb-work" }, saken, analysen, alternativene), teksten);
     fill();

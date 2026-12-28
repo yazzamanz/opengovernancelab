@@ -28,7 +28,7 @@ from test_rundskriv_comments_portal import needs_node
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {"care": "service-area-kommune/service_area:proving/0301", "kommune": "kommune/0301", "kommuner": "kommune/alle", "area": "service-area/service_area:proving",
          "section": "section/section:2001-01-01-1:paragraf-1", "lab": "lab/section:2001-01-01-1:paragraf-1", "type": "service-type/service_type:proving",
-         "duties": "duties-doc/law:2001-01-01-1", "forms": "forms", "changes": "changes", "kinds": "duties", "decisions": "law-decisions", "form": "form/service:brreg:101", "role": "for/utreder"}
+         "duties": "duties-doc/law:2001-01-01-1", "forms": "forms", "departments": "departementer", "changes": "changes", "kinds": "duties", "decisions": "law-decisions", "form": "form/service:brreg:101", "role": "for/utreder"}
 
 
 def run_in_chrome(tmp: Path, script: str, address: str = "", build=None) -> dict:
@@ -205,6 +205,20 @@ def test_a_heading_of_an_ai_block_without_text_in_the_note_gives_way_to_the_next
     at = lines.index("## Muligheter")
     assert lines[at + 1:at + 4] == ["Forslag fra KI Modell 1, 26.12.2026 [Ikke validert]", "## Sammenheng", "- En sak til: se paragrafen"]
     assert "## Valgene" not in lines and "Et valg." in notes["parts"]["emptied"]["all"]
+
+
+@needs_chrome
+def test_a_heading_in_a_part_of_its_own_does_not_take_the_page_out_of_the_note(notes):
+    """Issue #1098: the whole part round the heading was left out, and the note held only the heading and the sources."""
+    lines = [line for line in notes["parts"]["wrapped"]["short"].split("\n") if line]
+    assert lines[:4] == ["# Tittel", "Ingressen.", "Under delen.", "Les dette først: Forbeholdet."] and "Over tittelen." not in lines
+
+
+@needs_chrome
+def test_a_note_with_nothing_from_the_page_does_not_say_it_holds_the_most_important(notes):
+    bare = notes["parts"]["bare"]
+    assert bare["short"].startswith("# Bare tittel\n\nKilde: SSB.")
+    assert "det viktigste først" not in bare["said"] and "bare overskriften og kilden" in bare["said"]
 
 
 @needs_chrome

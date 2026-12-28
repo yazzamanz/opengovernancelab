@@ -40,7 +40,7 @@ const QS = {
         "Sparepenger",
         "Netto driftsresultat",
         "Netto lånegjeld",
-        "Rammetilskudd fra staten 2027, kr per innb.",
+        "Rammetilskudd fra staten {Y}, kr per innb.",
         "Skole og SFO, kr per innb.",
         "Barnehage, kr per innb.",
         "Eldre og omsorg, kr per innb.",
@@ -207,7 +207,7 @@ const QS = {
         "Brukere til 2040",
         "Kommuner som bruker den",
         "Mulige plikter for kommuner",
-        "Kroner i 2027",
+        "Kroner i {Y}",
         "Venter",
         "Departement",
       ],
@@ -241,12 +241,12 @@ const QS = {
       who: "Stortingspolitikk",
       a: "Lovene KI har koblet til poster i statsbudsjettet, med de største summene øverst.",
       view: "Flater",
-      cf: { "Kroner i 2027": { min: 0.001 } },
+      cf: { "Kroner i {Y}": { min: 0.001 } },
       kinds: ["Lov"],
-      sort: "Kroner i 2027",
+      sort: "Kroner i {Y}",
       cols: [
-        "Kroner i 2027",
-        "Fra 2026",
+        "Kroner i {Y}",
+        "Fra {Y-1}",
         "Største brukergruppe",
         "Brukere til 2040",
         "Tjenester",
@@ -346,14 +346,16 @@ const QS = {
       who: "Statlig styring",
       get a() {
         return (
-          "De " + depN() + " departementene med budsjettet for 2027. Velg ett for å se pengene, reglene og tjenestene det har ansvar for."
+          "De " +
+          depN() +
+          bY(" departementene med budsjettet for {Y}. Velg ett for å se pengene, reglene og tjenestene det har ansvar for.")
         );
       },
       view: "Penger",
-      sort: "Budsjett 2027",
+      sort: "Budsjett {Y}",
       cols: [
-        "Budsjett 2027",
-        "Endring fra 2026",
+        "Budsjett {Y}",
+        "Endring fra {Y-1}",
         "Til kommunene",
         "Til folk, bedrifter og andre",
         "Egen drift, mill. kr",

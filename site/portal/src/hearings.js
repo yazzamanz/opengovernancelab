@@ -5,10 +5,15 @@
 const hearingEnd = h => h.input_deadline || h.start || h.deadline || null;
 const endIsOver = (end, now) => end.length === 10 ? end < osloDay(now) : Date.parse(end) < now;
 const hearingOpen = (h, now) => !h.cancelled && !!hearingEnd(h) && !endIsOver(hearingEnd(h), now);
-const endTime = h => { const end = hearingEnd(h); return Date.parse(end.length === 10 ? end + "T23:59:59+01:00" : end); };
-const byDeadline = rows => [...rows].sort((x, y) => endTime(x) - endTime(y));
+// An oral hearing's deadline for asking to take part often comes before the one for written input. Open and closed go by the last one
+// (hearingEnd); the order and "the first deadline" go by the nearest that is still ahead.
+const timeOf = end => Date.parse(end.length === 10 ? end + "T23:59:59+01:00" : end);
+const asksFirst = (h, now) => !!h.cases && !h.written && !!h.request_deadline && Date.parse(h.request_deadline) >= now && Date.parse(h.request_deadline) < timeOf(hearingEnd(h));
+const nextDeadline = (h, now) => asksFirst(h, now) ? h.request_deadline : hearingEnd(h);
+const forAsking = (h, now) => asksFirst(h, now) ? " for å be om å delta i en muntlig høring" : "";
+const byDeadline = (rows, now) => [...rows].sort((x, y) => timeOf(nextDeadline(x, now)) - timeOf(nextDeadline(y, now)));
 // Stortinget's hearings and the ministries' consultations that are open, in one list with the nearest deadline first.
-const openOnes = (d, now) => byDeadline([...d.storting_hearings, ...(d.ministry_consultations || [])].filter(h => hearingOpen(h, now)));
+const openOnes = (d, now) => byDeadline([...d.storting_hearings, ...(d.ministry_consultations || [])].filter(h => hearingOpen(h, now)), now);
 const undated = d => (d.ministry_consultations || []).filter(c => !c.deadline);   // the feed gives no deadline
 const hearingTitle = h => h.cases ? h.cases[0].title : h.title;
 const osloDay = now => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" }).format(new Date(now));
@@ -38,12 +43,15 @@ function hearingDate(h, open) {
   const what = h.written || !h.cases ? ["Frist ", "Fristen var "] : h.input_deadline ? ["Frist for skriftlig innspill ", "Fristen for skriftlig innspill var "] : ["Holdes ", "Holdt "];
   return what[open ? 0 : 1] + dayAndHour(hearingEnd(h));
 }
+// The deadline for asking to take part, as a mark of its own while it is ahead.
+const requestTag = (h, now) => hearingOpen(h, now) && !h.written && h.request_deadline && Date.parse(h.request_deadline) >= now
+  ? el("span", { class: "tag strong" }, "Be om å delta innen " + dayAndHour(h.request_deadline) + " (" + daysLeft(h.request_deadline, now) + ")") : null;
 function stortingItem(h, now, more) {   // more: what a page adds of its own to the row
   const open = hearingOpen(h, now), first = h.cases[0];
-  return el("li", {}, el("span", { class: "tag" + (open ? " strong" : "") }, h.cancelled ? "avlyst" : hearingDate(h, open)),
+  return el("li", {}, requestTag(h, now), el("span", { class: "tag" + (open ? " strong" : "") }, h.cancelled ? "avlyst" : hearingDate(h, open)),
     open ? el("span", { class: "tag" }, daysLeft(hearingEnd(h), now)) : null, " ", outside(h.url, first.title),
     h.cases.slice(1).map(c => el("div", {}, "og: ", c.title)),
-    el("div", { class: "soft" }, h.committee, " · ", h.written ? "skriftlig innspill" : ["muntlig høring", h.start ? " " + day(h.start) : "", open && h.request_deadline ? (Date.parse(h.request_deadline) >= now ? ", be om å delta innen " : ", fristen for å be om å delta var ") + dayAndHour(h.request_deadline) : ""],
+    el("div", { class: "soft" }, h.committee, " · ", h.written ? "skriftlig innspill" : ["muntlig høring", h.start ? " " + day(h.start) : "", open && h.request_deadline && Date.parse(h.request_deadline) < now ? ", fristen for å be om å delta var " + dayAndHour(h.request_deadline) : ""],
       h.cases.filter(c => c.url && c.reference).map(c => [" · ", outside(c.url, c.reference)])),
     kommuneSigns(h), more, open ? answerIt(h) : null);
 }
@@ -95,7 +103,7 @@ function kommuneHearings(body, chosen, types, areas, own, now = Date.now()) {
     const rows = areas.filter(a => ids.has(a.id)).map(a => ({ a, cost: costOf(own[a.id] || []) })).filter(r => r.cost);
     return rows.length ? el("div", { class: "soft" }, el("strong", {}, chosen.name + " brukte: "), rows.map(({ a, cost }, i) => [i ? "; " : "", link("service-area-kommune/" + enc(a.id) + "/" + enc(chosen.code), a.label), ", netto " + kroner(cost.net) + " i " + cost.year]), " (SSB). Beløpet er SSBs. At høringen gjelder dette, er foreslått ut fra ordene i teksten og tjenestelisten fra KI (" + aiWrote(h.service_words) + "). ", notReviewed()) : null; };
   const list = rows => el("ul", { class: "list" }, rows.map(h => hearingItem(h, now, spent(h))));
-  const first = open.length ? dayAndHour(hearingEnd(open[0])) + " (" + daysLeft(hearingEnd(open[0]), now) + ")" : "";
+  const first = open.length ? dayAndHour(nextDeadline(open[0], now)) + " (" + daysLeft(nextDeadline(open[0], now), now) + ")" + forAsking(open[0], now) : "";
   // The list is the same for every kommune, so on a kommune's own page the short note leaves it out and keeps what is the kommune's.
   const section = el("section", { class: "group", id: "k-horinger", tabindex: "-1", ...(chosen ? { "data-in-full": "" } : {}) }, title,
     el("p", {}, openWords(open, sent, " som kan angå kommuner"), " ", open.length ? "Den første fristen er " + first + ". " : null,
@@ -115,7 +123,7 @@ function openHearings(body, kommune, now = Date.now()) {
   const SHOWN = 3, open = openOnes(body.data, now).filter(h => !kommune || h.may_concern_kommuner);
   return el("section", { class: "block", id: "horinger-na", "aria-labelledby": "horinger-na-tittel" }, el("h2", { id: "horinger-na-tittel" }, "Høringer du kan svare på nå"),
     el("p", {}, openWords(open, body.data.ministry_consultations, kommune ? " som kan angå kommuner" : ""), open.length > SHOWN ? " Her er de " + number(SHOWN) + " med kortest frist." : null, kommune ? [" Et program har valgt ut fra ordene i teksten. Det kan ta feil. ", notReviewed()] : null),
-    open.length ? el("ul", { class: "list" }, open.slice(0, SHOWN).map(h => el("li", {}, el("span", { class: "tag strong" }, hearingDate(h, true)), el("span", { class: "tag" }, daysLeft(hearingEnd(h), now)), " ",
+    open.length ? el("ul", { class: "list" }, open.slice(0, SHOWN).map(h => el("li", {}, requestTag(h, now), el("span", { class: "tag strong" }, hearingDate(h, true)), el("span", { class: "tag" }, daysLeft(hearingEnd(h), now)), " ",
       outside(h.url, hearingTitle(h)), el("div", { class: "soft" }, h.cases ? [h.committee, " · ", h.written ? "skriftlig innspill" : "muntlig høring"] : [h.ministry, " · sendt ut " + day(h.published)])))) : null,
     readNotes(body),
     el("p", { class: "go" }, link("horinger", "Se alle høringene"), " · ", link("horinger/kommune", "Se dem som kan angå kommuner")));
@@ -138,6 +146,21 @@ async function putHearingsAbout(place, kind, id) {
     place.replaceChildren(...(drawn ? [drawn] : []));
   } catch (error) { if (!error || !error.failed) throw error; place.replaceChildren(notFetched("høringene", () => putHearingsAbout(place, kind, id))); }
 }
+// A long list, `step` rows at a time, newest first as it comes. The rows are all loaded already; the button draws the next ones.
+function inSteps(rows, step, draw) {
+  let shown = Math.min(step, rows.length);
+  const list = el("ul", { class: "list" }, rows.slice(0, shown).map(draw));
+  if (shown === rows.length) return list;
+  const says = el("p", { class: "soft", role: "status" }), button = el("button", { type: "button" });
+  const write = () => { says.textContent = number(shown) + " av " + number(rows.length) + " vises, de siste først."; button.textContent = "Vis " + number(Math.min(step, rows.length - shown)) + " til"; button.hidden = shown === rows.length; };
+  button.addEventListener("click", () => {
+    const added = rows.slice(shown, shown + step).map(draw); shown += added.length;
+    list.append(...added); write();
+    if (button.hidden) { added[0].setAttribute("tabindex", "-1"); added[0].focus(); }   // the button is gone: the reader goes on from the first new row
+  });
+  write();
+  return [says, list, el("p", {}, button)];
+}
 async function hearingsView(only) {
   const movedOn = pageWatch();
   const body = await api("/hearings"), d = body.data, now = Date.now(), kommune = only === "kommune";
@@ -145,18 +168,18 @@ async function hearingsView(only) {
   const chosen = rows => kommune ? rows.filter(r => r.may_concern_kommuner) : rows;
   const sent = d.ministry_consultations, allOpen = openOnes(d, now), open = chosen(allOpen), noDate = undated(d), CLOSED = 50, NEW = 20;
   const storting = open.filter(h => h.cases), ministries = open.filter(h => !h.cases);
-  const over = rows => byDeadline(chosen(rows.filter(h => hearingEnd(h) && !hearingOpen(h, now)))).reverse();
+  const over = rows => byDeadline(chosen(rows.filter(h => hearingEnd(h) && !hearingOpen(h, now))), now).reverse();
   const marked = rows => rows.filter(r => r.may_concern_kommuner).length;
   const total = allOpen.length + noDate.length, forKommuner = marked(allOpen) + marked(noDate);
   const choice = (hash, words, n, on) => on ? el("strong", { "aria-current": "true" }, words + " (" + number(n) + ")") : link(hash, words + " (" + number(n) + ")");
-  const within = allOpen.filter(h => daysBetween(osloDay(now), hearingEnd(h)) <= 14);
+  const within = allOpen.filter(h => daysBetween(osloDay(now), nextDeadline(h, now)) <= 14);
   const closed = (name, rows) => rows.length ? el("details", {}, el("summary", {}, name + ": fristen er ute (" + number(rows.length) + ")"),
-    rows.length > CLOSED ? el("p", { class: "soft" }, "De " + number(CLOSED) + " siste vises.") : null, el("ul", { class: "list" }, rows.slice(0, CLOSED).map(h => hearingItem(h, now)))) : null;
+    inSteps(rows, CLOSED, h => hearingItem(h, now))) : null;
   const part = (id, words) => el("button", { type: "button", onclick: () => { const to = document.getElementById(id); to.scrollIntoView(); to.focus({ preventScroll: true }); } }, words);
   const newest = chosen(noDate), dated = (sent || []).some(c => c.deadline);
   visit("Høringer");
   show(trailBar(), el("p", { class: "overline" }, link("lovendringer", "Lovendringer"), " · på høring"), el("h1", { class: "small" }, "Høringer du kan svare på"),
-    el("p", { class: "lead" }, openWords(allOpen, sent), allOpen.length ? " " + (within.length ? number(within.length) + " av dem går ut innen to uker, den første " + dayAndHour(hearingEnd(within[0])) + ". " : "") + number(marked(allOpen)) + " kan angå kommuner." : null,
+    el("p", { class: "lead" }, openWords(allOpen, sent), allOpen.length ? " " + (within.length ? number(within.length) + " av dem har en frist innen to uker, den første " + dayAndHour(nextDeadline(within[0], now)) + forAsking(within[0], now) + ". " : "") + number(marked(allOpen)) + " kan angå kommuner." : null,
       noDate.length && !dated ? " Under står også de " + number(noDate.length) + " nyeste høringene fra departementene; " + number(marked(noDate)) + " av dem kan angå kommuner." : null),
     el("p", {}, el("strong", {}, "Vis: "), choice("horinger", !sent ? "åpne i Stortinget" : dated ? "alle åpne" : "åpne i Stortinget og nyeste fra departementene", total, !kommune), " · ", choice("horinger/kommune", "kan angå kommuner", forKommuner, kommune)),
     dated ? el("p", { class: "tabs" }, part("fra-stortinget", "Fra Stortinget (" + number(storting.length) + ")"), part("fra-departementene", "Fra departementene (" + number(ministries.length) + ")")) : null,

@@ -150,7 +150,9 @@ def test_what_names_a_whole_law_is_counted_with_the_law_and_told_apart_at_its_se
         graph["edges"].append({"id": f"edge:HJEMLER:9{n}", "type": "HJEMLER", "from": document, "to": LAW, "evidence": "metadata basedOn"})
     graph["edges"] += [{"id": "edge:HENVISER_TIL:91", "type": "HENVISER_TIL", "from": whole, "to": LAW, "evidence": "lov/2001-01-01-1"},
                        {"id": "edge:HENVISER_TIL:92", "type": "HENVISER_TIL", "from": other, "to": "chapter:2001-01-01-1:kapittel-1", "evidence": "lov/2001-01-01-1/kap1"},
-                       {"id": "edge:HENVISER_TIL:93", "type": "HENVISER_TIL", "from": S2, "to": LAW, "evidence": "lov/2001-01-01-1"}]   # the law's own words on itself are no place elsewhere
+                       {"id": "edge:HENVISER_TIL:93", "type": "HENVISER_TIL", "from": LAW, "to": LAW, "evidence": "lov/2001-01-01-1"},   # the law's own header on itself is no place elsewhere
+                       {"id": "edge:HENVISER_TIL:94", "type": "HENVISER_TIL", "from": S2, "to": LAW, "evidence": "lov/2001-01-01-1"},   # nor is one of its sections that names the law
+                       {"id": "edge:HJEMLER:93", "type": "HJEMLER", "from": REG, "to": R1, "evidence": "metadata basedOn"}]   # and no regulation is issued under itself
     database = load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served")
     export(database, tmp_path / "dist")
     api, asked = Api(database), [{"document": LAW}, {"sections": S1}, {"sections": S2}, {"sections": f"{S1},{S2}"}, {"document": REG}]
