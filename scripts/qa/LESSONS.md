@@ -525,3 +525,8 @@ A note under a section can name the same amending act twice: once for the part a
 - A tester deleted pw1113 while another used the axe.min.js in it. Each tester copies axe into its own folder, from $S/axe4141/package/.
 - `python -I` ignores PYTHONPATH: rule-replay scripts that need the repo's packages must run without -I, or put the paths into sys.path themselves.
 - An export copies tables such as twin_time.json straight from the release database. A PR that changes a build step shows only in a step replay, not in an export.
+
+## 28 Dec 2026: the citizens' list broke on live data that no test build had (#1117)
+After the 10:00 publish, #arbeidsbenk/innbygger showed "Det gikk ikke. Cannot read properties of null (reading 'charAt')" for every reader. Services read from the kommuners' own pages have no `recipients`, and two pages called `lowerFirst(t.recipients)`. Test builds have no such service, so every test passed. The fix went out on its own as a broken-site publish, about 25 minutes after it was found.
+- After every publish, run `node scripts/qa/live_page_over.cjs <live index.html> "#arbeidsbenk/innbygger" "#for/innbygger" "#arbeidsbenk/innbygger/annet"` and the other list routes. The same script with a PR's page (`ogl_publish page --site site/portal --out X`) tests a page-only PR over the live data before the merge.
+- A PR that reads a field from a row should be tried over real data where the field may be null, not only the test build.
