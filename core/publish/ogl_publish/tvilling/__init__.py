@@ -80,7 +80,7 @@ def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = N
         missing.append({"file": "map.json", "what": "Kartet: grensene til kommunene", "source": "Kartverket"})
     if not source.has("farekart.json"):
         missing.append({"file": "../data/farekart/*.json", "what": "Farekartet: flom, skred, kvikkleire og stormflo", "source": "NVE og Kartverket"})
-    pack.copy(files)
+    pack.copy(files, source)
     files.write("om.json", {"law_read_to": source.last_day.isoformat(), "outside_read_on": pack.read_on, "missing": missing, "sources": pack.sources, "ai": _marks(source, pack)})
 
     page, later = served(site)

@@ -160,7 +160,7 @@ def test_a_pack_is_copied_and_only_what_it_lacks_is_missing(tmp_path: Path):
     put(tmp_path / "pack", "pack.json", {"read_on": "2026-12-28", "sources": [{"id": "x"}], "parts": {"administration": {"0301": {"2020": 1}}}})
     put(tmp_path / "pack", "krets-03.json", {"0301": []})
     pack, files = Pack(tmp_path / "pack"), Files(tmp_path / "t")
-    pack.copy(files)
+    pack.copy(files, Source(tmp_path))
     assert list(files.written) == ["krets-03.json"] and "krets-*.json" not in {row["file"] for row in pack.missing()} and len(pack.missing()) == len(FILES) + len(PARTS) - 2
 
 
@@ -176,7 +176,7 @@ def test_a_file_cut_short_stops_the_export(tmp_path: Path):
     put(tmp_path / "pack", "pack.json", {})
     (tmp_path / "pack" / "oil.json").write_text('{"f": [', "utf-8")
     with pytest.raises(ValueError):
-        Pack(tmp_path / "pack").copy(Files(tmp_path / "t"))
+        Pack(tmp_path / "pack").copy(Files(tmp_path / "t"), Source(tmp_path))
 
 
 def test_a_small_build_gets_no_page_and_the_report_says_why(tmp_path: Path):
