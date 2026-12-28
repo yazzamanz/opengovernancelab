@@ -535,3 +535,8 @@ After the 10:00 publish, #arbeidsbenk/innbygger showed "Det gikk ikke. Cannot re
 #1118's page asks for an assumption, `v_places`, that only its own data rows add. Over the live data, live_page_over shows «SIM Norge mangler antakelsen». That is expected, and it means two things:
 - such a PR is data, and its page must never be published before the data is built;
 - to try it over live data, patch the PR's rows into /data/simulator.json with a second Playwright route.
+
+## 28 Dec 2026: two PRs, each green alone, red together (#1105 with #1117)
+#1117 (merged) added a test that builds its script from find.js and workbench.js. #1105 moves workbench helpers into workbench_ways.js. Each was green on its own; the stack failed with "workbenchWays is not defined", and the 13:00 batch lost 35 minutes.
+- A PR that moves code between files must bring main in again just before its batch, and run every test that assembles page files by name (grep tests/ for `(SRC / "`).
+- When a stack fails on a test new to main, drop the PR that moves files and rerun at once, rather than hunting in the stack.
