@@ -574,3 +574,20 @@ QA merged a docs-only PR without the mark at 13:12 UTC as an "extra" publish, bu
 
 ## 28 Dec 2026: a step that packs rows into arrays can drop their AI marks (#1157)
 The /tvilling/ export copied AI-written figure claims into compact arrays and left generated_by, written_on and review_status behind; 78 of 93 figures lost the mark. Check: for every source file a new export step reads, list where rows carry generated_by or review_status, and see that each lands either with its mark or in the step's own list of AI parts (om.json). The same tester also found a form_preview file on live carrying a named case worker: grep new and copied form metadata for person fields (saksbehandler, kontaktperson, behandlet av), never only for e-mail addresses.
+
+## 28 Dec 2026: what a push does to portal-data (corrected by the #1194 tester)
+- **What QA believed:** a push to main cancels a running portal-data run.
+- **What is true:** portal-data.yml has `cancel-in-progress: false`, so a running run goes on. A newer push cancels the run that is *waiting*: 17 of the last 30 runs were cancelled, all while waiting.
+- **Check:** before a publishing merge, the newest commit on main must have its own green portal-data run. Hold data merges until it has one. A merge that lands while a run waits only moves the wait to the newer commit.
+- **Queue:** test runs for every merge share GitHub's runners with portal-data. On 28 Dec, 13 test runs for older main commits held the data run for a rule 3 fix in the queue. Cancelling them was safe, since the newest commit holds them all and has its own run; they can be re-run.
+
+## 28 Dec 2026: removing a published private name (#1160, #1161)
+- **What happened:** a form preview on live named a case worker.
+- **Sequence:**
+  1. The fix (#1161) was merged.
+  2. QA waited for portal-data on that commit and downloaded the release (sha256 checked).
+  3. QA ran main's own `people.without_people` over every string in `form_preview`: 0 hits, and the «[navn utelatt]» marker stood in the NVE row.
+  4. QA published with a page-side merge.
+  5. QA checked live: the same count over `data/form_preview/*.json` and `data/form_previews.json`, plus `open_every_page.mjs`.
+  6. Operations was told which old release assets still held the name: every key built before the fix, including the one from the commit just before it.
+- **Check:** never print the name. Count hits only, and show only the shape of the text around a role word (capitals masked).
