@@ -82,11 +82,20 @@ const gs = () =>
     return b;
   },
   joinB = (L) => L.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+const NOBASE = Object.fromEntries(
+  ["sea", "h600", "h1200", "h1800", "lakes", "ice", "built", "near", "coast", "E", "R", "rail", "fy", "kg", "names"].map((k) => [k, []]),
+);
 async function getMap() {
   if (asked) return;
   asked = true;
   try {
-    const [m, B] = await Promise.all(["map.json", "base.json"].map(async (f) => (await fetch(f)).json())),
+    // Without the background there is still a map: the kommuner stand on plain ground, and the page says what is missing.
+    const [m, B] = await Promise.all([
+        fetch("map.json").then((r) => r.json()),
+        fetch("base.json")
+          .then((r) => r.json())
+          .catch(() => NOBASE),
+      ]),
       shapes = (o, l) => Object.entries(o).forEach(([c, R]) => (MAP.s[l + c] = { p: area(R), b: span2(R) }));
     MAP = {
       s: {},
@@ -186,11 +195,21 @@ function frameTo(jump, again) {
   if (gs() && S.haz) getFare(gs().level === "b" ? sel.code.slice(0, 4) : gs().code);
   wake();
 }
+// The zones are the hazard map's own file, the same as on the portal's page «Farekart».
+const HZKIND = {
+  school: "Skole",
+  nursing_home: "Sykehjem",
+  hospital: "Sykehus",
+  fire_station: "Brannstasjon",
+  police: "Politistasjon",
+  town_hall: "Rådhus",
+  airport: "Flyplass",
+};
 async function getFare(c) {
   if (fare[c] !== undefined || !MAP.files.has(c)) return;
   fare[c] = null;
   try {
-    const f = await (await fetch("fare-" + c + ".json")).json(),
+    const f = await (await fetch("../data/farekart/" + c + ".json")).json(),
       [ox, oy] = f.origin,
       sh = (R) => {
         const p = new Path2D();
@@ -215,7 +234,12 @@ async function getFare(c) {
       rail: ln(f.base.rail || []),
       names: f.base.names.map((n) => [n[0] + ox, n[1] + oy, n[2], n[3]]),
       zones: LAYERS.map(([k]) => [k, f.zones[k] ? sh(f.zones[k]) : null]),
-      places: f.places.map((p) => ({ name: p[1] + ": " + p[0], x: p[2][0] + ox, y: p[2][1] + oy, h: p[3] })),
+      places: f.places.map((p) => ({
+        name: (HZKIND[p.kind] || "Bygg") + ": " + p.name,
+        x: p.at[0][0] + ox,
+        y: p.at[0][1] + oy,
+        h: Object.fromEntries(Object.entries(p.hazards).map(([k, v]) => [k, v.state])),
+      })),
     };
     wake();
   } catch {
@@ -1143,7 +1167,7 @@ function drawMap(now) {
           ? nf(inZ) + (inZ === 1 ? " viktig bygg i kommunen ligger" : " viktige bygg i kommunen ligger") + " i en faresone."
           : "Ingen av byggene vi kjenner i kommunen, ligger i en kartlagt sone.") +
         " Der ingen har kartlagt, er det tomt. Det betyr ikke trygt."
-      : "Sonene er med for ti kommuner i dette utkastet. Her vises bare byggene og strekningene.";
+      : "Vi har ikke sonene for denne kommunen nå. Her vises bare byggene og strekningene.";
   else if (lev === "o")
     txt =
       S.glyph === "sirkler"

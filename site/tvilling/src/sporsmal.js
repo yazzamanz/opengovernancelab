@@ -13,7 +13,7 @@ const QS = {
       cols: [
         "80+ i 2026",
         "80+ i 2040",
-        "20–66 år i 2040",
+        "18–66 år i 2040",
         "Folketall til 2040",
         "80+ med hjelp hjemme",
         "80+ på institusjon",
@@ -61,8 +61,8 @@ const QS = {
       m: "fh-low-income-children",
       sort: "Barn i lavinntektsfamilier",
       cols: [
-        "0–19 år i 2026",
-        "0–19 år i 2040",
+        "Under 18 år i 2026",
+        "Under 18 år i 2040",
         "Barn i lavinntektsfamilier",
         "Barn i barnehage",
         "Barn per ansatt i barnehage",
