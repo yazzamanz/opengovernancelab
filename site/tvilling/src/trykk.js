@@ -1,0 +1,396 @@
+/* ---- Every press opens details, and nothing sends the reader away. Links out are always marked with an arrow. ---- */
+let BUDL = null;
+const getBud = async () => (BUDL ||= await getF("budsjett.json")),
+  mkr = (n) => (n >= 1000 || n <= -1000 ? nf(n / 1000, 1) + " mrd. kr" : nf(n, n < 10 ? 1 : 0) + " mill. kr"),
+  mch = (a, b) => (a ? " (" + sg((b / a - 1) * 100, 1) + " %)" : " (nytt)"),
+  SSBM = (r) =>
+    r.side === "in"
+      ? [
+          ["SSB, tabell 07107: større inntektsposter i statsregnskapet", "https://www.ssb.no/statbank/table/07107"],
+          ["SSB, tabell 10486: statsregnskapet etter hovedpost", "https://www.ssb.no/statbank/table/10486"],
+        ]
+      : [
+          ["SSB, tabell 14669: offentlige utgifter etter formål", "https://www.ssb.no/statbank/table/14669"],
+          ["SSB, tabell 10487: statsbudsjettet etter hovedpost", "https://www.ssb.no/statbank/table/10487"],
+        ];
+const chapRow = (c) => [
+  el("span", {}, "Kapittel " + c[0] + ": " + c[1] + ". "),
+  el("b", {}, mkr(c[3])),
+  el(
+    "span",
+    { class: "soft" },
+    c[2] ? " i 2027, " + mkr(c[2]) + " i 2026" + (c[3] ? " (" + sg((c[3] / c[2] - 1) * 100, 1) + " %)" : "") : " i 2027, nytt",
+  ),
+  " ",
+  c[4] >= 0 ? out(BUDL.u[c[4]], "Vedtaket") : out("https://statsregnskapet.dfo.no/", "DFØ"),
+];
+const moneySrc = (r) =>
+  el(
+    "ul",
+    { class: "wl" },
+    el(
+      "li",
+      {},
+      out(BUDL?.u.length ? BUDL.u[(BUDL.g[r.id]?.[0] || []).find((c) => c[4] >= 0)?.[4] ?? 0] : "https://www.stortinget.no/", "Stortinget"),
+      el("span", { class: "soft" }, " Budsjettet for 2027, kapittel for kapittel"),
+    ),
+    el(
+      "li",
+      {},
+      out("https://statsregnskapet.dfo.no/", "DFØ, statsregnskapet"),
+      el("span", { class: "soft" }, " Regnskapet for 2014 til 2025 og budsjettet for 2026"),
+    ),
+    SSBM(r).map(([w, u]) =>
+      el(
+        "li",
+        {},
+        out(u, w),
+        el("span", { class: "soft" }, " Til sammenligning. SSB deler inn på en annen måte, så summene blir ikke like."),
+      ),
+    ),
+  );
+/* What the panel shows for one stream of money: the largest chapters, the laws behind, and where the figures are from */
+function moneyMore(r) {
+  const box = el("div", {});
+  const fill = () => {
+    const g = BUDL.g[r.id];
+    if (!g) return;
+    box.replaceChildren(
+      ...[
+        el("h3", {}, "Hva pengene består av (" + nf(g[0].length) + (g[0].length === 1 ? " kapittel)" : " kapitler)")),
+        ulist(g[0].slice(0, 6), chapRow),
+        g[1].length ? el("h3", {}, "Lover bak pengene") : null,
+        g[1].length
+          ? ulist(g[1].slice(0, 5), ([i, n]) => [
+              wbtn(DATA.docs[i][0], specOf(docRow(i))),
+              el("span", { class: "soft" }, " " + mkr(n) + " i 2027"),
+            ])
+          : null,
+        g[1].length ? el("p", { class: "soft" }, "KI har koblet lovene til postene. Ikke kontrollert.") : null,
+        el("h3", {}, "Kilder"),
+        moneySrc(r),
+      ].filter(Boolean),
+    );
+  };
+  if (BUDL) fill();
+  else {
+    box.append(el("p", { class: "soft", role: "status" }, "Henter postene …"));
+    getBud()
+      .then(fill)
+      .catch(() =>
+        box.replaceChildren(el("p", {}, "Postene kom ikke fram. "), out("https://statsregnskapet.dfo.no/", "Se tallene hos DFØ")),
+      );
+  }
+  return box;
+}
+Object.assign(WT2, {
+  async money(x) {
+    await getBud();
+    const r = x.r,
+      T = surf("tvillingen"),
+      g = BUDL.g[r.id] || [[], []],
+      n = r.a.length - 1,
+      y = DATA.money.years;
+    return {
+      r,
+      A: T,
+      type: r.side === "in" ? "Penger inn til staten" : "Penger ut fra staten",
+      name: r.name,
+      ai: r.side === "out" ? ["", "KI har sortert postene etter hvem pengene går til. Beløpene er statens egne.", ""] : null,
+      src: g[0].find((c) => c[4] >= 0) ? [BUDL.u[g[0].find((c) => c[4] >= 0)[4]], "Åpne vedtaket hos Stortinget"] : null,
+      more: [
+        ["https://statsregnskapet.dfo.no/", "Statsregnskapet hos DFØ"],
+        ...SSBM(r)
+          .slice(0, 1)
+          .map(([w, u]) => [u, "Sammenlign hos SSB"]),
+      ],
+      facts: [
+        ["2027", nf(r.a[n], 1) + " mrd. kr"],
+        ["2026", nf(r.a[n - 1], 1) + " mrd. kr"],
+        ["Endring", sg((r.a[n] / r.a[n - 1] - 1) * 100, 1) + " %"],
+        ["Siden " + y[0], sg((r.a[n] / r.a[0] - 1) * 100, 0) + " %"],
+        ["Kapitler", nf(g[0].length)],
+      ],
+      raw: {
+        rad: { navn: r.name, hva: r.what, aar: y, milliarder_kroner: r.a },
+        kapitler: g[0].map((c) => ({
+          kapittel: c[0],
+          tittel: c[1],
+          mill_kr_2026: c[2],
+          mill_kr_2027: c[3],
+          departement: c[6],
+          kilde: c[4] >= 0 ? BUDL.u[c[4]] : "https://statsregnskapet.dfo.no/",
+          poster: c[5].map((p) => ({ post: p[0], tittel: p[1], mill_kr_2026: p[2], mill_kr_2027: p[3] })),
+        })),
+      },
+      tabs: [
+        [
+          "poster",
+          "Kapitler og poster",
+          g[0].length,
+          [
+            el("p", {}, r.what),
+            el("p", { class: "soft" }, "De største først. Åpne et kapittel for å se postene. «Vedtaket» går til Stortingets egen side."),
+            ...g[0].map((c) =>
+              el(
+                "details",
+                { class: "bk" },
+                el(
+                  "summary",
+                  {},
+                  el("span", {}, c[0] + " " + c[1]),
+                  el("b", {}, mkr(c[3])),
+                  el("span", { class: "soft" }, c[2] ? (c[3] ? sg((c[3] / c[2] - 1) * 100, 1) + " %" : "ikke i 2027") : "nytt"),
+                ),
+                el(
+                  "ul",
+                  { class: "wl" },
+                  c[5].map((p) =>
+                    el(
+                      "li",
+                      {},
+                      "Post " + p[0] + ": " + p[1] + ". ",
+                      el("b", {}, mkr(p[3])),
+                      el("span", { class: "soft" }, " i 2027, " + mkr(p[2]) + " i 2026"),
+                    ),
+                  ),
+                ),
+                el(
+                  "p",
+                  { class: "soft" },
+                  c[6] ? c[6] + ". " : "",
+                  c[4] >= 0 ? out(BUDL.u[c[4]], "Vedtaket hos Stortinget") : out("https://statsregnskapet.dfo.no/", "Regnskapet hos DFØ"),
+                ),
+              ),
+            ),
+          ],
+        ],
+        [
+          "lover",
+          "Lover bak pengene",
+          g[1].length,
+          [
+            el(
+              "div",
+              { class: "aih" },
+              kib("KI har koblet lovene til postene. Ikke kontrollert."),
+              el("h3", {}, "Lover KI har koblet til postene"),
+            ),
+            ulist(g[1], ([i, k]) => [wbtn(DATA.docs[i][0], specOf(docRow(i))), el("span", { class: "soft" }, " " + mkr(k) + " i 2027")]),
+          ],
+        ],
+        [
+          "aar",
+          "År for år",
+          y.length,
+          [
+            el("p", { class: "soft" }, "Regnskap til og med 2025, vedtatt budsjett for 2026 og 2027. Ikke justert for prisstigning."),
+            el(
+              "ul",
+              { class: "wl" },
+              r.a
+                .map((v, i) =>
+                  el(
+                    "li",
+                    {},
+                    y[i] + ": ",
+                    el("b", {}, nf(v, 1) + " mrd. kr"),
+                    i && r.a[i - 1] ? el("span", { class: "soft" }, " " + sg((v / r.a[i - 1] - 1) * 100, 1) + " %") : null,
+                  ),
+                )
+                .reverse(),
+            ),
+          ],
+        ],
+        ["kilder", "Kilder", 0, [moneySrc(r)]],
+      ],
+    };
+  },
+  async wait(x) {
+    const E = surf("lovendringer"),
+      isE = x.k === "EU",
+      T = surf("tvillingen"),
+      W3 = isE
+        ? E.rows.filter((r) => r.wait && r.kind === 2).sort((a, b) => b.adopted - a.adopted)
+        : E.rows.filter((r) => r.wait && r.kind === 3),
+      C3 = isE ? [] : DATA.coming.filter((c) => DATA.docs[c[1]][1] === 0 && (c[0] == null || c[0] > TODAY)),
+      dated = C3.filter((c) => c[0] != null).sort((a, b) => a[0] - b[0]),
+      und = C3.filter((c) => c[0] == null),
+      law = (c) => [
+        wbtn(DATA.docs[c[1]][0], { t: "law", k: WK(0, DATA.docs[c[1]]), tab: "kommer" }),
+        el("span", { class: "soft" }, c[0] != null ? " fra " + say(c[0]) : " ikke bestemt når"),
+      ],
+      Y = Object.entries(DATA.euin)
+        .map(([y, n]) => [+y, n])
+        .sort((a, b) => b[0] - a[0]),
+      sumY = Y.reduce((n, y) => n + y[1], 0);
+    return {
+      r: null,
+      A: E,
+      type: isE ? "Regler fra EU" : "Lover fra Stortinget",
+      name: isE ? "EU-regler som venter, og de som er i bruk" : "Det Stortinget har vedtatt eller fått, og som ikke gjelder ennå",
+      src: isE
+        ? ["https://eur-lex.europa.eu/", "Åpne EUR-Lex"]
+        : ["https://www.stortinget.no/no/Saker-og-publikasjoner/", "Åpne hos Stortinget"],
+      facts: isE
+        ? [
+            ["Venter", nf(W3.length)],
+            ["Behandlet i EØS-komiteen", nf(DATA.euj) + " av dem"],
+            ["I bruk", nf(sumY) + " i alt"],
+          ]
+        : [
+            ["Med dato", nf(dated.length)],
+            ["Uten dato", nf(und.length)],
+            ["Forslag", nf(W3.length)],
+          ],
+      go: [["Vis alle i Lovverk", "lovendringer"]],
+      raw: {
+        venter: isE
+          ? W3.map((r) => ({
+              navn: r.name,
+              vedtatt: iso(r.adopted),
+              kilde: r.links[1],
+              norske_regler: (r.base || []).map((i) => DATA.docs[i][0]),
+            }))
+          : C3.map((c) => ({ lov: DATA.docs[c[1]][0], gjelder_fra: c[0] != null ? iso(c[0]) : null, endringslov: c[2] })),
+      },
+      tabs: isE
+        ? [
+            [
+              "venter",
+              "Venter",
+              W3.length,
+              [
+                el(
+                  "p",
+                  { class: "soft" },
+                  "Vedtatt i EU fra 2024 til nå. Ingen norsk lov eller forskrift viser til dem ennå. Noen kan være uten betydning for Norge. Nyeste først.",
+                ),
+                ulist(
+                  W3,
+                  (r) => [
+                    out(r.links[1], r.name),
+                    el("span", { class: "soft" }, " Vedtatt " + say(r.adopted) + "."),
+                    r.base?.length
+                      ? el(
+                          "span",
+                          { class: "soft" },
+                          " Berører ",
+                          r.base.slice(0, 3).flatMap((i, z) => [z ? ", " : "", wbtn(DATA.docs[i][0], specOf(docRow(i)))]),
+                        )
+                      : null,
+                  ],
+                  40,
+                ),
+              ],
+            ],
+            [
+              "bruk",
+              "I bruk",
+              sumY,
+              [
+                el(
+                  "p",
+                  { class: "soft" },
+                  "EU-regler en norsk lov eller forskrift viser til, etter året de er fra. Når du spiller av, flyr de inn fra ringen det året, til regelen som viser til dem. Dagen i året er ikke kjent. At en regel er nevnt, beviser ikke at den er gjennomført.",
+                ),
+                el(
+                  "ul",
+                  { class: "wl" },
+                  Y.slice(0, 30).map(([y, n]) => el("li", {}, y + ": ", el("b", {}, nf(n)))),
+                ),
+              ],
+            ],
+          ]
+        : [
+            ["dato", "Begynner å gjelde", dated.length, [ulist(dated, law, 60)]],
+            [
+              "uten",
+              "Vedtatt uten dato",
+              und.length,
+              [el("p", { class: "soft" }, "Vedtatt, men det er ikke bestemt når alt eller en del begynner å gjelde."), ulist(und, law, 60)],
+            ],
+            [
+              "forslag",
+              "Forslag",
+              W3.length,
+              [ulist(W3, (r) => [wbtn(r.name, specOf(surf("stortinget")?.rows.find((b) => b.name === r.name) || r))])],
+            ],
+          ],
+    };
+  },
+  async dept(x) {
+    const D3 = DATA.docs,
+      T = surf("tvillingen"),
+      d = x.k,
+      R = surf("departement"),
+      m = R.rows.find((r) => r.m.d === d),
+      L = [0, 1, 2].map((k) => T.rows.filter((r) => r.i != null && r.dep === d && r.kind === k).sort((a, b) => b.size - a.size)),
+      V = surf("tjenester").rows.filter((r) => r.dep === d),
+      ch = m?.m.c || [];
+    return {
+      r: null,
+      A: R,
+      type: "Departement",
+      name: depName(d),
+      src: ch[0]?.[4] ? [ch[0][4], "Åpne budsjettvedtaket hos Stortinget"] : null,
+      facts: m
+        ? R.facts(m)
+        : [
+            ["Lover og forskrifter", nf(L[0].length) + " og " + nf(L[1].length)],
+            ["Tjenester", nf(V.length)],
+          ],
+      go: m?.to ? [["Åpne departementet", m.to]] : [],
+      raw: {
+        departement: depName(d),
+        lover: L[0].map((r) => r.name),
+        forskrifter: L[1].map((r) => r.name),
+        tjenester: V.map((r) => r.name),
+        budsjettkapitler: ch,
+      },
+      tabs: [
+        [
+          "lover",
+          "Lover",
+          L[0].length,
+          [ulist(L[0], (r) => [wbtn(r.name, specOf(r)), el("span", { class: "soft" }, " " + nf(r.size) + " bygger på den")], 60)],
+        ],
+        ["forskrifter", "Forskrifter", L[1].length, [ulist(L[1], (r) => wbtn(r.name, specOf(r)), 60)]],
+        ["veiledere", "Rundskriv og veiledere", L[2].length, [ulist(L[2], (r) => [r.links[1] ? out(r.links[1], r.name) : r.name], 60)]],
+        [
+          "tj",
+          "Tjenester",
+          V.length,
+          [
+            el(
+              "div",
+              { class: "aih" },
+              kib("KI har foreslått tjenestene ut fra lover og offentlige nettsider."),
+              el("h3", {}, "Tjenester reglene styrer"),
+            ),
+            ulist(V, (r) => wbtn(r.name, specOf(r)), 60),
+          ],
+        ],
+        ch.length
+          ? [
+              "penger",
+              "Penger",
+              ch.length,
+              [
+                ulist(
+                  ch,
+                  (c) => [
+                    "Kapittel " + c[0] + ": " + c[1] + ". ",
+                    el("b", {}, bn2(c[3])),
+                    el("span", { class: "soft" }, " i 2027, " + bn2(c[2]) + " i 2026 "),
+                    c[4] ? out(c[4], "Vedtaket") : null,
+                  ],
+                  60,
+                ),
+              ],
+            ]
+          : null,
+      ].filter(Boolean),
+    };
+  },
+});

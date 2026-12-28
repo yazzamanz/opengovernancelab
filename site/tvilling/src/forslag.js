@@ -1,0 +1,261 @@
+/* ---- What to look at first: suggestions a model wrote. The page finds the rows and counts them; the reader ticks the ones to go on with, and they become the table's filter. ---- */
+const kim = () => {
+    const n = "http://www.w3.org/2000/svg",
+      v = document.createElementNS(n, "svg"),
+      u = document.createElementNS(n, "use");
+    v.setAttribute("class", "kim");
+    v.setAttribute("aria-hidden", "true");
+    u.setAttribute("href", "#kim");
+    v.append(u);
+    return v;
+  },
+  kib = (what, when = "28. desember 2026") =>
+    el(
+      "button",
+      {
+        type: "button",
+        class: "kib",
+        "aria-label": "Laget av KI. Les hva det betyr",
+        title: "Laget av KI",
+        onclick: (e) => {
+          const p = $("kip"),
+            b = e.currentTarget.getBoundingClientRect();
+          (document.querySelector("dialog[open]") || document.body).append(p);
+          p.replaceChildren(
+            el("b", {}, "Laget av KI"),
+            el("p", {}, what || "KI har lest dataene på siden. En hypotese er noe som kan være verdt å undersøke, ikke et svar."),
+            el("p", {}, "Ingen har kontrollert det ennå. Du bestemmer."),
+            el("p", { class: "soft" }, "Claude Opus 5.6, " + when + ". Tall, datoer og lenker kommer fra kildene."),
+          );
+          p.showPopover();
+          const h = p.offsetHeight,
+            w = p.offsetWidth;
+          p.style.left = clamp(b.left, 8, Math.max(8, innerWidth - w - 8)) + "px";
+          p.style.top = (b.bottom + h + 12 < innerHeight ? b.bottom + 6 : Math.max(8, b.top - h - 6)) + "px";
+          p.focus();
+        },
+      },
+      kim(),
+    ),
+  actOf = (a) => {
+    if (a.idea) return [];
+    if (!A.alt && A.id !== "min") return (a.found ||= A.rows.filter(a.rows));
+    const k = JSON.stringify([flt(navN()), CTX]);
+    if (a.fkey !== k) {
+      a.fkey = k;
+      a.found = A.rows.filter((r) => a.rows(r) && fltOk(r) && whoOk(r));
+    }
+    return a.found;
+  },
+  acts = () => {
+    const L = A.actions.filter((a) => a.idea || actOf(a).length),
+      f = qOf()?.act;
+    return f ? [...L].sort((a, b) => (f.includes(b.id) ? 1 : 0) - (f.includes(a.id) ? 1 : 0)) : L;
+  },
+  focus = () => acts().filter((a) => S.focus.has(a.id));
+const F0 = (w, go) => {
+  $("foc").hidden = false;
+  $("foc").replaceChildren(el("span", {}, w), el("button", { type: "button", class: "btn", onclick: go }, "Vis alt igjen"));
+};
+const arrived = () => !playing && (S.t >= S.to || (A.id !== "tvillingen" && S.t === nowT())) && (!A.notime || !!A.clk);
+function next() {
+  const on = arrived();
+  if ($("app").classList.contains("arr") === on) return;
+  $("app").classList.toggle("arr", on);
+  act();
+  if (false) {
+    const R = $("rail"),
+      a = $("act"),
+      o = a.offsetTop + a.offsetHeight - R.offsetTop + 14 - R.clientHeight;
+    R.scrollTo({ top: Math.max(0, Math.min(o, a.offsetTop - R.offsetTop - 8)), behavior: calm ? "auto" : "smooth" });
+  }
+}
+function act() {
+  const me = A.id === "kommune" ? lockR() : null,
+    L = acts().filter((a) => !me || actOf(a).includes(me)),
+    on = $("app").classList.contains("arr");
+  $("hva").hidden = !on || !L.length;
+  $("hvan").textContent = innerWidth < 761 ? "Hva nå?" : "Hva nå? " + L.length + " forslag fra KI";
+  $("act").replaceChildren(
+    el("div", { class: "aih" }, kib(), el("h2", {}, on ? "Hva nå? KI foreslår" : "KI-hypoteser")),
+    ...(on ? [el("p", { class: "soft" }, "Dette tror KI er verdt å undersøke. Du bestemmer.")] : []),
+    ...(me
+      ? [
+          el(
+            "p",
+            { class: "soft" },
+            L.length
+              ? me.name + " er blant disse kommunene:"
+              : me.name + " er ikke blant kommunene KI har pekt på her. Se spørsmålene i hvert tema.",
+          ),
+        ]
+      : []),
+    el(
+      "ol",
+      {},
+      L.map((a, i) =>
+        el(
+          "li",
+          { class: S.focus.has(a.id) ? "on" : null },
+          el("button", { type: "button", onclick: () => suggest(a) }, a.name(actOf(a))),
+          on && i === 0 && (a.ask || a.read) ? el("p", { class: "nx" }, a.ask || a.read) : null,
+        ),
+      ),
+    ),
+    el("button", { type: "button", class: "pri", onclick: () => suggest() }, S.focus.size ? "Endre utvalget" : "Velg hva du vil følge opp"),
+  );
+  const N = $("ain");
+  N.hidden = !A.mark;
+  if (A.mark) N.replaceChildren(kib(A.mark[1], A.mark[2]), el("span", {}, A.mark[0]));
+  const PL = S.place && A.rows.some((r) => r.places) && KS.rows.find((r) => r.code === S.place);
+  if (PL)
+    F0(
+      A.id === "losninger"
+        ? "Du ser løsningene " + PL.name + " har oppgitt til KS."
+        : "Du ser reglene " + PL.name + " må følge: de som kommunale tjenester bygger på, og de kommunen har egne forskrifter etter.",
+      () => {
+        lockTo("", 1);
+        carry();
+        if (sel?.level) ((sel = null), $("app").classList.add("nodet"), $("app").classList.remove("det"));
+        detail();
+        apply();
+        act();
+      },
+    );
+  const F = focus();
+  if (PL) return;
+  $("foc").hidden = !F.length;
+  $("foc").replaceChildren(
+    ...(F.length
+      ? [
+          el("span", {}, "Tabellen og bildet viser: ", el("b", {}, F.map((a) => a.name(actOf(a))).join(" + "))),
+          el("button", { type: "button", class: "btn", onclick: () => follow([]) }, "Vis alt igjen"),
+        ]
+      : []),
+  );
+}
+function suggest(one) {
+  const go = el("button", { type: "button", class: "pri" }),
+    picks = acts().map((a) => {
+      const c = el("input", { type: "checkbox", id: "s-" + a.id, onchange: () => say2() });
+      c.checked = S.focus.has(a.id) || (a === one && !a.idea);
+      c.hidden = !!a.idea;
+      return [a, c];
+    }),
+    chosen = () => picks.filter((p) => p[1].checked).map((p) => p[0]),
+    say2 = () => {
+      const n = new Set(chosen().flatMap(actOf)).size;
+      go.textContent = n ? "Vis " + nf(n) + (n === 1 ? " rad" : " rader") + " i tabellen" : "Vis alt";
+    };
+  go.onclick = () => {
+    $("dlg").close();
+    follow(chosen());
+  };
+  say2();
+  $("dlg").replaceChildren(
+    el("div", { class: "aih" }, kib(), el("h2", {}, "KI-hypoteser")),
+    el("p", { class: "soft" }, "Dette tror KI kan være verdt å undersøke. Kryss av for det du vil følge opp."),
+    ...picks.map(([a, c]) => {
+      const L = actOf(a);
+      return el(
+        "div",
+        { class: "sug", id: "sug-" + a.id },
+        a.idea ? el("span", {}) : c,
+        el(
+          "div",
+          {},
+          a.idea ? el("h3", { style: "margin-top:0" }, a.name(L)) : el("label", { for: "s-" + a.id }, a.name(L)),
+          a.fact(L)
+            ? el(
+                "dl",
+                {},
+                el("dt", {}, "Fakta"),
+                el("dd", {}, a.fact(L), " ", a.src ? out(a.src[1], a.src[0]) : el("span", { class: "soft" }, "Talt i dataene på siden.")),
+              )
+            : null,
+          el(
+            "div",
+            { class: "aib in" },
+            el(
+              "div",
+              { class: "aih" },
+              kib(a.alts ? "KI har lest kildene og skrevet spørsmålet og alternativene." : null, a.when || undefined),
+              el("h3", {}, "Hvorfor det betyr noe"),
+            ),
+            el("p", {}, a.read),
+            a.alts
+              ? [
+                  el("h3", {}, "Alternativer"),
+                  el(
+                    "ul",
+                    { class: "alts" },
+                    a.alts.map(([t, f, g, c]) =>
+                      el(
+                        "li",
+                        {},
+                        el("b", {}, t),
+                        el("span", { class: "soft" }, " (" + f.toLowerCase() + ")"),
+                        el("div", {}, "For: " + g),
+                        el("div", {}, "Mot: " + c),
+                      ),
+                    ),
+                  ),
+                ]
+              : null,
+            a.ask ? [el("h3", {}, "Hva du kan gjøre"), el("p", {}, a.ask)] : null,
+            a.go
+              ? el(
+                  "div",
+                  { class: "acts" },
+                  el(
+                    "button",
+                    {
+                      type: "button",
+                      class: "btn",
+                      onclick: () => {
+                        $("dlg").close();
+                        a.go[1]();
+                      },
+                    },
+                    a.go[0],
+                  ),
+                )
+              : null,
+          ),
+        ),
+      );
+    }),
+    el("div", { class: "acts" }, go, el("button", { type: "button", class: "btn", onclick: () => $("dlg").close() }, "Lukk")),
+  );
+  (($("dlg").className = ""), $("dlg").showModal());
+  if (one) $("sug-" + one.id).scrollIntoView({ block: "nearest" });
+}
+// The choices at left that would hide the rows are let go, and the period is made wide enough to hold them.
+function follow(list) {
+  S.focus = new Set(list.map((a) => a.id));
+  if (list.length) {
+    S.kinds = new Set(A.kinds.map((_, i) => i));
+    S.cf = {};
+    S.dep = S.area = S.q = S.only = "";
+    CTX = ctx0();
+    carry();
+    const sp = list.map((a) => a.span).filter(Boolean);
+    if (list[0].m) {
+      A.m = list[0].m;
+      S.from = A.from;
+      S.to = S.t = A.to;
+      S.city = "";
+      $("src").textContent = A.src;
+    }
+    if (sp.length) {
+      S.from = Math.min(...sp.map((s) => s[0]));
+      S.to = S.t = Math.max(...sp.map((s) => s[1]));
+    }
+    playing = false;
+    S.tf = null;
+  }
+  rail();
+  bar();
+  shown = 60;
+  apply();
+}

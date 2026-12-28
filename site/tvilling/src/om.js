@@ -1,0 +1,920 @@
+function omBody(t) {
+  const p = (...x) => el("p", {}, x),
+    ul = (L) =>
+      el(
+        "ul",
+        {},
+        L.filter(Boolean).map((x) => el("li", {}, x)),
+      ),
+    b = (w) => el("b", {}, w),
+    h = (w) => el("h3", {}, w),
+    fb = (w) => el("button", { type: "button", class: "lnk", onclick: () => feedback() }, w),
+    D = DATA.docs,
+    cnt = (k) => D.reduce((n, d) => n + (d[1] === k ? 1 : 0), 0);
+  if (t === "prosjekt")
+    return [
+      p(
+        "Forvaltningstvilling Norge er en digital tvilling av norsk forvaltning. Den viser hvordan lover, tjenester, penger og myndigheter henger sammen, og hva som kan bli berørt når noe endres.",
+      ),
+      h("Hvorfor"),
+      p(
+        "Beslutninger i det offentlige treffer på tvers av fag, sektorer og forvaltningsnivåer. Oversikten er spredt på mange kilder, og få har tid til å lese alle. Kunstig intelligens gjør det mulig å lese dem samlet. Prosjektet viser hvordan teknologien kan gi folkevalgte, forvaltning og innbyggere et bedre grunnlag for å diskutere og bestemme.",
+      ),
+      h("Prinsipper"),
+      ul([
+        [b("Mennesker bestemmer. "), "KI analyserer, stiller spørsmål og foreslår. Den avgjør ingenting."],
+        [b("Kildene er synlige. "), "Tall og regler lenker til stedet de kommer fra."],
+        [b("KI er merket. "), "Tekst og koblinger laget av KI har et eget merke og er ikke kontrollert av fagfolk."],
+        [b("Alt er åpent. "), "Koden og metodene kan leses, kontrolleres og brukes av alle."],
+      ]),
+      h("Hvem står bak"),
+      p(
+        "Prosjektet er startet og eies av Jan Eivind Raa Danielsen, Senior Principal Advisor i Cognite, med mange års erfaring med digitale tvillinger i industrien. Det er et privat initiativ under navnet Open Governance Lab. Utviklingen gjøres sammen med et lag av KI-agenter, der én bygger, én tester og én utformer flatene.",
+      ),
+      h("Status"),
+      p(
+        "Dette er en betaversjon. Ingen jurist har kontrollert innholdet, og løsningen er ikke prøvd ut med kommuner og departementer ennå. En ferdig versjon er planlagt til andre halvår 2027.",
+      ),
+      p(
+        "Løsningen er ikke en offentlig tjeneste, og ingen myndighet står bak innholdet. SIM Norge og forslagene fra KI bygger på antakelser og uttrykker en retning. De er ikke en prognose eller en fasit.",
+      ),
+      el(
+        "div",
+        { class: "acts" },
+        out(REPO2, "Koden på GitHub"),
+        out(REPO2 + "/blob/main/Lovgraf_Norge_Digdir_Strategi.pdf", "Forslaget til Digdir, mars 2026 (PDF)"),
+        out("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video om Jan Eivind, fra Cognite"),
+      ),
+    ];
+  if (t === "data")
+    return [
+      p(
+        "Alt innhold bygger på åpne kilder, hentet i desember 2026. Opplysningene oppdateres når en ny versjon legges ut, ikke fortløpende.",
+      ),
+      el(
+        "ul",
+        { class: "omn" },
+        [
+          [nf(cnt(0)), "lover"],
+          [nf(cnt(1)), "sentrale forskrifter"],
+          [nf(DATA.services.length), "offentlige tjenester"],
+          [nf(cnt(4)), "skjemaer"],
+          [nf(DATA.kom.rows.length), "kommuner"],
+          [nf(DATA.eu.length), "EU-regler som venter"],
+        ].map(([a, w]) => el("li", {}, el("b", {}, a), el("span", {}, w))),
+      ),
+      h("Slik leser du merkene"),
+      ul([
+        ["Det som ikke har noe merke, er lest fra kilden eller talt opp fra den."],
+        [
+          el("span", { class: "omk" }, kib("Slik ser merket ut. Trykk på det der det står, for å se hva KI har gjort.")),
+          "betyr at KI har skrevet, koblet eller foreslått noe. Det er ikke kontrollert av fagfolk.",
+        ],
+        ["«Ikke funnet» betyr at vi ikke har funnet opplysningen. Det betyr ikke at den mangler."],
+      ]),
+      h("Kilder"),
+      el(
+        "ul",
+        { class: "oms" },
+        SRC2.map(([n, u, w]) => el("li", {}, out(u, n), el("span", { class: "soft" }, w))),
+      ),
+      p("Flere kilder brukes på enkelte flater. De står under «Kilder og forbehold» og i detaljene for hver rad."),
+      h("Forbehold"),
+      ul([
+        "Bare gjeldende lover og sentrale forskrifter er med. At et dokument mangler her, betyr ikke at det er opphevet.",
+        "Innholdet er ikke juridisk rådgivning. Les alltid regelen hos Lovdata før du bruker den.",
+        "Hver kilde har egne vilkår for bruk. Koden har lisensen Apache 2.0.",
+        "Privatpersoner navngis ikke. Representanter på Stortinget står bare med navn når det er en del av tittelen på en sak.",
+      ]),
+      el("div", { class: "acts" }, fb("Meld fra om en feil i dataene")),
+    ];
+  if (t === "bidra")
+    return [
+      p("Prosjektet blir bedre når flere bruker det, stiller spørsmål og retter opp. Du trenger ikke kunne programmere for å bidra."),
+      h("Meld fra"),
+      p(
+        "Har du funnet en feil, eller har du et forslag? ",
+        fb("Skriv en tilbakemelding"),
+        ". Du trenger ingen konto. Gjelder det innholdet, legger du ved en lenke til kilden som viser hva som er riktig.",
+      ),
+      h("Del fagkunnskapen din"),
+      p(
+        "Koblingene mellom lover, tjenester og ansvar er foreslått av KI. Kjenner du et fagområde, er en gjennomgang av dem svært verdifull. Velg «Faglig vurdering» i skjemaet, eller ta kontakt.",
+      ),
+      h("Bidra med kode"),
+      ul([
+        [
+          "Se ",
+          out(REPO2 + "/issues", "åpne oppgaver"),
+          ". De som er merket ",
+          out(REPO2 + "/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready", "agent-ready"),
+          ", er klare til å tas.",
+        ],
+        [
+          "Les ",
+          out(REPO2 + "/blob/main/CONTRIBUTING.md", "hvordan du bidrar"),
+          ". Bruker du en kodeagent, leser den ",
+          out(REPO2 + "/blob/main/AGENTS.md", "AGENTS.md"),
+          ".",
+        ],
+        "Lever endringen som en pull request. Alle endringer blir lest og testet før de tas inn.",
+      ]),
+      h("Bruk det selv"),
+      p("Koden kan brukes, endres og deles, også i egne produkter, under lisensen ", out(REPO2 + "/blob/main/LICENSE", "Apache 2.0"), "."),
+    ];
+  return [
+    p("Ta gjerne kontakt om samarbeid, foredrag, pilotprosjekter eller spørsmål om innholdet."),
+    el(
+      "div",
+      { class: "omc" },
+      [
+        [
+          "send",
+          "E-post",
+          el("a", { href: "mailto:" + OMAIL }, OMAIL),
+          el(
+            "button",
+            {
+              type: "button",
+              class: "btn",
+              onclick: async (e) => {
+                const k = e.currentTarget;
+                try {
+                  await navigator.clipboard.writeText(OMAIL);
+                  k.textContent = "Kopiert";
+                } catch {
+                  k.textContent = "Marker og kopier";
+                }
+              },
+            },
+            "Kopier",
+          ),
+        ],
+        ["aud", "LinkedIn", out(LINKIN, "Jan Eivind Raa Danielsen")],
+        ["insta", "Instagram", out("https://www.instagram.com/yazzamanz/", "@yazzamanz")],
+        ["link", "GitHub", out(REPO2, "yazzamanz/opengovernancelab")],
+      ].map(([i, w, ...x]) => el("div", {}, ico(i, 18), el("span", { class: "soft" }, w), ...x)),
+    ),
+    p("Gjelder det en feil eller et forslag, er ", fb("tilbakemeldingsskjemaet"), " raskest. Da kan saken følges."),
+  ];
+}
+function omOpen(t = "prosjekt") {
+  const D = $("omd"),
+    box = el("div", { class: "omb" }, ...omBody(t));
+  D.replaceChildren(
+    el(
+      "header",
+      {},
+      el("h2", { id: "omh" }, "Forvaltningstvilling Norge"),
+      el("button", { type: "button", class: "btn", onclick: () => D.close() }, "Lukk"),
+    ),
+    el(
+      "div",
+      { class: "sdn", role: "group", "aria-label": "Deler" },
+      OMT.map(([k, w]) =>
+        el(
+          "button",
+          {
+            type: "button",
+            "aria-pressed": k === t,
+            "data-o": k,
+            onclick: () => {
+              omOpen(k);
+              D.querySelector("[data-o=" + k + "]").focus();
+            },
+          },
+          w,
+        ),
+      ),
+    ),
+    box,
+    t === "kontakt"
+      ? ""
+      : el(
+          "footer",
+          {},
+          kib("KI har skrevet teksten på oppdrag fra prosjekteieren. Modell: Claude Opus 5.6. Ikke validert."),
+          el("span", { class: "soft" }, "Skrevet av KI 28. desember 2026. Ikke validert."),
+        ),
+  );
+  D.setAttribute("aria-labelledby", "omh");
+  if (!D.open) D.showModal();
+  box.scrollTop = 0;
+}
+/* The same questions as the form on the live site. On that address it sends; anywhere else it hands the text over. */
+const FKIND = [
+  ["feil", "Noe i innholdet er feil", 1],
+  ["teknisk", "Noe virker ikke"],
+  ["forslag", "Forslag til forbedring"],
+  ["ide", "Idé til ny bruk"],
+  ["vurdering", "Faglig vurdering av noe KI har laget", 1],
+  ["kilde", "Tips om en kilde fra en kommune", 1],
+  ["annet", "Annet, eller et spørsmål"],
+];
+function feedback() {
+  $("omd").open && $("omd").close();
+  const D = $("fbd"),
+    st = (feedback.st ||= { kind: "feil", message: "", source: "", says: "" }),
+    res = el("p", { class: "res", role: "status" }),
+    need = () => FKIND.find((k) => k[0] === st.kind)[2],
+    src = el(
+      "div",
+      { class: "fbs" },
+      el("label", { for: "fbu" }, "Lenke til kilden"),
+      el("input", {
+        class: "f",
+        type: "url",
+        id: "fbu",
+        maxlength: 1000,
+        placeholder: "https://",
+        value: st.source,
+        oninput: (e) => (st.source = e.target.value),
+      }),
+      el("label", { for: "fby" }, "Hva sier kilden, og hvor står det?"),
+      el("textarea", { class: "f", id: "fby", rows: 2, maxlength: 1500, oninput: (e) => (st.says = e.target.value) }, st.says),
+      el("p", { class: "soft" }, "Vi endrer ikke innholdet uten en kilde som viser hva som er riktig."),
+    ),
+    sync = () => {
+      src.hidden = !need();
+      $("fbu") && ($("fbu").required = $("fby").required = !!need());
+    },
+    where = (PARTI[A.id]?.[0] || A.name) + (sel ? ": " + sel.name.slice(0, 90) : "") + (store.lock ? " (" + komName(store.lock) + ")" : "");
+  const form = el(
+    "form",
+    {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        const live = location.hostname.replace(/^www\./, "") === "forvaltningstvilling.no",
+          rep = {
+            kind: st.kind,
+            area: "",
+            message: st.message,
+            website: form.elements.website.value,
+            page: "#" + location.hash.slice(1, 80),
+            view: where,
+            build: "",
+            ...(need() ? { source: st.source, says: st.says } : {}),
+            ...(store.lock ? { kommune: store.lock } : {}),
+          },
+          go = form.querySelector("[type=submit]");
+        if (live) {
+          go.disabled = true;
+          res.textContent = "Sender …";
+          try {
+            const r = await fetch("/api/feedback", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(rep),
+              }),
+              q = await r.json();
+            if (r.status === 201) {
+              st.message = st.source = st.says = "";
+              form.reset();
+              res.replaceChildren("Takk. Meldingen er lagt inn som ", out(q.url, "sak " + q.number + " på GitHub"), ".");
+              return;
+            }
+            if (r.status === 400) {
+              res.textContent = q.error || "Meldingen ble ikke tatt imot.";
+              return;
+            }
+          } catch {
+          } finally {
+            go.disabled = false;
+          }
+        }
+        const txt =
+            FKIND.find((k) => k[0] === st.kind)[1] +
+            "\nSide: " +
+            where +
+            (need() ? "\nKilde: " + st.source + "\nKilden sier: " + st.says : "") +
+            "\n\n" +
+            st.message,
+          ta = el("textarea", { class: "f", rows: 5, readonly: "", "aria-label": "Teksten din" }, txt);
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(txt);
+          ok = true;
+        } catch {}
+        res.replaceChildren(
+          el("b", {}, live ? "Meldingen kunne ikke sendes nå. " : "Prototypen kan ikke sende selv. "),
+          ok
+            ? "Teksten er kopiert. Lim den inn i skjemaet på nettstedet, så er den sendt."
+            : "Kopier teksten under, og lim den inn i skjemaet på nettstedet.",
+          ok ? "" : ta,
+          el(
+            "span",
+            { class: "acts" },
+            out(LIVE + "/#feedback", "Åpne skjemaet"),
+            out(
+              REPO2 +
+                "/issues/new?labels=feedback&title=" +
+                encodeURIComponent("[Portalen] " + st.message.replace(/\s+/g, " ").slice(0, 70)) +
+                "&body=" +
+                encodeURIComponent(txt.slice(0, 5000)),
+              "Eller send på GitHub (krever konto)",
+            ),
+          ),
+        );
+      },
+    },
+    el(
+      "p",
+      { class: "fbn" },
+      "Meldingen blir en ",
+      el("b", {}, "offentlig"),
+      " sak på GitHub. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger.",
+    ),
+    el(
+      "fieldset",
+      {},
+      el("legend", {}, "Hva gjelder det?"),
+      FKIND.map(([k, w]) =>
+        el(
+          "label",
+          {},
+          el("input", {
+            type: "radio",
+            name: "kind",
+            value: k,
+            checked: st.kind === k ? "" : null,
+            onchange: () => {
+              st.kind = k;
+              sync();
+            },
+          }),
+          el("span", {}, w),
+        ),
+      ),
+    ),
+    el("label", { for: "fbm" }, "Beskriv det med egne ord"),
+    el(
+      "textarea",
+      { class: "f", id: "fbm", rows: 4, maxlength: 4000, required: "", oninput: (e) => (st.message = e.target.value) },
+      st.message,
+    ),
+    src,
+    el("input", { type: "text", name: "website", tabindex: -1, autocomplete: "off", "aria-hidden": "true", class: "trap" }),
+    el("p", { class: "soft" }, "Du skriver fra: " + where),
+    el("div", { class: "acts" }, el("button", { type: "submit", class: "pri" }, "Send inn")),
+    res,
+  );
+  D.replaceChildren(
+    el(
+      "header",
+      {},
+      el("h2", { id: "fbh" }, "Tilbakemelding"),
+      el("button", { type: "button", class: "btn", onclick: () => D.close() }, "Lukk"),
+    ),
+    el("div", { class: "omb" }, form),
+  );
+  D.setAttribute("aria-labelledby", "fbh");
+  D.showModal();
+  sync();
+  $("fbm").focus();
+}
+for (const i of ["omd", "fbd"])
+  $(i).addEventListener("click", (e) => {
+    if (e.target === $(i)) $(i).close();
+  });
+/* ---- Power across the border: what each link carries now, the last week and every month since 2015. Out is blue, in is orange. ---- */
+const KAP = () => LAG.kabel?.links || [],
+  kTime = () => {
+    const d = new Date(LAG.kabel.t);
+    return d
+      .toLocaleString("nb-NO", { timeZone: "Europe/Oslo", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
+      .replace(" kl. ", " kl. ");
+  },
+  kDir = (v) => (Math.abs(v) < 1 ? "står stille" : v > 0 ? "ut av Norge" : "inn til Norge"),
+  kCol = (v) => (Math.abs(v) < 1 ? C.mute : v > 0 ? C.accent : C.svc),
+  sumY = (l, y, j) => l.m.slice((y - 2015) * 12, (y - 2015) * 12 + 12).reduce((n, x) => n + (x ? x[j] : 0), 0),
+  kNow = () => S.t >= TODAY - 3 && !playing,
+  kMon = () => {
+    const d = new Date(T0 + S.t * 864e5);
+    return (d.getUTCFullYear() - 2015) * 12 + d.getUTCMonth();
+  };
+/* The mean flow in MW at the time the page stands on: the newest measurement today, else that month */
+function kVal(l) {
+  if (kNow()) return { v: l.now, w: nf(Math.abs(l.now)) + " MW" + (Math.abs(l.now) < 1 ? "" : l.now > 0 ? " ut" : " inn") };
+  const i = kMon(),
+    m = l.m[i];
+  if (!m) return null;
+  const net = m[0] - m[1],
+    days = new Date(Date.UTC(2015, i + 1, 0)).getUTCDate();
+  return { v: (net * 1000) / days / 24, w: nf(Math.abs(net), Math.abs(net) < 10 ? 1 : 0) + " GWh " + (net >= 0 ? "ut" : "inn") };
+}
+function kLoad(raw) {
+  LAG.kabel.t = raw.t;
+  LAG.kabel.h0 = raw.h0;
+  LAG.kabel.links = raw.links;
+  const L = [];
+  for (const l of raw.links) {
+    const o = { k: "kabel", kab: l, name: l.name + ", " + l.land };
+    l.pts = l.p.map((p) => {
+      const q = [];
+      for (let i = 0; i < p.length; i += 2) q.push([p[i], p[i + 1]]);
+      if (q.length < 3) return q;
+      const out3 = [];
+      for (let i = 0; i < q.length - 1; i++) {
+        const a = q[Math.max(0, i - 1)],
+          b = q[i],
+          c = q[i + 1],
+          d = q[Math.min(q.length - 1, i + 2)];
+        for (let j = 0; j < 10; j++) {
+          const t = j / 10,
+            t2 = t * t,
+            t3 = t2 * t;
+          out3.push(
+            [0, 1].map(
+              (z) =>
+                0.5 *
+                (2 * b[z] + (c[z] - a[z]) * t + (2 * a[z] - 5 * b[z] + 4 * c[z] - d[z]) * t2 + (3 * b[z] - a[z] - 3 * c[z] + d[z]) * t3),
+            ),
+          );
+        }
+      }
+      out3.push(q.at(-1));
+      return out3;
+    });
+    for (const p of l.pts)
+      p.forEach((q, i) => {
+        if (p.length < 4 || i % 2 === 0) L.push({ ...o, x: q[0], y: q[1], q: 7 });
+      });
+  }
+  return L;
+}
+let kabMoves = false;
+function drawKabel(c, rect, now, taken) {
+  const X2 = (x) => c.x + x * c.k,
+    Y2 = (y) => c.y - y * c.k;
+  g.save();
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.beginPath();
+  g.rect(...rect);
+  g.clip();
+  g.lineCap = g.lineJoin = "round";
+  for (const l of KAP()) {
+    const z = kVal(l),
+      v = z?.v || 0,
+      many2 = l.pts.length > 1,
+      w = z ? 1.6 + Math.sqrt(Math.abs(v)) / 6.2 / (many2 ? 1.7 : 1) : 1,
+      col = z ? kCol(v) : C.mute,
+      on = osel?.kab === l;
+    for (const P of l.pts) {
+      const Q = P.map(([x, y]) => [X2(x), Y2(y)]),
+        path = () => {
+          g.beginPath();
+          Q.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q)));
+        };
+      g.strokeStyle = C.stage;
+      g.globalAlpha = 0.75;
+      g.lineWidth = w + 3.5;
+      path();
+      g.stroke();
+      if (on) {
+        g.strokeStyle = C.ink;
+        g.globalAlpha = 1;
+        g.lineWidth = w + 3;
+        path();
+        g.stroke();
+      }
+      g.strokeStyle = col;
+      g.globalAlpha = z ? 0.62 : 0.35;
+      g.lineWidth = w;
+      if (!z) g.setLineDash([3, 6]);
+      path();
+      g.stroke();
+      g.setLineDash([]);
+      g.globalAlpha = 1;
+      if (z && Math.abs(v) >= 1) {
+        const seg = [0];
+        for (let i = 1; i < Q.length; i++) seg.push(seg[i - 1] + Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]));
+        const len = seg.at(-1),
+          gap = Math.max(16, Math.min(26, len / 3)),
+          sp = calm ? 0 : 8 + (Math.abs(v) / l.cap[v > 0 ? 0 : 1]) * 34,
+          off = ((now / 1000) * sp) % gap,
+          r = Math.max(1.7, Math.min(3.4, w * 0.36));
+        g.fillStyle = C.shine;
+        for (let d = off; d < len; d += gap) {
+          const D = v > 0 ? d : len - d;
+          let i = 1;
+          while (i < seg.length - 1 && seg[i] < D) i++;
+          const f = (D - seg[i - 1]) / (seg[i] - seg[i - 1] || 1),
+            x = Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * f,
+            y = Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * f,
+            a = Math.atan2(Q[i][1] - Q[i - 1][1], Q[i][0] - Q[i - 1][0]) + (v > 0 ? 0 : Math.PI);
+          g.beginPath();
+          g.moveTo(x + r * 1.5 * Math.cos(a), y + r * 1.5 * Math.sin(a));
+          g.lineTo(x + r * Math.cos(a + 2.4), y + r * Math.sin(a + 2.4));
+          g.lineTo(x + r * Math.cos(a - 2.4), y + r * Math.sin(a - 2.4));
+          g.fill();
+        }
+      }
+    }
+    g.fillStyle = col;
+    for (const P of l.pts) {
+      const e = P.at(-1);
+      g.beginPath();
+      g.arc(X2(e[0]), Y2(e[1]), 4, 0, 7);
+      g.fill();
+    }
+  }
+  for (const l of KAP()) {
+    const z = kVal(l),
+      many2 = l.pts.length > 1,
+      e = l.pts[many2 ? 1 : 0].at(-1),
+      v = z?.v || 0,
+      sd = { gb: 0, nl: -1 }[l.id] ?? 1,
+      al = sd < 0 ? "right" : sd ? undefined : "center",
+      tw = 96;
+    let x = X2(e[0]) + sd * 11,
+      y = Y2(e[1]) + (sd ? 0 : W < 700 ? -28 : 19);
+    x =
+      sd > 0
+        ? clamp(x, rect[0] + 6, rect[0] + rect[2] - tw - (W < 700 ? 0 : 20))
+        : sd < 0
+          ? clamp(x, rect[0] + tw, rect[0] + rect[2])
+          : clamp(x, rect[0] + tw / 2, rect[0] + rect[2] - tw / 2);
+    y = clamp(y, rect[1] + 96, rect[1] + rect[3] - 70);
+    taken.push([x + sd * 46, y + 6, 56, 20]);
+    write(l.land, x, y, { al, z: 13.5, b: 1, halo: C.stage });
+    write(z ? z.w : "Ikke i drift", x, y + 16, {
+      al,
+      z: 12.5,
+      b: 1,
+      halo: C.stage,
+      c: z && Math.abs(v) >= 1 ? (v > 0 ? "accent" : "svc") : undefined,
+    });
+  }
+  g.restore();
+  kabMoves = !calm;
+}
+/* Bars for each month, or a line for each hour: up is out of the country, down is in */
+function kBars(V, lab, every, un, h = 118) {
+  const n = "http://www.w3.org/2000/svg",
+    W = 300,
+    mid = [0, 0];
+  V.forEach((v) => {
+    if (v) mid[v > 0 ? 0 : 1] = Math.max(mid[v > 0 ? 0 : 1], Math.abs(v));
+  });
+  const k = (h - 24) / (mid[0] + mid[1] || 1),
+    y0 = 6 + mid[0] * k,
+    w = W / V.length,
+    e = (t, a, x) => {
+      const q = document.createElementNS(n, t);
+      for (const i in a) q.setAttribute(i, a[i]);
+      if (x != null) q.textContent = x;
+      return q;
+    },
+    s = e("svg", { viewBox: "0 0 " + W + " " + h, class: "kbr", role: "img", "aria-label": lab });
+  V.forEach((v, i) => {
+    if (v == null) return;
+    const r = e("rect", {
+      x: i * w,
+      y: v > 0 ? y0 - v * k : y0,
+      width: Math.max(0.5, w - (w > 3 ? 0.8 : 0.15)),
+      height: Math.max(0.4, Math.abs(v) * k),
+      class: v > 0 ? "ut" : "inn",
+    });
+    r.append(e("title", {}, un(i, v)));
+    s.append(r);
+  });
+  s.append(e("line", { x1: 0, x2: W, y1: y0, y2: y0, class: "ax" }));
+  for (let i = 0; i < V.length; i++) {
+    const t = every(i);
+    if (t) s.append(e("text", { x: Math.min(W - 14, i * w + 1), y: h - 3 }, t));
+  }
+  return s;
+}
+function kBody(l) {
+  const Y = [...Array(12).keys()].map((i) => 2015 + i).filter((y) => sumY(l, y, 0) + sumY(l, y, 1) > 0.5),
+    k5 = (a, b) => el("li", {}, el("span", { class: "soft" }, a + ": "), b),
+    tw = (x) => nf(x / 1000, x < 10000 ? 1 : 0) + " TWh",
+    y0 = Y[0],
+    V = l.m.slice((y0 - 2015) * 12).map((m) => (m ? m[0] - m[1] : null)),
+    h0 = new Date(LAG.kabel.h0),
+    hr = (i) => new Date(+h0 + i * 36e5),
+    HF = (d) => d.toLocaleString("nb-NO", { timeZone: "Europe/Oslo", weekday: "short", day: "numeric", month: "short", hour: "2-digit" }),
+    pc = Math.round((Math.abs(l.now) / l.cap[l.now > 0 ? 0 : 1]) * 100),
+    leg = () => el("p", { class: "klg" }, el("i", { class: "ut" }), "Ut av Norge", el("i", { class: "inn" }), "Inn til Norge");
+  return [
+    el("p", { class: "soft" }, "Strøm til og fra " + l.land),
+    el("h2", {}, l.name),
+    el(
+      "p",
+      { class: "kno", style: "--c:var(--" + (l.now > 0 ? "accent" : "svc") + ")" },
+      el("b", {}, nf(Math.abs(l.now)) + " MW"),
+      el(
+        "span",
+        {},
+        kDir(l.now) + (Math.abs(l.now) < 1 ? "" : ", " + pc + " % av det " + (l.pts.length > 1 ? "linjene" : "forbindelsen") + " kan ta"),
+      ),
+    ),
+    el("p", { class: "soft" }, "Sist målt " + kTime() + ". Tallet oppdateres ikke av seg selv."),
+    el("h3", {}, "Siste sju døgn, time for time"),
+    kBars(
+      l.h,
+      "Flyten hver time de siste sju døgnene",
+      (i) =>
+        hr(i).getUTCHours() === 23 && i > 4 && i < 160
+          ? hr(i + 1).toLocaleString("nb-NO", { timeZone: "Europe/Oslo", weekday: "short" })
+          : "",
+      (i, v) => HF(hr(i)) + ": " + nf(Math.abs(v)) + " MW " + (v > 0 ? "ut" : "inn"),
+    ),
+    leg(),
+    el("h3", {}, "Hver måned siden " + y0),
+    kBars(
+      V,
+      "Netto ut eller inn hver måned siden " + y0,
+      (i) => (i % (12 * Math.max(1, Math.ceil(Y.length / 6))) === 0 ? String(y0 + i / 12) : ""),
+      (i, v) => M[i % 12] + " " + (y0 + Math.floor(i / 12)) + ": " + nf(Math.abs(v)) + " GWh netto " + (v > 0 ? "ut" : "inn"),
+    ),
+    el("h3", {}, "År for år"),
+    el(
+      "table",
+      { class: "kty" },
+      el(
+        "thead",
+        {},
+        el(
+          "tr",
+          {},
+          ["År", "Ut", "Inn", "Netto"].map((w) => el("th", {}, w)),
+        ),
+      ),
+      el(
+        "tbody",
+        {},
+        [...Y].reverse().map((y) => {
+          const a = sumY(l, y, 0),
+            b = sumY(l, y, 1);
+          return el(
+            "tr",
+            {},
+            el("td", {}, y + (y === 2026 ? ", til 28. des." : "")),
+            el("td", {}, tw(a)),
+            el("td", {}, tw(b)),
+            el("td", {}, (a >= b ? "" : "−") + tw(Math.abs(a - b))),
+          );
+        }),
+      ),
+    ),
+    el("h3", {}, "Forbindelsen"),
+    el(
+      "ul",
+      {},
+      k5("Slags", l.what),
+      k5("Fra og til", l.from + " – " + l.to),
+      l.yr ? k5("I drift siden", l.yr) : null,
+      k5(
+        l.cap[0] === l.cap[1] ? "Kan ta" : "Kan ta, ut og inn",
+        l.cap[0] === l.cap[1] ? nf(l.cap[0]) + " MW" : nf(l.cap[0]) + " og " + nf(l.cap[1]) + " MW",
+      ),
+      k5("Mest siste år", nf(l.top[0]) + " MW ut, " + nf(l.top[1]) + " MW inn"),
+      k5("Retning siste år", "ut " + l.ut + " % av tiden, inn " + l.inn + " %"),
+      l.av
+        ? k5(
+            "Tilgjengelig for handel i 2025",
+            l.av[0] === l.av[1] ? l.av[0] + " % av kapasiteten" : l.av[0] + " % ut, " + l.av[1] + " % inn",
+          )
+        : null,
+    ),
+    l.note ? el("p", {}, l.note) : null,
+    el(
+      "div",
+      { class: "acts" },
+      out("https://www.energy-charts.info/charts/power/chart.htm?c=NO", "Energy-Charts (målt flyt)"),
+      out("https://www.statnett.no/for-aktorer-i-kraftbransjen/tall-og-data-fra-kraftsystemet/", "Statnett, akkurat nå"),
+      ...l.src.map((s) => out(s[1], s[0])),
+    ),
+    el(
+      "p",
+      { class: "soft" },
+      "Flyten er målt hvert kvarter og samlet av Fraunhofer ISE fra ENTSO-E. Den kan avvike litt fra SSBs årstall. Linjen på kartet er forenklet.",
+    ),
+  ].filter(Boolean);
+}
+/* What a power line is, where the reader presses one */
+const gridAt = (c, x, y) => {
+    const L = LAG.grid?.L;
+    if (!S.over.has("grid") || !L?.length) return null;
+    const mx = (x - c.x) / c.k,
+      my = (c.y - y) / c.k,
+      lim = 6 / c.k;
+    let m = null,
+      b = lim * lim;
+    for (const o of L)
+      for (const P of o.q2 || [])
+        for (let i = 2; i < P.length; i += 2) {
+          const x1 = P[i - 2],
+            y1 = P[i - 1],
+            dx = P[i] - x1,
+            dy = P[i + 1] - y1,
+            t = clamp(((mx - x1) * dx + (my - y1) * dy) / (dx * dx + dy * dy || 1), 0, 1),
+            d = (mx - x1 - t * dx) ** 2 + (my - y1 - t * dy) ** 2;
+          if (d < b) {
+            b = d;
+            m = o;
+          }
+        }
+    return m
+      ? {
+          ...m,
+          k: "grid",
+          name: (m.sea ? "Sjøkabel" : "Kraftlinje") + (m.kv ? ", " + nf(m.kv) + " kV" : ""),
+          x: mx,
+          y: my,
+          q: 3,
+          facts: [
+            ["Slags", m.sea ? "Kabel i sjøen" : "Luftlinje"],
+            ["Spenning", m.kv ? nf(m.kv) + " kV" : "Ikke oppgitt"],
+            [
+              "Del av nettet",
+              m.kv >= 220
+                ? "Transmisjonsnettet, hovedveiene for strøm i Norge"
+                : "Regionalnettet, som knytter hovedveiene til byer, industri og kraftverk",
+            ],
+          ],
+        }
+      : null;
+  },
+  kDelta = (l) => {
+    const P = [l[0], l[1]];
+    for (let i = 2; i < l.length; i += 2) P.push(P[i - 2] + l[i], P[i - 1] + l[i + 1]);
+    return P;
+  };
+OVER.find((g) => g[1].some((l) => l[0] === "grid"))[1].splice(
+  OVER.find((g) => g[1].some((l) => l[0] === "grid"))[1].findIndex((l) => l[0] === "grid"),
+  0,
+  [
+    "kabel",
+    "Import og eksport av strøm",
+    ["Energy-Charts, Fraunhofer ISE", "https://www.energy-charts.info/charts/power/chart.htm?c=NO"],
+    () => {
+      const L = KAP();
+      if (!L.length) return "Henter tallene …";
+      const n = L.reduce((a, l) => a + l.now, 0);
+      return (
+        "Målt " +
+        kTime() +
+        ": Norge " +
+        (n >= 0 ? "sender ut " : "tar inn ") +
+        nf(Math.abs(n)) +
+        " MW til sammen. Blått er ut, oransje er inn. Trykk på en kabel for uke, måneder og år. Tidslinjen viser hver måned siden 2015."
+      );
+    },
+    [],
+  ],
+);
+lagOrder.push("kabel");
+const kLeg = () => {
+  const d = new Date(LAG.kabel?.t || 0),
+    w = !LAG.kabel?.t
+      ? ""
+      : kNow()
+        ? d.toLocaleString("nb-NO", { timeZone: "Europe/Oslo", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+        : ((m) => M[m % 12] + " " + (2015 + Math.floor(m / 12)))(kMon());
+  return [
+    [C.accent, "Strøm ut, " + w],
+    [C.svc, "Strøm inn"],
+  ];
+};
+const isDark = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+};
+function setDay() {
+  if (store.theme && document.documentElement.dataset.theme !== store.theme) document.documentElement.dataset.theme = store.theme;
+  const d = isDark(),
+    b = $("dn");
+  if (!b) return;
+  b.replaceChildren(ico(d ? "sun" : "moon", 17));
+  b.title = d ? "Bytt til lys visning" : "Bytt til mørk visning";
+  b.setAttribute("aria-label", b.title);
+}
+(async () => {
+  const sixFile = fetch("six.json").then((r) => r.json());
+  sixFile.catch(() => {});
+  const komFile = fetch("kom.json").then((r) => r.json()),
+    orgFile = fetch("org.json").then((r) => r.json());
+  komFile.catch(() => {});
+  orgFile.catch(() => {});
+  try {
+    const r = await fetch("data.json");
+    if (!r.ok) throw 0;
+    const rd = r.body.getReader(),
+      p = [];
+    let n = 0;
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      p.push(value);
+      n += value.length;
+      $("lt").textContent = "Henter dataene … " + nf(n / 1e6, 1) + " MB";
+    }
+    DATA = JSON.parse(await new Blob(p).text());
+  } catch {
+    $("lt").textContent = "Dataene kom ikke fram. Last siden på nytt.";
+    return;
+  }
+  DEP = DATA.dep;
+  U = surfaces().filter((u) => u.id !== "administrasjon");
+  U.push(kommuneSurface());
+  try {
+    await loadOil();
+    oilSurface();
+  } catch {}
+  try {
+    SIX = await sixFile;
+    addSolutions();
+    U.push(...sixSurfaces());
+    moreViews();
+    addRoles();
+    KOM = await komFile;
+    addAspects();
+    if (store.lock && KS.rows.some((r) => r.id === "k" + store.lock)) {
+      CTX.place = store.lock;
+      HOME = "k" + store.lock;
+    } else delete store.lock;
+    ORG = await orgFile;
+    let b2 = null;
+    try {
+      b2 = await getF("bydel2.json");
+    } catch {}
+    moreMeas(b2);
+    addBills();
+    addWho();
+    addAlts();
+    if (store.lock) await putMin(store.lock);
+    else if (store.last?.Kommune === "min") await readyMin();
+  } catch (e) {
+    console.error(e);
+  }
+  for (const x of U) if (x.id !== "tvillingen" && x.from === Y10) x.from = YA;
+  $("top").append(
+    ...NAV.map(([w, ids]) =>
+      el(
+        "button",
+        {
+          type: "button",
+          "data-u": w,
+          onclick: (e) => {
+            if (e.currentTarget.hasAttribute("aria-current") && FG[w]) return navPop(e.currentTarget);
+            if (w === "Forvaltningen" && depOne()) {
+              location.hash = depOne().id;
+              return;
+            }
+            const last = (store.last || {})[w];
+            location.hash = ids.includes(last) ? last : ids[0];
+          },
+        },
+        w,
+      ),
+    ),
+    el("span"),
+    el("claude-comment"),
+    el("claude-share"),
+    el(
+      "div",
+      { class: "tr" },
+      el(
+        "button",
+        { type: "button", id: "fbb", title: "Meld fra om feil eller forslag", onclick: () => feedback() },
+        ico("say", 17),
+        el("span", {}, "Tilbakemelding"),
+      ),
+      el(
+        "button",
+        { type: "button", id: "omb", title: "Om prosjektet, dataene og kontakt", onclick: () => omOpen() },
+        ico("info", 17),
+        el("span", {}, "Om"),
+      ),
+      el("button", {
+        type: "button",
+        id: "dn",
+        onclick: () => {
+          store.theme = isDark() ? "light" : "dark";
+          setDay();
+          keep();
+        },
+      }),
+    ),
+  );
+  setDay();
+  HOME = KS.rows.some((r) => r.id === store.home) ? store.home : "";
+  if (store.tid) openTime(true);
+  $("app").classList.remove("norail");
+  paint();
+  fit.observe(pic);
+  fit.observe(ln);
+  await route();
+  $("load").remove();
+  addEventListener("hashchange", route);
+  new MutationObserver(() => {
+    setDay();
+    paint();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => {
+    setDay();
+    paint();
+  });
+})();
