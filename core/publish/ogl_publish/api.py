@@ -5042,7 +5042,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SINCE_2014_IS: "Eldre år ser roligere ut enn de var, for noen endringer er ikke i dataene.",
     BUDGET_YEARS_ARE: "Budsjettene er ikke justert for prisstigning, og KI har sortert hvem som får pengene.",
     OVERHEAD_IS: "Tallene er SSBs regnskap for ett år.",
-    OVERHEAD_SORTED: "KI har sortert yrkene. Ikke kontrollert av fagfolk, og ikke en mulig innsparing.",
+    OVERHEAD_SORTED: "KI har sortert yrkene, ingen har kontrollert det, og summen er ikke en mulig innsparing.",
     OVERHEAD_SERVICES: "Tjenestene teller administrasjon på ulike måter og kan ikke sammenlignes.",
     LAW_STACK_IS: "Midlertidige lover og lover som bare endrer andre, er ikke med.",
     LAW_STACK_LENGTHS: "Hvor lange paragrafene var før i tiden, er regnet ut og ikke kontrollert av fagfolk.",

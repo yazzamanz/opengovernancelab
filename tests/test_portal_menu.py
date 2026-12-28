@@ -117,7 +117,8 @@ const frame = document.createElement("iframe"); frame.style.cssText = "width:140
 const wait = ms => new Promise(r => setTimeout(r, ms));
 frame.addEventListener("load", async () => {
   const d = frame.contentDocument, w = frame.contentWindow, out = {};
-  const current = () => [...d.querySelectorAll("[aria-current]")].map(a => a.textContent + "=" + a.getAttribute("aria-current"));
+  const current = () => [...d.querySelectorAll("[aria-current]:not(#xp *)")]   /* the Twin's own two views are no items of the menu: test_overhead.py */
+    .map(a => a.textContent + "=" + a.getAttribute("aria-current"));
   await wait(300); out.front = current();
   for (const hash of %s) { w.location.hash = hash; await wait(250); out[hash] = current(); }
   w.location.hash = "forms"; await wait(250); w.location.hash = "feedback"; await wait(250); out.underForm = current();

@@ -15,8 +15,8 @@ from ssb_pxweb.__main__ import MINISTRIES, STATE_FILE, run_state_services
 
 UNITS = {"0": "Staten i alt", **{f"{n:02}.01.00": f"Prøve{n}departementet med underliggende enheter" for n in range(1, MINISTRIES + 1)}, "01.01.01": "En etat", "17.02.00": "Noe annet"}
 AGES = [f"{n:03}" for n in range(105)] + ["105+"]
-EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"], "Tid": ["2026", "2027"]}
-YEARS = {"top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], **{f"from({y})": ["2025", "2026"] for y in (1970, 1991, 1995, 2010)}, "top(41)": [f"2025K{q}" for q in range(1, 5)]}
+EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"], "Tid": ["2026", "2027"], "Yrke": ["0-9", "2", "22", "2221", "2422", "0110"]}
+YEARS = {"top(3)": ["2024", "2025"], "top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], **{f"from({y})": ["2025", "2026"] for y in (1970, 1991, 1995, 2010)}, "top(41)": [f"2025K{q}" for q in range(1, 5)]}
 
 
 def ssb(url: str, missing: str | None = None) -> dict:

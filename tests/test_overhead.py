@@ -25,7 +25,7 @@ from test_accessibility_check import NODE
 from test_kommune_brief import DRAFTS, with_briefs
 from test_portal_layout import CHROME
 from test_publish import get
-from test_ssb_state_services import EVERY, YEARS, ssb
+from test_ssb_state_services import ssb
 
 SRC = Path(__file__).resolve().parents[1] / "site/portal/src"
 MARKS = {"written_on": "2026-12-27", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed"}
@@ -74,13 +74,7 @@ def failed(build) -> list[str]:
 
 
 # ---- SSB ----
-@pytest.fixture
-def fake(monkeypatch):
-    monkeypatch.setitem(EVERY, "Yrke", ["0-9", "2", "22", "2221", "2422", "0110"])
-    monkeypatch.setitem(YEARS, "top(3)", ["2024", "2025"])
-
-
-def test_every_cell_keeps_its_codes_and_ssbs_words_and_only_whole_occupations_are_kept(fake, tmp_path: Path):
+def test_every_cell_keeps_its_codes_and_ssbs_words_and_only_whole_occupations_are_kept(tmp_path: Path):
     manifest = run_state_services(tmp_path, "2026-12-28T12:00:00Z", ssb)
     rows = [r for r in map(json.loads, (tmp_path / STATE_FILE).read_text("utf-8").splitlines()) if r["type"] == public_work.RECORD]
     assert manifest["public_work"] == len(rows) and manifest["public_work_failed"] is None and {r["line"] for r in rows} == set(public_work.LINES)
@@ -89,7 +83,7 @@ def test_every_cell_keeps_its_codes_and_ssbs_words_and_only_whole_occupations_ar
     assert [r["labels"]["KOKyrkesgrupper0000"] for r in dental] == ["navn TOT", "navn 06", "navn 99"] and all(set(r["years"]) == {"2024", "2025"} for r in dental)
 
 
-def test_a_table_that_has_changed_takes_only_this_with_it(fake, tmp_path: Path):
+def test_a_table_that_has_changed_takes_only_this_with_it(tmp_path: Path):
     def changed(url: str) -> dict:
         if "/11418/" in url:
             raise SourceError("SSB table 11418: gone")
