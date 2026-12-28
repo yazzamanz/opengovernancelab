@@ -515,3 +515,8 @@ A note under a section can name the same amending act twice: once for the part a
 ## 28 Dec 2026: rh28 no longer exports with main, and the disk ran full mid-batch
 - Main's export code now reads `legal_basis`, which rh28's portal.sqlite lacks. A tester for the export or the page should download the newest portal-data release from main's Releases, check its sha256, and export that, not rh28. rh28 stays fine for rule replays over its tables.
 - The disk reached 99% (1.4 GB free) while Y31e ran. Each pt-<batch>-full folder is about 3 GB. Delete a batch's folder once its queue says "queue done" and main has moved on, and keep at most the last two.
+
+## 28 Dec 2026: a page that fetches files of its own breaks the check scripts' --page swap (#1105)
+#1105 moved parts of the page to `parts/<name>-<hash>.js`. The check scripts that take `--page` (workbench_tasks, persona_tasks, accessibility_check, source_links) swap in only `/` and `/reader.js` from the folder, so the new page asked a published site for parts it doesn't have, and the checks timed out as "not judged".
+- When a PR changes which files the page fetches, run each `--page` script with the PR's page over main's export, as well as with matching page and data.
+- When disk is short, an export can run in /dev/shm. Don't run test_step_store with a basetemp there, because it fails on tmpfs.
