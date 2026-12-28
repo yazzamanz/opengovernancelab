@@ -2020,5 +2020,7 @@ const partOf = (id) => (id.startsWith("dep-") ? "departement" : id),
           ? nf(n / 1e6, n < 1e7 ? 1 : 0) + " mill. kr"
           : nf(n) + " kr",
   growth = (a, b) => (a ? (b / a - 1) * 100 : 0),
+  /* The same in words. What had nothing the year before is new, and has no per cent. */
+  grewBy = (a, b, d) => (a ? sg(growth(a, b), d) + " %" : "nytt"),
   sg = (n, d = 0) => (n > 0 ? "+" : n < 0 ? "−" : "") + nf(Math.abs(n), d);
 const AI28 = ["KI har skrevet dette ut fra kildene som er lenket. Ordene er KI sine, tallene er kildenes."];

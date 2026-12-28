@@ -315,7 +315,12 @@ function sixSurfaces() {
     kpis: (rows) => {
       const n = Object.keys(store.lab || {}).length;
       return [
-        [nf(rows.filter((r) => r.kind === 0).length), "paragrafer må endres for å godkjenne ferdige boenheter én gang", null, "svc"],
+        [
+          nf(rows.filter((r) => r.kind === 0).length),
+          "paragrafer må endres for å godkjenne ferdige boenheter én gang, mener KI",
+          null,
+          "svc",
+        ],
         [nf(rows.filter((r) => r.kind === 2).length), "feil har et forslag klart", null, "guide"],
         [nf(n), "utkast har du skrevet om", null, "law"],
       ];
@@ -479,7 +484,7 @@ function sixSurfaces() {
   /* Departement */
   const M = SIX.dept,
     fOf = (d) => faults.filter((f) => f.dep === d).length,
-    own = (n) => DATA.depadm[n] || [0, 0, 0, 0, 0],
+    own = (n) => DATA.depadm[n]?.[1] || null, // no line of its own in the budget: not given, and not nought
     HUE = ["law", "reg", "guide", "svc", "form", "surge", "gas", "farm", "hydro", "wind", "grid", "spawn", "min", "right", "clay", "fish"],
     deps = M.map((m, k) => {
       const L = docs.filter((r) => r.dep === m.d),
@@ -516,13 +521,30 @@ function sixSurfaces() {
     noKind: 1,
     kpis: (rows) => [
       [bn2(rows.reduce((n, r) => n + r.m.w, 0)), bY("går gjennom departementene i {Y}"), null, "out"],
-      [nf(rows.reduce((n, r) => n + (r.fte || 0), 0)), "årsverk i departementene og etatene de styrer", null, "law"],
+      ...((F) =>
+        F.length
+          ? [
+              [
+                nf(add(F, (r) => r.fte)),
+                "årsverk i " +
+                  (F.length < rows.length ? nf(F.length) + " av " + nf(rows.length) + " departementer" : "departementene") +
+                  " og etatene de styrer",
+                null,
+                "law",
+              ],
+            ]
+          : [])(rows.filter((r) => r.fte)),
       [nf(rows.reduce((n, r) => n + r.laws + r.regs, 0)), "lover og forskrifter", null, "reg"],
     ],
     cols: [
       { h: bY("Budsjett {Y}"), n: 1, v: (r) => r.m.w, f: (r) => bn2(r.m.w) },
-      { h: bY("Endring fra {Y-1}"), n: 1, v: (r) => growth(r.m.b, r.m.w), f: (r) => sg(growth(r.m.b, r.m.w), 1) + " %" },
-      { h: "Egen drift, mill. kr", n: 1, v: (r) => own(r.name)[1] },
+      {
+        h: bY("Endring fra {Y-1}"),
+        n: 1,
+        v: (r) => (r.m.b ? growth(r.m.b, r.m.w) : null),
+        f: (r) => (r.m.b ? grewBy(r.m.b, r.m.w, 1) : "Nytt"),
+      },
+      { h: "Egen drift, mill. kr", n: 1, v: (r) => own(r.name), f: (r) => (own(r.name) ? nf(own(r.name)) : "–") },
       { h: "Årsverk", n: 1, v: (r) => r.fte ?? null, f: (r) => (r.fte ? nf(r.fte) : "–") },
       { h: "Lover", n: 1, v: (r) => r.laws },
       { h: "Forskrifter", n: 1, v: (r) => r.regs },
@@ -540,8 +562,8 @@ function sixSurfaces() {
     tree: (r) => [r.m.b, r.m.w],
     facts: (r) => [
       [bY("Budsjett {Y}"), bn2(r.m.w)],
-      [bY("Endring fra {Y-1}"), sg(growth(r.m.b, r.m.w), 1) + " %"],
-      ["Til å drive departementet", nf(own(r.name)[1]) + " mill. kr"],
+      [bY("Endring fra {Y-1}"), r.m.b ? grewBy(r.m.b, r.m.w, 1) : "Nytt"],
+      ["Til å drive departementet", own(r.name) ? nf(own(r.name)) + " mill. kr" : "Ikke oppgitt"],
       ["Årsverk", r.fte ? nf(r.fte) : "Ikke oppgitt"],
       ["Lover og forskrifter", nf(r.laws) + " og " + nf(r.regs)],
       ["Tjenester", nf(r.svcs)],
@@ -651,10 +673,12 @@ function sixSurfaces() {
       ],
       sort: 1,
       kpis: () => [
-        [bn2(m.w), bY("i budsjettet for {Y}, ") + sg(growth(m.b, m.w), 1) + bY(" % fra {Y-1}"), null, "out"],
-        [nf(m.f[fy.at(-1)] || 0), "årsverk i " + fy.at(-1) + ", i departementet og etatene", fy.map((y) => m.f[y]), "law", fy.length - 1],
+        [bn2(m.w), bY("i budsjettet for {Y}, ") + (m.b ? sg(growth(m.b, m.w), 1) + bY(" % fra {Y-1}") : "nytt"), null, "out"],
+        ...(m.f[fy.at(-1)]
+          ? [[nf(m.f[fy.at(-1)]), "årsverk i " + fy.at(-1) + ", i departementet og etatene", fy.map((y) => m.f[y]), "law", fy.length - 1]]
+          : []),
         [nf(d.laws + d.regs), "lover og forskrifter", null, "reg"],
-        [nf(o[1]) + " mill. kr", "til å drive departementet selv", null, "in"],
+        ...(o ? [[nf(o) + " mill. kr", "til å drive departementet selv", null, "in"]] : []),
       ],
       facts: (r) =>
         r.chap

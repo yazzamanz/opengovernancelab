@@ -60,7 +60,7 @@ def test_nothing_that_is_there_is_left_out_for_being_small():
     held = {
         "folk.js": ['tw = T > 0 ? money(T) : "Ingen", e1 = T > 0 ? each2(T, ppl) : "",', "if (G2 > 0) parts.push(", "...(G2 > 0 ? [[", ".filter((x) => x.by[k] * x.v.one > 0) .sort(",
                     '(!p.fig[i] && p.rooms[i] > 0 ? "under 1" : nf(p.fig[i]))', '["Av tusen", ofK(now, i) +', "write(ofK(now, i) +"],
-        "flere-bilder.js": ['mis > 0.5 ? (mis < 1000 ? "Under 1 000" : nf(Math.round(mis / 1000) * 1000)) + " årsverk mangler i " + y : "Hendene rekker i " + y', "mis = short(nw);",
+        "flere-bilder.js": ['mis > 1e-6 ? (mis < 1000 ? "Under 1 000" : nf(Math.round(mis / 1000) * 1000)) + " årsverk mangler i " + y : "Hendene rekker i " + y', "mis = short(nw);",
                             '(now > 1e-9 ? nf(now, o.d) + " " + o.u : "ikke et problem")', "nf(q.n >= 1e4 ? Math.round(q.n / 100) * 100 : q.n)"],
         "pyramide.js": ["x.side === side && x.a[k] > 0)", "mrd = (v) => nf(v, v < 10 ? 1 : 0),", "now = mrd(x.a[k]),", '(q > 0 ? "+" : q < 0 ? "−" : "") + nf(Math.abs(q) * 100, 1)'],
         "lovstabel.js": ["l[2][k] > 0 &&", "gw != null && Math.abs(gw) > 1e-9"],
@@ -76,15 +76,38 @@ def test_nothing_that_is_there_is_left_out_for_being_small():
         assert len(re.findall(r"\.filter\(\(x\) => x\.by\[k\] \* x\.v\.one > 0\)", _code("folk.js"))) == 2, "both lists of what each service costs"
     for path in SRC.glob("*.js"):   # rounded to a whole number first, a small one is nought before nf sees it
         if path.name != "flater.js":
-            for found in re.findall(r"nf\( ?Math\.(?:round|floor)\([^;]{0,40}", _code(path.name)):
-                assert found.startswith("nf(Math.round(mis / 1000) * 1000)"), f"{path.name}: {found}"
+            for found in re.findall(r"nf\((?:[^;{}\"](?!nf\()){0,60}?Math\.(?:round|floor)\([^;]{0,20}", _code(path.name)):
+                assert found.startswith(ROUNDED), f"{path.name}: {found}"
+
+
+ROUNDED = (   # only what is large already is rounded before it is written
+    "nf(Math.round(mis / 1000) * 1000", "nf(q.n >= 1e4 ? Math.round(", "nf(now.layers[k] < 1e4 ? now.layers[k] : Math.round(", "nf(n < 1000 ? n : Math.round(")
+
+
+def test_what_is_missing_or_new_is_not_written_as_nought():
+    """A ministry whose own costs are not in the budget file, or whose work years are not in SSB's table, and a kind of spending that had nothing the year before."""
+    if (SRC / "pyramide.js").is_file() and "grewBy" in _code("pyramide.js"):
+        text = (SRC / "pyramide.js").read_text("utf-8")
+        own = text[text.index("  growth = (a, b) =>"): text.index("const AI28")].strip().rstrip(",;")
+        says = _run(_numbers() + f"const {own};\nconsole.log(JSON.stringify([grewBy(0, 5), grewBy(null, 5), grewBy(100, 100.4, 1), grewBy(100, 90)]))")
+        assert says == ["nytt", "nytt", "+0,4 %", "−10 %"]
+    if (SRC / "strommer.js").is_file():
+        code = _code("strommer.js")
+        assert "own = (n) => DATA.depadm[n]?.[1] || null," in code and len(re.findall(r"\bdepadm\b", code)) == 1
+        assert '(own(r.name) ? nf(own(r.name)) : "–")' in code and 'own(r.name) ? nf(own(r.name)) + " mill. kr" : "Ikke oppgitt"' in code
+        assert '...(o ? [[nf(o) + " mill. kr", "til å drive departementet selv"' in code and "...(m.f[fy.at(-1)] ? [[nf(m.f[fy.at(-1)])," in code
+        assert ")(rows.filter((r) => r.fte))," in code and "|| 0), \"årsverk" not in code
+        assert len(re.findall(r"sg\(growth\(", code)) == len(re.findall(r"(?:m\.b|r\.b) \? sg\(growth\(", code)) + 1, "only the list of those that get 10 % more or above, which had something before"
+    if (SRC / "flere-valg.js").is_file():
+        assert "sg(growth(" not in _code("flere-valg.js")
 
 
 def test_what_has_no_date_is_not_given_one():
     if (SRC / "pyramide.js").is_file():
         code = _code("pyramide.js")
         assert "sessionOf()" not in code and "const L = D2.filter((d) => d != null).sort((p, z) => p - z); return { name, L, none: D2.length - L.length," in code
-        assert "r.bill?.ev[0]?.[1] ?? null)" in code and "return m ? num(m[1]) : null;" in code and 'nf(q.none) + " uten dato"' in code
+        assert "r.bill?.ev[0]?.[1] ?? null)" in code and "return m ? num(m[1]) : null;" in code and 'if (q.none) write(nf(q.none) + " uten dato"' in code
+        assert "map((r) => r.adopted ?? null)" in code
     if (SRC / "lovstabel.js").is_file():
         code = _code("lovstabel.js")
         assert '(yearOf(X.t) < euFrom() ? "venter: sjekket fra " + euFrom() : nf(e2.w) + " venter")' in code, "nothing is said to wait in the years no one has looked at"

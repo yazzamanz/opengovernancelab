@@ -374,6 +374,8 @@ def test_the_model_says_which_years_it_has():
     if not (SRC / "strommer.js").is_file():
         pytest.skip("comes with a later part")
     code = _code("strommer.js")
+    for said in ("KI har funnet feilene og skrevet forslagene. Ingen jurist har sett på dem.", "KI har skrevet forslagene. Ingen jurist har lest dem.", "boenheter én gang, mener KI"):
+        assert code.count(said) == 1
     assert "const { START, END, YEARS } = simModel," in code and "length: YEARS + 1 }" in code
     for name in ("strommer.js", "flere-valg.js"):
         assert not re.search(r"(?<![\w.])34(?![\w.])|\blength: 35\b", re.sub(STRING, "", _code(name))), name

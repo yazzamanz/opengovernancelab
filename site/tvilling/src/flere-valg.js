@@ -166,7 +166,7 @@ function drawTree() {
     [
       ["Mer", C.accent],
       ["Mindre", C.svc],
-      ["Likt", C.mute],
+      ["Under 2 %", C.mute],
     ].forEach(([w, c], i) => {
       g.fillStyle = c;
       g.globalAlpha = 0.5;
@@ -546,7 +546,7 @@ function deptCard() {
                 transfers_to_others: "Til folk, bedrifter og andre",
               }[x[0]] + ": ",
             ),
-            bn2(x[2]) + " (" + sg(growth(x[1], x[2])) + " %)",
+            bn2(x[2]) + " (" + grewBy(x[1], x[2]) + ")",
           ),
         ),
     ),

@@ -594,13 +594,13 @@ function drawWork() {
     end = L.at(-1),
     nw = L.find((o) => o.y === y) || end,
     short = (o) => (o.have ? ((sum(o) - o.have) * 52 * o.pop) / perYear : 0),
-    mis = short(nw); // under half a work year is what is left of the reckoning itself
+    mis = short(nw); // below a millionth is what is left of the reckoning itself
   $("say").replaceChildren(
     el(
       "b",
       {},
       y > last
-        ? mis > 0.5
+        ? mis > 1e-6
           ? (mis < 1000 ? "Under 1 000" : nf(Math.round(mis / 1000) * 1000)) + " årsverk mangler i " + y
           : "Hendene rekker i " + y
         : "Alt betalt arbeid i Norge, " + y,
