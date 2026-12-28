@@ -548,3 +548,14 @@ QA merged a docs-only PR without the mark at 13:12 UTC as an "extra" publish, bu
 
 ## 28 Dec 2026: since #1105, the live page is split into parts
 `/` holds the main bundle only. The twin, sim, lab and workbench code and css live in `/parts/<name>-<hash>.js|css`, which are named in `/`. A live check that greps `/` for a change in those files finds nothing (#1137's turbines looked missing). Grep the part instead: `curl -s https://forvaltningstvilling.no/ | grep -o '"parts/[^"]*"'`. `ogl_publish page` still writes one joined page with everything inline, so live_page_over over that page tests the PR's own code.
+
+## 28 Dec 2026: a reader of legal sentences took an exception as the rule (#1144)
+- **What happened:** atonce.py read «Alle endringane med unnatak av endringa i straffeprosesslova § 102 tek til å gjelde straks» as «§ 102 straks».
+  - The law-name group swallowed the exception.
+  - The guard words were checked only after «straks».
+  - The guard list had «unntak» but not nynorsk «unnatak».
+- **Check:** for any rule that reads Norwegian legal sentences:
+  - feed it bokmål and nynorsk forms («unntak»/«unnatak», «trer i kraft»/«tek til å gjelde»);
+  - feed it exception sentences, and lists of two laws;
+  - check every free-text group it captures, not only the words after the keyword;
+  - run its mutants over the real packs.
