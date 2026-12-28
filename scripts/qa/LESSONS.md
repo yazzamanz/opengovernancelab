@@ -597,3 +597,4 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - **Check:**
   - Start a long batch only through the tool's own background mode (`run_in_background`), which tells QA when it ends.
   - A minute after starting one, check that `pytest` is running (`pgrep -af pytest`) and that its log grows.
+- **Later the same night:** P29e, started with `run_in_background`, was stopped after 30 minutes. That is the tool's default time limit for a background command, and a full batch takes about 45 minutes. Give every batch `timeout: 7200000`.
