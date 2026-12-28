@@ -64,13 +64,15 @@ function body(r, whole) {
 function body2(r, whole, A, A1) {
   const money = r.a,
     H = [
-      r.ai || r.side === "out"
+      r.ai || r.a
         ? el(
             "div",
             { class: "aih" },
             kib(
               r.a
-                ? "KI har sortert postene i statsbudsjettet etter hvem pengene går til. Beløpene er statens egne."
+                ? "KI har sortert postene i statsbudsjettet etter hvem pengene " +
+                    (r.side === "out" ? "går til" : "kommer fra") +
+                    ". Beløpene er statens egne."
                 : A.mark?.[1] || "KI har foreslått tjenesten ut fra lover og offentlige nettsider. Lovene og datoene er kildenes egne.",
               A.mark?.[2],
               A.mark?.[3],
@@ -86,7 +88,7 @@ function body2(r, whole, A, A1) {
       el(
         "p",
         {},
-        el("strong", {}, nf(r.a[k], 1) + " milliarder kroner i " + (2014 + k) + ". "),
+        el("strong", {}, nf(r.a[k], 1) + " milliarder kroner i " + DATA.money.years[k] + ". "),
         k ? "Året før var det " + nf(r.a[k - 1], 1) + "." : "",
       ),
       el("h3", {}, "År for år"),

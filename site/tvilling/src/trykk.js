@@ -96,7 +96,13 @@ Object.assign(WT2, {
       A: T,
       type: r.side === "in" ? "Penger inn til staten" : "Penger ut fra staten",
       name: r.name,
-      ai: r.side === "out" ? ["", "KI har sortert postene etter hvem pengene går til. Beløpene er statens egne.", ""] : null,
+      ai: [
+        "",
+        r.side === "out"
+          ? "KI har sortert postene etter hvem pengene går til. Beløpene er statens egne."
+          : "KI har sortert postene etter hvem pengene kommer fra. Beløpene er statens egne.",
+        "",
+      ],
       src: g[0].find((c) => c[4] >= 0) ? [BUDL.u[g[0].find((c) => c[4] >= 0)[4]], "Åpne vedtaket hos Stortinget"] : null,
       more: [
         ["https://statsregnskapet.dfo.no/", "Statsregnskapet hos DFØ"],

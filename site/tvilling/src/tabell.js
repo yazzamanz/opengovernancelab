@@ -334,7 +334,10 @@ function count() {
 }
 /* ---- the table itself ---- */
 const WD0 = { num: 128, day: 138, cat: 176, text: 270 },
-  wOf = (c) => S.w?.[c.h] || c.wd || Math.max(c.role === "dep" ? 236 : WD0[c.t] || 170, Math.min(236, c.h.length * 7.9 + 78));
+  wOf = (c) =>
+    S.w?.[c.h] ||
+    (c.wd && c.wd + (c.ki ? 30 : 0)) ||
+    Math.max(c.role === "dep" ? 236 : WD0[c.t] || 170, Math.min(236, c.h.length * 7.9 + 78));
 function sortBy(i, d) {
   S.sort = i;
   S.desc = d;
@@ -366,6 +369,7 @@ function headCell(c, i) {
             title: (c?.tip ? c.tip + " " : "") + "Trykk for å sortere.",
             onclick: () => sortBy(i, on ? !S.desc : !!n),
           },
+          c?.ki ? kim() : null,
           el("span", {}, name),
           on ? ico(S.desc ? "down" : "up", 15) : el("i", {}, ico("sort", 15)),
         ),
@@ -480,7 +484,6 @@ function cell(c, r, top) {
     return el(
       "td",
       { class: "num" },
-      c.ki && r.pay ? kib("KI har koblet denne loven til postene i statsbudsjettet. Koblingen er ikke kontrollert.") : null,
       typeof v === "number" ? nf(v) : v,
       top > 0 && typeof n === "number" && n > 0
         ? el("i", { class: "br", style: "--p:" + Math.max(1.5, (n / top) * 100).toFixed(1) + "%" })
@@ -653,9 +656,25 @@ function table() {
         ]),
   );
   body3.querySelectorAll("tr").forEach((t) => (t.querySelector("input").checked = checked.has(t.dataset.id)));
-  // A sign in a cell has no room for words, so the words stand under the table.
-  $("kin").hidden = !(I.some((i) => A.cols[i].ki) || (!A.mark && vis.some((r) => r.ai)));
-  $("kin").replaceChildren("Det som er merket ", kim(), " er laget eller koblet av KI (" + MIXED + ", desember 2026). Ikke validert");
+  // The sign in a heading or a row has no room for words, so the words stand under the table, with the names of the columns.
+  const kis = I.map((i) => A.cols[i]).filter((c) => c.ki),
+    prs = I.map((i) => A.cols[i]).filter((c) => c.pr),
+    air = !A.mark && vis.some((r) => r.ai);
+  $("kin").hidden = !(kis.length || prs.length || air);
+  $("kin").replaceChildren(
+    ...(kis.length || air
+      ? [
+          "Merket ",
+          kim(),
+          ": " +
+            [...kis.map((c) => c.h), ...(air ? ["rader"] : [])].join(", ") +
+            ". Laget eller koblet av KI (" +
+            MIXED +
+            ", desember 2026). Ikke validert. ",
+        ]
+      : []),
+    prs.length ? prs.map((c) => c.h).join(", ") + ": funnet av et program. Ikke validert." : "",
+  );
   head2(all, some);
   cols2();
   R.scrollTop = y;

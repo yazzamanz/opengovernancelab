@@ -44,16 +44,36 @@ def test_what_ai_made_says_so_in_words_with_the_model_and_the_date():
     kib = 'kib = (what, when, model) => el("span", { class: "kig" }, kiSign(what, when, model), el("small", { class: "kiw" }, kiWords(when, model))),'
     assert marks.count(kib) == 1
     assert sum(text.count("kiSign") for text in code.values()) == 2, "kiSign is defined once and used once, in kib"
-    # The drawing itself: in kiSign, in a row, and under the table.
-    drawn = {name: len(re.findall(r"\bkim\b\(", text)) for name, text in code.items() if re.search(r"\bkim\(", text)}
-    assert drawn == {"forslag.js": 1, "tabell.js": 2}
+    # The drawing itself: in kiSign, and in the table in a heading, in a row and in the words under it.
+    drawn = {name: len(re.findall(r"\bkim\(", text)) for name, text in code.items() if re.search(r"\bkim\(", text)}
+    assert drawn == {"forslag.js": 1, "tabell.js": 3}
     assert [name for name, text in code.items() if '"#kim"' in text or "#kim'" in text] == ["forslag.js"]
-    # The words under the table are there whenever a cell or a row has the sign.
-    assert "r.ai && !A.mark ? kim() : " in table and "c.ki && r.pay ? kib(" in table
-    assert table.count('$("kin").hidden') == 1
-    assert '$("kin").hidden = !(I.some((i) => A.cols[i].ki) || (!A.mark && vis.some((r) => r.ai)));' in table
-    assert '$("kin").replaceChildren("Det som er merket ", kim(), " er laget eller koblet av KI (" + MIXED + ", desember 2026). Ikke validert");' in table
+    # The words under the table are there whenever a heading or a row has the sign, and name the columns.
+    assert "c?.ki ? kim() : null" in table and "r.ai && !A.mark ? kim() : " in table
+    assert "kis = I.map((i) => A.cols[i]).filter((c) => c.ki)" in table and "air = !A.mark && vis.some((r) => r.ai);" in table
+    assert table.count('$("kin").hidden') == 1 and '$("kin").hidden = !(kis.length || prs.length || air);' in table
+    assert '". Laget eller koblet av KI (" + MIXED + ", desember 2026). Ikke validert. "' in table
+    assert '": funnet av et program. Ikke validert."' in table
     assert not [name for name, text in code.items() if name != "tabell.js" and '"kin"' in text]
+
+
+def test_a_column_ai_filled_keeps_its_mark_on_every_surface():
+    """A column is copied to other surfaces with what it says of itself. One whose explanation says that AI or a program made it, has the mark."""
+    for name in (n for n in PARTS if n.endswith(".js")):
+        code = _squeezed(_code(name))
+        assert not re.search(r"\b(?:ki|pr): (?:undefined|null|0|false)\b", code), name
+        for tip in re.finditer(r'tip: (?:"[^"]*"|[\w.()=>!]+(?: [\w.()=>!]+)*)(?: \+ (?:"[^"]*"|[\w.()=>!]+(?: [\w.()=>!]+)*))*', code):
+            mark = "ki: 1" if "KI har" in tip[0] else "pr: 1" if "et program har funnet" in tip[0] else ""
+            # The mark stands in the same braces as the explanation.
+            own = code[code.rfind("{", 0, tip.start()) : code.find("}", tip.end())]
+            assert mark in own, f"{name}: {tip[0][:90]}"
+
+
+def test_no_amount_or_count_is_written_into_a_sentence():
+    """A figure from a source comes from the data. What is left are limits the page itself sets, such as "minst 100"."""
+    for name in (n for n in PARTS if n.endswith(".js") and n != "sim_model.js"):
+        for text in re.findall(r'"((?:[^"\\]|\\.)*)"', _code(name)):
+            assert not re.search(r"\d ?(?:mrd|milliarder|millioner|TWh)|\b(?:elleve|seksten|halvparten er)\b|\bstørste enkelt|noen annen", text, re.I), f"{name}: {text[:90]}"
 
 
 def test_no_day_of_today_is_written_into_the_code():

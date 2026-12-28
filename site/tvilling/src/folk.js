@@ -142,7 +142,9 @@ function folkKpis() {
   return [
     [
       money(now.kr),
-      "koster elleve tjenester i " +
+      "koster " +
+        nf(FOLK.s.length) +
+        " tjenester i " +
         now.y +
         (k ? ", " + pct(first.kr, now.kr).replace("som", "likt med") + (pct(first.kr, now.kr) === "som" ? " 2026" : " siden 2026") : ""),
       P.map((p) => p.kr),
@@ -177,7 +179,9 @@ function folkLayout() {
   $("say").replaceChildren(
     el("b", {}, name + (rooms ? (A.sim ? ", tusen mennesker, " : " som tusen mennesker, ") : ", kostnad etter alder, ") + now.y),
     rooms
-      ? "Skatt på inntekt og formue mot elleve tjenester og pensjon. Moms, sykepenger og barnetrygd er ikke med." +
+      ? "Skatt på inntekt og formue mot " +
+          nf(FOLK.s.length) +
+          " tjenester og pensjon. Moms, sykepenger og barnetrygd er ikke med." +
           (now.y > 2026 ? " Stiplet: 2026." : "")
       : "Bredde: hvor mange. Høyde: hva én koster i året. Stiplet strek er 2026.",
   );
@@ -485,14 +489,14 @@ function drawRooms(f) {
           ["Koster i alt", money(KG) + cmp(KG, KG0)],
           ["I snitt for hver", krn(KG / ppl)],
           ...(G2 > 1e8 ? [["Pensjon og uføretrygd", money(G2) + cmp(G2, first.pen[k])]] : []),
-          ["Elleve tjenester", money(K)],
+          [nf(FOLK.s.length) + " tjenester", money(K)],
           ...now.rows
             .filter((x) => x.by[k] * x.v.one > K * 0.01)
             .sort((a, b) => b.by[k] * b.v.one - a.by[k] * a.v.one)
             .map((x) => [x.v.n, money(x.by[k] * x.v.one)]),
           [
             "Slik er pensjonen regnet",
-            "SSBs snitt av ytelser fra folketrygden for hver alder i 2025, ganget med hvor mange de er. SSB sier ikke i tabellen hvilke ytelser som er med. Summen, 454 mrd., svarer til alderspensjon og uføretrygd i statsbudsjettet. Tjenestepensjon er ikke med.",
+            "SSBs snitt av ytelser fra folketrygden for hver alder i 2025, ganget med hvor mange de er. SSB sier ikke i tabellen hvilke ytelser som er med. Tjenestepensjon er ikke med.",
           ],
           [
             "Ikke med",

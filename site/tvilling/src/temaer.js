@@ -91,8 +91,9 @@ function addAspects() {
       (x, r) => nf(x) + " " + use(r.i)[3],
       {
         wd: 150,
-        tip: "Den største gruppen som bruker en tjeneste loven regulerer, i 2026. SSBs brukertall, og bare for elleve store tjenester. Samme person kan være talt flere ganger på sykehus. KI har koblet lovene til tjenestene.",
+        tip: "Den største gruppen som bruker en tjeneste loven regulerer, i 2026. SSBs brukertall, og bare for noen store tjenester. Samme person kan være talt flere ganger på sykehus. KI har koblet lovene til tjenestene.",
         star: 1,
+        ki: 1,
       },
     ),
     num1(
@@ -107,10 +108,12 @@ function addAspects() {
         wd: 130,
         tip: "Endringen i den samme gruppen fram til 2040, hvis hver alder bruker tjenesten som i dag. SSBs framskriving.",
         star: 1,
+        ki: 1,
       },
     ),
     num1("Mulige plikter for kommuner", "Lover", (r) => (r.i == null ? null : KOM.duty[r.i] || null), 0, {
       wd: 140,
+      pr: 1,
       star: 1,
       tip: "Paragrafer der et program har funnet at en kommune skal gjøre noe. Ikke komplett, og ikke kontrollert av noen.",
     }),
@@ -167,7 +170,6 @@ function addAspects() {
             role: undefined,
             t: undefined,
             mo: undefined,
-            ki: undefined,
             off: 1,
             v: (r) => {
               const d = R(r);
@@ -210,11 +212,12 @@ function addAspects() {
       (x) => nf(x, x < 10 ? 1 : 0) + " mrd.",
       {
         star: 1,
+        ki: 1,
         wd: 140,
         tip: "Kommunenes netto driftsutgifter i året til hele regnskapsområdet tjenesten hører til, ikke bare tjenesten. KI har koblet tjenesten til området.",
       },
     ),
-    { h: "Regnskapsområde", g: "Økonomi", off: 1, star: 1, wd: 220, v: (r) => KOM.cost[slug.get(r)]?.[0] || "–" },
+    { h: "Regnskapsområde", g: "Økonomi", off: 1, star: 1, ki: 1, wd: 220, v: (r) => KOM.cost[slug.get(r)]?.[0] || "–" },
     num1(
       "Kommuner med skjema",
       "Demografi",
@@ -294,6 +297,7 @@ function addAspects() {
       0,
       {
         star: 1,
+        pr: 1,
         wd: 140,
         tip: "Paragrafer i lover og forskrifter departementet eier, der et program har funnet at en kommune skal gjøre noe. Ikke komplett, og ikke kontrollert.",
       },
@@ -306,10 +310,11 @@ function addAspects() {
       "Demografi",
       (r) => top(r)?.[1] ?? null,
       (x, r) => nf(x) + " " + top(r)[3],
-      { star: 1, off: 0, wd: 170, tip: docCols[0].tip },
+      { star: 1, ki: 1, off: 0, wd: 170, tip: docCols[0].tip },
     ),
     num1("Brukere til 2040", "Demografi", (r) => (top(r) ? (top(r)[2] / top(r)[1] - 1) * 100 : null), pc, {
       star: 1,
+      ki: 1,
       off: 0,
       wd: 130,
       tip: docCols[1].tip,
@@ -466,6 +471,7 @@ function addAspects() {
   );
   put3(
     kc("Tjenester på nettsiden", "Tjenester", (r, i) => P2[i].size || null, 0, {
+      ki: 1,
       wd: 118,
       tip: "Vi har lest nettsidene til " + nP + " kommuner. KI har koblet sidene til tjenestene. Ikke kontrollert.",
     }),
@@ -476,6 +482,7 @@ function addAspects() {
       g: "Tjenester",
       off: 1,
       wd: 150,
+      ki: 1,
       sv: 1,
       t: "cat",
       tip: "Har kommunen et skjema eller en nettside for tjenesten? Funnet hos " + nf(n) + " kommuner. «–» betyr ikke funnet.",

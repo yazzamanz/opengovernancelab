@@ -19,7 +19,7 @@ const T0 = Date.UTC(2014, 0, 1),
   };
 // "Today" is the day the laws in this build were read (om.json), and the reader's own day until that is known. Every "last year" and
 // "from today" on the page is counted from it. NY is the first of January the page looks towards: the next one, and in January the one just past.
-let TODAY, YA, Y5, Y10, Y20, NY;
+let TODAY, YA, Y5, Y10, Y20, NY, OLD; // OLD: what was last changed before it has stood for 30 years
 const NYW = () => say(NY),
   endOf = (more) => num(+iso(TODAY).slice(0, 4) + more + "-12-31"),
   setToday = (day) => {
@@ -27,6 +27,7 @@ const NYW = () => say(NY),
       back = (n) => num(new Date(Date.UTC(y - n, m - 1, d + 1)).toISOString().slice(0, 10));
     TODAY = num(day);
     [YA, Y5, Y10, Y20] = [1, 5, 10, 20].map(back);
+    OLD = num(y - 29 + "-01-01");
     NY = num((m === 1 ? y : y + 1) + "-01-01");
   };
 // Stortinget's session begins on the first weekday of October; the first of the month is near enough to draw from.

@@ -266,11 +266,13 @@ async function buildMin(c) {
       n2("Egne forskrifter", (r) => r.own ?? null, 0, { ...off, wd: 120 }),
       n2("Tjenester bak", (r) => (r.di != null ? (WIX?.by.get(r.di) || []).length || null : null), 0, {
         ...off,
+        ki: 1,
         wd: 120,
         tip: "Hvor mange tjenester som bygger på regelen.",
       }),
       n2("Mulige plikter", (r) => (r.di != null ? KOM.duty[r.di] || null : null), 0, {
         ...off,
+        pr: 1,
         wd: 120,
         tip: "Mulige plikter for kommuner som et program har funnet. Ikke kontrollert.",
       }),
@@ -430,7 +432,7 @@ async function buildMin(c) {
       },
       {
         id: "jan",
-        name: (L2) => nf(L2.length) + " regler endres innen 1. februar",
+        name: (L2) => nf(L2.length) + " regler endres før " + say(NY + 31),
         rows: (r) => r.kind === 3 && r.next != null && r.next <= NY + 30,
         fact: (L2) => nf(L2.length) + " lover og forskrifter bak kommunens tjenester har vedtatte endringer.",
         read: "Nettsider, skjemaer og vedtaksmaler kan bli utdaterte.",

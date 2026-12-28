@@ -57,7 +57,7 @@ function sixSurfaces() {
             ],
           ];
         })(),
-        [nf(rows.filter((r) => r.changed != null && r.changed < num("1997-01-01")).length), "er ikke endret på 30 år", null, "form"],
+        [nf(rows.filter((r) => r.changed != null && r.changed < OLD).length), "er ikke endret på 30 år", null, "form"],
       ];
     },
     actions: T.actions.filter((a) => ["bredt", "gamle", "nyttar"].includes(a.id)).map((a) => ({ ...a, found: null })),
@@ -352,7 +352,7 @@ function sixSurfaces() {
         rows: (r) => r.kind === 0,
         fact: () => "KI har gått gjennom " + nf(lab.length) + " paragrafer for spørsmålet: " + SIX.lab.q,
         read: "Huset kan godkjennes én gang for hele landet. Tomten må kommunen fortsatt vurdere hver gang.",
-        ask: "Les de fire utkastene, og skriv dem om til de er slik du vil ha dem.",
+        ask: "Les utkastene, og skriv dem om til de er slik du vil ha dem.",
       },
       {
         id: "stor",
@@ -526,7 +526,7 @@ function sixSurfaces() {
       { h: "Årsverk", n: 1, v: (r) => r.fte ?? null, f: (r) => (r.fte ? nf(r.fte) : "–") },
       { h: "Lover", n: 1, v: (r) => r.laws },
       { h: "Forskrifter", n: 1, v: (r) => r.regs },
-      { h: "Tjenester", n: 1, off: 1, v: (r) => r.svcs },
+      { h: "Tjenester", n: 1, ki: 1, off: 1, v: (r) => r.svcs },
       { h: "Feil funnet av KI", n: 1, off: 1, v: (r) => r.faults },
     ],
     sort: 0,
@@ -674,8 +674,8 @@ function sixSurfaces() {
         {
           id: "gamle",
           name: (L) => nf(L.length) + (L.length === 1 ? " forskrift" : " forskrifter") + " er ikke endret på 30 år",
-          rows: (r) => r.kind === 1 && r.changed != null && r.changed < num("1997-01-01"),
-          fact: (L) => nf(L.length) + " av " + nf(d.regs) + " forskrifter ble laget eller sist endret før 1997.",
+          rows: (r) => r.kind === 1 && r.changed != null && r.changed < OLD,
+          fact: (L) => nf(L.length) + " av " + nf(d.regs) + " forskrifter ble laget eller sist endret før " + iso(OLD).slice(0, 4) + ".",
           read: "Noen er trolig fullført eller ute av bruk.",
           ask: "Gå gjennom dem samlet, og opphev dem som ikke trengs.",
         },
@@ -922,7 +922,9 @@ function simSurface() {
     lists: () => [],
     mark: [
       "Bygger på antakelser fra KI",
-      "Tallene fra i dag er kildenes. Hvordan det går videre, regnes ut av modellen, og 32 av antakelsene i den er laget av KI.",
+      "Tallene fra i dag er kildenes. Hvordan det går videre, regnes ut av modellen, og " +
+        nf(SIX.sim.assumptions.length) +
+        " av antakelsene i den er laget av KI.",
       "27. desember 2026",
     ],
     actions: [

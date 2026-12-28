@@ -247,7 +247,7 @@ function drawWeave() {
     el(
       "b",
       {},
-      kib("KI har koblet de elleve tjenestene til lovene. Tallene er SSBs, og lovene er Lovdatas."),
+      kib("KI har koblet tjenestene til lovene. Tallene er SSBs, og lovene er Lovdatas."),
       "Fra behov til lov, " + name + ", " + now.y,
     ),
     "Folk etter alder, tjenestene de trenger, lovene bak og departementet med ansvaret. Bredden er kroner.",

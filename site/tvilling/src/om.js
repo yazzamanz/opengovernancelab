@@ -135,28 +135,6 @@ function omBody(t) {
       "div",
       { class: "omc" },
       [
-        [
-          "send",
-          "E-post",
-          el("a", { href: "mailto:" + OMAIL }, OMAIL),
-          el(
-            "button",
-            {
-              type: "button",
-              class: "btn",
-              onclick: async (e) => {
-                const k = e.currentTarget;
-                try {
-                  await navigator.clipboard.writeText(OMAIL);
-                  k.textContent = "Kopiert";
-                } catch {
-                  k.textContent = "Marker og kopier";
-                }
-              },
-            },
-            "Kopier",
-          ),
-        ],
         ["aud", "LinkedIn", out(LINKIN, "Jan Eivind Raa Danielsen")],
         ["insta", "Instagram", out("https://www.instagram.com/yazzamanz/", "@yazzamanz")],
         ["link", "GitHub", out(REPO2, "yazzamanz/opengovernancelab")],

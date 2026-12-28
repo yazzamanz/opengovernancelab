@@ -105,7 +105,7 @@ function oilSurface() {
       name: "Olje og gass",
       title: "Hvor mye olje og gass er igjen, og hvor?",
       about: "Sirklene er felt på norsk sokkel. Spill av fra 1971 for å se produksjonen vokse fram og flytte seg.",
-      src: "Sokkeldirektoratet, faktasidene, lest 28. desember 2026. Reserver er det en regner med å få opp fra felt som er vedtatt utbygd. Funn som ikke er vedtatt, og det som ikke er funnet, er ikke med. Kart: © Kartverket (N1000). Nabolandene: Natural Earth.",
+      src: "Sokkeldirektoratet, faktasidene. Reserver er det en regner med å få opp fra felt som er vedtatt utbygd. Funn som ikke er vedtatt, og det som ikke er funnet, er ikke med. Kart: © Kartverket (N1000). Nabolandene: Natural Earth.",
       rows,
       kinds: [
         ["I produksjon", "guide"],
@@ -469,7 +469,9 @@ function kommuneSurface() {
           fact: (L) =>
             "I " +
             nf(L.length) +
-            " av 357 kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det " +
+            " av " +
+            nf(rows.filter((r) => r.level === "k").length) +
+            " kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det " +
             nf(rows.filter((r) => r.level === "k" && K.m.old[r.code]["2026"] >= 12).length || "ingen") +
             ".",
           read: "Flere trenger hjelp, og færre kan gi den. Grensen på 12 prosent er KIs valg.",

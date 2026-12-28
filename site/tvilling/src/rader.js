@@ -217,6 +217,7 @@ function addAlts() {
       tip: c.tip,
       star: c.star,
       ki: c.ki,
+      pr: c.pr,
       v: (r) => (q(r) ? q(r).v(r.o) : c.n ? null : "–"),
       f: (r) => {
         const z = q(r);
@@ -317,9 +318,9 @@ function addAlts() {
       actions: [
         {
           id: "jan",
-          name: (L2) => nf(L2.length) + (L2.length === 1 ? " regel" : " regler") + " endres innen 1. februar",
+          name: (L2) => nf(L2.length) + (L2.length === 1 ? " regel" : " regler") + " endres før " + say(NY + 31),
           rows: (r) => r.kind < 2 && r.next != null && r.next <= NY + 30,
-          fact: (L2) => nf(L2.length) + " lover og forskrifter i utvalget har vedtatte endringer før 1. februar 2027.",
+          fact: (L2) => nf(L2.length) + " lover og forskrifter i utvalget har vedtatte endringer før " + say(NY + 31) + ".",
           read: "Veiledere, skjemaer og nettsider må stemme fra første dag.",
           ask: "Sjekk tjenestene og skjemaene som bygger på dem.",
         },
@@ -334,8 +335,8 @@ function addAlts() {
         {
           id: "gamle",
           name: (L2) => nf(L2.length) + (L2.length === 1 ? " forskrift" : " forskrifter") + " er ikke endret på 30 år",
-          rows: (r) => r.kind === 1 && r.changed != null && r.changed < num("1997-01-01"),
-          fact: (L2) => nf(L2.length) + " forskrifter i utvalget ble laget eller sist endret før 1997.",
+          rows: (r) => r.kind === 1 && r.changed != null && r.changed < OLD,
+          fact: (L2) => nf(L2.length) + " forskrifter i utvalget ble laget eller sist endret før " + iso(OLD).slice(0, 4) + ".",
           read: "Noen kan være fullført eller ute av bruk. Det vet vi ikke.",
           ask: "Spør departementet hvilke som fortsatt trengs.",
         },
@@ -775,7 +776,6 @@ function drawBills() {
 /* ---- About the project, the data, how to contribute and who to write to, in one window. And the reader's report. ---- */
 const REPO2 = "https://github.com/yazzamanz/opengovernancelab",
   LINKIN = "https://www.linkedin.com/in/danielsenconsulting",
-  OMAIL = "DanielsenDigital@gmail.com",
   LIVE = "https://forvaltningstvilling.no";
 const SRC2 = [
   [

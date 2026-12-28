@@ -100,7 +100,7 @@ const makeMeas = () =>
         "Rammetilskudd fra staten 2027, millioner kroner",
         "mill. kr",
         0,
-        "Til sammen 219 milliarder kroner til kommunene.",
+        "Det staten har satt av til kommunen.",
         [
           "Rundskriv H-3/26, vedlegg 1",
           "https://www.regjeringen.no/no/dokumenter/rundskriv-h-326-statsbudsjettet-for-2027-det-okonomiske-opplegget-for-kommuner-og-fylkeskommuner/id3198347/",

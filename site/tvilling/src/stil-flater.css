@@ -2878,3 +2878,9 @@ td .kiw,
   display: block;
   margin-top: 5px;
 }
+th .kim {
+  flex: none;
+  width: 20px;
+  height: 13px;
+  margin-right: 5px;
+}

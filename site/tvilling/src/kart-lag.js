@@ -7,7 +7,7 @@ const OVER = [
         "oil",
         "Olje og gass",
         ["Sokkeldirektoratet", "https://factpages.sodir.no/"],
-        () => "Staten regner med 604 milliarder kroner fra olje og gass i 2027. Sirklene er det som er igjen i feltene.",
+        () => "Sirklene er det som er igjen i feltene.",
         ["oil"],
       ],
       [
@@ -22,15 +22,14 @@ const OVER = [
         "wind",
         "Vindkraftverk",
         ["NVE", "https://www.nve.no/energi/energisystem/vindkraft/"],
-        (L) => nf(L.filter((o) => !o.plan).length) + " kraftverk, og ett under bygging. Avgiften gir staten 395 millioner kroner i 2027.",
+        (L) => nf(L.filter((o) => !o.plan).length) + " kraftverk, og " + nf(L.filter((o) => o.plan).length) + " under bygging.",
         ["wind"],
       ],
       [
         "grid",
         "Strømnettet",
         ["NVE. Kraftutveksling: Statnett", "https://www.statnett.no/for-aktorer-i-kraftbransjen/tall-og-data-fra-kraftsystemet/"],
-        () =>
-          "De største linjene og sjøkablene. Hittil i 2026 har Norge solgt 5 TWh mer strøm til utlandet enn vi har kjøpt. Trykk på en linje for å se spenningen.",
+        () => "De største linjene og sjøkablene. Trykk på en linje for å se spenningen.",
         ["prod", "use", "hus", "ind", "pet"],
       ],
       [
@@ -38,7 +37,7 @@ const OVER = [
         "Overskudd og underskudd av strøm",
         ["SSB, tabell 14092 og 14093. Områdene: NVE", "https://www.ssb.no/statbank/table/14093"],
         () =>
-          "Hva de fem områdene laget og brukte fra desember 2025 til november 2026. Blått lager mer enn det bruker. Oransje bruker mer.",
+          "Hva hvert område laget og brukte de siste tolv månedene SSB har tall for. Blått lager mer enn det bruker. Oransje bruker mer.",
         [],
       ],
     ],
@@ -46,15 +45,7 @@ const OVER = [
   [
     "Fisk og hav",
     [
-      [
-        "farm",
-        "Fiskeoppdrett",
-        FD,
-        (L) =>
-          nf(L.length) +
-          " steder. Grensene viser produksjonsområdene med trafikklys. Avgiften på oppdrettsfisk gir staten 1,6 milliarder kroner i 2027.",
-        ["farm"],
-      ],
+      ["farm", "Fiskeoppdrett", FD, (L) => nf(L.length) + " steder. Grensene viser produksjonsområdene med trafikklys.", ["farm"]],
       ["fish", "Fiskeplasser", FD, (L) => nf(L.length) + " plasser langs kysten, slik fiskerne har tegnet dem inn.", []],
       [
         "gear",
@@ -695,7 +686,7 @@ function lagBody(o) {
       o.facts.map(([a, b]) => el("li", {}, el("span", { class: "soft" }, a + ": "), b)),
     ),
     ...(o.mon ? [el("h3", {}, "Når på året"), months(o.mon)] : []),
-    ...(o.series && Math.max(...o.series.v) > 0 ? [el("h3", {}, "Produksjon 1971–2025"), curve(o.series)] : []),
+    ...(o.series && Math.max(...o.series.v) > 0 ? [el("h3", {}, "Produksjon år for år"), curve(o.series)] : []),
     el("div", { class: "acts" }, out(o.link || src[1], src[0])),
   ];
 }

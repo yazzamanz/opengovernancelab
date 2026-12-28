@@ -74,16 +74,16 @@ function surfaces() {
   const inP = (r, s) => r.hits.some((h) => h >= s.from && h <= s.t),
     depCol = { h: "Departement", v: (r) => depName(r.dep) },
     inCount = (rows, s) => rows.reduce((n, r) => n + (inP(r, s) ? 1 : 0), 0);
-  const yi = (y) => clamp(y - 2014, 0, 13),
+  const yi = (y) => clamp(y - B.years[0], 0, B.years.length - 1),
     year = (t) => new Date(T0 + t * 864e5).getUTCFullYear(),
     B = DATA.money,
     total = (o, k) => Object.values(o).reduce((n, a) => n + a[k], 0);
   const perYear = (rows) => {
-    const a = Array(13).fill(0);
+    const a = Array(+iso(TODAY).slice(0, 4) - B.years[0] + 1).fill(0);
     rows.forEach((r) =>
       r.hits.forEach((h) => {
-        const y = year(h) - 2014;
-        if (y >= 0 && y < 13) a[y]++;
+        const y = year(h) - B.years[0];
+        if (y >= 0 && y < a.length) a[y]++;
       }),
     );
     return a;
@@ -282,12 +282,12 @@ function surfaces() {
           ],
           [
             nf(total(B.aout, k)) + " mrd. kr",
-            "går ut av statsbudsjettet i " + (2014 + k),
+            "går ut av statsbudsjettet i " + B.years[k],
             B.years.map((_, q) => total(B.aout, q)),
             "out",
             k,
           ],
-          [nf(B.ain.fund[k]) + " mrd. kr", "hentes fra oljefondet i " + (2014 + k), B.ain.fund, "in", k],
+          [nf(B.ain.fund[k]) + " mrd. kr", "hentes fra oljefondet i " + B.years[k], B.ain.fund, "in", k],
           ...(() => {
             const e = euAt(s.from, s.t),
               at = Math.max(0, e.y1 - e.y0);
@@ -339,6 +339,7 @@ function surfaces() {
         { h: "Veiledere", n: 1, wd: 118, v: (r) => under(r, 2) || null },
         {
           h: "Tjenester",
+          ki: 1,
           n: 1,
           wd: 118,
           v: (r) => {
@@ -406,8 +407,9 @@ function surfaces() {
         {
           id: "gamle",
           name: (L) => nf(L.length) + " forskrifter er ikke endret på 30 år",
-          rows: (r) => r.kind === 1 && r.changed != null && r.changed < num("1997-01-01"),
-          fact: (L) => nf(L.length) + " forskrifter som fortsatt ligger hos Lovdata, ble laget eller sist endret før 1997.",
+          rows: (r) => r.kind === 1 && r.changed != null && r.changed < OLD,
+          fact: (L) =>
+            nf(L.length) + " forskrifter som fortsatt ligger hos Lovdata, ble laget eller sist endret før " + iso(OLD).slice(0, 4) + ".",
           read: "Mange kan være fullført eller ute av bruk. Det gjør regelverket større enn det trenger å være.",
           ask: "Be departementet si hvilke som fortsatt trengs. Vi vet ikke om de er i bruk.",
         },
@@ -417,7 +419,7 @@ function surfaces() {
           rows: (r) => r.hits.includes(NY),
           span: [YA, NY + 30],
           fact: (L) => nf(L.length) + " lover og forskrifter har vedtatte endringer som gjelder fra " + NYW() + ".",
-          read: topDay ? "Det er den største enkeltdagen framover i dataene." : "Mange regler skifter samtidig ved årsskiftet.",
+          read: topDay ? "Ingen annen dag framover i dataene har så mange." : "Mange regler skifter samtidig ved årsskiftet.",
           ask: "Filtrer på departementet ditt, og merk det som angår dere.",
         },
         {
@@ -447,7 +449,15 @@ function surfaces() {
                   " milliarder til drift."
               : "Det er driften av de " +
                   depN() +
-                  " departementene i 2027. Nesten halvparten er Utenriksdepartementet, som driver ambassadene. Etatene under har " +
+                  " departementene i 2027. " +
+                  (() => {
+                    const [n, x] = Object.entries(DATA.depadm).sort((a, b) => b[1][1] - a[1][1])[0],
+                      all = Object.values(DATA.depadm).reduce((m, y) => m + y[1], 0);
+                    return (
+                      n + " står for " + nf((x[1] / all) * 100) + " prosent" + (n.startsWith("Utenriks") ? ", med ambassadene. " : ". ")
+                    );
+                  })() +
+                  "Etatene under har " +
                   nf(Object.values(DATA.depadm).reduce((n, x) => n + x[3] - x[1], 0) / 1000) +
                   " milliarder til drift. Velg et departement for å se tallene der.";
           },
@@ -751,7 +761,12 @@ function surfaces() {
         ...ys.filter((y) => r.years[y]).map((y) => [y, nf(r.years[y][0], 1) + " mrd. kr, " + nf(r.years[y][1]) + " årsverk"]),
       ],
       lists: (r) => [["Andre yrker i gruppen", ocRows.filter((x) => x.group === r.group && x !== r).sort((a, b) => b.size - a.size)]],
-      mark: ["KI har sortert yrkene", "KI har plassert hvert yrke i en gruppe. Lønn og årsverk er SSBs egne tall.", "27. desember 2026"],
+      mark: [
+        "KI har sortert yrkene",
+        "KI har plassert hvert yrke i en gruppe. Lønn og årsverk er SSBs egne tall.",
+        "27. desember 2026",
+        OPUS,
+      ],
       actions: [
         {
           id: "storst",
