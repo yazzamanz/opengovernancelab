@@ -830,7 +830,7 @@ function menu(c, at) {
     const quick = day
       ? [
           ["Siste år", YA, TODAY],
-          ["Siste 5 år", num("2021-12-29"), TODAY],
+          ["Siste 5 år", Y5, TODAY],
           ["Før 2000", null, num("1999-12-31")],
           ["Kommer", TODAY + 1, null],
         ]

@@ -16,11 +16,22 @@ const T0 = Date.UTC(2014, 0, 1),
   say = (d) => {
     const x = new Date(T0 + d * 864e5);
     return x.getUTCDate() + ". " + M[x.getUTCMonth()] + " " + x.getUTCFullYear();
-  },
-  TODAY = num("2026-12-28"),
-  YA = num("2025-12-29"),
-  Y20 = num("2006-12-29"),
-  Y10 = num("2016-12-29");
+  };
+// "Today" is the day the laws in this build were read (om.json), and the reader's own day until that is known. Every "last year" and
+// "from today" on the page is counted from it. NY is the first of January the page looks towards: the next one, and in January the one just past.
+let TODAY, YA, Y5, Y10, Y20, NY;
+const NYW = () => say(NY),
+  endOf = (more) => num(+iso(TODAY).slice(0, 4) + more + "-12-31"),
+  setToday = (day) => {
+    const [y, m, d] = day.split("-").map(Number),
+      back = (n) => num(new Date(Date.UTC(y - n, m - 1, d + 1)).toISOString().slice(0, 10));
+    TODAY = num(day);
+    [YA, Y5, Y10, Y20] = [1, 5, 10, 20].map(back);
+    NY = num((m === 1 ? y : y + 1) + "-01-01");
+  };
+// Stortinget's session begins on the first weekday of October; the first of the month is near enough to draw from.
+const sessionOf = () => num((+iso(TODAY).slice(5, 7) < 10 ? +iso(TODAY).slice(0, 4) - 1 : iso(TODAY).slice(0, 4)) + "-10-01");
+setToday(new Date().toISOString().slice(0, 10));
 const KIND = [
     ["Lov", "law"],
     ["Forskrift", "reg"],
@@ -36,11 +47,8 @@ const KIND = [
   out = (u, w) => el("a", { href: u, target: "_blank", rel: "noopener" }, w + " ↗");
 let DATA, DEP;
 let ABOUT = null; // om.json: what the build could not fetch, and the day the laws were read
-const depName = (i) =>
-  i < 0
-    ? "Uten departement"
-    : DEP[i] +
-      (/ministeren|Stortinget/.test(DEP[i]) ? "" : DEP[i].endsWith("s") || /ings$/.test(DEP[i]) ? "departementet" : "departementet");
+const depN = () => DEP.filter((n) => !/ministeren|Stortinget/.test(n)).length;
+const depName = (i) => (i < 0 ? "Uten departement" : DEP[i] + (/ministeren|Stortinget/.test(DEP[i]) ? "" : "departementet"));
 const hrefs = (d) =>
   d[1] < 2
     ? [

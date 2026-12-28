@@ -165,10 +165,14 @@ const QS = {
       n: "Nye regler",
       t: "Hvilke tjenester får nye regler 1. januar?",
       who: "Juss og internkontroll",
-      a: "Bare tjenester der minst én regel endres 1. januar 2027. Sjekk tekst, skjema og rutiner for dem dere har ansvar for.",
+      get a() {
+        return "Bare tjenester der minst én regel endres " + NYW() + ". Sjekk tekst, skjema og rutiner for dem dere har ansvar for.";
+      },
       view: "Område",
       focus: ["nyttar"],
-      span: ["2025-12-29", "2027-01-31"],
+      get span() {
+        return [iso(YA), iso(NY + 30)];
+      },
       sort: "Regler",
       cols: ["Område", "Hvem gir den", "Regler", "Regler sist endret", "Viktigste lov", "Kommuner med skjema", "Utfører", "Departement"],
     },
@@ -259,7 +263,9 @@ const QS = {
       a: "Forskrifter som ikke er endret på 30 år. De eldste står øverst. Spør departementet om de fortsatt trengs.",
       view: "Departement",
       focus: ["gamle"],
-      span: ["2016-12-29", "2026-12-28"],
+      get span() {
+        return [iso(Y10), iso(TODAY)];
+      },
       sort: "Sist endret",
       asc: 1,
       cols: ["Sist endret", "Ord", "Tjenester", "Skjemaer", "Kommuner som bruker den", "Veiledere", "Departement"],
@@ -272,17 +278,23 @@ const QS = {
       n: "Det som kommer",
       t: "Hva begynner å gjelde 1. januar?",
       who: "Juss og internkontroll",
-      a: "Vedtatte endringer som begynner å gjelde 1. januar 2027. Finn dem som angår dere, og si fra i tide.",
+      get a() {
+        return "Vedtatte endringer som begynner å gjelde " + NYW() + ". Finn dem som angår dere, og si fra i tide.";
+      },
       view: "Departement",
       focus: ["nyttar"],
-      span: ["2026-12-28", "2027-03-01"],
+      get span() {
+        return [iso(TODAY), iso(NY + 59)];
+      },
       sort: "Dag",
       cols: ["Hva skjer", "Type", "Tjenester", "Skjemaer", "Største brukergruppe", "Kommuner som bruker den", "Departement", "Dag"],
       act: ["nyttar"],
     },
     {
       id: "ti",
-      span: ["2016-12-29", "2026-12-28"],
+      get span() {
+        return [iso(Y10), iso(TODAY)];
+      },
       n: "Siste ti år",
       t: "Hvor ofte endres lovene, og hvem endrer dem?",
       who: "Stortingspolitikk",
@@ -332,7 +344,11 @@ const QS = {
       n: "Penger",
       t: "Hvor går pengene, og hvem får dem?",
       who: "Statlig styring",
-      a: "De 16 departementene med budsjettet for 2027. Velg ett for å se pengene, reglene og tjenestene det har ansvar for.",
+      get a() {
+        return (
+          "De " + depN() + " departementene med budsjettet for 2027. Velg ett for å se pengene, reglene og tjenestene det har ansvar for."
+        );
+      },
       view: "Penger",
       sort: "Budsjett 2027",
       cols: [
@@ -422,7 +438,8 @@ function qRail() {
   const now = qOf();
   $("ttl").textContent = now.t;
   $("abt").hidden = false;
-  $("abt").replaceChildren(el("b", {}, now.who + ". "), now.a);
+  // The questions and the advice in them are written by AI, so they say so like everything else it wrote.
+  $("abt").replaceChildren(el("b", {}, now.who + ". "), now.a, el("small", { class: "kiw" }, kiWords("28. desember 2026")));
   b.className = "qn" + (L.length % 3 ? "" : " odd") + (L.length % 2 ? " odd" : "");
   b.replaceChildren(
     ...L.map((q) => {

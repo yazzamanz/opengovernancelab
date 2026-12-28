@@ -39,7 +39,7 @@ const STORE = "lovgraf.tvilling-valg",
           ...(A.clk === "folk"
             ? [["20 år", num("2026-12-31"), num("2046-12-31")]]
             : A.clk
-              ? [["Siste 10 år", num("2016-12-31"), num("2026-12-31")]]
+              ? [["2016–2026", num("2016-12-31"), num("2026-12-31")]]
               : []),
           [A.yearly[0] + "–" + A.yearly.at(-1), A.min, A.max],
           ...(A.clk === "folk"
@@ -47,7 +47,7 @@ const STORE = "lovgraf.tvilling-valg",
             : A.clk === "work"
               ? [
                   ["Målt, til 2025", A.min, num("2025-12-31")],
-                  ["Fra i dag", num("2026-12-31"), A.max],
+                  ["Fra 2026", num("2026-12-31"), A.max],
                 ]
               : []),
         ]
@@ -79,8 +79,8 @@ const STORE = "lovgraf.tvilling-valg",
                   ["Siste 10 år", Y10, TODAY],
                   ["Siste 20 år", Y20, TODAY],
                   ["Siste 12 måneder", YA, TODAY],
-                  ["Siste 5 år", num("2021-12-29"), TODAY],
-                  ["Det som kommer", TODAY, num("2027-12-31")],
+                  ["Siste 5 år", Y5, TODAY],
+                  ["Det som kommer", TODAY, endOf(1)],
                 ],
   shownCols = () =>
     !moneyOnly() && S.ord
@@ -97,7 +97,6 @@ try {
 if (store.v !== 8) {
   store.s = {};
   store.qs = {};
-  for (const k in store.s) for (const q of ["from", "to", "t", "per", "loop"]) delete store.s[k][q];
   store.v = 8;
   delete store.tid;
   delete store.norail;
@@ -129,12 +128,36 @@ const fresh = () => ({
   focus: new Set(),
   cols: new Set(A.cols.map((c, i) => (c.off ? -1 : i)).filter((i) => i >= 0)),
 });
-// Where the figures are from and when they were fetched stands in words under them; the rest of it opens below.
-const readOn = () => (ABOUT?.law_read_to ? say(num(ABOUT.law_read_to)) : "28. desember 2026");
+// Where the figures are from and when they were read stands in words under them; the rest of it opens below.
+// om.json has the day for each source. A source without one is named as such: the page never guesses a day.
+const READ = [
+    ["lovdata", "Lovdata", /Lovdata|Lovtidend/, () => ABOUT.law_read_to],
+    ["ssb", "SSB", /SSB/],
+    ["stortinget", "Stortinget", /Storting/],
+    ["dfo", "DFØ", /DFØ/],
+    ["regjeringen", "regjeringen.no", /regjeringen\.no/],
+    ["skjemaer", "Oppgaveregisteret", /Oppgaveregisteret/],
+    ["tjenester", "nettsidene", /nettsider/],
+    ["utenfor", "kartene og de andre registrene", /Sokkeldirektoratet|KS Digital|NVE/, () => ABOUT.outside_read_on],
+  ],
+  readOn = (words) => {
+    if (!ABOUT) return "";
+    const R = READ.filter((r) => r[2].test(words)).map((r) => [r[1], ABOUT.read_on?.[r[0]] || r[3]?.() || null]),
+      on = R.flatMap((r) => r[1] || []).sort(),
+      not = R.filter((r) => !r[1]).map((r) => r[0]);
+    return [
+      on.length ? "Hentet " + (on[0] === on.at(-1) ? "" : say(num(on[0])) + " til ") + say(num(on.at(-1))) + "." : "",
+      not.length || !R.length
+        ? "Vi mangler dato for når opplysningene " + (not.length ? "fra " + not.join(" og ") + " " : "") + "ble hentet."
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
 function sources() {
-  const first = A.src.match(/^.*?\.(?= |$)/)?.[0] || A.src;
-  $("kfrom").textContent = (/ (er|bygger|har) |:/.test(first) ? "" : "Kilder: ") + first + " Hentet " + readOn() + ".";
-  const gone = [...new Set((ABOUT?.missing || []).map((m) => m.what))];
+  const first = A.src.match(/^.*?\.(?= |$)/)?.[0] || A.src,
+    gone = ABOUT ? [...new Set((ABOUT.missing || []).map((m) => m.what))] : ["Opplysninger om når dataene ble hentet"];
+  $("kfrom").textContent = (/ (er|bygger|har) |:/.test(first) ? "" : "Kilder: ") + first + " " + readOn(A.src);
   $("gone").hidden = !gone.length;
   $("gone").textContent = "Mangler akkurat nå: " + gone.join("; ") + ".";
   $("src").textContent =
@@ -270,11 +293,11 @@ function open(id, clean) {
       one = (o.dep || []).length === 1;
     if (A.dept && (!one || o.dep[0] !== A.name)) {
       o.dep = [A.name];
-      store.flt.Forvaltningen = o;
+      (store.flt ||= {}).Forvaltningen = o;
       fltOk.on = null;
     } else if (A.id === "departement" && one) {
       delete o.dep;
-      store.flt.Forvaltningen = o;
+      (store.flt ||= {}).Forvaltningen = o;
       if (!Object.keys(o).length) delete store.flt.Forvaltningen;
       fltOk.on = null;
     }
@@ -438,16 +461,7 @@ function rail() {
                     class: "f",
                     id: "home",
                     onchange: (e) => {
-                      return lockTo(e.target.value.slice(1));
-                      const r = KS.rows.find((x) => x.id === HOME);
-                      if (r) {
-                        if (GEO().measure().level === "b") setMeasure("old");
-                        sel = null;
-                        choose(r);
-                      }
-                      if (A.kpis) figures();
-                      keep();
-                      wake();
+                      lockTo(e.target.value.slice(1));
                     },
                   },
                   el("option", { value: "" }, "Velg kommune"),
@@ -534,12 +548,10 @@ function apply() {
 }
 function narrow(jump) {
   const q = S.q.toLowerCase();
-  const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
-    at = -1;
+  const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null;
   vis = base.filter(
     (r) =>
       (!F || F.has(r)) &&
-      (at < 0 || (r.places && r.places.has(at))) &&
       (!q || r.name.toLowerCase().includes(q) || (r.area || "").toLowerCase().includes(q) || (r.who || "").toLowerCase().includes(q)) &&
       (S.only !== "lit" || lit(r)) &&
       (S.only !== "checked" || checked.has(r.id)) &&

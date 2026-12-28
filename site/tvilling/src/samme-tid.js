@@ -431,7 +431,7 @@ async function buildMin(c) {
       {
         id: "jan",
         name: (L2) => nf(L2.length) + " regler endres innen 1. februar",
-        rows: (r) => r.kind === 3 && r.next != null && r.next <= num("2027-01-31"),
+        rows: (r) => r.kind === 3 && r.next != null && r.next <= NY + 30,
         fact: (L2) => nf(L2.length) + " lover og forskrifter bak kommunens tjenester har vedtatte endringer.",
         read: "Nettsider, skjemaer og vedtaksmaler kan bli utdaterte.",
         ask: "Fordel dem på dem som har ansvaret, og sjekk egne forskrifter først.",

@@ -2874,3 +2874,7 @@ td .kiw,
   border-radius: 6px;
   font-size: 13.5px;
 }
+#abt .kiw {
+  display: block;
+  margin-top: 5px;
+}

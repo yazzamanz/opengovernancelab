@@ -830,7 +830,7 @@ const WT2 = {
         facts: [
           ["Eier", "KS Digital"],
           ["Status", s.dev ? "Under utvikling" : "KS Digital tilbyr den"],
-          ["Lest", dn("2026-12-28")],
+          ["Lest", ABOUT?.outside_read_on ? dn(ABOUT.outside_read_on) : "Dato mangler"],
         ],
         go,
         raw: { ks: s },

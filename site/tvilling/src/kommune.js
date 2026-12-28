@@ -276,7 +276,7 @@ function deskDraw() {
     nyt = all.filter((d) =>
       comeBy()
         .get(d)
-        .some((x) => x <= num("2027-01-31")),
+        .some((x) => x <= NY + 30),
     ),
     near = nyt.length ? nyt : all,
     op = (k, tab) => openWin({ t: "tema", k, c, tab }),

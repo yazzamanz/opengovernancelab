@@ -49,7 +49,9 @@ function omBody(t) {
   if (t === "data")
     return [
       p(
-        "Alt innhold bygger på åpne kilder, hentet i desember 2026. Opplysningene oppdateres når en ny versjon legges ut, ikke fortløpende.",
+        "Alt innhold bygger på åpne kilder. " +
+          (ABOUT?.law_read_to ? "Lovene er lest " + say(num(ABOUT.law_read_to)) + ". " : "") +
+          "Opplysningene oppdateres når en ny versjon legges ut, ikke fortløpende.",
       ),
       el(
         "ul",
@@ -818,6 +820,7 @@ function setDay() {
     return;
   }
   ABOUT = await aboutFile;
+  if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);
   DEP = DATA.dep;
   U = surfaces().filter((u) => u.id !== "administrasjon");
   U.push(kommuneSurface());

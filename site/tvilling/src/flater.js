@@ -238,8 +238,10 @@ function surfaces() {
         };
       }),
     );
-  const NYN = evRows.filter((r) => !r.wait && r.changed === num("2027-01-01")).length,
-    NY = num("2027-01-01"),
+  // Said only while it is so: these two rest on the days in the data, and a later build has other days.
+  const perDay = DATA.coming.reduce((m, c) => (c[0] > TODAY && m.set(c[0], (m.get(c[0]) || 0) + 1), m), new Map()),
+    topDay = (perDay.get(NY) || 0) > 0 && Math.max(...perDay.values()) === perDay.get(NY);
+  const NYN = evRows.filter((r) => !r.wait && r.changed === NY).length,
     lastYear = (r) => r.hits.filter((h) => h >= YA && h <= TODAY).length,
     often = {};
   evRows.forEach((r) => {
@@ -413,9 +415,9 @@ function surfaces() {
           id: "nyttar",
           name: (L) => nf(L.length) + " lover og forskrifter endres 1. januar",
           rows: (r) => r.hits.includes(NY),
-          span: [YA, num("2027-01-31")],
-          fact: (L) => nf(L.length) + " lover og forskrifter har vedtatte endringer som gjelder fra 1. januar 2027.",
-          read: "Det er den største enkeltdagen framover i dataene.",
+          span: [YA, NY + 30],
+          fact: (L) => nf(L.length) + " lover og forskrifter har vedtatte endringer som gjelder fra " + NYW() + ".",
+          read: topDay ? "Det er den største enkeltdagen framover i dataene." : "Mange regler skifter samtidig ved årsskiftet.",
           ask: "Filtrer på departementet ditt, og merk det som angår dere.",
         },
         {
@@ -443,7 +445,9 @@ function surfaces() {
                   " Etatene under har " +
                   nf((o[3] - o[1]) / 1000, 1) +
                   " milliarder til drift."
-              : "Det er driften av de 16 departementene i 2027. Nesten halvparten er Utenriksdepartementet, som driver ambassadene. Etatene under har " +
+              : "Det er driften av de " +
+                  depN() +
+                  " departementene i 2027. Nesten halvparten er Utenriksdepartementet, som driver ambassadene. Etatene under har " +
                   nf(Object.values(DATA.depadm).reduce((n, x) => n + x[3] - x[1], 0) / 1000) +
                   " milliarder til drift. Velg et departement for å se tallene der.";
           },
@@ -458,8 +462,10 @@ function surfaces() {
       name: "Lovendringer",
       title: "Hva endres i lovene, og når?",
       about:
-        nf(DATA.coming.filter((c) => c[4] === "2027-01-01").length) +
-        " vedtatte endringer begynner å gjelde 1. januar 2027. Velg en periode for å se hva som er endret, og hva som kommer.",
+        nf(DATA.coming.filter((c) => c[0] === NY).length) +
+        " vedtatte endringer begynner å gjelde " +
+        NYW() +
+        ". Velg en periode for å se hva som er endret, og hva som kommer.",
       src:
         "Lovdatas åpne filer, Norsk Lovtidend. " +
         DATA.coming.filter((c) => c[0] == null).length +
@@ -529,15 +535,16 @@ function surfaces() {
           id: "nyttar",
           name: (L) => nf(L.length) + " endringer begynner å gjelde 1. januar",
           rows: (r) => r.changed === NY,
-          span: [YA, num("2027-03-01")],
+          span: [YA, NY + 59],
           fact: (L) =>
             nf(L.length) +
             " vedtatte endringer i " +
             nf(new Set(L.map((r) => r.doc)).size) +
-            " lover og forskrifter gjelder fra 1. januar 2027. Det er om " +
-            (NY - TODAY) +
-            " dager.",
-          read: "Det er flere enn i noen annen måned framover. De som ikke er forberedt, får dårlig tid.",
+            " lover og forskrifter gjelder fra " +
+            NYW() +
+            "." +
+            (NY > TODAY ? " Det er om " + nf(NY - TODAY) + (NY - TODAY === 1 ? " dag." : " dager.") : ""),
+          read: (topDay ? "Ingen annen dag framover har flere. " : "") + "De som ikke er forberedt, får dårlig tid.",
           ask: "Velg departement eller søk på fagfeltet ditt, og sjekk hva dere må endre før nyttår.",
         },
         {
@@ -627,8 +634,8 @@ function surfaces() {
           id: "nyttar",
           name: (L) => nf(L.length) + " tjenester får endrede regler 1. januar",
           rows: (r) => r.hits.includes(NY),
-          span: [YA, num("2027-01-31")],
-          fact: (L) => nf(L.length) + " tjenester bygger på minst én lov eller forskrift som endres 1. januar 2027.",
+          span: [YA, NY + 30],
+          fact: (L) => nf(L.length) + " tjenester bygger på minst én lov eller forskrift som endres " + NYW() + ".",
           read: "Endringen kan gjelde en annen del av regelen enn den tjenesten bruker. Men her er sjansen størst for at nettsider, skjemaer og vedtaksmaler er utdaterte etter nyttår.",
           ask: "Velg tjenestene dere har ansvar for, og sjekk tekst og skjemaer før endringen gjelder.",
         },

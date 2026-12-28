@@ -318,7 +318,7 @@ function addAlts() {
         {
           id: "jan",
           name: (L2) => nf(L2.length) + (L2.length === 1 ? " regel" : " regler") + " endres innen 1. februar",
-          rows: (r) => r.kind < 2 && r.next != null && r.next <= num("2027-01-31"),
+          rows: (r) => r.kind < 2 && r.next != null && r.next <= NY + 30,
           fact: (L2) => nf(L2.length) + " lover og forskrifter i utvalget har vedtatte endringer før 1. februar 2027.",
           read: "Veiledere, skjemaer og nettsider må stemme fra første dag.",
           ask: "Sjekk tjenestene og skjemaene som bygger på dem.",
@@ -642,7 +642,9 @@ function addBills() {
     a: "Forslagene som ligger i Stortinget nå, med neste frist. Etter høringen er det vanskeligere å bli hørt.",
     view: "Lovforslag",
     kinds: ["Forslag i Stortinget"],
-    span: ["2026-12-28", "2027-06-30"],
+    get span() {
+      return [iso(TODAY), iso(TODAY + 184)];
+    },
     sort: "Neste dato",
     asc: 1,
     cols: ["Steg i Stortinget", "Det neste som skjer", "Neste dato", "Endrer", "Kan angå kommuner", "Fremmet av", "Departement"],

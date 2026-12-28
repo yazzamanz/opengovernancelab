@@ -153,12 +153,12 @@ function coneLay(rows, top, sm, jump) {
       q(
         "Stortinget",
         [
-          ...E.filter((r) => r.wait && r.kind === 3).map(() => num("2026-10-01")),
+          ...E.filter((r) => r.wait && r.kind === 3).map(() => sessionOf()),
           ...DATA.coming
             .filter((c) => DATA.docs[c[1]][1] === 0 && (c[0] == null || c[0] > TODAY))
             .map((c) => {
               const m = /(\d{4}-\d\d-\d\d)/.exec(c[2] || "");
-              return m ? num(m[1]) : num("2026-06-01");
+              return m ? num(m[1]) : sessionOf() - 122;
             }),
         ].sort((p, z) => p - z),
         cx + dx,
@@ -910,9 +910,9 @@ function context() {
       A.name +
       ": " +
       A.title +
-      "\n\nHentet fra forvaltningstvilling.no, data per " +
-      readOn() +
-      ".\n\n## Utvalget\n" +
+      "\n\nHentet fra forvaltningstvilling.no. " +
+      readOn(A.src) +
+      "\n\n## Utvalget\n" +
       f.map((x) => "- " + x.join(": ")).join("\n") +
       "\n\n## Kilder og forbehold\n" +
       A.src +

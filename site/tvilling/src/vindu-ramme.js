@@ -258,7 +258,7 @@ async function getAll(v, main, st, as) {
         ].filter(Boolean),
       ),
     ],
-    hd = "Hentet fra forvaltningstvilling.no, data per " + readOn() + ".";
+    hd = "Hentet fra forvaltningstvilling.no. " + readOn(A.src);
   if (as === "json") {
     const ut = {};
     main.querySelectorAll("details.ref").forEach((d) => {
