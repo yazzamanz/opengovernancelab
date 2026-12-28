@@ -559,3 +559,9 @@ QA merged a docs-only PR without the mark at 13:12 UTC as an "extra" publish, bu
   - feed it exception sentences, and lists of two laws;
   - check every free-text group it captures, not only the words after the keyword;
   - run its mutants over the real packs.
+
+## 28 Dec 2026: the slot publisher must be page-side (#1145, caught by operations)
+- **What happened:** QA planned to publish the 29 Dec batch by merging #1145 last, without the mark. #1145 changes `core/publish/drafts/model_drafts.jsonl`, which is not page-side in `scripts/portal_data.py`. The merge would change the data key, the ready portal-data would not fit, and Netlify would build everything itself (it hit the 18-minute limit on 27 Dec).
+- **Check:** before merging a publisher, check that every file it changes is page-side:
+  `git diff --name-only origin/main...PR | python3 -c "import sys; sys.path.insert(0,'scripts'); import portal_data as p; bad=[f for f in sys.stdin.read().split() if not p.page_side(f)]; print(bad or 'page-side')"`
+- A docs/ or tests/ PR can publish. A PR that changes data never can.
