@@ -505,3 +505,9 @@ test_a_build_that_is_ended_from_outside_still_writes_its_last_line[1-129] failed
 The new rule-fault finding for TD4 said the reader "ser ikke av adressen at den går til Altinn", but the quote shown right above it held `www.altinn.no` in readable form. The quote check passed: the quote stood word for word in the register. Only the claim around it was wrong.
 - For a new finding, read its `why_nb` against the quote shown beside it, not only the quote against the source.
 - For a URL fix, try one malformed address (a bracket in the host) through the new code: `urlsplit` raises ValueError, and a step that does not catch it stops the build.
+
+## 28 Dec 2026: one act named twice in a note, once in force and once waiting (#1104, after #1062)
+A note under a section can name the same amending act twice: once for the part already in force ("med virkning fra inntektsåret 2024", or "Endret ved lov … ." with no bracket), and once for the part still waiting ("Endres ved … (i kraft fra den tid Kongen bestemmer)"). In #1104, `waits` returned true when any one bracket waited, so skatteloven (lov 2024-01-12-2) and verdipapirhandelloven § 6-10 dropped out of the Twin and the stack, and the page said they had no day.
+- When a rule reads an act's state from a note, check every mention of the act, not just the first or any one.
+- Mentions inside another act's bracket ("i kraft når tilføyelsen ved lov … ") are not mentions of the act.
+- Use barnevernsloven § 5-1 ("En del i kraft, dag ikke kjent", #1062) and the two notes above as fixed cases.
