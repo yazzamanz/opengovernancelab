@@ -95,6 +95,7 @@ function drawWho() {
     "Hver tråd er tjenester. Fargen er hvem som gir dem. Trykk på et navn for å se bare dem.",
     sayMark(
       "KI har lest klagereglene og koblet tjenestene til lovene. Et program har funnet tilsynet i lovteksten. Det gjelder loven, og ikke alltid akkurat denne tjenesten.",
+      "KI har lest rollene ut av lovene, og et program har funnet tilsynet.",
     ),
   );
   if (!n) {

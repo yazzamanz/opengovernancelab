@@ -110,10 +110,10 @@ const factOf = (q, p, name) => ({
   name: q.v.n,
   sub: name + ", " + p.y,
   facts: [
-    ["Hvor mange", nf(Math.round(q.n)) + " " + q.v.many],
+    ["Hvor mange", nf(q.n) + " " + q.v.many],
     ["Én koster i året", krn(q.v.one)],
     ["Til sammen", money(q.n * q.v.one)],
-    ...LAGS.map((l, k) => [l[0], nf(Math.round(q.by[k]))]),
+    ...LAGS.map((l, k) => [l[0], nf(q.by[k])]),
   ],
   src: q.v.links,
 });
@@ -161,7 +161,7 @@ function drawCalc() {
     });
     dash(() => g.roundRect(x[0] - 1.5, y - 2.5, w0 + 3, bh + 5, 4));
     write(
-      q.n >= 1e6 ? nf(q.n / 1e6, 1) + " mill." : nf(q.n >= 1e4 ? Math.round(q.n / 100) * 100 : Math.round(q.n)),
+      q.n >= 1e6 ? nf(q.n / 1e6, 1) + " mill." : nf(q.n >= 1e4 ? Math.round(q.n / 100) * 100 : q.n),
       Math.max(a, x[0] + w0) + 9,
       y + bh * 0.68,
       { z: 13, soft: 1, halo: C.stage },
@@ -186,7 +186,7 @@ function drawCalc() {
       {
         id: "f" + q.v.id,
         ghost: 1,
-        name: q.v.n + ": " + nf(Math.round(q.n)) + " " + q.v.many + ", " + money(v),
+        name: q.v.n + ": " + nf(q.n) + " " + q.v.many + ", " + money(v),
         lag: factOf(q, now, name),
       },
     ]);
@@ -379,12 +379,13 @@ function drawWeave() {
     const o = ay[k];
     tile2(X[0], o.y, bw, o.h, C[l[4]], 1, 3);
     const t = l[0],
-      n = nf(now.layers[k] < 1e4 ? Math.round(now.layers[k]) : Math.round(now.layers[k] / 100) * 100),
-      d = Math.round((now.layers[k] / first.layers[k] - 1) * 100);
+      n = nf(now.layers[k] < 1e4 ? now.layers[k] : Math.round(now.layers[k] / 100) * 100),
+      d = (now.layers[k] / first.layers[k] - 1) * 100,
+      dw = (d > 0 ? "+" : d < 0 ? "−" : "") + nf(Math.abs(d)) + " %";
     if (sm) write(t, X[0] + bw + 5, o.y + Math.max(12, o.h / 2), { b: 1, z: 12, halo: C.stage });
     else {
       write(t, X[0] - 10, o.y + o.h / 2 - 2, { al: "right", b: 1, z: 14, halo: C.stage });
-      write(n + (d ? " (" + (d > 0 ? "+" : "−") + Math.abs(d) + " %)" : ""), X[0] - 10, o.y + o.h / 2 + 14, {
+      write(n + (d ? " (" + dw + ")" : ""), X[0] - 10, o.y + o.h / 2 + 14, {
         al: "right",
         z: 12.5,
         soft: 1,
@@ -399,14 +400,14 @@ function drawWeave() {
       {
         id: "g" + k,
         ghost: 1,
-        name: t + ", " + l[1] + ": " + nf(Math.round(now.layers[k])) + " mennesker, " + money(age[k]),
+        name: t + ", " + l[1] + ": " + nf(now.layers[k]) + " mennesker, " + money(age[k]),
         lag: {
           k: "folk",
           name: t,
           sub: l[1] + ". " + name + ", " + now.y,
           facts: [
-            ["Mennesker", nf(Math.round(now.layers[k]))],
-            ["Siden " + first.y, (d >= 0 ? "+" : "−") + Math.abs(d) + " %"],
+            ["Mennesker", nf(now.layers[k])],
+            ["Siden " + first.y, dw],
             ["Tjenestene koster", money(age[k])],
           ],
           src: [["SSB, tabell 14746", "https://www.ssb.no/statbank/table/14746"]],
@@ -426,7 +427,7 @@ function drawWeave() {
       {
         id: "f" + o.q.v.id,
         ghost: 1,
-        name: o.q.v.n + ": " + nf(Math.round(o.q.n)) + " " + o.q.v.many + ", " + money(o.q.n * o.q.v.one),
+        name: o.q.v.n + ": " + nf(o.q.n) + " " + o.q.v.many + ", " + money(o.q.n * o.q.v.one),
         lag: factOf(o.q, now, name),
       },
     ]);
@@ -593,9 +594,17 @@ function drawWork() {
     end = L.at(-1),
     nw = L.find((o) => o.y === y) || end,
     short = (o) => (o.have ? ((sum(o) - o.have) * 52 * o.pop) / perYear : 0),
-    mis = Math.round(short(nw) / 1000) * 1000;
+    mis = short(nw); // under half a work year is what is left of the reckoning itself
   $("say").replaceChildren(
-    el("b", {}, y > last ? (mis > 0 ? nf(mis) + " årsverk mangler i " + y : "Hendene rekker i " + y) : "Alt betalt arbeid i Norge, " + y),
+    el(
+      "b",
+      {},
+      y > last
+        ? mis > 0.5
+          ? (mis < 1000 ? "Under 1 000" : nf(Math.round(mis / 1000) * 1000)) + " årsverk mangler i " + y
+          : "Hendene rekker i " + y
+        : "Alt betalt arbeid i Norge, " + y,
+    ),
     "Timer i uken for hver innbygger. Målt av SSB til " + last + ". Etter det: alle bruker tjenestene som i dag, og vi jobber like mye.",
     sayMark(
       "KI har valgt regnemåten for årene etter " + last + ". Tallene fram til " + last + " er SSBs.",
@@ -812,7 +821,7 @@ function drawIlls() {
       e0 = o.a[end],
       less = e0 > o.least ? Math.round((1 - e / e0) * 100) : 0;
     if (!sm) {
-      write(y0 + yi + ": " + (now > o.least ? nf(now, o.d) + " " + o.u : "ikke et problem"), x + 16, y + h - 12, {
+      write(y0 + yi + ": " + (now > 1e-9 ? nf(now, o.d) + " " + o.u : "ikke et problem"), x + 16, y + h - 12, {
         z: 12.5,
         soft: 1,
         halo: C.panel,

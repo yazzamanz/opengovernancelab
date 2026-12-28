@@ -295,7 +295,7 @@ function deskDraw() {
       el(
         "span",
         { class: "saym" },
-        kib("KI har koblet sidene og reglene til tjenestene og temaene. Tallene er kildenes egne.", "desember 2026", MIXED),
+        kib("KI har koblet sidene og reglene til tjenestene og temaene. Tallene er kildenes egne.", WHEN, MIXED),
         el("small", { class: "kiw how" }, "KI har koblet sidene og reglene til tjenestene."),
       ),
     ),
@@ -389,7 +389,14 @@ function deskDraw() {
               {},
               el("li", {}, "Per innbygger: ", el("b", {}, nf(g[2]) + " kr")),
               el("li", {}, "Endret av Stortinget: ", el("b", {}, (g[1] >= 0 ? "+" : "−") + nf(Math.abs(g[1] / 1000), 1) + " mill. kr")),
-              el("li", {}, "ROBEK, registeret over kommuner i ubalanse: ", el("b", {}, M.rb ? "står på listen" : "står ikke på listen")),
+              M.rb == null
+                ? null // the register was not read: nothing is said
+                : el(
+                    "li",
+                    {},
+                    "ROBEK, registeret over kommuner i ubalanse: ",
+                    el("b", {}, M.rb ? "står på listen" : "står ikke på listen"),
+                  ),
               M.b
                 ? el(
                     "li",
@@ -409,7 +416,7 @@ function deskDraw() {
           el(
             "button",
             { type: "button", class: "bigb", onclick: () => openWin({ t: "kmreg", c }) },
-            el("b", {}, nf(DATA.kom.m.local[c] ? DATA.kom.m.local[c][Object.keys(DATA.kom.m.local[c]).sort().pop()] : 0)),
+            el("b", {}, DATA.kom.m.local[c] ? nf(DATA.kom.m.local[c][Object.keys(DATA.kom.m.local[c]).sort().pop()]) : "–"),
             "lokale forskrifter",
           ),
           el("button", { type: "button", class: "bigb", onclick: () => kindSet(1) }, el("b", {}, nf(svN)), "tjenester funnet"),
@@ -560,7 +567,7 @@ Object.assign(WT2, {
       ai: [
         "",
         "KI har koblet sidene og reglene til tjenestene, og skrevet spørsmålene, det dere avgjør og veivalgene. Tallene er kildenes egne.",
-        "desember 2026",
+        WHEN,
         MIXED,
       ],
       facts: [
@@ -665,7 +672,7 @@ Object.assign(WT2, {
                 el(
                   "div",
                   { class: "aih" },
-                  kib("KI har koblet sidene til tjenestene.", "desember 2026", MIXED),
+                  kib("KI har koblet sidene til tjenestene.", WHEN, MIXED),
                   el("h3", {}, "Funnet hos " + nm + " (" + nf(fnd.length) + ")"),
                 ),
                 el("p", { class: "soft" }, "«Ikke funnet» betyr at vi ikke har funnet den, ikke at den mangler."),
@@ -693,7 +700,7 @@ Object.assign(WT2, {
             el(
               "div",
               { class: "aih" },
-              kib("KI har koblet reglene til tjenestene. Et program har funnet de mulige pliktene.", "desember 2026", MIXED),
+              kib("KI har koblet reglene til tjenestene. Et program har funnet de mulige pliktene.", WHEN, MIXED),
               el("h3", {}, "Lover og forskrifter bak (" + nf(q.rules.length) + ")"),
             ),
             ulist(
@@ -748,7 +755,7 @@ Object.assign(WT2, {
                   ? el(
                       "div",
                       { class: "aih" },
-                      kib("KI har koblet tallene til lovene. Tallene er kildenes egne.", "desember 2026", MIXED),
+                      kib("KI har koblet tallene til lovene. Tallene er kildenes egne.", WHEN, MIXED),
                       el("h3", {}, "Tallene, og kravet i loven"),
                     )
                   : null,
@@ -801,12 +808,7 @@ Object.assign(WT2, {
       A,
       type: nm,
       name: "Reglene i " + nm,
-      ai: [
-        "",
-        "KI har koblet reglene til kommunale tjenester. Forskriftene og det de bygger på, er fra Norsk Lovtidend.",
-        "desember 2026",
-        MIXED,
-      ],
+      ai: ["", "KI har koblet reglene til kommunale tjenester. Forskriftene og det de bygger på, er fra Norsk Lovtidend.", WHEN, MIXED],
       go: [],
       facts: [
         ["Lokale forskrifter", nf(L.length)],
@@ -844,12 +846,7 @@ Object.assign(WT2, {
           "Det som kommer",
           com.length,
           [
-            el(
-              "div",
-              { class: "aih" },
-              kib("KI har koblet reglene til tjenestene.", "desember 2026", MIXED),
-              el("h3", {}, "Regler som endres"),
-            ),
+            el("div", { class: "aih" }, kib("KI har koblet reglene til tjenestene.", WHEN, MIXED), el("h3", {}, "Regler som endres")),
             el(
               "p",
               { class: "soft" },
@@ -905,10 +902,10 @@ function deskKpis() {
         .map((y) => m.old[c][y]),
       "svc",
     ],
-    v != null ? [nf(v, 1) + " %", "i sparepenger, av inntektene i " + fdef("sparepenger")[7], null, "in"] : ["0", "", null, "in"],
-    [nf(L ? L[Object.keys(L).sort().pop()] : 0), "lokale forskrifter", null, "reg"],
+    v != null ? [nf(v, 1) + " %", "i sparepenger, av inntektene i " + fdef("sparepenger")[7], null, "in"] : null,
+    [L ? nf(L[Object.keys(L).sort().pop()]) : "–", "lokale forskrifter", null, "reg"],
     [nf(new Set([...KOM.page[i], ...KOM.form[i]]).size), "tjenester vi har funnet", null, "guide"],
-  ];
+  ].filter(Boolean); // a figure that is missing is left out, and is never a nought
 }
 const rowLink = (o) => {
   const s = specOf(o);
@@ -921,7 +918,7 @@ const faultCard = (f) =>
     el(
       "div",
       { class: "aih" },
-      kib("KI har funnet feilen. Ordene fra loven er hentet fra kilden.", "25. til 27. desember 2026"),
+      kib("KI har funnet feilen. Ordene fra loven er hentet fra kilden.", ...madeBy("six.json feil", "27. desember 2026")),
       el("h4", {}, wbtn(f.name, { t: "feil", k: +f.id.replace(/\D/g, "") })),
     ),
     el("p", {}, f.wrong),

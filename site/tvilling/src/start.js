@@ -61,7 +61,12 @@ const PARTI = {
   };
 // The budget year is the last one in the data. Text and column names say {Y} for it and {Y-1} for the year before; bY() puts the years in.
 // Lists that are written before the data is there get theirs from fillYears(), once.
-const bY = (text) => text.replaceAll("{Y}", DATA.money.years.at(-1)).replaceAll("{Y-1}", DATA.money.years.at(-1) - 1);
+/* {EU}: from when EU's rules are read (trykk.js) */
+const bY = (text) =>
+  text
+    .replaceAll("{Y}", DATA.money.years.at(-1))
+    .replaceAll("{Y-1}", DATA.money.years.at(-1) - 1)
+    .replaceAll("{EU}", () => euFrom());
 function fillYears(list) {
   for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(list))) {
     if (!("value" in d) || (Array.isArray(list) && k === "length")) continue;

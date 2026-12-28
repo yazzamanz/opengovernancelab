@@ -84,8 +84,7 @@ function solSurface(rows) {
     mark: [
       "KI har koblet løsningene",
       "KI har lest hva løsningen gjør og koblet den til tjenestene. Navn, eier og lenke er kildenes egne.",
-      "28. desember 2026",
-      OPUS,
+      ...madeBy("six.json sol", "28. desember 2026", OPUS),
     ],
     actions: [
       {

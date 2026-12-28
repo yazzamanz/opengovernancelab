@@ -70,14 +70,13 @@ def test_a_column_copied_to_another_surface_keeps_what_it_says_of_itself():
 YEARS = {
     "flater.js": {
         # from when a source tells something
-        '" EU-regler fra 2024 til nå er ikke nevnt i noen norsk regel. De berører "', '"EU-regler som venter er bare sjekket fra 2024"', '"2024-01-01"',
         '" Fram til 2018 er det meste av skatten fra selskaper regnet med hos folk, for budsjettet skiller dem ikke."',
         # the three years of Statistics Norway's occupations
         '"2023"', '"2024"', '"2025"', '" siden 2023"', '"Endring siden 2023"', '" milliarder kroner i administrasjon i 2025."', '" årsverk i 2025."',
         '" administrative yrker har økt mer enn 20 prosent siden 2023. All administrasjon økte "',
         '" årsverk i stat, fylker og kommuner i 2025. All administrasjon koster "',
         # when AI wrote it, and the name of a source with its address
-        '"27. desember 2026"', '"desember 2026"', '"Statsbudsjettet 2027"',
+        '"27. desember 2026"', '"Statsbudsjettet 2027"',
         '"https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?did=40037588&p=200447"',
     },
     # Statistics Norway's population: registered in 2026, projected after it
@@ -104,8 +103,9 @@ YEARS = {
         '"KS Digitals nettsider og oversikt fra august 2026, GitHub, Felles datakatalog, Altinn og prototypene våre. KI har koblet løsningene til tjenestene."',
     },
     "vindu.js": {'"forskrift/2013-10-15-1214"', '"forskrift/2020-06-22-2122"'},   # two regulations by their numbers
-    "forslag.js": {'"28. desember 2026"', '"http://www.w3.org/2000/svg"'},   # when AI wrote it
-    "tabell.js": {'", desember 2026). Ikke validert. "', '"1999-12-31"', '"Før 2000"'},   # when AI wrote it, and a choice of period
+    # when AI wrote the questions on this page; and what is said of the data's own marks when om.json has none ("desember 2026", and in the files below)
+    "forslag.js": {'"28. desember 2026"', '"desember 2026"', '"http://www.w3.org/2000/svg"'},   # when AI wrote it
+    "tabell.js": {'"1999-12-31"', '"Før 2000"'},   # a choice of period
     # the periods one can choose: of the model, the projection, the occupations and all paid work
     "tilstand.js": {
         '"2000-12-31"', '"2016-12-31"', '"2016–2026"', '"2023–2025"', '"2024-12-31"', '"2024–2025"', '"2025-12-31"', '"2026-12-31"', '"2026–2060"',
@@ -120,19 +120,25 @@ YEARS = {
         '" kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det "',
     },
     "rader.js": set(),
-    "trykk.js": {
-        '"desember 2026"',   # when AI tied the services to the laws
-    },
+    "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(),
     "folk.js": set(),
-    "pyramide.js": {'"desember 2026"'},   # when AI filled the columns
+    "pyramide.js": set(),
     # the days AI found the faults, wrote the drafts and made the assumptions, and the year the climate act counts cuts in emissions from
-    "strommer.js": {'"Kutt i utslipp siden 1990"', '"25. til 27. desember 2026"', '"27. desember 2026"'},
+    "strommer.js": {'"Kutt i utslipp siden 1990"', '"27. desember 2026"'},
     "flere-valg.js": set(), "roller.js": set(),
     # when AI tied the services to the pages and rules and found the faults, and the year of the projection the kommuner plan for
-    "kommune.js": {'"http://www.w3.org/2000/svg"', '"desember 2026"', '"25. til 27. desember 2026"', '"2040"', '" % til 2040"', '"er 80 år eller eldre i 2040, "'},
-    "samme-tid.js": {'"http://www.w3.org/2000/svg"', '"desember 2026"'},
+    "kommune.js": {'"http://www.w3.org/2000/svg"', '"27. desember 2026"', '"2040"', '" % til 2040"', '"er 80 år eller eldre i 2040, "'},
+    "samme-tid.js": {'"http://www.w3.org/2000/svg"'},
+    # the month of KS Digital's own list
+    "vindu-innhold.js": {'"27. desember 2026"',
+                         '". Kilden er KS Digitals oversikt fra august 2026. Der står hva kommunen har oppgitt for opplysninger fra Skatteetaten, ikke alle systemene den har."'},
+    # what the owner has said of the project's plan, and the name of a document
+    "om.js": {
+        '"28. desember 2026"', '"http://www.w3.org/2000/svg"', '"Forslaget til Digdir, mars 2026 (PDF)"',
+        '"Dette er en betaversjon. Ingen jurist har kontrollert innholdet, og løsningen er ikke prøvd ut med kommuner og departementer ennå. En ferdig versjon er planlagt til andre halvår 2027."',
+    },
     "lovstabel.js": {'"http://www.w3.org/2000/svg"'},
     # the laws that hold for each service, by their numbers
     "flere-bilder.js": {f'"{number}"' for number in (
@@ -140,12 +146,12 @@ YEARS = {
     "kart-filter.js": set(),
     # the same column names, and the day AI wrote the questions
     "sporsmal.js": {
-        '"18–66 år i 2040"', '"28. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"EU-regler fra 2024 til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge."', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
+        '"18–66 år i 2040"', '"28. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
     },
 }
 NUMBERS = {"pyramide.js": ["2023"], "flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"]}   # the year the money for Ukraine became a group of its own, the years of the goals in the climate act, the number of the petroleum law and where days are counted from
 STRING = r"\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`"
-BY = 'const bY = (text) => text.replaceAll("{Y}", DATA.money.years.at(-1)).replaceAll("{Y-1}", DATA.money.years.at(-1) - 1);'
+BY = 'const bY = (text) => text .replaceAll("{Y}", DATA.money.years.at(-1)) .replaceAll("{Y-1}", DATA.money.years.at(-1) - 1) .replaceAll("{EU}", () => euFrom());'
 
 
 def test_the_years_of_the_money_come_from_the_data():
@@ -218,7 +224,7 @@ def test_a_layer_on_the_map_says_when_it_was_read():
     assert 'el("div", {}, "Kartet: ", out(src[1], src[0]), ". ", lagRead(k))' in layers and "lagRead(o.k)" in layers
     assert "dayRead(fare[code]?.read || MAP.read)" in page and 'lagRead("flood")' in page
     # where the days come from, and what is said when a layer did not come
-    assert 'lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_read_on);' in layers and "read: m.read," in page
+    assert 'lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_files?.["lag-" + k + ".json"] || ABOUT?.outside_read_on);' in layers and "read: m.read," in page
     assert 'NOLAG.has(k) ? "Dette laget mangler akkurat nå. " : "Henter … "' in layers and "NOLAG.add(k);" in layers
     assert "mx = wide ? most(\"k\") : lev === \"b\" ? most(\"b\")" in page, "the size of a sign follows the largest kommune in the data"
 
@@ -229,6 +235,7 @@ WINDOWS = {
     "hvem-hvor.js": {"org": "ki"},
     "kommune.js": {"tema": "ki", "kmreg": "ki"},
     # "": what is downloaded is a source's own figures and texts. What AI wrote or tied stands in the window with its own mark.
+    "vindu-innhold.js": {"law": "", "svcid": "", "formid": "", "svc": "ki", "form": "", "feil": "ki", "bill": "", "sol": "ki", "lab": "ki", "row": "ki"},
     "samme-tid.js": {"sted": "", "kret": "", "byd": "", "tall": "", "lok": "", "uts": ""},
 }
 
@@ -248,7 +255,7 @@ def test_what_is_downloaded_from_a_window_says_what_ai_made():
         for window, code in windows.items():
             who = WINDOWS[path.name][window]
             by_ai = who == "ki"
-            assert bool(re.search(r'\bname: [^{}]{1,60}, ai: \[ ?"", (?:r\.side === "out" \? )?"[^"]{30,}', code)) == by_ai, f"{path.name}: {window}"
+            assert bool(re.search(r'\bname: [^{}]{1,60}, ai: (?:[VZ]\.mark,|r\.ai \? Z\.mark|\[ ?"", (?:r\.side === "out" \? )?"[^"]{30,})', code)) == by_ai, f"{path.name}: {window}"
             assert who != "pr" or (code.count('norske_regler_koblet_av: "Et program. Ikke validert."') == 1 and code.count("Et program har funnet hvilke norske regler de berører. Ikke validert.") == 1)
             assert who != "pr" or "kib(" not in code, f"{path.name}: {window}"
     if (SRC / "vindu-ramme.js").is_file():
@@ -339,7 +346,7 @@ def test_what_is_copied_out_of_the_table_says_what_ai_and_programs_made():
     for part in (text, sheet):
         assert part.count("V.map(headW)") == 1 and 'r.name + (r.ai && !A.mark ? BYAI : "")' in part and ".map((c) => c.h)" not in part
         assert 'A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])' in part, "a surface AI filled whole"
-    assert '["Det som er merket KI: " + kiWords("desember 2026", MIXED)]' in sheet and '" + MIXED + ") og ikke validert av et menneske.' in text
+    assert '["Det som er merket KI: " + kiWords(WHEN, MIXED)]' in sheet and '" + MIXED + ") og ikke validert av et menneske.' in text
     folk = code[code.index("function folkTable()"): code.index("function sheet()")]
     assert '"KI har valgt regnemåten. " + kiWords() +' in folk and '(A.sim ? "Folketallet følger valgene i SIM Norge. " : "Folketallet er SSBs framskriving, hovedalternativet. ")' in folk
 
@@ -424,6 +431,55 @@ def test_what_ai_tied_together_for_a_kommune_says_so_where_it_stands():
     desk, side = _code("kommune.js"), _code("samme-tid.js")
     for what in ("KI har koblet sidene og reglene til tjenestene og temaene. Tallene er kildenes egne.", "KI har koblet sidene til tjenestene.", "KI har koblet reglene til tjenestene.",
                  "KI har koblet reglene til tjenestene. Et program har funnet de mulige pliktene.", "KI har koblet tallene til lovene. Tallene er kildenes egne."):
-        assert desk.count(f'kib("{what}", "desember 2026", MIXED)') == 1, what
-    assert 'kib("KI har koblet tallet til loven.", "desember 2026", MIXED), " Kravet står i "' in side
+        assert desk.count(f'kib("{what}", WHEN, MIXED)') == 1, what
+    assert 'kib("KI har koblet tallet til loven.", WHEN, MIXED), " Kravet står i "' in side
     assert 'row("a-s-" + DATA.services[j][4], 1, r.name, { ai: 1,' in side
+    assert 'kib("KI har funnet feilen. Ordene fra loven er hentet fra kilden.", ...madeBy("six.json feil", "27. desember 2026"))' in desk
+
+
+def test_what_is_missing_for_a_kommune_is_not_a_nought_or_a_no():
+    if not (SRC / "kommune.js").is_file():
+        pytest.skip("comes with a later part")
+    desk = _code("kommune.js")
+    assert 'r.level === "b" || r.robek == null ? "–" : r.robek ? "Ja" : "Nei"' in _code("olje.js") and "L.some((r) => r.robek != null) ?" in _code("olje.js")
+    assert "M.rb == null ? null : el(" in desk and '["0", ""' not in desk and "].filter(Boolean); }" in desk
+    assert desk.count('.sort().pop()]) : "–"') == 2 and ".sort().pop()] : 0" not in desk
+
+
+def test_the_marks_get_their_models_and_dates_from_the_data():
+    """om.json says who wrote each part and when. What is typed in stands only until it is read, and when it says nothing."""
+    if not (SRC / "om.js").is_file():
+        pytest.skip("comes with a later part")
+    start = _code("om.js")
+    read, years, surfaces = (start.index(what) for what in ('[WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);', "[QS, GMAP, ASET, ASRT].forEach(fillYears);", "U = surfaces()"))
+    assert start.index("ABOUT = await aboutFile; if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);") < read < years < surfaces, "the day, the marks and the years are there before the first surface"
+    asked = {part for path in SRC.glob("*.js") for part in re.findall(r'madeBy\( ?"([^"]+)"', _code(path.name))}
+    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "lag-kabel.json links"}
+    if not (node := shutil.which("node")):
+        pytest.skip("no node")
+    source = (SRC / "forslag.js").read_text("utf-8")
+    program = ("let ABOUT = null; const say = (d) => 'dag ' + d, num = (s) => s;\n" + source[source.index("const madeBy ="): source.index("/* ---- What to look at first")] + """
+const before = madeBy('a.json x', 'da', 'M');
+ABOUT = {ai: [{file: 'a.json', part: 'x', written_on: '2027-01-02', generated_by: [{model: 'claude-opus-5-6'}, {model: 'Claude', version: 'Fable 5.2'}]},
+              {file: 'a.json', part: 'x', written_on: '2027-02-03T10:00', generated_by: [{model: 'Claude Opus', version: '5.6'}, {model: 'program', version: '1'}]},
+              {file: 'a.json', part: 'y', written_on: null, generated_by: [{model: 'program', version: '1'}]}]};
+console.log(JSON.stringify([before, madeBy('a.json x', 'da', 'M'), madeBy('a.json y', 'da')]));""")
+    done = subprocess.run([node, "-e", program], capture_output=True, text=True, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout) == [["da", "M"], ["dag 2027-02-03", "Claude Fable 5.2 og Claude Opus 5.6"], ["da", None]]
+
+
+def test_the_power_across_the_border_has_the_years_and_the_day_of_the_file():
+    if not (SRC / "om.js").is_file():
+        pytest.skip("comes with a later part")
+    code = _code("om.js")
+    assert 'if (!/^\\d{4}-01$/.test(raw.m0 || "")) throw new Error(' in code and "kY0 = () => +LAG.kabel.m0.slice(0, 4)," in code
+    assert '"Tilgjengelig for handel" + (l.av_y ? " i " + l.av_y : ""),' in code
+    assert 'l.now == null ? "Ikke målt"' in code and "if (kNow() && l.now == null) return null;" in code, "a figure that did not come is not a cable that stands still"
+
+
+def test_a_file_that_did_not_come_is_said():
+    if not (SRC / "om.js").is_file():
+        pytest.skip("comes with a later part")
+    code = _code("om.js")
+    assert "console.error(e); lost = true;" in code and 'if (lost) toast("Noe av innholdet kom ikke fram. Last siden på nytt.");' in code

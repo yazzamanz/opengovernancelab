@@ -126,13 +126,14 @@ const folkNow = () => {
       y = clamp(+A.yr(S.t) - P[0].y, 0, P.length - 1);
     return { P, first: P[0], now: P[y], code, name: code ? gk.name : "Norge" };
   },
-  money = (n) => (n >= 1e9 ? nf(n / 1e9, n < 2e10 ? 1 : 0) + " mrd. kr" : nf(n / 1e6, n < 1e7 ? 1 : 0) + " mill. kr"),
+  money = (n) =>
+    n >= 1e9 ? nf(n / 1e9, n < 2e10 ? 1 : 0) + " mrd. kr" : n >= 1e5 ? nf(n / 1e6, n < 1e7 ? 1 : 0) + " mill. kr" : nf(n) + " kr",
   /* Sums that stand side by side have one unit, by how large they are together: a small kommune has no billions */
   sums = (all) => (all >= 1e10 ? [" mrd.", (n) => nf(n / 1e9, n < 1e10 ? 1 : 0)] : [" mill.", (n) => nf(n / 1e6, n < 1e7 ? 1 : 0)]),
-  krn = (n) => (n >= 1e6 ? nf(n / 1e6, 2) + " mill. kr" : nf(Math.round(n / 100) * 100) + " kr"),
+  krn = (n) => (n >= 1e6 ? nf(n / 1e6, 2) + " mill. kr" : nf(n < 1000 ? n : Math.round(n / 100) * 100) + " kr"),
   pct = (a, b) => {
-    const p = Math.round((b / a - 1) * 100);
-    return p ? (p > 0 ? "opp " : "ned ") + Math.abs(p) + " %" : "som";
+    const p = (b / a - 1) * 100;
+    return Math.abs(p) > 1e-12 ? (p > 0 ? "opp " : "ned ") + nf(Math.abs(p)) + " %" : "som";
   };
 function folkKpis() {
   if (!FOLK || FOLK.wait) return [];
@@ -305,6 +306,8 @@ function drawFolk() {
   const f = folkNow();
   A.views[S.view][1] === "rooms" ? drawRooms(f) : drawLand(f);
 }
+/* How many of a thousand. A few people in a large country are fewer than one, and not none. */
+const ofK = (p, i) => (!p.fig[i] && p.rooms[i] > 0 ? "under 1" : nf(p.fig[i]));
 const roomFacts = (i, { first, now, name }) => {
   const [k, n, h] = ROOM[i],
     u = now.rooms[i],
@@ -314,9 +317,9 @@ const roomFacts = (i, { first, now, name }) => {
     name: n,
     sub: LAGS[k][0] + ", " + LAGS[k][1] + ". " + name + ", " + now.y,
     facts: [
-      ["Av tusen", nf(now.fig[i]) + (now.y > first.y ? " (" + first.y + ": " + nf(first.fig[i]) + ")" : "")],
-      ["Mennesker", nf(Math.round(u))],
-      ...(now.y > first.y ? [["Siden " + first.y, (u >= a ? "+" : "−") + nf(Math.abs(Math.round(u - a)))]] : []),
+      ["Av tusen", ofK(now, i) + (now.y > first.y ? " (" + first.y + ": " + ofK(first, i) + ")" : "")],
+      ["Mennesker", nf(u)],
+      ...(now.y > first.y ? [["Siden " + first.y, (u >= a ? "+" : "−") + nf(Math.abs(u - a))]] : []),
       ...(h
         ? [
             ["Koster for én i året", krn(priceOf(i, now))],
@@ -497,7 +500,7 @@ function drawRooms(f) {
           ...(G2 > 0 ? [["Pensjon og uføretrygd", money(G2) + cmp(G2, first.pen[k])]] : []),
           [nf(FOLK.s.length) + " tjenester", money(K)],
           ...now.rows
-            .filter((x) => x.by[k] * x.v.one > K * 0.01)
+            .filter((x) => x.by[k] * x.v.one > 0)
             .sort((a, b) => b.by[k] * b.v.one - a.by[k] * a.v.one)
             .map((x) => [x.v.n, money(x.by[k] * x.v.one)]),
           [
@@ -531,7 +534,7 @@ function drawRooms(f) {
     const a = at[i],
       d = F[i] - F0[i];
     write(n, a.x, a.y - 19, { b: 1, z: 13, halo: C.stage });
-    write(nf(F[i]) + (d ? " (" + (d > 0 ? "+" : "−") + Math.abs(d) + ")" : ""), a.x, a.y - 5, { z: 12.5, soft: 1, halo: C.stage });
+    write(ofK(now, i) + (d ? " (" + (d > 0 ? "+" : "−") + Math.abs(d) + ")" : ""), a.x, a.y - 5, { z: 12.5, soft: 1, halo: C.stage });
     folkHits.push([a.x, a.y - 32, a.w, a.h + 32, () => roomFacts(i, f)]);
   });
   const seat = ROOM.map(() => 0),
@@ -635,12 +638,15 @@ function drawLand(f) {
     const load = add(now.rows, (x) => x.by[k] * x.v.one),
       l0 = add(first.rows, (x) => x.by[k] * x.v.one),
       o = { halo: C.stage },
-      p = Math.round((load / l0 - 1) * 100),
+      p = (load / l0 - 1) * 100,
       L = [
         [sm ? ages.replace(" og eldre", "+") : n, { b: 1, z: 13 }],
         ...(sm ? [] : [[ages, { z: 12.5, soft: 1 }]]),
         [money(load), { z: 12.5, soft: 1 }],
-        [now.y > first.y ? (p ? (p > 0 ? "+" : "−") + Math.abs(p) + " %" : "som i " + first.y) : "", { z: 12.5, soft: 1 }],
+        [
+          now.y > first.y ? (Math.abs(p) > 1e-9 ? (p > 0 ? "+" : "−") + nf(Math.abs(p)) + " %" : "som i " + first.y) : "",
+          { z: 12.5, soft: 1 },
+        ],
       ],
       wide = Math.max(
         ...L.map(([w, z]) => {
@@ -663,13 +669,10 @@ function drawLand(f) {
         name: n,
         sub: ages + ". " + f.name + ", " + now.y,
         facts: [
-          [
-            "Mennesker",
-            nf(Math.round(now.layers[k])) + (now.y > first.y ? " (" + first.y + ": " + nf(Math.round(first.layers[k])) + ")" : ""),
-          ],
+          ["Mennesker", nf(now.layers[k]) + (now.y > first.y ? " (" + first.y + ": " + nf(first.layers[k]) + ")" : "")],
           ["Tjenestene koster", money(load) + (now.y > first.y ? " (" + first.y + ": " + money(l0) + ")" : "")],
           ...now.rows
-            .filter((x) => x.by[k] * x.v.one > load * 0.01)
+            .filter((x) => x.by[k] * x.v.one > 0)
             .sort((a, b) => b.by[k] * b.v.one - a.by[k] * a.v.one)
             .map((x) => [x.v.n, money(x.by[k] * x.v.one)]),
         ],

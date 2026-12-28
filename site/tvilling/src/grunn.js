@@ -6,7 +6,14 @@ const $ = (i) => document.getElementById(i),
     e.append(...k.flat(3).filter((x) => x != null && x !== false));
     return e;
   },
-  nf = (n, d = 0) => n.toLocaleString("nb-NO", { maximumFractionDigits: d }).replace(/\u00a0/g, " "),
+  /* A number in words. One that is not nought is never written as "0": what is too small for the decimals asked for, gets one figure of its own (0,03). */
+  nf = (n, d = 0) => {
+    const w = n.toLocaleString("nb-NO", { maximumFractionDigits: d });
+    return (Math.abs(n) > 1e-12 && !/[1-9]/.test(w) ? n.toLocaleString("nb-NO", { maximumSignificantDigits: 1 }) : w).replace(
+      /\u00a0/g,
+      " ",
+    );
+  },
   calm = matchMedia("(prefers-reduced-motion:reduce)").matches,
   clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const T0 = Date.UTC(2014, 0, 1),

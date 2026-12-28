@@ -140,27 +140,29 @@ function coneLay(rows, top, sm, jump) {
     const E = surf("lovendringer").rows,
       R = clamp(s * 0.24, 38, 78),
       dx = Math.min(clamp(s * 0.95, 172, W * 0.22), money ? W - clamp(W * 0.19, 262, 318) - 34 - cx - R : 1e9),
-      q = (name, L, x, c) => ({ name, L, x, y: top + R - 22, R, c });
+      /* Counted on a day are only those with a date of their own. The others are counted apart, and said to be without a date. */
+      q = (name, D2, x, c) => {
+        const L = D2.filter((d) => d != null).sort((p, z) => p - z);
+        return { name, L, none: D2.length - L.length, x, y: top + R - 22, R, c };
+      };
     cone.wait = [
       q(
         "EU",
-        E.filter((r) => r.wait && r.kind === 2)
-          .map((r) => r.adopted ?? -1e9)
-          .sort((p, z) => p - z),
+        E.filter((r) => r.wait && r.kind === 2).map((r) => r.adopted ?? null),
         cx - dx,
         "law",
       ),
       q(
         "Stortinget",
         [
-          ...E.filter((r) => r.wait && r.kind === 3).map(() => sessionOf()),
+          ...E.filter((r) => r.wait && r.kind === 3).map((r) => r.bill?.ev[0]?.[1] ?? null), // the first day Stortinget has for the bill
           ...DATA.coming
             .filter((c) => DATA.docs[c[1]][1] === 0 && (c[0] == null || c[0] > TODAY))
             .map((c) => {
               const m = /(\d{4}-\d\d-\d\d)/.exec(c[2] || "");
-              return m ? num(m[1]) : sessionOf() - 122;
+              return m ? num(m[1]) : null; // the day the act was made
             }),
-        ].sort((p, z) => p - z),
+        ],
         cx + dx,
         "dep",
       ),
@@ -171,8 +173,10 @@ function coneLay(rows, top, sm, jump) {
 /* The state's money: in on the left, out on the right, in the same groups and the same order as on the portal's budget page. A band is as thick as its amount. */
 const pctW = (a, b) => {
     const q = b / a - 1;
-    return Math.abs(q) < 5e-4 ? " (0 %)" : " (" + (q >= 0 ? "+" : "−") + nf(Math.abs(q) * 100, 1) + " %)";
+    return " (" + (q > 0 ? "+" : q < 0 ? "−" : "") + nf(Math.abs(q) * 100, 1) + " %)";
   },
+  /* billions: one decimal below ten */
+  mrd = (v) => nf(v, v < 10 ? 1 : 0),
   // what the money for other countries, and help with housing costs, was before 2023: the names of today hold new schemes from that year
   THEN = { "Ukraina og andre land": "Andre land", "Strøm- og bostøtte": "Bostøtte" };
 function coneMoney(cx, half, top, sm, y0, y1) {
@@ -220,8 +224,8 @@ function coneMoney(cx, half, top, sm, y0, y1) {
         const X = side === "in" ? xo - 12 : xo + 20,
           al = side === "in" ? "right" : "left",
           b4 = k && x.a[k - 1] > 0 ? x.a[k - 1] : null,
-          now = nf(x.a[k]),
-          t2 = b4 ? nf(b4) + " → " + now + pctW(b4, x.a[k]) : now + " mrd.",
+          now = mrd(x.a[k]),
+          t2 = b4 ? mrd(b4) + " → " + now + " mrd." + pctW(b4, x.a[k]) : now + " mrd.",
           pc = nf(p * 100, 1) + " % av alt",
           nm = (yy4 < 2023 && THEN[x.name]) || x.name;
         if (side === "in" && room > 56)
@@ -258,7 +262,7 @@ function coneMoney(cx, half, top, sm, y0, y1) {
             b: 1,
             w: W * 0.29,
           },
-          { t: nf(x.a[k]) + " mrd.", x: side === "in" ? 16 : W - 16, y: y + 30, al: side === "in" ? "left" : "right", z: 12 },
+          { t: mrd(x.a[k]) + " mrd.", x: side === "in" ? 16 : W - 16, y: y + 30, al: side === "in" ? "left" : "right", z: 12 },
         );
       yy += room;
       c += ch;
@@ -510,6 +514,7 @@ function coneFront(e) {
           soft: early,
         });
       } else write(nf(n) + " venter", q.x, q.y + q.R + 38, { al: "center", z: 14, b: 1, c: "dep" });
+      if (q.none) write(nf(q.none) + " uten dato", q.x, q.y + q.R + (isE ? 71 : 54), { al: "center", z: 12, soft: 1 });
       cone.hits.push([
         q.x - q.R,
         q.y - q.R,
@@ -535,7 +540,9 @@ function coneFront(e) {
               nf(n) +
               " av " +
               nf(q.L.length) +
-              " lovendringer og forslag som ikke gjelder ennå, var kommet til på denne dagen. Trykk for detaljer.",
+              " lovendringer og forslag som ikke gjelder ennå, var kommet til på denne dagen." +
+              (q.none ? " I tillegg er " + nf(q.none) + " uten dato i kilden." : "") +
+              " Trykk for detaljer.",
         },
       ]);
     }
@@ -1365,7 +1372,7 @@ function sheet() {
       ...(A.mark
         ? [[A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])]]
         : V.some((c) => c.ki) || L.some((r) => r.ai)
-          ? [["Det som er merket KI: " + kiWords("desember 2026", MIXED)]]
+          ? [["Det som er merket KI: " + kiWords(WHEN, MIXED)]]
           : []),
     ]
       .map((l) => l.map(q).join(";"))
@@ -2004,7 +2011,14 @@ const partOf = (id) => (id.startsWith("dep-") ? "departement" : id),
       .replace(/æ/g, "ae")
       .replace(/[^a-z]+/g, "-")
       .replace(/^-|-$/g, ""),
-  bn2 = (n) => (n >= 1e10 ? nf(n / 1e9) + " mrd. kr" : n >= 1e9 ? nf(n / 1e9, 1) + " mrd. kr" : nf(n / 1e6) + " mill. kr"),
+  bn2 = (n) =>
+    n >= 1e10
+      ? nf(n / 1e9) + " mrd. kr"
+      : n >= 1e9
+        ? nf(n / 1e9, 1) + " mrd. kr"
+        : n >= 1e5
+          ? nf(n / 1e6, n < 1e7 ? 1 : 0) + " mill. kr"
+          : nf(n) + " kr",
   growth = (a, b) => (a ? (b / a - 1) * 100 : 0),
   sg = (n, d = 0) => (n > 0 ? "+" : n < 0 ? "−" : "") + nf(Math.abs(n), d);
 const AI28 = ["KI har skrevet dette ut fra kildene som er lenket. Ordene er KI sine, tallene er kildenes."];

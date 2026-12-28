@@ -341,7 +341,7 @@ const tale = (x) =>
 // The day a layer was read: the hazard map has its own, the others came with the pack of outside sources.
 const HAZ4 = ["flood", "slide", "clay", "surge"],
   dayRead = (d) => (d ? "Lest " + say(num(d)) + "." : "Vi mangler dato for når det ble lest."),
-  lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_read_on);
+  lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_files?.["lag-" + k + ".json"] || ABOUT?.outside_read_on);
 function lagInfo() {
   for (const [, L] of OVER)
     for (const [k, , src, say, refs] of L) {

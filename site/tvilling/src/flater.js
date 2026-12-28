@@ -300,9 +300,9 @@ function surfaces() {
                 at,
               ],
               [
-                s.t < num("2024-01-01") ? "–" : nf(e.w),
-                s.t < num("2024-01-01")
-                  ? "EU-regler som venter er bare sjekket fra 2024"
+                yearOf(s.t) < euFrom() ? "–" : nf(e.w),
+                yearOf(s.t) < euFrom()
+                  ? bY("EU-regler som venter er bare sjekket fra {EU}")
                   : "nye EU-regler venter. Ingen norsk regel viser til dem ennå",
                 e.Y.map((y) => DATA.eu.filter((q) => q[2] != null && yearOf(q[2]) === y).length),
                 "dep",
@@ -386,7 +386,7 @@ function surfaces() {
           rows: (r) => r.i != null && (euBase.s ||= new Set(DATA.eu.flatMap((e) => e[4]))).has(r.i),
           fact: (L) =>
             nf(DATA.eu.length) +
-            " EU-regler fra 2024 til nå er ikke nevnt i noen norsk regel. De berører " +
+            bY(" EU-regler fra {EU} til nå er ikke nevnt i noen norsk regel. De berører ") +
             nf(L.length) +
             " norske lover og forskrifter. " +
             nf(DATA.euj) +
@@ -632,7 +632,7 @@ function surfaces() {
       mark: [
         "KI har foreslått tjenestene",
         "KI har funnet tjenestene i lover, på offentlige nettsider og i Regel-IDE. Lovene og datoene er kildenes egne.",
-        "desember 2026",
+        WHEN,
         MIXED,
       ],
       actions: [

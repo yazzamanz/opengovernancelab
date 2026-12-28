@@ -402,7 +402,7 @@ const WT2 = {
                 el(
                   "div",
                   { class: "aih" },
-                  kib("KI har lest klagereglene. Ordene fra loven er lovens egne.", "27. desember 2026"),
+                  kib("KI har lest klagereglene. Ordene fra loven er lovens egne.", ...madeBy("win.json tj.app", "27. desember 2026")),
                   el("h3", {}, "Hvis du er uenig i vedtaket"),
                 ),
                 ...ap,
@@ -634,7 +634,7 @@ const WT2 = {
                   { class: "aih" },
                   kib(
                     "KI har skrevet teksten slik en endringslov eller endringsforskrift skriver det. En jurist må lese den først.",
-                    Z.mark[2],
+                    ...Z.mark.slice(2),
                   ),
                   el("h3", {}, "Klar til å lime inn i et utkast"),
                 ),

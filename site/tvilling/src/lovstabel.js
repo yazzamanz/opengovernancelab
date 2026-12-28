@@ -365,9 +365,12 @@ function stack() {
       }
     },
     coming2
-      ? [nf(DATA.eu.length) + " nye regler", "venter på Norge"]
+      ? [nf(DATA.eu.length) + " nye regler", "som ingen norsk regel nevner"]
       : [
-          nf(e2.n) + (sm ? " regler" : " regler tatt i bruk, " + nf(DATA.eu.length) + " venter"),
+          nf(e2.n) +
+            (sm
+              ? " regler"
+              : " regler tatt i bruk, " + (yearOf(X.t) < euFrom() ? "venter: sjekket fra " + euFrom() : nf(e2.w) + " venter")),
           e2.y0 === e2.y1 ? "i " + e2.y0 : "fra " + e2.y0 + " til " + e2.y1,
         ],
     "skole",
@@ -590,7 +593,7 @@ function lensCard() {
           stackY0() +
           " til " +
           (stackY0() + l[3].length - 1) +
-          (gw != null && Math.abs(gw) >= 0.5 ? " (" + (gw > 0 ? "+" : "−") + nf(Math.abs(gw)) + " %)" : ""),
+          (gw != null && Math.abs(gw) > 1e-9 ? " (" + (gw > 0 ? "+" : "−") + nf(Math.abs(gw)) + " %)" : ""),
       ),
       sv,
       el("h3", {}, "Endringer siden " + short(S.from) + " (" + nf(CH.length) + ")"),

@@ -444,7 +444,7 @@ function kommuneSurface() {
             return v == null ? "–" : nf(v, 1) + " %";
           },
         },
-        { h: "ROBEK", off: 1, v: (r) => (r.level === "b" ? "–" : r.robek ? "Ja" : "Nei") },
+        { h: "ROBEK", off: 1, v: (r) => (r.level === "b" || r.robek == null ? "–" : r.robek ? "Ja" : "Nei") },
         { h: "Kilde", off: 1, v: () => m().src[0], l: () => m().src[1] },
       ],
       sort: 2,
@@ -511,8 +511,7 @@ function kommuneSurface() {
             " kommuner hadde disposisjonsfond under 3 prosent av driftsinntektene i " +
             fund +
             ". " +
-            nf(L.filter((r) => r.robek).length) +
-            " av dem står på ROBEK-listen.",
+            (L.some((r) => r.robek != null) ? nf(L.filter((r) => r.robek).length) + " av dem står på ROBEK-listen." : ""),
           read: "Med lite på bok kan én dårlig vinter eller én dyr sak gi kutt i tjenestene. Grensen på 3 prosent er KIs valg.",
           ask: "Se dem sammen med andelen eldre. Noen får begge problemene samtidig.",
         },

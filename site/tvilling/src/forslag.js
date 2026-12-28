@@ -1,3 +1,21 @@
+/* Who tied the services to the laws and the pages, and when. What stands here is said until ``om.json`` has been read (om.js), and when it does not say. */
+let MIXED = "Claude Opus 5.6, Claude Fable 5.2 og Regel-IDE",
+  WHEN = "desember 2026";
+/* The date and the models of one part of the data, as [when, model] for ``kib``. ``part`` is a file and a place in it, as ``ai`` in om.json names them. */
+const madeBy = (part, when, model) => {
+  const R = (ABOUT?.ai || []).filter((r) => r.file + " " + r.part === part && r.written_on),
+    names = [...new Set(R.flatMap((r) => r.generated_by).map(modelName))].filter((n) => !/^program\b/.test(n)).sort();
+  if (!names.length) return [when, model];
+  const last = R.map((r) => r.written_on)
+    .sort()
+    .at(-1);
+  return [say(num(last.slice(0, 10))), names.join(", ").replace(/, ([^,]+)$/, " og $1")];
+};
+/* "claude-opus-5-6", "Claude" with "Opus 5.6" and "Claude Opus" with "5.6" are one model */
+const modelName = (g) => {
+  const m = /^claude-([a-z]+)-(\d+)-(\d+)/.exec(g.model);
+  return m ? "Claude " + m[1][0].toUpperCase() + m[1].slice(1) + " " + m[2] + "." + m[3] : (g.model + " " + (g.version || "")).trim();
+};
 /* ---- What to look at first: suggestions a model wrote. The page finds the rows and counts them; the reader ticks the ones to go on with, and they become the table's filter. ---- */
 const kim = () => {
     const n = "http://www.w3.org/2000/svg",
@@ -11,7 +29,6 @@ const kim = () => {
   },
   // Who wrote it, in words where it stands (AGENTS.md, rule 4): the sign, and beside it the model, the date and that no one has checked it.
   OPUS = "Claude Opus 5.6",
-  MIXED = "Claude Opus 5.6, Claude Fable 5.2 og Regel-IDE",
   kiWords = (when = "28. desember 2026", model = OPUS) => "Laget av KI (" + model + ", " + when + "). Ikke validert",
   kib = (what, when, model) => el("span", { class: "kig" }, kiSign(what, when, model), el("small", { class: "kiw" }, kiWords(when, model))),
   kiSign = (what, when = "28. desember 2026", model = OPUS) =>

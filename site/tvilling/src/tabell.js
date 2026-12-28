@@ -670,7 +670,9 @@ function table() {
             [...kis.map((c) => c.h), ...(air ? ["rader"] : [])].join(", ") +
             ". Laget eller koblet av KI (" +
             MIXED +
-            ", desember 2026). Ikke validert. ",
+            ", " +
+            WHEN +
+            "). Ikke validert. ",
         ]
       : []),
     prs.length ? prs.map((c) => c.h).join(", ") + ": funnet av et program. Ikke validert." : "",

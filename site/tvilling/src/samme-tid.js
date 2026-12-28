@@ -1126,7 +1126,7 @@ Object.assign(WT2, {
               ? el(
                   "p",
                   {},
-                  kib("KI har koblet tallet til loven.", "desember 2026", MIXED),
+                  kib("KI har koblet tallet til loven.", WHEN, MIXED),
                   " Kravet står i ",
                   wbtn(lawN2(DATA.docs[d[7][0]][0]) + " " + parN(d[7][1]), { t: "law", k: WK(0, DATA.docs[d[7][0]]) }),
                   ".",

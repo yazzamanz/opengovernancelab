@@ -344,12 +344,7 @@ Object.assign(WT2, {
       A: R,
       type: "Departement",
       name: depName(d),
-      ai: [
-        "",
-        "KI har foreslått tjenestene ut fra lover og offentlige nettsider. Lovene og beløpene er kildenes egne.",
-        "desember 2026",
-        MIXED,
-      ],
+      ai: ["", "KI har foreslått tjenestene ut fra lover og offentlige nettsider. Lovene og beløpene er kildenes egne.", WHEN, MIXED],
       src: ch[0]?.[4] ? [ch[0][4], "Åpne budsjettvedtaket hos Stortinget"] : null,
       facts: m
         ? R.facts(m)
@@ -382,7 +377,7 @@ Object.assign(WT2, {
             el(
               "div",
               { class: "aih" },
-              kib("KI har foreslått tjenestene ut fra lover og offentlige nettsider.", "desember 2026", MIXED),
+              kib("KI har foreslått tjenestene ut fra lover og offentlige nettsider.", WHEN, MIXED),
               el("h3", {}, "Tjenester reglene styrer"),
             ),
             ulist(V, (r) => wbtn(r.name, specOf(r)), 60),

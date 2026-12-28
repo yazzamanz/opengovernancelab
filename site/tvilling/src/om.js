@@ -376,7 +376,7 @@ for (const i of ["omd", "fbd"])
   $(i).addEventListener("click", (e) => {
     if (e.target === $(i)) $(i).close();
   });
-/* ---- Power across the border: what each link carries now, the last week and every month since 2015. Out is blue, in is orange. ---- */
+/* ---- Power across the border: what each link carries now, the last week and every month since the first in the file. Out is blue, in is orange. ---- */
 const KAP = () => LAG.kabel?.links || [],
   kTime = () => {
     const d = new Date(LAG.kabel.t);
@@ -386,23 +386,27 @@ const KAP = () => LAG.kabel?.links || [],
   },
   kDir = (v) => (Math.abs(v) < 1 ? "står stille" : v > 0 ? "ut av Norge" : "inn til Norge"),
   kCol = (v) => (Math.abs(v) < 1 ? C.mute : v > 0 ? C.accent : C.svc),
-  sumY = (l, y, j) => l.m.slice((y - 2015) * 12, (y - 2015) * 12 + 12).reduce((n, x) => n + (x ? x[j] : 0), 0),
+  kY0 = () => +LAG.kabel.m0.slice(0, 4), // the year the months begin with
+  sumY = (l, y, j) => l.m.slice((y - kY0()) * 12, (y - kY0()) * 12 + 12).reduce((n, x) => n + (x ? x[j] : 0), 0),
   kNow = () => S.t >= TODAY - 3 && !playing,
   kMon = () => {
     const d = new Date(T0 + S.t * 864e5);
-    return (d.getUTCFullYear() - 2015) * 12 + d.getUTCMonth();
+    return (d.getUTCFullYear() - kY0()) * 12 + d.getUTCMonth();
   };
 /* The mean flow in MW at the time the page stands on: the newest measurement today, else that month */
 function kVal(l) {
+  if (kNow() && l.now == null) return null;
   if (kNow()) return { v: l.now, w: nf(Math.abs(l.now)) + " MW" + (Math.abs(l.now) < 1 ? "" : l.now > 0 ? " ut" : " inn") };
   const i = kMon(),
     m = l.m[i];
   if (!m) return null;
   const net = m[0] - m[1],
-    days = new Date(Date.UTC(2015, i + 1, 0)).getUTCDate();
+    days = new Date(Date.UTC(kY0(), i + 1, 0)).getUTCDate();
   return { v: (net * 1000) / days / 24, w: nf(Math.abs(net), Math.abs(net) < 10 ? 1 : 0) + " GWh " + (net >= 0 ? "ut" : "inn") };
 }
 function kLoad(raw) {
+  if (!/^\d{4}-01$/.test(raw.m0 || "")) throw new Error("no first month"); // months that no one can date are not shown
+  LAG.kabel.m0 = raw.m0;
   LAG.kabel.t = raw.t;
   LAG.kabel.h0 = raw.h0;
   LAG.kabel.links = raw.links;
@@ -586,11 +590,11 @@ function kBars(V, lab, every, un, h = 118) {
   return s;
 }
 function kBody(l) {
-  const Y = [...Array(12).keys()].map((i) => 2015 + i).filter((y) => sumY(l, y, 0) + sumY(l, y, 1) > 0.5),
+  const Y = [...Array(Math.ceil(l.m.length / 12)).keys()].map((i) => kY0() + i).filter((y) => sumY(l, y, 0) + sumY(l, y, 1) > 0.5),
     k5 = (a, b) => el("li", {}, el("span", { class: "soft" }, a + ": "), b),
     tw = (x) => nf(x / 1000, x < 10000 ? 1 : 0) + " TWh",
     y0 = Y[0],
-    V = l.m.slice((y0 - 2015) * 12).map((m) => (m ? m[0] - m[1] : null)),
+    V = l.m.slice((y0 - kY0()) * 12).map((m) => (m ? m[0] - m[1] : null)),
     h0 = new Date(LAG.kabel.h0),
     hr = (i) => new Date(+h0 + i * 36e5),
     HF = (d) => d.toLocaleString("nb-NO", { timeZone: "Europe/Oslo", weekday: "short", day: "numeric", month: "short", hour: "2-digit" }),
@@ -602,11 +606,14 @@ function kBody(l) {
     el(
       "p",
       { class: "kno", style: "--c:var(--" + (l.now > 0 ? "accent" : "svc") + ")" },
-      el("b", {}, nf(Math.abs(l.now)) + " MW"),
+      el("b", {}, l.now == null ? "Ikke målt" : nf(Math.abs(l.now)) + " MW"),
       el(
         "span",
         {},
-        kDir(l.now) + (Math.abs(l.now) < 1 ? "" : ", " + pc + " % av det " + (l.pts.length > 1 ? "linjene" : "forbindelsen") + " kan ta"),
+        l.now == null
+          ? "Kilden har ikke tall for dette kvarteret"
+          : kDir(l.now) +
+              (Math.abs(l.now) < 1 ? "" : ", " + pc + " % av det " + (l.pts.length > 1 ? "linjene" : "forbindelsen") + " kan ta"),
       ),
     ),
     el("p", { class: "soft" }, "Sist målt " + kTime() + ". Tallet oppdateres ikke av seg selv."),
@@ -618,7 +625,7 @@ function kBody(l) {
         hr(i).getUTCHours() === 23 && i > 4 && i < 160
           ? hr(i + 1).toLocaleString("nb-NO", { timeZone: "Europe/Oslo", weekday: "short" })
           : "",
-      (i, v) => HF(hr(i)) + ": " + nf(Math.abs(v)) + " MW " + (v > 0 ? "ut" : "inn"),
+      (i, v) => HF(hr(i)) + ": " + nf(Math.abs(v)) + " MW" + (v > 0 ? " ut" : v < 0 ? " inn" : ""),
     ),
     leg(),
     el("h3", {}, "Hver måned siden " + y0),
@@ -650,7 +657,14 @@ function kBody(l) {
           return el(
             "tr",
             {},
-            el("td", {}, y + (y === 2026 ? ", til 28. des." : "")),
+            el(
+              "td",
+              {},
+              y +
+                (y === new Date(LAG.kabel.t).getFullYear()
+                  ? ", til " + new Date(LAG.kabel.t).toLocaleDateString("nb-NO", { timeZone: "Europe/Oslo", day: "numeric", month: "long" })
+                  : ""),
+            ),
             el("td", {}, tw(a)),
             el("td", {}, tw(b)),
             el("td", {}, (a >= b ? "" : "−") + tw(Math.abs(a - b))),
@@ -658,7 +672,15 @@ function kBody(l) {
         }),
       ),
     ),
-    el("h3", {}, "Forbindelsen"),
+    el(
+      "div",
+      { class: "aih" },
+      kib(
+        "KI har lest opplysningene om forbindelsen i kildene under. Målingene er kildens egne.",
+        ...madeBy("lag-kabel.json links", "28. desember 2026"),
+      ),
+      el("h3", {}, "Forbindelsen"),
+    ),
     el(
       "ul",
       {},
@@ -673,7 +695,7 @@ function kBody(l) {
       k5("Retning siste år", "ut " + l.ut + " % av tiden, inn " + l.inn + " %"),
       l.av
         ? k5(
-            "Tilgjengelig for handel i 2025",
+            "Tilgjengelig for handel" + (l.av_y ? " i " + l.av_y : ""),
             l.av[0] === l.av[1] ? l.av[0] + " % av kapasiteten" : l.av[0] + " % ut, " + l.av[1] + " % inn",
           )
         : null,
@@ -752,14 +774,16 @@ OVER.find((g) => g[1].some((l) => l[0] === "grid"))[1].splice(
     () => {
       const L = KAP();
       if (!L.length) return "Henter tallene …";
-      const n = L.reduce((a, l) => a + l.now, 0);
+      const n = L.reduce((a, l) => a + (l.now || 0), 0);
       return (
         "Målt " +
         kTime() +
         ": Norge " +
         (n >= 0 ? "sender ut " : "tar inn ") +
         nf(Math.abs(n)) +
-        " MW til sammen. Blått er ut, oransje er inn. Trykk på en kabel for uke, måneder og år. Tidslinjen viser hver måned siden 2015."
+        " MW til sammen. Blått er ut, oransje er inn. Trykk på en kabel for uke, måneder og år. Tidslinjen viser hver måned siden " +
+        kY0() +
+        "."
       );
     },
     [],
@@ -772,7 +796,7 @@ const kLeg = () => {
       ? ""
       : kNow()
         ? d.toLocaleString("nb-NO", { timeZone: "Europe/Oslo", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
-        : ((m) => M[m % 12] + " " + (2015 + Math.floor(m / 12)))(kMon());
+        : ((m) => M[m % 12] + " " + (kY0() + Math.floor(m / 12)))(kMon());
   return [
     [C.accent, "Strøm ut, " + w],
     [C.svc, "Strøm inn"],
@@ -821,9 +845,11 @@ function setDay() {
   }
   ABOUT = await aboutFile;
   if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);
+  [WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);
   DEP = DATA.dep;
   CLOCK.money = DATA.money.years.map(String);
   [QS, GMAP, ASET, ASRT].forEach(fillYears);
+  let lost = false; // a file that did not come: what depends on it is missing, and the reader is told
   U = surfaces().filter((u) => u.id !== "administrasjon");
   U.push(kommuneSurface());
   try {
@@ -855,6 +881,7 @@ function setDay() {
     else if (store.last?.Kommune === "min") await readyMin();
   } catch (e) {
     console.error(e);
+    lost = true;
   }
   for (const x of U) if (x.id !== "tvillingen" && x.from === Y10) x.from = YA;
   $("top").append(
@@ -878,8 +905,6 @@ function setDay() {
       ),
     ),
     el("span"),
-    el("claude-comment"),
-    el("claude-share"),
     el(
       "div",
       { class: "tr" },
@@ -915,6 +940,7 @@ function setDay() {
   fit.observe(ln);
   await route();
   $("load").remove();
+  if (lost) toast("Noe av innholdet kom ikke fram. Last siden på nytt.");
   addEventListener("hashchange", route);
   new MutationObserver(() => {
     setDay();

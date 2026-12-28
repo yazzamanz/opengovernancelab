@@ -241,7 +241,7 @@ function drawLines() {
       {
         id: "x" + k,
         ghost: 1,
-        name: n + " i " + (simModel.START + yi) + ": " + nf(f(path[yi]), d) + (Math.abs(dd) >= 0.05 ? ". Dagens kurs: " + nf(b, d) : ""),
+        name: n + " i " + (simModel.START + yi) + ": " + nf(f(path[yi]), d) + (Math.abs(dd) > 1e-9 ? ". Dagens kurs: " + nf(b, d) : ""),
       },
     ]);
   });
@@ -272,7 +272,7 @@ function drawMoney() {
     const x = 10 + (sm ? 0 : q * cw),
       y0 = top + (sm ? q * (rows + 1) * rh : 0),
       lw = sm ? 130 : 190,
-      L = K.map((k) => [k, b[k] || 0]).filter((o) => o[1] > 0.5 || (b0[o[0]] || 0) > 0.5),
+      L = K.map((k) => [k, b[k] || 0]).filter((o) => o[1] > 0 || (b0[o[0]] || 0) > 0),
       sum = K.reduce((n, k) => n + (b[k] || 0), 0);
     write(t + ": " + nf(sum) + " milliarder", x + 4, y0 + 8, { b: 1, z: 15 });
     L.forEach(([k, v], i) => {
