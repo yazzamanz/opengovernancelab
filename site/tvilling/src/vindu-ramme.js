@@ -258,7 +258,7 @@ async function getAll(v, main, st, as) {
         ].filter(Boolean),
       ),
     ],
-    hd = "Hentet fra forvaltningstvilling.no, data per 28. desember 2026.";
+    hd = "Hentet fra forvaltningstvilling.no, data per " + readOn() + ".";
   if (as === "json") {
     const ut = {};
     main.querySelectorAll("details.ref").forEach((d) => {

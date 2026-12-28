@@ -829,7 +829,13 @@ function simNew(quiet) {
     if (f) $(f)?.focus();
   }
 }
-const levWord = (k, v) => nf(v, LEV2[k][1]) + LEV2[k][2];
+const AS1 = {
+  " ganger ventet leting": "Som ventet",
+  " ganger rådet": "Som rådet",
+  " ganger SSBs hovedbane": "Som SSBs hovedbane",
+  " ganger i dag": "Som i dag",
+};
+const levWord = (k, v) => (v === 1 && AS1[LEV2[k][2]]) || nf(v, LEV2[k][1]) + LEV2[k][2];
 function simSurface() {
   const ys = Array.from({ length: 35 }, (_, i) => String(2026 + i)),
     yi2 = (t) => clamp(+iso(t).slice(0, 4) - 2026, 0, 34),
@@ -853,7 +859,8 @@ function simSurface() {
     id: "simnorge",
     name: "SIM Norge",
     title: "Hva skjer med Norge hvis vi velger annerledes?",
-    about: "Velg en vei, eller dra i valgene. Modellen regner år for år til 2060. Den er til å prøve ut valg i, ikke et varsel.",
+    about:
+      "Velg en vei, eller dra i valgene. Modellen regner år for år til 2060. Årene framover er modellens framskriving, ikke en prognose fra noen myndighet.",
     src: "Modellen bygger på tall fra SSB, Stortinget, Sokkeldirektoratet, NVE og Havforskningsinstituttet, og på antakelser KI har laget.",
     rows,
     kinds: LGR.map((g) => [g[0], g[2]]),
@@ -889,8 +896,8 @@ function simSurface() {
     },
     cols: [
       { h: "Område", v: (r) => r.g },
-      { h: "Valgt nå", n: 1, v: (r) => simRun().plan.at(-1)[r.k], f: (r) => levWord(r.k, simRun().plan.at(-1)[r.k]) },
-      { h: "I dag", n: 1, v: (r) => SM.today[r.k], f: (r) => levWord(r.k, SM.today[r.k]) },
+      { h: "Valgt nå", n: 1, wd: 230, v: (r) => simRun().plan.at(-1)[r.k], f: (r) => levWord(r.k, simRun().plan.at(-1)[r.k]) },
+      { h: "I dag", n: 1, wd: 230, v: (r) => SM.today[r.k], f: (r) => levWord(r.k, SM.today[r.k]) },
       { h: "Kan velges fra", n: 1, off: 1, v: (r) => SM.LEVERS[r.k].min, f: (r) => nf(SM.LEVERS[r.k].min, 1) },
       { h: "Kan velges til", n: 1, v: (r) => SM.LEVERS[r.k].max, f: (r) => nf(SM.LEVERS[r.k].max, 1) },
     ],

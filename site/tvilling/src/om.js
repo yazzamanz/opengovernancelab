@@ -86,6 +86,11 @@ function omBody(t) {
         "Hver kilde har egne vilkår for bruk. Koden har lisensen Apache 2.0.",
         "Privatpersoner navngis ikke. Representanter på Stortinget står bare med navn når det er en del av tittelen på en sak.",
       ]),
+      h("Personvern"),
+      p(
+        "Siden har ingen innlogging. Valgene dine lagres bare i din egen nettleser. ",
+        out("https://forvaltningstvilling.no/#personvern", "Les alt om personvern"),
+      ),
       el("div", { class: "acts" }, fb("Meld fra om en feil i dataene")),
     ];
   if (t === "bidra")
@@ -188,13 +193,7 @@ function omOpen(t = "prosjekt") {
       ),
     ),
     box,
-    t === "kontakt"
-      ? ""
-      : el(
-          "footer",
-          {},
-          kib("KI har skrevet teksten på oppdrag fra prosjekteieren."),
-        ),
+    t === "kontakt" ? "" : el("footer", {}, kib("KI har skrevet teksten på oppdrag fra prosjekteieren.")),
   );
   D.setAttribute("aria-labelledby", "omh");
   if (!D.open) D.showModal();

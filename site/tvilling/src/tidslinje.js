@@ -413,7 +413,7 @@ function mark() {
             ? A.measure().name
             : A.yearly
               ? A.sim
-                ? "Modellen regner. Det er ikke et varsel"
+                ? "Framskriving fra modellen vår. Ikke en prognose"
                 : nf(vis.length) + " yrker"
               : vis.length && vis.every((r) => r.still)
                 ? ""

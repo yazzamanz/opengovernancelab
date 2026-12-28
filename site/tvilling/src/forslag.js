@@ -250,7 +250,7 @@ function follow(list) {
       S.from = A.from;
       S.to = S.t = A.to;
       S.city = "";
-      $("src").textContent = A.src;
+      sources();
     }
     if (sp.length) {
       S.from = Math.min(...sp.map((s) => s[0]));
