@@ -315,7 +315,7 @@ function surfaces() {
       cols: [
         { h: "Type", wd: 118, v: (r) => KIND[r.kind][0] },
         {
-          h: "Kroner i 2027",
+          h: bY("Kroner i {Y}"),
           n: 1,
           wd: 156,
           mo: 1,
@@ -325,7 +325,7 @@ function surfaces() {
             kr(r) ? nf(kr(r), kr(r) < 10 ? 1 : 0) + " mrd. " + (r.a ? (r.side === "in" ? "inn" : "ut") : r.pay[0][1] ? "ut" : "inn") : "–",
         },
         {
-          h: "Fra 2026",
+          h: bY("Fra {Y-1}"),
           n: 1,
           wd: 112,
           mo: 1,
@@ -440,16 +440,16 @@ function surfaces() {
               ? n +
                   " har " +
                   nf(o[1]) +
-                  " millioner kroner til egen drift i 2027, mot " +
+                  bY(" millioner kroner til egen drift i {Y}, mot ") +
                   nf(o[0]) +
-                  " i 2026." +
+                  bY(" i {Y-1}.") +
                   (n.startsWith("Utenriks") ? " Ambassadene er med." : "") +
                   " Etatene under har " +
                   nf((o[3] - o[1]) / 1000, 1) +
                   " milliarder til drift."
               : "Det er driften av de " +
                   depN() +
-                  " departementene i 2027. " +
+                  bY(" departementene i {Y}. ") +
                   (() => {
                     const [n, x] = Object.entries(DATA.depadm).sort((a, b) => b[1][1] - a[1][1])[0],
                       all = Object.values(DATA.depadm).reduce((m, y) => m + y[1], 0);
@@ -491,17 +491,13 @@ function surfaces() {
         const k = yi(year(s.t)),
           ok = (q) => DATA.stack.filter((l) => l[2][q] != null).length,
           sec = (q) => DATA.stack.reduce((n, l) => n + l[3][q], 0),
-          A = [...Array(14).keys()].slice(0, 14);
-        const q = Math.min(13, k + 1);
+          A = DATA.stack[0][2].map((_, q) => q), // the laws at the end of each year, the first of them the year before the money begins
+          y0 = B.years[0] - 1,
+          py = perYear(rows);
+        const q = Math.min(A.length - 1, k + 1);
         return [
-          [nf(rows.filter((r) => inP(r, s)).length), "endringer siden " + say(s.from), perYear(rows), "reg", Math.min(12, k)],
-          [
-            nf(ok(q)),
-            "lover gjaldt ved slutten av " + Math.min(2026, 2014 + k) + ", " + change(ok(0), ok(q)) + " siden 2013",
-            A.map(ok),
-            "law",
-            q,
-          ],
+          [nf(rows.filter((r) => inP(r, s)).length), "endringer siden " + say(s.from), py, "reg", Math.min(py.length - 1, k)],
+          [nf(ok(q)), "lover gjaldt ved slutten av " + (y0 + q) + ", " + change(ok(0), ok(q)) + " siden " + y0, A.map(ok), "law", q],
           ["minst " + nf(sec(q)), "paragrafer, i lover vi har teksten til", A.map(sec), "guide", q],
         ];
       },
@@ -600,7 +596,7 @@ function surfaces() {
         [
           nf(inCount(rows, s)),
           "har fått endrede regler i perioden",
-          perYear(rows).map((_, y) => rows.filter((r) => r.hits.some((h) => year(h) === 2014 + y)).length),
+          perYear(rows).map((_, y) => rows.filter((r) => r.hits.some((h) => year(h) === B.years[0] + y)).length),
           "law",
           yi(year(s.t)),
         ],

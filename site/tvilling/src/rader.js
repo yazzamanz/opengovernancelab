@@ -75,7 +75,7 @@ function addAlts() {
   for (const u of U)
     if (u.dept)
       u.rows.forEach(
-        (o) => o.chap && put(o, u.id, 6, { say3: bn3(o.w) + (o.b ? ", " + sg(growth(o.b, o.w), 1) + " % fra 2026" : ", nytt") }),
+        (o) => o.chap && put(o, u.id, 6, { say3: bn3(o.w) + (o.b ? ", " + sg(growth(o.b, o.w), 1) + bY(" % fra {Y-1}") : ", nytt") }),
       );
   F.rows.forEach((o) => {
     const d = typeof o.doc === "number" ? DATA.docs[o.doc] : o.doc?.i != null ? DATA.docs[o.doc.i] : null;
@@ -106,11 +106,11 @@ function addAlts() {
       PCOL,
       OCOL,
       "Regler sist endret",
-      "Fra 2026",
-      "Kroner i 2027",
+      bY("Fra {Y-1}"),
+      bY("Kroner i {Y}"),
       "Milliarder kroner",
       "Året før",
-      "Endring fra 2026",
+      bY("Endring fra {Y-1}"),
     ]),
     src = [
       ["tvillingen", T],
@@ -154,7 +154,7 @@ function addAlts() {
         f: (r) => (r.next == null ? "–" : say(r.next)),
       },
       {
-        h: "Kroner i 2027",
+        h: bY("Kroner i {Y}"),
         g: "Økonomi",
         n: 1,
         sv: 1,
@@ -165,7 +165,7 @@ function addAlts() {
         f: (r) => (r.kind === 6 ? bn2(r.o.w) : "–"),
       },
       {
-        h: "Kroner i 2026",
+        h: bY("Kroner i {Y-1}"),
         g: "Økonomi",
         n: 1,
         sv: 1,
@@ -175,7 +175,7 @@ function addAlts() {
         f: (r) => (r.kind === 6 && r.o.b ? bn2(r.o.b) : "–"),
       },
       {
-        h: "Endring fra 2026",
+        h: bY("Endring fra {Y-1}"),
         g: "Økonomi",
         n: 1,
         sv: 1,
@@ -304,7 +304,7 @@ function addAlts() {
         return [
           [nf(cnt(rows, 0, 1)), "lover og forskrifter", null, "law"],
           [nf(cnt(rows, 3)), "tjenester", null, "svc"],
-          [kr ? bn2(kr) : "0", "i budsjettet for 2027", null, "out"],
+          [kr ? bn2(kr) : "0", bY("i budsjettet for {Y}"), null, "out"],
           [nf(cnt(rows, 7)), "feil KI har funnet", null, "in"],
           [nf(cnt(rows, 8)), "endringer på vei", null, "guide"],
         ];
@@ -784,7 +784,7 @@ const SRC2 = [
     "https://lovdata.no/",
     "Gjeldende lover og sentrale forskrifter, fra de åpne filene, og lokale forskrifter i Norsk Lovtidend",
   ],
-  ["Stortinget", "https://data.stortinget.no/", "Lovforslag, vedtak og statsbudsjettet for 2027"],
+  ["Stortinget", "https://data.stortinget.no/", "Lovforslag, vedtak og statsbudsjettet"],
   ["regjeringen.no", "https://www.regjeringen.no/", "Rundskriv og veiledning"],
   ["EUR-Lex", "https://eur-lex.europa.eu/", "EU-regler fra 2024 til nå"],
   ["SSB", "https://www.ssb.no/statbank", "Folketall, framskrivinger, kommunenes økonomi og tjenester"],

@@ -156,7 +156,7 @@ function oilSurface() {
         return [
           [nf(sum(L, (r) => r.prod[y]?.[4])) + " mill. Sm³", "tatt opp i " + y + (y === "2026" ? " (hittil)" : ""), P, "gas", Y],
           [nf(sum(L, (r) => r.res[z]?.[1])) + " mill. Sm³", "igjen i feltene ved slutten av " + z, R2, "oil", y2.indexOf(z)],
-          [nf(OIL.money["2027"]) + " mrd. kr", "regner staten med å få fra olje og gass i 2027", null, "in"],
+          [nf(OIL.money[bY("{Y}")]) + " mrd. kr", bY("regner staten med å få fra olje og gass i {Y}"), null, "in"],
         ];
       },
       cols: [
@@ -257,7 +257,7 @@ function kommuneSurface() {
   const col = (f) => Object.fromEntries(K.rows.map((r, i) => [r[0], f(i)]).filter((x) => x[1]));
   K.m.rt = col((i) => ({ 2027: Math.round((DATA.geo.grant[i] * 1000) / K.rows[i][3]) }));
   K.m.rtsum = col((i) => ({ 2027: Math.round(DATA.geo.grant[i] / 1000) }));
-  K.m.local = col((i) => Object.fromEntries(DATA.geo.year[i].map((n, y) => [2014 + y, n])));
+  K.m.local = col((i) => Object.fromEntries(DATA.geo.year[i].map((n, y) => [DATA.money.years[0] + y, n])));
   DATA.geo.fn.forEach((f) => (K.m["f" + f[0]] = col((i) => (f[2][i] == null ? null : { 2025: f[2][i] }))));
   const OWN = {
     id: "own",

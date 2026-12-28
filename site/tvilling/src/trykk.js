@@ -19,7 +19,7 @@ const chapRow = (c) => [
   el(
     "span",
     { class: "soft" },
-    c[2] ? " i 2027, " + mkr(c[2]) + " i 2026" + (c[3] ? " (" + sg((c[3] / c[2] - 1) * 100, 1) + " %)" : "") : " i 2027, nytt",
+    c[2] ? bY(" i {Y}, ") + mkr(c[2]) + bY(" i {Y-1}") + (c[3] ? " (" + sg((c[3] / c[2] - 1) * 100, 1) + " %)" : "") : bY(" i {Y}, nytt"),
   ),
   " ",
   c[4] >= 0 ? out(BUDL.u[c[4]], "Vedtaket") : out("https://statsregnskapet.dfo.no/", "DFØ"),
@@ -32,7 +32,7 @@ const moneySrc = (r) =>
       "li",
       {},
       out(BUDL?.u.length ? BUDL.u[(BUDL.g[r.id]?.[0] || []).find((c) => c[4] >= 0)?.[4] ?? 0] : "https://www.stortinget.no/", "Stortinget"),
-      el("span", { class: "soft" }, " Budsjettet for 2027, kapittel for kapittel"),
+      el("span", { class: "soft" }, bY(" Budsjettet for {Y}, kapittel for kapittel")),
     ),
     el(
       "li",
@@ -63,7 +63,7 @@ function moneyMore(r) {
         g[1].length
           ? ulist(g[1].slice(0, 5), ([i, n]) => [
               wbtn(DATA.docs[i][0], specOf(docRow(i))),
-              el("span", { class: "soft" }, " " + mkr(n) + " i 2027"),
+              el("span", { class: "soft" }, " " + mkr(n) + bY(" i {Y}")),
             ])
           : null,
         g[1].length ? el("p", { class: "soft" }, "KI har koblet lovene til postene. Ikke kontrollert.") : null,
@@ -146,7 +146,7 @@ Object.assign(WT2, {
                   {},
                   el("span", {}, c[0] + " " + c[1]),
                   el("b", {}, mkr(c[3])),
-                  el("span", { class: "soft" }, c[2] ? (c[3] ? sg((c[3] / c[2] - 1) * 100, 1) + " %" : "ikke i 2027") : "nytt"),
+                  el("span", { class: "soft" }, c[2] ? (c[3] ? sg((c[3] / c[2] - 1) * 100, 1) + " %" : bY("ikke i {Y}")) : "nytt"),
                 ),
                 el(
                   "ul",
@@ -157,7 +157,7 @@ Object.assign(WT2, {
                       {},
                       "Post " + p[0] + ": " + p[1] + ". ",
                       el("b", {}, mkr(p[3])),
-                      el("span", { class: "soft" }, " i 2027, " + mkr(p[2]) + " i 2026"),
+                      el("span", { class: "soft" }, bY(" i {Y}, ") + mkr(p[2]) + bY(" i {Y-1}")),
                     ),
                   ),
                 ),
@@ -182,7 +182,7 @@ Object.assign(WT2, {
               kib("KI har koblet lovene til postene. Ikke kontrollert."),
               el("h3", {}, "Lover KI har koblet til postene"),
             ),
-            ulist(g[1], ([i, k]) => [wbtn(DATA.docs[i][0], specOf(docRow(i))), el("span", { class: "soft" }, " " + mkr(k) + " i 2027")]),
+            ulist(g[1], ([i, k]) => [wbtn(DATA.docs[i][0], specOf(docRow(i))), el("span", { class: "soft" }, " " + mkr(k) + bY(" i {Y}"))]),
           ],
         ],
         [
@@ -388,7 +388,7 @@ Object.assign(WT2, {
                   (c) => [
                     "Kapittel " + c[0] + ": " + c[1] + ". ",
                     el("b", {}, bn2(c[3])),
-                    el("span", { class: "soft" }, " i 2027, " + bn2(c[2]) + " i 2026 "),
+                    el("span", { class: "soft" }, bY(" i {Y}, ") + bn2(c[2]) + bY(" i {Y-1} ")),
                     c[4] ? out(c[4], "Vedtaket") : null,
                   ],
                   60,

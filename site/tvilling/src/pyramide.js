@@ -177,7 +177,7 @@ const pctW = (a, b) => {
 function coneMoney(cx, half, top, sm, y0, y1) {
   const k = A.riverAt(S.t),
     old = S.t < 0,
-    yy4 = 2014 + k;
+    yy4 = DATA.money.years[k];
   for (const side of ["in", "out"]) {
     const L = A.river.filter((x) => x.side === side && x.a[k] > 0),
       sum = add(L, (x) => x.a[k]),
@@ -420,7 +420,7 @@ function coneFront(e) {
             name:
               depName(s.d) +
               ": " +
-              (DATA.grant[s.d] ? nf(DATA.grant[s.d], DATA.grant[s.d] < 10 ? 1 : 0) + " mrd. kr i 2027. " : "") +
+              (DATA.grant[s.d] ? nf(DATA.grant[s.d], DATA.grant[s.d] < 10 ? 1 : 0) + bY(" mrd. kr i {Y}. ") : "") +
               nf(s.n) +
               " lover, regler og tjenester. Trykk for detaljer.",
           },

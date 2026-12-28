@@ -45,10 +45,10 @@ const ASP = ["Tjenester", "Lover", "Økonomi", "Demografi", "Annet"],
       "Ditt utkast",
     ],
     Økonomi: [
-      "Kroner i 2027",
-      "Fra 2026",
-      "Endring fra 2026",
-      "Budsjett 2027",
+      "Kroner i {Y}",
+      "Fra {Y-1}",
+      "Endring fra {Y-1}",
+      "Budsjett {Y}",
       "Egen drift, mill. kr",
       "Milliarder kroner",
       "Året før",
@@ -129,14 +129,14 @@ function addAspects() {
       "Økonomi",
       (r) => (r.i != null && r.dep >= 0 && DATA.grant[r.dep]) || null,
       (x) => nf(x, x < 10 ? 1 : 0) + " mrd.",
-      { wd: 150, tip: "Budsjettet for 2027 til departementet som har ansvaret." },
+      { wd: 150, tip: bY("Budsjettet for {Y} til departementet som har ansvaret.") },
     ),
   ];
   for (const id of ["tvillingen", "lover"]) {
     const s = surf(id);
     docCols.forEach((c) => has(s, c.h) || s.cols.push({ ...c }));
   }
-  for (const h of ["Kroner i 2027", "Fra 2026"])
+  for (const h of [bY("Kroner i {Y}"), bY("Fra {Y-1}")])
     for (const id of ["tvillingen", "lover"])
       surf(id)
         .cols.filter((c) => c.h === h)
@@ -146,8 +146,8 @@ function addAspects() {
       if (["Tjenester", "Skjemaer", "Forskrifter", "Veiledere", "Ord", "Endringer", "Venter"].includes(c.h)) c.star = 1;
     });
   const share = [
-      "Kroner i 2027",
-      "Fra 2026",
+      bY("Kroner i {Y}"),
+      bY("Fra {Y-1}"),
       "Forskrifter",
       "Veiledere",
       "Tjenester",
@@ -321,7 +321,7 @@ function addAspects() {
     }),
   );
   Dp.cols.forEach((c) => {
-    if (["Tjenester", "Lover", "Forskrifter", "Budsjett 2027", "Endring fra 2026", "Årsverk"].includes(c.h)) c.star = 1;
+    if (["Tjenester", "Lover", "Forskrifter", bY("Budsjett {Y}"), bY("Endring fra {Y-1}"), "Årsverk"].includes(c.h)) c.star = 1;
   });
   /* kommuner */
   const Q = surf("kommune"),

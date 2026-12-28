@@ -1,7 +1,7 @@
 /* ---- More ways to see the same choice. Each needs a certain kind of data, and stands in the menu of the surfaces that have it. A picture that has its own years
    (the people to 2050, the state's money since 2014, all paid work since 1970) brings them to the timeline, and gives the surface its own back afterwards. ---- */
 const years2 = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i)),
-  CLOCK = { folk: years2(2026, 2050), work: years2(1970, 2050), money: years2(2014, 2027) },
+  CLOCK = { folk: years2(2026, 2050), work: years2(1970, 2050), money: [] }, // the money has the years of the data, put in when it is read,
   CK = ["yearly", "from", "to", "min", "max", "yr"];
 const moneyOnly = () => !!(S && A && A.river && S.kinds.size === 1 && S.kinds.has(6)),
   FM = ["calc", "cross", "weave"],
@@ -23,7 +23,7 @@ function setClock(c) {
     for (const k of CK) Object.defineProperty(A, k, { value: v[k], configurable: true, writable: true, enumerable: true });
     A.clk = c;
     const d2 = (y) => num(y + "-12-31"),
-      Z = { folk: [2026, 2046], work: [2016, 2026], money: [2016, 2026] }[c];
+      Z = { folk: [2026, 2046], work: [2016, 2026], money: [CLOCK.money.at(-1) - 11, CLOCK.money.at(-1) - 1] }[c];
     S.from = d2(Z[0]);
     S.to = S.t = d2(Z[1]);
   } else {

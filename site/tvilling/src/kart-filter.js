@@ -883,7 +883,7 @@ const ALTN = { Lovverk: "alt-lov", Tjenester: "alt-tj", Forvaltningen: "alt-dep"
     3: ["Område", "Hvem gir den", "Utfører", "Klage til", "Tilsyn", "Viktigste lov", "Endres neste gang", "Hvem er den for", "Hva den gir"],
     4: ["Timer i året", "Innsendinger i året", "Sendes inn", "Departement", "Offentlige organer"],
     5: ["Departement", "Tema", "Kort fortalt"],
-    6: ["Kroner i 2027", "Kroner i 2026", "Endring fra 2026", "Departement"],
+    6: ["Kroner i {Y}", "Kroner i {Y-1}", "Endring fra {Y-1}", "Departement"],
     7: ["Slags feil", "Hva er galt", "Bygger på regelen", "Departement", "Tema"],
     8: ["Hva skjer", "Dag", "Neste dato", "Endringen kom fra", "Endret av", "Departement", "Tema"],
   },
@@ -895,7 +895,7 @@ const ALTN = { Lovverk: "alt-lov", Tjenester: "alt-tj", Forvaltningen: "alt-dep"
     3: ["Endres neste gang", 0],
     4: ["Timer i året", 1],
     5: ["Departement", 0],
-    6: ["Kroner i 2027", 1],
+    6: ["Kroner i {Y}", 1],
     7: ["Departement", 0],
     8: ["Dag", 0],
   };

@@ -43,10 +43,10 @@ function drawTree() {
         ? mo
           ? "Statens penger, " + A.yr(S.t)
           : A.dept
-            ? "Budsjettet for 2027"
+            ? bY("Budsjettet for {Y}")
             : A.id === "lover"
-              ? "Pengene bak lovene i 2027"
-              : "Budsjettene for 2027"
+              ? bY("Pengene bak lovene i {Y}")
+              : bY("Budsjettene for {Y}")
         : one
           ? A.kinds[vis[0].kind][0] + (vis.length > 70 ? ": de 70 største" : "")
           : "Hva utvalget består av",
@@ -54,7 +54,7 @@ function drawTree() {
     money
       ? mo
         ? "Venstre: inn. Høyre: ut. Fargen er endringen fra året før."
-        : "Flaten er kroner i 2027. Fargen er endringen fra 2026."
+        : bY("Flaten er kroner i {Y}. Fargen er endringen fra {Y-1}.")
       : one
         ? A.alt
           ? ALTW()
@@ -293,7 +293,11 @@ function drawMoney() {
         y - 4,
         cw - 20,
         rh,
-        { id: "y" + k, ghost: 1, name: (N[k] || k) + ": " + nf(v) + " mrd. kr i " + (2026 + yi) + ", mot " + nf(b0[k] || 0) + " i 2027" },
+        {
+          id: "y" + k,
+          ghost: 1,
+          name: (N[k] || k) + ": " + nf(v) + " mrd. kr i " + (2026 + yi) + ", mot " + nf(b0[k] || 0) + bY(" i {Y}"),
+        },
       ]);
     });
   });

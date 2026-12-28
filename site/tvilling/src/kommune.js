@@ -374,7 +374,7 @@ function deskDraw() {
       el(
         "section",
         { class: "dkc" },
-        el("h3", {}, "Penger fra staten i 2027"),
+        el("h3", {}, bY("Penger fra staten i {Y}")),
         g[0] != null ? el("p", { class: "big" }, nf(g[0] / 1000, g[0] < 1e5 ? 1 : 0) + " mill. kr") : el("p", {}, "Ikke i dataene."),
         g[0] != null
           ? el(

@@ -59,3 +59,16 @@ const PARTI = {
     skjemaer: { tid: ["Tidsbruk", "clock"], papir: ["På papir", "doc"] },
     departement: { penger: ["Penger", "coin"], forenkle: ["Forenkle", "broom"], krav: ["Krav", "check"] },
   };
+// The budget year is the last one in the data. Text and column names say {Y} for it and {Y-1} for the year before; bY() puts the years in.
+// Lists that are written before the data is there get theirs from fillYears(), once.
+const bY = (text) => text.replaceAll("{Y}", DATA.money.years.at(-1)).replaceAll("{Y-1}", DATA.money.years.at(-1) - 1);
+function fillYears(list) {
+  for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(list))) {
+    if (!("value" in d) || (Array.isArray(list) && k === "length")) continue;
+    const key = Array.isArray(list) ? k : bY(k),
+      v = typeof d.value === "string" ? bY(d.value) : d.value;
+    if (v && typeof v === "object") fillYears(v);
+    if (key !== k) delete list[k];
+    if (key !== k || v !== d.value) list[key] = v;
+  }
+}
