@@ -73,7 +73,10 @@ class Pack:
         self.parts: dict[str, Any] = content.get("parts", {})
         self.sources: list[dict[str, Any]] = content.get("sources", [])
         self.ai: list[dict[str, Any]] = content.get("ai", [])
-        self.read_on: str | None = content.get("read_on")
+        # A source that failed keeps what it gave before. The one day the page has for all of it is therefore the oldest, never the day the pack was made.
+        jobs = content.get("jobs", {}).values()
+        self.read_on: str | None = min((job["read_on"] for job in jobs), default=content.get("read_on"))
+        self.file_days: dict[str, str] = {file: job["read_on"] for job in jobs for file in job["files"]}
         self.names = sorted(p.name for p in folder.iterdir() if p.is_file() and p.name != "pack.json") if folder else []
         strange = [name for name in self.names if not any(fnmatch.fnmatch(name, known) for known in FILES)] + sorted(self.parts.keys() - PARTS.keys())
         if strange:

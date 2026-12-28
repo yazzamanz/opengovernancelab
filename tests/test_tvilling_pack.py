@@ -238,6 +238,8 @@ def test_a_source_that_fails_is_missing_the_first_time_and_kept_with_its_day_aft
     assert program.make(tmp_path / "b", before, Web(), TODAY) == 0
     said = json.loads((tmp_path / "b" / "unpacked" / "pack.json").read_text())
     assert said["jobs"]["oil"]["read_on"] == "2026-11-28" and {s["publisher"]: s["read_on"] for s in said["sources"]}["Sokkeldirektoratet"] == "2026-11-28"
+    pack = Pack(tmp_path / "b" / "unpacked")
+    assert said["read_on"] == "2026-12-28" and pack.read_on == "2026-11-28" and pack.file_days == {"oil.json": "2026-11-28"}  # no figure looks newer than it is
     assert program.make(tmp_path / "c", before, Web(), date(2027, 6, 1)) == 0  # then it is too old to be used again
     assert "oil" not in json.loads((tmp_path / "c" / "unpacked" / "pack.json").read_text())["jobs"]
 
