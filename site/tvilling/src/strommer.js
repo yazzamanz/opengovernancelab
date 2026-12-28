@@ -696,7 +696,7 @@ function sixSurfaces() {
                 name: () => "KI har funnet " + nf(d.faults) + " feil i reglene",
                 fact: () =>
                   nf(d.faults) + " steder i departementets regler er det en feil, for eksempel en henvisning til en opphevet lov.",
-                read: "De fleste er små. Noen kan gi feil svar.",
+                read: "Noen kan gi feil svar.",
                 go: [
                   "Se feilene",
                   () => {

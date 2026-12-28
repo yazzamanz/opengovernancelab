@@ -246,8 +246,8 @@ const krV = (q, k) => (!q[2] ? null : k === "kpop" ? q[2][0] : q[2][0] < 30 ? nu
     const c = mapCode();
     return (
       (k === "kpop"
-        ? "Hvor mange som bor i hver grunnkrets 1. januar 2026."
-        : "Andelen av dem som bor i hver grunnkrets 1. januar 2026, som er " + KR[k][1].toLowerCase() + ".") +
+        ? "Hvor mange som bor i hver grunnkrets."
+        : "Andelen av dem som bor i hver grunnkrets, som er " + KR[k][1].toLowerCase() + ".") +
       " Grunnkretser er de minste områdene SSB teller folk i. Kretser med under 30 innbyggere har ikke farge." +
       (c ? "" : " Velg en kommune for å se dem.")
     );

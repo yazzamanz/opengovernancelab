@@ -27,7 +27,9 @@ def test_what_a_part_fetches_is_named_where_it_is_fetched():
         for call, first in re.findall(r"\b(fetch|getF)\( ?([^\s,)]+)", code):
             ours = re.match(r'"(?!\w+:|//)[\w./-]+"?', first)
             assert ours or (name, call, first) in {("vindu.js", "fetch", "n"), ("vindu.js", "getF", "n"), ("samme-tid.js", "getF", "f")}, f"{name}: {call}({first}"
-        assert not re.search(r"\.src ?=(?!=)|new (?:Image|Audio|Worker|XMLHttpRequest|EventSource|WebSocket)\b|\bel\( ?\"(?:img|script|link|object|embed|video|audio|source)\"", code), name
+        assert not re.search(r"\.src ?=(?!=)|new (?:Image|Audio|Worker|XMLHttpRequest|EventSource|WebSocket)\b|\bel\( ?[\"'`](?:img|script|link|object|embed|video|audio|source|frame)[\"'`]", code), name
+        for frame in re.finditer(r"\bel\( ?[\"'`]iframe[\"'`], ?\{([^}]*)\}", code):   # a demo stands in a frame with its own text, never with an address
+            assert "srcdoc" in frame[1] and not re.search(r"\bsrc:", frame[1]) and "sandbox" in frame[1], name
         assert not re.search(r'setAttribute\( ?"(?:src|href)",(?! ?"#)', code), name
 
 
@@ -82,7 +84,8 @@ def test_a_column_ai_filled_keeps_its_mark_on_every_surface():
         code = _squeezed(_code(name))
         assert not re.search(r"\b(?:ki|pr): (?:undefined|null|0|false)\b", code), name
         for tip in re.finditer(r'tip: (?:"[^"]*"|[\w.()=>!]+(?: [\w.()=>!]+)*)(?: \+ (?:"[^"]*"|[\w.()=>!]+(?: [\w.()=>!]+)*))*', code):
-            mark = "ki: 1" if "KI har" in tip[0] else "pr: 1" if "et program har funnet" in tip[0] else ""
+            words = tip[0]
+            mark = "ki: 1" if re.search(r"\bKIs?\b", words) else "pr: 1" if re.search(r"\b[Ee]t program\b", words) else ""
             # The mark stands in the same braces as the explanation.
             own = code[code.rfind("{", 0, tip.start()) : code.find("}", tip.end())]
             assert mark in own, f"{name}: {tip[0][:90]}"

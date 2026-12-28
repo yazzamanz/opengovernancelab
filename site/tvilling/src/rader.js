@@ -80,6 +80,7 @@ function addAlts() {
   F.rows.forEach((o) => {
     const d = typeof o.doc === "number" ? DATA.docs[o.doc] : o.doc?.i != null ? DATA.docs[o.doc.i] : null;
     put(o, "feil", 7, {
+      ai: 1,
       say3: F.kinds[o.kind][0] + (d ? " i " + lawN2(d[0]) : ""),
       places: typeof o.doc === "number" ? T.rows[o.doc].places : o.doc?.places,
     });
@@ -132,6 +133,7 @@ function addAlts() {
         g: G,
         multi: 1,
         star: 1,
+        ki: 1,
         wd: 200,
         tip: "Tjenesteområdene raden hører til, etter KIs kobling mellom tjenester og regler. Ikke kontrollert.",
         vs: (r) => {
@@ -238,8 +240,9 @@ function addAlts() {
     sv: 1,
     t: "text",
     star: 1,
+    ki: 1,
     wd: 170,
-    tip: "Hva vi har funnet hos kommunen: nettside, skjema eller egne forskrifter.",
+    tip: "Hva vi har funnet hos kommunen: nettside, skjema eller egne forskrifter. KI har koblet sidene til tjenestene.",
     v: (r) => (r.kind === 3 ? pV.v(r.o) : r.s === "tvillingen" && pT.f ? pT.f(r.o) : "–"),
   });
   cols.push({
@@ -329,7 +332,7 @@ function addAlts() {
           name: (L2) => nf(L2.length) + " feil i reglene",
           rows: (r) => r.kind === 7,
           fact: (L2) => "KI har funnet " + nf(L2.length) + " steder der en regel ser ut til å ha en feil.",
-          read: "De fleste er små. Noen kan gi feil svar.",
+          read: "Noen kan gi feil svar.",
           ask: "Åpne dem og sjekk mot teksten hos Lovdata.",
         },
         {
@@ -601,6 +604,7 @@ function addBills() {
       off: 1,
       sv: 1,
       t: "text",
+      pr: 1,
       wd: 220,
       tip: "Lovene som er nevnt i tittelen på forslaget. Funnet av et program.",
       v: (r) => (r.bill ? r.base.map((i) => lawN2(DATA.docs[i][0])).join(", ") || "Ny lov eller ikke nevnt" : "–"),
@@ -611,6 +615,7 @@ function addBills() {
       off: 1,
       sv: 1,
       t: "cat",
+      pr: 1,
       wd: 140,
       tip: "Et program har funnet ord om kommuner i forslaget.",
       v: (r) => (r.bill ? (r.bill.kom ? "Ja" : "–") : "–"),
@@ -788,14 +793,14 @@ const SRC2 = [
   ["regjeringen.no", "https://www.regjeringen.no/", "Rundskriv og veiledning"],
   ["EUR-Lex", "https://eur-lex.europa.eu/", "EU-regler fra 2024 til nå"],
   ["SSB", "https://www.ssb.no/statbank", "Folketall, framskrivinger, kommunenes økonomi og tjenester"],
-  ["DFØ", "https://statsregnskapet.dfo.no/", "Statsbudsjettet fra 2014, slik Stortinget vedtok det"],
+  ["DFØ", "https://statsregnskapet.dfo.no/", "Statsbudsjettet i tidligere år, slik Stortinget vedtok det"],
   ["Brønnøysundregistrene", "https://data.brreg.no/", "Skjemaer og timer i året, fra Oppgaveregisteret"],
   ["Kartverket og Geonorge", "https://www.geonorge.no/", "Kart, grenser og grunnkretser"],
   ["NVE", "https://www.nve.no/", "Flom, skred, kvikkleire og kraft"],
   ["Energy-Charts", "https://www.energy-charts.info/", "Målt strøm til og fra utlandet, samlet av Fraunhofer ISE fra ENTSO-E"],
   ["DSB", "https://www.dsb.no/", "Brannstasjoner, tilfluktsrom og kommunenes svar om beredskap"],
   ["Utdanningsdirektoratet", "https://www.udir.no/", "Skoler og barnehager"],
-  ["Folkehelseinstituttet", "https://www.fhi.no/", "Folkehelse i kommunene"],
+  ["Helsedirektoratet", "https://statistikk.fhi.no/nokkel", "Folkehelse i kommunene, fra Folkehelsestatistikk"],
 ];
 const OMT = [
   ["prosjekt", "Prosjektet"],

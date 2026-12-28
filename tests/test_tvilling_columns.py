@@ -15,10 +15,14 @@ SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
 AI = {
     "flater.js": {'bY("Kroner i {Y}")': 1, '"Tjenester"': 1},
     "temaer.js": {'"Største brukergruppe"': 2, '"Brukere til 2040"': 2, '"Området koster"': 1, '"Regnskapsområde"': 1, '"Tjenester på nettsiden"': 1, "s": 1},
-    "samme-tid.js": {'"Tjenester bak"': 1},
+    "samme-tid.js": {'"Tjenester bak"': 1, '"KI spør"': 1},
     "strommer.js": {'"Tjenester"': 1},
+    # PCOL is "Hos valgt kommune" and OCOL "Rollen til valgt organ" (hvem-hvor.js)
+    "rader.js": {'"Tema"': 1, "PCOL": 1},
+    "hvem-hvor.js": {"OCOL": 1, '"Offentlige organer"': 1, '"Tema"': 1, "PCOL": 1},
 }
-FOUND = {"temaer.js": {'"Mulige plikter for kommuner"': 2}, "samme-tid.js": {'"Mulige plikter"': 1}}
+FOUND = {"temaer.js": {'"Mulige plikter for kommuner"': 2}, "samme-tid.js": {'"Mulige plikter"': 1},
+         "rader.js": {'"Endrer"': 1, '"Kan angå kommuner"': 1}, "hvem-hvor.js": {'"Brukergrupper"': 1}}
 
 
 def _code(name: str) -> str:
@@ -114,12 +118,21 @@ YEARS = {
         '"2040"', '"Innbyggere 2026"', '"80 år og eldre i 2040"', '" kommuner får minst 12 % over 80 år i 2040"',
         '" kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det "',
     },
+    # from when EU's rules are read
+    "rader.js": {'"EU-regler fra 2024 til nå"'},
+    "trykk.js": {
+        '"Vedtatt i EU fra 2024 til nå. Ingen norsk lov eller forskrift viser til dem ennå. Noen kan være uten betydning for Norge. Nyeste først."',
+        '"desember 2026"',   # when AI tied the services to the laws
+    },
+    "hvem-hvor.js": {'"SSBs gruppering av kommuner som ligner i størrelse og økonomi. Grupperingen fra 2020, brukt på dagens kommuner."'},   # the grouping's own year
+    "vindu-ramme.js": set(),
+    "kart-filter.js": set(),
     # the same column names, and the day AI wrote the questions
     "sporsmal.js": {
         '"18–66 år i 2040"', '"28. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"EU-regler fra 2024 til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge."', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
     },
 }
-NUMBERS = {"flater.js": ["2023", "2025"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"]}   # the number of the petroleum law, and where days are counted from
+NUMBERS = {"flater.js": ["2023", "2025"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"], "kart-filter.js": ["2015"]}   # the number of the petroleum law, where days are counted from, and the first year of the bydeler's incomes
 STRING = r"\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`"
 BY = 'const bY = (text) => text.replaceAll("{Y}", DATA.money.years.at(-1)).replaceAll("{Y-1}", DATA.money.years.at(-1) - 1);'
 
@@ -191,3 +204,7 @@ def test_a_layer_on_the_map_says_when_it_was_read():
     assert 'dayRead = (d) => (d ? "Lest " + say(num(d)) + "." : "Vi mangler dato for når det ble lest.")' in layers
     assert 'el("div", {}, "Kartet: ", out(src[1], src[0]), ". ", lagRead(k))' in layers and "lagRead(o.k)" in layers
     assert "dayRead(fare[code]?.read || MAP.read)" in page and 'lagRead("flood")' in page
+    # where the days come from, and what is said when a layer did not come
+    assert 'lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_read_on);' in layers and "read: m.read," in page
+    assert 'NOLAG.has(k) ? "Dette laget mangler akkurat nå. " : "Henter … "' in layers and "NOLAG.add(k);" in layers
+    assert "mx = wide ? most(\"k\") : lev === \"b\" ? most(\"b\")" in page, "the size of a sign follows the largest kommune in the data"

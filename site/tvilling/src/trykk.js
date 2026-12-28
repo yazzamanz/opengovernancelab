@@ -38,7 +38,7 @@ const moneySrc = (r) =>
       "li",
       {},
       out("https://statsregnskapet.dfo.no/", "DFØ, statsregnskapet"),
-      el("span", { class: "soft" }, " Vedtatt budsjett, 2014 til 2026"),
+      el("span", { class: "soft" }, bY(" Vedtatt budsjett, " + DATA.money.years[0] + " til {Y-1}")),
     ),
     SSBM(r).map(([w, u]) =>
       el(
@@ -111,8 +111,8 @@ Object.assign(WT2, {
           .map(([w, u]) => [u, "Sammenlign hos SSB"]),
       ],
       facts: [
-        ["2027", nf(r.a[n], 1) + " mrd. kr"],
-        ["2026", nf(r.a[n - 1], 1) + " mrd. kr"],
+        [String(y[n]), nf(r.a[n], 1) + " mrd. kr"],
+        [String(y[n - 1]), nf(r.a[n - 1], 1) + " mrd. kr"],
         ["Endring", sg((r.a[n] / r.a[n - 1] - 1) * 100, 1) + " %"],
         ["Siden " + y[0], sg((r.a[n] / r.a[0] - 1) * 100, 0) + " %"],
         ["Kapitler", nf(g[0].length)],
@@ -122,11 +122,11 @@ Object.assign(WT2, {
         kapitler: g[0].map((c) => ({
           kapittel: c[0],
           tittel: c[1],
-          mill_kr_2026: c[2],
-          mill_kr_2027: c[3],
+          [bY("mill_kr_{Y-1}")]: c[2],
+          [bY("mill_kr_{Y}")]: c[3],
           departement: c[6],
           kilde: c[4] >= 0 ? BUDL.u[c[4]] : "https://statsregnskapet.dfo.no/",
-          poster: c[5].map((p) => ({ post: p[0], tittel: p[1], mill_kr_2026: p[2], mill_kr_2027: p[3] })),
+          poster: c[5].map((p) => ({ post: p[0], tittel: p[1], [bY("mill_kr_{Y-1}")]: p[2], [bY("mill_kr_{Y}")]: p[3] })),
         })),
       },
       tabs: [

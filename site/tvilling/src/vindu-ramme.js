@@ -272,6 +272,7 @@ async function getAll(v, main, st, as) {
           navn: v.name,
           type: v.type,
           laget_av_ki: !!v.ai,
+          ...(v.ai ? { ki: v.ai[1] + " " + kiWords(v.ai[2] || undefined, v.ai[3]) } : {}),
           om: hd,
           fakta: Object.fromEntries((v.facts || []).filter((f) => f[1] != null)),
           ...v.raw,

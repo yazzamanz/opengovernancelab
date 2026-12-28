@@ -145,7 +145,8 @@ function addWho() {
         h: OCOL,
         wd: 220,
         t: "cat",
-        tip: "Hva det offentlige organet du har valgt, gjør med regelen eller tjenesten.",
+        ki: 1,
+        tip: "Hva det offentlige organet du har valgt, gjør med regelen eller tjenesten. Lest ut av lovene og tjenestene av KI og et program.",
         v: (r) => {
           const w = S.org && who(r).o.get(orgAt(S.org));
           return w ? up1(rolesW(w)) : "–";
@@ -156,6 +157,7 @@ function addWho() {
           h: "Offentlige organer",
           wd: 270,
           t: "text",
+          ki: 1,
           tip: "Hvem som har ansvaret, utfører, avgjør klager, fører tilsyn, veileder eller eier skjemaet. Lest ut av lovene og tjenestene av KI og et program. Ikke kontrollert.",
           v: (r) => {
             const n = names(r);
@@ -172,6 +174,7 @@ function addWho() {
         h: "Brukergrupper",
         wd: 220,
         t: "text",
+        pr: 1,
         tip: "Hvem tjenestene er for. Et program har sortert dem etter ordene i beskrivelsen.",
         v: (r) =>
           [...who(r).a]
@@ -184,6 +187,7 @@ function addWho() {
         h: "Tema",
         wd: 200,
         t: "text",
+        ki: 1,
         tip: "Tjenesteområdene regelen styrer, etter KIs kobling mellom tjenester og lover.",
         v: (r) => [...who(r).f].join(", ") || "–",
       });
@@ -205,7 +209,7 @@ function addWho() {
         h: "KOSTRA-gruppe",
         wd: 290,
         t: "cat",
-        tip: "SSBs gruppering av kommuner som ligner i størrelse og økonomi. Grupperingen fra 2020, brukt på kommunene i 2026.",
+        tip: "SSBs gruppering av kommuner som ligner i størrelse og økonomi. Grupperingen fra 2020, brukt på dagens kommuner.",
         v: (r) => (r.level === "k" ? "Gruppe " + ORG.kg[r.code] + ": " + kgN(ORG.kg[r.code]) : "–"),
       });
     else if (s.id === "tjenester")
@@ -213,7 +217,8 @@ function addWho() {
         h: PCOL,
         wd: 150,
         t: "cat",
-        tip: "Har kommunen et skjema eller en nettside for tjenesten? «Ikke funnet» betyr at vi ikke har funnet det, ikke at tjenesten mangler.",
+        ki: 1,
+        tip: "Har kommunen et skjema eller en nettside for tjenesten? KI har koblet sidene til tjenestene. «Ikke funnet» betyr at vi ikke har funnet det, ikke at tjenesten mangler.",
         v: (r) => {
           if (!S.place) return "–";
           const k = st.get(DATA.services[who(r) && WIX.v.get(r)][4]),
