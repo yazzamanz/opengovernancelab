@@ -32,7 +32,7 @@ const lit = (r) =>
       : A.notime || r.still || A.yearly || r.wait || r.hits.some((h) => h >= S.from && h <= S.t),
   weight = (r) => (A.weight ? A.weight(r, S.t) : 1);
 /* What the reader has set is kept in this browser: for each surface its choices, picture, columns and ticked rows, and which surface was open. A period with a name is kept by its name, so "the last 12 months" stays the last 12. */
-const STORE = "arbeidsflate-valg",
+const STORE = "lovgraf.tvilling-valg",
   periods = () =>
     A.clk
       ? [
@@ -129,6 +129,17 @@ const fresh = () => ({
   focus: new Set(),
   cols: new Set(A.cols.map((c, i) => (c.off ? -1 : i)).filter((i) => i >= 0)),
 });
+// Where the figures are from and when they were fetched stands in words under them; the rest of it opens below.
+const readOn = () => DATA.read_on || "28. desember 2026";
+function sources() {
+  const first = A.src.match(/^.*?\.(?= |$)/)?.[0] || A.src;
+  $("kfrom").textContent = (/ (er|bygger|har) |:/.test(first) ? "" : "Kilder: ") + first + " Hentet " + readOn() + ".";
+  $("src").textContent =
+    A.src +
+    (A.geo
+      ? " Kart: © Kartverket (N1000), forenklet. Nabolandene: Natural Earth. Faresoner: NVE og Kartverket. Tall for kommunene: SSB og kilden som står ved hvert tall. Stedene er funnet av et program i lovtekstene, og noen kan mangle."
+      : "");
+}
 function snapV() {
   const p = periods().find((p) => p[1] === S.from && p[2] === S.to),
     q = (A.clk && S.own) || S;
@@ -301,11 +312,7 @@ function open(id, clean) {
     );
   $("app").classList.toggle("notime", !!A.notime);
   $("app").classList.toggle("yr", !!A.yearly);
-  $("src").textContent =
-    A.src +
-    (A.geo
-      ? " Kart: © Kartverket (N1000), forenklet. Nabolandene: Natural Earth. Faresoner: NVE og Kartverket. Tall for kommunene: SSB og kilden som står ved hvert tall. Stedene er funnet av et program i lovtekstene, og noen kan mangle."
-      : "");
+  sources();
   [...$("top").querySelectorAll("[data-u]")].forEach((b) =>
     NAV.find((n) => n[0] === b.dataset.u)[1].includes(partOf(A.id))
       ? b.setAttribute("aria-current", "page")
@@ -505,7 +512,7 @@ function setMeasure(id) {
     $("app").classList.add("nodet");
     $("app").classList.remove("det");
   }
-  $("src").textContent = A.src;
+  sources();
   rail();
   apply();
   detail();

@@ -910,11 +910,15 @@ function context() {
       A.name +
       ": " +
       A.title +
-      "\n\nHentet fra forvaltningstvilling.no, data per 28. desember 2026.\n\n## Utvalget\n" +
+      "\n\nHentet fra forvaltningstvilling.no, data per " +
+      readOn() +
+      ".\n\n## Utvalget\n" +
       f.map((x) => "- " + x.join(": ")).join("\n") +
       "\n\n## Kilder og forbehold\n" +
       A.src +
-      "\n- Det KI har foreslått eller sortert, er laget av språkmodeller (" + MIXED + ") og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null.\n- Svar bare fra radene under, og oppgi lenken til hver rad du bruker." +
+      "\n- Det KI har foreslått eller sortert, er laget av språkmodeller (" +
+      MIXED +
+      ") og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null.\n- Svar bare fra radene under, og oppgi lenken til hver rad du bruker." +
       refText() +
       "\n\n## Rader\n| Navn | " +
       V.map((c) => c.h)
@@ -1423,7 +1427,7 @@ const PANE = {
   };
 let kept = {};
 try {
-  kept = JSON.parse(localStorage.getItem("arbeidsflate-ruter-4")) || {};
+  kept = JSON.parse(localStorage.getItem("lovgraf.tvilling-ruter")) || {};
 } catch {}
 function resize(id, v) {
   const [n, , , min, max] = PANE[id];
@@ -1437,7 +1441,7 @@ function resize(id, v) {
   }
   said(id);
   try {
-    localStorage.setItem("arbeidsflate-ruter-4", JSON.stringify(kept));
+    localStorage.setItem("lovgraf.tvilling-ruter", JSON.stringify(kept));
   } catch {}
 }
 const said = (id) => {

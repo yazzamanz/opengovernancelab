@@ -19,7 +19,7 @@ def test_the_page_is_whole_and_asks_for_no_script_or_style():
 
 
 def test_the_page_loads_nothing_from_another_service():
-    style = PARTS["tvilling.css"]
+    style = PARTS["stil-ramme.css"] + PARTS["stil-flater.css"]
     assert not re.search(r"@import|url\(\s*[\"']?(?:https?:)?//", style)
     for name, text in PARTS.items():
         for call in ("fetch", "import", "Worker", "EventSource", "WebSocket", "sendBeacon", "importScripts"):
@@ -49,6 +49,6 @@ def test_what_ai_made_says_so_in_words_with_the_model_and_the_date():
     assert {name for name, text in PARTS.items() if "kiSign(" in text or "kiSign =" in text} == {"forslag.js"}
     assert {name for name, text in PARTS.items() if "kim()" in text} == {"forslag.js", "tabell.js"}
     assert '$("kin").replaceChildren("Det som er merket ", kim(), " er laget eller koblet av KI (" + MIXED' in PARTS["tabell.js"]
-    style = PARTS["tvilling.css"]
+    style = PARTS["stil-ramme.css"] + PARTS["stil-flater.css"]
     hidden = re.findall(r"([^{}]*\.kiw[^{}]*)\{[^}]*display:\s*none", style)
     assert [" ".join(h.split()) for h in hidden] == ["td .kiw, .omk .kiw"]   # in a cell the words stand under the table; in «Om» the sign is only shown
