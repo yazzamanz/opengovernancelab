@@ -2866,3 +2866,11 @@ td .kiw,
   font-size: 12.5px;
   line-height: 1.35;
 }
+.gone {
+  margin: 0 0 12px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--surge);
+  border-radius: 6px;
+  font-size: 13.5px;
+}

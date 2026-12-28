@@ -130,10 +130,13 @@ const fresh = () => ({
   cols: new Set(A.cols.map((c, i) => (c.off ? -1 : i)).filter((i) => i >= 0)),
 });
 // Where the figures are from and when they were fetched stands in words under them; the rest of it opens below.
-const readOn = () => DATA.read_on || "28. desember 2026";
+const readOn = () => (ABOUT?.law_read_to ? say(num(ABOUT.law_read_to)) : "28. desember 2026");
 function sources() {
   const first = A.src.match(/^.*?\.(?= |$)/)?.[0] || A.src;
   $("kfrom").textContent = (/ (er|bygger|har) |:/.test(first) ? "" : "Kilder: ") + first + " Hentet " + readOn() + ".";
+  const gone = [...new Set((ABOUT?.missing || []).map((m) => m.what))];
+  $("gone").hidden = !gone.length;
+  $("gone").textContent = "Mangler akkurat nå: " + gone.join("; ") + ".";
   $("src").textContent =
     A.src +
     (A.geo

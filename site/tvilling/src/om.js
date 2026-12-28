@@ -792,6 +792,9 @@ function setDay() {
 (async () => {
   const sixFile = fetch("six.json").then((r) => r.json());
   sixFile.catch(() => {});
+  const aboutFile = fetch("om.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
   const komFile = fetch("kom.json").then((r) => r.json()),
     orgFile = fetch("org.json").then((r) => r.json());
   komFile.catch(() => {});
@@ -814,6 +817,7 @@ function setDay() {
     $("lt").textContent = "Dataene kom ikke fram. Last siden på nytt.";
     return;
   }
+  ABOUT = await aboutFile;
   DEP = DATA.dep;
   U = surfaces().filter((u) => u.id !== "administrasjon");
   U.push(kommuneSurface());

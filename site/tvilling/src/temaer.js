@@ -358,8 +358,8 @@ function addAspects() {
     }),
   );
   [
-    ["0–19 år", 0],
-    ["20–66 år", 1],
+    ["Under 18 år", 0],
+    ["18–66 år", 1],
     ["67–79 år", 2],
   ].forEach(([w, k]) => [2026, 2040].forEach((y) => put3(kc(w + " i " + y, "Demografi", (r) => age(r, y, k), p1, { wd: 118 }))));
   const star = new Set([

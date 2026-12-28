@@ -35,6 +35,7 @@ const KIND = [
   G = Math.PI * (3 - Math.sqrt(5)),
   out = (u, w) => el("a", { href: u, target: "_blank", rel: "noopener" }, w + " ↗");
 let DATA, DEP;
+let ABOUT = null; // om.json: what the build could not fetch, and the day the laws were read
 const depName = (i) =>
   i < 0
     ? "Uten departement"
