@@ -511,3 +511,7 @@ A note under a section can name the same amending act twice: once for the part a
 - When a rule reads an act's state from a note, check every mention of the act, not just the first or any one.
 - Mentions inside another act's bracket ("i kraft når tilføyelsen ved lov … ") are not mentions of the act.
 - Use barnevernsloven § 5-1 ("En del i kraft, dag ikke kjent", #1062) and the two notes above as fixed cases.
+
+## 28 Dec 2026: rh28 no longer exports with main, and the disk ran full mid-batch
+- Main's export code now reads `legal_basis`, which rh28's portal.sqlite lacks. A tester for the export or the page should download the newest portal-data release from main's Releases, check its sha256, and export that, not rh28. rh28 stays fine for rule replays over its tables.
+- The disk reached 99% (1.4 GB free) while Y31e ran. Each pt-<batch>-full folder is about 3 GB. Delete a batch's folder once its queue says "queue done" and main has moved on, and keep at most the last two.
