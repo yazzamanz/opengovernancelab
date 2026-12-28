@@ -2884,3 +2884,39 @@ th .kim {
   height: 13px;
   margin-right: 5px;
 }
+/* The words beside a picture that rests on what AI chose. On a small screen the picture has no other words above it, but these are there. */
+.saym {
+  display: block;
+}
+.saym .kiw {
+  font-size: 12px;
+}
+.saym .how::before {
+  content: " · ";
+}
+#say .saym .kib {
+  margin: -6px 4px -4px 0;
+}
+#say:has(.saym) {
+  max-width: calc(100% - 210px);
+}
+.folk #say {
+  max-height: 72px;
+}
+@media (max-width: 1100px) {
+  #say:has(.saym),
+  .folk #say:has(.saym) {
+    display: block;
+    max-width: calc(100% - 210px) !important;
+    max-height: none;
+    font-size: 0;
+  }
+  #say:has(.saym) > :not(.saym) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .saym .how {
+    display: none;
+  }
+}

@@ -1,7 +1,17 @@
 /* ---- More ways to see the same choice. Each needs a certain kind of data, and stands in the menu of the surfaces that have it. A picture that has its own years
-   (the people to 2050, the state's money since 2014, all paid work since 1970) brings them to the timeline, and gives the surface its own back afterwards. ---- */
+   (the people ahead, the state's money, all paid work) brings them to the timeline, and gives the surface its own back afterwards. ---- */
 const years2 = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i)),
-  CLOCK = { folk: years2(2026, 2050), work: years2(1970, 2050), money: [] }, // the money has the years of the data, put in when it is read,
+  // The years of each: 25 from the first year of the projection, which is this year until the figures have come; the work from its first year; and the money, put in when it is read.
+  folkY = () => (FOLK && !FOLK.wait ? FOLK.y : yearOf(TODAY)),
+  CLOCK = {
+    get folk() {
+      return years2(folkY(), folkY() + 24);
+    },
+    get work() {
+      return years2(+SIX.hours.from, folkY() + 24);
+    },
+    money: [],
+  },
   CK = ["yearly", "from", "to", "min", "max", "yr"];
 const moneyOnly = () => !!(S && A && A.river && S.kinds.size === 1 && S.kinds.has(6)),
   FM = ["calc", "cross", "weave"],
@@ -23,7 +33,7 @@ function setClock(c) {
     for (const k of CK) Object.defineProperty(A, k, { value: v[k], configurable: true, writable: true, enumerable: true });
     A.clk = c;
     const d2 = (y) => num(y + "-12-31"),
-      Z = { folk: [2026, 2046], work: [2016, 2026], money: [CLOCK.money.at(-1) - 11, CLOCK.money.at(-1) - 1] }[c];
+      Z = { folk: [folkY(), folkY() + 20], work: [folkY() - 10, folkY()], money: [CLOCK.money.at(-1) - 11, CLOCK.money.at(-1) - 1] }[c];
     S.from = d2(Z[0]);
     S.to = S.t = d2(Z[1]);
   } else {
@@ -36,6 +46,17 @@ function setClock(c) {
   }
   return true;
 }
+/* The figures have come, and begin with another year than this one */
+function newClock() {
+  const c = A?.clk;
+  if (!c || c === "money" || A.yearly.at(-1) === CLOCK[c].at(-1)) return;
+  A.clk = "old";
+  setClock(c);
+}
+/* What the pictures of people and services rest on, in words where they stand. In SIM Norge the surface itself says it. */
+const sayMark = (what, how) => el("span", { class: "saym" }, kib(what), how ? el("small", { class: "kiw how" }, how) : null),
+  HOW = "Regnet etter hva hver alder bruker i hele landet i dag.",
+  folkMark = () => (A.sim ? "" : sayMark("KI har valgt regnemåten. Tallene er SSBs.", HOW));
 /* Which laws hold for each of the eleven services. Matched by a model; the laws themselves are Lovdata's. */
 const HOLDS = {
   kindergarten: ["2005-06-17-64"],
@@ -54,7 +75,7 @@ const folkRows = (p) => (A.folkOnly ? p.rows.filter((q) => A.folkOnly.includes(q
   folkWait = () => {
     if (FOLK && !FOLK.wait) return false;
     getFolk();
-    $("say").replaceChildren("Henter folkene …");
+    $("say").replaceChildren(FOLK.say);
     return true;
   },
   rgba = (c, a) => c.replace("rgb(", "rgba(").replace(")", ", " + a + ")"),
@@ -104,16 +125,18 @@ function drawCalc() {
     F = folkRows(first),
     sm = W < 640,
     x = sm ? [10, W * 0.52, W * 0.8] : [190, W * 0.52, W * 0.74],
-    top = sm ? 80 : 104,
+    top = sm ? 94 : 104,
     rh = (H - top - 12) / L.length,
     bh = Math.min(26, rh * (sm ? 0.34 : 0.52)),
     wa = x[1] - x[0] - (sm ? 60 : 110),
     wb = x[2] - x[1] - 24,
     wc = W - x[2] - (sm ? 44 : 80),
+    dear = Math.max(...FOLK.s.map((v) => v.one)),
     mk = Math.max(...L.map((q) => q.n * q.v.one), ...F.map((q) => q.n * q.v.one));
   $("say").replaceChildren(
     el("b", {}, name + ", " + now.y + ": " + money(add(L, (q) => q.n * q.v.one))),
-    "Hvor mange, ganger hva én koster. Stiplet er 2026. Fargen er alder.",
+    "Hvor mange, ganger hva én koster. Stiplet er " + first.y + ". Fargen er alder.",
+    folkMark(),
   );
   [
     ["Hvor mange", x[0]],
@@ -142,7 +165,7 @@ function drawCalc() {
       y + bh * 0.68,
       { z: 13, soft: 1, halo: C.stage },
     );
-    const wo = Math.max(4, wb * Math.sqrt(q.v.one / 1720315));
+    const wo = Math.max(4, wb * Math.sqrt(q.v.one / dear));
     tile2(x[1], y, wo, bh, C.mute, 0.55, 3);
     write(krn(q.v.one), x[1] + (sm ? 4 : 8), y + bh * 0.68, { b: 1, z: sm ? 11.5 : 13, halo: rgba(C.stage, 0.6) });
     const v = q.n * q.v.one,
@@ -189,6 +212,7 @@ function drawCross() {
   $("say").replaceChildren(
     el("b", {}, name + ", " + now.y + ": " + krn(sum(now)) + " for hver person mellom 20 og 66 år"),
     "Høyden er hva tjenesten koster delt på dem i arbeidsfør alder. Fargen er alderen til dem som bruker den.",
+    folkMark(),
   );
   for (const q of L) {
     const h = ((q.n * q.v.one) / now.layers[2]) * k * scale;
@@ -217,7 +241,7 @@ function drawCross() {
     g.moveTo(x0 - 10, y0);
     g.lineTo(x0 + w + 10, y0);
   });
-  write("2026: " + krn(sum(first)), x0 + w + 8, y0 - 8, { al: "right", b: 1, z: 13.5, halo: C.stage });
+  write(first.y + ": " + krn(sum(first)), x0 + w + 8, y0 - 8, { al: "right", b: 1, z: 13.5, halo: C.stage });
   const share = Math.round((now.layers[2] / add(now.layers)) * 100),
     st = w / 50;
   for (let i = 0; i < 50; i++) person(x0 + (i + 0.5) * st, foot + 20, Math.min(5, st * 0.36), i < share / 2 ? C.law : rgba(C.mute, 0.5));
@@ -244,13 +268,9 @@ function drawWeave() {
     shown = [...new Set(L.flatMap((q) => HOLDS[q.v.id]))].map((id) => docRow(docOf("l" + id))).filter(Boolean),
     ka = (free - 16 * 4) / mx;
   $("say").replaceChildren(
-    el(
-      "b",
-      {},
-      kib("KI har koblet tjenestene til lovene. Tallene er SSBs, og lovene er Lovdatas."),
-      "Fra behov til lov, " + name + ", " + now.y,
-    ),
+    el("b", {}, "Fra behov til lov, " + name + ", " + now.y),
     "Folk etter alder, tjenestene de trenger, lovene bak og departementet med ansvaret. Bredden er kroner.",
+    sayMark("KI har koblet tjenestene til lovene og valgt regnemåten. Tallene er SSBs, og lovene er Lovdatas.", HOW),
   );
   [["Hvem trenger det", X[0]], ["Tjenesten", X[1]], ["Loven", X[2]], ...(wide ? [["Departementet", X[3]]] : [])].forEach(([w, x], i) =>
     write(w, x + (i === 0 && !sm ? bw : 0), top - 14, { b: 1, z: 13.5, al: i === 0 && !sm ? "right" : "left", halo: C.stage }),
@@ -355,7 +375,7 @@ function drawWeave() {
     const o = ay[k];
     tile2(X[0], o.y, bw, o.h, C[l[4]], 1, 3);
     const t = l[0],
-      n = nf(Math.round(now.layers[k] / 1000)) + "k".replace("k", " 000"),
+      n = nf(now.layers[k] < 1e4 ? Math.round(now.layers[k]) : Math.round(now.layers[k] / 100) * 100),
       d = Math.round((now.layers[k] / first.layers[k] - 1) * 100);
     if (sm) write(t, X[0] + bw + 5, o.y + Math.max(12, o.h / 2), { b: 1, z: 12, halo: C.stage });
     else {
@@ -382,7 +402,7 @@ function drawWeave() {
           sub: l[1] + ". " + name + ", " + now.y,
           facts: [
             ["Mennesker", nf(Math.round(now.layers[k]))],
-            ["Siden 2026", (d >= 0 ? "+" : "−") + Math.abs(d) + " %"],
+            ["Siden " + first.y, (d >= 0 ? "+" : "−") + Math.abs(d) + " %"],
             ["Tjenestene koster", money(age[k])],
           ],
           src: [["SSB, tabell 14746", "https://www.ssb.no/statbank/table/14746"]],
@@ -504,7 +524,7 @@ function lights(F, all) {
   g.globalAlpha = 1;
   xMoves = true;
 }
-/* All paid work since 1970, and on to 2050 if each age uses the services as today */
+/* All paid work as far back as SSB has it, and on for as long as the projection if each age uses the services as today. For the whole country. */
 const WK2 = [
     ["rest", "Alt annet", "mute"],
     ["learn", "Læring", "guide"],
@@ -516,7 +536,7 @@ const WK2 = [
   CARE = ["gp_visit", "hospital", "mental_health", "home_care", "nursing_home", "kindergarten", "child_welfare"],
   LEARN = ["school", "after_school", "upper_secondary", "university"];
 function workPath() {
-  const { P } = folkNow(),
+  const P = A.sim ? simFolk() : pathOf(""),
     key = P;
   if (workPath.k === key) return workPath.v;
   const T = SIX.hours,
@@ -531,8 +551,8 @@ function workPath() {
     s = (p) => p.layers[2] / add(p.layers),
     all = add(WK2, ([k]) => T.per[k][last]),
     pop = (p) => add(p.layers),
-    out = T.per.rest.map((_, i) => ({ y: T.from + i, ...Object.fromEntries(WK2.map(([k]) => [k, T.per[k][i]])) }));
-  P.slice(0, 25).forEach((p) =>
+    out = T.per.rest.map((_, i) => ({ y: +T.from + i, ...Object.fromEntries(WK2.map(([k]) => [k, T.per[k][i]])) }));
+  P.filter((p) => p.y > +T.to && p.y <= +CLOCK.work.at(-1)).forEach((p) =>
     out.push({
       y: p.y,
       ...Object.fromEntries(
@@ -548,10 +568,13 @@ function workPath() {
 function drawWork() {
   if (folkWait()) return;
   const LL = workPath(),
-    ya = Math.max(1970, yearOf(S.from)),
+    T = SIX.hours,
+    last = +T.to, // the last year SSB has measured
+    perYear = (add(Object.values(T.hours)) / add(Object.values(T.fte))) * 1000, // hours in one work year, SSB's own two figures
+    ya = Math.max(+T.from, yearOf(S.from)),
     yb = Math.max(ya + 1, yearOf(S.to)),
     L = LL.filter((o) => o.y >= ya && o.y <= yb),
-    fr = clamp((2025.5 - ya) / (yb - ya), 0.001, 0.998),
+    fr = clamp((last + 0.5 - ya) / (yb - ya), 0.001, 0.998),
     y = +A.yr(S.t),
     sm = W < 640,
     x0 = sm ? 12 : 58,
@@ -565,20 +588,12 @@ function drawWork() {
     to = X(toward("wy", y)),
     end = L.at(-1),
     nw = L.find((o) => o.y === y) || end,
-    short = (o) => (o.have ? ((sum(o) - o.have) * 52 * o.pop) / 1586 : 0),
-    mis = short(nw);
+    short = (o) => (o.have ? ((sum(o) - o.have) * 52 * o.pop) / perYear : 0),
+    mis = Math.round(short(nw) / 1000) * 1000;
   $("say").replaceChildren(
-    el(
-      "b",
-      {},
-      kib("KI har valgt regnemåten for årene etter 2025. Tallene fram til 2025 er SSBs."),
-      y > 2025
-        ? mis > 0
-          ? nf(Math.round(mis / 1000)) + " 000 årsverk mangler i " + y
-          : "Hendene rekker i " + y
-        : "Alt betalt arbeid i Norge, " + y,
-    ),
-    "Timer i uken for hver innbygger. Målt av SSB til 2025. Etter det: alle bruker tjenestene som i dag, og vi jobber like mye.",
+    el("b", {}, y > last ? (mis > 0 ? nf(mis) + " årsverk mangler i " + y : "Hendene rekker i " + y) : "Alt betalt arbeid i Norge, " + y),
+    "Timer i uken for hver innbygger. Målt av SSB til " + last + ". Etter det: alle bruker tjenestene som i dag, og vi jobber like mye.",
+    sayMark("KI har valgt regnemåten for årene etter " + last + ". Tallene fram til " + last + " er SSBs."),
   );
   g.save();
   g.beginPath();
@@ -636,11 +651,11 @@ function drawWork() {
   });
   g.globalAlpha = 1;
   g.restore();
-  const xm = X(2025.5);
+  const xm = X(last + 0.5);
   g.fillStyle = C.ink;
   g.fillRect(xm, top - 20, 1.5, foot - top + 20);
   write("målt", xm - 8, top - 10, { al: "right", z: 13, soft: 1, halo: C.stage });
-  write("regnet", xm + 10, top - 10, { z: 13, soft: 1, halo: C.stage });
+  if (xm + 60 < W) write("regnet", xm + 10, top - 10, { z: 13, soft: 1, halo: C.stage });
   for (let v = ya; v <= yb; v++)
     if ((v - ya) % (yb - ya > 40 ? 20 : yb - ya > 12 ? 5 : 2) === 0)
       write(String(v), X(v), H - 16, { al: sm && v === ya ? "left" : sm && v === yb ? "right" : "center", z: 13, soft: 1 });
@@ -668,7 +683,7 @@ function drawWork() {
           sub: "Betalt arbeid i " + y,
           facts: [
             ["Timer i uken for hver innbygger", nf(v, 1)],
-            ["I 1970", nf(LL[0][k], 1)],
+            ["I " + LL[0].y, nf(LL[0][k], 1)],
           ],
           src: [
             ["SSB, tabell 09174", "https://www.ssb.no/statbank/table/09174"],
@@ -684,38 +699,39 @@ function drawWork() {
   g.arc(to, top - 6, 5, 0, 7);
   g.fill();
 }
-/* The problems ahead: how large with today's course, and what the choices take away */
+/* The least cuts in emissions since 1990 that the climate act asks for, §§ 3, 4 and 5 (lov/2017-06-16-60). Between those years the line is straight. */
+const GOALS = [
+    [2030, 55],
+    [2035, 70],
+    [2050, 90],
+  ],
+  goalAt = (y, p) => {
+    let [y0, v0] = [p[0].y, p[0].cutEm];
+    for (const [y1, v1] of GOALS) {
+      if (y <= y1) return v0 + ((v1 - v0) * (y - y0)) / (y1 - y0);
+      [y0, v0] = [y1, v1];
+    }
+    return v0;
+  };
+/* The problems ahead: how large with today's course, and what the choices take away. {0} is the first year of the reckoning. */
 const ILL = [
   ["For få hender i omsorgen", "% av alt arbeid", (a) => Math.max(0, a.short), 0.05, 1],
   ["Staten bruker for mye", "% av økonomien", (a) => Math.max(0, a.gap), 0.05, 1],
   ["Vi kjøper mer enn vi selger", "mrd. kr", (a) => Math.max(0, a.buy - a.sell), 1, 0],
-  [
-    "Utslippene er for høye",
-    "prosentpoeng over målet",
-    (a, p) =>
-      Math.max(
-        0,
-        (a.y <= 2030
-          ? p[0].cutEm + ((55 - p[0].cutEm) * (a.y - 2026)) / 4
-          : a.y <= 2035
-            ? 55 + (a.y - 2030) * 3
-            : a.y <= 2050
-              ? 70 + ((a.y - 2035) * 20) / 15
-              : 90) - a.cutEm,
-      ),
-    1,
-    0,
-  ],
+  ["Utslippene er for høye", "prosentpoeng over det klimaloven krever", (a, p) => Math.max(0, goalAt(a.y, p) - a.cutEm), 1, 0],
   ["For lite kraft", "TWh for lite i et vanlig år", (a) => Math.max(0, -a.bal), 0.5, 0],
-  ["Dårligere råd", "tusen kr mindre enn i 2026", (a, p) => Math.max(0, p[0].room - a.room), 1, 0],
-  ["Skader fra vær", "mrd. kr mer enn i 2026", (a, p) => Math.max(0, a.dmg - p[0].dmg), 0.3, 1],
-  ["Mindre mat fra egne gårder", "prosentpoeng under 2026", (a, p) => Math.max(0, p[0].food - a.food), 0.5, 0],
+  ["Dårligere råd", "tusen kr mindre enn i {0}", (a, p) => Math.max(0, p[0].room - a.room), 1, 0],
+  ["Skader fra vær", "mrd. kr mer enn i {0}", (a, p) => Math.max(0, a.dmg - p[0].dmg), 0.3, 1],
+  ["Mindre mat fra egne gårder", "prosentpoeng under {0}", (a, p) => Math.max(0, p[0].food - a.food), 0.5, 0],
 ];
 function drawIlls() {
   const { path, base } = simRun(),
-    yi = clamp(+A.yr(S.t) - 2026, 0, 34),
-    L = ILL.map(([n, u, f, least, d]) => {
-      const a = base.map((o) => f(o, base)),
+    y0 = base[0].y,
+    end = base.length - 1,
+    yi = clamp(+A.yr(S.t) - y0, 0, end),
+    L = ILL.map(([n, w, f, least, d]) => {
+      const u = w.replace("{0}", y0),
+        a = base.map((o) => f(o, base)),
         b = path.map((o) => f(o, path)),
         i = b.findIndex((v, j) => j >= yi && v > least);
       return { n, u, d, least, a, b, mx: Math.max(...a, ...b), from: i < 0 ? null : i };
@@ -734,7 +750,7 @@ function drawIlls() {
       y = top + Math.floor(i / cols) * ch,
       w = cw - 12,
       h = ch - 10,
-      X = (j) => x + 16 + (j / 34) * (w - 32),
+      X = (j) => x + 16 + (j / end) * (w - 32),
       f = y + h - (sm ? 22 : 34),
       t = y + (sm ? 34 : 56),
       Y = (v) => f - (v / o.mx) * (f - t),
@@ -742,7 +758,7 @@ function drawIlls() {
         g.beginPath();
         g.moveTo(X(0), f);
         l.forEach((v, j) => g.lineTo(X(j), Y(v)));
-        g.lineTo(X(34), f);
+        g.lineTo(X(end), f);
         const q = g.createLinearGradient(0, t, 0, f);
         q.addColorStop(0, rgba(c, a));
         q.addColorStop(1, rgba(c, a * 0.35));
@@ -756,7 +772,7 @@ function drawIlls() {
     g.strokeStyle = C.line;
     g.lineWidth = 1;
     g.stroke();
-    const pill = o.from === null ? ["Løst", C.guide] : o.from <= yi + 1 ? ["Nå", C.dep] : ["Fra " + (2026 + o.from), C.form];
+    const pill = o.from === null ? ["Løst", C.guide] : o.from <= yi + 1 ? ["Nå", C.dep] : ["Fra " + (y0 + o.from), C.form];
     write(o.n, x + 16, y + (sm ? 20 : 26), { b: 1, z: sm ? 13 : 15.5, halo: C.panel, w: w - 110 });
     g.font = "600 12.5px system-ui,sans-serif";
     const pw = g.measureText(pill[0]).width + 20;
@@ -774,18 +790,18 @@ function drawIlls() {
     g.fillStyle = C.ink;
     g.fillRect(nx - 1, t - 6, 2.5, f - t + 8);
     const now = o.b[yi],
-      e = o.b[34],
-      e0 = o.a[34],
+      e = o.b[end],
+      e0 = o.a[end],
       less = e0 > o.least ? Math.round((1 - e / e0) * 100) : 0;
     if (!sm) {
-      write(2026 + yi + ": " + (now > o.least ? nf(now, o.d) + " " + o.u : "ikke et problem"), x + 16, y + h - 12, {
+      write(y0 + yi + ": " + (now > o.least ? nf(now, o.d) + " " + o.u : "ikke et problem"), x + 16, y + h - 12, {
         z: 12.5,
         soft: 1,
         halo: C.panel,
         w: w * 0.62,
       });
       if (less)
-        write((less > 0 ? "▼ " : "▲ ") + Math.abs(less) + " % i 2060", x + w - 14, y + h - 12, {
+        write((less > 0 ? "▼ " : "▲ ") + Math.abs(less) + " % i " + (y0 + end), x + w - 14, y + h - 12, {
           al: "right",
           z: 12.5,
           b: 1,
@@ -798,11 +814,11 @@ function drawIlls() {
       y,
       w,
       h,
-      { id: "i" + i, ghost: 1, name: o.n + " i " + (2026 + yi) + ": " + nf(now, o.d) + " " + o.u + ". Dagens kurs: " + nf(o.a[yi], o.d) },
+      { id: "i" + i, ghost: 1, name: o.n + " i " + (y0 + yi) + ": " + nf(now, o.d) + " " + o.u + ". Dagens kurs: " + nf(o.a[yi], o.d) },
     ]);
   });
 }
-/* A river of what has happened: how much each kind or department changed, month by month. For the state's money: every year since 2014. */
+/* A river of what has happened: how much each kind or department changed, month by month. For the state's money: every year in the data. */
 const PAL = ["law", "reg", "guide", "svc", "form", "sol", "hydro", "gas", "mute"];
 function drawStream() {
   const mo = moneyOnly(),

@@ -121,7 +121,7 @@ function addAlts() {
     ];
   for (const [k, s] of src)
     for (const c of s.cols)
-      if (!skip.has(c.h) && c.role !== "kind" && !c.mo && !(s === T && c.h === "Tjenester" && 0)) {
+      if (!skip.has(c.h) && c.role !== "kind" && !c.mo) {
         const m = M.get(c.h) || M.set(c.h, { c, by: {} }).get(c.h);
         if (!!m.c.n === !!c.n) m.by[k] ||= c;
       }
@@ -791,7 +791,7 @@ const SRC2 = [
   ],
   ["Stortinget", "https://data.stortinget.no/", "Lovforslag, vedtak og statsbudsjettet"],
   ["regjeringen.no", "https://www.regjeringen.no/", "Rundskriv og veiledning"],
-  ["EUR-Lex", "https://eur-lex.europa.eu/", "EU-regler fra 2024 til nå"],
+  ["EUR-Lex", "https://eur-lex.europa.eu/", () => "EU-regler fra " + euFrom() + " til nå"],
   ["SSB", "https://www.ssb.no/statbank", "Folketall, framskrivinger, kommunenes økonomi og tjenester"],
   ["DFØ", "https://statsregnskapet.dfo.no/", "Statsbudsjettet i tidligere år, slik Stortinget vedtok det"],
   ["Brønnøysundregistrene", "https://data.brreg.no/", "Skjemaer og timer i året, fra Oppgaveregisteret"],

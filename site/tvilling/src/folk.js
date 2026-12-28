@@ -33,11 +33,11 @@ const isFolk = () => A && (A.views[S.view][1] === "rooms" || A.views[S.view][1] 
   add = (L, f = (x) => x) => L.reduce((n, x) => n + f(x), 0);
 async function getFolk() {
   if (FOLK) return;
-  FOLK = { wait: 1 };
+  FOLK = { wait: 1, say: "Henter folkene …" };
   try {
     const d = await (await fetch("lag-folk.json")).json(),
       N = d.cuts.length,
-      all = Array.from({ length: 25 }, () => Array(N).fill(0));
+      all = Object.values(d.k)[0].map(() => Array(N).fill(0));
     for (const c in d.k) d.k[c].forEach((b, y) => b.forEach((n, i) => (all[y][i] += n)));
     const lay = d.cuts.map((a) => LAGS.findIndex((l) => a >= l[2] && a <= l[3]));
     for (const v of d.s) {
@@ -48,18 +48,22 @@ async function getFolk() {
         I.forEach((i) => (v.rate[i] += n / p));
       }
     }
-    FOLK = { ...d, all, lay, N, paths: new Map() };
-  } catch {
-    FOLK = null;
+    if (!d.tax?.rate || !d.pen?.rate) throw new Error("no tax or pension by age");
+    FOLK = { ...d, y: +d.y, all, lay, N, paths: new Map() };
+  } catch (e) {
+    console.error(e);
+    FOLK = { wait: 1, say: "Tallene om folk og tjenester kom ikke fram." };
+    if (isFolk() || isFM()) $("say").replaceChildren(FOLK.say);
     return;
   }
+  newClock();
   if (isFolk() || isFM()) {
     layout();
     wake();
   }
   figures();
 }
-function pathOf(code) {
+function pathOf(code, y0 = FOLK.y) {
   if (FOLK.paths.has(code)) return FOLK.paths.get(code);
   const Y = code ? FOLK.k[code] : FOLK.all,
     { s: SV, lay } = FOLK,
@@ -93,7 +97,7 @@ function pathOf(code) {
         .forEach((x) => fig[x[1]]++);
       const rows = SV.map((v) => ({ v, by: use.get(v.id), n: add(use.get(v.id)) })),
         kr = add(rows, (q) => q.n * q.v.one);
-      return { y: 2026 + i, b, layers, rooms, fig, rows, kr, each: kr / layers[2] };
+      return { y: y0 + i, b, layers, rooms, fig, rows, kr, each: kr / layers[2] };
     });
   P.unit = unit;
   FOLK.paths.set(code, P);
@@ -112,20 +116,20 @@ function simFolk() {
     return b;
   });
   FOLK.paths.delete("§");
-  const P = pathOf("§");
+  const P = pathOf("§", path[0].y);
   simHeld.folk = { key: simHeld.key, P };
   return P;
 }
 const folkNow = () => {
     if (A.sim) {
       const P = simFolk(),
-        y = clamp(+A.yr(S.t) - 2026, 0, P.length - 1);
+        y = clamp(+A.yr(S.t) - P[0].y, 0, P.length - 1);
       return { P, first: P[0], now: P[y], code: "§", name: simName() };
     }
     const gk = A.measures || A.id === "min" ? gs() : S.place ? KS.rows.find((r) => r.code === S.place && r.level === "k") : null,
       code = gk?.level === "k" && FOLK.k[gk.code] ? gk.code : "",
       P = pathOf(code),
-      y = clamp(+A.yr(S.t) - 2026, 0, 24);
+      y = clamp(+A.yr(S.t) - P[0].y, 0, P.length - 1);
     return { P, first: P[0], now: P[y], code, name: code ? gk.name : "Norge" };
   },
   money = (n) => (n >= 1e9 ? nf(n / 1e9, n < 2e10 ? 1 : 0) + " mrd. kr" : nf(n / 1e6) + " mill. kr"),
@@ -137,8 +141,8 @@ const folkNow = () => {
 function folkKpis() {
   if (!FOLK || FOLK.wait) return [];
   const { P, first, now } = folkNow(),
-    k = now.y - 2026,
-    w = (a, b) => (k ? ", " + pct(a, b) + " i 2026" : "");
+    k = now.y - first.y,
+    w = (a, b) => (k ? ", " + pct(a, b) + (pct(a, b) === "som" ? " i " : " siden ") + first.y : "");
   return [
     [
       money(now.kr),
@@ -146,7 +150,7 @@ function folkKpis() {
         nf(FOLK.s.length) +
         " tjenester i " +
         now.y +
-        (k ? ", " + pct(first.kr, now.kr).replace("som", "likt med") + (pct(first.kr, now.kr) === "som" ? " 2026" : " siden 2026") : ""),
+        (k ? ", " + pct(first.kr, now.kr).replace("som", "likt med") + (pct(first.kr, now.kr) === "som" ? " " : " siden ") + first.y : ""),
       P.map((p) => p.kr),
       "law",
       k,
@@ -171,7 +175,7 @@ const priceOf = (q, p) => {
 function folkLayout() {
   if (!FOLK || FOLK.wait) {
     getFolk();
-    $("say").replaceChildren("Henter folkene …");
+    $("say").replaceChildren(FOLK.say);
     return;
   }
   const { P, first, now, name } = folkNow(),
@@ -179,11 +183,12 @@ function folkLayout() {
   $("say").replaceChildren(
     el("b", {}, name + (rooms ? (A.sim ? ", tusen mennesker, " : " som tusen mennesker, ") : ", kostnad etter alder, ") + now.y),
     rooms
-      ? "Skatt på inntekt og formue mot " +
+      ? "Skatt mot " +
           nf(FOLK.s.length) +
           " tjenester og pensjon. Moms, sykepenger og barnetrygd er ikke med." +
-          (now.y > 2026 ? " Stiplet: 2026." : "")
-      : "Bredde: hvor mange. Høyde: hva én koster i året. Stiplet strek er 2026.",
+          (now.y > first.y ? " Stiplet: " + first.y + "." : "")
+      : "Bredde: hvor mange. Høyde: hva én koster i året. Stiplet strek er " + first.y + ".",
+    folkMark(),
   );
   if (rooms) {
     if (!FK || FK.P !== P || FK.W !== W || FK.H !== H) FK = { P, W, H, ...fitRooms(P) };
@@ -313,9 +318,9 @@ const roomFacts = (i, { first, now, name }) => {
     name: n,
     sub: LAGS[k][0] + ", " + LAGS[k][1] + ". " + name + ", " + now.y,
     facts: [
-      ["Av tusen", nf(now.fig[i]) + (now.y > 2026 ? " (2026: " + nf(first.fig[i]) + ")" : "")],
+      ["Av tusen", nf(now.fig[i]) + (now.y > first.y ? " (" + first.y + ": " + nf(first.fig[i]) + ")" : "")],
       ["Mennesker", nf(Math.round(u))],
-      ...(now.y > 2026 ? [["Siden 2026", (u >= a ? "+" : "−") + nf(Math.abs(Math.round(u - a)))]] : []),
+      ...(now.y > first.y ? [["Siden " + first.y, (u >= a ? "+" : "−") + nf(Math.abs(Math.round(u - a)))]] : []),
       ...(h
         ? [
             ["Koster for én i året", krn(priceOf(i, now))],
@@ -360,14 +365,15 @@ function drawRooms(f) {
     F0 = first.fig,
     xi = ax - 2,
     xo = ax + 2,
-    late = now.y > 2026,
+    late = now.y > first.y,
     src = [
       ["SSB, tabell 10942", "https://www.ssb.no/statbank/table/10942"],
       ["SSB, tabell 14746", "https://www.ssb.no/statbank/table/14746"],
     ];
   const hd = sm ? 12 : co < 235 ? 13.5 : 15,
     hy = top0 - (sm ? 10 : 14);
-  if (!sm) write(late ? nf(add(F)) + " mennesker der det var 1000 i 2026" : "Tusen mennesker", x0, hy, { b: 1, z: 15, halo: C.stage });
+  if (!sm)
+    write(late ? nf(add(F)) + " mennesker der det var 1000 i " + first.y : "Tusen mennesker", x0, hy, { b: 1, z: 15, halo: C.stage });
   write(sm ? "Skatt " + money(add(now.tax)) : "Betaler " + money(add(now.tax)) + " i skatt", xi - 8, hy, {
     al: "right",
     b: 1,
@@ -389,7 +395,7 @@ function drawRooms(f) {
       o = { halo: C.stage },
       N = add(ROOM.map((r, i) => (r[0] === k ? F[i] : 0))),
       d = N - add(ROOM.map((r, i) => (r[0] === k ? F0[i] : 0))),
-      since = late ? (d ? (d > 0 ? "+" : "−") + Math.abs(d) + " siden 2026" : "som i 2026") : "";
+      since = late ? (d ? (d > 0 ? "+" : "−") + Math.abs(d) + " siden " : "som i ") + first.y : "";
     g.globalAlpha = 0.075;
     g.fillStyle = C[cc];
     g.fillRect(0, b.y, W, b.h);
@@ -457,7 +463,7 @@ function drawRooms(f) {
         y + bh + 16,
         { ...o, z: 12.5, soft: 1, w: co },
       );
-    const cmp = (a, q) => (late ? " (2026: " + money(q) + ")" : "");
+    const cmp = (a, q) => (late ? " (" + first.y + ": " + money(q) + ")" : "");
     folkHits.push([
       xi - left,
       y - 28,
@@ -471,7 +477,10 @@ function drawRooms(f) {
           ["Betaler i alt", money(T) + cmp(T, first.tax[k])],
           ["I snitt for hver", krn(T / ppl)],
           ["Hva som er med", "Skatt på inntekt, pensjon og formue, og trygdeavgift. Moms, avgifter og arbeidsgiveravgift er ikke med."],
-          ["Slik er det regnet", "SSBs snitt for hver alder i 2025, ganget med hvor mange de er. Skatten er holdt på nivået i 2025."],
+          [
+            "Slik er det regnet",
+            "SSBs snitt for hver alder i " + FOLK.tax.y + ", ganget med hvor mange de er. Skatten er holdt på nivået i " + FOLK.tax.y + ".",
+          ],
         ],
         src,
       }),
@@ -496,7 +505,9 @@ function drawRooms(f) {
             .map((x) => [x.v.n, money(x.by[k] * x.v.one)]),
           [
             "Slik er pensjonen regnet",
-            "SSBs snitt av ytelser fra folketrygden for hver alder i 2025, ganget med hvor mange de er. SSB sier ikke i tabellen hvilke ytelser som er med. Tjenestepensjon er ikke med.",
+            "SSBs snitt av ytelser fra folketrygden for hver alder i " +
+              FOLK.pen.y +
+              ", ganget med hvor mange de er. SSB sier ikke i tabellen hvilke ytelser som er med. Tjenestepensjon er ikke med.",
           ],
           [
             "Ikke med",
@@ -549,7 +560,7 @@ function drawRooms(f) {
   }
   g.globalAlpha = 1;
 }
-// Each layer keeps its place, with room for as many as in its fullest year, so that the line of 2026 lies on its own hill.
+// Each layer keeps its place, with room for as many as in its fullest year, so that the line of the first year lies on its own hill.
 function drawLand(f) {
   const { P, first, now } = f,
     { s: SV, lay, N } = FOLK,
@@ -632,7 +643,7 @@ function drawLand(f) {
         [sm ? ages.replace(" og eldre", "+") : n, { b: 1, z: 13 }],
         ...(sm ? [] : [[ages, { z: 12.5, soft: 1 }]]),
         [money(load), { z: 12.5, soft: 1 }],
-        [now.y > 2026 ? (p ? (p > 0 ? "+" : "−") + Math.abs(p) + " %" : "som i 2026") : "", { z: 12.5, soft: 1 }],
+        [now.y > first.y ? (p ? (p > 0 ? "+" : "−") + Math.abs(p) + " %" : "som i " + first.y) : "", { z: 12.5, soft: 1 }],
       ],
       wide = Math.max(
         ...L.map(([w, z]) => {
@@ -655,8 +666,11 @@ function drawLand(f) {
         name: n,
         sub: ages + ". " + f.name + ", " + now.y,
         facts: [
-          ["Mennesker", nf(Math.round(now.layers[k])) + (now.y > 2026 ? " (2026: " + nf(Math.round(first.layers[k])) + ")" : "")],
-          ["Tjenestene koster", money(load) + (now.y > 2026 ? " (2026: " + money(l0) + ")" : "")],
+          [
+            "Mennesker",
+            nf(Math.round(now.layers[k])) + (now.y > first.y ? " (" + first.y + ": " + nf(Math.round(first.layers[k])) + ")" : ""),
+          ],
+          ["Tjenestene koster", money(load) + (now.y > first.y ? " (" + first.y + ": " + money(l0) + ")" : "")],
           ...now.rows
             .filter((x) => x.by[k] * x.v.one > load * 0.01)
             .sort((a, b) => b.by[k] * b.v.one - a.by[k] * a.v.one)
@@ -1087,7 +1101,7 @@ const signOf = (r) => {
         : 0,
   );
   return r.side || r.chap ? 2 : r.wait ? 1 : A.measures ? 0 : A.sgn[r.kind] || 0;
-}; /* EU rules up to a day: those a Norwegian rule refers to, by the year in their number, and those that wait, by the day they were adopted. We have looked for those that wait from 2024. */
+}; /* EU rules up to a day: those a Norwegian rule refers to, by the year in their number, and those that wait, by the day they were adopted. */
 const euBase = {},
   lawSum = (rows, s) => {
     const y0 = yearOf(s.from + 3),

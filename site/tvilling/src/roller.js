@@ -84,15 +84,11 @@ function drawWho() {
     foot = H - 12,
     n = all.length;
   $("say").replaceChildren(
-    el(
-      "b",
-      {},
-      kib(
-        "KI har lest klagereglene og koblet tjenestene til lovene. Et program har funnet tilsynet i lovteksten. Det gjelder loven, og ikke alltid akkurat denne tjenesten.",
-      ),
-      "Hvem gjør hva i " + nf(n) + (n === 1 ? " tjeneste" : " tjenester"),
-    ),
+    el("b", {}, "Hvem gjør hva i " + nf(n) + (n === 1 ? " tjeneste" : " tjenester")),
     "Hver tråd er tjenester. Fargen er hvem som gir dem. Trykk på et navn for å se bare dem.",
+    sayMark(
+      "KI har lest klagereglene og koblet tjenestene til lovene. Et program har funnet tilsynet i lovteksten. Det gjelder loven, og ikke alltid akkurat denne tjenesten.",
+    ),
   );
   if (!n) {
     write("Ingen tjenester i utvalget.", W / 2, H / 2, { al: "center", soft: 1 });

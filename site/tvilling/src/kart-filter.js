@@ -248,7 +248,8 @@ const krV = (q, k) => (!q[2] ? null : k === "kpop" ? q[2][0] : q[2][0] < 30 ? nu
       (k === "kpop"
         ? "Hvor mange som bor i hver grunnkrets."
         : "Andelen av dem som bor i hver grunnkrets, som er " + KR[k][1].toLowerCase() + ".") +
-      " Grunnkretser er de minste områdene SSB teller folk i. Kretser med under 30 innbyggere har ikke farge." +
+      " Grunnkretser er de minste områdene SSB teller folk i." +
+      (k === "kpop" ? "" : " Kretser med under 30 innbyggere har ikke farge.") +
       (c ? "" : " Velg en kommune for å se dem.")
     );
   },
@@ -350,7 +351,7 @@ function kretsOf(f) {
   })());
 }
 const kp = (v, i) => (v[0] ? nf(v[i]) + " (" + nf((v[i] / v[0]) * 100, 1) + " %)" : "0");
-/* the fields for the reader's own kommune, coloured in the same five steps as the rest of the map */
+/* the fields for the reader's own kommune, coloured in five steps with limits set by hand (KR), so that a colour means the same in every kommune */
 function krPaint(c, rect, k) {
   const code = mapCode();
   if (!code || !MAP) return;
@@ -490,7 +491,7 @@ function moreMeas(b2) {
       ),
     ),
   );
-  if (b2)
+  if (b2?.years)
     ["Inntekt før skatt, den i midten", "Gjeld, den i midten", "Formue før gjeld, den i midten"].forEach((n, j) =>
       add2(
         "b-kr" + j,
@@ -503,8 +504,8 @@ function moreMeas(b2) {
           note: "Bosatte fra 17 år. Halvparten har mer, halvparten mindre.",
         },
         Object.fromEntries(
-          Object.entries(b2)
-            .map(([c, v]) => [c.replace(/\D/g, ""), Object.fromEntries(v[j].map((x, y) => [2015 + y, x]).filter((z) => z[1] != null))])
+          Object.entries(b2.of)
+            .map(([c, v]) => [c.replace(/\D/g, ""), Object.fromEntries(v[j].map((x, y) => [b2.years[y], x]).filter((z) => z[1] != null))])
             .filter(([, o]) => Object.keys(o).length),
         ),
       ),

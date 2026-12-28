@@ -1,5 +1,7 @@
 /* ---- Every press opens details, and nothing sends the reader away. Links out are always marked with an arrow. ---- */
 let BUDL = null;
+/* the first year of the EU rules we have read: the oldest one that waits */
+const euFrom = () => yearOf(DATA.eu.reduce((m, e) => (e[2] != null && e[2] < m ? e[2] : m), TODAY));
 const getBud = async () => (BUDL ||= await getF("budsjett.json")),
   mkr = (n) => (n >= 1000 || n <= -1000 ? nf(n / 1000, 1) + " mrd. kr" : nf(n, n < 10 ? 1 : 0) + " mill. kr"),
   mch = (a, b) => (a ? " (" + sg((b / a - 1) * 100, 1) + " %)" : " (nytt)"),
@@ -256,6 +258,7 @@ Object.assign(WT2, {
               navn: r.name,
               vedtatt: iso(r.adopted),
               kilde: r.links[1],
+              norske_regler_koblet_av: "Et program. Ikke validert.",
               norske_regler: (r.base || []).map((i) => DATA.docs[i][0]),
             }))
           : C3.map((c) => ({ lov: DATA.docs[c[1]][0], gjelder_fra: c[0] != null ? iso(c[0]) : null, endringslov: c[2] })),
@@ -270,7 +273,9 @@ Object.assign(WT2, {
                 el(
                   "p",
                   { class: "soft" },
-                  "Vedtatt i EU fra 2024 til nå. Ingen norsk lov eller forskrift viser til dem ennå. Noen kan være uten betydning for Norge. Nyeste først.",
+                  "Vedtatt i EU fra " +
+                    euFrom() +
+                    " til nå. Ingen norsk lov eller forskrift viser til dem ennå. Noen kan være uten betydning for Norge. Et program har funnet hvilke norske regler de berører. Ikke validert. Nyeste først.",
                 ),
                 ulist(
                   W3,
@@ -339,6 +344,12 @@ Object.assign(WT2, {
       A: R,
       type: "Departement",
       name: depName(d),
+      ai: [
+        "",
+        "KI har foreslått tjenestene ut fra lover og offentlige nettsider. Lovene og beløpene er kildenes egne.",
+        "desember 2026",
+        MIXED,
+      ],
       src: ch[0]?.[4] ? [ch[0][4], "Åpne budsjettvedtaket hos Stortinget"] : null,
       facts: m
         ? R.facts(m)

@@ -78,7 +78,7 @@ function omBody(t) {
       el(
         "ul",
         { class: "oms" },
-        SRC2.map(([n, u, w]) => el("li", {}, out(u, n), el("span", { class: "soft" }, w))),
+        SRC2.map(([n, u, w]) => el("li", {}, out(u, n), el("span", { class: "soft" }, typeof w === "function" ? w() : w))),
       ),
       p("Flere kilder brukes på enkelte flater. De står under «Kilder og forbehold» og i detaljene for hver rad."),
       h("Forbehold"),

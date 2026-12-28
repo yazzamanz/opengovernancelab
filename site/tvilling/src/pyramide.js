@@ -1300,7 +1300,7 @@ for (const [id, f, at] of [
 function folkTable() {
   if (!(isFolk() || isFM()) || !FOLK || FOLK.wait) return "";
   const { P, name } = folkNow(),
-    Y = [0, Math.min(P.length - 1, clamp(+A.yr(S.t) - 2026, 0, 99)), P.length - 1].filter((x, i, a) => a.indexOf(x) === i);
+    Y = [0, Math.min(P.length - 1, clamp(+A.yr(S.t) - P[0].y, 0, 99)), P.length - 1].filter((x, i, a) => a.indexOf(x) === i);
   return (
     "\n\n## Folk og tjenester i bildet: " +
     name +

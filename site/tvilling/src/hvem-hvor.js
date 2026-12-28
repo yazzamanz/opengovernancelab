@@ -209,7 +209,7 @@ function addWho() {
         h: "KOSTRA-gruppe",
         wd: 290,
         t: "cat",
-        tip: "SSBs gruppering av kommuner som ligner i størrelse og økonomi. Grupperingen fra 2020, brukt på dagens kommuner.",
+        tip: "SSBs gruppering av kommuner som ligner i størrelse og økonomi." + (ORG.kv ? " Utgaven er " + ORG.kv + "." : ""),
         v: (r) => (r.level === "k" ? "Gruppe " + ORG.kg[r.code] + ": " + kgN(ORG.kg[r.code]) : "–"),
       });
     else if (s.id === "tjenester")
@@ -479,7 +479,11 @@ const formLinks = (r, f, dr) => {
     k = w && ORG?.wl[w],
     host = w ? new URL(w).hostname.replace(/^www\./, "").toLowerCase() : "",
     real = dr && [dr.u, "Det ekte skjemaet"];
-  if (own) return { src: [own, "Les om skjemaet hos Skatteetaten"], more: [[reg, "Oppgaveregisteret"], real] };
+  if (own)
+    return {
+      src: [own, "Les om skjemaet" + (own.includes("skatteetaten.no/") ? " hos Skatteetaten" : "")],
+      more: [[reg, "Oppgaveregisteret"], real],
+    };
   if (w && !k) return { src: [w, "Åpne skjemaets side"], more: [[reg, "Oppgaveregisteret"], real] };
   return {
     src: real || [reg, "Åpne i Oppgaveregisteret"],

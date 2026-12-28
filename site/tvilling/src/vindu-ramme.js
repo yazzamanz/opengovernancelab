@@ -234,7 +234,11 @@ async function saveFile(name, text, st) {
     ? await Promise.race([window.claude.use("downloads"), new Promise((r) => setTimeout(() => r(null), 4000))])
     : null;
   if (!d) {
-    st.textContent = "Nedlasting er ikke tilgjengelig her.";
+    // an ordinary page: the file is made here, in the browser, and nothing is sent
+    const u = URL.createObjectURL(new Blob([text], { type: name.endsWith(".json") ? "application/json" : "text/plain;charset=utf-8" }));
+    el("a", { href: u, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+    st.textContent = "Lastet ned.";
     return;
   }
   try {
