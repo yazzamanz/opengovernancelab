@@ -545,3 +545,6 @@ After the 10:00 publish, #arbeidsbenk/innbygger showed "Det gikk ikke. Cannot re
 QA merged a docs-only PR without the mark at 13:12 UTC as an "extra" publish, but main held five data PRs merged with [skip netlify] that morning. A publish always takes everything on main, so this was a data publish outside 07/13/19, which the owner's fast lane (page-only) does not cover. The 13:00 count had already been used.
 - Before any merge without the mark, list what main holds since the last live build: `git log --format='%h %s' <live commit>..origin/main`. If any of it changes data (core/, a source file, an export), it is a data publish: only at 07, 13 or 19, or under an ADR 0004 exception.
 - Merge data with [skip netlify] only after the day's last page-only publish, or keep page-only publishes before the data batch lands.
+
+## 28 Dec 2026: since #1105, the live page is split into parts
+`/` holds the main bundle only. The twin, sim, lab and workbench code and css live in `/parts/<name>-<hash>.js|css`, which are named in `/`. A live check that greps `/` for a change in those files finds nothing (#1137's turbines looked missing). Grep the part instead: `curl -s https://forvaltningstvilling.no/ | grep -o '"parts/[^"]*"'`. `ogl_publish page` still writes one joined page with everything inline, so live_page_over over that page tests the PR's own code.
