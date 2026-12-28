@@ -571,3 +571,6 @@ QA merged a docs-only PR without the mark at 13:12 UTC as an "extra" publish, bu
 - **Check:** in a review, flag any test that passes source code as a command-line argument; it must use stdin (`[NODE, "-"], input=…`).
   - Find them: `grep -rn '"-e"' tests/`.
   - When a stack fails with E2BIG, bisect by leaving out the PR that grows the pasted files, and send the test fix to that PR.
+
+## 28 Dec 2026: a step that packs rows into arrays can drop their AI marks (#1157)
+The /tvilling/ export copied AI-written figure claims into compact arrays and left generated_by, written_on and review_status behind; 78 of 93 figures lost the mark. Check: for every source file a new export step reads, list where rows carry generated_by or review_status, and see that each lands either with its mark or in the step's own list of AI parts (om.json). The same tester also found a form_preview file on live carrying a named case worker: grep new and copied form metadata for person fields (saksbehandler, kontaktperson, behandlet av), never only for e-mail addresses.
