@@ -530,3 +530,8 @@ A note under a section can name the same amending act twice: once for the part a
 After the 10:00 publish, #arbeidsbenk/innbygger showed "Det gikk ikke. Cannot read properties of null (reading 'charAt')" for every reader. Services read from the kommuners' own pages have no `recipients`, and two pages called `lowerFirst(t.recipients)`. Test builds have no such service, so every test passed. The fix went out on its own as a broken-site publish, about 25 minutes after it was found.
 - After every publish, run `node scripts/qa/live_page_over.cjs <live index.html> "#arbeidsbenk/innbygger" "#for/innbygger" "#arbeidsbenk/innbygger/annet"` and the other list routes. The same script with a PR's page (`ogl_publish page --site site/portal --out X`) tests a page-only PR over the live data before the merge.
 - A PR that reads a field from a row should be tried over real data where the field may be null, not only the test build.
+
+## 28 Dec 2026: a page that needs a new data key fails over the live data (#1118)
+#1118's page asks for an assumption, `v_places`, that only its own data rows add. Over the live data, live_page_over shows «SIM Norge mangler antakelsen». That is expected, and it means two things:
+- such a PR is data, and its page must never be published before the data is built;
+- to try it over live data, patch the PR's rows into /data/simulator.json with a second Playwright route.
