@@ -2903,6 +2903,16 @@ th .kim {
 .folk #say {
   max-height: 72px;
 }
+/* over the pyramid the words stand beside the heading, for the money has its own headings just below */
+@media (min-width: 1101px) {
+  #say:has(.saym + .ck3) {
+    display: block;
+  }
+  #say:has(.ck3) > .saym {
+    display: inline-block;
+    margin-left: 14px;
+  }
+}
 @media (max-width: 1100px) {
   #say:has(.saym),
   .folk #say:has(.saym) {

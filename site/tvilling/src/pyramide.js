@@ -173,6 +173,7 @@ const pctW = (a, b) => {
     const q = b / a - 1;
     return Math.abs(q) < 5e-4 ? " (0 %)" : " (" + (q >= 0 ? "+" : "−") + nf(Math.abs(q) * 100, 1) + " %)";
   },
+  // what the money for other countries, and help with housing costs, was before 2023: the names of today hold new schemes from that year
   THEN = { "Ukraina og andre land": "Andre land", "Strøm- og bostøtte": "Bostøtte" };
 function coneMoney(cx, half, top, sm, y0, y1) {
   const k = A.riverAt(S.t),
@@ -262,7 +263,7 @@ function coneMoney(cx, half, top, sm, y0, y1) {
       yy += room;
       c += ch;
     });
-    const w = old ? "2014" : yy4 >= 2026 && lw > 195 ? yy4 + ", vedtatt" : yy4;
+    const w = (old ? DATA.money.years[0] : yy4) + (sm || lw > 180 ? ", vedtatt" : "");
     labels.push({
       t: (side === "in" ? "Kommer inn " : "Går ut ") + w,
       x: sm ? (side === "in" ? 12 : W - 12) : side === "in" ? xo - 2 : xo + 20 + 31,
@@ -362,6 +363,7 @@ function coneKey() {
   coneKey.k = k;
   $("say").replaceChildren(
     el("b", {}, "Norge i ett bilde"),
+    ribs.length ? sayMark("KI har sortert pengene etter hvem de kommer fra og går til. Beløpene er statens egne.") : "",
     el(
       "span",
       { class: "ck3" },
@@ -381,7 +383,7 @@ function coneFront(e) {
     past = S.t < TODAY - 2,
     Z = clamp(cone.s / 15, 13.5, 18);
   cone.hits = [];
-  if (A.river && !sm) coneKey();
+  if (A.river) coneKey();
   if (sect.length && !sm) {
     const R = half(y1),
       used = [];
@@ -453,7 +455,8 @@ function coneFront(e) {
   if (cone.wait) {
     write(N, cx, cone.y0 - 16, { al: "center", b: 1, z: clamp(cone.s / 9, 22, 34), halo: C.stage });
     const tt = playing ? Math.min(S.t, figures.t ?? S.t) : S.t,
-      eu = euAt(S.from, tt);
+      eu = euAt(S.from, tt),
+      early = yearOf(S.t) < euFrom();
     for (const q of cone.wait) {
       const isE = q.name === "EU",
         n = seen2(q.L, tt),
@@ -497,12 +500,12 @@ function coneFront(e) {
       write(q.name, q.x, q.y + q.R + 20, { al: "center", b: 1, z: Z });
       if (isE) {
         write(nf(eu.n) + " i bruk", q.x, q.y + q.R + 38, { al: "center", z: 14, b: 1, c: "guide" });
-        write(S.t < num("2024-01-01") ? "venter: sjekket fra 2024" : nf(n) + " venter", q.x, q.y + q.R + 55, {
+        write(early ? "venter: sjekket fra " + euFrom() : nf(n) + " venter", q.x, q.y + q.R + 55, {
           al: "center",
-          z: S.t < num("2024-01-01") ? 12 : 14,
-          b: S.t >= num("2024-01-01"),
-          c: S.t < num("2024-01-01") ? null : "dep",
-          soft: S.t < num("2024-01-01"),
+          z: early ? 12 : 14,
+          b: !early,
+          c: early ? null : "dep",
+          soft: early,
         });
       } else write(nf(n) + " venter", q.x, q.y + q.R + 38, { al: "center", z: 14, b: 1, c: "dep" });
       cone.hits.push([
@@ -522,8 +525,8 @@ function coneFront(e) {
               " til " +
               eu.y1 +
               " er i bruk, fordi en norsk lov eller forskrift viser til dem. " +
-              (S.t < num("2024-01-01")
-                ? "Vi har bare sjekket hva som venter fra 2024."
+              (early
+                ? "Vi har bare sjekket hva som venter fra " + euFrom() + "."
                 : nf(n) + " nye regler venter, for ingen norsk regel viser til dem ennå.") +
               " Trykk for detaljer."
             : "Stortinget: " +
@@ -876,6 +879,9 @@ function refText() {
           .join("\n\n")
     : "";
 }
+/* A heading or a row that is copied out says in words who filled it, for the sign does not come with it */
+const BYAI = " (laget av KI, ikke validert)",
+  headW = (c) => c.h + (c.ki ? BYAI : c.pr ? " (funnet av et program, ikke validert)" : "");
 function context() {
   const V = shownCols()
       .map((i) => A.cols[i])
@@ -902,6 +908,7 @@ function context() {
         "Forslag fra KI som er fulgt opp (ikke validert)",
         a.name(actOf(a)) + ". " + a.fact(actOf(a)) + " KI foreslår: " + a.ask,
       ]),
+      ...(A.mark ? [["Hele flaten", A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])]] : []),
       ["Rader", nf(L.length) + (checked.size ? ", valgt for hånd" : ", hele utvalget")],
     ];
   return [
@@ -921,14 +928,17 @@ function context() {
       ") og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null.\n- Svar bare fra radene under, og oppgi lenken til hver rad du bruker." +
       refText() +
       "\n\n## Rader\n| Navn | " +
-      V.map((c) => c.h)
-        .concat("Lenke")
-        .join(" | ") +
+      V.map(headW).concat("Lenke").join(" | ") +
       " |\n|" +
       " --- |".repeat(V.length + 2) +
       "\n" +
       L.map(
-        (r) => "| " + [r.name, ...V.map((c) => (c.f ? c.f(r) : c.v(r))), r.links.find(Boolean) || ""].map(cell).join(" | ") + " |",
+        (r) =>
+          "| " +
+          [r.name + (r.ai && !A.mark ? BYAI : ""), ...V.map((c) => (c.f ? c.f(r) : c.v(r))), r.links.find(Boolean) || ""]
+            .map(cell)
+            .join(" | ") +
+          " |",
       ).join("\n") +
       "\n",
     L.length,
@@ -1304,7 +1314,11 @@ function folkTable() {
   return (
     "\n\n## Folk og tjenester i bildet: " +
     name +
-    "\nHver alder bruker tjenestene som hele landet gjør i dag. Folketallet er SSBs framskriving, hovedalternativet.\n\n| Tjeneste | Én koster i året, kroner | " +
+    "\nHver alder bruker tjenestene som hele landet gjør i dag. " +
+    (A.sim ? "Folketallet følger valgene i SIM Norge. " : "Folketallet er SSBs framskriving, hovedalternativet. ") +
+    "KI har valgt regnemåten. " +
+    kiWords() +
+    ".\n\n| Tjeneste | Én koster i året, kroner | " +
     Y.map((i) => "Brukere " + P[i].y + " | Kroner " + P[i].y).join(" | ") +
     " |\n|" +
     " --- |".repeat(2 + Y.length * 2) +
@@ -1320,12 +1334,12 @@ function folkTable() {
   );
 }
 function sheet() {
-  const V = A.cols.filter((c) => !c.mo),
+  const V = A.cols.filter((c, i, L) => !c.mo && L.findIndex((q) => q.h === c.h) === i),
     L = checked.size ? A.rows.filter((r) => checked.has(r.id)) : vis,
     q = (x) => {
       let s = String(x ?? "");
       if (/^[=+\-@\t]/.test(s) && !/^-?[\d.,]+$/.test(s)) s = "'" + s;
-      return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      return /[;\x22\n]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s;
     },
     val2 = (c, r) => {
       const v = c.v(r);
@@ -1340,12 +1354,17 @@ function sheet() {
   return (
     "\ufeff" +
     [
-      ["Navn", ...V.map((c) => c.h), "Lenke"],
+      ["Navn", ...V.map(headW), "Lenke"],
       ...L.map((r) => [
-        r.name,
+        r.name + (r.ai && !A.mark ? BYAI : ""),
         ...V.map((c) => (c === SOURCE ? srcName(r.links?.[1] || r.links?.[0] || "") : val2(c, r))),
         r.links?.find(Boolean) || "",
       ]),
+      ...(A.mark
+        ? [[A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])]]
+        : V.some((c) => c.ki) || L.some((r) => r.ai)
+          ? [["Det som er merket KI: " + kiWords("desember 2026", MIXED)]]
+          : []),
     ]
       .map((l) => l.map(q).join(";"))
       .join("\r\n")

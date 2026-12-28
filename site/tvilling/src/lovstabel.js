@@ -15,8 +15,10 @@ const LCH = () =>
       ? (m[1] === "forskrift" ? "forskrift " : "endringslov ") + say(num(m[2])).replace(/ \(.*/, "") + (m[3] ? " nr. " + m[3] : "")
       : "";
   };
+/* The laws at the end of each year. The first is the year before the money begins, as in flater.js */
+const stackY0 = () => DATA.money.years[0] - 1;
 function stackData() {
-  const k = clamp(yearOf(S.t) - 2013, 0, 13),
+  const k = clamp(yearOf(S.t) - stackY0(), 0, DATA.stack[0][2].length - 1),
     q = S.q.toLowerCase(),
     free = !A.only && (A.id === "lover" || A.id === "tvillingen" || !!A.alt),
     own = free
@@ -547,9 +549,12 @@ function lensCard() {
     gw = l[3][b0] && k > b0 ? (l[3][k] / l[3][b0] - 1) * 100 : null,
     ns = "http://www.w3.org/2000/svg",
     sv = document.createElementNS(ns, "svg");
-  sv.setAttribute("viewBox", "0 0 280 44");
+  sv.setAttribute("viewBox", "0 0 " + l[3].length * 20 + " 44");
   sv.setAttribute("role", "img");
-  sv.setAttribute("aria-label", "Antall paragrafer for hvert år fra 2013 til 2026: " + l[3].join(", "));
+  sv.setAttribute(
+    "aria-label",
+    "Antall paragrafer for hvert år fra " + stackY0() + " til " + (stackY0() + l[3].length - 1) + ": " + l[3].join(", "),
+  );
   l[3].forEach((v, j) => {
     const r = document.createElementNS(ns, "rect"),
       h = v > 0 ? Math.max(2, (v / mxs) * 42) : 0;
@@ -581,7 +586,11 @@ function lensCard() {
       el(
         "h3",
         {},
-        "Paragrafer, 2013 til 2026" + (gw != null && Math.abs(gw) >= 0.5 ? " (" + (gw > 0 ? "+" : "−") + nf(Math.abs(gw)) + " %)" : ""),
+        "Paragrafer, " +
+          stackY0() +
+          " til " +
+          (stackY0() + l[3].length - 1) +
+          (gw != null && Math.abs(gw) >= 0.5 ? " (" + (gw > 0 ? "+" : "−") + nf(Math.abs(gw)) + " %)" : ""),
       ),
       sv,
       el("h3", {}, "Endringer siden " + short(S.from) + " (" + nf(CH.length) + ")"),

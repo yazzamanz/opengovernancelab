@@ -125,6 +125,8 @@ YEARS = {
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(),
     "folk.js": set(),
+    "pyramide.js": {'"desember 2026"'},   # when AI filled the columns
+    "lovstabel.js": {'"http://www.w3.org/2000/svg"'},
     # the laws that hold for each service, by their numbers
     "flere-bilder.js": {f'"{number}"' for number in (
         "2005-06-17-64", "2023-06-09-30", "2003-07-04-84", "2024-03-08-9", "2021-06-18-97", "2011-06-24-30", "1999-07-02-63", "1999-07-02-61", "1999-07-02-62")},
@@ -134,7 +136,7 @@ YEARS = {
         '"18–66 år i 2040"', '"28. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"EU-regler fra 2024 til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge."', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
     },
 }
-NUMBERS = {"flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"]}   # the years of the goals in the climate act, the number of the petroleum law and where days are counted from
+NUMBERS = {"pyramide.js": ["2023"], "flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"]}   # the year the money for Ukraine became a group of its own, the years of the goals in the climate act, the number of the petroleum law and where days are counted from
 STRING = r"\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`"
 BY = 'const bY = (text) => text.replaceAll("{Y}", DATA.money.years.at(-1)).replaceAll("{Y-1}", DATA.money.years.at(-1) - 1);'
 
@@ -146,6 +148,8 @@ def test_the_years_of_the_money_come_from_the_data():
     assert here <= set(YEARS), f"no list of years for {sorted(here - set(YEARS))}"
     for name, allowed in YEARS.items():
         code = _code(name)
+        # A quotation mark outside a text, as in /"/g, would turn text and code around for the rest of the file: write \x22 there.
+        assert not re.search("[\"'`]", re.sub(STRING, "", code)), name
         said = {text for text in re.findall(STRING, code) if re.search(r"(?:19|20)\d\d", text)}
         assert said == allowed, f"{name}: {sorted(said ^ allowed)}"
         assert re.findall(r"\b(?:19|20)\d\d\b", re.sub(STRING, '""', code)) == NUMBERS.get(name, []), name
@@ -294,3 +298,36 @@ def test_the_goals_for_emissions_are_the_climate_acts_least():
     if not (SRC / "flere-bilder.js").is_file():
         pytest.skip("comes with a later part")
     assert "GOALS = [ [2030, 55], [2035, 70], [2050, 90], ]," in _code("flere-bilder.js")
+
+
+def test_what_is_copied_out_of_the_table_says_what_ai_and_programs_made():
+    """The sign stays behind when rows are copied to a chat, a text file or a spreadsheet, so the headings and the names say it in words (rule 4)."""
+    if not (SRC / "pyramide.js").is_file():
+        pytest.skip("comes with a later part")
+    code = _code("pyramide.js")
+    assert 'BYAI = " (laget av KI, ikke validert)", headW = (c) => c.h + (c.ki ? BYAI : c.pr ? " (funnet av et program, ikke validert)" : "");' in code
+    text, sheet = code[code.index("function context()"): code.index("const HOMEURL")], code[code.index("function sheet()"): code.index("async function pack()")]
+    for part in (text, sheet):
+        assert part.count("V.map(headW)") == 1 and 'r.name + (r.ai && !A.mark ? BYAI : "")' in part and ".map((c) => c.h)" not in part
+        assert 'A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])' in part, "a surface AI filled whole"
+    assert '["Det som er merket KI: " + kiWords("desember 2026", MIXED)]' in sheet and '" + MIXED + ") og ikke validert av et menneske.' in text
+    folk = code[code.index("function folkTable()"): code.index("function sheet()")]
+    assert '"KI har valgt regnemåten. " + kiWords() +' in folk and '(A.sim ? "Folketallet følger valgene i SIM Norge. " : "Folketallet er SSBs framskriving, hovedalternativet. ")' in folk
+
+
+def test_the_picture_of_the_money_says_that_ai_sorted_it_and_that_it_is_the_budget():
+    if not (SRC / "pyramide.js").is_file():
+        pytest.skip("comes with a later part")
+    code = _code("pyramide.js")
+    assert 'ribs.length ? sayMark("KI har sortert pengene etter hvem de kommer fra og går til. Beløpene er statens egne.") : "",' in code
+    assert "if (A.river) coneKey();" in code, "on a small screen too"
+    assert '(old ? DATA.money.years[0] : yy4) + (sm || lw > 180 ? ", vedtatt" : "")' in code, "adopted for every year, not only the last"
+    assert "early = yearOf(S.t) < euFrom();" in code
+
+
+def test_the_years_of_the_stack_of_laws_come_from_the_data():
+    if not (SRC / "lovstabel.js").is_file():
+        pytest.skip("comes with a later part")
+    code = _code("lovstabel.js")
+    assert "stackY0 = () => DATA.money.years[0] - 1;" in code and "y0 = B.years[0] - 1," in _code("flater.js")
+    assert "clamp(yearOf(S.t) - stackY0(), 0, DATA.stack[0][2].length - 1)" in code
