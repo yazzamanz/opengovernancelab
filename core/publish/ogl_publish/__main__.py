@@ -494,10 +494,11 @@ def _load(args: argparse.Namespace) -> int:
 
 def _export(args: argparse.Namespace) -> int:
     from .export import ExportError, export
+    from .tvilling import TvillingError
 
     try:
-        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.section_history, args.kommune_borders, args.hazard_map, args.earlier_law_versions), indent=2))
-    except ExportError as error:
+        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.section_history, args.kommune_borders, args.hazard_map, args.earlier_law_versions, args.tvilling_pack), indent=2))
+    except (ExportError, TvillingError) as error:
         print(str(error), file=sys.stderr)
         return 1
     return 0
@@ -631,6 +632,7 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
     exporter.add_argument("--earlier-law-versions", type=Path, help="earlier_law_versions.json from the connector lexifina; with it a section of the laws in it shows what it said before")
     exporter.add_argument("--hazard-map", type=Path, help="hazard_map.jsonl.gz from the connector hazard_map; with it the page #farekart shows the zones on schools and nursing homes")
+    exporter.add_argument("--tvilling-pack", type=Path, help="a folder with pack.json: what /tvilling/ shows from sources outside the build; without it that page is published and says what is missing")
     exporter.add_argument("--kommune-borders", type=Path, help="kommunegrenser.json from the connector kartverket; with it the page can find the reader's kommune from the place")
     exporter.add_argument("--section-history", type=Path, help="the file python -m ogl_publish history wrote: the earlier wordings of sections")
     exporter.set_defaults(run=_export)

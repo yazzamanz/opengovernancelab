@@ -88,6 +88,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/search/outside.json, o-*.json, t-*.json  the same for the texts outside the sections, by the first letter (issue #619); none that is held back
     les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
     robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
+    tvilling/                  the new surfaces (issue #1153): a page and the files it asks for, made by ``tvilling`` from the files above
     404.html                   what a host shows for an address the folder does not have (issue #761)
     _redirects                 the earlier address forwards to the portal's own; only when ``site_url`` is that one
 
@@ -128,6 +129,7 @@ from . import (  # one to a line, in alphabetical order (issue #620)
     serviceuse,
     simulator,
     statebudget,
+    tvilling,
 )
 from .store import manifest_of, open_readonly
 
@@ -293,7 +295,7 @@ def _hazard_files(packed: Path, writer: Any) -> None:
         writer.write(f"data/farekart/{k['code']}.json", {**k, **{name: country[name] for name in ("read_on", "sources", "near_metres")}})
 
 
-def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, section_history: Path | None = None, kommune_borders: Path | None = None, hazard_map: Path | None = None, earlier_law_versions: Path | None = None) -> dict[str, Any]:
+def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, section_history: Path | None = None, kommune_borders: Path | None = None, hazard_map: Path | None = None, earlier_law_versions: Path | None = None, tvilling_pack: Path | None = None) -> dict[str, Any]:
     """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder.
 
     ``kommune_borders`` is ``kommunegrenser.json`` from the connector ``kartverket``, copied as it is. It is no part of the build:
@@ -1180,6 +1182,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             (out / name).parent.mkdir(exist_ok=True)
             (out / name).write_text(text, "utf-8")
     db.close()
+    new_surfaces: dict[str, Any] = {}
+    if site is not None and (site.parent / tvilling.FOLDER).is_dir():  # the new surfaces at /tvilling/ (issue #1153), made from the files above
+        new_surfaces = {tvilling.FOLDER: tvilling.write(out, site.parent / tvilling.FOLDER, site, tvilling_pack)}
+        if writer.files + plain + new_surfaces[tvilling.FOLDER].get("files", 0) > MAX_FILES:
+            raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too
     parts, texts = outsidelinks.in_parts(links)
     for name, text in texts.items():
@@ -1193,4 +1200,4 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
             "sections": len(catalogue), "feeds": feeds, "plain_pages": plain, "outside_links": len(links), "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
-            "largest_document_file": {"document": largest[0], "bytes": largest[1]}}
+            "largest_document_file": {"document": largest[0], "bytes": largest[1]}, **new_surfaces}

@@ -1,0 +1,144 @@
+"""The parts of ``data.json`` about laws, regulations, services, the EU and Stortinget, each made from the export's own files."""
+
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from datetime import date
+from typing import Any
+
+from .common import DAY_ZERO, GUIDANCE, KINDS, LAW, REGULATION, Source, day, key
+from .texts import Documents
+
+FIRST_CHANGE = "2006-12-29"  # changes are shown for twenty years
+STACK_FROM = 2013
+STACK_DAY_ZERO = date(2001, 1, 1)  # law_stack.json counts days from here
+CELEX = re.compile(r"3(\d{4})([a-z*])(\d+)\*?")
+SHELF = {LAW: "NL", REGULATION: "SF"}  # where at Lovdata most laws and regulations stand; another shelf is written on the row
+
+
+def short_ministries(source: Source) -> list[str]:
+    return [name.replace("departementet", "").replace("Statsministerens kontor", "Statsministeren").strip() for name in source.pyramid["ministries"]]
+
+
+def documents(source: Source, texts: Documents) -> list[list[Any]]:
+    """``[name, kind, ministry, day last changed, id, address or shelf]``. The last is there only when there is something to say."""
+    out = []
+    for node in source.nodes:
+        kind = KINDS[node["t"]]
+        row = [node["name"], kind, (node["m"] or [-1])[0], day(node["changed"]) if node.get("changed") else None, node["id"].split(":", 1)[1] if kind <= REGULATION else node["id"]]
+        if kind <= REGULATION:
+            shelf = texts.texts[key(node["id"])]["d"].split("/")[0]
+            if shelf != SHELF[kind]:
+                row.append(shelf)
+        elif node.get("url"):
+            row.append(node["url"])
+        out.append(row)
+    return out
+
+
+def changes(source: Source, texts: Documents) -> list[list[Any]]:
+    """``[day, document, act, where the act came from, how the day was read]``. From 2014 as the build counts them. Before that only the notes under
+    the sections are read, and the day is the day the act was passed."""
+    twin = source.read("twin_time.json")
+    later = [[day(on), source.number[twin["documents"][document]], "" if act is None else twin["acts"][act], came_from, read_from]
+             for on, document, act, came_from, read_from in twin["changes"] if twin["documents"][document] in source.number]
+    first, earlier = day(FIRST_CHANGE), []
+    for document_id, number in source.rules.items():
+        for act in texts.texts[key(document_id)]["h"]:
+            if act[0] and re.fullmatch(r"\d{4}-\d\d-\d\d", act[0]) and first <= day(act[0]) < 0:
+                earlier.append([day(act[0]), number, act[1].replace("/", ":", 1), 0 if act[1].startswith("lov/") else 1, 0])
+    return sorted(earlier) + [row for row in later if row[0] >= 0]
+
+
+def coming(source: Source) -> list[list[Any]]:
+    return [[day(row["date"]) if row["date"] else None, source.number[row["document_id"]], row["act_id"] or "", sorted({part["change"] for part in row["parts"]}), row["date"]]
+            for row in source.read("coming_changes.json")["rows"] if row["document_id"] in source.number]
+
+
+def services(source: Source) -> list[list[Any]]:
+    out = []
+    for service in source.service_types:
+        basis = dict.fromkeys(source.number[b["document_id"]] for b in service["legal_basis"] if b["document_id"] in source.number)
+        out.append([service["label"], service["field"] or "Uten område", service["level"], list(basis), service["id"].split(":")[1], service["result"] or "", service["recipients"] or ""])
+    return out
+
+
+def stack(source: Source) -> list[list[Any]]:
+    """For each law the characters and the sections it had at the end of every year. None: the law was not there. -1: it was, and its text is not in the data."""
+    last = source.last_day
+    ends = [min(date(year, 12, 31), last) for year in range(STACK_FROM, last.year + 1)]
+    out = []
+    for law_id, title, begins, stops, sections, *_ in source.read("law_stack.json")["laws"]:
+        lengths: list[int | None] = []
+        counts: list[int] = []
+        for end in ends:
+            at = (end - STACK_DAY_ZERO).days
+            length: int | None = None
+            count = 0
+            if begins <= at and (stops is None or stops > at):
+                length = 0 if sections else -1
+                for _, gone, *steps in sections or ():
+                    if gone is None or gone > at:
+                        now = next((n for on, n in reversed(list(zip(steps[::2], steps[1::2]))) if on <= at), 0)
+                        if now:
+                            length, count = length + now, count + 1
+            lengths.append(length)
+            counts.append(count)
+        if any(length is not None for length in lengths):
+            out.append([source.number.get(law_id, -1), title, lengths, counts])
+    return out
+
+
+def eu_waiting(source: Source) -> dict[str, Any]:
+    acts = source.read("eu_changes.json")["acts"] if source.has("eu_changes.json") else []
+    return {"eu": [[act["designation"], act["subject"], day(act["adopted"]), act["url"], [source.number[i] for i in act["documents"] if i in source.number]] for act in acts],
+            "euj": sum(1 for act in acts if act["decisions"])}
+
+
+def _eu_acts(source: Source) -> list[tuple[int, str, str, set[int]]]:
+    """``(year, kind, number, documents)`` for the acts that Norwegian rules refer to, by the number the act itself has."""
+    ids = [row[0] for row in source.read("documents.json")]
+    return [(int(m[1]), m[2], str(int(m[3])), {source.rules[ids[row[0]]] for row in rows if ids[row[0]] in source.rules})
+            for name, rows in source.read("eu_acts.json").items() if (m := CELEX.fullmatch(name))]
+
+
+def eu_by_year(source: Source) -> dict[int, int]:
+    """How many EU acts of each year Norwegian rules refer to. A reference does not prove that the act is carried out."""
+    seen: dict[tuple[int, str], set[str]] = defaultdict(set)
+    for year, kind, number, _ in _eu_acts(source):
+        if 1957 < year <= source.last_day.year:
+            seen[year, number].add(kind)
+    out: Counter[int] = Counter()
+    for (year, _), kinds in seen.items():
+        out[year] += max(1, len(kinds - {"*"}))  # a star is an act whose kind the reference does not say
+    return dict(sorted(out.items()))
+
+
+def eu_flow(source: Source) -> dict[int, list[tuple[int, int]]]:
+    """For each year from 2005, the rules that refer to acts of that year and to how many."""
+    out: dict[int, Counter[int]] = defaultdict(Counter)
+    for year, _, _, named in _eu_acts(source):
+        if 2005 <= year <= source.last_day.year:
+            out[year].update(named)
+    return {year: sorted(count.items()) for year, count in sorted(out.items())}
+
+
+def bills(source: Source) -> list[list[Any]]:
+    rows = source.read("pending_bills.json")["bills"] if source.has("pending_bills.json") else []
+    return [[b["title"], b["documents"][0]["url"] if b["documents"] else None, [source.number[law["document_id"]] for law in b["laws"] or [] if law["document_id"] in source.number]] for b in rows]
+
+
+def circulars(source: Source) -> list[int]:
+    """The guidance that is a circular by its publisher's own type or name."""
+    return [i for i, node in enumerate(source.nodes) if KINDS[node["t"]] == GUIDANCE and "undskriv" in (node.get("kind") or "") + node["name"]]
+
+
+def words(source: Source, texts: Documents) -> list[int]:
+    return [texts.words[key(node["id"])] if KINDS[node["t"]] <= REGULATION else 0 for node in source.nodes]
+
+
+def parts(source: Source, texts: Documents) -> dict[str, Any]:
+    assert DAY_ZERO.year == 2014  # the page's own first day
+    return {"dep": short_ministries(source), "docs": documents(source, texts), "links": source.pyramid["links"], "changes": changes(source, texts), "coming": coming(source),
+            "services": services(source), "stack": stack(source), **eu_waiting(source), "euin": eu_by_year(source), "bills": bills(source), "rund": circulars(source), "wc": words(source, texts)}
