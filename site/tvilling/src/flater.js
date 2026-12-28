@@ -619,6 +619,8 @@ function surfaces() {
       mark: [
         "KI har foreslått tjenestene",
         "KI har funnet tjenestene i lover, på offentlige nettsider og i Regel-IDE. Lovene og datoene er kildenes egne.",
+        "desember 2026",
+        MIXED,
       ],
       actions: [
         {

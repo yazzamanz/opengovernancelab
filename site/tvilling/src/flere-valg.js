@@ -419,7 +419,7 @@ function drawLab() {
         el(
           "div",
           { class: "aih" },
-          kib(A.mark[1], A.mark[2]),
+          kib(...A.mark.slice(1)),
           el("h3", {}, r.kind === 1 ? "KI mener den kan stå. Skriv om hvis du er uenig" : "Slik kan det stå"),
         ),
         box,

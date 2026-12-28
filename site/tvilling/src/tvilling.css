@@ -5604,3 +5604,44 @@ td .kib {
     height: 26px;
   }
 }
+/* Who wrote it, in words, under the heading it belongs to */
+.kig {
+  display: contents;
+}
+.kiw {
+  order: 9;
+  flex: 1 0 100%;
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--soft);
+}
+.aih,
+.kq,
+#ain,
+.omd footer {
+  flex-wrap: wrap;
+}
+.aih > h2,
+.aih > h3,
+.kq > span:not(.kig),
+.kq > div,
+#ain > span:not(.kig) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+td .kiw,
+.omk .kiw {
+  display: none;
+}
+#kin {
+  flex: none;
+  margin: 0;
+  padding: 3px 14px 4px;
+  border-top: 1px solid var(--line);
+}
+#kin .kim {
+  width: 22px;
+  height: 14px;
+  vertical-align: -3px;
+}

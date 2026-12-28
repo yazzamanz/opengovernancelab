@@ -653,6 +653,9 @@ function table() {
         ]),
   );
   body3.querySelectorAll("tr").forEach((t) => (t.querySelector("input").checked = checked.has(t.dataset.id)));
+  // A sign in a cell has no room for words, so the words stand under the table.
+  $("kin").hidden = !(I.some((i) => A.cols[i].ki) || (!A.mark && vis.some((r) => r.ai)));
+  $("kin").replaceChildren("Det som er merket ", kim(), " er laget eller koblet av KI (" + MIXED + ", desember 2026). Ikke validert");
   head2(all, some);
   cols2();
   R.scrollTop = y;

@@ -914,7 +914,7 @@ function context() {
       f.map((x) => "- " + x.join(": ")).join("\n") +
       "\n\n## Kilder og forbehold\n" +
       A.src +
-      "\n- Det KI har foreslått eller sortert, er laget av Claude Opus 5.6 og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null.\n- Svar bare fra radene under, og oppgi lenken til hver rad du bruker." +
+      "\n- Det KI har foreslått eller sortert, er laget av språkmodeller (" + MIXED + ") og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null.\n- Svar bare fra radene under, og oppgi lenken til hver rad du bruker." +
       refText() +
       "\n\n## Rader\n| Navn | " +
       V.map((c) => c.h)

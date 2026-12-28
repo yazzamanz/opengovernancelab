@@ -901,7 +901,7 @@ async function side(s, push) {
           )
         : null,
       el("p", { class: "soft" }, v.type),
-      el("div", { class: "aih" }, v.ai ? kib(v.ai[1], v.ai[2] || undefined) : null, el("h2", {}, v.name)),
+      el("div", { class: "aih" }, v.ai ? kib(v.ai[1], v.ai[2] || undefined, v.ai[3]) : null, el("h2", {}, v.name)),
       v.sub ? el("p", { class: "soft" }, v.sub) : null,
       el(
         "div",

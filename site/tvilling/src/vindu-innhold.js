@@ -589,7 +589,7 @@ const WT2 = {
               el(
                 "section",
                 { class: "card aib" },
-                el("div", { class: "aih" }, kib(Z.mark[1], Z.mark[2]), el("h3", {}, "Hva er galt")),
+                el("div", { class: "aih" }, kib(...Z.mark.slice(1)), el("h3", {}, "Hva er galt")),
                 el("p", {}, r.wrong),
                 el("h4", {}, "Hvorfor det betyr noe"),
                 el("p", {}, r.why),
@@ -940,7 +940,7 @@ const WT2 = {
               el(
                 "section",
                 { class: "card aib" },
-                el("div", { class: "aih" }, kib(Z.mark[1], Z.mark[2]), el("h3", {}, r.b ? "Forslag" : "Kan stå som den er")),
+                el("div", { class: "aih" }, kib(...Z.mark.slice(1)), el("h3", {}, r.b ? "Forslag" : "Kan stå som den er")),
                 r.b ? el("p", {}, r.b) : null,
                 r.pro ? el("p", {}, el("b", {}, "For: "), r.pro) : null,
                 r.con ? el("p", {}, el("b", {}, "Mot: "), r.con) : null,

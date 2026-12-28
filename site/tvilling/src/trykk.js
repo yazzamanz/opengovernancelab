@@ -365,7 +365,7 @@ Object.assign(WT2, {
             el(
               "div",
               { class: "aih" },
-              kib("KI har foreslått tjenestene ut fra lover og offentlige nettsider."),
+              kib("KI har foreslått tjenestene ut fra lover og offentlige nettsider.", "desember 2026", MIXED),
               el("h3", {}, "Tjenester reglene styrer"),
             ),
             ulist(V, (r) => wbtn(r.name, specOf(r)), 60),

@@ -193,8 +193,7 @@ function omOpen(t = "prosjekt") {
       : el(
           "footer",
           {},
-          kib("KI har skrevet teksten på oppdrag fra prosjekteieren. Modell: Claude Opus 5.6. Ikke validert."),
-          el("span", { class: "soft" }, "Skrevet av KI 28. desember 2026. Ikke validert."),
+          kib("KI har skrevet teksten på oppdrag fra prosjekteieren."),
         ),
   );
   D.setAttribute("aria-labelledby", "omh");

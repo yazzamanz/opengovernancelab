@@ -9,7 +9,12 @@ const kim = () => {
     v.append(u);
     return v;
   },
-  kib = (what, when = "28. desember 2026") =>
+  // Who wrote it, in words where it stands (AGENTS.md, rule 4): the sign, and beside it the model, the date and that no one has checked it.
+  OPUS = "Claude Opus 5.6",
+  MIXED = "Claude Opus 5.6, Claude Fable 5.2 og Regel-IDE",
+  kiWords = (when = "28. desember 2026", model = OPUS) => "Laget av KI (" + model + ", " + when + "). Ikke validert",
+  kib = (what, when, model) => el("span", { class: "kig" }, kiSign(what, when, model), el("small", { class: "kiw" }, kiWords(when, model))),
+  kiSign = (what, when = "28. desember 2026", model = OPUS) =>
     el(
       "button",
       {
@@ -25,7 +30,7 @@ const kim = () => {
             el("b", {}, "Laget av KI"),
             el("p", {}, what || "KI har lest dataene på siden. En hypotese er noe som kan være verdt å undersøke, ikke et svar."),
             el("p", {}, "Ingen har kontrollert det ennå. Du bestemmer."),
-            el("p", { class: "soft" }, "Claude Opus 5.6, " + when + ". Tall, datoer og lenker kommer fra kildene."),
+            el("p", { class: "soft" }, model + ", " + when + ". Tall, datoer og lenker kommer fra kildene."),
           );
           p.showPopover();
           const h = p.offsetHeight,
@@ -106,7 +111,7 @@ function act() {
   );
   const N = $("ain");
   N.hidden = !A.mark;
-  if (A.mark) N.replaceChildren(kib(A.mark[1], A.mark[2]), el("span", {}, A.mark[0]));
+  if (A.mark) N.replaceChildren(kib(...A.mark.slice(1)), el("span", {}, A.mark[0]));
   const PL = S.place && A.rows.some((r) => r.places) && KS.rows.find((r) => r.code === S.place);
   if (PL)
     F0(

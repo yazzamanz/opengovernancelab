@@ -39,3 +39,16 @@ def test_a_part_can_be_read_in_one_sitting():
 def test_the_page_is_a_page_of_the_portal_and_not_the_draft():
     assert '<html lang="nb">' in PAGE and "Forvaltningstvilling Norge</title>" in PAGE
     assert "claude.ai" not in PAGE
+
+
+def test_what_ai_made_says_so_in_words_with_the_model_and_the_date():
+    """Rule 4: the sign never stands without the words. ``kib`` gives both, and nothing else may draw the sign on its own but a table row."""
+    marks = PARTS["forslag.js"]
+    assert 'kiWords = (when = "28. desember 2026", model = OPUS) => "Laget av KI (" + model + ", " + when + "). Ikke validert"' in marks
+    assert re.search(r"kib = \(what, when, model\) => el\(.*kiSign\(what, when, model\), el\(.*kiWords\(when, model\)", marks)
+    assert {name for name, text in PARTS.items() if "kiSign(" in text or "kiSign =" in text} == {"forslag.js"}
+    assert {name for name, text in PARTS.items() if "kim()" in text} == {"forslag.js", "tabell.js"}
+    assert '$("kin").replaceChildren("Det som er merket ", kim(), " er laget eller koblet av KI (" + MIXED' in PARTS["tabell.js"]
+    style = PARTS["tvilling.css"]
+    hidden = re.findall(r"([^{}]*\.kiw[^{}]*)\{[^}]*display:\s*none", style)
+    assert [" ".join(h.split()) for h in hidden] == ["td .kiw, .omk .kiw"]   # in a cell the words stand under the table; in «Om» the sign is only shown

@@ -119,7 +119,7 @@ async function drawWin(s, push, back) {
         "div",
         { class: "wn" },
         el("p", { class: "soft" }, v.type),
-        el("div", { class: "aih" }, v.ai ? kib(v.ai[1], v.ai[2] || undefined) : null, el("h2", {}, v.name)),
+        el("div", { class: "aih" }, v.ai ? kib(v.ai[1], v.ai[2] || undefined, v.ai[3]) : null, el("h2", {}, v.name)),
         v.sub ? el("p", { class: "soft" }, v.sub) : null,
       ),
       el("button", { type: "button", class: "btn", onclick: () => d.close() }, "Lukk"),
@@ -293,7 +293,7 @@ async function getAll(v, main, st, as) {
       v.type +
       ". " +
       hd +
-      (v.ai ? "\n\nKI har laget eller koblet noe av dette (Claude Opus 5.6). Ingen har kontrollert det ennå." : "") +
+      (v.ai ? "\n\n" + v.ai[1] + " " + kiWords(v.ai[2] || undefined, v.ai[3]) + "." : "") +
       "\n\n" +
       (v.facts || [])
         .filter((f) => f[1] != null)
