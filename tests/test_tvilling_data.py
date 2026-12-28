@@ -294,6 +294,11 @@ def test_marks_in_a_file_nobody_thought_of_are_found_once_it_is_read(tmp_path: P
     assert name.split("/")[0] in found and "/rows[] is marked" in found
 
 
+def test_the_names_of_the_marks_the_page_looks_up_stand():
+    """The page finds the model and the day of a mark in ``om.json`` by these names."""
+    assert {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app"} <= {part for parts in marks.PLACES.values() for part in parts}
+
+
 def test_a_note_by_the_ai_that_checked_a_row_is_named(tmp_path: Path):
     put(tmp_path / "data", "service_types.json", [{"legal_basis": [{"fit_note": "x", "checked_by": {"model": "B", "version": "2"}}]}])
     assert [r["generated_by"] for r in marks.of(Source(tmp_path)) if (r["file"], r["part"]) == ("win.json", "tj.law")] == [[{"model": "B", "version": "2"}]]

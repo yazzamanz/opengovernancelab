@@ -9,7 +9,7 @@ import re
 import subprocess
 import tarfile
 import zipfile
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
@@ -106,6 +106,17 @@ def test_the_money_of_the_bydeler_says_which_years_it_is_for():
                    "05854": ssb("05854", Region=["030101a"], Alder=["999D"], ContentsCode=kinds, Tid=["2015", "2016"])})
     _, money = statistics.bydeler(web, {"030101": [[0, 0]]}, 2017)
     assert money == {"years": ["2015", "2016"], "of": {"030101a": [[0, 1], [2, 3], [4, 5]]}}
+
+
+def test_the_electricity_says_which_month_it_begins_with_and_which_year_a_share_is_from():
+    start = int(datetime(2026, 1, 1, tzinfo=UTC).timestamp())
+    seconds = [start + 900 * i for i in range(2 * energy.QUARTERS_A_WEEK)]
+    empty = {"unix_seconds": [], "countries": []}
+    web = Answers({"start=2026-01-01": {"unix_seconds": seconds, "countries": [{"name": link["api"], "data": [-1.0] * len(seconds)} for link in energy.LINKS]}, "cbpf": empty})
+    said = energy.cables(web, date(2026, 1, 14))
+    months = said["links"][0]["m"]
+    assert said["m0"] == "2015-01" and len(months) == 12 * 12 and months.index([1344.0 / 4, 0.0]) == 11 * 12  # January 2026, eleven years after the first month
+    assert all((link["av"] is None) == (link["av_y"] is None) for link in said["links"])
 
 
 def test_a_kostra_grouping_without_its_kommuner_is_passed_over():
