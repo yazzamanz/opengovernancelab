@@ -6,7 +6,8 @@ Nothing is asked for here.
 
 **The parts are cut by size** (issue #1049): the addresses in order, and a new part before one would pass ``PART_BYTES``. The export stops
 at a file over its limit, and the list grows with every page that has outside links. Cut by letter or by kind, one part would still grow
-without end: a third of the list is hosts that begin with "d".
+without end: a third of the list is hosts that begin with "d". What the links answered, ``data/link_status.json``, has a row for each of
+them and is cut the same way (issue #1056).
 
 **Lovdata's addresses are not in it.** They are never asked (AGENTS.md rule 2), and nearly every section has one: with them the
 list was 31.5 MB, more than a host takes of one file, and no build could be put on the site.
@@ -32,8 +33,10 @@ from typing import Any
 
 FILE = "data/outside_links.json"  # names the parts
 PARTS = "data/outside_links/"
+STATUS_FILE = "data/link_status.json"  # names the parts of what the links answered
+STATUS_PARTS = "data/link_status/"
 PART_BYTES = 4_000_000  # about a quarter of what the export takes of one file
-OWN_FILES = (FILE, "data/link_status.json", "data/links_noted.json")
+OWN_FILES = (FILE, STATUS_FILE, "data/links_noted.json")
 PLACES_KEPT = 3
 # Where the same addresses stand by another key: the pages of a service are in data/kommune_local/ too, and the services on a section's page in data/state_services.json.
 SAID_ELSEWHERE = ("data/service_pages/", "data/section_state/")
@@ -104,7 +107,7 @@ def collect(dist: Path) -> dict[str, Link]:
     for path in sorted((dist / "data").rglob("*.json")):
         file = path.relative_to(dist).as_posix()
         # The search index holds no links, and the files about links would keep addresses that nothing carries any more.
-        if file.startswith(("data/search/", PARTS, *SAID_ELSEWHERE)) or file in OWN_FILES:
+        if file.startswith(("data/search/", PARTS, STATUS_PARTS, *SAID_ELSEWHERE)) or file in OWN_FILES:
             continue
         content = json.loads(path.read_text("utf-8"))
         document = content["document"]["id"] if file.startswith("data/doc/") else None
@@ -131,8 +134,8 @@ def rows(links: Mapping[str, Link]) -> list[dict[str, Any]]:
     return [asdict(links[url]) for url in sorted(links)]
 
 
-def in_parts(listed: Iterable[Mapping[str, Any]]) -> tuple[dict[str, Any], dict[str, str]]:
-    """What ``FILE`` says, and the text of each part by its name. No part is over ``PART_BYTES`` but one that holds a single larger row."""
+def in_parts(listed: Iterable[Mapping[str, Any]], folder: str = PARTS) -> tuple[dict[str, Any], dict[str, str]]:
+    """What the file that names the parts says, and the text of each part by its name, in ``folder``. No part is over ``PART_BYTES`` but one that holds a single larger row."""
     parts: list[list[str]] = []
     size = 0
     for row in listed:
@@ -143,7 +146,7 @@ def in_parts(listed: Iterable[Mapping[str, Any]]) -> tuple[dict[str, Any], dict[
             size = 1  # the first bracket
         parts[-1].append(text)
         size += more
-    texts = {f"{PARTS}{number}.json": f"[{','.join(part)}]" for number, part in enumerate(parts, 1)}
+    texts = {f"{folder}{number}.json": f"[{','.join(part)}]" for number, part in enumerate(parts, 1)}
     said = [{"file": name, "links": len(part), "bytes": len(data := texts[name].encode("utf-8")), "sha256": hashlib.sha256(data).hexdigest()}
             for name, part in zip(texts, parts, strict=True)]
     return {"links": sum(len(part) for part in parts), "parts": said}, texts

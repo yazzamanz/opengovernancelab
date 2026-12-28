@@ -1,0 +1,72 @@
+name: tvilling-pack
+
+# The monthly reading of what /tvilling/ shows from sources outside the build (issue #1153). It asks SSB, Kartverket, NVE, Fiskeridirektoratet,
+# Sokkeldirektoratet, NGU, Energy-Charts, KS Digital and others, and keeps one pack. The builds of the portal read what is kept here and ask none of them.
+#
+# What is asked, and how, is in core/connectors/tvilling_pack/.
+#
+# The result is one file on the release "tvilling-pack" of this repository, not in the repository itself:
+#   tvilling_pack.tar.gz   pack.json, which names every source with the day it was read, and the page's own files
+#
+# A source that cannot be read keeps what it gave last time, for at most 95 days, or is named as missing. When none can be read, the job fails and
+# the file from before stands.
+
+on:
+  schedule:
+    - cron: "41 3 3 * *"  # the 3rd of each month, 03:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tvilling-pack
+  cancel-in-progress: false
+
+jobs:
+  # Two jobs: the one that reads other sites holds no token that can write.
+  make:
+    if: github.ref_name == github.event.repository.default_branch  # what every build reads is made by reviewed code only
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      # Pinned to a commit, as link-status.yml does.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install the package
+        run: pip install .
+      - name: Fetch the pack from last time
+        run: python -m tvilling_pack read --out before || echo "Starting without it."
+      - name: Read the sources
+        run: python -m tvilling_pack make --out out --before before
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tvilling-pack
+          path: out/tvilling_pack.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+  keep:
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # to keep the file on the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: tvilling-pack
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: tvilling-pack
+          path: out
+      - name: Keep the pack on the release
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --latest=false \
+            --title "What /tvilling/ shows from sources outside the build (data)" \
+            --notes "Data, not a version of the code. Written monthly by the workflow tvilling-pack: maps and figures from open sources, each named in pack.json with the day it was read. See core/connectors/tvilling_pack/README.md."
+          gh release upload "$TAG" out/tvilling_pack.tar.gz --clobber

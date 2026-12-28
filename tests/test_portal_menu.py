@@ -51,7 +51,7 @@ def test_about_the_data_is_a_view_of_its_own_with_what_the_front_page_held():
     assert 'name === "om-dataene" ? aboutView()' in ROUTER and '"om-dataene"' not in ROUTER[ROUTER.index("const ANCHORS"):ROUTER.index("const MENU_OF")]
     about = FRONT[FRONT.index("async function aboutView()"):FRONT.index("// A citation such as")]
     home = FRONT[FRONT.index("async function home("):FRONT.index("async function aboutView()")]
-    for words in ("Hvor opplysningene kommer fra", "Dette arbeider vi med", "Nøkkeltall fra datagrunnlaget", "ikke en tjeneste fra en offentlig myndighet", "Dette er en betaversjon"):
+    for words in ("Hvor opplysningene kommer fra", "Dette arbeider vi med", "Nøkkeltall fra dataene våre", "ikke en tjeneste fra en offentlig myndighet", "Dette er en betaversjon"):
         assert words in about and words not in home, words
     assert 'link("om-dataene", "Om dataene")' in home and "Dette kan du gjøre nå" in home
     assert '<span>Privat initiativ · ikke en offentlig tjeneste</span>' in PAGE   # the front page still says whose it is, in the header

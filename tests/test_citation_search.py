@@ -22,6 +22,7 @@ from ogl_publish.api import SHARED_CHAPTER, SHARED_NUMBER, Api
 from ogl_publish.export import export
 from ogl_publish.store import load
 
+import test_publish
 from test_publish import make_build, small_graph
 from test_portal_reader import run_reader
 from test_ontology_ids import DIBK_WORDINGS
@@ -455,12 +456,12 @@ def test_the_search_view_links_to_the_chapter_and_says_where_the_link_goes(both)
     one = text(view("citationBlock", cite(both[1], "ftrl. kapittel 8")["data"]))
     assert "Lenken åpner den første av 3 paragrafer i kapitlet, § 8-1." in one and "Lest som en henvisning til et kapittel." in one
     beside = text(view("citationBlock", cite(both[1], "ftrl. § 8-1 og kapittel 9")["data"]))
-    assert "Gå til Folketrygdloven § 8-1" in beside and "Datagrunnlaget har ikke noe kapittel 9 der." in beside and "Ikke lest" not in beside
+    assert "Gå til Folketrygdloven § 8-1" in beside and "Dataene våre har ikke noe kapittel 9 der." in beside and "Ikke lest" not in beside
     missing = text(view("citationBlock", cite(both[1], "ftrl. kapittel 99")["data"]))
-    assert "men datagrunnlaget har ikke noe kapittel 99 der" in missing and "opphevet" not in missing
+    assert "men dataene våre har ikke noe kapittel 99 der" in missing and "opphevet" not in missing
     long = text(view("citationBlock", cite(both[1], "ftrl. kapittel 1 til 100")["data"]))
     assert "ikke noe kapittel 1, 2, 3, 4, 5 og 92 til der" in long
-    assert "Datagrunnlaget har ingen § 99 der." in text(view("citationBlock", cite(both[1], "ftrl. § 99 og kapittel 8")["data"]))
+    assert "Dataene våre har ingen § 99 der." in text(view("citationBlock", cite(both[1], "ftrl. § 99 og kapittel 8")["data"]))
     assert "har ingen § 99 og ikke noe kapittel 9 der" in text(view("citationBlock", cite(both[1], "ftrl. § 99 og kapittel 9")["data"]))
 
 
@@ -498,3 +499,79 @@ def test_two_laws_of_one_name_are_told_apart_by_their_id():
     assert "(LOV-1967-02-10)" in page and "(LOV-2025-06-20-81)" in page
     one = text(view("citationBlock", {**cite_data, "documents": cite_data["documents"][:1], "sections": cite_data["sections"][:1]}))
     assert "LOV-" not in one   # one document: its name is enough
+
+
+# Issue #1096: "paragraf" for §, and "mm" for "m.m.", said of two acts in force that they were not in the data. The titles as
+# Lovdata's packs write them, and the queries of the issue.
+HOL, AML, AML_CHANGE = "law:2011-06-24-30", "law:2005-06-17-62", "forskrift:2004-12-17-1"
+HOL32, AML149, AMEND1 = "section:2011-06-24-30:paragraf-3-2", "section:2005-06-17-62:paragraf-14-9", "section:2004-12-17-1:paragraf-1-1"
+
+
+@pytest.fixture(scope="module")
+def typed(tmp_path_factory) -> tuple[Path, Api]:
+    graph = citation_graph()
+    for doc, kind, title, short, section, number in (
+            (HOL, "law", "Lov om kommunale helse- og omsorgstjenester m.m. (helse- og omsorgstjenesteloven)", "Helse- og omsorgstjenesteloven – hol", HOL32, "3-2"),
+            (AML, "law", "Lov om arbeidsmiljø, arbeidstid og stillingsvern mv. (arbeidsmiljøloven)", "Arbeidsmiljøloven – aml", AML149, "14-9"),
+            (AML_CHANGE, "forskrift", "Forskrift om endringer i skatteforskriften mv.", "Endr. i skatteforskriften", AMEND1, "1-1")):
+        lov_id = doc.partition(":")[2]
+        graph["nodes"] += [
+            {"id": doc, "type": kind, "title": title, "short_title": short, "lov_id": lov_id,
+             "eli": f"https://lovdata.no/eli/{'lov' if kind == 'law' else 'forskrift'}/{'/'.join(lov_id.split('-'))}"},
+            {"id": f"chapter:{lov_id}:0", "type": "chapter", "law_id": doc, "number": "0", "title": "Uten kapittel"},
+            {"id": section, "type": "section", "law_id": doc, "chapter_id": f"chapter:{lov_id}:0", "number": number, "title": "Formål", "status": "in_force"}]
+    tmp = tmp_path_factory.mktemp("typed")
+    # The build asks for a row on where each law from 2001 on came from. These two get the test build's own stand-in row.
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(test_publish, "ORIGINS", [*test_publish.ORIGINS, *({**test_publish.ORIGINS[0], "law": law, "id": "law_origin:" + law[4:]} for law in (HOL, AML))])
+        database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
+    export(database, tmp / "dist")
+    return tmp / "dist", Api(database)
+
+
+IN_WORDS = {"lov om kommunale helse og omsorgstjenester paragraf 3-2": HOL32, "lov om kommunale helse- og omsorgstjenester m.m. paragraf 3-2": HOL32,
+            "helse- og omsorgstjenesteloven paragrafen 3-2": HOL32, "Helse- og omsorgstjenesteloven Par. 3-2": HOL32, "hol paragraf3-2 første ledd": HOL32,
+            "forvaltningsloven paragraf 28": F28, "forvaltningsloven paragrafen 28": F28, "fvl. par. 28": F28, "jf. fvl. paragraf 28": F28,
+            "lov om arbeidsmiljø, arbeidstid og stillingsvern mm § 14-9": AML149, "lov om arbeidsmiljø, arbeidstid og stillingsvern m.m § 14-9": AML149,
+            "lov om arbeidsmiljø arbeidstid og stillingsvern mm § 14-9": None,  # a comma left out is another name
+            "lov om arbeidsmiljø, arbeidstid og stillingsvern mm paragraf 14-9": AML149, "Lov om kommunale helse og omsorgstjenester mm § 3-2": HOL32}
+
+
+@pytest.mark.parametrize("q, section", IN_WORDS.items())
+def test_paragraf_is_read_as_the_sign_and_mm_as_the_ending_of_the_title(typed, q, section):
+    data = cite(typed[1], q)["data"]
+    assert ids({"data": data}) == ([section] if section else []), q
+    assert "paragraf" not in (data["name"] or ""), q   # the word is no part of a law's name
+
+
+def test_a_law_not_in_the_build_is_named_without_the_word_and_nothing_more_is_guessed(typed):
+    api = typed[1]
+    assert cite(api, "barnevernloven paragraf 4-5")["data"]["name"] == "barnevernloven"
+    # An act that changes another one has no name without its ending (QA on PR 1038), and a title with no ending gets no "mm".
+    for q in ("forskrift om endringer i skatteforskriften mm § 1-1", "lov om folketrygd mm § 8-1", "par 28", "paragraf 3-2", "forvaltningsloven paragraf"):
+        assert cite(api, q)["data"]["documents"] == [], q
+    # With a § in the query the word is left as it stands: it may belong to a title.
+    assert [r["name"] for r in read_citations("forskrift etter paragraf 5 § 2")] == ["forskrift etter paragraf 5"]
+
+
+@needs_node
+def test_the_static_reader_reads_paragraf_and_mm_as_the_api_does(typed):
+    folder, api = typed
+    queries = [*IN_WORDS, "barnevernloven paragraf 4-5", "forskrift om endringer i skatteforskriften mm § 1-1", "lov om folketrygd mm § 8-1", "par 28", "paragraf 3-2",
+               "forvaltningsloven paragraf", "forskrift etter paragraf 5 § 2", "ftrl paragraf 8-1 og paragraf 8-2", "ftrl kapittel 8 paragraf 8-1"]
+    answers, outside = run_reader(folder, [("/cite", {"q": q}) for q in queries])
+    assert outside == []
+    for q, answer in zip(queries, answers):
+        assert answer["ok"], (q, answer)
+        theirs = cite(api, q)
+        assert (answer["body"]["data"], answer["body"]["caveats"], answer["body"]["caveats_nb"]) == (theirs["data"], theirs["caveats"], theirs["caveats_nb"]), q
+    assert ids(answers[0]["body"]) == [HOL32]
+
+
+@needs_node
+def test_the_search_view_asks_for_a_citation_written_with_paragraf(typed):
+    asks = view("((...qs) => el('p', {}, ...qs.map(q => CITES.test(q) ? 'ja ' : 'nei ')))",
+                {"__args": ["forvaltningsloven paragraf 28", "fvl paragrafen 28", "fvl par. 28", "matloven Paragraf7", "paragraf", "par 28", "avsnittsparagraf 2", "separ. 2"]})
+    assert text(asks).split() == ["ja", "ja", "ja", "ja", "nei", "nei", "nei", "nei"]
+    page = view("citationBlock", cite(typed[1], "forvaltningsloven paragraf 28")["data"])
+    assert links(page) == [("#section/" + F28.replace(":", "%3A"), "Gå til Forvaltningsloven § 28")]

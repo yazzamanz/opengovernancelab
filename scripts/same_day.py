@@ -5,7 +5,7 @@
     python scripts/same_day.py keep --store FOLDER --out FOLDER SESSION [SESSION]
     python scripts/same_day.py older --store FOLDER --out FOLDER SESSION [SESSION]
     python scripts/same_day.py keep|older --what hearing-lists --store FOLDER --out FOLDER SESSION [SESSION]
-    python scripts/same_day.py take|keep --what state-budget|storting-budget|storting-audits|state-services|form-definitions|ssb-population|... --store FOLDER --out FOLDER [SESSION]
+    python scripts/same_day.py take|keep --what state-budget|storting-budget|storting-audits|state-services|form-definitions|reference-series|ssb-population|... --store FOLDER --out FOLDER [SESSION]
 
 Every build asks Stortinget for every law case of two sessions: about 300 calls, one after another, which is longer than
 everything else the build does before it. The service does not say which cases have changed. So a build may take the answers
@@ -16,7 +16,7 @@ every case. The portal says on which day Stortinget was read.
 takes them only when all of this holds: they were asked for today; for these sessions; by the connector as it is now, with the
 same Python and packages; the connector's own checks passed; and each file has the checksum the connector wrote for it.
 With ``--what`` the same holds for the four files behind the ministries' pages (issue #634), each kept by itself, so that a deploy by day
-asks DFØ, Stortinget and SSB for none of them again, for the definitions of forms in Altinn (issue #910),
+asks DFØ, Stortinget and SSB for none of them again, for the definitions of forms in Altinn (issue #910), for the reference series (issue #1120),
 and for SSB's figures on the kommuner (issue #951).
 **older** is for when Stortinget could not be read, in a deploy preview or a build on someone's own machine and nowhere else (issue #832). It takes
 the newest stored answers whatever day they are from, and prints that day; the portal shows it as the day Stortinget was read. They may come from an
@@ -69,6 +69,8 @@ ASKED = {
     "ssb-function-totals": What("ssb-function-totals-today.json.gz", "SSB", "ssb_pxweb", "ssb_kostra_function_totals.jsonl", "ssb_kostra_function_totals.manifest.json"),
     "ssb-population": What("ssb-population-today.json.gz", "SSB", "ssb_pxweb", "ssb_population_by_age.jsonl", "ssb_population.manifest.json"),
     "ssb-service-users": What("ssb-service-users-today.json.gz", "SSB", "ssb_pxweb", "ssb_service_users.jsonl", "ssb_service_users.manifest.json"),
+    # Oil, gas and electricity year by year (issue #1120). Kept only when every one of the three sites was read.
+    "reference-series": What("reference-series-today.json.gz", "norskpetroleum.no, NVE and Statnett", "reference_series", "reference_series.jsonl", "reference_series.manifest.json"),
     "form-definitions": What("form-definitions-today.json.gz", "Altinn", "altinn_resources", "altinn_forms.jsonl", "altinn_forms.manifest.json"),
 }
 NAME = ASKED[LAW_CASES].kept_as

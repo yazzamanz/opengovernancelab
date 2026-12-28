@@ -91,6 +91,8 @@ def test_the_build_script_passes_every_input_the_build_takes():
     call += " ".join(re.findall(r"outlook\+=\((--[a-z-]+) ", script))   # one for each source that could be read (issue #636)
     assert '${fact_words[@]+"${fact_words[@]}"}' in call
     call += " ".join(re.findall(r"fact_words=\((--[a-z-]+) ", script))   # passed when the file was made (issue #669)
+    assert '${reference[@]+"${reference[@]}"}' in call
+    call += " ".join(re.findall(r"reference=\((--[a-z-]+) ", script))   # passed when at least one of the three sites was read (issue #1120)
     assert '${ministries[@]+"${ministries[@]}"}' in call
     call += " ".join(re.findall(r"ministries\+=\((--[a-z-]+) ", script))   # each passed only when its source could be read (issue #634)
     assert '${previews[@]+"${previews[@]}"}' in call
@@ -179,7 +181,7 @@ echo "start $what" >> "$CALLS"
 if [ "$what" = "build_corpus_graph.py" ]; then sleep "${GRAPH_TAKES:-0.1}"; if [ "$what" = "$FAILS" ]; then exit 2; fi; fi
 if [ "$what" = "ogl_publish build" ]; then echo "$*" > "$CALLS.build"; fi
 case "$2" in
-  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet|kommune_outlook|dfo_statsregnskap|altinn_resources)
+  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet|kommune_outlook|dfo_statsregnskap|altinn_resources|reference_series)
     if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi
     sleep "${SOURCE_TAKES:-0.2}" ;;
   ogl_publish) exit 7 ;;
@@ -203,6 +205,7 @@ case "$what" in
   "helsedirektoratet commentaries") echo "{}" > "$out/helsedirektoratet_commentaries.jsonl" ;;
   "helsedirektoratet guides") echo "{}" > "$out/helsedirektoratet_guides.jsonl" ;;
   "kommune_outlook all") mkdir -p "$out"; echo "{}" > "$out/outlook_dsb.json"; echo "[outlook] dsb: read" ;;
+  "reference_series read") echo "{}" > "$out/reference_series.jsonl"; echo "[reference] nve: 10 series" ;;
   "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;
   "lovtidend changes") echo "{}" > "$out/law_changes.jsonl" ;;
   "lovtidend repeals") echo "{}" > "$out/repeals.jsonl" ;;
@@ -429,6 +432,16 @@ def test_the_sources_words_go_to_the_build_and_a_night_without_them_goes_on(tmp_
     run, _ = _recorded(tmp_path / "failed", fails="fact_words.py")
     assert run.returncode == 7, run.stderr
     assert "--fact-words" not in (tmp_path / "failed" / "calls.build").read_text("utf-8") and "[words] not every source gave its words" in run.stdout
+
+
+@needs_bash
+def test_a_night_without_the_reference_series_goes_on_and_the_log_says_so(tmp_path):
+    """Issue #1120."""
+    run, _ = _recorded(tmp_path / "read")
+    assert run.returncode == 7 and "--reference-series " in (tmp_path / "read" / "calls.build").read_text("utf-8") and "[reference] nve: 10 series" in run.stdout
+    run, _ = _recorded(tmp_path / "failed", fails="reference_series read")
+    assert run.returncode == 7, run.stderr
+    assert "--reference-series" not in (tmp_path / "failed" / "calls.build").read_text("utf-8") and "[reference] none of the three sites could be read" in run.stdout
 
 
 @needs_bash

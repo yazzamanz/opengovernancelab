@@ -5,8 +5,8 @@ affected, how many residents are touched, what does it cost, and which services 
 change will do. It holds what rests on the section today, and this module puts that together for one section, for several, or for
 a whole law, so that every page that shows a provision gives the same answer.
 
-- ``parts_of``: for each section of a document, what rests on it. The export writes it in the document's file.
-- ``answer_of``: the same for the sections asked for together, each service, regulation, form and place counted once.
+- ``Parts.of``: for each section of a document, what rests on it, and for the document itself the regulations and forms that name it as a whole. The export writes it in the document's file.
+- ``answer_of``: the same for the sections asked for together, or for the whole document, each service, regulation, form and place counted once.
 
 A service is **direct** when it is read from the section, from its chapter or document (``section_service_tie``) or from the duty
 in it (``duty_service``). It is **further** when it is only reached through one link: a regulation issued under the section
@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import Any
 
 HOW = ("under", "basis", "refers")   # the closest first
@@ -112,12 +112,16 @@ class Parts:
 
     def of(self, document: str) -> dict[str, dict[str, Any]]:
         """Only the sections that something rests on. ``services``: [id, by, model, version, day];
-        ``further``: [id, how, links, document, section, model, version, day]."""
+        ``further``: [id, how, links, document, section, model, version, day].
+
+        The document's own id has the regulations and forms that name it as a whole and no section (issue #1016). A regulation that names itself is
+        not issued under itself, and is left out here as in the count on the document's page (``steps/screening.py``)."""
         further, under, forms = self._further(document), defaultdict(list), defaultdict(list)
-        for regulation, to in self.db.execute("SELECT DISTINCT from_document_id, to_id FROM \"reference\" WHERE to_document_id = ? AND to_kind = 'section' AND type = 'HJEMLER' ORDER BY from_document_id", (document,)):
+        for regulation, to in self.db.execute("SELECT DISTINCT from_document_id, to_id FROM \"reference\" WHERE to_document_id = ? AND from_document_id <> to_document_id AND (to_kind = 'section' OR to_id = to_document_id) "
+                                                "AND type = 'HJEMLER' ORDER BY from_document_id", (document,)):
             under[to].append(regulation)
         if _has(self.db, "form_link"):
-            for form, to in self.db.execute("SELECT DISTINCT form_id, to_id FROM \"form_link\" WHERE to_document_id = ? AND to_kind = 'section' ORDER BY form_id", (document,)):
+            for form, to in self.db.execute("SELECT DISTINCT form_id, to_id FROM \"form_link\" WHERE to_document_id = ? AND (to_kind = 'section' OR to_id = to_document_id) ORDER BY form_id", (document,)):
                 forms[to].append(form)
         out = {}
         for (section,) in self.db.execute('SELECT id FROM "section" WHERE document_id = ? ORDER BY ordinal', (document,)).fetchall():
@@ -127,11 +131,17 @@ class Parts:
                     "regulations": under.get(section, []), "forms": forms.get(section, [])}
             if held := {k: v for k, v in held.items() if v}:
                 out[section] = held
+        if whole := {k: v for k, v in {"regulations": under.get(document), "forms": forms.get(document)}.items() if v}:
+            out[document] = whole
         return out
 
 
-def answer_of(parts: Mapping[str, Mapping[str, Any]], sections: list[str], places: set[str], services: Mapping[str, Any]) -> dict[str, Any]:
+def answer_of(parts: Mapping[str, Mapping[str, Any]], sections: list[str], places: set[str], services: Mapping[str, Any],
+              documents: Iterable[str] = (), whole: bool = False) -> dict[str, Any]:
     """What rests on these sections together. ``places``: every place in the data that refers to one of them. ``services``: what is known of each service, by id.
+
+    ``documents``: the documents the sections stand in. With ``whole`` the question is about the document itself, and what names it as a whole is counted
+    with the rest. Without, those that are not counted already are told apart in ``naming_the_whole``: they name the document and not these sections.
 
     site/portal/reader.js has the same rule for the static export; tests/test_portal_reader.py holds the two together."""
     asked, direct, further, regulations, forms = set(sections), {}, {}, set(), set()
@@ -144,6 +154,13 @@ def answer_of(parts: Mapping[str, Mapping[str, Any]], sections: list[str], place
             direct.setdefault(service, []).append({"section_id": section, "by": by, "generated_by": {"model": model, "version": version}, "written_on": on, "review_status": "unreviewed"})
         regulations.update(held.get("regulations", ()))
         forms.update(held.get("forms", ()))
+    named: dict[str, set[str]] = {"regulations": set(), "forms": set()}
+    for document in documents:
+        for kind, found in named.items():
+            found.update(parts.get(document, {}).get(kind, ()))
+    if whole:
+        regulations |= named["regulations"]
+        forms |= named["forms"]
     for section in sections:
         for service, how, links, document, through, model, version, on in parts.get(section, {}).get("further", ()):
             if service in direct:
@@ -156,7 +173,14 @@ def answer_of(parts: Mapping[str, Mapping[str, Any]], sections: list[str], place
     return {"sections": len(sections), "duties": levels,
             "services": [{**services[s], "sections": direct[s]} for s in sorted(direct, key=lambda s: (-len(direct[s]), s))],
             "further": [{**services[s], **further[s]} for s in sorted(further, key=lambda s: (HOW.index(further[s]["how"]), -further[s]["links"], s))],
-            "regulations": sorted(regulations), "forms": sorted(forms), "places": len(places - asked)}
+            "regulations": sorted(regulations), "forms": sorted(forms), "places": len(places - asked),
+            "naming_the_whole": {"documents": [] if whole else sorted(documents), "regulations": sorted(named["regulations"] - regulations), "forms": sorted(named["forms"] - forms)}}
+
+
+def places_in(db: sqlite3.Connection, document: str) -> set[str]:
+    """Every place in another document that refers to this one: to a section, to a chapter or to the whole."""
+    return {r[0] for r in db.execute("SELECT DISTINCT COALESCE(from_section_id, from_document_id) FROM \"reference\" WHERE type = 'HENVISER_TIL' AND to_document_id = ? "
+                                     "AND from_document_id <> to_document_id", (document,))}
 
 
 def places_of(db: sqlite3.Connection, sections: list[str]) -> set[str]:

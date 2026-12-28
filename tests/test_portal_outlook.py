@@ -130,7 +130,7 @@ def test_the_head_says_which_way_and_never_how_bad(tmp_path: Path):
     (kommune(figures={"net_operating_result": (-.1, 2), "free_reserve": (4.9, 10), "net_loan_debt": (113, 90)}), ["Driften gikk i minus", "Disposisjonsfond: 4,9 prosent her, 10,0 i landet", "Netto lånegjeld: 113,0 prosent her, 90,0 i landet"]),
     (kommune(figures={"net_operating_result": (0, 2), "free_reserve": (5, 10), "net_loan_debt": (112, 90)}), []),
     (kommune(figures={"net_operating_result": (None, 2), "free_reserve": (None, 10), "net_loan_debt": (200, None)}), []),
-    (kommune(people={"80+": {2030: .2}}), ["Mange flere over 80 år"]),
+    (kommune(people={"80+": {2030: .2}}), ["Mange flere på 80 år og eldre"]),
     (kommune(people={"80+": {2030: .19, 2040: .49}}), []),
     (kommune(people={"6-15": {2040: -.15}, "1-5": {2030: .1}}), ["Flere barnehagebarn", "Færre skolebarn"]),   # the nearest in time first
     (kommune(cost={2030: -.02, 2040: .15, 2050: .15}), ["Mindre å bære først, mer siden"]),
@@ -166,7 +166,7 @@ def test_the_page_says_what_the_picture_is_not():
 def test_a_reader_can_choose_a_year_and_repack_the_sack(used: dict):  # noqa: F811
     way = used["outlook"]
     assert way["start"].startswith("Mot 2040 får hver i arbeidsfør alder mer å bære") and way["year"].startswith("Mot 2030 får hver i arbeidsfør alder like mye å bære")
-    assert way["warned"] == ["Like mye å bære først, mer siden", "Mange flere over 80 år"] and way["link"] == "#service-area-kommune/service_area%3Aomsorgstjenester/0301"
+    assert way["warned"] == ["Like mye å bære først, mer siden", "Mange flere på 80 år og eldre"] and way["link"] == "#service-area-kommune/service_area%3Aomsorgstjenester/0301"
     assert way["packed"].startswith("Valget gir hver mindre å bære.") and "med endringene du har valgt" in way["lead"] and "eldreomsorg −5 % per innbygger" in way["table"]
     assert way["reset"].startswith("Trykk pluss eller minus") and way["wide"] <= 0
     assert "Mot 2040 får hver i arbeidsfør alder mer å bære" in way["note"] and "Pakk om sekken" not in way["note"] and "Dette er ikke en budsjettprognose" in way["note"]

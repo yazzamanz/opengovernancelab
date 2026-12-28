@@ -251,7 +251,7 @@ const labField = (() => {
     }
     function drawEnd(r) {
       const all = st.tries.map(t => ({ t, r: t === now() ? r : reckon(t) })), line = (head, cell) => el("tr", {}, el("th", { scope: "row" }, head), all.map(x => el("td", {}, cell(x.r)))), text = F.amendment([...r.parts.values()]);
-      fill(end, st.tries.length > 1 ? el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, ""), all.map(x => el("th", { scope: "col" }, x.t.name, x.t.by ? [" ", el("span", { class: "lab-tried" }, writtenBy(x.t)), notReviewed()] : null)))),
+      fill(end, st.tries.length > 1 ? el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, el("td"), all.map(x => el("th", { scope: "col" }, x.t.name, x.t.by ? [" ", el("span", { class: "lab-tried" }, writtenBy(x.t)), notReviewed()] : null)))),
           el("tbody", {}, line("Paragrafer endret", x => number(x.parts.size)), line("Lignende regler som står som før", x => number(x.left.length)), line("Koblinger som må rettes", x => number(x.count("break"))), line("Koblinger som må leses", x => number(x.count("read")))))) : null,
         text ? [el("h3", {}, now().name + ", skrevet som i en endringslov"), el("p", {}, now().by ? [el("strong", {}, writtenBy(now())), " ", notReviewed(), byHand(now()) ? " Du har endret ordlyden etterpå." : ""] : ["Satt sammen av et program ut fra det du har skrevet. ", notReviewed()]), el("div", { class: "text" }, text)] : el("p", {}, "Du har ikke endret noe i dette forsøket ennå."));
     }

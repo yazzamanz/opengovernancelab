@@ -406,6 +406,9 @@
   .chart .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
   .chart .hit { fill: transparent; }
   .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .nr-line { fill: none; stroke-width: 2; stroke-linecap: round; } .nr-ahead { stroke-dasharray: 2 5; } .nr-dot { stroke: var(--bg); stroke-width: 1.5; } .nr-at { stroke: var(--soft); stroke-width: 1; }   /* the pictures of oil, gas and electricity (resources.js) */
+  .nr-chart { min-width: 0; } .nr-chart svg { touch-action: pan-y; } .nr-now { min-height: 3.2em; margin: 4px 0; font-size: .9rem; } .nr-key { display: flex; flex-wrap: wrap; gap: 2px 16px; list-style: none; margin: 4px 0 8px; padding: 0; font-size: .9rem; }
+  .nr-key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; } .nr-key .nr-dashes { width: 24px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink); vertical-align: middle; } .nr-scroll { overflow: auto; max-height: 26rem; }
   .chart text { fill: var(--soft); font-size: 12px; }
   .chart text.value { fill: var(--ink); font-weight: 500; }
   .figures { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 4px; }
@@ -449,6 +452,7 @@
     table.rows .num { text-align: left; white-space: normal; }   /* a figure stands beside its head, not at the far edge */
     table.rows.plain thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* nothing to press in it, and each value names its head */
     table.rows td[data-head]::before { content: attr(data-head) ": "; color: var(--soft); }
+    table.rows td.nr-none { display: none; }
   }
   .pager { margin: 10px 0 0; } .pager button { min-height: 40px; padding: 6px 14px; }
   .graphbox { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
@@ -533,7 +537,8 @@
   .lab-chips { display:flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   .lab-t-up { width: 62%; } .lab-heart { width: 70%; border: 2px solid var(--accent); background: var(--tint); text-align: center; } .lab-t-law { width: 78%; } .lab-t-reg { width: 86%; } .lab-t-guide { width: 93%; }
   .lab-tried { display:block; font-size: .85rem; font-weight: 500; }
-  .lab-chip { font-size: .88rem; padding: 5px 9px; margin: 0; text-align: left; max-width: 100%; overflow-wrap: anywhere; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+  .lab-chip .lab-name { display: -webkit-inline-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; vertical-align: top; }
+  .lab-chip { font-size: .88rem; padding: 5px 9px; margin: 0; text-align: left; max-width: min(100%, 30em); overflow-wrap: anywhere; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
   .lab-chip[aria-expanded="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
   .lab-chip.lab-break { border: 2px solid var(--error); font-weight: 600; } .lab-chip.lab-read { border-color: var(--warnline); background: var(--warnbg); } .lab-chip.lab-clear { border-color: var(--okline); background: var(--okbg); }
   .lab-mark { font-weight: 700; } .lab-mark.lab-break { color: var(--error); } .lab-mark.lab-read { color: var(--warn); } .lab-mark.lab-clear { color: var(--ok); }
@@ -713,7 +718,7 @@
   }
   /* if this provision is changed (consequence.js): four questions, one card each */
   .consequence{margin:20px 0 28px;overflow-wrap:anywhere} .consequence .four{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(40%,min(100%,27rem)),1fr));gap:16px;margin:14px 0} .consequence .answer{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:12px 18px 14px;min-width:0}
-  .consequence .answer>:is(h3,h4,h5){margin:4px 0;font-size:1.05rem} .consequence .answer>.figure{margin:4px 0 8px;font-size:1.4rem} .consequence .source{font-size:.9rem} .consequence select{max-width:100%} .consequence .assume{background:var(--panel);border-radius:8px;padding:8px 14px;margin:12px 0 0} .consequence .assume p{margin:8px 0} .consequence .assume input{width:6rem}
+  .consequence .answer>:is(h2,h3,h4,h5,h6){margin:4px 0;font-size:1.05rem} .consequence .answer>.figure{margin:4px 0 8px;font-size:1.4rem} .consequence .source{font-size:.9rem} .consequence select{max-width:100%} .consequence .assume{background:var(--panel);border-radius:8px;padding:8px 14px;margin:12px 0 0} .consequence .assume p{margin:8px 0} .consequence .assume input{width:6rem}
   #view .consequence .list{display:block} .consequence [aria-busy]{opacity:.6}   /* a card is one column wide, also where a list on the page has more */
   /* the KI block (issue #307): the one box for text a language model wrote */
   .le-steps{list-style:none;margin:20px 0 14px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(4,1fr)} .le-steps:has(> li:nth-child(5)){grid-template-columns:repeat(5,1fr)} .le-steps li{display:flex}

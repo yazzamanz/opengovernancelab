@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 from public_services.http import SourceError
-from ssb_pxweb import country_figures, service_use, simulation, state_services
+from ssb_pxweb import country_figures, reference, service_use, simulation, state_services
 from ssb_pxweb.__main__ import MINISTRIES, STATE_FILE, run_state_services
 
 UNITS = {"0": "Staten i alt", **{f"{n:02}.01.00": f"Prøve{n}departementet med underliggende enheter" for n in range(1, MINISTRIES + 1)}, "01.01.01": "En etat", "17.02.00": "Noe annet"}
@@ -28,7 +28,7 @@ def ssb(url: str, missing: str | None = None) -> dict:
     values = [None if table == missing else 1 if table in ("07459", "14740") else 100 + n for n, _ in enumerate(cells)]
     return {"class": "dataset", "label": f"{table}: prøve", "updated": "2026-06-15T06:00:00Z", "id": list(dims), "size": [len(c) for c in dims.values()], "value": values,
             "status": {str(n): ":" for n, v in enumerate(values) if v is None},
-            "dimension": {n: {"category": {"index": {c: i for i, c in enumerate(codes)}, "label": {c: UNITS.get(c, c) if n == "StatligEnhet" else f"navn {c}" for c in codes}}} for n, codes in dims.items()}}
+            "dimension": {n: {"category": {"index": {c: i for i, c in enumerate(codes)}, "label": {c: UNITS.get(c, c) if n == "StatligEnhet" else f"navn {c}" for c in codes}, **({"unit": {c: {"base": "GWh"} for c in codes}} if n == "ContentsCode" else {})}} for n, codes in dims.items()}}
 
 
 def test_the_run_writes_every_line_every_ministry_and_every_age(tmp_path: Path):
@@ -128,3 +128,18 @@ def test_users_that_come_back_split_by_something_else_stop_the_run():
     line = {**service_use.USERS["kindergarten"], "select": {"Region": ["0", "31"]}}
     with pytest.raises(SourceError, match="split by Region"):
         service_use.users("2026-12-27T12:00:00Z", ssb, {"kindergarten": line})
+
+
+def test_electricity_year_by_year_is_in_the_same_file_and_takes_nothing_else_with_it(tmp_path: Path):
+    """Issue #1120."""
+    manifest = run_state_services(tmp_path, "2026-12-28T12:00:00Z", ssb)
+    lines = [r for r in map(json.loads, (tmp_path / STATE_FILE).read_text("utf-8").splitlines()) if r["type"] == reference.LINE]
+    assert manifest["reference_lines"] == len(lines) == len(reference.MADE) + len(reference.USED) and manifest["reference_failed"] is None and {r["unit"] for r in lines} == {"GWh"}
+
+    def other_unit(url: str) -> dict:
+        answer = ssb(url)
+        if "/08307/" in url:
+            answer["dimension"]["ContentsCode"]["category"]["unit"] = {c: {"base": "TWh"} for c in answer["dimension"]["ContentsCode"]["category"]["index"]}
+        return answer
+    manifest = run_state_services(tmp_path, "2026-12-28T12:00:00Z", other_unit)
+    assert manifest["ok"] and manifest["reference_lines"] == 0 and "not GWh" in manifest["reference_failed"] and manifest["service_use"]

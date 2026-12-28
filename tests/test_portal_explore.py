@@ -76,7 +76,7 @@ def test_the_view_claims_nothing_it_does_not_have():
     for claim in ("live", "sanntid", "synkronisert", "oppdateres løpende", "prototype"):
         assert not re.search(rf"\b{claim}\b", words), claim
     # the dates are Lovdata's, named as such, and a strip that could not be read says so
-    assert '"Lovdatas filer per " + day(dates.laws)' in JS and "ikke fra når filene ble lest" in JS
+    assert '[["lover", dates.laws], ["forskrifter", dates.regulations]]' in JS and "ikke fra når filene ble lest" in JS
     assert "Vi fikk ikke hentet endringene akkurat nå." in JS and "Det gikk ikke å hente tabellen. " in JS
 
 
@@ -90,6 +90,7 @@ frame.addEventListener("load", async () => {
   const d = frame.contentDocument, w = frame.contentWindow, out = {}, names = () => [...d.querySelectorAll("#xp-table tbody [data-go]")].map(b => b.textContent), said = () => d.getElementById("xp-said").textContent;
   const change = (id, set) => { const e = d.getElementById(id); set(e); e.dispatchEvent(new w.Event("change", { bubbles: true })); return names(); };
   out.all = names(); out.within = [["xp-pq", "xp-filters", "xp-tsort", "xp-tdir"].every(id => d.getElementById("xp-table").contains(d.getElementById(id))), d.querySelectorAll("#xp-table tbody tr").length];
+  out.asof = [...d.querySelectorAll("#xp-asof span")].map(s => s.textContent);
   out.type = change("xp-ttype", e => { e.value = "Forskrift"; });
   out.cross = change("xp-tup", e => { e.value = "krysser"; }); out.crossAt = w.location.hash;
   change("xp-tup", e => { e.value = ""; }); change("xp-ttype", e => { e.value = ""; }); out.under = change("xp-tdown", e => { e.value = "1"; }); change("xp-tdown", e => { e.value = ""; });
@@ -116,7 +117,7 @@ frame.addEventListener("load", async () => {
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to open the page")
 def test_the_table_narrows_a_name_in_it_opens_in_the_pyramid_and_old_addresses_still_lead_there(tmp_path: Path):
-    build = {"id": "x", "law_data_as_of": {}}
+    build = {"id": "x", "law_data_as_of": {"laws": "2026-12-24T02:31:30Z", "regulations": "2026-12-28T02:31:38Z"}}
     nodes = [{"id": "law:1", "t": "law", "name": "Prøvelov", "m": [0]}, {"id": "forskrift:1", "t": "forskrift", "name": "Egen forskrift", "m": [0]}, {"id": "forskrift:2", "t": "forskrift", "name": "Forskrift hos andre", "m": [1]},
              {"id": "service_type:1", "t": "service", "name": "Prøvetjeneste", "m": [0], "unreviewed": True, "generated_by": {"model": "testmodell", "version": "1"}, "drafted": "2026-12-24"}]
     whole = {"build": build, "provenance": [], "caveats_nb": [], "data": {"ministries": ["Helsedepartementet", "Klimadepartementet"], "nodes": nodes, "links": [[1, 0], [2, 0], [3, 0]],
@@ -131,6 +132,7 @@ def test_the_table_narrows_a_name_in_it_opens_in_the_pyramid_and_old_addresses_s
     found = re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S)
     assert found, done.stderr[-2000:]
     out = json.loads(html.unescape(found.group(1)))
+    assert out["asof"] == ["lover per 24.12.2026", "forskrifter per 28.12.2026"]   # the two files have a day each (issue #1046)
     assert len(out["all"]) == 4 and set(out["type"]) == {"Egen forskrift", "Forskrift hos andre"}
     assert out["cross"] == ["Forskrift hos andre"] and out["level"] == ["Prøvetjeneste"] and "Ikke validert utkast skrevet av KI (testmodell 1, 24.12.2026)" in out["row"]
     # the search, a filter for each column and the order are part of the table (the owner, 28 December 2026)

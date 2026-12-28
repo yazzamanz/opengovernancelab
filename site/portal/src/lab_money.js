@@ -40,7 +40,7 @@ const labMoney = (() => {
     const node = el("section", { class: "group", id: "lab-penger" }, el("h2", { class: "small" }, "4. Se budsjettet"), box);
     let plain = [];
     const table = (rows, budget, caption, heads = [String(budget.year_before), String(budget.year), "Endring", rows[0].side === "income" ? "Andel av inntektene" : "Andel av utgiftene"]) => el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("caption", {}, caption),
-      el("thead", {}, el("tr", {}, ["", ...heads].map((h, i) => el("th", { scope: "col", class: i ? "num" : null }, h)))),
+      el("thead", {}, el("tr", {}, [el("td"), ...heads.map(h => el("th", { scope: "col", class: "num" }, h))])),
       el("tbody", {}, rows.map(r => el("tr", {}, el("th", { scope: "row" }, r.title, r.place ? el("span", { class: "lab-tried soft" }, r.place) : null),
         [money(r.before), money(r.now), changeWords(r), shareWords(r)].map((words, i) => el("td", { class: "num", "data-head": heads[i] }, words)))))));
     const sourcesOf = (rows, budget) => { const all = [...new Set(rows.flatMap(r => r.sources || []))]; return all.length ? el("p", { class: "soft" }, all.length > 1 ? "Kilder: " : "Kilde: ", all.map((u, i) => [i ? ", " : "", outside(u, "Stortingets vedtak om " + budget.year + (all.length > 1 ? " (" + (i + 1) + ")" : ""))]), ". Tallene for " + budget.year_before + " er fra DFØ.") : null; };

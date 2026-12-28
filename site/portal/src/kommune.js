@@ -319,7 +319,7 @@ function sameFuture(side, chosen) {
   const at = (address, code, words) => address ? outside(address.replace("{code}", code), words) : words;
   const pick = (id, label, name, words) => ({ label, node: el("select", { id }, SAME_LIMITS[name][1].map(v => el("option", { value: v, ...(v === SAME_LIMITS[name][0] ? { selected: "" } : {}) }, words(v)))) });
   const picks = { size: pick("samme-storrelse", "Størrelsen", "size", v => "inntil " + v.toLocaleString("nb-NO") + " ganger større eller mindre"),
-    old: pick("samme-eldre", "Endringen i innbyggere over 80 år", "old", v => "inntil " + v + " prosentpoeng forskjell"), work: pick("samme-arbeid", "Endringen i innbyggere 19–66 år", "work", v => "inntil " + v + " prosentpoeng forskjell") };
+    old: pick("samme-eldre", "Endringen i innbyggere på 80 år og eldre", "old", v => "inntil " + v + " prosentpoeng forskjell"), work: pick("samme-arbeid", "Endringen i innbyggere 19–66 år", "work", v => "inntil " + v + " prosentpoeng forskjell") };
   const service = lines.length ? el("select", { id: "samme-tjeneste" }, lines.map(l => el("option", { value: l.id, ...(l.id === "cost:omsorg-hjemme" ? { selected: "" } : {}) }, l.label))) : null;
   const says = el("p", { role: "status" }), choose = service ? el("p", {}, el("label", { for: "samme-tjeneste" }, "Vis utgiften til: "), service) : null, found = el("div", {});
   const people = (k, g) => [at((exact[g] || [])[0], k.region_code, number(k.residents[g][0])), " → ", at((exact[g] || [])[1], k.region_code, number(k.residents[g][1])), el("div", { class: "soft" }, percent(k.residents[g][0], k.residents[g][1]) || "0 %")];
@@ -329,7 +329,7 @@ function sameFuture(side, chosen) {
       : "Ingen kommune ligner " + name + " innenfor alle de tre grensene.";
     if (choose) choose.hidden = !alike.length;   // no table, so no service to choose
     if (!alike.length) {
-      const names = { size: "størrelsen", old: "endringen i innbyggere over 80 år", work: "endringen i innbyggere 19–66 år" };
+      const names = { size: "størrelsen", old: "endringen i innbyggere på 80 år og eldre", work: "endringen i innbyggere 19–66 år" };
       found.replaceChildren(el("p", {}, "Så mange ligner hvis du ser bort fra én av grensene:"), el("ul", { class: "list" }, Object.keys(names).map(key => el("li", {}, "Uten grensen for " + names[key] + ": " + number(sameKommuner(rows, me, limits, key).length)))));
       return;
     }

@@ -506,7 +506,7 @@ function route() {
     : name === "service-areas" ? serviceAreasView()
     : name === "service-type" ? serviceTypeView(args[0])
     : name === "service-types" ? serviceTypesView(...args)
-    : name === "simnorge" ? later("sim", () => args[0] === "gulvet" ? floorPage.open(args.slice(1)) : simPage.open(args[0], args.slice(1)))
+    : name === "simnorge" ? (args[0] === "ressurser" ? naturalResources.open() : later("sim", () => args[0] === "gulvet" ? floorPage.open(args.slice(1)) : simPage.open(args[0], args.slice(1))))
     : name === "slik-er-det-bygget" ? builtView()
     : name === "supervision" ? supervisionView()
     : name === "tilgjengelighet" ? accessibilityView()

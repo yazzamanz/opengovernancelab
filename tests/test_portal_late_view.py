@@ -38,7 +38,7 @@ WITH = {
     "changed-doc": [LAW], "document": [LAW], "duties-doc": [LAW], "screening-doc": ["screening/" + LAW], "section": [SECTION], "konsekvens": ["", SECTION],
     "kommune": ["", "0301"], "kommune-lokalt": ["0301"], "for": ["kommuneleder"], "lab": ["", SECTION, "felt", "scenario/x"], "search": ["section/prøving"], "service-type": ["service_type:proving"],
     "arbeidsbenk": ["0301", "skjema", "paragraf", "paragraf/" + SECTION, "stortinget", "naering", "bedrift", "innbygger", "innbygger/service_type:proving", "motet", "jurist", "jurist/" + LAW, "departement"],
-    "service-types": ["", "stat"], "simnorge": ["", "gulvet"], "eu-act": ["32016R0679"], "farekart": ["", "0301"], "folkevalgt": ["", "0301"],
+    "service-types": ["", "stat"], "simnorge": ["", "gulvet", "ressurser"], "eu-act": ["32016R0679"], "farekart": ["", "0301"], "folkevalgt": ["", "0301"],
 }
 ADDRESSES = [name + ("/" + rest if rest else "") for name in NAMES for rest in WITH.get(name, [""])]
 OF_THE_ISSUE = ("kommune/0301", "section/" + SECTION, "arbeidsbenk/paragraf", "lab/" + SECTION, "duties")

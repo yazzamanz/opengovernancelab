@@ -108,7 +108,7 @@ function robekOfCountry(e, r) {
     el("h3", {}, "Kommuner i ROBEK etter fylke"), bars(fylker.map(f => ({ name: f.name, said: of(f.n, f.all), parts: [{ n: f.n, look: "solid", words: "Kommuner i ROBEK" }] })), Math.max(...fylker.map(f => f.n), 1), "Antall kommuner i ROBEK etter fylke"),
     el("h3", {}, "Er de annerledes enn andre kommuner?"),
     el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Kommuner i ROBEK og andre kommuner" }, el("table", { class: "figures" }, el("caption", {}, "Regnskap for " + e.year + ", og SSBs hovedalternativ for innbyggere fram til 2040"),
-      el("thead", {}, el("tr", {}, ["", "I ROBEK", "Andre"].map(h => el("th", { scope: "col" }, h)))),
+      el("thead", {}, el("tr", {}, [el("td"), ["I ROBEK", "Andre"].map(h => el("th", { scope: "col" }, h))])),
       el("tbody", {}, [["Netto renter, kommunen i midten", rows => pct(middle(rows.map(k => k.net_interest)))], ["Netto lånegjeld, kommunen i midten", rows => pct(middle(rows.map(k => k.net_loan_debt)))], ["Disposisjonsfond, kommunen i midten", rows => pct(middle(rows.map(k => k.free_reserve)))],
         ["Kommuner som får færre innbyggere", rows => fewer(rows, "residents", "whole_2040")], ["Kommuner som får færre på 19–66 år", rows => fewer(rows, "working_now", "working_2040")]].map(([words, f]) => el("tr", {}, el("th", { scope: "row" }, words), el("td", {}, f(inside)), el("td", {}, f(others))))))),
     el("p", { class: "soft" }, "Renter, gjeld og fond er i prosent av brutto driftsinntekter. Tallene viser en forskjell. De viser ikke hva som er årsaken."),

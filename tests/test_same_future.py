@@ -108,7 +108,7 @@ def test_a_kommune_with_none_is_told_which_limit_shuts_them_out():
     box = drawn("0301")
     assert "Ingen kommune ligner Oslo - Oslove innenfor alle de tre grensene." in text(box) and not find(box, "table")
     assert [text(li) for li in find(box, "li")][:3] == [f"Uten grensen for {words}: {len(alike('0301', without=key))}" for key, words in
-                                                        (("size", "størrelsen"), ("old", "endringen i innbyggere over 80 år"), ("work", "endringen i innbyggere 19–66 år"))]
+                                                        (("size", "størrelsen"), ("old", "endringen i innbyggere på 80 år og eldre"), ("work", "endringen i innbyggere 19–66 år"))]
 
 
 @needs_node

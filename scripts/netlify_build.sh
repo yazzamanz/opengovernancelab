@@ -403,6 +403,18 @@ ask_fact_words() {
 }
 beside fact_words ask_fact_words
 
+# Oil, gas and electricity year by year, with the publishers' own forecasts (issue #1120): norskpetroleum.no (four pages), NVE (two pages and a workbook) and
+# Statnett (a page and a workbook), once a day. NVE's robots.txt asks for 20 seconds between two questions, so it takes about 80 seconds, beside the rest. SSB's part
+# is asked for in SSB's own job. A source that does not answer stops nothing: the page says that its figures were not read.
+# Set OGL_REFERENCE_DIR to a folder that already holds reference_series.jsonl to build without asking.
+REFDIR="${OGL_REFERENCE_DIR:-$WORK/reference}"
+mkdir -p "$REFDIR"
+ask_reference() {
+  local ABSENT="[reference] none of the three sites could be read: the page has only SSB's figures"
+  once_a_day reference-series reference_series.jsonl "$REFDIR" "" "$PYTHON" -m reference_series read --out "$REFDIR"
+}
+beside reference ask_reference
+
 KVDIR="${OGL_KARTVERKET_DIR:-$WORK/kartverket}"
 mkdir -p "$KVDIR"
 ask_kartverket() {  # never stops the build: see the step that waits for it
@@ -678,6 +690,10 @@ outlook=()
 wait_for fact_words "The sources' own words for the facts in the summaries"
 if [ -f "$WORK/fact_words.log" ]; then grep '^\[words\]' "$WORK/fact_words.log" || true; fi
 fact_words=()
+wait_for reference "The reference series"
+if [ -f "$WORK/reference.log" ]; then grep '^\[reference\]' "$WORK/reference.log" || true; fi
+reference=()
+[ ! -s "$REFDIR/reference_series.jsonl" ] || reference=(--reference-series "$REFDIR/reference_series.jsonl")
 [ ! -s "$FACTWORDS" ] || fact_words=(--fact-words "$FACTWORDS")
 wait_for form_definitions "The forms' definitions"
 if [ -f "$WORK/form_definitions.log" ]; then grep '^\[previews\]' "$WORK/form_definitions.log" || true; fi
@@ -710,6 +726,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   ${links[@]+"${links[@]}"} \
   ${outlook[@]+"${outlook[@]}"} \
   ${fact_words[@]+"${fact_words[@]}"} \
+  ${reference[@]+"${reference[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")

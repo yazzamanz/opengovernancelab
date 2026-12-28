@@ -283,6 +283,12 @@ def _reading(query: str, name: str, at: int) -> dict[str, Any] | None:
             "unread": [*words, *unread_words(query[read["end"]:])]}
 
 
+# "paragraf", "paragrafen" and "par." right before a number, as a reader types them for § (issue #1096), and a name that ends
+# in one of them.
+_SIGN_IN_WORDS = re.compile(r"(?<!\w)(?:paragraf(?:en)?(?![^\W\d])|par\.)\s*(?=\d)", re.IGNORECASE)
+_ENDS_IN_SIGN_WORD = re.compile(r"(?<!\w)(?:paragraf(?:en)?|par)$")
+
+
 def read_citations(query: str) -> list[dict[str, Any]]:
     """How a query may be read as a citation: a name, then § or §§ or "kapittel", and a number. Empty when it is not one.
 
@@ -294,7 +300,19 @@ def read_citations(query: str) -> list[dict[str, Any]]:
     § 6-2") in a reading of its own after the others. There are two readings of "forskrift om x etter y-loven kapittel 3 § 2": the title may hold the words "kapittel 3", as
     some do, or be cited by its chapter. The first is the one with the longest name; the caller takes the first whose name a
     document has.
+
+    "paragraf", "paragrafen" and "par." before a number are read as § in readings of their own, after the others and only
+    when the query has no §. A reading of the query as written whose name ends in the word is then left out: the word is no
+    part of a name, and the page would say that "… paragraf" is not in the data (issue #1096).
     """
+    readings = _readings(query)
+    if "§" not in query and (signed := _SIGN_IN_WORDS.sub("§ ", query)) != query:
+        readings = [r for r in readings if not _ENDS_IN_SIGN_WORD.search(r["name"])] + _readings(signed)
+    return readings
+
+
+def _readings(query: str) -> list[dict[str, Any]]:
+    """``read_citations`` for the query as it stands."""
     readings = []
     if found := CITATION.match(query):
         readings.append(_reading(query, found["name"], found.start("signs")))
@@ -412,6 +430,14 @@ def match_cited(name: str, documents: Iterable[tuple[Any, tuple[set[str], set[st
     ``match_names`` itself is left as it is, since the rules of the readers that use it are held to a version."""
     pairs = list(documents)
     return match_names(name, [(d, names[:2]) for d, names in pairs]) or match_names(name, [(d, (set(), names[2])) for d, names in pairs])
+
+
+def match_without_ending(name: str, documents: Iterable[tuple[Any, tuple[set[str], set[str], set[str]]]]) -> list[Any]:
+    """The documents a name with "m.m.", "mm" or the like at its end gives without it, asked when ``match_cited`` finds none
+    for any reading (issue #1096). Only the third rank of ``cite_names`` is asked: a title that ends the same way, written
+    otherwise ("mm" for "mv."). So it never gives an act that changes another one, nor a title that has no such ending."""
+    short = _AND_MORE.sub("", name)
+    return match_names(short, [(d, (set(), names[2])) for d, names in documents]) if short != name else []
 
 
 def law_names(names: Mapping[str, Mapping[str, str | None]]) -> list[tuple[str, tuple[set[str], set[str]]]]:

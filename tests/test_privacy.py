@@ -211,6 +211,29 @@ def test_each_kind_of_file_is_read(tmp_path: Path, file: str, text: str | None, 
     assert any(fault in f for f in privacy.folder_faults(tmp_path)), privacy.folder_faults(tmp_path)
 
 
+def test_the_owners_own_address_stands_in_the_contact_window_and_nowhere_else(tmp_path: Path):
+    """The owner chose to give it (28 December 2026). The door is open for that address in that file, and for nothing beside it."""
+    [(file, own)] = privacy.OWN_ADDRESS.items()
+    assert file == "tvilling/index.html"
+
+    def faults(where: str, text: str) -> list[str]:
+        path = tmp_path / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, "utf-8")
+        found = privacy.folder_faults(tmp_path)
+        path.unlink()
+        return found
+
+    page = f'<a href="mailto:{own}">{own}</a>'
+    assert faults(file, page) == []
+    for other in ("kari@example.org", "x" + own, own + ".example.org", own.replace("@", "+a@"), "kari%40example.org"):
+        assert any("holds an e-mail address" in f for f in faults(file, page + " " + other)), other
+        assert any("holds an e-mail address" in f for f in faults(file, other)), other
+    for elsewhere in ("index.html", "tvilling/data.json", "data/documents.json", "les/index.html"):
+        text = f'["{own}"]' if elsewhere.endswith(".json") else page
+        assert any("holds an e-mail address" in f for f in faults(elsewhere, text)), elsewhere
+
+
 def test_a_large_folder_is_read_whole_by_several_processes(tmp_path: Path, monkeypatch):
     for n in range(80):
         (tmp_path / f"{n}.json").write_text('{"first_name": "x"}' if n in (3, 70) else '{"id": 1}', "utf-8")

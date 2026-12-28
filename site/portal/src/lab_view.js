@@ -85,6 +85,7 @@ const labBench = (() => {
     const answered = () => waited ? null : Promise.race([d.affected.ready, new Promise(done => setTimeout(done, 3000))]).then(() => { waited = true; });
     const rests = () => !d.affected ? [] : d.affected.said().length ? d.affected.said() : ["Svaret på hvem og hva dette kan berøre, var ikke hentet da teksten ble kopiert."];
     const s = d.section, name = sectionName(s.number), law = docName(s.document.title, s.document.short_title), whole = law + " " + name;
+    const [centreHead, centreRest] = centreWords(s.number, s.title, name, law);
     const { ledd: base, sure } = M.split(s.text, s.ledd), links = linksOf(d), down = links.filter(l => l.kind !== "up");
     const kept = readKept(s.id, base), st = kept || { v: 1, title: whole, base, now: 0, tries: [fresh(base, "Forsøk 1")] };
     let change, open = null, task = "find", loading = true, unread = false, missed = 0, filter = "all";
@@ -108,12 +109,14 @@ const labBench = (() => {
     const map = el("div", { class: "lab-map" }), panel = el("div", { class: "lab-panel", tabindex: "-1", "aria-live": "polite" });
     const chip = l => {
       const state = l.verdict ? l.verdict.state : "none", ai = fromAi(l.key).length, words = STATE[state][1];
-      return press([mark(state), " ", short(l.label, 60), ai ? el("span", { class: "lab-ai" }, " KI " + ai) : null], () => { open = open === l.key ? null : l.key; drawMap(); if (open) { panel.focus({ preventScroll: true }); panel.scrollIntoView({ block: "nearest" }); } },
-        { class: "lab-chip lab-" + state, "data-key": l.key, "aria-expanded": String(open === l.key), "aria-label": l.label + (l.sub ? ", " + l.sub : "") + ". " + (state === "none" ? about(l) : words) + (ai ? ". " + plural(ai, "funn", "funn") + " fra din KI" : "") });
+      // No aria-label: the name is read from what is on the chip, so that it holds the words one sees (issue #1046). A long one is cut by the style.
+      const more = (l.sub ? ", " + l.sub : "") + ". " + (state === "none" ? about(l) : words) + (ai ? ". " + plural(ai, "funn", "funn") + " fra din KI" : "");
+      return press([mark(state), " ", el("span", { class: "lab-name" }, l.label), ai ? el("span", { class: "lab-ai", "aria-hidden": "true" }, " KI " + ai) : null, el("span", { class: "o-sr" }, more)], () => { open = open === l.key ? null : l.key; drawMap(); if (open) { panel.focus({ preventScroll: true }); panel.scrollIntoView({ block: "nearest" }); } },
+        { class: "lab-chip lab-" + state, "data-key": l.key, "aria-expanded": String(open === l.key) });
     };
     const unfolded = new Set();
     function drawMap() {
-      const heart = el("div", { class: "lab-tier lab-heart" }, el("div", { class: "lab-centre" }, el("strong", {}, name), " ", el("span", {}, short(s.title || law, 60)), change.any ? el("span", { class: "lab-tried" }, change.repealed ? "opphevet i forsøket" : "endret i forsøket") : null));
+      const heart = el("div", { class: "lab-tier lab-heart" }, el("div", { class: "lab-centre" }, el("strong", {}, centreHead), " ", centreRest ? el("span", {}, centreRest) : null, change.any ? el("span", { class: "lab-tried" }, change.repealed ? "opphevet i forsøket" : "endret i forsøket") : null));
       const rows = TIERS.map(([id, title]) => {
         const all = (id === "up" ? links.filter(l => l.kind === "up") : judged.filter(l => l.tier === id)).slice();
         if (!all.length) return null;
@@ -239,7 +242,7 @@ const labBench = (() => {
         st.tries.length > 1 ? press("Slett " + now().name, () => { st.tries.splice(st.now, 1); swap(Math.max(0, st.now - 1)); }) : "");
       if (st.tries.length < 2) { compare.replaceChildren(); return; }
       const all = st.tries.map(t => ({ t, ...verdicts(t) })), n = (x, state) => number(x.list.filter(l => l.verdict.state === state).length), line = (head, cell) => el("tr", {}, el("th", { scope: "row" }, head), all.map(x => el("td", {}, cell(x))));
-      compare.replaceChildren(el("h3", {}, "Forsøkene side om side"), el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, ""), all.map(x => el("th", { scope: "col" }, x.t.name, x.t.by ? [" ", el("span", { class: "tag" }, "Forslag fra KI"), el("span", { class: "lab-tried" }, x.t.by.model + ", " + day(x.t.by.on)), notReviewed()] : null)))),
+      compare.replaceChildren(el("h3", {}, "Forsøkene side om side"), el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, el("td"), all.map(x => el("th", { scope: "col" }, x.t.name, x.t.by ? [" ", el("span", { class: "tag" }, "Forslag fra KI"), el("span", { class: "lab-tried" }, x.t.by.model + ", " + day(x.t.by.on)), notReviewed()] : null)))),
         el("tbody", {}, line("Endringen", x => !x.c.any ? "ingen ennå" : x.c.repealed ? "opphevet" : [x.c.ledd.filter(l => l.state === "changed").length && x.c.ledd.filter(l => l.state === "changed").length + " ledd endret", x.c.added.length && x.c.added.length + " nye", x.c.ledd.filter(l => l.state === "gone").length && x.c.ledd.filter(l => l.state === "gone").length + " fjernet"].filter(Boolean).join(", ") || "ledd flyttet"),
           line("Må rettes", x => n(x, "break")), line("Må leses", x => n(x, "read")), line("Kan være berørt", x => n(x, "maybe")), line("Du har vurdert", x => number(Object.values(x.t.judged).filter(j => j.v).length)), line("Funn fra KI", x => number(x.t.ai.length))))), el("p", { class: "soft" }, "Tallene teller koblinger. De sier ikke hvilket forsøk som er best."));
     }

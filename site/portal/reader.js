@@ -79,6 +79,13 @@ async function sameBuild(value, name) {
   if (value && value.build && value.build !== build.build.id) throw new Error("Filen " + name + " er fra et annet bygg enn resten av siden. Last siden på nytt.");
   return value;
 }
+// What every outside link answered is in parts, which link_status.json names (issue #1056). Rows that do not add up are from two builds.
+async function linkStatusRows() {
+  const index = await file("link_status.json");
+  const rows = (await Promise.all((index.parts || []).map(p => file(p.file.replace(/^data\//, ""))))).flat();
+  if (rows.length !== index.links) throw new Error("Filene med svarene fra lenkene er fra to ulike bygg. Last siden på nytt.");
+  return rows;
+}
 async function documentFileByName(id) { const name = "doc/" + fileName(id) + ".json"; return sameBuild(await file(name), name); }
 async function documentFile(id) {
   const docs = await documents();
@@ -86,7 +93,8 @@ async function documentFile(id) {
   return documentFileByName(id);
 }
 // What rests on these sections together, each service, regulation, form and place counted once: the same rule as ogl_publish.consequence.answer_of.
-function restTogether(held, sections, places, known) {
+// `documents` are those the sections stand in. For a whole document what names it as a whole is counted with the rest; for sections it is told apart.
+function restTogether(held, sections, places, known, documents = [], whole = false) {
   const HOW = ["under", "basis", "refers"], duties = { kommune: 0, fylkeskommune: 0 }, direct = new Map(), further = new Map(), regulations = new Set(), forms = new Set(), order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
   for (const id of sections) {
     const h = held[id] || {};
@@ -95,6 +103,9 @@ function restTogether(held, sections, places, known) {
     for (const r of h.regulations || []) regulations.add(r);
     for (const f of h.forms || []) forms.add(f);
   }
+  const named = kind => documents.flatMap(d => (held[d] || {})[kind] || []);
+  if (whole) { for (const r of named("regulations")) regulations.add(r); for (const f of named("forms")) forms.add(f); }
+  const apart = (kind, counted) => [...new Set(named(kind).filter(x => !counted.has(x)))].sort();
   for (const id of sections) for (const [service, how, links, through_document_id, through_section_id, model, version, written_on] of (held[id] || {}).further || []) {
     if (direct.has(service)) continue;
     const nearest = { how, through_document_id, through_section_id, generated_by: { model, version }, written_on, review_status: "unreviewed" }, row = further.get(service) || { links: 0, ...nearest };
@@ -105,7 +116,8 @@ function restTogether(held, sections, places, known) {
   for (const id of sections) places.delete(id);
   return { sections: sections.length, duties, services: [...direct].sort((x, y) => y[1].length - x[1].length || order(x[0], y[0])).map(([s, on]) => ({ ...known[s], sections: on })),
     further: [...further].sort((x, y) => HOW.indexOf(x[1].how) - HOW.indexOf(y[1].how) || y[1].links - x[1].links || order(x[0], y[0])).map(([s, row]) => ({ ...known[s], ...row })),
-    regulations: [...regulations].sort(), forms: [...forms].sort(), places: places.size };
+    regulations: [...regulations].sort(), forms: [...forms].sort(), places: places.size,
+    naming_the_whole: { documents: whole ? [] : [...documents].sort(), regulations: apart("regulations", regulations), forms: apart("forms", forms) } };
 }
 async function documentOfSection(id) {  // a section id names the date and number, not whether it is a law or a regulation
   const lov = id.split(":")[1], docs = await documents();
@@ -393,7 +405,15 @@ function citePlaces(text, at) {  // the sections and chapters from the mark at `
 }
 // How a query may be read: by its §, with everything before it as the name, or by the first chapter it names. A title may
 // itself hold "kapittel 3", so the longest name comes first, and the first name a document has is used.
+// "paragraf", "paragrafen" and "par." right before a number are § in readings of their own, and a name that ends in one of them
+// is then left out (issue #1096; read_citations in Python).
+const CITE_SIGN_IN_WORDS = /(?<![\p{L}\p{N}_])(?:paragraf(?:en)?(?![\p{L}_])|par\.)\s*(?=\d)/giu;
+const CITE_ENDS_IN_SIGN_WORD = /(?<![\p{L}\p{N}_])(?:paragraf(?:en)?|par)$/u;
 function citeReadings(q) {
+  const signed = q.includes("§") ? q : q.replace(CITE_SIGN_IN_WORDS, "§ ");
+  return signed === q ? citeReadingsAsTyped(q) : [...citeReadingsAsTyped(q).filter(r => !CITE_ENDS_IN_SIGN_WORD.test(r.name)), ...citeReadingsAsTyped(signed)];
+}
+function citeReadingsAsTyped(q) {
   const readings = [], add = (name, at) => { const read = citeName(name) ? citePlaces(q, at) : null; if (read) readings.push({ name: citeName(name), ...read }); return read; };
   const found = CITATION.exec(q), sign = q.indexOf("§");
   if (found) add(found[1], sign);  // a name holds no §, so the first § is the citation's
@@ -464,10 +484,15 @@ async function staticCite(q) {
   const docs = await documents();
   const names = docs.rows.map(r => citeNames(r[1], r[2], r[3], r[4]));
   let matched = [], read = readings[0];
-  for (const reading of readings) {
-    const written = reading.name.endsWith("s") ? [reading.name, reading.name.slice(0, -1)] : [reading.name];  // "matlovens § 7" is read as "matloven" when no name has the s
-    const forms = [...written, ...written.flatMap(citeSpellings)];
-    for (const [asked, rank] of [...forms.flatMap(a => [[a, 0], [a, 1]]), ...forms.map(a => [a, 2])])
+  const forms = name => {  // "matlovens § 7" is read as "matloven" when no name has the s
+    const written = name.endsWith("s") ? [name, name.slice(0, -1)] : [name];
+    return [...written, ...written.flatMap(citeSpellings)];
+  };
+  const asTyped = name => [...forms(name).flatMap(a => [[a, 0], [a, 1]]), ...forms(name).map(a => [a, 2])];
+  // Last, when no reading has a document: the name without its "mm", against titles that end so (match_without_ending in Python).
+  const withoutEnding = name => { const short = name.replace(CITE_AND_MORE, ""); return short === name ? [] : forms(short).map(a => [a, 2]); };
+  for (const [reading, tried] of [asTyped, withoutEnding].flatMap(way => readings.map(r => [r, way(r.name)]))) {
+    for (const [asked, rank] of tried)
       if (!matched.length) matched = docs.rows.filter((r, i) => names[i][rank].has(asked));
     if (matched.length) { read = reading; break; }
   }
@@ -537,7 +562,7 @@ async function staticApi(path, params) {
   if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(missing("Dette bygget har ingen skjemaer")), params); return envelope(rows, "forms_list", page); }
   if (parts[0] === "link-status") {  // what the outside links answered when they were last asked; the page itself asks for those it says something of
     if (!(await file("build.json")).has_link_status) throw new Error("Dette bygget har ingen kontroll av lenkene");
-    const rows = params.verdict === "noted" ? await file("links_noted.json") : (await file("link_status.json")).filter(r => !params.verdict || r.verdict === params.verdict);
+    const rows = params.verdict === "noted" ? await file("links_noted.json") : (await linkStatusRows()).filter(r => !params.verdict || r.verdict === params.verdict);
     const [shown, page] = paged(rows, params);
     return envelope(shown, "link_status", page);
   }
@@ -692,6 +717,9 @@ async function staticApi(path, params) {
   if (parts[0] === "state-budget") {  // spending and income of the state by chapter and post, this year and the next
     return envelope(await file("state_budget.json").catch(missing("Dette bygget har ikke statsbudsjettet")), "state_budget");
   }
+  if (parts[0] === "reference-series") {  // oil and gas, and electricity, year by year, with the publishers' own forecasts
+    return envelope(await file("reference_series.json").catch(missing("Dette bygget har ikke tallene for olje, gass og strøm")), "reference_series");
+  }
   if (parts[0] === "service-use") {  // who uses each service, by age, what one costs, and the hours worked in the country
     return envelope(await file("service_use.json").catch(missing("Dette bygget har ikke brukerne av tjenestene etter alder")), "service_use");
   }
@@ -717,11 +745,12 @@ async function staticApi(path, params) {
   }
   if (parts[0] === "consequences") {  // what rests on some sections, or on a whole law or regulation, if it is changed (ogl_publish.consequence)
     if (Boolean(params.sections) === Boolean(params.document)) throw new Error("Oppgi enten paragrafer eller et dokument");
-    const known = (await file("section_services.json").catch(missing("Dette bygget har ingen tjenester ved paragrafene"))).services, held = {}, sections = [], places = new Set();
-    const take = (doc, ids) => { const mine = new Set(ids); Object.assign(held, doc.affected || {}); sections.push(...ids); for (const r of doc.referred_by) if (r[0] === "HENVISER_TIL" && mine.has(r[4])) places.add(r[2] || r[1]); };
+    const known = (await file("section_services.json").catch(missing("Dette bygget har ingen tjenester ved paragrafene"))).services, held = {}, sections = [], places = new Set(), documents = new Set(), whole = Boolean(params.document);
+    const take = (doc, ids) => { const mine = new Set(ids), own = doc.document.id; documents.add(own); Object.assign(held, doc.affected || {}); sections.push(...ids);
+      for (const r of doc.referred_by) if (r[0] === "HENVISER_TIL" && (whole ? r[1] !== own : mine.has(r[4]))) places.add(r[2] || r[1]); };
     if (params.document) { const doc = await documentFileByName(params.document); take(doc, doc.sections.map(s => s.id)); }
     else for (const id of new Set(params.sections.split(",").filter(Boolean))) take((await documentOfSection(id))[0], [id]);
-    return envelope(restTogether(held, sections, places, known), "consequences");
+    return envelope(restTogether(held, sections, places, known, [...documents], whole), "consequences");
   }
   if (parts[0] === "kommune-spending") {  // each kommune's net expenditure on some KOSTRA functions together
     const all = await file("kommune_spending.json").catch(missing("Dette bygget har ikke hver kommunes utgifter")), functions = [...new Set(String(params.functions || "").split(",").filter(Boolean))];

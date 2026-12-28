@@ -111,7 +111,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         acts = ", ".join(("vedtak ført hos Lovdata som " if row["kind"] == "law" and a.startswith("forskrift/") else "") + _act(a) for a in row["acts"])
         words = [f"{KIND.get(row['kind'], row['kind'])}. Siste endring gjelder fra {_day(row['in_force'])}, ved {acts}."]
         words.append(f"{row['referred_by_others']} henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det."
-                     if row["referred_by_others"] else "Ingen andre dokumenter viser til det i datagrunnlaget.")
+                     if row["referred_by_others"] else "Ingen andre dokumenter viser til det i dataene våre.")
         if with_sections and row["kind"] == "law":
             changed = _changed(db, row["document_id"], row["act_ids"])
             words.append(f"Lovdatas noter nevner endringen under {len(changed)} {'paragraf' if len(changed) == 1 else 'paragrafer'}: {_named([section_head(c['number']) for c in changed])}."

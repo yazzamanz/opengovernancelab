@@ -823,6 +823,7 @@ NO_SUCH_TABLE = (
     "/v1/ministry-texts",
     "/v1/notice-texts",
     "/v1/outdated-references",
+    "/v1/reference-series",
     "/v1/role-briefs",
     "/v1/rule-faults",
     "/v1/scenario-laws",
@@ -2261,7 +2262,7 @@ def test_the_changed_sections_are_counted_the_way_the_changes_step_counted_them(
     rows = build.rows("changed_section")
     assert sum(r["sections_naming_the_act"] for r in build.rows("document_change")) == len(rows) == 1
     assert build.notes["changed_sections"]["law"]["documents_whose_last_change_names_no_section"] == 0
-    assert all(c["passed"] for c in build.checks if c["check"].startswith("changed sections:")) and sum(1 for c in build.checks if c["check"].startswith("changed sections:")) == 5
+    assert all(c["passed"] for c in build.checks if c["check"].startswith("changed sections:")) and sum(1 for c in build.checks if c["check"].startswith("changed sections:")) == 6
     assert {"forms", "form_links", "service_types", "kommune_duties"} <= set(build.tables["changed_section"].sources)
 
 

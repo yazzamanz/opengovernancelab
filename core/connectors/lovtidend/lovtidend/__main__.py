@@ -26,6 +26,7 @@ reads the regulations that set a law in force, and writes ``in_force_decrees.jso
     python -m lovtidend repeals --pack … --pack … --out data/derived/lovtidend
 
 reads which laws and regulations each act says it repeals whole, and writes ``repeals.jsonl`` and ``repeals.manifest.json``.
+From the same files it writes ``announcements.jsonl``: the day each act was announced, and what it says takes effect at once ("trer i kraft straks").
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 a pack could not be read (nothing is written).
@@ -277,10 +278,10 @@ def run_in_force(out: Path, packs: list[Path], retrieved_at: str | None = None) 
 
 def run_repeals(out: Path, packs: list[Path], retrieved_at: str | None = None) -> dict:
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
-    rows, pack_facts = [], []
+    rows, pack_facts, announced = [], [], []
     for pack in packs:
         try:
-            built, facts = repeals.build(pack, retrieved_at)
+            built, facts = repeals.build(pack, retrieved_at, announced)
         except (tarfile.TarError, EOFError) as error:
             raise records.PackError(f"{pack} is not a readable pack: {type(error).__name__}: {error}") from error
         rows += built
@@ -296,13 +297,22 @@ def run_repeals(out: Path, packs: list[Path], retrieved_at: str | None = None) -
     out.mkdir(parents=True, exist_ok=True)
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows).encode()
     (out / "repeals.jsonl").write_bytes(body)
+    # The same act can stand in two files. When they do not say the same, neither is used.
+    acts: dict[str, dict] = {}
+    for record in announced:
+        if acts.setdefault(record["act"], record) != record:
+            acts[record["act"]] = {**record, "announced": None, "at_once": []}
+    announced_body = "".join(json.dumps(acts[act], ensure_ascii=False, sort_keys=True) + "\n" for act in sorted(acts)).encode()
+    (out / "announcements.jsonl").write_bytes(announced_body)
     manifest = {
         "connector": "lovtidend", "connector_version": __version__, "retrieved_at": retrieved_at, "packs": pack_facts,
         "repeals": len(rows), "documents_repealed": len({r["document"] for r in rows}), "acts": len({r["act"] for r in rows}),
         "by_how": dict(sorted(Counter(r["how"] for r in rows).items())),
+        "announcements": len(acts), "acts_that_say_at_once": sum(bool(r["at_once"]) for r in acts.values()),
         "coverage_note": "Read from Lovdata's markings and from the words of each act. A document without a record is not thereby in force, and a "
                          "record does not say that the repeal has taken effect. The packs begin in 2001.",
-        "licence": LICENCE, "outputs": {"repeals.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "licence": LICENCE, "outputs": {"repeals.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)},
+                                          "announcements.jsonl": {"sha256": hashlib.sha256(announced_body).hexdigest(), "bytes": len(announced_body)}},
         "failures": failures, "ok": not failures,
     }
     (out / "repeals.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")

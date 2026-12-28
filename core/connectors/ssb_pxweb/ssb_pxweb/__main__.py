@@ -47,7 +47,7 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, breakdown, catalogue, counts, country_figures, indicators, klass, population, production, pxweb, regions, service_use, simulation, state_services, together, topics, users
+from . import __version__, accounts, breakdown, catalogue, counts, country_figures, indicators, klass, population, production, pxweb, reference, regions, service_use, simulation, state_services, together, topics, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -254,7 +254,14 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     except SourceError as error:
         use_failed = str(error)
         print(f"[figures] no users of the services by age in this run: {error}", file=sys.stderr)
-    records = [*lines, *staff, *ages, *country, *start, *people, *used]
+    # And electricity year by year, for the reference series (issue #1120), on the same terms.
+    power, power_failed = [], None
+    try:
+        power = reference.read(retrieved_at, get)
+    except SourceError as error:
+        power_failed = str(error)
+        print(f"[figures] no series of electricity in this run: {error}", file=sys.stderr)
+    records = [*lines, *staff, *ages, *country, *start, *people, *used, *power]
     failures = []
     if len({r["id"] for r in records}) != len(records):
         failures.append("duplicate_ids")
@@ -268,7 +275,7 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     manifest = {
         "connector": "ssb_pxweb", "connector_version": __version__, "retrieved_at": retrieved_at, "records": len(records), "lines": len(state_services.SERIES), "lines_without_a_figure": empty,
         "newest_year_by_line": {r["line"]: max((y for y, v in r["years"].items() if v is not None), default=None) for r in lines}, "staff_units": len(staff), "ages": len(ages), "simulation_figures": len(start), "simulation_ages": len(people), "simulation_failed": simulation_failed,
-        "service_use": len(used), "service_use_failed": use_failed,
+        "service_use": len(used), "service_use_failed": use_failed, "reference_lines": len(power), "reference_failed": power_failed,
         "licence": population.LICENCE, "outputs": {STATE_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}}, "failures": failures, "ok": not failures,
     }
     out.mkdir(parents=True, exist_ok=True)

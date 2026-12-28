@@ -123,7 +123,7 @@ const twinTime = (() => {
   function missing() {
     const ahead = B > today + 1, waiting = waitingIn(A, ahead ? end : at());   // up to the day that is shown, as the rows are
     return [note("For forskrifter kjenner vi bare den siste endringen, og regler som er opphevet siden, er ikke med. Derfor ser eldre år roligere ut enn de var. At noe kom fra EU, vet vi bare for nye forskrifter.", show !== "lover" ? " At loven er endret, betyr ikke at tjenesten er det." : ""),
-      waiting ? note(number(waiting) + (waiting === 1 ? " vedtatt endring" : " vedtatte endringer") + (ahead ? "" : " fra perioden") + " er ikke med, for det er ikke bestemt når de begynner å gjelde. ", link("lovendringer", "Se dem under Lovendringer"), ".") : null, note("Kilde: Lovdatas åpne filer per " + day(toIso(today)) + ".")].filter(Boolean);
+      waiting ? note(number(waiting) + (waiting === 1 ? " vedtatt endring" : " vedtatte endringer") + (ahead ? "" : " fra perioden") + " er ikke med, for det er ikke bestemt når de begynner å gjelde. ", link("lovendringer", "Se dem under Lovendringer"), ".") : null, note("Kilde: Lovdatas åpne filer, der den nyeste er per " + day(toIso(today)) + ".")].filter(Boolean);
   }
   // Under the picture, when the money is chosen: what the year's figures are not. The figures themselves stand in the picture.
   function moneyNotes() {

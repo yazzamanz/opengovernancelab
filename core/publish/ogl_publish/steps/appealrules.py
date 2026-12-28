@@ -5,7 +5,8 @@ regulation a service rests on. A language model read what the act says about com
 act's own words it rests on. Two lines have the general rule in forvaltningsloven, one for kommuner and one for the state.
 
 **The step puts the lines on the services.** A service gets the rules of every act its sections stand in. A rule can be for some sections of
-the act only, or for a named service; a rule for no section in particular is for the sections no other rule of the act took.
+the act only, or for a named service; a rule for no section in particular is for the sections no other rule of the act took. When a service gets
+two rules of one act with different answers, each must say which decisions it is for (``about_nb``), or the build stops: a reader cannot choose between two blocks with the same heading (issue #1086).
 
 **Three things an answer can be:**
 
@@ -38,7 +39,7 @@ from bs4 import BeautifulSoup
 from ogl_ontology.services import basis_document
 
 from ..build import Build
-from ..modeltext import Sources, marking_faults
+from ..modeltext import Sources, is_day, marking_faults
 from ..rulefaults import plain, stands_in
 from ..tables import Column, Table
 from .euacts import _members
@@ -52,7 +53,7 @@ PARTS = ("body", "deadline", "send_to")
 OWN, GENERAL, UNREAD = "own", "general", "unread"
 REASONS = ("not_read", "words_changed", "section_not_read", "outdated_reference", "no_section")
 FIELDS = {"id", "kind", "written_on", "generated_by", "review_status", "document", "general", "read_sections", "rules"}
-RULE_FIELDS = {"levels", "sections", "services", "adds", "about_nb", "no_appeal", *NOTES, *PARTS}
+RULE_FIELDS = {"levels", "sections", "services", "adds", "about_nb", "written_on", "no_appeal", *NOTES, *PARTS}   # written_on: the day of a rule written later than its line
 SOURCE_FIELDS = {"publisher", "title", "url", "last_changed", "read_on"}
 GENERAL_LAW = "LOV-1967-02-10"
 FEW_GONE = 5
@@ -101,6 +102,8 @@ def line_faults(lines: Iterable[Mapping[str, Any]]) -> list[tuple[str, str]]:
         seen[(x["document"], x["general"])] += 1
         if not x["rules"] or any(not set(r) <= RULE_FIELDS or not r.get("levels") or not set(r["levels"]) <= set(LEVELS) for r in x["rules"]):
             faults.append((name, "a rule has a field that is not known, or does not say whether it is for the kommuner or the state"))
+        elif any("written_on" in r and not is_day(r["written_on"]) for r in x["rules"]):
+            faults.append((name, "a rule has a day that is not a day"))
         elif any(_answer_faults(r[k]) for r in x["rules"] for k in (*PARTS, "no_appeal", *NOTES) if k in r):
             faults.append((name, "an answer has no sentence, or not the words it rests on"))
         elif any("no_appeal" in r and any(k in r for k in PARTS) for r in x["rules"]):
@@ -220,6 +223,12 @@ def _merged(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return list(kept.values())
 
 
+def not_told_apart(rows: Iterable[Mapping[str, Any]]) -> list[tuple[str, str, str]]:
+    """The service, the act and ``about`` where two rules of a service are for the same act and nothing says which decisions each is for."""
+    seen = Counter((r["service_type_id"], d, r["about"] or "") for r in rows for d in r["document_ids"])
+    return sorted(key for key, n in seen.items() if n > 1)
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     lines = drafts_of(build, KIND)
     if not lines or "service_type" not in build.tables:
@@ -247,18 +256,20 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 found.append(nothing("not_read", [document]))
             new = law.new_sections(document, line) if rules else []
             for r in rules:
+                written_on = r.get("written_on", line["written_on"])
                 rest = {k: unread("section_not_read", new) for k in PARTS} if new else general[level]
                 no = law.answer(r["no_appeal"]) if "no_appeal" in r else None
                 if no and no["state"] == UNREAD:   # what took the right to complain away is gone: nobody can say what holds
                     no, r = None, {"about_nb": r.get("about_nb"), **{k: r["no_appeal"] for k in PARTS}}
                 found.append({"document_ids": [document], "about": r.get("about_nb"), "no_appeal": no, **{k: law.answer(r[k]) if k in r else None for k in NOTES}, **{k: None if no else law.answer(r[k]) if k in r else rest[k] for k in PARTS},
-                              **{k: line[k] for k in marks}})
+                              **{k: line[k] for k in marks}, "written_on": written_on})
         merged = _merged(found or [nothing("no_section", [])])
         rows += [{"service_type_id": t["id"], "ordinal": n, **r} for n, r in enumerate(merged, start=1)]
         states = {a["state"] for r in merged for a in (*(r[k] for k in PARTS), r["no_appeal"]) if a}
         counted[(level, "unread" if states == {UNREAD} else "partly" if UNREAD in states else "read")] += 1
         counted[(level, "own")] += OWN in states
     build.add(replace(SERVICE_TYPE_APPEAL, sources=sources_of(build, SERVICE_TYPE_APPEAL, KIND)), rows)
+    build.check_none("appeal rules: two rules of one act for a service each say which decisions they are for", not_told_apart(rows))
     build.check_none(MARKS_HELD_BY[TABLE_NAME], [r["service_type_id"] for r in rows if r["review_status"] != "unreviewed" or not r["written_on"] or not all(r["generated_by"].get(k) for k in ("model", "version"))])
     # An act that is changed takes its words away. Many gone at once is not changed acts but a file read wrongly.
     build.check("appeal rules: the words the answers rest on stand in this build's law", len(law.failed) <= max(FEW_GONE, len(lines) // 5), f"{len(law.failed)} places are not there: {sorted(map(str, law.failed))[:5]}")

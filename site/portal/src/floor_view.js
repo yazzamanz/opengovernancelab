@@ -104,13 +104,13 @@ const floorPage = (() => {
     }
     const against = p => el("p", { class: "soft" }, "Imot: " + p.row.against, p.row.links.length ? [" Bakgrunn: ", sources(p.row.links)] : null, p.row.laws.map(l => [" ", place(l), "."]));
     const place = l => l.section_id ? link("section/" + enc(l.section_id), l.title) : outside(l.url, l.title);
-    function card(p) {
+    function card(p, level = "h4") {
       const costs = [of(p, "units") ? `${nf(of(p, "units") * 1000)} boenheter, ${nf(of(p, "units") * (S[term].unit + of(p, "extra")))} mrd. kr til sammen` : "", of(p, "once") ? nf(of(p, "once"), 1) + " mrd. kr å sette i gang" : "", of(p, "year") ? nf(of(p, "year"), 1) + " mrd. kr i året" : "", of(p, "people") ? nf(of(p, "people") * 1000) + " folk" + (p.homes ? " mens de settes opp" : "") : "", p.fills ? "folk og penger følger behovet" : "virker fullt etter " + nf((of(p, "wait") + (of(p, "ramp") || 1)) * 4) + " år"].filter(Boolean);
       const does = p.does().map(([what, on, key]) => what === "lack" ? `${need(on).title}: ${folk(v(key))} færre ${need(on).lacks || "mangler det"}` : what === "supply" ? need(on).supply && `${need(on).title}: ${nf(v(key))} prosentpoeng mer ${need(on).supply}` : what === "less" ? `${need(on).title}: ${nf(v(key) * 1000)} færre nye folk trengs hver periode` : `${nf(v(key))} prosent billigere drift av «${project(on).row.title}»`);
       if (of(p, "eases")) does.push(`Omsorg: ${nf(of(p, "eases") * of(p, "units"))} færre årsverk når alle står klare`);
       if (of(p, "save")) does.push(`Huset blir ${nf(of(p, "save"))} prosent billigere`);
       if (of(p, "grow")) does.push(`Verdiene vokser ${nf(of(p, "grow"), 2)} prosentpoeng mer i året`);
-      return el("li", { class: plan[p.id] <= term ? "on" : null }, el("h4", {}, p.row.title), p.sort || p.research ? el("p", { class: "soft" }, [p.sort, p.research ? "kan slå feil" : ""].filter(Boolean).join(" · ")) : null, el("p", {}, p.row.text), does.filter(Boolean).map(x => el("p", {}, x)), el("p", { class: "soft" }, capital(costs.join(" · "))), against(p), starter(p));
+      return el("li", { class: plan[p.id] <= term ? "on" : null }, el(level, {}, p.row.title), p.sort || p.research ? el("p", { class: "soft" }, [p.sort, p.research ? "kan slå feil" : ""].filter(Boolean).join(" · ")) : null, el("p", {}, p.row.text), does.filter(Boolean).map(x => el("p", {}, x)), el("p", { class: "soft" }, capital(costs.join(" · "))), against(p), starter(p));
     }
     const lever = (id, more) => { const p = project(id); return el("li", { class: plan[id] <= term ? "on" : null }, el("h4", {}, p.row.title), el("p", {}, p.row.text), el("p", {}, more), against(p), starter(p)); };
     // One assumption that matters right here, to change where it is used. The same field stands among the assumptions.
@@ -159,8 +159,8 @@ const floorPage = (() => {
     }
     function choices() {
       const free = term < TERMS;
-      fill(part.floor, el("h3", {}, "Tett gulvet, ett prosjekt om gangen"), ai(), el("ul", { class: "fl-cards" }, PROJECTS.filter(p => p.layer === "floor" && !APART.includes(p.id)).map(card)));
-      fill(part.top, el("h2", {}, "Bygg oppå"), ai(), el("p", {}, "Dette gjør landet rikere eller livet bedre, men det tetter ingen hull. Voksende bedrifter gir likevel penger som gulvet kan bruke senere."), el("ul", { class: "fl-cards" }, PROJECTS.filter(p => p.layer === "top").map(card)));
+      fill(part.floor, el("h3", {}, "Tett gulvet, ett prosjekt om gangen"), ai(), el("ul", { class: "fl-cards" }, PROJECTS.filter(p => p.layer === "floor" && !APART.includes(p.id)).map(x => card(x))));
+      fill(part.top, el("h2", {}, "Bygg oppå"), ai(), el("p", {}, "Dette gjør landet rikere eller livet bedre, men det tetter ingen hull. Voksende bedrifter gir likevel penger som gulvet kan bruke senere."), el("ul", { class: "fl-cards" }, PROJECTS.filter(p => p.layer === "top").map(x => card(x, "h3"))));
       for (const k of ["homes", "floor", "top"]) part[k].hidden = !free;
       fill(next, free ? `Gå fire år fram, til ${YEARS[term + 1]}` : "Spill en gang til fra " + YEARS[0]);
     }

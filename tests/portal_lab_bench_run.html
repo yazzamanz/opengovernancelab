@@ -7,7 +7,7 @@ const press = text => { const b = every("#view button").find(x => words(x).start
 const tell = (field, value) => { field.value = value; field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true })); };
 const tools = {}, open = async () => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + "#LAB"; document.body.append(frame); frame.contentDocument; }); await wait(() => at(".lab-map .lab-heart"), "the map"); await wait(() => !words(at(".lab-sum")).includes("henter"), "the texts"); };
 const copied = async text => { let got = null; Object.defineProperty(frame.contentWindow.navigator, "clipboard", { configurable: true, value: { writeText: t => { got = t; return Promise.resolve(); } } }); press(text); await wait(() => got !== null, "the copy of " + text); return got; };
-const now = () => ({ sum: words(at(".lab-sum")), effects: every(".lab-effects li").map(words), chips: every(".lab-chip").map(b => b.getAttribute("aria-label")), tries: every(".lab-tries button[aria-pressed]").map(words), wide: frame.contentDocument.documentElement.scrollWidth });
+const now = () => ({ sum: words(at(".lab-sum")), effects: every(".lab-effects li").map(words), chips: every(".lab-chip").map(words), tries: every(".lab-tries button[aria-pressed]").map(words), wide: frame.contentDocument.documentElement.scrollWidth });
 async function run() {
   localStorage.clear();
   await open(); out.fresh = now();

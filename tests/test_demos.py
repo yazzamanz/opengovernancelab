@@ -76,8 +76,9 @@ def test_the_page_says_first_and_without_script_that_it_is_a_demo(folder: Path):
     page, tags = markup(folder)
     after = page[page.index("<body"):]
     first = Markup(after).tags[1]
-    assert first[0] == "div" and "demo-band" in (first[1].get("class") or "").split() and first[1].get("role") == "note"
-    words = " ".join(re.sub(r"<[^>]+>", " ", after[:after.index("</div>")]).split())
+    # A landmark of its own, so that no text on the page lies outside one (issue #1046).
+    assert first[0] == "aside" and "demo-band" in (first[1].get("class") or "").split() and first[1].get("aria-label") == "Dette er en demo"
+    words = " ".join(re.sub(r"<[^>]+>", " ", after[:after.index("</aside>")]).split())
     assert BAND in words and NOT_CHECKED in words
     assert re.search(r"<title>Demo: \S", page) and ("html", {"lang": "nb"}) in tags
     assert any(tag == "meta" and a.get("name") == "robots" and "noindex" in (a.get("content") or "") for tag, a in tags)

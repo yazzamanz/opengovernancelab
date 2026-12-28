@@ -26,7 +26,7 @@ from typing import Any
 
 from public_services.http import Refused, SourceError
 
-from . import accounts, breakdown, counts, country_figures, indicators, production, pxweb, service_use, simulation, state_services, topics, users
+from . import accounts, breakdown, counts, country_figures, indicators, production, pxweb, reference, service_use, simulation, state_services, topics, users
 
 A_MINUTE, QUESTIONS_A_MINUTE = 61.0, 30   # what SSB's guide states, and a second more
 LONGEST_SHARED = 3600.0
@@ -39,7 +39,7 @@ Question = tuple[str, Mapping[str, Codes]]
 
 def wanted() -> list[Question]:
     """What the six commands of the build ask SSB for, but for ``population``: its questions are as large as SSB allows already."""
-    return [question for module in (users, accounts, topics, production, counts, breakdown, state_services, country_figures, simulation, service_use) for question in module.questions()] + users.questions(indicators.TABLES)
+    return [question for module in (users, accounts, topics, production, counts, breakdown, state_services, country_figures, simulation, service_use, reference) for question in module.questions()] + users.questions(indicators.TABLES)
 
 
 class Pace:
@@ -135,7 +135,9 @@ def part(dataset: Mapping[str, Any], selection: Mapping[str, Codes]) -> dict[str
     return {
         **dataset, "size": [len(codes) for codes in picked], "value": [dataset["value"][at] for at in places],
         "status": {str(n): marks[at] for n, at in enumerate(places) if at in marks},
-        "dimension": {name: {**dataset["dimension"][name], "category": {"index": {code: n for n, code in enumerate(codes)}, "label": {code: names[code] for code in codes if code in names}}}
+        "dimension": {name: {**dataset["dimension"][name], "category": {
+            "index": {code: n for n, code in enumerate(codes)}, "label": {code: names[code] for code in codes if code in names},
+            **({"unit": {code: units[code] for code in codes if code in units}} if (units := dataset["dimension"][name]["category"].get("unit")) else {})}}
                       for name, codes in zip(dataset["id"], picked) for names in [pxweb.labels(dataset, name)]},
     }
 

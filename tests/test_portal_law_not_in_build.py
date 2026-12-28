@@ -24,7 +24,7 @@ def cite(name, numbers=("4-5",), chapters=()):
 def test_a_law_that_is_not_in_the_build_is_said_so_in_plain_words():
     block = render(BLOCK, cite("barnevernloven"))
     said = text(block)
-    assert said.startswith("«barnevernloven» er ikke i datagrunnlaget.")
+    assert said.startswith("«barnevernloven» er ikke i dataene våre.")
     assert "fra Lovdatas samling av gjeldende regelverk" in said
     assert "som gjelder nå" not in said and "i gjeldende lover" not in said, "the data also holds laws that are passed and not in force (QA on PR 408)"
     assert "siden kan ikke si hvor bestemmelsen står nå" in said
@@ -48,7 +48,7 @@ def test_the_reader_is_given_a_search_among_the_names_and_nothing_is_chosen_for_
 @pytest.mark.parametrize("name", ["barnevernloven", "opplæringslova", "lov om barneverntjenester", "byggesaksforskriften", "forskrift om byggesak", "LOV-1992-07-17-100",
                                   "plan- og bygningsloven", "helse- og omsorgstjenesteloven", "fantasi- og tullloven", "lov om sosiale tjenester"])
 def test_a_name_that_reads_as_a_laws_or_a_regulations_gets_the_words(name):
-    assert "er ikke i datagrunnlaget" in text(render(BLOCK, cite(name)))
+    assert "er ikke i dataene våre" in text(render(BLOCK, cite(name)))
 
 
 @pytest.mark.parametrize("name", ["barnehage", "en setning med", "kommunen skal etter", "", None,
@@ -72,7 +72,7 @@ def test_a_regulation_is_called_a_regulation():
 def test_an_id_is_answered_as_an_id_with_no_search_for_a_name():
     block = render(BLOCK, cite("lov-1992-07-17-100"))
     said = text(block)
-    assert said.startswith("«LOV-1992-07-17-100» er ikke i datagrunnlaget.") and "Ingen lov eller forskrift med denne id-en er i samlingen." in said
+    assert said.startswith("«LOV-1992-07-17-100» er ikke i dataene våre.") and "Ingen lov eller forskrift med denne id-en er i samlingen." in said
     assert "kan hete noe annet" not in said and find(block, "a") == []
     # An id that is not there may be mistyped or a local regulation; the page does not lean towards "repealed" (QA on PR 408).
     assert "Den kan være skrevet feil, være en lokal forskrift, eller være opphevet eller avløst." in said
@@ -86,14 +86,14 @@ def test_the_search_among_names_is_never_a_search_for_everything():
 
 def test_a_name_without_a_section_or_a_chapter_gets_nothing_and_a_chapter_alone_is_enough():
     assert render(BLOCK, cite("barnevernloven", numbers=()))["tag"] == "nothing"
-    assert "er ikke i datagrunnlaget" in text(render(BLOCK, cite("barnevernloven", numbers=(), chapters=("4",))))
+    assert "er ikke i dataene våre" in text(render(BLOCK, cite("barnevernloven", numbers=(), chapters=("4",))))
 
 
 def test_a_law_that_is_in_the_build_is_answered_as_before():
     found = {**cite("matloven", ("7",)), "documents": [{"id": "law:2003-12-19-124", "kind": "law", "title": "Lov om matproduksjon", "short_title": "Matloven", "in_force_state": "in_force", "in_force_next": None}],
              "sections": [{"id": "section:2003-12-19-124:p7", "document_id": "law:2003-12-19-124", "number": "7", "title": "Tittel", "status": "in_force",
                            "document_title": "Lov om matproduksjon", "document_short_title": "Matloven", "document_in_force_state": "in_force", "document_in_force_next": None}]}
-    assert "er ikke i datagrunnlaget" not in text(render(BLOCK, found))
+    assert "er ikke i dataene våre" not in text(render(BLOCK, found))
 
 
 # --- a law that is in the data is never said not to be (QA on PR 408, round 4) --------------------------------------

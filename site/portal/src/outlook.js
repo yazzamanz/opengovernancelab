@@ -53,7 +53,7 @@ function amountWords(x) {
 function causesOf(m, st) {   // the service that adds or takes most, then those who carry
   const { alt, year } = st, byLoad = LOADS.map(l => ({ l, d: m.costOf(l.id, alt, year) - m.costOf(l.id, alt, m.now) })), all = m.total(alt, m.now), out = [];
   const most = byLoad.reduce((x, y) => Math.abs(y.d) > Math.abs(x.d) ? y : x);
-  const who = { eldre: "over 80 år", skole: "skolebarn", barnehage: "barnehagebarn", helse: "barn og unge" }[most.l.id];
+  const who = { eldre: "på 80 år og eldre", skole: "skolebarn", barnehage: "barnehagebarn", helse: "barn og unge" }[most.l.id];
   if (Math.abs(most.d) / all >= .02) out.push([most.d > 0 ? 1 : -1, (most.d > 0 ? "Flere " : "Færre ") + who]);
   const w = m.change("19-66", alt, year); out.push(Math.abs(w) < .02 ? [0, "Omtrent like mange i arbeidsfør alder"] : [w > 0 ? 1 : -1, (w > 0 ? "Flere" : "Færre") + " i arbeidsfør alder"]);
   return out;
@@ -89,7 +89,7 @@ function watchOf(m) {
   if (b && b.maintenance_per_m2_without_oslo && b.maintenance_per_m2 < b.maintenance_per_m2_without_oslo / 2) low = { order: m.now, weight: .5, title: `Vedlikehold av bygg: ${nf(b.maintenance_per_m2)} kroner per kvadratmeter her, ${nf(b.maintenance_per_m2_without_oslo)} i landet uten Oslo`, text: `Gjelder byggene kommunen eide i ${b.year}. Vi har satt grensen for å varsle på halvparten av tallet for landet uten Oslo.${jump ? ` Arealet kommunen har rapportert til SSB, gikk fra ${nf(jump.before)} kvadratmeter i ${jump.from} til ${nf(jump.after)} i ${jump.to}. Da kan tallet endre seg uten at dere bruker mer eller mindre. Sjekk arealet dere har rapportert.` : ""}`, source: ["https://www.ssb.no/statbank/table/12051", "SSB, tabell 12051"], also: jump ? ["https://www.ssb.no/statbank/table/11906", "tabell 11906"] : null, mini: { a: b.maintenance_per_m2_without_oslo, b: b.maintenance_per_m2, la: "uten Oslo", lb: "her" }, to: ["k-bygg", "Se byggene"] };
   if (!m.ok) return [...out, ...(low ? [low] : [])].sort((x, y) => y.weight - x.weight);
   const old = first("80+", [[2030, .2], [2040, .5]]);
-  if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
+  if (old) add(old.y, old.w, { title: "Mange flere på 80 år og eldre", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
   const fewer = first("19-66", [[2030, -.03], [2040, -.05]]);
   if (fewer) add(fewer.y, fewer.w, { title: "Færre i arbeidsfør alder", text: "Tallet på innbyggere fra 19 til 66 år går ned. Det er dem bakken deler på.", mini: people("19-66", fewer.y), to: ["k-folk", "Se innbyggerne"] });
   const more = first("19-66", [[2030, .03], [2040, .05]]);
@@ -193,7 +193,7 @@ function carryPart(m, st, W) {   // how many of working age stand behind each pe
     for (let i = 0; i < n; i++) { const x = 62 + gap * (i + .5), part = Math.max(0, Math.min(1, v - i)), id = "k-c" + words.replace(/\W/g, "") + i; g.append(person(x, h + 2, h, "var(--bg)", { stroke: "var(--ghost)", "stroke-width": 60 / h }));   // an outline: told apart from a filled one, and seen on the page
       if (part > .02) g.append(s("clipPath", { id }, s("rect", { x: x - h * .22, y: 0, width: h * .44 * part, height: h + 6 })), s("g", { "clip-path": `url(#${id})` }, person(x, h + 2, h, "var(--ridge)"))); }
     return el("div", {}, el("p", { class: "lab" }, words), g); };
-  return [el("h3", {}, b < a - .3 ? "Færre å dele på for hver over 80" : b > a + .3 ? "Flere å dele på for hver over 80" : "Omtrent like mange å dele på"), row(a, "I dag"), row(b, "I " + st.year), el("div", { class: "o-key" }, el("span", {}, "Én med stokk er én på 80 år eller mer. De andre er 19–66 år."))];
+  return [el("h3", {}, b < a - .3 ? "Færre å dele på for hver på 80 år og eldre" : b > a + .3 ? "Flere å dele på for hver på 80 år og eldre" : "Omtrent like mange å dele på"), row(a, "I dag"), row(b, "I " + st.year), el("div", { class: "o-key" }, el("span", {}, "Én med stokk er én på 80 år eller mer. De andre er 19–66 år."))];
 }
 function peoplePart(m, st, W) {   // each age group against today
   const top = Math.max(.3, ...AGES.flatMap(([g]) => Object.keys(ALTS).flatMap(a => AHEAD.map(y => Math.abs(m.change(g, a, y) || 0))))), lowest = Math.min(-.1, ...AGES.flatMap(([g]) => Object.keys(ALTS).flatMap(a => AHEAD.map(y => m.change(g, a, y) || 0))));
@@ -249,7 +249,7 @@ const countryKey = () => el("span", { class: "not-in-note" }, s("svg", { width: 
 function tablePart(m, st) {
   const levers = LOADS.filter(l => st.lever[l.id]).map(l => `${l.name.toLowerCase()} ${sign(st.lever[l.id])} % per innbygger`).join(", ");
   return el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Tallene bak bildet" }, el("table", { class: "figures" }, el("caption", {}, "Endring fra i dag, i prosent. " + ALTS[st.alt][1][0].toUpperCase() + ALTS[st.alt][1].slice(1) + (levers ? ", med dine endringer: " + levers + "." : ", uendrede tjenester.")),
-    el("thead", {}, el("tr", {}, ["", ...AHEAD].map(h => el("th", { scope: "col" }, String(h))))), el("tbody", {}, [["Det tjenestene tar", y => m.total(st.alt, y, st.lever) / m.total(st.alt, m.now) - 1], ["Folk i arbeidsfør alder", y => m.change("19-66", st.alt, y)], ["Å bære for hver av dem", y => m.press(st.alt, y, st.lever)], ...Object.entries(ALTS).filter(([a]) => a !== st.alt).map(([a, w]) => [`Det samme, ${w[1]}`, y => m.press(a, y, st.lever)])].map(([w, f]) => el("tr", {}, el("th", { scope: "row" }, w), AHEAD.map(y => el("td", {}, sign(f(y) * 100) + " %")))))));
+    el("thead", {}, el("tr", {}, [el("td"), ...AHEAD.map(h => el("th", { scope: "col" }, String(h)))])), el("tbody", {}, [["Det tjenestene tar", y => m.total(st.alt, y, st.lever) / m.total(st.alt, m.now) - 1], ["Folk i arbeidsfør alder", y => m.change("19-66", st.alt, y)], ["Å bære for hver av dem", y => m.press(st.alt, y, st.lever)], ...Object.entries(ALTS).filter(([a]) => a !== st.alt).map(([a, w]) => [`Det samme, ${w[1]}`, y => m.press(a, y, st.lever)])].map(([w, f]) => el("tr", {}, el("th", { scope: "row" }, w), AHEAD.map(y => el("td", {}, sign(f(y) * 100) + " %")))))));
 }
 
 // ---- PAGE -------------------------------------------------------------------------------------------------------------------

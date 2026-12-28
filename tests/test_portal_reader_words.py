@@ -46,6 +46,20 @@ CASES = [
     ("kapII", "IIa", "IIa"),
     ("Delegering", "Delegering", "Delegering"),
     ("Vedlegg-til-punkt-11.-Instruks-f", "Vedlegg til punkt 11. Instruks for", "Vedlegg til punkt 11. Instruks for"),
+    # issue #1114: instruks 2013-08-23-1023, three sub-chapters under "4.": the "I" is the preposition, not a chapter I
+    ("kapI", "I akuttfasen av en hendelse", "I akuttfasen av en hendelse"), ("kapI", "I senfasen av en hendelse", "I senfasen av en hendelse"),
+    ("kapI", "I det løpende beredskapsarbeidet", "I det løpende beredskapsarbeidet"),
+    # a numeral I before a capital or a dash is still a numeral (forskrift 1974-03-15-4092 and 1975-03-04-1)
+    ("kapI", "I Tjenestepensjonene er ikke opptjent til samme tid", "Kapittel I Tjenestepensjonene er ikke opptjent til samme tid"),
+    ("kapI", "I – Innleiing.", "Kapittel I – Innleiing."), ("kapI", "I. Innledning", "Kapittel I. Innledning"),
+    # issue #1116: the numeral glued to the first word, as in Lovdata's packs of 28 December 2026
+    ("kap3", "3Delegering til Arbeids- og velferdsdirektoratet", "Kapittel 3 Delegering til Arbeids- og velferdsdirektoratet"),
+    ("kapII", "IIIkraftsettelse", "Kapittel II Ikraftsettelse"), ("kapXI", "XIInkurieopprettinger", "Kapittel XI Inkurieopprettinger"),
+    ("kapII", "IIDelegering til Integrerings- og mangfoldsdirektoratet", "Kapittel II Delegering til Integrerings- og mangfoldsdirektoratet"),
+    ("kapI", "IDelegering til statsforvalteren", "Kapittel I Delegering til statsforvalteren"),
+    ("kapV", "VIkrafttredelse. Overgangsregler.", "Kapittel V Ikrafttredelse. Overgangsregler."),
+    # a word in capitals after the numeral is not a glued word: one capital and one more is not enough (QA on PR 1126)
+    ("kapI", "IKT-sikkerhet", "IKT-sikkerhet"),
     # a part whose number is a bare figure, titled as a chapter: the title says what it is, with no "§" before it
     ("3", "Kapittel 3. Tilsyn", "Kapittel 3. Tilsyn"),
     # sections and articles are as before
@@ -251,7 +265,8 @@ def test_the_role_lists_name_a_chapter_by_its_title_and_its_numeral_once(tmp_pat
     done = subprocess.run(["node", str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-3000:]
     for role, said in json.loads(done.stdout).items():
-        assert "Avkjørselsforskriften Kapittel I" in said and "Avkjørselsforskriften Kapittel II" in said, role
+        # "Kapittel I" must not be found inside "Kapittel II": without it the utreder's list passed with a bare "Kapittel"
+        assert re.search(r"Avkjørselsforskriften Kapittel I(?!I)", said) and "Avkjørselsforskriften Kapittel II" in said, role
         assert "Kapittel II II" not in said and "Avkjørselsforskriften Art. 3" in said, role
 
 
@@ -262,3 +277,19 @@ def test_the_pages_that_have_a_sections_title_name_a_chapter_with_it():
     assert "name: sectionHeadWithTitle(s.number, s.title)" in explorer and "name: sectionHeadWithTitle(s.number, s.title)" in lab
     assert consequence.count("sectionHeadWithTitle(body.data.number, body.data.title)") == 2 and "sectionHead(body.data.number)" not in consequence
     assert 'docName(r.title, r.short_title) + " " + sectionNameWithTitle(r.number, r.section_title)' in lab   # the changed paragraphs on a kommune's page
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_the_labs_centre_box_and_the_trail_name_a_chapter_as_the_heading_does(tmp_path):
+    """QA on PR 1126: the box read "Kapittel II IIIkraftsettelse", and the trail "IIIkraftsettelse" over the right heading."""
+    explorer = (SRC / "explorer.js").read_text("utf-8")
+    helpers = "\n".join(re.search(rf"^const {name} = .*$", explorer, re.M).group(0) for name in ("short", "centreWords", "chapterWords"))
+    boxes = [("kapI", "I akuttfasen av en hendelse", "Kapittel I"), ("kap3", "3Delegering til Arbeids- og velferdsdirektoratet", "Kapittel 3"), ("7", "Krav", "§ 7")]
+    trail = [("kapII", "IIIkraftsettelse"), ("kapI", "I senfasen av en hendelse"), ("1", "1ste Kapitel. Lovens Virkekreds."), ("0", "Uten kapittel")]
+    script = tmp_path / "words.js"
+    script.write_text(_rule_from_core_js() + "\n" + helpers + "\nconst boxes = " + json.dumps(boxes) + ", trail = " + json.dumps(trail) + ";\n"
+                      "process.stdout.write(JSON.stringify([boxes.map(([n, t, name]) => centreWords(n, t, name, \"Loven\")), trail.map(([number, title]) => chapterWords({ number, title }))]));\n", "utf-8")
+    box, chapters = json.loads(subprocess.run(["node", str(script)], capture_output=True, text=True, check=True).stdout)
+    assert box == [["I akuttfasen av en hendelse", ""], ["Kapittel 3 Delegering til Arbeids- og velferdsdirektoratet", ""], ["§ 7", "Krav"]]
+    assert chapters == ["Kapittel II Ikraftsettelse", "I senfasen av en hendelse", "1ste Kapitel. Lovens Virkekreds.", "Uten kapittel"]
+    assert 'chapterWords(c)' in explorer and "centreWords(s.number, s.title, name, law)" in (SRC / "lab_view.js").read_text("utf-8")

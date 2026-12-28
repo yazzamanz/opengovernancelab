@@ -55,6 +55,7 @@ const MEASURED_APART = [
   { route: "service-types-stat", what: "statens tjenester i tjenesteoversikten", day: "2026-12-27", build: "b00fe3bc383e29b6f", faults: 0, open: 11, left: 0 },
   { route: "simnorge", what: "spillet SIM Norge", day: "2026-12-27", build: "b8c6e63d6f2ef5fac", faults: 0, open: 65, left: 0 },
   { route: "simnorge-gulvet", what: "SIM Norge med gulvet først", day: "2026-12-27", build: "b8c6e63d6f2ef5fac", faults: 0, open: 11, left: 0 },
+  { route: "simnorge-ressurser", what: "olje, gass og strøm for hvert år, med anslag", day: "2026-12-28", build: "b4628cad962f03566", faults: 0, open: 10159, left: 2 },
   { route: "slik-er-det-bygget", what: "siden om hvordan portalen er bygget", day: "2026-12-26", build: "b39f7a21ff02a8988", faults: 0, open: 11, left: 4 },
   { route: "utforsk-budsjett", what: "statsbudsjettet i Tvillingen", day: "2026-12-27", build: "b8bda842aed85e712", faults: 0, open: 96, left: 0 },
   { route: "utforsk-helse", what: "helsen og tryggheten vår i Tvillingen", day: "2026-12-27", build: "b8bda842aed85e712", faults: 0, open: 136, left: 0 },

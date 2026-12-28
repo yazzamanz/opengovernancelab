@@ -402,7 +402,7 @@ const simPage = (() => {
     }
     const results = () => { whatIf(); fill(part.summary, summary()); fill(part.questions, questions()); fill(part.checks, checks()); };
     const grounds = () => [
-      el("h2", {}, "Hva modellen bygger på"), el("h3", {}, "Treffer den det andre har regnet ut?"), part.checks,
+      el("h2", {}, "Hva modellen bygger på"), el("p", {}, link("simnorge/ressurser", "Olje, gass og strøm: før, nå og framover"), " viser tallene for hvert år, og hva Sokkeldirektoratet, Finansdepartementet, NVE og Statnett venter."), el("h3", {}, "Treffer den det andre har regnet ut?"), part.checks,
       el("details", { class: "servicegroup" }, el("summary", {}, "Tallene med kilde (" + data.figures.length + ")"), el("div", { class: "datatable" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, ["Tall", "Verdi", "År", "Hva slags tall", "Kilde"].map(h => el("th", { scope: "col" }, h)))),
         el("tbody", {}, data.figures.map(f => el("tr", {}, el("th", { scope: "row" }, f.title, f.how ? el("div", { class: "soft" }, f.how) : null, f.note ? el("div", { class: "soft" }, f.note) : null), el("td", { "data-head": "Verdi" }, value(f)), el("td", { "data-head": "År" }, f.year), el("td", { "data-head": "Hva slags tall" }, FIGURE_KIND[f.kind]), el("td", { "data-head": "Kilde" }, f.publisher + ": ", f.links.map((l, i) => [i ? " · " : "", outside(l.url, l.words)]), f.read_on ? " (lest " + day(f.read_on) + ")" : "")))))),
         el("h3", {}, "Regelen for hvor mye vi fisker"), Object.values(data.fish).map(f => el("p", {}, el("strong", {}, f.title + ": "), f.rule.text + " Regelen er fra " + f.rule.agreed + ". ", outside(f.rule.url, f.rule.publisher), " (lest " + day(f.rule.read_on) + ")")))];

@@ -161,7 +161,10 @@ def read_act(act: str, markup: str) -> list[dict[str, str]]:
     return list(out.values())
 
 
-def build(pack: Path, retrieved_at: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def build(pack: Path, retrieved_at: str, announced: list[dict[str, Any]] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """The repeals in one pack, and facts about it. ``announced`` is given one record for each act, read in the same pass (``atonce``)."""
+    from .atonce import read_act as read_announcement  # it uses ``blocks`` from this module
+
     checksum = records.sha256_of(pack)
     rows, files, unread = [], 0, []
     with tarfile.open(pack) as archive:
@@ -170,15 +173,19 @@ def build(pack: Path, retrieved_at: str) -> tuple[list[dict[str, Any]], dict[str
                 continue
             files += 1
             markup = archive.extractfile(member).read().decode("utf-8", "replace")
-            if "pphev" not in markup and "data-repeal-part" not in markup:
-                continue
+            repeals = "pphev" in markup or "data-repeal-part" in markup
             top = markup[: records.HEADER_BYTES]
-            field = {name: records._text(m.group(1)) if (m := records._FIELDS[name].search(top)) else None for name in ("legacyID", "title", "dateInForce")}
+            field = {name: records._text(m.group(1)) if (m := records._FIELDS[name].search(top)) else None for name in ("legacyID", "title", "dateInForce", "dateOfPublication")}
             legacy = records._LEGACY_RE.match(field["legacyID"] or "")
             if legacy is None:
-                unread.append(member.name)
+                if repeals:
+                    unread.append(member.name)
                 continue
             act = document_id("lov" if legacy.group(1) == "LOV" else "forskrift", legacy.group(2), legacy.group(3))
+            if announced is not None:
+                announced.append(read_announcement(act, field["dateOfPublication"], markup))
+            if not repeals:
+                continue
             for said in read_act(act, markup):
                 rows.append({
                     "type": "repeal", "id": "repeal:" + hashlib.sha256(f"{act}\n{said['document']}".encode()).hexdigest()[:20], "act": act, "act_title": field["title"], **said,

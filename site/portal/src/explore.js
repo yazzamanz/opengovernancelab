@@ -23,7 +23,7 @@ const exploreView = (() => {
   const TIMECOL = 1, UNDER = 6;   // where two of the table's columns stand: what was changed in the period, and how much stands under it
   let timeline = Promise.resolve();   // the time line is read last, and nothing waits for it
   let root = null, ready = null, pageTitle = "", opener = null, modalFor = null;
-  let N = {}, edges = [], news = [], strip = "waiting", asOf = "Lovdatas filer", stopped = false;   // stopped: the reader's press on the ticker's button
+  let N = {}, edges = [], news = [], strip = "waiting", asOf = "Lovdatas filer", asOfDays = [], stopped = false;   // stopped: the reader's press on the ticker's button
   const $ = id => document.getElementById("xp-" + id);
   // An act's id names its kind, its date and its number: forskrift:2026-12-15-2813.
   const actOf = id => { const m = /^(law|forskrift):(\d{4}-\d{2}-\d{2})-(\d+)$/.exec(id || ""); return m ? { act: id, kind: m[1], date: m[2], no: m[3] } : { act: id }; };
@@ -33,7 +33,9 @@ const exploreView = (() => {
 
   function read(answer) {
     const dates = answer.build.law_data_as_of || {};
-    if (dates.laws) asOf = "Lovdatas filer per " + day(dates.laws);
+    // The laws' file and the regulations' file have a day each, and the strip holds changes from both.
+    asOfDays = [["lover", dates.laws], ["forskrifter", dates.regulations]].filter(([, d]) => d).map(([what, d]) => what + " per " + day(d));
+    if (asOfDays.length) asOf = "Lovdatas filer (" + asOfDays.join(", ") + ")";
     N = Object.fromEntries(answer.data.nodes.map(n => [n.id, n]));
     edges = answer.data.edges.filter(e => N[e.s] && N[e.o]);
     news = answer.data.news.filter(x => N[x.doc]).map(x => ({ ...x, ...actOf(x.act), name: N[x.doc].name, t: N[x.doc].t }));
@@ -201,7 +203,7 @@ const exploreView = (() => {
   }
   function drawStrip() {
     const ticks = news.map((x, i) => el("button", { type: "button", "data-news": i }, el("span", { class: "k" }, TYPE[x.t]), x.name, el("small", {}, `i kraft ${day(x.in_force)} · endret ved ${actName(x)}`)));
-    $("asof").textContent = strip === "read" ? "fra " + asOf : "";
+    $("asof").replaceChildren(...(strip === "read" ? asOfDays.map(words => el("span", {}, words)) : []));
     const copies = ticks.map(t => { const c = t.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; return c; });
     ticks.forEach((t, i) => { t.tabIndex = i ? -1 : 0; });   // one stop for the keyboard; the arrows go from change to change (issue #978)
     $("tick").replaceChildren(strip === "failed" ? el("p", {}, "Vi fikk ikke hentet endringene akkurat nå.") : el("div", { role: "toolbar", "aria-label": "Endringene. Bla med piltastene." }, ticks, copies));

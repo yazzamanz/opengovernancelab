@@ -107,6 +107,9 @@ SOURCE_PAGES = [
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
+    ("norskpetroleum", "Norskpetroleum.no", "https://www.norskpetroleum.no/"),
+    ("nve-kraftmarkedsanalyse", "NVE, langsiktig kraftmarkedsanalyse", "https://www.nve.no/energi/analyser-og-statistikk/langsiktig-kraftmarkedsanalyse/"),
+    ("statnett", "Statnett, langsiktig markedsanalyse", "https://www.statnett.no/planer-for-stromnettet/langsiktig-markedsanalyse/"),
     ("folkehelsestatistikk", "Helsedirektoratet, folkehelsestatistikk", "https://statistikk.fhi.no/nokkel"),
     ("kommune_own_sites", "Kommunenes egne nettsteder", "https://github.com/yazzamanz/opengovernancelab/blob/main/core/publish/sources/kommune_sources.jsonl"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
@@ -123,7 +126,7 @@ TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
 STYLE = ("body{font:1rem/1.6 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color-scheme:light dark}table{border-collapse:collapse}"
-         "th,td{border:1px solid;padding:.25rem .5rem;text-align:left;vertical-align:top}.wide{overflow-x:auto}a,p,li,h1{overflow-wrap:anywhere}"
+         "th,td{border:1px solid;padding:.25rem .5rem;text-align:left;vertical-align:top}.wide{overflow-x:auto}a,p,li,h1,h2,h3{overflow-wrap:anywhere}"
          '@media screen{a[target="_blank"]::after{content:"\\00a0↗";content:"\\00a0↗" / " (åpnes i nytt vindu)"}}')
 
 
@@ -221,7 +224,7 @@ def ul(items: Iterable[str]) -> str:
 def table(caption: str, heads: list[str], rows: Iterable[list[str]], source: str = "") -> str:
     """A table of cells that are already markup. ``source`` is markup too, and ends the caption in brackets: the link to where the figures are from."""
     body = "\n".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
-    return (f'<div class="wide"><table><caption>{escape(caption)}{f" ({source})" if source else ""}</caption><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in heads)
+    return (f'<div class="wide"><table><caption>{escape(caption)}{f" ({source})" if source else ""}</caption><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' if h else "<td></td>" for h in heads)
             + f"</tr></thead>\n<tbody>{body}</tbody></table></div>")
 
 

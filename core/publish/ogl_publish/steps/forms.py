@@ -30,6 +30,7 @@ from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 
 from ..build import Build
 from ..tables import Column, Table
@@ -49,7 +50,7 @@ FORM = Table(
         Column("owner_organisation_number", description="that body's organisation number"),
         Column("purpose", description="the purpose as the register states it"),
         Column("units_stated", "integer", description="how many units the register says the form applies to"),
-        Column("web_address", description="the first web address the register gives for the form, not tried by this step"),
+        Column("web_address", description="the first web address the register gives for the form, not tried by this step. A Microsoft Safe Links wrapper is taken off"),
         Column("register_page", description="the form's page in the register, for a person to read"),
         Column("approved_on", description="the day the register last approved the form"),
         Column("purposes", "json", nullable=False, description="the register's kinds of purpose: control, statistics, tax, other"),
@@ -126,10 +127,26 @@ _VALUES = ("asks_for_as_written", "attachments_as_written", "minutes_electronic"
            "hours_per_year", "medium", "eea", "audience_note")
 
 
+def plain_address(address: str | None) -> str | None:
+    """The page an address goes to, when it was copied out of an e-mail through Microsoft's Safe Links (issue #1046).
+
+    Such an address goes by Microsoft's link check and can carry the recipient of the e-mail in its parameters. The register's
+    fault stands on the list of errors in sources; the link shown is the address it wraps.
+    """
+    try:
+        parts = urlsplit(address or "")
+    except ValueError:   # an address the register has wrong, such as a bracket in the host, is shown as it stands
+        return address
+    if not (parts.hostname or "").endswith(".safelinks.protection.outlook.com"):
+        return address
+    wrapped = parse_qs(parts.query).get("url", [""])[0]
+    return wrapped if wrapped.startswith(("https://", "http://")) else address
+
+
 def _content(form: dict[str, Any]) -> dict[str, Any]:
     content = form.get("content") or {}
     return {**{k: content.get(k) or [] for k in _LISTS}, **{k: content.get(k) for k in _VALUES}, "only_with_employees": bool(content.get("only_with_employees")),
-            "web_address": (form.get("web_addresses") or [None])[0], "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
+            "web_address": plain_address((form.get("web_addresses") or [None])[0]), "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
 
 
 def _newest_approval(forms: list[dict[str, Any]]) -> str | None:

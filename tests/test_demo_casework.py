@@ -48,7 +48,7 @@ def test_the_overview_and_the_menu_have_every_service():
 @pytest.mark.parametrize("folder", [SHARED, *SERVICES], ids=lambda p: p.name)
 def test_every_page_says_who_did_not_make_it_and_where_to_report_an_error(folder: Path):
     page = (folder / "index.html").read_text("utf-8")
-    band = page[page.index('<div class="demo-band"'):page.index("</div>")]
+    band = page[page.index('<aside class="demo-band"'):page.index("</aside>")]   # a landmark of its own (issue #1046)
     assert "laget av KI" in band and re.search(r"ikke av [^.]*(Nav|UDI|kommune)", band) and "Ingenting sendes" in band
     assert f'href="../../#feedback/demo/{folder.name}"' in band
     assert "Skrevet av KI (Claude Opus 5.6)" in page and "Ikke validert" in page

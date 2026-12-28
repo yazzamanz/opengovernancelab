@@ -148,7 +148,7 @@ def test_a_link_to_the_whole_law_passes_and_the_battery_says_which_link_it_was(t
 def test_a_number_that_is_no_table_and_words_in_a_search_hit_do_not_pass(tmp_path: Path):
     """QA on PR 406: any five digits near "KOSTRA" passed P-2, and the words of P-3 anywhere in the view."""
     views = {**PASSING, "section/b251": "<h1>§ 25-1</h1><p>KOSTRA: 35700 innbyggere i 2024.</p>",
-             "search/section/barnevernloven § 4-5": '<ul class="list"><li>En forskrift der det står at noe er ikke i datagrunnlaget.</li></ul>'}
+             "search/section/barnevernloven § 4-5": '<ul class="list"><li>En forskrift der det står at noe er ikke i dataene våre.</li></ul>'}
     done, out = _run(tmp_path / "soft", views, "--only", "P-2,P-3")
     assert {task: r["verdict"] for task, r in out.items()} == {"P-2": "FAIL", "P-3": "FAIL"}
     named = {**PASSING, "section/b251": "<h1>§ 25-1</h1><p>Tilsyn: SSB tabell 14522, tall for 2025.</p>"}

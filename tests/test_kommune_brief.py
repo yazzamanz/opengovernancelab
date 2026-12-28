@@ -367,3 +367,17 @@ def test_the_page_says_it_beside_the_text_and_the_plain_page_says_the_same(figur
     body = " ".join(plainpages._brief(Pages(), row, "Prøvestad"))
     assert body.index("Litt flere eldre, og et bygg som koster mye") < body.index("Vi fikk ikke lest") < body.index("innbyggere over 80 år i dag")   # under the headline, as in the app
     assert "kommunestyrets eget vedtak" not in text(render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [{**row, "council_unread": None}]}))
+
+
+def test_a_text_with_ssbs_figure_for_the_oldest_says_80_years_and_older():
+    """Issue #1099: SSB's group is «80 år og eldre», so a text that the build fills with its figure does not say «over 80 år»."""
+    def texts(part):
+        if isinstance(part, str):
+            yield part
+        else:
+            for v in part.values() if isinstance(part, dict) else part if isinstance(part, list) else ():
+                yield from texts(v)
+
+    wrong = [t for line in DRAFTS.read_text("utf-8").splitlines() if line for t in texts(json.loads(line))
+             if re.search(r"\{(pop:80\+|per80|sum:80\+|diff:80\+|omsorg:)", t) and re.search(r"\bover 80\b", t)]
+    assert wrong == []

@@ -60,7 +60,8 @@ class Ssb:
         seeds = [sum(ord(letter) * (n + 1) for n, letter in enumerate("|".join(cell))) for cell in cells]
         return {"class": "dataset", "label": f"{table}: prøve", "updated": AT, "id": list(axes), "size": [len(codes) for codes in axes.values()],
                 "value": [None if seed % 7 == 0 else seed for seed in seeds], "status": {str(n): ":" for n, seed in enumerate(seeds) if seed % 7 == 0},
-                "dimension": {name: {"label": name, "category": {"index": {code: n for n, code in enumerate(codes)}, "label": {code: f"navn {code}" for code in codes}}} for name, codes in axes.items()}}
+                "dimension": {name: {"label": name, "category": {"index": {code: n for n, code in enumerate(codes)}, "label": {code: f"navn {code}" for code in codes},
+                                                                     **({"unit": {code: {"base": "GWh", "decimals": 0} for code in codes}} if name == "ContentsCode" else {})}} for name, codes in axes.items()}}
 
 
 def test_every_question_gets_the_answer_ssb_gives_it_alone():

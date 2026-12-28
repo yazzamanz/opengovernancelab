@@ -4,15 +4,18 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-from ogl_publish.api import LINKS_NOTED, NORWEGIAN, Api
+from ogl_publish import export as module, outsidelinks
+from ogl_publish.api import LINKS_NOTED, NORWEGIAN, Api, link_status_of
 from ogl_publish.build import Input
 from ogl_publish.export import export
+from ogl_publish.privacy import place_of
 from ogl_publish.steps import linkstatus
 from ogl_publish.store import load
 
@@ -117,6 +120,69 @@ def test_the_pages_reader_gives_what_the_api_gives(built):
         assert answer["ok"] and all(answer["body"][k] == theirs[k] for k in ("data", "build", "caveats", "caveats_nb", "provenance", "statements"))
 
 
+@pytest.fixture(scope="module")
+def many(tmp_path_factory) -> tuple[Path, Api, Path, list[dict]]:
+    """A build with so many answers that they pass the export's limit for one file (issue #1056)."""
+    tmp = tmp_path_factory.mktemp("many")
+    records = RECORDS + [record(f"https://etat.example.no/ø/{n:06}", "refused" if n % 3 else "ok", 403 if n % 3 else 200, why="s" * 250) for n in range(33_000)]
+    database = load(with_check(tmp, records).write(tmp / "builds"), tmp / "served")
+    export(database, tmp / "dist", ROOT / "site" / "portal")
+    return tmp / "dist", Api(database), database, records
+
+
+def test_every_answer_is_kept_in_parts_and_none_is_near_the_limit(many):
+    dist, api, _, records = many
+    said = json.loads((dist / outsidelinks.STATUS_FILE).read_text("utf-8"))
+    texts = [(dist / part["file"]).read_bytes() for part in said["parts"]]
+    assert sum(map(len, texts)) > module.MAX_FILE_BYTES                       # in one file the export would have stopped
+    assert len(texts) > 3 and max(map(len, texts)) <= outsidelinks.PART_BYTES < module.MAX_FILE_BYTES / 3
+    assert [part["file"] for part in said["parts"]] == [f"data/link_status/{n}.json" for n in range(1, len(texts) + 1)]
+    rows = [row for text in texts for row in json.loads(text)]
+    assert rows == link_status_of(api.db) and said["links"] == len(rows) == len(records)
+    assert {r["url"]: r["verdict"] for r in rows} == {r["url"]: r["verdict"] for r in records}
+    assert not any("/ø/" in url for url in outsidelinks.collect(dist))        # an address nothing carries any more is not asked for again because its answer is here
+    assert {place_of(part["file"]) for part in said["parts"]} == {"data/link_status/*.json"}
+
+
+@needs_node
+def test_the_pages_reader_gives_the_same_from_all_the_parts(many):
+    dist, api, _, records = many
+    wanted = [("/link-status", {"limit": 200}), ("/link-status", {"limit": 100_000}), ("/link-status", {"verdict": "ok", "limit": 100_000}), ("/link-status", {"verdict": "noted", "limit": 200})]
+    answers, _ = run_reader(dist, wanted)
+    for (_, params), answer in zip(wanted, answers):
+        assert answer["ok"] and answer["body"]["data"] == link_status_of(api.db, params.get("verdict"), limit=params["limit"])
+    assert len(answers[1]["body"]["data"]) == len(records)
+    index = dist / outsidelinks.STATUS_FILE
+    whole = index.read_text("utf-8")
+    try:
+        for other in ({**json.loads(whole), "links": 7}, records[:2]):   # the index of one build and the parts of another; the list itself, as it was before the parts
+            index.write_text(json.dumps(other), "utf-8")
+            (answer,), _ = run_reader(dist, wanted[:1])
+            assert not answer["ok"] and "to ulike bygg" in answer["error"]
+    finally:
+        index.write_text(whole, "utf-8")
+
+
+def test_check_export_finds_an_answer_that_is_gone_or_changed(built, tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import check_export
+    finally:
+        sys.path.pop(0)
+    folder, api, _ = built
+    dist = tmp_path / "dist"
+    shutil.copytree(folder, dist)
+    assert check_export.answers_not_kept(dist, api.db) == []
+    rows = json.loads((dist / "data/link_status/1.json").read_text("utf-8"))
+    for changed in (rows[1:], [{**rows[0], "checked_on": "2026-01-01"}, *rows[1:]]):
+        said, texts = outsidelinks.in_parts(changed, outsidelinks.STATUS_PARTS)   # whole in itself, and not what the build has
+        for name, text in {**texts, outsidelinks.STATUS_FILE: json.dumps(said)}.items():
+            (dist / name).write_text(text, "utf-8")
+        assert check_export.answers_not_kept(dist, api.db) == [f"what this link answered is not the same in data/link_status/ and in the build: {rows[0]['url']}"]
+    (dist / "data/link_status/1.json").unlink()
+    assert "data/link_status.json names data/link_status/1.json, which is not in the folder" in check_export.answers_not_kept(dist, api.db)
+
+
 # --- the page --------------------------------------------------------------------------------------------------------
 
 def shown(function: str, argument: dict, rows: list[dict] = RECORDS) -> dict:
@@ -175,6 +241,21 @@ def test_no_part_of_the_page_makes_a_link_to_an_address_in_the_data_by_itself():
     assert past == ["share.js: body.url"]   # all else goes through the one function; this is the reader's own report on GitHub
     route = (SRC / "share.js").read_text("utf-8")
     assert re.search(r"readLinkStatus\(\)\.then\(\(\) => \{[^\n]*route\(\); \}\);", route) and not re.search(r"^route\(\);", route, re.MULTILINE)
+
+
+@needs_node
+def test_the_page_about_the_data_links_to_the_files_that_hold_the_answers(many):
+    """What is called the whole check must open the answers, and not the file that only names the parts (issue #1056)."""
+    dist, _, _, records = many
+    said = json.loads((dist / outsidelinks.STATUS_FILE).read_text("utf-8"))
+    page = render("((x) => el('p', {}, ...wholeCheck(x)))", said)
+    count = len(said["parts"])
+    assert text(page) == "Se hele kontrollen (rådata): " + ", ".join(f"del {n} av {count}" for n in range(1, count + 1))
+    assert sum(len(json.loads((dist / a["attrs"]["href"]).read_text("utf-8"))) for a in find(page, "a")) == len(records)
+    page = render("((x) => el('p', {}, ...wholeCheck(null)))", {})                                  # the index could not be read
+    assert text(page) == "Se listen over filene med hele kontrollen (rådata)" and [a["attrs"]["href"] for a in find(page, "a")] == [outsidelinks.STATUS_FILE]
+    front = (SRC / "front.js").read_text("utf-8")
+    assert '...wholeCheck(linkCheck)' in front and front.count("data/link_status.json") == 1
 
 
 # --- the hard check -----------------------------------------------------------------------------------------------------

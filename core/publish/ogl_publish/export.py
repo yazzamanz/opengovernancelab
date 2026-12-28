@@ -39,6 +39,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/pyramid.json          every law and regulation with what stands under it, by layer and ministry, for the pyramid in Utforsk
     data/pyramid_picture.json  the part of it the small pyramid on the front page draws
     data/state_budget.json     the state budget by chapter and post, spending and income, this year and the next; only when the build has it
+    data/reference_series.json  oil and gas, and electricity, year by year, with the publishers' own forecasts; only when the build has them
     data/service_use.json      the users of eleven public services by age, what one costs, and the hours worked since 1970; only when the build has them
     data/simulator.json        what SIM Norge starts from: figures with their sources, and every assumption an AI wrote; only when the build has it
     data/catalogue_services.json  the services registered in Felles datakatalog
@@ -68,7 +69,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
     data/kostra_functions/<code>.json  what the spending on one of them is made of, what SSB counts inside it, and what it contains in the words of the ministry's guide
-    data/link_status.json      what each outside link answered when it was last asked, with the day and where the portal carries it
+    data/link_status/<n>.json  what each outside link answered when it was last asked, with the day and where the portal carries it
+    data/link_status.json      the parts of that list, each with its number of links, size and checksum (issue #1056)
     data/links_noted.json      those of them the portal says something of, dead or without a clear answer; the page reads this one
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
     data/kommune_spending.json  what each kommune spent on each KOSTRA function a service names (SSB), and its residents
@@ -124,6 +126,7 @@ from . import (  # one to a line, in alphabetical order (issue #620)
     plainpages,
     privacy,
     pyramid,
+    referenceseries,
     sectionhistory,
     serviceuse,
     simulator,
@@ -484,7 +487,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "last_change": last_change,
             **({"section_comments": comments} if has_comments else {}),  # section id -> the directorates' comments to it; only sections that have one
             **({"who_can_change": _law_power_once(api.who_can_change_of(db, dict(document)), law_power)} if has_power else {}),  # the body that can change it, with the law's sentence (issue #593)
-            **({"affected": rests.of(key)} if rests else {}),  # section id -> the services, duties, regulations and forms that rest on it (ogl_publish.consequence)
+            **({"affected": rests.of(key)} if rests else {}),  # section id -> the services, duties, regulations and forms that rest on it, and the document's id -> those that name it as a whole (ogl_publish.consequence)
             **({"legal_sources": sorted(legal)} if legal_sources else {}),  # what data/legal_sources has for this document
             **({"origins": {act: origins[act] for act in sorted(a for a in named_here if a in origins)}} if has_origin else {}),  # act id -> where it came from
         })
@@ -602,6 +605,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     used = serviceuse.of(ministry.rows_of(db))
     if used:
         writer.write("data/service_use.json", used)
+    reference = referenceseries.of(ministry.rows_of(db))
+    if reference:
+        writer.write("data/reference_series.json", reference)
 
     # --- where to complain about a decision on each service (only when the build has the rules) ---
     has_appeals = api._has_table(db, "service_type_appeal")
@@ -718,7 +724,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     # --- what the outside links answered when they were last asked (only when the build has the check) ----------------------
     has_links = api._has_table(db, "link_status")
     if has_links:
-        writer.write("data/link_status.json", api.link_status_of(db))
+        parts, texts = outsidelinks.in_parts(api.link_status_of(db), outsidelinks.STATUS_PARTS)
+        for name, text in texts.items():
+            writer.write_text(name, text)
+        writer.write(outsidelinks.STATUS_FILE, parts)
         writer.write("data/links_noted.json", api.link_status_of(db, "noted"))
 
     # --- how often the graph is right, counted on a drawn sample (only when the build has it) ----------------------------
@@ -900,6 +909,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         **({"budget_ties": [api.BUDGET_TIES_ARE]} if api._has_table(db, "budget_tie") else {}),
         **({"state_budget": [api.STATE_BUDGET_IS]} if budget else {}),
         **({"service_use": [api.SERVICE_USE_IS]} if used else {}),
+        **({"reference_series": [api.REFERENCE_IS]} if reference else {}),
         **({"simulator": [api.SIMULATOR_IS, api.STATE_BUDGET_IS]} if simulated else {}),
         "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.STATE_BUDGET_IS] if budget else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), *([api.PERSPECTIVES_ARE] if "perspective_figure" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
@@ -978,6 +988,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "pyramid": provenance(*pyramid.tables(db)),
                        **({"state_budget": provenance(statebudget.TABLE)} if budget else {}),
                        **({"service_use": provenance(*api.SERVICE_USE_TABLES)} if used else {}),
+                       **({"reference_series": provenance(*api.REFERENCE_TABLES)} if reference else {}),
                        **({"simulator": provenance(*api.SIMULATOR_TABLES)} if simulated else {}),
                        **({"lab_cases": provenance("lab_case", "lab_case_section", "section", "document")} if api._has_table(db, "lab_case") else {}),
                        **({"scenario_laws": provenance("scenario_choice", "scenario_law", "section", "document")} if api._has_table(db, "scenario_choice") else {}),
@@ -1101,6 +1112,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "notice_texts": api.NOTICE_TEXTS_SAY,
             "outdated_references": api.OUTDATED_SUGGESTED,
             "pyramid": api.PYRAMID_STATEMENTS,
+            "reference_series": api.REFERENCE_STATEMENTS,
             "references": api.ASSERTED,
             "regelide_section": api.REGELIDE_STATEMENTS,
             "regelide_services": api.REGELIDE_STATEMENTS,

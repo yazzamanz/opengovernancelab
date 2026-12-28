@@ -484,6 +484,17 @@ def test_other_forms_with_the_same_basis_are_counted_and_those_of_another_owner_
 
 
 @needs_node
+def test_a_form_that_states_a_whole_act_shares_it_with_the_forms_that_state_a_section_of_it():
+    """Issue #1015: two forms on the act and one on a section of it are 2 others."""
+    act = {"to_document_id": "law:2003-12-19-124", "to_document_title": "Prøveloven"}
+    whole, section = {**act, "to_id": "law:2003-12-19-124", "to_kind": "law"}, {**PLACED, **act}
+    rows = [whole, {"form_id": "f2", "form_title": "Søsken", **whole}, {"form_id": "f3", "form_title": "Nabo", "owner_name": "NABOETATEN", **section}, {"form_id": "f3", "form_title": "Nabo", "owner_name": "NABOETATEN", **section, "to_id": "s2"}]
+    assert [f["text"] for f in form_matter(rows)["shared"]] == ["2 andre skjemaer oppgir Prøveloven eller en paragraf i loven. 1 av dem har en annen eier: «Nabo» (NABOETATEN)."]
+    # A form that states a section shares that section, and not the rest of the act.
+    assert [f["text"] for f in form_matter([section, *rows[1:3]])["shared"]] == ["1 annet skjema oppgir § 2 i Prøveloven. Det har en annen eier: «Nabo» (NABOETATEN)."]
+
+
+@needs_node
 @pytest.mark.parametrize(("links", "says"), [([PLACED], "Skjemaet oppgir 1 hjemmel. Den finnes i dataene."), ([OLD], "Skjemaet oppgir 1 hjemmel. Den finnes ikke i dataene: lov 3.6.1994 nr. 15 («Lov om noe gammelt»)."),
                                               ([{"title_as_written": "Uklar lov"}], "Skjemaet oppgir 1 hjemmel. Vi klarte ikke å lese hva registeret viser til: «Uklar lov»."),
                                               ([PLACED, {**PLACED, "to_id": "s2"}], "Skjemaet oppgir 2 ulike hjemler. Alle finnes i dataene.")])
@@ -803,6 +814,7 @@ ON_28_DEC_2026 = "const Real = Date; Date = class extends Real { constructor(...
 def duties(then: str, first=(), more=(), kind: str = "law"):
     report = re.search(r"const dutyList = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8"), re.S).group(0)
     days = ON_28_DEC_2026 + re.search(r"const dayUnknown = .+?(?=const sectionWords)", (ROOT / "site/portal/src/storting.js").read_text("utf-8"), re.S).group(0)
+    days += re.search(r"const NOT_IN_LOVTIDEND_FILES = .+?(?=const OUR_READING)", (ROOT / "site/portal/src/core.js").read_text("utf-8"), re.S).group(0)
     return section_report(f"""(() => {{ const changeWords = (kind, href) => href, moreWords = r => r.words, sentencesOf = list => list,  dutyRemarks = () => "", moreRemarks = () => "", byModel = r => r.found_by.includes("model"), otherBoards = () => null, UNNAMED = "som KI mener";
       {days}
       {report}
@@ -854,10 +866,43 @@ def test_each_section_has_its_own_day_and_not_the_one_in_the_header():
 
 
 @needs_node
+def test_when_to_look_gives_the_coming_day_and_never_the_one_in_the_header():
+    """QA on PR 1140: "Når" could be given the header's day and no test failed."""
+    said = last_change(change(1, applies="2027-01-01"), change(2, applies="2027-01-01"), then='D.whenOf(news, "law")')
+    assert said == "Se på de endrede paragrafene først. For § 1 og § 2 trer endringen i kraft 1.1.2027. Se på listen igjen neste gang loven endres."
+    assert [last_change(then=f'D.whenOf(news, "{kind}")') for kind in ("law", "forskrift")] == ["Se på listen igjen når loven endres.", "Se på listen igjen når forskriften endres."]
+    source = (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8")
+    assert '"Når: "), D.whenOf(news, kind))' in source and "in_force" not in source   # what the page itself writes
+
+
+@needs_node
 def test_a_change_that_applies_in_parts_says_each_day_and_where_a_day_is_read():
     said = last_change(change(1, others=("2028-07-01",)), change(2, applies=None, others=("2027-01-01",)), change(3, read="header"), then="news[0].days")
     assert said == ["For § 1 gjelder endringen fra 1.7.2026. Deler av endringen trer i kraft 1.7.2028.", "For § 3 gjelder endringen fra 1.7.2026. Noten oppgir ingen dato, så datoen er fra hodet i loven.",
                     "For § 2 er dagen ikke kjent. En del av endringen er i kraft, men noten oppgir ingen dato for den. Andre deler av endringen trer i kraft 1.1.2027."]
+
+
+@needs_node
+def test_an_act_that_says_straks_is_quoted_with_the_day_it_was_announced_and_gives_no_day():
+    """Barnevernsloven § 13-4 and § 5-1 (issue #1089)."""
+    words = "Endringene i barnevernsloven § 5-1 første ledd bokstav e og § 13-4 trer i kraft straks."
+    at_once = {"announced": "2026-06-19", "at_once": words}
+    rows = [{**change(1, applies=None), **at_once}, {**change(2, applies=None, others=("2027-01-01",)), **at_once}]
+    quoted = f"Endringen ble kunngjort 19.6.2026 med ordene «{words}»"
+    assert last_change(*rows, then="news[0].days") == [
+        f"For § 1 oppgir noten ingen dato. {quoted}",
+        f"For § 2 er dagen ikke kjent. En del av endringen er i kraft, men noten oppgir ingen dato for den. {quoted} Andre deler av endringen trer i kraft 1.1.2027."]
+    source = last_change(*rows, then="news[0].refs")
+    assert source == [{"publisher": "Norsk Lovtidend, hos Lovdata", "title": "Lov/2026-06-19-35", "url": "https://lovdata.no/dokument/LTI/lov/2026-06-19-35", "date": "Kunngjort 19.6.2026"}]
+    assert "gjelder endringen fra" not in last_change(*rows) and last_change(rows[0], then="[...news[0].of.values()]")[0].startswith("Endret ved ")
+
+
+@needs_node
+def test_a_change_whose_announcement_the_packs_lack_says_that_the_day_is_missing():
+    (day,) = last_change({**change(1, applies=None), "announced": None, "at_once": None}, then="news[0].days")
+    assert day == "For § 1 er dagen ikke kjent. Noten oppgir ingen dato for når endringen gjelder fra. Kunngjøringen er ikke i dataene våre, så datoen mangler."
+    (said,) = last_change({**change(1, applies=None), "announced": "2026-06-19", "at_once": None}, then="news[0].days")   # announced, and the reader found no "straks" in it
+    assert "Kunngjøringen" not in said and "kunngjort" not in said
 
 
 @needs_node

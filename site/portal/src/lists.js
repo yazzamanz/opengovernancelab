@@ -36,7 +36,7 @@ function basisItem(l) {
     ? link(l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id), (l.to_kind === "section" && l.section_number ? sectionHead(l.section_number) + " " : "") + docName(l.to_document_title, l.to_document_short_title))
     : el("span", {}, l.title_as_written || l.to_document_id || "ukjent");
   const status = l.target_status === "current" ? null
-    : l.target_status === "not_in_current_pack" && !statedAct(l).sure ? el("span", { class: "tag warn" }, "lenken mangler nummer") : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
+    : l.target_status === "not_in_current_pack" && !statedAct(l).sure ? el("span", { class: "tag warn" }, "lenken mangler nummer") : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i dataene våre") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
     el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
       l.title_names_another_document ? " · tittelen registeret skriver, har ingen ord felles med tittelen på dokumentet koden peker på" : "",
@@ -104,7 +104,7 @@ async function formView(id) {
     inside.length ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Skjemaet og lovhjemlene det oppgir"), picture] : null,
     el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
     el("ul", { class: "list" }, f.legal_basis.map(basisItem)),
-    outside.length ? el("p", { class: "soft" }, number(outside.length) + " av hjemlene er ikke i datagrunnlaget. Det betyr ikke at loven eller forskriften er opphevet.") : null,
+    outside.length ? el("p", { class: "soft" }, number(outside.length) + " av hjemlene er ikke i dataene våre. Det betyr ikke at loven eller forskriften er opphevet.") : null,
     unsure ? el("p", { class: "soft" }, "Vi vet ikke om " + number(unsure) + " av hjemlene er i dataene. Lenken i registeret mangler nummer eller kunne ikke leses.") : null,
     caveats(body));
   foot(body);
@@ -177,7 +177,7 @@ async function formsView(outside, narrowed) {
     extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { for: "skjema-spor" }, "Spør om", asks), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel vi ikke fant i dataene")],
     empty: "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven: registeret kan mangle opplysningen, eller skrive lovens navn på en annen måte." });
   owner.addEventListener("change", table.redraw); asks.addEventListener("change", table.redraw); only.addEventListener("change", table.redraw);
-  visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");   // the narrowed view has a name of its own in the trail
+  visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor dataene våre" : "Skjemaer");   // the narrowed view has a name of its own in the trail
   show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel vi ikke fant i dataene" : "Rapporteringsskjemaer og lovhjemlene de oppgir"),
     el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som vi ikke har, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
     onDocument ? el("p", { class: "cite" }, "Viser bare skjemaene som oppgir ", link("document/" + enc(onDocument), documentName), " eller en paragraf i det som lovhjemmel: " + number(rows.length) + " av " + number(all.length) + ". ", link(outside ? "forms-outside" : "forms", "Vis alle skjemaene"), ".") : null,

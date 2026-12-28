@@ -286,7 +286,7 @@ def brief(data: Mapping[str, Any]) -> str:
         out += ["", f"### {_document(s)} {section_head(s['number'])}" + (f" {s['title']}" if s["title"] and not s["title"].startswith("§") else ""), ""]
         if s["in_force_state"] == "not_in_force":
             out += ["**Ikke satt i kraft.**", ""]
-        out += [s["text"] or "Teksten er ikke i datagrunnlaget."] + (["", f"Adresse: {s['lovdata_url']}"] if s["lovdata_url"] else [])
+        out += [s["text"] or "Teksten er ikke i dataene våre."] + (["", f"Adresse: {s['lovdata_url']}"] if s["lovdata_url"] else [])
     out += ["", "## Forskrifter til paragrafene", ""] + ([f"- {r['title'] or r['id']} (`{r['id']}`)" for r in data["regulations"]] or ["Ingen funnet."])
     out += ["", "## Rundskriv og veiledning som nevner paragrafene", ""]
     seen = dict.fromkeys(f"- {g['issuer']}: {g['rundskriv_title'] or g['heading']}, «{g['heading']}»{' (' + g['last_changed'] + ')' if g['last_changed'] else ''}. {g['section_url']}" for g in data["guidance"])

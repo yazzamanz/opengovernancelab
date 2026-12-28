@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -19,10 +20,12 @@ import pytest
 from ogl_publish import outsidelinks
 from ogl_publish.api import ROUTES, Api
 from ogl_publish.export import export
+from ogl_publish.steps import linkstatus
 from ogl_publish.store import load
 from ogl_publish.portal import page as portal_page
 
-from test_publish import FORM, LAW, R1, REG, S1, S2, make_build, small_graph
+import test_publish
+from test_publish import FORM, FORM2, LAW, R1, REG, S1, S2, make_build, small_graph
 
 ROOT = Path(__file__).resolve().parents[1]
 # Text outside the sections (issue #515): before the first section of the law, after its first, a heading with nothing under it, and a list held back.
@@ -134,6 +137,36 @@ REQUESTS: list[tuple[str, dict]] = [
 SEARCHES = ["kommun*", "helse*", "ba*", "barnehage*", "barnehage", "kommune", "forvaltningsloven", "gjelder helse*", "paragrafen kommunen", "prøving", "finnesikke"]
 TITLES = ["forvaltningsloven", "forvaltnings*", "lov", "prøving", "delegering myndighet", "finnesikke"]
 
+
+
+def test_what_names_a_whole_law_is_counted_with_the_law_and_told_apart_at_its_section(tmp_path, monkeypatch):
+    """Issue #1016: one form on a section and one on the law are 2 for the law and 1 for the section, in the API and in the page's reader. The same for
+    regulations, and for places that refer to the law or a chapter of it."""
+    whole, other = "forskrift:2003-03-03-3", "forskrift:2004-04-04-4"
+    monkeypatch.setattr(test_publish, "FORM_LINKS", [test_publish.form_link(1, FORM, LAW, LAW, "current"), test_publish.form_link(2, FORM2, S1, LAW, "current", "1")])
+    graph = small_graph()
+    for n, document in enumerate((whole, other), start=1):
+        graph["nodes"].append({"id": document, "type": "forskrift", "title": f"Forskrift {n} om prøving", "eli": "https://lovdata.no/eli/" + document, "lov_id": document.split(":")[1]})
+        graph["edges"].append({"id": f"edge:HJEMLER:9{n}", "type": "HJEMLER", "from": document, "to": LAW, "evidence": "metadata basedOn"})
+    graph["edges"] += [{"id": "edge:HENVISER_TIL:91", "type": "HENVISER_TIL", "from": whole, "to": LAW, "evidence": "lov/2001-01-01-1"},
+                       {"id": "edge:HENVISER_TIL:92", "type": "HENVISER_TIL", "from": other, "to": "chapter:2001-01-01-1:kapittel-1", "evidence": "lov/2001-01-01-1/kap1"},
+                       {"id": "edge:HENVISER_TIL:93", "type": "HENVISER_TIL", "from": S2, "to": LAW, "evidence": "lov/2001-01-01-1"}]   # the law's own words on itself are no place elsewhere
+    database = load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    api, asked = Api(database), [{"document": LAW}, {"sections": S1}, {"sections": S2}, {"sections": f"{S1},{S2}"}, {"document": REG}]
+    answers, _ = run_reader(tmp_path / "dist", [("/consequences", a) for a in asked])
+    theirs = [from_api(api, "/consequences", a)["data"] for a in asked]
+    assert [a["body"]["data"] for a in answers] == theirs
+    law, first, second, both_, reg = theirs
+    assert law["forms"] == sorted([FORM, FORM2]) and law["regulations"] == [REG, whole, other] and law["places"] == 3   # R1 refers to a section, the others to the law and its chapter
+    assert law["naming_the_whole"] == {"documents": [], "regulations": [], "forms": []}
+    assert first["forms"] == [FORM2] and first["regulations"] == [] and first["naming_the_whole"] == {"documents": [LAW], "regulations": [whole, other], "forms": [FORM]}
+    assert second["forms"] == [] and second["regulations"] == [REG] and second["naming_the_whole"]["forms"] == [FORM]
+    assert both_["forms"] == [FORM2] and both_["naming_the_whole"]["forms"] == [FORM]
+    assert reg["forms"] == reg["regulations"] == []
+    # The numbers are those of the law's own page.
+    of_law = next(r for r in from_api(api, "/screening", {"limit": 200})["data"] if r["document_id"] == LAW)
+    assert (of_law["forms"], of_law["regulations_under"]) == (len(law["forms"]), len(law["regulations"]))
 
 def test_the_reader_gives_what_the_api_gives(both):
     folder, api = both
@@ -348,6 +381,32 @@ def test_the_check_before_publishing_passes_on_a_good_folder_and_fails_on_a_chan
     (lacking / "data" / "outside_links" / "1.json").unlink()   # issue #1109
     bad = subprocess.run([*script, str(lacking)], capture_output=True, text=True)
     assert bad.returncode == 1 and "data/outside_links.json names data/outside_links/1.json, which is not in the folder" in json.loads(bad.stdout)["wrong"]
+
+
+def test_the_check_before_publishing_holds_every_answer_of_the_links_against_the_build(both, tmp_path):
+    """Issue #1056: the script itself, on a build with the link check. The part is changed and its index with it, so only the build tells."""
+    _, api = both
+    database = tmp_path / api.database.name
+    shutil.copyfile(api.database, database)
+    with sqlite3.connect(database) as db:
+        columns = [c.name for c in linkstatus.LINK_STATUS.columns]
+        db.execute(f'CREATE TABLE "link_status" ({", ".join(columns)})')
+        for n in range(3):
+            row = {"url": f"https://etat.example.no/{n}", "verdict": "ok", "http_status": 200, "checked_on": "2026-12-26", "places": 1, "carried_by": "[]"}
+            db.execute(f'INSERT INTO "link_status" VALUES ({", ".join("?" * len(columns))})', [row.get(c) for c in columns])
+    db.close()
+    dist = tmp_path / "dist"
+    export(database, dist)
+    script = [sys.executable, str(ROOT / "scripts" / "check_export.py"), str(database), str(dist)]
+    good = subprocess.run(script, capture_output=True, text=True)
+    assert good.returncode == 0 and json.loads(good.stdout)["wrong"] == [], good.stdout + good.stderr
+    rows = json.loads((dist / "data/link_status/1.json").read_text("utf-8"))
+    rows[1]["final_url"] = "https://etat.example.no/annet"
+    said, texts = outsidelinks.in_parts(rows, outsidelinks.STATUS_PARTS)
+    for name, words in {**texts, outsidelinks.STATUS_FILE: json.dumps(said)}.items():
+        (dist / name).write_text(words, "utf-8")
+    bad = subprocess.run(script, capture_output=True, text=True)
+    assert bad.returncode == 1 and "what this link answered is not the same in data/link_status/ and in the build: https://etat.example.no/1" in json.loads(bad.stdout)["wrong"]
 
 
 def _parts_faults(dist: Path) -> list[str]:
