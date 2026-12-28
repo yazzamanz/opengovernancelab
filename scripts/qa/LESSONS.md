@@ -591,3 +591,9 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
   5. QA checked live: the same count over `data/form_preview/*.json` and `data/form_previews.json`, plus `open_every_page.mjs`.
   6. Operations was told which old release assets still held the name: every key built before the fix, including the one from the commit just before it.
 - **Check:** never print the name. Count hits only, and show only the shape of the text around a role word (capitals masked).
+
+## 28 Dec 2026: a batch started with `nohup … &` from the shell tool died at once (P29b–P29d)
+- **What happened:** QA started three page batches with `nohup … &` inside a shell tool call. Each wrote 5 bytes of log and stopped when the call returned. Nobody noticed for 20 minutes.
+- **Check:**
+  - Start a long batch only through the tool's own background mode (`run_in_background`), which tells QA when it ends.
+  - A minute after starting one, check that `pytest` is running (`pgrep -af pytest`) and that its log grows.
