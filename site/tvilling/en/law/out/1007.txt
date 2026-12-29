@@ -1,0 +1,916 @@
+@@ 0
+The introduction programme shall as a minimum contain: […] work-oriented or education-oriented elements […] training in Norwegian […] training in social studies […] courses in life skills.
+@@ 1
+Participants in an introduction programme are entitled to introduction benefit.
+@@ 2
+Right to introduction benefit
+@@ 3
+Responsibility for the introduction programme
+@@ 4
+Target group for the introduction programme
+@@ 5
+Introduction programme for participants with education at upper secondary level or higher
+@@ 6
+The landowner's exclusive right to hunting and trapping
+@@ 7
+Applies to all landowners, including the municipality, but does not mention hunting permits.
+@@ 8
+The landowner's opportunity to transfer the right to hunting and trapping
+@@ 9
+Applies to everyone who lets others hunt on their land, and does not say that the municipality must offer hunting.
+@@ 10
+The hunting proficiency examination
+@@ 11
+Regulations on the conduct of hunting, culling and trapping
+@@ 12
+Applies to the examination, not the course, which others may arrange.
+@@ 13
+Compulsory hunting proficiency test
+@@ 14
+Says what the hunting proficiency test is and who must take it, but not who arranges it.
+@@ 15
+Hunting proficiency test
+@@ 16
+Sets the requirement of a passed test, but does not say who arranges it.
+@@ 17
+The municipality's supervision of kindergartens
+@@ 18
+Gives the municipality the supervision, but does not say how parents complain.
+@@ 19
+The municipality's follow-up of enquiries
+@@ 20
+Applies only to health and environment in the kindergarten, not to the educational provision.
+@@ 21
+Gives the municipality the responsibility as kindergarten authority, but does not mention complaints from parents.
+@@ 22
+An appeals board elected by the municipal council.
+@@ 23
+Appeals are decided by a board elected by the municipal council, if the municipality does not allow the appeal.
+@@ 24
+6 weeks from the announcement that the tax list has been made available, or from when the tax bill was sent. The later of the two days applies.
+@@ 25
+within six weeks of the later of the day on which it was announced that the property tax list had been made available or the day on which the tax bill was sent
+@@ 26
+To the municipality's property tax office. The appeal must be in writing.
+@@ 27
+The appeal must be submitted in writing to the property tax office
+@@ 28
+Those who have a right of appeal may, within the time limit for appeals, demand written grounds for final assessment grades, decisions not to set a final assessment grade in a subject, and the grade in a trade or journeyman's examination, practice certificate examination or competence examination.
+@@ 29
+Right to grounds for the grade
+@@ 30
+Pupils may appeal against how the final assessment grade in a subject has been set.
+@@ 31
+Appeal against the setting of a final assessment grade in a subject
+@@ 32
+Pupils may appeal against how the final assessment grade in a subject has been set. The county governor is the appeals body.
+@@ 33
+The time limit for appealing against examination grades and the setting of final assessment grades is ten days.
+@@ 34
+If the school does not make a new decision, the school shall, together with the appeal, send a statement of grounds from the subject teacher
+@@ 35
+An appeals board appointed by the county governor.
+@@ 36
+Appeal against the grade in a written examination
+@@ 37
+An appeals board appointed by the county governor is the appeals body for appeals against the setting of grades in written examinations.
+@@ 38
+Pupils appeal to the school. External candidates and experience-based trade certificate candidates appeal to the county authority.
+@@ 39
+When it is a pupil who appeals, the school shall send the county governor the appeal and the pupil's examination paper. When it is an external candidate or an experience-based trade certificate candidate who appeals, the county authority shall send the county governor the appeal and the examination paper of the external candidate or experience-based trade certificate candidate.
+@@ 40
+Appeal against a grade or ask for grounds
+@@ 41
+The right of patients, users and next of kin to receive answers to enquiries
+@@ 42
+Applies only to health and care services.
+@@ 43
+Applies only to breaches of rights in the health and care service, and the county governor decides the complaint.
+@@ 44
+A charge that has been imposed may be appealed against within three weeks of its imposition. […] The appeal shall be sent to the municipality where the charge was imposed. […] The municipality/the police consider the appeal, and give written grounds if the appellant does not succeed.
+@@ 45
+Enforcement authority
+@@ 46
+Charges for parking offences and certain other offences.
+@@ 47
+Complaint to the enterprise
+@@ 48
+The enterprise that issued the parking sanction. If your complaint is not upheld in full, you can take it further to the Parking Appeals Board (Parkeringsklagenemnda).
+@@ 49
+The owner and the driver may bring a complaint about a parking sanction imposed before the enterprise that imposed it
+@@ 50
+Right of appeal to the Parking Appeals Board, the board's competence and the effects of lis pendens
+@@ 51
+has the right to bring the case before the Parking Appeals Board.
+@@ 52
+3 weeks from when you received the parking sanction.
+@@ 53
+The time limit for complaining is three weeks after the imposition of a parking sanction or the removal of a motor vehicle.
+@@ 54
+Appeal against a parking charge or towing
+@@ 55
+Appeal against a parking charge, parking sanction or towing
+@@ 56
+An individual decision may be appealed against by a party or another person with a legal interest in appealing the case to the administrative body (the appeals body) that is immediately superior to the administrative body that made the decision (the subordinate body).
+@@ 57
+The subordinate body shall make the investigations that the appeal gives reason for. It may set aside or amend the decision if it finds the appeal to be well founded.
+@@ 58
+(preparation of the case in appeals).
+@@ 59
+Appeal against a municipal decision
+@@ 60
+Clarification of an existing boundary, point-fixed parcel and rights tied to a specific place
+@@ 61
+Applies to everyone who owns or operates a port, not only the municipality, and only as far as capacity allows.
+@@ 62
+Payment for port services and use of port infrastructure
+@@ 63
+Applies only to prices and conditions, not to the right to get a berth.
+@@ 64
+Regulations on the designation of the Norwegian Coastal Administration as appeals body under the Act of 21 June 2019 no. 70 § 4
+@@ 65
+The Norwegian Coastal Administration is the appeals body for individual decisions made by the municipality or under authority delegated from the municipality
+@@ 66
+Delegation of the municipality's authority and appeals body
+@@ 67
+The Ministry may in regulations designate another appeals body.
+@@ 68
+The Ministry may supervise that the municipality's duties under § 6, § 32 second to fourth paragraphs and § 36 second paragraph are complied with.
+@@ 69
+The purpose of municipal planning is to facilitate development and coordinated performance of tasks in the municipality through management of the land and natural resources in the municipality, and by providing a basis for the implementation of municipal, regional, central government and private activities.
+@@ 70
+The municipality's planning tasks and planning authority
+@@ 71
+A zoning plan is a land-use plan map with associated provisions that specifies the use, protection and design of areas and physical surroundings.
+@@ 72
+Anyone who puts forward a planning proposal shall facilitate public participation.
+@@ 73
+Consultation and public inspection
+@@ 74
+Participation and input in planning processes
+@@ 75
+The municipality shall give assistance, but judges for itself what kind. The section does not give a right to municipal housing.
+@@ 76
+Housing for people who are disadvantaged in the housing market
+@@ 77
+Applies to the terms of the tenancy agreement, not to who gets housing.
+@@ 78
+Applies to applications for housing assistance in general, not to exchanging or giving notice on a home.
+@@ 79
+Municipal water and wastewater charges
+@@ 80
+Applies to the duty to pay water and wastewater charges, not to other invoices or access to them.
+@@ 81
+Applies to the duty to pay waste charges, not to other invoices or access to them.
+@@ 82
+Applies to payment of property tax, not to other invoices or access to them.
+@@ 83
+The municipality may order the owner of a property connected to a municipal water or wastewater facility to present information that is necessary for the municipality to be able to supervise whether requirements laid down in or pursuant to §§ 7 or 8 have been complied with.
+@@ 84
+A public road is a road or street that is open to general traffic and that is maintained by the state, a county authority or a municipality under the rules in chapter IV.
+@@ 85
+The road authority for municipal roads is the municipality.
+@@ 86
+Hunting fee, culling fee and wildlife funds
+@@ 87
+Use of county and municipal wildlife funds
+@@ 88
+Regulations on municipal wildlife funds etc.
+@@ 89
+The assessment shall as a minimum cover what language skills and what education, work experience and other relevant competence the person has.
+@@ 90
+Assessment of competence after settlement in a municipality
+@@ 91
+The career guidance shall help to enable the individual to make informed choices about work and education and help to ensure that the introduction programme is adapted to the individual's needs.
+@@ 92
+Municipal licensing scheme
+@@ 93
+(special considerations for agricultural properties)
+@@ 94
+(price control on acquisition of agricultural property)
+@@ 95
+(special considerations when deciding cases under regulations on a lowered concession threshold)
+@@ 96
+(conditions for a concession)
+@@ 97
+The municipality's responsibility for preventing, uncovering and averting violence and sexual abuse
+@@ 98
+Applies to the health and care service and does not mention a separate team that gives advice.
+@@ 99
+Applies to the prevention of neglect in general and does not mention a separate team that gives advice.
+@@ 100
+Control of the exercise of a municipal licence to serve alcoholic beverages, a municipal licence to sell alcoholic beverages outside Vinmonopolet and a state licence under § 5-3 first paragraph rests with the municipality. […] The licensing authority may at any time demand access to the premises and accounts of the place of sale or serving, including demanding necessary information on accounts and operations from the licence holder.
+@@ 101
+Control of licences to sell and serve alcohol
+@@ 102
+Control of the serving and sale of alcohol and of tobacco
+@@ 103
+Conditions and definitions
+@@ 104
+Assistive devices and ergonomic measures
+@@ 105
+Applies only to those who need long-term and coordinated services, and does not say that the coordinator shall be a cancer coordinator.
+@@ 106
+Covers nursing at home, but does not mention cancer, a cancer nurse or a cancer coordinator.
+@@ 107
+Applies only to next of kin with particularly burdensome care work.
+@@ 108
+The municipality shall provide a crisis centre service that can be used by persons who are subjected to violence or threats of violence in close relationships, and who need advice or a safe and temporary place to stay. […] The service shall give users support, guidance and help in contacting other parts of the public services.
+@@ 109
+Requirements for the crisis centre service
+@@ 110
+Individual adaptation of services
+@@ 111
+The county governor shall supervise that the municipality fulfils the duties imposed under §§ 2, 3 and 4 and the Local Government Act § 25-1.
+@@ 112
+Joint tasks
+@@ 113
+Applies to cultural provision in general and is shared by the state, county authority and municipality. Does not mention pupils or The Cultural Schoolbag (Den kulturelle skolesekken).
+@@ 114
+What funds may be distributed for
+@@ 115
+Regulations on the distribution of Norsk Tipping's profits to cultural purposes
+@@ 116
+Provides only that the state may distribute gaming funds to the scheme. Does not require the municipality to have the service.
+@@ 117
+Applies to culture in general and mentions neither older people nor Den kulturelle spaserstokken (The Cultural Walking Stick).
+@@ 118
+Requires the municipality to have financial instruments for culture, but does not mention operating grants to clubs. Clubs and associations outside the cultural field are not covered.
+@@ 119
+Applies to information about support schemes in the cultural field, not to the award itself.
+@@ 120
+The responsibility of public authorities for holding environmental information and making it accessible
+@@ 121
+The Environmental Information Act – mlinfl
+@@ 122
+Applies to all environmental information, in which § 2 includes cultural monuments and cultural environments. Does not require a separate map or a separate list of protected sites.
+@@ 123
+Right to environmental information held by a public body
+@@ 124
+Applies to the right to obtain information on request, including about cultural monuments under § 2, not to looking things up in a map or a list.
+@@ 125
+Applies to instruments for culture in general terms. Does not mention awards, and does not cover awards in other fields.
+@@ 126
+The municipality shall have a school of music and performing arts for children and young people, organised in association with the school system and cultural life.
+@@ 127
+The school of music and performing arts shall enable the pupils to take part in various activities where they can learn, experience, create and communicate cultural and artistic expressions, in a safe and good school environment.
+@@ 128
+The purpose of the school of music and performing arts
+@@ 129
+The municipal council or the county council, or an appeals board they have elected. This applies to decisions that are not about education or school transport.
+@@ 130
+For individual decisions that do not concern education or school transport, escort and supervision in connection with transport, the rules on the appeals body in the Public Administration Act § 28 nevertheless apply.
+@@ 131
+Applies to financial instruments for culture in general terms. Does not mention scholarships and gives no right to receive one.
+@@ 132
+Applies to measures for culture in general and does not mention housing or residencies for artists.
+@@ 133
+Applies to advice and guidance, and does not mention courses or other employees.
+@@ 134
+The content of the qualification programme shall be adapted to the individual's needs and abilities. The substantial part of the programme shall consist of measures that are directly expected to strengthen the participant's chances of moving into work after the end of the programme.
+@@ 135
+For the time a person takes part in a qualification programme, the person is entitled to qualification benefit.
+@@ 136
+Qualification benefit
+@@ 137
+Implementation of the programme
+@@ 138
+Applicants who meet the conditions for being placed for a period of apprenticeship in an enterprise have the right to an apprenticeship.
+@@ 139
+Right to an apprenticeship or another offer at upper secondary level 3
+@@ 140
+The county authority shall place applicants who meet the conditions with training establishments.
+@@ 141
+Recruitment of training establishments and placement in apprenticeships
+@@ 142
+Grants to training establishments
+@@ 143
+The municipality is responsible for dealing with agricultural matters, together with the county governor and the county authority.
+@@ 144
+If you must have a permit (concession) to take over a property, you send the application to the municipality where the property is located.
+@@ 145
+The municipality also checks that the rules for the forest are followed.
+@@ 146
+Supervision, control and reporting
+@@ 147
+Duty to sort, collect etc. agricultural plastic waste
+@@ 148
+The duty rests on the farm, and the section does not say that the municipality shall collect the plastic.
+@@ 149
+The county governor supervises the municipality's fulfilment of duties imposed in this chapter, cf. the Pollution Control Act § 48a.
+@@ 150
+The municipality shall immediately offer or provide health and care services to the individual when it must be assumed that the help the municipality can give is urgently necessary. […] The municipality shall ensure provision of round-the-clock stays for health and care services to patients and users in need of immediate help.
+@@ 151
+The municipality's responsibility for immediate help
+@@ 152
+The municipality shall offer an out-of-hours emergency primary care service that meets the population's need for immediate help, and must ensure that at least one doctor is available for this service around the clock.
+@@ 153
+The municipality's responsibility for a municipal out-of-hours emergency primary care service
+@@ 154
+Immediate help with round-the-clock stay (ØHD)
+@@ 155
+Applies to permission to, among other things, set up installations and place materials on a public road, not to renting and not to other municipal land.
+@@ 156
+School trip with overnight stay
+@@ 157
+Free primary and lower secondary education
+@@ 158
+Provides only that the stay shall be free of charge for the pupils and the parents.
+@@ 159
+The municipality shall offer free homework help to pupils in primary and lower secondary school.
+@@ 160
+Applies only to care for older people, not to younger people who are seriously ill.
+@@ 161
+Applies to places in institutions in general; palliative care is not mentioned.
+@@ 162
+Gives a general right to necessary help, and does not mention palliative care.
+@@ 163
+Municipal licence for private water and wastewater facilities
+@@ 164
+Right to special educational assistance
+@@ 165
+Applies only to children under school age; the help shall support language skills, among other things, but a speech therapist is not mentioned.
+@@ 166
+Applies only to pupils who need it in order to benefit from the education, and does not mention a speech therapist.
+@@ 167
+Adapted education and individual accommodation for adult participants
+@@ 168
+Applies only to adults in preparatory education, and does not mention a speech therapist.
+@@ 169
+The purpose of these regulations is to ensure satisfactory health and hygiene conditions for the users of bathing facilities, swimming pools and saunas, and to help to prevent accidents.
+@@ 170
+Regulations for bathing facilities, swimming pools and saunas
+@@ 171
+Before a bathing facility is taken into use and when there are changes in its operation, the owner of the facility shall submit to the municipality a notification with an assessment of all matters that may affect health, hygiene or safety for the users in the operation of the bathing facility.
+@@ 172
+Duty of notification and documentation
+@@ 173
+The Public Health Act § 19 applies to appeals against decisions made under these regulations.
+@@ 174
+Notification of bathing facilities, pools and saunas
+@@ 175
+Notification form for bathing facilities and saunas - Environmental health protection
+@@ 176
+The municipality supervises that these regulations are complied with.
+@@ 177
+Orders and prohibition of use
+@@ 178
+Special fire objects
+@@ 179
+Projects that do not require an application and permit
+@@ 180
+Entry in the cadastre of information on buildings, addresses, owner-occupied units, municipal orders etc.
+@@ 181
+Applies to the municipality's duty to update the cadastre, not to the notification itself from the owner.
+@@ 182
+Premises that are to be used for hairdressing and skin care activities shall satisfy the requirements in the first and second paragraphs and be notified to the municipality before they are taken into use.
+Premises that are to be used for tattooing and piercing activities shall satisfy the requirements in the first and second paragraphs and be approved by the municipality before they are taken into use.
+@@ 183
+Requirements for the enterprise's premises and notification or approval of these
+@@ 184
+Regulations on hygiene requirements for hairdressing activities etc.
+@@ 185
+Supervision and instruments
+@@ 186
+The county governor decides appeals against decisions made by the municipality under these regulations
+@@ 187
+Notification of hairdressing, skin care and tattooing activities
+@@ 188
+Establishment of hairdressing, skin care, tattooing and piercing activities
+@@ 189
+Notification form for hairdressing and skin care activities
+@@ 190
+Application for approval of premises for tattooing and/or piercing activities
+@@ 191
+The municipality supervises that the regulations are complied with.
+@@ 192
+Health personnel with an authorisation or licence in private practice shall notify the municipality or regional health authority when they open, take over or join an enterprise covered by the Act. Notification shall also be given when the enterprise ceases.
+@@ 193
+Notification of the practice of health personnel
+@@ 194
+Notification form - Health personnel with authorisation/licence in private practice
+@@ 195
+Enterprises with cooling towers and air scrubbers shall notify the municipality […] on first start-up, material extensions or changes and […] when there is reason to believe that there is a serious fault in a cooling tower or air scrubber that may cause the spread of legionella infection.
+@@ 196
+Duty to notify the municipality and inspection scheme
+@@ 197
+Notification form - cooling towers and air scrubbers
+@@ 198
+Measures at large events
+@@ 199
+Mentions mental health measures as something the municipality may put in place, but not courses.
+@@ 200
+The municipality is obliged to find temporary accommodation for those who cannot manage it themselves.
+@@ 201
+Funds and other payments
+@@ 202
+Applies only to funds for fish, wildlife and outdoor recreation, among other things, in municipalities with a watercourse licence where this is set as a condition, not to liming or other environmental grants.
+@@ 203
+What grants may be awarded for
+@@ 204
+Regulations on grants for water environment measures, including the Oslofjord, liming and anadromous salmonids
+@@ 205
+Applies to a state grant scheme in which the Norwegian Environment Agency or the county governor gives the money, not to the municipality's own grants.
+@@ 206
+The municipality may order conditions at a property or enterprise in the municipality to be rectified if the condition may directly or indirectly have a negative effect on health or is contrary to provisions issued pursuant to § 7 a or this chapter.
+@@ 207
+The municipality shall work to promote public health and help to protect the population against factors in the environment that may have a negative effect on health, among other things by safeguarding health and well-being in planning under the Planning and Building Act and approval of enterprises under other legislation.
+@@ 208
+Supervision of enterprises and property
+@@ 209
+Requirements for enterprises and properties
+@@ 210
+Health nuisances that an enterprise or property causes to the surroundings
+@@ 211
+Complaint about environmental conditions harmful to health
+@@ 212
+Complaint to Environment and Health
+@@ 213
+Environment and Health – General enquiries
+@@ 214
+Applies to submission online when the municipality has made this possible, not to an overall list on Min side (My page).
+@@ 215
+Use of electronic communication for enquiries to an administrative body
+@@ 216
+Applies to how you submit online, not to the list of your own applications.
+@@ 217
+Access to information and documents by means of electronic communication
+@@ 218
+Applies to access to documents online when you ask for it, not to the submission of applications.
+@@ 219
+Applies to welfare and activity measures in general terms, and does not mention meeting places, mental health or substance use.
+@@ 220
+Applies to culture in general and does not mention museums or that the municipality must run a museum.
+@@ 221
+Applies only to hazardous waste, up to 1,000 kg a year for each enterprise.
+@@ 222
+Duty to accept waste electrical and electronic equipment
+@@ 223
+Applies only to electrical and electronic waste.
+@@ 224
+Who administers the grant items and their powers
+@@ 225
+Regulations on grant schemes for restructuring and development in areas with particular regional policy challenges
+@@ 226
+Applies to regional policy funds, not to business grants that the municipality pays from its own money.
+@@ 227
+Applies only to municipalities that receive licence fees from hydropower, and does not say who can apply.
+@@ 228
+The municipality's authority for other pollution
+@@ 229
+Authority to lay down local regulations on pollution
+@@ 230
+The county governor is the appeals body for individual decisions made by the municipality pursuant to these regulations or other regulations issued under the Pollution Control Act.
+@@ 231
+The municipality supervises that burning is lawful under the Pollution Control Act § 8 first paragraph no. 2 and third paragraph.
+@@ 232
+Special efforts against negative social control and honour-motivated violence
+@@ 233
+Applies to advisers at schools and education centres and a national expert team. The section does not mention the municipality.
+@@ 234
+Applies to crisis centres in cases of violence or threats in close relationships, not to other negative social control.
+@@ 235
+Conduct of tests
+@@ 236
+Applies to tests in Norwegian and social studies, not to the citizenship test.
+@@ 237
+Tests
+@@ 238
+Applies only to those who have a duty to take the tests, and not to the citizenship test.
+@@ 239
+Registration and test fee
+@@ 240
+Applies to registration and fees for tests in Norwegian and social studies, not to the citizenship test.
+@@ 241
+Those who cannot provide for their subsistence through work or by asserting financial rights are entitled to financial support.
+The support should aim to make the person self-supporting.
+@@ 242
+Subsistence support
+@@ 243
+Support in special cases
+@@ 244
+Financial social assistance
+@@ 245
+The municipality shall ensure that there is an up-to-date public map base for the purposes dealt with in the Act. […] It shall also be possible to use the map base for other public and private purposes.
+@@ 246
+Maps and geospatial information
+@@ 247
+Use of cultivated and cultivable land
+@@ 248
+Applies to the fee, not to the turnover statement itself.
+@@ 249
+The municipality's responsibility for offering a stay in a nursing home or equivalent housing specially adapted for round-the-clock services
+@@ 250
+Applies only to support homes for children in foster homes and does not say how to get the assignment.
+@@ 251
+Orders for assistance measures
+@@ 252
+Applies to orders from the Child Welfare and Health Board, not to voluntary agreements or the assignment itself.
+@@ 253
+Applies only to the requirement of a police certificate.
+@@ 254
+Gives the municipality the responsibility for the supervision and the training, but does not say who can get the assignment.
+@@ 255
+Duty to pursue unlawful conditions
+@@ 256
+The follow-up service shall ensure that those who have a right to education under § 5-1 and are not in education or work receive an offer of upper secondary education, other competence-building measures or work. A person is covered by the service until the end of the year in which the person turns 24.
+@@ 257
+Follow-up service for those who are not in upper secondary education or work
+@@ 258
+Those who need preparatory education in subjects or in basic skills, but no longer have a right to primary and lower secondary education under § 2-1, have the right to preparatory education for adults.
+@@ 259
+Right to preparatory education for adults
+@@ 260
+Primary and lower secondary school and preparatory education for adults
+@@ 261
+Application for primary and lower secondary education for adults
+@@ 262
+Application for preparatory education for adults (FOV)
+@@ 263
+Application for individually adapted education for adults
+@@ 264
+The county authority shall fulfil the right to primary and lower secondary education, preparatory education for adults and upper secondary education for those who live in child welfare institutions in the county.
+@@ 265
+Responsibility for the education of those who live in child welfare institutions
+@@ 266
+The county authority shall fulfil the right to primary and lower secondary education, preparatory education for adults and upper secondary education for those who are admitted to health institutions in the county.
+@@ 267
+Responsibility for the education of persons admitted to health institutions and of children and siblings of persons admitted
+@@ 268
+The county authority shall fulfil the right to primary and lower secondary education, preparatory education for adults and upper secondary education for inmates in prisons in the county.
+@@ 269
+Responsibility for the education of prison inmates
+@@ 270
+The Act shall help immigrants to gain good Norwegian language skills, knowledge of Norwegian society, formal qualifications and a stable connection to working life.
+@@ 271
+Immigrants between the ages of 18 and 67 who have been granted a residence permit as mentioned in § 27 have a right and a duty to take part in training in Norwegian and social studies.
+@@ 272
+Target group for training in Norwegian and social studies
+@@ 273
+Training in Norwegian and social studies
+@@ 274
+Application for training in Norwegian and social studies
+@@ 275
+Registration for training in Norwegian and social studies for adult immigrants
+@@ 276
+Sami pupils have the right to education in either Northern Sami, Southern Sami or Lule Sami.
+@@ 277
+Education in and through the medium of Sami in primary and lower secondary school
+@@ 278
+Pupils with a Kven/Norwegian-Finnish background who attend primary and lower secondary schools in Troms and Finnmark have the right to education in Kven or Finnish.
+@@ 279
+Education in Kven or Finnish in primary and lower secondary school
+@@ 280
+Pupils with a hearing impairment have the right to education in and through the medium of Norwegian Sign Language.
+@@ 281
+Education in and through the medium of Norwegian Sign Language in primary and lower secondary school
+@@ 282
+Pupils who are blind or severely visually impaired have the right to necessary education in Braille.
+@@ 283
+Education in Braille in primary and lower secondary school
+@@ 284
+Education in and through the medium of Sami
+@@ 285
+Education in Kven/Norwegian-Finnish
+@@ 286
+Education in and through the medium of sign language (primary and lower secondary school)
+@@ 287
+Education in Braille
+@@ 288
+Sami education
+@@ 289
+The municipality shall provide information, advice and guidance that can help to solve or prevent social problems.
+@@ 290
+Information, advice and guidance
+@@ 291
+Information, advice and guidance (financial counselling)
+@@ 292
+Booking an appointment for financial counselling
+@@ 293
+The Act shall ensure access to important property information, by the keeping of a uniform and reliable register (the cadastre) of all real property in the country, and by the clarification of boundaries and property matters.
+@@ 294
+The purpose of the Act
+@@ 295
+The municipality is the local cadastral authority, and in this capacity is responsible for carrying out cadastral surveys and keeping the cadastre in the municipality.
+@@ 296
+Requisition and completion of a cadastral survey
+@@ 297
+Requirement of a cadastral survey before entry in the cadastre
+@@ 298
+Applies to all immediate help in the municipality; abuse, securing of evidence and a separate sexual assault centre are not mentioned.
+@@ 299
+Covers only support and follow-up after acute incidents, and does not mention abuse.
+@@ 300
+Regulations on benefits to cover expenses for examination and treatment by a doctor
+@@ 301
+Provides only that the first medical examination is without a patient charge, not who shall give the help.
+@@ 302
+Compulsory change of school
+@@ 303
+Information on underground infrastructure etc.
+@@ 304
+The duty applies to lines the municipality itself owns, and only when the municipality believes the work may damage them.
+@@ 305
+Disclosure of information and on-site indication of the location of the line installation
+@@ 306
+The duty applies when the maps are not accurate enough, and not to service lines for which the municipality is not responsible.
+@@ 307
+Time limits and any payment
+@@ 308
+Applies only to the time limit and payment.
+@@ 309
+Applies to parking on or along a public road, not to multi-storey car parks, and does not give the municipality a duty to create spaces.
+@@ 310
+In particular on parking subject to conditions on a public thoroughfare
+@@ 311
+Applies only to parking subject to conditions on a public road.
+@@ 312
+General provisions on payment
+@@ 313
+The purpose of these regulations is to give people with impaired mobility who have a real need for easier parking an accessible parking provision.
+@@ 314
+Regulations on parking for people with impaired mobility
+@@ 315
+A parking permit for people with impaired mobility gives, in connection with transport of the person who has been granted the permit, the right to park a motor vehicle throughout the country: […] in a parking space reserved for people with impaired mobility indicated by a public traffic sign, […] in a municipal parking space subject to a charge without the charge being paid, […]
+@@ 316
+Conditions for parking
+@@ 317
+Conditions for a parking permit
+@@ 318
+Parking permit for a specially equipped motor vehicle that is at the disposal of an institution and is used for transport of people with impaired mobility
+@@ 319
+The municipal council, or an appeals board it has elected. If the refusal was given by the municipal council itself, it is the Directorate of Public Roads.
+@@ 320
+A refusal of an application for a parking permit may be appealed against to the municipal council or a special appeals board appointed by it. The Directorate of Public Roads is nevertheless the appeals body when the first-instance decision on refusal was made by the municipal council.
+@@ 321
+Application for a parking permit (disabled parking permit, HC-kort)
+@@ 322
+Application for a parking permit for people with impaired mobility
+@@ 323
+A party has the right to acquaint himself or herself with the documents of the case, unless otherwise provided by the rules in §§ 18 to 19.
+@@ 324
+(the parties' right to acquaint themselves with the documents of the case).
+@@ 325
+(inspection and loan of case documents).
+@@ 326
+(appeal against refusal of a request to be allowed to acquaint oneself with a document).
+@@ 327
+The county governor is the appeals body when the refusal was made by a municipal or county authority body.
+@@ 328
+Ask for access as a party to the case
+@@ 329
+The educational and psychological counselling service shall cooperate with and support the schools in the preventive work to give an inclusive education to pupils who may need adaptation of their education. […] Where the Act or regulations under the Act require an expert assessment, it is the educational and psychological counselling service that shall prepare the assessment.
+@@ 330
+What the expert assessment shall contain
+@@ 331
+Referral to the educational and psychological counselling service - system-level case, school
+@@ 332
+Referral to the educational and psychological counselling service – system-level case, kindergarten
+@@ 333
+The municipality may give a pupil leave of absence from school if the pupil receives an education that is adequate as a whole.
+@@ 334
+Duty to attend primary and lower secondary education
+@@ 335
+Leave of absence from education
+@@ 336
+Leave of absence from school for more than 10 days or home education
+@@ 337
+Application for pupil leave of absence
+@@ 338
+Application for leave of absence from education
+@@ 339
+Application for leave of absence from teaching (primary and lower secondary school)
+@@ 340
+Pupils have the right to the personal assistance they need to be able to take part in the education and benefit satisfactorily from it.
+@@ 341
+Pupils have the right to the technical aids and the physical adaptation they need to be able to take part in the education and benefit satisfactorily from it.
+@@ 342
+Physical adaptation and technical aids
+@@ 343
+Personal assistance in education
+@@ 344
+Physical adaptation, technical aids and mobility training
+@@ 345
+The municipality shall offer a stay in a nursing home or equivalent housing specially adapted for round-the-clock services if, according to a professional health and care assessment, this is the only provision that can ensure the patient or user necessary and adequate health and care services.
+@@ 346
+Right to a stay in a nursing home or equivalent housing specially adapted for round-the-clock services
+@@ 347
+The amount of the user charge for long-term stays
+@@ 348
+Long-term stay in a nursing home or sheltered housing with round-the-clock care
+@@ 349
+Start of work on a zoning plan
+@@ 350
+Consideration of private zoning plan proposals
+@@ 351
+Applies to the supervision of wastewater from dwellings, cabins and the like; does not mention registration of the facilities.
+@@ 352
+Applies to pollution in general and only when the authority asks for information; does not mention private wastewater facilities specifically.
+@@ 353
+The municipality supervises that the provisions in this chapter are complied with.
+@@ 354
+The municipality supervises that the provisions in this chapter are followed and may in that connection make individual decisions under the provisions in the Pollution Control Act § 49 to § 51.
+@@ 355
+The municipality supervises that the provisions in this chapter or decisions made pursuant to this chapter are followed, and that facilities are constructed in accordance with the approved plan.
+@@ 356
+The county governor is the pollution control authority under this chapter and supervises that the provisions are complied with.
+@@ 357
+The municipality is the pollution control authority under this chapter, and supervises that the provisions are complied with.
+@@ 358
+The county governor is the pollution control authority under this chapter and supervises that the provisions are complied with for combustion plants that have installed less than 50 MW nominal thermal output.
+@@ 359
+The county governor is the pollution control authority under this chapter and supervises that provisions in this chapter, or decisions made pursuant to this chapter, are followed.
+@@ 360
+The municipality is the pollution control authority under this chapter and supervises that the provisions and decisions made pursuant to this chapter are followed.
+@@ 361
+The county governor is the pollution control authority under this chapter and supervises that the provisions and decisions made pursuant to this chapter are followed.
+@@ 362
+Registration for examinations
+@@ 363
+Applies to registration for adults, not to the examination itself.
+@@ 364
+Responsibility for the examination
+@@ 365
+The section applies to examinations in general, and adults have their own rules in chapter 15.
+@@ 366
+Says who can be an external candidate in primary and lower secondary school, not who holds the examination.
+@@ 367
+Basic conditions
+@@ 368
+Grants for livestock farming
+@@ 369
+Grants for agricultural land
+@@ 370
+Grants for fruit, vegetable and potato production
+@@ 371
+Grants for relief workers
+@@ 372
+Administration, exemption and appeal
+@@ 373
+Decisions made by the municipality may be appealed against to the county governor.
+@@ 374
+Psychosocial measures are put in place in the event of crises, accidents and disasters. The aim is to help to normalise life, mobilise networks and prevent and reduce mental, substance-related, somatic and social problems.
+@@ 375
+A household may apply to the municipality for a reduction in the parental payment and free core hours.
+@@ 376
+Application for a reduction in the parental payment due to low income and for free core hours
+@@ 377
+Regulations on parental payment in kindergartens
+@@ 378
+The municipality shall give a reduction in the parental payment so that per child it amounts to a maximum of six per cent of the household's total income, if: […] the maximum limit for parental payment for one kindergarten year amounts to more than six per cent of the household's income in the last year or, […] there is a lasting decrease in the household's income in the current year that means that the parental payment for one kindergarten year amounts to more than six per cent of the household's income.
+@@ 379
+Reduction in the parental payment due to low income
+@@ 380
+The municipality's processing of applications
+@@ 381
+Parental payment and payment for meals
+@@ 382
+The setting of the parental payment may be appealed against to the county governor.
+@@ 383
+Reduced parental payment due to low income
+@@ 384
+Free core hours in kindergarten
+@@ 385
+Application for reduced parental payment
+@@ 386
+The municipality shall on application reduce the parental payment for the before- and after-school programme in years 1 to 4 so that per pupil it amounts to a maximum of six per cent of the household's income, if one of these conditions is met: […] The parental payment per pupil for one school year amounts to more than six per cent of the household's income in the last year. […] A lasting decrease in the household's income in the current year means that the parental payment per pupil for one school year amounts to more than six per cent of the household's income.
+@@ 387
+Reduced parental payment for the before- and after-school programme because of low income
+@@ 388
+Processing of applications for reduced parental payment for the before- and after-school programme
+@@ 389
+Free before- and after-school programme for pupils with special needs in years 5 to 7
+@@ 390
+Reduced parental payment and free before- and after-school programme (SFO)
+@@ 391
+Approval of plans and provisional calculation of reimbursement
+@@ 392
+Determination of reimbursement
+@@ 393
+Applies to grants in agriculture in general and does not mention regional environmental grants. The conditions are set out in separate regulations for each county.
+@@ 394
+Escort for and supervision of pupils in primary and lower secondary school
+@@ 395
+Requirement of safe transport and right to lodging where transport is not safe
+@@ 396
+Responsibility for transport, escort, supervision and lodging
+@@ 397
+Correction of information in the cadastre and deletion of a cadastral unit
+@@ 398
+Applies to the duty to connect to the wastewater system, not to plumber's notifications or work on pipes that are already connected.
+@@ 399
+Applies to the duty to connect to the water supply, not to plumber's notifications or work on pipes that are already connected.
+@@ 400
+Applies only to documentation of the service pipe before connection.
+@@ 401
+Pupils with a mother tongue other than Norwegian and Sami have the right to special language education until they know Norwegian well enough to follow the ordinary education. Special language education shall include reinforced education in Norwegian and, if needed, mother tongue education, bilingual subject education or both.
+@@ 402
+Special language education in primary and lower secondary school
+@@ 403
+Special language education in upper secondary education
+@@ 404
+Pupils and external candidates have the right to special adaptation of examinations if they need it to be able to show their competence in the subject.
+@@ 405
+Special adaptation of examinations
+@@ 406
+Application for adaptation of examinations (year 10)
+@@ 407
+Licences for sale and serving are granted by the municipality unless a state licence is granted under chapter 5.
+@@ 408
+Licence for sale and serving
+@@ 409
+Sale means the transfer of alcoholic beverages to a consumer for payment for drinking outside the place of sale.
+@@ 410
+Definition of sale, serving and wholesale
+@@ 411
+The right to sell alcoholic beverages
+@@ 412
+Sale of alcoholic beverages produced in one's own enterprise
+@@ 413
+Licence to sell alcohol
+@@ 414
+Turnover statement for alcohol
+@@ 415
+Licences to run a serving place and to sell and serve alcohol
+@@ 416
+Turnover statement for alcohol – licence to sell and licence to serve
+@@ 417
+Licence to run a serving place, licence to sell alcohol and licence to serve alcohol
+@@ 418
+Applies to Sami children, not Kven children.
+@@ 419
+Applies to the content of the kindergarten and does not mention Kven children.
+@@ 420
+Who and what may be awarded grants
+@@ 421
+Regulations on grants for the Kven language and Kven and Norwegian-Finnish culture
+@@ 422
+Applies to state grants that municipalities can receive, and does not mention kindergartens.
+@@ 423
+Merging of existing cadastral units
+@@ 424
+Merging of existing cadastral units
+@@ 425
+[…] owner-occupied unit: an ownership share in a developed or planned developed and sectioned property, with an exclusive right for the owner to use a particular unit in the property. […]
+@@ 426
+The holder of title to the property may apply for division into owner-occupied units.
+@@ 427
+Requirements for the application for division into owner-occupied units
+@@ 428
+The municipality's processing of the application for division into owner-occupied units
+@@ 429
+The municipality's decision on division into owner-occupied units
+@@ 430
+Processing time for the municipality's processing of the application for division into owner-occupied units
+@@ 431
+Conditions for division into owner-occupied units
+@@ 432
+Re-division when owner-occupied units are split and merged
+@@ 433
+The county governor. The Act says the Ministry, which has passed the task on.
+@@ 434
+Appeal against the municipality's decision on division into owner-occupied units
+@@ 435
+The municipality's decision on division into owner-occupied units may be appealed against to the Ministry.
+@@ 436
+Delegation of competence to decide appeals against decisions on division into owner-occupied units
+@@ 437
+The Ministry's authority under the Owner-Occupied Units Act § 16 to decide appeals against the municipality's decisions on division into owner-occupied units is by this decision delegated to the county governors.
+@@ 438
+Division and re-division into owner-occupied units
+@@ 439
+Applies to help in obtaining suitable housing for people who are disadvantaged in the housing market, and gives no right to buy a home in a shared housing scheme.
+@@ 440
+Applies to activity measures for older people in general terms, and does not mention a senior centre or meeting place.
+@@ 441
+Anyone who wishes to run a serving place as a business must have a serving licence granted by the municipality.
+@@ 442
+The Act applies to the establishment and operation of all serving places where food and/or drink is served and where the conditions are suitable for consumption on the premises.
+@@ 443
+Scope of the Act
+@@ 444
+Requirements for the application
+@@ 445
+Transmission of confidential information and personal data to the public administration
+@@ 446
+Applies when the municipality has made it possible to receive such information digitally, and does not say that the municipality must have such a solution.
+@@ 447
+Applies to digital enquiries in general and does not mention a separate secure channel.
+@@ 448
+Requirements for the use of security services and products etc. for enquiries to an administrative body
+@@ 449
+Applies only when the municipality has required such solutions, or when the information must be secured.
+@@ 450
+Order to carry out extermination
+@@ 451
+Regulations on pest control
+@@ 452
+Applies to orders to the owner or user, not to advice and guidance.
+@@ 453
+Applies to supervision, not to advice and help for the individual.
+@@ 454
+The municipality shall systematically supervise that the provisions in the regulations are complied with.
+@@ 455
+Culling of animals causing damage following a decision by the municipality
+@@ 456
+The county governor is the appeals body for decisions made by the municipality.

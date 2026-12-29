@@ -1,0 +1,316 @@
+@@ 0 heading
+Scope, reporting entities, definitions
+@@ 1 heading
+EEA Agreement Annex XXII no. 10b (Regulation (EC) No 1606/2002 of the European Parliament and of the Council of 19 July 2002 on the application of international accounting standards)
+@@ 2 heading
+Chapter 2 Annual report and sustainability reporting
+@@ 3 heading
+Chapter 3 Annual accounts
+@@ 4 heading
+Basic accounting principles and good accounting practice
+@@ 5 heading
+Valuation rules
+@@ 6 heading
+I. General valuation rules
+@@ 7 heading
+II. Special valuation rules
+@@ 8 heading
+III. Liabilities
+@@ 9 heading
+IV. Merger
+@@ 10 heading
+V. Valuation rules that are not mandatory for small undertakings that do not prepare consolidated accounts
+@@ 11 heading
+Profit and loss account, balance sheet and cash flow statement
+@@ 12 heading
+Information in notes
+@@ 13 heading
+I. Information in notes that is not mandatory for small undertakings
+@@ 14 heading
+II. Information in notes for small undertakings
+@@ 15 heading
+Public access, submission of accounts, penalties
+@@ 16 § 1-1
+# Scope of the Act
+(1) The Act applies to reporting entities as mentioned in § 1-2 first paragraph nos. 1 to 12 that are domiciled in Norway, and to reporting entities as mentioned in § 1-2 first paragraph no. 13.
+(2) The King lays down rules on the application of this Act to the Norwegian Economic Zone and to Svalbard, Jan Mayen and the dependencies, and may lay down special rules having regard to the conditions there.
+@@ 17 § 1-2
+# Reporting entities
+(1) The following are reporting entities under this Act:
+1. limited liability companies,
+2. public limited liability companies,
+3. state enterprises,
+4. partnerships as defined in the Partnerships Act § 1-2 first paragraph letter a, with the exception of
+- inter-municipal companies
+- partnerships that are not shipowning partnerships and that during the year have had less than five million kroner in sales revenue and an average number of employees of fewer than five full-time equivalents, if the number of partners does not exceed five and none of the partners is a legal person with limited liability,
+5. financial institutions and other undertakings that are supervised under the Financial Supervision Act § 1-2,
+6. securities funds,
+7. cooperative societies and economic associations that during the year have had sales revenue of more than two million kroner,
+8. housing construction cooperatives, housing cooperatives and condominiums as mentioned in the Condominium Act § 64 second paragraph.
+9. other associations that during the year have had assets with a value of more than 20 million kroner or an average number of employees higher than 20 full-time equivalents,
+10. foundations,
+11. any person who operates a sole proprietorship and who during the year has in total had assets with a value of more than 20 million kroner or an average number of employees higher than 20 full-time equivalents,
+12. others that under a special provision in or pursuant to statute have a duty to keep accounts under the Accounting Act.
+13. a foreign undertaking that carries on or participates in activity in the realm or on the Norwegian continental shelf, and that is liable to tax to Norway under Norwegian domestic legislation,
+(2) Undertakings that are covered by the first paragraph no. 4, 7, 9 or 11 and that have carried on activity for more than one year become reporting entities only when conditions on exceeding monetary thresholds or a threshold for the number of employees have been met two years in succession.
+(3) Undertakings that have had a duty to keep accounts under the first paragraph no. 4, 7, 9 or 11, but that in one year do not meet conditions on a monetary threshold or the number of employees, continue to have a duty to keep accounts until the conditions have not been met two years in succession.
+(4) The Ministry may in regulations issue rules on the calculation of sales revenue and the value of the assets under the first paragraph nos. 4, 7, 9 and 11.
+@@ 18 § 1-2a
+# Reporting entities with a duty to prepare sustainability reporting
+(1) The provisions in §§ 2-3 to 2-8 apply to the following reporting entities:
+1. limited liability companies,
+2. public limited liability companies,
+3. partnerships as mentioned in § 1-2 no. 4 if all the partners that have unlimited liability are companies with limited liability,
+4. banks,
+5. credit institutions,
+6. insurance undertakings,
+7. state enterprises,
+8. branches as mentioned in § 2-8 second paragraph,
+9. other reporting entities when this is laid down in regulations issued by the Ministry.
+(2) The provisions in §§ 2-3 to 2-8 nevertheless do not apply to alternative investment funds.
+@@ 19 § 1-3
+# Group
+(1) A parent company together with a subsidiary or subsidiaries constitutes a group.
+(2) A reporting entity under § 1-2 that does not fall under § 1-2 first paragraph no. 11 or 13 is a parent company if, by reason of agreement or as owner of shares or ownership interests, it has a controlling influence over another undertaking. A reporting entity shall be deemed to have a controlling influence if it:
+1. owns so many shares or ownership interests in another undertaking that they represent the majority of the votes in the other undertaking, unless in special exceptional cases it can be clearly demonstrated that such ownership nevertheless does not give a controlling influence, or
+2. has the right to elect or remove a majority of the members of the board of the other undertaking.
+(3) An undertaking that stands in a relationship as mentioned in the second paragraph to a parent company is deemed to be a subsidiary.
+(4) In the calculation of voting rights and rights to elect or remove members of the board, rights held by the parent company and the parent company's subsidiaries shall be included. The same applies to rights held by someone acting in their own name but on behalf of the parent company or a subsidiary.
+@@ 20 § 1-4
+# Associated company
+An undertaking in which the reporting entity has significant influence, but which is not a subsidiary or a jointly controlled enterprise, cf. § 5-17 first paragraph, is regarded as an associated company. Significant influence shall normally be deemed to exist when the reporting entity owns so many shares or ownership interests that they represent at least 20 per cent of the votes in the undertaking.
+@@ 21 § 1-5
+# Categories of undertakings and groups
+(1) Reporting entities that on the balance sheet date exceed one or none of the following three thresholds are regarded as micro-undertakings:
+a. balance sheet total: 5 million kroner
+b. sales revenue: 10 million kroner
+c. average number of employees in the financial year: 10 full-time equivalents
+Unless otherwise laid down, micro-undertakings shall follow the rules for small undertakings.
+(2) Reporting entities that on the balance sheet date exceed one or none of the following three thresholds are regarded as small undertakings:
+a. balance sheet total: 84 million kroner
+b. sales revenue: 168 million kroner
+c. average number of employees in the financial year: 50 full-time equivalents
+(3) Reporting entities that are not micro-undertakings, small undertakings or large undertakings are regarded as medium-sized undertakings.
+(4) Reporting entities that on the balance sheet date exceed at least two of the following three thresholds are regarded as large undertakings:
+a. balance sheet total: 290 million kroner
+b. sales revenue: 580 million kroner
+c. average number of employees in the financial year: 250 full-time equivalents
+(5) Groups that on the balance sheet date meet the conditions for small undertakings in the second paragraph, calculated under the rules in the twelfth paragraph, are regarded as small groups. Unless otherwise laid down, small groups shall follow the rules for small undertakings.
+(6) Groups that are not small groups or large groups are regarded as medium-sized groups. Unless otherwise laid down, medium-sized groups shall follow the rules for medium-sized undertakings.
+(7) Groups that on the balance sheet date meet the conditions for large undertakings in the fourth paragraph, calculated under the rules in the twelfth paragraph, are regarded as large groups. Unless otherwise laid down, large groups shall follow the rules for large undertakings.
+(8) When a reporting entity or a group on the balance sheet date exceeds or no longer exceeds the limits for two of the three thresholds for balance sheet total, sales revenue and average number of employees, this circumstance shall affect the size category to which the reporting entity or the group belongs only for the second of two consecutive financial years in which the circumstance has occurred.
+(9) The income from the reporting entity's principal activities shall be deemed to be sales revenue in the assessment of whether the threshold values in the first to seventh paragraphs have been exceeded.
+(10) The balance sheet total is the sum of all the asset items, cf. § 6-2 A and B.
+(11) Parent companies in medium-sized groups are regarded as medium-sized undertakings. Parent companies in large groups are regarded as large undertakings. Parent companies in small groups are regarded as micro-undertakings only if the conditions are met for the group.
+(12) In groups, balance sheet total, sales revenue and average number of employees shall be calculated either for the group seen as a single unit (consolidated basis) or in aggregate for the group without any form of elimination of intra-group transactions and balances. If the calculation is made in aggregate for the group without eliminations, the limits for balance sheet total and sales revenue are increased by 20 per cent.
+(13) The Ministry may in regulations issue rules on the calculation of balance sheet total and sales revenue for certain reporting entities and on the accounting treatment on transition from one category of undertaking to another.
+@@ 22 § 1-6
+# Public-interest entities and listed undertakings
+(1) The following are regarded as public-interest entities
+a. listed undertakings,
+b. banks,
+c. credit institutions,
+d. insurance undertakings.
+(2) Reporting entities that have issued transferable securities that are admitted to trading on a regulated market in the EEA are regarded as listed undertakings.
+(3) Unless otherwise laid down, public-interest entities shall follow the rules for large undertakings regardless of balance sheet total, sales revenue and average number of employees in the financial year. Unless otherwise laid down, parent companies in groups in which at least one of the companies in the group is a public-interest entity shall follow the rules for large groups regardless of the group's balance sheet total, sales revenue and average number of employees in the financial year.
+(4) Listed undertakings that are small or medium-sized undertakings may follow the rules for small and medium-sized undertakings in §§ 2-3 to 2-8. The rules in §§ 2-3 to 2-8 do not apply to banks, credit institutions and insurance undertakings that are small or medium-sized undertakings and that are not listed undertakings.
+@@ 23 § 1-7
+# The financial year
+(1) The financial year is the calendar year. A different financial year may be used if, because of seasonal activity, this increases the information value of the annual accounts. A reporting entity that is a branch or subsidiary of a foreign undertaking may use a different financial year in order to have the same financial year as the foreign undertaking. The Ministry may in special cases, by regulations or individual decision, make exceptions from the provision in the first sentence.
+(2) The reporting entity's first financial year, first different financial year or last different financial year may be shorter or longer than 12 months. The financial year may nevertheless not in any case be longer than 18 months.
+(3) On dissolution, the financial year ends at the time of dissolution.
+@@ 24 § 1-8
+# Board and corresponding management bodies
+The provisions that deal with a board and its members also apply to corresponding management bodies and members of such a management body.
+@@ 25 § 1-9
+# Merger
+A combination as mentioned in the Limited Liability Companies Act § 13-2 and the Public Limited Liability Companies Act § 13-2, and a combination that includes another reporting entity and that is carried out in a corresponding manner, are regarded as a merger. Also regarded as a merger is a combination as mentioned in the Public Limited Liability Companies Act §§ 13-25 to 13-36, cf. the Limited Liability Companies Act § 13-25, on cross-border mergers, when the cash consideration paid to the shareholders of the transferor company does not exceed 20 per cent of the total consideration.
+@@ 26 § 1-10
+# Material information
+Information is material if its omission or errors in such information may reasonably be expected to influence decisions that users make on the basis of the undertaking's annual accounts. The materiality of individual items shall be assessed in the context of other corresponding items.
+@@ 27 § 1-11
+# Sustainability matters
+Sustainability matters means environmental, social and governance matters, including matters concerning employees, respect for human rights and the combating of corruption and bribery.
+@@ 28 § 1-12
+# Financial holding companies
+@@ 29 § 2-1
+# Duty to prepare an annual report
+(1) Reporting entities that are medium-sized or large undertakings shall for each financial year prepare an annual report in accordance with the provisions of this Act.
+(2) Reporting entities that prepare consolidated accounts shall in the annual report also cover the activities of the group. The information on the activities of the group shall provide a basis for assessing the parent company and the subsidiaries as a single unit.
+(3) The annual report shall be adopted at the same time as the annual accounts, cf. § 3-1 second paragraph.
+@@ 30 § 2-2
+# Content of the annual report
+(1) The annual report shall provide information on the nature of the activities and where the activities are carried on, including information on any branches.
+(2) The annual report shall at least include a fair review of the development and results of the reporting entity's activities and of its position, together with a description of the most central risks and uncertainties facing the reporting entity. The review shall be a balanced and comprehensive analysis of the development and results of the reporting entity's activities and of its position, taking into account the size and complexity of the enterprise. Information shall be provided on research and development activities.
+(3) To the extent necessary to understand the reporting entity's development, results or position, the analysis mentioned in the second paragraph shall contain both financial and non-financial key performance indicators relevant to the enterprise in question, including information on environmental matters and matters concerning employees.
+(4) In its analysis, the annual report shall, where appropriate, contain references to and additional explanations of amounts stated in the annual accounts.
+(5) The annual report shall contain an account that provides a basis for assessing the reporting entity's future development. A reporting entity that in the preceding annual report or annual accounts has stated performance targets or given other information on expected development shall state whether the expectations are in accordance with the results for the year and give reasons for any deviations.
+(6) Information shall be provided on financial risk that is of significance for assessing the undertaking's assets, liabilities, financial position and results. The information shall include objectives and strategies laid down for the management of financial risk, including the strategy for hedging each main type of planned transaction where hedge accounting is used. An account shall be given of the undertaking's exposure to market risk, credit risk and liquidity risk.
+(7) Reporting entities as mentioned in § 2-3 first paragraph shall provide information on key intangible resources. It shall be explained in what way the undertaking's business model fundamentally depends on such resources, and in what way such resources are a source of value creation for the enterprise. Key intangible resources means resources without physical substance on which the undertaking's business model fundamentally depends, and which are a source of value creation for the undertaking.
+(8) The annual report shall provide the following information on the going concern assumption, cf. § 4-5:
+1. If the going concern assumption is used as the basis for the annual accounts, it shall be confirmed that the assumption is satisfied.
+2. If there is doubt as to whether the reporting entity can continue its activities, an account shall be given of the uncertainty.
+3. If the board's duty to act on loss of equity has arisen pursuant to the Limited Liability Companies Act or the Public Limited Liability Companies Act § 3-5, it shall be stated whether measures have been decided on or put into effect to secure the company's operations or, where relevant, to dissolve the company.
+4. If it is probable that the enterprise will be wound up, an account shall be given of how fair value on winding up has been calculated if this is not apparent from a note to the annual accounts.
+(9) The annual report shall contain a proposal for the application of profit or coverage of loss if this is not apparent from the annual accounts.
+(10) Information shall be provided on the working environment, together with an overview of measures implemented that are of significance for the working environment. Injuries and accidents shall be reported separately. A reporting entity that in the financial year has employed at least 5 full-time equivalents shall in addition report separately on sickness absence.
+(11) Information shall be provided on aspects of the enterprise, including its input factors and products, that may entail a not insignificant impact on environmental matters. The information shall include which negative effects the enterprise has or may have on climate, nature and the environment, and which measures have been implemented or are planned to be implemented to prevent or reduce such negative effects.
+(12) Information shall be provided on whether insurance has been taken out for the members of the board and the general manager for their possible liability towards the undertaking and third parties and, if so, on the insurance cover.
+(13) Reporting entities that are listed undertakings shall provide the following information on shareholder matters in the company:
+1. a description of provisions of the articles of association that restrict the right to transfer the company's shares,
+2. a description of who exercises the rights attached to shares in any employee share schemes when the authority is not exercised directly by the employees covered by the scheme,
+3. agreements between shareholders of which the company is aware that restrict the possibilities of transferring or exercising voting rights for shares,
+4. material agreements to which the company is a party whose terms enter into force, are amended or terminate as a result of a takeover bid, together with an account of the terms. To the extent that it would entail unreasonable commercial disadvantage for an agreement to become known, the undertaking may refrain from providing information on the agreement. This nevertheless does not apply if the company is obliged to publish information on the agreement pursuant to other legislation.
+@@ 31 § 2-3
+# Duty to prepare sustainability reporting
+(1) Large undertakings shall include sustainability reporting for the undertaking in the annual report in accordance with § 2-4. This also applies to small and medium-sized undertakings that are listed undertakings, but not to micro-undertakings.
+(2) Parent companies in large groups shall include consolidated sustainability reporting for the group in the annual report in accordance with § 2-5.
+(3) A parent company that prepares consolidated sustainability reporting for the group in accordance with § 2-5 shall be deemed to have fulfilled the duty under the first paragraph.
+(4) A subsidiary is exempt from the duty to prepare sustainability reporting under the first paragraph if the subsidiary with its subsidiaries is included in the annual report of a parent company, and the parent company's annual report has been prepared in accordance with § 2-1 second paragraph, § 2-2 and § 2-5, and an assurance opinion is issued in accordance with the Auditors Act § 9-7 a. A parent company that is itself a subsidiary is, on the same conditions, exempt from the duty to prepare consolidated sustainability reporting for the group under the second paragraph.
+(5) A subsidiary is exempt from the duty to prepare sustainability reporting under the first paragraph if the subsidiary with its subsidiaries is included in the consolidated sustainability reporting of a parent company that is established outside the EEA, and this sustainability reporting has been prepared in accordance with the standards for sustainability reporting mentioned in § 2-6 no. 1, or in an equivalent manner in accordance with decisions on equivalent standards on sustainability reporting laid down in regulations pursuant to the Securities Trading Act § 5-7. A parent company that is itself a subsidiary is, on the same conditions, exempt from the duty to prepare consolidated sustainability reporting for the group under the second paragraph.
+(6) The exemptions in the fourth and fifth paragraphs apply only if the following conditions are met:
+1. The annual report of the subsidiary contains the name and registered office of the parent company that reports at group level, the web links to the consolidated sustainability reporting and the assurance opinion, cf. no. 2, and information that the subsidiary is exempt from the requirements for sustainability reporting.
+2. The consolidated sustainability reporting and the assurance opinion of the auditor or independent assurance services provider and, where applicable, the translations as mentioned in no. 3, have been published and are available on the internet.
+3. The consolidated sustainability reporting and the assurance opinion are in, or have been translated into, Norwegian, Swedish, Danish or English. If a translation is not certified, the translation shall contain a statement to that effect.
+(7) If the parent company is established outside the EEA, the fourth and fifth paragraphs moreover apply only if information under the Taxonomy Regulation Article 8 is included in the annual report of the subsidiary or in the consolidated sustainability reporting, and the consolidated sustainability reporting and an assurance opinion issued by a person or an undertaking authorised in the home country to provide assurance on the sustainability reporting are submitted to the Register of Company Accounts, cf. § 8-2 third paragraph.
+(8) The exemptions in the fourth and fifth paragraphs do not apply to large undertakings that are listed undertakings.
+(9) Where Regulation (EU) No 575/2013 (the Capital Requirements Regulation) Article 10 applies, a bank or a credit institution that is affiliated to and supervised by a central body as specified in Article 10 of the Regulation shall be treated as a subsidiary of that central body in the application of the fourth and fifth paragraphs. An insurance undertaking that is part of a group on the basis of financial relationships as specified in Directive 2009/138/EC (the Solvency II Directive) Article 212 no. 1 letter c point ii, and that is subject to group supervision in accordance with the Directive Article 213 no. 2 letters a to c, shall be treated as a subsidiary of the parent company in that group in the application of the fourth and fifth paragraphs.
+@@ 32 § 2-4
+# Sustainability reporting
+(1) The sustainability reporting in the annual report under § 2-3 first paragraph shall provide information that is necessary to understand the reporting entity's impact on sustainability matters and information that is necessary to understand how sustainability matters affect the reporting entity's development, position and results. The sustainability reporting shall be clearly identifiable and be provided in a separate part of the annual report.
+(2) The sustainability reporting shall contain:
+1. a brief description of the undertaking's business model and strategy, including:
+a. how resilient the business model and strategy are to risk related to sustainability matters,
+b. the opportunities for the undertaking related to sustainability matters,
+c. the undertaking's plans to ensure that the business model and strategy are compatible with the transition to a sustainable economy and with the limiting of global warming to 1.5 °C in line with the Paris Agreement, the objective of achieving climate neutrality by 2050 and any exposure of the undertaking to coal-, oil- and gas-related activities. The description shall include implementing measures and associated plans for investments and financing,
+d. how the business model and strategy take account of the undertaking's stakeholders and of the impact the undertaking has on sustainability matters, and
+e. how the strategy has been implemented with regard to sustainability matters.
+2. a description of the time-bound targets related to sustainability matters that the undertaking has set, including, where relevant, targets for reduction in greenhouse gas emissions at least for 2030 and 2050, of the progress the undertaking has made in achieving the targets, and a statement on whether the undertaking's environment-related targets are scientifically founded,
+3. a description of the role of the undertaking's governing bodies with regard to sustainability matters, and their expertise to perform this role or the access they have to such expertise,
+4. a description of the undertaking's policies related to sustainability matters,
+5. information on any incentive schemes related to sustainability matters that are offered to members of the undertaking's governing bodies,
+6. a description of
+a. the reporting entity's due diligence concerning sustainability matters, including due diligence in accordance with statutory requirements,
+b. the principal actual or potential negative impacts connected with the undertaking's activities and value chain, including the undertaking's products and services, business relationships and the supply chain, measures implemented to identify and monitor these impacts, and other impacts the undertaking is obliged to identify under other EEA rules on carrying out due diligence, and
+c. measures implemented to prevent, limit and remedy actual or potential adverse impacts, and the result of such measures.
+7. a description of the principal risks to the undertaking related to sustainability matters, including a description of the sustainability matters on which the undertaking is most dependent, and how the undertaking manages these risks, and
+8. indicators that are relevant to the information above.
+The reporting entity shall describe the process carried out to identify the information that is included in the annual report pursuant to the first paragraph. Where appropriate, the information mentioned in nos. 1 to 8 shall include information describing the matters in the short, medium and long term.
+(3) Where appropriate, the sustainability reporting shall contain:
+1. information on the undertaking's own activities and value chain, including the undertaking's products and services, its business relationships and supply chain, and
+2. references to other information in the annual report and amounts reported in the annual accounts, with further explanations.
+(4) Information on forthcoming developments or negotiations may be omitted in special exceptional cases when, in the duly justified opinion of the board or corresponding body of the undertaking, it would be seriously prejudicial to the commercial position of the reporting entity if the information were published. The information may nevertheless be omitted only if this does not prevent a fair and balanced understanding of the undertaking's development, position and results and how the enterprise affects its surroundings. The reasons shall be entered in the board minutes or documented in a corresponding manner.
+(5) The reporting entity shall prepare sustainability reporting as specified in the first to fourth paragraphs in accordance with the standards for sustainability reporting laid down pursuant to § 2-6 no. 1.
+(6) Small and medium-sized undertakings that are listed undertakings may limit the sustainability reporting under the first paragraph to the following information:
+1. a brief description of the undertaking's business model and strategy,
+2. a description of the undertaking's policies with regard to sustainability matters,
+3. the principal actual or potential negative impacts connected with the undertaking's activities and value chain, including the undertaking's products and services, business relationships and the supply chain, measures implemented to identify and monitor, prevent, limit and remedy these impacts,
+4. the principal risks to the undertaking related to sustainability matters and how the undertaking manages these risks, and
+5. key indicators that are necessary for the reporting in nos. 1 to 4.
+(7) The sixth paragraph applies correspondingly to the following large undertakings:
+1. small and non-complex undertakings, cf. the Financial Institutions Act § 1-5 eleventh paragraph,
+2. captive insurance undertakings and
+3. captive reinsurance undertakings.
+(8) Reporting entities that make use of the option in the sixth and seventh paragraphs shall prepare sustainability reporting in accordance with the standards for sustainability reporting for small and medium-sized undertakings laid down pursuant to § 2-6 no. 2.
+(9) The reporting entity's management and the employees' elected representatives shall discuss what information is relevant, and how the sustainability information is obtained and verified. The views of the employees' elected representatives shall be communicated to the employer's board.
+(10) Reporting entities that prepare sustainability reporting in accordance with the first to ninth paragraphs shall be deemed to have fulfilled the information requirements in § 2-2 third paragraph on including financial and non-financial key performance indicators in the annual report, tenth paragraph on the working environment and eleventh paragraph on impact on environmental matters.
+(11) The sustainability reporting shall contain information as described in Article 8 of the Taxonomy Regulation, cf. the Act on disclosure of sustainability information in the financial sector and a framework for sustainable investments § 3.
+(12) The Ministry may lay down regulations on the retention of documentation that substantiates the sustainability reporting and the processing of special categories of personal data in connection with the preparation of sustainability reporting.
+@@ 33 § 2-4a
+# Value chain information
+@@ 34 § 2-5
+# Consolidated sustainability reporting
+(1) The consolidated sustainability reporting in the annual report, cf. § 2-3 second paragraph, shall be prepared in accordance with the provisions in § 2-4 first to fifth paragraphs. The consolidated sustainability reporting shall provide a basis for assessing the parent company and all the subsidiaries as a single unit. The consolidated sustainability reporting shall be clearly identifiable and be provided in a separate part of the annual report.
+(2) Where the reporting entity identifies significant differences between the impact on or risk related to sustainability matters of the group and of one or more group companies, information shall be provided that gives a sufficient understanding also of the impact on or risk related to sustainability matters of these group companies.
+(3) The reporting entity shall state which subsidiaries are exempt from the requirements for sustainability reporting because they are included in the consolidated sustainability reporting.
+(4) The parent company's management and the employees' elected representatives shall discuss what information is relevant, and how the sustainability information is obtained and verified. The views of the employees' elected representatives shall be communicated to the employer's board.
+(5) Parent companies that prepare sustainability reporting in accordance with the first to fourth paragraphs shall be deemed to have fulfilled the information requirements in § 2-2 third paragraph on including financial and non-financial key performance indicators in the annual report, tenth paragraph on the working environment and eleventh paragraph on impact on environmental matters.
+(6) The consolidated sustainability reporting shall contain information as described in Article 8 of the Taxonomy Regulation, cf. the Act on disclosure of sustainability information in the financial sector and a framework for sustainable investments § 3.
+@@ 35 § 2-6
+# Standards for sustainability reporting
+The Ministry may lay down regulations corresponding to Commission regulations laid down pursuant to the following provisions of the Accounting Directive (Directive 2013/34/EU):
+1. Article 29b on standards for sustainability reporting,
+2. Article 29c on standards for sustainability reporting for small and medium-sized undertakings,
+3. Article 40b on standards for sustainability reporting for third-country undertakings.
+@@ 36 § 2-7
+# Electronic reporting format
+(1) Undertakings that under § 2-3 shall prepare sustainability reporting shall prepare the annual report in an electronic reporting format.
+(2) The Ministry may in regulations issue further rules on which electronic reporting format shall be used, and on publication and submission of the annual report in the electronic reporting format.
+@@ 37 § 2-8
+# Sustainability reporting for undertakings from countries outside the EEA (third-country undertakings)
+(1) Large undertakings that are subsidiaries in groups in which the ultimate parent is a parent company established outside the EEA shall publish a sustainability report covering the group in which the subsidiary is included. The duty also applies to small and medium-sized undertakings that are listed undertakings with such a group affiliation. Micro-undertakings are exempt. The reporting duty applies only if the group in which the subsidiary is included has had sales revenue of more than 150 million euros within the EEA in each of the last two financial years.
+(2) A Norwegian branch of an undertaking established outside the EEA shall, if the branch had sales revenue equivalent to 40 million euros or more in the preceding financial year, publish a sustainability report covering the group of which the branch is a part. If the undertaking of which the branch is a part is not included in a group, the sustainability report shall cover that undertaking. The reporting duty applies only if the undertaking of which the branch is a part:
+1. has a company form equivalent to a limited liability company or public limited liability company,
+2. either is not included in a group or is included in a group in which the ultimate parent is a parent company established outside the EEA, and
+3. is included in a group that has had sales revenue of more than 150 million euros within the EEA in each of the last two financial years, or has itself had such sales revenue.
+The reporting duty does not apply if the undertaking of which the branch is a part has a subsidiary that has a reporting duty under the first paragraph or corresponding rules in another EEA State. Branch means a reporting entity under § 1-2 first paragraph no. 13 that has a permanent place of business in the realm.
+(3) A sustainability report as mentioned in the first and second paragraphs shall contain the information specified in § 2-5 first paragraph, cf. § 2-4 second paragraph no. 1 letters c to e, nos. 2 to 6 and, where appropriate, no. 7.
+(4) The sustainability report shall be prepared in accordance with the standards for sustainability reporting for third-country undertakings laid down in regulations pursuant to § 2-6 no. 3. Alternatively, the sustainability report may be prepared in accordance with the general standards for sustainability reporting laid down pursuant to § 2-6 no. 1, or in an equivalent manner in accordance with the European Commission's decisions on equivalent standards on sustainability reporting laid down in regulations pursuant to the Securities Trading Act § 5-7.
+(5) If the information required under the third paragraph is not fully available, the subsidiary or branch shall request the ultimate parent or the undertaking of which the branch is a part (the third-country undertaking) to provide all information necessary to enable the subsidiary or branch to fulfil its obligations. If not all necessary information is provided, the subsidiary or branch shall prepare and publish a sustainability report containing all the information the subsidiary or branch has obtained, together with a statement that the third-country undertaking did not make the necessary information available.
+(6) The sustainability report shall be published together with an assurance opinion from one or more persons or undertakings authorised to provide assurance on sustainability reporting pursuant to the legislation of the third country in question or of an EEA State. If the third-country undertaking has not presented such an assurance opinion, the subsidiary or branch shall issue a statement that the third-country undertaking has not presented an assurance opinion on the sustainability report.
+(7) The sustainability report and the assurance opinion shall be in, or be translated into, Norwegian, Swedish, Danish or English.
+(8) For third-country undertakings as mentioned in the first and second paragraphs, sales revenue means the revenue as defined by the accounting rules under which the undertaking's annual accounts have been prepared.
+(9) The Ministry may in regulations lay down further rules that subsidiaries and branches as mentioned in the first and second paragraphs shall submit information on the total sales revenue in the branch and in the EEA.
+@@ 38 § 2-9
+# Statement on corporate governance
+(1) Listed undertakings shall, in the annual report or in a document to which the annual report refers, give an account of their principles and practice concerning corporate governance.
+(2) The statement on principles and practice concerning corporate governance under the first paragraph shall contain at least the following information:
+1. a specification of recommendations and rules on corporate governance by which the undertaking is covered or which it otherwise chooses to follow,
+2. information on where recommendations and rules as mentioned in no. 1 are publicly available,
+3. the reasons for any deviations from recommendations and rules as mentioned in no. 1,
+4. a description of the main elements of the undertaking's, and for reporting entities that prepare consolidated accounts where relevant also the group's, systems for internal control and risk management related to the accounting reporting process,
+5. provisions of the articles of association that wholly or partly extend or depart from provisions in the Public Limited Liability Companies Act chapter 5,
+6. the composition of the board, corporate assembly, supervisory board and control committee; any working committees of these bodies, and a description of the main elements of the instructions and guidelines in force for the work of the bodies and of any committees,
+7. provisions of the articles of association that regulate the appointment and replacement of members of the board,
+8. provisions of the articles of association and authorisations that give the board the power to decide that the undertaking shall buy back or issue its own shares or equity certificates, and
+9. a description of the undertaking's policies on equality and diversity with regard to gender and other matters such as age, disability and educational and professional background for the composition of the board, management and control bodies and any subcommittees of these. The objectives of the policies, how they have been implemented and their effect in the reporting period shall be stated. If the undertaking does not have such policies, reasons shall be given for this.
+(3) The second paragraph nos. 1, 2, 3, 5 and 6 do not apply to reporting entities that have not issued shares or equity certificates that are listed on a regulated market or on a multilateral trading facility, cf. the Securities Trading Act § 2-7 fifth paragraph.
+(4) A reporting entity that prepares sustainability reporting under §§ 2-3 to 2-7 shall be deemed to have fulfilled the second paragraph no. 9 if the information is given in the sustainability reporting and a reference to the information has been included in the statement on corporate governance.
+(5) The Ministry may in regulations issue further provisions on the presentation and updating of information in the statement on corporate governance when the statement is given as a document to which the annual report refers under the first paragraph, and on the auditor's duties in connection with the information in the document.
+@@ 39 § 2-10
+# Reporting on payments to governments, etc.
+(1) Reporting entities that carry on activity in the extractive industry shall prepare and publish a yearly report with information on their payments to governments at country and project level. The same applies to reporting entities that carry on logging in non-planted forest. The annual report shall state where the report has been published.
+(2) The duty to prepare a yearly report under the first paragraph first and second sentences does not apply to reporting entities that prepare a yearly report under corresponding foreign rules. The same exemption applies if information under the first paragraph first sentence has been included in the parent company's yearly report on the group's payments to governments, prepared as group reporting under the rules in this section with associated regulations or under corresponding foreign rules.
+(3) The Ministry may in regulations lay down that the reporting duty under the first paragraph shall apply only to reporting entities above a given size and payments above given threshold values, and lay down other exemptions from the first paragraph. The Ministry may in regulations also lay down that the report shall contain information other than payments to governments, what is deemed to be corresponding foreign rules, and issue further rules on definitions, publication and group reporting.
+@@ 40 § 2-11
+# Language of the annual report, etc.
+(1) The annual report shall be in Norwegian. The Ministry may by regulations or individual decision determine that the annual report may be in another language.
+(2) The first paragraph also applies to the statement on corporate governance as mentioned in § 2-9 and the reporting on payments to governments, etc. as mentioned in § 2-10.
+@@ 41 § 2-12
+# Signing of the annual report, etc.
+(1) The provisions in § 3-5 on signing of the annual accounts and endorsed reservations also apply to the annual report.
+(2) Signing of the annual report and an endorsed reservation shall be deemed to include the statement on corporate governance as mentioned in § 2-9 and the report on payment to governments, etc. as mentioned in § 2-10, when the annual report refers to such statements or such a report.
+@@ 42 § 3-1
+# Duty to prepare annual accounts
+(1) Reporting entities shall for each financial year prepare annual accounts in accordance with the provisions of this Act. Small undertakings may, when preparing annual accounts, follow the exemption provisions that appear in the Act.
+(2) The annual accounts and the annual report shall be adopted no later than six months after the end of the financial year.
+(3) For consolidated accounts or company accounts prepared in accordance with § 3-9, the following provisions of this Act do not apply: § 1-4, § 1-9, § 3-2 first and third paragraphs and second paragraph second and third sentences, § 3-2a, § 3-4 first and second paragraphs, § 3-6, § 3-8, chapter 4, chapter 5, chapter 6, §§ 7-1 to 7-14, § 7-15 fourth and fifth paragraphs, § 7-16, § 7-17, §§ 7-19 to 7-25, § 7-28, § 7-29, § 7-30b, § 7-33, § 7-34, § 7-35, § 7-36 fourth to ninth paragraphs and §§ 7-37 to 7-41.
+@@ 43 § 3-2
+# Content of the annual accounts
+(1) The annual accounts shall contain a profit and loss account, balance sheet and information in notes. Medium-sized and large undertakings shall prepare a cash flow statement. The annual accounts may in addition contain a statement of changes in equity.
+(2) For parent companies in medium-sized and large groups, the annual accounts consist of company accounts and consolidated accounts. The consolidated accounts shall include the parent company and all the subsidiaries. The consolidated accounts shall show these undertakings as a single unit (consolidation). Transactions between consolidated undertakings shall not be entered in the consolidated accounts.
+(3) Parent companies in small groups may refrain from preparing consolidated accounts. This does not apply if one of the companies in the group is a public-interest entity.
+(4) A parent company may refrain from preparing consolidated accounts if all of the company's subsidiaries, both individually and collectively, are of immaterial significance, or all of the undertaking's subsidiary undertakings may be excluded from consolidation under § 3-8.
+@@ 44 § 3-2a
+# True and fair view
+(1) The annual accounts shall give a true and fair view of the assets and liabilities, financial position and results of the reporting entity and of the group.
+(2) If the application of a provision in chapters 4 to 7 is in special exceptional cases incompatible with the duty under the first paragraph, the provision shall be departed from in order to give a true and fair view as laid down in the first paragraph.
+@@ 45 § 3-2b
+# Preparation of annual accounts under the rule on limited duty to keep accounts
+(1) Sole proprietorships and general partnerships that are reporting entities and that meet the conditions for small undertakings in § 1-5 may prepare annual accounts based on the tax reporting of the annual results and balance sheet together with adapted additional information when this may be deemed to be good accounting practice for such reporting entities. The first sentence does not apply to general partnerships in which one or more of the partners is a legal person with limited liability.
+(2) For annual accounts prepared under the first paragraph, the accounting currency shall be Norwegian kroner.
+(3) A decision to prepare annual accounts under the first paragraph requires, in a general partnership, the support of all members of the partnership meeting and also of all members of the board if the partnership has a board. The decision shall be made known to partners who are not members of the partnership meeting before the financial year begins or on formation. All partners and members of the board may demand that the annual accounts shall not be prepared under the rules in the first paragraph. Such a demand must be made in writing no later than two months before the end of the financial year.
+@@ 46 § 3-4
+# Accounting currency, presentation currency and language
+(1) The accounting currency for the annual accounts shall be Norwegian kroner or the currency with which the enterprise is mainly connected (functional currency). Parent companies may use the functional currency in the consolidated accounts and Norwegian kroner in the company accounts. On a change of accounting currency, conversion may take place at the exchange rate at the time of implementation.
+(2) The annual accounts may be presented in Norwegian kroner, euros or the accounting currency.
+(3) The annual accounts and the annual report shall be in Norwegian. The Ministry may by regulations or individual decision determine that the annual accounts and/or the annual report may be in another language.
+@@ 47 § 3-5
+# Signing of the annual accounts
+(1) For reporting entities that have a board, the annual accounts shall be signed by all members of the board. For reporting entities that have a general manager, the general manager shall also sign. For reporting entities that have neither a board nor a general manager, the partners or members shall sign.
+(2) If a person who is to sign has objections to the annual accounts or the annual report, that person shall sign with an endorsed reservation and give a further explanation.
+@@ 48 § 3-6
+# Consolidated accounts
+(1) The consolidated accounts shall be based on the company accounts of the consolidated undertakings.
+(2) Company accounts that have not been presented in accordance with the principles applied in the consolidated accounts shall, for consolidation purposes, be restated in accordance with the principles applied in the consolidated accounts.
+(3) If a subsidiary follows a different financial year from the parent company, the consolidated accounts shall be based on interim accounts presented at the end of the financial year. If the difference is three months or less, it is sufficient that the subsidiary's annual accounts are adjusted for material transactions and events in the intervening period.

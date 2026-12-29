@@ -1,0 +1,946 @@
+@@ 0
+N301 Work on and beside roads : road standard N301, valid from 2024-09-16
+@@ 1
+Traffic signs : Part 2 Warning signs, marker signs, give way and priority signs : standards [Handbook 050]
+@@ 2
+Guide to preparedness analysis for the fire and rescue service and the emergency call centres, including templates
+@@ 3
+Field investigations : guideline [Handbook R211]
+@@ 4
+Guide to the collection and calculation of traffic data for noise mapping
+@@ 5
+Guide to the regulations on civil defence
+@@ 6
+Geometric design : standards [Handbook 017]
+@@ 7
+Work with unaccompanied minor asylum seekers and refugees : - a handbook for the municipalities
+@@ 8
+Laboratory investigations: guideline [Handbook R210]
+@@ 9
+STRATMOD User guide to the large-zone model
+@@ 10
+Individual guidance and supervision in specialist training in general practice
+@@ 11
+Point clouds in real time - PSI : Description of how point clouds can be updated in real time
+@@ 12
+Road safety for cyclists
+@@ 13
+Long-term monitoring of protected cultural environments – guide to the collection of data
+@@ 14
+Welfare technology as an instrument in social housing services (2021)
+@@ 15
+Reindeer husbandry's motor traffic on bare ground in protected areas M-2561
+@@ 16
+Guide to the use of the Security Act to counter investments and acquisitions that threaten security
+@@ 17
+Tenant cooperatives - A guide for the tenants' association (2025)
+@@ 18
+Formal relational contracts in the procurement of e-health solutions
+@@ 19
+Compulsory purchase of homes : guideline [Handbook R731]
+@@ 20
+Safety against floods : assessment of flood hazard in zoning plans and building cases
+@@ 21
+Accessibility for buses: Measures on roads and streets
+@@ 22
+Guidelines Research Council of Norway 2017 (DFD)
+@@ 23
+directive for materiel management 2018
+@@ 24
+Industrialisation of construction projects
+@@ 25
+National guidelines for the role of the police in drug and alcohol prevention work
+@@ 26
+Recommendations on response services for safety-enhancing technologies (Expired)
+@@ 27
+The Storting's Rules of Procedure with comments : October 2022
+@@ 28
+Finanstilsynet's practice for assessing risk and capital needs
+@@ 29
+Road traffic noise : Method for registration [Handbook 040]
+@@ 30
+Guide to risk and vulnerability analyses in road planning
+@@ 31
+Standard ferry quays : Quay drawings : standards [Handbook 181]
+@@ 32
+Strengthening of roads [Handbook V230]
+@@ 33
+Provisional guidelines for the acquisition and operation of quarries and gravel pits
+@@ 34
+Understanding and use of handbook R762, process 84
+@@ 35
+Recipe for more local food and local drink
+@@ 36
+The index-based method for assessing ecological condition (IBECA). Technical protocol, version 2.0
+@@ 37
+NiN – type classification and description system for the natural system level
+@@ 38
+Main guide to the mapping of terrestrial nature variation according to NiN (2.2.0)
+@@ 39
+Field guide to the mapping of terrestrial nature variation according to NiN (2.2.0)
+@@ 40
+Field guide to the mapping of marine nature variation according to NiN (2.2.0)
+@@ 41
+Further development of the method for assessing site quality in fresh water
+@@ 42
+Guide to short-term letting: When does the dwelling go from being a home to becoming a business activity?
+@@ 43
+The national programme for soil mapping
+@@ 44
+Greenhouse gas accounts for municipalities and counties
+@@ 45
+The equality statement – how do you write it?
+@@ 46
+Curriculum for driving licence category M146 : guidance [Handbook V852]
+@@ 47
+Curriculum for driving licence categories B, B code and BE
+@@ 48
+Curriculum for driving licence categories D1 and D1E
+@@ 49
+Field manual: Guide to the practical handling of infectious animal diseases
+@@ 50
+Changes to the model for the cost norm. Adjustment for framework conditions
+@@ 51
+Guide to safeguarding security in procurements
+@@ 52
+Handbook for political leadership
+@@ 53
+Application guide for battery installations
+@@ 54
+Guide to the Water Resources Act
+@@ 55
+Field handbook for snow and avalanche observations
+@@ 56
+Material for reflection on the ethical guidelines for the state civil service
+@@ 57
+N-V138 Roads and snow avalanches
+@@ 58
+Guide to learning and improvement after serious incidents and guidance on work with improvement reports
+@@ 59
+Roles and responsibilities of municipalities and county authorities in a security policy crisis and war
+@@ 60
+Internal climate and environmental policy
+@@ 61
+Basic course in the handling of landslides, avalanches and floods : Compendium
+@@ 62
+WhyNIMBY - a tool for better dialogue with neighbours - 2025 (2026)
+@@ 63
+National guideline for the police's conversation of concern
+@@ 64
+National guideline for the processing of applications for police certificates
+@@ 65
+How to avoid fraud against your enterprise?
+@@ 66
+Guide on children's matters for the police in asylum cases
+@@ 67
+Curriculum for escort service
+@@ 68
+Curriculum for the transport of valuables
+@@ 69
+Basic model for assistance measures in the child welfare service
+@@ 70
+All children in all rooms
+@@ 71
+The Knowledge Bank: Guide to the cooperation between Norad and Norwegian state enterprises
+@@ 72
+Oil for Development – programme guide
+@@ 73
+Ecological functional areas
+@@ 74
+Documentation and control of asphalt 2026
+@@ 75
+Guide to looking after patients, users, next of kin and staff in the event of adverse events
+@@ 76
+Guide to terrestrial species mapping in Norway
+@@ 77
+Training in winter operations for operators
+@@ 78
+Guide for managers and staff in child welfare on pictures, film and sound recordings.
+@@ 79
+National guide for the rescue service when searching for missing persons on land 2026
+@@ 80
+Mapping and documentation of biodiversity in the construction of small power plants
+@@ 81
+Guide to the Quality of Supply Regulations
+@@ 82
+Guide to the regulations on internal control under the watercourse legislation
+@@ 83
+Guidance on the taking of iodine tablets for emergency personnel – Advice from DSA and the CBRNE centre
+@@ 84
+Safe, clear and predictable
+@@ 85
+Framework for the governance of the county governor
+@@ 86
+National guide for the rescue service in snow avalanche accidents
+@@ 87
+Joint parish council – reporting 2026
+@@ 88
+Guidelines on r-conferences
+@@ 89
+At the forefront: National policy for the preventive work of the police
+@@ 90
+At the forefront: National guideline for the preventive work of the police
+@@ 91
+Guide to the police's conversation of concern
+@@ 92
+Municipal planning strategy. The municipal council's tool for prioritising planning tasks
+@@ 93
+Guide to zoning plans
+@@ 94
+Guide The land-use part of the municipal master plan
+@@ 95
+Land-use accounts in the municipal master plan
+@@ 96
+Legal commentary on the planning part of the Planning and Building Act 2008
+@@ 97
+Guide to the Utility Line Registration Regulations
+@@ 98
+Guide Regional planning forum – guide to organisation and implementation
+@@ 99
+Guide Impact assessments for plans under the Planning and Building Act
+@@ 100
+When shall projects in Annex II be subject to an impact assessment?
+@@ 101
+Guide to the regulations on maps, geospatial information, land-use objectives and the digital plan register
+@@ 102
+Guide Sustainable management of excavated materials
+@@ 103
+Planning and licensing of onshore wind power installations
+@@ 104
+Guide to the planning of holiday homes
+@@ 105
+Universal design in planning
+@@ 106
+Guide: Planning in the sea areas
+@@ 107
+Planning for scattered housing, holiday homes and business premises in agricultural, natural, outdoor recreation and reindeer husbandry areas
+@@ 108
+Guide Children and young people in planning and building cases
+@@ 109
+Guide: Children and young people in planning and building cases
+@@ 110
+The farm as a resource: Building and construction projects in and in connection with agriculture – the relationship to plans under the Planning and Building Act
+@@ 111
+National expectations for regional and municipal planning 2023–2027
+@@ 112
+Guide to the Disclosure Regulations
+@@ 113
+Urban spaces – a handbook of ideas
+@@ 114
+National guideline for sharing information with residents and the media
+@@ 115
+Guide to the Instructions for Official Studies
+@@ 116
+The State's pay system for senior managers with contracts
+@@ 117
+Guide to the general licence conditions
+@@ 118
+Earthquake design in the Norwegian Public Roads Administration: Recommendations for the geotechnical design of roads and soil-structure interaction
+@@ 119
+Guidelines for cases concerning persons over the age of 18 who are at risk of being subjected to involuntary stays abroad, or who are staying abroad involuntarily.
+@@ 120
+Bridge management: Guideline [Handbook R411]
+@@ 121
+Guide: How rural municipalities can speed up housebuilding (2026)
+@@ 122
+Measurement of patient harm at somatic hospitals
+@@ 123
+R610 Standard for the operation and maintenance of national roads : Valid from 2024-12-12
+@@ 124
+Practical guidance on individual accommodation in working life Practical guidance on individual accommodation due to disability in working life
+@@ 125
+Guide to personnel security
+@@ 126
+The Storting's Rules of Procedure October 2022 : Annex: The Constitution The Ministerial Accountability Act Rules for control hearings
+@@ 127
+Guide to self-evaluation of the work of the police council
+@@ 128
+Road construction : standards [Handbook 018]
+@@ 129
+Guidance on the regulation of electric scooters on public ground
+@@ 130
+GROUNDS FOR DECISIONS A guide based on the Parliamentary Ombud's statements on the giving of grounds in the public administration
+@@ 131
+Establishment of self-built, temporary traps for fish migrating upstream : measures aimed at removing pink salmon
+@@ 132
+Personal safety : a guide for persons in public authority and others at risk
+@@ 133
+Personnel policy in restructuring processes
+@@ 134
+The tasks of the universities and university colleges
+@@ 135
+Ferry statistics 2008 : guidance [Handbook 157]
+@@ 136
+N-V320 Planning and erection of traffic signs : guidance N-V320, valid from 2024-12-18
+@@ 137
+ByBo Ung projects – A handbook in development (2023)
+@@ 138
+Road safety equipment : technical requirements : guideline [Handbook R310] (Expired version, replaced by new version 2024)
+@@ 139
+Revision of the coastal water part of guide 02:2018 M-2529
+@@ 140
+Handbook for the use of Cnossos-EU in Norway
+@@ 141
+Reference values for energy and nutrients
+@@ 142
+Road and street design : standard [Handbook N100] : Sent to the Ministry of Transport and Communications 22.12.2017
+@@ 143
+The Norwegian Armed Forces' doctrine for land operations - FDLO
+@@ 144
+The framework in brief : a guide for language teachers
+@@ 145
+Slaughter and bleeding boats
+@@ 146
+Ferry statistics 2013 : guidance [Handbook V620]
+@@ 147
+Interchanges for seamless public transport networks : Advice on planning and design
+@@ 148
+Management of road projects
+@@ 149
+Finances and progress - Bridges : Financial follow-up and progress in bridge works : [Handbook 103]
+@@ 150
+Curriculum for professional driver training : guidance [Handbook V859]
+@@ 151
+Curriculum for driving licence categories D and DE : guidance [Handbook V857]
+@@ 152
+Guide to applications and decisions on access clearance
+@@ 153
+Simplification of state grant schemes for voluntary organisations
+@@ 154
+Guide to the course of stays in child welfare institutions
+@@ 155
+Toll rate guidelines for toll projects on public roads : [Handbook R702]
+@@ 156
+Environmental surveys in the marine environment after acute oil pollution : guideline for environmental surveys
+@@ 157
+Interference with property: guidance [Handbook V740]
+@@ 158
+Guidance for the fire service's supervision campaign 2022
+@@ 159
+Sustainable urban logistics : Guide for municipalities
+@@ 160
+Roads and drifting snow : guidance [Handbook V137]
+@@ 161
+Advice in the event of cyber attacks
+@@ 162
+Capacity on road sections : guidance [Handbook 159]
+@@ 163
+National route data: framework and information elements : guidance [Handbook V820]
+@@ 164
+Guidelines for environmental monitoring of offshore petroleum activities M-300 : Last revised in 2023
+@@ 165
+Land acquisition for road purposes : assessment of compensation for cultivated land : guidance [Handbook V743]
+@@ 166
+The State's guidelines for the remuneration of senior executives in companies with direct state ownership
+@@ 167
+Sustainable mobility planning : A holistic, environmentally friendly and fair approach to mobility
+@@ 168
+Follow-up of unlawful situations in protected areas :
+@@ 169
+Electrical guide – Emergency power supply in road tunnels
+@@ 170
+Digitalisation and further development of the English examination: New frameworks and assessment methods
+@@ 171
+Guidelines for the short-term hire of uniforms and assistance to film and TV companies
+@@ 172
+Road design standards : Development of basic parameters and alignment parameters
+@@ 173
+Guide to enterprises' handling of adverse incidents
+@@ 174
+Risk assessment in road traffic: [Handbook V721]
+@@ 175
+Textbook: Road technology
+@@ 176
+General Specifications 2 : Standard specification texts for bridges and quays : Principal specification 8 [Handbook R762E]
+@@ 177
+Alkali reactions - Guidance on structural analysis: The agency programme Durable structures
+@@ 178
+Guide to silo fires, 13 measures and 4 warnings
+@@ 179
+National guideline for the sharing of health information
+@@ 180
+National instructions for the police's communication in public
+@@ 181
+Geotechnics in road construction [Handbook V220]
+@@ 182
+Sector guide to socio-economic analyses in child welfare
+@@ 183
+Ferry berths - 2 : Ferry quays, planning, design : standards [Handbook 141]
+@@ 184
+Universal design of roads and streets : guidance [Handbook V129]
+@@ 185
+The DynRein model: A dynamic model for radioactive caesium in reindeer
+@@ 186
+Checklist for the closure of state enterprises : a financial and administrative perspective
+@@ 187
+Bridge management national roads : management of load-bearing structures on national roads [Handbook R411]
+@@ 188
+Release, measurement and documentation of minimum water flow
+@@ 189
+Together for better supervision
+@@ 190
+The Storting's Rules of Procedure October 2022 : Annex: The Constitution The Ministerial Accountability Act Rules for control hearings
+@@ 191
+Ferry statistics 2011 : guidance [Handbook 157]
+@@ 192
+Risk assessment in road traffic : guidance [Handbook V721]
+@@ 193
+Vibrant local communities – accidental or planned?
+@@ 194
+2017 - 2020 Framework plan : for accesses with section-by-section assessment of the approach to building limits for national and county roads in Region West
+@@ 195
+directive for materiel management 2022
+@@ 196
+Load-bearing capacity classification of bridges, materials [Handbook V413]
+@@ 197
+Guidelines Directorate for Higher Education and Skills 2022 (KDD)
+@@ 198
+N302 Road marking, Valid from 2025-02-21
+@@ 199
+Preparation of tender documents [Handbook R763]
+@@ 200
+The Walking Book
+@@ 201
+Guide to crime prevention in planning processes
+@@ 202
+Geology and rock support in tunnels [Handbook V521]
+@@ 203
+Guide to flood calculations
+@@ 204
+Model for simulating welfare and housing needs in the municipalities (2022)
+@@ 205
+Curriculum for driving licence categories A1, A2 and A : guidance [Handbook V850]
+@@ 206
+Recommendations on competence and education for child welfare institutions
+@@ 207
+Safety management of road tunnels [Handbook R511]
+@@ 208
+Emergency bridges - Overview of elements, Type Mabey Universal : guidance [Handbook V461]
+@@ 209
+Advertising and traffic hazards [Handbook V323]
+@@ 210
+Cables for suspension bridges: Technical specifications - Guideline [Handbook R410]
+@@ 211
+Curriculum for driving licence category T : guidance [Handbook V853]
+@@ 212
+Detailed plans : content and presentation : [Handbook 121]
+@@ 213
+NiN landscape types - A short introduction
+@@ 214
+Guide Standardised course for care-changing assistance measures at centres for parents and children
+@@ 215
+Load-bearing capacity classification of bridges, loads [Handbook V412]
+@@ 216
+The Handbook of Road Safety: Background on accidents, risk and meta-analysis
+@@ 217
+Guidance on safety reports for approval under the Radiation Protection Regulations
+@@ 218
+Ferry berths - 1 Land areas of ferry berths: planning, design. Guidance [Handbook V430]
+@@ 219
+Reference work on young people and marginalisation
+@@ 220
+Recommendation of a trust model for data and document sharing (HITR 1225:2019)
+@@ 221
+Rock cuttings [Handbook V225]
+@@ 222
+Mapping instructions 2023: Mapping of terrestrial nature types according to NiN2 M-2209
+@@ 223
+N-V161 Parapets on bridges and retaining walls : The guidance replaces guidance V161 Bridge parapets: September 2016.
+@@ 224
+Community planning in rural municipalities
+@@ 225
+Guidelines on the continuing education requirement
+@@ 226
+National guide to plans and cooperation in the rescue service
+@@ 227
+The ICT agency standard for the Norwegian Public Roads Administration : guidelines [Handbook 162]
+@@ 228
+Construction of embankments: guidance to 018 : [Handbook 176]
+@@ 229
+Guidelines Directorate for Higher Education and Skills 2021 (KDD)
+@@ 230
+Handbook V225 Rock cuttings : guidance
+@@ 231
+Curriculum for professional driver training
+@@ 232
+Sustainability education
+@@ 233
+National road reference system : guidance [Handbook V830]
+@@ 234
+Planning of quarries and gravel pits : design, restoration : guidance [Handbook 178]
+@@ 235
+Guidelines for the processing of cases under the Firearms Act
+@@ 236
+Speed-reducing measures : guidance [Handbook V128]
+@@ 237
+Guidelines Statistics Norway (FIN)
+@@ 238
+Road and street lighting: guidance [Handbook 237]
+@@ 239
+Bridge registration [Handbook V440]
+@@ 240
+Impact analyses: [Handbook V712]
+@@ 241
+Grey silverfish – Biology and advice on control : Revised edition - 2019
+@@ 242
+Background report - New proposed norm values and condition classes for contaminated ground : M-2169
+@@ 243
+Lifetime extension for cranes and lifting equipment
+@@ 244
+Calculation model for landslide and avalanche points - revised edition
+@@ 245
+Handbook of measures for a better physical water environment : good practice in environmental improvement measures in rivers and streams
+@@ 246
+Guide to voting
+@@ 247
+When children run away from a child welfare institution.
+@@ 248
+Quality handbook for the Norwegian Public Roads Administration : Level A : [Handbook 144]
+@@ 249
+Process code 2 : Standard specification for bridges and quays : Main process 8 [Handbook R762]
+@@ 250
+Road standard N400 Bridge design Valid from 2025-01-01
+@@ 251
+Translation of SNOMED CT – Handbook with a description of the process and linguistic principles
+@@ 252
+VegRAMS : Premises for the planning, design, construction and rehabilitation of road projects
+@@ 253
+Guidelines to the regulations on parking permits for persons with reduced mobility of 18 March 2016 no. 264
+@@ 254
+Street standards : Traffic facilities in towns and built-up areas : standards [Handbook 019]
+@@ 255
+Guide to the handling of medicines in child welfare institutions.
+@@ 256
+Norwegian code system for adverse patient events
+@@ 257
+Guide to the institutions' responsibility for research ethics
+@@ 258
+THE ACCESS GUIDE – A guide based on the Parliamentary Ombud's handling of access cases
+@@ 259
+Curriculum for driving licence categories D1 and D1E : guidance [Handbook V855]
+@@ 260
+Guidelines for reporting from offshore petroleum activities
+@@ 261
+National guideline for publishing on Politiloggen
+@@ 262
+Guide to the environmental, transport and construction plan for the building of grid installations
+@@ 263
+Handbook V770 Model basis
+@@ 264
+Interference with property: Provisions on interference with property for road purposes under the Road Act § 50 [Handbook 086]
+@@ 265
+Digitalisation projects in the State's project model
+@@ 266
+New knowledge about roads and wildlife : an overview of new relevant knowledge from two CEDR reports
+@@ 267
+Rules for the Storting's external bodies and the Appropriation Regulations : March 2022
+@@ 268
+Operational leadership in child welfare.
+@@ 269
+Vegetarian and vegan diets: expert statement
+@@ 270
+CASE COSTS – A guide based on the Parliamentary Ombud's statements on case costs
+@@ 271
+Traffic signs – Part 2 Warning signs, marker signs, give way and priority signs [Handbook N300]
+@@ 272
+Traffic signs – Part 5 Service signs and signs to enterprises [Handbook N300]
+@@ 273
+Description of communication responsibility in cases brought before the Whistleblowing Ombud.docx
+@@ 274
+Guidelines for submitting cases to the Attorney General for Civil Affairs
+@@ 275
+ICT agency standard for the Norwegian Public Roads Administration : guideline [Handbook R901]
+@@ 276
+Textbook: Drainage and management of surface water
+@@ 277
+The Director of Public Prosecutions' memorandum on participation in media productions
+@@ 278
+Daily rest areas for heavy goods transport : guidance [Handbook V136]
+@@ 279
+Guide to personnel security for the power supply
+@@ 280
+Road design : standards [Handbook 017] : Structure of the road system, road geometry, terrain treatment, road equipment
+@@ 281
+Ferry statistics 2005 : guidance [Handbook 157]
+@@ 282
+Training in winter operations for operators : Operating contracts starting in 2018
+@@ 283
+Curriculum for driving licence category A [Handbook V850A]
+@@ 284
+Premises for the geometric design of roads : guidance [Handbook V120]
+@@ 285
+New calculation model for landslide and avalanche hazard
+@@ 286
+Design handbook: The visual identity of the Norwegian Public Roads Administration. Guideline [Handbook R902]
+@@ 287
+The child welfare service's handling of cases where minors may be victims of human trafficking
+@@ 288
+State reimbursement of expenses for municipal child welfare measures for unaccompanied minor asylum seekers and refugees and others
+@@ 289
+Circular on international child abduction
+@@ 290
+The national budget 2016 - The financial arrangements for municipalities and county authorities
+@@ 291
+M-1/2016 - On the regulations on mountain summer farms and additional land etc. in the state common lands – the Ministry's comments on individual provisions of the regulations
+@@ 292
+Circular F-01-16 Amendments to the Admission Regulations
+@@ 293
+National budget 2017 – Circular on the handling and coordination of Sami matters
+@@ 294
+The national budget 2016. State support for registered political parties - rates for payment
+@@ 295
+G-03/2016 - Commencement of amendment to the Immigration Regulations § 19-29 on conditions for rejection or expulsion for reasons of public order or security
+@@ 296
+GI-02/2016 – Instructions on the handling of cases that may affect fundamental national interests or foreign policy considerations under the Immigration Act chapter 14, and cases under the export control rules
+@@ 297
+Implementation of amendments to the Immigration Regulations – The scheme for early start of work, job-seeker permit and family reunification with EEA nationals
+@@ 298
+Guidelines on assistance measures, cf. the Child Welfare Act § 4-4
+@@ 299
+Circular on supervised practice for general practitioners
+@@ 300
+G-04/2016 Commencement of amendments to the Immigration Regulations – removal of the application fee for participants in the Fulbright Program and their family members
+@@ 301
+Circular F-04-16 on approval for educational support of exchange organisations and cooperation programmes between Norwegian upper secondary schools and foreign schools
+@@ 302
+Circular F-5-16 Amendment to framework plans for teacher education programmes, including kindergarten teacher education
+@@ 303
+G-05/2016 Commencement of the Immigration Regulations - raising of the maintenance requirement and amended exemption provision
+@@ 304
+GI-07/2016 – The Storskog portfolio – processing of asylum applications submitted in 2015 by persons with a visa to Russia that was valid for one entry (single-entry visa)
+@@ 305
+GI-06/2016 Instructions on new countries on the list of asylum seekers who shall be processed under the rules of the 48-hour procedure
+@@ 306
+Circular H-6/16 - Calculation assumptions for the pension costs for the financial year 2017
+@@ 307
+G-07/2016 - Commencement of amendment to the Immigration Regulations § 14-2 first paragraph on the duration of the entry ban
+@@ 308
+Implementation of amendments to the Immigration Regulations – aviation
+@@ 309
+G-06/2016 - Commencement of amendments to the Immigration Regulations § 19-28 and § 19A-4a on the Norwegian Police Security Service's power to reject when fundamental national interests so indicate
+@@ 310
+GI-08/2016 The Storskog portfolio, response to submission of practice
+@@ 311
+GI 09/2016 - Instructions on the repeal of instructions GI-01/2015
+@@ 312
+Circular F-03-16 Regulations on quality assurance and quality development in higher education and tertiary vocational education (the Regulations on the Quality of Studies)
+@@ 313
+The Local Government Bill 2017 and the Revised National Budget 2016
+@@ 314
+Circular H-8/16 One-off grant for municipal maintenance in Southern Norway and Western Norway
+@@ 315
+GI-11/2016 Processing of applications for a national visitor's visa on the basis of national considerations, cf. the Immigration Act § 11
+@@ 316
+GI-10/2016 – Disclosure of information from asylum reception centres to the police
+@@ 317
+Circular F-06-16 Regulations on framework plans for five-year primary and lower secondary teacher education programmes for years 1–7 and years 5–10 – circular with comments, and English translation
+@@ 318
+GI-12/2016 Instructions on the relocation of asylum seekers from Italy and Greece, cf. Norway's participation in the EU relocation programme
+@@ 319
+Circular V-9B/2016 Linguistic consultation procedures for the creation of names in the State
+@@ 320
+Circular on the Introduction Act
+@@ 321
+GI-14/2016 – revised instructions on the revocation of refugee status and residence permit when the need for protection has ceased, cf. the Immigration Act § 37 first paragraph letters e and f
+@@ 322
+Circular F-07-16 Regulations on suitability assessment in higher education
+@@ 323
+Instructions on the interpretation of the Nationality Act - applicable law for stateless applicants born in Norway
+@@ 324
+GI-15/2016 – The Storskog portfolio – processing of asylum applications submitted in 2015 by persons who have a multiple-entry visa or residence permit in Russia that has expired
+@@ 325
+GI-16/2016 On the opportunity to attend a board hearing and make a statement in asylum cases concerning the credibility of conversion (convert cases)
+@@ 326
+Circular A-3/2016 – State advisory guidelines for financial assistance for 2017
+@@ 327
+G-13/2016 – commencement of the Immigration Regulations §§ 11-9 and 11-10 etc. – requirement of Norwegian language skills and knowledge of society for the right to a permanent residence permit, cf. the Immigration Act § 62 first paragraph letters d and e
+@@ 328
+GI-13/2016 – Minimum age for recognising marriages contracted abroad
+@@ 329
+New fee rate for lawyers etc. in criminal cases and in legal aid cases and new fixed-price rates for medical experts
+@@ 330
+G-14/2016 – commencement of amendments to the Nationality Act § 8 and the Nationality Regulations chapter 4
+@@ 331
+Circular I-4/2016 Rules and rates concerning benefits to cover expenses for dental treatment for 2017
+@@ 332
+The national budget 2017 - The financial arrangements for municipalities and county authorities
+@@ 333
+Common requirements in the letters of allocation for 2017
+@@ 334
+Circular N-1/2016 - on the implementation of the Public Transport Regulation, Regulation no. 1370/2007, in Norwegian law
+@@ 335
+G-11/2016 Pilot projects in the municipalities in connection with the implementation of the introduction programme or training in Norwegian and social studies for adult immigrants
+@@ 336
+Circular N-2/2017 - Needs assessment of bus routes crossing county borders
+@@ 337
+One-off grant for municipal maintenance in Southern Norway and Western Norway
+@@ 338
+Instructions on the suspension of cases concerning the revocation of citizenship
+@@ 339
+Circular AI-1/2017 - Instructions on the interpretation of the Immigration Act § 114 fourth paragraph - right to continued residence for third-country nationals when the family tie to an EEA national ceases on divorce
+@@ 340
+Circular F-02-17 Regulations on the framework plan for practical teacher education. Circular with comments
+@@ 341
+Circular on the Act of 15 June 2001 no. 70 on the determination and alteration of municipal and county boundaries (inndelingslova)
+@@ 342
+GI-02/2017 – Instructions on the application of the Immigration Act § 38, cf. the Immigration Regulations § 8-8 – unaccompanied minor asylum seekers between 16 and 18 years of age who can be referred to internal flight
+@@ 343
+GI-03/2017 – processing of asylum applications from Afghan applicants
+@@ 344
+Circular F-03-17 on the national portal for diplomas and transcripts of grades - comments on provision
+@@ 345
+G-01/2017 - Claims for compensation against the State – charging of budget chapter 471, item 71 and waiver of the limitation defence
+@@ 346
+GI-04/2017 – Resident participation in reception centres
+@@ 347
+GI-06/2017 Establishment of a resource committee for convert cases
+@@ 348
+GI-07/2017 Instructions on the interpretation of the Immigration Act § 32 – transfer of asylum seekers to Greece under the Dublin III Regulation
+@@ 349
+G-02/2017 – Commencement of amendments to the Immigration Regulations – attachment requirement in family immigration cases
+@@ 350
+M-1/2017 - Guidelines for externally funded activity at the institutes under the Ministry of Agriculture and Food
+@@ 351
+G-03/2017 – Amendment of the Immigration Regulations § 3-9 third paragraph (multiple-entry visa) and circular G-01/2013
+@@ 352
+Circular N-3/2017 - Concessionary discount for deafblind persons with a companion – Issue of additional identification
+@@ 353
+GI-08/2017 – Transfer to Norway of interpreters who have been employed by the Norwegian Armed Forces in Afghanistan after 1 January 2015
+@@ 354
+The Local Government Bill 2018 and the Revised National Budget 2017
+@@ 355
+G-04/2017 – commencement of the Immigration Regulations § 11-11 – requirement of self-support for the right to a permanent residence permit, cf. the Immigration Act § 62 first paragraph letter f
+@@ 356
+G-10/2017 Commencement of amendments to the Immigration Regulations – extended power to suspend expulsion cases etc.
+@@ 357
+G-05/2017 – commencement of amendments to the Immigration Regulations § 11-11 – requirement of self-support for the right to a permanent residence permit, cf. the Immigration Act § 62 first paragraph letter f
+@@ 358
+Circular H-4/17 Calculation assumptions for the pension costs for the financial year 2018
+@@ 359
+GI-12/2017 - Instructions on processing applications for assisted return with return support as individual decisions under the Public Administration Act chapters IV-VI
+@@ 360
+Circular on municipal marriage ceremonies (Q-11/2017)
+@@ 361
+G-07/2017 - Circular on apostille
+@@ 362
+GI-15/2017 – Instructions on the application of the Immigration Act § 28 – asylum seekers who claim a risk of persecution because of an (attributed) connection to the Gülen network
+@@ 363
+GI-16/2017 - Instructions on postponing the implementation of decisions
+@@ 364
+Circular N-5/2017 - transitional arrangement in connection with the transfer of the licence examination for goods and passenger transport to the Norwegian Public Roads Administration
+@@ 365
+Circular N-6/2017 on competence requirements for taxi licences, limousine licences and licences for transport for persons with disabilities
+@@ 366
+Circular N-8/2017 - exemption under the Professional Transport Act § 21 – exemption from licence for transport connected with the Inn på tunet scheme
+@@ 367
+Circular N-7/2017 - exemption under the Professional Transport Act § 21 – exemption from licence for small-scale tourist activities
+@@ 368
+Circular I-7/2017 Changes to rules connected with municipal physiotherapy services
+@@ 369
+Instructions on the suspension of cases on the revocation of citizenship under the Nationality Act § 26 second paragraph
+@@ 370
+Circular I-6/2017 on the application of the health and care services legislation to students and employees at educational institutions
+@@ 371
+Common requirement in the letters of allocation for 2018
+@@ 372
+Circular A-1/17 - State advisory guidelines for financial assistance for 2018
+@@ 373
+Circular H-9/17 Amendments to the Public Administration Act, the Dispute Act etc. (power of review etc.)
+@@ 374
+The national budget for 2018 - The financial arrangements for municipalities and county authorities
+@@ 375
+Commencement of amendments to the Immigration Regulations §§ 8-8 and 8-8 a (residence permit for unaccompanied minor asylum seekers)
+@@ 376
+Amendment of the regulations on financial management for joint parish councils and parish councils in the Church of Norway - guide to functions and types
+@@ 377
+Recruitment and appointment of members to the Norwegian Board of Forensic Medicine
+@@ 378
+Commencement of amendments to the Immigration Regulations – the cohabitation requirement for family immigrants entitled to unemployment benefit
+@@ 379
+Commencement of amendments to the Immigration Regulations – exemption from the condition of presenting an approved travel document or national identity card when applying for a temporary work permit for asylum seekers awaiting a final decision (§ 17-24 second paragraph
+@@ 380
+Circular I-2/2018 Combating MRSA - follow-up of persons who work with pig herds
+@@ 381
+G-07/2018 - Commencement of amendments to the Immigration Regulations – rules on the dismissal of requests for reversal
+@@ 382
+G-02/2018: Return arranged by the authorities of unaccompanied minors without a need for protection
+@@ 383
+GI-03/2018 – processing of applications for a Schengen visa where the purpose is medical treatment in Norway
+@@ 384
+GI-05/2018 Transitional arrangement for persons who applied for residence under the Immigration Act § 48 before 20 April 2018
+@@ 385
+GI-04/2018 – derived asylum status for family members where the revocation of the sponsor's permit shall be considered under instructions GI-14/2016
+@@ 386
+Circular H-4/18 Calculation assumptions for the pension costs for the financial year 2019
+@@ 387
+The Local Government Bill 2019 and the Revised National Budget 2018
+@@ 388
+A-1/2018 - Commencement of amendments to the Immigration Regulations – the trainee scheme
+@@ 389
+GI-06/2018 – Delegation of the power to dismiss applications to Norwegian foreign service missions, cf. the Immigration Regulations § 10-2 ninth paragraph
+@@ 390
+GI-07/2018 – Processing of applications for family establishment/reunification that have not been submitted in accordance with the Immigration Regulations § 10-2 third paragraph, cf. ninth paragraph
+@@ 391
+Guidance booklet on the preparation of social reports for applications for adoption
+@@ 392
+Guidelines issued by the Ministry of Children and Equality June 2018 on the Adoption Act 16.06.2017 (in force 1 July 2018)
+@@ 393
+GI-09/2018 Instructions on the transfer of asylum seekers – Norway's assistance to Malta in connection with the boat MV Lifeline
+@@ 394
+GI-10/2018 – Instructions on the repeal of instructions GI-03/2014
+@@ 395
+GI-11/2018 – Instructions on the repeal of instructions AI/91-2009
+@@ 396
+GI-12/2018 Clarification of the concept of parent in the Immigration Regulations § 8-10
+@@ 397
+G-08/2018 Commencement of new statutory rules on expulsion from 1 November 2018
+@@ 398
+GI-13/2018 – Instructions on the application of the Immigration Act § 28 first paragraph letter b – national service in Eritrea
+@@ 399
+GI-15/2018 The maintenance requirement for new graduates and researchers etc. who are to be job seekers – application of the Immigration Act § 58 (requirement of maintenance and housing)
+@@ 400
+GI–16/2018 Pilot project – time-limited identity clarification programme for Iraqi nationals – application of the Immigration Act § 63 (revocation) and § 66 (expulsion)
+@@ 401
+F-03-18 Regulations on admission to higher education - amendments
+@@ 402
+GI-18/2018 – Instructions on the repeal of instructions GI-06/2012
+@@ 403
+GI-17/2018 Responsibility under the Dublin III Regulation for minor asylum seekers with family in Greece, cf. the Immigration Act § 32
+@@ 404
+Circular N-3/2018 Change to the guarantee form for licences for goods and passenger transport
+@@ 405
+Circular A-2/18 State advisory guidelines for financial assistance for 2019
+@@ 406
+Circular V-6/2018 - Standard laid down by the Norwegian Mapping Authority (SOSI) for burial sites
+@@ 407
+Circular I-3/2018 Rules and rates concerning benefits to cover expenses for dental treatment for 2019
+@@ 408
+Circular on the common requirement in the letters of allocation for 2019
+@@ 409
+F-05-18 Circular Instructions on the handling of cases under the Nationality Act that may affect fundamental national interests or foreign policy considerations
+@@ 410
+GI-19/2018 – Internal flight to Kabul
+@@ 411
+Circular H-1/19 The national budget for 2019 - The financial arrangements for municipalities and county authorities
+@@ 412
+F-04-18 Circular Regulations on credit transfer and exemption in higher education - comments on the provisions
+@@ 413
+Circular G-01/2019: Rules for grants for return measures 2019
+@@ 414
+Circular V-001/19 B - Grants for private church buildings 2019
+@@ 415
+Circular I-2/2019 The Specialist Regulations with comments
+@@ 416
+F-02-18 Circular - Expenses for the journey home to Norway in cases of negative social control, forced marriage and genital mutilation.
+@@ 417
+Instructions on the abolition of the scheme for nationality cooks
+@@ 418
+G-03/2019 – commencement of amendments to the Immigration Regulations § 10-19 a – requirement of actual residence in Norway as a condition for a temporary residence permit, cf. the Immigration Act § 60 fifth paragraph
+@@ 419
+Circular I-3/2019 on information management in the specialist health service
+@@ 420
+GI-01/2019 Time-limited identity clarification programme for Iraqi nationals – application of the Immigration Act § 63 (revocation) and § 66 (expulsion)
+@@ 421
+F-03-19 Circular Launch of a time-limited identity clarification programme for Iraqi nationals – instructions on the exercise of discretion and prioritisation of cases
+@@ 422
+GI-02/2019 – Handling of cases on fundamental national interests concerning foreign nationals who have stayed in areas formerly controlled by ISIL, or have another connection to ISIL or other terrorist networks in Syria and Iraq
+@@ 423
+F-04-19 Circular on the regulations on a common framework plan for health and social care education programmes and associated regulations for each programme
+@@ 424
+The Local Government Bill 2020 and the Revised National Budget 2019
+@@ 425
+Circular N-2/2019 - Revised guidelines for the publication of route information for passenger transport
+@@ 426
+F-05-19 Instructions on the suspension of cases on the revocation of citizenship under the Nationality Act § 26 second paragraph
+@@ 427
+G-04/2019 – commencement of amendments to the Immigration Regulations § 10-25 a – change of host family, permission to live with and perform tasks for a new host family as soon as an application for a new permit has been registered online
+@@ 428
+G-05/2019 - Circular on a special legal aid measure in connection with the incorrect application of the right to receive sickness benefit, work assessment allowance and attendance allowance during temporary stays in another EEA country
+@@ 429
+F-07-19 Commencement of amendments to the Nationality Act and the Nationality Regulations - abolition of the principle of single citizenship
+@@ 430
+Common requirement in the letters of allocation for 2020
+@@ 431
+Circular H-1/20 The national budget for 2020 - The financial arrangements for municipalities and county authorities
+@@ 432
+Implementation circular N-2/2020 - New Harbours and Fairways Act and repeal of Implementation circular: New Harbours and Fairways Act of 9.12.2009
+@@ 433
+Circular G-01/2020: Rules on grants for measures to reach persons without lawful residence in Norway with information on assisted return
+@@ 434
+F-01-20 Commencement of amendments to the Nationality Act - revocation of citizenship due to incorrect information etc.
+@@ 435
+GI-01/2020 – Rejection and expulsion due to disturbances of public order
+@@ 436
+Instructions on the interpretation of the Immigration Regulations § 6-21 first paragraph – residence permit for trainees
+@@ 437
+G-02/2020 Circular on the Nordic-European arrest warrant
+@@ 438
+GI-04/2020 – Instructions on postponing the implementation of decisions
+@@ 439
+Act of 2 June 1978 no. 38 on the recognition of foreign divorces and separations, and exemption from division of property under the Marriage Act – Q - 18/2020
+@@ 440
+Act of 2 June 1978 no. 38 on the recognition of foreign divorces and separations, and exemption from division of property under the Marriage Act – Q - 19/2020
+@@ 441
+G-03/2020 – commencement of amendments to the Immigration Regulations – processing of personal data, use of automated decisions etc.
+@@ 442
+Circular I-2/2020 - information on the coverage of losses and expenses as a result of the coronavirus
+@@ 443
+GI-08/2020 Revised instructions on the processing of visa applications in connection with the outbreak of the disease Covid-19
+@@ 444
+GI-06/2020 - practice for the handling of revocation cases (cessation) under the Immigration Act § 37 first paragraph letters e and f – Somalia
+@@ 445
+Commencement of temporary amendments to the Immigration Regulations – renewed residence permit for seasonal workers during the Covid-19 pandemic
+@@ 446
+The position of foster parents under labour law and their social rights
+@@ 447
+GI-09/2020 – Instructions on the processing of applications for residence permits in connection with the outbreak of covid-19
+@@ 448
+F-02-20 Commencement of amendments to the Nationality Regulations - personal data and automated decisions
+@@ 449
+F-03-20 Commencement of amendments to the Nationality Regulations - calculation of the waiting period under chapter 5
+@@ 450
+GI-10/2020 - Instructions on the processing of applications for a renewed residence permit as a student in connection with the outbreak of covid-19
+@@ 451
+G-27/2017 - Cooperation between the municipality and the Labour and Welfare Service on the introduction scheme for newly arrived immigrants
+@@ 452
+GI-11/2020 Instructions on residence permits for witnesses in cases of human trafficking etc.
+@@ 453
+G-12/2020 – Revised circular on the commencement of the regulations on the rejection etc. of foreign nationals for reasons of public health
+@@ 454
+The Local Government Bill 2021, the Revised National Budget 2020 and coronavirus measures phase 3
+@@ 455
+G-13/2020 Commencement of temporary amendments to the Immigration Regulations – residence for skilled workers who are laid off during the covid-19 pandemic
+@@ 456
+Circular G-15/2020: Guidelines for the work with resettlement refugees cf. the Immigration Act § 35
+@@ 457
+H-5/20 Amendments to the Cadastre Regulations from 1 January 2021. Authorisation of cadastral surveyors etc.
+@@ 458
+Circular H-2/19 Calculation assumptions for the pension costs for the financial year 2020
+@@ 459
+Circular H-3/20 Calculation assumptions for the pension costs for the financial year 2021
+@@ 460
+GI-12/2020 - Voluntary relocation of asylum seekers who are in Greece
+@@ 461
+F-04-20 Policy for information security and data protection in higher education and research
+@@ 462
+GI-14/2020 – Instructions on the suspension of applications for residence permits concerning employment under the Immigration Regulations § 1-4 first paragraph
+@@ 463
+F-05-20 Rules for the accumulation and use of unspent budget funds (provisions) by state universities and university colleges
+@@ 464
+Circular I-6/2020 - The relationship between the health legislation and so-called hymen examinations.
+@@ 465
+G-27/2020 – commencement of amendments to the Immigration Regulations (exemption from the requirement of self-support for the right to a permanent residence permit for persons over the age of 18 in primary and lower secondary or upper secondary education etc.)
+@@ 466
+G-29/2020 – Circular on obtaining supplementary information in clearance cases
+@@ 467
+G-31/2020 – Work related to the covid-19 pandemic in the health and care sector – exemption from restrictions on the right to work
+@@ 468
+F-07-20 Instructions on the interpretation of the Nationality Act § 26 – revocation of citizenship due to incorrect information
+@@ 469
+G-36/2020 – Guidelines for the processing of asylum cases where a fear of persecution on grounds of religion is claimed
+@@ 470
+GI-15/2020 – revised instructions on the cessation and revocation of refugee status and residence permit when the need for protection has ceased, cf. the Immigration Act § 37 first paragraph letters e and f
+@@ 471
+Management of the church, burial site and the church's surroundings as a cultural monument and cultural environment
+@@ 472
+F-08-20 Circular - Commencement of the Act on amendments to the Immigration Act and the Nationality Act

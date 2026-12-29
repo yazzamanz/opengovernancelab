@@ -1,0 +1,442 @@
+@@ 0
+Used when the new owner on the sale of the vessel is a private individual. The owner must satisfy the nationality requirements in § 1 of the Maritime Code
+@@ 1
+If you wish to have a vessel name reserved for future use, without it being linked to a specific vessel, use this application. See § 7 of the Maritime Code
+@@ 2
+To obtain information about the ship, ownership, representative, etc. To approve and assign ship names for ships over 15 metres in NOR and all ships in NIS.
+@@ 3
+For NIS-registered mobile units, a statement shall be given on a guarantee for wages and the journey home for employees if the employer has gone bankrupt, cf. regulations. This form is used for exemptions in cases where the ship has no crew.
+@@ 4
+For NIS-registered mobile units, a guarantee shall be provided for wages and the journey home for employees in the event of the employer's bankruptcy, cf. regulations. This form is used for exemptions in cases where the crew consists only of Norwegians and EEA nationals.
+@@ 5
+For NIS-registered mobile units, a guarantee shall be provided for wages and the journey home for employees in the event of the employer's bankruptcy, cf. regulations. This form is used by the employer and the trade union as approval for the use of a low-rate guarantee.
+@@ 6
+For NIS-registered mobile units, a guarantee shall be provided for wages and the journey home for employees in the event of the employer's bankruptcy, cf. regulations. This form is used for departures from the limit on the amount. The form is completed by the owner and shall always be used together with KR-0018 "low-rate guarantee".
+@@ 7
+On the basis of an application for each period, grants are awarded from seafarers' tax, national insurance contributions and employer's contributions paid in, in full or subject to a ceiling, depending on which grant model is applied for.
+@@ 8
+To provide information on lightship data for use in determining the vessel's stability.
+@@ 9
+Basis for issuing an updated Continuous Synopsis Record (CSR document) for ships in NIS/NOR
+@@ 10
+To give notice of the appointed ISM-responsible company for a vessel in accordance with the ISM Code.
+@@ 11
+Application for Continuous Synopsis Record - CSR
+@@ 12
+Basis for issuing a CSR certificate/document stating the ship's history, and for obtaining information on the party responsible for ISM (International Safety Management) for ships registered in NIS or NOR.
+@@ 13
+An annual report shall be sent to the Norwegian Maritime Authority on 1 March each year, cf. the agreement between approved inspection undertakings and the Norwegian Maritime Authority Reporting of the most frequent faults found during inspections; this forms the basis for what the Norwegian Maritime Authority shall focus on in future inspections and future regulations. To give general feedback on the scheme, on what works well and less well. This forms the basis for any revision of the scheme and its content.
+@@ 14
+To calculate the environmental factor describing the ship's environmental characteristics. The environmental declaration is used in connection with an application to the Directorate of Taxes for environmental differentiation of the ship's tonnage tax. This applies only to ships with a net tonnage of over 1,000 tonnes.
+@@ 15
+The form for dental treatment Helfo 05-06.20 is used to document the right to reimbursement of expenses for dental treatment.
+@@ 16
+The collective invoice for dental treatment NAV 05-06.22 shall be used to calculate reimbursement to dentists with an agreement on direct settlement.
+@@ 17
+Helfo pays reimbursement to doctors on the basis of a collective invoice with individual invoices attached for treatment carried out. Doctors use electronic submission.
+@@ 18
+To prevent and combat economic crime and contribute to the correct payment of taxes and duties, by giving the control and investigation bodies access to information on currency exchange and the physical or electronic transfer of means of payment into and out of Norway.
+@@ 19
+- To regulate the grid companies' (the electricity utilities') return on capital invested in transmission installations. - Handling of disputes (NVE/RME). To collect data from all trading licence holders for publication and reporting nationally and to the EU.
+@@ 20
+Personal approval of professionally responsible persons in accordance with § 2-6 of the Dam Safety Regulations. Professionally responsible persons shall be used to ensure that investigations, calculations and plans under chapter 4, § 7-3 and § 7-5 of the Dam Safety Regulations are carried out and documented in accordance with the requirements of the regulations.
+@@ 21
+To obtain the basis for processing an application for a trading licence
+@@ 22
+The grid companies report tariffs to NVE in January each year and when tariffs change during the year. The data are used to compare the tariffs of different grid companies and to be able to see how the tariffs have developed over time.
+@@ 23
+To gain an overview of whether requirements for organisation, internal control, emergency preparedness plan, completed main inspection and professional qualifications are complied with by owners of river system installations
+@@ 24
+The application gives exemption from the electricity certificate obligation on industrial power consumption for operators engaged in power-intensive industrial activity within industry codes 17.1, 20.1, 24.1, 24.4
+@@ 25
+To contribute to increased production of electrical energy from renewable energy sources
+@@ 26
+Mapping of the reliability of supply in the energy supply
+@@ 27
+To obtain information on electrical installations subject to licensing when they are put into operation and demolished
+@@ 28
+Assessment for approval of the person with technical responsibility for river system installations (VTA)
+@@ 29
+- Third-party claims (recourse) from insurance companies, expenses abroad incurred by a private individual - Claims from health trusts concerning convention patients - Subcontractors - relating to expenses for oxygen treatment abroad - Course centres in Norway - settlement with practitioners and application for approval - other public bodies may also use the form for other purposes. - Claims from municipalities for fixed salary grants for physiotherapists - Claims from municipalities for multi-dose grants - Reporting and claims from municipalities concerning user charges for physiotherapy - Reimbursement claims from employers for posted employees - Agreement on remuneration for private vaccinators for adult vaccination
+@@ 30
+Request which the shipping company or master shall submit in good time before a ship or barge is to be inspected by the Norwegian Maritime Authority. The request shall be sent to the head office of the Norwegian Maritime Authority or the Norwegian Maritime Authority's nearest station for inspection in Norway and for inspection abroad. The form may also be used to request inspection of electrical installations from the Norwegian Directorate for Civil Protection (DSB) and radio inspection from an approved radio inspection undertaking, by sending a copy of the form to these bodies.
+@@ 31
+The reporting form is based on requirements in the permit that the enterprise must report in accordance with the applicable emission limits in the enterprise's permit under the Pollution Control Act. In addition, the form requires reporting of annual quantities of emissions, energy, waste and the status of emergency preparedness.
+@@ 32
+Annual self-monitoring reporting of emissions and waste from industrial landfills and waste landfills in Norway to the Norwegian Environment Agency and the County Governor.
+@@ 33
+Form for applying for a new/amended permit for emissions subject to allowances for enterprises/installations covered by the EU Emissions Trading System. § 1-3 and 1-3a of the Greenhouse Gas Emission Allowance Regulations state which activities are covered, including activity no. 1 combustion of fuels in installations where the total rated thermal input exceeds 20 MW. Form for annual reporting of greenhouse gas emissions for enterprises/installations covered by the EU Emissions Trading System. Form for annual reporting of allocation data for 2021-2025 for enterprises/installations covered by the EU Emissions Trading System. Note that the form for annual reporting of allocation data for 2026-2030 for enterprises/installations covered by the EU Emissions Trading System shall be completed in Tilde.
+@@ 34
+There are two forms: -Form for application for a permit for the export of waste. -Form for the annual reporting to the Norwegian Environment Agency of exported and imported waste.
+@@ 35
+Enterprises that are entitled to CO2 compensation may receive support on the basis of an application with data for the support year. Enterprises that receive compensation shall use at least 40 per cent of the total compensation for the period 1 January 2024 to 31 December 2030 on climate and energy efficiency measures, so in addition to the application itself they must submit a plan of measures (separate form) showing how the funds are to be used, and they must report annually against this plan (separate form).
+@@ 36
+The form concerns the annual reporting to the Norwegian Environment Agency on the sustainability criteria for biofuels and bioliquids.
+@@ 37
+The person responsible for a waste water facility has a duty to report to the state each year the necessary information about their waste water facilities and discharges from them. The data are the basis for supervising the facilities, publishing waste water data for the public, reporting waste water data to the EU and compiling statistics at Statistics Norway (SSB).
+@@ 38
+To check that the conditions of the permit are met. The data are included in national statistics and are reported to the EU.
+@@ 39
+This is a service used for reporting voltage quality data.
+@@ 40
+The reporting system shall help to obtain data on serious adverse reactions and signals of new, previously unknown adverse reactions.
+@@ 41
+Application for renewal of marketing authorisations
+@@ 42
+Renewal of marketing authorisation for medicinal products
+@@ 43
+To provide a basis for assessing whether marketing authorisation shall be granted for a parallel-imported medicinal product
+@@ 44
+The levy covers, among other things, grants to pharmacies and Relis, reimbursement of freight for medicinal products and the authorities' expenses for the administration of pharmacies. The levy is authorised by § 18 of the Medicinal Products Act cf. the Regulations on wholesale activities with medicinal products, chapter VI.
+@@ 45
+The medicinal product supplier levy shall cover the authorities' expenses for quality control, monitoring of adverse reactions, information on medicinal products, regulatory and scientific guidance, health technology assessments, supervision of the advertising of medicinal products and the setting of prices for medicinal products. The levy shall also cover the authorities' expenses for participation in scientific committees and permanent working groups in the EU/EEA cooperation, quality assurance and the issue of documents relating to marketing authorisations and marketing in Norway that are not covered by fees or income from assignments.
+@@ 46
+The information in the application form is used to assess whether the conditions for granting permission to prescribe medicinal products that do not have marketing authorisation (MT) in Norway are met.
+@@ 47
+Access to the prescribing of medicinal products that do not have marketing authorisation (MT) in Norway.
+@@ 48
+To check the quality, safety and efficacy of disinfectants
+@@ 49
+Overall assessment of the financial situation of the pharmacies (including the pharmacy chains) for regulatory purposes, including the setting of margins and assessment of operating support (regulation of the framework conditions of the pharmacy industry). To compile and prepare material in accordance with laws and rules on accounting/pharmacy finances. To receive and systematise data from the pharmacies. To check that the information submitted is correct. Presentation of financial accounting data on Norwegian pharmacies. To further develop new tools for analysing the finances of the pharmacies.
+@@ 50
+To specify the type and quantity of narcotic drugs, etc. for which import/export is applied for
+@@ 51
+To give an overview of the import and export of narcotic and psychotropic substances, and of production, stockholding and consumption.
+@@ 52
+To form the basis for calculating the price of existing or new prescription-only medicinal products.
+@@ 53
+Application for variation to a marketing authorisation
+@@ 54
+To provide a basis for necessary information so that the Norwegian Medicines Agency can assess whether the changes applied for can be accepted
+@@ 55
+Application for marketing authorisation of medicinal product for human
+@@ 56
+To provide a basis for necessary information so that the Norwegian Medicines Agency can make the necessary assessment of the preparation that the applicant wishes to have marketed
+@@ 57
+The information is obtained in order to prepare an economic analysis of the industry.
+@@ 58
+Standardised application to obtain a licence issued by the Russian authorities for fishing in the Russian zone
+@@ 59
+Standardised application to obtain a permit issued by the EU for fishing in the EU zone
+@@ 60
+Updating of the Directorate of Fisheries' central register of fishers.
+@@ 61
+To register fishers with an exemption for quayside sales who are to sell fish (wild living marine resources) directly to consumers at first hand, and for statistical purposes.
+@@ 62
+Application for a permit to use a fishing vessel for commercial fishing. (Approval of entry in the register of marked vessels of newbuildings, entry in the register of marked vessels of an imported or previously unregistered vessel, acquisition of a fishing vessel, replacement of a fishing vessel, purchase of a share/stock in a company that owns a fishing vessel, allocation of a special permit (licences), annual rights to participate, etc.)
+@@ 63
+Vessels used for commercial fishing, sealing and whaling shall be entered in this register
+@@ 64
+To obtain a permit to fish in the Faroese zone NB! No quota agreement with the Faroe Islands in 2013
+@@ 65
+To report escapes or suspected escapes of fish from aquaculture facilities.
+@@ 66
+To check that the conditions for a teaching permit are present
+@@ 67
+The main purpose of the reporting is to give researchers and others who have not been directly involved in the experiments the opportunity to study the hypotheses, the choice of method and the experimental set-up used for the issue in question. This will be able to contribute to insight that makes it possible to examine strengths and weaknesses of the experiments carried out.
+@@ 68
+Collection of basic information for continuous monitoring of the development of the fisheries. The collection of data is based on the business document between fisher/ buyer /sales organisation, which is sent to the sales organisations and automatically transferred via web services by the sales organisations to the Directorate of Fisheries. Basis for ongoing monitoring of the harvesting of resources and statistical analyses. Forms the main basis for the production of the NOS fisheries statistics. Important information that is included in the Institute of Marine Research's stock analyses.
+@@ 69
+Administrative context. Statistical purposes.
+@@ 70
+The purpose of the catch logbook system is to facilitate effective regulation of the fisheries, better control of the harvesting of resources and a better basis for statistics and research by using electronic systems and digital communication to report activity and catch. The catch logbook system is used to describe various aspects of the activity of fishing boats over 8m (down to 12m in the Skagerrak), including participation, operating pattern and catch. Important information that is included in the Institute of Marine Research's stock analyses.
+@@ 71
+To collect information each year for the preparation of the profitability survey for the fishing fleet.
+@@ 72
+The information is obtained in order to prepare an economic analysis of the industry
+@@ 73
+The information forms the basis for the mineral statistics. The information is necessary for the Directorate to be able to perform its tasks under the Minerals Act.
+@@ 74
+Total extraction of mineral deposits of more than 10,000 m3 of material requires an operating licence. An operating licence may be granted only to the party that holds the extraction right (the extractor). This applies to both the state's and landowners' minerals.
+@@ 75
+To pay the guaranteed lot (minimum income) to fishers when fishing fails for various reasons.
+@@ 76
+To give fishers, sealers and whalers partial cover for loss of income from work during unemployment.
+@@ 77
+To meet NAV's need for information when assessing the conditions for admission.
+@@ 78
+The form is used when claiming pregnancy benefit for self-employed persons and freelancers.
+@@ 79
+The form is used for the postponement and graded withdrawal of parental benefit for self-employed persons and freelancers.
+@@ 80
+Enterprises shall provide information in connection with mass redundancies, temporary lay-offs and reductions in working hours.
+@@ 81
+Reimbursement claims from organisers of training/AMO.
+@@ 82
+Claim for benefit from an orthopaedic engineer or doctor on behalf of a user who is to have an assistive device.
+@@ 83
+Confirmation that the assignment has been carried out, in order to receive payment from NAV.
+@@ 84
+Electronic service for the declaration of hazardous waste and radioactive waste. The reimbursement scheme for waste oil.
+@@ 85
+The County Governor uses the form to grant applications for early retirement pension. The Norwegian Agriculture Agency uses the application form for control or case processing purposes.
+@@ 86
+Price index for telecommunications services. Deflation in the national accounts. Data delivery to Eurostat.
+@@ 87
+Case processing on whether a licence can be granted under the Water Resources Act.
+@@ 88
+Case processing for assessment of whether a licence is required under the Water Resources Act
+@@ 89
+Basis for collecting the marketing levy and research levy for milk sold after local processing. The reporting form applies only to milk delivered directly from a milk producer to a small-scale processing undertaking.
+@@ 90
+Check that dairies receiving milk directly from producers have deducted the correct amount for the marketing and overproduction levy from the producer and have themselves paid the correct amount for the research levy.
+@@ 91
+Check that the correct levy amount has been deducted from the settlement to the egg producer and transferred to the Norwegian Agriculture Agency.
+@@ 92
+Basis for calculating and paying grants for veterinary travel.
+@@ 93
+Check that the levy paid to the Norwegian Agriculture Agency is in accordance with the enterprise's accounts.
+@@ 94
+The Norwegian Agriculture Agency uses the information to check the basis for the marketing levy, which the slaughterhouses collect from the meat producers on behalf of the agency. The same information is the basis for the research levy that the slaughterhouse shall pay to the agency for carcasses they have bought from producers. The information is also the basis for checking the price support for meat that the producer may be paid via a grant intermediary (slaughterhouse) for meat, and from wool stations for wool and hides.
+@@ 95
+The Norwegian Agriculture Agency uses the information to check the basis for the marketing and research levy on poultry carcasses that the slaughterhouses shall pay to the agency for poultry carcasses they have bought from producers.
+@@ 96
+The sim grant is given to permanent organisers of measures in sheltered enterprises and permanently adapted work
+@@ 97
+Check of product levy paid
+@@ 98
+The injury report is used to decide the question of approval where an occupational injury/disease is claimed. The form also forms the basis for occupational injury statistics.
+@@ 99
+Processing of applications from employers for measures and payment of support when an application is granted
+@@ 100
+The form is used for employers to give NAV the information needed to calculate correctly sickness benefit, pregnancy benefit, maternity and adoption benefit, and care, attendance and training benefits. If the employer pays wages during the parental benefit period, the form is regarded as a claim for reimbursement.
+@@ 101
+The business survey is used to improve the analyses of the labour market. In particular, it provides useful information on the demand for and shortage of labour, specified by industry, occupation and educational background
+@@ 102
+To meet NAV's need for information when assessing the conditions for exemption.
+@@ 103
+To meet NAV's need for information when assessing whether the conditions for the benefits are met.
+@@ 104
+To meet the need for information in assessing the conditions for admission
+@@ 105
+To meet the need for information when assessing reimbursement claims.
+@@ 106
+Processing of applications for grants for measures aimed at women from the Reindeer Husbandry Development Fund (RUF)
+@@ 107
+Processing of applications for grants for relief workers in connection with pregnancy, birth, adoption and death
+@@ 108
+Processing of applications for grants for the transport of reindeer in connection with slaughter
+@@ 109
+Processing of applications for grants for the reporting of slaughtered reindeer (determination of sex and age) Calculation of calf slaughter grant Calculation of production premium Check of the Reindeer husbandry report Check of the general condition for grants to siida shares and reindeer herding associations Statistics
+@@ 110
+Processing of applications for early retirement pension for reindeer herders
+@@ 111
+Processing of applications for reindeer marks
+@@ 112
+The County Governor's processing of applications for grants to reindeer grazing districts and reindeer herding associations
+@@ 113
+Application and registration form for production grants in agriculture. The information is used to pay production grants and relief worker grants to undertakings engaged in agricultural production in line with the Regulations on production grants and relief worker grants in agriculture.
+@@ 114
+Processing of an application for approval of a herder's cabin
+@@ 115
+Information! The basic tax was removed from and including the operating year 2023. This means that the fishing fleet is not charged basic tax on bunkering after the year 2022.
+@@ 116
+The Norwegian Agriculture Agency uses the information to check the basis for the marketing and overproduction levy on milk that the dairies collect from milk producers on behalf of the agency. The same information is the basis for the research levy that the dairy shall pay to the agency for milk they have bought from producers. The information is also the basis for checking the price support for milk that the producer may be paid via a grant intermediary (dairy) for milk delivered within the available quota.
+@@ 117
+To register who serves on different ships, as a basis for calculating pensions, and to check that the amount paid in is correct.
+@@ 118
+The reporting will gather large parts of the knowledge that has been built up about the groundwater resources of specific areas (within Norway), including for drinking water and industrial purposes, agricultural irrigation, all types of energy wells, pollution investigations and research and teaching purposes. It also applies to all other groundwater investigations where a report is prepared. The knowledge will be made available in accordance with the law with regard to public access and confidentiality, and it will be able to be used in the planning of new developments involving risk with regard to discharges, in the planning of new waterworks, and more.
+@@ 119
+Statement for determining fees that are paid under the Regulations on fees from the public authorities to lawyers, etc. Statement for determining fees that are paid under the Regulations on fees from the public authorities to lawyers, etc.
+@@ 120
+Assessment of whether an application for free legal aid can be granted. For checking whether the conditions for payment of fees in cases falling under the free legal aid scheme are met. The information is also used for payment of approved fees.
+@@ 121
+To supervise the operators engaged in manned underwater operations in the ocean industries
+@@ 122
+The form forms the basis for occupational injury statistics. Statistics, planning, information on results, prevention and supervision
+@@ 123
+Reports of work-related injury are the basis for the Norwegian Labour Inspection Authority's register of work-related diseases. Registration of work-related injuries in the petroleum activities - statistics - planning - supervision.
+@@ 124
+The notification is used as the basis for the Norwegian Ocean Industry Authority's follow-up in the form of supervision and for onward notification to ministries and other agencies/institutions
+@@ 125
+Statistics, planning, information on results and supervision
+@@ 126
+Daily follow-up of drilling and well activities.
+@@ 127
+To supervise the operators engaged in manned underwater operations in the ocean industries.
+@@ 128
+The purpose is supervision of the insurance undertakings.
+@@ 129
+The Financial Supervisory Authority of Norway uses the return in its supervision of the pension funds and for analysis of the pensions market. SSB collects and stores the reports. The return is also used by SSB (under § 3-2 of the Statistics Act) for official statistics and as input to the national accounts and other statistics
+@@ 130
+To obtain data on balance sheets, income statements and particularly useful data on the financial industry's operations and earnings, liabilities and income. The data are used for supervision and statistics, studies and analysis at the Financial Supervisory Authority of Norway, Norges Bank, Statistics Norway and the Norwegian Banks' Guarantee Fund
+@@ 131
+The price information shall be used to prepare a quarterly price index for new dwellings. The index shall show the development in the selling price of new dwellings to the end user/consumer.
+@@ 132
+The purpose of the reporting is to keep the Petroleum Register up to date.
+@@ 133
+Document-based supervision of accounting firms will, among other things, provide a basis for: - an overview of the structure and composition of the accounting industry- information on what established accounting practice is in selected areas - prioritisation of on-site supervision by Kredittilsynet - continuation of appropriate and active supervision
+@@ 134
+Information is obtained from debt collection undertakings in order to assess the undertakings' financial soundness, including to ensure that the requirement of positive equity is met. The reporting obtains information on debts as a basis for statistics and for preparing a report on the development of consumer debt.
+@@ 135
+The Financial Supervisory Authority of Norway shall monitor the financial reporting of undertakings registered in Norway and listed on Oslo Børs that issue shares, bonds and/or primary capital certificates. The reporting forms the basis for the risk-based selection of relevant supervised entities among the listed issuers covered by the financial reporting control.
+@@ 136
+Collection of accounting information and other information for assessment of: - profitability and financial soundness of the estate agencies - the extent of the agency activities of the undertakings - supervision of the handling of client funds
+@@ 137
+Collection of accounting information and other information for supervision of the handling of client funds The return is used in the supervision of undertakings engaged in estate agency, the provision of investment services, and debt collection undertakings that collect overdue monetary claims for others (third-party debt collection).
+@@ 138
+To give the Financial Supervisory Authority of Norway an overview of all executed transactions in financial instruments listed on a regulated market
+@@ 139
+To provide a basis for reporting to EIOPA on the insurance companies' internal complaints handling
+@@ 140
+The purpose of the return is to give an overview of the shareholders of the investment firms supervised by the Financial Supervisory Authority of Norway
+@@ 141
+The information is used as part of the basis for calculating the retail sales index.
+@@ 142
+The return is used in the supervision of undertakings engaged in insurance mediation.
+@@ 143
+To obtain information on approved auditors for assessment of compliance with the rules, statistical purposes, etc.
+@@ 144
+To obtain information on approved audit firms for assessment of compliance with the rules, statistical purposes, etc.
+@@ 145
+To give the Norwegian Railway Authority an overview of undesired railway incidents so that the authority can organise its supervisory activities appropriately. To give the Accident Investigation Board Norway information on railway accidents and serious railway incidents.
+@@ 146
+To give the Norwegian Railway Authority an overview of railway accidents and incidents on the national railway network and to form the basis for information to the public and Statistics Norway.
+@@ 147
+Basis for calculating sales of art subject to the levy. Basis for collecting the art levy.
+@@ 148
+An application for a tonnage certificate for newbuildings shall be submitted when a tonnage certificate/identity certificate is to be issued after construction or after a conversion/change that may conceivably lead to a change in the tonnage certificate/identity certificate.
+@@ 149
+shall be submitted when a tonnage certificate/identity certificate is to be issued after a conversion/change that may conceivably lead to a change in the tonnage certificate/identity certificate, or when a tonnage certificate has been lost.
+@@ 150
+shall be submitted when a tonnage certificate/identity certificate is to be issued on import.
+@@ 151
+To obtain data on balance sheets, income statements and particularly useful data on the insurance companies' operations and earnings, liabilities and income. The data are used for supervision, statistics and analysis at the Financial Supervisory Authority of Norway, Norges Bank, Finance Norway and Statistics Norway
+@@ 152
+To obtain data on balance sheets broken down by country, The data are used for supervision, statistics and analysis at the Financial Supervisory Authority of Norway, Norges Bank, Finance Norway and Statistics Norway
+@@ 153
+To obtain data on balance sheets broken down by country. The data are used for supervision, statistics and analysis at the Financial Supervisory Authority of Norway, Norges Bank, Finance Norway and Statistics Norway. Quarterly for a sample, and annually for the others
+@@ 154
+To obtain data on balance sheets, income statements and particularly useful data on the insurance companies' operations and earnings, liabilities and income. The data are used for supervision, statistics and analysis at the Financial Supervisory Authority of Norway and Statistics Norway
+@@ 155
+The information is used as a basis for supervision and control.
+@@ 156
+Used when assessing the need for supervision and control of taximeters.
+@@ 157
+The mark identifies the sealing and reveals any broken seals. Provides a basis for supervision and control.
+@@ 158
+Used to have an overview of responsible licence holders.
+@@ 159
+The information is used to assess whether the conditions under the Immigration Act and Regulations for a residence permit for posted foreign employees are met. The form is mandatory.
+@@ 160
+Basis for supervision of amusement devices
+@@ 161
+Basis for supervision of enterprises in the cableway sector
+@@ 162
+To calculate the price index for engineering services in building and construction.
+@@ 163
+Measurement of price development in technical testing and analysis
+@@ 164
+Turnover figures collected from audit firms are used as a basis for calculating the supervision levy, cf. the Financial Supervision Act.
+@@ 165
+Maintenance of information in the Register of Auditors. Approved audit firms that no longer carry out statutory audits should give notice that the approval is to be deleted.
+@@ 166
+Under § 6-1 of the Auditors Act, the Financial Supervisory Authority of Norway shall keep a register of approved auditors and audit firms, the Register of Auditors. The information in the Register of Auditors is regulated in chapter 6 of the Auditors Act. The audit firms shall themselves report and maintain certain information. Such reporting shall be done in KRT-1017.
+@@ 167
+The purpose of the form is to follow up the guidelines for complaints handling and is therefore part of the supervisory authority's work on consumer protection. Circular 12/2014 from the Financial Supervisory Authority of Norway contains links to the various guidelines for complaints handling from the European supervisory authorities EBA, ESMA and EIOPA.
+@@ 168
+Concerns updating of the Register of Accountants, cf. the Accountants Act. The form is for authorised accountants who wish to delete their authorisation. The form has been developed to make the processing of deletion notices more efficient both for the accountant and for the Financial Supervisory Authority of Norway.
+@@ 169
+Concerns updating of information in the Register of Auditors, cf. the Auditors Act. The form is used by persons who want to delete their own approval as an auditor (registered or state-authorised).
+@@ 170
+Concerns updating of information in the Register of Accountants. Accounting firms that no longer carry on activities requiring a licence should ask for the approval to be deleted.
+@@ 171
+All enterprises that sell tobacco products or tobacco surrogates from physical points of sale, or as wholesalers, must register in the Register of Tobacco Sales. Registration must take place no later than 14 days before sales start. The purpose of registration in the Register of Tobacco Sales is to give an overview of lawful points of sale and wholesalers of tobacco products and tobacco surrogates, so that supervision can be carried out. The register shall also be used by points of sale and wholesalers to see to and from whom they may lawfully sell tobacco products and tobacco surrogates. The municipality shall supervise points of sale in the municipality from 1 January 2018. The Norwegian Directorate of Health shall supervise wholesalers and some selected points of sale.
+@@ 172
+The information is used to obtain an overview of the volume of complaints in the investment firms.
+@@ 173
+Application and registration form for regional environmental grants in agriculture. The information is used to pay grants to undertakings in line with regional regulations on environmental grants.
+@@ 174
+The information is used in ordering HSE cards, and in supervision and control.
+@@ 175
+All enterprises that offer cleaning services shall be approved by the Norwegian Labour Inspection Authority. It is unlawful to sell cleaning services without public approval. Approved cleaning enterprises are listed in the register of cleaning enterprises at www.arbeidstilsynet.no. Cleaning enterprises that are not listed in the register, or that are listed as «not approved», may not lawfully offer cleaning services.
+@@ 176
+Supervision of the financial soundness of the pension funds
+@@ 177
+Basis for collecting the marketing levy and research levy for eggs sold directly from producer to consumer. The reported quantity of eggs (kg) is also used to pay the regional grant for eggs. Form LDIR-760 shall be used by undertakings with egg production. The egg producer shall complete the form even if direct sales are 0 kg.
+@@ 178
+The agricultural survey is used to obtain information on current topics in agriculture that cannot be obtained from administrative registers.
+@@ 179
+Yields of forage crops and potatoes are obtained from a sample of agricultural holdings.
+@@ 180
+To measure the price development for production in oil extraction, mining and quarrying, manufacturing and power supply (PPI). To measure the price development for the domestic supply of goods at first sale (PIF)
+@@ 181
+The purpose of the survey is to produce statistics on cost development in the industry; the statistics are used by operators in the bus transport market in connection with entering into new contracts and adjusting contract amounts.
+@@ 182
+A form with the correct name and additional attributes shall be sent to the Norwegian Offshore Directorate. The purpose is that all wells shall have a unique name for statistics and for linking data to the well.
+@@ 183
+In accordance with § 30 of the Resource Regulations with comments, the following shall be reported no later than six months after drilling is completed: Final report/ Final well report - applies to all wells and is sent directly to the Diskos operator. Discovery evaluation report/ Discovery evaluation report - applies only to discovery wells and is sent directly to the Diskos operator. The Prognosis/Result form in Excel format applies only to exploration wells and is sent directly to the Norwegian Offshore Directorate as an attachment to an email to postboks@sodir.no
+@@ 184
+Helfo may give a contribution towards necessary expenses for dressings and medical consumables, and for non-prescription medicinal products for use in the wound treatment of chronic and serious wounds and fistulas. A doctor submits a declaration on behalf of the patient.
+@@ 185
+To produce a services price index for cleaning activities
+@@ 186
+The return is used to produce statistics on district heating production and district cooling production in Norway. Statistics are also produced on the district heating plants' fuel consumption, production by type of heating plant, losses, deliveries to consumers, etc., and on financial figures and investments in district heating.
+@@ 187
+The purpose is to map the annual consumption of coal, coke, charcoal and petroleum coke and stocks of these at the end of the year, in addition to the consumption of natural gas and LPG as raw materials in manufacturing and the use of CO gas for energy purposes. Figures for the production of coal are also obtained. The statistics are used, among other things, in the energy accounts / energy balance for Norway, in emission calculations and in international reporting. The form covers the production and use of energy products in manufacturing that are not included in the survey "Statistics on energy use in manufacturing". (form RA-0439) From and including the reporting for 2018, costs for coal, coke, petroleum coke and charcoal have also been obtained. This is to be able to calculate prices for these, since manufacturing's use of them as fuel, and prices, are included in the publication of "Statistics on energy use in manufacturing"
+@@ 188
+The information is included in the quarterly national accounts, and also forms the basis for forecasts of the level of investment that are included in SSB's analyses of economic trends. Also used by, among others, the Ministry of Finance and the Ministry of Trade, Industry and Energy.
+@@ 189
+To obtain figures for preparing external trade statistics on goods covering imports and exports of ships and mobile oil platforms
+@@ 190
+To obtain figures for calculating the export value of dry gas from the Norwegian continental shelf to the Continent
+@@ 191
+To obtain a basis for calculating changes in consumer prices in Norway.
+@@ 192
+Describes the transport performance of goods vehicles registered in Norway (payload 3.5 tonnes and over), and to help map the transport pattern in Norway and abroad.
+@@ 193
+To prepare statistics on places, personnel, activity and accounting data for the specialist health service
+@@ 194
+Application for exemption from the area fee for holders of production licences
+@@ 195
+The purpose is to ensure that accurate measurements form the basis for calculating the state's taxes and duties, including the CO2 tax
+@@ 196
+The Norwegian Offshore Directorate shall, in accordance with section 79a of the Regulations to the Act relating to petroleum activities (the Petroleum Regulations), receive notification and reports of incidents and other circumstances that lead to shutdown or reduction of the production of petroleum or affect the carrying out of activities in line with decisions made under the Petroleum Act and the Petroleum Regulations. The provision primarily covers circumstances that affect the production and delivery capacity of petroleum for both offshore and onshore facilities within the scope of the Petroleum Act. As resource managers and sector authority, ED/the Ministry of Energy and Sodir/the Norwegian Offshore Directorate have a need for information that covers all parts of the petroleum activities. This is linked to responsibility for information to responsible bodies in Norway and the authorities of other countries.
+@@ 197
+The licensee shall report information on surveys under a survey permit, exploration licence, exploitation permit or production licence to the Norwegian Offshore Directorate, the Directorate of Fisheries, the Institute of Marine Research and the Norwegian Joint Headquarters, via the Norwegian Offshore Directorate's web-based notification system for surveys. This also applies to route surveys and other ground surveys. The purpose is that the responsible authorities shall be kept informed of planned activity that may have consequences for various industries
+@@ 198
+Data are collected on behalf of the Ministry of Local Government and Regional Development, under the Political Parties Act
+@@ 199
+The information is collected for publication and openness about all forms of contributions to political parties in election years
+@@ 200
+The information is used to store the data / surveys in accordance with an adopted standard
+@@ 201
+To examine whether the company meets the conditions for approval as an accounting firm under the Accountants Act.
+@@ 202
+To assess whether the company can be granted a licence under the Auditors Act.
+@@ 203
+The auditor's own notice of cessation of the audit activity in their own sole proprietorship.
+@@ 204
+To produce a monthly retail sales index
+@@ 205
+The purpose of the survey is to map the level and development of turnover in oil and gas extraction, mining and quarrying, manufacturing and power supply, broken down by domestic and export markets. The survey is carried out monthly among establishments in oil and gas extraction, manufacturing, mining and quarrying and power supply. The figures provide information to the Norwegian authorities on developments in the industries, in addition to being of interest to, among others, journalists, researchers and the industries' interest organisations. This survey is carried out monthly among establishments in oil and gas extraction, manufacturing, mining and quarrying and power supply. The results are published at ssb.no, in a production index and in turnover statistics . The figures provide information to the Norwegian authorities on developments in the industries, in addition to being of interest to, among others, journalists, researchers and the industries' interest organisations..
+@@ 206
+Statistics on manufacturing production and production in mining and quarrying. The data obtained are used, among other things, for national accounts, environmental statistics, international reporting (UN, OECD, EUROSTAT), research and special reports for business and public administration.
+@@ 207
+The preparation of the construction cost index for dwellings
+@@ 208
+The R&D statistics are carried out under an EU regulation. The purpose is to obtain information on the extent, costs and time spent on research and development (R&D) in Norwegian business. Ministries, the Research Council of Norway, researchers and others use the statistics for knowledge and technology indicators for the development of business.
+@@ 209
+Used to produce price statistics for services in property management, business services and rental activities.
+@@ 210
+To obtain accounting data for supervision, statistics and analysis purposes for securities funds as part of the credit market statistics
+@@ 211
+To show the cost development in goods transport by van and lorry (index measurement).
+@@ 212
+Document of title used to transfer title to a vessel to a new owner.
+@@ 213
+Preparation of the construction cost index for plumbing work in office and commercial buildings
+@@ 214
+To obtain data on annual income statements, annual balance sheets and particularly useful data on securities and lending. The data are used for supervision, statistics and analysis at the Financial Supervisory Authority of Norway and Statistics Norway
+@@ 215
+To provide data for Statistics Norway's price statistics for electric power. The power price statistics show a cross-section of the power prices in the market, provide information on the actual price development and present power price information within a comprehensive framework. The power price statistics coordinate, supplement and are a corrective to other existing statistics at Statistics Norway.
+@@ 216
+To calculate quantities of household waste and waste for recycling for the whole country and for the municipalities
+@@ 217
+To prepare official statistics on quantities and flows of waste in the industries concerned and on water consumption. The form was sent out in January 2023.
+@@ 218
+Document of title for the transfer of a vessel from the building yard to the first owner.
+@@ 219
+To transfer a vessel to a new owner.
+@@ 220
+In connection with formation testing and formation test logging, fluid samples shall be taken and submitted to the authority together with a form. The information in the form shall be registered by the Norwegian Offshore Directorate as metadata for the sample.

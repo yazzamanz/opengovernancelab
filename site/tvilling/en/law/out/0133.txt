@@ -1,0 +1,61 @@
+@@ 0 § 14-4
+# Who the scheme applies to, etc.
+(1) A taxable person that has no place of business or domicile in the value added tax area may choose the simplified registration scheme if the person concerned is only to calculate and pay value added tax on
+a. goods covered by § 3-1 second paragraph
+b. services covered by § 3-30 that are supplied to recipients other than traders or public sector enterprises resident in the value added tax area.
+(2) Simplified registration is permitted without the threshold amount in § 2-1 first paragraph having been exceeded.
+(3) A supplier that is registered under the first paragraph shall not at the same time be registered in the Value Added Tax Register.
+(4) All communication between the tax office and a supplier in the simplified registration scheme shall take place electronically.
+(5) The Ministry may issue regulations on the design of the simplified registration scheme.
+@@ 1 § 14-5
+# Identification number
+When a supplier has chosen the simplified registration scheme, the tax office shall assign the supplier an identification number.
+@@ 2 § 14-6
+# Refund of value added tax
+A supplier in the simplified registration scheme is not entitled to deduct input value added tax under chapter 8, but is entitled to a refund of input value added tax under § 10-1 second paragraph.
+@@ 3 § 14-7
+# Deletion
+(1) A supplier shall be deleted from the register when
+a. the enterprise has ceased,
+b. the conditions for using the simplified registration scheme are no longer met, or
+c. the supplier repeatedly defaults on the duties that follow from the Value Added Tax Act.
+(2) If importation subject to value added tax has fallen below the threshold amount in § 2-1 third paragraph in force at any given time without the enterprise having been deleted pursuant to this section, the supplier shall remain registered for at least two whole calendar years.
+(3) A supplier that is deleted pursuant to the first paragraph letter c, and that still has taxable activity, shall be registered through a representative under § 2-1 sixth paragraph.
+(4) A supplier that has been deleted pursuant to the first paragraph letter c shall be able to be registered again when
+a. the supplier has, after the deletion decision, complied with the duties that follow from the Value Added Tax Act,
+b. it must be assumed that the supplier, upon new registration, will comply with the duties that follow from the Value Added Tax Act, and
+c. the supplier has fulfilled earlier payment obligations.
+(5) The Ministry may in regulations lay down supplementary rules on the conditions for deletion and new registration of suppliers that have been deleted.
+@@ 4 § 15-1
+# Completion of the tax return
+(1) The tax return for the primary industries may include supplies from other business activity if supplies and withdrawals subject to value added tax in this activity do not exceed NOK 30,000, not including value added tax.
+(2) Value added tax that is to be calculated on the purchase of services capable of remote delivery shall be reported as output value added tax.
+(3) The amount of output value added tax shall also include amounts incorrectly designated as value added tax as mentioned in § 11-4 first paragraph. This may be omitted if the error is corrected in relation to the buyer.
+(4) The Ministry may make an individual decision that value added tax calculated on the supply of electronic communications services in connection with a humanitarian fundraising campaign shall not be entered in the tax return, or that calculated value added tax may be reversed.
+@@ 5 § 15-9
+# Allocation to periods
+(1) Amounts as mentioned in the Tax Administration Act § 8-3 first paragraph letters a to d are stated in the tax return for the tax period in which the documentation is issued. Amounts as mentioned in the Tax Administration Act § 8-3 first paragraph letter e are stated for the tax period in which the payment took place.
+(2) When special circumstances exist, the Ministry may make an individual decision that the time of payment is to be used as the basis for allocating supplies and value added tax to the tax periods.
+(3) The Ministry may issue regulations on exceptions from the first paragraph.
+@@ 6 § 15-10
+# Duty of documentation
+(1) Input value added tax must be documented by vouchers in order to be deductible.
+(2) The taxable person shall calculate output value added tax, unless it can be proved by accounting material, or in another manner approved by the tax authorities, that value added tax is not to be calculated on the supply or the withdrawal.
+(3) Sales documentation for a supply subject to value added tax may not be issued before delivery of the goods or service.
+(4) A supplier in the simplified registration scheme shall keep a record of transactions covered by § 3-1 second paragraph and § 3-30. The transaction record shall be sufficiently detailed for the tax office to be able to establish that the calculation of value added tax in the tax return is correct. The transaction record shall be electronically available to the tax office within three weeks of a request. The transaction record shall be retained for five years from the end of the year in which the transactions were carried out.
+(5) The Ministry may issue regulations on the duty to record and document accounting information. The Ministry may also issue regulations on the time of issue of sales documentation and documentation of withdrawals, including making exceptions from the third paragraph. The Ministry may in addition issue regulations on what the transaction record as mentioned in the fourth paragraph shall contain.
+@@ 7 § 15-11
+# Right to state value added tax in sales documentation, etc.
+(1) Only a person that is a registered taxable person or a supplier in the simplified registration scheme may state amounts of value added tax in sales documentation and state in price information that the consideration includes value added tax.
+(2) A person that, contrary to the first paragraph, has stated an amount designated as value added tax in sales documentation shall give the tax office written notice of this within ten days after the end of the month in which the sales documentation was issued. Notice may be omitted if the error is corrected in relation to the buyer.
+(3) The Ministry may issue regulations providing that associations and cooperative undertakings that mainly sell products from their members' fishing, forestry or agriculture with ancillary industries shall be able to state value added tax in their settlement with a supplier that is not registered in the Value Added Tax Register. The Ministry lays down further conditions for the implementation of the scheme and may decide that the scheme shall apply correspondingly to other purchasers and producers. The Ministry may in regulations decide that the scheme under the first sentence shall also apply to dealers in products from home producers of handicraft and domestic craft work, even if their sales do not mainly concern such products.
+@@ 8 § 22-1
+# Changes in the value added tax rules
+(1) On supply and withdrawal, value added tax shall be calculated according to the rules and rates that apply at the time of the delivery and of the withdrawal.
+(2) If a contract for delivery has been entered into before a supply became subject to value added tax or before an increase in the rate of value added tax, the recipient is obliged to pay a supplement corresponding to the value added tax or the increased rate. This does not apply if it can be proved that the value added tax was taken into account when the price was set.
+(3) The Ministry may issue regulations on transitional provisions upon the commencement of this Act and upon amendments to this Act or to the value added tax resolution.
+@@ 9 § 22-2
+# Commencement. Transitional provisions
+(1) The Act applies from the time decided by the King.
+(2) From the same time, the Act of 19 June 1969 no. 66 on value added tax is repealed.
+(3) This Act § 3-3 first paragraph second sentence, § 9-1 third paragraph and § 9-8 are repealed with effect from 1 January 2011.

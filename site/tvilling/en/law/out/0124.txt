@@ -1,0 +1,136 @@
+@@ 0 § 18-11
+# Tax on onshore wind power
+(1) Tax pursuant to the Storting's decision on tax on onshore wind power may be claimed as a deduction from assessed resource rent tax attributable to the wind power plant. If the owner of the wind power plant is not the holder of the licence, the owner of the wind power plant must be able to document that the tax is not included in deductible consideration to the operator. If the tax exceeds the resource rent tax for the income year, the excess may be carried forward for deduction in later income years with interest as laid down by the Ministry in regulations.
+(2) Tax pursuant to the Storting's decision on tax on onshore wind power may not be deducted from ordinary income. The preceding sentence does not apply to tax for wind power plants that the person liable to the tax does not own.
+@@ 1 § 19-1
+# Scope
+The provisions of this chapter apply to the taxation of resource rent income from activity based on a permit as mentioned in the Aquaculture Act §§ 6 and 7, cf. § 4, cf. the Salmon Allocation Regulations chapter 3.
+@@ 2 § 19-2
+# Taxable person
+Holders of aquaculture permits as mentioned in § 19-1 shall pay resource rent tax to the State under the rules in this chapter. This applies even if the holder has leased out the permit under the Aquaculture Act § 19 third paragraph.
+@@ 3 § 19-3
+# Definitions
+In this chapter the following definitions apply:
+a. A parent company constitutes a group together with one or more subsidiaries.
+b. An undertaking is a parent company if, by reason of an agreement or as the owner of shares or units, it has a controlling influence over another undertaking. The other undertaking is regarded as a subsidiary. If one group company or several group companies together have a controlling influence over another undertaking, that undertaking is also regarded as a subsidiary.
+c. If a personal owner, alone or together with related persons, has a controlling influence over two or more undertakings or parent companies, these undertakings and their subsidiaries shall also be regarded as a group.
+d. A personal owner or an undertaking shall always be regarded as having a controlling influence if the person or undertaking owns so many shares or units in an undertaking that they represent the majority of the votes in the other undertaking, or if the person or undertaking has the right to elect or remove a majority of the members of the board of the other undertaking. In calculating voting rights and rights to elect or remove board members, rights held by the parent company and the parent company's subsidiaries shall be included. The same applies to rights held by anyone acting in their own name but on behalf of the parent company or a subsidiary.
+e. A person's related persons means:
+1. a spouse and a person with whom the person concerned lives in a relationship akin to marriage;
+2. relatives in the direct ascending or descending line and siblings;
+3. relatives in the direct ascending or descending line and siblings of a person as mentioned in no. 1 and no. 2;
+4. the spouse of, and a person living in a relationship akin to marriage with, anyone mentioned in nos. 2 and 3;
+5. undertakings in which the person concerned or anyone mentioned in nos. 1 to 4 has such controlling influence as mentioned in letter d.
+@@ 4 § 19-4
+# Assessment of resource rent tax
+(1) Taxable resource rent income is calculated in the following manner:
+a. From total annual gross income determined under § 19-5, deductions are made for costs under § 19-6 and negative resource rent income carried forward from earlier years, cf. § 19-7 second paragraph. Negative resource rent income in an earlier year shall be deducted in full before a deduction is given for negative resource rent income in a later year.
+b. In the basis of calculation under letter a, negative and positive resource rent income may be offset as described in § 19-7 first paragraph.
+c. From the basis of calculation under letters a and b, a basic allowance may be deducted as described in § 19-8.
+(2) Resource rent tax on taxable resource rent income is assessed under the first paragraph and at a rate adopted by the Storting for each year.
+(3) From resource rent tax assessed under the second paragraph, the duty on farmed fish may be deducted as described in § 19-9.
+@@ 5 § 19-5
+# Gross income and tax settlement prices
+(1) Total annual gross income includes the following:
+a. Annual gross income from the sale of salmon, trout and rainbow trout. Gross income in the preceding sentence is set at the market value at the edge of the net pen of salmon, trout and rainbow trout sold, multiplied by the slaughter volume.
+b. Income from the sale of live fish in the sea phase.
+c. Gains on the realisation and withdrawal of operating assets used in the activity liable to resource rent tax. For operating assets as mentioned in § 19-6 first paragraph letter c, the gain is entered as income in the year of realisation. For other operating assets, the gain is allocated to a period under the rules in chapter 14, and the gain is apportioned in accordance with the assessment in the second paragraph, in the preceding income year. On the realisation of an aquaculture activity as a whole, § 9-3 seventh paragraph applies.
+d. Income from agreements on financial hedging against the spot market price, if these have been entered into with an independent party and reported to the price council, cf. the third paragraph.
+(2) Income earned also through activity that is not taxable under this chapter shall be apportioned in a manner suited to achieving correspondence between the share of income and the benefit for each activity.
+(3) For use in determining gross income under the first paragraph letters a and d, a price council for aquaculture may, jointly for several sales or for an individual sale, determine with binding effect a tax settlement price for salmon, trout and rainbow trout produced in accordance with an aquaculture permit as mentioned in § 19-1. The tax settlement price shall correspond to the market value at the edge of the net pen of salmon, trout and rainbow trout. The Ministry may decide that the price council shall not determine tax settlement prices for further specified sales, and may lay down further guidelines for the method that the price council shall follow in determining the tax settlement price. The Ministry appoints members of the price council. The price council may not be instructed, either generally or in individual cases. The Public Administration Act applies to the processing of cases concerning the determination of the tax settlement price under this paragraph. The Ministry may in regulations depart from the provisions of the Public Administration Act.
+(4) The Ministry may issue regulations to supplement and implement the rules in this section. Regulations may be issued on the appointment and organisation of a price council for aquaculture. Furthermore, regulations may be issued providing that a person liable to resource rent tax under § 19-2 has a duty to provide information and documentation to the price council on terms of sale and agreement in the purchase and sale of salmon, trout and rainbow trout, on the duty of confidentiality and exceptions from the duty of confidentiality, and on the sharing of such information between the price council and other public authorities notwithstanding the duty of confidentiality. The Ministry may issue regulations providing that the price council may impose a coercive fine to ensure compliance with the duty to provide information and documentation. The regulations may contain provisions on the right of appeal and the right to bring legal action for a person liable to resource rent tax as mentioned, and providing that the appeals body may not be instructed, either generally or in individual cases.
+@@ 6 § 19-6
+# Deductible costs
+(1) The following costs are deducted from gross income determined under § 19-5:
+a. Operating costs incurred that regularly follow from the aquaculture production, including costs of the purchase or production of juvenile fish, feed, tending, prevention and treatment of diseases and the like, labour costs and other personnel costs, and costs of maintenance, insurance and administration.
+b. Consideration for the purchase of live fish in the sea phase.
+c. The income year's costs relating to floating fish farming installations in the sea, which are otherwise subject to capitalisation, may be deducted in the year in which the costs are incurred. Such installations include physical installations such as net pens, floating modules, feeding machines, feed stores, living quarters, sanitary facilities and the like, as well as anchors, weights and the like for mooring, and other physical devices connected with the installation that are exclusively for use in the activity under § 19-1 of the person liable to resource rent tax. This nevertheless does not apply to such operating assets as mentioned in letter f of this paragraph.
+d. The year's depreciation of operating assets not included in letter c, for use in the activity under § 19-1 of the person liable to resource rent tax, may be deducted from the resource rent income under the ordinary rules of the Taxation Act when they are wholly or partly used as an input factor in the resource rent activity.
+e. The year's depreciation of the remaining tax value of operating assets as mentioned in letter c acquired before 1 January 2023 shall be deducted under the rules in chapter 14. A deduction is nevertheless not given for depreciation of an aquaculture permit of unlimited duration.
+f. The year's depreciation of operating assets transferred to a taxpayer under § 19-2 from a company as mentioned in § 19-3. The year's depreciation is determined on the basis of the transferring company's tax values of the transferred operating assets at the time of transfer. The operating assets are depreciated under letter e.
+g. Losses on the realisation and withdrawal of operating assets used in the activity liable to resource rent tax. The loss is allocated to a period under the rules in chapter 14.
+h. Losses from agreements on financial hedging against the spot market price, if these have been entered into with an independent party and reported to the price council, cf. § 19-5 third paragraph.
+i. 40 per cent of consideration paid for the purchase of permits and capacity at the auctions in 2018 and 2020 and the fixed-price allocation in 2020, distributed over the years 2023–2027 in equal amounts and adjusted downwards by the tax rate on ordinary income. The deduction accrues to the person who holds a permit as mentioned in the first sentence for the income year in which the deduction may be claimed.
+j. Property tax on floating fish farming installations in the sea, cf. the Property Tax Act § 4 third paragraph, and other property tax on aquaculture installations wholly or partly used for the farming of food fish of salmon, trout and rainbow trout in the sea phase.
+k. Research levy as determined pursuant to Act of 7 July 2000 no. 68.
+(2) Costs which by their nature fall under the first paragraph, and which are also of benefit in activity that is not taxable under this chapter, shall be apportioned in a manner suited to achieving correspondence between the share of costs and the benefit for each activity.
+(3) A calculated corporate tax for the part of the activity that is liable to resource rent tax is deducted from the resource rent income. The tax rate is set at the rate for ordinary income in the income year. The calculation includes the same income items and cost items as are included in the resource rent income. Expenses for operating assets deducted under the first paragraph letter c shall nevertheless be depreciated under the ordinary rules of the Taxation Act in the basis for calculated corporate tax. Gains as mentioned in § 19-5 first paragraph letter c second sentence shall be entered as income under the ordinary rules of the Taxation Act in the basis for calculated corporate tax. Calculated negative corporate tax is carried forward for deduction from calculated corporate tax for later income years.
+(4) No deduction is given for the following costs:
+a. Sales and marketing costs.
+b. Financial costs.
+c. Consideration on the acquisition of aquaculture permits, except for permits as mentioned in the first paragraph letter i. Nor is a deduction given for consideration on the conversion of development permits.
+d. Costs in connection with the acquisition of aquaculture permits.
+e. Costs of leasing aquaculture permits where an exemption for leasing has been granted under the Aquaculture Act § 19 third paragraph.
+f. Consideration on the acquisition of operating assets developed on the basis of the taxpayer's development permit.
+g. Payments and other contributions to municipalities, local communities, etc.
+@@ 7 § 19-7
+# Offsetting and carrying forward of negative resource rent income
+(1) If a limited liability company or an equivalent company or association, cf. § 10-1 first paragraph, has negative resource rent income after the calculation in § 19-4 first paragraph letter a, up to the whole of the negative resource rent income may be deducted from positive resource rent income in another company belonging to the same group under the same provisions as in § 10-4, at the end of the income year. Such offsetting may nevertheless not result in the company with negative resource rent income having positive resource rent income as a consequence of the offsetting.
+(2) If the resource rent income of an undertaking is negative after the calculation in § 19-4 first paragraph letters a and b, negative resource rent income may be carried forward for deduction from the resource rent income of later years calculated for the undertaking liable to resource rent tax. Negative resource rent income is carried forward with interest laid down by the Ministry in regulations. Negative resource rent income may not be deducted from the other income of the person liable to resource rent tax.
+@@ 8 § 19-8
+# Basic allowance
+The Storting adopts a basic allowance each year. In calculating the resource rent income, the basic allowance is adjusted downwards by the tax rate on ordinary income. The basic allowance may be deducted from positive resource rent income calculated for the income year. The basic allowance may be deducted only once at group level, cf. § 19-3. The basic allowance in a group is apportioned proportionately between the companies with food fish permits on the basis of the maximum allowed biomass held by each company in the group. Unused basic allowance may not be carried forward for deduction from future resource rent income.
+@@ 9 § 19-9
+# Production duty
+Production duty on the production of fish determined pursuant to the Excise Duties Act may be claimed as a deduction from assessed resource rent tax to the State. Unused production duty available for deduction for a limited liability company or an equivalent company or association, cf. § 10-1 first paragraph, may be deducted from assessed resource rent tax under the same provisions as in § 10-4, in another company belonging to the same group, at the end of the income year. A person liable to resource rent tax may not have negative assessed resource rent tax as a consequence of deducted production duty. Production duty that cannot be deducted from the resource rent tax of the income year may not be claimed as a deduction from resource rent tax in a future income year. Production duty may not be deducted from ordinary income.
+@@ 10 § 19-10
+# Treatment of deficits or losses in other sources of income
+Deficits or losses in other income may not be deducted from positive resource rent income calculated under this chapter.
+@@ 11 § 19-11
+# Realisation or cessation of aquaculture activity liable to resource rent tax
+The basis of calculation for resource rent income on the realisation or cessation of aquaculture activity is determined in the following manner:
+a. For the transferor, resource rent income shall be calculated in the year of realisation corresponding to the consideration, less the sum of the tax value of operating assets used in the activity liable to resource rent tax. Consideration attributable to aquaculture permits shall nevertheless not be included in determining the resource rent income. Any negative resource rent income for carrying forward is deducted, cf. § 19-7 second paragraph.
+b. For aquaculture activity transferred to a new owner in the course of the income year, resource rent income shall be determined proportionately for the transferor and the acquirer according to the circumstances and period of ownership of each.
+c. If, on the cessation of activity liable to resource rent tax, there is negative resource rent income, the person liable to resource rent tax may claim payment of the tax value from the State.
+@@ 12 § 20-1
+# Scope
+The provisions of this chapter apply to the taxation of a person for income that is taxable under § 2-3 first paragraph d-f or § 2-3 second paragraph.
+@@ 13 § 20-2
+# Deductions
+No deductions are given from income taxed under the provisions of this chapter. Nor are any deductions given from assessed tax.
+@@ 14 § 20-3
+# Income ceiling
+If the taxpayer has annual gross income from employment, cf. § 20-1, above a set income ceiling, taxation shall take place under the ordinary rules of the Taxation Act for the whole of the income.
+@@ 15 § 20-4
+# Other income
+If the taxpayer has taxable income other than that mentioned in § 20-1, the person concerned shall be taxed under the ordinary rules of the Taxation Act for all income. Taxation under the provisions of this chapter may nevertheless be combined with tax liability for withholding tax on pensions, etc., cf. § 2-3 fourth paragraph, withholding tax on dividends, cf. § 10-13, and with income taxed under the Artists' Tax Act.
+@@ 16 § 20-5
+# Relationship to the residence rules
+Taxpayers in the scheme who become resident in the realm, cf. § 2-1, are taxed under the ordinary rules of the Taxation Act, but only from the income year after the income year in which the conditions in § 2-1 are met. The first sentence does not apply if the taxpayer has capital income above a set amount.
+@@ 17 § 20-6
+# Right to choose
+The taxpayer may instead choose to be taxed under the ordinary rules of the Taxation Act.
+@@ 18 § 20-7
+# Regulations
+The Ministry may issue regulations on the taxable persons in the scheme, cf. § 20-1, the income ceiling for income from employment, cf. § 20-3, the income ceiling for capital income, cf. § 20-5 second sentence, and conditions for the right to choose, cf. § 20-6.
+@@ 19 § 21-1
+# Commencement
+This Act enters into force on 1 January 2000. From the same date, Act of 18 August 1911 no. 8 on tax on wealth and income is repealed.
+@@ 20 § 21-2
+# Transitional provisions
+(1) The following transitional provisions apply to the provisions of chapter 9 Special rules on gains and losses on realisation, etc.:
+a. For equity certificates in savings banks, mutual insurance companies, credit and mortgage associations and self-owned financing undertakings that could have been disposed of free of tax under Act of 23 December 1988 no. 98 § 3 until 1 January 1992, the taxpayer may require that the input value as at 1 January 1992 be determined in the following manner:
+1. The input value of equity certificates listed on a Norwegian stock exchange is set at an average of the quoted value in the period 1 November 1991 to 31 December 1991.
+2. For other equity certificates, the input value is set at the presumed sales value.
+b. – – –
+(2) The following transitional provisions apply to the provisions of chapter 10 Special rules on the income taxation of companies, company participants and cooperative undertakings:
+a. The realisation of a share whose input value has been adjusted upwards under the authority of the former Corporate Tax Act of 20 July 1991 no. 65 § 10-2 no. 4 second and third paragraphs is treated in the following manner:
+1. On realisation, a loss is deductible only to the extent that the realisation value is lower than the higher of:
+- the share's proportion of the company's total tax value of wealth as at 1 January 1992, or
+- the share's historical cost price.
+2. If the share's input value has been adjusted in accordance with § 10-34 as it read until 1 January 2006 before amendment in accordance with Act of 10 December 2004 no. 77, and § 10-35, the values under the dashes above shall be adjusted correspondingly.
+3. The tax authorities are bound by the list of shares that may be adjusted upwards of which the taxpayer has given notice in due time, if the taxpayer has not been notified otherwise by 1 January 2002.
+b. – – –
+c. – – –
+d. – – –
+e. The Ministry may issue transitional rules for participants in Norwegian-controlled companies, etc. resident in low-tax countries.
+(3) The following transitional provisions apply to the provisions of chapter 14 Timing of income and deductions from income:
+a. – – –
+b. – – –
+c. Depreciation of goodwill under the rules in §§ 14-40 to 14-48 may be claimed only for goodwill acquired from and including 1 January 1992.
+d. – – –
+e. A taxpayer who had a remaining negative balance established in the income year 1991 or an earlier income year pursuant to the then applicable Taxation Act of 18 August 1911 no. 8 § 44 A-6 first and second paragraphs could use parts of the balance for, among other things, the acquisition of shares and equity certificates in banks, etc. and shares in listed companies carrying on Norwegian land-based activity, cf. the rules in the former Transitional Act of 20 July 1991 no. 54 § 44 A.
+On the realisation of a share, unit or equity certificate acquired under the said rules, 70 per cent of the amount invested is deducted from the input value of the acquired shares, etc. If the shares, etc. were subscribed for in a company that in 1992 was liable to tax to a municipality in Northern Norway or to Namdalen, cf. the former Act of 19 June 1969 no. 72 on special tax rules to promote regional development § 10 first paragraph second sentence, 50 per cent of the amount invested is deducted from the input value of the acquired shares, etc.
+(4) – – –
+(5) – – –
+(6) The Ministry may issue regulations to supplement and implement the transitional provisions.

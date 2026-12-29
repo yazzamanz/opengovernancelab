@@ -1,0 +1,349 @@
+@@ 0 heading
+Chapter 1. Introductory provisions.
+@@ 1 heading
+Chapter 10. Penalties.
+@@ 2 heading
+Chapter 11. Administrative provisions. Relationship to the Public Administration Act.
+@@ 3 heading
+Chapter 12. Final provisions.
+@@ 4 heading
+Chapter 2. General provisions on pollution.
+@@ 5 heading
+Chapter 3. Permits for activities that may cause pollution. Impact assessments.
+@@ 6 heading
+Chapter 4. Special rules on wastewater facilities, etc.
+@@ 7 heading
+Chapter 5. On waste.
+@@ 8 heading
+Chapter 6. Acute pollution.
+@@ 9 heading
+Supervision of pollution and waste.
+@@ 10 heading
+Chapter 8. Compensation for pollution damage.
+@@ 11 heading
+Chapter 9. Implementation of the Act and of decisions made pursuant to the Act. Remuneration and payment for measures against pollution.
+@@ 12 § 1
+# (purpose of the Act)
+The purpose of this Act is to protect the external environment against pollution and to reduce existing pollution, to reduce the quantity of waste and to promote better treatment of waste.
+The Act shall ensure a satisfactory environmental quality, so that pollution and waste do not lead to damage to health, adversely affect well-being or damage nature's capacity for production and self-renewal.
+@@ 13 § 2
+# (guidelines)
+The Act shall be implemented in accordance with these guidelines:
+1. Efforts shall be made to prevent pollution from occurring or increasing, and to limit pollution that takes place. Efforts shall likewise be made to avoid waste problems. The Act shall be used to achieve an environmental quality that is satisfactory on the basis of an overall assessment of health, welfare, the natural environment, costs associated with the measures and economic considerations.
+2. The pollution control authorities shall coordinate their activities with the planning authorities so that the planning legislation, together with this Act, is used to avoid and limit pollution and waste problems.
+3. In order to avoid and limit pollution and waste problems, the starting point shall be the technology which, on the basis of an overall assessment of present and future use of the environment and of economic considerations, gives the best results.
+4. Waste shall be dealt with in such a way that it causes the least possible damage and nuisance. It shall be recovered, preferably by being prepared for re-use or by material recycling, unless recovery is not justified on the basis of a weighing of environmental considerations, resource considerations and economic considerations.
+5. The costs of preventing or limiting pollution and waste problems shall be covered by the party responsible for the pollution or the waste.
+6. Pollution and waste problems resulting from activities on Norwegian territory shall be counteracted to the same extent whether the damage or nuisance arises within or outside Norway.
+@@ 14 § 3
+# (general rules on the scope of the Act)
+The Act applies to pollution and waste in the external environment. The release of genetically modified micro-organisms and the deposit of such organisms as waste in the environment are governed by the Gene Technology Act.
+Subject to the limitations that follow from international law, the Act applies
+1. to sources of pollution and waste and sources of waste that are located here in the realm,
+2. to pollution that threatens to occur here in the realm,
+3. to sources of pollution located in, or pollution that threatens to occur in, Norway's economic zone if the source of pollution is a Norwegian vessel or installation, or otherwise to the extent decided by the King,
+4. to exploration for and extraction and exploitation of subsea natural resources on the Norwegian part of the continental shelf, including the termination of such activities, cf. § 4. To other activity on the continental shelf and outside areas under Norwegian jurisdiction, the Act applies to the extent decided by the King.
+The Act does not apply to Svalbard. To Jan Mayen and the dependencies, the Act applies to the extent decided by the King. The pollution control authority may for these areas lay down such changes in the Act as local conditions warrant.
+Special rules apply to liability for compensation for pollution damage, cf. § 53.
+@@ 15 § 4
+# (application of the Act to activities on the continental shelf)
+The rules in this Act apply, subject to the limitations that follow from international law and from the Act itself (cf. chapter 8), also to exploration for and extraction and exploitation of subsea natural resources on the continental shelf, including the termination of such activities. The provisions in § 7 first paragraph, cf. chapter 3, on the duty to obtain a permit and in § 9 on regulations, nevertheless apply only to those aspects of the activities that regularly lead to pollution. Nor does the provision in § 7 second paragraph, cf. fourth paragraph, apply to measures to prevent or stop acute pollution.
+The pollution control authority may issue further regulations on waste from such activities on the continental shelf as are mentioned in the first paragraph. For the clearing up of waste, the provision in § 74, cf. § 7, applies correspondingly instead of § 37.
+The pollution control authority may by regulations or individual decision determine what in cases of doubt shall be regarded as aspects of the activities that regularly lead to pollution, and may make exceptions from the first paragraph.
+@@ 16 § 5
+# (pollution from transport)
+To pollution from roads, railways and the like, harbours and airports, this Act applies to the extent decided by the pollution control authority.
+To pollution from individual means of transport, that which is laid down in or pursuant to the Product Control Act, the Road Traffic Act, the Ship Safety and Security Act, the Harbours and Waters Act, the Aviation Act and the Railway Act applies instead of the provisions of this Act. The Act nevertheless applies to greenhouse gas emissions from the activity transport of greenhouse gases that is covered by the Greenhouse Gas Emission Trading Act § 3.
+Notwithstanding the provision in the second paragraph, § 7 second and fourth paragraphs, chapter 6 and §§ 74-77 of the Act apply correspondingly unless the pollution must be considered to be permitted pursuant to other legislation. The rules in chapter 7, § 74 and in chapter 10 apply to the implementation of and in the event of contravention of these provisions.
+Limitations on the application of the Act resulting from this section apply only in so far as nothing else follows from chapter 8.
+@@ 17 § 6
+# (what is meant by pollution)
+In this Act, pollution means:
+1. the introduction of solid matter, liquid or gas into air, water or the ground,
+2. noise and vibrations,
+3. light and other radiation to the extent decided by the pollution control authority,
+4. effects on temperature
+which are or may be harmful to or a nuisance to the environment.
+Pollution also includes anything that may cause earlier pollution to become an increased source of damage or nuisance, or which together with environmental effects as mentioned in numbers 1 to 4, is or may become harmful to or a nuisance to the environment.
+@@ 18 § 7
+# (duty to avoid pollution)
+No one may have, do or initiate anything that may entail a risk of pollution unless it is lawful under §§ 8 or 9, or permitted by a decision made pursuant to § 11.
+When there is a risk of pollution contrary to the Act, or to decisions made pursuant to the Act, the party responsible for the pollution shall ensure that measures are taken to prevent it from occurring. If the pollution has occurred, that party shall ensure that measures are taken to stop or remove it or limit its effect. The responsible party also has a duty to take measures to remedy damage and nuisance resulting from the pollution or from the measures to counteract it. The duty under this paragraph applies to measures that are in reasonable proportion to the damage and nuisance to be avoided.
+The provision in the second paragraph also applies to pollution that is permitted under § 11 if it is obvious that the decision can be reversed under § 18 first paragraph number 1 or 2. The same applies if for the same reasons it is obvious that an exception can be made under § 9 third paragraph from regulations that permit pollution.
+The pollution control authority may order the responsible party to take measures under the second paragraph first to third sentences within a specified time limit.
+@@ 19 § 8
+# (limitations on the duty to avoid pollution)
+Ordinary pollution from
+1. fishing, agriculture and forestry, etc.,
+2. dwellings, holiday homes, offices, business or assembly premises, schools, hotels and storage buildings and the like,
+3. temporary construction activity,
+is permitted under this Act to the extent that no special regulations have been issued under § 9. For discharges of sanitary wastewater, a permit must nevertheless be applied for unless otherwise provided in regulations.
+The provision in the first paragraph applies correspondingly to the activities of the armed forces. To pollution from the armed forces' permanent facilities that are not mainly used for combat purposes, the Act applies in full.
+Pollution that does not entail appreciable damage or nuisance may take place without a permit under § 11.
+@@ 20 § 9
+# (regulations on pollution)
+The pollution control authority may issue regulations on:
+1. limit values for what pollution shall be permitted, or that pollution shall be prohibited entirely or at certain times,
+2. limit values for the occurrence of certain substances, noise, vibration, light and other radiation in the environment, and what shall be done if the limit value is exceeded,
+3. how permanent and temporary facilities shall be designed and how an activity shall be operated in order to counteract pollution,
+4. quality requirements for equipment for protection against pollution and that such equipment may not be marketed without being approved by the pollution control authority,
+5. that operating personnel in activities that may cause pollution shall have certain qualifications.
+The regulations under numbers 1-3 may lay down that they shall wholly or partly and on specified conditions apply instead of a permit under § 11. If under the regulations it is necessary to apply for a permit, the provisions in chapter 3 apply. The conditions that may be set in the individual permit, cf. § 16, may instead be laid down as regulations under this section.
+The pollution control authority may in the individual case make exceptions from regulations that permit pollution if the conditions mentioned in § 18 first paragraph are met or if the regulations themselves allow this.
+Regulations under this section may be limited to certain geographical areas.
+@@ 21 § 10
+# (relationship to the Neighbouring Properties Act, etc.)
+The rules on notice and neighbour appraisal proceedings in the Neighbouring Properties Act §§ 6-8 do not apply to pollution that makes a permit under § 11 necessary. The same may be laid down in regulations under § 9 second paragraph.
+Pollution that is permitted under § 11 or under regulations laying down that the Neighbouring Properties Act §§ 6-8 do not apply, may not be required to be rectified under the Neighbouring Properties Act § 10. Even if damage or nuisance is permitted under this Act, this does not give exemption from the duty to pay compensation or the duty to pay remuneration under the Neighbouring Properties Act.
+To damage or nuisance other than that resulting from pollution, the Neighbouring Properties Act applies in full.
+@@ 22 § 11
+# (special permit for polluting projects)
+The pollution control authority may on application grant a permit for activities that may cause pollution. The pollution control authority may in special cases grant a permit without an application having been made, and in such a permit issue orders that take the place of conditions under § 16.
+An operator covered by the Greenhouse Gas Emission Trading Act § 4 a shall on application be granted a permit under this Act provided that the operator demonstrates that it is able to monitor and report the emissions in a satisfactory manner. The King may set conditions in the permit pursuant to § 16. No emission limit value shall be set in the permit. The emissions are lawful under this Act in so far as allowances are surrendered in accordance with the duty in the Greenhouse Gas Emission Trading Act § 4.
+The pollution control authority may issue regulations providing that anyone who wishes to carry on certain types of activities which by their nature may cause pollution must apply for a permit under this section.
+Efforts shall if possible be made to resolve pollution issues for larger areas as a whole and on the basis of general plans and zoning plans. If the activity will be contrary to final plans under the Planning and Building Act, the pollution control authority shall only grant a permit under the Pollution Control Act with the consent of the planning authority.
+When the pollution control authority decides whether a permit shall be granted and lays down the conditions under § 16, weight shall be given to the pollution-related disadvantages of the project compared with the advantages and disadvantages that the project will otherwise entail.
+@@ 23 § 12
+# (contents of applications)
+An application for a permit under § 11 shall give the information that is necessary to assess whether a permit ought to be granted and which conditions shall be set. The pollution control authority may in regulations or in the individual case determine what information or investigations the applicant must provide.
+@@ 24 § 13
+# (duty of notification and impact assessments for activities that may cause major pollution problems)
+Anyone who is planning activities that may cause major pollution at a new location, or a substantial development of a new nature at the location of existing activities, shall at an early stage of the planning notify the pollution control authority. The pollution control authority issues further regulations on the duty of notification.
+The pollution control authority may decide that anyone who is planning activities subject to the duty of notification shall carry out an impact assessment to clarify the effects the pollution will have. The impact assessment shall normally contain an account of:
+1. what pollution the activity will cause in ordinary operation and in the event of conceivable forms of accidents, and the probability of such accidents,
+2. what effects the pollution may have in the short and long term. If necessary, investigations shall be made of the natural conditions where the pollution will make itself felt. It shall be clarified in particular how the pollution will affect people's use of the environment and who will particularly suffer nuisance from the pollution,
+3. alternative locations, production processes, treatment measures and ways of recovering waste that have been considered, and further grounds for the solutions the applicant has chosen,
+4. how the activity will be fitted into the general plan and zoning plan for the area, and where relevant how it will restrict future planning.
+The pollution control authority may issue orders on when the account shall be available and what it shall contain.
+@@ 25 § 14
+# (the account is public)
+When the account under § 13 is available, everyone has the right to acquaint themselves with it at the premises of the party subject to the duty of notification or the pollution control authority concerned. The pollution control authority may decide that parts of the account shall be public before the entire account is available.
+Information about which the pollution control authority has a duty of confidentiality under the Public Administration Act § 13 et seq. may also be withheld by the party subject to the duty of notification. The same applies to information that falls within the Freedom of Information Act §§ 20 and 21.
+The provision in the Freedom of Information Act § 30 on how documents shall be made known and in § 32 on appeals against decisions not to make them available applies both when a request for public access to an impact assessment is addressed to the pollution control authority and when it is addressed to the party subject to the duty of notification. Appeals against decisions made by the party subject to the duty of notification go to the pollution control authority.
+@@ 26 § 15
+# (public meeting on activities that may cause major pollution problems)
+When an impact assessment under § 13 is available, the pollution control authority shall in cooperation with the applicant hold a public meeting to discuss the pollution-related consequences the activity may have. The meeting shall be held in good time before the application is decided and shall be announced locally. At the meeting the applicant and the pollution control authority shall give an account of the project and the pollution-related consequences it may have.
+The pollution control authority may refrain from holding a meeting as mentioned in the first paragraph if the project as it is planned to be carried out will not lead to serious pollution. The same applies if the matter is sufficiently clarified by a public meeting having been held in connection with consideration of the matter pursuant to other legislation, or if for other reasons it must be considered unnecessary to hold a meeting.
+@@ 27 § 16
+# (conditions in permits)
+In a permit under the Act or regulations issued pursuant to the Act, further conditions may be set to counteract pollution leading to damage or nuisance, and to promote efficient utilisation of energy that the activity uses or produces. This may include conditions on protective and treatment measures, recovery and that the permit shall only apply for a certain period.
+If pollution from the activity will regularly preclude or impede use of the environment for a particular purpose, it may be set as a condition that measures be taken that serve this purpose, or that a contribution be made to such measures. It may also be set as a condition that the polluter by agreement or expropriation acquire, or impose restrictions on the use of, areas that become heavily polluted.
+@@ 28 § 17
+# (compulsory purchase of real property, etc.)
+At the request of the owner, the pollution control authority may decide that the party responsible for the pollution shall, in return for compensation determined by judicial appraisal, purchase real property if the pollution will make the property ill-suited to the purpose for which it is used.
+The provision in the first paragraph applies correspondingly in the case of ground lease rights, agricultural tenancy or other special right of disposal over real property. An order for purchase may apply to part of a property or a right over real property.
+Orders under the first and second paragraphs may also be issued after a permit for pollution has been granted. In the determination of compensation, the rules in the Expropriation Compensation Act of 6 April 1984 no. 17 apply correspondingly. In the assessment, a deduction shall be made for damage and nuisance that the owner or another holder of rights must tolerate without compensation under the Neighbouring Properties Act § 2. The costs of the appraisal shall be covered by the party responsible for the pollution. The same applies in the case of a reappraisal, unless the court for special reasons decides otherwise.
+@@ 29 § 18
+# (alteration and reversal of permits)
+The pollution control authority may revoke or alter the conditions in a permit under this Act or under regulations issued pursuant to the Act, or set new conditions, and if necessary withdraw the permit if
+1. it proves that the damage or nuisance caused by the pollution is substantially greater than or different from what was expected when the permit was granted,
+2. the damage or nuisance can be reduced without unreasonable cost to the polluter,
+3. new technology makes it possible to reduce the pollution substantially,
+4. the conditions in the permit are unnecessary in order to counteract pollution,
+5. the advantages to the polluter or others of conditions being relaxed or revoked are substantially greater than the damage or nuisance this will cause to the environment, or
+6. this otherwise follows from rules on reversal that apply in other respects.
+A permit granted pursuant to § 11 second paragraph may be withdrawn or altered if the operator's activities are wholly or partly no longer covered by the Greenhouse Gas Emission Trading Act § 3.
+A permit may in all cases be withdrawn or altered when 10 years have passed since it was granted.
+A permit may be altered when this is required under rules implementing Directive 2010/75/EU on industrial emissions, cf. the EEA Agreement Annex XX no. 1f.
+In decisions under the first and third paragraphs, regard shall be had to the costs that an alteration or reversal will impose on the polluter and the advantages and disadvantages that alteration or reversal will otherwise entail.
+@@ 30 § 19
+# (duty of notification on replacement of equipment or increase in pollution)
+Anyone who holds a permit under § 11 and who is to carry out a substantial replacement of equipment that makes it technically possible to counteract pollution in a substantially better way than when the permit was granted, shall notify the pollution control authority in advance.
+The pollution control authority may issue further regulations on the duty of notification under the first paragraph.
+@@ 31 § 20
+# (closure and stoppage of operations)
+If a facility is closed down or an activity stops, the owner or user shall do what is necessary at any given time to counteract pollution. If the facility or activity may cause pollution after the closure or stoppage of operations, the pollution control authority shall be notified a reasonable time in advance.
+The pollution control authority may determine further which measures are necessary to counteract pollution. It may order the owner or user to provide a guarantee to cover future expenses and possible liability for compensation.
+Anyone who wishes to start up an activity that has a permit under § 11, after the activity has been closed down or stopped for more than 2 years, must notify the pollution control authority of this. The authority decides whether a new permit must be applied for before the activity is started again.
+The pollution control authority may issue further regulations on the duty of notification under the first and third paragraphs.
+@@ 32 § 21
+# (definitions)
+Wastewater facility means a facility established for the transport and treatment of wastewater.
+Wastewater means both sanitary and industrial wastewater and surface water.
+Surface water means water that runs off on the surface as a result of rain and meltwater.
+@@ 33 § 22
+# (requirements for the construction of wastewater facilities)
+The pollution control authority may in regulations or in the individual case lay down further requirements for sewers, including whether they shall be closed and watertight. The pollution control authority may decide whether all wastewater shall be conducted in a common pipe or whether separate pipes shall be required for different types of wastewater.
+On the relaying or repair of sewers, the pollution control authority may require the owner of a connected service pipe to carry out corresponding relaying or repair. The pollution control authority may also otherwise require relaying or repair of a service pipe when special reasons so warrant.
+In a discharge permit for a wastewater facility, it may be set as a condition that the facility be designed so that it can take wastewater from another municipality or from other properties. The additional cost this entails shall be paid by those who are given the possibility of connection. In the absence of agreement, the additional cost and its apportionment are determined by judicial appraisal conducted by the district court. The costs of the first-instance appraisal shall be divided proportionately among the parties to the appraisal case who are given the possibility of connection.
+@@ 34 § 22a
+# (orders on disconnection of surface water and surface water measures)
+When it is necessary in order to relieve a municipal wastewater facility, the municipality may order the owner of a property that is connected to a municipal wastewater facility to disconnect surface water wholly or partly from the wastewater facility or to retain the surface water before it is discharged into the wastewater facility. Such an order may only be issued if the surface water can be managed in another proper manner.
+If it is necessary in order to ensure proper management of the surface water in connection with an order under the first paragraph, the municipality may order the owner to ensure that such measures are taken as may reasonably be required in order to manage the surface water on the owner's own property or to conduct the surface water to another wastewater facility or an alternative runoff route.
+Unless otherwise agreed, an order under the first and second paragraphs shall be directed to the ground lessee of the property instead of the owner when
+a. the lessee has a hereditary ground lease
+b. at least 30 years of the lease period remain when the order is issued
+c. the agreement gives the lessee the right to require the lease period to be extended by so much that a lease period of at least 30 years remains when the order is issued
+@@ 35 § 23
+# (right and duty to connect to existing wastewater facilities)
+The pollution control authority may decide that wastewater may be conducted into another person's wastewater facility.
+The duty to connect to an existing sewer is governed by the rules in the Planning and Building Act. Decisions under the Planning and Building Act may nevertheless be made by the pollution control authority.
+If connection is made to a municipal sewer, a connection fee is paid under the Act on municipal water and wastewater facilities. If connection is made to a private wastewater facility, the owner of the facility may require the person concerned to carry out or pay for the extensions and alterations of the wastewater facility that the connection makes necessary, or that security be provided for this. The owner may also claim reimbursement of the construction expenses in accordance with the Planning and Building Act. The costs of the first-instance appraisal shall be borne by the person who is connected to the facility.
+@@ 36 § 24
+# (operation and maintenance of wastewater facilities)
+The municipality is responsible for the operation and maintenance of wastewater facilities that are wholly or partly owned by the municipality. In the case of private wastewater facilities, the owner of the property for which the facility was first constructed is responsible for operation and maintenance.
+The pollution control authority may decide that others than those mentioned in the first paragraph shall be responsible for operation and maintenance, including that the municipality shall be responsible for private facilities.
+The pollution control authority may issue further regulations on the construction, operation and maintenance of wastewater facilities, including laying down requirements for personnel.
+@@ 37 § 24a
+# (special compensation rules for wastewater facilities)
+The owner of the facility is liable regardless of fault for damage that a wastewater facility causes because its capacity is insufficient or because maintenance has been inadequate. §§ 57-61 apply correspondingly.
+@@ 38 § 25
+# (expenses for construction, operation and maintenance of wastewater facilities)
+The expenses for construction, operation and maintenance of wastewater facilities that are operated by the municipality are covered by the municipality. The municipality may require full or partial coverage of its costs by collecting a fee in accordance with the Act of 16 March 2012 no. 12 on municipal water and wastewater facilities. The municipality may, notwithstanding the second sentence, claim reimbursement under the Planning and Building Act chapter 18.
+@@ 39 § 26
+# (municipal emptying of sludge from sludge separators (septic tanks), privies, etc.)
+The municipality shall ensure the emptying of minor treatment installations such as sludge separators and collection basins for the removal of sludge from sanitary wastewater and surface water. The same applies to collection tanks with untreated sanitary wastewater.
+The municipality shall also ensure that there are the necessary facilities for the emptying of wastewater from motor caravans, recreational craft, etc.
+The municipality shall ensure the emptying of privies in densely populated areas, and outside densely populated areas to the extent the municipality so decides.
+The rules in § 30 on municipal waste collection and in § 34 on waste fees apply correspondingly to the emptying of sludge separators, privies, etc. The municipality's duties under the first paragraph shall nevertheless apply both within and outside densely populated areas.
+If sanitary wastewater is conducted through a sludge separator to a treatment plant, the pollution control authority may require the sludge separator to be disconnected.
+@@ 40 § 27
+# (definition of waste)
+Waste means movable objects or substances that someone has discarded, intends to discard or is obliged to discard. Wastewater and exhaust gases are not regarded as waste.
+Movable objects and substances are regarded as by-products and not waste if they
+1. have been produced as an integral part of a production process whose primary aim is to produce something else,
+2. can be used directly without further processing other than what is normal in industrial practice,
+3. can be used in a way that is lawful,
+4. do not entail an appreciably higher risk of damage to health or environmental disturbance than corresponding objects and substances that could otherwise have been used, and
+5. will with certainty be utilised.
+Movable objects and substances that have become waste shall be regarded as having ceased to be waste when they
+1. have undergone recovery
+2. are to be used for specific purposes
+3. can be sold in a market or are subject to demand
+4. fulfil the technical requirements that follow from the relevant areas of use and any product requirements and standards, and
+5. do not entail an appreciably higher risk of damage to health or environmental disturbance than corresponding objects and substances that could otherwise have been used.
+The pollution control authority may decide by individual decision whether waste has ceased to be waste under the first sentence.
+The pollution control authority may issue regulations specifying what shall be regarded as waste.
+@@ 41 § 27a
+# (other definitions)
+Household waste means waste from private households, including larger objects such as furnishings and the like.
+Commercial waste means waste from public and private enterprises and institutions
+Special waste means waste that cannot appropriately be treated together with other household waste or commercial waste because of its size or because it may cause serious pollution or a risk of injury to people or animals.
+Recovery means any measure where the principal result is that waste serves a useful purpose by replacing materials that would otherwise have been used, or that waste has been prepared for this.
+@@ 42 § 28
+# (prohibition against littering)
+No one may empty, leave, store or transport waste in such a way that it may be unsightly or be harmful to or a nuisance to the environment.
+The first paragraph does not prevent waste from being dealt with at a disposal site or in a treatment facility with a permit under § 29 or waste from being delivered there.
+Anyone who has contravened the prohibition in the first paragraph shall ensure the necessary clearing up.
+@@ 43 § 29
+# (requirements for facilities for the treatment of waste)
+Anyone who operates a disposal site or facility for the treatment of waste that may cause pollution or be unsightly must have a permit under the rules in chapter 3. In the permit, conditions may be set on, among other things, transport, treatment, recovery and storage of waste and measures to counteract the facility being unsightly.
+§ 10 of this Act applies correspondingly to a disposal site or facility for the treatment of waste that needs a permit under the first paragraph.
+The municipality shall have facilities for the disposal or treatment of household waste and sewage sludge and have a duty to receive such waste and sludge. The pollution control authority may in regulations or in the individual case decide that the municipality shall also have facilities for and a duty to receive special waste and commercial waste. The pollution control authority may likewise lay down further requirements for the waste facility.
+@@ 44 § 30
+# Municipal collection of household waste, etc.
+The municipality shall ensure the collection of household waste. The pollution control authority may in regulations or in the individual case order the municipalities to introduce schemes for sorting the waste. Such an order must be based on an overall assessment of the costs this will entail in relation to the environmental benefits achieved.
+The municipality may issue regulations providing that the municipal collection shall only apply in densely populated areas, that certain types of household waste shall be kept outside the municipal collection, and that certain types of waste shall be kept separate. The municipality may on application exempt particular properties from the municipal collection.
+The municipality may issue regulations that are necessary to achieve appropriate and hygienic storage, collection and transport of household waste. Without the consent of the municipality, no one may collect household waste. The pollution control authority may in special cases by regulations or individual decision decide that the consent of the municipality is not necessary.
+@@ 45 § 31
+# (management of special waste)
+The pollution control authority may in regulations or in the individual case order a municipality to collect special waste and may lay down a duty for individuals to deliver their special waste to the municipality or another recipient of waste.
+The pollution control authority may in the individual case or in regulations make decisions to achieve appropriate and proper storage, collection, transport and treatment of special waste, including that no one may collect such waste without the consent of the pollution control authority.
+@@ 46 § 32
+# Management of commercial waste
+Anyone who produces commercial waste shall ensure that the waste is taken to a lawful waste facility or undergoes recovery, so that it either ceases to be waste or in another way serves a useful purpose by replacing materials that would otherwise have been used. Other disposal of waste from fishing, agriculture and forestry, etc. is nevertheless permitted, provided that the pollution this may cause is covered by § 8 first paragraph no. 1.
+The pollution control authority may in special cases make exceptions by individual decision or regulations from the first paragraph first sentence on specified conditions.
+The pollution control authority may in regulations or in the individual case order the producer to deliver commercial waste to a municipal waste facility. The provision in § 31 second paragraph applies correspondingly.
+@@ 47 § 32a
+# Reception facilities for waste from ships
+The pollution control authority may issue regulations on the establishment and operation of reception facilities on land for waste and cargo residues from ships. The pollution control authority may in this connection order the individual municipality, port authority, port owner or others to ensure that there are sufficient possibilities for delivery and issue provisions on the further transport and disposal of waste received.
+The pollution control authority may issue regulations on payment of a fee on calling at a port with reception facilities and payment of a fee for the delivery of waste and cargo residues in port.
+@@ 48 § 32b
+# (transboundary shipments of waste)
+The pollution control authority may issue regulations on transboundary shipments of waste, including on:
+a. prohibition of transboundary shipments of waste, such as prohibition of shipments of particular types of waste or for particular forms of waste management
+b. procedures for transboundary shipments of waste, such as prior written notification and consent from the authorities
+c. requirements for transboundary shipments of waste, such as financial security, accompanying documents and confirmation of treatment
+d. a duty to take back a transboundary shipment of waste.
+The pollution control authority may issue orders that illegal transboundary shipments of waste shall be delivered to a lawful waste facility.
+@@ 49 § 33
+# (recovery and other treatment of waste)
+In order to solve or prevent waste or pollution problems, the pollution control authority may, by regulations or individual decision, lay down that waste shall be recovered or treated in another way. The pollution control authority may in this connection, among other things, make decisions on:
+a. preparation for re-use
+b. material recycling,
+c. utilisation of energy,
+d. destruction,
+e. collection, storage, sorting
+f. binding targets for recovery, including targets for preparation for re-use and material recycling
+In making the decision, weight shall be given to whether the overall environmental benefits are in reasonable proportion to the costs, and to the costs of other ways of managing the waste.
+Decisions as mentioned in the first paragraph may be made in respect of anyone who produces, imports, markets or uses waste-generating products and anyone who collects or possesses waste.
+If no voluntary arrangement is reached between the parties, decisions as mentioned in the first paragraph may also be made in respect of anyone who can use or treat waste from others if
+1. this is necessary to ensure satisfactory treatment of waste that may cause serious pollution or damage to health or
+2. such a decision is necessary to achieve satisfactory implementation of an organised system for the collection and treatment of waste.
+Anyone who delivers waste to someone who under the fourth paragraph has a duty to receive it shall hold the recipient harmless and deliver the waste on terms that ensure the recipient reasonable payment for the recipient's work. If the waste has a value beyond this, the recipient shall pay reasonable remuneration for the waste. The parties may require the question of remuneration to be decided by arbitration under the Arbitration Act.
+@@ 50 § 34
+# (waste fees)
+The municipality shall set fees to cover costs associated with the waste sector, including collection, transport, reception, storage, treatment, aftercare monitoring, etc. The costs shall be fully covered through the fees. Costs means both capital costs and operating costs. For waste that the municipality has a duty to collect, receive and/or treat under §§ 29, 30 or 31, the fee must not exceed the municipality's costs.
+The municipalities ought to set differentiated fees where this will be able to contribute to waste reduction and increased recovery. The pollution control authority may lay down regulations on the calculation of the fees.
+Waste management under § 35 is not covered by this provision.
+Fees shall be paid by the person who owns a property covered by a scheme for the collection of waste or emptying of sludge separators, privies, etc. under this Act. If the property is leased under a ground lease for 30 years or more, the lessee shall nevertheless pay the fee unless otherwise agreed. The same applies when the lessee has the right to have the lease extended, so that the total lease period will be more than 30 years.
+Waste fees with accrued interest and costs are secured by a statutory charge under the Mortgages and Pledges Act § 6-1. The rules in the Act of 6 June 1975 no. 29 on property tax to the municipalities §§ 26 and 27 apply correspondingly.
+@@ 51 § 35
+# (waste in connection with sales outlets, tourist facilities, places for outings, etc.)
+Anyone who operates a grocery shop, petrol station, kiosk or similar sales outlet shall ensure that waste containers are set up in the vicinity of the outlet and that these are emptied. Anyone who operates a camping site or other tourist facility also has a duty to set up and empty waste containers. Anyone who operates an enterprise mentioned in the first and second sentences shall otherwise carry out the necessary clearing up in the area.
+The municipality shall ensure that waste containers are set up and emptied at places for outings and other much-visited public places where it must be expected that waste will be left behind. In connection with emptying, reasonable clearing up shall be carried out in the area. The municipality's duty under this paragraph does not apply if someone else has a duty under the first paragraph or § 36.
+The organiser of an event or rally shall ensure the necessary clearing up afterwards in so far as this is not incumbent on a person who operates an enterprise as mentioned in the first paragraph.
+The municipality may in the individual case issue the orders that are necessary to implement the rules in the first and third paragraphs.
+@@ 52 § 36
+# (waste along public roads, etc.)
+The highway authority shall ensure that waste containers are set up and emptied along public roads outside densely populated areas where experience shows that road users leave waste. The containers shall be placed so that they are compatible with road safety. In connection with emptying, the highway authority shall carry out the necessary clearing up within the property boundaries of the road in so far as this is not incumbent on anyone under § 35 first and third paragraphs.
+The pollution control authority may by regulations or in the individual case decide that the party responsible for the road shall provide toilets for road users if unsatisfactory conditions will otherwise arise.
+@@ 53 § 37
+# (orders to clear up waste and the like or pay for clearing up)
+The municipality may issue an order that anyone who has left, emptied or stored waste contrary to § 28 shall remove it or clear up within a certain time limit, or that that person shall cover reasonable expenses that someone has incurred for removal or clearing up. Such an order may also be issued to anyone who has contravened § 35 first or third paragraph if this has led to the waste being scattered.
+The pollution control authority may also issue an order for clearing up and removal to the person who was the owner of a motor vehicle, ship, aircraft or other similar larger object when it was left contrary to § 28 or who is the owner when the order is issued.
+If someone has asked the municipality to issue an order for clearing up or payment of expenses under the first or second paragraph, the decision is an individual decision even if no order is issued.
+@@ 54 § 38
+# (acute pollution)
+Acute pollution means pollution of significance that occurs suddenly and that is not permitted under a provision in or pursuant to this Act.
+@@ 55 § 39
+# (duty to give warning)
+In the event of acute pollution or a risk of acute pollution, the nearest police authority shall be warned immediately.
+The duty to give warning under the first paragraph is incumbent on the party responsible for the pollution. Others also have a duty to give warning unless it is obviously unnecessary.
+The pollution control authority may issue further provisions on warning of acute pollution in regulations or when approving a contingency plan under § 41. It may in this connection be laid down that warning shall be given to an authority other than the police, and that the rules on warning shall apply to Norwegian vessels regardless of where they are located.
+@@ 56 § 40
+# (duty of preparedness)
+Anyone who carries on an activity that may cause acute pollution shall ensure necessary preparedness to prevent, detect, stop, remove and limit the effect of the pollution. The preparedness shall be in reasonable proportion to the probability of acute pollution and the extent of the damage and nuisance that may occur.
+The pollution control authority may in regulations or an individual decision lay down further requirements for the preparedness under the first paragraph. The preparedness shall, as further decided by the pollution control authority, be adapted to the municipal and the governmental preparedness against acute pollution.
+@@ 57 § 41
+# (contingency plans)
+The pollution control authority may in regulations or an individual decision lay down that, for activities that may cause acute pollution, a contingency plan shall be submitted for approval. The plan shall give guidelines for what shall be done in the event of acute pollution and shall be renewed as needed.
+The pollution control authority may lay down further conditions for approval of a contingency plan. It may in this connection be laid down that the contingency plan shall be coordinated with plans for dealing with accident situations other than acute pollution. The pollution control authority may issue orders for alteration of an approved contingency plan and if necessary withdraw the approval.
+@@ 58 § 42
+# (cooperation on private preparedness)
+The pollution control authority may order those who carry on activities that may cause acute pollution to cooperate on preparedness. Such orders may include a duty to prepare a joint contingency plan under § 41 and to keep emergency response equipment jointly.
+The pollution control authority may require agreements on the establishment of a separate emergency response organisation and other agreements on preparedness cooperation to be submitted for approval. When there is no such agreement, the pollution control authority may make decisions on the organisation and apportionment of expenses in connection with the preparedness cooperation.
+@@ 59 § 43
+# (municipal and governmental preparedness)
+Municipalities shall ensure necessary preparedness against minor cases of acute pollution that may occur or cause harmful effects within the municipality, and that are not covered by private preparedness under §§ 40-42.
+The State shall ensure preparedness against major cases of acute pollution that are not covered by municipal preparedness under the first paragraph or private preparedness under §§ 40-42.
+The pollution control authority shall as far as possible ensure that private, municipal and governmental preparedness are coordinated in a national preparedness system.
+@@ 60 § 44
+# (municipal and intermunicipal contingency plans)
+The pollution control authority may require a municipal contingency plan to be submitted to it for approval and may by regulations or individual decision set further requirements for the municipal preparedness.
+The pollution control authority may by regulations or individual decision order municipalities to cooperate on preparedness against acute pollution and may in this connection make decisions on intermunicipal contingency plans and on the apportionment of expenses between the municipalities.
+@@ 61 § 45
+# (governmental action committee for extensive accidents)
+The King may appoint an action committee for extensive accidents that may cause acute pollution. The action committee consists of representatives of the authorities affected and others who are appointed, and shall coordinate the work of the various authorities in combating accidents. The action committee shall assess the measures initiated by the party responsible for combating the accident and if necessary take over the leadership of the operation wholly or partly.
+The King issues rules on the composition, convening, authority and activities of the action committee.
+@@ 62 § 46
+# (operations against acute pollution)
+If acute pollution or a risk of acute pollution arises, the responsible party shall in accordance with § 7 initiate measures to avert or limit damage and nuisance.
+If the responsible party does not initiate sufficient measures, the municipality concerned shall seek to combat the accident. The municipality shall warn the governmental pollution control authority, which provides necessary assistance.
+In major cases of acute pollution or risk of acute pollution, a governmental authority may wholly or partly take over the leadership of the work of combating the accident.
+If extensive acute pollution or a risk of such pollution occurs, the pollution control authority shall convene the action committee under § 45.
+@@ 63 § 47
+# (duty to provide assistance)
+In municipal operations under this chapter, anyone who has a duty of preparedness under § 40 has a duty, when so ordered by the municipality, to make available equipment and personnel that form part of the private preparedness under §§ 40-42. On request, other municipalities shall as far as possible provide assistance.
+In operations led by the State, anyone who has a duty of preparedness under § 40 and municipalities have a duty, when so ordered by the pollution control authority, to make available equipment and personnel that form part of the preparedness under §§ 40-44. If there is a risk of very considerable pollution damage, anyone may be ordered to make materials or personnel available to combat the accident.
+The provision in the second paragraph also applies to operations outside the borders of the realm. In such cases the pollution control authority may also decide that equipment and personnel shall be made available to the authorities of other countries to the extent that otherwise follows from the second paragraph.
+All public authorities shall, to the extent compatible with their other tasks, provide assistance in extensive cases of acute pollution.
+Anyone who has provided assistance under this section is entitled to remuneration in accordance with the provisions in § 75 second paragraph.
+@@ 64 § 48
+# (tasks of the pollution control authority)
+The pollution control authority shall supervise the general pollution situation and pollution from individual sources. The pollution control authority shall also supervise the management of waste.
+The pollution control authority shall through advice, guidance and information work to counteract pollution and waste problems and see to it that the rules in the Act and decisions made pursuant to the Act are complied with.
+@@ 65 § 48a
+# Governmental supervision of the municipalities
+The county governor may supervise the lawfulness of the municipality's fulfilment of duties imposed in or pursuant to §§ 9, 22, 23, 24, 26, 29, 30, 31, 32 a, 33, 34, 35, 37, 43, 44, 46, 47, 48 and 82 and the municipality's internal control under the Local Government Act § 25-1 relating to these duties.
+To supervision under the first paragraph, the provisions in the Local Government Act chapter 30 apply.

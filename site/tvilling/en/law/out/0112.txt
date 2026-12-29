@@ -1,0 +1,306 @@
+@@ 0 heading
+Commencement and amendments to other Acts
+@@ 1 heading
+Right to health and care services and transport
+@@ 2 heading
+Right to participation and information
+@@ 3 heading
+Consent to health care
+@@ 4 heading
+Chapter 4 A. Health care for patients without capacity to consent who resist the health care, etc.
+@@ 5 heading
+Right of access to medical records
+@@ 6 heading
+Special rights of children
+@@ 7 heading
+Complaints, etc.
+@@ 8 heading
+Patient and user ombud
+@@ 9 § 1-1
+# Purpose
+The purpose of the Act is to help ensure the population equal access to services of good quality by granting patients and users rights in relation to the health and care service.
+The provisions of the Act shall help to promote the relationship of trust between the patient and user and the health and care service, promote social security and safeguard respect for the life, integrity and human dignity of the individual patient and user.
+@@ 10 § 1-2
+# Scope
+The Act applies to everyone staying in the Realm. The King may by regulations make exceptions from chapter 2 of the Act for persons who are not Norwegian nationals or who are not permanently resident in the Realm.
+The King issues regulations on the application of the Act to Svalbard and Jan Mayen and may lay down special rules having regard to local conditions. To the extent determined by the King in regulations, the Act applies to persons on Norwegian ships in foreign trade, in Norwegian civil aircraft in international traffic and on installations and vessels at work on the Norwegian continental shelf.
+@@ 11 § 1-3
+# Definitions
+In this Act, the following definitions apply:
+a. patient: a person who contacts the health and care service requesting health care, or to whom the health and care service provides or offers health care in the individual case;
+b. the patient's and the user's next of kin: the person whom the patient or user states to be his or her next of kin and closest next of kin. If the patient or user is unable to state a next of kin, the closest next of kin shall be the person who to the greatest extent has lasting and regular contact with the patient or user, though taking as a starting point the following order: spouse, registered partner, persons living with the patient or user in a cohabiting relationship resembling marriage or partnership, children over 18 years of age, parents or others who have parental responsibility, siblings over 18 years of age, grandparents, other family members who are close to the patient or user, guardian or holder of a lasting power of attorney with authority in personal matters. In the case of compulsory observation or compulsory mental health care, the person who to the greatest extent has had lasting and regular contact with the patient has rights corresponding to those of the closest next of kin under the Mental Health Care Act and this Act, unless special reasons weigh against this.
+c. health care: acts that have a preventive, diagnostic, therapeutic, health-preserving, rehabilitative or nursing and care purpose, and that are performed by health personnel;
+d. the health and care service: the municipal health and care service, the specialist health service, the dental health service and private providers of health and care services;
+e. health personnel: persons as mentioned in the Health Personnel Act § 3;
+f. user: a person who requests or receives services covered by the Health and Care Services Act that are not health care under letter c.
+@@ 12 § 2-1
+# Right to necessary assistance from the municipal health and care service
+Patients and users have the right to emergency assistance from the municipality, cf. the Health and Care Services Act § 3-5.
+Patients and users have the right to necessary health and care services from the municipality.
+Patients and users have the right to dignified services in accordance with the Health and Care Services Act § 4-1 first paragraph, letter b.
+The municipality shall give anyone who applies for or needs health and care services the health and treatment information that the person needs in order to safeguard his or her right.
+The King may issue regulations with further provisions on what shall be regarded as health and care services to which patients and users may be entitled.
+@@ 13 § 2-1c
+# Patients' rights in the regular general practitioner scheme
+Anyone who is resident in a Norwegian municipality has the right to be on the list of a doctor with a regular general practitioner agreement. The same applies to asylum seekers and their families when they are members of the National Insurance scheme.
+Persons who are on a regular general practitioner's list have the right to change their regular general practitioner up to twice a year, and the right to obtain a new assessment of their state of health from another doctor with a regular general practitioner agreement.
+The rights in the first and second paragraphs do not apply in those municipalities where the duty to have a regular general practitioner scheme has been suspended under the Health and Care Services Act § 3-2 third paragraph.
+The Ministry may issue regulations with further provisions on the implementation and supplementing of patients' rights in the regular general practitioner scheme, including on the placing of children on lists and on the right to change regular general practitioner.
+@@ 14 § 2-1d
+# Right to user-controlled personal assistance
+Persons under 67 years of age with a long-term and extensive need for personal assistance under the Health and Care Services Act § 3-2 first paragraph no. 6 letter b have the right to have such services organised as user-controlled personal assistance. The right includes respite measures under the Health and Care Services Act § 3-6 first paragraph no. 2 for persons with parental responsibility for children under 18 years of age living at home who have reduced functional ability. Health services in respite measures are not included. The right also includes persons over 67 years of age who, before reaching the age of 67, were granted user-controlled personal assistance under the first sentence.
+The right does not include services that require more than one service provider to be present or night services, unless the user continuously needs such services.
+Long-term need in the first paragraph means a need lasting more than 2 years.
+Extensive need in the first paragraph means a need for services of at least 32 hours per week. Users with a need for services of at least 25 hours per week nevertheless have the right to have services organised as user-controlled personal assistance, unless the municipality can document that organising them in this way will entail a substantially increased cost for the municipality.
+@@ 15 § 2-1e
+# Right to a place in a nursing home or equivalent housing specially adapted for round-the-clock services
+A patient or user has the right to a place in a nursing home or equivalent housing specially adapted for round-the-clock services if, following a professional health and care assessment, this is the only provision that can ensure the patient or user necessary and sound health and care services.
+A patient or user who, with sound assistance, can live at home while waiting for a long-term place in a nursing home or equivalent housing specially adapted for round-the-clock services, but who meets the criteria for being allocated a long-term place under the Health and Care Services Act § 3-2 a second paragraph, has the right to a decision to that effect.
+@@ 16 § 2-2
+# Right to necessary health care from the specialist health service
+The patient has the right to emergency health care from the specialist health service, cf. the Specialist Health Services Act § 3-1.
+The patient has the right to necessary health care from the specialist health service when the patient can be expected to benefit from the health care and the expected use of resources is reasonably proportionate to the expected benefit of the health care.
+The right to necessary health care applies to the services that the specialist health service is responsible for providing and financing, cf. the Specialist Health Services Act §§ 2-1 a and 4-4.
+The King may issue regulations with further provisions on what shall be regarded as health care to which the patient may be entitled.
+@@ 17 § 2-2a
+# Right to assessment, a time limit, an appointment time and information about necessary health care from the specialist health service
+The health and care service shall give anyone who applies for or needs health care from the specialist health service the health and treatment information that the person needs in order to be able to safeguard his or her right.
+A patient who is referred to the specialist health service has the right, within 10 working days after the specialist health service has received the referral, to an assessment by the specialist health service of whether the patient has the right to necessary health care, cf. § 2-2 second paragraph. The assessment shall be made on the basis of the referral. A patient who is assessed as having the right to necessary health care has at the same time the right to have a professionally sound time limit set for when the health care shall have commenced at the latest and the right to have a time set for the start of the health care within this time limit. The patient thereafter has the right to a professionally sound course of care.
+Within 10 working days after the specialist health service has received the referral, the patient has the right to receive information from the specialist health service on:
+a. the assessment of the right to necessary health care
+b. the time set for the start of the health care
+c. the time limit set for when the health care shall have commenced at the latest
+d. the right to complain, the time limit for complaints and the detailed procedure for complaints.
+The referring body shall receive the same information as the patient.
+Where a serious or life-threatening illness is suspected, the patient has the right to an assessment of the right to necessary health care, to the setting of a time limit and a time, and to information, more quickly than under the second and third paragraphs.
+The regional health authorities may decide which institutions shall set the time limit and the time under the second paragraph when the patient has been referred for interdisciplinary specialised treatment for substance dependence. The regional health authorities may also decide that private enterprises that have an agreement with a regional health authority shall be entitled to assess whether the patient has the right to necessary health care and to set the time limit and the time under the second paragraph.
+The Ministry may issue regulations with further provisions on the setting of, and information on, the time limit under the second paragraph, including the time limit for children and young people under 23 years of age with mental disorders or substance dependence. The Ministry may issue regulations with further provisions on the setting of the time under the second paragraph and providing that certain groups of patients shall have the right to an assessment more quickly than within 10 working days. The Ministry may also issue regulations with further provisions on which private enterprises shall be entitled to assess the right to necessary health care and to set the time limit and the time under the second paragraph.
+@@ 18 § 2-2b
+# Right to necessary health care from the specialist health service where the time limit is breached or at risk of being breached
+If the regional health authority does not ensure that the patient's health care is commenced within the time limit set under § 2-2 a, the patient has the right to have it commenced without delay, if necessary with a private service provider. If the specialist health service cannot set a time for the start of the health care before the time limit set under § 2-2 a, or the time must later be changed so that the time limit cannot be met, the specialist health service shall immediately contact Helfo. The specialist health service may, notwithstanding the duty of confidentiality, give necessary health information to Helfo if this is necessary to ensure that the patient receives necessary health care within a justifiable time.
+The Ministry may issue regulations with further provisions on the organisation of, and the settlement of payment for, services that the patient has the right to receive from a private service provider or a service provider outside the Realm.
+@@ 19 § 2-3
+# Right to a renewed assessment
+Following referral from a general practitioner, the patient has the right to a renewed assessment of his or her state of health by the specialist health service. The right applies only once for the same condition. Where there is a need for interdisciplinary specialised treatment for substance dependence, the right to a renewed assessment also applies following referral from the municipal health and care service and the social services.
+@@ 20 § 2-4
+# Right to choose the place of treatment
+The patient has the right to choose at which public or private enterprise the referral shall be assessed, cf. § 2-2 a. The patient may only choose enterprises that are entitled to grant patients' and users' rights under § 2-2.
+A patient who has the right to necessary health care from the specialist health service, cf. § 2-2 second paragraph, may choose at which enterprise the health care shall be provided. The patient's right to choose under the first sentence includes only enterprises that are owned by or have an agreement with a regional health authority.
+The patient may not choose the level of treatment.
+For patients under compulsory observation or compulsory mental health care under the Mental Health Care Act chapter 3, the right under the first and second paragraphs does not apply if this would be unsound or is to a considerable degree liable to undermine the purpose of the compulsory care. The same applies to patients who are admitted to an institution pursuant to the Health and Care Services Act §§ 10-2 and 10-3, if this would be unsound or is to a considerable degree liable to undermine the purpose of the admission. The right under the first and second paragraphs does not apply to the choice of a centre for medication-assisted rehabilitation in the specialist health service if this would be unsound or to a considerable degree liable to undermine the purpose of the treatment.
+The Ministry may issue further regulations on the content and implementation of the right to choose under this provision.
+@@ 21 § 2-4a
+# Health care abroad
+A patient has the right to have expenses for health care received in another EEA state covered in full or in part
+a. under the National Insurance Act § 5-24 a with regulations implementing the Patients' Rights Directive in Norwegian law. This applies when the health care in question corresponds to health care that the patient would have been offered in the public health and care service in Norway.
+b. under Council Regulation (EC) no. 883/2004 and 987/2009, which among other things give the right to have expenses covered for necessary health care during a temporary stay and for planned health care in other EEA states if the health care is not provided within a justifiable time in Norway.
+A patient has the right to have expenses for health care received abroad covered in full or in part
+a. if the patient has the right to necessary health care from the specialist health service under § 2-2, and no such provision is available in the Realm, or the health care abroad is documented to be more effective than the health care offered by the public sector in Norway.
+b. under the National Insurance Act § 5-24 and provisions issued pursuant to it, which among other things give the right to receive benefit for health services for members of the National Insurance scheme who stay abroad over a period of time.
+Expenses for health care which it has been decided not to introduce in Norway are not covered, cf. the Specialist Health Services Act § 4-4. This nevertheless does not apply to health care during a temporary stay under the first paragraph letter b.
+The Ministry may issue regulations with further provisions on which types of health care are included in the coverage of expenses, conditions for having the expenses covered and the calculation of the coverage of expenses.
+@@ 22 § 2-5
+# Right to an individual plan
+Patients and users who need long-term and coordinated health and care services have the right to have an individual plan drawn up in accordance with the provisions of the Health and Care Services Act, the Specialist Health Services Act and the Act on the establishment and implementation of mental health care.
+@@ 23 § 2-5a
+# Right to a contact doctor
+A patient who has a serious illness, injury or disorder, and who needs treatment or follow-up by the specialist health service of a certain duration, has the right to have a contact doctor appointed in accordance with the Specialist Health Services Act § 2-5 c.
+The Ministry may by regulations lay down further provisions on which groups of patients the right includes.
+@@ 24 § 2-5b
+# Right to a coordinator
+Patients and users who need complex or long-term and coordinated services have the right to a coordinator in accordance with the provisions of the Health and Care Services Act § 7-2 and the Specialist Health Services Act § 2-5 a.
+@@ 25 § 2-5c
+# Right to a children's coordinator
+Families who have or are expecting a child with a serious illness, injury or reduced functional ability, and who will need long-term and composite or coordinated health and care services and other welfare services, have the right to a children's coordinator in accordance with the Health and Care Services Act § 7-2 a.
+@@ 26 § 2-5d
+# Temporary exceptions from rights
+When, as a result of a high number of arrivals in Norway of persons displaced from Ukraine, it is necessary to be able to carry out reorganisation or prioritisation in order to help ensure that the capacity of the health and care service is not exceeded, the Ministry may issue regulations on full or partial exceptions from the following provisions:
+a. § 2-2 a second paragraph third sentence on the setting of a time limit for when the patient shall receive necessary health care at the latest
+b. § 2-2 a third paragraph letter a on information about the right to necessary health care
+c. § 2-2 a third paragraph letter b on information about the time for the start of the health care
+d. § 2-2 b first paragraph first sentence on the right to necessary health care without delay in the event of breach of a time limit set under § 2-2 a second paragraph third sentence
+e. § 2-2 b first paragraph second sentence on the duty to contact Helfo
+f. § 2-3 on the right to a renewed assessment
+g. § 2-4 on the right to choose the place of treatment
+h. § 2-5 on the right to an individual plan
+i. § 2-5 a on the right to a contact doctor
+j. § 2-5 b on the right to a coordinator
+k. § 2-5 c on the right to a children's coordinator.
+@@ 27 § 2-6
+# Coverage of expenses for patient travel
+The patient and the person accompanying the patient have the right to coverage of necessary expenses when the patient must travel in connection with a health service that is covered by the Specialist Health Services Act and that is paid for by health trusts under the Health Authorities and Health Trusts Act. The same applies to health services covered by the National Insurance Act chapter 5 and health services provided at family counselling offices and health clinics. The Ministry may by regulations decide that the right to coverage of necessary expenses shall also apply when the patient must travel to and from another health service that is covered by the Health and Care Services Act.
+Benefit is provided to cover travel expenses to the nearest place where the health service can be provided, unless otherwise provided by regulations issued pursuant to the fifth paragraph.
+In calculating the benefit, a rate per kilometre set by the Ministry shall be used as the basis, regardless of whether the patient or the accompanying person has had actual expenses. If the patient travels more than 300 kilometres one way, the fare for the cheapest mode of travel by scheduled transport shall be used as the basis. If the patient's state of health makes it necessary to use a taxi or car, or if there is no scheduled transport, necessary actual expenses for a taxi and additional expenses of using a car shall be used as the basis.
+The right to coverage of expenses under the first paragraph lapses if the patient is offered transport with a carrier that has an agreement with a regional health authority or is offered free public transport. The right to coverage of expenses also lapses to the extent that the expenses are covered under other legislation.
+The Ministry may issue regulations on coverage of travel and subsistence expenses for patients and next of kin and expenses for a necessary accompanying person, including coverage of expenses to places other than the geographically nearest place, user charges, minimum travel distance, mileage allowance, the right to coverage of actual travel expenses in special cases, payment of reimbursement and time limits for submitting claims.
+@@ 28 § 2-6a
+# Recovery following erroneous payment
+If benefit under § 2-6 has been paid to someone who was not entitled to it, repayment of the benefit may be claimed if the recipient or someone acting on behalf of the recipient understood or ought to have understood that the payment was due to an error. The same applies if the person concerned has caused the payment by intentionally or negligently giving incorrect or incomplete information.
+Claims under the first paragraph shall be directed at the recipient of the erroneous payment. If the claim is not satisfied by the recipient, it may be directed at someone who has acted on behalf of the recipient and who has shown intent or negligence under the first paragraph.
+A claim for repayment under the first and second paragraphs shall be made, unless special reasons weigh against it. Weight is given, among other things, to the degree of negligence on the part of the person at whom the claim is directed, the size of the amount erroneously paid, how long a time has passed since the payment and whether the error can be wholly or partly attributed to a regional health authority or an underlying enterprise. The claim for repayment may be set at a part of the amount erroneously paid. If the person at whom the claim is directed has acted intentionally, a claim shall always be made, and the amount may not be reduced.
+Repayment of erroneously paid amounts received in good faith and with due care may be claimed, limited to the amount remaining when the recipient becomes aware of the error. In assessing whether repayment of all or part of this amount shall be claimed, weight is given, among other things, to the size of the amount erroneously paid, how long a time has passed since the erroneous payment and whether the recipient has acted in reliance on it.
+A decision on recovery under this section is a basis for enforcement by attachment. The claim may be collected by deduction from later coverage of expenses under § 2-6 with regulations. Claims are collected by the Collection Authority, unless the Ministry decides otherwise.
+In the case of recovery under the first and second paragraphs on the basis of intent or gross negligence on the part of the person at whom the claim is directed, an interest supplement of 10 per cent of the amount to be repaid is calculated.
+@@ 29 § 2-7
+# Application of the Public Administration Act
+The Public Administration Act chapters IV and V apply to decisions made under § 2-6 a, but not to other decisions under this chapter.
+For decisions on services under the Health and Care Services Act §§ 3-2 first paragraph no. 6 letters a to c, 3-6 and 3-8, that are expected to last longer than two weeks, the rules in the Public Administration Act chapters IV and V nevertheless apply with the special provisions that follow from this Act. The same applies to decisions under the Health and Care Services Act § 3-2 a.
+If several persons simultaneously apply for a service that is in short supply, they are not regarded as parties to the same case. An applicant who believes that he or she has been passed over may not complain that another person has been granted the benefit.
+@@ 30 § 2-8
+# Measures in the case of particularly onerous care tasks
+Those who have particularly onerous care work may demand that the municipal health and care service make a decision on whether measures shall be put in place to ease the burden of care and what the measures shall in that case consist of.
+@@ 31 § 3-1
+# The patient's or user's right to participation
+The patient or user has the right to participate in the implementation of health and care services. The patient or user has, among other things, the right to participate in choosing between available and sound forms of service and methods of examination and treatment. The form of participation shall be adapted to the individual's ability to give and receive information. Children who are capable of forming their own views shall be given information and be heard. Weight shall be given to the child's opinion, in accordance with the child's age and maturity.
+The services offered shall as far as possible be designed in cooperation with the patient or user. Great weight shall be given to the opinion of the patient or user when designing services under the Health and Care Services Act §§ 3-2 first paragraph no. 6, 3-6 and 3-8.
+If the patient does not have decision-making capacity, the patient's closest next of kin have the right to participate together with the patient.
+If the patient has decision-making capacity, the patient's closest next of kin have the right to participate when:
+a. the patient has a serious mental disorder and constitutes an imminent and serious danger to the life or health of others
+b. consideration for children for whom the patient has care responsibility indicates that the next of kin should be allowed to participate.
+The patient or user has the right to have other persons present when health and care services are provided. Exceptions may be made if this is necessary in order to be able to provide sound health and care services.
+@@ 32 § 3-2
+# The patient's and user's right to information
+The patient shall have the information that is necessary to gain insight into his or her state of health and the content of the health care. The patient shall also be informed of possible risks and side effects.
+Information shall not be given against the patient's express will, unless this is necessary to prevent harmful effects of the health care, or it is provided for in or pursuant to an Act.
+Information may be withheld if this is urgently necessary to prevent danger to the life of, or serious harm to the health of, the patient himself or herself. Information may also be withheld if, out of consideration for persons who are close to the patient, it is clearly inadvisable to give such information.
+If the patient or user suffers injury or serious complications, the patient or user shall be informed of this. Information shall at the same time be given about the possibility of applying for compensation from the Norwegian System of Patient Injury Compensation, of contacting the patient and user ombud and of requesting the supervisory authority to assess a possible breach of duty under § 7-4.
+If the patient or user suffers injury or serious complications, and the outcome is unexpected in relation to foreseeable risk, the patient or user shall also be informed of what measures the health and care service will implement so that a similar incident shall not happen again.
+If an injury or complication as mentioned in the fifth paragraph is very serious, the patient or user shall be offered a meeting with the health and care service as soon as possible after the incident, and no later than ten days after the incident. The purpose of such meetings shall be to give the patient or user information under the fourth and fifth paragraphs, exchange information relating to the incident and clarify what need the patient or user has for further follow-up. In the case of death as a result of a serious incident, the closest next of kin shall be offered a corresponding meeting.
+If it is discovered after the treatment has ended that the patient may have suffered significant injury as a result of the health care, the patient shall if possible be informed of this.
+Users shall have the information that is necessary to gain sufficient insight into the services offered and to be able to safeguard their rights.
+@@ 33 § 3-3
+# Information to the patient's or user's closest next of kin
+If the patient or user consents to it or circumstances so indicate, the patient's or user's closest next of kin shall have information about the patient's or user's state of health and the health care being provided.
+If the patient or user is over 16 years of age and cannot safeguard his or her interests because of a lack of decision-making capacity under § 4-3 second paragraph, both the patient or user and his or her closest next of kin have the right to information under the rules in § 3-2.
+If the patient or user has decision-making capacity, the patient's or user's closest next of kin have the right to information when:
+a. the patient has a serious mental disorder and constitutes an imminent and serious danger to the life or health of others
+b. consideration for children for whom the patient or user has care responsibility indicates that the next of kin should receive information.
+If a patient or user dies and the outcome is unexpected in relation to foreseeable risk, the patient's or user's closest next of kin have the right to information under § 3-2 fourth to sixth paragraphs, in so far as the duty of confidentiality does not prevent this.
+@@ 34 § 3-4
+# Information when the patient or user is under 18 years of age
+If the patient or user is under 16 years of age, both the patient or user and the parents or others who have parental responsibility shall be informed.
+If the patient or user is between 12 and 16 years of age, information shall not be given to the parents or others who have parental responsibility when the patient or user, for reasons that should be respected, does not wish this.
+Regardless of the age of the patient or user, information shall not be given to the parents or others who have parental responsibility if weighty considerations relating to the patient or user weigh against it.
+Information that is necessary in order to fulfil parental responsibility shall nevertheless be given to the parents or others who have parental responsibility when the patient or user is under 18 years of age. The patient or user shall be notified that the information is being given.
+If it may become relevant to withhold information from the parents or others who have parental responsibility under the second or third paragraph, the patient or user shall as early as possible be notified of the right to information of the parents or others who have parental responsibility and the exceptions from this right.
+If the child welfare service has taken over the care of a patient or user under 18 years of age under the Child Welfare Act § 4-2 or 5-1 or has made a decision prohibiting removal under the Child Welfare Act § 4-3, the first to fifth paragraphs apply correspondingly to the child welfare service and to foster parents or the institution where the child lives.
+@@ 35 § 3-5
+# Form of the information
+The information shall be adapted to the recipient's individual circumstances, such as age, maturity, experience and cultural and linguistic background. The information shall be given in a considerate manner.
+The personnel shall as far as possible make sure that the recipient has understood the content and significance of the information.
+Details of the information that has been given shall be recorded in the patient's or user's records.
+@@ 36 § 3-6
+# Right to protection against the dissemination of information
+Information about physical condition and illness and other personal information shall be treated in accordance with the applicable provisions on the duty of confidentiality. The information shall be treated with care and respect for the integrity of the person to whom the information relates.
+The duty of confidentiality lapses to the extent that the person entitled to confidentiality consents.
+If health personnel make available information that is subject to a statutory duty to provide information, the person to whom the information relates shall, in so far as circumstances so indicate, be informed that the information has been made available and what information is concerned.
+@@ 37 § 3-7
+# The right of the patient, user and next of kin to a reply to enquiries
+The patient, user or next of kin shall receive a reply to enquiries about quality and patient safety.
+@@ 38 § 4-1
+# Main rule on consent
+Health care may only be provided with the patient's consent, unless there is statutory authority or another valid legal basis for providing health care without consent. For the consent to be valid, the patient must have received the necessary information about his or her state of health and the content of the health care.
+The patient may withdraw his or her consent. If the patient withdraws consent, the person providing health care shall give the necessary information about the significance of the health care not being provided.
+@@ 39 § 4-2
+# Requirements as to the form of consent
+Consent may be given expressly or tacitly. Tacit consent is deemed to exist if, on the basis of the patient's conduct and the circumstances otherwise, it is probable that she or he accepts the health care.
+The Ministry may issue regulations on requirements for writing or other requirements as to form for certain forms of health care.
+@@ 40 § 4-3
+# Who has decision-making capacity
+The right to consent to health care is held by
+a. persons over 18 years of age, unless otherwise provided by § 4-7 or another special statutory provision
+b. persons between 16 and 18 years of age, unless otherwise provided by a special statutory provision or by the nature of the measure
+c. persons between 12 and 16 years of age, in the case of health care for matters of which the parents or others who have parental responsibility have not been informed, cf. § 3-4 second or third paragraph, or where it follows from the nature of the measure.
+Decision-making capacity may lapse if it is highly probable that the patient is not capable of understanding what the decision in question concerns, and the consequences of the decision.
+The person providing health care decides whether the patient lacks decision-making capacity under the second paragraph. The health personnel shall, on the basis of the patient's age, mental state, maturity and experience, arrange matters as well as possible so that the patient himself or herself can make a decision on health care, cf. § 3-5.
+A determination concerning a lack of decision-making capacity shall be reasoned and in writing, and shall if possible immediately be presented to the patient and his or her closest next of kin. If the patient has no closest next of kin, the determination shall be presented to other qualified health personnel.
+Examination and treatment of mental disorders in persons who lack decision-making capacity under the second paragraph and who resist the health care may only take place pursuant to the Mental Health Care Act.
+When it follows from § 3-4 third paragraph that information shall not be given to the parents or others who have parental responsibility and the person is under 12 years of age, the person providing health care may make a decision on health care that is strictly necessary, and that is not intrusive in terms of extent and duration. Such a decision may only be made for a limited period until consent can be obtained.
+@@ 41 § 4-4
+# Consent on behalf of children
+The parents or others who have parental responsibility have the right to consent to health care for patients under 16 years of age. This nevertheless does not apply to patients between 12 and 16 years of age who may consent under § 4-3 first paragraph letter c.
+It is sufficient that one of the parents, or others who have parental responsibility, consents to health care that is regarded as part of the daily and ordinary care of the child, cf. the Children Act §§ 37 and 42 second paragraph. For a parent, this applies regardless of whether the person concerned has parental responsibility for the child. In the case of vaccination under the childhood immunisation programme, the person who is to consent must nevertheless have parental responsibility for the child.
+It is sufficient that one of the parents, or others who have parental responsibility, consents to health care that qualified health personnel consider necessary for the child not to suffer harm. Before such health care is provided, both parents, or others who have parental responsibility, shall as far as possible be allowed to express their opinion. A decision on such health care may be appealed to the county governor under chapter 7. The county governor may decide that the health care shall be terminated until a decision has been made on the basis of a complaint from the other parent or others who have parental responsibility.
+If the child welfare service has taken over the care of a child under 16 years of age under the Child Welfare Act § 4-2 or 5-1 or has made a decision prohibiting removal under the Child Welfare Act § 4-3, the child welfare service and foster parents or the institution where the child lives have the right to consent to health care. If the child welfare service considers that the assessments of the foster parents or the institution are not in the best interests of the child, the foster parents or the institution shall comply with the decision of the child welfare service.
+When the child has reached the age of 7, and when a younger child is capable of forming his or her own views on what the consent concerns, the parents, others who have parental responsibility or the child welfare service shall give the child information and an opportunity to express his or her opinion before they decide questions of consenting to health care. Weight shall be given to the child's opinion, in accordance with the child's age and maturity. If the child has reached the age of 12, great weight shall be given to the child's opinion.
+@@ 42 § 4-5
+# Consent on behalf of young people who do not have decision-making capacity
+The parents or others with parental responsibility have the right to consent to health care for patients between 16 and 18 years of age who do not have decision-making capacity.
+If the child welfare service has taken over the care of children between 16 and 18 years of age under the Child Welfare Act § 5-1, the child welfare service has the right to consent to health care.
+Health care may not be provided if the patient resists it, unless otherwise provided by special statutory provisions.
+@@ 43 § 4-5a
+# Age limit for cosmetic procedures, injections and treatment without medical or odontological grounds
+Patients under 18 years of age may not give valid consent to cosmetic procedures, injections or treatment without medical or odontological grounds, cf. the Health Personnel Act § 4 b. Nor may parents or others who have parental responsibility for the patient give valid consent to such a procedure, injection or treatment.
+@@ 44 § 4-6
+# Patients over 18 years of age who do not have decision-making capacity
+If a patient over 18 years of age does not have decision-making capacity under § 4-3 second paragraph, the person providing health care may make a decision on health care that is of a minimally intrusive nature in terms of its extent and duration.
+Health care that entails a serious intervention for the patient may be provided if it is considered to be in the patient's interest, and it is probable that the patient would have given permission for such care. Where possible, information shall be obtained from the patient's closest next of kin about what the patient would have wanted. Such health care may be decided on by the person responsible for the health care, after consultation with other qualified health personnel. The records shall show what the patient's closest next of kin have stated, and what opinions other qualified health personnel have held.
+Health care under the first and second paragraphs may not be provided if the patient resists it, unless otherwise provided by special statutory provisions.
+Electroconvulsive therapy may only be provided if the conditions in the Mental Health Care Act § 4-4 b are met.
+If a decision is made to provide health care for a mental disorder under the second paragraph to a patient who has, or is presumed to have, a serious mental disorder, the head of the supervisory commission for mental health care shall be notified and receive a copy of the relevant parts of the patient's records. On receipt of the notification, the head of the supervisory commission shall as soon as possible make sure that the correct procedure has been followed, and that the decision is based on an assessment of the conditions in the second and third paragraphs.
+When health care is provided for a serious mental disorder under the second paragraph, the supervisory commission shall, every six months after the decision was made, assess on its own initiative whether the conditions of the Act are met. The responsible health personnel shall give the supervisory commission an updated assessment of the patient's situation.
+The Ministry may by regulations lay down further rules on the activities of the supervisory commission.
+@@ 45 § 4-6a
+# Use of alert and location technology
+The health and care service may make a decision on the use of technical devices for alerts and location as part of health and care services to a patient or user over 18 years of age who does not have decision-making capacity under § 4-3 second paragraph. The use of medical technical equipment for alerts is governed by § 4-6 first to third paragraphs. The rules in § 4-1 to § 4-3 apply correspondingly to the assessment of the user's decision-making capacity.
+The measure must be necessary to prevent or limit the risk of harm to the patient or user and shall be in the interest of the patient or user. Weight shall be given, among other things, to whether the measure is reasonably proportionate to the risk in question, whether the measure appears to be the least intrusive alternative, and whether it is probable that the patient or user would have given permission for the measure. Where possible, information shall be obtained from the patient's or user's closest next of kin about what the patient or user would have wanted.
+This provision does not apply if the patient or user resists the measure.
+@@ 46 § 4-7
+# Patients who have been deprived of legal capacity in personal matters
+A patient who has been deprived of legal capacity in personal matters under the Guardianship Act § 22 third paragraph shall to the greatest extent possible himself or herself consent to health care. If this is not possible, the guardian may consent on behalf of the patient.
+@@ 47 § 4-9
+# The patient's right to refuse health care in special situations
+The patient has, by reason of serious conviction, the right to refuse to receive blood or blood products or to refuse to break off an ongoing hunger strike.
+A dying patient has the right to object to life-prolonging treatment. If a dying patient is unable to communicate a wish regarding treatment, the health personnel shall refrain from providing health care if the patient's closest next of kin express corresponding wishes, and the health personnel, after an independent assessment, find that this is also the patient's wish and that the wish should clearly be respected.
+Health personnel must make sure that a patient as mentioned in the first and second paragraphs is over 18 years of age and has not been deprived of legal capacity in personal matters, and that the person concerned has been given satisfactory information and has understood the consequences for his or her own health of refusing treatment.
+@@ 48 § 4A-1
+# Purpose
+The purpose of the rules in this chapter is to provide necessary health care in order to prevent significant harm to health and to prevent and limit the use of coercion.
+The health care shall be organised with respect for the individual's physical and mental integrity, and as far as possible be in accordance with the patient's right to self-determination.
+@@ 49 § 4A-2
+# Scope
+The chapter applies when health personnel provide health care to patients over 16 years of age who lack decision-making capacity, cf. chapter 4, and who resist the health care.
+Examination and treatment of a mental disorder in persons who lack decision-making capacity, and who resist the health care, may nevertheless only take place pursuant to the Mental Health Care Act.
+@@ 50 § 4A-3
+# Power to provide health care that the patient resists
+Before health care that the patient resists may be provided, trust-building measures must have been attempted, unless it is clearly futile to try this.
+If the patient maintains his or her resistance, or if the health personnel know that the person concerned will very probably maintain his or her resistance, a decision on health care may be made if
+a. failure to provide health care may lead to significant harm to the patient's health, and
+b. the health care is considered necessary, and
+c. the measures are proportionate to the need for the health care.
+Even if the conditions in the first and second paragraphs are met, health care may only be provided where, following an overall assessment, this appears to be the clearly best solution for the patient. In assessing whether such health care shall be provided, weight shall be given, among other things, to the degree of resistance and to whether it can be expected that the patient will regain his or her decision-making capacity in the near future.
+@@ 51 § 4A-4
+# Implementation of the health care
+If the conditions in § 4A-3 are met, health care may be implemented by coercion or other measures to circumvent resistance on the part of the patient.
+The patient may, among other things, be admitted to a health institution and be held there if this is necessary in order to implement the health care.
+If the conditions of the Act are met, alert and location systems with technical devices and measures restricting movement such as belts and the like may also be used.
+The health care shall be assessed continuously and be discontinued as soon as the conditions of the Act are no longer present. Particular weight shall be given to whether the health care proves not to have the desired effect, or has unforeseen negative effects.
+@@ 52 § 4A-5
+# Decisions on health care that the patient resists
+Decisions on health care under this chapter are made by the health personnel responsible for the health care. Decisions may only be made for up to one year at a time.
+If the health care entails a serious intervention for the patient, a decision shall be made by health personnel as mentioned in the first paragraph, after consultation with other qualified health personnel. In assessing what is a serious intervention for the patient, account shall be taken, among other things, of whether the measure entails an intervention in the body, the use of prescription medicines and the degree of resistance. If the patient resists the health care being implemented by admission to or being held in a health institution, or resists the use of measures restricting movement, this shall always be regarded as a serious intervention.
+A decision on examination and treatment includes the nursing and care that is necessary to carry out the examination and treatment. If the main purpose of the health care is nursing and care, a separate decision shall be made on this.
+Where possible, information shall be obtained from the patient's closest next of kin about what the patient would have wanted, before a decision under § 4A-5 first and second paragraphs is made.
+@@ 53 § 4A-6
+# Notification
+The patient and the patient's closest next of kin shall as soon as possible be notified of a decision made under § 4A-5. Subsequent notification of the patient is nevertheless sufficient if the notification would entail a risk that the health care cannot be implemented.
+The notification shall give information about the right to complain and to comment on the case.
+A copy of the notification shall be sent to the person who has the overall professional responsibility for the health care. Furthermore, a copy of decisions under § 4A-5 shall be sent to the county governor.
+@@ 54 § 4A-7
+# Complaints
+Decisions on health care under § 4A-5 may be appealed to the county governor by the patient or the patient's closest next of kin.
+The provisions in § 7-3 apply correspondingly to complaints under this section.
+The time limit for complaining to the county governor is three weeks from when the person concerned became or ought to have become aware of the decision.
+@@ 55 § 4A-8
+# Review and subsequent control
+The county governor may on its own initiative review decisions made under § 4A-5.
+If a decision on health care under this chapter has not been appealed and the health care continues, the county governor shall, when three months have passed since the decision was made, assess on its own initiative whether there is still a need for the health care.
+@@ 56 § 4A-9
+# Application of the Public Administration Act
+The Public Administration Act applies as far as appropriate to decisions under § 4A-5, with the special provisions laid down in this chapter.
+@@ 57 § 4A-10
+# Judicial review
+Decisions in complaint cases under § 4A-7 that entail admission to and being held in an institution, or health care that extends beyond three months, may be brought before the courts by the patient or the patient's closest next of kin under the rules in the Act of 17 June 2005 no. 90 on mediation and procedure in civil disputes (Dispute Act) chapter 36. The same applies to the county governor's decisions on health care that entails admission and being held, or that extends beyond three months, cf. § 4A-8.
+@@ 58 § 4A-11
+# Regulations
+The Ministry may issue further rules on the implementation of the health care under this chapter and on the case processing, including what requirements shall be set for the documentation of decisions on health care.

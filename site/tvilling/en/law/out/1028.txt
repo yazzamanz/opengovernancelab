@@ -1,0 +1,436 @@
+@@ 0
+Full agricultural census which is to provide data on the agricultural industry.
+@@ 1
+The Register of Company Accounts uses the form to register and publish the interim balance sheet. This forms the basis for distributions when these are to be made on the basis of an interim balance sheet.
+@@ 2
+For processing applications for a licence for the import, export and production of tobacco products and equipment for tobacco production
+@@ 3
+Supervise providers of self-declared eID schemes Under the self-declaration scheme, providers of eID schemes shall submit a notification form about their schemes for electronic identification.
+@@ 4
+Statistics on completed and planned investments in oil and gas, manufacturing, mining and quarrying, and power supply. In addition to being released separately, the data collected are used in the calculation of the "Quarterly national accounts", "Economic trends in Norway and abroad" and for research purposes.
+@@ 5
+Survey of Norwegian undertakings' relocation of business functions abroad, with emphasis on jobs lost in Norway
+@@ 6
+Monthly turnover and production index for service industries. The survey was set up because of the EEA rules.
+@@ 7
+The purpose is to collect information in order to map digitalisation and the use of ICT in the public sector.
+@@ 8
+Registration, amendment and deletion in the Value Added Tax Register.
+@@ 9
+Overview of completed activity
+@@ 10
+The telecommunications authorities consider it necessary to have an overview of the installation and operation of public electronic communications networks and the supply of public electronic communications services.
+@@ 11
+Used as a basis for the allocation of rights
+@@ 12
+Approval of applications for an operational authorisation in the specific category for drone operators
+@@ 13
+To ensure that work with materials containing asbestos, including work that involves demolition, repair and maintenance of material containing asbestos, is carried out in a proper and safe manner. Each individual assignment is notified to the Norwegian Labour Inspection Authority.
+@@ 14
+Basis for a permit for exploration drilling and for applications to amend a permit for exploration drilling.
+@@ 15
+Processing of applications Submission of information
+@@ 16
+Banks' compliance with the lending regulations for consumer loans.
+@@ 17
+Processing of applications for calculating normal working hours as an average.
+@@ 18
+Processing of applications for permission for extended overtime work.
+@@ 19
+The Norwegian Agriculture Agency uses the information to calculate and check the basis for the marketing levy that grain buyers collect from producers on behalf of the Norwegian Agriculture Agency. The same information is the basis for the research levy that grain buyers shall pay. The price reduction grant for grain, to which grain buyers are entitled when buying Norwegian grain, is calculated on the same basis. The marketing levy and the research levy are collected as a deduction from the price reduction grant.
+@@ 20
+The registration scheme is an aid to carrying out effective supervision of postal providers under the Postal Services Act
+@@ 21
+The Norwegian Communications Authority (Nkom) shall obtain an overview of the Norwegian telecommunications market in order to make information on connections, traffic and turnover relating to the public telecommunications network and public telephone service available to the market. In addition to the need for such information in connection with market monitoring and regulation by the authorities, a number of different enterprises depend on information about the telecommunications market.
+@@ 22
+Registration in the register of buyers of first-hand buyers of catches (wild living marine resources).
+@@ 23
+Businesses and other traders have a duty to notify the Norwegian Competition Authority of mergers, acquisitions and agreements that lead to control of other companies if the undertakings' turnover exceeds certain thresholds, cf. the Competition Act § 18. In the Competition Act, such mergers, acquisitions and agreements are called concentrations. It is prohibited to implement a concentration before the Norwegian Competition Authority has been notified and has finished processing the case, cf. the Competition Act § 19.
+@@ 24
+The number reports are used by the Norwegian Communications Authority to manage numbering resources properly and effectively in the short and long term.
+@@ 25
+Statistics Norway collects data in order to produce statistics on Norwegian undertakings' economic links with other countries. The results of the survey will give decision-makers at national and European level new statistical information on foreign trade. The information from the survey is of central importance in trade negotiations and for being able to fulfil international reporting obligations.
+@@ 26
+Preparation of a construction cost index for road works
+@@ 27
+The information collected forms the basis for the mandatory survey Continuing Vocational Training Survey (CVTS), which is carried out every 5 years. Statistics Norway is obliged to carry out the survey through its membership of the European statistical cooperation, Eurostat. The results of the survey are published on both Statistics Norway's and Eurostat's websites.
+@@ 28
+Control information for primary industries is used when checking taxpayers' amounts in the income statement and in discretionary assessments. It can also be used when checking the annual value added tax return.
+@@ 29
+All enterprises that offer services within manual car care, wheel changing and wheel storage must apply for approval by the Norwegian Labour Inspection Authority. Only enterprises with such approval may lawfully offer such services.
+@@ 30
+Work with biological agents shall be notified in advance to the Norwegian Labour Inspection Authority. The purpose of the notifications is for the Norwegian Labour Inspection Authority to be able to know that a risk assessment has been made, and that there are plans to implement measures to protect the employees. A distinction is made between infectious and non-infectious biological agents. Infectious biological agents can lead to infectious diseases, while non-infectious biological agents can cause other health problems. Most biological agents are harmless, but many biological agents can nevertheless cause disease or health problems. The notification applies primarily to production and research work, where the first use of biological agents in infection risk groups 2, 3 and 4, and each new agent in infection risk group 4, shall be notified. It also applies to laboratories that carry out diagnosis of biological agents in infection risk group 4, but here a notification shall only be sent the first time one works with such an agent, not for each new agent.
+@@ 31
+When working at height, work equipment used to lift employees must be suitable and risk-assessed on the basis of the work to be done. Work equipment that is not intended for lifting persons may exceptionally be used for this purpose. The condition is that the work to be carried out involves little risk and is of short duration. If the work equipment is to be used for temporary work operations, an application must be made for an exemption.
+@@ 32
+Used when applying for registration as an insurance intermediary undertaking under the Insurance Mediation Act § 3-2
+@@ 33
+Used in connection with applications for registration as an insurance agent undertaking, cf. the Insurance Mediation Regulations § 1-1.
+@@ 34
+Used to obtain clear information on the termination of an insurance mediation agreement under the Insurance Mediation Regulations § 1-2
+@@ 35
+When working in tanks, there is among other things a risk of suffocation due to lack of oxygen, exposure to gases hazardous to health, fire and explosions. The employer shall ensure that checks and necessary measurements are made to make sure that the working atmosphere is free of danger. Checks shall only be made by a competent person who has been given special training for the task. The employer shall notify the Norwegian Labour Inspection Authority of who has the task of checker at any given time.
+@@ 36
+Used for registering, deregistering and changing contact information in the Norwegian Tax Administration's register of data providers for third-party information.
+@@ 37
+Used for pre-filling the tax return
+@@ 38
+Financial institutions shall comply with the rules on international reporting and submit specified information to the Norwegian Tax Administration for automatic exchange of information. The rules on international reporting implement the OECD's Standard for Automatic Exchange of Financial Account Information in Tax Matters (often referred to as the Common Reporting Standard, (CRS) and the Agreement between Norway and the USA to Improve International Tax Compliance and to Implement FATCA (the FATCA Agreement).
+@@ 39
+The national identity number shall be registered when a home savings account is opened. For savings in a home savings account in another EEA state, a deduction is given on the basis of documentation from the taxpayer
+@@ 40
+Control and for use in the tax return
+@@ 41
+Information on how many businesses make use of the favourable option scheme, and to what extent. The information is also used to check the conditions of the scheme.
+@@ 42
+For processing applications for a change to a licence for the import, export and production of tobacco products and equipment for tobacco production
+@@ 43
+Data are collected for use in adjusting certain variables in the statistics on the economic development of industries - main industry sections B-J, L-N and P-S (not industry 94). Register data do not fully cover the need
+@@ 44
+The Norwegian Agriculture Agency uses the information to check and pay grants to seed businesses that have stored seed grain between seasons.
+@@ 45
+The Norwegian Agriculture Agency uses the information to pay grants to flour mills and others that use Norwegian grain in the manufacture of food for domestic consumption. Applicants shall be approved in advance by the Norwegian Agriculture Agency before they can take part in the scheme.
+@@ 46
+An organisation with approval as Part-145, CAMO or CAO under Regulation (EU) No 1321/2014 has corresponding rights to carry out tasks for aircraft that come under the Regulations on continuing airworthiness for nationally certified aircraft (BSL B 3-3).
+@@ 47
+From and including 2020, the fishing fleet pays the full CO2 tax. The compensation scheme for CO2 tax was introduced as a replacement. The scheme applies to fishing and hunting vessels entered in the register of Norwegian fishing vessels subject to marking. The compensation scheme does not cover petrol.
+@@ 48
+The purpose of the scheme is to reduce the cost burden of new reporting requirements for the smallest fishing fleet. The goal is reached when the grant has been paid. The target group is professional fishers with registered and marked fishing vessels under 15 metres. The rules for the scheme were laid down by the Ministry of Trade, Industry and Fisheries on 01.07.2022, and apply with effect from the same day.
+@@ 49
+Reporting of sales of medicinal products subject to the levy and calculation/payment of the LUA levy for pharmaceutical wholesalers that sell medicinal products to outlets other than pharmacies, under the Medicines Act and the Medicines Regulations.
+@@ 50
+Notification form for anyone who wishes to establish and run an enterprise as a seed potato business, a laboratory for in vitro propagation or a pre-basic centre, or carry out breeding of pre-basic class seed potatoes.
+@@ 51
+The information is used to shed light on price developments within the different service industries. The statistics are important for the national accounts, and are one of the requirements in the new framework for European business statistics (EBS). Public bodies, business, researchers and politicians use the statistics to monitor and understand price developments in the various industries.
+@@ 52
+The information is used as a basis for calculating taxes and duties for personal taxpayers, including personal taxpayers with income from business activity.
+@@ 53
+Supervise providers of qualified trust services
+@@ 54
+Approved undertakings shall report to the Norwegian Maritime Authority after certification of vessels. The inspection form is the basis for the certification and is archived by the Norwegian Maritime Authority.
+@@ 55
+Statistics Norway needs information in order to provide updated key figures on public transport for local and central authorities, the industry itself and public transport planners. Public bodies, business, researchers and politicians use the statistics to understand the challenges in public transport and plan for the future.
+@@ 56
+Statistics Norway needs information in order to update the key figures on rail transport for national and international authorities. Statistics Norway supplies key figures to Eurostat under the EU's railway regulation 2018/643. The key figures for passenger transport are also important for producing statistics on public transport. Public bodies, business, researchers and politicians use the statistics to understand the challenges in rail transport and plan for the future.
+@@ 57
+Registration of certificate data in the Norwegian Maritime Authority's supervision system, which contains information on all certified vessels.
+@@ 58
+Approved undertakings shall report to the Norwegian Maritime Authority after certification of vessels. The Authority registers information on vessels in its vessel database.
+@@ 59
+The form is used in connection with the inspection and certification of fishing vessels of 8-15 metres length overall and shall be reported to the Norwegian Maritime Authority as part of the basis for issuing vessel instructions.
+@@ 60
+Information on all vessels that are provisionally or finally certified is registered in the Norwegian Maritime Authority's vessel database.
+@@ 61
+The purpose of the structural and accounting statistics is to provide figures for macroeconomic statistics and for statistics on public undertakings. Collection started in 1961 (NOS XII 185)
+@@ 62
+The duty to notify shall help the Financial Supervisory Authority of Norway to follow up the undertakings in question for supervision and guidance purposes.
+@@ 63
+The information collected is used as a basis for assessing authorisation as an issuer of transferable securities, and for supervision of issuers listed on a regulated market.
+@@ 64
+The Financial Supervisory Authority of Norway uses the information collected for supervision and guidance purposes.
+@@ 65
+The Financial Supervisory Authority of Norway uses the information collected mainly for supervision and guidance purposes.
+@@ 66
+The Financial Supervisory Authority of Norway uses the information for supervision and guidance purposes
+@@ 67
+The Financial Supervisory Authority of Norway uses the information for supervision and guidance purposes.
+@@ 68
+Banks' compliance with the lending regulations for loans secured on property other than homes
+@@ 69
+Annual submission of accounting information for pre-approved organisations
+@@ 70
+The Financial Supervisory Authority of Norway uses the return in its supervision of the pension funds and analysis of the financial markets. Statistics Norway collects and stores the reports. The return is also used by Statistics Norway (under § 3-2 of the Statistics Act) for official statistics and as input to the national accounts and other statistics
+@@ 71
+Supervision and reporting to EIOPA
+@@ 72
+The form applies to enterprises that are subject to registration under the fertiliser regulations. The information shall be used to adapt guidance, risk-based follow-up/supervision and for reporting
+@@ 73
+The Norwegian Prescribed Drug Registry is a health registry with information on medicinal products dispensed by pharmacies on prescription. Regulations on the collection and processing of health data in the Norwegian Prescribed Drug Registry § 1-1, second paragraph: The purpose of the Norwegian Prescribed Drug Registry is to collect and process data on the use of medicinal products in order to a. map the consumption of medicinal products and shed light on changes over time b. promote and provide a basis for research and studies to shed light on positive and negative effects of the use of medicinal products c. provide a basis for quality assurance and quality improvement of the use of medicinal products d. give the authorities a basis for overall supervision, governance, financing and planning of the use of medicinal products e. give prescribers of medicinal products a basis for internal control and quality improvement.
+@@ 74
+Everyone is entitled to a smoke-free working environment. The employer is responsible for the working environment, including for ensuring that no one is exposed to smoke in the workplace. The ban on tobacco smoke also applies to herbal cigarettes and e-cigarettes with and without nicotine. The enterprise may, however, apply to the Norwegian Labour Inspection Authority for a temporary exemption from the requirement for smoke-free work premises if it is to put on a show/performance at a theatre, on a stage or on a TV/film set.
+@@ 75
+Preparation of the statistics NØKU and the Operating Survey for shipping
+@@ 76
+Survey prices of payment services on behalf of Norges Bank
+@@ 77
+For use in the assessment of income and wealth as a basis for the correct assessment of tax..
+@@ 78
+For use in the assessment of income and wealth as a basis for the correct assessment of tax.
+@@ 79
+For use in the assessment of income and wealth as a basis for the correct assessment of tax on the participants.
+@@ 80
+Register and make available information on beneficial owners of legal persons, entities and other associations that are registered in Norway
+@@ 81
+The Norwegian Food Safety Authority shall be notified immediately of circumstances that have had serious welfare consequences for farmed fish, such as disease, a serious mortality episode, injury or failure. The duty to notify also applies to gradual negative effects that eventually lead to poor fish welfare. The Norwegian Food Safety Authority shall be notified whenever there is any reason to suspect, or on detection of, a listed disease or new infectious disease in farmed fish.
+@@ 82
+The form is used to quality-assure the registered industry code of the entity in the Central Coordinating Register for Legal Entities
+@@ 83
+The purpose is to compensate reindeer husbandry for losses and consequential costs when domesticated reindeer are killed or injured by predators.
+@@ 84
+To fly under an STS, you must submit this form, in which you declare that you comply with Regulation (EU) 2019/947 and the relevant STS.
+@@ 85
+Supervision and analysis work
+@@ 86
+The information in the form shall give the Civil Aviation Authority of Norway an overview of activity in Norwegian aviation. Together with other data, the information helps to shed light on the state and development of aviation safety, which the Civil Aviation Authority of Norway uses to direct its work and to inform the public. The information may be passed on in statistical form. For aviation safety purposes, more detailed information may be shared with others, provided that the Civil Aviation Authority of Norway's duty of confidentiality allows it.
+@@ 87
+The information in the form shall give the Civil Aviation Authority of Norway the information necessary to process applications for leasing in aircraft for use in commercial airlines.
+@@ 88
+Notification of work-related disease is the basis for the Norwegian Labour Inspection Authority's register of work-related diseases. Registration of work-related diseases in the petroleum activities - statistics - planning - supervision.
+@@ 89
+Supervise operators engaged in exploration for and extraction of subsea natural deposits
+@@ 90
+If there is a need to renew an existing customs warehouse licence or set up a new customs warehouse, this form shall be used. The form applies to all types of customs warehouse. Customs warehouse keepers who are to apply for a change during the licence period shall not use this form. They shall instead use Ongoing case with Norwegian Customs to explain the changes and attach relevant documentation.
+@@ 91
+This form must be completed if an undertaking wishes to apply for AEO authorisation. AEO is an authorisation that Norwegian Customs may, on application, grant to undertakings involved in the cross-border movement of goods. Such an AEO authorisation gives the undertaking certain advantages in the form of simplifications in the undertaking's contact with Norwegian Customs. AEO status also gives a number of indirect advantages. Norwegian Customs may only grant AEO authorisation to Norwegian undertakings registered in the Register of Business Enterprises. Norwegian undertakings means any undertaking with its head office in Norway.
+@@ 92
+If an undertaking is to export goods and make use of Norway's free trade agreements and has sufficient knowledge to assess that one or more of your products meet the requirements of Norway's free trade agreements. If the undertaking is authorised as an approved exporter and wishes to renew its authorisation.
+@@ 93
+This form is for customs warehouse keepers who are to apply for a permit for collective declaration of low-value consignments from abroad to private individuals
+@@ 94
+Transport permit for unstaffed border crossings
+@@ 95
+To provide information for use in assessing the qualifications and integrity of the undertaking for central approval for the right to accept responsibility under the Planning and Building Act
+@@ 96
+NADAG ensures the sharing and reuse of data of importance to society from ground investigations in Norway. The database contains data from geotechnical ground investigations, but NADAG's map also shows/makes available other types of ground investigations. Reuse of data is important for assessing ground conditions, e.g. in planning and development and for emergency preparedness and crisis management in connection with natural hazards. From 01.01.2025, it is mandatory to report geotechnical ground investigations to NADAG.
+@@ 97
+Report the escape or suspected escape of fish from production units or installations or transport units.
+@@ 98
+To sell a plant protection product on the Norwegian market, the plant protection product must be approved by the Norwegian Food Safety Authority. This form is used to apply for mutual recognition of a plant protection product in Norway.
+@@ 99
+Application- Amendments of an authorisation for a plant protection product
+@@ 100
+The holder of an approval of a plant protection product may apply for an amendment to the approval. This form is used for amendments concerning identity and physical, chemical and technical properties.
+@@ 101
+Survey commercial overnight stays, which are an important part of Norwegian tourism.
+@@ 102
+Survey commercial overnight stays in Norway.
+@@ 103
+Survey commercial overnight stays in Norway
+@@ 104
+To show guest traffic at private cabins, flats and holiday homes where the letting has been arranged through a Norwegian-owned accommodation agency.
+@@ 105
+Ongoing production of primary statistics, monthly and annually
+@@ 106
+Application and registration form for grants for the distribution of the surplus from gambling on horses. The information is used to pay grants to undertakings in line with the Regulations on the distribution of the surplus from gambling on horses.
+@@ 107
+The agricultural survey is used to collect information on current topics in agriculture that cannot be obtained from administrative registers. Here, the special topic is finances.
+@@ 108
+The information collected is used to follow up enterprises in the Register of Beneficial Owners. Entities with a reporting obligation under the Anti-Money Laundering Act § 4 first paragraph letters a, b, c, e, g, h to k, n and o shall notify the registrar if they discover that incorrect information is registered in the register. The registrar shall order the enterprises to correct information on beneficial owners.
+@@ 109
+This form is used to apply for permission to fly a drone in the restricted area over Oslo city centre.
+@@ 110
+This form is used for annual reporting of flight hours for operators in the specific category.
+@@ 111
+A formal self-declaration that a drone school or a drone operator must submit to the Civil Aviation Authority of Norway to be allowed to teach, train and assess drone pilots in the common European standard scenarios (STS-01 and STS-02).
+@@ 112
+Publicly categorised aerodromes have as a condition of their operating permit that they must verify that commercial operators have been made aware of special operational conditions at the aerodrome, and that in line with this they have prepared adequate briefings, procedures and training.
+@@ 113
+The form shall be used for registering for required examinations, registration of a completed practical examination and application for certification/recertification.
+@@ 114
+When the operation requires VFR flight below the minimum heights in SERA.5005(f)(2) within a defined area and period, and to ensure efficient and as rapid as possible processing of applications for HR SPO operations within Norwegian territory.
+@@ 115
+Application for exemption - transport by air of dangerous goods that is prohibited under normal circumstances.
+@@ 116
+The form concerns applications to the Civil Aviation Authority of Norway for approval of the lease of aircraft with crew from another operator (wet lease).
+@@ 117
+The form shall be used by commercial airlines that lease aircraft for use in operations with their own crew.
+@@ 118
+Collect data for the revised national budget report
+@@ 119
+Produce statistics on petroleum produced, sold, flared and injected. These are used both internally in Sodir for our administrative tasks and are reported onward to the Ministry of Energy. (ED), Statistics Norway, as well as press releases and the public.
+@@ 120
+The Norwegian Mapping Authority is the registrar of the National Register of Aviation Obstacles (NRL), under which owners of man-made objects are obliged to report any object that may pose a risk to aviation. The duty is set out in the Regulations on reporting, registration and marking of aviation obstacles (the Aviation Obstacle Regulations), which are administered by the Civil Aviation Authority of Norway.
+@@ 121
+Control of (in particular) lawyers' handling of client funds and accounts
+@@ 122
+Control of whether the exception for exemption from the audit obligation is met/ "holding the applicant accountable".
+@@ 123
+The half-yearly return gives the Financial Supervisory Authority of Norway an overview of the scope of activity and the economic development over the last half-year in undertakings authorised to provide investment services in Norway.
+@@ 124
+The half-yearly return gives the Financial Supervisory Authority of Norway an overview of the scope of the management companies' activity and their economic development over the last half-year.
+@@ 125
+The quarterly return for securities funds gives the Financial Supervisory Authority of Norway an overview of the development in the assets under management of Norwegian-registered securities funds and of compliance with articles of association and investment limits in the last quarter.
+@@ 126
+The form shall be completed by private practitioners who apply to enter into an agreement on direct settlement with Helfo, or who wish to change information in an existing agreement. The form is relevant to speech therapists/audio-pedagogues in private practice.
+@@ 127
+Establish a basis for calculating charges
+@@ 128
+Give the Directorate a basis for processing applications for a permit to import explosive goods. Obtain an overview of the quantity of goods imported/transferred.
+@@ 129
+Monitoring of accident/injury trends. Production of statistics
+@@ 130
+Monitoring of accident/injury trends. Production of statistics The purpose of the reporting obligation is to monitor injury trends in areas that come under the Act on protection against fire, explosion and accidents with hazardous substances and on the fire service's rescue tasks. The information is used for statistical purposes and for following up accidents.
+@@ 131
+Provide the necessary basis for DSB's supervisory activity, information work and statistics
+@@ 132
+Provide the necessary basis for DSB's supervisory activity
+@@ 133
+Collect data from business and research on chemicals covered by the Chemical Weapons Convention. Under the Convention, Norway is required to provide such data to its secretariat in The Hague, the OPCW.
+@@ 134
+The purpose of the notification requirement is to give the supervisory authorities a better overview of dangerous products that are on the market at any given time. At the same time, the supervisory authorities are given the opportunity to assess whether the measures that the enterprises have implemented or are considering implementing are sufficient to prevent harm to health, material damage or environmental damage.
+@@ 135
+The purpose is to have an overview of enterprises that have appointed a safety adviser.
+@@ 136
+Application for an ATO approval
+@@ 137
+Maintain a register of Norwegian civil aircraft and encumbrances on the aircraft
+@@ 138
+Special requirements for operators performing commercial air transportation into Norwegian category B and C aerodromes
+@@ 139
+Check that the operator meets the requirements set for being able to carry out commercial air transport at a selection of Norwegian aerodromes.
+@@ 140
+Used when applying for status as a security-approved regulated agent and known consignor.
+@@ 141
+Supervision to ensure that the air traffic service unit meets the requirements of the Civil Aviation Authority of Norway.
+@@ 142
+Obtain information as a basis for issuing certificates of airworthiness for aircraft.
+@@ 143
+Obtain information on the qualifications of personnel in senior positions in aviation undertakings.
+@@ 144
+The purpose of the reporting is to help ensure that experience from accidents and undesirable incidents can be collected, analysed and used to prevent similar incidents from happening again
+@@ 145
+The classification form is used to assess the consequence class of the dam or waterway applied for. NVE makes a decision on the consequence class on the basis of the submitted form and accompanying documentation.
+@@ 146
+Supervision of cosmetic products.
+@@ 147
+Used to assess whether a chemical/product can be approved for use in the treatment of drinking water at waterworks and locally in buildings/distribution networks in order to be able to supply safe drinking water.
+@@ 148
+Calculation of the meat inspection charge and slaughter statistics
+@@ 149
+This form may be used by beekeepers when they are to: register new apiary sites with the Norwegian Food Safety Authority. update or correct information on apiary sites they have previously registered with the Norwegian Food Safety Authority. notify the Norwegian Food Safety Authority that they have closed down apiary sites. ask the Norwegian Food Safety Authority to carry out the examinations required to be able to move bees within Norway (certify the apiary). notify that they have themselves carried out the examinations required to move bees within Norway (certify the apiary) inform the Norwegian Food Safety Authority of honey extraction rooms they use.
+@@ 150
+Økokrim
+@@ 151
+Prevent and combat terrorist financing and the laundering of proceeds of criminal acts.
+@@ 152
+Obtain information on the disposal and sale of Norwegian crude oil. The information is used to set the norm price.
+@@ 153
+Obtain information on sales of natural gas liquids for assessment of the norm price
+@@ 154
+Provide an overall view of sales of medicinal products in Norway based on wholesaler data.
+@@ 155
+Provide an overall view of sales of medicinal products used in fish farming in Norway based on wholesaler data.
+@@ 156
+Ensure that the Norwegian Coastal Administration receives information that can help to prevent or reduce the extent of accidents with dangerous or polluting cargo. Collect from the maritime industry, and distribute to other agencies, their statutory information from vessels calling at Norwegian ports.
+@@ 157
+Helfo provides benefits to cover expenses for examination and treatment by an orthoptist in the event of illness, injury or defect that entitles the member to benefits under the National Insurance Act chapter 5.
+@@ 158
+The form "Declaration of consent for asylum reception centres" authorises the asylum reception centre to choose/change a regular GP or be told by Helfo which regular GP an asylum seeker has. It also authorises them to deregister asylum seekers from the regular GP scheme when an asylum seeker moves.
+@@ 159
+Helfo deregisters the persons from the regular GP scheme.
+@@ 160
+Suppliers use this form to apply to have a new product included in the product and price lists prepared by Helfo. The lists show which products the patient can get on a blue prescription. It is a requirement that all applications are sent by e-mail, but if there are product samples, these are sent by post.
+@@ 161
+Suppliers use this form to apply for changes to the product and price lists prepared by Helfo. It is a requirement that all applications are sent by e-mail.
+@@ 162
+Suppliers use this form to apply to have one or more products removed from the product and price lists prepared by Helfo. The lists show which products the patient can get on a blue prescription. It is a requirement that all applications are sent by e-mail.
+@@ 163
+Helfo may provide a contribution to cover expenses for non-prescription ointments, creams and oils if this application comes from a relevant specialist.
+@@ 164
+On behalf of the Ministry of Transport, Statistics Norway has carried out a main revision of the statistical system for public transport. A main principle is to obtain data from the primary source, and the county authorities (or administration companies) have been given their own direct duty to supply data from the 1st quarter of 2016. The public transport statistics are actively used as a basis for priorities in both the national budget and county authority budgets and plans. The form partly replaces RA-0559-K.
+@@ 165
+On behalf of the Ministry of Transport, Statistics Norway has carried out a main revision of the statistical system for public transport. A main principle is to obtain data from the primary source, and the county authorities (or administration companies) have been given their own direct duty to supply data from the 1st quarter of 2016. The public transport statistics are actively used as a basis for priorities in both the national budget and county authority budgets and plans. The form partly replaces RA-0560-K.
+@@ 166
+On behalf of the Ministry of Transport, Statistics Norway has carried out a main revision of the statistical system for public transport. A main principle is to obtain data from the primary source, and the county authorities (or administration companies) have been given their own direct duty to supply data from the 1st quarter of 2016. The public transport statistics are actively used as a basis for priorities in both the national budget and county authority budgets and plans. The form partly replaces RA-0559.
+@@ 167
+On behalf of the Ministry of Transport, Statistics Norway has carried out a main revision of the statistical system for public transport. A main principle is to obtain data from the primary source, and the county authorities (or administration companies) have been given their own direct duty to supply data from the 1st quarter of 2016. The public transport statistics are actively used as a basis for priorities in both the national budget and county authority budgets and plans. The form partly replaces RA-0560.
+@@ 168
+On behalf of the Ministry of Transport, Statistics Norway has carried out a main revision of the statistical system for public transport. A main principle is to obtain data from the primary source, and the county authorities (or administration companies) have been given their own direct duty to supply data from the 1st quarter of 2016. The public transport statistics are actively used as a basis for priorities in both the national budget and county authority budgets and plans. The form partly replaces RA-0561.
+@@ 169
+Applications for guarantees of origin may be used if a power plant wishes to have guarantees of origin issued for its power production. The guarantees may be used to document which energy sources the power production comes from. With a guarantee of origin, the power producer can document that the business's power consumption does not pollute, either in the form of CO2 emissions or nuclear waste. The background to the form is to simplify the processing of applications for guarantees of origin. Under the Renewable Energy Directive, the EU countries shall, among other things, offer guarantees of origin to producers of electricity from renewable energy sources. These are proof that a given quantity of electricity production is renewable. Guarantees of origin may also be issued for all other electricity production, but then of a different type. The attached form may be used by anyone who wishes to be approved to have guarantees of origin issued.
+@@ 170
+The form is used to register newly developed hydropower plants or changes to existing hydropower plants.
+@@ 171
+The form shall be submitted when new power plants are put into operation or changes have been made to existing power plants.
+@@ 172
+Used for registration within the individual licence for local broadcasting
+@@ 173
+Processing and payment of grants to Sami newspapers
+@@ 174
+Preparation of statistics on the economic development of the daily press
+@@ 175
+Support for: Investment grants for the digitalisation of local radio, operating grants for national associations for local audio and visual media, operating grants for local radio stations for ethnic and linguistic minority groups and project grants for local programme productions, skills development measures and development projects
+@@ 176
+Obtain information in order to be able to register and assess films to be shown commercially
+@@ 177
+Obtain information on videograms to be sold commercially
+@@ 178
+Register videograms for commercial sale, and obtain quarterly reporting of sales figures
+@@ 179
+Registration of data on the operation of local television. Used to prepare statistics and overview reports on the industry, and also for the agency's own annual report
+@@ 180
+Used for processing applications for a licence to retransmit broadcasting in areas where it cannot be received directly
+@@ 181
+Used to keep an overview of which actors own the various media (primarily radio/ TV/newspapers) in Norway.
+@@ 182
+the task is to manage funds used for research on media use
+@@ 183
+Reporting of matters relating to services for group-owned newspapers
+@@ 184
+The specialist health service shall notify Helfo patient referral if it is unable to meet the legal deadline for when health care shall be provided at the latest. Helfo will try to find another treatment option for the patient. The specialist health service is responsible for the expenses.
+@@ 185
+Helfo covers expenses for hormone preparations in full beyond the user charge, which is adjusted annually, if the couple meets the conditions for treatment of infertility in the Biotechnology Act. Here it is the user who submits the form. The doctor completes it.
+@@ 186
+Notification of changes relating to the licensee
+@@ 187
+Assistants and organisations that offer gambling under a licence shall submit a report for completed gambling
+@@ 188
+The return is used to check the licensees' broadcasting time
+@@ 189
+The innovation statistics are produced to map innovation activity and the creation of new products and processes in business. Used by ministries, the Research Council, business, researchers, international organisations and others.
+@@ 190
+To ensure the proper and safe use of radiation, prevent harmful effects of radiation on human health and contribute to the protection of the environment
+@@ 191
+Have an overview of all types and quantities of radio and television broadcasting in Norway
+@@ 192
+Operation of a digital terrestrial network that is subject to a licence, for which a licence must be applied for
+@@ 193
+the return is used to grant licences for the operation of digital radio ( DAB) in Norway
+@@ 194
+The return is used for processing and paying production grants to daily newspapers.
+@@ 195
+Used for processing applications for a licence to operate community radio
+@@ 196
+Used for processing applications for a permit for time-limited community radio activity
+@@ 197
+Calculation of fees, control and statistics
+@@ 198
+The application form is used to decide whether the applicant meets the requirements of the Act for being granted a state production licence
+@@ 199
+After a licence holder's bankruptcy, a chargee may apply to sell alcoholic beverages to the holder of a valid production, sales or serving licence or a wholesaler registered with the customs regions.
+@@ 200
+The information is used to assess whether the conditions under the Immigration Act and the Immigration Regulations for a residence permit for foreign employees are met. The form is mandatory.
+@@ 201
+The information is used to assess whether the statutory conditions for the right of residence for employees who are EEA/EFTA nationals are met when they register under the Immigration Act § 117. Please note that the form is not mandatory if an employment contract that meets the conditions in the Working Environment Act § 14-6 is presented instead.
+@@ 202
+Statistics on structures in Norwegian business. In addition to the separate publication of the structural statistics, the data collected are used for a number of purposes: national accounts, energy statistics, environmental statistics, regional statistics, international reporting (UN, OECD, Eurostat/EU), research purposes, special reports for business and in public administration.
+@@ 203
+Provide information on operating costs, wages etc. broken down by different types of activity. The figures are used by the national accounts and by external users. Replaces the forms RA-0124: Support activities, RA-0125: Field in operation, RA-0188: Onshore activities, RA-0273: Licensees, RA-0292: Pipeline in operation, and RA-0308: Terminal in operation
+@@ 204
+Control that the insurance intermediary undertaking has valid liability insurance and, where applicable, fidelity insurance.
+@@ 205
+The purpose of the statistics is to give an up-to-date picture of the economic situation for manufacturing, mining and quarrying. This is achieved by surveying the business managers' assessment of the actual situation and their expectations for the coming quarter. The survey has been published since 1974, and is financed in full through the government assignment.
+@@ 206
+Used when the person notifying the vessel for registration, or the new owner on sale of the vessel, is a limited liability company. The owner must meet the nationality conditions in the Maritime Code § 1.
+@@ 207
+Used when the person notifying the vessel for registration, or the new owner on sale of the vessel, is a shipping partnership or other general partnership. The owner must confirm that it meets the nationality conditions in the Maritime Code § 1
+@@ 208
+Used when the person notifying the vessel for registration, or the new owner on sale of the vessel, is a limited partnership. The owner must meet the nationality conditions in the Maritime Code § 1
+@@ 209
+Used by the owner for the entry of, and change of ownership of, equipment as mentioned in the Maritime Code § 33
+@@ 210
+Used to notify a vessel for deletion from the Norwegian Ordinary Ship Register and the Norwegian International Ship Register.
+@@ 211
+Used when notifying vessels subject to registration (15 m and over) for entry in NOR and ships for entry in NIS.
+@@ 212
+Used when notifying a vessel not subject to registration (under 15 metres) for entry in the Norwegian Ordinary Ship Register.
+@@ 213
+Used when notifying a ship under construction in Norway, or a contract for future construction in Norway, for entry in the Shipbuilding Register. The vessel must have an expected length overall of 10 metres or more.
+@@ 214
+Used to notify changes in registered particulars for ships in the Norwegian International Ship Register and the Norwegian Ordinary Ship Register.
+@@ 215
+Used when the unit to be registered is a drilling platform or other mobile installation, cf. the Maritime Code § 507, 1st paragraph
+@@ 216
+All vessels registered in the Ship Register must have a name, cf. the Maritime Code § 7. For NIS vessels and NOR vessels over 15 metres, the name must be approved. See the Regulations on the name, call sign, marking and home port etc. of ships § 4. This form is used when the application concerns a specific vessel.
+@@ 217
+Used when the person notifying the vessel for registration, or the new owner on sale of the vessel, is a bank, foundation, association or the like. The owner must meet the nationality conditions in the Maritime Code § 1

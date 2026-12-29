@@ -1,0 +1,536 @@
+@@ 0
+In «Municipal reporting register: Personnel and activity in social services in NAV and substance abuse measures (RA-0457)», legal basis, where it says «Act on social services in the labour and welfare administration (Social Services Act), LOV-2021-06-18-97», «LOV-2021-06-18-97» shall be changed to «LOV-2009-12-18-131».
+@@ 1
+Statistics Norway
+@@ 2
+In «Municipal reporting register: Registration form for social assistance (RA-0049)», legal basis, where it says «Act on social services in NAV, LOV-2021-06-18-97», «LOV-2021-06-18-97» shall be changed to «LOV-2009-12-18-131».
+@@ 3
+shall have satisfactory vehicular access
+@@ 4
+The freedom from concession under the first paragraph nos. 1 and 2 is conditional on the plot being built on within five years.
+@@ 5
+the acquirer fails to build within 5 years in contravention of § 4 second paragraph.
+@@ 6
+§ 4 was amended by Act of 6 June 2025 no. 27, in force on 1 January 2026. The circular itself says in point 3.1.1 that the plot must be built on within five years.
+@@ 7
+The municipality may mark routes and hiking paths in outlying land with cairns and signs
+@@ 8
+The municipality may give organisations whose purpose is to promote travel and outdoor recreation the right to mark routes and hiking paths in outlying land with cairns and signs.
+@@ 9
+If the person released on probation intentionally or negligently breaches conditions laid down under § 43 second paragraph
+@@ 10
+Act of 12 December 1958 no. 7 on the prison service has been repealed by Act of 18 May 2001 no. 21, which applies from 1 March 2002.
+@@ 11
+A fine shall be imposed on any person who is guilty of money laundering when the culpability is minor
+@@ 12
+Regulations on disinfectants, aquaculture facilities
+@@ 13
+for Medical Products under § 4, § 5, § 6 and § 10 first paragraph may be appealed to the Ministry of Health and Care Services.
+@@ 14
+The Ministry of Health and Care Services is listed as the ministry responsible for these regulations at Lovdata.
+@@ 15
+In Regulations of 10 May 1977 no. 2 «Regulations on chemical disinfectants for technical use in health care and nursing.» § 12, where it says «made by the Norwegian Medical Products Agency pursuant to these regulations are decided by the Ministry of Health. Appeals are sent to the Norwegian Medical Products Agency.», «the Ministry of Health» shall be changed to «the Ministry of Health and Care Services».
+@@ 16
+Act of 19 May 1933 no. 3 was repealed on 1 January 2006 by Act of 21 December 2005 no. 126.
+@@ 17
+From the same date, Act of 11 April 1980 no. 5 on language use in the public service is repealed
+@@ 18
+The Language Act has applied since 1 January 2022. Older regulations still apply in so far as they do not conflict with the new Act.
+@@ 19
+The person who has made the request may appeal against the refusal in accordance with the rules in chapter VI. The county governor is the appeals body when the refusal has been made by a municipal or county authority body.
+@@ 20
+The rules in force today use the name the county governor (statsforvalteren).
+@@ 21
+In Regulations of 25 November 1981 no. 1 on tax-free allocations to funds for environmental protection measures. § 3, where it says «An application for consent to an environmental protection investment is sent to the county governor (fylkesmannen) for consideration. When the county governor (fylkesmannen) has made his decision under §§ 1 and 2,», «the county governor (fylkesmannen)» shall be changed to «the county governor (statsforvalteren)».
+@@ 22
+Regulations on the price equalisation scheme for milk
+@@ 23
+made by the Norwegian Agriculture Agency pursuant to the regulations may be appealed to the Ministry of Agriculture and Food under Act of 10 February 1967 on procedure in cases concerning the public administration
+@@ 24
+The Ministry of Agriculture and Food is listed as the ministry responsible for these regulations at Lovdata.
+@@ 25
+In Regulations of 1 November 1982 no. 1569 for the approval of herders' huts in reindeer husbandry. § 2, where it says «Decisions under § 1 may be appealed to the Ministry of Agriculture.», «the Ministry of Agriculture» shall be changed to «the Ministry of Agriculture and Food».
+@@ 26
+Regulations on transitional provisions for the Debt Collection by Public Authorities Act and amendments to other Acts
+@@ 27
+When a case is to be dealt with under repealed rules, the Collection Authority shall exercise the authority that was previously assigned to the Norwegian National Collection Agency,
+@@ 28
+In Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (Prosecution Instructions) § 31-2, where it says «when an application is made for remission of confiscation or costs. The application is submitted to the Norwegian National Collection Agency, which forwards the application, with a status report for the collection enclosed, to the police. The police shall», «the Norwegian National Collection Agency» shall be changed to «the Collection Authority».
+@@ 29
+the person whom the ban is to protect has the right to a lawyer
+@@ 30
+§ 107 a has only four paragraphs.
+@@ 31
+In Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (Prosecution Instructions) § 8-7, where it says «in cases as mentioned in the Criminal Procedure Act § 107a fifth paragraph», «fifth paragraph» shall be changed to «fourth paragraph».
+@@ 32
+Regulations on the scope of the Ship Labour Act
+@@ 33
+The Ship Labour Act does not apply to persons who
+@@ 34
+The Seamen's Act was repealed on 20 August 2013 (chapter II A from 1 January 2014) by Act of 21 June 2013 no. 102. Separate Regulations of 19 August 2013 no. 990 say whom the Ship Labour Act applies to.
+@@ 35
+The rules in force today use the name the district court (tingretten).
+@@ 36
+In Regulations of 24 February 1989 no. 106 for the handling of cases on war damage and war damage compensation in the municipalities. § 4, where it says «damage to small ships, i.e. vessels over 4 and under 100 gross register tons, the report is sent to the rural or city court, which will arrange for inspection and valuation.If the municipality has information to give beyond that which», «the rural or city court» shall be changed to «the district court».
+@@ 37
+Act of 10 June 1988 no. 40 on financing activity and financial institutions is repealed
+@@ 38
+The Insurance Activity Act § 7-4 was repealed on 1 January 2022 by Act of 22 December 2021 no. 163. Act of 10 June 1988 no. 40 was repealed on 1 January 2016 by Act of 10 April 2015 no. 17.
+@@ 39
+Regulations of 3 February 1986 no. 234 have been repealed, cf. Regulations of 4 June 2002 no. 1014. Leave for employees on ships is now set out in the Ship Labour Act chapter 7.
+@@ 40
+For prototypes, the technical requirements set out in annex 1 apply as far as appropriate.
+@@ 41
+In Regulations of 25 January 1990 no. 92 on the use of vehicles § 2-29, where it says «Documentation that the prototype is approved for testing, cf. the Car Regulations § 5.», «the Car Regulations § 5» shall be changed to «the Car Regulations § 6-4».
+@@ 42
+The mark shall be designed as stated in annex 3, part B, to these regulations.
+@@ 43
+In Regulations of 25 January 1990 no. 92 on the use of vehicles § 4-4, where it says «Tempo 100 mark in accordance with the Car Regulations annex 5, part B», «annex 5, part B» shall be changed to «annex 3, part B».
+@@ 44
+A trailer that is approved under this provision shall be fitted with a mark stating that it is approved for driving at 100 km/h.
+@@ 45
+In Regulations of 25 January 1990 no. 92 on the use of vehicles § 4-4, where it says «A trailer registered in Norway must be approved in accordance with the Car Regulations § 5d», «§ 5d» shall be changed to «§ 6-9».
+@@ 46
+On approval, a Tempo 100 approval certificate shall be issued with the following information:
+@@ 47
+In Regulations of 25 January 1990 no. 92 on the use of vehicles § 4-4, where it says «information as stated in the Car Regulations § 5d fourth paragraph», «§ 5d fourth paragraph» shall be changed to «§ 6-9 fourth paragraph».
+@@ 48
+Minimum unladen weight with driver of the towing car calculated under annex 3, part A, to these regulations.
+@@ 49
+In Regulations of 25 January 1990 no. 92 on the use of vehicles § 4-5, where it says «Tempo 100 approval certificate in accordance with the Car Regulations § 5d fourth paragraph no. 10», «§ 5d fourth paragraph no. 10» shall be changed to «§ 6-9 fourth paragraph no. 10».
+@@ 50
+Any person may provide legal assistance, unless otherwise laid down by law
+@@ 51
+The Courts of Justice Act § 218 was amended from 1 January 2025, when the Lawyers Act entered into force.
+@@ 52
+Act of 10 June 1988 no. 40 was repealed on 1 January 2016 by Act of 10 April 2015 no. 17 (Financial Undertakings Act).
+@@ 53
+From the same time, Regulations of 26 April 1995 no. 392 on payment for stays in institutions etc. are repealed.
+@@ 54
+Regulations of 26 April 1995 no. 392 were repealed on 1 January 2012 by Regulations of 16 December 2011 no. 1349.
+@@ 55
+In Regulations of 4 December 1992 no. 915 to the Act on social services etc. § 8-4, where it says «under § 3, cf. § 6 of the Regulations of 26 April 1995 no. 392 on payment for stays in institutions etc.», «the Regulations of 26 April 1995 no. 392 on payment for stays in institutions etc.» shall be changed to «Regulations of 16 December 2011 no. 1349 on user charges for municipal health and care services».
+@@ 56
+In Regulations of 30 December 1992 no. 1230 on the catching of freshwater pearl mussels § 1, where it says «Without a permit from the county governor (fylkesmannen), all catching of freshwater pearl mussels (Margaritifera margaritifera) is prohibited.», «the county governor (fylkesmannen)» shall be changed to «the county governor (statsforvalteren)».
+@@ 57
+In Regulations of 30 December 1992 no. 1232 on the establishment and operation of stock enhancement facilities for fish and crayfish § 1, where it says «Without a permit from the County Governor (Fylkesmannen), it is prohibited to establish or operate a facility, pond or enclosure for the hatching, production», «the County Governor (Fylkesmannen)» shall be changed to «the County Governor (Statsforvalteren)».
+@@ 58
+In Regulations of 30 December 1992 no. 1232 on the establishment and operation of stock enhancement facilities for fish and crayfish § 4, where it says «under these regulations is completed in two copies on the prescribed form, of which one is sent either to the county governor (fylkesmannen) or the county authority, cf. § 1, and one is sent to the municipality where the facility is sought to be located.», «the county governor (fylkesmannen)» shall be changed to «the county governor (statsforvalteren)».
+@@ 59
+Individual decisions made by DSB may be appealed to the Ministry of Justice and Public Security.
+@@ 60
+The Ministry of Justice and Public Security is listed as the ministry responsible for these regulations at Lovdata.
+@@ 61
+In Regulations of 20 August 1993 no. 815 on fire protection in Svalbard. § 1-6, where it says «the Ministry of Justice and the Police when the decision has been made by the Norwegian Directorate for Civil Protection.», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 62
+In Regulations of 11 November 1993 no. 1042 on transport grants in forestry. § 4, where it says «contain the expected quantity and what transport costs can be expected from these areas. The County Governor (Fylkesmannen) sends the advance applications with a recommended proposal to the Ministry of Agriculture by 1 October.», «The County Governor (Fylkesmannen)» shall be changed to «The County Governor (Statsforvaltaren)».
+@@ 63
+It is a condition for the right to a children's pension
+@@ 64
+The National Insurance Act § 10-11 was repealed on 1 March 2010 by Act of 19 December 2008 no. 106.
+@@ 65
+When a member of the National Insurance scheme dies, a means-tested funeral grant is paid
+@@ 66
+Sickness benefit is paid to a person who is unfit for work
+@@ 67
+§ 8-1 and § 7-8A, which are mentioned in the same section, do not fit with the present Act either. Several other sections of the regulations have the same error.
+@@ 68
+The Vehicle Regulations
+@@ 69
+The person who applies for type approval must himself or herself bear the costs of measures as mentioned in no. 5 or 6
+@@ 70
+§ 6-9 is not divided into numbers.
+@@ 71
+In Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (Vehicle Regulations) § 3-1, where it says «as far as these are appropriate. See in particular § 6-9 no. 7.», «§ 6-9 no. 7» shall be changed to «§ 6-11 no. 8».
+@@ 72
+In Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (Vehicle Regulations) § 4-1, where it says «as far as these are appropriate. See in particular § 6-9 no. 7.», «§ 6-9 no. 7» shall be changed to «§ 6-11 no. 8».
+@@ 73
+In Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (Vehicle Regulations) § 5-1, where it says «as far as these are appropriate. See in particular § 6-9 no. 7.», «§ 6-9 no. 7» shall be changed to «§ 6-11 no. 8».
+@@ 74
+The Directorate of Public Roads may on application make exceptions from one or more provisions in one or more separate directives
+@@ 75
+§ 5-5 has bullet points and no numbers.
+@@ 76
+In Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (Vehicle Regulations) § 5-7, where it says «for which a permit has not been given under § 5-5 no. 2 or 3 by the competent authority», «§ 5-5 no. 2 or 3» shall be changed to «§ 5-6 no. 2 or 3».
+@@ 77
+From the same time, Act of 3 June 1983 no. 40 on saltwater fishing etc. is repealed
+@@ 78
+Act of 3 June 1983 no. 40 was repealed by the Marine Resources Act, which applies from 1 January 2009.
+@@ 79
+Act of 22 March 1985 no. 11 on petroleum activities is repealed
+@@ 80
+Intentional or negligent contravention of provisions or decisions made in or pursuant to this Act is punishable
+@@ 81
+Act of 22 March 1985 no. 11 was repealed on 1 July 1997 by Act of 29 November 1996 no. 72.
+@@ 82
+In Regulations of 11 August 1995 no. 715 on an area with a ban on anchoring and fishing around the Troll B platform. § 3, where it says «is punished under Act of 22 March 1985 no. 11 on petroleum activities § 66», «Act of 22 March 1985 no. 11 on petroleum activities § 66» shall be changed to «Act of 29 November 1996 no. 72 on petroleum activities § 10-17».
+@@ 83
+Individual decisions made by the Norwegian Environment Agency may be appealed to the Ministry of Climate and Environment. Individual decisions made by the Norwegian Directorate of Health or the body it authorises may
+@@ 84
+The rules in force today use the name the Ministry of Climate and Environment.
+@@ 85
+In Regulations of 19 July 1996 no. 703 on the safety of playground equipment § 20, where it says «Decisions made by the Norwegian Environment Agency or the body authorised by the Norwegian Environment Agency may be appealed to the Ministry of the Environment.», «the Ministry of the Environment» shall be changed to «the Ministry of Climate and Environment».
+@@ 86
+In Regulations of 19 July 1996 no. 703 on the safety of playground equipment § 20, where it says «or the body authorised by the Norwegian Directorate for Civil Protection may be appealed to the Ministry of Justice and the Police.», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 87
+The National Insurance Act § 3-27 was repealed on 1 January 2015 by Act of 20 June 2014 no. 24. § 10-14 was repealed on 1 March 2010 by Act of 19 December 2008 no. 106.
+@@ 88
+for extension of a production licence under the Act § 3-9 first paragraph shall be sent to the Norwegian Offshore Directorate no later than four months before the production licence expires, unless the Norwegian Offshore Directorate
+@@ 89
+The new name is used in the same regulations.
+@@ 90
+In Regulations of 27 June 1997 no. 653 to the Act on petroleum activities § 3, where it says «An application for an exploration licence under the Act § 2-1 is sent to the Norwegian Petroleum Directorate and shall contain information on:», «the Norwegian Petroleum Directorate» shall be changed to «the Norwegian Offshore Directorate».
+@@ 91
+In Regulations of 27 June 1997 no. 653 to the Act on petroleum activities § 5, where it says «For the exploration licence, a fee of NOK 65,000 per calendar year shall be paid in advance to the State through the Norwegian Petroleum Directorate.», «the Norwegian Petroleum Directorate» shall be changed to «the Norwegian Offshore Directorate».
+@@ 92
+In Regulations of 27 June 1997 no. 653 to the Act on petroleum activities § 6, where it says «five weeks before the activity under an exploration licence begins, send information to the Norwegian Petroleum Directorate, the Directorate of Fisheries, the Institute of Marine Research and the Norwegian Armed Forces on:», «the Norwegian Petroleum Directorate» shall be changed to «the Norwegian Offshore Directorate».
+@@ 93
+In Regulations of 1 December 1997 no. 1249 on reimbursement of feed costs in the fur farming industry § 6, where it says «The Ministry of Agriculture is the appeals body for decisions made by the Norwegian Agriculture Agency.», «The Ministry of Agriculture» shall be changed to «The Ministry of Agriculture and Food».
+@@ 94
+the pensionable income shall be reduced correspondingly
+@@ 95
+Regulations on the reduction of pensionable income etc.
+@@ 96
+reduction of the pensionable income under the National Insurance Act § 3-15 fourth paragraph
+@@ 97
+The regulations themselves refer to the fourth paragraph in § 2.
+@@ 98
+In Regulations of 18 December 1997 no. 1408 on the reduction of pensionable income, pension accrual and contributions when assessed tax and contributions are wholly or partly unpaid § 1, where it says «Reduction of the pensionable income under the National Insurance Act § 3-15 fifth paragraph is carried out as an amendment case», «fifth paragraph» shall be changed to «fourth paragraph».
+@@ 99
+Regulations of 26 July 1993 no. 772 were repealed on 1 February 2015 by Regulations of 19 December 2014 no. 1822.
+@@ 100
+Act of 22 November 1996 no. 66 was repealed on 1 July 2002 by Act of 21 June 2002 no. 43, which converted the company into a limited liability company.
+@@ 101
+Regulations on the Audio and Visual Fund
+@@ 102
+Decisions made by the board of the Audio and Visual Fund may be appealed to the Ministry of Culture and Equality. The Ministry may not review decisions made by the board as regards the artis-
+@@ 103
+The Ministry of Culture and Equality is listed as the ministry responsible for these regulations at Lovdata.
+@@ 104
+In Regulations of 1 October 1998 no. 1031 on a trainee scheme for artists in the establishment phase § 13, where it says «Decisions by Arts Council Norway may be appealed to the Ministry of Culture. The appeal shall be sent to Arts Council Norway. The Ministry of Culture may, according to the Crown Prince Regent's», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 105
+Regulations on the implementation and enforcement of the EEA Agreement in the field of aviation
+@@ 106
+on the access of air carriers to take part in scheduled air services within the EEA
+@@ 107
+§ 1 of Regulations of 15 July 1994 no. 691 has only nos. 1 to 5, and nos. 2, 4 and 5 are empty.
+@@ 108
+the user or spouse/cohabitant has had wage income from Inn på Tunet activity on the applicants' agricultural property
+@@ 109
+§ 10 on exceptions was added on 1 January 2024, at the same time as § 8 and § 9 were amended.
+@@ 110
+In Regulations of 3 February 1999 no. 190 on grants for the early retirement pension scheme § 3, where it says «has granted an exception for under § 8 second paragraph or § 9 second paragraph no. 2», «§ 8 second paragraph or § 9 second paragraph no. 2» shall be changed to «§ 10 no. 2».
+@@ 111
+In Regulations of 10 February 1999 no. 206 on the reduction of emissions of petrol vapour § 10, where it says «The Ministry of Climate and Environment is the appeals body for decisions made by the Norwegian Environment Agency. The Ministry of Justice and the Police is the appeals body for decisions made by the Norwegian Directorate for Civil Protection.», «The Ministry of Justice and the Police» shall be changed to «The Ministry of Justice and Public Security».
+@@ 112
+The Maintenance Recovery Act § 34 was repealed on 1 January 2026 by Act of 25 April 2025 no. 12 (Debt Collection by Public Authorities Act).
+@@ 113
+Regulations of 21 January 2008 no. 57 were repealed by Regulations of 7 February 2022 no. 182, which apply to financial years beginning on 1 January 2022 or later.
+@@ 114
+In Regulations of 23 August 1999 no. 957 on annual accounts etc. for investment firms, management companies and AIF managers with a licence § 2-4, where it says «Regulations of 21 January 2008 no. 57 on simplified application of international accounting standards», «Regulations of 21 January 2008 no. 57» shall be changed to «Regulations of 7 February 2022 no. 182».
+@@ 115
+In Regulations of 9 September 1999 no. 1009 on grants for producer-oriented advice in the potato sector § 5, where it says «of 10 February 1967 on procedure in cases concerning the public administration (Public Administration Act), chapter VI. The Ministry of Agriculture is the appeals body for decisions made by the Norwegian Agriculture Agency.», «The Ministry of Agriculture» shall be changed to «The Ministry of Agriculture and Food».
+@@ 116
+50 per cent of the amount invested is deducted from the cost base of the acquired shares etc.
+@@ 117
+shall pay resource rent tax to the State under the rules in this chapter
+@@ 118
+The amendment note shows that § 21-2 previously had the number § 19-2 and then § 20-2.
+@@ 119
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 21-2-3, where it says «The rules in the Taxation Act § 19-2 third paragraph e last sentence on a 50 per cent deduction from the cost base», «§ 19-2 third paragraph e» shall be changed to «§ 21-2 third paragraph e».
+@@ 120
+return on the savings part of a life insurance policy (endowment insurance) when a taxpayer who is a personal taxpayer asks for it
+@@ 121
+§ 5-6 first paragraph ends with letter e.
+@@ 122
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 5-20-13, where it says «has been made in the withholding year under the Tax Payment Act § 5-6 first paragraph letter f», «letter f» shall be changed to «letter d».
+@@ 123
+The amendment notes show that the former § 6-47-19 is now § 6-47-38 (disability pension), and that the former § 6-47-20 is now § 6-47-39 (premium waiver).
+@@ 124
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-22, «§ 6-47-19 (disability pension) and § 6-47-20» shall be changed to «§ 6-47-38 (disability pension) and § 6-47-39».
+@@ 125
+Securities fund management may only be carried on by a limited liability company or public limited liability company with a licence from the Financial Supervisory Authority
+@@ 126
+§ 1-3 has only one paragraph.
+@@ 127
+Act of 24 May 1961 no. 1 on savings banks is repealed
+@@ 128
+The amendment notes show that the former § 6-47-15 is now § 6-47-34 (survivor's pension), and that the former § 6-47-17 is now § 6-47-36 (direct heir's pension).
+@@ 129
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-23, «§ 6-47-15 (survivor's pension) and § 6-47-17 (direct heir's pension)» shall be changed to «§ 6-47-34 (survivor's pension) and § 6-47-36 (direct heir's pension)».
+@@ 130
+transferred to another company
+@@ 131
+The amendment note shows that the former § 6-47-25 is now § 6-47-44 (right to transfer).
+@@ 132
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-24, where it says «is transferred to another company, cf. § 6-47-25 and Regulations of 27 November 1991 no. 757», «§ 6-47-25» shall be changed to «§ 6-47-44».
+@@ 133
+The amendment notes show that the former § 6-47-15 is now § 6-47-34, the former § 6-47-17 is § 6-47-36 and the former § 6-47-5 is § 6-47-24.
+@@ 134
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-25, where it says «designate a beneficiary in accordance with the provisions in § 6-47-15 and § 6-47-17», «§ 6-47-15 and § 6-47-17» shall be changed to «§ 6-47-34 and § 6-47-36».
+@@ 135
+The amendment note shows that the former § 6-47-5 is now § 6-47-24 (continuity of agreed rights).
+@@ 136
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-31, where it says «The provisions in § 6-47-5 do not prevent the agreed pensionable age and age of cessation from being changed», «§ 6-47-5» shall be changed to «§ 6-47-24».
+@@ 137
+it may be agreed that the pension amount shall be reduced on reaching the age of 67
+@@ 138
+The amendment note shows that the former § 6-47-12 is now § 6-47-31.
+@@ 139
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-37, where it says «If it has been agreed that the retirement pension shall be reduced from the age of 67, cf. § 6-47-12», «§ 6-47-12» shall be changed to «§ 6-47-31».
+@@ 140
+The amendment notes show that the rules are now in § 6-47-34 (survivor's pension), § 6-47-35 (children's pension) and § 6-47-36 (direct heir's pension).
+@@ 141
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-40, where it says «Benefits as mentioned in § 6-47-15 if the right holder leaves a surviving spouse, registered partner or cohabitant», «§ 6-47-15» shall be changed to «§ 6-47-34».
+@@ 142
+do not prevent the agreed pensionable age and age of cessation from being changed
+@@ 143
+The amendment notes show that the former §§ 6-47-6, 6-47-12 and 6-47-14 are now §§ 6-47-25, 6-47-31 and 6-47-33.
+@@ 144
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-42, where it says «as mentioned in § 6-47-6 second paragraph, § 6-47-12 fifth paragraph and § 6-47-14», «§ 6-47-6 second paragraph, § 6-47-12 fifth paragraph and § 6-47-14» shall be changed to «§ 6-47-25 second paragraph, § 6-47-31 fifth paragraph and § 6-47-33».
+@@ 145
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-43, where it says «If it has been agreed that the retirement pension shall be reduced from the age of 67, cf. § 6-47-12», «§ 6-47-12» shall be changed to «§ 6-47-31».
+@@ 146
+A pension savings agreement may only be entered into with a company that has a licence to carry on
+@@ 147
+The amendment note shows that the former § 6-47-4 is now § 6-47-23.
+@@ 148
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-44, where it says «under the pension savings agreement transferred to another company as mentioned in § 6-47-4», «§ 6-47-4» shall be changed to «§ 6-47-23».
+@@ 149
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 6-47-47, where it says «A bank and a management company for securities funds as mentioned in § 6-47-4 shall give the following information», «§ 6-47-4» shall be changed to «§ 6-47-23».
+@@ 150
+The ship or the mobile unit changes shipping company
+@@ 151
+The environmental declaration takes effect from the time it is stamped as filed at the Norwegian Maritime Authority
+@@ 152
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 8-16-11, where it says «for ships and mobile units § 6 third paragraph no. 1, if a new environmental declaration is established», «§ 6 third paragraph no. 1» shall be changed to «§ 7 third paragraph letter a».
+@@ 153
+In Regulations of 19 November 1999 no. 1158 supplementing and implementing etc. the Taxation Act of 26 March 1999 no. 14 § 8-16-12, where it says «in connection with environmental differentiation for ships and mobile units, are reviewed by the Ministry of the Environment with effect for the assessment of tax.», «the Ministry of the Environment» shall be changed to «the Ministry of Climate and Environment».
+@@ 154
+In Regulations of 13 July 2000 no. 772 on grants to fur animal feed cooperatives and other manufacturers of fur animal feed. § 10, where it says «time when notification of the decision has reached the recipient. Any appeals are sent to the Ministry of Agriculture via the Norwegian Agriculture Agency.», «the Ministry of Agriculture» shall be changed to «the Ministry of Agriculture and Food».
+@@ 155
+Services as mentioned in the first paragraph may be provided by the regional health authorities themselves, or by their entering into agreements with other service providers.
+@@ 156
+In Regulations of 7 December 2000 no. 1233 on waiting list registration § 1, where it says «the Specialist Health Services Act § 2-1a third paragraph», «third paragraph» shall be changed to «seventh paragraph».
+@@ 157
+that the information is passed on under rules laid down by law or in regulations when it is expressly laid down
+@@ 158
+§ 23 has the letters a to e and no numbers.
+@@ 159
+In Regulations of 21 December 2000 no. 1379 on licences for health personnel § 9, where it says «notwithstanding the duty of confidentiality, cf. the Health Personnel Act § 23 no. 6», «§ 23 no. 6» shall be changed to «§ 23 letter e».
+@@ 160
+Parts of the specialist training may be completed in another country
+@@ 161
+may apply for approval as a specialist under Regulations of 21 December 2000 no. 1384
+@@ 162
+The amendment note shows that § 37 had the number § 32 until 1 March 2019.
+@@ 163
+Act of 24 June 1988 no. 64 on the entry of foreign nationals into the Kingdom and their stay here is repealed
+@@ 164
+Those repealed include the Acts of 17 June 1966 no. 19 (by Act of 16 June 2017 no. 73), 3 June 1983 no. 40 (from 1 January 2009), 24 June 1988 no. 64 (from 1 January 2010), 16 June 1989 no. 59 (from 1 January 2015) and 18 August 1914 no. 3 (by Act of 19 June 2015 no. 65), and Regulations of 23 December 1994 no. 1130 (from 1 January 2019).
+@@ 165
+Regulations on general export regulation
+@@ 166
+Repealed from 1 Jan 2003
+@@ 167
+§ 1a was repealed on 1 January 2003 by Regulations of 15 November 2002 no. 1276. Those regulations were in turn replaced by the CITES Regulations of 15 June 2018 no. 889.
+@@ 168
+The National Insurance Act § 3-27 and § 3-28 were repealed on 1 January 2015 by Act of 20 June 2014 no. 24.
+@@ 169
+In Regulations of 25 February 2003 no. 256 on the duty to report and on gear that is permitted for use in fishing for anadromous salmonids. § 10, where it says «the sea shall each year, no later than one month before the fishing opens, send notification of this to the county governor (fylkesmannen). The County Governor (Fylkesmannen) may set another date for the duty to register.», «The County Governor (Fylkesmannen)» shall be changed to «The County Governor (Statsforvalteren)».
+@@ 170
+New regulations (18 May 2026 no. 859) have been adopted. § 10 applies only until the Norwegian Environment Agency repeals it. Under the new regulations, the information shall be sent to the Norwegian Environment Agency.
+@@ 171
+The Ministry lays down further guidelines for what a timetable for passenger services shall state and how these shall be published
+@@ 172
+§ 28 has three paragraphs and no letters. It was amended on 1 April 2006.
+@@ 173
+Regulations of 20 February 2004 no. 464 were repealed by Regulations of 6 April 2022 no. 635 and are no longer among the regulations in force.
+@@ 174
+Regulations of 5 January 2001 no. 11 were repealed on 1 July 2021 by Regulations of 10 June 2021 no. 1905.
+@@ 175
+The provisions in § 42 and § 43 apply to applicants in all driving licence groups
+@@ 176
+A person who has lost the right to drive or been given a period of disqualification from obtaining a driving licence
+@@ 177
+§ 38 has the heading «Health requirements in the case of respiratory failure».
+@@ 178
+The Mental Health Care Act § 5-6 was repealed on 1 October 2020 by Act of 21 June 2019 no. 48.
+@@ 179
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=433e456f6dbdd47cbb37a2192df5) and has been checked here against Lovdata's text. The annex to the European Commission's delegated directive C(2025) 5940 says «expires on 30 June 2027» in point 7(c)-I (https://data.consilium.europa.eu/doc/document/ST-12657-2025-ADD-1/en/pdf).
+@@ 180
+In Regulations of 1 June 2004 no. 922 on restrictions on the use of chemicals and other products hazardous to health and the environment (Product Regulations) Annex 1 to chapter 2a, where it says «Applies to all product categories and expires on 31 June 2027», «31 June 2027» shall be changed to «30 June 2027».
+@@ 181
+The Driving Instructor Regulations
+@@ 182
+Approval as a professional manager is given by the Norwegian Public Roads Administration
+@@ 183
+§ 6-14 was repealed on 1 May 2026 by Regulations of 20 April 2026 no. 621. Approval of professional managers is set out in the Driving Instructor Regulations § 5.
+@@ 184
+In Regulations of 1 October 2004 no. 1339 on driver training and driving tests etc. (Driver Training Regulations) § 5-3, where it says «The driving schools must have a professional manager who is approved in accordance with § 6-14», «in accordance with § 6-14» shall be changed to «in accordance with the Driving Instructor Regulations § 5».
+@@ 185
+Act of 25 June 1999 no. 46 on financial contracts and financial assignments is repealed
+@@ 186
+Act of 25 June 1999 no. 46 was repealed on 1 January 2023 by Act of 18 December 2020 no. 146.
+@@ 187
+Regulations on admission, studies and examinations at NIH
+@@ 188
+To be allowed to sit an examination, the student must have paid the semester fee by the set deadline
+@@ 189
+has the total number of credits for the courses concerned reduced
+@@ 190
+The amendment notes show that § 19 was previously § 18, that § 26 was § 24 before 2012, and that § 28 was § 26.
+@@ 191
+Producers of goods subject to excise duty shall be registered in the Excise Duty Register for each individual duty
+@@ 192
+The right to information and access under the General Data Protection Regulation articles 13, 14 and 15
+@@ 193
+Act of 14 April 2000 no. 31 was repealed on 20 July 2018 by Act of 15 June 2018 no. 38. The right of access is now set out in the General Data Protection Regulation article 15.
+@@ 194
+Accreditation as a condition for offering higher education
+@@ 195
+national curriculum frameworks for certain studies
+@@ 196
+Act of 1 April 2005 no. 15 on universities and university colleges was repealed on 1 August 2024 by Act of 8 March 2024 no. 9.
+@@ 197
+In Regulations of 24 August 2005 no. 1037 on admission, studies and examinations at Norges Dansehøyskole, NDH (formerly Den norske balletthøyskole, DNBH) § 1, where it says «pursuant to the Act on universities and university colleges, § 3-2 no. 2», «§ 3-2 no. 2» shall be changed to «§ 3-8 second paragraph letter b».
+@@ 198
+goods classified as dangerous in accordance with ADR/RID
+@@ 199
+Regulations of 11 November 2002 no. 1264 were repealed on 1 January 2007 by Regulations of 1 December 2006 no. 1331. Today, Regulations of 1 April 2009 no. 384 on the land transport of dangerous goods apply.
+@@ 200
+In Regulations of 11 October 2005 no. 1196 on infectious waste from health services and animal health services etc. § 7, «Regulations of 11 November 2002 no. 1264 on the transport of dangerous goods by road and rail» shall be changed to «Regulations of 1 April 2009 no. 384 on the land transport of dangerous goods».
+@@ 201
+Act of 28 June 1996 no. 54 has been repealed by Act of 14 December 2007 no. 116. Regulations of 12 February 2001 no. 153 were repealed on 1 August 2008 by Regulations of 22 July 2008 no. 828.
+@@ 202
+In Regulations of 9 December 2005 no. 1716 on admission, studies and examinations at Den norske Eurytmihøyskole (DnE). § 27, where it says «semester fee under Act of 28 June 1996 no. 54 on student welfare organisations and Regulations of 12 February 2001 no. 153 on student welfare organisations», «Act of 28 June 1996 no. 54 on student welfare organisations and Regulations of 12 February 2001 no. 153 on student welfare organisations» shall be changed to «Act of 14 December 2007 no. 116 on student welfare organisations and Regulations of 22 July 2008 no. 828 on student welfare organisations».
+@@ 203
+have passed a citizenship test
+@@ 204
+In Regulations of 30 June 2006 no. 756 on the acquisition and loss of Norwegian nationality (Nationality Regulations) § 4-2, where it says «the requirement in the Nationality Act § 8 second paragraph of a passed citizenship test», «second paragraph» shall be changed to «first paragraph».
+@@ 205
+The insurance shall cover all members who have not reached the age of 67
+@@ 206
+§ 6-6 has only one paragraph.
+@@ 207
+Regulations on life insurance etc.
+@@ 208
+Members shall, in good time before the set pensionable age, and when the member requests it, receive information about the options
+@@ 209
+§ 11-2 has only one paragraph. The amendment note shows that the section previously had the number § 12-2.
+@@ 210
+In Regulations of 21 June 2007 no. 687 on child-resistant lighters and on a ban on lighters that may be mistaken for other objects § 10, where it says «by the Norwegian Directorate for Civil Protection pursuant to the regulations may be appealed to the Ministry of Justice and the Police. The appeal is sent to the Norwegian Directorate for Civil Protection.», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 211
+Regulations on requirements for non-automatic weighing instruments
+@@ 212
+The regulations apply when requirements have been laid down for non-automatic weighing instruments
+@@ 213
+non-automatic weighing instruments that are used to
+@@ 214
+§ 1 has only one paragraph. § 2 of the same regulations refers to § 3-1 fifth paragraph of the regulations on units of measurement and measurement.
+@@ 215
+In Regulations of 30 May 2008 no. 516 on the registration, evaluation, authorisation and restriction of chemicals (REACH Regulations) § 7, where it says «Decisions made by the Norwegian Directorate for Civil Protection or the body authorised by the Ministry of Justice and the Police may be appealed to the Ministry of Justice and the Police.», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 216
+Regulations on fees to the Brønnøysund Register Centre
+@@ 217
+requirements for fees for services performed by the Brønnøysund Register Centre
+@@ 218
+Regulations of 16 December 2003 no. 1551 were repealed on 1 January 2016 by Regulations of 11 December 2015 no. 1668.
+@@ 219
+In Regulations of 15 October 2008 no. 1214 to the Act on a register of non-profit organisations § 5, where it says «is laid down in Regulations of 16 December 2003 no. 1551 on fees for services from the Brønnøysund Register Centre», «Regulations of 16 December 2003 no. 1551 on fees for services from the Brønnøysund Register Centre» shall be changed to «Regulations of 11 December 2015 no. 1668 on fees to the Brønnøysund Register Centre».
+@@ 220
+In Regulations of 8 June 2009 no. 602 on the handling of flammable, reactive and pressurised substances and equipment and facilities used in the handling § 25, where it says «Decisions made by the Norwegian Directorate for Civil Protection may be appealed to the Ministry of Justice and the Police.», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 221
+It has been decided that the name will be corrected from 1 January 2027 (Regulations of 4 February 2026 no. 140).
+@@ 222
+Limits for salmon lice and measures
+@@ 223
+Regulations of 9 July 2008 no. 797 were repealed by Regulations of 18 August 2009 no. 1095. Those were in turn replaced by Regulations of 5 December 2012 no. 1140, which apply from 1 January 2013.
+@@ 224
+In Regulations of 22 June 2009 no. 961 on special requirements for aquaculture-related activity in or near national salmon rivers and national salmon fjords § 15, «Regulations of 9 July 2008 no. 797 on the control of lice in aquaculture facilities § 5, first paragraph» shall be changed to «Regulations of 5 December 2012 no. 1140 on the control of salmon lice in aquaculture facilities § 8».
+@@ 225
+The officials of the prosecuting authority are
+@@ 226
+The prosecuting authority is independent in its handling of the individual criminal case.
+@@ 227
+The amendment note to § 55 a says that it was previously § 55.
+@@ 228
+In Regulations of 26 June 2009 no. 873 on exceptions from the working time provisions of the Working Environment Act for police officers etc. § 1, where it says «with the exception of officials belonging to the prosecuting authority, cf. the Criminal Procedure Act § 55 first paragraph no. 3», «§ 55 first paragraph no. 3» shall be changed to «§ 55 a first paragraph no. 3».
+@@ 229
+Act of 17 April 2009 no. 19 on harbours and fairways is repealed
+@@ 230
+For rivers and lakes, the Act applies in so far as they are navigable by vessel from the sea, or in so far as the Ministry decides in regulations
+@@ 231
+Act of 17 April 2009 no. 19 was repealed on 1 January 2020 by Act of 21 June 2019 no. 70. Regulations under the old Act still apply, cf. § 53.
+@@ 232
+has been in medicinal use for at least 30 years prior to submission of the application
+@@ 233
+In Regulations of 18 December 2009 no. 1839 on medicinal products for human use (Medicinal Products Regulations) § 3-17, where it says «The requirement to document medicinal use as mentioned in the first paragraph letter d is considered fulfilled», «first paragraph» shall be changed to «second paragraph».
+@@ 234
+bibliographic documentation or expert statements documenting that the medicinal product concerned
+@@ 235
+In § 3-17, only the second paragraph has letters c, d and e.
+@@ 236
+In Regulations of 18 December 2009 no. 1839 on medicinal products for human use (Medicinal Products Regulations) § 3-18, where it says «submission of data as mentioned in § 3-17 first paragraph letters c, d and e is not required», «first paragraph» shall be changed to «second paragraph».
+@@ 237
+The county authority shall approve training establishments that meet the requirements in § 7-6
+@@ 238
+Act of 17 July 1998 no. 61 (the old Education Act) was repealed on 1 August 2024 by Act of 9 June 2023 no. 30.
+@@ 239
+In Regulations of 26 March 2010 no. 488 on building applications (Building Application Regulations) § 13-1 b, where it says «Whether the undertaking is approved as a training establishment, cf. the Education Act chapter 4», «the Education Act chapter 4» shall be changed to «the Education Act § 7-5».
+@@ 240
+The board may delegate the authority to make decisions to others at the institution
+@@ 241
+Appeal against formal errors in connection with examinations
+@@ 242
+In Regulations of 28 May 2010 no. 1888 on the master's programmes at the Oslo School of Architecture and Design § 6-19, where it says «is laid down in the Universities Act § 5-2», «the Universities Act § 5-2» shall be changed to «the Universities and University Colleges Act § 11-9 and § 11-10».
+@@ 243
+has sexual intercourse with a foster child or stepchild
+@@ 244
+Regulations of 24 May 2005 no. 462 were repealed by Regulations of 7 May 2015 no. 488 (Maintenance Regulations).
+@@ 245
+In Regulations of 28 March 2011 no. 337 on security guard services (Security Guard Services Regulations) § 26, where it says «The decision, or lack of a decision, of the National Police Directorate may be appealed to the Ministry of Justice and the Police.», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 246
+Regulations on requirements for the net contents of prepackages
+@@ 247
+From the same date, Regulations of 21 December 2007 no. 1730 on requirements for net contents etc. of prepackages are repealed
+@@ 248
+Regulations of 21 December 2007 no. 1730 were repealed on 1 July 2021 by Regulations of 16 June 2021 no. 2130.
+@@ 249
+In Regulations of 14 November 2012 no. 1066 on price information etc. for goods and services § 6, «Regulations of 21 December 2007 no. 1730 on requirements for net contents etc. of prepackages» shall be changed to «Regulations of 16 June 2021 no. 2130 on requirements for the net contents of prepackages».
+@@ 250
+Approval of training establishments
+@@ 251
+In Regulations of 19 December 2012 no. 1342 on the safety of pupils entitled to school transport in buses § 3, where it says «right to transport under the rules in the Education Act chapter 7», «the Education Act chapter 7» shall be changed to «the Education Act § 4-1 and § 9-1».
+@@ 252
+The Penal Code of 2005 § 339 has the heading «Minor money laundering» and has no no. 2.
+@@ 253
+Access under the second and third paragraphs may be refused if it is necessary out of consideration for
+@@ 254
+In Regulations of 20 September 2013 no. 1097 on the processing of data by the police and the prosecuting authority (Police Databases Regulations) § 12-2, where it says «the exceptions from access in the Police Databases Act § 49 third paragraph nos. 1, 4 and 5», «third paragraph» shall be changed to «fourth paragraph».
+@@ 255
+Regulations on defence and security procurement
+@@ 256
+§ 8-18 was repealed on 11 December 2020 by Regulations of 11 December 2020 no. 2727.
+@@ 257
+Act of 4 December 1992 no. 126 on archives is repealed
+@@ 258
+Act of 4 December 1992 no. 126 on archives was repealed on 1 January 2026 by Act of 20 June 2025 no. 96.
+@@ 259
+Decisions may be appealed to the Ministry of Local Government and Regional Development.
+@@ 260
+The Ministry of Local Government and Regional Development is listed as the ministry responsible for these regulations at Lovdata.
+@@ 261
+In Regulations of 5 February 2014 no. 107 on certain matters concerning the political parties (Political Parties Act Regulations) § 5-1, where it says «(3) Unlawful contributions that are not repaid to the donor within four weeks shall be transferred to the Ministry of Local Government and Modernisation. The transfer shall be marked «Political Parties Act § 17a».», «the Ministry of Local Government and Modernisation» shall be changed to «the Ministry of Local Government and Regional Development».
+@@ 262
+Act of 7 June 1996 no. 31 on the Church of Norway is repealed
+@@ 263
+Church Order for the Church of Norway
+@@ 264
+In this chapter, church means a parish church or chapel
+@@ 265
+Act of 7 June 1996 no. 31 on the Church of Norway was repealed on 1 January 2021 by the Religious Communities Act, Act of 24 April 2020 no. 31.
+@@ 266
+former Regulations of 1 December 1995 no. 928 on environmental health protection in kindergartens and schools etc.
+@@ 267
+Regulations of 1 December 1995 no. 928 were repealed on 1 July 2023 by Regulations of 28 March 2023 no. 449.

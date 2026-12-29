@@ -1,0 +1,840 @@
+@@ 0
+The list names the Act on supply and emergency preparedness measures, which has been repealed by the Business Preparedness Act. Under the Business Preparedness Act, businesses may have to give up real property for a time, but the Act is not on the list.
+@@ 1
+The Business Preparedness Act should stand here instead when the new § 30 enters into force.
+@@ 2
+Act of 16 December 2011 no. 65 on business preparedness (the Business Preparedness Act)
+@@ 3
+Act of 17 July 1953 no. 9 on civil defence
+@@ 4
+The list names the old Act on civil defence, which has been repealed by the Civil Protection Act. The Civil Protection Act has a rule of its own on requiring the surrender of real property, but is not on the list.
+@@ 5
+The Civil Protection Act should stand here instead when the new § 30 enters into force.
+@@ 6
+Act of 25 June 2010 no. 45 on civil protection and emergency preparedness (the Civil Protection Act)
+@@ 7
+of the collection of road tolls. A charge on a right to collect road tolls obtains legal protection by being registered in the land register on the property or properties that are mentioned in
+@@ 8
+The word «rettvern» is misspelt. The correct spelling is «rettsvern».
+@@ 9
+Correct «rettvern» to «rettsvern».
+@@ 10
+g, the Norwegian Industrial Property Office shall announce that a new translation has been filed and keep it available to everyone. After that, the corrected translation applies.
+@@ 11
+The word «tilgjenglige» is misspelt. The correct spelling is «tilgjengelige».
+@@ 12
+Correct «tilgjenglige» to «tilgjengelige».
+@@ 13
+cf. Act of 5 June 1987 no. 26 on fire protection etc. § 6
+@@ 14
+The Fire Protection Act of 1987 has been repealed.
+@@ 15
+The Ministry must decide whether the reference is to be deleted or is to point to the Fire and Explosion Prevention Act of 2002.
+@@ 16
+Act of 17 July 1998 no. 61 on primary and lower secondary school and upper secondary education
+@@ 17
+The Education Act of 1998 has been repealed and replaced by a new Act.
+@@ 18
+What is now meant is probably Act of 9 June 2023 no. 30.
+@@ 19
+Act of 9 June 2023 no. 30 on primary and lower secondary education and upper secondary education
+@@ 20
+case demand to redeem the property, if the demand is made before the end of the period for which the owner has been ordered to fulfil a residence obligation or which follows from
+@@ 21
+The word «tidsromet» is misspelt. The correct spelling is «tidsrommet».
+@@ 22
+Correct «tidsromet» to «tidsrommet».
+@@ 23
+the value of operating assets that are depreciated under the rules in letter b at their written-down value for tax purposes.
+@@ 24
+The word «skattmessig» is misspelt. The correct spelling is «skattemessig».
+@@ 25
+Correct «skattmessig» to «skattemessig».
+@@ 26
+The maintenance enforcement officer may without delay set provisional maintenance. If the matter is urgent, such a decision may be made without
+@@ 27
+The word «fatsetje» is misspelt. The correct spelling is «fastsetje».
+@@ 28
+Correct «fatsetje» to «fastsetje».
+@@ 29
+differs from the person's earlier statement in a court hearing or to the police,
+@@ 30
+The word «politet» is misspelt. The correct spelling is «politiet».
+@@ 31
+Correct «politet» to «politiet».
+@@ 32
+of the quantities that correspond to the Norwegian licensees' ownership shares in the installation concerned.
+@@ 33
+The word «vedkommede» is misspelt. The correct spelling is «vedkommende».
+@@ 34
+Correct «vedkommede» to «vedkommende».
+@@ 35
+otherwise follows from an arrangement under §§ 7-3, 7-4 and 7-5
+@@ 36
+The section refers to § 7-3, which has been repealed.
+@@ 37
+§§ 7-3, 7-4 and 7-5
+@@ 38
+§§ 7-4 and 7-5
+@@ 39
+For ships that are entered in the ship register, the owner chooses the home port among the the towns and other built-up areas on the coast that the authority the Ministry
+@@ 40
+contractual early retirement pension for which pension points are credited, see § 3-19 sixth paragraph
+@@ 41
+The reference is to the sixth paragraph of § 3-19, but the section has only one paragraph.
+@@ 42
+who is authorised by him may issue further provisions to supplement and implement the Act.
+@@ 43
+The word «gjenomføring» is misspelt. The correct spelling is «gjennomføring».
+@@ 44
+Correct «gjenomføring» to «gjennomføring».
+@@ 45
+gjenomføring
+@@ 46
+gjennomføring
+@@ 47
+group, has affected the calculation of the remuneration that has been paid in in the financial year. For agreements on share-based remuneration that are not
+@@ 48
+special deduction under §§ 6-80 to 6-83
+@@ 49
+The section refers to §§ 6-80 to 6-83. § 6-80 and § 6-81 have been repealed. § 6-83 has also been repealed, but still applies to those who received the special deduction for 2010 and 2011.
+@@ 50
+This is only untidy. The meaning is nevertheless clear.
+@@ 51
+The Ministry must decide whether it should say «§§ 6-82 and 6-83» for as long as the transitional rule for § 6-83 applies, or only «§ 6-82».
+@@ 52
+is regarded letting where the responsibility for manning the vessel does not rest with the lessor or a related company. As a related company under this paragraph
+@@ 53
+The word «uteieren» is misspelt. The correct spelling is «utleieren».
+@@ 54
+Correct «uteieren» to «utleieren».
+@@ 55
+Taxation shall take place at the latest in the tax assessment for the seventh year
+@@ 56
+The word «skattefasttingen» is misspelt. It should be «skattefastsettingen».
+@@ 57
+Correct «skattefasttingen» to «skattefastsettingen».
+@@ 58
+shall to a reasonable extent give anyone who asks for it information, advice and guidance on matters that fall within the ombud's area of work.
+@@ 59
+The word «veileding» is misspelt. The correct spelling is «veiledning».
+@@ 60
+Correct «veileding» to «veiledning».
+@@ 61
+corresponding sanctions in §§ 56-59 a and §§ 63-64
+@@ 62
+The range of sections ends with § 59 a, which has been repealed.
+@@ 63
+Let the range end with § 59.
+@@ 64
+appeals body for decisions under §§ 53, 56-59 a and 62-65 a
+@@ 65
+under §§ 53, 56 to 59 a and 62 to 65 a
+@@ 66
+56 to 59 a
+@@ 67
+56 to 59
+@@ 68
+member and is the time from when the member is admitted to the pension scheme and and until the member would reach the accrual age laid down in the rules,
+@@ 69
+The word «og» (and) stands twice in a row.
+@@ 70
+Delete one of the two «og» (and).
+@@ 71
+If security reasons do not weigh against it, the correctional service may grant inmates leave of
+@@ 72
+The word «sikkerhetmessige» is misspelt. The correct spelling is «sikkerhetsmessige».
+@@ 73
+Correct «sikkerhetmessige» to «sikkerhetsmessige».
+@@ 74
+Act of 18 June 1993 no. 109 on the authorisation of accountants
+@@ 75
+The Act of 1993 has been repealed and replaced by a new Act on accountants.
+@@ 76
+What is now meant is probably Act of 16 December 2022 no. 90.
+@@ 77
+Act of 16 December 2022 no. 90 on accountants
+@@ 78
+The enforcement court shall send notice to the Ministry when it confirms a bid
+@@ 79
+The section places a duty on «the enforcement court» (namsretten). The Enforcement Act no longer uses this name. It is the district court that confirms bids.
+@@ 80
+The duty to give notice is placed on a court that no longer has this name, but it is probably the district court that is to send the notice.
+@@ 81
+Replace «The enforcement court» with «The district court».
+@@ 82
+contravenes regulations issued under 14, §§ 18 ninth paragraph or 23
+@@ 83
+The section sign is missing before 14. It says «issued under 14, §§ 18 ninth paragraph or 23».
+@@ 84
+Move the section signs to before 14: «under §§ 14, 18 ninth paragraph or 23».
+@@ 85
+under 14, §§ 18 ninth paragraph or 23
+@@ 86
+under §§ 14, 18 ninth paragraph or 23
+@@ 87
+The Ministry supervises the Norwegian State Educational Loan Fund and the Norwegian National Collection Agency in respect of the cases that are dealt with under this Act. Each year the Loan Fund sends, in accordance with the Ministry's
+@@ 88
+If the undertaking's risk result is negative for a group of contracts, the contract's share may
+@@ 89
+The word «foretakts» is misspelt. The correct spelling is «foretakets».
+@@ 90
+Correct «foretakts» to «foretakets».
+@@ 91
+The party's main organisation has a duty to have its accounts audited under the Auditors Act § 2-1. The exceptions in the Auditors Act § 2-1 second paragraph do not apply
+@@ 92
+The rule was written for the old Auditors Act, which has been repealed. In today's Auditors Act, § 2-1 second paragraph is first and foremost a list of who has a duty to be audited.
+@@ 93
+It is unclear which exceptions the rule means.
+@@ 94
+The Ministry must decide how to say that the party's main organisation always has a duty to be audited, also when it is below the threshold values in § 2-1 second paragraph letter e.
+@@ 95
+the rules in the Taxation Act and the rules in this paragraph apply correspondingly to the consideration shares or units received. If a sole proprietorship is transferred or
+@@ 96
+The word «motatte» is misspelt. The correct spelling is «mottatte».
+@@ 97
+Correct «motatte» to «mottatte».
+@@ 98
+For rights that have been established in a final and enforceable judgment of the Uncultivated Land Tribunal or in a declaration or
+@@ 99
+The word «fastlått» is misspelt. The correct spelling is «fastslått».
+@@ 100
+Correct «fastlått» to «fastslått».
+@@ 101
+fastlått
+@@ 102
+fastslått
+@@ 103
+on health and social preparedness § 4-1 may also cover employees of the agency. With the consent of the Ministry of Labour, the Ministry of Health and Care Services may order employees of the agency to serve in the health and social services
+@@ 104
+the rules in Act of 15 January 1999 no. 2 on auditing and auditors
+@@ 105
+The Auditors Act of 1999 has been repealed and replaced by a new Act.
+@@ 106
+What is now meant is probably Act of 20 November 2020 no. 128.
+@@ 107
+Act of 15 January 1999 no. 2
+@@ 108
+Act of 20 November 2020 no. 128
+@@ 109
+under Directive 2013/34 EU, be the total annual turnover, or corresponding income under relevant accounting directives, according to the latest available
+@@ 110
+The word «tilvarende» is misspelt. The correct spelling is «tilsvarende».
+@@ 111
+Correct «tilvarende» to «tilsvarende».
+@@ 112
+the Land Registration Act §§ 23 to 26 and §§ 30 to 32 a apply correspondingly
+@@ 113
+The range of sections ends with § 26, which has been repealed.
+@@ 114
+Change to §§ 23 to 25.
+@@ 115
+§§ 23 to 26
+@@ 116
+§§ 23 to 25
+@@ 117
+the administrative area for the Sami language, cf. the Sami Act § 3-1 no. 1
+@@ 118
+The Sami Act § 3-1 is divided into letters, not numbers.
+@@ 119
+the activity under this Act. The Financial Supervisory Authority may convene the board of of the management company and depositary and has the right to be represented at
+@@ 120
+on the coordination of pension and national insurance benefits § 1 no. 1 first paragraph letter d
+@@ 121
+in a Norwegian financial group and, where relevant, undertakings that form part of the group. Before a a decision is made under the first to third paragraphs, the Financial Supervisory Authority shall
+@@ 122
+(1) The Financial Supervisory Authority may, when an an order on suspension is given under § 20-35 first paragraph, also give an order to
+@@ 123
+(1) The administration board shall consist of at least three members with personal deputy members appointed by the Financial Supervisory Authority. The chair shall as a rule be a lawyer.
+@@ 124
+permit under the rules in §§ 2-7 to 2-18
+@@ 125
+The range of sections ends with § 2-18, which has been repealed.
+@@ 126
+Change to §§ 2-7 to 2-17.
+@@ 127
+§§ 2-7 to 2-18
+@@ 128
+§§ 2-7 to 2-17
+@@ 129
+under the rules in §§ 2-7 to 2-18
+@@ 130
+§§ 23 and 26 of the Act apply to the Consumer Authority.
+@@ 131
+The section refers to § 26, which has been repealed.
+@@ 132
+§§ 23 and 26
+@@ 133
+Shooters' or weapon collectors' organisations must be approved by the police for documented membership to be able to give grounds for a licence to acquire firearms, weapon parts and ammunition under § 12.
+@@ 134
+The section applies to both shooters and weapon collectors, but refers only to § 12, which concerns sport shooting. Licences for collectors are in § 13.
+@@ 135
+A weapon collector does not find the rule for which the membership is to give grounds.
+@@ 136
+Refer to §§ 12 and 13.
+@@ 137
+§§ 12 and 13
+@@ 138
+shall be audited by a state-authorised or registered auditor, cf. the Auditors Act § 3-1
+@@ 139
+§ 3-1 of today's Auditors Act applies only to state-authorised auditors. Those who were registered auditors became state-authorised auditors when the Act entered into force.
+@@ 140
+The reader looks for a type of auditor that the Act no longer approves.
+@@ 141
+Probably «or registered» can be taken out.
+@@ 142
+state-authorised or registered auditor
+@@ 143
+for the Convention of 19 October 1996 on jurisdiction, applicable law, recognition, enforcement and cooperation in respect of parental responsibility and measures for
+@@ 144
+The word «annerkjennelse» is misspelt. The correct spelling is «anerkjennelse».
+@@ 145
+Correct «annerkjennelse» to «anerkjennelse».
+@@ 146
+information, may harm national security or under the Freedom of Information Act is to be exempted from public access.
+@@ 147
+The word «offenleglova» is misspelt. The correct spelling is «offentleglova».
+@@ 148
+Correct «offenleglova» to «offentleglova».
+@@ 149
+item 1.12: Is there an application for exemption?
+@@ 150
+Planning and Building Act § 6-4 first paragraph letter h
+@@ 151
+The Planning and Building Act § 6-4 is about central government land-use plans and has no letter h. It says nothing about an application for exemption.
+@@ 152
+The text names the wrong Act, but the link in the item goes to SAK10 § 6-4. Anyone who reads only the text is sent to the wrong place.
+@@ 153
+What is meant is probably SAK10 § 6-4 first paragraph letter h.
+@@ 154
+item 1.20: Does the application concern a single extension where neither the total usable floor area (BRA) nor the built-up area (BYA) is over 50 m2
+@@ 155
+Letter b is about detached buildings that are not to be used for habitation, while extensions of up to 50 m2 are in letter a.
+@@ 156
+The correct reference is also in the item, so the reader can nevertheless find the way.
+@@ 157
+Take out the reference. SAK10 § 3-1 letter a is already in the item.
+@@ 158
+item 1.22: Change of use from secondary part to main part or vice versa within a unit of use.
+@@ 159
+Letter b is about detached buildings that are not to be used for habitation, while change of use within a unit of use is in letter c.
+@@ 160
+Take out the reference. SAK10 § 3-1 letter c is already in the item.
+@@ 161
+item 1.23: Does the application concern a minor sign or advertising installation?
+@@ 162
+Letter b is about detached buildings that are not to be used for habitation, while signs and advertising are in letter d.
+@@ 163
+Take out the reference. SAK10 § 3-1 letter d is already in the item.
+@@ 164
+item 1.25: Can the project be dealt with as ordinary farm buildings in agriculture?
+@@ 165
+§ 3-1 is about minor projects on built-up property, while ordinary farm buildings in agriculture are in § 3-2.
+@@ 166
+Take out the reference. SAK10 § 3-2 is already in the item.
+@@ 167
+item 1.26: Does the application concern a detached farm building of up to 1,000 m2?
+@@ 168
+Letter b is about extensions to a farm building, while the farm building itself of up to 1,000 m2 is in letter a.
+@@ 169
+Take out the reference. SAK10 § 3-2 letter a is already in the item.
+@@ 170
+item 1.82: Is the application for exemption complete?
+@@ 171
+cf. Planning and Building Act § 6-4 first paragraph letter h
+@@ 172
+item 1.89: Can the municipality, despite a temporary prohibition on building and subdivision, consider consenting to projects?
+@@ 173
+Planning and Building Act § 13-1 first paragraph
+@@ 174
+The first paragraph is about introducing a temporary prohibition, while the municipality's power to consent to projects is in the third paragraph.
+@@ 175
+item 10.1: Is there sufficient safety against danger or significant inconvenience as a result of natural or environmental conditions?
+@@ 176
+Planning and Building Act § 6-4 first paragraph letter e
+@@ 177
+The Planning and Building Act § 6-4 is about central government land-use plans and has no letters. It says nothing about safety against danger.
+@@ 178
+What is meant is probably SAK10 § 6-4 first paragraph letter e.
+@@ 179
+item 10.3: Is there approval of a remediation plan from the pollution control authority?
+@@ 180
+The section has only one sentence, and it is about investigating whether the ground is polluted. The section says nothing about approval of a remediation plan.
+@@ 181
+Take out the reference. The Pollution Regulations § 2-8 first paragraph is already in the item.
+@@ 182
+item 11.7: Is any danger of damage as a result of erosion sufficiently dealt with in the assessment?
+@@ 183
+The fourth paragraph says that the rules also apply to storm surge, while erosion is in the paragraph after it.
+@@ 184
+Letter b concerns information about the property and the buildings on it, not safety against landslides and avalanches.
+@@ 185
+item 12.12: Are conditions to be set on a cadastral survey?
+@@ 186
+The section is about constructing roads, water supply, sewerage and surface water facilities, not about a cadastral survey.
+@@ 187
+Take out the reference. Planning and Building Act § 21-4 is already in the item.
+@@ 188
+Planning and Building Act § 21-4 fifth paragraph first sentence
+@@ 189
+The fifth paragraph is about written notification of the decision, not about conditions on a cadastral survey.
+@@ 190
+item 12.13: Are conditions to be set on amalgamation of properties
+@@ 191
+The fifth paragraph is about written notification of the decision, not about conditions on amalgamation of properties.
+@@ 192
+item 13.3: Does the project lead to a deterioration of the extent of the habitat type and the ecological condition of the occurrence?
+@@ 193
+The section is about the advance conference, not about effects on habitat types.
+@@ 194
+Take out the reference. TEK17 § 9-4 letter a is already in the item.
+@@ 195
+item 14.9: Does the project concern either a detached garage or outbuilding of up to 50 sq m, or a similar minor project?
+@@ 196
+The second paragraph of the Planning and Building Act § 29-4 gives the main rule on distance to the neighbouring boundary, while garages, outbuildings and the like are in the third paragraph.
+@@ 197
+What is meant is probably Planning and Building Act § 29-4 third paragraph letter b. TEK17 § 6-4 is correct and should stand.
+@@ 198
+cf. Planning and Building Act § 6-4 first paragraph letter d
+@@ 199
+The Planning and Building Act § 6-4 is about central government land-use plans and has no letters. It says nothing about parking.
+@@ 200
+What is meant is probably SAK10 § 6-4 first paragraph letter d.
+@@ 201
+item 17.10: Do the declarations of responsibility and the implementation plan agree?
+@@ 202
+The second paragraph says that the municipality may postpone the case where advance notice of expropriation has been given, and nothing about areas of responsibility or an implementation plan.
+@@ 203
+item 17.11: Is the implementation plan sufficiently filled in?
+@@ 204
+Letter q concerns declarations of responsibility, while the implementation plan is in letter p.
+@@ 205
+item 17.34: Is a declaration of responsibility enclosed with the application?
+@@ 206
+Planning and Building Act § 21-4 second paragraph cf. Planning and Building Act § 23-1 fourth paragraph and SAK10 § 5-4 letter q
+@@ 207
+The second paragraph of the Planning and Building Act § 21-4 is about postponing the case where advance notice of expropriation has been given, while the areas of responsibility are in the third paragraph.
+@@ 208
+What is meant is probably Planning and Building Act § 21-4 third paragraph. The rest of the reference is correct. The Act itself has the same old reference in § 23-1 fourth paragraph.
+@@ 209
+item 17.35: Is an implementation plan enclosed with the application?
+@@ 210
+item 17.6: Is there a requirement for mandatory independent inspection?
+@@ 211
+The second paragraph says that the municipality may postpone the case where advance notice of expropriation has been given, and nothing about independent inspection.
+@@ 212
+item 17.8: Is independent inspection of more areas to be required?
+@@ 213
+item 17.9: Have the correct project classes been proposed?
+@@ 214
+The second paragraph says that the municipality may postpone the case where advance notice of expropriation has been given, and nothing about project classes.
+@@ 215
+item 18.19: Does the project have a sufficient level of safety to be taken into use?
+@@ 216
+Letter c concerns signs and advertising that are not to have a certificate of completion, while the level of safety before use is in the third paragraph.
+@@ 217
+item 18.5: Are conditions to be set on payment of the building application fee?
+@@ 218
+The fifth paragraph is about written notification of the decision, not about conditions on payment of a fee.
+@@ 219
+What is meant is probably Planning and Building Act § 21-4 sixth paragraph first sentence.
+@@ 220
+Planning and Building Act § 21-4 sixth paragraph first sentence
+@@ 221
+The fifth paragraph is about written notification of the decision, not about conditions on giving notice when temporary projects are removed.
+@@ 222
+item 2.2: Is there a receipt for the notification of neighbours?
+@@ 223
+SAK10 § 5-2 first paragraph
+@@ 224
+The first paragraph is about notifying both the owner and the ground lessee when the plot is leased, while the receipt for the notification of neighbours is mentioned in the second paragraph.
+@@ 225
+item 2.3: Is there information on what the neighbours were notified of?
+@@ 226
+The second paragraph is about when notification may be omitted and whom the municipality may require to be notified, while the notification itself and the supporting material are in the first paragraph.
+@@ 227
+What is meant is probably Planning and Building Act § 21-3 first paragraph.
+@@ 228
+Planning and Building Act § 21-3 first paragraph
+@@ 229
+item 5.11: Have conditions given in the framework permit, pending another authority, been met?
+@@ 230
+Planning and Building Act § 21-5, first paragraph third sentence
+@@ 231
+The third sentence is about the municipality's duty to submit the case to other authorities, while a framework permit with reservations is in the second sentence.
+@@ 232
+What is meant is probably Planning and Building Act § 21-5 first paragraph second sentence.
+@@ 233
+Planning and Building Act § 21-5 first paragraph second sentence
+@@ 234
+item 5.4: Can a framework permit be given on conditions pending another authority?
+@@ 235
+Planning and Building Act § 21-5 first paragraph third sentence
+@@ 236
+item 5.5: Must further processing be postponed until a statement from the sector authority is available?
+@@ 237
+The second sentence is about giving a framework permit with reservations, while the power to wait with the decision is in the first sentence.
+@@ 238
+What is meant is probably Planning and Building Act § 21-5 first paragraph first sentence.
+@@ 239
+Planning and Building Act § 21-5 first paragraph first sentence
+@@ 240
+item 6.3: Has a road been constructed up to the property in accordance with the plan?
+@@ 241
+The Planning and Building Act § 6-4 is about central government land-use plans and has no letter g. It says nothing about a road up to the property.
+@@ 242
+7.3.2 Permit in case of special need, § 6
+@@ 243
+The authority may not be delegated to a municipal official.
+@@ 244
+The circular says that the authority under § 6 may not be delegated to an employee of the municipality. The regulations now place the authority with «the municipality» and have no such prohibition.
+@@ 245
+The municipality may be spending political consideration on cases that it can delegate.
+@@ 246
+The provision in the second paragraph on valuation proceedings gives a general reference to the rules in chapter 2 of the Valuation Procedure Act and a special provision on the costs of valuation proceedings.
+@@ 247
+The rule on valuation proceedings is now in the fifth paragraph of § 35, not in the second paragraph, and no longer refers to chapter 2 of the Valuation Procedure Act.
+@@ 248
+The reader does not find the rule where the circular points.
+@@ 249
+Refer to the fifth paragraph, and take out the mention of chapter 2 of the Valuation Procedure Act.
+@@ 250
+Regulations on employer's liability, Svalbard
+@@ 251
+decision as far as disability is concerned may, where relevant, be brought for further review before the Ministry of Social Affairs, which makes its decision after obtaining a statement from R.F.A.
+@@ 252
+The rule places the decision with «the Ministry of Social Affairs». That ministry no longer exists under that name. It is unclear which ministry has the task today.
+@@ 253
+Anyone who wants the case reviewed is given a name that is no longer in use, and must find out for themselves where the case belongs.
+@@ 254
+Lovdata lists the Ministry of Health and Care Services as responsible for the regulations, but cases on liability for occupational accidents otherwise come under the Ministry of Labour and Social Inclusion. The ministries must clarify who has the task, and correct the name.
+@@ 255
+the deceased can be regarded as their provider. Whether compensation is to be paid is decided in cases of doubt by the Ministry of Social Affairs.
+@@ 256
+Regulations on the sale etc. of bait
+@@ 257
+S/L Fiskernes Agnforsyning. The articles of association of S/L Fiskernes Agnforsyning shall be approved by the Ministry of Fisheries.
+@@ 258
+The rule uses the name «the Ministry of Fisheries». That name is no longer in use. The task probably lies with the Ministry of Trade, Industry and Fisheries today.
+@@ 259
+The Ministry of Fisheries may lay down further conditions for S/L Fiskernes Agnforsyning's exercise of the exclusive right to
+@@ 260
+The Ministry of Fisheries or whoever the Ministry authorises may grant exemptions from these provisions.
+@@ 261
+Regulations on first-aid equipment on ships
+@@ 262
+When special considerations so indicate, the Ministry of Social Affairs may decide that the regulations shall apply to vessels other than those mentioned in this section.
+@@ 263
+The rule uses the name «the Ministry of Social Affairs». That name is no longer in use. The task probably lies with the Ministry of Health and Care Services today.
+@@ 264
+What is meant is probably the Ministry of Health and Care Services. The Ministry should confirm this and correct the name.
+@@ 265
+The Ministry of Social Affairs may in special cases make exceptions from the regulations for individual vessels or for certain
+@@ 266
+Regulations on national insurance for prison inmates
+@@ 267
+may lead to benefit under these provisions, the institution concerned shall immediately report the injury to the National Insurance Administration through the Prison Board. The National Insurance Administration shall notify the local national insurance office at the injured person's place of residence.
+@@ 268
+The rule uses the name «the National Insurance Administration». That name is no longer in use. The task probably lies with the Directorate of Labour and Welfare today.
+@@ 269
+What is meant is probably the Directorate of Labour and Welfare. The Ministry should confirm this and correct the name.
+@@ 270
+The National Insurance Administration may issue further rules on the implementation of these provisions.
+@@ 271
+Regulations on mutual right of inspection etc.
+@@ 272
+The Ministry of Fisheries lays down instructions for the Norwegian inspectors who are to carry out inspection outside the fishery limit
+@@ 273
+Articles of association for the Fund for Fish Finding and Trials
+@@ 274
+The Fund is led by a board of 6 members, who are appointed by the Ministry of Fisheries.
+@@ 275
+The decisions may not be put into effect until they have been approved by the Ministry of Fisheries, unless otherwise decided by the Ministry of Fisheries under § 6.
+@@ 276
+The remuneration of the board is set by the Ministry of Consumer Affairs and Government Administration.
+@@ 277
+The rule uses the name «the Ministry of Consumer Affairs and Government Administration». That name is no longer in use.
+@@ 278
+The Ministry must decide who is to set the remuneration today, and correct the name.
+@@ 279
+Further rules on the activities of the Fund may be laid down by the Ministry of Fisheries.
+@@ 280
+The King's authority under § 4 of the Act of 17 December 1976 on the Economic Zone of Norway is delegated to the Ministry of Fisheries, which may also amend these regulations. The Director of Fisheries may by regulations issue supplementary
+@@ 281
+The Ministry of Fisheries is authorised to lay down:
+@@ 282
+Regulations on fishing in the waters of Svalbard
+@@ 283
+Regulations on wildlife management, Svalbard etc.
+@@ 284
+by the Ministry of Climate and Environment with the exception of the provisions on marine mammals, which are administered by the Ministry of Fisheries.
+@@ 285
+12, § 13, § 15, § 23a, § 27a and § 27b, with the exception of fees for valuation proceedings and appraisals held at a district sheriff's office or an enforcement officer's office or a police station with civil justice duties, are paid
+@@ 286
+The rule mentions proceedings at a «district sheriff's office» (lensmannskontor). Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 287
+Take out the exception that mentions the district sheriff's office. This has been adopted from 1 April 2027.
+@@ 288
+Collection of fees under the Court Fees Act for proceedings at a district sheriff's office or an enforcement officer's office or a police station with civil justice duties takes place
+@@ 289
+the superior is notified. A request from a police headquarters or a district sheriff for assistance from a district sheriff's office in another police district may be addressed directly to the district sheriff's office concerned. When the request for assistance involves the use of
+@@ 290
+The rule governs assistance between «district sheriff's offices» (lensmannskontor). Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 291
+7-4 third paragraph and § 7-5 second paragraph first sentence and in chapters 10 and 17 to 22 do not apply to the district sheriffs and the police station chiefs. § 18A-1, § 18A-2 and § 18A-4 nevertheless apply correspondingly to the district sheriffs and
+@@ 292
+The rule gives «the district sheriffs» (lensmennene) prosecuting authority in certain cases. Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 293
+The meaning is nevertheless clear, because the police station chiefs are in the same sentence.
+@@ 294
+Probably the words «the district sheriffs» can be deleted, since the police station chiefs are already there.
+@@ 295
+the district sheriffs and the police station chiefs
+@@ 296
+be registered as soon as possible in accordance with the rules in force, cf. § 2-1. A report of an offence that comes in to the district sheriff shall after registration be sent to the police headquarters for registration there. The person making the report shall on
+@@ 297
+The rule says what is to happen to a report of an offence that comes in to «the district sheriff» (lensmannen). Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 298
+Regulations on electrical installations, exploration drilling platform
+@@ 299
+In the Norwegian Petroleum Directorate's supervision of electrical installations and area classification on mobile installations that are used
+@@ 300
+The rule uses the name «the Norwegian Petroleum Directorate». That name is no longer in use.
+@@ 301
+The Ministry must decide whether the task lies with the Norwegian Offshore Directorate or the Norwegian Ocean Industry Authority, and correct the name.
+@@ 302
+Advance compensation for damage to fishing gear
+@@ 303
+The Ministry of Fisheries may on application pay advance compensation for damage to fishing gear, caused by
+@@ 304
+If the Ministry of Fisheries finds that the conditions for advance compensation are met, this is to be paid out by the Director of Fisheries.
+@@ 305
+The Ministry of Fisheries may waive a claim for repayment under § 5 when compensation is not obtained from the person who caused the damage.
+@@ 306
+3.All fisheries are subject to the guarantee scheme. The board may, with the approval of the Ministry of Fisheries, set different guarantee periods for particular fisheries or particular vessels if
+@@ 307
+As far as they are appropriate, the provisions in Part Three also apply to district sheriffs and sheriff's officers when carrying out other tasks assigned to the office of district sheriff.
+@@ 308
+The rule applies to «district sheriffs and sheriff's officers» (lensmenn og lensmannsbetjenter). Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 309
+Police: The police service, the district sheriff service, the Governor of Svalbard and the Coast Guard.
+@@ 310
+The rule counts «the district sheriff service» (lensmannsetaten) as part of the police. The Police Act no longer has district sheriffs or sheriff's districts; the country is divided into police districts and police station districts.
+@@ 311
+The meaning is clear, but the definition names a service that no longer exists.
+@@ 312
+Probably the words «the district sheriff service» can be deleted. The Ministry should confirm this.
+@@ 313
+this to the chief of police. The county governor is responsible for this enforcement in relation to officials in the district sheriff service.
+@@ 314
+The rule has a separate arrangement for officials in «the district sheriff service» (lensmannsetaten). Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 315
+is to be requested or given. Unless otherwise decided, requests for assistance between sheriff's districts in the same police district are decided by the district sheriff concerned. When time is short or the circumstances otherwise
+@@ 316
+The rule governs assistance between «sheriff's districts» (lensmannsdistrikter) and lets «the district sheriff» decide. Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 317
+The regulations apply to fees and other charges for Televerket's administrative and control activities concerning the processing of radio operator certificates
+@@ 318
+Televerket may issue supplementary provisions to these regulations and grant exemptions from them where special reasons
+@@ 319
+The Norwegian Coastal Administration, or whoever the Ministry of Fisheries and Coastal Affairs authorises, supervises that these regulations are complied with.
+@@ 320
+The rule uses the name «the Ministry of Fisheries and Coastal Affairs». That name is no longer in use.
+@@ 321
+Regulations on ex gratia compensation in the Armed Forces
+@@ 322
+personnel, except conscripts, a higher amount may be granted after obtaining consent from the Ministry of Government Administration.
+@@ 323
+The rule uses the name «the Ministry of Government Administration». That name is no longer in use. The task probably lies with the Ministry of Digitalisation and Public Governance today.
+@@ 324
+What is meant is probably the Ministry of Digitalisation and Public Governance. The Ministry must clarify who is to give the consent.
+@@ 325
+The Ministry of Fisheries and Coastal Affairs may amend these regulations and lay down further provisions that are necessary to achieve a
+@@ 326
+The rule uses the name «the Ministry of Fisheries and Coastal Affairs». That name is no longer in use. The task probably lies with the Ministry of Trade, Industry and Fisheries today.
+@@ 327
+The Ministry of Fisheries and Coastal Affairs
+@@ 328
+district sheriff, police station chief or police officer,
+@@ 329
+The list of who can confirm a signature mentions «district sheriff» (lensmann). Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 330
+The meaning is nevertheless clear, because police station chief and police officer are in the same list.
+@@ 331
+Probably the words «district sheriff» can be deleted, since police station chief and police officer are already in the list.
+@@ 332
+district sheriff, police station chief or police officer
+@@ 333
+police station chief or police officer
+@@ 334
+Regulations on anchoring in the Åsgard field
+@@ 335
+apply to 16 subsea installations distributed over three areas in the Åsgard field. The Norwegian Petroleum Directorate is given authority to set the final coordinates when these are available. The coordinates will
+@@ 336
+Within the area that will be finally determined by the Norwegian Petroleum Directorate, anchoring and fishing with bottom gear such as bottom trawls and Danish seines are prohibited.The installation's final
+@@ 337
+Regulations on input value for tax purposes
+@@ 338
+the owners of the operating assets concerned. A copy of the final determination is sent to the tax assessment authority concerned, cf. the Tax Assessment Act § 8-6.
+@@ 339
+The rule uses the name «tax assessment authority» (ligningsmyndighet). The law today uses the words the tax authorities.
+@@ 340
+apply correspondingly. In the event of such a reversal, NVE shall notify the owners of the operating asset and the tax assessment authorities concerned. If the incorrectly determined replacement value has been used as a basis in the tax assessment,
+@@ 341
+The rule uses the name «tax assessment authorities» (ligningsmyndigheter). The law today uses the words the tax authorities.
+@@ 342
+otherwise be carried out in accordance with the instructions in force at any time drawn up by the Ministry of Fisheries.
+@@ 343
+When there are special reasons, the Ministry of Fisheries or whoever the Ministry authorises may wholly or partly exempt from the fee under this section.
+@@ 344
+Regulations to the Act on the Register of Reporting Obligations of Enterprises
+@@ 345
+The Register of Reporting Obligations shall obtain a statement from the user group and inform the Ministry of Trade and Industry of the work on action plans and the user group's assessment of this work by the end
+@@ 346
+The rule uses the name «the Ministry of Trade and Industry». That name is no longer in use. The task probably lies with the Ministry of Trade, Industry and Fisheries today.
+@@ 347
+The Ministry of Trade and Industry
+@@ 348
+which ensures that proposals for necessary amendments to Acts are put forward. By further agreement with the Ministry of Trade and Industry, it may be left to this ministry to prepare and put forward a bill.
+@@ 349
+The Register of Reporting Obligations shall notify the Ministry of Trade and Industry when an exception from the prohibition on implementation has been reported.
+@@ 350
+The case shall be sent to the Ministry of Trade and Industry no later than five days after the Register of Reporting Obligations receives notice that the body collecting the information disagrees with
+@@ 351
+Amendments to the regulations may be made by the Ministry of Trade and Industry.
+@@ 352
+The Ministry of Trade and Industry shall submit the case to the coordination council as soon as possible after the case has been received in the Ministry of Trade
+@@ 353
+The coordination council shall be an advisory body for the Ministry of Trade and Industry in individual cases, cf. §§ 19 and 20. The coordination council shall have the following composition: The Ministry of Trade and
+@@ 354
+The Ministry of Trade and Industry shall appoint a user group with representatives from the business sector. The user group shall have a
+@@ 355
+Regulations on fishing in the Antarctic
+@@ 356
+The Ministry of Fisheries may by regulations issue further provisions on conditions for such a permit.
+@@ 357
+Regulations on product levy to the National Insurance scheme
+@@ 358
+10 per cent of the gross sales amount when a vessel itself processes the catch. The Ministry of Fisheries and Coastal Affairs determines what is defined as processed catch.
+@@ 359
+The Ministry of Fisheries and Coastal Affairs is given an annual report on the control activities.
+@@ 360
+(THL), or its regional and local bodies. Requests for ship repairs are addressed to the Ministry of Trade and Industry (NHD), or whoever the Ministry authorises.
+@@ 361
+and sends these through official channels to the Headquarters Defence Command, which puts forward coordinated needs to the Norwegian National Rail Administration. The Norwegian National Rail Administration, through its preparedness organisation, coordinates the deliveries to the Armed Forces.
+@@ 362
+The rule uses the name «the Norwegian National Rail Administration» (Jernbaneverket). Today's rules on the railway refer instead to Bane NOR SF and the Norwegian Railway Directorate.
+@@ 363
+The Ministry must decide whether the task lies with Bane NOR SF or the Norwegian Railway Directorate, and correct the name.
+@@ 364
+the Ministry of Trade and Industry;
+@@ 365
+The rule gives «the Ministry of Trade and Industry» a seat on the Coast Guard Council. The name is no longer in use. What is meant is probably the Ministry of Trade, Industry and Fisheries.
+@@ 366
+The Ministry of Trade and Industry and the Ministry of Fisheries have probably both become the Ministry of Trade, Industry and Fisheries. The Ministry must decide whether the council is to have one or two representatives from there.
+@@ 367
+the Ministry of Local Government and Regional Development;
+@@ 368
+The instructions give «the Ministry of Local Government and Regional Development» a seat on the Coast Guard Council. That name is no longer in use.
+@@ 369
+The Ministry's tasks from 1999 are today divided among several ministries, so the reader cannot know who is to have the seat.
+@@ 370
+The Ministry of Defence must decide which ministry is to have the seat today, and correct the name.
+@@ 371
+The rule gives «the Ministry of Fisheries» a seat on the Coast Guard Council. The name is no longer in use. What is meant is probably the Ministry of Trade, Industry and Fisheries.
+@@ 372
+The Ministry of Trade and Industry may issue further rules on trade that is to take place in special forms of sale and on trade in
+@@ 373
+Regulations on the business founder's examination
+@@ 374
+is also regarded as met for a person who has passed the examination in a specific education programme that has been approved by the Ministry of Trade and Industry as giving the required competence.
+@@ 375
+regularly by competent personnel. The necessary equipment shall be available for such control. The Ministry of Health and Social Affairs may issue supplementary regulations on requirements for, and control of, drinking water and drinking water installations that
+@@ 376
+The rule uses the name «the Ministry of Health and Social Affairs». That name is no longer in use. The task probably lies with the Ministry of Health and Care Services today.
+@@ 377
+The Ministry of Health and Social Affairs
+@@ 378
+With exceptions as laid down in § 5-30 second paragraph, there shall be means of stopping fans
+@@ 379
+§ 5-30 has only one paragraph, and it says only that § 5-10 applies. The exception for ventilation openings that are not to be capable of being closed is in § 5-10 second paragraph.
+@@ 380
+The reader does not find the exception directly at the place referred to.
+@@ 381
+It must be certified by the police/district sheriff or an insurance company when the damage occurred, what the damage consists of and its extent.
+@@ 382
+The rule requires certification from «the police/district sheriff» (politi/lensmann) or an insurance company. Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 383
+The meaning is nevertheless clear, because the police are in the same sentence.
+@@ 384
+Probably the words «district sheriff» can be deleted.
+@@ 385
+The Ministry of Fisheries decides in cases of doubt whether a product is subject to the duty to obtain an export permit
+@@ 386
+of goods etc. cf. § 1 first paragraph, between Norwegian scientific institutions approved by the Directorate for Nature Management and scientific institutions that are registered in a corresponding way abroad.
+@@ 387
+The rule uses the name «the Directorate for Nature Management». That name is no longer in use. The task probably lies with the Norwegian Environment Agency today.
+@@ 388
+three years from the day the period of validity of the export permit expires. The copy shall be sent to the Ministry of Fisheries for control if this is ordered.
+@@ 389
+The Ministry of Fisheries may in special cases grant exemptions from the provisions in the regulations. In the exemption it may
+@@ 390
+(4) The scheme is carried out by sending an application for a grant through the district sheriff or police at the place of residence to the tax office. The application is made once a year and shall be sent to the district sheriff or police
+@@ 391
+The rule says that the application is sent through «the district sheriff or police» (lensmann eller politi). Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 392
+Probably the words «district sheriff» can be deleted, in both places where they stand in the paragraph.
+@@ 393
+district sheriff or police at the place of residence
+@@ 394
+police at the place of residence
+@@ 395
+District sheriffs, the enforcement officers and police station chiefs with civil justice duties may as notary public confirm signatures on documents,
+@@ 396
+The rule gives «district sheriffs» (lensmenn) the right to confirm signatures and copies. Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 397
+The meaning is nevertheless clear, because the enforcement officers and the police station chiefs are in the same sentence.
+@@ 398
+Probably the words «District sheriffs» can be deleted, since the enforcement officers and police station chiefs are already there.
+@@ 399
+District sheriffs, the enforcement officers and police station chiefs
+@@ 400
+The enforcement officers and police station chiefs
+@@ 401
+A district sheriff, enforcement officer and police station chief with civil justice duties may delegate notarial authority to an official at
+@@ 402
+The rule lets a «district sheriff» (lensmann) delegate authority. Under the Police Act the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 403
+The meaning is nevertheless clear, because enforcement officer and police station chief are in the same sentence.
+@@ 404
+Probably the words «District sheriff» can be deleted, since enforcement officer and police station chief are already there.
+@@ 405
+District sheriff, enforcement officer and police station chief
+@@ 406
+Enforcement officer and police station chief
+@@ 407
+on Svalbard. As regards marine mammals, the administrative authority under these regulations is the Ministry of Fisheries and Coastal Affairs, the Directorate of Fisheries and the Governor of Svalbard.
+@@ 408
+Regulations to the language rules of the Sami Act
+@@ 409
+The rules in the Sami Act § 3-2, § 3-3 second paragraph, § 3-7 and § 3-11 also apply to the Directorate for Nature Management and to the University of Tromsø.
+@@ 410
+The rule says that the language rules in the Sami Act apply to «the Directorate for Nature Management». That name is no longer in use. What is meant is probably the Norwegian Environment Agency.
+@@ 411
+Regulations on transitional rules
+@@ 412
+When one of the parties lives abroad, the national insurance office may depart from the rules in the first paragraph third and fourth sentences, so that adjustment is made only
+@@ 413
+The rule uses the name «the national insurance office» (trygdekontoret). The Children Act today assigns cases on maintenance to the maintenance enforcement officer.
+@@ 414
+What is meant is probably the maintenance enforcement officer. The Ministry must decide whether the transitional rule is still needed.
+@@ 415
+The Ministry of Fisheries and Coastal Affairs enforces the provision in § 5. The Directorate of Fisheries enforces the provisions in § 1, § 2, § 4 to § 20,
+@@ 416
+The Ministry of Fisheries may limit the number of licences granted nationally, regionally and locally, to ensure that
+@@ 417
+Receipt for paid processing fee, cf. § 34.
+@@ 418
+The reference for the fee goes to the section on penalties. The rule on the processing fee is in § 35.
+@@ 419
+Regulations on grants for linguistic minority publications

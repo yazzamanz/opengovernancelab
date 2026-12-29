@@ -1,0 +1,584 @@
+@@ 0
+The support committee for minority-language publications is appointed by the Ministry of Culture and Church Affairs for four years at a time. The committee has five members. Three of the members are appointed on the proposal
+@@ 1
+The rule uses the name «Ministry of Culture and Church Affairs». That name is no longer in use. The task probably lies with the Ministry of Culture and Equality today.
+@@ 2
+The Ministry of Culture and Equality is probably meant. The Ministry should confirm this and correct the name.
+@@ 3
+Ministry of Culture and Church Affairs
+@@ 4
+right to carry out checks that the grant funds are used in accordance with the conditions. The Ministry of Culture and Church Affairs also has such a right to carry out checks.
+@@ 5
+The Climate and Pollution Agency may lay down further requirements for the content of the reporting.
+@@ 6
+The rule uses the name «Climate and Pollution Agency». That name is no longer in use. The task probably lies with the Norwegian Environment Agency today.
+@@ 7
+Climate and Pollution Agency
+@@ 8
+Regulations on benefit rights on Norwegian ships
+@@ 9
+shall be provided by an insurance company that has a licence to carry on such activity in Norway. The Ministry of Trade and Industry may, on application, permit the guarantee to be provided in whole or in part by others.
+@@ 10
+The Ministry of Trade and Industry or the party it authorises may require that documentation be presented that the necessary guarantee
+@@ 11
+Regulations on the keeping of a cash-for-care benefit register
+@@ 12
+The municipality has a duty to establish and keep a register for use by the national insurance offices in connection with checks of the calculation and payment of cash-for-care benefit under
+@@ 13
+The rule says that the municipality's register shall be used by «the national insurance offices». Today it is the Labour and Welfare Administration that checks the cash-for-care benefit.
+@@ 14
+The municipality must find out for itself to whom the register shall be given.
+@@ 15
+The Labour and Welfare Administration is probably meant. The Ministry should confirm this and correct the name.
+@@ 16
+Labour and Welfare Administration
+@@ 17
+must register for the next ordinary examination in the subject, cf. the provisions in § 22 no. 7
+@@ 18
+§ 22 no. 7 applies to other candidates and students who wish to improve their grade. Registration for those who have failed under § 26 third paragraph is set out in § 22 no. 6.
+@@ 19
+The student is sent to the wrong item, but the time limits are the same in both items.
+@@ 20
+«No. 7» should probably be corrected to «no. 6».
+@@ 21
+the maintenance enforcement officer may, regardless of the duty of confidentiality, demand necessary information from employers, tax assessment authorities and the Labour and Welfare Administration, and from insurance companies, banks and others that keep or
+@@ 22
+Skills Norway shall, at the request of the police, the Directorate of Immigration or the Immigration Appeals Board, give
+@@ 23
+The rule uses the name «Skills Norway». Under the Immigration Regulations it is today the Directorate for Higher Education and Skills that gives the same information.
+@@ 24
+The Directorate for Higher Education and Skills is probably meant. The Ministry should confirm this and correct the name.
+@@ 25
+SLF is responsible for the database as register controller.
+@@ 26
+§ 10 uses the abbreviation SLF (Norwegian Agricultural Authority) without explaining it, while § 8 of the same regulations says the Norwegian Agriculture Agency.
+@@ 27
+The reader cannot see from the regulations who is responsible for the database.
+@@ 28
+Write «the Norwegian Agriculture Agency» in both places in the section.
+@@ 29
+Energy Agency (IEA) asks Norway to contribute to an IEA-coordinated crisis management plan, the Ministry of Petroleum and Energy may, in consultation with the Ministry of Foreign Affairs, order that emergency stocks under these regulations be
+@@ 30
+is held as a remote hearing, participation shall preferably take place from a court, police headquarters, a rural police office or a lawyer's office. Participation may also take place from a hospital, nursing home, care home or
+@@ 31
+The rule mentions «rural police office» as a place for remote hearings. The Police Act no longer has rural police districts; the country is divided into police station districts.
+@@ 32
+The meaning is clear, but the rule points to a place that does not exist under that name.
+@@ 33
+Police station is probably meant. The Ministry should confirm this and correct the words. «Police headquarters» in the same sentence is also an old name.
+@@ 34
+(1) The Ministry of Trade and Industry may lay down amendments to the following provisions:
+@@ 35
+Regulations on the Aa Register
+@@ 36
+all cases the person who personally or through an agent pays remuneration that shall be reported to the tax assessment authorities. This also applies to work performed on Svalbard, Jan Mayen, the Norwegian dependencies and abroad
+@@ 37
+The rule uses the name «the tax assessment authorities». The Act today uses the term the tax authorities.
+@@ 38
+The Ministry of Culture and Church Affairs establishes an independent appeals board that is the appeals body for decisions made by
+@@ 39
+Regulations on clinical trials of medicinal products for human use
+@@ 40
+Act of 2 April 1993 no. 38 on the production and use of genetically modified mechanisms, etc.
+@@ 41
+The title of the Act is written incorrectly: «mechanisms» instead of «organisms».
+@@ 42
+It is probably a typing error. The meaning is nevertheless clear.
+@@ 43
+Correct «mechanisms» to «organisms».
+@@ 44
+arrangements shall be made for cooperation with, for example, the health and care service, the child welfare service and the public guardian's office, so that special needs can be attended to in a satisfactory manner by a competent authority.
+@@ 45
+The rule mentions «the public guardian's office». Today it is the county governor that is the local guardianship authority.
+@@ 46
+The county governor as guardianship authority is probably meant. The Ministry should confirm this and correct the name.
+@@ 47
+in the petroleum activities, unless otherwise specifically laid down by the Ministry of Labour by regulations or individual decision.
+@@ 48
+The rule uses the name «the Ministry of Labour». That name is no longer in use.
+@@ 49
+The Ministry must decide whether the task lies with the Ministry of Energy or the Ministry of Labour and Social Inclusion, and correct the name.
+@@ 50
+including the register of undertakings with central approval, cf. § 13-7
+@@ 51
+The reference for the register goes to the section on administrative fines. The register is set out in § 13-8.
+@@ 52
+Regulations on Jan Mayen nature reserve
+@@ 53
+The protection regulations with map shall be kept at the County Governor of Nordland, at the Directorate for Nature Management, at the Directorate for Cultural Heritage and at the Ministry of Climate and Environment.
+@@ 54
+guidelines for the implementation of such measures. The management plan shall be approved by the Directorate for Nature Management after consultation with the Directorate for Cultural Heritage.
+@@ 55
+Application and copy as mentioned in § 4 shall be submitted no later than five weeks before the competition is held.
+@@ 56
+The section refers to itself. The application and the copy to which the time limit applies are dealt with in § 3.
+@@ 57
+mentioned in § 4
+@@ 58
+mentioned in § 3
+@@ 59
+Regulations on remote hearings and remote examination
+@@ 60
+is held as a remote hearing, participation shall preferably take place from a court, police station, rural police office or from a prison. Participation may also take place from a hospital, nursing home, care home or
+@@ 61
+The words «rural police office» can probably be deleted, since police station is already there. The Ministry should confirm this.
+@@ 62
+is carried out as a remote examination, the examination should preferably take place from a court, police station, rural police office or from a prison. Examination may also take place from a hospital, nursing home, care home or home for the elderly
+@@ 63
+The rule mentions «rural police office» as a place for remote examination. The Police Act no longer has rural police districts; the country is divided into police station districts.
+@@ 64
+Regulations on predator-proof fences
+@@ 65
+The Directorate for Nature Management lays down requirements for predator-proof fences as a standard. The standard is given as an annex
+@@ 66
+The Ministry of the Environment may lay down conditions for use and re-use, the annual payments and the repayment between
+@@ 67
+The rule uses the name «the Ministry of the Environment». That name is no longer in use. The task probably lies with the Ministry of Local Government and Regional Development today.
+@@ 68
+the geographical infrastructure with assistance from a coordination group. The group is appointed by the Ministry of the Environment on the proposal of participating enterprises.
+@@ 69
+The Guardianship Regulations
+@@ 70
+the Penal Code § 208, § 321 to § 328
+@@ 71
+The list of offences that shall appear on the police certificate for guardians includes the Penal Code § 208. That section has been repealed, and breaches of trade secrets are now punished under a separate Act.
+@@ 72
+New cases concerning trade secrets are not on the list. Older judgments under § 208 are still covered.
+@@ 73
+The Ministry must decide whether the Trade Secrets Act § 9 shall be included in the list.
+@@ 74
+(Regulation (EU) No 748/2012) of 3 August 2012 on the continuing airworthiness of aircraft and aeronautical products, parts and appliances, and on the approval of organisations and personnel involved in these tasks
+@@ 75
+Regulation (EU) No 748/2012 is referred to by the title of Regulation (EU) No 1321/2014.
+@@ 76
+This creates doubt about which Regulation the regulations implement.
+@@ 77
+Insert the correct title of Regulation (EU) No 748/2012, which is about airworthiness and environmental certification.
+@@ 78
+Legal proceedings concerning the validity of decisions made by the Ministry of Local Government and Modernisation shall be brought within three months after notification of the decision has arrived.
+@@ 79
+The rule uses the name «the Ministry of Local Government and Modernisation». That name is no longer in use. The task probably lies with the Ministry of Digitalisation and Public Governance today.
+@@ 80
+The joint management shall be established within two years after the regulations have entered into force. The Directorate for Nature Management may in special cases extend the time limit(s).
+@@ 81
+with anadromous salmonids that have a set spawning stock target of more than 100 kg of female fish. The Directorate for Nature Management may in special cases grant exemption from the requirement of compulsory organisation in small river systems
+@@ 82
+The approval authority is the Norwegian Public Roads Administration, cf. Regulations of 5 July 2012 no. 817 on the approval of cars and trailers for cars § 9 first paragraph.
+@@ 83
+The section refers to the Car Regulations of 2012, which were repealed on 1 October 2022. The rule on the approval authority is now in the Car Regulations of 2022 § 2-1.
+@@ 84
+Refer to the Car Regulations of 2022, § 2-1 first paragraph.
+@@ 85
+Regulations of 5 July 2012 no. 817 on the approval of cars and trailers for cars § 9 first paragraph
+@@ 86
+Regulations of 28 June 2022 no. 1233 on the approval of cars and trailers for cars § 2-1 first paragraph
+@@ 87
+Proposed plan for remedial measures in the event of material irregularities, cf. § 5-6 first paragraph b)
+@@ 88
+§ 5-6 first paragraph has no letter b.
+@@ 89
+§ 5-6 second paragraph, which is about the plan, is probably meant.
+@@ 90
+§ 5-6 first paragraph b)
+@@ 91
+Regulations on an appeals scheme for municipalities
+@@ 92
+Decisions by the National Police Directorate on changes to the division into rural police districts and police station districts and the merger or closure of rural police offices or police stations may be appealed to
+@@ 93
+The rule gives municipalities a right of appeal against changes to «rural police districts and police station districts». Under the Police Act the country is today divided into police station districts, with a head of police station and an enforcement officer.
+@@ 94
+Only police station districts and police stations are probably meant. The Ministry should confirm this and correct the words.
+@@ 95
+Regulations on the duty to report and notify in connection with aviation
+@@ 96
+Regulation (EU) No 376/2004 of the European Parliament and of the Council
+@@ 97
+The year in the number of the Regulation is written incorrectly in one place: 376/2004 instead of 376/2014. The rest of the section and the Aviation Act have the correct number.
+@@ 98
+The National Appeals Body for the Health and Care Service (Helseklage)
+@@ 99
+The name of the appeals body is written incorrectly. The body is called the National Appeals Body for the Health Service.
+@@ 100
+Write «The National Appeals Body for the Health Service».
+@@ 101
+the health and care service
+@@ 102
+The section applies to e-money institutions, but says that the reply shall be given to «the payment institution». The sentence is the same as the one in § 2-4, which applies to payment institutions.
+@@ 103
+This is untidy, but the meaning is nevertheless clear.
+@@ 104
+Regulations on caseins and caseinates
+@@ 105
+prohibit the sale of milk products, as defined in § 2 letters a), b) and c)
+@@ 106
+The products in § 2 are numbered 1, 2 and 3, not with letters a, b and c.
+@@ 107
+The reference should be to § 2 nos. 1, 2 and 3.
+@@ 108
+§ 2 letters a), b) and c)
+@@ 109
+§ 2 nos. 1, 2 and 3
+@@ 110
+or training may be appointed temporarily for up to two years, with the possibility of an extension of one year. The Ministry of Local Government and Modernisation may issue further rules on the scope and content of the programme.
+@@ 111
+A doctor with a duty to notify under the Health Personnel Act § 36, the district court or the rural police chief shall send notification of death.
+@@ 112
+The rule gives «the rural police chief» a duty to notify deaths to the National Population Register. Under the Police Act the country is today divided into police station districts, with a head of police station and an enforcement officer.
+@@ 113
+The meaning is probably clear, but it is not stated who in the police has the duty to notify today.
+@@ 114
+The requirement in § 4-5 fifth paragraph of an electronic log does not apply
+@@ 115
+The requirement of a log is in § 4-5 fourth paragraph, not in the fifth paragraph.
+@@ 116
+Regulations on the processing of personal data
+@@ 117
+The King's authority under the Act on the processing of personal data is delegated to the Ministry of Local Government and Modernisation. The Ministry may also amend and repeal regulations on the processing of personal data as
+@@ 118
+The rule gives the King's authority under the Personal Data Act to «the Ministry of Local Government and Modernisation». That name is no longer in use.
+@@ 119
+The Ministry must decide who has the authority today, and correct the name.
+@@ 120
+§ 171 to § 173, § 208 to § 211, § 353
+@@ 121
+The list of offences that may lead to a member of the parish council being suspended includes the Penal Code § 208. That section has been repealed.
+@@ 122
+New cases concerning trade secrets are punished under a separate Act that is not on the list. § 209 to § 211 still apply.
+@@ 123
+The General Synod must decide whether the list shall begin with § 209, and whether the Trade Secrets Act § 9 shall be included.
+@@ 124
+tuition per week in Norwegian and in Norwegian culture and Norwegian values
+@@ 125
+§ 56 and § 60 use the old name for the tuition in reception centres.
+@@ 126
+The reader may wonder whether it is the same tuition. The meaning is probably clear.
+@@ 127
+Write «Norwegian and social studies». The same applies to § 60, if it is not intended for older information.
+@@ 128
+Norwegian and in Norwegian culture and Norwegian values
+@@ 129
+Norwegian and social studies
+@@ 130
+Any reference to Directive 98/97/EC (IVDD)
+@@ 131
+The number of the EU Directive is written incorrectly: 98/97 instead of 98/79. § 21 of the same regulations has the correct number.
+@@ 132
+disagrees with a negative assessment that the Norwegian Railway Authority has made in accordance with § 6-5 first paragraph letter b
+@@ 133
+§ 6-5 first paragraph has no letters. The error is in two places in the section.
+@@ 134
+§ 6-5 first paragraph third sentence, on what the Norwegian Railway Authority checks, is probably meant.
+@@ 135
+§ 6-5 first paragraph letter b
+@@ 136
+§ 6-5 first paragraph third sentence
+@@ 137
+any change in the circumstances stated in the first paragraph nos. 1 to 4 and 7 to 9
+@@ 138
+The list in the first paragraph has letters, not numbers.
+@@ 139
+First paragraph letters a to d and g to i are probably meant.
+@@ 140
+nos. 1 to 4 and 7 to 9
+@@ 141
+letters a to d and g to i
+@@ 142
+also make exceptions from the provision in § 6 first paragraph no. 5
+@@ 143
+The list in § 6 first paragraph has letters, not numbers.
+@@ 144
+§ 6 first paragraph letter e is probably meant.
+@@ 145
+They shall not draw up regulations, cf. § 22.
+@@ 146
+The reference goes to § 22 on reporting. The rule that private legal entities shall not make regulations is in § 18.
+@@ 147
+documentation of fee paid under the sixth paragraph
+@@ 148
+The fourth paragraph refers to the sixth paragraph for the fee. The sixth paragraph is about presenting the certificate of approval. The fee is in the seventh paragraph, and § 27 refers there.
+@@ 149
+The applicant does not find the fee rule where the section points. It is right below, so the reader can nevertheless find it.
+@@ 150
+The number of the Regulation is written incorrectly: 956/2012 instead of 965/2012. The first paragraph of the same section has the correct number.
+@@ 151
+Act of 19 June 2009 no. 101 on the acquisition and extraction of mineral resources (the Minerals Act)
+@@ 152
+The list mentions the old Minerals Act, which has been repealed and replaced by a new Act.
+@@ 153
+The list is out of date. The new Minerals Act § 9-2 itself says that the Expropriation Act applies, so the meaning is nevertheless clear.
+@@ 154
+Act of 20 June 2025 no. 107 is probably now meant. The Ministry should go through the whole list, because it also mentions other repealed Acts, such as the old Act on civil defence from 1953.
+@@ 155
+deduction limit reached in the limited partnership, cf. § 10-43 (4)
+@@ 156
+The reference goes to paragraph 4 of § 10-43, but the section has only one paragraph.
+@@ 157
+there are no circumstances as mentioned in § 66, a requirement of additional time has been laid down
+@@ 158
+A word is missing in the first paragraph letter c. The sentence does not link the two conditions on circumstances under § 66 and a requirement of additional time.
+@@ 159
+The condition for permanent residence becomes harder to read, but the meaning is probably that neither of them may be present.
+@@ 160
+«§ 66, or a requirement of additional time has been laid down» is probably meant.
+@@ 161
+§ 66, has been laid down
+@@ 162
+§ 66, or has been laid down
+@@ 163
+Goods that are re-exported or have been incorrectly declared
+@@ 164
+The heading promises a rule on incorrectly declared goods, but the section has no such rule.
+@@ 165
+The reader may think that incorrect declaration gives a right to a refund under this section.
+@@ 166
+Take out «or have been incorrectly declared» from the heading.
+@@ 167
+or have been incorrectly declared
+@@ 168
+(1) It shall be stated in the rules of the pension scheme, premium receipts and notifications to the tax assessment authorities that the documents concern an occupational pension scheme under this Act.
+@@ 169
+Obtain an overview of all business undertakings in Norway Identify registration units in connection with the allocation of organisation numbers. Keep an overview of basic data for each registration unit. Help to reduce the reporting obligations of the business sector.
+@@ 170
+Identify registration units in connection with the allocation of organisation numbers. Keep an overview of basic data for each registration unit. Help to reduce the reporting obligations of the business sector.
+@@ 171
+The purpose of grants for commercial and environmental measures in forestry is to stimulate increased value creation in forestry on the basis of regional and local priorities, while environmental values linked to biological diversity, landscape, outdoor recreation and cultural heritage in the forest are safeguarded and further developed.
+@@ 172
+Application for payment from the forest fund for various purposes
+@@ 173
+Payment from the forest fund and application for grants for ditching and fertilising
+@@ 174
+Application for grants for silviculture Claim for payment from the forest fund Settlement of afforestation
+@@ 175
+Ensure that no felling is carried out that may cause significant disadvantages for outdoor recreation, the natural environment, landscape, cultural heritage or water supply
+@@ 176
+Process applications for grants for thinning of forest
+@@ 177
+Ensure that the planning and building of roads for agricultural purposes takes place in a way that gives comprehensive solutions that are sound in agricultural terms, and that environmental values are taken into account
+@@ 178
+Process applications for grants for operations in areas where environmental qualities have been registered.
+@@ 179
+Statistics on the felling of roundwood Administration of the forest fund
+@@ 180
+Control of the acquisition of real property subject to concession. Make control easier when acquisitions of real property not subject to concession are registered in the land register
+@@ 181
+Ensure that the cultivation of new land takes place in a way that takes account of the natural and cultural landscape, including the consideration of biological diversity, cultural heritage and the landscape, while importance shall also be attached to ensuring good operational solutions.
+@@ 182
+Annual report on reindeer husbandry to the county governor. The report shall contain information on the number of reindeer in the siida share and owners of reindeer within the share, as well as information on siida affiliation.
+@@ 183
+The county governor's processing of applications for grants for siida shares and reindeer herding districts Payment of grants
+@@ 184
+To promote the natural and cultural heritage values in the cultural landscape of agriculture and reduce pollution from agriculture, beyond what can be expected through ordinary agricultural operations. The projects and measures shall be prioritised on the basis of local objectives and strategies.
+@@ 185
+Registration of application data that form the basis for payment of grants for joint facilities for fruit.
+@@ 186
+Registration of application data that form the basis for payment of relief worker grants in the event of illness, birth and death.
+@@ 187
+Supervisory work. Duty to notify the products, cf. Regulations on foods for particular groups
+@@ 188
+The form is used by undertakings that are to take on assignments concerning services to enterprises under the Anti-Money Laundering Act. The Financial Supervisory Authority assesses whether the undertaking meets the conditions for authorisation, and makes any decision on authorisation, cf. the Anti-Money Laundering Act.
+@@ 189
+The form gives NAV the information it needs to be able to grant wage subsidies.
+@@ 190
+Grant subsidies for a mentor
+@@ 191
+The county governor uses the information to process applications for grants for agricultural relief services, and to check that last year's grant has been used in line with its purpose. The Norwegian Agriculture Agency compiles statistics.
+@@ 192
+Basis for the collection of the research levy on plant products and honey.
+@@ 193
+Produce official statistics on course activities run by the adult education associations and calculation of state grants to adult education associations.
+@@ 194
+Basis for issuing permits under the Pollution Control Act
+@@ 195
+The Product Register is the authorities' central register of chemical substances and mixtures. It gives an overview of substances hazardous to health and the environment, and is used for health, safety and environment work, supervision and control, and development of regulations.
+@@ 196
+Obtain an overview of fish stock enhancement in the country
+@@ 197
+The purpose is to control taxidermy activities, to ensure that the taxidermist does not have other species or individual animals than those he has been given a permit to possess.
+@@ 198
+The emissions trading registry is an electronic register that puts into practice the rules for the Norwegian emissions trading system. The information collected shall be used to ensure that the allocation of CO2 allowances to enterprises subject to the allowance obligation, the transfer of CO2 allowances between accounts in the registry, the cancellation of CO2 allowances and the settlement of the allowance obligation take place in accordance with the rules (see part 3).
+@@ 199
+Provide compensation to affected livestock farmers whose herds suffer damage due to predators.
+@@ 200
+Collection of catch statistics from holders of fishing rights in rivers for salmon, sea trout and sea char.
+@@ 201
+To keep an overview of and control over authorised arms dealers' purchase and sale of ammunition and of firearms and weapon parts subject to control, as well as the lending of firearms subject to control
+@@ 202
+The Working Environment Act 4-6. The employer shall, in consultation with the employee, draw up a follow-up plan for return to work in connection with an accident, illness, strain or the like, unless this is clearly unnecessary. Work on the follow-up plan shall start as early as possible, and the plan shall have been drawn up at the latest when the employee has been wholly or partly absent from work for four weeks
+@@ 203
+Ensure that parties subject to the stockholding obligation comply with the obligation to hold stocks of petroleum products.
+@@ 204
+Calculate the stockholding obligation for petroleum products for relevant parties.
+@@ 205
+Supervision and analysis work
+@@ 206
+Supervision, analyses and international reporting
+@@ 207
+Supervision, analysis and international reporting
+@@ 208
+The form concerns notification/registration and, where relevant, application for approval of the keeping of animals and other activities involving animals, such as breeding, sale, display, exhibition, hiring out of animals, etc. Receive notification of changes to registered or approved keeping of animals.
+@@ 209
+The form is used by everyone who wishes to carry on activities subject to registration in the field of seed, such as seed trading, contract seed cleaning, gene bank, closed systems or breeding of the pre-basic class (seed).
+@@ 210
+Requirement laid down in regulations for weekly reporting of various information from aquaculture facilities with salmonids in the sea. The information is used for supervision, control and management.
+@@ 211
+Requirement laid down in regulations for monthly reporting of various information from aquaculture facilities with juvenile fish. The information is used for supervision, control and management.
+@@ 212
+The form shall be used by the enterprises for annual reporting of, among other things, water volumes and analysis results to the Norwegian Food Safety Authority.
+@@ 213
+A health certificate for the export of seafood is required by the authorities of the importing country and is issued by the Norwegian Food Safety Authority on application from the exporter. The form exists in different versions for different goods and countries. It confirms that the goods meet the requirements for import into the country.
+@@ 214
+Requirement laid down in regulations for registration or approval of enterprises that carry on the following activities: primary production fishing; primary production seaweed, kelp and other algae; ornamental ponds; transport of fish and molluscs to the first enterprise; transport of live aquatic animals; intermediate storage in capture-based aquaculture; feed barges and service equipment. The information is used for supervision, control and management.
+@@ 215
+Statistics on the production of flowers in greenhouses and in nurseries.
+@@ 216
+The information is included in statistics that show the energy and emissions balance in Norway.
+@@ 217
+Plan approval is in this case an assessment of the plans for a projected water supply system. The information registered by the enterprise is used so that the Norwegian Food Safety Authority has information about the water supply system. If the water supply system is subject to a duty of plan approval, the information is also used to assess whether good choices have been made in the planning phase, so that the Norwegian Food Safety Authority can, if necessary, correct the plans before work on the change/construction starts.
+@@ 218
+The information is used to have an overview of small water supply systems, and to be able to contact them when needed.
+@@ 219
+The Norwegian Food Safety Authority is told that establishments/changes for which plan approval has been applied for and granted have been completed.
+@@ 220
+The Norwegian Food Safety Authority needs up-to-date information about the enterprise to be able to carry out supervision.
+@@ 221
+The form is used to notify the Norwegian Food Safety Authority of incidents or suspected incidents that are subject to a duty to notify under rules administered by the Norwegian Food Safety Authority. When the Norwegian Food Safety Authority is notified of an incident, we assess whether an inspection or other follow-up of the enterprise shall be carried out
+@@ 222
+To produce a quarterly investment index for the retail trade.
+@@ 223
+In this form enterprises can register as a distributor, importer or producer of plant protection products. The requirement to register as a distributor applies both to professional products and to concentrated hobby products. There is no duty to register for distributors that only sell ready-to-use hobby products.
+@@ 224
+The form is used as a basis for official control of the occurrence of wild oats on an agricultural property where wild oats have previously been found, with a view to removing the property from a public register of agricultural properties with wild oats.
+@@ 225
+In the form, enterprises that are to export plants, plant material and other goods or objects for which the importing country requires a phytosanitary certificate can register. The Norwegian Food Safety Authority supervises exporters as part of the basis for issuing phytosanitary certificates for export and re-export.
+@@ 226
+The form is used to apply for approval to use the product designation "Sewage sludge-based fertiliser with special conditions of use".
+@@ 227
+Application for authorisation or licence as a veterinarian, fish health biologist or veterinary nurse
+@@ 228
+To verify that the stockholding obligation under the regulations is complied with.
+@@ 229
+To be able to produce good statistics on emissions to air of greenhouse gases, acidifying gases, ozone precursors, environmental toxins and particulate matter, we need to collect information on the quantity of medical nitrous oxide sold, the quantity of urea used for NOx reduction, the quantity of asphalt produced, gross production of coal and own energy consumption of coal, the number of cow-years in the Norwegian Dairy Herd Recording System and the percentage of all cow-years included in the Norwegian Dairy Herd Recording System.
+@@ 230
+The survey asks undertakings operating on Norwegian railway tracks for information on freight and passenger transport. The information is used for onward reporting to Eurostat under the EU's railway Regulation 2018/643 and to update key figures in the statistics for rail and public transport.
+@@ 231
+The survey asks undertakings operating on Norwegian railway tracks for information on freight and passenger transport. The information is used for onward reporting to Eurostat under the EU's railway Regulation 2018/643 and to update key figures in the statistics for public transport.
+@@ 232
+The Norwegian Food Safety Authority shall supervise the withdrawal of products on the market. This form shall be filled in by the enterprise that withdraws a food from the market on the basis of a health hazard or possible health hazard. By food we mean both food and drink.
+@@ 233
+Information on undertakings' production of green goods and services. These are goods and services that reduce the consumption of non-renewable natural resources or that protect the environment. We need information on - what is produced - sales revenue - exports - full-time equivalents or hours worked
+@@ 234
+Enrolment of new enterprises in the sample for the consumer price index
+@@ 235
+Agricultural properties where wild oats are found shall be registered in a public register. The Norwegian Food Safety Authority is responsible for the registration.
+@@ 236
+When starting the processing of applications for approval of plant varieties for inclusion in the Norwegian variety list
+@@ 237
+In the form, enterprises can register as an importer of plants, plant material, etc. that shall be accompanied by a phytosanitary certificate. The form is also used for enterprises that are to register as a reception inspector. A reception inspector means an enterprise that, by agreement with an importer, is to carry out reception checks of plants, plant material or other goods that shall be accompanied by a phytosanitary certificate.
+@@ 238
+The survey is intended to shed light on the actual use of plant protection products in various crops in Norwegian agriculture.
+@@ 239
+The survey is intended to shed light on the actual use of biological and chemical plant protection products in various crops in greenhouses.
+@@ 240
+The form is used to notify import consignments of plants and plant material, etc. that require a certificate. The notification shall be given before the consignment arrives.
+@@ 241
+This form shall be used to report information on medicinal products supplied and used for animals. There are two different types of use of this form: 1) to register the supply of prescribed medicinal products from pharmacies, pharmaceutical wholesalers, feed companies and medicated feed companies, and 2) to register the use of the medicinal products that have been supplied for use in one's own practice (applies to use on all animals except privately owned pets). The service requires you to use a sub-unit of the legal entity (business number). You bring up the sub-unit of the legal entity by ticking the box for Also show sub-unit (business) on the page for choosing the enterprise to be reported for.
+@@ 242
+Requirement laid down in regulations for notification to the Norwegian Food Safety Authority of the slaughter of fish in good time before the fish are taken up.
+@@ 243
+Processing of applications for approvals under the Regulations on the protection of animals during transport and related operations (Regulation (EC) No 1/2005).
+@@ 244
+Receipt and handling of notifiable listed cases of disease in terrestrial animals and aquatic animals, as well as plant pests.
+@@ 245
+On registration and on approval of enterprises that are subject to registration or approval for the start of activities that require this.
+@@ 246
+Enrolment of new businesses and undertakings in the Producer Price Index
+@@ 247
+The information is used to assess whether an exemption can be granted from the import ban in the Regulations on plant health.
+@@ 248
+The form is used to change existing information about the food enterprise. This form applies only to the business you are logged in as in Altinn.
+@@ 249
+The form "New food enterprise incl. food contact materials" is used to apply for approval of or to register a new type of activity in the food enterprise. This form applies only to the business you are logged in as in Altinn.
+@@ 250
+The requisition is submitted to the region of the Norwegian Food Safety Authority that supervises the facility where the egg products are produced (requisitioning region), with a copy to the certifying region. It is a condition for issuing certificates that the requisition has been approved by the region of the Norwegian Food Safety Authority where the product is produced. The consignment shall be available for inspection and satisfy relevant requirements under the Food Act and underlying rules, as well as import requirements from third countries. If the consignment is not available as stated, the exporter cannot count on certificates being issued.
+@@ 251
+Means of transport used for the international transport of specifically listed perishable foods shall be approved in accordance with the ATP Regulations. To be approved, the means of transport must meet specific requirements for technical equipment and insulating capacity for the cargo space used during the transport, and set temperature requirements. The means of transport must be tested at an approved test station before approval can be given.
+@@ 252
+The heading of the form is: "Emergency slaughter certificate" The emergency slaughter certificate documents the information from the animal owner, veterinarian and emergency slaughterer and is part of the food chain information that the official veterinarian (the Norwegian Food Safety Authority) at the slaughterhouse shall assess. The certificate shall accompany each animal into the slaughterhouse and all fields in the certificate must be filled in for the official veterinarian to be able to assess the carcass. The certificate is also a confirmation that the practising veterinarian considers the animal fit for human consumption. (Whether the carcass is approved is another matter. That can only be decided after a post-mortem inspection has been carried out). For more information see the Guide on emergency slaughter: https://www.mattilsynet.no/om_mattilsynet/gjeldende_regelverk/veiledere/veileder_om_nodslakt.42415/binary/Veileder%20om%20n%C3%B8dslakt
+@@ 253
+A health certificate for the export of live animals is required by the authorities of the importing country and is issued by the Norwegian Food Safety Authority on application from the exporter. The form exists in different versions for different goods and countries. It confirms that the animals meet the requirements for import into the country.
+@@ 254
+A health certificate for the export of germinal products is required by the authorities of the importing country and is issued by the Norwegian Food Safety Authority on application from the exporter. The form exists in different versions for different goods and countries. It confirms that the germinal products meet the requirements for import into the country.
+@@ 255
+A health certificate for the export of milk and dairy products is required by the authorities of the importing country and is issued by the Norwegian Food Safety Authority on application from the exporter. The form exists in different versions for different goods and countries. It confirms that the export consignment meets the requirements for import into the country.
+@@ 256
+A health certificate is required by the authorities of the importing country and is issued by the Norwegian Food Safety Authority on application from the exporter. The form exists in different versions for different goods and countries. It confirms that the animals meet the requirements for import into the country.
+@@ 257
+The form is used by the industry when ordering microbiological and heavy metal analysis at the Institute of Marine Research when the costs are to be covered by the Norwegian Food Safety Authority.
+@@ 258
+The Norwegian Food Safety Authority assesses whether a temporary permit can be given to use a plant protection product that is not normally approved in the crop in question. This is an exception that applies only in special cases.
+@@ 259
+You use this form to apply for approval or registration of an enterprise under the Regulations on animal by-products not intended for human consumption (the Animal By-Products Regulations), which introduce the main Regulation (EC) 1069/2009 and the implementing Regulation (EU) 142/2011 into Norwegian law. The enterprise is assigned an approval number or registration number, and is published in a list on the Norwegian Food Safety Authority's website. All applications for approval require case processing.
+@@ 260
+Enterprises that buy feed for Norway from the EEA (intra-EEA trade) or a third country (import) shall be registered as an importer in the Norwegian Food Safety Authority's supervision system (MATS). Both the importer and the first recipient of consignments shall be registered. Registration is done by the enterprise itself in the MATS self-service solution.
+@@ 261
+Enterprises that wish to trade animal by-products or derived products of category 1 or 2 from other EEA countries to Norway must first apply for and receive prior permission from the Norwegian Food Safety Authority. It is usually the trader or first recipient in Norway that applies for prior permission to bring them in. The Norwegian Food Safety Authority may either refuse, accept or set conditions for bringing them in. Enterprises that are given prior permission are registered by the Norwegian Food Safety Authority as a trader or another type of animal by-product enterprise, and are listed in the Norwegian Food Safety Authority's official list of registered and approved enterprises.
+@@ 262
+Form for application for import and/or use of animal by-products for research and teaching.
+@@ 263
+In the form, enterprises that wish to have phytosanitary certificates issued for plants, plant material and other goods or objects shall register information about the consignment. The information is part of the basis for the Norwegian Food Safety Authority's issue of phytosanitary certificates for export and re-export.
+@@ 264
+Notification of import of feed products from countries outside the EU/EEA shall be made in the Norwegian Food Safety Authority's form service. You must be registered as an importer to notify such imports.
+@@ 265
+Notification of import of animal by-products from countries outside the EU/EEA. To notify such imports, one must be registered as an importer of animal by-products.
+@@ 266
+We use the information collected to control the import of food contact materials of melamine and polyamide originating in or consigned from China and Hong Kong. This is a requirement from EU rules that Norway is obliged to comply with.
+@@ 267
+Importers of animal by-products shall apply for prior approval to be able to import goods.
+@@ 268
+Growers of molluscs, etc. that wish to harvest must use the form to apply for a permit.
+@@ 269
+If LA-MRSA is detected in these animal species, the Norwegian Food Safety Authority will take measures depending on which species is concerned.
+@@ 270
+Application for Extension of authorisation for a minor use of a plant protection product
+@@ 271
+The Norwegian Food Safety Authority uses the information to assess whether a minor use extension can be granted, that is, whether an already approved plant protection product can be used in other, «minor» areas of use.
+@@ 272
+To sell a plant protection product on the Norwegian market, the plant protection product must be approved by the Norwegian Food Safety Authority. This form is used to apply for approval of a plant protection product, renewal of a previously approved plant protection product or a change to an approval.
+@@ 273
+Adjuvants are products that are added to a tank mix with plant protection products to increase the effect of the plant protection product. Adjuvants shall be approved by the Norwegian Food Safety Authority before they can be sold on the Norwegian market.
+@@ 274
+This form is used to notify the import of foods.
+@@ 275
+To sell products with macro-organisms for biological control in Norway, the product must be approved by the Norwegian Food Safety Authority. The macro-organisms may, for example, be predatory mites, beneficial insects or beneficial nematodes. This form is used to apply for approval of a product with macro-organisms or renewal of a previously approved product.
+@@ 276
+This is a form used to change/add information in an already submitted form "Import of foods".
+@@ 277
+Plant protection products that are under development can be tested through trials. To carry out trials in Norway with plant protection products that are not yet approved, or with approved plant protection products in crops for which the plant protection product is not approved, one must apply for a temporary permit.
+@@ 278
+An importer of foods, both from the EEA and from a third country, shall be registered with the supervisory authority before the consignment is brought into the country.
+@@ 279
+The document shall be filled in by the importer, or the importer's representative, on the import of foods, feed, live animals, etc. that shall undergo border control at the first border crossing into the EEA.
+@@ 280
+Processing of applications for approval of conservation varieties
+@@ 281
+As an annex to an application for approval of a plant variety for inclusion in the Norwegian official variety list
+@@ 282
+Registration of a new importer of live animals, germinal products and live aquatic animals.
+@@ 283
+Form to be used to notify the import of live animals, germinal products and live aquatic animals.
+@@ 284
+Processing of applications for approval of traditional varieties of vegetables
+@@ 285
+The Register of Company Accounts uses the form for registration of annual accounts and as part of the annual accounts to document registered information.
+@@ 286
+Permit to move bees in the period 1 May to 10 October, in accordance with the rules for the fire blight zone and the control zone for fire blight.
+@@ 287
+This is submitted as a data file directly from the egg packing centre. The Norwegian Agriculture Agency uses the information to check the basis for the marketing levy on eggs that the egg packing centres collect from egg producers on behalf of the Agency. The same information is the basis for the research levy that the egg packing centre shall pay to the Agency for eggs it has bought from producers. The information is also the basis for checking the price support for eggs that the producer can be paid through a grant intermediary (egg packing centre).
+@@ 288
+Statistics concerning energy use in Norwegian manufacturing and mining. are collected under the authority of the Energy Act. In addition to publication of the statistics on Statistics Norway's own website (www.ssb.no), the information collected is used for a number of purposes: national accounts, energy accounts, energy balance, environmental statistics and reports
+@@ 289
+To have an overview of which enterprises are in operation.
+@@ 290
+To process the applications for exemption that come in
+@@ 291
+Obtain an overview of how audits of this type of undertaking are carried out. Collect statistics and check statutory requirements.

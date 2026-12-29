@@ -1,0 +1,646 @@
+@@ 0
+Submission of account information
+@@ 1
+The form shall be used by banks to submit account information for a given person or enterprise when the Norwegian Tax Administration requests information in connection with an audit case.
+@@ 2
+The a-melding is a monthly report to NAV, Statistics Norway (SSB) and the Norwegian Tax Administration on income, employment relationships and advance tax deductions, as well as employer's national insurance contributions and financial activities tax for the enterprise.
+@@ 3
+Reporting of the shareholder register statement
+@@ 4
+All Norwegian limited liability companies and public limited liability companies, as well as savings banks with equity certificates, shall each year submit a shareholder register statement to the Norwegian Tax Administration's shareholder register. The register gathers information on all events and transactions in the companies.
+@@ 5
+Reporting of gas sales
+@@ 6
+Companies that extract natural gas from the Norwegian continental shelf shall submit specified information on all realisation of natural gas that is liable to special tax under the Petroleum Taxation Act § 5.
+@@ 7
+Reporting of excise duty for registered enterprises
+@@ 8
+The form shall be used by enterprises that are to report excise duty.
+@@ 9
+Reporting to the assignment register
+@@ 10
+Used by clients to submit information on assignments and any sub-assignments, and by contractors to submit information on all employees who work on assignments in Norway or on the continental shelf, to the Norwegian Tax Administration's assignment register
+@@ 11
+Reporting to the currency register
+@@ 12
+Reporting of information on currency exchange and transfers of means of payment into and out of Norway to the Norwegian Tax Administration.
+@@ 13
+The service is used to submit petitions for execution and to communicate with the enforcement officer.
+@@ 14
+Deposits, loans and interest – reporting of third-party information
+@@ 15
+The form is used to report third-party information to the Norwegian Tax Administration. Banks, insurance companies and other companies that have money under management or carry on lending activities shall submit information on deposits, loans and interest.
+@@ 16
+The form is used by private individuals who want access under the Personal Data Act at the Norwegian Tax Administration. Private individuals can request access to personal data about themselves, their own child/children under the age of 18, or persons they act on behalf of (a power of attorney must be attached)
+@@ 17
+Access to rights packages
+@@ 18
+Access to rights packages for the Norwegian Tax Administration's APIs
+@@ 19
+International reporting (CRS/FATCA) – reporting of third-party information
+@@ 20
+The form is used to report third-party information to the Norwegian Tax Administration. Enterprises covered by the CRS/FATCA rules shall submit information on foreign account holders under the International reporting CRS/FATCA scheme.
+@@ 21
+Withholding tax on share dividends
+@@ 22
+The service is used by companies that make tax deductions to cover withholding tax on share dividends to foreign shareholders. The company submits a deduction report with the withholding tax they have deducted when paying out dividends. Amounts reported form the basis for the claim for payment of withholding tax.
+@@ 23
+Withholding tax on interest, royalties and lease payments (RF-1528)
+@@ 24
+The service is used by companies that are to pay withholding tax to report agreed payment of interest, royalties or lease income to a foreign company. The company submits a deduction report with the withholding tax they have deducted on payment to a parent company in a low-tax country. Amounts reported form the basis for the claim for payment of withholding tax.
+@@ 25
+Purchase of eggs from producers – reporting of third-party information
+@@ 26
+The form is used to report third-party information to the Norwegian Tax Administration. Traders who buy and sell eggs shall submit information on all trade with the producers.
+@@ 27
+Purchase of fruit, berries, potatoes and vegetables from producers – reporting of third-party information
+@@ 28
+The form is used to report third-party information to the Norwegian Tax Administration. Traders in agriculture and horticulture who buy and sell fruit, berries, potatoes and vegetables shall submit information on all trade with the producers.
+@@ 29
+Purchase of grain from producers – reporting of third-party information
+@@ 30
+The form is used to report third-party information to the Norwegian Tax Administration. Traders who buy and sell grain shall submit information on all trade with the producers.
+@@ 31
+Purchase of milk from producers – reporting of third-party information
+@@ 32
+The form is used to report third-party information to the Norwegian Tax Administration. Traders who buy and sell milk shall submit information on all trade with the producers.
+@@ 33
+Purchase of animals for slaughter from producers – reporting of third-party information
+@@ 34
+The form is used to report third-party information to the Norwegian Tax Administration. Traders who buy and sell animals for slaughter shall submit information on all trade with the producers.
+@@ 35
+Purchase of timber from producers – reporting of third-party information
+@@ 36
+The form is used to report third-party information to the Norwegian Tax Administration. Traders who buy and sell timber shall submit information on all trade with the producers.
+@@ 37
+Complaint or enquiry about set-off – the Collection Authority
+@@ 38
+The form is used to complain about, or send an enquiry about, a decision on set-off to the Collection Authority.
+@@ 39
+Complaint about an execution lien – the Collection Authority
+@@ 40
+The form is used to complain about an execution lien taken by the Collection Authority.
+@@ 41
+Complaint about attachment of earnings or the amount – the Collection Authority
+@@ 42
+The form is used to complain about a deduction imposed by the Collection Authority or to complain about the size of the deduction.
+@@ 43
+Complaint about a decision on value added tax or value added tax compensation
+@@ 44
+You shall use this service when you want to complain about a decision the enterprise has received on value added tax or value added tax compensation.
+@@ 45
+Form for contacting the Norwegian Tax Administration.
+@@ 46
+The service is used by everyone who has been notified of an audit. It covers submission of documents and files, and all correspondence about the audit case, including replies to letters, notice of changes and complaints about decisions on changes.
+@@ 47
+Checking of advance tax deductions
+@@ 48
+The service checks the a-melding reports to see whether employers make correct advance tax deductions, and sends a message to the employer if there are errors that the employer must correct.
+@@ 49
+Audit – Answering requests for third-party information
+@@ 50
+The service is used by everyone who has received notice to submit information about a customer or supplier. It covers submission of documents and files.
+@@ 51
+Claims and payments
+@@ 52
+Access to retrieve Claims and payments via a machine interface
+@@ 53
+Country-by-country reporting for large multinational groups
+@@ 54
+Large multinational groups with consolidated income of more than NOK 6.5 billion a year must report general information on their activity in all countries where they operate. The ultimate parent of the group shall submit a country-by-country report within 12 months after the end of the financial year.
+@@ 55
+Read letters about collection of value added tax or value added tax compensation – for general managers or private individuals
+@@ 56
+You shall use this service when you want to read letters the enterprise has received about collection of value added tax or value added tax compensation.
+@@ 57
+Read letters about collection of value added tax or value added tax compensation – for accountants or accounting staff
+@@ 58
+Life insurance – reporting of third-party information
+@@ 59
+The form is used to report third-party information to the Norwegian Tax Administration. Life insurance companies that offer endowment insurance not covered by the Fund Account scheme shall report information on life insurance and endowment insurance with a guaranteed return.
+@@ 60
+Report and pay one-off registration tax before conversion of a vehicle
+@@ 61
+The form is used to report and pay one-off registration tax before conversion of a vehicle.
+@@ 62
+Report of state aid under the Norwegian Tax Administration's aid schemes
+@@ 63
+The form is used to report third-party information to the Norwegian Tax Administration. Undertakings that receive aid in the form of tax and/or duty reductions must report this. The register shall help to make the information on state aid publicly available, and thus ensure a competitive internal market.
+@@ 64
+Report of change of use of a vehicle entitled to exemption
+@@ 65
+The form is used to report change of use of a vehicle entitled to exemption.
+@@ 66
+Message about new tasks linked to my page property.
+@@ 67
+My page for enterprises – Deadlines and tasks
+@@ 68
+Deadlines for the enterprise and tasks that must be carried out.
+@@ 69
+My page for enterprises – Claims and payment
+@@ 70
+Claims, payments, and payment agreements.
+@@ 71
+My page for enterprises – About the enterprise
+@@ 72
+Key information about the enterprise from the Central Coordinating Register for Legal Entities, number of employees, VAT registration status, contact information, roles in the enterprise and account information. Can change the preferred language for letters from the Norwegian Tax Administration.
+@@ 73
+My page for enterprises – Notifications
+@@ 74
+Notifications for enterprises.
+@@ 75
+My page for enterprises – The enterprise's cases
+@@ 76
+Cases the enterprise has under consideration at the Norwegian Tax Administration.
+@@ 77
+Set-off with use of credit balance
+@@ 78
+If you owe money to the public authorities, money you have to your credit may be used to pay down what you owe. This is called set-off. You receive a letter from us, which shows an overview of which claims are set off. If you still have money to your credit after the set-off, it is paid out to you.
+@@ 79
+Sale of raw fish – reporting of third-party information
+@@ 80
+The form is used to report third-party information to the Norwegian Tax Administration. Approved sales organisations for fish shall provide information on all sales of raw fish.
+@@ 81
+Look-up in the National Population Register for financial undertakings
+@@ 82
+The service is used by enterprises that have access to the National Population Register with the rights package «Financial undertakings», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 83
+Look-up in the National Population Register for public and private enterprises with a legal basis
+@@ 84
+The service is used by enterprises that have access to the National Population Register with the rights package «Public and private enterprises with a legal basis», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 85
+Look-up in the National Population Register for public enterprises without a legal basis
+@@ 86
+The service is used by enterprises that have access to the National Population Register with the rights package «Public enterprises without a legal basis», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 87
+Look-up in the National Population Register for the press
+@@ 88
+The service is used by enterprises that have access to the National Population Register with the rights package «Press», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 89
+Look-up in the National Population Register for the press without national population register identifier
+@@ 90
+The service is used by enterprises that have access to the National Population Register with the rights package «Press without national population register identifier», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 91
+Look-up in the National Population Register for private enterprises
+@@ 92
+The service is used by enterprises that have access to the National Population Register with the rights package «Private enterprises», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 93
+Look-up in the National Population Register for private enterprises without national population register identifier
+@@ 94
+The service is used by enterprises that have access to the National Population Register with the rights package «Private enterprises without national population register identifier», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 95
+Look-up in the National Population Register for private enterprises without a legal basis
+@@ 96
+The service is used by enterprises that have access to the National Population Register with the rights package «Private enterprises without a legal basis», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 97
+Look-up in the National Population Register for issuers of electronic identity credentials
+@@ 98
+The service is used by enterprises that have access to the National Population Register with the rights package «Issuers of electronic identity credentials», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 99
+Look-up in the National Population Register relationship to the Sámediggi electoral roll
+@@ 100
+The service is used by enterprises that have access to the National Population Register with the rights package «Relationship to the Sámediggi electoral roll», and that are to look up the register from the Norwegian Tax Administration's website.
+@@ 101
+Options in start-up companies and growth companies – reporting of third-party information
+@@ 102
+The form is used to report third-party information to the Norwegian Tax Administration. Start-up companies and growth companies that have an option scheme for employees in the income year shall submit information on options granted and exercised.
+@@ 103
+Surplus electricity – reporting of third-party information
+@@ 104
+The form is used to report third-party information to the Norwegian Tax Administration. Electricity suppliers that offer prosumer agreements under which surplus electricity is bought from private individuals shall report information on this.
+@@ 105
+Reporting of changed use of a dutiable product
+@@ 106
+The form shall be used by enterprises that are to report changed use of a dutiable product.
+@@ 107
+Reporting of duty-free diesel filled by mistake
+@@ 108
+The form shall be used for reporting duty-free diesel filled by mistake.
+@@ 109
+Register or change account number for payment of tax
+@@ 110
+The service gives access to register or change which account the Norwegian Tax Administration shall use for payments of tax refunds to you or the company you act on behalf of.
+@@ 111
+Register new information in the register of data providers
+@@ 112
+The form is used for registration, deregistration and change of contact information in the Norwegian Tax Administration's register of data providers for third-party information. All enterprises that submit third-party information or basis data can use the form.
+@@ 113
+Register a scrapping report in Vraksys
+@@ 114
+Vraksys is the Norwegian Tax Administration's electronic system in which approved vehicle collection sites register scrapping reports.
+@@ 115
+Register, change or delete in the Value Added Tax Register
+@@ 116
+You shall use this service when you want to register the enterprise in or delete it from the Value Added Tax Register, and when you want to change the information on the registration.
+@@ 117
+Registration of and access to collection assignments
+@@ 118
+Access to view and register collection assignments for clients against the Norwegian Tax Administration's APIs
+@@ 119
+Non-life insurance – reporting of third-party information
+@@ 120
+The form is used to report third-party information to the Norwegian Tax Administration. Insurance companies shall submit information on payments under non-life insurance policies.
+@@ 121
+Tax-free payments from public enterprises – reporting of third-party information
+@@ 122
+The form is used to report third-party information to the Norwegian Tax Administration. Public authorities and bodies that pay compensation, grants, contributions, social security, benefits etc. to individuals shall submit returns with information on the payments.
+@@ 123
+The service is used to order, view or change the tax deduction card and advance tax for a person.
+@@ 124
+Tax deduction cards for employers
+@@ 125
+The service is used to retrieve tax deduction cards for employees.
+@@ 126
+Confirmation of tax residence for private individuals and sole proprietorships (ENK)
+@@ 127
+A confirmation of tax residence (Certificate of Residence) can confirm residence under either Norwegian domestic law or a tax treaty with the country in question. This form is used in cases where you need a confirmation of tax residence to avoid double taxation. This may, for example, be because you have dual residence, issue invoices, receive dividends, receive royalties, work abroad or other things.
+@@ 128
+Tax assessment for a person
+@@ 129
+A tax assessment for a person is a decision from the Norwegian Tax Administration that shows what you have paid in tax for an income year, and whether you get money back or must pay more. The tax assessment is based on the tax return and any changes the Norwegian Tax Administration has made.
+@@ 130
+Tax assessment for a company
+@@ 131
+A tax assessment for a company is a decision from the Norwegian Tax Administration that shows what the company has paid in tax for the income year, and whether the company gets money back or must pay more. The tax assessment is based on the tax return and any changes the Norwegian Tax Administration has made.
+@@ 132
+Taxable customer dividends – reporting of third-party information
+@@ 133
+The form is used to report third-party information to the Norwegian Tax Administration. Banks, insurance companies and other companies that pay out customer dividends shall submit information on the amount paid.
+@@ 134
+Top-up tax - services linked to the Top-up Tax Act
+@@ 135
+The services cover reporting of all necessary information linked to the Top-up Tax Act, including submission of the tax return for top-up tax, the top-up tax information return (GIR) and notifications. They also include communication with the Norwegian Tax Administration and guidance to ensure compliance with acts and regulations.
+@@ 136
+Reply to letters about an audit of value added tax or value added tax compensation
+@@ 137
+You shall use this service when you want to reply to letters the enterprise has received about an audit of value added tax or value added tax compensation.
+@@ 138
+System suppliers' product declaration of cash register systems
+@@ 139
+A product declaration shall only be submitted by suppliers that offer cash register systems for sale, rental or loan to those with a bookkeeping obligation, either themselves or through dealers. Producers and importers are regarded as suppliers, as are dealers and others who adapt cash register systems for those with a bookkeeping obligation.
+@@ 140
+Application for alternative calculation of one-off registration tax
+@@ 141
+The form is used to apply for alternative calculation of one-off registration tax on the import of used vehicles, cash payment.
+@@ 142
+Application for daily settlement or monthly settlement
+@@ 143
+The form is used to apply for daily settlement or monthly settlement and to apply to change, reopen or end daily settlement or monthly settlement
+@@ 144
+Application for change of offsetting against benefit – the Collection Authority
+@@ 145
+The form is used to apply to the Collection Authority for a change of offsetting against a benefit.
+@@ 146
+The form is used by persons who want to apply for a change to or a stop in attachment of earnings (that is, deductions from pay, pension or other benefits)
+@@ 147
+The form is used to apply for exemption from or reduction of the one-off registration tax before first registration.
+@@ 148
+The form is used to apply for exemption from or repayment of the re-registration tax.
+@@ 149
+Application for exemption from joint and several liability
+@@ 150
+Exemption from joint and several liability can be applied for by enterprises or sole proprietorships that hire out or hire in employees. We can grant exemption from the date the application is received. Exemption can be granted for up to one year at a time, the first time for up to 6 months.
+@@ 151
+Application for a driving permit during a temporary stay in Norway
+@@ 152
+If you are staying in Norway temporarily, you can use a foreign-registered vehicle for up to two years. You must apply for a temporary driving permit for the second year.
+@@ 153
+Application for credit for one-off registration tax and application to change, reopen or end credit for one-off registration tax
+@@ 154
+The form is used to apply for credit for one-off registration tax and to apply to change, reopen or end credit for one-off registration tax
+@@ 155
+Application for temporary use of a foreign-registered vehicle
+@@ 156
+The forms are used to apply for temporary use of a foreign-registered vehicle in Norway.
+@@ 157
+Application for a temporary driving permit for a company car registered abroad
+@@ 158
+If you are going to use a foreign-registered company car in Norway, you must apply for a driving permit. The permit is granted for periods of up to 12 months, and you can only apply if your employer is established outside Norway.
+@@ 159
+Application for refund of one-off registration tax on export
+@@ 160
+The form is used to apply for a refund of one-off registration tax after export of a vehicle.
+@@ 161
+Application for refund of annual weight-based tax
+@@ 162
+The form is used to apply for a refund of annual weight-based tax.
+@@ 163
+Application for a tax deduction card for a foreign employee
+@@ 164
+The service is used by employers to apply for tax deduction cards for their foreign employees. This applies regardless of whether the employee already has a national identity number or D number.
+@@ 165
+Application for repayment of tax for private individuals and unregistered firms
+@@ 166
+The form is used to apply for repayment of excise duty and value added tax if you are a private individual or are applying for a firm that is not VAT-registered.
+@@ 167
+Application for access to National Population Register information
+@@ 168
+The form shall be used if the enterprise wants access or needs to change its access to the National Population Register. The form shall also be used by those who need to have their access to the National Population Register deleted. All enterprises with a Norwegian organisation number can use the form. The form cannot be used by private individuals.
+@@ 169
+Application for customs credit and application to change, reopen or end customs credit
+@@ 170
+The form is used to apply for customs credit and to apply to change, reopen or end customs credit
+@@ 171
+Application for an extended deadline for submitting the tax return for clients (RF-1113)
+@@ 172
+Accountants and auditors can apply for a 30-day extension for submitting tax returns on behalf of clients.
+@@ 173
+Application to be registered as liable to excise duty
+@@ 174
+The form shall be used by enterprises that are to apply to be registered as liable to excise duty.
+@@ 175
+Application/complaint about set-off against future maintenance – the Collection Authority
+@@ 176
+The form is used to apply to the Collection Authority for set-off against future maintenance or to complain to it about a decision on set-off against future maintenance.
+@@ 177
+Response on mandatory occupational pension, and complaint about decisions under the Mandatory Occupational Pensions Act
+@@ 178
+Submission of responses to advance notices or decisions, complaints about decisions, and additional information for complaints.
+@@ 179
+Access to tax lists for press organisations
+@@ 180
+Application form for access to tax lists and access to download tax list files.
+@@ 181
+Grants for scientific research or vocational training – reporting of third-party information
+@@ 182
+The form is used to report third-party information to the Norwegian Tax Administration. Pre-approved institutes shall submit information to the Norwegian Tax Administration on grants for scientific research or vocational training that entitle the giver to a deduction.
+@@ 183
+This service gives access to read reply letters from the Norwegian Tax Administration about third-party access to tax matters. The access cannot be delegated.
+@@ 184
+Coercive fine and administrative fine; decisions and complaints
+@@ 185
+Decisions or reminders received concerning coercive fines, and complaint forms submitted. Makes it possible to complain about coercive fines in decisions for failure to submit an excise duty return, shareholder register statement, third-party information, tax return/partnership return and missing pay information in the a-melding and in audit cases. Also makes it possible to complain about administrative fines in audit cases.
+@@ 186
+Maintenance – reporting of third-party information
+@@ 187
+The form is used to report third-party information to the Norwegian Tax Administration. The Collection Agency for maintenance and repayment claims shall submit information on the debt of persons liable to pay maintenance in connection with mandatory maintenance and other outstanding accounts with the collection agency.
+@@ 188
+Grants, compensation etc. paid within the primary industries – reporting of third-party information
+@@ 189
+The form is used to report third-party information to the Norwegian Tax Administration. Public bodies that pay certain compensation, grants, contributions, social security, benefits etc. to recipients who carry on a primary industry are obliged to provide information. The duty to provide information applies to amounts that have been paid in the income year and that are not reportable under another provision of the Tax Administration Act.
+@@ 190
+Execution decision for municipalities
+@@ 191
+For municipalities that make use of the special enforcement authority and make execution decisions.
+@@ 192
+Rental of real property from intermediary companies – reporting of third-party information
+@@ 193
+The form is used to report third-party information to the Norwegian Tax Administration. All enterprises that act as intermediaries for the rental of real property shall submit information on rental income. The same applies to enterprises that enter into contracts for the rental of real property on behalf of the landlord.
+@@ 194
+Printout of tax return and tax assessment
+@@ 195
+Form for ordering a printout of the tax return and tax assessment.
+@@ 196
+Securities funds – Extended access to read others' submissions and responses
+@@ 197
+This is an additional service that gives the user extended access to the data provider's submissions and responses. The service requires that the data provider already has "Securities funds – reporting of third-party information" for the enterprise, and it gives no access on its own. Some parties already have extended access and do not need this service. This applies to auditors, accountants registered in the Central Coordinating Register for Legal Entities, and persons or system users who have been delegated access to "Securities funds – reporting of third-party information" directly from the data provider.
+@@ 198
+Securities funds – reporting of third-party information
+@@ 199
+The service is used to report third-party information to the Norwegian Tax Administration. All enterprises that sell securities funds shall submit information on the customers' wealth, gains/losses and returns. They shall also submit information on securities fund history.
+@@ 200
+The service gives administrator access to Meldesystemet.
+@@ 201
+The service gives persons access to log in as an approver on behalf of the Directorate of Fisheries in Meldesystemet.
+@@ 202
+The service gives persons access to log in as an approver on behalf of the Institute of Marine Research in Meldesystemet.
+@@ 203
+The service gives persons access to log in as an approver on behalf of the Norwegian Offshore Directorate in Meldesystemet.
+@@ 204
+The service gives persons access to log in as a reporter on behalf of the Norwegian Offshore Directorate in Meldesystemet.
+@@ 205
+The service gives persons access to log in as a reporter on behalf of a company in Meldesystemet.
+@@ 206
+The service gives persons access to log in as a reporter without a legal basis on behalf of a company in Meldesystemet.
+@@ 207
+The service gives persons access to log in as a case officer on behalf of the Directorate of Fisheries in Meldesystemet.
+@@ 208
+The service gives persons access to log in as a case officer on behalf of the Institute of Marine Research in Meldesystemet.
+@@ 209
+The service gives persons access to log in as a case officer on behalf of the Norwegian Offshore Directorate in Meldesystemet.
+@@ 210
+On Din side (Your page) at vegvesen.no and in the Autosys vehicle industry solution, the enterprise can manage vehicles. To get access to the industry solution, the enterprise must meet certain requirements.
+@@ 211
+On Din side (Your page) at vegvesen.no you can manage vehicles you own. Enterprises give authorisation to users who are to manage vehicles that the enterprise owns.
+@@ 212
+Order trade plates
+@@ 213
+Order serial number plates in the Autosys vehicle industry solution
+@@ 214
+The Autosys vehicle industry solution is a solution for enterprises that sell new or used vehicles. In the solution, the enterprise can carry out changes of ownership, perform registration operations and order plates (number plates). To get access, the enterprise must enter into an agreement with the Norwegian Public Roads Administration and meet certain requirements.
+@@ 215
+Digital driving slip for annual trade plates
+@@ 216
+Autosys vehicle driving slip lets the enterprise create a digital driving slip for annual trade plates. An enterprise must apply to the Norwegian Public Roads Administration to be allocated annual trade plates.
+@@ 217
+With this mobile app, driving licences can be shown in digital format. In the mobile app you can also verify other people's driving licences by scanning a QR code; either as a private individual or on behalf of an organisation you have the right to represent.
+@@ 218
+Document repair of extensive damage to vehicles and find documentation reported earlier
+@@ 219
+This service gives access to document repair of extensive damage to vehicles and to search for what has earlier been reported as carried out at a workshop with approval as a damage repair workshop 02, motorcycle and moped workshop, and/or tractor workshop.
+@@ 220
+Subject specialist – theory tests - ETEORI
+@@ 221
+This service gives access to review and correct theory tests in ETEORI
+@@ 222
+First registration in the Autosys vehicle industry solution
+@@ 223
+Review application for workshop card for Digital tachograph
+@@ 224
+Shall be used by the responsible manager (or deputy) at the tachograph workshop for which a workshop card is applied for. The workshop is the card owner, and the responsible manager/deputy is responsible for ensuring that the workshop card is only used by a mechanic who meets the conditions for work on smart tachographs. The responsible manager (and any deputy) of the workshop must also be registered in the workshop register at the Norwegian Public Roads Administration to get access to this service.
+@@ 225
+Reporting of completed training for inspectors who carry out periodic vehicle inspection
+@@ 226
+This service gives access to report on students who have completed the necessary training for approval as an inspector for periodic inspection
+@@ 227
+Reporting of results after periodic inspection and OBFCM data, and follow-up of the inspection activity
+@@ 228
+This service gives access to report inspection results and OBFCM data, check which type of inspection is relevant for a vehicle and search for periodic inspections carried out earlier by an approved inspector at an approved inspection body.
+@@ 229
+Submission of inspection reports from roadside checks
+@@ 230
+This service makes it possible to sign off defects from roadside checks; it also makes it possible to search for inspection reports submitted earlier. The service requires that the workshop is approved, and that the user is the technical manager or deputy at a vehicle workshop or the professionally responsible person in an enterprise with a special work permit.
+@@ 231
+Vehicle look-up
+@@ 232
+Vehicle look-up with owner information at vegvesen.no. Look-ups can be made for both your own vehicles and other people's vehicles.
+@@ 233
+Vehicle look-up for payment
+@@ 234
+Vehicle look-ups and reports that require payment.
+@@ 235
+Vehicle overview
+@@ 236
+The vehicle overview on Din side (Your page) at vegvesen.no shows owned and leased vehicles. To make changes or place orders for the vehicles, the user must also have other individual services.
+@@ 237
+Inspection of roadworks warning
+@@ 238
+This service lets you view, and respond to, inspections of roadworks warning. The inspections must have been carried out by the sign authority in the Norwegian Public Roads Administration and concern roadworks warnings where the business is stated as "Contractor responsible for the roadworks warning"
+@@ 239
+Question developer – theory tests - ETEORI
+@@ 240
+This service gives access to develop new theory tests or revise theory tests in ETEORI
+@@ 241
+Driving licence look-up
+@@ 242
+With this service you can check other persons' driving licence information. There you can also check who has looked up your driving licence.
+@@ 243
+Translator – theory tests - ETEORI
+@@ 244
+This service gives access to translate texts in theory tests in ETEORI
+@@ 245
+Overview of available vehicles in the licence register
+@@ 246
+Norwegian transport operators can manage vehicles that the undertaking has at its disposal.
+@@ 247
+The service shall be used by everyone who offers parking on terms under the Parking Regulations. The service is used for first-time registration and when the parking areas are changed.
+@@ 248
+Pilot register for new structures and technology
+@@ 249
+Gives access to register, submit and follow up pilot projects for new structures, solutions, materials and technology in the road network. The role also gives access to upload documentation, receive notifications, submit status reports and final reports, and see access information and status for your own pilot projects in the Pilot register.
+@@ 250
+Test administrator – theory tests - ETEORI
+@@ 251
+This service gives access to carry out tasks as a test administrator in ETEORI
+@@ 252
+Register of parking permits for people with reduced mobility (the HC register)
+@@ 253
+The register of parking permits (hcreg) is a nationwide register of HC cards. The register shall give an overview of which municipal parking permits for people with reduced mobility are valid at any time.
+@@ 254
+Register annual weight-based tax
+@@ 255
+Registration of vehicles to a new owner in the Autosys vehicle industry solution
+@@ 256
+View agreement information on behalf of the enterprise
+@@ 257
+Agreements between an enterprise and the Norwegian Public Roads Administration.
+@@ 258
+View receipt for plate fitting fee
+@@ 259
+View receipt for plates
+@@ 260
+View receipt trade plates
+@@ 261
+Sign agreements on behalf of the enterprise
+@@ 262
+Agreements between an enterprise and the Norwegian Public Roads Administration
+@@ 263
+Apply for and order a company card for Digital tachograph
+@@ 264
+Shall be used by enterprises that have vehicles with a digital tachograph. The card is necessary to download and store data from vehicles. This covers information on driving carried out for the enterprise, and downloading shall be carried out regularly in line with the requirements in force. Driving and rest time data shall also be retrieved and stored from the driver cards of the enterprise's drivers.
+@@ 265
+Apply for approval of traffic signs
+@@ 266
+The service makes it possible for you to apply for approval of a sign and road marking plan, to put up traffic signs, service signs and business signs, and to change the speed limit along a road.
+@@ 267
+Apply for and manage approvals for a workshop or inspection body
+@@ 268
+This service gives access to apply for new approval as a workshop or inspection body, change the approval of a workshop or inspection body and report changes to the Norwegian Public Roads Administration.
+@@ 269
+Application for roadworks warning
+@@ 270
+Gives access to apply for a permit to warn of and secure work on and beside European, national and county roads (roadworks warning) at the Norwegian Public Roads Administration
+@@ 271
+Application for inspection and approval of a bridge
+@@ 272
+The service gives access to create, submit and follow up applications for inspection and approval of a bridge. The user can register information about the bridge and the project, upload necessary documentation, answer requests for additional information and follow the status of the case.
+@@ 273
+For you who work with registration, collection and checking of traffic data in the Norwegian Public Roads Administration, county authorities, municipalities and state-owned companies.
+@@ 274
+For you who need extended access to traffic data in the Norwegian Public Roads Administration, county authorities, municipalities and state-owned companies.
+@@ 275
+This service makes it possible for you to see traffic accidents with personal injury within 30 days on Norwegian roads. It gives more detailed information than what is publicly available on the Norwegian Public Roads Administration's websites; Trine and vegkart.no. A distinction is made between two different roles: Analyst The role gives access to both published and preliminary data on traffic accidents. Preliminary data cover accidents from the current year that have not yet been fully quality assured. Reporter The role gives access only to fully published data on traffic accidents. Accident data are published once a year, in May, and concern the preceding year. Access to protected information is limited out of consideration for privacy.
+@@ 276
+Norwegian transport operators gain insight into the undertaking's risk classification.
+@@ 277
+Transport licences
+@@ 278
+The service gives transport undertakings access to order and manage transport licences on behalf of the undertaking. Here the user can order Community licences for goods and passenger transport, national van licences, and report the loss of licence documents and order replacement licences Everyone who is to carry on goods and/or passenger transport by motor vehicle for remuneration must have a licence. A licence for goods transport by motor vehicle gives the holder the right to carry on goods transport by motor vehicle with or without a trailer with a permitted gross weight of more than 3,500 kg. This also applies to the national van licence and the international van licence for goods transport with a permitted gross weight between 2,500 kg and 3,500 kg. A licence for passenger transport by motor vehicle outside scheduled services (tour coach licence) gives the holder the right to carry on passenger transport outside scheduled services by motor vehicle registered with more than nine seats.
+@@ 279
+Vegportalen - platform for administration and publication of statutory road lists
+@@ 280
+This resource gives access to the service Vegportalen. Vegportalen is a platform for road owners to administer and publish statutory road lists, which are information on the road's permitted load class in summer and winter, permitted gross weight and length of vehicle combinations, and road groups for special transport. Road owners means all municipalities, county authorities and the state. Every month Vegportalen sends adopted regulations to Lovdata, which publishes them.
+@@ 281
+The solution offers four central functions. Enterprises get an overview of declarations they themselves have submitted to Norwegian Customs. An enterprise can give other parties access to see its own declarations. The purpose is to make it possible for authorised parties to link these declarations to their own. Enterprises can see declarations they have been given access to by others, and use these in their own links. Parties can establish links between declarations they have submitted themselves and declarations they have been given access to by others.
+@@ 282
+Register the enterprise to get a Norwegian identification number (CBAM)
+@@ 283
+All enterprises that are to import CBAM goods into Norway from countries outside the EEA from 1 January 2027 must register with Norwegian Customs and get a Norwegian identification number. A representative of the enterprise registers the enterprise by filling in the form. Information about the enterprise is retrieved automatically from the Central Coordinating Register for Legal Entities and shared with the EU. When the registration has been processed, the enterprise is allocated a Norwegian identification number. This shall be used when importing CBAM goods into Norway from countries outside the EEA.
+@@ 284
+System for registering information about kindergartens in Norway.
+@@ 285
+Innsamling (Collection) is used to collect data from grant recipients as a basis for calculating grants. The service is available from Tavla.
+@@ 286
+Udir's statistics bank contains statistics for kindergartens, primary and lower secondary school, upper secondary education and vocational education and training. The authorisation for this individual service gives kindergarten heads and kindergarten owners access to kindergarten data for their kindergartens, including results from the Parent Survey in kindergartens and BASIL.
+@@ 287
+Udir's statistics bank contains statistics for kindergartens, primary and lower secondary school, upper secondary education and vocational education and training. The authorisation for this individual service gives kindergarten authorities access to kindergarten data for private and public kindergartens in the municipality or city district.
+@@ 288
+Statistics bank – Training office
+@@ 289
+Udir's statistics bank contains statistics for kindergartens, primary and lower secondary school, upper secondary education and vocational education and training. The authorisation for this individual service gives training offices access to results from the Apprentice Survey.
+@@ 290
+Udir's statistics bank contains statistics for kindergartens, primary and lower secondary school, upper secondary education and vocational education and training. The authorisation for this individual service gives school leaders and school owners access to school data for their units, including results from the Pupil Survey and the Apprentice Survey (does not apply to training offices), as well as statistics on marks, primary and lower secondary school points and GSI.
+@@ 291
+Supervision – Read and write access
+@@ 292
+Solution for following supervision of private schools and financial supervision of private kindergartens.
+@@ 293
+Solution for following supervision for private schools and financial supervision of private kindergartens.
+@@ 294
+UDI - Visa (sponsor and invitation)
+@@ 295
+Contact person who is authorised to act as sponsor on behalf of the enterprise. This is in connection with an application for a visitor's visa to Norway and Schengen.
+@@ 296
+The Central Coordinating Register for Legal Entities - Access to role information from data.brreg.no
+@@ 297
+API for retrieving role information
+@@ 298
+Register of Beneficial Owners - Higher education institution
+@@ 299
+Access-controlled API for the Register of Beneficial Owners
+@@ 300
+Altinn API: Retrieve and read messages in inbox
+@@ 301
+Altinn API: Create and send forms
+@@ 302
+Altinn API: Create, list and delete enterprise users
+@@ 303
+Delegation scheme for Altinn Authorisation PDP API
+@@ 304
+Delegation scheme for Altinn Authorisation Service owner API: Authorized Parties
+@@ 305
+Altinn service owner API: Access requests
+@@ 306
+Data.norge.no: Retrieval of concepts from the enterprise's concept catalogue in the registration solution
+@@ 307
+API access to retrieve all the enterprise's concepts that are in the registration solution of data.norge.no, including internal fields and regardless of publication status.
+@@ 308
+Delegate the right to send DPI messages on behalf of the enterprise
+@@ 309
+KRR - Delegate on-behalf-of right
+@@ 310
+Administration of who shall be delegated the right to make look-ups in KRR on behalf of the enterprise
+@@ 311
+Download of the register of lawyers from data.altinn.no
+@@ 312
+API access to download the complete register of lawyers
+@@ 313
+Look-up in the register of lawyers via data.altinn.no
+@@ 314
+Gives access to look-ups in the register of lawyers
+@@ 315
+Access to administer consent requests and consent tokens
+@@ 316
+DFØ - Employees Payroll
+@@ 317
+DFØ - Employees in SAP
+@@ 318
+DFØ - Concept values in U4ERP
+@@ 319
+DFØ - Users in Accounting
+@@ 320
+DFØ - Data platform in Accounting
+@@ 321
+DFØ - Delegation of Customers in Accounting
+@@ 322
+DFØ - Delegation of transactions scope

@@ -1,0 +1,311 @@
+@@ 0 § 137
+# The master's authority
+The master has, in the capacity of master, authority to enter into contracts on behalf of the shipowner concerning the preservation of the ship or the performance of the voyage, and to conclude agreements to carry goods on the voyage, or passengers if the ship is intended for that purpose. The master may also act as claimant in cases concerning the ship. In cases concerning the ship, the master may receive service of documents and notices on behalf of the owner of the ship and the shipowner, in so far as this will not be contrary to Norway's obligations under international law.
+The master of a fishing or catching vessel may not, without special authority, conclude agreements on supplying the vessel with items that concern only the fishing or catching, such as nets, lines, bait, ice, salt and barrels. If the vessel's gross tonnage does not exceed 300 tonnage units/register tons, nor may the master, without special authority, procure fuel for the ship's machinery for the shipowner's account when the ship is within the borders of the realm.
+If money is needed for purposes as mentioned in the first paragraph, and the shipowner's orders cannot be awaited, the master shall seek to have it provided in the best manner. The master may then, according to the circumstances, raise a loan or pledge or sell some of the shipowner's goods or, in an emergency, pledge or sell some of the cargo. If this has been done without necessity, the agreement is nevertheless binding if the third party was in good faith.
+@@ 1 § 138
+# Care of the cargo, etc.
+The master shall, on behalf of the shipowner, take care of the cargo and in general safeguard the interests of the cargo owner. For this purpose the master may, without special authority, enter into agreements and act as claimant in accordance with the rules in § 266, cf. § 339.
+@@ 2 § 139
+# Obligations entered into on behalf of the shipowner or the cargo owner
+The master is not personally liable for the obligations that the master, in the capacity of master, enters into on behalf of the shipowner or the cargo owner.
+@@ 3 § 140
+# Liability for compensation
+The master is obliged to compensate damage that the master causes by fault or neglect in the service, in accordance with the rules on compensation in force, cf. the Compensatory Damages Act § 2-3.
+@@ 4 § 141
+# Duty to render accounts
+The master is obliged to render accounts as often as the shipowner requires it.
+In the accounts the master shall credit the shipowner with any special remuneration received from anyone with whom the master has had dealings in the capacity of master.
+@@ 5 § 142
+# Repatriation of seafarers, etc.
+The master is obliged to take along seafarers whom it is incumbent on the consul to have sent home, to the place of destination or a port at which the ship calls during the voyage, though only in such numbers and on such conditions as the King lays down. The master is obliged, without remuneration and when it does not cause inconvenience, to take along urns with the ashes and the personal effects left by seafarers who at their death were Norwegian nationals or were resident in Norway.
+Subject to reciprocity, the King may extend these provisions to apply also to foreign seafarers (their urns and effects) who do not come under the first paragraph.
+@@ 6 § 143
+# Influence of alcohol, etc.
+No one may conduct or attempt to conduct a ship that has a maximum length of 15 metres or more,
+1. with an alcohol concentration in the blood greater than 0.2 per mille, or an amount of alcohol in the body that may lead to so great an alcohol concentration in the blood,
+2. with a greater alcohol concentration in the breath than 0.1 milligrams per litre of air, or
+3. under the influence of an intoxicating or narcotic substance other than alcohol.
+A mistake as to the level of the alcohol concentration does not exempt from punishment. The prohibition applies correspondingly to a person who performs or attempts to perform service that is of material importance to safety at sea, including as a pilot.
+A person to whom the prohibition in the first paragraph applies must not consume alcohol or take any other intoxicating or narcotic substance during the first six hours after the service has ended, when the person concerned understands or must understand that there may be a police investigation because of the performance of the service. This prohibition nevertheless does not apply after a blood sample or breath sample has been taken, or the police have decided that such a sample shall not be taken.
+A person who intentionally or negligently contravenes this provision is punished by fines or by imprisonment for up to 1 year.
+@@ 7 § 144
+# Compulsory abstinence
+A person who conducts
+1. a ship that has a maximum length of 15 metres or more and that is used commercially, or
+2. a small craft that is covered by the prohibition in the Act of 26 June 1998 no. 47 on recreational and small craft § 33 first paragraph and that is used for the commercial transport of passengers,
+must not consume alcohol or any other intoxicating or narcotic substance during hours of service. The prohibition applies correspondingly to a person who performs or attempts to perform service that is of material importance to safety at sea, including a pilot.
+The prohibition also applies for a period of 8 hours before the service begins.
+A person who intentionally or negligently contravenes this provision is punished by fines or by imprisonment for up to 1 year.
+@@ 8 § 145
+# Alcohol test, breath sample, blood sample
+The police may carry out an alcohol test (preliminary breath test) on a person
+1. who there is reason to believe has contravened the provisions in §§ 143 and 144;
+2. who, with or without fault of their own, is involved in an accident;
+3. when it is required as part of the control of shipping traffic.
+If the result of the alcohol test or other circumstances give reason to believe that the provisions in §§ 143 or 144 have been contravened, the police may present the person concerned for a breath sample, blood sample and clinical medical examination in order to seek to establish the influence. Such presentation shall as a general rule take place in the case of a person who refuses to cooperate in an alcohol test.
+A breath sample is taken by the police. A blood sample may be taken by a doctor, a publicly authorised nurse or a biomedical laboratory scientist. A clinical medical examination is carried out when there is suspicion of influence of substances other than alcohol or when other special reasons so indicate.
+The King issues further provisions on examinations as mentioned in this section.
+@@ 9 § 151
+# The shipowner's liability for others
+The shipowner is liable for damage caused by fault or neglect in the service on the part of the master, crew, pilot, tug or others who perform work in the service of the ship.
+A shipowner who is liable under the first paragraph may claim reimbursement of what has been paid from the person who caused the damage. The rules of legislation on the possibility of reducing the liability of the person causing damage towards the injured party nevertheless apply correspondingly to the shipowner's claim.
+@@ 10 § 152
+# Nuclear damage
+The provisions in this Act entail no change in what is or will be laid down in special legislation on liability for nuclear damage.
+@@ 11 § 161
+# Collision as a result of fault on one or both sides
+When damage to ship, goods or person is caused by a collision between ships, and the fault lies on one side alone, the party at fault shall compensate the damage.
+If there is fault on both sides, each of the parties at fault shall compensate the damage in proportion to the faults committed on each side. If the circumstances give no support for an apportionment in a particular proportion, the damage is divided equally.
+Each of the parties at fault is liable only for the part of the compensation that falls on the party concerned. In the case of personal injury, the parties at fault are nevertheless jointly and severally liable.
+If anyone has had to pay more than the part of the compensation that falls on the party concerned, the excess may be claimed back from the other party at fault. Against such a recourse claim the other party may invoke the right to exemption from or limitation of liability to which that party would have been entitled in relation to the injured party by virtue of the law that applies to the relationship between that party and the injured party, or by virtue of a valid contractual reservation. A reservation may nevertheless not be invoked to the extent that it exempts from or limits the liability beyond what would follow from chapters 13, 14 and 15 or corresponding rules in foreign law that may apply in the relationship with the injured party.
+In assessing the question of fault, the court shall in particular take into consideration whether or not there was time for deliberation.
+@@ 12 § 162
+# Collision as a result of an accidental event
+If the collision is a result of an accidental event, or if it cannot be shown that it was caused by fault on any of the sides, each ship bears its own damage.
+@@ 13 § 163
+# Collision without ships striking each other
+What is laid down in this Act on collision between ships also applies when a ship, by its manoeuvring or in a similar manner, causes damage to another ship or to persons or goods on board without a collision between the ships having taken place.
+@@ 14 § 164
+# Duty to render assistance, etc.
+When ships collide, it is incumbent on each of the masters, in so far as it can be done without particular danger to their own ship, its crew and passengers, to render the other ship and its crew and passengers all the help that is possible and necessary to save them from the danger that has arisen from the collision. It is furthermore incumbent on the masters to state to the other the name and home port of their own ship and the place or port from which the ship comes, and the place or port to which it is going. The same duties are incumbent on a master when that master's ship collides with a boat.
+@@ 15 § 171
+# Persons entitled to limitation of liability
+The shipowner, the owner of the ship, the charterer or the manager may limit their liability in accordance with the rules in this chapter. The same applies to anyone who renders services in direct connection with salvage, including measures as mentioned in § 172 first paragraph no. 4 and § 172a first paragraph.
+If liability is asserted against someone for whom the shipowner or others mentioned in the first paragraph are responsible, that person also has the right to limitation.
+A person who has insured liability for claims subject to limitation has the same right to limitation as the insured party.
+@@ 16 § 172
+# Limitation of claims arising from personal injury or damage to property, delay, etc. under the rules in the London Convention 1976 on limitation of maritime claims, as amended by the 1996 Protocol
+The right to limitation of liability under § 175 applies, regardless of the basis of the liability, to claims arising from
+1. loss of life or injury to a person (personal injury) or loss of or damage to property (property damage), if the damage arose on board or in direct connection with the operation of the ship or with salvage;
+2. damage resulting from delay in the carriage by sea of goods, passengers or their luggage;
+3. other damage if it is caused by infringement of a non-contractual right, and arose in direct connection with the operation of the ship or with salvage;
+4. measures taken to avert or limit loss for which the liability would have been limited under this provision, and loss caused by such measures.
+If the liable party may assert a counterclaim, and the claim and counterclaim arose from the same incident, limitation may be claimed only for the part of the claim that exceeds the counterclaim.
+When the ship's tonnage is 300 tons or less, claims of the kind mentioned in § 172a are also covered by this provision.
+@@ 17 § 172a
+# Limitation of claims arising from clean-up measures after maritime accidents, etc.
+When the ship's tonnage is over 300 tons, the right to limitation of liability under § 175a applies, regardless of the basis of the liability, to claims arising from:
+1. the raising, removal, destruction or rendering harmless of a ship that has sunk, been stranded, abandoned or become a wreck, and everything that is or has been on board the ship;
+2. the removal, destruction or rendering harmless of the ship's cargo;
+3. measures taken to avert or limit loss for which the liability would have been limited under this provision, and loss caused by such measures.
+§ 172 second paragraph applies correspondingly
+@@ 18 § 173
+# Claims excepted from limitation
+The right to limitation of liability does not apply to:
+1. claims for salvage reward, including special compensation under § 449, general average contributions or remuneration under a contract concerning measures as mentioned in § 172 first paragraph no. 4 or § 172a first paragraph;
+2. claims arising from oil pollution of the kind mentioned in §§ 191 and 207;
+3. claims subject to an international convention or national law that regulates or prohibits limitation of liability for nuclear damage;
+4. claims arising from nuclear damage caused by a nuclear-powered ship;
+5. claims arising from injury or damage suffered by an employee who is covered by § 171 second paragraph and whose duties are connected with the operation of the ship or with salvage;
+6. claims for interest and legal costs.
+@@ 19 § 174
+# Conduct barring limitation
+A liable party may not limit their liability if it is proved that the liable party personally caused the loss with intent or by gross negligence and with the understanding that such loss would probably arise.
+@@ 20 § 175
+# The limits of liability for claims covered by § 172
+For claims covered by § 172, the following limits of liability apply:
+1. For claims arising from personal injury caused to the ship's own passengers, the limit of liability is 250,000 SDR multiplied by the number of passengers that the ship is permitted to carry according to its certificate.
+2. For other claims arising from personal injury, the limit of liability is 3,020,000 SDR. For ships with a tonnage of more than 2,000 tons, the limit of liability is increased as follows:
+for each ton from 2,001 to 30,000 tons, by 1,208 SDR,
+for each ton from 30,001 to 70,000 tons, by 906 SDR, and
+for each ton over 70,000 tons, by 604 SDR.
+3. The limit of liability for all other claims, and for the uncovered remainder of claims as mentioned in no. 2, is 1,510,000 SDR. For ships with a tonnage of more than 2,000 tons, the limit of liability is increased as follows:
+for each ton from 2,001 to 30,000 tons, by 604 SDR,
+for each ton from 30,001 to 70,000 tons, by 453 SDR,
+for each ton over 70,000 tons, by 302 SDR.
+4. The limits of liability in nos. 1 to 3 apply to the sum of all claims arising from one and the same incident against the shipowner, the owner of the ship, the charterer and the manager, and anyone for whom any of these is responsible.
+5. If salvors do not operate from any ship or operate only from the ship to which the salvage relates, the limits of liability are calculated on a tonnage of 1,500 tons. The limits of liability apply to the sum of all claims arising from one and the same incident against the salvors and anyone for whom they are responsible.
+6. The ship's tonnage means the gross tonnage calculated in accordance with the rules for measurement of tonnage in Annex I to the International Convention on Tonnage Measurement of Ships 1969. SDR means the unit of account mentioned in § 505.
+@@ 21 § 175a
+# The limits of liability for claims covered by § 172a
+The limit of liability for a claim covered by § 172a is 2,000,000 SDR. For ships with a tonnage of more than 1,000 tons, the limit of liability is increased as follows
+1. for each ton from 1,001 tons to 2,000 tons by 2,000 SDR, and
+2. for each ton from 2,001 tons to 10,000 tons by 5,000 SDR, and
+3. for each ton over 10,001 tons by 1,000 SDR.
+§ 175 nos. 4, 5 and 6 apply correspondingly.
+@@ 22 § 176
+# Distribution of the liability amounts
+Each liability amount shall be distributed among the claims that are subject to limitation, in proportion to the amounts proved.
+If the amount mentioned in § 175 no. 2 does not fully cover the claims to which the amount applies, the remainder is covered on an equal footing with other claims from the amount mentioned in § 175 no. 3.
+A person who has paid a claim in whole or in part before the distribution of the liability amount has been carried out is to that extent subrogated to the creditor's right to payment.
+If anyone proves that they may later be compelled to pay a claim in whole or in part, and that they would in that case be subrogated to the creditor's right to payment, the court may set aside a sufficient amount, so that the person concerned may later claim payment in accordance with the rule in the third paragraph.
+@@ 23 § 177
+# Limitation fund and limitation action
+If an action is brought or arrest or another enforcement measure is petitioned for here in the realm in connection with a claim that by its nature is subject to limitation, a limitation fund may be constituted at the court concerned.
+The fund is deemed constituted with effect for all who may invoke the same limit of liability, and for the payment only of the claims to which that limit applies.
+After the fund has been constituted, only the person who has constituted it, that person's liability insurer and anyone who has a claim that may be payable from the fund may bring an action to have decided questions of liability for the individual claims, the right to limitation of liability, the size of the limitation amount and the distribution of the fund (limitation action). A separate action on these questions may not be brought here in the realm when the fund has been constituted.
+Further rules on limitation funds and limitation actions are given in chapter 12.
+@@ 24 § 178
+# The legal effects of the constitution of a limitation fund for claims covered by § 175, cf. § 172
+For claims covered by § 175, cf. § 172, the following rules on the legal effects of a limitation fund apply:
+1. A person who has made a claim against a limitation fund constituted under § 177 or under corresponding rules in another convention state may not, for that claim, petition for arrest or another enforcement measure concerning a ship or other property belonging to someone on whose behalf the fund has been constituted and who has the right to limitation of liability.
+2. After a limitation fund has been constituted here in the realm or in Denmark, Finland or Sweden, arrest or another enforcement measure concerning a ship or other property belonging to someone on whose behalf the fund has been constituted and who has the right to limitation of liability may not be carried out for claims that may be payable from the fund, cf. nevertheless § 180 third paragraph first sentence. If an enforcement measure has already been carried out, it shall be lifted. Security provided to avert the enforcement measure or have it lifted shall be released.
+3. If the fund has been constituted in another convention state, the court may refuse a petition for arrest or another enforcement measure, lift a measure that has been carried out, or release security that has been provided. The court shall refuse the petition, lift a measure carried out after the fund was constituted, and release security provided after that time if the fund has been constituted in
+a. the port where the incident giving rise to liability occurred, or, if it did not occur in a port, the first port at which the ship calls after the incident, or
+b. the port of disembarkation, in so far as the claim concerns personal injury caused to someone on board the ship, or
+c. the port of discharge, in so far as the claim concerns damage to the ship's cargo.
+4. The rules in nos. 1 and 3 may be given corresponding application if it is proved that a limitation fund constituted in a state that is not a convention state can be equated with a limitation fund as mentioned in § 177.
+5. The rules in this section apply only if the claimant may make a claim against the fund before the court that administers it, and the fund is actually available and freely transferable for payment of the claim.
+6. The venue obtained by arrest or the provision of security does not lapse by the arrest being lifted or the security released under the rules in no. 2, 3 or 4.
+@@ 25 § 178a
+# The legal effects of the constitution of a limitation fund for claims covered by § 175a, cf. § 172a
+If, for claims covered by § 175a, cf. § 172a, a limitation fund has been constituted here in the realm, § 178 nos. 1, 2, 5 and 6 apply correspondingly.
+If, in Denmark, Finland or Sweden or in another convention state where a port as mentioned in § 178 no. 3 letter a is situated, a limitation fund has been constituted in accordance with the convention mentioned in § 182 third paragraph, and claims as mentioned in § 172a may be payable from the fund, § 178 nos. 2 and 3 apply correspondingly to such claims, provided that an additional fund has been constituted here in the realm for the payment of such claims that corresponds to the liability amount under § 175a, less the part of the constituted limitation fund that must be assumed to be used for the payment of such claims.
+@@ 26 § 179
+# Costs the liable party has incurred for measures as mentioned in § 172a
+Claims concerning reasonable expenses for measures as mentioned in § 172a that someone with the right to limitation of liability under § 175a has taken after an incident in order to avert or limit damage rank equally with other claims in the distribution of the liability amount.
+@@ 27 § 180
+# Limitation of liability without constitution of a limitation fund
+Limitation of liability may be claimed even if no limitation fund is constituted.
+In an action concerning a claim that is subject to limitation, the court shall, in applying the rules in this chapter, take into account only claims that have been asserted in the case. If a liable party contends that other claims subject to limitation to the same amount shall also be taken into account, a reservation concerning limitation of liability as a result of such claims shall appear from the operative part of the judgment.
+A judgment without a reservation as mentioned in the second paragraph may be enforced when it has become final and binding. If the judgment contains such a reservation, it may nevertheless be enforced unless a limitation fund is constituted and the court under § 178 finds that it must refuse a petition for enforcement.
+The parties may leave the calculation and distribution of the liability amount to an average adjuster. A dispute as to the correctness of the average adjuster's decision may be brought before the courts.
+@@ 28 § 181
+# Warships, drilling ships, etc.
+The limits of liability for warships and other ships used in state, non-commercial activity, cf. § 175 nos. 2 and 3 and § 175a, shall in no case be calculated on a tonnage of less than 5,000 tons. The right to limitation of liability does not apply to claims arising from damage or loss due to the special characteristics or use of a warship. The same applies to damage or loss caused by other ships while they are used in state, non-commercial activity. The provisions in this paragraph do not apply to ships used mainly for ice-breaking or salvage.
+For ships built or equipped for drilling for subsea natural deposits, the limits of liability under § 175 no. 2 shall, regardless of the size of the ship, be 36 million SDR and the limit of liability under § 175 no. 3 and § 175a 60 million SDR, in so far as concerns claims arising from damage or loss caused while the ship is used in drilling activity.
+@@ 29 § 182
+# Scope of application, etc.
+The rules in §§ 171 to 181 apply in all cases where limitation of liability is asserted before a Norwegian court. Whether claims as mentioned in § 173 no. 5 are subject to limitation of liability is decided under the law of the state that, under Norwegian conflict-of-laws rules, applies to the service agreement, provided that this state is a convention state.
+The rules in §§ 171 to 181 do not prevent the application of rules otherwise in force on the possibility of reducing the liability of a person causing damage towards an injured party.
+In this division, convention state means a state that is bound by the London Convention 1976 on limitation of liability for maritime claims as amended by the amending Protocol of 1996.
+@@ 30 § 182a
+# Duty to insure, proof of insurance
+The shipowner of a Norwegian ship of 300 gross tons or more is obliged to have insurance or other security covering liability that may be limited pursuant to the International Convention of 19 November 1976 on limitation of maritime claims as amended by the Protocol of 2 May 1996. The insurance shall cover the liability up to the limits of liability laid down in the convention.
+The insurer or the provider of security shall issue a certificate confirming that such insurance or security as mentioned in the first paragraph exists. The certificate shall be on board the ship at all times. Without a valid certificate the ship may not sail under the Norwegian flag.
+The first paragraph and the second paragraph first and second sentences apply correspondingly to a foreign ship that calls at or leaves a port or other place of loading or discharge in Norway or on the Norwegian part of the continental shelf or carries out tasks in Norwegian territorial waters.
+The rules in the first to third paragraphs also apply to ships owned or used by the Norwegian State or by another state, except for warships and other ships used for state, non-commercial purposes.
+The Ministry may in regulations lay down further rules on insurance and other security, including on which conditions the insurance or security must meet in order to be approved, requirements for certificates and the duty to present certificates.
+@@ 31 § 182b
+# Expulsion and prohibition on calling at port
+A foreign ship that does not have such a certificate as mentioned in § 182a may be expelled from Norwegian ports by the Norwegian Maritime Authority. If a foreign ship is expelled, the Norwegian Maritime Authority shall give notification of the expulsion in accordance with Directive 2009/20/EC.
+A foreign ship that, because of a missing certificate, has been expelled from a port in an EEA state in accordance with Directive 2009/20/EC may not call at a Norwegian port until the ship has a valid certificate. Ships as mentioned in the first sentence without a valid certificate may be expelled.
+@@ 32 § 182c
+# Sanctions for failure to comply with the duty to have insurance and a certificate
+The rules in § 199 apply correspondingly when a Norwegian ship does not have the required insurance or other security or the required certificate of insurance or security on board under the rules in § 182a.
+@@ 33 § 183
+# Strict liability of the owner of the ship for pollution damage caused by bunker oil, definitions
+The owner of the ship is, regardless of fault, liable for pollution damage caused by bunker oil. § 191 first paragraph second and third sentences apply correspondingly.
+In §§ 183 to 190, pollution damage caused by bunker oil means:
+a. Damage or loss arising outside the ship that is due to pollution caused by bunker oil escaping or being discharged from the ship. Damage by impairment of the environment nevertheless covers, in addition to loss of profit, only expenses for reasonable measures of reinstatement that have been or will be undertaken.
+b. Expenses, damage or loss resulting from reasonable measures taken after an incident that causes, or entails an immediate and considerable danger of, damage as mentioned in letter a, and which have the purpose of averting or limiting such damage.
+In §§ 183 to 190, ship means any seagoing vessel or other floating device at sea.
+Bunker oil means all oils containing hydrocarbons, including lubricating oil, for use in the operation or propulsion of the ship, and all residues of such oil.
+In §§ 183 to 190, the owner of the ship means the owner, including the registered owner, the shipowner, the bareboat charterer, the manager or others who are in charge of central functions connected with the operation of the ship.
+In §§ 183 to 190, registered owner means the person entered in the ship register as owner or, if the ship is not registered, the person who owns the ship.
+If the ship is owned by a state, § 191 fifth paragraph second sentence applies correspondingly.
+The Bunkers Convention means the International Convention 2001 on civil liability for bunker oil pollution damage.
+In §§ 183 to 190, convention state means a state that has acceded to the Bunkers Convention.
+§§ 183 to 190 do not apply to pollution damage covered by § 191 second paragraph.
+@@ 34 § 184
+# Exemption from liability
+The rules on exemption from liability and on reduction of the liability in § 192 apply correspondingly to the liability under §§ 183 to 190.
+@@ 35 § 185
+# Limitation of liability and channelling of liability
+Claims for compensation against the owner of the ship for pollution damage caused by bunker oil may be asserted only under the rules in §§ 183 to 190. The rules on channelling of liability etc. in § 193 second and third paragraphs apply correspondingly to the liability under §§ 183 to 190. The rule that liability may not be asserted, cf. § 193, shall nevertheless not apply to persons covered by the definition of "the owner of the ship" in § 183 fifth paragraph.
+For limitation of the liability of the owner of the ship, the rules in chapter 9 apply.
+@@ 36 § 186
+# Duty to insure, certificate
+The registered owner of a Norwegian ship with a gross tonnage that, calculated in accordance with Annex I to the International Convention on Tonnage Measurement of Ships 1969, exceeds 1,000 tons is obliged to have approved insurance or other security covering liability as mentioned in § 183 up to the limits of liability that follow from the London Convention 1976 on limitation of maritime claims as amended by the amending Protocol of 1996, cf. the limits of liability in § 175. A certificate shall be issued confirming that such insurance or security exists. Without a valid certificate the ship must not sail under the Norwegian flag.
+The provision in the first paragraph first sentence applies correspondingly to a foreign ship with a gross tonnage exceeding 1,000 tons that calls at or leaves a port or other place of loading or discharge in Norway or on the Norwegian part of the continental shelf. If the ship is registered in a convention state, it shall have a certificate under the convention showing that insurance or other security exists. The second sentence applies correspondingly to ships registered in a state that is not a convention state.
+For ships owned by the Norwegian State or by another state, the rules in § 197 third paragraph apply correspondingly.
+The Ministry lays down in regulations rules on insurance and the provision of security, including on which conditions the insurance or security must meet in order to be approved, and on certificates and their form, content, issue and validity, including that an institution or organisation may issue certificates, and on the use and registration of electronic certificates.
+@@ 37 § 187
+# Sanctions for failure to comply with the duty to insure, etc.
+The rules in § 199 apply correspondingly when a ship does not have the required insurance or other security or the required certificate under the rules in § 186.
+@@ 38 § 188
+# Claims against the insurer
+Claims for compensation for pollution damage caused by bunker oil may be brought directly against the person who has provided compulsory insurance or provided security under § 186 for the liability for compensation of the owner of the ship under § 183 (the insurer). The insurer may invoke limitation of the liability even if the owner of the ship does not have the right to limitation of liability.
+In the case of claims against the insurer as mentioned in the first paragraph, the insurer may also invoke the grounds for exemption that the owner of the ship could have invoked. On the other hand, the insurer may not, in relation to the claimants, invoke objections that the insurer may invoke against the owner of the ship. The insurer may nevertheless invoke the objection that the damage is due to intentional fault on the part of the registered owner personally.
+When claims for compensation as mentioned in the first paragraph are covered by the rules on limitation of liability in § 172a, cf. § 175a, the part of the claim that exceeds the amount covered by the compulsory insurance under § 186, cf. § 175, may also be brought directly against the person who has provided insurance or security covering the excess part of the liability for compensation. For such claims the rules in the first paragraph second sentence and the second paragraph apply correspondingly.
+@@ 39 § 189
+# Jurisdiction of Norwegian courts and recognition and enforcement of judgments
+The rules in § 203 first and second paragraphs on the jurisdiction of Norwegian courts apply correspondingly to actions against the owner of the ship or the owner's insurer concerning liability for pollution damage caused by bunker oil.
+A final and binding judgment against the owner of the ship or the owner's insurer has binding effect here in the realm and may be enforced here when it is enforceable, provided that the judgment was given in a convention state and by a court that has jurisdiction to decide the case under the Bunkers Convention Article 9.
+@@ 40 § 190
+# Scope of the rules in §§ 183 to 189
+The rules in §§ 183 to 189 on liability for pollution damage caused by bunker oil apply to:
+a. such damage arising here in the realm or in the Norwegian economic zone,
+b. such damage arising in another convention state or in the economic zone of a convention state, and
+c. expenses for measures to avert or limit such damage, regardless of where the measure was taken.
+§ 206 second paragraph applies correspondingly to pollution damage caused by bunker oil.
+The rules in §§ 183 to 189 do not apply to warships or other ships that are owned or used by a foreign state and that, at the time when bunker oil escapes or is discharged from the ship, are used exclusively for state, non-commercial purposes. §§ 183 to 185 nevertheless apply when damage has arisen here in the realm or in the Norwegian economic zone, or measures have been taken to avert or limit such damage.
+The rules in §§ 183 to 189 do not apply to the extent that they would conflict with Norway's convention obligations towards states that have not acceded to the Bunkers Convention.
+@@ 41 § 191
+# Strict liability of the owner of the ship, etc.
+The owner of a ship is, regardless of fault, liable for pollution damage. If such pollution damage is caused by a series of incidents with the same origin, the liability rests on the person who is the owner at the first incident. If the damage has arisen from an incident involving two or more ships each of which is transporting oil, each owner is liable, but in such a way that the owners are jointly and severally liable for damage that cannot reasonably be attributed to a particular ship.
+In §§ 191 to 209, pollution damage means:
+a. Damage or loss arising outside the ship and due to pollution caused by oil escaping or being discharged from the ship. Damage by impairment of the environment nevertheless covers, in addition to loss of profit, only expenses for reasonable measures of reinstatement that have been or will be undertaken.
+b. Expenses, damage or loss resulting from reasonable measures taken after an incident that causes, or entails an immediate and considerable danger of, damage as mentioned in letter a, and which have the purpose of averting or limiting such damage.
+In § 191 to § 209, ship means any seagoing vessel or other floating device at sea that is constructed or adapted for the transport of oil in bulk as cargo, unless otherwise stated, cf. § 208 first paragraph. A ship that can transport oil and other cargo shall here nevertheless be regarded as a ship only when it is actually transporting oil in bulk as cargo, and during subsequent voyages unless it is proved that it does not then have residues of such oil transport on board.
+In § 191 to § 209, oil means any persistent hydrocarbon mineral oil, such as crude oil, fuel oil, heavy diesel oil and lubricating oil, unless otherwise stated, cf. § 208 fourth paragraph.
+Owner means, for a registered ship, the person entered in the ship register as owner or, if the ship is not registered, the person who owns the ship. If a ship is owned by a state but used by a company that is registered in that state as the user of the ship, the company is nevertheless regarded as the owner of the ship.
+In this chapter, the 1992 Liability Convention means the International Convention of 27 November 1992 on civil liability for oil pollution damage.
+In this chapter, the 1992 Fund Convention means the International Convention of 27 November 1992 on the establishment of an international fund for compensation for oil pollution damage.
+In this chapter, the 2003 Supplementary Fund Protocol means the Protocol of 16 May 2003 to the 1992 Fund Convention.
+@@ 42 § 192
+# Exemption from liability
+The owner is free from liability if it is proved that the damage:
+a. is due to an act of war or similar act during armed conflict, civil war or insurrection, or a natural event of an exceptional, inevitable and irresistible character,
+b. is wholly due to an act or omission by a third party done in order to cause damage, or
+c. is wholly due to negligence or another unlawful act by a public authority in connection with the maintenance of lights or other aids to navigation.
+If the owner proves that the injured party intentionally or negligently contributed to the damage, the liability may be reduced under the general rules on compensation.
+@@ 43 § 193
+# Channelling of liability, etc.
+Claims for compensation against the owner of the ship for pollution damage may be made only under the rules in this chapter.
+Claims for compensation for pollution damage may not be asserted against:
+a. a member of the crew, employees of the owner or others for whom the owner is responsible,
+b. the pilot or another person who performs service for the ship,
+c. the shipowner or the manager where these do not own the ship, and any charterer, sender, shipper, owner or receiver of the cargo,
+d. anyone who carries out salvage with the consent of the ship or on the instructions of a public authority,
+e. anyone who takes measures to avert or limit damage or loss covered by § 191, or
+f. employees of persons covered by letters b, c, d and e, or others for whom persons as mentioned in letter b, c, d or e are responsible, except a person who has personally caused the damage with intent or by gross negligence, and with the understanding that such damage would probably arise.
+Recourse liability for pollution damage may not be asserted against anyone covered by the rules in the second paragraph letter a, b, d, e or f, unless the person concerned has caused the damage intentionally or by gross negligence and with the understanding that such damage would probably arise. Recourse is otherwise governed by general rules of law.
+@@ 44 § 194
+# Limitation of liability
+The owner's liability under § 191 is limited to 4,510,000 SDR for ships with a tonnage not exceeding 5,000 tons. For ships with a tonnage of more than 5,000 tons, the limit of liability is increased by 631 SDR per ton over 5,000 tons. The limit of liability may nevertheless not in any case exceed 89,770,000 SDR.
+The limitation applies to all pollution liability arising from the same incident, or series of incidents with the same origin. The owner is liable without limitation for interest and legal costs.
+The right to limitation of the liability does not apply if it is proved that the owner personally caused the pollution damage intentionally or by gross negligence and with the understanding that such damage would probably arise.
+SDR means the unit of account mentioned in § 505. The ship's tonnage means the gross tonnage calculated in accordance with the rules for measurement of tonnage in Annex I to the International Convention on Tonnage Measurement of Ships 1969.
+@@ 45 § 195
+# Limitation fund and limitation action
+An owner who wishes to limit their liability in accordance with § 194 must constitute a limitation fund at the court where a case for compensation under § 191 has been brought or, as the case may be, may be brought. When the fund has been constituted, the owner or an injured party may bring a limitation action to have the liability established and the liability amount distributed.
+The fund shall be distributed proportionally among all claims arising from the same incident or series of incidents with the same origin. § 176 third and fourth paragraphs apply correspondingly.
+Claims concerning reasonable expenses for measures that the owner has voluntarily taken after an incident in order to avert or limit pollution damage rank equally with other claims in the distribution of the fund.
+Further rules on limitation funds and limitation actions are given in chapter 12.
+If the owner has constituted a limitation fund in accordance with the 1992 Liability Convention in a foreign state that has acceded to the 1992 Liability Convention, this has the same effect for the owner's right to limitation of liability as the constitution of a fund at a Norwegian court.
+@@ 46 § 196
+# Lifting of arrest, etc.
+When the owner has the right to limit their liability under § 194 and has constituted a fund in accordance with § 195, payment of claims that may be asserted against the fund may not be sought from a ship or other property belonging to the owner. If a ship or other property belonging to the owner has been arrested for such a claim, or if the owner has provided security to avoid arrest, the arrest shall in cases as mentioned be lifted or the security released.
+The provision in the first paragraph applies correspondingly when the owner has constituted a limitation fund in accordance with the 1992 Liability Convention in a foreign state that has acceded to the convention, provided that the claimant has access to the court or other authority that administers the fund, and the fund is actually available to the claimant.
+@@ 47 § 197
+# Duty to insure, certificate
+The owner of a Norwegian ship that has on board more than 2,000 tons of oil in bulk as cargo is obliged to have approved insurance or other security covering liability as mentioned in § 191 up to the limits mentioned in § 194. A certificate shall be issued confirming that such insurance or security exists. Without a valid certificate the ship must not sail under the Norwegian flag.
+The provision in the first paragraph first sentence applies correspondingly to a foreign ship that calls at or leaves a port or other place of loading or discharge in Norway or on the Norwegian part of the continental shelf. If the ship is registered in a state that has acceded to the 1992 Liability Convention, it shall have a certificate under the convention showing that insurance or other security exists. The second sentence applies correspondingly to ships registered in a state that has not acceded to the 1992 Liability Convention.
+With the exceptions that follow from § 206 third paragraph, the rules in the first and second paragraphs also apply to ships owned by the Norwegian State or by another state, though in such a way that the ship, instead of insurance, security or a certificate as required in the first and second paragraphs, may have a certificate, issued by the competent authority in the state, confirming that the ship is owned by the state and that the liability is covered within the limitation amount.
+@@ 48 § 198
+# Regulations
+The Ministry issues further regulations on insurance and the provision of security, including on which conditions the insurance or security must meet in order to be approved, and on certificates and their form, content, issue and validity.
+@@ 49 § 199
+# Sanctions against failure to comply with the duty to insure, etc.
+If a ship does not have the required insurance or other security or the required certificate, cf. §§ 197 and 198, the Norwegian Maritime Authority may refuse the ship access to, or prohibit it from leaving, a port or other place of loading or discharge in Norway or on the Norwegian part of the continental shelf, or order that it be discharged or moved.
+@@ 50 § 200
+# Claims against the insurer
+Claims for compensation for pollution damage may be brought directly against the person who has provided insurance or security for the owner's liability for compensation (the insurer). The insurer may invoke limitation of the liability under § 194 even if the owner does not have the right to limitation of liability. The insurer may also invoke the grounds for exemption that the owner could have invoked. On the other hand, the insurer may not, in relation to the claimants, invoke objections that the insurer may invoke against the owner, except the objection that the damage is due to intentional fault on the part of the owner personally.
+The insurer may constitute a limitation fund under § 195 with the same effect as if it had been constituted by the owner. Such a fund may be constituted even if the owner does not have the right to limitation of liability, but its constitution does not then limit the claimants' claims against the owner.
+@@ 51 § 201
+# The International Compensation Fund (1992) and the International Supplementary Fund (2003)
+In addition to the compensation that injured parties may obtain under §§ 191 to 196 and § 200, injured parties have the right to compensation under the rules in the 1992 Fund Convention and the 2003 Supplementary Fund Protocol. The 1992 Fund Convention and the 2003 Supplementary Fund Protocol apply as law.
+For the funds' recourse claims against the owner of the ship and the owner's insurer, § 193 first paragraph and § 200 apply correspondingly. The funds' recourse claims are otherwise governed by general rules of law.
+@@ 52 § 202
+# Contributions to the International Compensation Fund (1992) and the International Supplementary Fund (2003)
+A person who in Norwegian territory in the calendar year receives more than a total of 150,000 tons of crude oil or heavy fuel oils or heavy distillates as defined in the 1992 Fund Convention Article 1 paragraph 3 shall pay such contributions to the International Compensation Fund (1992) as the organs of the fund validly determine, and provide such security for contributions as may be decided. The Ministry decides whether anyone who has a close community of interest with another receiver here in the realm is liable to contribute under the 1992 Fund Convention Article 10 paragraph 2. The quantity of oil mentioned in the first sentence includes oil that is transported by sea in or to Norway, and oil that comes to Norway in another manner but has been transported by sea to a state that has not acceded to the 1992 Fund Convention, and is transported from there to Norway without transhipment in a receiving installation in another state that has acceded to the 1992 Fund Convention.
+A person who in Norwegian territory in the calendar year receives more than a total of 150,000 tons of crude oil or heavy fuel oils or heavy distillates as defined in the 2003 Supplementary Fund Protocol Article 1 paragraph 7, cf. the 1992 Fund Convention Article 1 paragraph 3, shall pay such contributions to the International Supplementary Fund (2003) as the organs of the fund validly determine, and provide such security for contributions as may be decided. The first paragraph second and third sentences apply correspondingly, but in such a way that the reference to the 1992 Fund Convention shall be read as a reference to the 2003 Supplementary Fund Protocol.
+A person who in Norwegian territory receives oil as mentioned in the first and second paragraphs is obliged to provide information on the quantity received in accordance with regulations laid down by the Ministry.
+With the limitations that follow from tasks under the Act, everyone shall preserve confidentiality about what they gain knowledge of pursuant to this section, in so far as concerns information on technical devices and procedures and on operational or business matters that it will be of competitive importance to keep secret out of regard for the person whom the information concerns.
+@@ 53 § 203
+# Jurisdiction of Norwegian courts
+Actions against the owner of the ship or the owner's insurer concerning liability for pollution damage come under the jurisdiction of a Norwegian court if the pollution damage has arisen here in the realm or in the Norwegian economic zone or measures have been taken to avert or limit such pollution damage.
+A court that has jurisdiction under the first paragraph may adjudicate all claims concerning the same incident or series of incidents with the same origin. This also applies to claims arising from pollution damage outside the realm.
+Actions concerning the distribution of a limitation fund as mentioned in § 195 may be brought in the realm only when the fund has been constituted at a Norwegian court. The action is brought at the court where the limitation fund has been constituted.

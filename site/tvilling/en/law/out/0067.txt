@@ -1,0 +1,409 @@
+@@ 0 § 11-7
+# Decision on individually adapted education and requirement of an expert assessment
+Before the municipality or the county authority decides whether a pupil is entitled to individually adapted education, it shall obtain an expert assessment from the educational and psychological counselling service. The educational and psychological counselling service shall take a position on whether the pupil needs individually adapted education. If the pupil also needs personal assistance or physical adaptation under §§ 11-4 and 11-5, the expert assessment shall give an overall assessment of what adaptation the pupil needs.
+The municipality and the county authority may only depart from the expert assessment if they conclude that the pupil can obtain satisfactory benefit from the education in another way. Reasons for such a determination shall be given in the decision. In a decision on individually adapted education, exceptions may be made from the rules on the content and organisation of the education.
+The pupil or the parents must consent before the municipality or the county authority carries out an expert assessment, and before they make a decision on individually adapted education. An offer of individually adapted education shall be drawn up in consultation with the pupil and the parents, and great weight shall be given to the views of the pupil and the parents.
+@@ 1 § 11-8
+# What the expert assessment shall contain
+In an expert assessment, the educational and psychological counselling service shall always examine and give an account of
+a. the pupil's benefit from the education
+b. why the pupil, where applicable, does not have, or cannot obtain, satisfactory benefit from the education
+c. what are realistic educational objectives for the pupil
+d. what measures can give the pupil satisfactory benefit from the education
+e. what competence those who are to provide the education should have, if an exception is to be made from the competence requirements under § 11-9 second or third paragraph
+@@ 2 § 11-9
+# Competence requirements for persons who are to provide individually adapted education
+A person who is to provide individually adapted education must satisfy the competence requirements for appointment to a teaching post, cf. § 17-3, and the requirements of relevant competence in the subject to be taught, cf. § 17-4.
+In a decision on individually adapted education, an exception may be made from the competence requirements in § 17-3 if this will give the pupil better education. Such exceptions may only be made if the education is to be provided by persons with a university or university college education that makes them particularly suited to attending to the needs of the pupil. Such a decision also entails that the competence requirements in § 17-4 do not apply.
+In a decision on individually adapted education, an exception may be made from the competence requirements in § 17-4 if a specific assessment of the pupil and of the individually adapted education to be provided so indicates.
+@@ 3 § 11-10
+# Individual education plan
+The school shall draw up an individual education plan for pupils who receive individually adapted education. The plan shall state the objectives and the content of the education, and how it is to be conducted.
+@@ 4 § 11-11
+# Annual evaluation of the benefit from the individually adapted education
+Once a year the school shall draw up a written overview of the individually adapted education the pupil has received, and an assessment of the pupil's development in relation to the objectives in the individual education plan. The pupil or the parents shall be given access to the overview and the assessment.
+@@ 5 § 11-12
+# Augmentative and alternative communication (AAC)
+Pupils who wholly or partly lack functional speech and need augmentative and alternative communication shall be allowed to use suitable forms of communication and necessary means of communication in the education. The same applies to those who are serving an apprenticeship in an enterprise.
+Pupils and training candidates also have the right to the education they need in order to be able to use augmentative and alternative communication. This education may be part of the individually adapted education under § 11-6.
+@@ 6 § 11-13
+# Educational and psychological counselling service
+The municipality and the county authority shall have an educational and psychological counselling service.
+The educational and psychological counselling service shall cooperate with and support the schools in the preventive work to provide inclusive education to pupils who may need adaptation of the education. The service shall
+a. support and guide the schools in examining needs for adaptation of the education and in putting measures in place as early as possible when needed
+b. assist with competence development and organisational development so that the education provided is as inclusive and well adapted as possible
+Where the Act or regulations under the Act require an expert assessment, it is the educational and psychological counselling service that shall prepare the assessment.
+The Ministry may issue regulations on the other cases in which the educational and psychological counselling service shall prepare expert assessments.
+@@ 7 § 11-14
+# Teaching materials for individually adapted education
+The Ministry shall ensure that textbooks and other teaching materials for individually adapted education are produced.
+@@ 8 § 12-1
+# Scope of the chapter
+This chapter applies to the school, the homework help scheme and the before- and after-school programme.
+@@ 9 § 12-2
+# The right to a safe and good school environment
+All pupils have the right to a safe and good school environment that promotes health, inclusion, well-being and learning.
+@@ 10 § 12-3
+# Zero tolerance and preventive work
+The school shall not accept abusive behaviour, such as bullying, violence, discrimination and harassment.
+The school shall work continuously to ensure that all the pupils have a safe and good school environment.
+@@ 11 § 12-4
+# Duty to ensure a safe and good psychosocial school environment (duty to act and duty to document)
+All persons who work at the school shall pay attention to how the pupils are faring, and if possible intervene if anyone abuses a pupil.
+All persons who work at the school shall notify the head teacher if they suspect or become aware that a pupil does not have a safe and good school environment. This also applies when a pupil says herself or himself that the environment is not safe and good. The school shall investigate the matter as soon as possible and remedy the situation with suitable measures. The head teacher shall notify the municipality or the county authority in serious cases.
+The school shall make a written plan for the measures in a case. The plan shall state
+a. what problems the measures are to solve
+b. what measures the school has planned
+c. when the measures are to be carried out
+d. who is to carry out the measures
+e. when the measures are to be evaluated
+The school shall document what is done to fulfil the duty to act under the first to second paragraphs, in the form and to the extent necessary.
+@@ 12 § 12-5
+# Stricter duty to notify if a person who works at the school abuses a pupil
+If a person who works at the school suspects or becomes aware that another person who works at the school is abusing a pupil, that person shall immediately notify the head teacher. The head teacher shall notify the municipality or the county authority, unless the report is manifestly unfounded.
+If a person who works at the school suspects or becomes aware that a member of the school's management is abusing a pupil, that person shall notify the municipality or the county authority directly.
+@@ 13 § 12-6
+# The county governor's enforcement of the duty to ensure a safe and good psychosocial school environment in individual cases
+If a pupil does not have a safe and good school environment, the pupil or the parents may report the matter to the county governor after the matter has been raised with the head teacher.
+The county governor shall decide whether the duty to remedy the situation with suitable measures under § 12-4 second paragraph and the duty to make a written plan under § 12-4 third paragraph have been fulfilled. If the matter has not been raised with the head teacher, if it is less than one week since it was raised or if the pupil no longer attends the school in question, the county governor shall dismiss the case, unless there are special reasons for considering it.
+The municipality and the county authority shall, notwithstanding any statutory duty of confidentiality, submit all information that the county governor considers necessary to examine the case.
+If the county governor concludes that the school has not fulfilled the duty to put in place suitable measures under § 12-4 second paragraph or the duty to make a written plan under § 12-4 third paragraph, the county governor may order the municipality or the county authority to rectify the matter. If the case would otherwise be unnecessarily delayed, or if there is reason to believe that the municipality or the county authority will not rectify the matter, the county governor may decide what the school shall do in order for the pupil to have a safe and good school environment. The county governor may decide on sanctions under the school rules, cf. § 10-7, or decide that a pupil shall change schools, cf. § 13-2.
+The county governor's determination is an individual decision. The county governor shall set a time limit for the implementation of the decision and follow up the case.
+@@ 14 § 12-7
+# The physical environment
+All pupils have the right to a workplace that is adapted to their needs. The school shall be fitted out so as to accommodate those pupils at the school who have disabilities.
+The Ministry issues regulations on the processing of cases concerning the physical school environment under §§ 12-2 and 12-7. In such cases § 29-1 does not apply.
+@@ 15 § 12-8
+# Coercive fine
+To ensure the implementation of decisions under § 12-6, the county governor and the appeals body may impose coercive fines on municipalities and county authorities. A coercive fine may be imposed at the same time as the decision or later.
+A determination on a coercive fine takes effect when the municipality or the county authority does not meet the time limit for implementation of the decision under § 12-6, and the fine runs until the decision has been complied with. In the decision on a coercive fine, a later time limit for implementation may be set than the one set under § 12-6. A determination on a coercive fine does not take effect if it is impossible to comply with the decision and the party responsible is not to blame for this.
+The determination on a coercive fine shall be dealt with under the rules in the Public Administration Act chapters IV and V.
+The fine accrues to the Treasury. In special cases the coercive fine may be reduced or waived.
+The Ministry may issue regulations on what kind of coercive fine may be used, and on the size of the fine.
+@@ 16 § 12-9
+# Criminal liability for breach of the rules on the school environment
+Any person who intentionally or negligently, grossly or repeatedly, breaches the rules in § 12-4 first paragraph, § 12-4 second paragraph first sentence and fourth sentence or § 12-5 shall be punished by a fine or imprisonment for up to 3 months. The same applies to a head teacher who in the same manner breaches the rules in § 12-4 second paragraph third sentence.
+When assessing whether the breach is gross, weight shall be given to the kind of breach of the law in question, and how great the harm is that it has caused.
+If any of the rules in § 12-4 first to second paragraphs or § 12-5 has been breached by a person acting on behalf of the school, the municipality and the county authority may be punished, cf. the Penal Code § 27.
+Criminal liability becomes time-barred after 5 years.
+@@ 17 § 12-10
+# Burden of proof in compensation cases concerning the psychosocial school environment
+If there is reason to believe that the municipality or the county authority has not followed the rules on the psychosocial school environment in or pursuant to chapter 12, it shall, when claims for compensation under the Compensatory Damages Act are considered, be assumed that the rules have not been followed, unless the municipality or the county authority shows that something else is probable.
+@@ 18 § 13-1
+# Suspension
+The municipality and the county authority may lay down in regulations on school rules under § 10-7 that pupils may be suspended from the education after repeated or gross breaches of the school rules, with the limitations that follow from this section.
+A pupil may not be suspended if less intrusive measures are sufficient.
+Pupils in Years 1 to 7 may be suspended for single lessons or for the rest of the day, and pupils in Years 8 to 10 may be suspended for up to three days. The parents shall be notified before a pupil in Years 1 to 7 is suspended for the rest of the day. Pupils in upper secondary education may be suspended for up to five days. It may also be laid down that pupils in upper secondary education may be suspended for the rest of the school year if the breaches of the rules are particularly serious.
+It is the head teacher personally who decides on suspension from the education. Unless the municipality or the county authority lays down otherwise, the head teacher may give teachers the authority to suspend pupils from a teaching session for which the teacher is personally responsible. The suspension may not apply for more than two clock hours. The county authority may not delegate to the individual school the authority to make a decision that a pupil in upper secondary education shall be suspended for the rest of the school year.
+@@ 19 § 13-2
+# Compulsory change of school
+The municipality and the county authority may decide that a pupil shall be moved to another school if the pupil's behaviour has serious consequences for the safety or learning of one or more fellow pupils.
+A pupil shall not be moved if less intrusive measures could remedy the situation. A pupil shall not be moved if this results in the pupil having to move out of the home, or makes daily school transport unjustifiable. Nor shall a pupil in upper secondary school be moved if this results in the pupil having to change education programme or programme area.
+The municipality and the county authority may not delegate to the individual school the authority to make decisions on a change of school.
+@@ 20 § 13-3
+# Prevention
+The municipality and the county authority shall ensure that the school, the homework help and the before- and after-school programme work continuously and systematically to prevent situations arising in which employees must intervene physically against pupils.
+@@ 21 § 13-4
+# Physical interventions to prevent harm, etc.
+Employees of the school, the homework help and the before- and after-school programme may, when other measures are not sufficient, intervene physically against pupils to prevent a pupil from
+a. violating a person physically or mentally or exposing himself or herself to physical danger
+b. damaging property
+c. displaying behaviour that is highly degrading to the pupil himself or herself
+d. substantially disrupting the education of other pupils
+The physical intervention may not go further than necessary, and it shall be reasonably proportionate to the interests to be safeguarded.
+Acts that are generally accepted in interaction between adults and children in their care shall not be regarded as physical interventions under this section.
+@@ 22 § 13-5
+# Duty to notify and documentation
+An employee who has used physical interventions under § 13-4 shall notify the head teacher of this. The head teacher shall notify the pupil's parents. If physical interventions have been used against the same pupil several times, or the intervention is particularly serious, the head teacher shall notify the municipality or the county authority.
+The school shall document all physical interventions with a brief description of the incident, the intervention that was made, and the pupil's view of the matter.
+@@ 23 § 14-1
+# School calendar and length of the school year
+The education shall extend over at least 38 school weeks within a period of 45 consecutive weeks in the school year.
+The municipality and the county authority issue regulations on school days and holidays for the pupils (school calendar). The school days and holidays shall be planned so that examinations and national tests can be held.
+@@ 24 § 14-2
+# Division of pupils into classes and groups
+The municipality and the county authority shall ensure that each pupil belongs to one class and has so much teaching time in the class that the pupil can develop a sense of social belonging. For parts of the education the pupils may be divided into other groups. The classes and groups shall be composed so that the school becomes a meeting place where the pupils develop tolerance and respect for one another.
+No classes or groups shall be larger than is safe and pedagogically justifiable.
+The pupils may be divided into groups according to academic level in specific and limited parts of the education, if this is necessary for one or more of the pupils to obtain satisfactory benefit from the education.
+The pupils may only be divided into groups according to gender if there are particularly weighty reasons for doing so. The pupils may not be divided into groups according to ethnicity.
+The municipality and the county authority shall ensure that all pupils have a contact teacher. The contact teacher has a particular responsibility for the pupil, for contact with the home and for administrative, social and pedagogical tasks in the class.
+@@ 25 § 14-3
+# The ratio between the number of teachers and the number of pupils
+The Ministry may issue regulations on the ratio between the number of teachers and the number of pupils per school or per municipality. The ratio may vary from year level to year level.
+@@ 26 § 14-4
+# Remote teaching
+Parts of the education may be conducted without the teacher being present together with the pupils (remote teaching) if there are good reasons for this and it is safe and pedagogically justifiable. That there must be good reasons means that the advantages for the pupils must be greater than the disadvantages of conducting the education as remote teaching. When assessing whether it will be safe and pedagogically justifiable to provide parts of the education as remote teaching, account shall be taken, among other things, of the pupils' opportunity for learning, development, well-being and a sense of social belonging.
+The pupils shall receive remote teaching at the school. In special cases a pupil may receive remote teaching in places other than at the school. Pupils in upper secondary school may also be granted an exception by agreement with the head teacher.
+The remote teaching shall be conducted so that the pupils and the teacher can communicate effectively. The technical solutions used must facilitate communication in real time or with a short response time.
+In areas with a sparse population and long distances, the county authority may offer education at upper secondary level 1 and upper secondary level 2 in vocational education programmes with the use of remote teaching in more than only parts of the education, provided that the remote teaching is given in combination with practical training and regular physical gatherings. In such cases the pupils may receive remote teaching in places other than at the school, provided that the remote teaching is received in suitable premises. The other requirements for the use of remote teaching in this section still apply.
+The municipality or the county authority shall substantiate that the conditions in this section are satisfied.
+The Ministry may issue regulations on remote teaching.
+@@ 27 § 14-5
+# Prohibition of preaching
+The education shall not involve preaching.
+@@ 28 § 14-6
+# Exemption from activities in the education on grounds of belief
+Pupils have the right to exemption from activities in the education that they on reasonable grounds perceive as the practice of a religion other than their own or adherence to a belief other than their own, or that they on the same basis perceive as offensive or objectionable. The exemption requires a written notification from the pupil or the parents, but no reasons need be given.
+Exemption may not be claimed from the competence aims in the subject curricula. Pupils who are exempted from activities in the education shall have other education with corresponding subject content.
+@@ 29 § 14-7
+# Education in Christianity, religion, beliefs and ethics
+The education in the topics Christianity, other religions, beliefs and ethics shall bring all pupils together, and contribute to greater understanding, respect and the ability to engage in dialogue between people with differing views on questions of faith and belief. The topics shall be presented in an objective, critical and pluralistic manner.
+@@ 30 § 15-1
+# Language of education and spoken language
+The education shall be in Norwegian, Sami or Norwegian Sign Language.
+In the oral education the pupils and the teachers decide for themselves what form of spoken language they will use. The teachers and the school management shall take the greatest possible account of the pupils' spoken language in their choice of words and expressions.
+@@ 31 § 15-2
+# Main written language at each primary and lower secondary school
+The municipality issues regulations on which written language shall be the main written language at each school, either Bokmål or Nynorsk. The school shall use the main written language in the written education and in the written communication with the pupils and the parents.
+In connection with a change of main written language at a primary and lower secondary school, or when a majority of the municipal council or at least 1/4 of those entitled to vote in the municipality so demand, an advisory vote shall be held. A new decision on the main written language may not be made until five years have passed. The Ministry may issue regulations on the right to vote, responsibility for the vote and organisation of the vote.
+@@ 32 § 15-3
+# Requirements for orthography and requirements for written language in teaching materials
+Teaching materials here means all printed, non-printed and digital elements that have been developed for use in the education, that are to be used regularly in the education, and that cover substantial parts of the curriculum in the subject.
+The school shall use teaching materials in Norwegian and Sami that follow official orthography.
+The school shall use teaching materials that are available in Bokmål and Nynorsk at the same time and at the same price. The requirement does not apply to
+a. teaching materials in the subject Norwegian
+b. teaching materials in subjects with year cohorts of 300 or fewer pupils
+c. teaching materials in which the Norwegian text constitutes a minor part
+The printed teaching materials in the subject Norwegian in primary and lower secondary school shall together have enough material in both Bokmål and Nynorsk for the pupils to learn to read both written languages.
+@@ 33 § 15-4
+# Word lists, dictionaries and writing software
+The Norwegian-language printed and digital word lists and dictionaries that the school uses shall be approved by the Language Council of Norway.
+The school shall use writing software that supports both Bokmål and Nynorsk, and that follows official orthography.
+@@ 34 § 15-5
+# School library
+The pupils shall have access to a school library. The Ministry may issue regulations on school libraries.
+@@ 35 § 15-6
+# Equipment
+The schools shall have access to necessary equipment, furnishings and teaching materials.
+@@ 36 § 16-1
+# Guidance on choice of education and occupation
+The municipality and the county authority shall ensure that pupils in primary and lower secondary school and in upper secondary education receive the guidance they need on choice of education and occupation.
+The pupils shall receive guidance at the school they attend, and individually if they so wish.
+The county authority shall ensure that those who are serving an apprenticeship in an enterprise have access to guidance on choice of education and occupation.
+@@ 37 § 16-2
+# Guidance on social and personal matters
+The municipality and the county authority shall ensure that pupils receive the guidance they need on social and personal matters that may affect how they are faring at school.
+The pupils shall receive guidance at the school they attend, and individually if they so wish.
+The county authority shall ensure that those who are serving an apprenticeship in an enterprise have access to guidance on social and personal matters.
+@@ 38 § 17-1
+# Requirement of competence in the school
+The municipality and the county authority shall ensure the right and necessary competence in the school.
+@@ 39 § 17-2
+# Management
+The school shall have a management that is professionally, pedagogically and administratively sound.
+A school shall be headed by a head teacher. The head teacher shall have pedagogical competence, take part in the daily activities and work on the development of the activities. One head teacher may head several schools.
+@@ 40 § 17-3
+# Requirements for appointment to a teaching post
+The municipality and the county authority shall ensure that persons who are appointed to a teaching post have relevant teacher education at the latest when they take up the post.
+If no applicants satisfy the requirements for appointment, others may be appointed temporarily on condition that teacher education already begun is completed. The duration of such an appointment is agreed between the employer and the employee on the basis of the size of the post and the length of the education in question, and how accessible the education is.
+If no applicants satisfy the requirements for appointment, others may also be appointed temporarily without a condition of teacher education having been begun, but such an appointment shall not last longer than until 31 July.
+The Ministry may issue regulations on the education and competence a person must have in order to be appointed to a teaching post.
+@@ 41 § 17-4
+# Requirement of relevant competence in teaching subjects
+The municipality and the county authority shall ensure that persons who are employed in a teaching post have relevant competence in the subjects they are to teach.
+The requirements of relevant competence in teaching subjects do not apply to persons who could be appointed to a teaching post before 1 January 2014, general teachers and temporary employees.
+The municipality and the county authority may depart from the requirements of relevant competence in teaching subjects if this is necessary because the school does not have enough employees in teaching posts who satisfy the requirements. Such a determination shall be reassessed every school year.
+The Ministry may issue regulations on requirements of relevant competence in the various subjects.
+@@ 42 § 17-5
+# The qualification principle
+The best qualified applicant shall be appointed to a vacant post, unless an exception has been made in an Act or regulations.
+When the municipality and the county authority assess who is best qualified, they shall give weight to education, experience and the personal suitability of the applicant, compared with the qualification requirements in the advertisement.
+@@ 43 § 17-6
+# Professional responsibility for the education and use in the education of staff other than those employed in a teaching post
+Only persons who are employed in a teaching post may have professional responsibility for the education.
+When other staff assist in the education, the municipality and the county authority shall ensure that they receive necessary guidance from a person who is employed in a teaching post.
+@@ 44 § 17-7
+# Requirement that the schools have access to substitute teachers
+The municipality and the county authority shall ensure that the schools have access to substitute teachers in the event of ordinary and expected absence.
+@@ 45 § 17-8
+# Professional and pedagogical development
+The municipality and the county authority shall ensure that persons who are employed in a teaching post, head teachers and other employees in the school are given the opportunity to develop professionally and pedagogically so that they can keep abreast of developments in the school and society.
+@@ 46 § 17-9
+# Practical training places in the school
+The Ministry may in the individual case or in regulations order the municipalities or the county authorities to give students from universities and university colleges practical training and guidance in the school.
+@@ 47 § 17-10
+# Staff at residential school camps
+Teaching staff at residential school camps with permanent pedagogical staffing shall be employed by the municipality in which the camp is located. The Ministry may issue regulations on competence requirements for the staff at permanent residential school camps.
+@@ 48 § 17-11
+# Police certificate and prohibition of appointment
+The municipality and the county authority shall require a police certificate from persons who are to be appointed permanently or temporarily in primary and lower secondary school, upper secondary school, the before- and after-school programme, the homework help, the school of music and performing arts or school-like activity programmes. A person who is to be appointed permanently or temporarily at a residential school camp must also present a police certificate.
+The municipality and the county authority may require a police certificate from persons who are to undertake practical training at the schools and other places where the services mentioned in the first paragraph are provided. When assessing whether a person who is to undertake practical training shall present a police certificate, weight shall be given to whether a good conduct check has already been carried out under other rules, how long the practical training period is to be, and how much contact the person is to have with pupils.
+The municipality and the county authority may require a police certificate from persons who are to perform tasks at the schools and other places where the services mentioned in the first paragraph are provided.
+The police certificate shall contain the entries laid down by the Police Databases Act § 39 first paragraph. In addition, the police certificate shall contain entries on sanctions for breach of the Penal Code (2005) §§ 251, 252, 253, 254, 255, 256, 263, 264, 272, 273, 284 and 285, the Penal Code (1902) §§ 222, 223, 227, 228 second paragraph, 229 and the Act of 15 December 1995 no. 74 on the prohibition of female genital mutilation §§ 1 and 2. Entries on sanctions for breach of these penal provisions shall be stated in an ordinary police certificate in accordance with the Police Databases Act § 40.
+Persons who have been convicted of, or have accepted a penalty notice for, sexual abuse of minors shall not be appointed or undertake practical training in schools or services mentioned in the first paragraph.
+If the police certificate contains entries on a pending case or criminal offences other than those mentioned in the fifth paragraph, a specific assessment shall be made of whether the person should be appointed, undertake practical training or perform tasks in schools or services mentioned in the first paragraph.
+The Ministry issues regulations on police certificates, and on which penal provisions shall be covered by the fifth paragraph. The Ministry may also issue regulations on the obtaining and processing of police certificates.
+@@ 49 § 17-12
+# Competence in school matters and quality development
+There shall be competence in school matters in the municipal and county authority administration.
+The municipality and the county authority shall work to maintain and raise the quality of primary and lower secondary education and upper secondary education.
+The municipality and the county authority shall ensure that the schools regularly assess the extent to which the organisation, adaptation and conduct of the education contribute to achieving the objectives laid down pursuant to §§ 1-4 first and second paragraphs and 1-5 second and third paragraphs.
+The municipal council and the county council shall at least once a year receive information on the learning environment, the learning results and the pupils' completion of the education.
+@@ 50 § 18-1
+# The purpose of education for adults
+The purpose of the education in § 1-3 and the overall objectives and principles for the education pursuant to § 1-4 apply as far as appropriate to education for adults. The education shall build on the competence the participants already have, and shall be arranged so that the participants can as quickly as possible attain relevant competence for work or further education.
+@@ 51 § 18-2
+# Right to preparatory education for adults
+Persons who need preparatory education in subjects or in basic skills, but no longer have the right to primary and lower secondary education under § 2-1, have the right to preparatory education for adults.
+Applicants have, among other things, the right to preparatory education if they have not received satisfactory education before, if they need education in subjects or basic skills that were not part of the curriculum when they received primary and lower secondary education, and if they need new education because of injury or illness. When assessing whether an applicant needs preparatory education, account shall be taken of the applicant's own views.
+Persons who have the right to upper secondary education under chapter 5 do not have the right to preparatory education under this section.
+@@ 52 § 18-3
+# Right to upper secondary education for adults
+Persons who have completed primary and lower secondary education or equivalent education, but do not have university and college admissions certification or vocational qualifications from upper secondary education, have the right to upper secondary education for adults from the school year that begins in the year they reach the age of 19. This also applies to persons who have completed upper secondary education in another country, but do not have the education recognised as university and college admissions certification or vocational qualifications in Norway.
+Persons who have the right to upper secondary education for adults shall be admitted to an education programme that leads to one of three final qualifications for which they have applied. The county authority shall ensure that applicants with substantial prior learning and experience linked to a particular vocational qualification are given the opportunity to formalise this competence through a trade or journeyman's certificate.
+If the county authority so offers, persons who have the right to upper secondary education under this section, but who do not have the right to upper secondary education under § 5-1, may nevertheless choose upper secondary education under chapter 5. They then have the same rights and duties as persons with the right to upper secondary education under § 5-1.
+The Ministry may issue regulations on who has the right to upper secondary education for adults, and on admission to the education.
+@@ 53 § 18-4
+# Right to vocational requalification
+Persons who have attained university and college admissions certification or vocational qualifications have the right to upper secondary education leading to one new final qualification within a vocational education programme.
+@@ 54 § 18-5
+# Upper secondary education for adults without a right
+The county authority may provide upper secondary education to persons who have used up the right to upper secondary education.
+The county authority may provide upper secondary education to persons who are above compulsory education age and who have not completed primary and lower secondary education or equivalent education.
+Persons who are admitted to upper secondary education for adults without having the right to it are given the same rights and duties as persons with the right to upper secondary education under § 18-3.
+@@ 55 § 18-6
+# Right to an apprenticeship place or other provision in upper secondary education for adults
+Persons who have a statutory right to education under § 18-3, and who satisfy the conditions for being referred to an apprenticeship in an enterprise, have the right to an apprenticeship place. If they are not offered an apprenticeship place, they have the right to another education programme that provides a basis for the final qualification for which they have been admitted.
+When adult participants receive the education in an enterprise, chapter 7 applies to that part of the education.
+@@ 56 § 18-7
+# Supplementary education and education leading to general university and college admissions certification
+Persons who have passed vocational education and training have the right to supplementary education leading to general university and college admissions certification from the school year that begins in the year they reach the age of 19.
+Persons who have attained vocational qualifications without having passed the common core subjects that normally form part of the course of education do not have the right to supplementary education, but have the right to upper secondary education under § 18-3 leading to general university and college admissions certification. This applies irrespective of the lower age limit in § 18-3 first paragraph.
+@@ 57 § 18-8
+# Assessment of prior learning and experience
+Persons who have the right to education for adults have the right to have their prior learning and experience assessed and documented.
+Persons who do not have the right to education for adults have the right to have their prior learning and experience assessed and documented if the municipality or the Labour and Welfare Administration recommends it.
+The Ministry may issue regulations on assessment of prior learning and experience, on appeals against assessment of prior learning and experience and on documentation.
+@@ 58 § 18-9
+# Free education for adults
+The rules in §§ 2-5 and 5-8 on free education also apply to preparatory education and upper secondary education for adults.
+@@ 59 § 18-10
+# Right to education for adults who do not have a residence permit
+It is a condition for the right to preparatory education that the person is lawfully resident in the country. Persons who are above compulsory education age, and who are lawfully staying in the country while they await a reply to an application for a residence permit, have the right to preparatory education until the end of the school year that begins in the year they reach the age of 18. Persons whose application for a residence permit is rejected only have the right to preparatory education until the date of the final decision.
+It is a condition for the right to upper secondary education that the applicant is lawfully resident in the country. Persons who are lawfully staying in the country while they await a reply to an application for a residence permit nevertheless do not have the right to upper secondary education for adults.
+@@ 60 § 18-11
+# Duty of attendance and active participation in education for adults
+Adult participants in preparatory education and upper secondary education have a duty to attend the education and participate actively.
+The municipality and the county authority may on application grant leave of absence from the education.
+@@ 61 § 19-1
+# Content, assessment and documentation in education for adults
+The education shall be in accordance with the objectives and principles for the education, cf. § 18-1, cf. § 1-4 first paragraph and the second paragraph of this section. The education shall build on the competence of the adult participant.
+The Ministry may issue regulations on subject curricula for preparatory and upper secondary education for adults.
+Adult participants have the right to individual assessment and documentation of the education. The Ministry issues regulations on individual assessment, on appeals against assessment and on documentation.
+@@ 62 § 19-2
+# Organisation of education for adults
+The preparatory and the upper secondary education for adults shall be organised as a separate provision for adults.
+The education provided shall be adapted to the life situation of the participants. The education may be given as remote teaching.
+The municipality and the county authority may use other legal entities, for example adult education associations, to provide education to adults. The municipality and the county authority may nevertheless not delegate to other legal entities the task of documenting the education under § 19-1.
+@@ 63 § 19-3
+# Bokmål and Nynorsk in education for adults
+Participants in education for adults choose for themselves whether to use Bokmål or Nynorsk as their main written language in the written work.
+@@ 64 § 19-4
+# Right to education in and through the medium of Sami for adult participants
+Sami participants in preparatory and upper secondary education for adults have the right to education in the Sami language. Sami participants in preparatory education for adults who live in language development municipalities or language revitalisation municipalities under the Sami Act § 3-1 have the right to education through the medium of Sami when this is necessary to obtain adequate benefit from the education.
+@@ 65 § 19-5
+# Adapted education and individual adaptation for adult participants
+The requirement in § 11-1 of adapted education applies to preparatory and upper secondary education for adults.
+Participants in preparatory education have the right to individual adaptation under §§ 11-4 to 11-6. §§ 11-7 to 11-11 and § 11-13 apply to this adaptation.
+Participants in upper secondary education with disabilities or special needs have the right to suitable individual adaptation of the place of learning, teaching, teaching materials and examinations, in order to ensure equal opportunities for education.
+The right under the third paragraph does not apply to adaptation that entails a disproportionate burden for the county authority. When the county authority assesses whether the adaptation entails a disproportionate burden, the county authority shall give particular weight to the effect of the adaptation in dismantling barriers for participants with disabilities and special needs, the necessary costs of the adaptation and the resources the county authority has at its disposal.
+@@ 66 § 19-6
+# Education to develop or maintain basic skills in preparatory education for adults
+Participants in preparatory education for adults who have particular needs for education in order to be able to develop or maintain basic skills have the right to such education. §§ 11-4 to 11-11 and § 11-13 apply to this education.
+@@ 67 § 19-7
+# Augmentative alternative communication (AAC) in education for adults
+Participants in education for adults who wholly or partly lack functional speech and need augmentative and alternative communication shall be allowed to use suitable forms of communication and necessary means of communication in the education.
+The participants also have the right to the education they need in order to be able to use augmentative and alternative communication. This education may be part of the individual adaptation of the education under §§ 19-5 and 19-6.
+@@ 68 § 19-8
+# Special language education for adult participants
+Participants in preparatory education for adults have the right to special language education under § 3-6.
+Participants in upper secondary education for adults have the right to reinforced education in Norwegian under § 6-5 first paragraph first sentence.
+@@ 69 § 19-9
+# Education in and through the medium of Norwegian Sign Language for adult participants
+Participants with hearing impairments in preparatory and upper secondary education for adults have the right to education in Norwegian Sign Language. The participants have the right to education by means of a sign language interpreter or education through the medium of Norwegian Sign Language.
+@@ 70 § 19-10
+# Education in Braille for adult participants
+Participants in preparatory and upper secondary education for adults have the right to education in Braille under §§ 3-5 and 6-4. They also have the right to mobility training under § 11-5 second paragraph.
+@@ 71 § 19-11
+# Planning and development of upper secondary education provision for adults
+The rules in § 5-3 on planning and development of upper secondary education provision apply to upper secondary education provision for adult participants.
+@@ 72 § 19-12
+# Guidance on choice of education and occupation in education for adults
+The municipality and the county authority shall ensure that participants in preparatory and upper secondary education for adults receive guidance on choice of education and occupation.
+@@ 73 § 19-13
+# Competence requirements in education for adults
+The rules in §§ 17-3, 17-4 and 17-5 on competence requirements for teachers and the qualification principle apply in preparatory and upper secondary education for adults.
+The first paragraph does not apply to education under § 19-6. The education shall nevertheless take place under professional and pedagogical guidance.
+The Ministry may issue regulations on competence requirements for persons who are to teach in reinforced education in Norwegian.
+@@ 74 § 19-14
+# Police certificate and prohibition of appointment in preparatory education for adults
+The rules in § 17-11 on police certificates and prohibition of appointment apply to preparatory education for adults.
+@@ 75 § 20-1
+# Right of participation for adult participants
+Participants in preparatory and upper secondary education for adults have the right of participation in all matters that concern themselves under this Act, and have the right to express their opinions freely. The participants shall be heard, and weight shall be given to their opinions.
+@@ 76 § 20-2
+# Requirements for the learning environment in education for adults
+The municipality and the county authority shall work continuously to ensure that all the participants have a safe and good learning environment.
+Participants in education for adults shall not be subjected to abusive behaviour. All persons who work in preparatory education and upper secondary education for adults shall if possible intervene if a participant is subjected to abuse.
+@@ 77 § 20-3
+# Rules of conduct for education for adults
+The municipality and the county authority may issue regulations on local rules for education for adults, among other things on order and behaviour (rules of conduct).
+The municipality and the county authority may in such rules of conduct state what measures may be used when participants breach the rules of conduct, and how such cases shall be dealt with.
+@@ 78 § 20-4
+# Suspension of adult participants
+The municipality and the county authority may lay down in regulations under § 20-3 that participants in education for adults may be suspended from the education after repeated or gross breaches of the rules in the regulations, with the limitations that follow from this section.
+A participant may not be suspended if less intrusive measures are sufficient.
+Participants may be suspended from the rest of the course or module to which they have been admitted, if the breaches of the rules are particularly serious.
+The municipality or the county authority may not delegate to a body at the place of education the authority to make a decision that a participant shall be suspended from the rest of the course or module.
+@@ 79 § 21-1
+# Transport to and from the place of education for participants in education for adults
+Participants in preparatory education for adults have the right to free transport if they live more than four kilometres from the place of education.
+Participants in preparatory education for adults who need transport because of disability, injury or illness have the right to free transport to and from the place of education.
+Participants in upper secondary education for adults have the right to transport under the rules in § 9-1 until the end of the school year that begins in the year they reach the age of 24.
+@@ 80 § 21-2
+# Travel escort for and supervision of participants in preparatory education for adults
+Participants in preparatory education for adults who are provided with transport to and from the place of education have the right to a travel escort and supervision during the waiting time before and after the education if, because of disability, they cannot manage alone.
+@@ 81 § 21-3
+# Limitation of the right to transport and right to lodging in preparatory education for adults
+The right to transport under § 21-1 does not apply if daily transport is not justifiable.
+When the county authority assesses whether daily transport is justifiable, particular weight shall be given to the age and functional ability of the participant and how long and dangerous the route to school is. Weight may only be given to costs or difficulties for the county authority if they are extraordinary.
+Participants in preparatory education for adults who do not have the right to transport because daily transport is not justifiable have the right to lodging.
+The municipality shall supervise adult participants in lodgings if needed.
+@@ 82 § 22-1
+# Who may run private schools under the Act
+Private parties may only run a school under this Act with the approval of the Ministry. The Ministry shall approve private primary and lower secondary schools if they can satisfy the requirements in § 22-2. The Ministry may issue regulations on procedural rules for approval of private primary and lower secondary schools in accordance with the Services Act § 27. Any person who runs a private primary and lower secondary school without approval may be punished by a fine.
+The Ministry may approve private upper secondary schools if there is an intergovernmental agreement on the running of such schools. In connection with the approval, the Ministry may make exceptions from the requirements in the Act and in regulations issued pursuant to the Act.
+The approval under the first and second paragraphs lapses if a school does not start its activities under the Act within three school years after the approval was given. The same applies if operation under the Act is discontinued. The school shall notify the Ministry when operation under the Act is discontinued.
+@@ 83 § 22-2
+# The responsibility of private primary and lower secondary schools
+The following apply to private primary and lower secondary schools:
+a. §§ 1-3 and 1-4 first and second paragraphs on objectives and principles for the education
+b. § 2-3 on content, assessment and documentation in primary and lower secondary education
+c. § 3-1 on Bokmål and Nynorsk for the pupils in primary and lower secondary school
+d. chapter 10 on the best interests of the pupil, participation, school democracy, parental cooperation, school rules and duty to participate
+e. § 11-1 on adapted education
+f. chapter 12 on the pupils' school environment
+g. § 13-1 on suspension and §§ 13-3 to 13-5 on prevention of harm
+h. § 14-1 second paragraph on school days and holidays
+i. § 14-2 on division of pupils into classes and groups
+j. § 14-4 on remote teaching
+k. § 14-5 on prohibition of preaching
+l. § 14-6 on exemption from activities in the education on grounds of belief
+m. § 14-7 on education in Christianity, religion, beliefs and ethics
+n. chapter 16 on guidance
+o. chapter 17 on the staff in the school, competence in school matters and quality development
+p. § 24-2 on information to the municipal health and care service and the social services
+q. § 24-3 on the duty to notify the child welfare service
+r. § 25-1 on processing of personal data and exceptions from the duty of confidentiality
+s. § 25-4 on the duty to participate in evaluations and provide information
+t. § 25-5 on a register of children in primary and lower secondary education
+u. § 27-2 on prohibition of the use of garments that cover the face
+The Local Government Act § 25-1 on internal control also applies to private primary and lower secondary schools.
+Where the Act assigns responsibility, tasks or duties to the municipality, the responsibility at a private school lies with the highest body of the school.
+The home municipality shall ensure that the pupils have the same access to the educational and psychological counselling service as the pupils in the public school.
+@@ 84 § 22-3
+# Exceptions from certain requirements for foreign and international primary and lower secondary schools
+The Ministry may make exceptions from the requirements in § 22-2 first paragraph for foreign and international primary and lower secondary schools provided that the exceptions do not weaken the fundamental rights of the pupils.
+@@ 85 § 22-4
+# Duty of confidentiality in private schools
+The Public Administration Act §§ 13 to 13 e and § 13 g on the duty of confidentiality apply to private schools that are approved under § 22-1.

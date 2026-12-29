@@ -1,0 +1,180 @@
+@@ 0 heading
+Chapter 1. Svalbard's relationship to Norway.
+@@ 1 heading
+Chapter 2. Government and administration of justice.
+@@ 2 heading
+Chapter 3. Special rules on personal legal relationships.
+@@ 3 heading
+Chapter 4. Special rules on property relationships.
+@@ 4 heading
+Chapter 5. Longyearbyen Community Council
+@@ 5 heading
+Chapter 6. Miscellaneous provisions.
+@@ 6 § 1
+Svalbard is part of the Kingdom of Norway.
+Svalbard comprises Bjørnøya, Vest-Spitsbergen, Nordostlandet, Barents øy, Edge øy, Kong Karls land, Hopen, Prins Karls Forland and all other islands, islets and skerries between 10° and 35° longitude east of Greenwich and between 74° and 81° north latitude.
+@@ 7 § 2
+Norwegian private law and criminal law and the Norwegian legislation on the administration of justice apply to Svalbard, unless otherwise provided.
+Other statutory provisions do not apply to Svalbard, except when this is specially provided.
+@@ 8 § 3
+The Acts on public officials, on payment for official acts, on coinage, weights and measures, on time, on the conveyance of nationwide postal items, on electronic communications, on worker protection and on labour disputes shall apply to Svalbard with the changes that the King lays down out of regard for local conditions.
+@@ 9 § 4
+The King may issue general regulations on church, school and poor relief services, on public order, on expulsion, medical and health services, on building and fire services, on inflammable objects, on shipping, aviation and other transport, on tourism, on the protection of industrial property, on mining, saltwater fishing, the catching of non-resident marine mammals and other business activity, and on returns for official statistics. The King may also issue regulations on restrictions on activity that could be harmful to research activity in particular areas of special value to research.
+Any person who intentionally or negligently contravenes regulations issued pursuant to the first paragraph, or prohibitions or orders issued pursuant to the regulations, shall be punished by fines or by imprisonment for up to 1 year, unless the regulations lay down a lower penalty.
+In the event of contravention of rules on fishing and catching in the internal waters and territorial sea of Svalbard, the Act of 6 June 2008 no. 37 on the management of wild living marine resources, §§ 64 second and fourth paragraphs and 65, applies correspondingly. Attempts are in such cases punished in the same way as completed contraventions.
+@@ 10 § 5
+In Svalbard there shall be a Governor (sysselmester) who is appointed by the King.
+The Governor has the same authority as a county governor. The Governor is also chief of police and notary public, as long as there are no separate officials in these posts.
+In Svalbard the Governor is the enforcement officer.
+@@ 11 § 6
+The court of appeal for Svalbard is the court of appeal for the appellate district that the King determines.
+@@ 12 § 7
+Svalbard belongs under the district court that the King determines.
+@@ 13 § 8
+Members and deputy members of the Svalbard Conciliation Board are elected by Longyearbyen Community Council itself. The Governor is the secretariat of the Conciliation Board.
+@@ 14 § 10
+Appraisements in expropriation cases are made by three appraisement members. Reappraisements are made by five appraisement members and are presided over by the Governor or an employee of the Governor's office who satisfies the requirements for being a court of appeal judge.
+If the case is particularly important, the King may, at the petition of a party, decide that a presiding appraiser appointed by the King and two appraisement members shall make the appraisement. In that case, the reappraisement is made by five appraisement members and presided over by a presiding appraiser whom the King appoints.
+@@ 15 § 11
+In Svalbard the local council itself elects lay judges every four years. The election takes place after each election to the local council and applies for four years from 1 May of the following year. When a court sitting is to be held in Svalbard, one of the officials of the court shall select lay judges by drawing lots.
+Appraisement members and court witnesses are appointed by the court.
+Those who are appointed have a duty to accept the office. Travel and subsistence allowances may be granted under rules that the King lays down.
+@@ 16 § 12
+In Svalbard, notifications of deaths under the Inheritance Act § 89 may be given to the Governor.
+@@ 17 § 13
+The register of title (the land register) for Svalbard is a computer-based register of registered documents that concern real property. The land register is kept by means of electronic data processing. Regulations laid down pursuant to the Act on registration of title are applied as far as they are appropriate. The Ministry may issue special regulations for the land register for Svalbard.
+@@ 18 § 17
+If a marriage settlement is made before the marriage, and the person solemnising the marriage endorses it with an attestation of the time, the marriage settlement is valid also in relation to third parties right from the time of the marriage, if it is registered within one year.
+@@ 19 § 18
+Mediation between spouses under the Marriage Act may be carried out by the Governor or by a person authorised to solemnise marriages.
+@@ 20 § 19
+The Governor also serves as maintenance enforcement officer under the Acts on parents and children.
+@@ 21 § 21
+The Acts on allodial rights and allodial succession rights do not apply to Svalbard.
+@@ 22 § 22
+All land that is not awarded to anyone as property under the Svalbard Treaty is state land and is as such subject to the State's right of ownership.
+No one may acquire by prescription a right of ownership or a right of use to state land. Rights that the State has over state land that has been disposed of may not lapse by prescription.
+@@ 23 § 23
+Over land that has been awarded to a private owner under the Svalbard Treaty, nationals of the countries that are parties to the Treaty may acquire both a right of ownership and a right of use without a permit. The same applies to a lawfully formed company that has its board in these states.
+The registrar may demand proof from the relevant authority in the home country that a foreign national or a foreign company satisfies these conditions.
+@@ 24 § 24
+If the owner or user of real property in Svalbard does not live or have permanent residence in Norway or in Svalbard, he shall have an authorised representative who lives in the realm and has authority to represent him in everything that concerns the property. The same applies when the owner or user is a company with its board abroad.
+The authorisation, with the name and occupation of the authorised representative, shall be registered.
+If such an authorisation has not been given and registered, the judge of the court of first instance may appoint an authorised representative at the petition of an interested party. The appointment shall be registered and applies until the owner or user himself registers an authorisation.
+@@ 25 § 26
+The landowner has the exclusive right to hunting and trapping on the property:
+a. in the vicinity of dwellings, houses, storehouses, workshops and other structures whose purpose is to exploit the property;
+b. within a distance of 10 km from the principal seat of the activity or of the exploitation of the property.
+@@ 26 § 27
+Outside the areas mentioned in § 26, hunters, trappers, fishermen and gatherers of eggs and down have the right to have huts and other installations that they need for their stay and work, when this is not to the inconvenience of the landowner.
+Those who wish to carry out scientific investigations have the same right outside the areas mentioned in § 26 a.
+Disputes about the application of these provisions are decided by the Governor with final effect.
+@@ 27 § 28
+The King may permit the compulsory surrender of a right of ownership or a right of use over real property in cases other than those for which the Mining Code provides authority:
+1. when the State or private parties wish to build a harbour, quay, dock, road, transport installation, water conduit, power transmission line, telegraph or telephone;
+2. when the State otherwise needs land for public or scientific use.
+The owner and other holders of rights shall be given the opportunity to express their views before the King grants the permit.
+@@ 28 § 29
+The purpose of this chapter is to facilitate a well-functioning local democracy in Longyearbyen, and a rational and effective administration of the common interests within the framework of Norwegian Svalbard policy, and with a view to an environmentally sound and sustainable development of the local community. The provisions of this chapter shall also facilitate an administration that builds trust and is based on a high ethical standard.
+This chapter applies to the activities of Longyearbyen Community Council.
+@@ 29 § 30
+Longyearbyen shall have a popularly elected council (the local council), which is the highest body of Longyearbyen Community Council. The local council makes decisions on behalf of Longyearbyen Community Council, in so far as nothing else follows from statute or a decision on delegation.
+Longyearbyen Community Council is a separate legal person and may make decisions on its own initiative and responsibility.
+@@ 30 § 31
+Longyearbyen Community Council may carry on activities of general interest that are connected with Longyearbyen and that are not attended to by the State.
+Longyearbyen Community Council exercises its authority and activities within national limits and the framework of Norwegian Svalbard policy.
+Longyearbyen Community Council is responsible for infrastructure in Longyearbyen that is not assigned to the State or others. The local council may itself set fees for such services. The fee shall be calculated on the basis of the principle of full cost, cf. § 41 letter b.
+@@ 31 § 32
+The Public Administration Act, the Freedom of Information Act and the Archives Act apply to Longyearbyen Community Council correspondingly as to the municipalities.
+Longyearbyen Community Council shall actively provide information about its own activities and about activities that other legal persons carry out on behalf of the local council. Longyearbyen Community Council shall also make arrangements so that everyone can gain access to such information.
+@@ 32 § 33
+The area of authority of Longyearbyen Community Council is the land-use planning area for Longyearbyen as laid down by regulations pursuant to the Act on environmental protection in Svalbard.
+@@ 33 § 34
+The local council is elected by and from among the inhabitants entitled to vote who have their residential address in Longyearbyen.
+The members of the local council shall be elected by proportional representation. If there is no more than one approved list of candidates, the election is nevertheless held as a majority election. The election applies for four years. By-elections may be held during the term under separate rules.
+The local council shall have at least eleven members, and the number of members shall be an odd number. A change in the number of members is decided by the local council itself no later than 31 December of the penultimate year of the term of office, with effect for the coming term of office.
+The Ministry issues regulations on the right to vote, eligibility for election, the conduct of elections and by-elections to the local council.
+@@ 34 § 35
+Elected bodies shall be established under the provisions of this Act or under provisions on such bodies in other Acts.
+Elected bodies under this Act are
+a. the local council
+b. the administration committee
+c. committees, including the control committee
+d. working committees
+e. local council committees
+f. elected bodies with a legal basis in special legislation.
+Elected bodies as mentioned in the second paragraph letters a, b, c and e shall have names that include the designation used for the body there.
+In this chapter, elected representatives means members of the local council and persons whom an elected body has elected to an elected body or another body in Longyearbyen Community Council under § 35 a.
+@@ 35 § 35a
+Other bodies in Longyearbyen Community Council shall be established under the provisions of this Act.
+Other bodies in Longyearbyen Community Council under this Act are
+a. joint committees of the parties
+b. the board of an institution
+c. the board of a local council enterprise
+d. a youth council or other participation body for young people and a working committee for this.
+Otherwise the same provisions apply as for elected bodies under § 35.
+@@ 36 § 35b
+The Local Government Act § 5-3 third paragraph on internal delegation and § 5-4 on delegation to other legal persons apply correspondingly to Longyearbyen Community Council.
+The local council itself elects an administration committee with at least five members. The Local Government Act § 5-6 second to fifth paragraphs on the municipal executive committee and the county executive committee apply correspondingly to the election of members and the activities of the administration committee.
+The local council may itself establish committees for local purposes or for parts of the activities of Longyearbyen Community Council. Such committees shall have at least three members. The Local Government Act § 5-7 second to fifth paragraphs on committees apply correspondingly to the election of members and the activities of the committees.
+The Local Government Act §§ 5-9, 5-10, 5-11, 5-13 and 5-14 on municipal council committees, the board of an institution, joint committees of the parties, rules of procedure for elected bodies and rules for delegation and recommendations apply correspondingly to Longyearbyen Community Council.
+Longyearbyen Community Council shall itself elect a youth council or other participation body for young people. The Local Government Act § 5-12 third to seventh paragraphs apply correspondingly.
+@@ 37 § 36
+The local council itself elects a chair and a deputy chair from among the members of the administration committee. Those who are to be elected must before the election have consented to stand for election. The chair of the local council and the deputy chair are elected for the whole term of office. The Local Government Act § 6-1 and § 6-2 fourth paragraph apply correspondingly to Longyearbyen Community Council.
+@@ 38 § 36a
+The Local Government Act chapter 7 on elections to elected bodies and chapter 8 on rights and duties of elected representatives apply correspondingly to Longyearbyen Community Council, with the exception of §§ 7-2 and 7-3 and with the adaptation that follows from the second paragraph.
+The constituent meeting under the Local Government Act § 7-1 first paragraph shall be held within six weeks after the final count and allocation of seats has been completed.
+@@ 39 § 36b
+This provision applies to elections to
+a. committees, including control committees and joint committees of the parties
+b. the board of an institution
+c. the board of a local council enterprise
+d. elected bodies with a legal basis in a special Act.
+A person is eligible and has a duty to accept election if the following conditions are satisfied:
+a. He or she has the right to vote in local council elections.
+b. He or she is entered in the population register as resident in Longyearbyen at the time of the election.
+c. He or she has consented in writing to stand for election.
+Persons who have not reached voting age, but who otherwise satisfy the conditions for eligibility and the right to vote, are eligible, but do not have a duty to accept election.
+@@ 40 § 36c
+Excluded from election to bodies mentioned in § 36 b are
+a. the Governor and the Assistant Governor
+b. the chief administrative officer of Longyearbyen Community Council and that person's deputy
+c. heads of sector and managers at a corresponding level
+d. secretaries to the local council
+e. the person who is responsible for the accounting function in Longyearbyen Community Council
+f. the person who carries out the audit in Longyearbyen Community Council
+g. employees of the secretariat of the control committee.
+Members and deputy members of the control committee may not be elected as
+a. chair or deputy chair of the local council
+b. member or deputy member of the administration committee
+c. member or deputy member of an elected body with decision-making authority
+d. member or deputy member of a local council committee.
+The person who is responsible for the accounts of a local council enterprise is not eligible for the board of the enterprise.
+A candidate in the local council election is not eligible for the polling committee, cf. Regulations of 14 May 2007 no. 506 on local council elections § 7-4 first paragraph.
+A candidate who would otherwise have been excluded from election because of his or her position is nevertheless eligible if he or she has left the position when the body takes office.
+@@ 41 § 37
+The Local Government Act §§ 11-2 to 11-13 on procedure in elected bodies apply correspondingly to Longyearbyen Community Council. For the board of a local council enterprise, only § 11-3 second and third paragraphs and §§ 11-4 to 11-7, 11-10 and 11-11 apply.
+@@ 42 § 39
+The local council itself appoints a chief administrative officer, who shall be the head of the administration of Longyearbyen Community Council.
+The Local Government Act chapter 13 on the administration applies correspondingly to Longyearbyen Community Council.
+@@ 43 § 40
+The Local Government Act chapter 14 on financial management applies correspondingly to Longyearbyen Community Council, with the exception of §§ 14-8 and 14-17 first paragraph second sentence. The financial plan, the annual budget, the annual accounts, the annual reports and the case documents from the recommending body shall be sent to the Ministry for information.
+The Local Government Act chapter 16 on reporting by the municipalities and county authorities to the State applies correspondingly to Longyearbyen Community Council.
+@@ 44 § 41
+The following chapters of the Local Government Act apply correspondingly to Longyearbyen Community Council
+a. chapter 9 on municipal enterprises
+b. chapter 15 on full cost
+c. chapter 21 on representation of both sexes on the board of limited liability companies
+d. chapter 22 on the municipal council's responsibility for control
+e. chapter 23 on control committees
+f. chapter 24 on auditing
+g. chapter 25 on internal control
+h. chapter 26 on ownership governance
+i. chapter 27 on review of legality
+j. chapter 28 on state control of municipalities and county authorities with financial imbalance (ROBEK)
+k. chapter 29 on attachment of assets and bankruptcy
+l. chapter 30 on state supervision.
+@@ 45 § 45
+The King may lay down that persons and companies from states that are not parties to the Svalbard Treaty shall be able to acquire mining rights, a right of ownership or a right of use to real property in Svalbard wholly or partly on the same conditions as if they belonged in the treaty states.
+@@ 46 § 46
+This Act enters into force from the time that the King determines.

@@ -1,0 +1,337 @@
+@@ 0 § 9-8
+# Authority of the board
+The board has authority to make decisions in all matters concerning the undertaking and its activities. The board shall ensure that the activities are run in accordance with Acts and regulations, the undertaking's objects and articles of association, the financial plan and annual budget of the municipality or county authority, and other decisions or guidelines laid down by the municipal council or the county council.
+The board shall supervise the general manager's management of the activities.
+The board of the undertaking adopts a separate annual budget within the limits that the municipal council or the county council has adopted for the undertaking. The Ministry may lay down further rules on the budget in regulations.
+The board presents the annual accounts and submits the annual report for the undertaking.
+@@ 1 § 9-9
+# Board meetings
+The chair of the board ensures that the board holds meetings as often as is needed. Members of the board and the general manager may demand that the board be convened. The general manager has the right to attend and speak at board meetings unless the board decides otherwise for the individual meeting.
+The chair of the board convenes board meetings. The board members shall be called to the meeting with reasonable notice, and the notice of the meeting shall contain an agenda.
+The board has a quorum when at least half of the members are present.
+The board meeting is chaired by the chair of the board, or by the deputy chair if the chair is not present. If neither of the two is present, a chair of the meeting is elected.
+Decisions are made by a simple majority of the votes cast unless otherwise provided in the articles of association. Those voting for a proposal must nevertheless constitute more than 1/3 of the total number of board members for the proposal to be regarded as adopted. If the number of votes for and against a proposal is equal, the chair of the meeting has the casting vote.
+The board may make a decision in a matter that is not listed on the agenda if all the members of the board are present and if the board unanimously decides to consider the matter. Before the board considers the matter, the chief municipal executive shall be notified.
+Minutes shall be kept of the meeting. The minutes shall be signed by all board members who are present. Board members or the general manager who disagree with the board's decision may demand to have their opinion entered in the minutes.
+@@ 2 § 9-10
+# Decisions that must be approved by the municipal council or the county council
+It may be laid down in the articles of association that the board's decisions in specified matters must be approved by the municipal council or the county council itself in order to be binding on the municipality or the county authority. An agreement that has not been approved by the municipal council or the county council is not binding on the municipality or the county authority if the provision in the articles of association is registered in the Register of Business Enterprises, or if the other party to the agreement knew or ought to have known of the provision in the articles of association. If the agreement has been performed in whole or in part, what has been provided under it shall be returned. If this is not possible, the economic value of what has been provided shall be returned.
+@@ 3 § 9-11
+# General manager
+The general manager is appointed by the board. It may be laid down in the articles of association that the general manager shall be appointed by the municipal council or the municipal executive committee, or, as the case may be, the county council or the county executive committee. In municipalities and county authorities with a parliamentary form of government, the authority to make the appointment may be assigned to the municipal executive council or the county executive council. The executive council may further delegate this authority to individual members of the executive council unless the municipal council or the county council itself has decided otherwise.
+@@ 4 § 9-12
+# Authority of the general manager
+The general manager is responsible for the day-to-day management of the undertaking. The general manager is directly subordinate to the board and shall follow the guidelines and orders given by the board.
+The general manager has the ongoing responsibility for personnel, including appointment, dismissal with notice, suspension, summary dismissal and other employment-related sanctions, unless otherwise provided by an Act.
+The day-to-day management does not include matters that are of an unusual nature or of major importance to the undertaking. The general manager may decide such matters only if the board in the individual case has given the general manager authority to do so, or if waiting for the board's decision would lead to substantial inconvenience for the undertaking or for the municipality or the county authority. The general manager shall inform the board of his or her decisions as soon as possible.
+@@ 5 § 9-13
+# Internal control in municipal and county authority undertakings
+Municipal and county authority undertakings shall have internal control of the undertaking's activities in order to ensure that Acts and regulations are complied with. The general manager of the undertaking is responsible for the internal control.
+The internal control shall be systematic and adapted to the size, distinctive character, activities and risk factors of the enterprise.
+In internal control under this section, the general manager shall
+a. prepare a description of the main tasks, goals and organisation of the enterprise
+b. have the necessary routines and procedures
+c. uncover and follow up non-conformities and the risk of non-conformities
+d. document the internal control in the form and to the extent necessary
+e. evaluate and, where needed, improve written procedures and other measures for internal control.
+@@ 6 § 9-14
+# Reporting to the board of the undertaking on internal control and state supervision
+The general manager shall report to the board of the undertaking on internal control and on the results of state supervision at least once a year.
+@@ 7 § 9-15
+# Budget management
+The general manager shall at least twice a year report to the board of the undertaking on the development in revenue and expenditure, compared with the undertaking's annual budget. If the development indicates substantial deviations from the annual budget, the general manager shall propose amendments to it. The board shall amend the annual budget when this is necessary to meet the requirements of realism and balance under § 14-4.
+Throughout the budget year, the board shall present reports to the municipal council or the county council showing the development in revenue and expenditure, compared with the limits adopted for the undertaking by the municipal council or the county council.
+@@ 8 § 9-16
+# Relationship to the administration of the municipality or the county authority
+The chief municipal executive of the municipality or the county authority has no right to instruct the general manager of the undertaking or to reverse his or her decisions.
+The chief municipal executive may instruct the board and the general manager that a decision in the undertaking shall not be implemented until the municipal council or the county council has considered the matter.
+The chief municipal executive shall be given the opportunity to make a statement before the board makes a decision in matters that are also to be considered by the municipal council or the county council. The statement shall be presented to the board of the undertaking when the board is to consider the matter. The board's decision shall be sent to the municipal council or the county council via the chief municipal executive.
+In municipalities or county authorities with a parliamentary form of government, the authority under the second paragraph is assigned to the leader of the municipal executive council or the county executive council. If the members of the executive council are each responsible for leading their own part of the administration, the authority under the second paragraph lies with the member who leads the part of the administration to which the undertaking belongs.
+@@ 9 § 9-17
+# Representation
+The board represents the undertaking externally and enters into agreements on behalf of the municipality or the county authority within the undertaking's objects.
+A board member or the general manager may be given a right of representation under the first paragraph, either in the articles of association or by the board. The board's authority under the first sentence may be limited in the articles of association.
+The general manager represents the undertaking externally in matters that fall within the general manager's authority under § 9-12.
+@@ 10 § 9-18
+# Exceeding the right of representation
+If someone who represents the undertaking externally has exceeded his or her authority, an agreement or other disposition under private law does not become binding on the municipality or the county authority. This applies only if the other party realised or ought to have realised that the authority was exceeded, and that it would therefore be contrary to good faith to invoke the disposition.
+@@ 11 § 10-1
+# Introduction and discontinuation of a parliamentary form of government
+The municipal council and the county council themselves decide whether a parliamentary form of government shall be introduced in the municipality or the county authority. Such a decision requires at least 2/3 of the votes cast.
+For it to be possible to make a decision under the first paragraph, the previous municipal council or county council must have voted on a proposal to introduce a parliamentary form of government before 1 January in the last year of the term of office. It is not required that the proposal obtains a majority.
+A new form of government must have been adopted and put into effect no later than 1 January in the second full year of the term of office.
+The municipal council and the county council may themselves decide to discontinue a parliamentary form of government by a simple majority of the votes cast. The rules in the second and third paragraphs apply correspondingly when a parliamentary form of government is to be discontinued.
+@@ 12 § 10-2
+# Municipal executive council and county executive council
+A municipal executive council or county executive council leads the municipal administration or the county authority administration respectively. Provisions on the chief municipal executive apply correspondingly to the municipal executive council and the county executive council unless otherwise provided by an Act.
+The municipal council and the county council themselves decide whether the executive council shall be established under the rules in § 10-4 or § 10-5.
+Persons who are elected as members of a municipal executive council or county executive council shall step down from their other municipal or county authority offices during the period in which they serve. The municipal council or the county council may itself elect substitute members for offices other than that of member of the municipal council or the county council for the period in which the persons are members of the municipal executive council or the county executive council.
+The municipal council and the county council may themselves delegate decision-making authority to the executive council in all matters unless otherwise provided by an Act.
+The municipal council and the county council may themselves decide that the executive council may give individual members responsibility for leading parts of the administration. Members who have been given responsibility for leading parts of the administration may be delegated authority by the executive council to make decisions in matters that are not of importance as a matter of principle, unless the municipal council or the county council itself has decided otherwise.
+The executive council shall at least once every six months report to the municipal council or the county council on decisions in matters that are of importance as a matter of principle.
+@@ 13 § 10-3
+# Duty to attend meetings. Right to attend and speak
+The members of the executive council have a duty to attend and a right to speak at the meetings of the municipal council or the county council.
+The leader of the executive council has the right to attend and speak at meetings of other municipal or county authority bodies. The leader of the executive council may let one of the other members of the executive council exercise this right on his or her behalf. Individual members who have been given responsibility for leading parts of the administration have the right to attend and speak in bodies that consider matters belonging to the individual member's area of responsibility.
+The right to attend and speak for the leader and members of the executive council does not apply to meetings of the control committee. Nor does the right to attend and speak apply when the municipal council's or the county council's own bodies consider matters concerning the organisation of the activities of the municipal council, the county council or the bodies themselves respectively.
+@@ 14 § 10-4
+# Election of a municipal executive council or county executive council
+If the municipal executive council or the county executive council is to be established by election, the executive council is elected by the municipal council or the county council itself respectively.
+After each municipal council election or county council election, the executive council shall be elected at the constituent meeting.
+If the municipal council or the county council has decided that the executive council shall resign, or the executive council has given notice that it will resign, a new executive council shall be elected no later than at the next meeting. The same applies if the leader of the executive council resigns. The executive council takes office as soon as it has been elected.
+Proposals for an executive council shall contain the names of the leader, deputy leader and other members. The provisions on voting in § 11-9 second paragraph and on representation of both genders in § 7-7 third paragraph apply correspondingly.
+If a member of the executive council resigns at his or her own wish or at the wish of the municipal council or the county council, the executive council shall propose a new composition of the executive council at the next meeting of the municipal council or the county council. The member who resigns continues in office until a new composition has been adopted.
+@@ 15 § 10-5
+# Designation of the leader of the municipal executive council or county executive council
+If the municipal executive council or the county executive council is to be established by designation, the mayor shall designate a leader of the municipal executive council or the county executive council, who shall form a new executive council. The same applies when changes in the parliamentary situation indicate that a new executive council must be formed.
+The leader of the municipal executive council or the county executive council himself or herself decides the composition of the executive council. The provisions on representation of both genders in § 7-7 third paragraph apply correspondingly when the executive council is to be composed. The executive council takes up its functions from its constituent meeting.
+The leader of the executive council may change the composition of the executive council at any time.
+Members of the executive council resign either at the wish of the leader of the executive council, the municipal council or the county council, or at their own wish. If the leader of the executive council resigns, the entire executive council shall resign.
+As soon as the municipal executive council and the county executive council have constituted themselves or changed their composition, they send notification to the municipal council or the county council of how the executive council is composed.
+@@ 16 § 10-6
+# Political positions
+The municipal executive council or the county executive council may itself establish political positions attached to the executive council or members of the executive council.
+Persons who are employed in such political positions shall step down from their other municipal or county authority offices during the period of employment. The municipal council or the county council may itself elect substitute members for offices other than that of member of the municipal council or the county council for the period in which the persons are employed in such political positions.
+The employment ends when the executive council, or the member of the executive council to whom the position is attached, resigns.
+@@ 17 § 10-7
+# Resignation
+Proposals that the municipal executive council, the county executive council or members of the executive council shall resign must be put forward at a meeting of the municipal council or the county council respectively. The proposal shall be considered at the next meeting unless 2/3 of the members attending demand that a vote be held on the proposal at the meeting at which the proposal is put forward.
+If the executive council is to resign at its own wish, it must give notice of this at a meeting of the municipal council or the county council.
+The executive council that resigns remains in office until a new executive council has been composed.
+@@ 18 § 10-8
+# Boards
+The municipal council and the county council may themselves give the municipal executive council or the county executive council authority to establish and elect members to boards that shall, on behalf of the executive council, lead parts of the activities of the municipality or the county authority.
+The executive council itself lays down the articles of association of such a board, and it may give the board authority to make decisions in matters that are not of importance as a matter of principle.
+A board may be reorganised and dissolved during the term of office, and the whole board or parts of it may be elected anew.
+Members of a board may resign from the office at their own wish.
+@@ 19 § 10-9
+# Right to put forward proposals
+Members of the municipal council and the county council may put forward proposals concerning the activities of the municipality or the county authority to the municipal council or the county council.
+Within the same term of office, proposals may not be put forward with the same content as an earlier proposal put forward under this provision, or with the same content as a matter previously considered by the municipal council, the county council or one of their bodies.
+The municipal council and the county council themselves decide how the proposal shall be considered.
+@@ 20 § 10-10
+# Office premises and assistance
+Groups of members of the municipal council or members of the county council that do not take part in the municipal executive council or the county executive council respectively shall be ensured suitable office premises and the necessary assistance to be able to carry out their own studies.
+@@ 21 § 11-1
+# Scope
+The provisions of this chapter apply to municipal and county authority elected bodies and other municipal bodies unless otherwise provided by an Act.
+For the board of a municipal or county authority undertaking, only § 11-3 second and third paragraphs, § 11-4 to § 11-7, § 11-10 and § 11-11 apply.
+@@ 22 § 11-2
+# Meetings
+Elected bodies shall consider matters and make decisions at meetings.
+Meetings of elected bodies shall be held if one of the following conditions is met:
+a. The body itself, the municipal council or the county council so decides.
+b. The leader of the body considers it necessary.
+c. At least 1/3 of the members demand it.
+Meetings of elected bodies are chaired by the leader or deputy leader of the body. If both are unable to attend, a separate chair of the meeting is elected by majority vote.
+All members may put questions to the leader, including on matters that are not on the agenda.
+@@ 23 § 11-3
+# Notice of meeting and agenda
+The leader of an elected body draws up an agenda for each individual meeting. Notice of the meeting shall be sent to the members of the body with reasonable notice. The notice of the meeting shall contain a list of the matters to be considered, and the documents in the matters. A matter shall be placed on the agenda if at least 1/3 of the members of the body demand it.
+The meeting shall be announced in a suitable manner, also if it is assumed that the meeting will be closed in whole or in part under § 11-5.
+The agenda for the meeting and other meeting documents that are not exempt from public disclosure shall be available to the public.
+An elected body may by simple majority decide to postpone consideration of the substance of a matter that is listed on the agenda sent out.
+An elected body may make a decision in a matter that is not listed on the agenda unless the chair of the meeting or at least 1/3 of the members attending oppose this. Correspondingly, the body may make a decision in a matter where the case documents have not been sent out together with the notice of the meeting, unless the chair of the meeting or at least 1/3 of the members attending oppose this.
+@@ 24 § 11-4
+# Minutes
+Minutes shall be kept of meetings of all elected bodies. With the exception of the parts that are exempt from public disclosure, the minutes shall be available to the public. The minutes shall contain information on
+a. the time and place of the meeting
+b. who attended and who was absent
+c. which matters were considered
+d. which decisions were made
+e. the results of votes.
+If it is decided that a meeting shall be closed, the legal basis for the decision shall be included in the minutes. The same applies to decisions that a member of the body is disqualified or is excused on personal grounds.
+@@ 25 § 11-5
+# Openness of meetings to the public
+Everyone has the right to be present at meetings of elected bodies unless otherwise provided by this section.
+An elected body shall decide to close a meeting when it is to consider a matter that concerns an employee's employment relationship. The body shall also decide to close a meeting when it considers a matter that contains information covered by a statutory duty of confidentiality.
+An elected body may decide to close a meeting if one of the following conditions is met:
+a. The protection of privacy requires that the meeting be closed.
+b. Weighty public interests indicate that the meeting should be closed, and information will emerge at the meeting that could have been exempted from access under the Freedom of Information Act if it had been contained in a document.
+The municipal executive council or the county executive council itself decides whether a meeting of the executive council shall be open. If the executive council is to consider matters referred to in the second paragraph, the meeting shall be closed.
+An elected body or the chair of the meeting may decide that a debate on closing a meeting shall be held in a closed meeting. A vote on whether to close a meeting shall be held in an open meeting.
+@@ 26 § 11-6
+# Sound and image recording
+If someone so requests, and if it does not have a disruptive effect on the conduct of the meeting, the chair of the meeting shall give permission to record or transmit sound or images from open meetings.
+@@ 27 § 11-7
+# Remote meetings
+The municipal council and the county council may themselves decide that elected bodies in the municipality or the county authority shall be able to hold meetings as remote meetings.
+A remote meeting means that the participants are not sitting in the same premises, but that, by technical means, they can nevertheless see, hear and communicate with each other. The requirements that otherwise apply to meetings also apply to remote meetings.
+A meeting that is to be closed under § 11-5 second paragraph may not be held as a remote meeting.
+The Ministry may issue regulations on requirements for the conduct of remote meetings, exceptions from the requirement in the second paragraph that the participants in the meeting shall see each other, and exceptions from the third paragraph.
+@@ 28 § 11-8
+# Urgent matters
+The municipal council and the county council may themselves give the municipal executive committee or the county executive committee, the municipal executive council or the county executive council, a committee under § 5-7 or the mayor authority to make decisions in matters that should have been decided by another body, when it is necessary to make a decision so quickly that there is no time to convene the body that should have decided the matter. Notification of a decision made pursuant to the first sentence shall be presented at the next meeting of the body that should have decided the matter.
+The leader of an elected body may decide to consider a matter in writing or at an urgent remote meeting if it is imperative to have a matter decided before the next meeting, and either there is no time to hold an extraordinary meeting, or the matter is not so important that an extraordinary meeting is regarded as necessary.
+In the case of an urgent remote meeting under the second paragraph, the members may be called to the meeting at shorter notice than under the ordinary rules. If 1/3 of the members of the body demand it, the matter shall be postponed until an ordinary meeting can be held.
+When a matter is to be considered in writing under the second paragraph, the documents in the matter, with a proposed decision, shall be sent simultaneously to all members of the body. The proposal is regarded as adopted if all the members endorse the proposal presented, and agree that the decision be made following written consideration.
+@@ 29 § 11-9
+# Quorum and voting
+For an elected body to be able to make a decision, at least half of the members must have been present during the proceedings and have voted in the matter in question.
+A decision is made by the majority of the votes cast unless otherwise provided by this Act or by the Election Act § 9-1 fifth paragraph. In matters other than those concerning elections, the chair of the meeting has the casting vote if the number of votes for and against a proposal is equal.
+When the financial plan or the annual budget is to be considered by the municipal council or by the county council, the members shall in the final vote vote on the proposed financial plan or annual budget as a whole. If several alternative proposals have been put forward, and none of these obtains a majority in the first vote, a vote shall then be held on only the two proposals that received the most votes in the first vote.
+@@ 30 § 11-10
+# Disqualification of elected representatives
+The provisions on disqualification in the Public Administration Act chapter II apply to the consideration of matters in elected bodies, with the special rules that follow from this section.
+An elected representative who has taken part in preparing or making a decision in a matter as an employee of the municipality or the county authority is disqualified from later considering the same matter in an elected body of the municipality or the county authority respectively. The first sentence does not apply when the annual budget, financial plan, municipal master plan, regional planning strategy and regional plan are considered by an elected body.
+When an appeal is to be considered under the Public Administration Act § 28 second paragraph, an elected representative who has taken part in preparing or making the decision is disqualified from taking part in the appeals body's consideration of the decision, or in the preparation of the case for the appeals body.
+An elected representative is not disqualified when persons are to be elected to public offices of trust, or when remuneration and the like for such offices is to be determined.
+@@ 31 § 11-11
+# Being excused on personal grounds
+An elected representative may apply to be excused from taking part in the consideration of a matter if personal grounds indicate that he or she should be excused. The elected body itself decides whether he or she shall be excused.
+@@ 32 § 11-12
+# Rules of procedure
+The municipal council and the county council themselves lay down rules of procedure with further rules on the consideration of matters in elected bodies.
+@@ 33 § 11-13
+# Extended right of access for elected bodies
+The municipal council and the county council have a right of access to all municipal and county authority case documents, with the limitations that follow from this section. Other elected bodies have, with the same limitations, a right of access to all case documents dealing with the parts of the activities of the municipality or the county authority that lie within the body's remit.
+An elected body may be given access to case documents that give knowledge of information subject to a duty of confidentiality only when this is necessary for the consideration of a specific matter, and the Public Administration Act § 13 b first paragraph provides a legal basis for an exception from the duty of confidentiality.
+If an elected body wishes to demand access to case documents under the first paragraph, a decision to demand access must be made by at least three votes or by the majority of the votes cast in the body. If an elected body wishes to demand access to case documents under the second paragraph, a decision to demand access must be made by the majority of the votes cast in the body.
+In municipalities and county authorities with a parliamentary form of government, the right of access under this section does not apply to memoranda from the individual member of the executive council to the executive council or memoranda between the members of the executive council. Nor does the right of access apply to agendas for and minutes of preparatory meetings of municipal executive councils and county executive councils where the executive council is not to make a decision or present a recommendation. Case documents prepared by the administration as the secretariat of the executive council may be exempted from access by the executive council if the case documents have been prepared for the preparatory assessments of the executive council itself or of the individual member of the executive council.
+The right of access under this section applies from the time when the matter to which the case documents belong has been sent for consideration by the elected body. For matters decided by the administration, the municipal executive council or the county executive council, the right of access applies from the time when consideration of the matters has been completed.
+@@ 34 § 12-1
+# Residents' proposals
+The residents of the municipality or the county authority may put forward proposals concerning the activities of the municipality or the county authorities. The municipal council or the county council is obliged itself to take a position on the proposal if at least two per cent of the residents support it. Nevertheless, 300 signatures in the municipality or 500 in the county are always sufficient. The municipal council or the county council shall itself decide whether the proposal in question concerns the activities of the municipality or the county authority.
+The municipal council or the county council shall itself take a position on the proposal no later than six months after it has been put forward. This time limit does not apply if the proposal is referred for consideration in connection with an ongoing planning matter under the Planning and Building Act. Those putting forward the proposal shall be informed of decisions that are made, and of measures that are carried out as a result of the proposal.
+Within the same term of office, proposals may not be put forward with the same content as an earlier residents' proposal. Nor may a residents' proposal be put forward with the same content as a matter that has been considered by the municipal council or the county council during the term of office. The municipal council or the county council shall itself decide whether a proposal may be put forward.
+A proposal that has been put forward under the rules in this section, and that is voted down in the municipal council or the county council, may be appealed against only if the Public Administration Act or another Act gives a right of appeal.
+@@ 35 § 12-2
+# Referendums
+The municipal council or the county council may itself decide that advisory referendums shall be held on proposals concerning the activities of the municipality or the county authority respectively.
+@@ 36 § 13-1
+# Chief municipal executive. Authority and tasks
+The municipal council and the county council themselves appoint a chief municipal executive, who shall be the head of the administration of the municipality and the county authority.
+The chief municipal executive shall lead the entire municipal or county authority administration, with the exceptions that follow from Acts, and within the instructions, guidelines or orders given by the municipal council or the county council.
+The chief municipal executive shall ensure that matters presented to elected bodies have been properly examined. The examination shall provide a factual and legal basis for making decisions.
+The chief municipal executive shall ensure that decisions made by elected bodies are implemented without undue delay. If the chief municipal executive becomes aware of factual or legal circumstances that are of key importance to the implementation of the decision, he or she shall draw the elected body's attention to this in a suitable manner.
+The chief municipal executive has the right to attend and speak in all municipal or county authority elected bodies, with the exception of the control committee. The chief municipal executive may let one of his or her subordinates exercise this right on his or her behalf.
+An elected body may give the chief municipal executive authority to make decisions in matters that are not of importance as a matter of principle, unless the municipal council or the county council itself has decided otherwise.
+The chief municipal executive has the ongoing responsibility for the individual members of personnel, including appointment, dismissal with notice, suspension, summary dismissal and other employment-related sanctions, unless otherwise provided by an Act.
+@@ 37 § 13-2
+# Fixed terms and ombudspersons
+The municipal council and the county council may themselves decide that senior administrative positions shall be fixed-term positions. The same applies to ombudspersons. The fixed term shall be at least six years.
+If the municipal council or the county council decides that the municipality or the county authority shall have an ombudsperson, the municipal council or the county council shall itself appoint the ombudsperson.
+@@ 38 § 13-3
+# Disqualification of employees
+The provisions on disqualification in the Public Administration Act chapter II apply to the consideration of matters in the administration of the municipality and the county authority, with the special rules that follow from this section.
+When an appeal is to be considered under the Public Administration Act § 28 second paragraph, an employee who has taken part in preparing or making the decision is disqualified from taking part in the appeals body's consideration of the decision, or in the preparation of the case for the appeals body.
+If a superior employee is disqualified in a case, a directly subordinate employee may not take part in the appeals body's consideration of the case or in the preparation of the case for the appeals body either.
+@@ 39 § 13-4
+# Right of employees' representatives to attend meetings of elected bodies
+Representatives of the employees of the municipality or the county authority have the right to attend and speak in elected bodies when they consider matters concerning the relationship between the employees and the municipality and the county authority as employer. If the employees are represented on the board of a municipal or county authority undertaking under chapter 9, this provision does not apply.
+Representatives of the employees do not have the right to take part in the consideration of matters concerning the employer's preparations for negotiations with employees, labour disputes, legal disputes with employees' organisations or termination of collective agreements.
+Representatives of the employees do not have the right to attend meetings of control committees or of bodies that consider appeals under the Public Administration Act § 28 second paragraph. Representatives of the employees of the audit service nevertheless have the right to attend and speak in the control committee when the committee considers matters concerning the relationship between the municipality or the county authority as employer and the employees of the audit service.
+The municipal council or the county council itself lays down further guidelines for the employees' right to attend meetings.
+@@ 40 § 13-5
+# Pension scheme for employees
+The municipal council and the county council may establish or join a pension scheme for municipal or county authority employees. The King may issue regulations on such pension schemes.
+@@ 41 § 14-1
+# Basic requirements for financial management
+Municipalities and county authorities shall manage their finances so that their financial capacity to act is safeguarded over time.
+Municipalities and county authorities shall prepare coordinated and realistic plans for their own activities and finances and for the development of the local community or the region.
+Municipalities and county authorities shall manage financial assets and debt in a manner that does not involve substantial financial risk, among other things so that payment obligations can be met when due.
+@@ 42 § 14-2
+# Duties of the municipal council and the county council
+The municipal council and the county council shall themselves adopt
+a. the financial plan and the annual budget
+b. the annual accounts and the annual reports
+c. financial target figures for the development of the finances of the municipality or the county authority
+d. rules for financial management (financial regulations)
+e. rules for the management of finance and debt (finance and debt regulations).
+@@ 43 § 14-3
+# Consideration of the financial plan, annual budget, annual accounts and annual report
+The financial plan for the next four years and the annual budget for the coming year shall be adopted before the turn of the year.
+The annual accounts and the annual reports shall be adopted no later than six months after the end of the accounting year. Each set of annual accounts shall be considered at the same time as the associated annual report. The decision on the annual accounts shall state how any overspending in the operating accounts shall be covered.
+The municipal executive committee or the county executive committee makes a recommendation for a decision on the financial plan, annual budget, annual accounts and annual report. The control committee shall make a statement to the municipal council or the county council on the annual accounts and the annual reports before the municipal executive committee or the county executive committee makes a recommendation for a decision. In municipalities and county authorities with a parliamentary form of government, the municipal executive council or the county executive council makes a recommendation for a decision.
+The recommendation for the financial plan and annual budget, with all proposed decisions that have been submitted, shall be made public at least 14 days before the municipal council or the county council considers it. This does not apply to recommendations on amendment of an adopted financial plan or annual budget.
+The financial plan, the annual budget, the annual accounts, the annual reports and the case documents from the recommending body shall be sent to the Ministry for information. This also applies to the auditor's report and the control committee's statements on the annual accounts and the annual reports. The Ministry may issue regulations on time limits for these submissions.
+@@ 44 § 14-4
+# Financial plan and annual budget
+The financial plan shall show how long-term challenges, goals and strategies in municipal and regional plans shall be followed up.
+The financial plan and the annual budget shall show the priorities and appropriations of the municipal council or the county council and the goals and premises on which the financial plan and the annual budget are based. They shall also show the development in the finances of the municipality or the county authority and the development in debt and other substantial long-term obligations. The decision on the annual budget shall state how much is to be raised in loans in the budget year.
+The financial plan and the annual budget shall be drawn up in balance and be realistic, complete and clear.
+The financial plan shall be divided into an operating part and an investment part. The annual budget shall be divided into an operating budget and an investment budget and set out in the same way as the financial plan.
+The financial plan may be included in or constitute the implementation part of the municipal master plan under the Planning and Building Act § 11-1 fourth paragraph.
+The Ministry may issue regulations on statements of appropriations, financial statements and statements of the development in debt.
+@@ 45 § 14-5
+# Binding effect of the annual budget. Budget management
+The annual budget is binding on the municipal council, the county council and subordinate bodies. The first sentence does not prevent the municipal council or the county council from giving a subordinate body authority to decide that parts of an appropriation in the operating budget shall be used to finance expenditure in the investment accounts. The first sentence does not apply to payments that the municipality or the county authority has a legal duty to make.
+The municipal council or the county council shall amend the annual budget when this is necessary to meet the requirements of the Act of realism and balance.
+The chief municipal executive shall at least twice a year report to the municipal council or the county council on the development in revenue and expenditure, compared with the annual budget. If the development indicates substantial deviations, the chief municipal executive shall propose amendments to the annual budget.
+If the annual accounts are presented with overspending in the operating accounts, the chief municipal executive shall propose amendments to the current year's budget. The matter shall be considered by the municipal council or the county council no later than 30 June.
+@@ 46 § 14-6
+# Annual accounts and bookkeeping
+Municipalities and county authorities shall prepare the following annual accounts:
+a. accounts for the municipal treasury or the county authority treasury
+b. accounts for each municipal or county authority undertaking
+c. accounts for other activities that are part of the municipality or the county authority as a legal person, and that shall have separate accounts pursuant to an Act or regulations
+d. consolidated accounts for the municipality or the county authority as a legal entity.
+The annual accounts shall consist of operating accounts and investment accounts. The operating accounts and the investment accounts shall be divided and set out in the same way as the annual budget. The annual accounts shall also consist of a balance sheet and notes.
+The annual accounts shall be prepared in accordance with the following basic accounting principles:
+a. All funds received and used during the year shall appear in the operating accounts or the investment accounts.
+b. All funds received and used shall be entered in the accounts gross.
+c. All known expenditure and revenue during the year shall be included in the annual accounts for the year in question, whether or not they have been paid when the annual accounts are closed.
+d. If the size of an amount is uncertain, the best estimate is used.
+The annual accounts shall be kept in accordance with good municipal accounting practice.
+Accounting information shall be recorded, specified, documented and retained in accordance with the Bookkeeping Act §§ 3 to 14.
+The annual accounts shall be presented no later than 22 February.
+The Ministry may issue regulations on the annual accounts, the keeping of accounts, the closing of accounts and the bookkeeping, and exceptions from this section.
+@@ 47 § 14-7
+# Annual report
+Municipalities and county authorities shall prepare an annual report for the overall activities of the municipality or the county authority. A separate annual report shall also be prepared for each municipal or county authority undertaking.
+The annual reports shall give an account of
+a. circumstances that are important for assessing the financial development and position, and whether the financial development and position safeguard the financial capacity to act over time
+b. substantial deviations in amount between the annual budget and the annual accounts, and substantial deviations from the premises of the municipal council or the county council for the use of the appropriations
+c. the goal attainment of the activities and other non-financial circumstances that are of substantial importance to the municipality or the county authority or the residents
+d. measures that have been implemented and measures that are planned to be implemented to ensure a high ethical standard
+e. the actual state of affairs with regard to gender equality
+f. what the municipality or the county authority does to fulfil the employer's duty to take active steps under the Equality and Anti-Discrimination Act § 26.
+The annual reports shall be submitted no later than 31 March.
+@@ 48 § 14-8
+# Budget, accounts and annual report for intermunicipal political councils and municipal task partnerships
+Intermunicipal political councils under chapter 18 and municipal task partnerships under chapter 19 shall prepare a separate annual budget within the limits adopted by the municipal council or the county council in the participating municipalities. Separate annual accounts and a separate annual report shall also be prepared. Decisions on the annual budget, annual accounts and annual report shall be made by the council of representatives of the political council or the task partnership.
+The accounts of intermunicipal political councils and municipal task partnerships that are not separate legal persons shall be incorporated into the consolidated annual accounts of the office municipality under § 14-6 first paragraph letter d.
+The Ministry may issue regulations on the annual budget, the annual accounts and the annual report for intermunicipal political councils and municipal task partnerships, and on exceptions from the provisions on the annual budget, the annual accounts and the annual report.
+@@ 49 § 14-9
+# The distinction between operations and investment in the financial plan, annual budget and annual accounts
+Expenditure on operations shall be entered in the operating part of the financial plan, the operating budget and the operating accounts. Grants for the investments of others as mentioned in § 14-16 first and second paragraphs, the Religious Communities Act § 14 second paragraph and the Burial Grounds Act § 3 second paragraph are expenditure on operations that may nevertheless be entered in the investment part of the financial plan, the investment budget and the investment accounts.
+The operating part of the financial plan, the operating budget and the operating accounts shall be financed only by current revenue. Current revenue that is not used in the budget year shall be allocated to an operating reserve fund.
+The Ministry may issue regulations on which expenditure and revenue belong in the operating part and the investment part respectively.
+A proportion of the revenue from the sale of shares classified as financial fixed assets shall be regarded as current revenue. This applies only if municipalities or county authorities have a controlling influence in the company. The Ministry may issue regulations on how the proportion shall be calculated.
+@@ 50 § 14-10
+# Balance in the financial plan and the annual budget
+All use of funds in the annual budget shall be covered by the funds received during the year.
+The operating budget shall cover instalments on loans by an amount at least equal to instalments calculated under § 14-18. The Ministry may issue regulations on the coverage of instalments on loans in the annual budget and exceptions from the first sentence.
+The annual budget shall cover overspending from previous years in the operating accounts and uncovered amounts in the investment accounts under the rules in §§ 14-11 and 14-12.
+Funds that under an Act or agreement are reserved for particular purposes, and that are not used in the budget year, shall be allocated to a restricted reserve fund.
+The annual budget shall cover allocations that are necessary for good municipal financial management. The investments shall over time have a level of self-financing that safeguards the financial capacity to act of the municipality or the county authority.
+The first to fifth paragraphs apply correspondingly to each individual year in the financial plan.
+@@ 51 § 14-11
+# Covering overspending in the municipal treasury and the county authority treasury
+Overspending in the operating accounts of the municipal treasury or the county authority treasury shall be covered in the year after it arose. If the overspending cannot be covered in the year after it arose, it shall be covered no later than the second year after it arose.
+The municipal council or the county council may in special cases decide that overspending in the operating accounts of the municipal treasury or the county authority treasury shall be covered no later than four years after it arose. If the social and economic consequences of covering overspending under the first sentence will be disproportionately great, the Ministry may approve a decision that the overspending be covered over a period of more than four years after it arose.
+An uncovered amount in the investment accounts shall be entered for coverage in the investment budget in the year after it arose.
+@@ 52 § 14-12
+# Covering overspending in municipal and county authority undertakings, intermunicipal political councils and municipal task partnerships
+Municipal and county authority undertakings under chapter 9, intermunicipal political councils under chapter 18 and municipal task partnerships under chapter 19 shall cover overspending in the operating accounts in the year after it arose. An uncovered amount in the investment accounts shall be entered for coverage in the investment budget in the year after it arose.
+If overspending in the operating accounts of a municipal or county authority undertaking has not been fully covered in the accounts in the year after the overspending arose, the remaining amount shall be transferred from the municipal treasury or the county authority treasury to the undertaking in the budget for the second year after the overspending arose. If the overspending in the undertaking has nevertheless not been covered after this, the municipal treasury or the county authority treasury shall transfer the remaining amount in the budget for the third year after the overspending arose. This also applies to the subsequent years until the undertaking's overspending has been covered.
+The second paragraph applies correspondingly to the participating municipalities if overspending in the operating accounts of an intermunicipal political council or a municipal task partnership has not been fully covered in the accounts in the year after the overspending arose.
+If the individual participating municipality's responsibility for contributing funds to cover overspending in an intermunicipal political council or municipal task partnership is to differ from the participant liability of the individual municipality or county authority, this must be laid down in the cooperation agreement.
+@@ 53 § 14-13
+# Management of finance and debt
+The finance and debt regulations shall contain provisions that prevent the municipality or the county authority from taking a substantial financial risk in the management of finance and debt, and that ensure that current payment obligations can be met when due. The finance and debt regulations shall also contain provisions on which return targets shall form the basis for the management of finance.
+If deviations from the finance and debt regulations are uncovered, the necessary measures shall be implemented. If it is necessary in order to avoid substantial financial risk, among other things to ensure that current payment obligations can be met, the municipal council or the county council shall itself amend the finance and debt regulations.
+The chief municipal executive shall at least twice a year report to the municipal council or the county council on the management of financial assets and debt. In addition, the chief municipal executive shall after the end of the year present a report showing the development during the year and the status at the end of the year.
+Before municipalities and county authorities enter into agreements, they shall document to the other party to the agreement that the agreement does not involve substantial financial risk contrary to § 14-1 third paragraph.
+An agreement that involves substantial financial risk is not valid if the other party to the agreement with the municipality or the county authority understood or ought to have understood this.
+The Ministry may issue regulations on the content of the finance and debt regulations and the content of the reporting, and requirements for quality assurance of the finance and debt regulations and the routines for the management of finance and debt.
+@@ 54 § 14-14
+# Conditions for raising loans
+Municipalities and county authorities may raise loans for the purposes mentioned in §§ 14-15 to 14-17, and for other purposes for which there is a legal basis in another Act. Existing loans may be refinanced.
+Municipalities and county authorities may raise loans only within the limits that the municipal council or the county council itself has adopted. Loans under § 14-15 first and second paragraphs, § 14-16 and § 14-17 first paragraph and for purposes that have a legal basis in another Act may be raised only if the measure has a basis in an appropriation in the investment budget.
+Municipalities and county authorities may establish a loan fund. A loan fund shall have a separate budget and accounts. The provisions of this section and §§ 14-15 to 14-17 also apply to the raising of loans for the loan fund.
+Before municipalities or the county authority enter into loan agreements, they shall document to the other party to the agreement that
+a. the loan is raised for a lawful purpose
+b. the loan is within the limits that the municipal council or the county council has adopted
+c. the measure that the loan is to finance has a basis in an appropriation in the investment budget, if the loan is raised under § 14-15 first or second paragraph, § 14-16 or § 14-17 first paragraph or for purposes that have a legal basis in another Act.
+A loan agreement is not valid if the lender to the municipality or the county authority understood or ought to have understood that the raising of the loan is contrary to the first or second paragraph.

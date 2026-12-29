@@ -1,0 +1,932 @@
+@@ 0
+Regulations on national guidelines for dental education
+@@ 1
+Regulations on national guidelines for psychologist education
+@@ 2
+Regulations on national guidelines for prosthetist and orthotist education
+@@ 3
+Regulations on national guidelines for optometrist education
+@@ 4
+Regulations on national guidelines for medical education
+@@ 5
+Regulations on national guidelines for clinical nutritionist education
+@@ 6
+Regulations on national guidelines for pharmacist education, bachelor's and master's education in pharmacy
+@@ 7
+Regulations on national guidelines for Sami nursing education
+@@ 8
+Regulations on national guidelines for nursing education
+@@ 9
+Regulations on national guidelines for dental technician education
+@@ 10
+Regulations on national guidelines for radiographer education
+@@ 11
+Regulations on national guidelines for occupational therapist education
+@@ 12
+Regulations on national guidelines for physiotherapist education
+@@ 13
+Regulations on national guidelines for biomedical laboratory scientist education
+@@ 14
+Regulations on national guidelines for paramedic education
+@@ 15
+Regulations on national guidelines for master's education in nursing in mental health, substance use and addiction
+@@ 16
+Regulations on the determination of attachment of earnings and the distribution of amounts deducted
+@@ 17
+Regulations on the choice of assets for attachment
+@@ 18
+Regulations on electronic communication with the ordinary enforcement officer and the Norwegian Collection Authority
+@@ 19
+Regulations on certain questions relating to case processing by the enforcement officer
+@@ 20
+Regulations on requirements for recognised classification societies
+@@ 21
+Regulations on admission, disciplinary sanctions, appeal provisions and examinations at the vocational college Din Kompetanse Fagskole AS
+@@ 22
+Regulations on electronic formation and registration of limited liability companies and on electronic registration of foreign undertakings, etc.
+@@ 23
+Regulations on the exchange of information through the system of interconnection of registers (BRIS), etc.
+@@ 24
+Regulations on higher vocational education at Noroff fagskole
+@@ 25
+Regulations amending Regulations of 25 April 2025 no. 684 on the prohibition of marketing of certain foodstuffs aimed particularly at children
+@@ 26
+Regulations on restrictive measures in view of the situation in Niger
+@@ 27
+Regulations on exemption from the leash requirement for service dogs approved and allocated by NAV
+@@ 28
+Regulations on the prohibition of sale of energy drinks to children under 16 years of age
+@@ 29
+The Folk High School Regulations
+@@ 30
+Delegation of the King's authority under the Watercourse Regulation Act, the Waterfall Rights Act and the Water Resources Act
+@@ 31
+Regulations to the Seabed Minerals Act chapter 8 on compensation to Norwegian fishers
+@@ 32
+Regulations on the Seabed Minerals Register
+@@ 33
+Delegation of the Ministry of Energy's authority under the Watercourse Regulation Act, the Waterfall Rights Act and the Water Resources Act
+@@ 34
+Regulations on data collection for seabed minerals
+@@ 35
+Regulations on national guidelines for child welfare worker education
+@@ 36
+Regulations on national guidelines for midwifery education
+@@ 37
+Regulations on national guidelines for operating theatre nurse education
+@@ 38
+Regulations on national guidelines for cancer nurse education
+@@ 39
+Regulations on national guidelines for paediatric nurse education
+@@ 40
+Regulations on national guidelines for nurse anaesthetist education
+@@ 41
+Regulations on national guidelines for intensive care nurse education
+@@ 42
+Regulations on Norgespris (the Norway price for electricity)
+@@ 43
+Regulations on electricity support
+@@ 44
+Regulations on Norgespris (the Norway price) and electricity support for households that use district heating
+@@ 45
+Adoption of the Civil Preparedness System (SBS) and delegation of powers
+@@ 46
+Adoption of the Preparedness System for the Defence Sector (BFF) and delegation of powers
+@@ 47
+Regulations on higher vocational education at Fagskolen Tirna
+@@ 48
+Regulations requiring ears with reindeer marks to accompany the hide at slaughter
+@@ 49
+Regulations on the procurement scheme for functional internet access
+@@ 50
+Transfer of the King's authority under Act of 2 April 1993 no. 38 on the production and use of genetically modified organisms, etc. § 10 first paragraph from the Ministry of Health and Care Services to the Ministry of Climate and Environment as regards the power to approve applications for clinical trials on animals of medicinal products that consist of or contain genetically modified organisms
+@@ 51
+Regulations on transitional provisions to Act of 20 June 2025 no. 105 on the Central Coordinating Register for Legal Entities and Act of 20 June 2025 no. 106 on the Register of Business Enterprises
+@@ 52
+Delegation of authority under the Enforcement Act § 7-3
+@@ 53
+Delegation of authority under the Public Administration Act § 13d first paragraph to the Directorate of Taxes
+@@ 54
+Delegation of authority to consent to the presentation of secret evidence in security cases under the Immigration Act
+@@ 55
+Regulations on grants for competence development and information relating to the operation of and clean-up after Norwegian nuclear activities and the handling of radioactive waste
+@@ 56
+Regulations on reduction of early retirement pension and lifelong reduction of the special age limit supplement on account of income
+@@ 57
+Regulations on information security in civil aviation
+@@ 58
+Regulations on registration of information on groups of companies in the Central Coordinating Register for Legal Entities
+@@ 59
+Temporary regulations on grants to producers of concentrated feed – compensation for increased use of Norwegian barley
+@@ 60
+Temporary regulations on grants to grain buyers – offer of deferred delivery of grain to the market regulator in return for compensation
+@@ 61
+Transfer of administrative responsibility for Act of 29 April 2005 no. 20 on the collection of maintenance, etc. from the Ministry of Finance to the Ministry of Children and Families
+@@ 62
+Regulations on the imposition and assessment of administrative fines under the Nuclear Energy Act
+@@ 63
+Regulations on the imposition and assessment of administrative fines under the Radiation Protection Act
+@@ 64
+Regulations on grants for nature restoration
+@@ 65
+Regulations on admission to upper secondary education in Longyearbyen, Longyearbyen Community Council
+@@ 66
+Temporary ethical guidelines for the Government Pension Fund Global
+@@ 67
+Delegation of authority to the Directorate of Taxes under the Tax Payment Act
+@@ 68
+Delegation of authority – designation of enforcement authority under the Enforcement Act § 7-3
+@@ 69
+Transitional provisions to Act of 10 April 2025 no. 10 on amendments to the Estate Agency Act (bidding, suitability requirements and sanctions, etc.)
+@@ 70
+Delegation of the Ministry's authority to the Norwegian Directorate for Civil Protection under the Fire and Explosion Prevention Act § 18a
+@@ 71
+Regulations on the protection of Sider frå Sogn / Cider frå Sogn as a geographical indication
+@@ 72
+Regulations on the military aviation authority's requirements for military landing sites
+@@ 73
+Regulations on the military aviation authority's requirements for the crewing of military aircraft
+@@ 74
+Regulations on the regulation of fishing for deep-sea species in NEAFC's regulatory area in 2026
+@@ 75
+Regulations on grants to the reindeer husbandry industry for a share of value creation from wind power
+@@ 76
+Regulations on grants for low-threshold work-oriented activities run by voluntary organisations
+@@ 77
+Regulations on grants for the efforts of voluntary organisations to prevent substance use and problem gambling
+@@ 78
+Regulations on the membership premium in the pension insurance scheme for fishers for 2026
+@@ 79
+Regulations on valuation rules, 2025
+@@ 80
+Regulations on admission, disciplinary sanctions, appeal provisions and examinations at the vocational college Gokstad Akademiet AS
+@@ 81
+Extension of the geographical scope of the Harbours and Fairways Act
+@@ 82
+Delegation of authority to the county governor for follow-up of cases under the Water Resources Act § 11 on riparian vegetation
+@@ 83
+Delegation of authority to the Directorate of Public Roads
+@@ 84
+Regulations on the regulation of fishing for horse mackerel in 2026
+@@ 85
+Regulations on the regulation of fishing for sandeel in 2026
+@@ 86
+Regulations on the regulation of fishing for Norway pout in 2026
+@@ 87
+Regulations on quotas for the hunting of coastal seals in 2026
+@@ 88
+Regulations on grants to Sami news and current affairs media
+@@ 89
+Regulations on fees for the issue of radio operator certificates and licences for ship radio
+@@ 90
+Fee and invoice rates for Longyearbyen Community Council 2026
+@@ 91
+Regulations on the application of Act of 16 June 2017 no. 67 on state employees, etc. (the State Employees Act) and Act of 18 July 1958 no. 2 on public service disputes on Jan Mayen
+@@ 92
+Regulations on fines for breach of the smoking ban in private vehicles with children present
+@@ 93
+Regulations on rates for freight grants for the transport of concentrated feed
+@@ 94
+Regulations on valuation rules for use in taxation by deduction from wages, etc. (the wage deduction scheme) of persons taxed in Svalbard in the income year 2026 under Act of 29 November 1996 no. 68 on tax to Svalbard
+@@ 95
+Regulations on valuation rules for use in the taxation of foreign artists for the income year 2026 who are taxed under Act of 13 December 1996 no. 87 on tax on fees to foreign artists
+@@ 96
+Regulations on admission to studies at Østfold University College
+@@ 97
+Regulations on the construction, equipment and supervision of smaller cargo ships
+@@ 98
+Regulations on admission at LDH
+@@ 99
+Regulations on the prohibition of fishing for capelin in the Barents Sea in 2026
+@@ 100
+Regulations on admission, studies and examinations at the Oslo School of Architecture and Design
+@@ 101
+Regulations on permits to establish and operate radio equipment on board Norwegian ships and mobile offshore units
+@@ 102
+Delegation of authority under the Tax Payment Act to the Norwegian Collection Authority
+@@ 103
+Regulations on the regulation of tusk and ling north of 62° N in 2026
+@@ 104
+Regulations on the regulation of fishing for greater argentine and lesser argentine in 2026
+@@ 105
+Regulations on the exchange of greater argentine quotas for the years 2026 and 2027 for vessels with a greater argentine trawl permit
+@@ 106
+Regulations on value added tax compensation for voluntary organisations
+@@ 107
+Storting decision on the determination of contributions, etc. to the National Insurance scheme for 2026
+@@ 108
+Storting decision on the determination of financial activities tax on wages for 2026
+@@ 109
+Storting decision on CO2 tax in the petroleum activities on the continental shelf for 2026
+@@ 110
+Storting decision on product tax to the National Insurance scheme for the fishing, whaling and sealing industries for 2026
+@@ 111
+Storting decision on value added tax for 2026
+@@ 112
+Storting decision on tax on alcohol for 2026
+@@ 113
+Storting decision on tax on tobacco products, etc. for 2026
+@@ 114
+Storting decision on one-off registration tax on motor vehicles, etc. for 2026
+@@ 115
+Storting decision on tax on motor insurance for 2026
+@@ 116
+Storting decision on annual weight-based tax for 2026
+@@ 117
+Storting decision on re-registration tax for 2026
+@@ 118
+Storting decision on road use tax on fuel for 2026
+@@ 119
+Storting decision on tax on electric power for 2026
+@@ 120
+Storting decision on tax on wind power for 2026
+@@ 121
+Storting decision on tax on lubricating oil, etc. for 2026
+@@ 122
+Storting decision on CO2 tax on mineral products for 2026
+@@ 123
+Storting decision on tax on waste incineration for 2026
+@@ 124
+Storting decision on tax on HFCs and PFCs for 2026
+@@ 125
+Storting decision on tax on SF6 for 2026
+@@ 126
+Storting decision on sulphur tax for 2026
+@@ 127
+Storting decision on tax on NOX for 2026
+@@ 128
+Storting decision on environmental tax on plant protection products for 2026
+@@ 129
+Storting decision on annual fee relating to minerals for 2026
+@@ 130
+Storting decision on tax on subsea extraction, etc. of limestone for 2026
+@@ 131
+Storting decision on tax on farmed fish for 2026
+@@ 132
+Storting decision on tax on wild living marine resources for 2026
+@@ 133
+Storting decision on tax on sugar, etc. for 2026
+@@ 134
+Storting decision on taxes on beverage packaging for 2026
+@@ 135
+Storting decision on air passenger tax for 2026
+@@ 136
+Storting decision on document duty for 2026
+@@ 137
+Storting decision on frequency and number tax for 2026
+@@ 138
+Storting decision on customs duty for 2026
+@@ 139
+Delegation of powers under the Crypto-Assets Act § 19 third paragraph
+@@ 140
+Regulations on transitional provisions to the Crypto-Assets Act
+@@ 141
+Regulations on the regulation of fishing for plaice in the North Sea and the Skagerrak in 2026
+@@ 142
+Regulations on the regulation of fishing for saithe in the North Sea and the Skagerrak in 2026
+@@ 143
+Regulations on the regulation of fishing by Norwegian vessels in the British zone in 2026
+@@ 144
+Regulations on the regulation of fishing for lumpfish in 2026
+@@ 145
+Decision on Svalbard tax, 2026
+@@ 146
+Storting decision on tax on coal exported from Svalbard, for the budget period 2026
+@@ 147
+Regulations on the determination of the contribution basis and contribution rates in the National Insurance scheme for certain groups of members for the year 2026
+@@ 148
+Regulations on contributions to the National Insurance scheme for the year 2026 for missionaries, etc. who are members of the National Insurance scheme pursuant to the National Insurance Act § 2-8
+@@ 149
+Regulations on contributions to the National Insurance scheme for the year 2026 for employees posted to Norway from the United States of America, Canada and South Korea
+@@ 150
+Regulations on the regulation of fishing for cod in the North Sea and the Skagerrak in 2026
+@@ 151
+Regulations on the prohibition of fishing in spawning grounds for cod in Norway's economic zone south of 62° in 2026
+@@ 152
+Regulations on the regulation of the catching of red king crab in the quota-regulated area east of 26 degrees east, etc. in 2026
+@@ 153
+Regulations on the regulation of fishing for haddock in the North Sea and the Skagerrak in 2026
+@@ 154
+Regulations on the regulation of fishing for mackerel in 2026
+@@ 155
+Regulations on the regulation of fishing for blue whiting in 2026
+@@ 156
+Regulations on the regulation of fishing for cod, haddock and saithe north of 62 degrees north in 2026
+@@ 157
+Regulations on the regulation of fishing for herring in the North Sea and the Skagerrak in 2026
+@@ 158
+Regulations on the regulation of fishing for Greenland halibut north of 62° N in 2026
+@@ 159
+Regulations on the regulation of fishing for Norwegian spring-spawning herring (nvg) in 2026
+@@ 160
+Regulations on the regulation of the catching of snow crab in 2026
+@@ 161
+Regulations on the regulation of fishing in the Oslofjord
+@@ 162
+Regulations on the regulation of fishing for beaked redfish (S. mentella) north of 62° N in 2026
+@@ 163
+Storting decision on revenue from the allocation of permits for 2026
+@@ 164
+Regulations on the regulation of fishing for cod in the fisheries protection zone around Svalbard in 2026
+@@ 165
+Regulations on the regulation of fishing for haddock in the fisheries protection zone around Svalbard in 2026
+@@ 166
+Regulations on the prohibition of fishing for Norwegian spring-spawning herring in the territorial waters around Svalbard in 2026
+@@ 167
+Regulations on the prohibition of fishing for Norwegian spring-spawning herring in the fisheries protection zone around Svalbard in 2026
+@@ 168
+Regulations on the regulation of fishing for wrasse in 2026
+@@ 169
+Regulations on temporary grants for fuel for the coastal shrimp fleet in 2026
+@@ 170
+Regulations on the Appeals Board for Electronic Communications
+@@ 171
+Regulations on the regulation of fishing in Greenland's economic zone in 2026
+@@ 172
+Regulations on the regulation of fishing with vessels flying the Swedish flag in Norway's economic zone south of 62° N in 2026
+@@ 173
+Regulations on the regulation of fishing for demersal fish in the Faroe Islands' fisheries zone in 2026
+@@ 174
+Regulations on the regulation of fishing for vessels flying the Faroese flag in Norway's economic zone and in the fisheries zone around Jan Mayen in 2026
+@@ 175
+Regulations on fishing for Arctic char in Svalbard in 2026
+@@ 176
+Regulations on the regulation of fishing with vessels flying the British flag in Norway's economic zone in 2026
+@@ 177
+Regulations on grants for collective competence development in kindergartens and primary and lower secondary schools
+@@ 178
+Regulations on grants for further education in kindergartens, primary and lower secondary schools and upper secondary education
+@@ 179
+Regulations on grants for collective competence development in upper secondary education
+@@ 180
+Regulations on the regulation of fishing for vessels flying the Greenlandic flag in Norway's economic zone in 2026
+@@ 181
+Regulations on the regulation of fishing with vessels flying the flag of Member States of the European Union (EU) in Norway's economic zone and in the fisheries zone around Jan Mayen in 2026
+@@ 182
+Delegation of authority under the Regulations on one-off registration tax on motor vehicles to the Norwegian Collection Authority
+@@ 183
+Regulations on civil state aviation with unmanned aircraft, etc.
+@@ 184
+Regulations on the establishment of a permanent restricted area in the airspace above Olonkinbyen, Jan Mayen
+@@ 185
+Delegation of authority under the Marine Protection Act from the Ministry of Climate and Environment to the Norwegian Environment Agency
+@@ 186
+Delegation of the King's authority under Act of 11 June 1976 no. 79 on the control of products and consumer services (the Product Control Act) §§ 4, 12a and 13 to the Ministry of Health and Care Services as regards regulations on the sale and import of products containing nitrous oxide
+@@ 187
+Delegation of the King's authority under Act of 22 May 1981 no. 25 on procedure in criminal cases § 101 and § 107g to the Ministry of Justice and Public Security
+@@ 188
+Regulations on the regulation of fishing for cod in NAFO Division 3M in 2026
+@@ 189
+Regulations for the degree of philosophiae doctor (ph.d.) at Molde University College, Specialized University in Logistics
+@@ 190
+Amendment to the Landing Regulations
+@@ 191
+Temporary regulations on automatic scales and automatic weighing systems for the receipt of pelagic fish
+@@ 192
+Regulations for the degrees of philosophiae doctor (ph.d.) and philosophiae doctor in artistic research (ph.d. in artistic research) at the Norwegian University of Science and Technology (NTNU)
+@@ 193
+Regulations for the degree of doctor philosophiae (dr.philos.) at the Norwegian University of Science and Technology (NTNU)
+@@ 194
+Regulations amending the Regulations on the handling of flammable, reactive and pressurised substances and equipment and installations used in the handling (Regulations on the handling of hazardous substances)
+@@ 195
+Regulations on a trial of four-year wage subsidies for young people
+@@ 196
+Temporary regulations on requirements for scales and automatic weighing systems for use in the landing of pelagic fish
+@@ 197
+Regulations on requirements for scales and automatic weighing systems for use in the landing of fish
+@@ 198
+Amendment to the EU Fertilising Products Regulations
+@@ 199
+Delegation of the Ministry of Transport's authority under the Cableways Act to the Norwegian Railway Authority
+@@ 200
+Regulations on grants for climate advice
+@@ 201
+Regulations on appeals to the National Insurance Court for members of municipal pension schemes and certain other schemes
+@@ 202
+Delegation of authority under the Public Administration Act § 13d first paragraph to the Norwegian Courts Administration
+@@ 203
+Regulations on the sale and import of products containing nitrous oxide
+@@ 204
+Regulations on the regulation of fishing for Atlantic bluefin tuna (Thunnus thynnus) in 2026
+@@ 205
+Delegation of the King's authority under Act of 10 April 2025 no. 9 on state enterprises § 5-3 fourth paragraph and § 5-4 second and fourth paragraphs to the Ministry of Labour and Social Inclusion
+@@ 206
+Regulations on the application of the Act on military police authority to Jan Mayen
+@@ 207
+Regulations on the regulation of the catching of minke whales in 2026
+@@ 208
+Regulations for the degree of doctor philosophiae (dr.philos.) at VID Specialized University
+@@ 209
+Regulations on the regulation of the catching of seals in the West Ice and the East Ice in 2026
+@@ 210
+Regulations on admission, studies and examinations at Høyskolen for Ledelse og Teologi
+@@ 211
+Delegation of the King's authority to grant rights under the Minerals Act to exploration for and extraction of minerals beyond the limit of private ownership in the sea
+@@ 212
+Regulations on the collection and transmission of molecular analytical data in outbreaks linked to foodstuffs
+@@ 213
+Regulations on employees' right to representation on the board of state enterprises, etc.
+@@ 214
+Regulations on amateur radio activities
+@@ 215
+Regulations on grants for housing measures
+@@ 216
+Regulations on transitional provisions to Act of 22 June 2018 no. 77 on amendments to Act of 9 March 1973 no. 14 on protection against tobacco-related harm
+@@ 217
+Regulations on the tracing and security marking of tobacco products
+@@ 218
+Regulations on tobacco products and related products
+@@ 219
+Regulations on newborn screening
+@@ 220
+Regulations on the closure of areas to fishing for saithe with seine nets
+@@ 221
+Adaptation regulations for HKO
+@@ 222
+Delegation of the King's authority to amend the Regulations on adaptation to the Universities and University Colleges Act for the University College of the Norwegian Correctional Service (HKO) (adaptation regulations for HKO) under Act of 8 March 2024 no. 9 on universities and university colleges (the Universities and University Colleges Act) § 1-2 third paragraph letter a
+@@ 223
+Regulations on the survey fishery for cod in the fisheries zone around Jan Mayen in 2026
+@@ 224
+Regulations on fees to the Norwegian Food Safety Authority
+@@ 225
+Regulations on grants for investments in summer mountain farms with milk production
+@@ 226
+The TSI TEL Regulations
+@@ 227
+Regulations on internal control in the taxi industry
+@@ 228
+Regulations on the regulation of fishing for halibut north of 62° N in 2026
+@@ 229
+Regulations for the degree of philosophiae doctor (ph.d.) at Nord University
+@@ 230
+Delegation of the King's authority under Act of 7 May 2026 no. 16 on amendments to the Company Pensions Act and the Insurance Activity Act (management of guaranteed pension products) Part III no. 1
+@@ 231
+Regulations on admission, studies and examinations at OsloMet – Oslo Metropolitan University (OsloMet)
+@@ 232
+Temporary regulations on grants to reindeer grazing district 16 and reindeer grazing districts that have previously been part of reindeer grazing district 16
+@@ 233
+Regulations on temporary grants for the fishing industry in the Oslofjord
+@@ 234
+Regulations on greenhouse gas intensity requirements for ships used in connection with petroleum activities
+@@ 235
+The Nautical Charts Regulations
+@@ 236
+The Northern Ireland Regulations
+@@ 237
+Regulations on the basic amount, adjustment factors, rates for the minimum pension level and rates for guarantee pension in the National Insurance scheme from 1 May 2026 and the effective date for adjustment of the minimum income requirement for entitlement to benefits under the National Insurance Act chapters 4, 8, 9 and 14
+@@ 238
+Regulations on overall objectives and principles for primary and lower secondary education and upper secondary education
+@@ 239
+Regulations on overnight accommodation tax to the municipalities
+@@ 240
+Regulations on the transfer of authority from the Ministry of Health and Care Services to the regional committee for medical and health research ethics
+@@ 241
+Regulations on the regulation of fishing for capelin off Iceland, Greenland and Jan Mayen in 2026
+@@ 242
+Regulations on school days and holidays (school calendar) (2026–2027), Sami Upper Secondary School, Karasjok
+@@ 243
+Regulations on the implementation of Regulation (EU) 2020/2155 and Regulation (EU) 2020/2156
+@@ 244
+Amendment to the Patient Travel Regulations
+@@ 245
+Regulations on admission, studies and examinations at MF Norwegian School of Theology, Religion and Society (MF)
+@@ 246
+Regulations on school days and holidays (school calendar) (2026–2027), Sami Upper Secondary School and Reindeer Husbandry School, Kautokeino
+@@ 247
+Regulations on admission, studies and examinations at Volda University College
+@@ 248
+Regulations on increased customs duty on agricultural goods and artificial fertiliser from Russia and Belarus
+@@ 249
+Transitional provisions to Act of 12 June 2026 no. 22 on temporary amendments to legislation as a result of the arrival of displaced persons from Ukraine (continuation, etc.) Part VIII (the Integration Act chapter 6A)
+@@ 250
+Regulations on the prohibition of fishing in nursery areas for cod in Norway's economic zone south of 62° N in 2026
+@@ 251
+Regulations on admission, studies and examinations at Fagskolen Kristiania
+@@ 252
+Delegation of authority to the Ministry of Climate and Environment under Act of 13 March 1981 no. 6 on protection against pollution and on waste and under Act of 17 December 2004 no. 99 on the duty to surrender allowances and trading in greenhouse gas emission allowances
+@@ 253
+Regulations on exemptions from and adaptations to the Act on higher vocational education for the Norwegian Armed Forces' vocational colleges
+@@ 254
+Delegation of the King's authority under Act of 25 June 2024 no. 69 on sustainable products and value chains (the Sustainable Products Act) § 4a and §§ 7 second paragraph and 14 first paragraph with respect to § 4a
+@@ 255
+Delegation of authority to the Ministry of Defence under Act of 8 June 2018 no. 28 on higher vocational education (the Vocational Colleges Act) § 2 second paragraph
+@@ 256
+Delegation of the King's authority under Act of 20 June 2025 no. 102 on the hunting, trapping and culling of wildlife, etc. (the Wildlife Resources Act)
+@@ 257
+Delegation under Act of 16 December 2011 no. 65 on business and industry preparedness
+@@ 258
+Regulations amending the Specialist Regulations
+@@ 259
+Transitional provisions to Act of 19 June 2026 no. 50 on amendments to the Immigration Act (case processing rules for collective protection)
+@@ 260
+Regulations on transitional provisions to the Wildlife Resources Act and repeal of regulations issued under the Wildlife Act and the Natural Damage Compensation Act
+@@ 261
+Regulations on grants in the event of extensive loss of reindeer in accidents
+@@ 262
+Regulations on grants for slaughter and production requirements in the rules of use
+@@ 263
+Regulations on grants for relief workers in the event of illness of the leader of a siida share
+@@ 264
+Regulations on the regulation of fishing for sprat in 2026–2027
+@@ 265
+Regulations amending the Regulations on price reduction for sales to special markets
+@@ 266
+Regulations on cybersecurity certification
+@@ 267
+Delegation of the King's authority under Act of 14 December 2012 no. 81 on the free movement of workers within the EEA, etc. (the EEA Workers Act) § 2 to the Ministry of Labour and Social Inclusion
+@@ 268
+Regulations on basic rates for the loss of domesticated reindeer killed or injured by predators in the reindeer husbandry year 2025–2026
+@@ 269
+Regulations on an advisory occupational disease committee for regular revision of the Regulations on diseases to be treated as equivalent to occupational injury
+@@ 270
+Regulations on rocket launches in the airspace, etc.
+@@ 271
+Regulations on the stop in fishing for Greenland halibut north of 62°N in 2026
+@@ 272
+Delegation of authority to adopt regulations implementing parts of Regulation (EU) 2025/2293
+@@ 273
+Regulations on commencement and transitional provisions to Act of 7 May 2026 no. 16 on amendments to the Company Pensions Act and the Insurance Activity Act (management of guaranteed pension products)
+@@ 274
+Regulations on interest on late payment and compensation for recovery costs
+@@ 275
+Delegation of authority under the Wildlife Resources Act §§ 45, 46, 47 and 49 from the Ministry of Climate and Environment to the Norwegian Environment Agency
+@@ 276
+Regulations on studies and examinations at the Norwegian Police University College (PHS)
+@@ 277
+Regulations on the determination and collection of sector levies to the state wildlife fund (collection of the hunter's levy and the felling levy for hunting of wild reindeer)
+@@ 278
+Regulations on the assessment of administrative fines for breach of rules under the Act on the hunting, trapping and culling of wildlife, etc. (the Wildlife Resources Act)
+@@ 279
+Amendment to the Financial Regulations to the Kindergarten Act
+@@ 280
+Amendment to the Radiation Protection Regulations
+@@ 281
+Regulations on the regulation of fishing with vessels flying the Icelandic flag in Norway's economic zone and in the fisheries zone around Jan Mayen in 2026
+@@ 282
+Regulations on the supervisory authority under the Space Act
+@@ 283
+Regulations on the regulation of fishing for shrimp in the North Sea and the Skagerrak in 2026–2027
+@@ 284
+Regulations amending the Regulations on driving and rest periods and tachographs for road transport in the EEA
+@@ 285
+Regulations amending the Regulations on roadside inspection of vehicles
+@@ 286
+Temporary regulations on compensation as a result of the introduction of a lower limit value for cadmium in onions
+@@ 287
+Regulations on conversion factors
+@@ 288
+Delegation of authority under the Wildlife Resources Act from the Ministry of Climate and Environment to the Norwegian Environment Agency
+@@ 289
+Regulations amending the Regulations on official control programmes for pesticide residues in foodstuffs and feed and the Regulations on pesticide residues in foodstuffs and feed
+@@ 290
+Regulations on support for return and reintegration
+@@ 291
+Regulations on the closure of the area north of 70 degrees north to fishing for saithe with seine nets
+@@ 292
+Regulations on the establishment of a permanent restricted area over Jan Mayen, etc.
+@@ 293
+Regulations on the processing of personal data and sharing of confidential information under the Act on special efforts against negative social control and honour-based violence
+@@ 294
+Regulations on capacity adjustments for permits for aquaculture of food fish in the sea of salmon, trout and rainbow trout in 2026
+@@ 295
+Delegation of the King's authority under the Universities and University Colleges Act § 1-2 third paragraph letter a to the Ministry of Defence
+@@ 296
+Adaptation regulations for FHS
+@@ 297
+The AFIS Regulations
+@@ 298
+Regulations on the stop in the catching of minke whales in 2026
+@@ 299
+Adaptation regulations for PHS
+@@ 300
+Delegation of the King's authority to amend the Regulations on the activities of the Norwegian Police University College and adaptation to the Universities and University Colleges Act for the Norwegian Police University College under the Universities and University Colleges Act § 1-2 third paragraph letter a
+@@ 301
+Regulations amending the Regulations on the fee for uninsured motor vehicles, etc.
+@@ 302
+Amendment to the Professional Drivers Regulations
+@@ 303
+Amendment to the Emergency Driving Regulations
+@@ 304
+Amendment to the Driver Training Regulations
+@@ 305
+Amendment to the Driving Licence Regulations
+@@ 306
+Regulations amending the Regulations on tachograph workshops
+@@ 307
+Regulations amending the Regulations on user financing of the Parking Appeals Board
+@@ 308
+Provision on monetary policy
+@@ 309
+Regulations on the protection of Røros Smør as a geographical indication
+@@ 310
+Regulations on the choice of assets for attachment in cases affecting local communities in Svalbard
+@@ 311
+Transfer of administrative responsibility for military space activities under Act of 22 December 2025 no. 128 on activities in outer space § 2 third paragraph from the Ministry of Trade, Industry and Fisheries to the Ministry of Defence
+@@ 312
+Regulations amending the Regulations on benefits for hearing aids and tinnitus maskers
+@@ 313
+Amendment to the Regular GP Regulations
+@@ 314
+Delegation of the Ministry of Finance's authority to issue regulations and to make individual decisions under the Bookkeeping Act § 7 and § 10 to the Directorate of Taxes
+@@ 315
+Regulations on a transitional provision to Act of 19 June 2026 no. 39 on amendments to the Bookkeeping Act and certain other Acts in the financial market area (mandatory digital bookkeeping and e-invoicing, etc.)
+@@ 316
+Regulations amending the Regulations on airspace organisation
+@@ 317
+Regulations amending the Regulations on rules of the air and operational procedures
+@@ 318
+Regulations amending the Bookkeeping Regulations
+@@ 319
+Delegation of authority under the Bookkeeping Act § 7 and § 10
+@@ 320
+Regulations on admission, studies and examinations at Norges Høyskole for Helsefag
+@@ 321
+Regulations amending the Regulations on grants for veterinary travel
+@@ 322
+Regulations on positions and functions that entail status as a politically exposed person
+@@ 323
+Regulations on official controls – Task Force – Decision (EU) 2026/1023
+@@ 324
+Amendment to the Harvesting Regulations
+@@ 325
+Regulations on the prohibition of transhipment, supply and support services and landing of mackerel (Scomber scombrus) harvested in international waters for 2026
+@@ 326
+Regulations on the prohibition of the use of fossil fuels for indirect firing in industry from 2030
+@@ 327
+Regulations on temporary grants for gear groups other than shrimp trawl in the Oslofjord
+@@ 328
+Extension of the scope of Act of 13 March 1981 no. 6 on protection against pollution and waste (the Pollution Control Act)
+@@ 329
+Regulations on extension of the time limit for the effect of collective redundancies
+@@ 330
+Regulations on transitional provisions when a notice of appeal is to be submitted to the National Insurance Court
+@@ 331
+Regulations amending the Regulations on position reporting and electronic reporting for Norwegian fishing and catching vessels, etc.
+@@ 332
+Amendment to the Customs Duty Regulations
+@@ 333
+Amendment to the Clearance Regulations
+@@ 334
+Regulations amending the Regulations on grants for the inclusion of children and young people
+@@ 335
+Regulations amending the Regulations on adoption
+@@ 336
+Decision amending the decision on delegation of authority under the Adoption Act
+@@ 337
+Instructions on the assessment of applications for approval of cooperation agreements
+@@ 338
+Regulations on partial general application of the Industry Agreement/VO part for the shipbuilding and shipyard industry
+@@ 339
+Regulations on partial general application of collective agreements for passenger transport by tour coach
+@@ 340
+Regulations on partial general application of collective agreements for freight transport by road
+@@ 341
+Regulations on partial general application of the National Collective Agreement for the electrical trades
+@@ 342
+Regulations on partial general application of the Joint Collective Agreement for the building trades
+@@ 343
+Regulations on partial general application of the collective agreement for accommodation, food service and catering enterprises
+@@ 344
+Regulations on partial general application of the collective agreement for fish processing enterprises
+@@ 345
+Regulations on partial general application of the Vehicle Collective Agreement
+@@ 346
+Delegation of the King's authority under the Constitution § 21, as regards the temporary appointment of certain senior officials for up to one year, cf. Act of 16 June 2017 no. 67 on state employees, etc. § 14 first paragraph, to the Ministry of Digitalisation and Public Governance, the Ministry of Justice and Public Security, the Office of the Prime Minister and the Director of Public Prosecutions
+@@ 347
+Regulations on ground handling services at airports
+@@ 348
+Regulations amending the Regulations on higher vocational education
+@@ 349
+Admission regulations for FHS
+@@ 350
+Study regulations for FHS
+@@ 351
+Amendment to the KOSTRA Regulations
+@@ 352
+Regulations amending the Regulations on benefits to cover expenses for examination and treatment by a doctor
+@@ 353
+Regulations on admission, studies and examinations at Molde University College – Specialized University in Logistics
+@@ 354
+Amendment to the Integration Regulations
+@@ 355
+Regulations on minimum requirements for zero-emission solutions, biogas and biofuel in public procurement of building and construction contracts
+@@ 356
+Regulations on a time-limited exemption from the requirement for net-penning in fishing for mackerel and Norwegian spring-spawning herring
+@@ 357
+Regulations amending the Regulations on the use of personal protective equipment when driving motor vehicles
+@@ 358
+Regulations amending the Regulations on a national solution for making health data available
+@@ 359
+Regulations amending the Regulations on satellite-based monitoring of the activity of foreign fishing vessels in Norway's internal waters, territorial sea and economic zone, the fisheries zone around Jan Mayen and the fisheries protection zone around Svalbard
+@@ 360
+Amendment to the Pollution Regulations
+@@ 361
+Regulations amending the Regulations on compensation for a voluntarily reduced laying period
+@@ 362
+Regulations on the authorisation examination at the Norwegian School of Economics for becoming a government-authorised translator
+@@ 363
+Decision amending the weapons instructions for the police
+@@ 364
+Regulations on the regulation of fishing for wrasse in 2027
+@@ 365
+Delegation of authority to make decisions under the Excise Duties Act
+@@ 366
+Regulations amending the Regulations on defence and security procurement, etc.
+@@ 367
+Amendment to the Animal Import Regulations
+@@ 368
+Amendment to the Value Added Tax Regulations
+@@ 369
+Regulations amending the Regulations on electricity certificates
+@@ 370
+Delegation of authority under the Wildlife Resources Act § 58 and § 59 from the Ministry of Agriculture and Food to the Norwegian Agriculture Agency
+@@ 371
+Regulations on fees for the processing of private plan proposals in Longyearbyen
+@@ 372
+Amendment to the Natural Gas Regulations
+@@ 373
+Regulations on studies and examinations at the University of Agder
+@@ 374
+Regulations for the degree of philosophiae doctor (ph.d.) in artistic research at the University of Agder
+@@ 375
+Regulations on the degree of philosophiae doctor (ph.d.) at the University of Agder
+@@ 376
+Regulations on the degree of doctor philosophiae (dr.philos.) at the University of Agder
+@@ 377
+Amendment to the Tax Payment Regulations
+@@ 378
+Regulations amending the Regulations on the Register of Bankruptcies and on announcements under the Bankruptcy Act
+@@ 379
+Regulations amending the Regulations on foster homes
+@@ 380
+Regulations amending the Regulations on submission and publication in connection with securities trading subject to disclosure requirements, and delegation of authority to grant exemptions from language requirements under the Securities Trading Act
+@@ 381
+Regulations on ships using battery systems
+@@ 382
+Regulations amending the Regulations on the construction of mobile offshore units, the Regulations on risk analysis for mobile offshore units and the Regulations on safety measures against fire and explosion on mobile offshore units
+@@ 383
+Regulations amending Regulations of 21 December 1990 no. 1027 on standardised compensation under the Act on occupational injury insurance
+@@ 384
+Amendment to the Police Databases Regulations
+@@ 385
+Amendment to the Broadcasting Regulations
+@@ 386
+Designation of the competent authority under the CBAM Act § 3 for the authorisation of CBAM declarants under Regulation (EU) 2023/956 (the CBAM Regulation) Articles 5 and 17 and delegation of the King's authority under the CBAM Act § 3 to decide who is the competent authority under the Act
+@@ 387
+Delegation of the King's authority to issue regulations under Act of 19 June 2026 no. 52 on adjustment of the carbon price on import of goods to the EEA (the CBAM Act) §§ 2 second and third paragraphs and 5 first paragraph
+@@ 388
+The CBAM Regulations
+@@ 389
+Transfer of administrative responsibility for the competent authority's tasks under Articles 5 and 17 for the authorisation of CBAM declarants in Regulation (EU) 2023/956 (the CBAM Regulation) from the Ministry of Climate and Environment to the Ministry of Finance
+@@ 390
+Amendment to the Financial Undertakings Regulations
+@@ 391
+Regulations amending the Regulations on the use of vehicles
+@@ 392
+Regulations on the regulation of fishing for deep-sea species in NEAFC's regulatory area in 2027
+@@ 393
+Amendment to the Debt Collection by Public Authorities Regulations
+@@ 394
+Amendment to the Authorised Accountants Regulations
+@@ 395
+Regulations on the regulation of fishing for horse mackerel in 2027
+@@ 396
+Regulations on the regulation of fishing for sandeel in 2027
+@@ 397
+Amendment to the Civil Defence Regulations
+@@ 398
+Regulations amending the Regulations on motor insurance, etc.
+@@ 399
+Amendment to the CRR/CRD Regulations
+@@ 400
+Regulations on the regulation of fishing for vessels flying the Greenlandic flag in Norway's economic zone in 2027
+@@ 401
+Regulations on the membership premium in the pension insurance scheme for fishers for 2027
+@@ 402
+Amendment to the eGovernment Regulations
+@@ 403
+Regulations amending the Regulations on disability benefit from the National Insurance scheme
+@@ 404
+Regulations amending the Regulations on the determination of attachment of earnings and the distribution of amounts deducted
+@@ 405
+Delegation of the power to issue regulations under the CBAM Act from the Ministry of Climate and Environment to Norwegian Customs
+@@ 406
+Regulations amending the Regulations on the award of master craftsman certificates
+@@ 407
+Amendment to the Public Procurement Regulations
+@@ 408
+Amendment to the Utilities Procurement Regulations
+@@ 409
+Regulations amending the Regulations on the security of port facilities
+@@ 410
+Amendment to the Security Regulations (ships, etc.)
+@@ 411
+Regulations amending the Piece Rate Regulations and the Legal Fees Regulations
+@@ 412
+Transitional provisions to Act of 19 June 2026 no. 48 on amendments to the Bankruptcy Act, etc. (reconstruction negotiations)
+@@ 413
+Amendment to FSFIN Regulations to the Taxation Act
+@@ 414
+Amendment to the Securities Regulations and the Financial Undertakings Regulations
+@@ 415
+Regulations on the regulation of fishing for Norway pout in 2027
+@@ 416
+Regulations for the degree of philosophiae doctor in artistic research (ph.d. in artistic research) at Oslo National Academy of the Arts
+@@ 417
+Amendment to the Admission Regulations
+@@ 418
+Amendment to the Waste Regulations
+@@ 419
+Regulations amending the Regulations on position reporting and electronic reporting for Norwegian fishing and catching vessels
+@@ 420
+Regulations on lifting appliances, loose lifting gear and lifting operations on ships
+@@ 421
+Amendment to the Product Fees Regulations
+@@ 422
+Regulations on partial general application of the Collective Agreement for the agricultural and horticultural industries
+@@ 423
+Amendment to the Declaration Regulations
+@@ 424
+Regulations on the regulation of fishing for lumpfish in 2027
+@@ 425
+Regulations on the regulation of fishing for vessels flying the Faroese flag in Norway's economic zone and in the fisheries zone around Jan Mayen in 2027
+@@ 426
+Amendment to the Alcohol Regulations
+@@ 427
+Regulations amending the Regulations on the registration and licensing scheme for tobacco products, etc.
+@@ 428
+Amendment to the Blue Prescription Regulations
+@@ 429
+Regulations on valuation rules, 2026
+@@ 430
+Regulations on admission to the bachelor's programme – police education at the Norwegian Police University College
+@@ 431
+Regulations amending the Regulations on studies and examinations at Western Norway University of Applied Sciences
+@@ 432
+Regulations amending the Regulations on the quota scheme for milk
+@@ 433
+Regulations amending regulations in the financial market area
+@@ 434
+Amendment to the Flag Regulations
+@@ 435
+Amendment to the Internal Control Regulations
+@@ 436
+Amendment to the Ecodesign Regulations
+@@ 437
+Amendment to the Net Income Regulations
+@@ 438
+Amendment to the Universities and University Colleges Regulations
+@@ 439
+Regulations on the Norwegian pharmacopoeia
+@@ 440
+Regulations amending the Regulations on charges for the use of airports operated by Avinor AS
+@@ 441
+Regulations on valuation rules for use in the taxation of foreign artists for the income year 2027 who are taxed under Act of 13 December 1996 no. 87 on tax on fees to foreign artists
+@@ 442
+Amendment to the Court Fees Regulations
+@@ 443
+Regulations on the regulation of fishing for demersal fish in the Faroe Islands' fisheries zone in 2027
+@@ 444
+Regulations on valuation rules for use in taxation by deduction from wages, etc. (the wage deduction scheme) of persons taxed in Svalbard in the income year 2027 under Act of 29 November 1996 no. 68 on tax to Svalbard
+@@ 445
+Regulations on the regulation of fishing with vessels flying the Swedish flag in Norway's economic zone south of 62° N in 2027
+@@ 446
+Regulations on the regulation of fishing for Greenland halibut north of 62° N in 2027
+@@ 447
+Regulations amending the Financial Regulations to the Private Schools Act, the Regulations to the Private Schools Act chapter 6A and the Regulations to the Folk High Schools Act (the Folk High School Regulations)
+@@ 448
+Regulations on grants for the development of educational kindergarten materials and teaching aids without a market basis
+@@ 449
+Amendment to the Weights and Dimensions Regulations
+@@ 450
+Regulations on the Ministry of Defence's grants for increased production capacity in the defence industry
+@@ 451
+Storting decision on the determination of contributions, etc. to the National Insurance scheme for 2027
+@@ 452
+Storting decision on the determination of financial activities tax on wages for 2027
+@@ 453
+Storting decision on product tax to the National Insurance scheme for the fishing, whaling and sealing industries for 2027
+@@ 454
+Storting decision on value added tax for 2027
+@@ 455
+Storting decision on tax on tobacco, etc. for 2027
+@@ 456
+Storting decision on tax on alcohol for 2027
+@@ 457
+Storting decision on taxes on beverage packaging for 2027
+@@ 458
+Storting decision on tax on sugar, etc. for 2027
+@@ 459
+Storting decision on road use tax on fuel for 2027
+@@ 460
+Storting decision on sulphur tax for 2027
+@@ 461
+Storting decision on tax on lubricating oil, etc. for 2027
+@@ 462
+Storting decision on tax on HFCs and PFCs for 2027
+@@ 463
+Storting decision on tax on SF6 for 2027
+@@ 464
+Storting decision on CO2 tax on mineral products for 2027
+@@ 465
+Storting decision on CO2 tax in the petroleum activities for 2027

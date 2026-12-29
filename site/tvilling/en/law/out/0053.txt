@@ -1,0 +1,294 @@
+@@ 0 § 18-8
+# Approval of plans and preliminary calculation of reimbursement
+Before the project is begun, the developer shall have prepared plans on a map and with a cost estimate. The developer shall state which properties may benefit from the installation, what area they comprise and the probable utilisation of each property. The developer shall prepare a proposal for the apportionment of the expenses in accordance with § 18-7. Plans, estimates and the proposal for apportionment shall be sent to affected landowners and ground lessees for comment. Those affected shall submit their comments to the developer within 3 weeks of receipt of the material. After the time limit for comments has expired, the developer shall send the material to the municipality for a decision.
+The municipality shall approve the plan for the execution, the cost estimate and the proposal for apportionment. The municipality may require the submission of a binding price quotation for the execution of the project, where relevant obtained by competitive tendering. If the municipality finds, when this has been invoked by an affected landowner or ground lessee, that the share of the reimbursement imposed exceeds the increase in value of the property under § 18-7 second paragraph, it may make a discretionary reduction of the reimbursement claim, or waive it in its entirety. The reduced amount shall be apportioned under § 18-7 second paragraph second sentence.
+The right to claim reimbursement lapses if the project is begun before the material under the first paragraph has been approved by the municipality, unless otherwise decided in advance by the municipality in the individual case out of regard for the nature of the project and the importance of progress.
+The Ministry may issue regulations supplementing this provision, including more detailed requirements for plans, cost estimates and price quotations.
+@@ 1 § 18-9
+# Determination of reimbursement
+When the project has been completed, the developer shall draw up accounts with the necessary supporting documents. Private reimbursement creditors shall send the accounts with supporting documents to the municipality for checking.
+The municipality shall make a preliminary determination of the amount for which reimbursement may be claimed, and an apportionment among the areas liable for reimbursement. In the determination, an approved binding quotation for the execution under § 18-8 shall be used as a basis. If a cost estimate for the execution has been approved instead, the costs shall not exceed the stated amount substantially, and in any event not by more than 15 per cent. The draft shall be sent to those liable for reimbursement for comment. The reimbursement decision shall then be made by the municipality. The decision shall be communicated to those affected with information on the time limit for bringing legal proceedings under § 18-12.
+@@ 2 § 18-10
+# Due date and obligation to pay interest
+The reimbursement amount falls due for payment five weeks after the reimbursement decision has been communicated to those liable for reimbursement.
+For areas that are liable for reimbursement under § 18-6 first paragraph second and third sentences, the reimbursement amount nevertheless does not fall due until a cadastral survey for the creation or alteration of property is requested or building is carried out. For areas which, owing to a temporary building prohibition or another particular reason not attributable to the person liable for reimbursement, cannot be used in the manner presupposed by the liability for reimbursement, the reimbursement amount does not fall due until such use becomes permitted. Reimbursement amounts whose due date has been deferred shall be index-linked according to the consumer price index from the time they are communicated to those liable for reimbursement until the due date.
+If the owner or the ground lessee so wishes, a reimbursement amount to which the public authorities are entitled may be paid over up to five years in annual instalments at an interest rate determined by the Ministry.
+From the due date, the reimbursement debtor is obliged to pay the interest on late payment applicable at any given time. The Late Payment Interest Act applies correspondingly.
+@@ 3 § 18-11
+# Reimbursement debtor. Charge
+The owner of the area liable for reimbursement is responsible for payment, unless otherwise provided by an agreement with a previous owner. A finally determined reimbursement claim is secured by a charge on the area liable for reimbursement or the property of which the area forms part. The reimbursement claim constitutes grounds for enforcement by execution lien.
+If the land is leased for a dwelling or holiday home, the ground lessee is responsible for the payment. If the land is leased for other purposes, the ground lessee is responsible when at least 30 years of the lease period remain at the due date, or the ground lessee may require the ground lease agreement to be extended for so long a period. The landowner is nevertheless responsible if this follows from an agreement with the ground lessee.
+@@ 4 § 18-12
+# Legal proceedings
+Legal proceedings to test the lawfulness of the reimbursement decision must be brought within 2 months of its being communicated. If the decision has been appealed against, the time limit is calculated from the time when the decision is final. Reinstatement may not be granted where the time limit has been exceeded.
+Affected landowners who have not been made parties by writ of summons shall be notified by the court of the right to join as a party. If the reimbursement decision is held to be invalid, it shall be set aside in its entirety and referred back to the municipality for new consideration.
+@@ 5 § 18-13
+# Infrastructure subject to a requirement of landowner financing
+Construction or reimbursement may not be required under the provisions of this chapter for infrastructure subject to a requirement of landowner financing under chapter 12 A.
+@@ 6 § 19-1
+# Power to grant exemption
+Exemption requires a reasoned application. Before a decision is made, neighbours shall be notified in the manner mentioned in § 21-3. Separate notification is nevertheless not necessary when an application for exemption is submitted at the same time as an application for a permit under chapter 20, or when the application clearly does not affect the interests of the neighbour. Regional and central government authorities whose field of responsibility is directly affected shall be given an opportunity to comment before exemption is granted from plans, planning requirements and the prohibition in § 1-8.
+Exemption may not be granted from the provisions of chapter 12 A, the provisions of chapter 17 or rules of procedure.
+@@ 7 § 19-2
+# The exemption decision
+The municipality may grant permanent or temporary exemption from provisions laid down in or pursuant to this Act. Conditions may be set for the exemption.
+Exemption may not be granted if the considerations behind the provision from which exemption is granted, the considerations in the purpose provision of the Act or national or regional interests are substantially set aside. The advantages of granting exemption shall be clearly greater than the disadvantages.
+In the case of exemption from the Act and the regulations under the Act, particular weight shall be given to the consequences of the exemption for health, the environment, protection of agricultural land, safety and accessibility.
+The Ministry may in regulations lay down rules on the scope of exemptions and set a time limit for the processing of exemption cases, including setting a time limit for the comments of other authorities in exemption cases and laying down rules on the calculation of time limits, the possibility of extending time limits and the consequences of exceeding time limits.
+@@ 8 § 19-3
+# Temporary exemption
+Temporary exemption may be granted for a fixed period or for an indefinite period. On expiry of the exemption period or when so ordered, the applicant must, without expense to the municipality, remove or alter the work carried out, or cease the temporarily permitted use, or fulfil the requirement for which a deferral has been granted, and, if so required, restore the previous condition.
+Exemption may be made conditional on a declaration in which the owner or ground lessee also accepts these obligations for their part. The declaration may be required to be registered in the land register. It is binding on mortgagees and other holders of rights in the property regardless of when the right was created and regardless of whether the declaration has been registered.
+@@ 9 § 19-4
+# The exemption authority
+The authority to grant exemption lies with the municipality.
+If it is necessary in order to safeguard national or important regional interests and considerations in specified parts of the shore zone or mountain areas, the King may by regulations temporarily assign the authority to grant exemption from particular plans, or for particular types of projects, to a regional or central government body.
+@@ 10 § 20-1
+# Projects covered by the building application provisions
+The following projects are covered by the building application provisions of this Act:
+a. erection, extension, addition of storeys, underpinning or siting of a building, structure or installation
+b. substantial alteration or substantial repair of projects as mentioned under letter a
+c. alteration of a facade
+d. permanent or time-limited change of use, substantial expansion or substantial alteration of the previous operation of projects as mentioned under letter a
+e. demolition of projects as mentioned in letter a
+f. installation, alteration or repair of technical building installations
+g. division or merging of units of use in dwellings
+h. erection of an enclosure facing a road
+i. siting of signs and advertising devices
+j. siting of temporary buildings, structures or installations
+k. substantial alteration of terrain
+l. construction of a road, car park and landing area
+m. creation of a new land property, new construction property or new jointly owned land, or creation of a new leasehold land unit for a lease that may apply for more than ten years, or conversion to a cadastral unit, transfer of land, alteration of leasehold land or other alterations of boundaries of cadastral units, cf. the Cadastre Act, except alterations that only cover owner-occupied sections
+n. major conversion.
+The Ministry may issue regulations on which projects are covered by the provision.
+@@ 11 § 20-2
+# Obligation to apply
+Projects as mentioned in § 20-1 may not be carried out unless an application has been sent to the municipality in advance and the municipality has thereafter granted a permit, unless an exception follows from §§ 20-5, 20-6, 20-7 or 20-8. Where exemption is required, the project may not be carried out until this has been applied for and granted.
+Projects under § 20-1 are divided into the following categories:
+a. projects subject to application with a requirement of responsible undertakings, cf. § 20-3
+b. projects subject to application that may be undertaken by the developer, cf. § 20-4
+c. projects that are excepted from the obligation to apply, cf. §§ 20-5 to 20-8
+The rules in chapter 24 on inspection apply irrespective of the obligation to apply, with the exception of §§ 20-7 and 20-8.
+The Ministry may issue regulations on the obligation to apply and permits under this provision.
+@@ 12 § 20-3
+# Projects subject to application with a requirement of responsible undertakings
+Application, design and execution of projects as mentioned in § 20-1 shall be undertaken by undertakings with a right to accept responsibility under chapter 23, unless an exception follows from §§ 20-4 to 20-8.
+The Ministry may issue regulations on which projects are covered by the provision.
+@@ 13 § 20-4
+# Projects subject to application that may be undertaken by the developer
+The following projects are excepted from the rules in § 20-3:
+a. minor projects on built-up property
+b. ordinary agricultural service buildings
+c. temporary buildings, structures or installations as mentioned in § 20-1 first paragraph letter j and which are not to be sited for a longer period than 2 years
+d. creation of a new land property and other projects as mentioned in § 20-1 first paragraph letter m
+e. other minor projects that, in the municipality's judgement, may be undertaken by the developer
+The Ministry may issue regulations on which projects are covered by the provision.
+@@ 14 § 20-5
+# Projects that are excepted from the obligation to apply
+For the following projects as mentioned in § 20-1, an application and a permit are not necessary if they are in accordance with the plan:
+a. a minor detached building that is erected on built-up property, and that cannot be used for habitation
+b. a detached building that is larger than buildings as mentioned in letter a, that is erected on built-up property, and that is to be used neither for habitation nor for other permanent occupancy, and that does not have a basement built beneath it
+c. minor detached construction works connected with the operation of agricultural, forestry and reindeer husbandry areas
+d. minor projects in existing construction works
+e. minor outdoor projects
+f. alteration of a facade that does not lead to a change in the character of the building, and restoration of a facade to a previously documented design
+g. other minor projects that the municipality finds reason to release from the obligation to apply
+The Ministry may issue regulations on which projects are covered by letters a-e. The Ministry may issue regulations on the developer's reporting to the municipality when projects under this provision have been completed.
+Nor are an application and a permit necessary for projects as mentioned in § 20-1 first paragraph letter j when the project is not to stand for longer than two months.
+Nor are an application and a permit necessary for projects as mentioned in § 20-1 letter m when
+a. the project takes place as part of land consolidation in accordance with a legally binding plan
+b. the project takes place following a request as mentioned in § 9 first paragraph letter g of the Cadastre Act
+c. an existing cadastral unit registered as a public road is to be divided in connection with a change in the responsibility for the administration of public roads between the central government, a state-owned road development company, the county authority or the municipality
+d. the project is dealt with as a boundary adjustment or merger under the Cadastre Act.
+The Ministry may by regulations except other projects from the provisions of §§ 20-2 first paragraph and 20-3, including the siting of site huts for more than 2 months in direct connection with a building or construction site where work is in progress.
+The developer is responsible for ensuring that projects as mentioned in the first to third paragraphs are carried out in accordance with the requirements that otherwise follow from provisions laid down in or pursuant to statute. Projects may not be started until the necessary permit or consent has been given by other affected authorities, cf. § 21-5.
+@@ 15 § 20-6
+# Exception from the obligation to apply for certain projects dealt with under other Acts
+Projects as mentioned in § 20-1 are not subject to application if the project is satisfactorily dealt with under other Acts. The Ministry shall issue regulations on which projects under the first sentence are excepted from the obligation to apply and to what extent provisions of this Act apply.
+@@ 16 § 20-7
+# Exception from requirements of the Act for the Norwegian Armed Forces
+If a project requires the use of information needing protection under § 5-2 and § 5-3 of the Security Act, or the project affects an object that the Ministry of Defence has designated as needing protection pursuant to § 7-1 of the Security Act, the project is excepted from chapters 20 to 25 of this Act. It is incumbent on the Armed Forces to see to it that other provisions laid down in or pursuant to this Act are complied with.
+The Ministry shall lay down in regulations more detailed provisions on the power to grant further exceptions from requirements of this Act.
+@@ 17 § 20-8
+# Exception from requirements of the Act for certain objects needing protection
+If compelling security considerations make it necessary, each ministry may, within its area of authority, decide that a project to be carried out in connection with a construction work or object that has been designated as needing protection in accordance with § 7-1 of the Security Act shall be wholly or partly excepted from provisions laid down in or pursuant to this Act.
+If the responsible ministry considers it necessary to make a decision as mentioned in the first paragraph, and the municipality is not involved in the work on the project, the ministry shall inform the municipality that the power to make exceptions in the first paragraph will be used. The ministry is obliged to give the municipality supplementary information on the project itself as far as is justifiable in terms of security. The municipality is obliged to give the ministry the assistance necessary to carry out the project.
+If the responsible ministry applies the exception in the first paragraph, it shall inform neighbours and neighbours opposite of the decision and its legal consequences. The ministry is obliged to give neighbours and neighbours opposite information on the project as far as is justifiable in terms of security.
+The decision of the responsible ministry under the first paragraph may not be appealed against. The same applies to a decision to dismiss an appeal. An interim injunction may not be granted against projects that are implemented pursuant to the first paragraph.
+@@ 18 § 20-9
+# Temporary exceptions from the Act
+When it is necessary as a result of a high number of arrivals in Norway of persons displaced from Ukraine, the municipality may, following a written request from a public authority or from private providers in the field of kindergartens, schools or housing, make exceptions from the obligation to apply. § 1-6 second paragraph of the Planning and Building Act does not apply. Exceptions may be made for the erection of a new, permanent building, time-limited change of use and siting of temporary buildings that are to be used for
+a. accommodation of asylum seekers and others to whom the Norwegian Directorate of Immigration provides housing
+b. care centres for unaccompanied minor asylum seekers under the age of 15
+c. a kindergarten or school
+d. housing.
+Exceptions under the first paragraph may not be made if there arises a danger to the life and health of the users, a danger of damage to the environment or cultural heritage, loss of natural diversity or of cultivated or cultivable land, or if the implementation of a land-use plan is made more difficult. Buildings that are to be used for housing may be erected for permanent use only when the area has been set aside for buildings and installations in a land-use plan and there are no other alternatives that entail lesser disadvantages. When the need under the first paragraph ceases, the dwelling may be used for another permanent housing purpose.
+In the case of time-limited change of use or siting of temporary buildings, the decision shall state how long the exception applies. The exception may apply for up to two years.
+The Ministry may issue temporary regulations on requirements for the content and processing of requests for exceptions, notification of neighbours, the developer's responsibility, technical requirements for the project, responsibility and completion.
+@@ 19 § 20-10
+# Procedure under § 20-9
+In the case of time-limited change of use or siting of temporary buildings, the municipality shall make a decision within seven working days. If the project concerns the erection of a dwelling for permanent use, the time limit is 14 working days. The time limit runs from receipt of the written request and may not be extended. If no decision is made within the time limits, the project may nevertheless be started at the developer's own risk. If, in view of the purpose of the request for an exception, there is a strong need for a rapid decision in the case, the municipality shall make a decision as quickly as possible after the request has been received.
+In the case of erection of a dwelling for permanent use that affects the area of responsibility of central government or regional authorities, the request for an exception shall be submitted to them. The time limit runs during the time the case is out for comment. Central government and regional authorities shall comment or make a decision within five working days of receiving the case. The time limit may not be extended. The municipality may deal with and decide the case under this Act if the time limit is not observed.
+If a request for an exception is refused, the municipality shall at the same time provide information on other alternative properties or suitable buildings that may be taken into use, of which the municipality is aware.
+The municipality's decision under the first paragraph may be appealed against by a party or another person with a legal interest in appealing the case. The time limit for appeal is seven working days from when the municipality made its decision. An appeal case shall be prepared by the municipality and sent to the appeals body within seven working days after the appeal has been received. If the municipality does not observe the time limit, the appeal may be taken up for consideration by the appeals body. The appeals body shall decide the case within seven working days. The time limits may not be extended.
+@@ 20 § 21-1
+# Advance conference
+For further clarification of the framework for and content of the project, an advance conference may be held between the developer, the municipality and other affected specialist authorities. Others affected may also be summoned. An advance conference may be required by the developer or the planning and building authorities.
+The Ministry may issue regulations on the preparation, conduct and minutes of the advance conference.
+@@ 21 § 21-2
+# Application for a permit
+An application for a permit shall be in writing and signed by the developer and the applicant. The application shall provide the information necessary for the municipality to be able to grant a permit for the project. It shall be stated in the application whether exemption is being applied for, cf. chapter 19.
+The application shall show the division into areas of responsibility, cf. chapter 23, unless the project is undertaken by the developer.
+The application shall in addition provide the information necessary for the municipality to be able to decide whether the project shall be subject to independent inspection under § 24-1.
+Documentation that neighbours have been notified in a lawful manner, and any declaration on notification of those who hold monetary encumbrances on property for which demolition is applied for, cf. § 21-3, shall be attached to the application. Any observations from neighbours or neighbours opposite, and an account from the applicant of what, if anything, has been done to accommodate them, shall be attached. The application shall also be accompanied by any decisions or comments obtained from another authority where the project is conditional on this, cf. § 21-5.
+An application may be divided into an application for a framework permit and a start-up permit. The municipality may allow further division of the application for a start-up permit. Projects may not be started until a start-up permit has been granted.
+Those mentioned in § 9 of the Cadastre Act, with the limitations that follow from § 12 fifth paragraph, § 15 second paragraph and § 15 a fourth paragraph of the Cadastre Act, may apply for a permit to create a new land property and other projects as mentioned in § 20-1 first paragraph letter m. The application shall state how the cadastral units are desired to be laid out, and state the relevant boundary lines with the necessary clarity and accuracy. The application shall also show how new cadastral units and altered boundaries can fit appropriately into a future utilisation of the area, including also how requirements for plot size, common areas and siting of the buildings can be fulfilled.
+The Ministry may issue regulations on requirements for applications, including on application documentation and requirements for signature.
+@@ 22 § 21-3
+# Notification of neighbours
+Before an application is submitted, neighbours and neighbours opposite shall be notified by the applicant unless they have stated in writing that they have no observations on the application. The notification shall state that any observations must have reached the applicant within a time limit of at least 2 weeks after the notification was sent and the background material for the application was made available. If the landowner's address is not known or is not found in the cadastre, notification may be omitted.
+Notification under the first paragraph may be omitted when the work does not affect, or affects only to a small degree, the interests of neighbours and neighbours opposite. The municipality may nevertheless require notification of neighbours and neighbours opposite who have not been notified, if it finds that the conditions for omitting notification are not fulfilled. The municipality may also require that owners or ground lessees other than those mentioned in the first paragraph shall be notified.
+In the case of demolition, the applicant shall also notify those who hold monetary encumbrances on the property.
+In the case of a divided application, notification of neighbours shall be sent only for the application for a framework permit and for an application for projects as mentioned in § 20-1 first paragraph letter m that have not been clarified in the framework permit, or an application for alteration concerning the same.
+Notification of neighbours as mentioned in the first paragraph is not required when the project is in accordance with a zoning plan that is so detailed that neighbours and neighbours opposite were able to assess the consequences of the project against their interests during the consideration of the plan, and neighbours and neighbours opposite were notified in accordance with § 12-10 third paragraph. If more than 5 years have passed since neighbours and neighbours opposite received such notification, the exception from notification of neighbours does not apply.
+The Ministry may issue regulations with more detailed provisions on notification of neighbours.
+@@ 23 § 21-4
+# Processing of the application by the municipality
+When the application is complete, the municipality shall as soon as possible, and at the latest within the time limit stated in § 21-7, grant a permit if the project is not contrary to provisions laid down in or pursuant to this Act. In processing the case, the municipality shall rely on the information of the developer or the responsible undertaking that the project fulfils technical requirements.
+The municipality may defer the processing of an application for a permit for up to 12 weeks if the owner has received advance notice of expropriation under the Expropriation Act and the project applied for may, in the municipality's judgement, make any expropriation measure more expensive. If no decision on expropriation has been made within 12 weeks, the municipality must process the application in accordance with the time limits that follow from § 21-7.
+The municipality shall ensure that the stated areas of responsibility cover the project and are placed in the correct project classes, and decide the extent of independent inspection, cf. chapter 24.
+At the applicant's wish, the permit may be divided into a framework permit and a start-up permit. A start-up permit may not be granted until conditions in the framework permit have been fulfilled, the right to accept responsibility has been assigned and the extent of inspection has been decided, and any permits from other authorities are available, cf. § 21-5 first paragraph. A start-up permit may be divided.
+The municipality shall immediately give written notification of the decision to the applicant and to those who have observations. In processing a divided application, it is sufficient that the start-up permit is communicated only to the applicant.
+The municipality may set as a condition for granting a permit that the fee under § 33-1 has been paid. Furthermore, the municipality may set as a condition that:
+a. a cadastral survey is held when there is a need to clarify the boundaries of the cadastral unit or units to which the project applies
+b. properties that are to be used as one are joined under the Cadastre Act
+c. the developer notifies the municipality when temporary projects as mentioned in § 20-4 letter c are removed.
+In a permit for the creation or alteration of property, the municipality may state to what extent adjustments may be made in new or altered boundaries on entry in the cadastre beyond any adjustments that follow from minor deviations laid down under § 33 third paragraph third sentence of the Cadastre Act. In the case of an application for the creation of a new leasehold land unit for a lease that may apply for more than 10 years, the municipality may set as a condition for the permit that the leasehold right shall apply to a separately delimited area, or that the unit is created as a land property.
+The Ministry shall lay down in regulations more detailed provisions on the municipality's processing of the application.
+@@ 24 § 21-5
+# Duty of coordination of the municipal building authority
+When the project is conditional on a permit or consent from another authority, or when plans for the project are to be submitted to such an authority, the municipality may wait to decide the case until a decision or consent as mentioned is available. The municipality may also grant a framework permit within its area of authority, with the reservation that a start-up permit will not be granted until matters relating to other authorities have been settled, cf. § 21-4 third paragraph. In cases as mentioned, the municipality shall submit the case to the authorities that follow from regulations, unless a decision or comments have been obtained in advance.
+The Ministry shall lay down in regulations which authorities the duty of coordination covers.
+Other authorities must make a decision or submit comments within 4 weeks of the case being sent. In special cases, the municipality may extend the time limit before it has expired. When the project is not conditional on a permit or consent from other authorities, the case may be decided when the time limit has expired.
+The Ministry may issue regulations on a duty for the municipality to report to other authorities.
+@@ 25 § 21-6
+# Matters of private law
+Unless otherwise provided by this Act, the building authorities shall not take a position on matters of private law when processing an application for a permit. An application shall be dismissed if it appears clear to the building authorities that the developer does not have the rights under private law that the application presupposes. This nevertheless does not apply when a case concerning the matter of private law has been brought before the land consolidation court. A permit under this Act does not entail any decision on matters of private law. The municipality may set a time limit for supplementing the application.
+Chapter VI of the Public Administration Act on appeal and reversal does not apply to the building authorities' decisions not to take a position on matters of private law.
+@@ 26 § 21-7
+# Time limits with specific effects
+An application for a permit under § 20-2 shall be decided by the municipalities within twelve weeks after a complete application is available, unless otherwise provided by the second or third paragraph. The second and third paragraphs do not apply to an application for a framework permit. If the time limit is exceeded, the municipality shall repay the building application fee in accordance with more detailed provisions in regulations, cf. § 21-8 third paragraph.
+An application for a permit for projects covered by § 20-3 where the project is in accordance with provisions laid down in or pursuant to this Act, where there are no observations from neighbours or neighbours opposite, and a further permit, consent or comments from another authority are not necessary, shall be decided by the municipality within 3 weeks. If the municipality has not decided the application by the expiry of the time limit, a permit is regarded as granted.
+An application for a permit for projects covered by § 20-4 where the project is in accordance with provisions laid down in or pursuant to this Act, and a further permit, consent or comments from another authority are not necessary, shall be decided by the municipality within 3 weeks. If the municipality has not decided the application by the expiry of the time limit, a permit is regarded as granted.
+An application for a permit for projects under § 20-2 that require exemption from a plan or planning provisions shall be decided by the municipality within 12 weeks. The time limit does not run during the time the application is with regional and central government authorities for comment, cf. § 19-1.
+If the time limit is exceeded, the planning basis that applied on expiry of the time limit shall be used as the basis for the decision. This does not apply if the developer has, before expiry of the time limit, received advance notice of a temporary prohibition of projects, and this prohibition is thereafter adopted within eight weeks, cf. § 13-1 first paragraph. This provision does not apply to central government and regional planning provisions under §§ 6-3 and 8-5, or to a central government land-use plan under § 6-4.
+An application for a start-up permit shall be processed by the municipality within 3 weeks. If the municipality has not decided the application by the expiry of the time limit, the project may be started.
+A completion certificate shall be issued by the municipality within 3 weeks after the request has been received together with the necessary documentation. Where a completion certificate has not been issued within the time limit, the construction work may be taken into use.
+An application for alteration of a permit granted, including a framework permit, that fulfils the conditions in the second or third paragraph shall be decided by the municipality within three weeks. If the municipality has not decided the application by the expiry of the time limit, a permit is regarded as granted.
+A longer time limit than that stated in the individual paragraphs of this section may be agreed in the individual case.
+@@ 27 § 21-8
+# Other time limits
+The Ministry may issue regulations on time limits for the holding of advance conferences, the processing of applications for temporary permission for use, the municipality's decisions in reimbursement cases, the municipality's preparatory processing of appeals and the appeals body's processing of appeals in planning and building cases.
+A longer time limit than that stated in the regulations may be agreed in the individual case.
+The Ministry shall issue regulations on the calculation of time limits under §§ 21-7 and 21-8, the possibility of extending time limits and the consequences of exceeding time limits.
+@@ 28 § 21-9
+# Lapse of a permit
+If the project has not been started at the latest 3 years after a permit was granted, the permit lapses. The same applies if the project is suspended for more than 2 years. These provisions apply correspondingly to exemptions. The time limits may not be extended.
+If a project is suspended for more than 3 months, the municipality may require that scaffolding and enclosures facing a street that is open to public traffic be removed, and that the street and pavement be put in order.
+If a project is suspended for more than 1 year, the scaffolding shall be removed and installations put in such a condition that they are as little of an eyesore as possible. If this lasts for more than 2 years, the municipality may demand that the project be removed entirely and the site cleared. If an alteration project is discontinued, the municipality decides to what extent the construction work shall be restored to its original condition.
+A permit for projects as mentioned in § 20-1 first paragraph letter m lapses if a cadastral survey under the Cadastre Act has not been requested within 3 years after the permit was granted, or if entry in the cadastre would be contrary to the Cadastre Act.
+@@ 29 § 21-10
+# Final inspection and completion certificate
+Projects subject to application shall be concluded with a completion certificate, which is issued by the municipality when the necessary final documentation and a declaration of completion from the developer or responsible applicant are available. For projects that require independent inspection, documentation of a completed final inspection shall be available, cf. § 24-2. The final documentation shall show that the project has been carried out in accordance with the permit and provisions in or pursuant to this Act. The municipality may issue a completion certificate also where there are trivial contraventions of requirements in or pursuant to this Act.
+On issue of a completion certificate, sufficient documentation of the properties of the construction work, including those of the construction products, shall be available from the developer or the responsible undertakings as a basis for the management, operation and maintenance of the building. The Ministry may issue regulations on the content, delivery and storage of such documentation.
+When less substantial work remains and the municipality finds it unobjectionable, temporary permission for use may be issued for all or parts of the project. The temporary permission for use shall state what work remains and a time limit for completion. The municipality may require that security be provided for the rectification of remaining work. If remaining work is not carried out within the time limit, the municipality shall issue an order for completion, which may be enforced by sanctions under chapter 32.
+For technical building installations, an operating permit may be granted before they are to be taken into use. The operating permit may be limited in time and shall accompany the individual installation.
+A completion certificate shall not be issued for projects applied for before 1 January 1998.
+The Ministry may issue regulations on exceptions from the requirement of a completion certificate for particular projects, the completion of projects, final inspection, and documentation for the municipality's processing of applications for a completion certificate and temporary permission for use.
+@@ 30 § 22-1
+# Central approval for the right to accept responsibility
+Central approval for the right to accept responsibility is granted to undertakings that are qualified to take on the task of responsible applicant under § 23-4, responsible designer under § 23-5, responsible contractor under § 23-6 or responsible inspector under § 23-7, and that fulfil requirements laid down in regulations under § 22-3. Approval is granted in different project classes.
+Central approval for the right to accept responsibility is granted by the approval body determined by the Ministry. Decisions on approval shall be registered in a central, open register.
+@@ 31 § 22-2
+# Withdrawal of central approval for the right to accept responsibility
+Central approval for the right to accept responsibility shall be withdrawn in the event of serious or repeated contraventions of provisions or permits laid down or granted in or pursuant to this Act. Central approval for the right to accept responsibility shall also be withdrawn if an approved undertaking no longer has the necessary qualifications to hold approval for the right to accept responsibility. Before a decision on withdrawal is made, the undertaking shall be given notice with a time limit for commenting. When particularly mitigating considerations apply, withdrawal of central approval for the right to accept responsibility may nevertheless be omitted. In the event of less serious contraventions, a warning may be given.
+Withdrawal of central approval for the right to accept responsibility may apply until the undertaking can document in a new application that the matter that caused the withdrawal has been rectified and that the conditions for approval are otherwise met.
+@@ 32 § 22-3
+# Regulations on central approval
+The Ministry may issue regulations on requirements for obtaining central approval, including requirements concerning paid tax and value added tax, fulfilment of requirements in the Working Environment Act and the General Application of Collective Agreements Act, auditing of quality assurance systems and other matters that are suited to showing the undertakings' ability and willingness to conduct lawful activity. The Ministry may issue regulations providing that the central approval may also contain information on the undertakings' insurance policies, approvals the undertakings hold under other schemes, etc.
+The Ministry may issue regulations on central approval of undertakings that are not to be responsible under § 20-3 for all work that is directly connected with the design, execution and completion of building and construction projects. Such approval presupposes that the undertaking documents relevant vocational education. Requirements as mentioned in the first paragraph may be set.
+The Ministry may issue regulations on the processing of applications for central approval, withdrawal, the scope and organisation of the scheme, time limits for processing applications for central approval and the consequences of exceeding time limits. The Ministry may issue regulations on the content of the register of centrally approved undertakings. The Ministry may issue regulations on a fee for central approval. The fee shall not exceed the actual cost.
+@@ 33 § 22-4
+# Administrative fine for breach of the rules on central approval for the right to accept responsibility
+The Ministry may impose an administrative fine on undertakings that intentionally or negligently
+a. give incorrect or misleading information, or fail to give necessary information, in connection with an application for central approval or supervision of a centrally approved undertaking, or
+b. use the mark for centrally approved undertakings without being entitled to do so.
+When a contravention that may entail an administrative fine has been committed by someone who has acted on behalf of an undertaking, the administrative fine shall be imposed on the undertaking. This applies even if an administrative fine cannot be applied against any individual person.
+The undertaking shall be given written advance notice before an administrative fine is imposed, and be given an opportunity to comment within a time limit of at least 3 weeks.
+The administrative fine accrues to the state. The time limit for payment is 4 weeks from when the decision was made, unless otherwise laid down in the decision. A final decision on an administrative fine constitutes grounds for enforcement by execution lien.
+The Ministry shall issue regulations with more detailed rules on the implementation of this provision, including the assessment, interest and registration of administrative fines imposed. A maximum amount for the administrative fine shall be laid down.
+@@ 34 § 22-5
+# Regulations on the processing of building applications for centrally approved undertakings
+The Ministry may issue regulations providing that projects under § 20-2 that are undertaken by centrally approved undertakings may be dealt with under special rules. The regulations may, among other things, state that the projects are wholly or partly excepted from the requirement of independent inspection under chapter 24.
+@@ 35 § 23-1
+# Responsibility in building cases
+The developer is responsible for ensuring that projects are carried out in accordance with the requirements that follow from provisions laid down in or pursuant to this Act.
+Projects covered by § 20-3 shall be undertaken by responsible undertakings for application, design, execution and inspection. Those responsible in building cases guarantee that the project is carried out in accordance with requirements laid down in or pursuant to this Act.
+In the case of projects under § 20-3, the developer is obliged to pass on their responsibility to responsible undertakings. Where there is no requirement of a responsible undertaking, or in those areas of the project that are not sufficiently covered by responsible undertakings, the developer has sole responsibility, cf. the first paragraph.
+Where the municipality finds that the project is not sufficiently covered by responsibility, cf. § 21-4 second paragraph, it may require additional responsible undertakings.
+The municipality may grant exceptions from the requirement of a right to accept responsibility where this is clearly unnecessary.
+@@ 36 § 23-2
+# Developer
+The developer under this Act is the person or undertaking on whose behalf the project is carried out. A change of developer during the implementation shall be reported immediately to the municipality by both the original and the new developer.
+@@ 37 § 23-3
+# Requirements for a responsible undertaking. Scope and duration of the responsibility
+A responsible undertaking shall fulfil the requirements for qualifications, reliability and competence that follow from regulations issued under the authority of § 23-8.
+The right to accept responsibility takes effect when a signed declaration is sent to the municipality. The declaration shall be sent either together with the application for the project or at the latest before the undertaking starts the work. The undertaking is responsible to the building authorities for ensuring that the requirements of the planning and building legislation are fulfilled and documented for the area of responsibility that the undertaking has taken on through its declaration to the municipality. The responsibility of the responsible undertaking also covers subcontractors' execution and design, unless they themselves have the right to accept responsibility for the work.
+The municipality shall make a decision to deprive an undertaking of the right to accept responsibility in the event of serious contraventions of provisions or permits laid down or granted in or pursuant to this Act, or if it finds that a responsible undertaking does not meet the requirements set for qualifications, reliability and competence. Before such a decision is made, the undertaking shall be given notice with a time limit for commenting. If the municipality finds it necessary, it may immediately suspend the right to accept responsibility until the case has been finally decided.
+When particularly mitigating considerations apply, the municipality may nevertheless refrain from depriving the undertaking of the right to accept responsibility. In the event of less serious contraventions, a warning may be given.
+The municipality shall notify the central approval scheme when it has made a decision to deprive an undertaking of the right to accept responsibility. The same applies to a warning the municipality gives the undertaking.
+The right to accept responsibility ceases on issue of a completion certificate.
+The municipality may issue an order for rectification or repair within five years after a completion certificate was issued if it discovers substantial matters that are contrary to legislation or the permit granted, and for which the responsible party is responsible.
+@@ 38 § 23-3b
+# Temporary service providers
+Provisions laid down in or pursuant to this Act that relate to requirements for responsible undertakings apply correspondingly to temporary service providers from other EEA countries. The same applies to countries covered by the WTO Agreement.
+In supervising temporary service providers, the municipality shall take into account requirements or checks that the temporary service provider has fulfilled in another EEA country. No requirements or checks may be imposed that correspond to requirements the service provider has already fulfilled in another EEA country, cf. § 10 second paragraph of the Services Act. In supervising temporary service providers under § 25-1, the municipality shall use the Internal Market Information System IMI.
+@@ 39 § 23-4
+# Responsible applicant
+The responsible applicant is the developer's representative in dealings with the municipality, and is responsible for ensuring that the application contains the information necessary for the municipality to be able to take a position on whether the project is in accordance with provisions and permits laid down or granted in or pursuant to this Act.
+The responsible applicant shall coordinate the responsible designers, contractors and inspectors, and ensure that all tasks are covered by responsibility.
+The responsible applicant is responsible for ensuring that the project is concluded by submission of the information necessary for the municipality's issue of a completion certificate.
+@@ 40 § 23-5
+# Responsible designer
+The responsible designer is responsible for ensuring that the project is designed in accordance with provisions and permits laid down or granted in or pursuant to this Act. The assumptions and solutions on which the design is based shall be documented.
+The responsible designer is responsible for the design of necessary safety measures under § 28-2.
+@@ 41 § 23-6
+# Responsible contractor
+The responsible contractor is responsible for ensuring that the project is carried out on the basis of and in accordance with the design, and in accordance with requirements or permits for the execution laid down or granted in or pursuant to this Act.
+The responsible contractor is responsible for the implementation of necessary safety measures during the execution under § 28-2.
+@@ 42 § 23-7
+# Responsible inspector
+The responsible inspector shall be independent of the undertaking that carries out the work being inspected.
+The responsible inspector for the design is responsible for checking that the design basis and the designed solutions prepared for the project are documented and in accordance with requirements and permits laid down or granted in or pursuant to this Act.
+The responsible inspector for the execution is responsible for checking that there is a sufficient design basis for the execution, that the execution is documented to be in accordance with requirements and permits laid down or granted in or pursuant to this Act, and that the execution is in accordance with the design basis.
+@@ 43 § 23-8
+# Regulations on the right to accept responsibility
+The Ministry may issue supplementary regulations on the content of a declaration of the right to accept responsibility, on the commencement, exercise and lapse of responsibility and the right to accept responsibility, and on depriving an undertaking of the right to accept responsibility.
+The Ministry may issue regulations providing that a developer may build their own dwelling and holiday home, and on rules on responsibility and documentation in such cases.
+The Ministry shall issue regulations on the ability of responsible undertakings to satisfy the requirements for projects laid down in or pursuant to this Act. The regulations may concern qualifications in the undertakings based on education and practical experience, reliability and competence, and routines for fulfilling requirements for projects. Different requirements may be laid down on the basis of the degree of difficulty of the project and the consequences of errors, divided according to project classes.
+@@ 44 § 23-9
+# Register of undertakings that have taken on the right to accept responsibility
+The Ministry may issue regulations on a register of undertakings that have taken on the right to accept responsibility, for the use of the building authorities. The regulations may lay down rules on the content of the register, including information on supervision, and undertakings that have been deprived of the right to accept responsibility. The regulations may require undertakings, the developer or the municipality to provide information on responsible undertakings to the register.
+@@ 45 § 24-1
+# Quality assurance and inspection of design and execution
+The responsible designer and the responsible contractor shall have a system for ensuring and documenting that the requirements of the planning and building legislation are fulfilled. In addition, independent inspection shall be carried out by responsible inspection undertakings when:
+a. there are important and critical areas and tasks
+b. the municipality requires it following a specific assessment.
+The municipality may make exceptions from the requirement of independent inspection in accordance with regulations issued by the Ministry.
+The Ministry shall issue regulations on criteria for when independent inspection shall be carried out under the first paragraph letters a and b. The Ministry may issue regulations on independent inspection of particular areas in the event of danger or other matters of importance to society.
+@@ 46 § 24-2
+# Conduct of inspection
+Inspection shall be carried out independently and comprehensively, and shall take care of interfaces between different specialist fields.
+Inspection shall be carried out on the basis of plans for the implementation of the project, which shall also include final inspection. The extent, level of detail and conduct of the inspection shall be adapted to the difficulty of the work, the risk and consequences of errors, and the reliability and competence of the undertakings.
+The developer and the responsible undertakings have a duty to provide the information necessary for the conduct of the inspection. In the event of errors that have been pointed out by the inspection undertaking and that are not rectified, and in the event of disagreement on technical solutions, the inspection undertaking shall inform the municipality.
+The Ministry shall issue regulations on the conduct of inspection.

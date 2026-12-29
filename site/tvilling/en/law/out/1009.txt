@@ -1,0 +1,1084 @@
+@@ 0
+Applies to the issue of residence cards when a permit is granted; says nothing about a new card in the event of loss, damage or expiry.
+@@ 1
+Who may demand public administration of an estate
+@@ 2
+Applies only to who may demand public administration of a deceased person's estate, not of a joint estate when a relationship breaks down.
+@@ 3
+Opening of public administration of an estate
+@@ 4
+Applies only to public division of property between spouses on separation and divorce, not to deceased persons' estates or cohabitants.
+@@ 5
+Administration of the estate by the district court or by an estate administrator. Auditor and assistant
+@@ 6
+Transitional provisions for registered partnerships
+@@ 7
+Conversion of basic loan into education grant
+@@ 8
+Means testing of grants
+@@ 9
+Applies only to the means test against income and assets, not to the conditions on place of residence and studies that qualify for support.
+@@ 10
+Accrual of pension rights for care work
+@@ 11
+Only accrual under chapter 20 (born in 1954 or later).
+@@ 12
+Crediting of pension points for care work
+@@ 13
+Only pension points under chapter 3 (born up to and including 1962).
+@@ 14
+Submission of claims for accrual of pension rights for care work
+@@ 15
+Regulations on retirement pension from the National Insurance scheme
+@@ 16
+Only claims for accrual for care of a person who is ill, disabled or elderly; not care of small children.
+@@ 17
+The situation that gives entitlement to care benefit
+@@ 18
+Number of days with care benefit
+@@ 19
+Care benefit from the National Insurance scheme
+@@ 20
+Adjustment allowance
+@@ 21
+The municipality's right to claim maintenance for a child's upbringing from parents
+@@ 22
+Regulations on maintenance for a child's upbringing
+@@ 23
+Effect and duration of expulsion
+@@ 24
+Entry ban and decision-making authority, etc.
+@@ 25
+Covers only expelled EEA nationals and their family members (chapter 13 of the Act).
+@@ 26
+Decision-making authority in cases concerning admission to the realm where an entry ban has been imposed
+@@ 27
+Says only where an application for admission to the realm from an expelled person shall be sent; does not expressly mention lifting of the entry ban.
+@@ 28
+Says when the separation lapses because cohabitation is resumed, but nothing about notification to or registration with the Norwegian Tax Administration.
+@@ 29
+Only the duty to obtain a new card when the old one has expired or been lost; not first-time issue.
+@@ 30
+Residence card for foreign nationals with a right of residence under § 114 who are not EEA nationals
+@@ 31
+Residence card for family members who are not EEA nationals
+@@ 32
+Residence permit for skilled workers, etc.
+@@ 33
+Residence permit for employees who are to work for an employer in the realm
+@@ 34
+Gives the general conditions for all employees with an employer in the realm; the requirement of vocational training is not stated here.
+@@ 35
+Residence permit to run a self-employed business
+@@ 36
+Residence permit for self-employed persons
+@@ 37
+Residence permit for seasonal workers, etc.
+@@ 38
+Gives the general conditions for all employees with an employer in the realm; does not mention seasonal work specifically.
+@@ 39
+Sets only the general requirement of a passed driving test and gives the authority to issue regulations; does not regulate the practical test itself.
+@@ 40
+Practical test
+@@ 41
+Booking an appointment for the driving test
+@@ 42
+Training allowance for a member who takes care of a disabled child or a child with a long-term illness
+@@ 43
+Documentation requirements
+@@ 44
+Only the last paragraph applies to training allowance (medical certificate); the rest applies to attendance allowance.
+@@ 45
+Conditions for ordinary guardianship
+@@ 46
+The Guardianship Act – vgml
+@@ 47
+Right to petition for guardianship
+@@ 48
+Application for guardianship
+@@ 49
+The county governor shall supervise the guardians in its area.
+@@ 50
+The central guardianship authority shall deal with appeals against the county governor's decisions and shall supervise the county governor's tasks under the Guardianship Act.
+@@ 51
+Disclosure of information from the Central Coordinating Register for Legal Entities
+@@ 52
+Applies only to information from the Central Coordinating Register for Legal Entities, not the Register of Business Enterprises; certificates of registration are not mentioned.
+@@ 53
+Disclosure of information from the Register of Business Enterprises
+@@ 54
+Applies only to information from the Register of Business Enterprises, not the Central Coordinating Register for Legal Entities; certificates of registration are not mentioned.
+@@ 55
+Processing of personal data in the coordinated admission process
+@@ 56
+Applies only to the collection of information and automated case processing in the coordinated admission process.
+@@ 57
+Requirements for admission to higher education
+@@ 58
+Gives only the requirement of general university admission qualifications; not application, ranking or the coordinated admission process.
+@@ 59
+Gives only the requirement of general university admission qualifications; not application, ranking or replies.
+@@ 60
+The responsibility of the regional health authorities for specialist health services
+@@ 61
+General responsibility of regional health authorities to ensure provision, where transport to treatment is one of several items; says nothing about organised travel for the individual.
+@@ 62
+Transport organised by the health trust
+@@ 63
+Transitional benefit
+@@ 64
+Regulations on transitional provisions in connection with amendments to the National Insurance Act chapter 15 Benefit for single mothers or fathers from 1 July 2026
+@@ 65
+Applies only to those who are covered by the transitional provisions after the amendments of 1 July 2026.
+@@ 66
+Right to a passport
+@@ 67
+Conditions for a passport
+@@ 68
+Attendance allowance for members caring for sick children
+@@ 69
+Attendance allowance for a sick child
+@@ 70
+The documentation requirement applies to attendance allowance under § 9-10 in general and refers to «the child»; does not specifically mention persons with intellectual disabilities over the age of 18.
+@@ 71
+Attendance allowance for care of a close relative in the final phase of life
+@@ 72
+Only the fourth paragraph applies to attendance allowance under § 9-13 (medical certificate); the rest applies to sick children and training allowance.
+@@ 73
+Procedural rules for the issue of police certificates
+@@ 74
+Ordinary police certificate
+@@ 75
+Regulates the content of an ordinary police certificate, not who may get a certificate or how to apply.
+@@ 76
+Who may be issued with a police certificate
+@@ 77
+Police certificates for undertakings for use abroad
+@@ 78
+Applies only to certificates for undertakings for establishment and operation abroad, not tenders or other use in Norway.
+@@ 79
+Certificate that the conditions for marriage have been verified.
+@@ 80
+When verification shall take place, and who shall carry out the verification.
+@@ 81
+Proof that the conditions for marriage are met.
+@@ 82
+Announcement of a time limit for submitting claims (notice to creditors)
+@@ 83
+Applies to notices to creditors in private administration of an estate, which are issued by the person who holds the probate certificate, not by the court.
+@@ 84
+Announcement of a time limit for submitting claims (notice to creditors) before the form of administration has been chosen
+@@ 85
+Applies only to notices to creditors before the form of administration has been chosen.
+@@ 86
+Issue of notice to creditors. Notification to creditors outside Norway
+@@ 87
+The Register of Employers and Employees
+@@ 88
+Time limit for submitting information
+@@ 89
+Benefit for health services in another EEA country
+@@ 90
+Main conditions
+@@ 91
+Regulations on benefit for health services in the EEA
+@@ 92
+Procedural rules, submission of claims and appeals
+@@ 93
+Payment to the employer
+@@ 94
+Time limits for submitting claims, effective date and back payment
+@@ 95
+Only the time limit for the employer's refund claim (three months); the rest applies to other claims.
+@@ 96
+Notification of the company to the Register of Business Enterprises
+@@ 97
+Duty to register in the Register of Business Enterprises
+@@ 98
+Notifications of changes from the undertaking
+@@ 99
+Covers only notifications of changes and deletion, not first-time registration.
+@@ 100
+Notification of birth.
+@@ 101
+Applies only to births without a doctor or midwife and notification of name, not to registration otherwise.
+@@ 102
+General duty to notify on moving to Norway; does not mention children born abroad or the documentation for them.
+@@ 103
+When a birth has taken place in a group 3 state
+@@ 104
+Applies only to births in group 3 states.
+@@ 105
+When a birth has taken place in a group 4 state
+@@ 106
+Applies only to births in group 4 states.
+@@ 107
+Covers only mothers who give birth during a temporary stay abroad (second paragraph); the rest applies to births in Norway.
+@@ 108
+Foreign nationals who have died in a group 1, 3 or 4 state
+@@ 109
+Recognition of marriages contracted under foreign law
+@@ 110
+Applies to recognition of the marriage, not registration in the National Population Register.
+@@ 111
+Marriage solemnised in a group 3 or 4 state
+@@ 112
+Applies only to marriages solemnised in group 3 and 4 states.
+@@ 113
+Marriage solemnised in a group 1 state
+@@ 114
+Applies only to marriages solemnised in group 1 states.
+@@ 115
+Right to register in the Central Coordinating Register for Legal Entities
+@@ 116
+Duty to register in the Central Coordinating Register for Legal Entities
+@@ 117
+The duty applies only to sole proprietorships that are registered in an affiliated register.
+@@ 118
+Allocation and registration of organisation numbers
+@@ 119
+Covers only the allocation of an organisation number on new registration, in general for all entities.
+@@ 120
+The duty applies only to associations and co-ownerships that are registered in an affiliated register, and to co-ownerships under property law that act externally.
+@@ 121
+The duty applies only to foreign undertakings that carry on business in Norway or on the continental shelf.
+@@ 122
+Gives a right to register only for foreign undertakings that are not to be registered in an affiliated register.
+@@ 123
+Registration of information on beneficial owners
+@@ 124
+Separation/divorce obtained in a group 3 or 4 state
+@@ 125
+Applies only to separation and divorce from group 3 and 4 states.
+@@ 126
+Applies to when the decision is valid in Norway, not to registration in the National Population Register.
+@@ 127
+Separation/divorce obtained in a group 1 state
+@@ 128
+Application for registration
+@@ 129
+The Ministry supervises that religious and life stance communities fulfil their duties under the Act.
+@@ 130
+Information on sub-entities
+@@ 131
+Registration certificate for foreign nationals with a right of residence under §§ 112 or 113
+@@ 132
+Registration certificate for EEA nationals
+@@ 133
+Fulfilment of the right to notify on first-time notification
+@@ 134
+Travel documents for refugees and immigrant's passports
+@@ 135
+Procedure for applications for travel documents and immigrant's passports
+@@ 136
+Coverage of expenses for patient travel
+@@ 137
+Claims for travel benefit, etc.
+@@ 138
+Grants for work travel
+@@ 139
+Prohibition of telephone marketing contrary to a reservation
+@@ 140
+The Marketing Control Act – mfl
+@@ 141
+Applies to the prohibition on traders selling by telephone to persons who have opted out; does not cover addressed mail or the registration itself.
+@@ 142
+Prohibition of marketing by addressed mail contrary to a reservation
+@@ 143
+Applies to the prohibition on traders sending addressed advertising to persons who have opted out; does not cover telephone sales or the registration itself.
+@@ 144
+Regulations on the Reservation Register
+@@ 145
+Where there is suspicion of an infringement of provisions that the Consumer Authority supervises under § 35 first paragraph, and special considerations make it necessary, a provider of access to an electronic communications network or service may be ordered to provide information on the number of marketing communications by electronic methods of communication, telephone numbers that are unlisted by agreement or other subscription information, as well as electro
+@@ 146
+The Consumer Authority may buy goods and services, if necessary with a concealed identity, in order to uncover breaches of provisions that the Consumer Authority supervises under § 35 first paragraph, and to obtain evidence for use in the Consumer Authority's case processing.
+@@ 147
+The Consumer Authority supervises compliance with the provisions of chapters 1 to 5 of this Act, and the provisions issued under this Act.
+@@ 148
+The Consumer Authority shall also carry out such supervision as it is required to carry out under other legislation.
+@@ 149
+The Consumer Authority carries out supervision on the basis of consideration for consumers.
+@@ 150
+The Consumer Authority shall, on its own initiative or following approaches from others, seek to influence traders to comply with the provisions that the Consumer Authority shall supervise under § 35, including by conducting negotiations with the traders or their organisations.
+@@ 151
+The Consumer Authority may make decisions under the first paragraph letter a with temporary effect if there are reasonable grounds to assume that there is a breach of provisions that the Consumer Authority supervises under § 35, and there is a risk of serious harm to the interests of consumers.
+@@ 152
+If an infringement of provisions that the Consumer Authority supervises under § 35 first paragraph entails a risk of serious harm to the interests of consumers, and there are no other effective means of stopping the infringement, the court may, on petition from the Consumer Authority, order
+@@ 153
+Benefit for improving functional capacity in daily life
+@@ 154
+General condition of reduced functional capacity in daily life; does not mention wheelchairs.
+@@ 155
+Assistive devices in general as a form of benefit; does not mention wheelchairs or scooters.
+@@ 156
+Assistive devices in general and loans from the assistive technology centre; does not mention wheelchairs or scooters.
+@@ 157
+Only the second paragraph applies to special maintenance; the rest applies to the regular maintenance.
+@@ 158
+Applies to the determination of child maintenance in general; special maintenance is not mentioned in the section.
+@@ 159
+Registration of motor vehicles.
+@@ 160
+Change of registration details
+@@ 161
+Change of ownership and notification of sale
+@@ 162
+The Labour Inspection Authority's consent for the construction of buildings, etc.
+@@ 163
+Main rule on electronic submission of applications
+@@ 164
+Application for the Labour Inspection Authority's consent for projects that require an application under the Planning and Building Act
+@@ 165
+The Labour Inspection Authority supervises that the occupational health service meets the requirements of § 2-2, § 2-3 and § 2-4.
+@@ 166
+The patient's right to information and access
+@@ 167
+Covers only the right to information about and access to the Prescription Intermediary (Reseptformidleren); not renewal of prescriptions.
+@@ 168
+Requires general practitioners to offer prescription renewal on helsenorge.no; does not cover the overview of prescriptions.
+@@ 169
+Which authority decides the case.
+@@ 170
+Regulations on case processing in connection with separation, etc.
+@@ 171
+Separation - application (spouse)
+@@ 172
+Separation - application (applicant)
+@@ 173
+Assessment of who is fit for service
+@@ 174
+Driver card
+@@ 175
+Regulations on driving and rest periods and tachographs for road transport in the EEA
+@@ 176
+General provisions on tachographs and tachograph cards
+@@ 177
+Exemption from advance tax deductions and repayment of advance tax deductions paid in
+@@ 178
+Only exemption from advance tax deductions (exemption card) and repayment; not the tax deduction card otherwise.
+@@ 179
+Tax deduction card or advance tax for personal taxpayers
+@@ 180
+Tax return for wealth and income tax, Svalbard tax and petroleum tax
+@@ 181
+Submission of tax returns, etc.
+@@ 182
+Submission of tax return for wealth and income
+@@ 183
+Notice of tax settlement, etc.
+@@ 184
+Carrying out the settlement
+@@ 185
+Issue of probate certificate
+@@ 186
+Responsibility for the deceased's obligations
+@@ 187
+Applies to the condition of assuming responsibility for the debt in private administration of an estate, not to the issue of the certificate.
+@@ 188
+Private administration of a deceased person's estate
+@@ 189
+Applies to divorce after two years' breakdown of cohabitation without separation, not divorce after separation.
+@@ 190
+Benefit to cover expenses for school fees, etc.
+@@ 191
+Supplementary benefits and benefits for school fees, etc.
+@@ 192
+Regulations on benefits for surviving spouses and former family carers under the National Insurance Act chapter 17
+@@ 193
+Only the last sentence of the fourth paragraph gives authority for exemption from interest; otherwise in general about repayment and deferment.
+@@ 194
+Conditions for cancellation of interest
+@@ 195
+Other social and financial conditions
+@@ 196
+Conditions for having debt cancelled
+@@ 197
+Cancellation of debt
+@@ 198
+Only the second paragraph applies to disability, in general terms; the rest applies to death, the action zone and reactivation.
+@@ 199
+Right to cancellation of debt for borrowers who are granted disability benefit
+@@ 200
+Only the third paragraph applies to the action zone, in general terms; the rest applies to death, disability and reactivation.
+@@ 201
+Cancellation of debt for borrowers in Finnmark and Nord-Troms
+@@ 202
+Time limit for applications
+@@ 203
+Only the time limit for applications; does not give the right to cancellation itself.
+@@ 204
+Cancellation of debt for borrowers in selected rural municipalities
+@@ 205
+Only the third paragraph («other specified parts of the country») covers this, in general terms; does not mention rural municipalities.
+@@ 206
+Only the first paragraph applies to death; the rest applies to disability, the action zone and reactivation.
+@@ 207
+Personal debt and cancellation of debt when the borrower dies
+@@ 208
+Events in public places, etc.
+@@ 209
+Which bodies decide applications for free legal advice
+@@ 210
+Covers only who decides applications for free legal advice, not fees or submission.
+@@ 211
+Who determines the fee
+@@ 212
+Covers only who determines the fee, not the application for free legal aid.
+@@ 213
+Submission of applications for free legal aid
+@@ 214
+The legal aid portal for lawyers
+@@ 215
+Claim for legal aid fees
+@@ 216
+Subject matter of the action, connection of the parties and the litigation situation
+@@ 217
+Notice of claim and the basis for the claim
+@@ 218
+Applies only to the notice to the opposing party before an action is brought, not to the writ of summons or the court's proceedings.
+@@ 219
+Loans and grants for 12 months for applicants with reduced functional capacity
+@@ 220
+Covers only wills made by a person under the age of 18.
+@@ 221
+The testator's provision to disinherit an heir of the body
+@@ 222
+Covers only wills that disinherit an heir of the body.
+@@ 223
+Loss of the right to inherit by judgment
+@@ 224
+Covers only wills that restore the right to inherit to a person who has been deprived of inheritance by judgment.
+@@ 225
+Delegation of authority to confirm wills
+@@ 226
+Regulations to the Inheritance Act
+@@ 227
+Requirement of oral Norwegian language skills and a passed citizenship test
+@@ 228
+Sets the requirement of a passed citizenship test in order to obtain citizenship, but does not regulate the test itself, registration for it or who holds it.
+@@ 229
+Adoption of the child of a spouse or cohabitant (stepchild adoption)
+@@ 230
+Who decides adoption applications
+@@ 231
+Says only in general who decides adoption applications, nothing specific about stepchild adoption.
+@@ 232
+Number of years with loans and grants
+@@ 233
+Applies only to how long the support is given (up to 2 years).
+@@ 234
+Applies only to how long the support is given (up to 4 years).
+@@ 235
+Period with loans and grants
+@@ 236
+Applies only to the period of support (11 months), not to what the apprentice receives.
+@@ 237
+Only the fourth paragraph applies to the basic loan as a grant in the event of such a delay; the rest is in general about the basic loan.
+@@ 238
+Loans and grants if the applicant is delayed in the education
+@@ 239
+Covers the right to support in the event of a delay of more than 60 credits (second paragraph letter c), but not that the basic loan is given as a grant; also applies to other causes.
+@@ 240
+Childcare benefit for single mothers or fathers who are in work
+@@ 241
+Childcare benefit for single mothers or fathers in work
+@@ 242
+Childcare benefit for surviving spouses in work
+@@ 243
+Treatment by a speech therapist and audiologist
+@@ 244
+Lists motor vehicles as one form of benefit among many; no conditions for car benefit.
+@@ 245
+General conditions for benefit for the acquisition of a motor vehicle, etc.
+@@ 246
+The Car Benefit Regulations
+@@ 247
+Only the acquisition of a vehicle; not special equipment and adaptation.
+@@ 248
+Grants for special equipment and conversion
+@@ 249
+Only special equipment and conversion; not benefit for the car itself.
+@@ 250
+Benefits for former family carers
+@@ 251
+Residence permit for students, etc.
+@@ 252
+Who may receive benefit
+@@ 253
+Full supplementary benefit
+@@ 254
+Incapacity for work
+@@ 255
+Sickness benefit from the National Insurance scheme
+@@ 256
+Applies only to when the National Insurance scheme pays sickness benefit to employees; not self-employed persons, freelancers or unemployed persons.
+@@ 257
+Sickness benefit when declared fit for referral to employment services
+@@ 258
+Sickness grant on the basis of one's own illness
+@@ 259
+Sickness grant on the basis of a child's illness
+@@ 260
+Only sickness grant when one's own child under the age of 12 is ill, not one's own illness.
+@@ 261
+Only the time limit for applications for sickness grant; does not give the right itself.
+@@ 262
+General rules on the driving test
+@@ 263
+Result of the test
+@@ 264
+Loss of the right to drive for a period longer than 6 months
+@@ 265
+The Loss of Driving Rights Regulations (førerrettforskriften)
+@@ 266
+Covers only the requirement of a new driving test on loss of the right to drive for more than 6 months; not return without a test.
+@@ 267
+Applies to revocation because of health, sobriety and conduct; only the third paragraph opens the way for a new driving licence, and loss because of criminal offences is not covered.
+@@ 268
+Application for extended overtime
+@@ 269
+Additional loan for applicants who are 30 years old or older
+@@ 270
+Only additional loans for applicants who are 30 years old or older, not for those with children.
+@@ 271
+Additional loan for applicants who are 18 years old or older with children under the age of 16
+@@ 272
+Only additional loans for applicants with children in higher education and vocational college, not for those over the age of 30.
+@@ 273
+Only additional loans for applicants with children in upper secondary education (chapter 9), not those over the age of 30 or in higher education.
+@@ 274
+Supplementary benefits
+@@ 275
+Supplementary benefits for employment-related measures
+@@ 276
+Applies only to former family carers (fifth paragraph); the rest deals with benefits for family carers, not participants in measures.
+@@ 277
+The Supplementary Benefits Regulations
+@@ 278
+Supplementary benefits for former family carers
+@@ 279
+Who may receive grants
+@@ 280
+Regulations on grants for age-friendly upgrading of one's own home
+@@ 281
+Case processing and documentation
+@@ 282
+Benefits for carrying out labour market measures, etc.
+@@ 283
+Who may receive employment scheme benefit
+@@ 284
+Where claims for benefit shall be submitted
+@@ 285
+Registration in the Land Register
+@@ 286
+Share in a housing cooperative that is registered in the Land Register
+@@ 287
+Applies only to charges on shares in housing cooperatives, not real property.
+@@ 288
+Charges on motor vehicles, construction machinery and railway rolling stock.
+@@ 289
+Applies only to charges on motor vehicles, construction machinery and railway rolling stock.
+@@ 290
+Execution against other movable property.
+@@ 291
+Applies only to execution liens on other movable property, not contractual charges, leasing and the other rights.
+@@ 292
+Gives employees the right to report externally to a supervisory authority; does not cover tip-offs from others than employees.
+@@ 293
+Protection of sources
+@@ 294
+Applies only to protection of the identity of the person reporting, not the opportunity to give a tip-off itself or the follow-up.
+@@ 295
+Persons covered, purpose and scope
+@@ 296
+Regulations on interpreting assistance for persons with impaired hearing
+@@ 297
+Only persons with impaired hearing and deaf persons; not deafblind persons.
+@@ 298
+Regulations on interpreting and guide assistance, deafblind persons
+@@ 299
+Only deafblind persons (interpreting and guide assistance).
+@@ 300
+Method of satisfying the claim
+@@ 301
+Only the method of satisfaction for monetary claims (assignment for collection), not securities or who may petition.
+@@ 302
+Only return of movable property with a vendor's charge that cannot be registered in an asset register, not enforced sale.
+@@ 303
+Only which enforcement officer a petition for enforced sale is submitted to; not return.
+@@ 304
+Illness, injury or defect – requirement of a causal connection
+@@ 305
+Conditions for imposing a youth sentence
+@@ 306
+Head of the mediation service, youth coordinator and mediators
+@@ 307
+The right to retain an undivided estate
+@@ 308
+Applies only to spouses, not cohabitants.
+@@ 309
+Applies only to cohabitants, not spouses.
+@@ 310
+Notification of retention of an undivided estate, etc.
+@@ 311
+Only the third paragraph applies to the basis for enforcement of eviction; the rest applies to handing over of movable property.
+@@ 312
+Method of enforcement
+@@ 313
+Only the second paragraph applies to eviction from real property; the rest applies to handing over of movable property and other claims.
+@@ 314
+Submission and follow-up of petitions for execution
+@@ 315
+Conditions for the issue of an immigrant's passport
+@@ 316
+Conditions for obtaining and issuing certificates of competence
+@@ 317
+Covers the conditions for obtaining a certificate for the first time, not renewal or recognition from another EEA country.
+@@ 318
+Conditions for renewal of certificates of competence
+@@ 319
+Covers only renewal of certificates of competence.
+@@ 320
+Recognition of professional qualifications from another EEA state
+@@ 321
+Covers only recognition of professional qualifications from another EEA state or Switzerland.
+@@ 322
+The Norwegian Public Roads Administration supervises course organisers to check that they act in accordance with the regulations, including conditions set under the regulations.
+@@ 323
+Application for an extended submission deadline
+@@ 324
+Conditions for exemption
+@@ 325
+Covers only exemption on grounds of conviction, not deferment.
+@@ 326
+Deferment of service
+@@ 327
+Covers only deferment, not exemption.
+@@ 328
+In particular on deferment of service because of education
+@@ 329
+Covers only deferment because of education.
+@@ 330
+Application for exemption
+@@ 331
+Covers only applications for exemption on grounds of conviction, not deferment.
+@@ 332
+Conditions for the right to extended child benefit
+@@ 333
+Benefit for health services abroad
+@@ 334
+Regulations on extended health services abroad
+@@ 335
+Extended benefit
+@@ 336
+Licences, etc. for firearms
+@@ 337
+Acquisition of firearms, weapon parts and ammunition for hunting
+@@ 338
+Only licences for hunting, not sport shooting, keepsakes or loans.
+@@ 339
+Acquisition of firearms, weapon parts and ammunition for sport shooting
+@@ 340
+Only licences for sport shooting, not hunting, keepsakes or loans.
+@@ 341
+Lending or handing over of firearms, weapon parts and ammunition
+@@ 342
+Only lending and handing over of weapons, not acquisition and possession.
+@@ 343
+(The data subject's right to information and access)
+@@ 344
+(Information and access when the data subject is a minor)
+@@ 345
+Covers only parents' access on behalf of minors.
+@@ 346
+Residence certificate and residence card for foreign nationals with a permanent right of residence under §§ 115 and 116
+@@ 347
+Permanent right of residence for EEA nationals
+@@ 348
+Covers only EEA nationals and those of their family members who are themselves EEA nationals.
+@@ 349
+Permanent right of residence for family members who are not EEA nationals
+@@ 350
+Covers only family members who are not EEA nationals.
+@@ 351
+The employer's duty to notify and report
+@@ 352
+Notification of an occupational accident with serious personal injury or death
+@@ 353
+Material scope
+@@ 354
+Payment of compensation that has not been awarded by judgment
+@@ 355
+Payment of compensation awarded by judgment
+@@ 356
+Covers only payment of compensation that has been awarded by judgment.
+@@ 357
+Children's right to compensation for having experienced violence against a close relative
+@@ 358
+Covers only children who have experienced violence against a close relative.
+@@ 359
+Payment of deposit
+@@ 360
+The Norwegian Environment Agency supervises compliance with the provisions of this chapter.
+@@ 361
+Period of validity, issue and renewal of certificates
+@@ 362
+The Professional Drivers Regulations
+@@ 363
+Requirement of professional driver qualifications and a valid certificate
+@@ 364
+Place of training means the geographical place where the training takes place, with associated meeting places that are approved by the Norwegian Public Roads Administration, and where the Norwegian Public Roads Administration shall be able to carry out supervision under § 30 of these Regulations.
+@@ 365
+Notification of occupational injury
+@@ 366
+Occupational diseases that are treated as equivalent to occupational injury
+@@ 367
+Applies only to approval of an occupational disease, not notification and not occupational injury after an occupational accident.
+@@ 368
+Injury notification to Nav in the event of an occupational accident or occupational disease
+@@ 369
+Duty to take out occupational injury insurance.
+@@ 370
+Losses covered.
+@@ 371
+Says only that the Pension Fund administers compensation schemes in the state when this has been decided; does not give a right to compensation.
+@@ 372
+In which municipality voters shall be entered in the electoral register
+@@ 373
+Correction of the electoral register
+@@ 374
+When voters may vote in advance
+@@ 375
+Where voters may vote in advance
+@@ 376
+Where voters may vote
+@@ 377
+The National Electoral Board, if the electoral committee does not agree with the appeal.
+@@ 378
+Case processing in the body to which the appeal is submitted
+@@ 379
+If the matter cannot be corrected, or the electoral committee does not agree with the appeal, the appeal shall be sent to the National Electoral Board
+@@ 380
+Processing of appeals by the National Electoral Board
+@@ 381
+The National Electoral Board decides appeals under § 16-1 letters a to e, g and h.
+@@ 382
+4 days after election day for errors in the conduct of the election. Some decisions have other time limits.
+@@ 383
+The time limit for appeals is four days after election day unless otherwise provided by this section.
+@@ 384
+To the electoral committee in the municipality where it happened.
+@@ 385
+Requirements for the appeal
+@@ 386
+The appeal shall be submitted to the electoral committee in the municipality where the matter appealed against took place.
+@@ 387
+To persons with particularly burdensome care work, the municipality shall offer necessary support for carers, among other things in the form of: […] training and guidance […] respite measures […] care allowance
+@@ 388
+Measures in the case of particularly burdensome care tasks
+@@ 389
+Care allowance
+@@ 390
+Training and guidance for carers
+@@ 391
+The purpose of the support contact service is to help the individual to have meaningful leisure time and time together with others.
+@@ 392
+Adapted education
+@@ 393
+Applies to adapted education for all pupils and does not give this group an offer of its own.
+@@ 394
+Acceleration of subjects
+@@ 395
+Applies only to subjects at upper secondary level for pupils in years 8 to 10, not subjects at university.
+@@ 396
+Applies to assistive devices in general in habilitation and rehabilitation. Sight, hearing and a dedicated contact person are not mentioned.
+@@ 397
+Provision and follow-up of assistive devices
+@@ 398
+Regulations on the assistive technology centres
+@@ 399
+Says what responsibility the municipality has when it cooperates with the assistive technology centre. Sight and hearing are not mentioned specifically.
+@@ 400
+Applies to pupils who are blind or severely visually impaired, and to training in mobility. Hearing is not mentioned.
+@@ 401
+Training in Braille for adult participants
+@@ 402
+Applies only to Braille and mobility training for adults who take part in education. Hearing is not mentioned.
+@@ 403
+Applies to special educational assistance in general for children under school age. Sight and hearing are not mentioned.
+@@ 404
+Applies to individually adapted education in general for pupils. Sight and hearing are not mentioned.
+@@ 405
+The county authority shall promote dental health in the population and through its dental health service ensure necessary prevention and treatment.
+@@ 406
+(Purpose of the dental health service)
+@@ 407
+The county authority shall ensure that dental health services, including specialist services, are to a reasonable extent available to everyone who lives or is temporarily staying in the county.
+@@ 408
+(The county authority's responsibility for the dental health service)
+@@ 409
+(Right to dental health care)
+@@ 410
+(Scope of the public dental health service)
+@@ 411
+The body the county authority has decided on. If your appeal does not succeed there, you may appeal further to the county governor.
+@@ 412
+A person who does not receive the help laid down in this Act and an approved plan may appeal to the body decided by the county authority. If the decision goes against the appellant or the appeal is dismissed, the decision may be appealed to the county governor.
+@@ 413
+3 weeks from when you had the opportunity to appeal.
+@@ 414
+The time limit for appealing is in all cases three weeks from when the person concerned had the opportunity to appeal.
+@@ 415
+The Act does not say where the appeal shall be sent, and the rules of the Public Administration Act do not apply to this right. Ask the county authority.
+@@ 416
+The rules of the Public Administration Act do not apply to decisions under this section.
+@@ 417
+The Norwegian Board of Health Supervision shall supervise that the county authorities promote the purpose of the dental health service in a sound and appropriate manner, and see to it that Acts and regulations for the dental health service are made known and complied with.
+@@ 418
+Applies to requirements for roads, water, sewerage and surface water in areas covered by a zoning plan; does not mention a separate approval of technical plans.
+@@ 419
+Determination of official address
+@@ 420
+Establishment of public and private air-raid shelters
+@@ 421
+Duty to maintain air-raid shelters
+@@ 422
+Applies only to maintenance of the shelters.
+@@ 423
+Air-raid shelter service in emergency preparedness situations
+@@ 424
+Applies to preparation and operation during emergency preparedness, where the Norwegian Civil Defence has the responsibility and the municipality contributes.
+@@ 425
+Handling of pyrotechnic articles and objects
+@@ 426
+Decisions made by the municipal council may be appealed to the central supervisory authority. For other decisions made by the municipality, § 28 second paragraph of the Public Administration Act applies.
+@@ 427
+Who grants permits for trade
+@@ 428
+Permit for storage
+@@ 429
+The purpose of this Act is, on the basis of an overall view of the interests of society, to regulate motor traffic in uncultivated areas and watercourses with a view to protecting the natural environment and promoting well-being.
+@@ 430
+(purpose).
+@@ 431
+Where special reasons exist, the municipality may grant a permit for the use of motor vessels or aircraft that otherwise may not take place under this Act or on the authority of the Act.
+@@ 432
+(permits on application where special reasons exist)
+@@ 433
+In exceptional cases the municipality may, on written application, grant a permit for driving beyond § 2 – § 5, if the applicant demonstrates a special need that is not connected with recreational driving, and that cannot be met in another way.
+@@ 434
+Regulations for the use of motor vehicles in uncultivated areas, etc.
+@@ 435
+(regulations on the use of motor vehicles in uncultivated areas and on frozen watercourses)
+@@ 436
+may be appealed to the county governor.
+@@ 437
+Exemption for motor traffic in uncultivated areas
+@@ 438
+Application for motor traffic in uncultivated areas
+@@ 439
+Projects that require a permit
+@@ 440
+Projects requiring an application that may be managed by the developer
+@@ 441
+Says that the service shall work for such measures, but gives no right to a particular offer. Youth clubs and groups are not mentioned.
+@@ 442
+Does not cover separate training to develop or maintain basic skills, which is found in § 19-6.
+@@ 443
+Training to develop or maintain basic skills in preparatory education for adults
+@@ 444
+Applies only to training in basic skills.
+@@ 445
+Applies to all preparatory education for adults and does not mention adaptation specifically.
+@@ 446
+The municipality shall ensure that children with reduced functional capacity receive a suitable, individually adapted kindergarten offer.
+@@ 447
+Children with reduced functional capacity
+@@ 448
+The municipality, the county authority and the county governor shall work to promote outdoor recreation purposes within their area.
+@@ 449
+The municipality may build cairns along and mark out routes and hiking trails in uncultivated areas, and it may in particular places build footbridges or bridges and carry out other measures to make passage along routes and hiking trails in uncultivated areas easier.
+@@ 450
+(Measures and licence to intervene in order to make passage in uncultivated areas easier)
+@@ 451
+(Relationship to the Public Administration Act, including on public announcement and appeals)
+@@ 452
+The county authority and the municipality shall provide for financial, organisational, informational and other relevant instruments and measures that promote and facilitate a broad range of cultural activities regionally and locally.
+@@ 453
+Apply for grants for clubs, associations and cultural venues
+@@ 454
+Application for cultural scholarship
+@@ 455
+Application for support for a cultural project
+@@ 456
+Application for equipment or start-up grant - Culture
+@@ 457
+Application for establishment grant
+@@ 458
+Application for basic and membership grant or extraordinary operating grant
+@@ 459
+Application for anniversary gift (grant)
+@@ 460
+Grants for voluntary cultural organisations – Event grant
+@@ 461
+Grants for school bands
+@@ 462
+General conditions
+@@ 463
+Grants in the event of illness
+@@ 464
+Grants in connection with pregnancy, birth, adoption and taking over the care of children
+@@ 465
+Grants in the event of a child's illness
+@@ 466
+Grants in the event of death
+@@ 467
+Decisions made by the municipality may be appealed to the county governor.
+@@ 468
+Regulations on grants for measures in grazing areas
+@@ 469
+Application and payment
+@@ 470
+Regulations on grants for drainage of agricultural land
+@@ 471
+Calculation of grants
+@@ 472
+Administration and appeals
+@@ 473
+The municipality's decisions may be appealed to the county governor
+@@ 474
+The appeal shall be sent to the municipality.
+@@ 475
+The municipality and the county governor supervise that payments of grants are correct and have access to all accounts, correspondence and records that concern the grant.
+@@ 476
+Grants for establishment in one's own home for persons who are disadvantaged in the housing market
+@@ 477
+Grants for adaptation of homes for persons who need an adapted home
+@@ 478
+Applies to financial instruments for culture in general, which under § 2 also include protecting cultural heritage; does not mention grants for buildings and gives no right to grants.
+@@ 479
+Administration, decisions and conditions
+@@ 480
+Grants for silviculture
+@@ 481
+Grants for road building
+@@ 482
+Grants for environmental measures in forests
+@@ 483
+Grants for operations with cableway, horse, etc.
+@@ 484
+Grants for extraction of forest timber for bioenergy and grants for other measures in forestry
+@@ 485
+Appeals and exemptions
+@@ 486
+Decisions made by the municipality under these Regulations may be appealed to the County Governor
+@@ 487
+Operating grants for private kindergartens
+@@ 488
+Pension grants for private kindergartens
+@@ 489
+Property grants for private kindergartens
+@@ 490
+Decisions on rates for calculating grants
+@@ 491
+Grants for planning and facilitation projects
+@@ 492
+Grants for cultural landscape measures and pollution measures
+@@ 493
+Decisions made by the municipality may be appealed to the county governor
+@@ 494
+Parents have a duty to notify the municipality if they are to give their children private primary and lower secondary education at home. […] The municipality shall supervise that the private primary and lower secondary education at home meets the requirements of the second paragraph.
+@@ 495
+Private primary and lower secondary education at home
+@@ 496
+Private primary and lower secondary education at home
+@@ 497
+The municipality is responsible for supervision of registered points of sale for the sale of tobacco products and tobacco surrogates to consumers.
+@@ 498
+Supervisory authority and responsibility for supervision
+@@ 499
+The purpose of this Act is to limit the damage to health caused by the use of tobacco products by reducing consumption and in the long term helping to achieve a tobacco-free society.
+@@ 500
+Individual decisions made by the municipality under §§ 36, 36 a and 36 b may be appealed to the county governor.
+@@ 501
+The municipality shall supervise compliance with the rules in and under §§ 25, 26 first paragraph, § 27 first and second paragraphs, § 28 second paragraph letters a and b and § 28 a.
+@@ 502
+The police shall supervise compliance with the rules in § 28 second paragraph letter c.
+@@ 503
+The Norwegian Ocean Industry Authority supervises compliance with the rules in and under §§ 25 and 28 a within the area of responsibility the Authority has in the petroleum activities pursuant to the Working Environment Act.
+@@ 504
+The Norwegian Directorate of Health supervises compliance with §§ 4, 5, 6, 8, 11, 12, 14 to 24, 30 to 34 d, 36 b, 36 c, 41 and 42 and regulations issued under these provisions.
+@@ 505
+The municipality supervises that registered points of sale for tobacco products and tobacco surrogates to consumers comply with §§ 4, 5, 17 to 24, 30 to 33, 34 a, 34 d, 36 b and 42 and regulations issued under these provisions.
+@@ 506
+The Ministry may in regulations issue further provisions on supervision and on the exercise of supervision, including that supervision of certain types of points of sale shall be carried out by the Norwegian Directorate of Health.
+@@ 507
+The Norwegian Directorate of Health may make decisions under the first paragraph first sentence with temporary effect if there are reasonable grounds to assume that there is an infringement of provisions that the Norwegian Directorate of Health supervises under § 35, and there is a risk of serious harm to the interests of consumers.
+@@ 508
+If an infringement of provisions that the Norwegian Directorate of Health supervises under § 35 entails a risk of serious harm to the interests of consumers, and there are no other effective means of stopping the infringement, the court may, on petition from the Norwegian Directorate of Health and under the rules in §§ 43 a to 43 c of the Marketing Control Act, order
+@@ 509
+The Norwegian Directorate of Health is responsible for supervision of duty-free sale of tobacco products and tobacco surrogates to consumers at airports.
+@@ 510
+The municipality checks that places that offer sunbeds follow the rules.
+@@ 511
+The places may not let anyone under the age of 18 use a sunbed for the sake of appearance, and they shall tell customers about the dangers.
+@@ 512
+Age checks for the use of sunbeds
+@@ 513
+Other requirements for enterprises that offer tanning in sunbeds
+@@ 514
+Supervision and decisions. The supervisory authority's right to entry, information and the carrying out of measurements
+@@ 515
+The county governor is the appeals body for individual decisions made by the municipality under this Act.
+@@ 516
+Notification form for sunbeds - Environmental health protection
+@@ 517
+The Norwegian Radiation and Nuclear Safety Authority supervises compliance with provisions laid down in or under this Act, and may for this purpose make the necessary individual decisions.
+@@ 518
+Applies to prevention of neglect and danger to the child's development, not all leisure and inclusion measures.
+@@ 519
+Applies to the work of the health and care service for such measures, and does not say which measures the municipality shall have.
+@@ 520
+Applies only to municipalities that receive funds from the state grant scheme for inclusion of children and young people.
+@@ 521
+The municipality's authority under regulations to the Pollution Control Act
+@@ 522
+If you have problems with drugs or alcohol, the municipality shall offer you the health and care assistance you need.
+@@ 523
+The municipality shall, among other things, offer health services at home, practical assistance and a support contact.
+@@ 524
+If you are a relative and report extensive misuse of drugs or alcohol, the municipality shall look into the case and let you know when it has been fully looked into.
+@@ 525
+Responsibility for using an interpreter
+@@ 526
+Applies to interpreting and not written translation.
+@@ 527
+Requirement to use a qualified interpreter
+@@ 528
+Applies only to the requirement for the interpreter's qualifications, and there is an exemption from the requirement until 31 December 2026.
+@@ 529
+Says that the service shall work for activity measures, but gives no right to a particular offer. Exercise is not mentioned.
+@@ 530
+Personal safety alarms are not mentioned. The item covers the alarm only when the municipality provides it as part of health services in the home.
+@@ 531
+Zero tolerance and preventive work
+@@ 532
+Duty to ensure that kindergarten children have a safe and good psychosocial kindergarten environment (duty to act)
+@@ 533
+Stricter duty to act if a person who works in the kindergarten mistreats a child
+@@ 534
+All pupils have the right to a safe and good school environment that promotes health, inclusion, well-being and learning.
+@@ 535
+The right to a safe and good school environment
+@@ 536
+The school shall as soon as possible investigate the matter and remedy the situation with suitable measures.
+@@ 537
+Duty to ensure a safe and good psychosocial school environment (duty to act and duty to document)
+@@ 538
+Stricter duty to notify if a person who works at the school mistreats a pupil
+@@ 539
+The county governor. You may report your case once you have first raised it with the head teacher.
+@@ 540
+If a pupil does not have a safe and good school environment, the pupil or the parents may report the case to the county governor after the case has been raised with the head teacher.
+@@ 541
+The section sets no final time limit. The county governor dismisses the case if it is less than one week since it was raised with the head teacher, unless there are special reasons to deal with it.

@@ -1,0 +1,259 @@
+@@ 0 § 140
+The court holidays last from and including the last Saturday before Palm Sunday up to and including Easter Monday, from and including 1 July up to and including 15 August, and from and including 24 December up to and including 3 January.
+During the court holidays, time limits do not run for procedural acts that are necessary to avert default decisions. The part of a time limit that remains at the beginning of a court holiday begins to run at the end of the holiday. If a time limit should have begun to run during a court holiday, it runs from the end of the holiday.
+The court may decide that the time limit shall run during the court holiday if the case requires expeditious treatment or consideration for the parties does not weigh against it. The decision may not be challenged. When the procedural act is ordered, the party shall be informed that it has been decided that the time limit for the act shall also run during the court holiday.
+@@ 1 § 141
+When no other procedure is laid down in or pursuant to statute, an oral affirmation is given by the person receiving the affirmation asking: "Do you affirm that ..." To this, the person who is to give the affirmation shall answer, standing: "I so affirm."
+When an affirmation is given in writing, these words of confirmation are used: "I so affirm."
+@@ 2 § 142
+The National Courts Administration may issue further rules on the use of gowns and other attire during court hearings for judges and the court's staff otherwise, advocates, and the prosecutor and other representatives of the prosecuting authority.
+@@ 3 § 143
+The King may by regulations decide that a trial scheme be established at certain district courts and courts of appeal on the use of remote meeting technology in preparatory court hearings and main hearings in civil cases, in court hearings on the conclusion of court settlements, in court hearings on remand in custody under the Criminal Procedure Act, in court hearings for the consideration of cases for judgment on a plea of guilty under the Criminal Procedure Act § 248, and in the examination of witnesses and experts and the use of interpreters in criminal cases and civil cases.
+@@ 4 § 145
+When this Act or the Acts on procedure in civil disputes and in criminal cases or the Act on enforcement has laid down a time limit that must be given when summoning to a court hearing or to a meeting before a judge, there shall be added to the time limit the time that will presumably be needed to travel from the place of stay to the place where the court sits and to prepare for the journey.
+@@ 5 § 146
+If service is to take place within a time limit, it is required that the document has, before the expiry of the time limit, been handed over to the public official who is to effect the service, or to the provider of postal services or the telegraph or telephone station that is to effect the service or convey the document to the official concerned. Where electronic communication is used, the time limit is interrupted by dispatch to the correct electronic address.
+If a notification, petition or declaration in a case is to be submitted within a time limit, it is sufficient, when not otherwise provided, that the document has, before the expiry of the time limit, been handed over to the provider of postal services or the telegraph or telephone station or public official that is to convey the document. The same applies when a time limit is to be interrupted by the bringing of an action or a corresponding step, or by third-party notice of proceedings. Where electronic communication is used, the time limit is interrupted by dispatch to the correct electronic address. When the use of particular electronic solutions in written communication with the courts is mandatory under § 197 a third paragraph, the time limit shall be interrupted by use of the electronic solutions.
+If the document does not arrive, or if the service is not effected, the said procedural steps must be repeated within 1 week after the person concerned learned of this or ought to have understood it, or, if the original time limit is shorter, within a time limit of the same length as that. If the procedural step was not taken by registered letter or telegram, it must, however, in all such cases have been repeated at the latest within 1 month after the time when the step should originally have been taken, either by electronic transmission that is confirmed received, by registered letter or telegram, or by provable delivery of the document to the proper person at the place of destination. Where electronic communication is used, the time limits in the first and second sentences are 1 day and 1 week respectively.
+The King may issue further rules to the effect that handing over with effect under this section may also be made to an official, provider of postal services or telegraph or telephone station in a foreign state.
+@@ 6 § 147
+When a court or a judge has set a time limit, or when the law lets a court decision be the starting point for a time limit, the time limit begins, unless otherwise provided, to run from the time when the provision on the time limit or the court decision has been lawfully served or notified.
+@@ 7 § 148
+In the calculation of time limits that are fixed in days, the day on which the time limit begins to run is not counted. On the other hand, the day of the meeting, or the day on which the act to which the time limit applies may at the earliest be performed or must at the latest have been performed, is included.
+Time limits that are fixed in weeks, months or years end on the day in the last week or the last month which by its name or its number corresponds to the day on which the time limit begins to run. If the month does not have this number, the time limit ends on the last day of the month.
+The end of a time limit may also be designated by a particular calendar day.
+@@ 8 § 149
+If a time limit ends on a Saturday, public holiday or day which under the legislation is equated with a public holiday, the time limit is extended to the next following working day.
+If the time limit is set in hours, public holidays and days which under the legislation are equated with public holidays are not counted in its running.
+@@ 9 § 150
+If the time limit for performing the same procedural act expires at different times for several co-parties, a co-party may still perform the act after his own time limit has expired, as long as the time limit is running for another co-party who also performs the act.
+@@ 10 § 151
+The court may shorten both the statutory time limits and those it has itself set, if the parties agree or the party who has the time limit consents.
+If a party is prevented from performing the procedural act before the expiry of the time limit, the court may, if he petitions for it, extend the time limit either from the outset or while it is running. If the time limit is statutory, it may be extended only if this is specifically provided by statute. That the parties agree on an extension is not decisive. A time limit that has once been extended may not be extended again unless the other party has, as far as possible, been given the opportunity to express his views.
+@@ 11 § 152
+If a procedural act is not performed at the time or within the time limit that has been set, it may not be performed later, unless otherwise provided by statute.
+The statutory consequences of the omission of a procedural act take effect of themselves, unless otherwise provided by statute.
+When the consequence takes effect only upon petition, a procedural act may be performed also after the expiry of the time limit, as long as the petition has not been submitted, or, if it concerns an omission in a court hearing, as long as the proceedings on the petition submitted have not yet been concluded.
+@@ 12 § 159
+Service and the notifications that are given in connection with a court case shall take place according to the rules in this chapter, unless otherwise provided by statute or following from the nature of the matter.
+@@ 13 § 159a
+The court shall ensure that a judgment in a criminal case is served according to the rules in the second or third paragraph, or that the judgment is served by post according to the rules in § 163 a. If this cannot be carried out, the judgment may be served by a process server under §§ 165 et seq.
+If the judgment is to be delivered by being read out, the court may decide that service shall take place at the same time as the delivery of the judgment (service at delivery of judgment). The person charged is in that case obliged to attend the court hearing at which the judgment is delivered. If the person charged is present or takes part in the court hearing by remote meeting technology when the case is taken up for judgment, the rules in the Criminal Procedure Act § 42 second paragraph apply. If the person charged is not present, the court shall summon him to the delivery of the judgment according to the rules in the Criminal Procedure Act § 86 cf. § 87 first paragraph.
+If the judgment is to be delivered by being signed, the court may summon the person charged to service at the court's office or at another public office (service by attendance). The person charged is in that case obliged to attend for the service. If the person charged is present or takes part in the court hearing by remote meeting technology when the case is taken up for judgment, the rules in the Criminal Procedure Act § 42 second paragraph apply. If the person charged is not present, the court may summon him to service according to the rules in the Criminal Procedure Act § 86 cf. § 87 first paragraph. The Criminal Procedure Act § 89 applies correspondingly.
+If the person charged has been summoned in advance to service of judgment according to the rules in § 159 b, the judgment is served at the time and place set in the advance summons unless the court finds reason to decide otherwise.
+The second paragraph third and fourth sentences and the Criminal Procedure Act §§ 86 third paragraph, 88 and 89 apply correspondingly to a summons to service by attendance.
+@@ 14 § 159b
+In cases where it is assumed that there is a need for it, the prosecuting authority may, prior to the main hearing or appeal hearing, set the time and place for service of judgment according to the rules in § 159 a second or third paragraph. The person charged is summoned by service of an advance summons that states the place of attendance, the time of attendance and the purpose of the summons. The person charged is in that case obliged to attend for the service. The Criminal Procedure Act §§ 86 third paragraph, 88 and 89 apply correspondingly.
+In cases that are to be considered at a main hearing, the advance summons is served together with the indictment and the list of evidence. Service of the summons to the main hearing under the Criminal Procedure Act § 275 fourth paragraph first sentence shall take place at the same time.
+In cases that are to be considered at an appeal hearing, the advance summons is served together with the indictment, the list of evidence, the judgments of previous instances and any appeal or cross-appeal by the prosecuting authority. Service of the summons to the appeal hearing shall take place at the same time if the person charged is to be summoned to it according to the rules in the Criminal Procedure Act chapter 23.
+Service of an advance summons may take place together with a penalty notice that takes the place of an indictment, cf. the Criminal Procedure Act § 268.
+The advance summons and documents as mentioned in the second, third and fourth paragraphs shall be served personally on the person charged, and otherwise according to the rules on service by a process server as far as they are appropriate. The person charged shall at the same time be made aware that he is obliged to attend when summoned to the main or appeal hearing and to service of judgment, and may be arrested if he does not attend. The person charged shall also be informed that the case may be proceeded with in his absence. In addition, the person charged shall be informed of the rule in the Criminal Procedure Act § 310 second paragraph second sentence that the time limit for appeal runs from the notified time of service, even if the person charged does not attend. It shall appear from the certification under § 177 that information as mentioned has been given.
+@@ 15 § 160
+That which is to be served must be in writing. It must be signed and dated, unless it is merely an enclosure to another document.
+A counterpart of the document or a copy of it must, according to the rules in §§ 162 - 185, be handed over to the person on whom it is to be served, or be placed at his disposal. If someone has the right to accept service for several persons without being their joint counsel, he shall have a counterpart or a copy for each of them.
+@@ 16 § 161
+The person who has service effected should provide the necessary counterparts or copies. If he does not do so, the person who effects the service shall make the copies that are needed.
+@@ 17 § 162
+All counterparts of the document must be provided with a certification that they are identical in wording, and all copies with a certification that they are correct. The certification must be given by a public official or an advocate.
+The notary public and process servers are obliged to give certification if anyone requires it.
+@@ 18 § 163
+The document that is to be served may be handed over in a sealed cover. The cover must be provided with a certification stating who is having the service effected, and whatever else is necessary to identify the document, unless the service takes place by post under § 163 a or by registered letter under § 178. The certification is given by a public official or an advocate, and the cover is closed with his seal. § 162 second paragraph applies.
+@@ 19 § 163a
+Public authorities as mentioned in the second paragraph may serve documents by direct transmission to the person who is to receive the service. The transmission may take place either electronically by use of a satisfactorily secure technical solution that provides proof that the document has been received by the proper person, by ordinary letter with an acknowledgement of receipt enclosed, or by registered letter. The conciliation board's documents may also be served by ordinary letter without an acknowledgement of receipt.
+The following authorities may effect service under the first paragraph: the ordinary courts, the land consolidation courts, the Consumer Disputes Commission, the Rent Disputes Tribunal, the Parking Appeals Board, the county social welfare boards, the prosecuting authority, enforcement officers and county governors.
+A court may order a complainant or a claimant to obtain the address of the opposing party. The conciliation board shall carry out a routine check of the address of the respondent to the complaint against the National Population Register or the electronic address register of Posten Norge AS.
+Advocates who are to summon witnesses under the Dispute Act § 13-3 or the Criminal Procedure Act § 110 by service of a witness summons may serve the witness summons by transmission as mentioned in the first paragraph second sentence.
+The King may issue further regulations on service by post.
+The King may by regulations issue further rules on electronic service, including on what requirements shall be set for the technical solution in order for it to be regarded as satisfactorily secure.
+@@ 20 § 163b
+Service under § 163 a may take place by electronic transmission through a satisfactorily secure technical solution which, when the transmission is opened, automatically sends a message to the sender about the opening. The message is regarded as an acknowledgement of receipt. The time of service shall be set to the day the message about the opening was sent.
+Service under § 163 a may also take place by electronic transmission through a satisfactorily secure technical solution that does not automatically send a message to the sender when the transmission is opened. The person who receives a service shall confirm receipt as soon as possible and at the latest within a time limit stated in the transmission. The confirmation shall be given through the same solution as was used for the transmission. If it is not possible to use the same solution, confirmation shall be given in another manner that provides proof that the transmission has been received. The confirmation is regarded as an acknowledgement of receipt. The time of service shall be set to the day the confirmation was given.
+The court may order the person who is to receive a service under the first or second paragraph to be available for service during a particular period. The order shall be given in a court hearing and entered in the court record. If such an order has been given, and receipt of the transmission is not confirmed under the first or second paragraph, the time of service shall be set to the expiry of the period that was set in the order. The service shall nevertheless not be regarded as having taken place if there is reason to believe that the addressee had valid grounds for absence.
+@@ 21 § 164
+The King may decide that that which is to be served may be communicated by fax or by other means of communication to the person who is to effect the service, and lay down further rules on this. It may also be decided that the communication may be sent via another authority. The first and second sentences also apply to documents that are communicated from a foreign authority and that are to be served in Norway.
+@@ 22 § 165
+Service other than service by post under § 163 a may always be effected by a process server.
+Instead of a process server, public authorities may use an employee of the police or the correctional service as regards service in criminal cases. On those who are serving in the Armed Forces, service in criminal cases may also be effected by officers, non-commissioned officers or military police. If it is necessary in order to gain time, public authorities may in other cases have service effected by a person whom the court has authorised to do so. What is provided on process servers applies to those who effect service in this way.
+@@ 23 § 166
+Process servers are obliged to effect service when a public authority requires it. If delay can be avoided, they are obliged to effect service also outside their district.
+Upon petition by others, process servers are obliged to effect service within their district when the service is necessary under the legislation and that which is requested to be served is in lawful order. If it is otherwise demanded that notifications which are not contrary to law or decency be served by process servers, they may not refuse to effect the service, unless it will be an obstacle to other official business, or the notification is obviously without legal significance. If a process server refuses to effect a service, the question may be submitted to the district court of the place or to the court that has the case.
+@@ 24 § 167
+On public holidays or outside ordinary daytime hours, service should not take place without necessity.
+@@ 25 § 168
+Service by a process server shall as far as possible take place on the person concerned personally, preferably at his residence or permanent place of work. If it takes place on him personally, it is valid wherever he is found.
+@@ 26 § 169
+If he is not himself found at his residence or permanent place of work, service may be effected on an adult person of the same household who is present there.
+At the residence, service may also be effected on the person with whom he lives, or on an adult person of that person's household. Likewise, service may be effected on the owner of the house or a person who on his behalf supervises the house, if they live there.
+At the place of work, service may also be effected on the employer or a foreman or, if it is an office, on a clerk who is employed there.
+@@ 27 § 170
+For a person carrying on business who has a fixed place of business, service may always take place at the place of business if the case arises from the business. If he is not himself found, service may be effected on a clerk who is employed there.
+If no fixed place of business can be shown, service may take place at the last fixed place of business on an adult person who is permanently present there, provided that no more than six months have passed since it was last used.
+@@ 28 § 171
+If a person who is staying here in the realm has neither a residence nor a permanent place of work here, and he has also been sought in person in vain, service may take place at his temporary place of stay on an adult person of the same household or on the person with whom he is staying, or on an adult person of that person's household.
+@@ 29 § 172
+A person who is himself a party to the case may not accept service for the opposing party.
+@@ 30 § 173
+The process server shall provide the document which he delivers upon service with a signed endorsement stating when, where and on whom the service has been effected. This is, however, not necessary for summonses to court hearings that are served on those summoned personally.
+@@ 31 § 174
+If the service takes place on the person concerned personally, he may demand that the process server shall read the document aloud to him or say what it contains.
+If he refuses to accept the document, the process server may leave it behind or deposit it for collection at the court's office or at the nearest post office or at another suitable place. The process server shall as far as possible let him know where he can obtain the document, and tell him that the service has been lawfully effected in spite of the refusal. If it concerns a summons to attend in person, the process server shall also as far as possible inform him of the content of the document.
+@@ 32 § 175
+A person who has something served on him on behalf of another under §§ 169 - 171 shall without delay inform the person concerned of the service and hand over the document to him, if he can do so without expense or particular inconvenience. He shall immediately say so if he knows of anything that may prevent the person concerned from being informed in time.
+@@ 33 § 176
+If those mentioned in §§ 169 - 171 refuse to accept the document on behalf of the person concerned, or if they are prevented from informing him, or if there is no one on whom service may be effected, the process server shall leave in a sealed cover a written notification that the document may be collected at the court's office or at the nearest post office or at another suitable place.
+If the place where the service takes place is closed, or if it is expedient for other reasons, the process server shall post the notification on the door or place it in another conspicuous manner. If people live in the vicinity, he should also inform a couple of them of the service and urge them to make the person concerned aware of it.
+@@ 34 § 177
+The process server shall give certification of the service either on a counterpart of the document that has been served, or on a copy of it, or in a separate document.
+The certification shall state on whom the service has been effected, and when and where it was effected. If it has not been effected on the person concerned personally, the circumstances on which its lawfulness depends shall also be stated. Likewise, it shall be stated whether the recipient has said anything, or the process server has otherwise learned anything, that may be of significance for the question of whether the service is lawful, or whether the person concerned will receive the document in time.
+If the certification is given in a separate document, it must also state who it is that has had the service effected, and whatever else is necessary to identify the document that has been served.
+@@ 35 § 178
+When service under a specific statutory provision may take place by registered letter, a public official must hand in to the provider of postal services the counterpart or the copy that is to be delivered to the person concerned. The official shall provide the document or the cover with an endorsement stating when it was handed in to the provider of postal services. § 162 last paragraph applies correspondingly.
+The service is regarded as effected two weeks after the handing in to the provider of postal services, unless the person concerned has received the letter earlier.
+The rules in this section do not apply to service under § 163 a.
+@@ 36 § 179
+Service may take place informally when the person who is to have the service gives proof that he has received the document.
+Between public officials and advocates, a written acknowledgement is sufficient proof.
+Otherwise the signature must be attested by a judge, notary public, advocate or process server.
+The acknowledgement should be dated. If it is written separately, it should clearly identify the document that has been received, and state who it is that is having the service effected. That person is obliged upon petition to give written acknowledgement that he has had the service effected.
+@@ 37 § 180
+Service abroad on Norwegian public officials who are employed there may take place through their superiors.
+Service on Norwegian military personnel serving outside the borders of the realm takes place through their superiors.
+Otherwise, service on persons who have a known residence or place of stay abroad takes place in the manner authorised by law there, or through the Norwegian foreign service mission concerned, if the foreign legislation does not prevent it. Documents that are to be served by a Norwegian foreign service mission may be served by post according to the rules in § 163 a first paragraph first sentence.
+When a request from a court is necessary in order to have a service effected, any court may issue the request.
+@@ 38 § 181
+If service cannot be carried out under the provisions of this chapter, the court may in civil cases decide that that which is to be served shall be made available at the court's office or with another public authority or at another place. A notice of this and of the main content shall be announced at the place where the court sits.
+If the service concerns a document by which a case is brought, notice shall as far as possible also be given at the last known place of stay of the person concerned that the document may be collected at the court's office. The documents shall be reproduced in whole or in part in Norsk lysingsblad and in one or more newspapers that are commonly read at the last known place of residence or place of stay in Norway or abroad. If the court has information on where the person concerned may be staying, an attempt should in addition be made to notify the person concerned by registered letter or by announcement in a newspaper that is commonly read at the place.
+The King may by regulations issue further rules on the right to announce notices on a website in addition to or instead of announcement under the provisions above.
+Service under this provision is regarded as carried out four weeks after public announcement at the place where the court sits or on a website, unless the court has decided on a longer time for service or the recipient has come forward earlier and received the document.
+@@ 39 § 182
+The person who has demanded the service shall in due time receive notification of it, accompanied by the documents that belong to it.
+If service could not take place, he shall without delay receive notification of what has been done, and of the reason why the service could not be effected.
+If the document that is to be delivered has been deposited for collection at a public office, this office shall give notification if the document is collected.
+@@ 40 § 183
+Even if there have been errors in the carrying out of a service, it is lawful when the document delivered has reached the proper person. In that case, the service is regarded as effected at the time when he has provably received the document.
+@@ 41 § 184
+When the person who is to have a service has no known residence or place of stay, the police are obliged to make inquiries if a court demands it.
+@@ 42 § 185
+If a service has not been effected on the person concerned personally by a process server, and it is of great importance that it arrives properly, an attempt shall be made to inform the person concerned of the service if this can be done in time.
+@@ 43 § 186
+When something is to be notified, and the law does not require service, notification shall be given in the manner that is found most expedient in each case.
+Certification by a public authority or the written acknowledgement of the person concerned is proof that the notification has been given. Proof to the contrary is not excluded.
+@@ 44 § 187
+Notification that is given to the person concerned personally in a court hearing of the content of the court record takes the place of service, unless otherwise provided by statute. However, the person concerned shall be asked whether he demands a written reproduction; in that case this shall be communicated, if possible, within 24 hours.
+@@ 45 § 188
+When a public authority demands it, Posten Norge AS shall ensure that letters that concern court cases are brought to the addressee, even if letters are not otherwise delivered to the addressees at the place concerned.
+@@ 46 § 189
+Telegraph may be used to submit written notifications, petitions and declarations to the court as further decided by the King.
+@@ 47 § 190
+The King may issue further rules on service and notifications.
+@@ 48 § 191
+For the state, it is the Prime Minister or the head of the ministry concerned who accepts service and notifications; for a county authority it is the chair of the county council; for a municipality it is the mayor.
+For public institutions and for foundations, savings banks, associations, companies, cooperative societies, state enterprises or estates, service and notifications are received by the person who manages their affairs or, if they are managed by several jointly, by the chair of the board. If there is no chair, they may be directed to any member of the board.
+These provisions do not apply if otherwise provided by statute.
+@@ 49 § 192
+A person who holds a power of procuration or another general authorisation to attend to the affairs of the person granting the authorisation may accept service and notifications on his behalf in court cases that fall within the scope of the authorisation.
+@@ 50 § 193
+When a party has given a general authorisation to act as counsel for a case, service and notifications in this case may be directed to counsel, unless otherwise provided by statute.
+Service and notifications of an appeal against decisions that conclude a case or an independent part of a case, or of reinstatement or reopening, may not be directed to counsel, unless the authorisation to act as counsel expressly provides authority for it or also empowers counsel to take the said procedural steps. The same applies to service and notifications in connection with the enforcement of a judgment or order.
+When a summons to a court hearing is served on a party personally, his counsel shall be given notification of the hearing.
+@@ 51 § 194
+If someone has given another person authorisation to accept service and notifications in his place, service and notifications may be directed to the authorised person when it concerns cases over which the parties have free disposal. If it appears, or the circumstances give reason to believe, that a service has not in this manner reached the person who granted the authorisation, the court should inform him of the service, if this can be done in time.
+In cases over which the parties do not have free disposal, such authorisation may be given only if the court approves it. The approval may be revoked at any time.
+@@ 52 § 195
+If a party does not have here in the realm a residence or permanent place of work or place of business where service may take place according to the rules in §§ 168, 169 and 170 first paragraph, and he also does not have counsel who has a residence or office at the place where the court sits or in its vicinity, the court may, if necessary by means of service, order him to name within a set time limit a person who is resident at the place where the court sits or in its vicinity, to whom service and notifications during the case may be directed. The court's decision may not be challenged.
+The obligation lasts until the case has been decided by a final and binding judgment. If the party does not comply with the obligation, service may take place by registered letter to the party's last known address, and the service is then regarded as effected when the letter has been handed in to the provider of postal services.
+@@ 53 § 196
+When a party or his lawful representative or counsel, or any other person to whom service and notifications may be directed under §§ 191, 192, 194 or 195, changes residence during a case, his new residence must be reported to the court. If this is omitted, service may take place at his former residence under § 163 a or § 176, unless his new residence is known in advance, or it is known that there is an opportunity to effect service at a permanent place of work.
+@@ 54 § 197
+In criminal cases, the provisions in §§ 193 - 196 apply only to the private prosecutor and the aggrieved person who has joined the prosecution.
+Service of the indictment and the summons to the main hearing in criminal cases may be sent to the publicly appointed defence counsel of the person charged with a request that defence counsel attend to service on the person charged according to the rules in § 179.
+@@ 55 § 197a
+Written communication with the courts may take place electronically when the technical solution that is used is satisfactorily secure.
+If a signature is required by statutory authority on documents that are to be communicated electronically, electronic signing is equated with a signature when the technical solution that is used ensures the verifiability of the signature. The same applies where a signature is required by statutory authority on the court's written decisions, court settlements and court records.
+The King may by regulations issue further rules on what may be regarded as a satisfactorily secure technical solution and that the use of particular electronic solutions shall be mandatory in written communication with the courts.
+The King may by regulations make exceptions from statutory requirements for written communication with the courts when the communication takes place electronically.
+The King may by regulations issue further rules on electronic communication with the courts, including rules on signing and procedures for signing, integrity and confidentiality, and rules that set requirements for products, services and standards that are necessary for such communication.
+@@ 56 § 198
+A person who during a court hearing disturbs the proceedings or makes improper statements or undue personal attacks or otherwise violates the dignity of the court, or who does not obey a command from the court or its presiding judge, may be punished by fines.
+The same applies to a person who in a pleading makes insults against the court or other unseemly statements.
+A person who takes photographs or makes recordings in contravention of the regulations in § 131 a, or who publishes a picture or recording taken in contravention of these regulations, is also punished by fines.
+Punishment under this section does not prevent the act from being prosecuted in the usual manner, but is taken into consideration in the determination of the sentence.
+@@ 57 § 199
+A person who causes something that has been dealt with in a court hearing behind closed doors, and that is to be kept secret, to become known to unauthorised persons, or something to be reproduced publicly in contravention of § 129 or § 130, is punished by fines.
+@@ 58 § 200
+A public official, counsel, legal assistant or privately engaged defence counsel who is guilty of negligent or other improper conduct during court proceedings, enforcement or interim measures may be punished by fines and be ordered to pay compensation in whole or in part to the injured party.
+The state is answerable for the liability for compensation that is imposed on a public official. However, the state is not liable to the person charged for the liability that a public defence counsel incurs when he has been appointed upon petition by the person charged without being permanently engaged for the court district.
+An action for compensation concerning the liability of an official or of the public authorities in connection with judicial decisions may not be brought unless
+a. the decision has been set aside or altered,
+b. the decision has lapsed with the effect that a timely appeal against it could not be taken up for consideration or decided, or
+c. the official has by judgment been found guilty of a criminal offence in connection with the decision.
+For claims that the state compensate legal costs because of errors in the court's treatment, the Dispute Act § 20-12 applies.
+@@ 59 § 201
+If a higher court finds that the lower court has committed an obvious error in the decision, it may order the judge at fault to pay in whole or in part the increased costs that have thereby been caused.
+@@ 60 § 202
+A party who obviously without reason has brought an action or let it come to an action or lodged an appeal against a judgment or petitioned for reinstatement or reopening shall be ordered to compensate the public authorities in whole or in part for the expenses of the case; in addition to this, he may be punished by fines.
+The same applies to an intervener, representative, counsel or legal assistant.
+Punishment by fines may also be imposed on a party, intervener, representative, counsel or legal assistant when he unnecessarily protracts the case, or when he by false or obviously meaningless assertions or pretexts or by other dishonesty has sought to prevent the proper elucidation of the case or to draw it out unduly.
+These provisions do not apply to the person charged in a case that concerns punishment, nor to the prosecuting authority.
+@@ 61 § 203
+A person who obviously without reason has lodged an appeal against an order or decision may be punished by fines. If the appeal has suspensive effect under the law, he may also be ordered to compensate in whole or in part the costs that have been caused by the postponement. § 202 second paragraph applies correspondingly.
+@@ 62 § 204
+If a party has against his better knowledge caused the initiation of enforcement or interim measures, the person concerned may be punished by fines. The same applies if he by false or obviously meaningless assertions or pretexts or by other dishonesty has sought to prevent the proper elucidation of the enforcement case or to delay or place obstacles in the way of the enforcement. § 202 second paragraph applies correspondingly.
+@@ 63 § 205
+If a witness fails to appear without valid grounds for absence, or has neglected to report his absence in time, or leaves the place where the court sits without permission before the hearing is over, the witness may be punished by fines and be ordered to compensate in whole or in part the costs that have been caused.
+If the witness has received a new summons or request to attend, and again fails to appear, punishment and liability for compensation may be imposed one more time.
+It is regarded as equal to failure to appear without valid grounds for absence that a witness must be turned away because the witness is intoxicated.
+@@ 64 § 206
+If a witness refuses to give testimony or to make an affirmation, and does not state any reason or states only a reason that has been rejected by a final and binding order, the witness may be punished by fines and be ordered to compensate in whole or in part the costs that have been caused. A person who in a case concerning an execution lien or arrest fails to give the enforcement authority information that the person concerned has been ordered to give under the Enforcement Act § 5-7 second paragraph may in addition be punished by fines.
+Punishment and liability for compensation may not be imposed more than twice if the refusal is repeated in the same case or in respect of substantially the same item of evidence.
+@@ 65 § 207
+If a witness fails or refuses to comply with an order from the court to examine recorded accounting information, accounting material, letters or other things, or to make and bring along notes, this is regarded as equal to failure to appear without valid grounds for absence.
+@@ 66 § 208
+If an expert or a court interpreter refuses to take on the assignment, and he does not state any reason or states only a reason that has been rejected by a final and binding order, or if he fails to appear at a court hearing without valid grounds for absence or without reporting his absence in time, or if he leaves the place where the court sits without permission before the hearing is over, or if he is guilty of other negligent or improper conduct, he may be punished by fines and be ordered to compensate in whole or in part the costs that have been caused.
+@@ 67 § 209
+If anyone who is not a party fails to comply with an order from the court to present or give access to real evidence, and he does not state any reason or states only a reason that has been rejected by a final and binding order, punishment and liability for compensation may be imposed on him according to the same rules as for refusal to testify.
+@@ 68 § 210
+Punishment and liability for compensation under §§ 205, 206, 207 and 209 may also be imposed on parties and representatives when they under the Dispute Act § 23-1 or § 23-2 are obliged to attend or to give testimony or an affirmation, or when they under the same Act's § 26-8 second paragraph are obliged to present or give access to real evidence. Punishment under § 206 may also be imposed on a defendant who in a case concerning enforcement or interim measures fails to give the enforcement authorities information that the person concerned has been ordered to give under the Enforcement Act § 5-7 first paragraph.
+@@ 69 § 211
+If witnesses, experts and court interpreters by unlawful conduct during court proceedings, enforcement or interim measures cause a party costs in cases other than those mentioned in §§ 205 to 209, they may be ordered to compensate the costs in whole or in part.
+@@ 70 § 212
+If anyone mentioned in §§ 169 - 171 refuses to accept service on behalf of another, or fails to do what is incumbent on him under § 175, he may be punished by fines and be ordered to compensate in whole or in part the costs that have been caused.
+@@ 71 § 213
+When it does not concern judges, any court that is dealing with the case may impose punishment and compensation under this chapter without a separate action or indictment. In the cases mentioned in § 200, the court may also impose fines under other penal provisions. The conciliation board may not impose punishment or compensation under this chapter. Questions of liability in connection with a case before the conciliation board may be brought before the district court.
+Such liability may be imposed on judges by a higher court without a separate action or indictment.
+If the offences mentioned in § 200 and §§ 205 - 212 have been committed at a court other than the one that has the main case for consideration, it may be left to the latter to impose liability for compensation.
+Questions of liability in connection with a case concerning enforcement or interim measures before the enforcement officer may be brought before the district court.
+Questions of liability in connection with an investigation may be brought before the district court at the place of the act complained of, provided that there is no other court before which the question may be brought under the foregoing rules.
+@@ 72 § 214
+Punishment and compensation to the public authorities, and compensation to the person charged in a case that concerns punishment, are imposed by the court of its own motion or upon petition, but other liability for compensation only upon petition from the injured party. The decision is made in the judgment or in the order that concludes the case, or, when it does not concern §§ 201 - 203, by a separate order during the case.
+Also after the conclusion of the case, the question of liability may be decided without a separate action or indictment when it concerns unlawful conduct by a counsel, legal assistant or private defence counsel towards the party, and the petition is submitted at the latest one month after the conclusion of the case.
+Questions of liability for unlawful conduct or neglect during enforcement or interim measures may be brought at the latest one month after the enforcement was concluded or discontinued.
+In the two last-mentioned cases too, the decision is made by order.
+@@ 73 § 215
+Before punishment or compensation is imposed on anyone without a separate action or indictment, he shall as far as possible be given the opportunity to express his views. This does not, however, apply to punishment under § 202 first and second paragraphs and § 203 and punishment or compensation on account of failure to appear.
+An order that imposes on an absent person liability for failure to appear may be reversed when a petition is submitted within 2 weeks.
+@@ 74 § 216
+If the question of liability cannot without difficulty or delay be sufficiently elucidated without a separate action or indictment, the court may refrain from deciding it.
+If it concerns punishment or compensation to the public authorities, the court may in that case make a report to the prosecuting authority. The same applies if there is a question of liability that the court cannot impose under the rules in this chapter.
+If the question of liability is not raised in the manner mentioned in § 214, or if it is not decided, it may be made the subject of a separate case in cases other than those mentioned in §§ 202 and 203.
+@@ 75 § 217
+Decisions that impose punishment or compensation in the manner permitted by this chapter, or that reject a petition to impose compensation or punishment in cases other than those mentioned in §§ 202 and 203, may be appealed. If the case has been decided by judgment, the assessment of evidence in the main case is binding on the appeal court.
+If the main case is brought before a higher court, this court may set aside the punishment or the compensation in whole or in part, if this follows from the outcome of the appeal case or from the court's decision on questions of law or from its assessment of the evidence in the case, when these may be reviewed by the higher court.
+If an order that imposes punishment on someone because he has refused to comply with a court decision is appealed, the appeal court may also review the correctness of the decision that has not been complied with.
+@@ 76 § 217a
+If punishment or compensation is imposed on an advocate or an associate advocate under this chapter, the court that decides the question of punishment or compensation shall notify the Supervisory Authority for Advocates of the decision. It shall be stated whether the decision is final and binding.
+@@ 77 § 218
+To obtain permission to be an advocate at the Supreme Court, the applicant shall prove:
+1. that the person concerned has a licence to practise as an advocate,
+2. that the person concerned has been in practice
+a. for at least one year as an advocate, or
+b. for at least three years in a position as mentioned in the Lawyers Act § 4 first paragraph letter b,
+3. that the person concerned has shown himself or herself suited to conducting cases at the Supreme Court in a test taken before the Supreme Court.
+At least two of the three years mentioned in the first sentence no. 2 letter b shall have been as an associate advocate. For a person who has for at least two years been in practice as a public prosecutor or as an associate with the Director of Public Prosecutions, one year as an associate advocate is sufficient.
+A person who wishes to take a test as mentioned in the first paragraph first sentence no. 3 shall send the head of court of the Supreme Court a confirmation from the Supervisory Authority for Advocates that the person concerned fulfils the conditions in the first paragraph nos. 1 and 2. The test comprises the conduct of two oral cases. At least one of these shall be a civil case for the appellant party, unless the Appeals Selection Committee of the Supreme Court for special reasons gives permission for something else. It is not permitted to appear for a test in a case that is considered by the Supreme Court in plenary session or in grand chamber, unless the Appeals Selection Committee of the Supreme Court for special reasons gives permission for it. For public prosecutors and associates with the Director of Public Prosecutions, a criminal case may be approved as a test case even if the conditions under the first paragraph are not fulfilled. In the same case there may be only one test advocate, unless the Appeals Selection Committee of the Supreme Court for special reasons gives permission for something else.
+The decision on whether the test has been passed is made by all the Supreme Court judges who have taken part in the adjudication of the cases the applicant has conducted. Certification that the test has been passed is issued by the head of court of the Supreme Court. Applicants who do not pass the test may not take a new test until two years have passed from the court's decision. The test may be taken only twice.
+For the consideration of applications under the first paragraph, the time limit for case processing, as mentioned in the Services Act § 11 first paragraph first sentence, shall be four months. The Services Act § 11 second paragraph, providing that permission is regarded as granted when the time limit for case processing has expired, does not apply.
+@@ 78 § 219
+Every advocate has the right to let an authorised associate advocate appear for him or her in court proceedings. The associate may not appear before the Supreme Court, in cases that are heard orally before a court of appeal, or at a main hearing before a district court in cases concerning punishment for crimes that under the law may entail imprisonment for more than 6 years, without the person concerned having permission under the Dispute Act § 3-3 or the Criminal Procedure Act § 95 to appear before the court concerned. The court of appeal may for the individual case permit an advocate to appear by an authorised associate at a main hearing in cases other than cases concerning punishment for crimes that under the law may entail imprisonment for more than 6 years. In civil cases, the associate may appear before the Appeals Selection Committee of the Supreme Court when the appeal concerns orders and decisions made by the courts of appeal.
+@@ 79 § 220
+An advocate may not appear as counsel or defence counsel when the spouse or betrothed of the person concerned, or anyone to whom the person concerned is related by blood or marriage in the ascending or descending line or in the collateral line as close as siblings, sits as sole judge or as the only legally qualified judge in the court. The first sentence does not apply when the advocate opened an office in the judicial district before the judge was appointed.

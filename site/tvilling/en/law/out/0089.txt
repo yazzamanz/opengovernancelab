@@ -1,0 +1,260 @@
+@@ 0 § 7-12
+# Crypto-assets
+(1) Exchange and custodian services shall provide information on crypto-assets and other financial matters. The Ministry may issue regulations on what is to be regarded as a crypto-asset, and further delimitations of which providers of exchange and custodian services are subject to the duty to provide information.
+(2) For each individual user of the service, information shall be provided on, among other things,
+a. exchanges between crypto-assets and official currency
+b. exchanges between crypto-assets
+c. transfers of crypto-assets as consideration for the purchase or sale of goods or services
+d. any other exchange or transfer of crypto-assets not covered by letter a, b or c
+e. values held on deposit.
+The Ministry may issue regulations on which information shall be provided, which users information shall be provided about and the calculation of the market value of crypto-assets and foreign currency.
+(3) Those subject to the duty to provide information shall identify users of the service. For users that are legal persons, those subject to the duty to provide information shall also identify beneficial owners. The Ministry may issue regulations on which information shall be provided, and the procedure for such identification, including on the obtaining of self-certification of residence for tax purposes, etc. Regulations may be issued on the consequences of the procedure not being followed, including that transfers or transactions cannot be carried out on behalf of the user. Regulations may also be issued providing that those subject to the duty to provide information shall retain information and documentation used in connection with identification and transfer.
+(4) If those subject to the duty to provide information under this provision arrange their affairs so as to avoid information being exchanged under an agreement with a foreign state, the duties under this provision shall nevertheless apply. Those subject to the duty to provide information who have reason to believe that a user or another person has arranged their affairs so as to avoid information being exchanged under an agreement with a foreign state, shall make enquiries in order to disprove or confirm the suspicion. If the suspicion cannot be disproved, the person subject to the duty to provide information shall provide the information that is available, including on the circumstances that have given rise to the suspicion.
+@@ 1 § 7-13
+# Who is subject to the duty to provide information
+(1) In sole proprietorships, the duty to provide information under this chapter rests with the proprietor. In a company, cooperative, association, institution or entity, the duty to provide information rests with the general manager of the enterprise, or the chair of the board if the enterprise does not have a general manager. If a company etc. as mentioned in the preceding sentence is not liable to tax, the duty to provide information also rests with the auditor.
+(2) The duty to provide information under § 7-2 first paragraph letter f rests with the shipowner and master (skipper, master seiner) of fishing, whaling and sealing vessels, while the duty to provide information under § 7-2 first paragraph letter g rests with the foreman of the work team. Where circumstances as mentioned in the Tax Payment Act § 4-1 second paragraph exist, the duty to provide information rests with the person who has a duty to make advance tax deductions. The duty to provide information under § 7-5 fourth paragraph rests with the board of the fund.
+@@ 2 § 7-14
+# Identification of the taxpayer and copy of information
+(1) Reports containing information as mentioned in this chapter shall, for personal taxpayers, contain the national identity number or D number. For companies, cooperatives, associations, other bodies, etc., the report shall contain the organisation number or, where no such number exists, other identification under rules laid down by the Directorate of Taxes. The Directorate of Taxes may decide that the report shall contain a foreign identification number.
+(2) The person subject to the duty to provide information may require the taxpayer to state their national identity number, D number or organisation number. The person subject to the duty to provide information may also require a taxpayer who has a foreign identification number to state this. The person subject to the duty to provide information may also register such identification on the basis of information from others than the taxpayer.
+(3) The taxpayer shall have a copy of information as mentioned in this chapter, with the exception of information provided under § 7-9 fourth paragraph. It shall be apparent from the copy that the information has also been sent to the tax authorities. For information provided under § 7-2, the taxpayer shall receive a compiled overview.
+@@ 3 § 7-15
+# Regulations, etc.
+(1) The Ministry may issue regulations on the detailed content of the duty to provide information under this chapter, how information shall be provided, signature, time limit for delivery and place of delivery, confirmation of information by an auditor and on exemption from delivering a report under this chapter.
+(2) The Ministry may draw up reports to be used when delivering information under this chapter.
+@@ 4 § 8-1
+# General duty to provide information
+Any person who shall deliver a tax return etc. under this chapter shall provide correct and complete information. The person concerned shall act with due care and in good faith so that the tax liability is clarified and fulfilled in due time, and shall notify the tax authorities of any errors.
+@@ 5 § 8-2
+# Tax return for wealth and income tax, Svalbard tax and petroleum tax
+(1) A tax return containing information on the taxpayer's wealth and income, deductible items and other information of significance for the assessment of the tax base under chapter 9 shall be delivered by any person who
+a. has had wealth or income that is taxable in this country under a provision of the Taxation Act other than §§ 10-80, 10-81 or 10-13, and any person who would have been liable to tax under the Taxation Act § 2-2 first paragraph if that person had not been resident in another state under a tax treaty.
+b. is liable to tax under the Svalbard Tax Act §§ 2-1 or 2-3, and who does not have limited tax liability under the Svalbard Tax Act § 2-1 second paragraph. A tax return shall also be delivered by persons and companies that are liable to tax to Svalbard for wealth and income as mentioned in the Svalbard Tax Act § 3-2.
+c. has had wealth or income that is taxable under the Petroleum Taxation Act.
+(2) Parents shall include children's wealth and income in their tax return when the assessment shall be made jointly with the parents' wealth and income. Children who have no other income or wealth are exempt from delivering a tax return.
+(3) The tax authorities may issue tax returns with pre-filled information of significance for the assessment of the tax base under chapter 9. The tax authorities may amend the tax return with information as mentioned in the first sentence before the return has been delivered by the taxpayer, if the taxpayer is notified of this.
+(4) Wage earners and pensioners who receive a pre-filled tax return for wealth and income tax may refrain from delivering the tax return when the return is correctly and completely filled in. If the tax return has not been delivered by the expiry of the time limit for delivery, the taxpayer is deemed to have provided the information that appears in the pre-filled tax return.
+(5) A taxpayer who only has income that is taxed under chapter 20 of the Taxation Act (withholding tax scheme) is exempt from delivering a tax return.
+@@ 6 § 8-3
+# Tax return for value added tax
+(1) A tax return containing information on the taxpayer's supplies, withdrawals, importation, output value added tax, deductible input value added tax, import value added tax and other information of significance for the assessment of value added tax shall be delivered by
+a. any person who is or shall be registered in the Value Added Tax Register
+b. recipients of services capable of delivery from a remote location who have a duty to calculate value added tax under the Value Added Tax Act § 11-3 first paragraph second sentence
+c. recipients of emission allowances who have a duty to calculate value added tax under the Value Added Tax Act § 11-1 second paragraph second sentence
+d. recipients of gold who have a duty to calculate value added tax under the Value Added Tax Act § 11-1 third paragraph second sentence
+e. a provider in the simplified registration scheme under the Value Added Tax Act
+f. the shipowner, skipper or fisherman who, in share fishing, delivers the fish to the buyer, or who receives the settlement for the fish on behalf of the vessel or the fisherman.
+(2) A tax return shall be delivered even if there have been no supplies or withdrawals subject to value added tax in the period. The tax office may in individual cases grant exemption from the duty to deliver for one or more periods. Taxpayers as mentioned in the first paragraph letters b to d shall only deliver a tax return for the periods in which a duty to calculate value added tax arises. Enterprises with both taxable and non-taxable activities, and municipalities etc. that are entitled to compensation, shall state all value added tax arising on the importation of goods in the tax return.
+(3) A taxpayer who is not registered in the Value Added Tax Register shall deliver a tax return containing information of significance for the assessment of value added tax arising on importation.
+@@ 7 § 8-4
+# Tax return for excise duties
+(1) Any person who is registered pursuant to the Excise Duties Act shall deliver a tax return containing information on withdrawals of dutiable goods from the enterprise's approved premises, withdrawals of goods that are exempt from duty, imported goods that have not been placed in approved premises, and other information of significance for the assessment of excise duties.
+(2) The following are nevertheless exempt from delivering a tax return under the first paragraph:
+a. registered enterprises that produce or import technical ethanol with an alcoholic strength of more than 2.5 per cent by volume, and that exclusively import or produce technical ethanol with approved denaturing
+b. registered importers of dutiable goods that are to be used as raw materials, or that are for duty-free use under the provisions of the Storting's resolutions on duties.
+(3) A tax return for excise duties shall be delivered even if no duty is to be collected for the period.
+(4) A user who is entitled to wholly or partly duty-free use of otherwise dutiable goods shall deliver a tax return if the conditions for exemption are not met.
+(5) A taxpayer who is not registered pursuant to the Excise Duties Act shall deliver a tax return containing information of significance for the assessment of excise duty arising on importation.
+(6) The tax authorities may issue tax returns with pre-filled information of significance for the assessment of the tax base under chapter 9.
+@@ 8 § 8-5
+# Tax return for motor vehicle taxes
+Any person who is liable to tax under the Motor Vehicle and Boat Tax Act shall deliver a tax return containing information on the use or alteration of a motor vehicle and other information of significance for the assessment of motor vehicle taxes. This nevertheless does not apply when the taxpayer has provided correct and complete information to the road authorities.
+@@ 9 § 8-6
+# Tax return for employer's national insurance contributions and financial activities tax on wages
+(1) An employer who shall calculate employer's national insurance contributions under the National Insurance Act shall deliver a tax return containing information on the calculated employer's national insurance contributions and the basis for calculating the contributions under the rules in the Employer Reporting Act.
+(2) An employer who shall calculate financial activities tax on wages under the National Insurance Act shall deliver a tax return containing information on the calculated financial activities tax on wages and the basis for calculating financial activities tax on wages under the rules in the Employer Reporting Act.
+(3) Where circumstances as mentioned in the Tax Payment Act § 4-1 second paragraph exist, the duty to provide information under the first and second paragraphs rests with the person who has a duty to make advance tax deductions.
+@@ 10 § 8-7
+# Tax return for value added tax compensation
+Any person who claims compensation for value added tax under the VAT Compensation Act shall deliver a tax return containing information of significance for the assessment of value added tax compensation. The basis for the compensation claim shall be checked and certified by a state-authorised public accountant or a municipal auditor.
+@@ 11 § 8-8
+# Report on deductions, etc.
+(1) Employers who shall make deductions from wages for tax under the Svalbard Tax Act § 3-1, the Jan Mayen Tax Act § 1 and the Taxation Act chapter 20 (withholding tax scheme) shall deliver a report on deductions made from wages under the rules in the Employer Reporting Act.
+(2) Any person who is to engage a foreign artist or arrange a performance or exhibition etc. in which a foreign artist takes part has a duty to deliver a report on the event. The same applies to any person who makes premises available to foreign organisers, or to foreign artists who themselves arrange a performance. An artist for whom no one has a duty to report under the first or second sentence shall personally deliver a report. The report shall contain information on the person subject to the duty to report, the person liable to make deductions and the artist, and on the terms of the contract. A report shall be delivered to the tax office even if no tax is payable under the Artists' Tax Act. The person liable to make deductions under the Artists' Tax Act § 7 shall also deliver a report with an overview of taxable payments and benefits that have been paid to the artist in connection with the event, and any deductible expenses.
+(3) A limited liability company, a public limited liability company and any company or body treated as equivalent that shall make tax deductions under the Tax Payment Act § 5-4a shall deliver a report on tax deductions made. The same applies to a provider of a share savings account and to a borrower who, under a securities lending agreement, cf. the Taxation Act § 9-11, pays dividend compensation as mentioned in the Taxation Act § 10-11 third paragraph to a contracting party resident abroad.
+(4) Any person who shall make tax deductions on payment of interest or consideration for the use of or the right to use intangible property or ships, vessels, rigs, etc., aircraft and helicopters under the Tax Payment Act § 5-4b shall deliver a report on tax deductions made.
+@@ 12 § 8-9
+# Company return etc. for companies with assessment at partner level
+(1) A company whose partners are taxed under the Taxation Act §§ 10-40 to 10-48 shall deliver a company return.
+(2) The company return shall contain a specification of the company's gross wealth and income, deductible items and otherwise other information of significance for the partners' tax liability, including the assessment of personal income under the Taxation Act § 12-2 letter f and additions to ordinary income under the Taxation Act § 10-42.
+(3) The company shall also deliver a report containing information on each partner as at the first day after the expiry of the tax period. Information shall be provided on the partners' shares in the company, their share of profit or loss and other matters of significance for the partners' tax liability.
+(4) The Ministry may decide that partners in foreign companies, including participants in Norwegian-controlled foreign companies etc. resident in low-tax countries, cf. the Taxation Act §§ 10-60 to 10-68, shall, alone or jointly, deliver a company return and a report on the partners' wealth and income from the company.
+@@ 13 § 8-10
+# Report on the realisation of natural gas, etc.
+(1) A taxpayer as mentioned in the Petroleum Taxation Act § 5 shall provide information on the terms of agreement and sale for all realisation of natural gas that is taxable under the Petroleum Taxation Act § 5.
+(2) The duty to provide information under the first paragraph applies correspondingly to any person who, on behalf of the state, realises natural gas produced from the state's participating interests in production licences on the Norwegian continental shelf (SDFI), in so far as such gas is concerned.
+(3) The Petroleum Tax Office may order a person subject to the duty to provide information under this provision to submit a copy of an agreement on the realisation of natural gas.
+(4) The Ministry may decide that the first paragraph shall not apply to certain types of natural gas.
+@@ 14 § 8-11
+# Report and other documentation for controlled transactions, etc.
+(1) A company or entity that has a duty to deliver a tax return pursuant to § 8-2 first paragraph shall also deliver a report containing information on the nature and extent of transactions and accounts outstanding with related companies or entities. The same applies to a company that has a duty to deliver a company return pursuant to § 8-9 first paragraph.
+(2) A company or entity as mentioned in the first paragraph shall prepare documentation that provides a basis for assessing whether prices and terms in its transactions and accounts outstanding with related companies and entities correspond to what would have been set in transactions and accounts outstanding entered into between independent parties under comparable conditions and circumstances. The documentation shall be presented, handed over or sent within 45 days of a demand from the tax authorities, and shall be retained by the party subject to the documentation duty for at least ten years after the end of the tax period.
+(3) Exempt from the duty to prepare and deliver documentation under the second paragraph is a company or entity as mentioned in the first paragraph which, in the accounting year, together with related parties has fewer than 250 employees, and either
+a. has sales revenue not exceeding NOK 400 million or
+b. has a balance sheet total not exceeding NOK 350 million.
+A company or entity as mentioned in the first paragraph that has transactions or accounts outstanding with a related company or entity resident in a state where Norway cannot demand information on the income or wealth of the other contracting party pursuant to an agreement under international law shall prepare written documentation for such transactions and accounts outstanding irrespective of the calculations in the preceding sentence. Nor does the first sentence apply to taxpayers under the Petroleum Taxation Act § 5.
+(4) The following are regarded as related parties under the first, second and third paragraphs:
+a. a company or entity that the party subject to the duty to provide information or documentation, directly or indirectly, owns or controls by at least 50 per cent
+b. a person, company or entity that, directly or indirectly, owns or controls the party subject to the duty to provide information or documentation by at least 50 per cent
+c. a company or entity that a related party under letter b, directly or indirectly, owns or controls by at least 50 per cent
+d. the parents, siblings, children, grandchildren, spouse, cohabitant, spouse's parents and cohabitant's parents of a related person under letter b, and any company or entity that these, directly or indirectly, own or control by at least 50 per cent.
+(5) The duty to provide information and documentation under the first to fourth paragraphs applies correspondingly to dispositions carried out between
+a. a company or entity resident in Norway and its permanent establishments abroad
+b. a company or entity resident abroad and its permanent establishments in Norway.
+(6) The state, a county authority and a municipality are not regarded as an entity under this section. Companies and entities nevertheless have a duty to provide information and documentation under the first to fourth paragraphs for transactions and accounts outstanding with a county authority or municipality that, directly or indirectly, owns or controls the company or entity by at least 50 per cent.
+@@ 15 § 8-12
+# Report on multinational groups' allocation of income, tax, etc.
+(1) A parent company that is resident in Norway and has undertakings abroad shall for each accounting year deliver a report containing information on the allocation of income and tax in the countries in which the group has undertakings. The report shall also contain a description of the group's economic activity in each individual country, and information on each undertaking in the group and the economic activity carried on by the undertakings.
+(2) The duty to provide information under the first paragraph applies correspondingly to undertakings in Norway other than a parent company resident in Norway, if
+a. the foreign parent company does not have a duty to deliver a report in the country in which it is resident,
+b. the country in which the parent company is resident has entered into an agreement under international law with Norway that provides a basis for the exchange of information, but does not have an agreement on the automatic exchange of reports with effect at the expiry of the year for which a report shall be delivered under the first paragraph, or
+c. the tax authorities have notified the undertaking in Norway that the country in which the parent company is resident does not comply with an agreement as mentioned in letter b or for other reasons does not send reports to Norway.
+(3) An undertaking that is resident in Norway and that forms part of a group in which one or more undertakings have a duty to deliver a report under the first and second paragraphs shall inform the tax authorities of which undertaking in the group is to deliver the report, and in which country this undertaking is resident.
+(4) The duty to provide information under the first, second and third paragraphs does not apply if the group had a total income of less than NOK 6,500,000,000 in the year before the accounting year.
+(5) The report shall be prepared in English.
+(6) The tax authorities may only disclose the report to others under the rules in § 3-3 and to foreign authorities under an agreement under international law.
+@@ 16 § 8-13
+# Report on registration for value added tax and excise duties
+(1) Any person who is to be registered for value added tax or excise duties shall deliver a report on registration containing information on the enterprise, documentation that the conditions for registration are met and other information of significance for the registration.
+(2) Any person who is registered for value added tax or excise duties shall deliver a report containing information on and documentation of changes in information previously provided, or that the enterprise no longer meets the conditions for being registered, and other information of significance for the registration.
+(3) Any person appointed under rules in or pursuant to the Bankruptcy Act §§ 79 and 138 shall deliver a report on the opening and closing of the administration of the bankruptcy estate of a registered taxpayer.
+(4) The district court shall deliver a report on the opening and closing of the administration of the estate in the case of public administration of the estate of a deceased registered taxpayer where the deceased's debts have not been assumed.
+@@ 17 § 8-14
+# Tax return and report for top-up tax
+(1) A taxpayer who shall pay tax under the Top-Up Tax Act shall deliver a tax return containing information on the calculation of the tax and other information of significance for the assessment of this under § 9-1 first paragraph and § 9-2 first paragraph.
+(2) Constituent entities located in Norway that are covered by the Top-Up Tax Act shall deliver a report containing information on and calculation of top-up tax. The report may, among other things, contain information on all entities in the group and information that is necessary to calculate top-up tax in other jurisdictions. The report shall be prepared in English.
+(3) The duty under the second paragraph does not apply if the information has been provided by the ultimate parent entity of the group, or a reporting constituent entity, and it is located in a jurisdiction with which Norway has an information exchange agreement for the tax period in question.
+(4) Constituent entities in Norway shall give notification of which constituent entity is to provide the information as mentioned in the third paragraph, and in which jurisdiction the entity is located. This duty to provide information does not apply if notification has been given by another Norwegian constituent entity, provided that the notification also states which constituent entities the notification is given on behalf of.
+@@ 18 § 8-15
+# Delivery of tax returns, etc.
+(1) A person of full legal capacity shall deliver returns and reports under this chapter personally or through an authorised representative.
+(2) For a taxpayer who is a minor, or who has been placed under guardianship, the guardian shall deliver the tax return when the guardian's mandate covers delivery of such a return. This does not apply to children who are independently liable to tax under the Taxation Act § 2-14, and who assess the tax base themselves.
+(3) For a company or entity, returns and reports under this chapter shall be delivered by the person who under general rules of company law may bind the company, or others who are registered with the tax authorities as having signing authority.
+(4) For an estate, the tax return shall be delivered by the administrator of the estate, the trustee in bankruptcy, the executor of the will or the heirs administering the estate privately.
+@@ 19 § 8-16
+# Regulations, etc.
+(1) The Ministry may issue regulations on tax periods, how information shall be provided, signature, time limit for delivery and place of delivery, confirmation of information by an auditor, and on exemption from delivering a return or report under this chapter.
+(2) The Ministry may draw up returns and reports to be used when delivering information under this chapter.
+@@ 20 § 9-1
+# Assessment of the tax base
+(1) Taxpayers assess the basis for wealth and income tax, petroleum tax, value added tax, employer's national insurance contributions, financial activities tax on wages, excise duties, Svalbard tax under the Svalbard Tax Act § 3-2, value added tax compensation and top-up tax by delivering a tax return as mentioned in chapter 8.
+(2) The tax authorities assess the basis for motor vehicle taxes.
+(3) Persons liable to make deductions assess the basis for tax on income under the Taxation Act chapter 20 (withholding tax scheme), artists' tax, tax on interest and consideration for the use of or the right to use intangible property and ships, vessels, rigs, etc., aircraft and helicopters under the Taxation Act §§ 10-80 and 10-81, tax on dividends and withdrawals from a share savings account that are taxable under the Taxation Act § 10-13, and tax that shall be calculated under the Svalbard Tax Act § 3-1, by delivering a report on deductions as mentioned in § 8-8.
+@@ 21 § 9-2
+# Calculation of tax
+(1) Taxpayers calculate value added tax, employer's national insurance contributions, financial activities tax on wages, excise duties, value added tax compensation and top-up tax on the basis assessed under § 9-1 first paragraph.
+(2) Persons liable to make deductions calculate tax on income under the Taxation Act chapter 20 (withholding tax scheme), artists' tax, tax on interest and consideration for the use of or the right to use intangible property and ships, vessels, rigs, etc., aircraft and helicopters under the Taxation Act §§ 10-80 and 10-81, tax on dividends that are taxable under the Taxation Act § 10-13, and tax that shall be calculated under the Svalbard Tax Act § 3-1, on the basis assessed under § 9-1 third paragraph.
+(3) The tax authorities calculate other tax.
+@@ 22 § 9-3
+# Tax settlement notice, etc.
+(1) When the calculation of wealth and income tax, petroleum tax and Svalbard tax under the Svalbard Tax Act § 3-2 has been completed, a tax settlement notice shall be sent to the taxpayer as soon as possible.
+(2) Notice of the assessment of wealth and income assessed under the rules in the Taxation Act § 10-40 to 10-45 is sent to the company's board and general manager.
+(3) A tax settlement notice may not be sent later than 1 December in the assessment year.
+@@ 23 § 9-4
+# Amendment of assessments etc. by taxpayers and persons liable to make deductions
+(1) Taxpayers may amend information in previously delivered tax returns for wealth and income tax, Svalbard tax, petroleum tax, value added tax, employer's national insurance contributions, financial activities tax on wages and excise duties by delivering an amendment report. Persons liable to make deductions under the Tax Payment Act § 5-4 (withholding tax scheme), the Tax Payment Act § 5-4b, the Svalbard Tax Act § 3-1, the Jan Mayen Tax Act and the Artists' Tax Act may in the same way amend information in a delivered report on deductions. This nevertheless does not apply to a basis that has been assessed by the tax authorities, or in areas where the authorities have given notice that the assessment is under audit. Taxpayers under the Petroleum Taxation Act § 5 may not amend information in previously delivered tax returns under the first sentence. The first sentence does not apply to claims for entry into or withdrawal from the shipping company taxation scheme, cf. the Taxation Act §§ 8-10 to 8-20.
+(2) An amendment report as mentioned in the first paragraph must have reached the tax authorities no later than three years after the time limit for delivery of the tax return and the report on deductions.
+(3) The Ministry may issue regulations on how information shall be provided and the place of delivery for an amendment report and may draw up amendment reports. The Ministry may issue regulations on conditions for amending the basis for calculating output value added tax where too much value added tax has been stated in sales documentation.
+@@ 24 § 9-5
+# Right of persons liable to make deductions to amend assessed tax on dividends to foreign shareholders
+(1) A limited liability company, a public limited liability company and any company or body treated as equivalent that is liable to make deductions may amend the assessment of tax as mentioned in the Taxation Act § 10-13 by delivering a report with amendments to a report under § 8-8. The same applies to a provider of a share savings account. The amendment report must have reached the tax authorities within three months after the time limit for delivery of the report on deductions, but nevertheless no later than 31 December in the year in which the dividend was paid or the earlier time at which the shareholder became entitled to have the dividend paid.
+(2) The Ministry may issue regulations on the content of the amendment report, including requirements for documentation.
+@@ 25 § 9-6
+# Application for a refund of tax assessed by deduction
+(1) Taxpayers may apply for a refund of tax assessed by deduction under §§ 9-1 and 9-2.
+(2) The time limit for applying for a refund is six months after the expiry of the time limit for the person liable to make deductions to assess the tax. The time limit for applying for a refund of tax on dividends under the Taxation Act § 10-13 is nevertheless five years from the end of the year in which the time limit for assessing the tax under §§ 9-1 and 9-2 expired. An application for a refund of tax on dividends under the Taxation Act § 10-13 may not be made before the expiry of the period in which the person liable to make deductions has a right of amendment under § 9-5. The time limit for applying for a refund of tax under the Taxation Act §§ 10-80 and 10-81 and chapter 20 (withholding tax scheme) is three years after the expiry of the year for which the tax has been assessed.
+(3) The Ministry may issue regulations on the content of the application for a refund, including requirements for documentation.
+@@ 26 § 9-7
+# Tax list
+(1) When the time limit for sending the tax settlement in § 9-3 third paragraph has expired, a list is prepared of all taxpayers' assessed wealth and income tax, Svalbard tax and petroleum tax. Access to and printouts of information in the list may be given in so far as this follows from the provision here. The Freedom of Information Act does not apply to requests for access to such information.
+(2) The tax list shall contain the individual taxpayer's name, postcode, postal town, municipality, year of birth for a personal taxpayer, organisation number for a non-personal taxpayer, assessed net wealth, net income and tax.
+(3) The tax list shall not contain information on deceased persons, information on persons who are 17 years of age or younger at the end of the tax period, information on persons with an address that is blocked under the provisions laid down in or pursuant to the Population Register Act, information on persons of no fixed abode and information on persons where the information included in the tax list may reveal a client relationship. Additions to ordinary income under the Taxation Act § 10-42 shall not be included in net income in the tax list. Upward adjustment of ordinary income under the Taxation Act §§ 10-11, 10-31, 10-42 and 10-44 shall not be included in net income in the tax list.
+(4) A personal taxpayer shall only be included for the municipality in which the person concerned is liable to tax under the Taxation Act §§ 3-1 or 3-4. Lists of personal and non-personal taxpayers may be made available at different times. The Ministry may decide that tax lists shall be made available for particular groups of taxpayers, and where such lists shall be made available.
+(5) The Directorate of Taxes makes the tax list available on the Internet for public inspection. The publication of the lists is announced. The individual taxpayer shall have access to information on searches made on their own person.
+(6) On request, information from the tax lists on the individual taxpayer shall be given in writing to the taxpayer personally, a spouse, the estate of a deceased person, a bankruptcy estate or a court. Such information may also to a reasonable extent be given in writing to others. When information is given to others under the preceding sentence, the individual taxpayer shall have access to information on who has had the information disclosed to them. The tax authorities may make exceptions from the duty to inform the taxpayer when the information is given to a public authority.
+(7) Complete tax lists may be disclosed in electronic form to the press. The list of personal taxpayers may nevertheless only be disclosed if an agreement is entered into between the individual editorial office and the Directorate of Taxes that all or parts of the tax list received may not be published on the Internet or passed on to others. Payment may be required on disclosure of tax lists.
+@@ 27 § 9-8
+# Valuation rules, etc.
+(1) The Ministry may issue regulations on valuation rules for wealth, income and deductible items that must be assessed on a discretionary basis. The rules are applied in the assessment unless the circumstances of the individual case indicate a not insignificant deviation from the valuation rule.
+(2) The tax office may lay down a local valuation rule when local conditions indicate that a valuation rule should be departed from for a group of taxpayers, or when no valuation rule for the whole country has been laid down.
+(3) The Ministry may issue regulations on the valuation of forest property.
+(4) The Directorate of Taxes may appoint special valuation committees to make proposals for the valuation of particular assets or types of assets.
+@@ 28 § 9-9
+# Reduction and deferral of payment, etc. – relief
+(1) The tax authorities may reduce or remit assessed tax if, for special reasons connected with the assessment, it appears particularly unreasonable to maintain the entire claim.
+(2) A decision as mentioned in the first paragraph may as a general rule only be made once the tax assessment has been carried out. During the tax period, for reasons as mentioned in the first paragraph, deferral of payment of advance tax levied may be granted and consent may be given to exemption from advance tax deductions or tax deductions or to repayment of deductions. In these cases too, the final decision on reduction or remission is to be made after the assessment has been carried out.
+@@ 29 § 10-1
+# Control information from taxpayers, etc.
+(1) A taxpayer and others shall, on demand from the tax authorities, provide information that may be of significance for the bookkeeping or tax liability of the person concerned and the control thereof. The tax authorities may require the taxpayer to document the information by, for example, giving access to, presenting, compiling, handing over or sending in accounting material with vouchers, contracts, correspondence, minutes of board meetings, electronic programs and program systems. The provisions here apply correspondingly to a person liable to make deductions as mentioned in § 8-8.
+(2) Any person who may be ordered to provide information under the first paragraph has a duty to provide the information regardless of any duty of confidentiality imposed on the person concerned by law or otherwise. Information concerning the security of the realm may nevertheless only be required to be presented with the consent of the King.
+@@ 30 § 10-2
+# Control information from third parties
+(1) Any third party has a duty, on demand from the tax authorities, to provide information that may be of significance for any person's tax liability.
+(2) Lawyers and other third parties have a duty, notwithstanding any statutory duty of confidentiality, on demand from the tax authorities, to provide information on money transfers, deposits and debts, including who the parties to the transfers are, in their accounts belonging to a taxpayer.
+(3) Information for the targeting of controls may only be obtained when there are special grounds.
+(4) To the extent that the information is not connected with their business activity, natural persons only have a duty to provide information in the following cases:
+a. Any person who has work carried out on a building or construction project has a duty, on demand from the tax authorities, to provide information on who has supplied materials etc. and who has contributed to the work on their own account. Information shall be provided on the supply and purchase of goods, services, consideration and other matters connected with the individual dealing and the settlement of it.
+b. Any debtor or creditor has a duty, on demand from the tax authorities, to provide information on amounts receivable and debts that a named person, estate, company or entity has, and on interest, commissions, etc. connected with the claim or the debt.
+c. Any person who, by lease or otherwise, places real property wholly or partly at the disposal of someone, or manages business for someone, has a duty, on demand from the tax authorities, to provide the information on the matter that is of significance for the question of whether the person concerned is liable to tax to the municipality and for the extent of the tax liability.
+d. Any person who has paid or provided wages or other remuneration for work has a duty, on demand from the tax authorities, to provide information on everything that has been provided to the individual recipient in the last tax period.
+e. A principal has a duty, on demand from the tax authorities, to provide information on the intermediaries the person concerned has engaged, and on the amount of consideration covered by the engagement over a specified period.
+(5) The tax authorities may require a third party to document the information by, for example, giving access to, presenting, compiling, handing over or sending in accounting material with vouchers, contracts, correspondence, minutes of board meetings, electronic programs and program systems.
+@@ 31 § 10-3
+# Control information on the administration of the estate of a deceased person
+If a notice to creditors is issued in the administration of the estate of a deceased person, an heir, district court judge, executor of the will and others who assist in the settlement of the estate have a duty, on demand from the tax authorities, to provide information that is necessary to determine whether the estate owes tax.
+@@ 32 § 10-4
+# Control at the premises of the person subject to the duty to provide information
+(1) The tax authorities may carry out a control at the premises of any person who has a duty to provide information under this Act. Those subject to the duty to provide information nevertheless do not have a duty to give access for control in their private homes, unless business activity is carried on from the private home of the person carrying on the business.
+(2) In the event of a control as mentioned in the first paragraph, the person subject to the duty to provide information shall provide information that the person concerned has a duty to provide in the event of a control under §§ 10-1 to 10-3. The person subject to the duty to provide information shall further give the tax authorities access for site inspection, examination, review of archives, counting of assets, valuation, etc. of real property, plant, installations, means of transport, etc. In the control of goods subject to excise duty, the authorities may require samples of goods to be handed over without consideration. When reviewing the enterprise's archives, the tax authorities may make copies to a data storage medium for later review at the premises of the person subject to the duty to provide information or at the tax authorities.
+(3) The person subject to the duty to provide information or an authorised representative shall, when the tax authorities so require, be present at a control as mentioned in the first paragraph, and provide the necessary guidance and assistance.
+(4) The Ministry may consent to a representative of the tax authorities of another state being present at a control as mentioned in the first paragraph, when an agreement on this has been entered into with the state concerned on a reciprocal basis.
+@@ 33 § 10-5
+# Control information from public authorities
+(1) Public authorities, bodies, etc. and officials have a duty, on demand from the tax authorities, to provide the information that they have become aware of in their work, and shall to the extent necessary provide transcripts of records, copies of documents, etc.
+(2) Notwithstanding any duty of confidentiality that they otherwise have,
+a. authorities that assess or collect tax, customs duty or other taxes and duties, or that pay compensation, grants, contributions, national insurance benefits, other benefits, etc., shall, on demand from the tax authorities, provide information on the amounts assessed, collected or paid, on the basis for them and on debts, amounts receivable and interest
+b. authorities that have been assigned supervisory functions under the Securities Trading Act shall, on demand from the tax authorities, provide information that they have become aware of in the course of this work, provided that the information has been given to the supervisory body pursuant to a statutory duty to provide information
+c. authorities that have been assigned supervisory functions under the Estate Agency Act shall, on demand from the tax authorities, provide information that they have become aware of in the course of this work
+d. the mediation services shall, on demand from the tax authorities, provide information on the content of an agreement entered into during mediation in the mediation service, cf. the National Mediation Service Act
+e. other tax authorities, the police and the Norwegian Food Safety Authority shall provide information that is of significance for the tax authorities' assessment of whether the conditions for registration of a producer or importer of alcoholic beverages and technical ethanol under provisions laid down in or pursuant to the Excise Duties Act are met
+f. the immigration authorities shall, on demand from the tax authorities, provide information on residence and work permits in Norway for foreign artists
+g. the police shall, on demand from the tax authorities, provide information on foreign artists who take engagements in the police district, and the organiser's name and address
+h. the customs authorities shall provide information on the movement of goods to and from the country of significance for the tax authorities' assessment of tax on importation.
+@@ 34 § 10-6
+# Control information from a provider of access to an electronic communications network or service
+When special considerations make it necessary, and there is suspicion of a contravention of provisions laid down in or pursuant to this Act, the Directorate of Taxes or the person the Directorate authorises may order a provider of access to an electronic communications network or service to provide information on contractually unlisted telephone numbers or other subscription information and electronic communications addresses.
+@@ 35 § 10-7
+# Control information on ownership interests in a foreign company, etc.
+Taxpayers who directly or indirectly have an ownership interest in a foreign company or entity shall, on demand from the tax authorities, provide information on the foreign company or entity. The tax authorities may require the taxpayer to document the information by, for example, giving access to, presenting, compiling, handing over or sending in accounting material with vouchers, contracts, correspondence, minutes of board meetings, electronic programs and program systems, provided that the documents are in the taxpayer's possession. If the ownership interest amounts to 50 per cent or more, or the taxpayer has a controlling influence in the foreign company or entity, the taxpayer has a duty to obtain the information. The taxpayer has a duty to retain the documentation for five years after the expiry of the tax period concerned. The Ministry may issue regulations on exemption from and delimitation of the duty of retention and the duty to obtain information concerning a foreign company or entity.
+@@ 36 § 10-8
+# Control of motor vehicles
+(1) The tax authorities, the customs authorities, the Norwegian Public Roads Administration and the police may at any time without notice check motor vehicles to ensure that the provisions on annual motor vehicle tax, annual weight-based tax and one-off registration tax and the provisions on the use of duty-free biodiesel and marked mineral oil are complied with.
+(2) In the event of a control, the driver has a duty to
+a. stop immediately and otherwise act as directed by signals or signs
+b. remain by the motor vehicle until the control has been concluded or until permission has been given to leave the place
+c. produce public documents that are required to be carried while driving, and provide information that the control authority considers to be of significance for the tax control
+d. drive to the weighing or control station indicated.
+(3) The tax authorities may require a taxpayer to present a vehicle at the Norwegian Public Roads Administration for a control of the vehicle's registration particulars with regard to whether the correct tax has been assessed.
+@@ 37 § 10-9
+# Duty to show an HSE card
+If an employer shall provide an employee with an HSE card under rules laid down pursuant to the Working Environment Act § 4-1 seventh paragraph, the tax authorities may require the employee to show the HSE card.
+@@ 38 § 10-10
+# Who is subject to the duties in companies, etc.
+In sole proprietorships, the duties under this chapter rest with the proprietor. In a company, cooperative, association, institution or entity, the duties rest with the general manager of the enterprise, or the chair of the board if the enterprise does not have a general manager. For a person resident abroad or a company or entity resident abroad, the duties rest with the Norwegian representative of the person, company or entity.
+@@ 39 § 10-11
+# Procedure for controls
+(1) The taxpayer and others subject to the duty to provide information shall be given reasonable notice and have the right to be present and to express their views in the event of a control pursuant to § 10-4. This applies only when it can be done without jeopardising the purpose of the control.
+(2) In the event of a control pursuant to § 10-4, a report shall be prepared. The scope and content of the report shall be adapted to the control that has been carried out. The report shall be sent to the person subject to the duty to provide information, with the exception of information on others subject to the duty to provide information. In the case of other controls, the requirement for documentation is adapted to the control that has been carried out.
+@@ 40 § 10-12
+# Duty of the police to assist
+The police shall, on request from the tax authorities, provide assistance in controls under this chapter. The police may demand information and the handing over of material as mentioned in § 10-4.
+@@ 41 § 10-13
+# Appeal
+(1) Any person who is ordered to provide information or assist in a control under this chapter may appeal against the order on the grounds that there is no duty or lawful authority to comply with the order. The tax authorities shall provide information on the right of appeal in connection with the order.
+(2) An appeal, which may be oral, must be submitted within one week.
+(3) The body that has issued the order shall either reverse it or as soon as possible submit the appeal to the immediately superior body for decision.
+(4) The order shall be complied with even if the appeal has not been decided, unless the person who issued the order grants a deferral. A deferral should be granted when the appeal raises reasonable doubt as to the lawfulness of the order. A deferral shall be granted if the order concerns the presentation of documents, when these are sealed and deposited under rules laid down in regulations.
+@@ 42 § 10-14
+# Regulations
+The Ministry may issue regulations on the procedure for controls under this chapter, including on how information shall be provided, requirements for proof of identity, notice and information to the person being controlled, access to electronic archives, copying of electronic information, requirements for reports, return of documents, deletion of information and on appeals against orders.

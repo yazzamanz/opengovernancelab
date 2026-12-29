@@ -1,0 +1,376 @@
+@@ 0 § 58
+# Duration of the loss of rights
+A loss of rights enters into force on the day the judgment or the optional penalty writ is final.
+Loss of rights under § 56 first paragraph letter b and § 57 is imposed for a specified period of up to 5 years or, when special reasons so indicate, for an indefinite period. Electronic monitoring may nevertheless not be imposed for an indefinite period. Office as a member of a municipal council, a county council or the Storting may only be removed for the electoral term. A prohibition on staying in one's own home, cf. § 57 third paragraph, may only be imposed for a specified period of up to 1 year.
+Loss of rights as mentioned in the second paragraph may be reviewed by the district court after 3 years. An order for electronic monitoring may be reviewed by the district court after 6 months. The petition is submitted to the prosecuting authority, which prepares the case for the court. § 222 a eighth paragraph second and third sentences of the Criminal Procedure Act apply correspondingly to a review of a restraining order and of an order for electronic monitoring. The decision of the court is made by order. If the loss of rights is upheld in whole or in part, the case may not be reviewed again until after 3 years. If an order for electronic monitoring is upheld, the order may not be reviewed again until after 6 months.
+The time limit for the loss of rights and for the right to petition for a new review under the third paragraph does not run during the time the offender is serving a custodial sentence or is evading the execution of such a sentence.
+The district court in the judicial district in which a restraining order applies may, on a petition from the prosecuting authority and out of regard for the person or persons to be protected by the order, change the content of the restraining order, cf. § 57 second paragraph. The third paragraph third and fifth sentences and § 222 a eighth paragraph second and third sentences of the Criminal Procedure Act apply correspondingly.
+@@ 1 § 59
+# Combination of loss of rights with other penalties
+Loss of rights may be imposed together with
+a. a sentence of imprisonment, cf. § 32 first paragraph letter c,
+b. a community sentence, cf. § 51 letter c,
+c. a fine, cf. § 54 first sentence letter c, cf. second sentence,
+d. preventive detention, cf. § 41, or
+e. a youth sentence, cf. § 52 d letter b.
+@@ 2 § 60
+# Deferment of sentencing
+Even if criminal guilt is deemed to be proven, the court may defer the determination of a penalty for a probation period.
+When an offender has committed several offences and a joint penalty is to be imposed, cf. § 79 letter a, deferment of sentencing may be combined with
+a. partly unsuspended imprisonment, which may not be set lower than 14 days, or
+b. a fine, even if a fine is not laid down as a penalty for the offences.
+The rules in § 34 second and third paragraphs and §§ 35 to 39 apply correspondingly as far as they are appropriate. § 39 second paragraph fifth sentence shall nevertheless not apply.
+@@ 3 § 61
+# Waiver of sentencing
+Even if criminal guilt is deemed to be proven, the court may, when very special reasons so indicate, waive the determination of a penalty.
+In deciding whether there are very special reasons, particular weight shall be given to whether the determination of a penalty will act as an unreasonable additional burden on the offender, and neither do the purpose and effects of the penalty otherwise indicate that a sanction should be determined.
+§ 60 second paragraph applies correspondingly.
+@@ 4 § 62
+# Conditions for sentencing to transfer to compulsory mental health care
+An offender who is not criminally responsible under § 20 second to fourth paragraphs may by judgment be transferred to compulsory mental health care when he or she has committed or attempted to commit an offence that violates the life, health or liberty of others or could expose these legally protected interests to danger, the special sanction is necessary to protect society, and the danger of a new and serious violation of personal integrity is imminent.
+Transfer to compulsory mental health care may also be imposed on an offender who is not criminally responsible under § 20 second to fourth paragraphs when he or she has committed repeated offences of a socially harmful or particularly troublesome nature, the special sanction is necessary to protect society against such offences, the danger of new offences of the same nature is particularly imminent, and other measures have proved to be manifestly inexpedient.
+In assessing the danger of repetition, weight shall be given to the offence committed viewed in particular in conjunction with the offender's other conduct, medical history, current mental state and relationship to intoxicants.
+Transfer to compulsory mental health care may be imposed also when the state of lack of criminal responsibility has led to the offender being under a mistake of fact, cf. § 25, or to the offender otherwise being in a state that is not compatible with having intent.
+@@ 5 § 63
+# Conditions for sentencing to compulsory care for persons with a severe intellectual disability, etc.
+On conditions as mentioned in § 62, a person who is not criminally responsible under § 20 second to fourth paragraphs may be sentenced to compulsory care.
+Compulsory care shall be served in a specialist unit within the specialist health service that is designed for the purpose. When regard for the convicted person so indicates and security considerations do not weigh against it, the specialist unit may, under further regulations issued by the King, enter into an agreement on the implementation of the care outside the specialist unit.
+The convicted person may be held back against his or her will and be brought back in the event of absconding, if necessary by force and with assistance from a public authority. The specialist unit has the overall responsibility for the implementation of compulsory care, also when the special sanction is implemented outside the specialist unit.
+@@ 6 § 64
+# Further rules on the implementation of compulsory care
+In the implementation of a judgment on compulsory care, the following provisions of the Mental Health Care Act apply correspondingly as far as they are appropriate:
+a. chapter 1, chapter 4 with the exception of §§ 4-5 second paragraph, 4-9 and 4-10, and chapter 6 with regulations when the special sanction is implemented in the specialist unit. The provision in § 4-4 second paragraph second sentence nevertheless applies only to the extent laid down in regulations issued by the King;
+b. chapter 1 and chapter 6 when the special sanction is implemented outside the specialist unit.
+The King may issue regulations providing that chapter 9 of the Health and Care Services Act shall apply correspondingly. The King may issue special rules on the procedure.
+The King issues regulations with further provisions on the implementation of compulsory care, including provisions on which decisions may be reviewed under the rules in chapter 36 of the Dispute Act.
+@@ 7 § 65
+# Termination of the sanctions
+Compulsory mental health care under § 62 and compulsory care under § 63 may only be maintained when the condition concerning danger of repetition in § 62 is still met.
+The convicted person, his or her closest relative and the person professionally responsible at the institution that has the responsibility for the treatment of the convicted person may petition for termination of the sanction. Who is the closest relative of the convicted person is decided under § 1-3 first paragraph letter b of the Patients' and Users' Rights Act. The prosecuting authority brings the case before the district court, which makes the decision by judgment. The hearing of the case shall be expedited.
+Termination of the sanction may not be petitioned for until 1 year after the transfer judgment or a judgment refusing termination is final. In the case of a special sanction imposed on the basis of offences as mentioned in § 62 second paragraph, termination may not be petitioned for until six months after the transfer judgment or a judgment refusing termination is final.
+The prosecuting authority may at any time decide to terminate the sanction. No later than 3 years after the last final and enforceable judgment, the prosecuting authority shall either decide to terminate the sanction or bring the case before the district court, which decides by judgment whether the sanction shall be maintained. A special sanction imposed on the basis of offences as mentioned in § 62 second paragraph shall terminate no later than three years after the transfer judgment.
+If a person on whom a special sanction has been imposed is expelled and leaves the realm, the special sanction ceases temporarily. If the person concerned returns to the realm, the prosecuting authority shall decide whether the sanction shall be maintained or terminate. If the prosecuting authority decides that it be maintained and more than three years have passed since the last final and enforceable judgment, the prosecuting authority shall bring the case before the district court, cf. the fourth paragraph.
+@@ 8 § 66
+# Combination of confiscation with penalties and other criminal sanctions
+Confiscation under this chapter may be imposed alone or together with a penalty or other criminal sanctions.
+@@ 9 § 67
+# Confiscation of proceeds
+Proceeds of a criminal act shall be confiscated. Instead of the proceeds, all or part of the value of the proceeds may be confiscated. Confiscation is carried out even if the offender lacked capacity for guilt under § 20, or did not show guilt. Liability under this provision may be reduced or lapse to the extent that confiscation will be clearly unreasonable.
+Also regarded as proceeds are assets that take the place of proceeds, and the return on and other benefits of proceeds. Expenses are not deducted. If the size of the proceeds cannot be established, the amount is determined on a discretionary basis.
+The court – or the prosecuting authority in an optional penalty writ concerning confiscation – may determine that the amount confiscated shall be reduced by an amount that corresponds to compensation which the offender or a person liable for the damage has paid to the injured party, and which wholly or partly corresponds to the proceeds. The same applies when the offender has fulfilled an obligation to which the criminal prosecution relates.
+In the case of confiscation of value, cf. the first paragraph second sentence, it may be decided that the asset serves as security for the amount confiscated.
+@@ 10 § 68
+# Extended confiscation
+Extended confiscation means confiscation of proceeds from criminal acts without it being shown which criminal act the proceeds derive from.
+Extended confiscation may be carried out when the offender is found guilty of a criminal act that by its nature may give considerable proceeds, and the offender has committed
+a. one or more criminal acts that together may lead to a penalty of imprisonment for 6 years or more,
+b. at least one criminal act that may lead to a penalty of imprisonment for 2 years or more, and the offender has, in the last 5 years before the act was committed, had a penalty imposed for an act of such a nature that it may give considerable proceeds, or
+c. an attempt at an act as mentioned in letter a or b.
+An increase of the penalty range under § 79 letters b and c is not taken into consideration.
+In assessing whether extended confiscation shall be carried out, particular weight shall be given to the likelihood that the offender's assets have been acquired through criminal activity.
+In the case of extended confiscation, one, several or all of the offender's assets may be confiscated if the offender does not show on a balance of probabilities that the assets have been acquired in a lawful manner. Instead of confiscation of the asset, all or part of the value of the asset may be confiscated. In the case of such confiscation of value, it may be decided that the asset serves as security for the amount confiscated.
+In the case of extended confiscation from the offender, the value of all assets belonging to the offender's present or former spouse may also be confiscated unless
+a. they were acquired before the marriage was entered into or after the marriage was dissolved,
+b. they were acquired at least 5 years before the criminal act that provides the basis for extended confiscation, or
+c. the offender shows on a balance of probabilities that the assets have been acquired in another manner than through criminal acts that the offender himself or herself has committed.
+When two persons live together permanently in a marriage-like relationship, this is equated with marriage.
+@@ 11 § 68a
+# Independent confiscation
+@@ 12 § 69
+# Confiscation of the product of, the object of and the instrument of a criminal act
+Things that
+a. have been produced by,
+b. have been the object of, or
+c. have been used or intended for use in
+a criminal act may be confiscated. Instead of the thing, all or part of the value of the thing may be confiscated. § 67 first paragraph third sentence and fourth paragraph apply correspondingly.
+Rights, claims and electronically stored information are also regarded as things.
+In deciding whether confiscation shall be carried out, and what scope the confiscation shall have, particular weight shall be given to whether confiscation is required out of regard for effective enforcement of the penal provision, and to whether it is proportionate. When proportionality is assessed, weight shall be given, among other things, to other sanctions that are imposed, and to the consequences for the person against whom the confiscation is directed.
+@@ 13 § 70
+# Preventive confiscation
+A thing may be confiscated when, because of the nature of the thing and the circumstances otherwise, there is an imminent danger that it will be made the object of or used in a criminal act. If the thing is suitable for use in bodily assaults, it is sufficient that there is a danger of such use. Confiscation of an information carrier, cf. § 76, may only be carried out when there is a danger of irreparable harm.
+Instead of confiscating the thing, measures may be ordered to prevent the thing from being used for violations of the law.
+§ 69 second paragraph applies correspondingly.
+Confiscation under the first paragraph may be carried out regardless of who is the owner.
+@@ 14 § 71
+# From whom confiscation may be made
+Confiscation of proceeds under § 67 is made from the person to whom the proceeds have accrued directly through the act. It shall be assumed that the proceeds have accrued to the offender, unless the offender shows on a balance of probabilities that they have accrued to another person.
+Extended confiscation under § 68 is made from the offender.
+Confiscation under § 69 is made from the offender or the person on whose behalf the offender acted. Confiscation as mentioned in § 69 first paragraph letter c, or of an amount that wholly or partly corresponds to the value of the thing, may alternatively be made from an owner who has understood or should have understood that the thing was to be used in a criminal act.
+Confiscation under § 70 is made from the person who possesses or owns the object.
+@@ 15 § 72
+# The relationship to acquirers
+If proceeds, cf. § 67, or things as mentioned in § 69, have after the time of the act been transferred by someone from whom confiscation may be made, what was transferred or its value may be confiscated from the recipient if the transfer was made as a gift or the recipient understood or should have understood the connection between what was transferred and a criminal act.
+If extended confiscation may be carried out under § 68, and the offender has transferred an asset to one of his or her closest relations, the asset or its value may be confiscated from the recipient if the prosecuting authority shows on a balance of probabilities that it was acquired by the offender having committed an offence. This nevertheless does not apply to assets that were transferred more than 5 years before the act that forms the basis for the confiscation was committed, or to assets that have been received for ordinary maintenance from a person who has a duty to provide such maintenance.
+If, in the confiscation from the offender, assets have been included that belong to someone as mentioned in § 68 fifth paragraph, and who meets his or her liability under this section, the offender's liability is reduced correspondingly. If the offender has met his or her liability under § 68 fourth paragraph, further payment by the offender leads to the recipient's liability being reduced correspondingly.
+The second paragraph applies correspondingly to a transfer to an undertaking if the offender
+a. alone or together with someone mentioned in the second paragraph, owns a substantial part of the undertaking,
+b. receives a considerable part of the undertaking's income, or
+c. by virtue of his or her position as a leader has substantial influence over it.
+The same applies to a right in the thing that has after the time of the act been created by someone from whom confiscation may be made, when the right has not been created by an execution lien, arrest or statutory charge.
+@@ 16 § 73
+# The relationship to holders of rights
+A right that is legally secured in an asset that is confiscated may be decided to have lapsed, wholly or partly, in relation to a holder of the right
+a. who has himself or herself committed the criminal act,
+b. on whose behalf the offender has acted, or
+c. who, when the right was legally secured in another manner than by an execution lien, arrest or statutory charge, understood or should have understood that the thing was to be used in a criminal act, or that it could be confiscated.
+§ 67 first paragraph third sentence applies correspondingly.
+@@ 17 § 74
+# Common rules on confiscation of proceeds and things that do not belong to the offender
+If confiscation is claimed of proceeds, cf. §§ 67 and 68, or things, cf. §§ 69 and 70, that do not belong to the offender, the claim is brought against the owner or the holder of the right. The same applies when confiscation is claimed of the value of things that have been seized, or that have been exempted from seizure against the provision of security.
+If the owner or the holder of the right is unknown or has no known place of residence in Norway, confiscation of seized proceeds or things may be carried out in a case against the offender or the person who was the possessor at the time of the seizure, provided that this is found reasonable out of regard for the owner. The same applies when confiscation is claimed of the value of a thing that has been seized, or that has been exempted from seizure against the provision of security. The owner shall as far as possible be given notice of the case.
+If neither the offender nor the possessor has a known place of residence in Norway, the district court may decide on confiscation on the conditions mentioned in the second paragraph, without anyone being made a defendant.
+These rules apply correspondingly to confiscation of rights under § 72 fifth paragraph and § 73.
+@@ 18 § 75
+# In whose favour confiscation may be made
+Confiscation is made in favour of the Treasury when nothing else has been decided.
+In the judgment or by a later order of the district court that decided the question of confiscation, the court may decide that what has been confiscated shall be used to cover claims for compensation from the injured party.
+The Ministry may decide that what has been confiscated shall be shared between the Norwegian state and one or more other states. In making the decision, weight shall be given, among other things, to which expenses have been incurred in the states, and in which countries harmful effects have arisen and proceeds have been obtained. Sharing under this paragraph may not lead to a reduction in the coverage of the injured party's claim for compensation under the second paragraph.
+@@ 19 § 76
+# Special rules for confiscation of an information carrier
+In this provision, information carrier means printed matter or anything else that conveys written, visual, auditory or electronically stored information.
+In the case of confiscation of an information carrier, it shall be stated which parts of the content justify the confiscation. The person who must tolerate the confiscation may, against covering the expenses, demand to be given a copy of the part of the content that is not covered by the confiscation.
+If the offender is not the holder of the rights to an information carrier on a computer system that is claimed confiscated, the claim is directed against the provider of the computer system. The provider may be ordered to block the offender's access to the information carrier and to delete content that belongs to the offender. If the offender is the holder of the rights to the information carrier, the provider may be ordered to block access to the information carrier and to delete the content.
+@@ 20 § 77
+# Aggravating circumstances
+In sentencing, it shall in particular be taken into consideration as aggravating that the offence:
+a. was committed by means or methods that are particularly dangerous or have a great potential for harm,
+b. has put human life or health in danger or caused loss of welfare,
+c. was intended to have a substantially more serious result or this could easily have been the consequence,
+d. was committed in a particularly ruthless manner,
+e. is part of a planned or organised activity,
+f. was committed by several persons acting together,
+g. was perpetrated by the offender having exploited or led astray young persons, persons in a very difficult life situation, who have an intellectual disability or are in a relationship of dependence to the offender,
+h. has affected persons who are defenceless or particularly exposed to offences,
+i. has its background in other people's religion or belief, skin colour, national or ethnic origin, sexual orientation, gender identity or gender expression, functional ability or other circumstances that offend against groups with a particular need for protection,
+j. was committed in public service or was perpetrated by breach of a special trust,
+k. was committed by someone who has previously had a criminal sanction imposed for similar acts or other acts that are of significance to the case,
+l. was committed in the presence of children under the age of 15.
+@@ 21 § 78
+# Mitigating circumstances
+In sentencing, it shall in particular be taken into consideration as mitigating that:
+a. there is a situation or state as mentioned in § 80 letter b, c, d, e, h or i,
+b. the offender has prevented, repaired or limited the harm or the loss of welfare caused by the offence, or tried to do so,
+c. the offence was to a considerable degree occasioned by the circumstances of the injured party,
+d. the offender at the time of the act had a reduced understanding of reality because of an abnormal state of mind, a mild intellectual disability, a disturbance of consciousness or a strong emotional agitation,
+e. a long time has passed since the offence, or the processing of the case has taken a longer time than is reasonable in view of the nature of the offence, without the offender being to blame for this,
+f. the offender has made an unreserved confession, or contributed to a substantial degree to the solving of other offences,
+g. the offender is himself or herself severely affected by the offence, or the criminal sanction will be a heavy burden because of old age, illness or other circumstances,
+h. there are good prospects of rehabilitation,
+i. the offender was under the age of 18 at the time of the act.
+@@ 22 § 79
+# Determination of a penalty beyond the maximum penalty (several offences, repetition, organised crime)
+If one or more of the situations in letters a to c exist, the sentence of imprisonment may be increased up to double, but not in any case by more than 6 years and never beyond 21 years, and for persons who were under the age of 18 at the time of the act, not beyond 15 years:
+a. when an offender has by one or more acts committed several offences, and a joint penalty is to be imposed. The increase of the sentence of imprisonment is calculated from the maximum penalty in the strictest penal provision. The penalty under this letter may never be longer than the sum of the maximum penalties. An increase of the maximum penalty under this letter is only of significance in relation to statutory provisions which have provided that the increased maximum penalty shall be given legal effect.
+b. when a previously convicted person has again committed a criminal act of the same nature as one he or she has previously been convicted of in this realm or abroad, unless the penal provision itself provides otherwise. An increase of the maximum penalty under this letter is only of significance in relation to statutory provisions which have provided that the increased maximum penalty shall be given legal effect.
+The first paragraph of this letter applies only when the convicted person had reached the age of 18 at the time of the previous criminal act, and has committed the new act after the penalty for the previous act has been wholly or partly executed. If the new criminal act has a penalty range of more than 1 year, the first paragraph does not apply if the new act was committed later than 6 years after the execution of the previous penalty was completed, when nothing else is provided. If the new criminal act has a penalty range of 1 year or less, no more than 2 years may have passed since the execution was completed.
+c. when a criminal act has been carried out as part of the activities of an organised criminal group.
+Organised criminal group means a cooperation between three or more persons which has as a main purpose to commit an act that may be punished by imprisonment for at least 3 years, or which entails that a not insignificant part of the activities consists of committing such acts.
+An increase of the maximum penalty under this letter applies in relation to statutory provisions that give the penalty range legal effect, when nothing else is provided.
+@@ 23 § 80
+# Determination of a penalty below the minimum penalty or of a milder type of penalty
+The penalty may be set below the minimum penalty in the penal provision or to a milder type of penalty when the offender
+a. 1. without knowing that he or she is a suspect, has to a substantial degree prevented or repaired the harm from the offence, or
+2. has made an unreserved confession,
+b. is convicted of an attempt,
+c. 1. has acted because of a relationship of dependence to another participant, or
+2. has participated only to a small degree,
+d. has exceeded the limits of
+1. necessity (cf. § 17),
+2. self-defence (cf. § 18), or
+3. self-help (cf. § 19),
+e. has acted in justified anger, under coercion or under imminent danger,
+f. at the time of the act has a considerably impaired understanding of reality because of a strongly abnormal state of mind, intellectual disability or a disturbance of consciousness, but is not without criminal responsibility under § 20 second paragraph,
+g. has acted under self-induced intoxication or in a self-induced state of lack of criminal responsibility under § 20 fourth paragraph, and there are especially mitigating circumstances,
+h. at the time of the act is under the age of 18, or
+i. has acted in negligent ignorance of the law in the case of violations of penal provisions that require intent or gross negligence.
+@@ 24 § 81
+# Circumstances that may lead to exemption from penalty
+The court may acquit a person who
+a. without knowing that he or she is a suspect, has to a substantial degree prevented or repaired the harm from an offence that may be punished by a fine, or
+b. has exceeded the limits of
+1. necessity (cf. § 17),
+2. self-defence (cf. § 18), or
+3. self-help (cf. § 19),
+and special reasons indicate acquittal.
+@@ 25 § 82
+# Subsequent judgment
+In the case of a conviction for matters committed before the judgment in another case, a supplementary judgment is given for these matters when all the matters could have been adjudicated at the same time. § 31 second paragraph and third paragraph second and third sentences do not apply.
+In sentencing, § 79 applies correspondingly. Account shall be taken of what an appropriate penalty would have been if the matters had been adjudicated at the same time, and the total penalty must not be stricter than if all the matters had been adjudicated at the same time.
+In the case of a conviction for matters committed partly before and partly after the judgment in another case, a joint judgment is as a general rule given for all the matters. The second paragraph second sentence applies correspondingly to the matters that were committed prior to the first judgment.
+When there is reason to do so, a joint judgment may also be given in other cases. The second paragraph applies correspondingly.
+If a joint judgment is given that covers a previous judgment imposing a penalty that has been wholly or partly executed, a deduction is given for the penalty served.
+It shall be evident from the judgment whether it is a supplementary judgment or a joint judgment.
+@@ 26 § 83
+# Deduction for time in custody
+The time during which the person charged has been deprived of liberty in connection with the case is deducted from the penalty under the rules in this section. This also applies to deprivation of liberty abroad or in connection with matters in the case of which the person charged is acquitted, or which have been dropped.
+A deduction of 1 day is given for the number of commenced 24-hour periods that the deprivation of liberty has lasted beyond 4 hours, calculated from the time of the arrest. In the case of deprivation of liberty in complete isolation beyond 4 hours, a further deduction shall be given that corresponds to 1 day for each commenced period of 2 days that the convicted person has been subject to complete isolation. The deduction for time in custody is determined in the judgment or in the optional penalty writ. Even if the deprivation of liberty has lasted somewhat shorter than the penalty determined, the penalty may be deemed to have been served in full.
+When a partly suspended sentence of imprisonment is imposed, the deduction for time in custody is given first in the unsuspended part of the penalty.
+When a sentence of imprisonment and a fine are imposed, the deduction for time in custody is given first in the sentence of imprisonment.
+When preventive detention is imposed, the deduction for time in custody is given in full both in the minimum period and in the time frame.
+When a fine is imposed, the deduction for time in custody is given in the alternative sentence of imprisonment at the same time as the fine is reduced proportionately.
+When a community sentence is imposed, the deduction for time in custody is given in the alternative sentence of imprisonment at the same time as the number of hours of community sentence and the implementation period are reduced proportionately. If a community sentence is imposed together with an unsuspended sentence of imprisonment, the deduction is made first in the sentence of imprisonment.
+When a youth sentence is imposed, the deduction for time in custody is given in the alternative sentence of imprisonment. If a youth sentence is imposed together with an unsuspended sentence of imprisonment, the deduction is made first in the sentence of imprisonment.
+In the case of deferment of sentencing, it shall be noted in the judgment whether the person charged has been subjected to deprivation of liberty in connection with the case and, if so, for how long.
+@@ 27 § 84
+# Deduction for an executed criminal sanction imposed abroad
+An executed criminal sanction imposed abroad for an act that is also adjudicated in Norway shall as far as possible be deducted in the Norwegian judgment.
+@@ 28 § 85
+# Cessation of criminal liability through limitation
+An act may not be punished when limitation has occurred under §§ 86 to 89.
+@@ 29 § 86
+# The limitation period
+The period for limitation of criminal liability is
+a. 2 years when the highest statutory penalty is a fine or imprisonment for up to 1 year,
+b. 5 years when the highest statutory penalty is imprisonment for up to 3 years,
+c. 10 years when the highest statutory penalty is imprisonment for up to 10 years,
+d. 15 years when the highest statutory penalty is imprisonment for up to 15 years,
+e. 25 years when the highest statutory penalty is imprisonment for up to 21 years.
+In calculating the period, it is of no significance that another penalty may be imposed in addition to a fine or a sentence of imprisonment.
+If someone has in the same act committed several offences that under the first paragraph would become time-barred at different times, the longest period applies to all the offences.
+@@ 30 § 87
+# The starting point of the limitation period
+The period for limitation of criminal liability is calculated from the day the criminal matter ceased. In the case of violation of §§ 253, 257, 270, 282, 284, 299, 302 or 304, the period shall nevertheless be calculated from the day the aggrieved person reaches the age of 18. The same applies to breach of the duty under § 196 to avert offences as mentioned in §§ 282, 284, 299 or 303.
+When criminal liability depends on or is affected by an effect that has occurred, the period is calculated only from the day the effect occurred.
+If the criminal act was perpetrated on a Norwegian ship outside the realm, the period is calculated from the day the ship came to a Norwegian port. The starting point of the period may nevertheless not be postponed by more than 1 year under this paragraph.
+@@ 31 § 88
+# Interruption of the limitation period
+The period under § 86 is interrupted when the suspect acquires the status of a person charged, cf. § 82 of the Criminal Procedure Act. If the charge is made by the issue of an out-of-court statement or of an optional penalty writ, the period is interrupted when the person charged is notified of the charge. For such notification, § 146 second paragraph of the Courts of Justice Act applies correspondingly.
+The interruption of the period loses its effect when the prosecution is discontinued without the decision being reversed by a superior prosecuting authority within the time limit in § 75 second paragraph of the Criminal Procedure Act. The same applies when the prosecution is stopped indefinitely. In calculating whether limitation has occurred, the time of prosecution shall be included. This nevertheless does not apply if the prosecution has been stopped because the person charged has evaded prosecution.
+@@ 32 § 89
+# Limitation of criminal liability for undertakings
+The period for limitation of the criminal liability of undertakings is calculated on the basis of the penalty range for individuals in the penal provision that has been violated.
+If the period is interrupted in relation to someone who has acted on behalf of an undertaking, the interruption also applies in relation to the undertaking.
+@@ 33 § 90
+# Suspension of limitation during bankruptcy and debt negotiations
+The limitation period for violation of §§ 392 to 394 and chapter 31 on the protection of creditors does not run during bankruptcy or statutory debt negotiations. The period may nevertheless not be extended by more than 5 years under this section.
+@@ 34 § 91
+# Criminal liability that is not subject to limitation
+Criminal liability for genocide, crimes against humanity, war crimes and terrorist acts is not subject to limitation if the acts may be punished by imprisonment for 15 years or more. Criminal liability for completed violations of §§ 275, 291 second paragraph, 293, 299 and 302 is not subject to limitation. Nor is criminal liability for violations of §§ 175, 175 b and 355 a subject to limitation, provided that a resulting death is part of the assessment of whether the offence is gross.
+If someone has in the same act committed several offences of which one is not subject to limitation under the first paragraph, none of the offences is subject to limitation.
+@@ 35 § 92
+# The limitation period for liability to confiscation
+For limitation of liability to confiscation, the limitation periods in § 86 apply, but the period shall not be shorter than 5 years. For confiscation under §§ 67 and 68, the period shall not be shorter than 10 years.
+@@ 36 § 93
+# The limitation period for custodial sentences, community sentences and youth sentences imposed
+A sentence of imprisonment imposed lapses through limitation after the following periods:
+a. 5 years for imprisonment for up to 1 year,
+b. 10 years for imprisonment for more than 1 year and up to 4 years,
+c. 15 years for imprisonment for more than 4 years and up to 8 years,
+d. 20 years for imprisonment for more than 8 years and up to 20 years,
+e. 30 years for imprisonment for more than 20 years.
+If execution of a sentence of imprisonment has been partly deferred under § 34 first paragraph first sentence, the period is calculated separately for the suspended and the unsuspended part of the penalty.
+Preventive detention imposed becomes time-barred under the rules in the first paragraph on the basis of the maximum period determined which the detention must not exceed, cf. § 43 first paragraph first and second sentences.
+A community sentence imposed becomes time-barred under the rules in the first paragraph on the basis of the alternative sentence of imprisonment that has been determined, cf. § 49 first paragraph letter b.
+In the case of release on probation from a custodial sentence, the period for the remaining sentence is calculated on the basis of the remaining time of the sentence. The same applies when the execution is interrupted in another manner and in the case of an interrupted community sentence.
+A youth sentence imposed becomes time-barred under the rules in the first paragraph on the basis of the alternative sentence of imprisonment that has been determined, cf. § 52 b first paragraph letter b. The rules in the fifth paragraph apply correspondingly as far as they are appropriate.
+@@ 37 § 94
+# The starting point of the limitation period under § 93
+The limitation period for a custodial sentence imposed is calculated from the day the judgment is final.
+No limitation period runs as long as the execution cannot be put into effect because the convicted person is serving another deprivation of liberty pursuant to a judgment or a community sentence.
+If a decision has been made on recommittal to serve the remaining sentence after a release on probation, the limitation period for the remaining sentence is calculated from the day the decision on recommittal is final. If the execution is interrupted in another manner than by release on probation, the period is calculated from the interruption.
+The limitation period for a community sentence is calculated from the day the judgment is final. The second paragraph and the third paragraph second sentence apply correspondingly. The same applies to § 97 third paragraph.
+If deferment of the execution of the penalty has been granted by a suspended sentence or a pardon, no limitation period runs during the probation period.
+@@ 38 § 95
+# Interruption of the limitation period under § 93
+The period under § 93 is interrupted when execution of the penalty is commenced, or when the convicted person is arrested to secure the execution.
+@@ 39 § 96
+# Penalties imposed that are not subject to limitation
+A penalty imposed for violations as mentioned in § 91 is not subject to limitation.
+@@ 40 § 97
+# Limitation of a fine imposed
+A fine imposed lapses 10 years after the optional penalty writ or the judgment became final.
+Limitation of the fine is of no significance for an execution lien or other security that was created before the expiry of the period.
+A sentence of imprisonment imposed under § 55 lapses when execution of the penalty has not been commenced within 5 years after the judgment is final. No limitation period runs as long as the execution cannot be put into effect because the convicted person is serving another deprivation of liberty pursuant to a judgment or a community sentence.
+@@ 41 § 98
+# Limitation of a special sanction imposed on persons who are not criminally responsible
+A special sanction imposed on persons who are not criminally responsible, cf. §§ 62 and 63, lapses through limitation after 20 years. The rules in §§ 94 and 95 apply correspondingly as far as they are appropriate.
+@@ 42 § 99
+# Limitation of confiscation imposed
+Confiscation imposed lapses 5 years after the optional penalty writ or the judgment became final. For confiscation of proceeds, including confiscation under § 68, the period is nevertheless 10 years.
+Limitation of the confiscation is of no significance for an execution lien or other security that was created before the expiry of the period. A confiscation claim that has been decided to be covered by an attachment of earnings before limitation occurs may participate in the attachment for a further two years.
+@@ 43 § 100
+# Lapse of criminal liability and liability to confiscation, etc. on the death of the guilty or liable person
+Criminal liability lapses on the death of the guilty person.
+Liability to confiscation lapses on the death of the liable person. If it concerns confiscation of proceeds, including confiscation under § 68 and § 72 second paragraph, a case may nevertheless be brought, and confiscation imposed may be executed if this is decided by order of the court that adjudicated the case at first instance, or of the district court under which the case falls under § 12 of the Criminal Procedure Act when the confiscation was accepted by an optional penalty writ. The court may decide on confiscation of an amount instead of a thing.
+@@ 44 § 101
+# Genocide
+A person is punished for genocide who, with the purpose of wholly or partly destroying a national, ethnic, racial or religious group,
+a. kills one or more members of the group,
+b. causes considerable harm to the body or health of one or more members of the group,
+c. subjects one or more members of the group to living conditions that are aimed at physically destroying the group, wholly or partly,
+d. implements measures against one or more members of the group that are aimed at preventing births within the group, or
+e. by force transfers one or more children from the group to another group.
+For a penalty for complicity, intent with regard to the principal perpetrator's purpose of destruction is sufficient.
+The penalty for genocide is imprisonment for up to 30 years.
+@@ 45 § 102
+# Crime against humanity
+A person is punished for a crime against humanity who, as part of a widespread or systematic attack directed against a civilian population,
+a. kills a person,
+b. exterminates a population wholly or partly, including subjecting it or parts of it to living conditions that are aimed at exterminating the population wholly or partly,
+c. enslaves a person,
+d. deports or forcibly transfers a population contrary to international law,
+e. imprisons or in another serious manner deprives a person of liberty contrary to fundamental rules of international law,
+f. tortures a person in his or her custody or control by causing serious mental or physical pain,
+g. subjects a person to rape, sexual slavery or enforced prostitution, forced pregnancy, enforced sterilisation or other correspondingly gross sexual violence,
+h. subjects an identifiable group to persecution by depriving one or more members of the group of fundamental human rights on political, racial, national, ethnic, cultural, religious, gender-based or other grounds contrary to international law,
+i. on behalf of, or with the consent, support or permission of, a state or a political organisation contributes to a person disappearing involuntarily, with the intent to remove the person concerned from the protection of the law for a prolonged period,
+j. within the framework of an institutionalised regime based on one racial group's systematic oppression of and domination over one or more other racial groups, commits a crime of apartheid by carrying out inhuman acts of the same or a similar nature as those covered by this section for the purpose of maintaining the regime, or
+k. commits another inhuman act of a similar nature that causes great suffering or serious harm to body or health.
+The penalty for a crime against humanity is imprisonment for up to 30 years.
+@@ 46 § 103
+# War crime against persons
+A person is punished for a war crime who, in connection with an armed conflict,
+a. kills a protected person,
+b. inflicts great suffering or considerable harm to body or health on a protected person, in particular by torture or other cruel or inhuman treatment,
+c. enslaves a protected person,
+d. subjects a protected person to rape, sexual slavery, enforced prostitution, forced pregnancy, enforced sterilisation or other correspondingly gross sexual violence,
+e. takes a protected person as a hostage,
+f. conscripts or enlists children under the age of 18 into armed forces or uses them actively to participate in the hostilities,
+g. subjects a protected person to a medical or scientific experiment that is not carried out in the person's interest and that entails serious danger to the person's life or health,
+h. contrary to international law deports or forcibly transfers a protected person from an area where the person is lawfully staying or unlawfully confines a protected person,
+i. imposes or implements a penalty against a protected person without the person first having received a fair trial in accordance with international law,
+j. grossly violates a protected person's dignity by humiliating or degrading treatment, or
+k. injures a combatant who has surrendered or is incapable of fighting.
+In an international armed conflict, a person is also punished who
+a. transfers a part of his or her own civilian population to an occupied territory,
+b. forces a national of the opposing party to participate in acts of war against his or her own country, or
+c. forces a protected person to serve in the armed forces of a hostile power.
+A protected person is a person who does not, or no longer, takes an active part in the hostilities, or who is otherwise protected under international law.
+The penalty for a war crime against persons is imprisonment for up to 15 years, but up to 30 years in the cases mentioned in the first paragraph letters a to e or otherwise if the crime is gross. In deciding whether the crime is gross, weight shall be given, among other things, to its potential for harm and harmful effects, and to whether it was committed as part of a plan or objective for, or as part of an extensive perpetration of, such crimes.
+@@ 47 § 104
+# War crime against property and civil rights
+A person is convicted of a war crime who, in connection with an armed conflict,
+a. plunders,
+b. on a large scale destroys, seizes or confiscates property without this being strictly necessary out of regard for the conduct of the war, or
+c. declares the civil rights of the nationals of the opposing party, or their opportunity to have these tried before the courts, abolished or temporarily suspended.
+A war crime against property or civil rights is punished by imprisonment for up to 10 years, but up to 30 years when the crime is gross, cf. § 103 fourth paragraph second sentence.
+@@ 48 § 105
+# War crime against humanitarian efforts or distinctive emblems
+A person is punished for a war crime who, in connection with an armed conflict,
+a. directs an attack against personnel, installations, materiel, units or vehicles that are involved in humanitarian relief work or peacekeeping operations in accordance with the Charter of the United Nations, as far as these are entitled to the protection under international law of civilian persons or property,
+b. directs an attack against personnel, buildings, materiel, medical units or transports that under international law have the right to use one of the specially protected distinctive emblems of the Geneva Conventions and the additional protocols or another method of identification showing that they are protected under the Geneva Conventions, or
+c. misuses a flag of truce, the flag of the enemy or of the United Nations, military insignia or uniforms, or misuses the specially protected distinctive emblems as mentioned in letter b, so that someone dies or considerable harm is inflicted on someone.
+The penalty for a war crime against humanitarian efforts or distinctive emblems is imprisonment for up to 10 years, but up to 30 years in the cases mentioned in letter c and otherwise when the crime is gross, cf. § 103 fourth paragraph second sentence.
+@@ 49 § 106
+# War crime through the use of prohibited methods of warfare
+A person is punished for a war crime who, in connection with an armed conflict,
+a. directs an attack against the civilian population as such or individual civilians who do not take part in the hostilities,
+b. uses starvation of civilians as a method of warfare by depriving them of, withholding from them or denying them access to food or objects that are indispensable for their survival, or contrary to international law prevents relief supplies,
+c. launches an attack in the knowledge that such an attack will cause loss of civilian persons' lives, injury to civilian persons, damage to civilian objects or damage to the natural environment that will be excessive in relation to the anticipated concrete and direct overall military advantage,
+d. uses the presence of a protected person to achieve that certain places, areas or armed forces cannot be made the object of military operations,
+e. directs an attack against towns, places, settlements or buildings that are not defended and that do not constitute military targets, or against demilitarised zones,
+f. directs an attack against buildings that are dedicated to religion, education, art, science or charitable purposes, against historic monuments, cultural monuments, hospitals and places where the sick and wounded are collected or against other civilian objects that do not constitute military targets,
+g. by leading someone to believe that they have a right to protection or a duty to give protection under international law and with the purpose of betraying this trust, kills or wounds someone who belongs to the nationals or armed forces of the opposing party, or
+h. declares or threatens that no quarter will be given.
+The penalty for a war crime through the use of prohibited methods of warfare is imprisonment for up to 15 years, but up to 30 years where the crime includes the intentional killing of a civilian or another protected person or otherwise if the crime is gross, cf. § 103 fourth paragraph second sentence.
+@@ 50 § 107
+# War crime through the use of prohibited means of warfare
+A person is punished for a war crime who, in connection with an armed conflict,
+a. uses poison or poisonous weapons,
+b. uses biological or chemical weapons,
+c. uses bullets that easily expand or flatten in the human body, or
+d. uses another means of warfare that is contrary to international law.
+The penalty for a war crime through the use of prohibited means of warfare is imprisonment for up to 15 years, but up to 30 years where the crime includes the intentional killing of a civilian or another protected person or otherwise if the crime is gross, cf. § 103 fourth paragraph second sentence.
+@@ 51 § 108
+# Conspiracy to commit and incitement to genocide, crime against humanity and war crime
+A person who enters into a conspiracy with someone to commit an offence as mentioned in §§ 101 to 107 is punished by imprisonment for up to 10 years. The same applies to a person who directly and publicly incites someone to commit such an offence.

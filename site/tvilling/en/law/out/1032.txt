@@ -1,0 +1,600 @@
+@@ 0
+Production subsidies in agriculture
+@@ 1
+Agricultural undertakings engaged in livestock and/or crop production may apply for production and relief worker subsidies.
+@@ 2
+Reporting of milk after local processing
+@@ 3
+The reporting applies to processing undertakings that receive milk directly from the producer, use it for local processing and sell the products locally.
+@@ 4
+Reimbursement of the municipality's expenses for the hunting proficiency test
+@@ 5
+The Norwegian Agriculture Agency reimburses the municipality's expenses for the hunting proficiency test annually and in arrears.
+@@ 6
+Used in connection with applications for subsidies for siida shares and reinlag (reindeer herding associations), in connection with submitting the annual reindeer husbandry report to the county governor, and to make changes to the members of the siida share during the year.
+@@ 7
+Consent to the sale and transfer of a basic milk quota
+@@ 8
+The service is used to give consent to the sale and transfer of a basic milk quota. Consent is required from co-owners and from holders of charges securing money claims on the property to which the basic quota belongs.
+@@ 9
+The Forest Trust Fund and timber harvesting
+@@ 10
+The buyer of timber shall, at the first sale of the timber, report the volume and the sales value, as well as what has been paid into the Forest Trust Fund.
+@@ 11
+Here the forest owner can enter claims for payment from their Forest Trust Fund account to cover investments in silviculture.
+@@ 12
+Incentive grants for veterinary coverage
+@@ 13
+Municipalities in districts where the business base for animal health personnel is weak may apply for incentive grants for measures that help to ensure satisfactory access to services from animal health personnel.
+@@ 14
+Electricity support for agricultural undertakings, greenhouses and irrigation associations
+@@ 15
+The scheme is relevant to, among others, agricultural undertakings that meet the conditions for receiving production subsidies and/or relief worker subsidies.
+@@ 16
+Electricity support for greenhouses and irrigation associations
+@@ 17
+The scheme is relevant to greenhouses and irrigation associations that meet the conditions for receiving production subsidies and/or relief worker subsidies.
+@@ 18
+Application for natural damage compensation
+@@ 19
+State natural damage compensation applies only to damage to objects that cannot be insured through ordinary insurance.
+@@ 20
+Application for a regional environmental subsidy
+@@ 21
+All agricultural undertakings may apply for subsidies to carry out environmental measures on their own farm or on rented land.
+@@ 22
+Application for subsidies for organised grazing
+@@ 23
+Agricultural undertakings that put animals out to graze can organise themselves in grazing associations and cooperate on supervision, gathering and other joint measures connected with grazing on outlying land.
+@@ 24
+Valuation for natural damage compensation
+@@ 25
+Valuers who are to carry out valuation assignments from the Norwegian Agriculture Agency must register here.
+@@ 26
+Field-based subsidies etc. for selected areas in Northern Norway
+@@ 27
+The trial scheme for field-based subsidies etc. for selected areas in Northern Norway applies to the application year 2025.
+@@ 28
+Subsidies for delivering livestock manure to biogas plants
+@@ 29
+Used to apply for subsidies for delivering livestock manure to biogas plants.
+@@ 30
+Grants for CWD measures
+@@ 31
+Used to apply for grants to cover the extraordinary expenses that grazing and gathering associations have had as a result of measures against chronic wasting disease (CWD).
+@@ 32
+Grants to cover the costs of relief workers in the event of one's own or a child's illness, pregnancy, birth, adoption or taking over the care of a child, and in the event of death.
+@@ 33
+Grants for the drainage of agricultural land
+@@ 34
+You shall use the service to apply for grants for the drainage of agricultural land. You shall also use the service to request payment of the grant after the drainage has been carried out.
+@@ 35
+Grants for genetic resource measures
+@@ 36
+You must use this service to apply for grants and send payment requests for the scheme Grants for genetic resource measures – livestock, plants and forest trees.
+@@ 37
+Grants for investments in summer mountain farms with milk production
+@@ 38
+Undertakings that are registered in the Central Coordinating Register for Legal Entities and are engaged in milk production may apply for grants for measures on the summer mountain farm that are suited to securing milk production there for at least ten years.
+@@ 39
+Grants for climate advice
+@@ 40
+You can apply for a grant after you have received approved climate advice for your agricultural production and have drawn up a climate action plan in cooperation with a climate adviser.
+@@ 41
+Grants for agricultural substitute worker services
+@@ 42
+Relief worker associations may apply for grants for agricultural substitute worker services.
+@@ 43
+Subsidies for food grain
+@@ 44
+Food grain subsidies may be granted to undertakings that use Norwegian-produced grain in the manufacture of flour or other cereal products used for food.
+@@ 45
+Grants for the project Klimasmart Landbruk
+@@ 46
+This service is used by Landbrukets Klimaselskap SA to apply for grants, request payment and report from the project Klimasmart Landbruk.
+@@ 47
+Grants for the project MetanHUB
+@@ 48
+This service is used by Tine SA to apply for grants, request payment and report from the project MetanHUB.
+@@ 49
+Grants for reindeer grazing districts and reinlag (reindeer herding associations)
+@@ 50
+The grant shall contribute to the development of reindeer husbandry in a sustainable direction, allocations for emergency preparedness, various administrative schemes, work on health, safety and the environment, and relief workers for holidays and leisure time.
+@@ 51
+Grants for reindeer husbandry facilities
+@@ 52
+The form is used by siida shares, siidas, reindeer grazing districts or reinlag (reindeer herding associations) that are to apply for grants for reindeer husbandry facilities.
+@@ 53
+Grants for special environmental measures in agriculture
+@@ 54
+Applies to grants for measures that promote the natural and cultural values of the agricultural cultural landscape and reduce pollution from agriculture.
+@@ 55
+Grants for measures to give children and young people a greater understanding of the use of outlying land resources
+@@ 56
+The grant scheme shall help to give children and young people a greater understanding of the sustainable use of outlying land resources.
+@@ 57
+Support for investment measures and/or planning and facilitation projects in grazing areas.
+@@ 58
+Grants for taking samples from fallen game to survey chronic wasting disease (CWD)
+@@ 59
+Here municipalities can apply to the Norwegian Agriculture Agency for grants for chronic wasting disease samples taken from fallen wild cervids.
+@@ 60
+Grants for wildlife measures
+@@ 61
+Those who have received grants for wildlife measures from the Norwegian Agriculture Agency in 2025 shall log in through this service to report and request payment of the grant.
+@@ 62
+Grants for production failure in crop production
+@@ 63
+You shall use this service when you are to apply for grants for substantial production failure.
+@@ 64
+Grants for production failure (notification)
+@@ 65
+You shall use this service when you are to notify the municipality that damage caused by climatic conditions has occurred or may occur.
+@@ 66
+Grants for failure in honey production
+@@ 67
+You shall use this service when you are to apply for grants for substantial failure in honey production due to climatic conditions.
+@@ 68
+Customs duty reductions on imports of agricultural goods
+@@ 69
+The service is for importers applying for customs duty reductions on agricultural goods, the drawing and sale of tariff quotas, and registration as an auction participant.
+@@ 70
+Selected cultural landscapes in agriculture
+@@ 71
+Grants for measures in Selected cultural landscapes shall help to safeguard values connected with landscape, biological diversity, cultural monuments and cultural environments, including ensuring long-term management and operation.
+@@ 72
+Organic agriculture – grants for national projects
+@@ 73
+You must use the application form to be able to apply for grants for national projects in organic agriculture.
+@@ 74
+Organic agriculture – earmarked funds
+@@ 75
+You shall use this service only to apply for earmarked funds from Organic agriculture, by agreement with the Norwegian Agriculture Agency.
+@@ 76
+Access to publish content on Tilskudd.no
+@@ 77
+Tilskudd.no provides an overview of government grants for non-profit and voluntary organisations.
+@@ 78
+DigiPlant - the Norwegian Food Safety Authority's service for plant imports
+@@ 79
+The Norwegian Food Safety Authority's service for digital phytosanitary certificates and notification of plant imports
+@@ 80
+The Norwegian Food Safety Authority's service for electronic record-keeping of plant protection products
+@@ 81
+The Norwegian Food Safety Authority's Export Solution
+@@ 82
+The Norwegian Food Safety Authority's Export Solution is a digital service where exporters and those applying on behalf of an exporter can register applications and have health certificates issued for goods that are to be exported from Norway.
+@@ 83
+The Norwegian Food Safety Authority's form services are a digital portal for submitting notifications, applications and registrations relating to food, animals and plants. Not all of the Norwegian Food Safety Authority's forms will be available here, so first look for information on Mattilsynet.no and in Altinn's form information.
+@@ 84
+Declaration of hazardous waste and radioactive waste.
+@@ 85
+The Product Register is the authorities' central register of hazardous chemical substances and products that are imported into and produced in Norway. Information on composition, area of use, product type, classification and more shall be submitted.
+@@ 86
+The individual service "Klimakvoteregisteret" (the emissions trading registry) confirms a person's authority to represent the company as an account representative in the emissions trading registry. The person given this right can initiate and approve transfers of allowances on behalf of the enterprise in the registry.
+@@ 87
+The Norwegian Environment Agency's Scrap Deposit Reception
+@@ 88
+The Norwegian Environment Agency's portal for the reception of scrapped recreational craft
+@@ 89
+The Norwegian Environment Agency's electronic application centre
+@@ 90
+The Norwegian Environment Agency's portal for forms, applications, grants, permits and refunds.
+@@ 91
+Application and annual reporting for enterprises subject to emissions trading. Annual reporting for facilities for waste water, waste, sludge, biogas, landfills and industry.
+@@ 92
+The resource covers the following: - Enterprises subject to emissions trading: forms for permits and annual reporting - Application for a permit and annual reporting of exported and imported waste - Annual reporting for waste water facilities - Annual reporting of biowaste, sewage sludge, waste electrical and electronic equipment and hazardous waste - Annual reporting of self-monitoring for land-based industry where the county governor is the pollution control authority - Annual reporting for landfills where the county governor is the pollution control authority
+@@ 93
+Ekomportalen - administration gives enterprises the opportunity to administer registered electronic communications infrastructure. Here authorised users can enter and update data, quality-assure information and manage access. The admin module ensures that Ekomportalen is up to date and useful for those planning broadband roll-out.
+@@ 94
+Ekomportalen – import is used by owners of electronic communications infrastructure to upload and update data on ducts, cables and other physical infrastructure directly in Ekomportalen. The import solution makes it possible to register larger volumes of data efficiently and helps to give developers access to up-to-date information on existing broadband and electronic communications networks.
+@@ 95
+Change of frequency licence for broadcasting networks
+@@ 96
+A frequency licence for broadcasting gives the right to use specific radio frequencies for transmitting radio signals for broadcasting purposes. If a licence already granted is to be changed, an application must be sent to the Norwegian Communications Authority (Nkom). The form is available in Altinn or on Nkom's website.
+@@ 97
+Change of frequency licence, radio link
+@@ 98
+The service is used to apply to the Norwegian Communications Authority (Nkom) for a change to a licence to use a radio link as a wireless connection between two fixed points. A radio link works as an alternative to cable or fibre and is used in mobile networks and broadband networks, among other things. Since radio links use dedicated frequency bands, an individual frequency licence is required to ensure correct and interference-free use of the frequency resources
+@@ 99
+Change of registered information for a personal locator beacon (PLB)
+@@ 100
+PMR (Professional/Private Mobile Radio) is a radio communication system used for quick and direct communication between users, often called «walkie‑talkie». This authorisation gives access to report a change of ownership and make other changes to registered information for an existing licence. Changes can be submitted by private individuals, enterprises or radio dealers applying on behalf of others. The forms can be found in Altinn or on Nkom's website.
+@@ 101
+Change of registered information for a licence to use radio equipment in Norwegian-registered aircraft
+@@ 102
+If information connected with a licence to use radio equipment in a Norwegian-registered aircraft is to be changed, an application for the change must be sent to the Norwegian Communications Authority (Nkom). This applies to radio equipment used for communication between aircraft, or between aircraft and the ground.
+@@ 103
+Change of licence to use a professional/private mobile radio network (PMR)
+@@ 104
+PMR (Professional/Private Mobile Radio) is a radio communication system that enables quick and direct communication between users, often referred to as «walkie talkie».
+@@ 105
+Renewal of frequency licence, simplified licensing, point-to-point radio link
+@@ 106
+This authorisation gives access to renew the registration of radio link hops in the 70/80 GHz band, under the general authorisation regulations (fribruksforskriften), with the Norwegian Communications Authority (Nkom), on your own behalf or on behalf of the enterprise. Renewal of an existing radio link must be carried out by the radio link's expiry date.
+@@ 107
+Updating of customer information
+@@ 108
+The service Updating of customer information is used to register or update customer information with the Norwegian Communications Authority (Nkom). The purpose is to ensure that Nkom has correct and unambiguous identification of customers in its registers. The form is completed and submitted through Altinn, and can be used by enterprises and others registered as customers of Nkom.
+@@ 109
+Termination of frequency licence for broadcasting networks
+@@ 110
+The service is used to apply to the Norwegian Communications Authority (Nkom) for termination of a radio link used as a wireless connection between two fixed points. Radio links are used in mobile networks and broadband networks, among other things, as an alternative to cable or fibre. Since radio links use dedicated frequency bands and have been assigned an individual frequency licence, the licence must be terminated when the radio link is no longer in use, to ensure correct and interference-free use of the frequency resources.
+@@ 111
+Termination of frequency licence for radio link
+@@ 112
+The service is used to apply to the Norwegian Communications Authority (Nkom) for termination of a radio link used as a wireless connection between two fixed points. A radio link is an alternative to cable or fibre and is used in mobile networks and broadband networks, among other things. Since radio links use dedicated frequency bands, an individual frequency licence is required to ensure correct and interference-free use of the frequency resources.
+@@ 113
+Termination of frequency licence, simplified licensing, point-to-point radio link
+@@ 114
+A point‑to‑point (P2P) radio link is a wireless replacement for cable or fibre between two fixed points. Use in the 70/80 GHz band does not require an individual frequency licence, but does require registration with the Norwegian Communications Authority (Nkom). When the radio link is no longer in use, the registration shall be terminated. Termination can be submitted through Altinn or on Nkom's website.
+@@ 115
+Termination of priority in mobile networks
+@@ 116
+The service is used by enterprises with tasks of particular importance to society to apply for a priority subscription in the mobile networks. Such a subscription gives better access under heavy load and includes both priority access in congestion situations and national roaming in other mobile networks. The scheme is regulated by the Norwegian Communications Authority (Nkom).
+@@ 117
+Termination of licence to use a professional/private mobile radio network (PMR)
+@@ 118
+Reporting of statistics to Nkom
+@@ 119
+The reporting portal for electronic communications statistics and coverage.
+@@ 120
+Application for frequency licence, simplified licensing, point-to-point radio link
+@@ 121
+A point‑to‑point (P2P) radio link is used as a wireless replacement for cable or fibre between two fixed points, often where it is costly or impractical to establish physical infrastructure. The use of point‑to‑point radio link hops in the 70/80 GHz band is regulated by the general authorisation regulations (fribruksforskriften) and therefore does not require an individual frequency licence. However, registration with the Norwegian Communications Authority (Nkom) is required to ensure correct use and coordination of the frequency resources. The form is available in Altinn or on Nkom's website.
+@@ 122
+Application for frequency licence, radio link
+@@ 123
+The service is used to apply to the Norwegian Communications Authority (Nkom) for a licence to use a radio link as a wireless connection between two fixed points. A radio link works as an alternative to cable or fibre and is used in mobile networks and broadband networks, among other things. Since radio links use dedicated frequency bands, an individual frequency licence is required to ensure correct and interference-free use of the frequency resources
+@@ 124
+Application for a new frequency licence for broadcasting networks
+@@ 125
+A licence from the Norwegian Communications Authority (Nkom) is required to use specific radio frequencies for transmitting radio signals for broadcasting purposes. The application is used by everyone who wishes to establish a broadcasting network, and by those who are to run temporary broadcasts. All broadcasting activity must have a valid licence from Nkom.
+@@ 126
+Application for a licence for radio equipment in Norwegian-registered aircraft
+@@ 127
+A licence from the Norwegian Communications Authority (Nkom) is required to be able to use radio equipment for communication between aircraft, or between aircraft and the ground, in Norwegian-registered aircraft.
+@@ 128
+Application for a licence to use a personal locator beacon (PLB)
+@@ 129
+A personal locator beacon (PLB) sends a distress signal via satellite and makes it possible for the rescue service to find you quickly, even without mobile coverage. Use of a PLB in Norway requires a licence from the Norwegian Communications Authority (Nkom). This form is used for new registration and change of ownership of a PLB.
+@@ 130
+Application for a licence to use a professional/private mobile radio network (PMR)
+@@ 131
+This authorisation gives the right to apply to the Norwegian Communications Authority (Nkom) for a new licence to use Professional/Private Mobile Radio (PMR).
+@@ 132
+This authorisation gives the right to submit notification to the authorities of serious incidents in trust services on behalf of the enterprise. The form "Notification - security incidents in trust services. (NKOMTIL01)" can be found on altinn.no.
+@@ 133
+Address protection — agreements and refunds for labour market measures
+@@ 134
+This service gives access to persons with address protection who are taking part or are to take part in labour market measures at the enterprise.
+@@ 135
+Here you can create and complete an agreement on work training in consultation with Nav.
+@@ 136
+Agreement on inclusion grant
+@@ 137
+Here you can create and complete an agreement on an inclusion grant in consultation with Nav.
+@@ 138
+Agreement on mentor
+@@ 139
+Here you can create and complete an agreement on a mentor grant in consultation with Nav.
+@@ 140
+Agreement on temporary wage subsidy
+@@ 141
+Here you can create and complete an agreement on a temporary wage subsidy in consultation with Nav.
+@@ 142
+Agreement on summer job
+@@ 143
+Here you can create and complete an agreement on a summer job in consultation with Nav.
+@@ 144
+Agreement on permanent wage subsidy
+@@ 145
+Here you can create and complete an agreement on a permanent wage subsidy in consultation with Nav.
+@@ 146
+Agreement on permanently adapted work in an ordinary enterprise
+@@ 147
+Here you can create and complete an agreement on permanently adapted work in an ordinary enterprise in consultation with Nav.
+@@ 148
+Support for children's glasses - Enter into an agreement on direct settlement for an optician's business
+@@ 149
+The service lets opticians' businesses enter into an agreement with Nav for direct settlement of grants for the purchase of glasses for children. Once an agreement has been made, authorised opticians working in the business can submit claims for support for children's glasses on the child's behalf.
+@@ 150
+Support for children's glasses - View payment report
+@@ 151
+The service shows an overview of pending and completed payments of support for children's glasses through the direct settlement scheme from Nav to a business. The report shows information that can be used to reconcile payments received from Nav with claims submitted by the optician's business.
+@@ 152
+Request payment - Nav Labour market measures
+@@ 153
+Nav service for professional providers of measures who are to request payment for labour market measures
+@@ 154
+Dialogue for sickness benefit
+@@ 155
+The service is used to send and receive dialogues in Dialogporten about new sick notes, submitted applications, requests for income reports and receipts for submitted income reports.
+@@ 156
+This service is used by the general manager/chief municipal executive of the municipality to sign relevant agreements concerning the use of solutions for social services delivered by Digisos.
+@@ 157
+Provision of assistive devices between municipalities and Nav - notification of needs
+@@ 158
+This right gives access to notify Nav of needs for assistive devices on behalf of users for whom one is responsible in one's municipality. The right gives access to digital notification of needs (application, exchange and ordering scheme).
+@@ 159
+Access to the Register of Employers and Employees (the Aa Register) for employers
+@@ 160
+The service gives the employer access to information about its own employees in the Register of Employers and Employees (the Aa Register). The access solution gives an overview of all employees in the enterprise whom the employer has reported to the Aa Register, and all details connected with the employment relationship. The service will be useful for staff who work on reporting the a-melding, for those who need to know what information has been reported about employees in the enterprise, and for those who are to check that the reported information is correct.
+@@ 161
+Income report for parental benefit and pregnancy benefit
+@@ 162
+Access to requests for income reports from NAV in Altinn, including the possibility of reading the requests with their status by machine via an API. This gives access to the service for submitting and changing income reports for parental benefit and pregnancy benefit on nav.no.
+@@ 163
+Income report for attendance allowance, training allowance and care benefit, and refund claims for care benefit
+@@ 164
+Access to requests for income reports from Nav in Altinn, including the possibility of reading the requests with their status by machine via an API. This gives access to the service for submitting and changing income reports for attendance allowance, training allowance and care benefit on nav.no, in addition to refund claims for care benefit.
+@@ 165
+Income report for sickness benefit
+@@ 166
+The income report for sickness benefit is used by employers to send information to NAV about income, the employer's period, any benefits in kind and whether the employer claims a refund of wages paid during sickness absence. The information forms the basis for the calculation and payment of sickness benefit.
+@@ 167
+Copy of dialogue meeting letters to the employer from Nav
+@@ 168
+The right gives access to read copies of all dialogue meeting letters sent to the business from Nav. The letters contain sensitive personal information about employees of the business who are on sick leave. The service includes notices of dialogue meetings held by Nav, information about changes of time or place, cancellation of dialogue meetings, minutes of dialogue meetings and corrected minutes.
+@@ 169
+Copy of follow-up plans
+@@ 170
+The right gives access to read all follow-up plans made by the employer on Nav's logged-in pages. The follow-up plans may contain sensitive personal information about employees of the business who are on sick leave. When the follow-up plans have been completed on Nav's pages, persons with this right get access to the follow-up plans in Altinn.
+@@ 171
+Messages about sickness absence follow-up to the employer from Nav
+@@ 172
+The right gives access to read all messages sent to the employer from Nav about sickness absence follow-up. The right does not give access to download the content. This is controlled by separate rights.
+@@ 173
+Nav's user support for the Register of Employers and Employees (the Aa Register)
+@@ 174
+The right gives access to Nav's user support solution for the Register of Employers and Employees (the Aa Register). Here employers, trustees of bankruptcy estates, consumers of the Aa Register's distribution solutions and other enterprises can direct all types of enquiries to the Aa Register (professional questions, orders, tips about errors and inadequate reporting, and technical questions and requests for changes, as well as reporting errors and security breaches connected with the distribution services).
+@@ 175
+State the immediate manager of an employee on sick leave
+@@ 176
+The right gives access to a form where the employer shall state who is the immediate manager of an employee of the business who is on sick leave. The access means that one also receives notifications from Nav when the information about who is the immediate manager is missing. The person registered as immediate manager in the form gets access to the employee on sick leave and the follow-up services Nav offers on "Dine sykmeldte" on nav.no. The form is submitted at the request of Nav, or when there is a change in who has responsibility for follow-up during the sickness absence. It is only possible to report the immediate manager for employees who are on sick leave with a sick note.
+@@ 177
+Settlement report, employer - refunds from Nav (formerly K27)
+@@ 178
+The settlement report shows information about refunds of sickness benefit, parental benefit and pregnancy benefit, attendance allowance, training allowance and care benefit from Nav.
+@@ 179
+Reporting to NAV of stays in institutions
+@@ 180
+The reporting portal is a service that health institutions and old people's homes and nursing homes shall use to send digital notifications of stays in institutions.
+@@ 181
+Refund claims for sickness benefit in the employer's period
+@@ 182
+Refund claims for sickness benefit in the employer's period make it possible for the employer to apply for cover for the employer's period when an employee is chronically ill or is on sick leave because of pregnancy. The service handles claims for refund of sickness benefit for periods that normally fall under the employer's liability, provided that NAV has approved an exemption from the employer's liability.
+@@ 183
+Register an account number for payments from Nav to the employer
+@@ 184
+The right gives access to register and change the bank account number for payments from Nav. The account number registered in the solution is used by Nav for various types of payments; read about which types on nav.no. Access to register an account number should be limited.
+@@ 185
+Recruitment cases and CVs from Nav
+@@ 186
+The employer gets access to CVs sent from Nav on nav.no when they have entered into cooperation with Nav on a recruitment assignment.
+@@ 187
+This right gives a representative of the enterprise access to submit electronic injury reports on occupational injury and occupational disease to Nav's reception centre, and to get access to confirmations of completed injury reports for the enterprise on the employer pages of nav.no.
+@@ 188
+If you are in a situation where you must lay off staff temporarily or downsize the enterprise, you have a duty to notify NAV. NAV can also help in a restructuring situation.
+@@ 189
+Job advertisements on arbeidsplassen.no
+@@ 190
+Registration of job advertisements on arbeidsplassen.no. The advertisements become searchable on arbeidsplassen.no, the EURES portal, and with other parties via an open API. You can also choose to receive job applications in a simplified application process, called «superrask søknad» (super-fast application).
+@@ 191
+Sickness benefit application to the employer
+@@ 192
+Sickness benefit application to the employer lets the employer download the application that the person on sick leave has submitted on nav.no. The application contains information the employer needs to process the sickness benefit case and, where relevant, claim a refund from Nav.
+@@ 193
+Sick note to the employer
+@@ 194
+Sick note from the employee lets the employer receive the sick note that the person on sick leave sends from nav.no. The service gives access to necessary information, such as the sick leave period and degree (full or partial sick leave), which forms the basis for further processing of the sickness benefit case.
+@@ 195
+Apply for access to the Register of Employers and Employees (the Aa Register) and manage agreements
+@@ 196
+Public and private enterprises that have a legal basis for using the Aa Register can in this service apply for access to the Aa Register's distribution solutions. The application is sent digitally in a separate application portal on nav.no. The service gives an overview of the consumer's agreements with Nav, and the possibility of digital dialogue and user support.
+@@ 197
+Application for membership of the National Insurance scheme or determination of applicable legislation
+@@ 198
+The service is used to submit the part of the application for membership of the National Insurance scheme for posted employees within the EEA that the employer shall submit. The application itself is completed on nav.no.
+@@ 199
+Access to NAV's Dolly for partners
+@@ 200
+Dolly lets you build synthetic test data for persons and organisations, and these can be enriched with employment relationships, income, pensions and so on.
+@@ 201
+Access to look up information in the Register of Employers and Employees (the Aa Register) for partners (web lookup)
+@@ 202
+This service gives external consumers access to make lookups in the Register of Employers and Employees (the Aa Register). Only enterprises that have been granted access by application to NAV can be given access. It is the general manager or an equivalent role in the Central Coordinating Register for Legal Entities who can delegate which persons in their own enterprise are to be given access to the service.
+@@ 203
+Grants for expert assistance
+@@ 204
+The grant shall help the employer and employee to cover the costs of assistance from a neutral expert with competence in sickness absence and the working environment. Grants for expert assistance may be given to employers to prevent long or frequently recurring sickness absence in individual cases. The employer, NAV and the employee concerned must agree that the use of expert assistance is appropriate.
+@@ 205
+Provider of measures, coordinator - Nav Participant overview
+@@ 206
+This resource gives access to the service Participant overview (Deltakeroversikt) on nav.no, and is for employees who have a coordinating responsibility for carrying out labour market measures in cooperation with Nav.
+@@ 207
+Provider of measures, supervisor - Nav Participant overview
+@@ 208
+This resource gives access to the service Participant overview (Deltakeroversikt) on nav.no, and is for employees who work closely with participants in labour market measures. The employee who gets this resource must first log in to the Participant overview, so that the coordinator can find the supervisor.
+@@ 209
+Here you can apply for a refund for labour market measures, and see receipts for grants paid.
+@@ 210
+Deduction events - feedback from Nav (formerly T12)
+@@ 211
+The report gives the creditor or enforcement officer an overview of submitted deductions where there is no benefit to deduct from, and where no deduction has been made for a given number of days.
+@@ 212
+Deduction settlement from Nav (formerly T14)
+@@ 213
+The settlement report shows daily settlements and contains information about deductions imposed on users who have benefits from Nav. The report is sent to creditors, or others, who have deductions in Nav users' benefits.
+@@ 214
+Cooperation on an Inclusive Working Life (IA) is a service delivered by Nav's working life centre. Details and documentation from the cooperation are shared on Min side - Arbeidsgiver (My page - Employer).
+@@ 215
+The enterprise's doctor-certified sickness absence statistics
+@@ 216
+Statistics on the enterprise's doctor-certified sickness absence for the last five years.
+@@ 217
+Apply for grants for the employment of seafarers
+@@ 218
+Grants for the employment of workers at sea shall safeguard Norwegian maritime competence and the recruitment of Norwegian seafarers, and ensure competitive framework conditions for the shipping companies.
+@@ 219
+Gives the right to use the payment portal to view and make payments to the Norwegian Maritime Authority.
+@@ 220
+Share savings account – reporting of third-party information
+@@ 221
+The form is used to report third-party information to the Norwegian Tax Administration. The provider of a share savings account shall report information about the account holder's share savings account.
+@@ 222
+Employer control checks incoming a-melding reports and identifies discrepancies. The service creates cases for follow-up, correction or rejection of reports in accordance with the rules in force.
+@@ 223
+Certificate Information on tax and duties
+@@ 224
+The certificate Information on tax and duties documents the turnover of an enterprise and whether the enterprise owes tax and/or duties.
+@@ 225
+Certificate for tax and duties
+@@ 226
+The certificate for tax and duties documents whether you personally owe taxes and duties, including interest.
+@@ 227
+Reconciliation information summarises the information you have submitted in the a-melding for one or more periods.
+@@ 228
+Agreement on extension of deadline – the Collection Authority
+@@ 229
+The form is used to agree an extension of a deadline with the Collection Authority.
+@@ 230
+Pay and view receipts for one-off registration tax and scrap deposit tax
+@@ 231
+Access to pay and view receipts for one-off registration tax and scrap deposit tax.
+@@ 232
+Pay and view receipts for re-registration tax
+@@ 233
+On a change of ownership you must pay re-registration tax. This is a tax you pay when the car or vehicle is registered to a new owner.
+@@ 234
+Payment for the care and minding of children – reporting of third-party information
+@@ 235
+The form is used to report third-party information to the Norwegian Tax Administration. Kindergartens and before- and after-school programmes shall submit information about the costs parents have had for the care and minding of children.
+@@ 236
+Payments to self-employed persons – reporting of third-party information
+@@ 237
+The form is used to report third-party information to the Norwegian Tax Administration. All clients carrying on business that have bought services from self-employed persons without a fixed place of business during the income year shall report this.
+@@ 238
+The form is used if you wish to split the debt into monthly payments.
+@@ 239
+Jointly owned housing properties – reporting of third-party information
+@@ 240
+The form is used to report third-party information to the Norwegian Tax Administration. Jointly owned properties with 9 or more residential units shall submit information about the co-owner's share of joint income, expenses, wealth and debt. It is usually the board or business manager of the jointly owned property that submits the information.
+@@ 241
+Housing companies – reporting of third-party information
+@@ 242
+The form is used to report third-party information to the Norwegian Tax Administration. Housing companies shall submit information about the unit holder's or shareholder's share of income, expenses, wealth and debt. It is usually the housing company's business manager that submits the information.
+@@ 243
+Home savings scheme for young people – reporting of third-party information
+@@ 244
+The form is used to report third-party information to the Norwegian Tax Administration. Banks, cooperative societies and savings associations shall submit information about accounts under the home savings scheme for young people.
+@@ 245
+Letter from the Ordinary Enforcement Officer, personal
+@@ 246
+Letter to from the Ordinary Enforcement Officer or the Conciliation Board.
+@@ 247
+Letter from the Ordinary Enforcement Officer, non-personal
+@@ 248
+Letter to an enterprise from the Ordinary Enforcement Officer or the Conciliation Board.
+@@ 249
+Letter from the Ordinary Enforcement Officer, attachment of earnings
+@@ 250
+Letters and orders on attachment of earnings from the Ordinary Enforcement Officer to employers and others with a duty to provide information.
+@@ 251
+Letter from the Norwegian Tax Administration – the National Population Register
+@@ 252
+Letters from the Norwegian Tax Administration in cases connected with the National Population Register. These may, for example, be cases about moving and addresses, marriage and cohabitation, children, identity numbers or other information in the National Population Register.
+@@ 253
+Letter from the Norwegian Tax Administration – Information on exemption from tax deduction
+@@ 254
+Letter with information that an exemption from tax deduction has been granted on application from the employer.
+@@ 255
+Letters and messages from the Norwegian Tax Administration
+@@ 256
+Letters from the Norwegian Tax Administration and replies to the letter.
+@@ 257
+User administration – user support for the use of the Norwegian Tax Administration's information
+@@ 258
+Access to administer users who, on behalf of their own enterprise, are to be able to submit and follow enquiries in the user support service for the use of the Norwegian Tax Administration's information.
+@@ 259
+CARF – reporting of third-party information
+@@ 260
+The service is used to report third-party information to the Norwegian Tax Administration. Enterprises with a reporting duty shall submit information about customers and transactions connected with crypto-assets. The duty to provide information applies to enterprises that carry out reportable crypto-asset services.
+@@ 261
+Participation in an on-site inspection with the Tax Patrol (Skattepatruljen)
+@@ 262
+Receipt for the information you gave during an on-site inspection with the Tax Patrol (Skattepatruljen).
+@@ 263
+Digital platform information – reporting of third-party information
+@@ 264
+The service is used to report third-party information to the Norwegian Tax Administration. Platform operators shall submit information about income earned by sellers and lessors through digital platforms. The duty to provide information applies to platform operators covered by the rules on reporting digital platform information.
+@@ 265
+Property tax for power companies
+@@ 266
+The property tax basis for power companies is a decision showing the value on which the calculation of property tax on power plants is based. The basis is determined under special rules and may apply to both persons and companies that own such plants.
+@@ 267
+Change of or demand for advance tax for non-personal taxpayers (RF-1097)
+@@ 268
+Those who represent non-personal taxpayers such as limited liability companies, securities funds and banks can apply for a change or a demand in order to pay advance tax.
+@@ 269
+Financial products – reporting of third-party information
+@@ 270
+The form is used to report third-party information to the Norwegian Tax Administration. Banks and financial institutions that take part in the management or trading of financial products for the account of others as part of their business shall report information about foreign shares that are not listed on Oslo Børs.
+@@ 271
+Unit-linked account – reporting of third-party information
+@@ 272
+The form is used to report third-party information to the Norwegian Tax Administration. Insurance companies shall submit information about investments in shares and other securities through endowment insurance without a guaranteed return, a unit-linked account (Fondskonto).
+@@ 273
+Simplified a-melding for paid work in the home
+@@ 274
+For you who pay wages to persons who carry out work in or on your home or holiday property.
+@@ 275
+The service is for charitable organisations and organisations for the public benefit that engage a private individual for work assignments where the wage expense is not part of business activity.
+@@ 276
+Intermediaries of taxi services – reporting of third-party information
+@@ 277
+The form is used to report third-party information to the Norwegian Tax Administration. Intermediaries of taxi services shall submit information about the year's turnover etc. from the shift record for licence holders attached to the enterprise. The duty to provide information applies to everyone who arranges taxi services carried out in Norway, regardless of whether the intermediary is based abroad.
+@@ 278
+Access to retrieve Deadlines via a machine interface.
+@@ 279
+The form is used to give authority to receive and give information, enter into agreements on your behalf and represent you legally in cases with the Collection Authority.
+@@ 280
+Gifts to certain voluntary organisations and religious and belief communities – reporting of third-party information
+@@ 281
+The form is used to report third-party information to the Norwegian Tax Administration. Pre-approved voluntary organisations and religious and belief communities shall submit information about gifts received that give the giver the right to a deduction.
+@@ 282
+Remuneration to authors of intellectual works – reporting of third-party information
+@@ 283
+The form is used to report third-party information to the Norwegian Tax Administration. Traders, tax-exempt companies, associations and institutions, and public and municipal authorities that pay remuneration or fees to authors of intellectual works shall submit information. The duty to provide information covers fees and remuneration for the use of the copyright itself, and royalties.
+@@ 284
+Individual pension schemes – reporting of third-party information
+@@ 285
+The form is used to report third-party information to the Norwegian Tax Administration. Life insurance companies, pension funds, banks, management companies for securities funds, investment firms etc. shall report information about individual pension schemes.
+@@ 286
+Information on deduction orders
+@@ 287
+The service gives access to orders to carry out attachment of earnings under the new scheme, from the Collection Authority in the Norwegian Tax Administration.
+@@ 288
+Information on the scrapping of vehicles
+@@ 289
+The Norwegian Tax Administration may send you information in connection with a vehicle being scrapped. One example is the scrapping notice we send to the last owner of the vehicle.
+@@ 290
+Trade union dues paid – reporting of third-party information
+@@ 291
+The form is used to report third-party information to the Norwegian Tax Administration. Trade unions may voluntarily submit information about membership dues that members have paid directly to the trade union. The reporting ensures that members have the deduction amount filled in on their tax return.
+@@ 292
+Collection: Invoices, letters, notices and decisions to private individuals
+@@ 293
+All correspondence connected with invoices, letters, notices and decisions sent to private individuals from the Collection Authority in the Norwegian Tax Administration.
+@@ 294
+Collection: Invoices, letters, notices and decisions to enterprises
+@@ 295
+All correspondence connected with invoices, letters, notices and decisions sent to enterprises from the Collection Authority in the Norwegian Tax Administration.
+@@ 296
+Collection: Information to enterprises on attachment of earnings
+@@ 297
+All correspondence connected with attachment of earnings sent to enterprises, those with a duty to provide information or employers from the Collection Authority in the Norwegian Tax Administration.
+@@ 298
+Collection: Sensitive correspondence or letters to private individuals
+@@ 299
+All sensitive correspondence or letters sent to private individuals from the Collection Authority in the Norwegian Tax Administration.

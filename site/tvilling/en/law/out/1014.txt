@@ -1,0 +1,300 @@
+@@ 0
+In § 8 of the Regulations of 1 February 1968 no. 3641 «Regulations (disciplinary rules) for persons liable to service under the Act on exemption from military service for reasons of conviction.», where it says «regulations that are subject to public prosecution should normally be reported to the prosecuting authority.», «påtalemyndigeten» is to be changed to «påtalemyndigheten».
+@@ 1
+In § 5 of the Regulations of 31 January 1969 no. 2 «Resolution on scientific research into natural resources on the Norwegian continental shelf, etc.», where it says «The application shall contain information on:», «innenholde» is to be changed to «inneholde».
+@@ 2
+In § 2 of the Regulations of 18 December 1970 no. 2 on surrender for the enforcement of decisions on deprivation of liberty in another Nordic country, where it says «is requested surrendered from, the petition shall contain such information on the place of residence of the person concerned that the receiving state can establish that the person concerned is resident in», «vedkommmendes» is to be changed to «vedkommendes».
+@@ 3
+In § 2 of the Regulations of 8 December 1972 no. 15 on special valuation of uninsured buildings or installations damaged by fire or natural disaster, where it says «If the valuers do not agree on an umpire, nor on the valuation amount, an umpire shall be appointed by the rural or city court at the place where the fire-damaged property is situated.», «the rural or city court» is to be changed to «the district court».
+@@ 4
+In § 2 of the Regulations of 12 December 1974 no. 1 «Regulations on the payment of benefits under the Act on occupational injury insurance during stays in health institutions, etc.», where it says «Any person who as of 1 January 1972, during a stay in an institution as referred to in the Act on occupational injury insurance of 12 December 1958 no. 10 § 11, points 4 and 5,», «i i» is to be changed to «i».
+@@ 5
+In § 24 of the Regulations of 23 December 1977 no. 9386 on the right of employees to representation in the governing bodies of savings banks and commercial banks, where it says «of the candidates by first name and surname and information on where in the bank the candidate works. If more than one third of the employees in the bank are women,», «kanditaten» is to be changed to «kandidaten».
+@@ 6
+In § 25 of the Regulations of 23 December 1977 no. 9386 on the right of employees to representation in the governing bodies of savings banks and commercial banks, where it says «and deputy members to be elected. The names shall be entered in the order in which they are proposed elected.», «forslås» is to be changed to «foreslås».
+@@ 7
+In § 27 of the Regulations of 23 December 1977 no. 9386 on the right of employees to representation in the governing bodies of savings banks and commercial banks, where it says «The term of office begins and ends at the close of the ordinary general meeting. If the employees have not elected new representatives by this time,», «generalforsamlig» is to be changed to «generalforsamling».
+@@ 8
+In § 28 of the Regulations of 23 December 1977 no. 9386 on the right of employees to representation in the governing bodies of savings banks and commercial banks, where it says «In the case of election by majority vote, at least half as many deputy members as members shall be elected. In the case of», «minst minst» is to be changed to «minst».
+@@ 9
+In § 3 of the Regulations of 11 April 1978 no. 1 «Regulations on the control of transport in Norway by vehicles registered abroad.», where it says «be given the opportunity to have the question of refusal of entry or expulsion submitted orally to the Ministry of Transport. The same applies to the question of suspensive», «forlelagt» is to be changed to «forelagt».
+@@ 10
+In § 1 of the Regulations of 25 November 1981 no. 1 on tax-free fund allocations for environmental protection measures, where it says «The Ministry of Finance delegates to the county governors authority to decide whether the following measures fall within what may be ordered pursuant to», «fylkesmennene» is to be changed to «statsforvalterne».
+@@ 11
+In § 2 of the Regulations of 25 November 1981 no. 1 on tax-free fund allocations for environmental protection measures, where it says «The county governor decides how large a part of the total costs in connection with measures as mentioned in § 1 that», «Fylkesmannen» is to be changed to «Statsforvalteren».
+@@ 12
+In § 24 of the Regulations of 31 January 1984 no. 227 on protective measures against fire and explosion on mobile offshore units, where it says «and control stations shall be arranged in such a way that ingress of any combustible, toxic and harmful gases and smoke is prevented from entering», «eventuele» is to be changed to «eventuelle».
+@@ 13
+In § 25 of the Regulations of 31 January 1984 no. 227 on protective measures against fire and explosion on mobile offshore units, where it says «to achieve reliable functioning, account shall be taken of the detector type with the limitations/recommendations stated by the manufacturer.», «begrensnigner» is to be changed to «begrensninger».
+@@ 14
+In § 26 of the Regulations of 31 January 1984 no. 227 on protective measures against fire and explosion on mobile offshore units, where it says «on drilling platforms the ventilation system shall shut down automatically. This involves stopping fans and closing dampers in intakes and outlets.Mechanical», «innbærer» is to be changed to «innebærer».
+@@ 15
+In § 4 of the Regulations of 31 January 1984 no. 227 on protective measures against fire and explosion on mobile offshore units, where it says «for hydrocarbon fire, shall be protected externally. If the risk assessment carried out, which includes an evacuation plan, requirements for operation of the unit in the», «riskikovurdering» is to be changed to «risikovurdering».
+@@ 16
+In § 12 of the Regulations of 10 April 1984 no. 940 on the control of diving systems, etc. on Norwegian ships at sea, where it says «requirements for lifeboats, as far as this is practically possible in view of the special function of the lifeboat as an evacuation unit for divers under pressure.», «speswielle» is to be changed to «spesielle».
+@@ 17
+In § 2 of the Regulations of 21 September 1984 no. 1674 on state grants, etc. for the construction of public air-raid shelters, where it says «On completion and modernisation of public air-raid shelters that have been approved as constructed according to the earlier requirements for construction stages», «offenlige» is to be changed to «offentlige».
+@@ 18
+In § 4 of the Regulations of 2 November 1984 no. 1809 on the physical protection of nuclear material and nuclear facilities, where it says «and nuclear safety to be present in areas where nuclear material is used, processed or stored, and to take part during planning and execution», «benytttes» is to be changed to «benyttes».
+@@ 19
+Fines and other monetary claims awarded in a public criminal case are collected by the Collection Authority
+@@ 20
+In § 30-1 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «Fines and other monetary claims in favour of the Treasury are collected by the Norwegian National Collection Agency, cf. Act of 11 January 2013 no. 3 on the Norwegian National Collection Agency § 1.», «the Norwegian National Collection Agency» is to be changed to «the Collection Authority».
+@@ 21
+In § 30-2 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «The Norwegian National Collection Agency collects compensation and other monetary claims awarded to victims or other injured parties in a», «the Norwegian National Collection Agency» is to be changed to «the Collection Authority».
+@@ 22
+In § 30-3 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «As soon as enforcement can be demanded, the police shall send the claim to the Norwegian National Collection Agency.», «the Norwegian National Collection Agency» is to be changed to «the Collection Authority».
+@@ 23
+In § 30-4 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «The Norwegian National Collection Agency may grant deferment of payment and enter into an agreement on payment by instalments on certain conditions, cf. Act of 11», «the Norwegian National Collection Agency» is to be changed to «the Collection Authority».
+@@ 24
+In § 30-5 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «the convicted person for remission of claims for confiscation or legal costs to the public authorities, the Norwegian National Collection Agency, or the Ministry when the case has been sent there for consideration, may decide on deferment of», «the Norwegian National Collection Agency» is to be changed to «the Collection Authority».
+@@ 25
+In § 30-7 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «When special circumstances exist, the Norwegian National Collection Agency may remit fees in full or in part. Such decisions may not be appealed.», «the Norwegian National Collection Agency» is to be changed to «the Collection Authority».
+@@ 26
+In § 30-8 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «the police shall inform the victim and other injured parties who have been awarded claims in the case that the Norwegian National Collection Agency will give a more detailed account of any collection. The police may obtain consent to», «the Norwegian National Collection Agency» is to be changed to «the Collection Authority».
+@@ 27
+In § 34-1 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «The Ministry of Justice and the Police has the overall administrative responsibility for the Bureau for the Investigation of Police Affairs.», «the Ministry of Justice and the Police» is to be changed to «the Ministry of Justice and Public Security».
+@@ 28
+In § 35-1 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «The unit is subordinate to the Director of Public Prosecutions in investigations and other prosecution functions. The Ministry of Justice and the Police lays down instructions for the head and approves the unit's organisation plan. It may be decided that a», «the Ministry of Justice and the Police» is to be changed to «the Ministry of Justice and Public Security».
+@@ 29
+In § 35-10 of the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions), where it says «In cooperation with the Ministry of Justice and the Police, the unit is responsible for international cooperation within its field of work.», «the Ministry of Justice and the Police» is to be changed to «the Ministry of Justice and Public Security».
+@@ 30
+In § 2 of the Regulations of 20 September 1985 no. 1873 on the trustee's duty to keep accounts in the management of funds exempt from seizure, and on the county governor's duty to be trustee in the event of a prohibition on seizure, where it says «The county governor has a duty to take on the task of trustee in the event of a prohibition on seizure, unless», «Fylkesmannen» is to be changed to «Statsforvalteren».
+@@ 31
+In § 3 of the Regulations of 20 September 1985 no. 1873 on the trustee's duty to keep accounts in the management of funds exempt from seizure, and on the county governor's duty to be trustee in the event of a prohibition on seizure, where it says «for the management of funds under the Guardianship Act chapter 7, requires the guardian's consent, the county governor shall obtain consent from the acquirer.», «fylkesmannen» is to be changed to «statsforvalteren».
+@@ 32
+In § 4 of the Regulations of 20 September 1985 no. 1873 on the trustee's duty to keep accounts in the management of funds exempt from seizure, and on the county governor's duty to be trustee in the event of a prohibition on seizure, where it says «The county governor may take a fee for his work as trustee that corresponds to what a bank or lawyer charges», «Fylkesmannen» is to be changed to «Statsforvalteren».
+@@ 33
+In § 2 of the Regulations of 11 October 1985 no. 1810 on service by post, where it says «the Consumer Disputes Committee, the Parking Appeals Board, the prosecuting authority, enforcement officers, rural police chiefs and county governors, cf. the Courts of Justice Act § 163a second paragraph, lawyers who serve witness summonses, cf. § 163a», «fylkesmenn» is to be changed to «statsforvaltere».
+@@ 34
+In § 11 of the Regulations of 13 January 1986 no. 31 on cranes used for loading and unloading on ships in open waters, where it says «2.3.1.Loose gear and fixed accessories for cranes shall have a certificate (ILO Form. no. 3 and 4). The original of the test certificate (ILO Form. no. 3», «sertfikat» is to be changed to «sertifikat».
+@@ 35
+In § 4 of the Regulations of 13 January 1986 no. 31 on cranes used for loading and unloading on ships in open waters, where it says «3.4.8.The crane manual shall contain a diagram for pressure systems and electrical systems.», «eletriske» is to be changed to «elektriske».
+@@ 36
+In § 4 of the Regulations of 13 January 1986 no. 31 on cranes used for loading and unloading on ships in open waters, where it says «cranes shall be calculated and dimensioned according to a recognised national or international crane standard that takes due account of the special conditions», «insternasjonal» is to be changed to «internasjonal».
+@@ 37
+Regulations of 27 March 2020 no. 470 were repealed on 20 November 2023 by Regulations of 20 November 2023 no. 1861.
+@@ 38
+The Norwegian Communications Authority shall supervise that requirements laid down in or pursuant to the Act are met.
+@@ 39
+The rules in force today use the name the Norwegian Communications Authority.
+@@ 40
+In § 2 of the Regulations of 15 June 1987 no. 507 on safety measures, etc. on passenger ships, cargo ships and barges, where it says «certain equipment approved by the Norwegian Maritime Authority, with the exception of radio equipment, which is approved by the Norwegian Post and Telecommunications Authority.», «the Norwegian Post and Telecommunications Authority» is to be changed to «the Norwegian Communications Authority».
+@@ 41
+In § 4 of the Regulations of 30 June 1987 no. 580 on watchkeeping for the deck department and the engine department on Norwegian fishing and catching vessels, where it says «other is in a manoeuvring situation or the like, e.g. at a mooring place,installation or which is engaged in fishing, except when fishing with towed lines,», «innstallasjon» is to be changed to «installasjon».
+@@ 42
+In § 3 of the Regulations of 4 September 1987 no. 743 on fire protection measures on fishing and catching vessels, where it says «5.Fire extinguishers shall undergo servicing/inspection annually by an expert person and the date of the inspection/servicing», «gjennmgå» is to be changed to «gjennomgå».
+@@ 43
+In § 3 of the Regulations of 4 September 1987 no. 743 on fire protection measures on fishing and catching vessels, where it says «the appliance is not in order, shall undergo servicing. Persons in the fire service with technical fire training are regarded as experts in this context, as well as others who», «sammeheng» is to be changed to «sammenheng».
+@@ 44
+In § 25 of the Regulations of 25 March 1988 no. 250 on safety in exploration and exploration drilling for petroleum deposits on Svalbard, where it says «arrangement for equipment for measuring level and inflow and outflow in drilling fluid tanks, cf. § 39.», «i i» is to be changed to «i».
+@@ 45
+In § 2 of the Regulations of 10 October 1988 no. 836 on the setting of coercive fines pursuant to the Act on public health work, where it says «of a coercive fine shall thus follow the ordinary administrative rules in the Public Administration Act.», «forvaltningloven» is to be changed to «forvaltningsloven».
+@@ 46
+In § 9 of the Regulations of 10 October 1988 no. 836 on the setting of coercive fines pursuant to the Act on public health work, where it says «the collection. The coercive fine is collected by levying execution and follows the rules in the Enforcement Act. If a continuous coercive fine is not paid when due, cf. § 7, there should», «tvangsfullbyrdelseloven» is to be changed to «tvangsfullbyrdelsesloven».
+@@ 47
+In § 1-8 of the Regulations of 25 January 1990 no. 91 on requirements for vehicles, where it says «the requirements shall apply that applied at the time the vehicle was registered for the first time in Norway.», «registert» is to be changed to «registrert».
+@@ 48
+In § 3-3 of the Regulations of 25 January 1990 no. 92 on the use of vehicles, where it says «or by a combination of these methods. Other methods may be accepted if it can be shown to be probable by calculations or practical tests that the», «det det» is to be changed to «det».
+@@ 49
+In § 4 of the Regulations of 19 February 1990 no. 119 on requirements for bicycles, where it says «The controls (levers, pedals) shall work independently of each other. It must be possible to use it with both hands on the handlebars.», «uavhenging» is to be changed to «uavhengig».
+@@ 50
+Regulations on the calculation of own funds
+@@ 51
+Capital approved in accordance with the rules below may be included as other core capital
+@@ 52
+capital with no fixed term and with no incentives for repayment
+@@ 53
+§ 3a first paragraph has no letters. The types of capital are listed in the second paragraph letters a to c.
+@@ 54
+In § 9 of the Regulations of 1 June 1990 no. 435 on the calculation of own funds for banks, credit institutions, finance companies, pension undertakings, clearing houses and investment firms, where it says «Other approved core capital pursuant to § 3a first paragraph letter a may not amount to more than 15 per cent», «§ 3a first paragraph» is to be changed to «§ 3a second paragraph».
+@@ 55
+In § 8-2 of the Regulations of 22 June 1990 no. 3963 «General service instructions for the police (the Police Instructions)», where it says «crowding or the like that obstructs traffic in a public place, or public order and peace is disturbed in another way, the police shall intervene to», «alminnnelige» is to be changed to «alminnelige».
+@@ 56
+In § 1 of the Regulations of 29 June 1990 no. 492 on simplified penalty notices in road traffic cases, where it says «stop, square, property, petrol station, pedestrian street, home zone or similar area, the Traffic Rules § 7,», «lignede» is to be changed to «lignende».
+@@ 57
+In § 4 of the Regulations of 16 July 1990 no. 3965 on grants for erosion prevention measures, where it says «Materials used in the installation must satisfy the requirements in a standard approved by the Ministry of Agriculture or in the current Norwegian Standard where such a standard has been adopted. Non-standardised products», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 58
+In § 9 of the Regulations of 16 July 1990 no. 3965 on grants for erosion prevention measures, where it says «The Ministry of Agriculture may depart from the rules in these regulations when special reasons so indicate. The exemption may not», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 59
+In § 12 of the Regulations of 15 October 1991 no. 712 on the construction of fishing and catching vessels with a length of 15 m LOA and above, where it says «without obstruction by yarn/line fluff, etc., nor be «locked» in the open position by snoods/tail ropes, etc.When setting lines, the hauling hatch shall as a general rule», «stiling» is to be changed to «stilling».
+@@ 60
+In § 6 of the Regulations of 15 October 1991 no. 712 on the construction of fishing and catching vessels with a length of 15 m LOA and above, where it says «may in this connection be regarded as permanently closed if they satisfy the requirements in § 12, nos. 1.1.2, 1.1.3 and 1.1.4 respectively.», «tilfredsstiler» is to be changed to «tilfredsstiller».
+@@ 61
+Regulations on catering on fishing/catching vessels
+@@ 62
+For a new vessel, the following drawings shall be sent to the Norwegian Maritime Authority for approval
+@@ 63
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=01d61e6a5ad78b01ea6320b485b8) and has been checked here against Lovdata's text.
+@@ 64
+In § 6 of the Regulations of 15 October 1991 no. 712 on the construction of fishing and catching vessels with a length of 15 m LOA and above, where it says «Cf. § 5 in regulations of 15 October 191 on the location, etc. of accommodation», «15 October 191» is to be changed to «15 October 1991».
+@@ 65
+In § 6 of the Regulations of 15 October 1991 no. 712 on the construction of fishing and catching vessels with a length of 15 m LOA and above, where it says «of accommodation and on the catering service for the crew on fishing and catching vessels.», «fangsfartøy» is to be changed to «fangstfartøy».
+@@ 66
+In § 1 of the Regulations of 10 December 1991 no. 810 on pilots' time off duty for safety reasons, where it says «The twenty-four hour period in § 8 fourth paragraph of the Act of 15 August 2014 no. 61 on the pilotage service is counted from the time the pilot», «i i» is to be changed to «i».
+@@ 67
+In § 18 of the Regulations of 20 December 1991 no. 878 on stability, watertight subdivision and watertight/weathertight closing appliances on mobile offshore units, where it says «Watertight closing appliances up to the water level for the state of equilibrium in both intact and damaged condition, when account is taken of wind, cf. § 20 no. 1 and § 21», «inntakt» is to be changed to «intakt».
+@@ 68
+In § 5 of the Regulations of 30 December 1992 no. 1232 on the establishment and operation of stock enhancement facilities for fish and crayfish, where it says «The county governor or the county authority, cf. § 1, may require that facilities that have not been used over a period», «Fylkesmannen» is to be changed to «Statsforvalteren».
+@@ 69
+In § 2 of the Regulations of 18 January 1993 no. 33 for the coal mines on Svalbard, where it says «In these regulations, haulage means transport of materials and products.», «matriell» is to be changed to «materiell».
+@@ 70
+In § 17 of the Regulations of 6 August 1993 no. 832 on plant breeders' rights, where it says «The Ministry of Agriculture appoints the Plant Variety Board.», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 71
+In § 3 of the Regulations of 11 November 1993 no. 1042 on transport grants in forestry, where it says «in excess of 20 % of the current timber price for the assortment concerned requires advance approval from the Ministry of Agriculture.Normally, grants shall not be given for timber transport from areas that lie within», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 72
+In § 3 of the Regulations of 11 November 1993 no. 1042 on transport grants in forestry, where it says «forest timber. Grants may also be given for transport of secondary timber from the sawmill industry.The county governor sets the grant rates for the individual assortments within the limits of the amount allocated. Grants in», «Fylkesmannen» is to be changed to «Statsforvaltaren».
+@@ 73
+In § 4 of the Regulations of 11 November 1993 no. 1042 on transport grants in forestry, where it says «can be expected from these areas. The county governor sends the advance applications with recommended proposals to the Ministry of Agriculture by 1 October. These statements are the basis for the allocation of the budget limit to the county the individual», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 74
+In § 5 of the Regulations of 11 November 1993 no. 1042 on transport grants in forestry, where it says «The county governor pays out the transport grant.», «Fylkesmannen» is to be changed to «Statsforvaltaren».
+@@ 75
+In § 7 of the Regulations of 11 November 1993 no. 1042 on transport grants in forestry, where it says «The Ministry of Agriculture may in special cases grant exemption from these regulations.», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 76
+of the maximum AIP of the emergency stock minus 10 per cent at a rate set by the Ministry of Health and Care Services. The rate for compensation for capital cost is NIBOR + 2 % as of the last day of the current
+@@ 77
+The Ministry of Health and Care Services is listed as the responsible ministry for these regulations at Lovdata. The new name is used in the same regulations.
+@@ 78
+In § 13 of the Regulations of 21 December 1993 no. 1219 on wholesale trade in medicinal products, where it says «product groups determined by the Norwegian Medical Products Agency according to guidelines from the Ministry of Health.», «the Ministry of Health» is to be changed to «the Ministry of Health and Care Services».
+@@ 79
+Wholesalers may supply medicinal products to professional end users
+@@ 80
+§ 15 has only three paragraphs.
+@@ 81
+In § 9 of the Regulations of 21 December 1993 no. 1219 on wholesale trade in medicinal products, where it says «to a professional end user cf. the Medicines Act § 15 third and fourth paragraphs», «third and fourth paragraphs» is to be changed to «third paragraph».
+@@ 82
+In § 13 of the Regulations of 10 February 1994 no. 123 for mobile offshore units with production plants and equipment, where it says «gas cooling water system and sanitary system, that a leakage of gas can spread into an area that is in principle intended to be a safe area.», «i i» is to be changed to «i».
+@@ 83
+In § 16 of the Regulations of 10 February 1994 no. 123 for mobile offshore units with production plants and equipment, where it says «The maximum excursion of the unit in intact condition and after any single fault or double fault shall not», «inntakt» is to be changed to «intakt».
+@@ 84
+Regulations on mobile production units
+@@ 85
+2. A collision with a supply ship of 5,000 tonnes displacement
+@@ 86
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=dc0b3f100e77af0f100b68edbcf9) and has been checked here against Lovdata's text.
+@@ 87
+In § 17 of the Regulations of 10 February 1994 no. 123 for mobile offshore units with production plants and equipment, where it says «2. Stability effects of quick release of risers and/or anchor lines», «2. Stability» is to be changed to «3. Stability».
+@@ 88
+In § 34 of the Regulations of 10 February 1994 no. 123 for mobile offshore units with production plants and equipment, where it says «be constructed and have an arrangement that prevents acute pollution from occurring from the vessel's storage or offloading transfer system. Procedures for», «foruresning» is to be changed to «forurensning».
+@@ 89
+In § 34 of the Regulations of 10 February 1994 no. 123 for mobile offshore units with production plants and equipment, where it says «and have an arrangement that prevents acute pollution from occurring from the vessel's storage or offloading transfer system. Procedures for operation», «fra fra» is to be changed to «fra».
+@@ 90
+In § 1-9 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «12. Tactical military vehicles that have previously been registered to the armed forces must, in order to be registered in the ordinary way,», «tildligere» is to be changed to «tidligere».
+@@ 91
+In § 1-9 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «in historic motor vehicle rallies and races, but not driving to or from them, a vehicle may, as an exception from no. 2, have the design it had from the manufacturer's», «kjørtøy» is to be changed to «kjøretøy».
+@@ 92
+§ 8-3 was repealed on 1 August 2010 by Regulations of 28 June 2010 no. 1040.
+@@ 93
+In § 18-6 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «4. Approval: On approval, a certificate from the manufacturer or a competent independent laboratory shall be presented», «det det» is to be changed to «det».
+@@ 94
+In § 22-7 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «4.Approval: On approval, a certificate from the manufacturer or a competent independent laboratory shall be presented», «det det» is to be changed to «det».
+@@ 95
+In § 25-20 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «manufacturer or competent independent laboratory showing that the motor vehicle satisfies the above-mentioned requirements. This does not apply when the motor vehicle is accompanied by a valid», «tilfredsstiler» is to be changed to «tilfredsstiller».
+@@ 96
+In § 28-10 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «through the centre of the reflector, and within a horizontal angle from at least 30° inwards to at least 30° outwards measured from the vertical plane through», «minst minst» is to be changed to «minst».
+@@ 97
+In § 28-11 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «through the centre of the reflector, and within a horizontal angle of at least 30° to each side, measured from the vertical plane through the reflector's», «minst minst» is to be changed to «minst».
+@@ 98
+In § 28-14 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «shall be positioned so that the height from the road surface to the lower edge of the illuminating surface is 35 cm or more, but the height from the road surface to the upper», «av av» is to be changed to «av».
+@@ 99
+In § 28-16 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «the height from the road surface to the upper edge of the reflecting surface is increased to a maximum of 120 cm. The measurements shall be taken when the tractor or motorised equipment is unladen.», «masimalt» is to be changed to «maksimalt».
+@@ 100
+In § 28-4 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «through the centre of the reflector, and within a horizontal angle from at least 30° inwards to at least 30° outwards measured from the vertical plane through», «minst minst» is to be changed to «minst».
+@@ 101
+In § 28-7 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «through the centre of the reflector, and within a horizontal angle of at least 30° to each side, measured from the vertical plane through the reflector's», «minst minst» is to be changed to «minst».
+@@ 102
+In § 28-8 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «2.2The reflection from each of the reflectors shall be visible within a vertical angle», «fra fra» is to be changed to «fra».
+@@ 103
+In § 3-7 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «1. The Directorate of Public Roads may make exceptions from one or more of the provisions in one or more separate directives for vehicles as mentioned in § 3-8–§ 3-10», «bstemmelsene» is to be changed to «bestemmelsene».
+@@ 104
+In § 30-1 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «longitudinal axis, shall be so constructed that it yields when subjected to a force from the front, parallel to the longitudinal axis of the vehicle, of 25 kp», «utsetttes» is to be changed to «utsettes».
+@@ 105
+In § 30-4 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «4. Approval: On approval, a certificate from the manufacturer or a competent independent laboratory shall be presented», «det det» is to be changed to «det».
+@@ 106
+In § 31-4 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «4.Approval: On approval, a certificate from the manufacturer or a competent independent laboratory shall be presented», «det det» is to be changed to «det».
+@@ 107
+In § 34-3 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «5. Approval: On approval, a certificate from the manufacturer or a competent independent laboratory shall be presented», «det det» is to be changed to «det».
+@@ 108
+In § 38-3 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «4. Approval: On approval, a certificate from the manufacturer or a competent independent laboratory shall be presented», «det det» is to be changed to «det».
+@@ 109
+In § 39-4 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «4. Approval: On approval, a certificate from the manufacturer or a competent independent laboratory shall be presented», «det det» is to be changed to «det».
+@@ 110
+In § 39-6 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «4. Approval: On approval, a certificate from the manufacturer or a competent independent laboratory shall be presented», «det det» is to be changed to «det».
+@@ 111
+In § 4-10 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «to technical bodies within the framework of multilateral or bilateral agreements between the EEA and third countries.», «avtaler avtaler» is to be changed to «avtaler».
+@@ 112
+In § 45-1 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «Furthermore, each individual fastening device shall, depending on the permitted total weight of the vehicle, have at least such a breaking load as appears from the table below.», «tilatte» is to be changed to «tillatte».
+@@ 113
+In § 5-1 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «etc. in the above-mentioned legal acts shall be applied, even if they are not expressly mentioned in these regulations.», «utrykkelig» is to be changed to «uttrykkelig».
+@@ 114
+In § 5-10 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «1. When there is express authority for it in the separate directives, EEC type-approval may also be granted for», «utrykkelig» is to be changed to «uttrykkelig».
+@@ 115
+In § 8-4 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «seats, and with the backrests in an upright position.The space for a seated passenger shall be at least 450 mm wide in the area from the seat cushion and upwards to 650 mm», «passsasjer» is to be changed to «passasjer».
+@@ 116
+In § 8-4 of the Regulations of 4 October 1994 no. 918 on technical requirements and approval of vehicles, parts and equipment (the Vehicle Regulations), where it says «for a higher current than the capacity for which the cable is dimensioned, installation and the maximum ambient temperature taken into account.All electrical», «innstallasjon» is to be changed to «installasjon».
+@@ 117
+In § 2 of the Regulations of 1 July 1995 no. 679 on delegation of authority under the Act of 6 June 1975 no. 31 on the use of rights and benefits, etc. in the state common lands (the Mountain Act), where it says «Authority assigned to the Ministry under the following rules in the Mountain Act is further delegated from the Ministry of Agriculture to Statskog SF:», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 118
+In § 3 of the Regulations of 1 July 1995 no. 679 on delegation of authority under the Act of 6 June 1975 no. 31 on the use of rights and benefits, etc. in the state common lands (the Mountain Act), where it says «Authority assigned to the King under the following rules in the Mountain Act is further delegated from the Ministry of Agriculture to Statskog SF:», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 119
+In § 5 of the Regulations of 1 July 1995 no. 679 on delegation of authority under the Act of 6 June 1975 no. 31 on the use of rights and benefits, etc. in the state common lands (the Mountain Act), where it says «on grazing of domesticated reindeer in state common land outside reindeer grazing areas under the Act on domesticated reindeer, shall lie with the Ministry of Agriculture.», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 120
+In § 16 of the Regulations of 3 November 1995 no. 875 on official registration, where it says «other information that under an Act or regulations may be registered in the Register of Mortgaged Movable Property,», «registeres» is to be changed to «registreres».
+@@ 121
+In § 11 of the Regulations of 1 March 1996 no. 291 on forest seed and forest plants, where it says «The Ministry of Agriculture may grant exemption from these regulations.», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 122
+In § 7 of the Regulations of 13 June 1996 no. 592 for bathing facilities, swimming pools and saunas, etc., where it says «sufficient and suitable safety equipment.», «hensiktmessig» is to be changed to «hensiktsmessig».
+@@ 123
+In § 8 of the Regulations of 6 December 1996 no. 1127 on systematic health, environmental and safety work in enterprises (the Internal Control Regulations), where it says «The Ministry of Labour and Social Affairs may, after consultation with the Ministry of Climate and Environment, the Ministry of Justice and Public Security and», «the Ministry of Labour and Social Affairs» is to be changed to «the Ministry of Labour and Social Inclusion».
+@@ 124
+Regulations on National Insurance reimbursement for occupational injury
+@@ 125
+The reimbursement rate set for the calendar year shall be applied to occupational injuries and occupational diseases
+@@ 126
+§ 2 has only two paragraphs.
+@@ 127
+In § 4 of the Regulations of 25 March 1997 no. 270 on insurance-based reimbursement of National Insurance expenditure for occupational injury and occupational diseases, where it says «the occupational injury or occupational disease was established, cf. § 2 third paragraph», «§ 2 third paragraph» is to be changed to «§ 2 second paragraph».
+@@ 128
+In § 5 of the Regulations of 25 March 1997 no. 270 on insurance-based reimbursement of National Insurance expenditure for occupational injury and occupational diseases, where it says «where the cases of injury were established, cf. § 2 third paragraph», «§ 2 third paragraph» is to be changed to «§ 2 second paragraph».
+@@ 129
+In § 4 of the Regulations of 27 June 1997 no. 653 to the Act on petroleum activities, where it says «and geotechnical activities. Shallow drilling may be carried out to a depth determined by the Norwegian Petroleum Directorate. The Norwegian Petroleum Directorate may limit the individual exploration licence to apply to certain types», «the Norwegian Petroleum Directorate» is to be changed to «the Norwegian Offshore Directorate».
+@@ 130
+In § 5 of the Regulations of 1 December 1997 no. 1249 on reimbursement of feed costs in the fur farming industry, where it says «The Ministry of Agriculture may in special cases grant exemption from the regulations.», «the Ministry of Agriculture» is to be changed to «the Ministry of Agriculture and Food».
+@@ 131
+§ 7 was repealed on 1 August 2025 by Regulations of 1 August 2025 no. 1582.
+@@ 132
+In § 1 of the Regulations of 5 January 1998 no. 6 on the construction, equipment and operation of high-speed craft used as passenger ships or cargo ships, where it says «2 (§ 6 second paragraph, § 7 and § 8)», «§ 6 second paragraph, § 7 and § 8» is to be changed to «§ 6 second paragraph and § 8».
+@@ 133
+In § 2 of the Regulations of 5 January 1998 no. 6 on the construction, equipment and operation of high-speed craft used as passenger ships or cargo ships, where it says «certain equipment approved by the Norwegian Maritime Authority, with the exception of radio equipment, which is approved by the Norwegian Post and Telecommunications Authority.», «the Norwegian Post and Telecommunications Authority» is to be changed to «the Norwegian Communications Authority».
+@@ 134
+made by the Norwegian Ocean Industry Authority pursuant to these regulations may be appealed to the Ministry of Energy. Individual decisions made by the Norwegian Environment Agency may be appealed to the Ministry of Climate and
+@@ 135
+The Ministry of Energy is listed as the responsible ministry for these regulations at Lovdata.
+@@ 136
+In § 10 of the Regulations of 4 May 1998 no. 463 on implementing rules for Council Directive 92/75/EEC with regard to energy labelling of combined household washing machines and tumble dryers, where it says «The Ministry of Petroleum and Energy determines who shall supervise the provisions in these regulations and lays down instructions for», «the Ministry of Petroleum and Energy» is to be changed to «the Ministry of Energy».
+@@ 137
+In § 14 of the Regulations of 1 October 1998 no. 1031 on the trainee scheme for artists in the establishment phase, where it says «Arts Council Norway, the Ministry of Culture and the Office of the Auditor General may, under the Storting's Appropriation Regulations § 17, check that the grant», «the Ministry of Culture» is to be changed to «the Ministry of Culture and Equality».
+@@ 138
+In § 15 of the Regulations of 1 October 1998 no. 1031 on the trainee scheme for artists in the establishment phase, where it says «incorrect information or that the grant has not been used in accordance with the conditions, the Ministry of Culture or Arts Council Norway may demand that all or parts of the grant be repaid.», «the Ministry of Culture» is to be changed to «the Ministry of Culture and Equality».
+@@ 139
+In § 8 of the Regulations of 10 February 1999 no. 206 on the reduction of emissions of petrol vapour, where it says «and Environment authorises and the Norwegian Directorate for Civil Protection or the body the Ministry of Justice and the Police authorises make exceptions from the provisions in the regulations within their areas of responsibility. Application», «the Ministry of Justice and the Police» is to be changed to «the Ministry of Justice and Public Security».
+@@ 140
+In § 9 of the Regulations of 10 February 1999 no. 206 on the reduction of emissions of petrol vapour, where it says «and Environment authorises and the Norwegian Directorate for Civil Protection or the body the Ministry of Justice and the Police authorises supervise the regulations within their areas of responsibility.», «the Ministry of Justice and the Police» is to be changed to «the Ministry of Justice and Public Security».
+@@ 141
+In § 13 of the Regulations of 17 September 1999 no. 1012 on military requisitions, where it says «Telecommunications installations and other telecommunications services are directed to the Norwegian Post and Telecommunications Authority. Requisition of services from the Norwegian Broadcasting Corporation (NRK) or private media installations is directed to», «the Norwegian Post and Telecommunications Authority» is to be changed to «the Norwegian Communications Authority».
+@@ 142
+In § 40 of the Regulations of 17 September 1999 no. 1012 on military requisitions, where it says «through official channels to the Headquarters Defence Command Norway, which to the extent necessary coordinates with, among others, the Norwegian Post and Telecommunications Authority.», «the Norwegian Post and Telecommunications Authority» is to be changed to «the Norwegian Communications Authority».
+@@ 143
+In § 16 of the Regulations of 5 November 1999 no. 1145 «Instructions on the Coast Guard (the Coast Guard Instructions).», where it says «An annual report shall be sent from the Coast Guard to the public authority concerned on tasks carried out.», «myndiget» is to be changed to «myndighet».
+@@ 144
+In § 4 of the Regulations of 5 November 1999 no. 1146 «Instructions on the composition, tasks and activities of the Coast Guard Council.», «the Ministry of Justice and the Police» is to be changed to «the Ministry of Justice and Public Security».
+@@ 145
+In § 4 of the Regulations of 5 November 1999 no. 1146 «Instructions on the composition, tasks and activities of the Coast Guard Council.», «the Ministry of the Environment» is to be changed to «the Ministry of Climate and Environment».
+@@ 146
+In § 14-43-2 of the Regulations of 19 November 1999 no. 1158 supplementing and implementing, etc. the Taxation Act of 26 March 1999 no. 14, where it says «point 3.1, in total exceeds 8 million kroner. The aid may be given together with other minor aid (de minimis) within a limit of 8 million», «med med» is to be changed to «med».
+@@ 147
+The Taxation Act § 6-80 was repealed by Act of 20 December 2022 no. 105, in force on 1 March 2023.
+@@ 148
+In § 16-29-4 of the Regulations of 19 November 1999 no. 1158 supplementing and implementing, etc. the Taxation Act of 26 March 1999 no. 14, where it says «special deduction under the Taxation Act § 6-80 and § 6-82», «§ 6-80 and § 6-82» is to be changed to «§ 6-82».
+@@ 149
+In § 5-41-9 of the Regulations of 19 November 1999 no. 1158 supplementing and implementing, etc. the Taxation Act of 26 March 1999 no. 14, where it says «cases, payment of paid-in premium and return shall be distributed proportionately.», «forholdmessig» is to be changed to «forholdsmessig».

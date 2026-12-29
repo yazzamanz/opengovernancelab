@@ -1,0 +1,1325 @@
+@@ 0
+DFØ - Documents - Write
+@@ 1
+DFØ - Documents in U4ERP
+@@ 2
+DFØ - Authorisations in Accounting
+@@ 3
+DFØ - HR Data - Read
+@@ 4
+DFØ Payroll - HR Data
+@@ 5
+DFØ - HR Data - Write
+@@ 6
+DFØ - Import service
+@@ 7
+DFØ - Accounting - Import service
+@@ 8
+DFØ - Procurement data in U4ERP
+@@ 9
+DFØ - Suppliers - Read
+@@ 10
+DFØ - Suppliers in U4ERP
+@@ 11
+DFØ - Location data
+@@ 12
+DFØ - Data platform LD - Location data
+@@ 13
+DFØ - Payroll data tables in SAP
+@@ 14
+DFØ - Organisations in SAP
+@@ 15
+DFØ - Products in U4ERP
+@@ 16
+DFØ - Reference tables in data platform LD
+@@ 17
+DFØ - Positions in SAP
+@@ 18
+DFØ Datahub API - Accounting
+@@ 19
+DFØ Gl07logs in U4ERP
+@@ 20
+DFØ Payroll - Employees / Dates
+@@ 21
+DFØ Payroll - Employees / Family
+@@ 22
+DFØ Payroll - Employees / Fixed items/Supplements/Deductions
+@@ 23
+DFØ Payroll - Employees / Absence
+@@ 24
+DFØ Payroll - Employees / Contract info
+@@ 25
+DFØ Payroll - Employees / Account coding
+@@ 26
+DFØ Payroll - Employees / Courses, write
+@@ 27
+DFØ Payroll - Employees / Locations
+@@ 28
+DFØ Payroll - Employees / Leave of absence
+@@ 29
+DFØ Payroll - Employees / Sidegm
+@@ 30
+DFØ Payroll - Employees / Deputy
+@@ 31
+DFØ Payroll - Employees / Deadline monitoring
+@@ 32
+DFØ Payroll - Employees / Education
+@@ 33
+DFØ Payroll - Employees, internal company data
+@@ 34
+DFØ Payroll - E-form log
+@@ 35
+DFØ Payroll - Info contracts / Files
+@@ 36
+DFØ Payroll - Location data
+@@ 37
+DFØ Payroll - Payroll data tables
+@@ 38
+DFØ Payroll - Organisations
+@@ 39
+DFØ Payroll - Reference tables
+@@ 40
+DFØ Payroll - Positions
+@@ 41
+DFØ Accounting - Activities
+@@ 42
+DFØ Accounting - Fixed assets
+@@ 43
+DFØ Accounting - Work orders
+@@ 44
+DFØ Accounting - Tax codes
+@@ 45
+DFØ Accounting - Concepts
+@@ 46
+DFØ Accounting - Voucher types
+@@ 47
+DFØ Accounting - Documents
+@@ 48
+DFØ Accounting - Company
+@@ 49
+DFØ Accounting - Helfo
+@@ 50
+DFØ Accounting - Account coding rules
+@@ 51
+DFØ Accounting - Chart of accounts
+@@ 52
+DFØ Accounting - Contracts
+@@ 53
+DFØ Accounting - Cost centres
+@@ 54
+DFØ Accounting - Customers
+@@ 55
+DFØ Accounting - Suppliers
+@@ 56
+DFØ Accounting - Location register
+@@ 57
+DFØ Accounting - Payroll cluster
+@@ 58
+DFØ Accounting - Planner
+@@ 59
+DFØ Accounting - Projects
+@@ 60
+DFØ Accounting - Accounting periods
+@@ 61
+DFØ Accounting - Resources
+@@ 62
+DFØ Accounting - Resources, write
+@@ 63
+DFØ Accounting - Balance tables
+@@ 64
+DFØ Accounting - Sales orders
+@@ 65
+DFØ Accounting - Sales prices
+@@ 66
+DFØ Accounting - Query
+@@ 67
+DFØ Accounting - Currency codes
+@@ 68
+DFØ – Purchase orders Write in U4ERP
+@@ 69
+Delegation of Employees Patch in SAP
+@@ 70
+Delegation of Employees in SAP
+@@ 71
+Gives access to create assignments that are to be entered in BRIS for reporting
+@@ 72
+Access to verification of acquisition permits
+@@ 73
+Gives a party access to verify whether an enterprise, or a person in an enterprise, has a permit to acquire explosives. In other words, a machine-based way of using the functionality available at https://motta.eksplosiver.no
+@@ 74
+API for automatic weighing systems
+@@ 75
+Write access to APIs for registering weight data for automatic weighing systems.
+@@ 76
+Full access to the biomass reporting API
+@@ 77
+Read access to the API for the Aquaculture Portal.
+@@ 78
+This service gives read access to aquaculture applications for county authorities and other sector authorities.
+@@ 79
+Read access to the API for VMS
+@@ 80
+This service gives read access to the API for VMS data
+@@ 81
+Write access to the API for the Aquaculture Portal.
+@@ 82
+This service gives write access to aquaculture applications for county authorities and other sector authorities.
+@@ 83
+Access to the API for ACOS forms
+@@ 84
+Access to FDIR's API for ACOS forms
+@@ 85
+Access to the API for the price statement form
+@@ 86
+This service gives full access to the API of the Price Council for Aquaculture for the price statement form
+@@ 87
+Machine-to-machine integration for reading and updating the housing register with tenancies in Kobo.
+@@ 88
+Husbanken Loans and Grants Loan info
+@@ 89
+The service enables third parties to retrieve information about a customer's loan portfolio at Husbanken.
+@@ 90
+The Cadastre (Matrikkelen) is Norway's official register of real property, including cadastral units, buildings, dwellings and addresses. The Matrikkel API gives machine access to the Cadastre and offers services for retrieving and updating register data. The API is SOAP-based.
+@@ 91
+Retrieval and reporting of one's own aviation obstacles.
+@@ 92
+For retrieving all NRL aviation obstacles.
+@@ 93
+The Fertiliser Register
+@@ 94
+Access to the API for retrieving balance information
+@@ 95
+Lånekassen
+@@ 96
+Operating plan for aquaculture facilities at sea
+@@ 97
+API access for submitting applications for approval of operating plans for aquaculture facilities at sea. See more info at https://www.mattilsynet.no/fisk-og-akvakultur/oppdrettsanlegg/veiledning-flytting-av-laksefisk-mellom-oppdrettsanlegg/vurdering-av-driftsplan
+@@ 98
+Full access to the Norwegian Food Safety Authority's API for health certificates
+@@ 99
+Full access to the Norwegian Food Safety Authority's API for food chain information
+@@ 100
+The Norwegian Food Safety Authority's API for food chain information, white meat
+@@ 101
+Access to the Norwegian Food Safety Authority's API for food chain information, white meat
+@@ 102
+Monthly reporting of juvenile fish
+@@ 103
+Aquaculture facilities that have juvenile fish, with production units in operation holding first-feeding fry or older fish, shall report specific information to the Norwegian Food Safety Authority every month, in accordance with the Aquaculture Operation Regulations § 58. See https://www.mattilsynet.no/om-mattilsynet/api/maskinell-innrapportering-via-api-innen-akvakultur-omradet for details on the use of the API.
+@@ 104
+Monthly reporting on the use of cleaner fish
+@@ 105
+Monthly reporting on the use and number of cleaner fish for holders of aquaculture permits for the production of fish for consumption etc. in seawater. In accordance with the Aquaculture Operation Regulations § 44, a report shall be made monthly for each production unit in operation, in the manner decided by the supervisory authorities.
+@@ 106
+Aquaculture facilities with salmonids at sea shall report specified information to the Norwegian Food Safety Authority weekly, in accordance with the regulations on the control of salmon lice § 10. See https://www.mattilsynet.no/om-mattilsynet/api/maskinell-innrapportering-via-api-innen-akvakultur-omradet for details on the use of the API.
+@@ 107
+Weekly reporting of planned and completed slaughter
+@@ 108
+Used for both planned and completed slaughter.
+@@ 109
+Aa Register API for partners
+@@ 110
+Arbeid/aap API for partners (insurance)
+@@ 111
+The service gives access to coordination pension holdings for occupational pension schemes
+@@ 112
+The API is used to retrieve reports on H-prescription settlements. Used by health trusts.
+@@ 113
+Helse/uforeopplysninger API for partners (insurance)
+@@ 114
+Submission of follow-up plans to NAV via a supplier
+@@ 115
+This service gives your supplier access to submit follow-up plans to NAV, and to see their status, on behalf of your enterprise. When the delegation has been carried out, the supplier will receive a message that the permission has been given.
+@@ 116
+Income query to Nav
+@@ 117
+API for obtaining a user's income from Nav. The enterprise that has the right to use the API must enter into an agreement with Nav specifying which data it has the right to see.
+@@ 118
+The API is used by EPR systems for submitting claims and reporting patient charges to Helfo. Submission takes place through a practitioner claim message (BKM) via an HTTP POST request. The API also makes it possible to retrieve status and follow up checks and payment. The API can be used by municipalities, practitioners in private practice and other health actors, including: doctors, child health centres, psychologists, physiotherapists, chiropractors, dentists, dental hygienists, rehabilitation institutions, audiologists, speech therapists, orthoptists, midwives – as well as Pasientreiser ANS.
+@@ 119
+Cash-for-care benefit kindergarten lists
+@@ 120
+Application for receiving kindergarten lists in connection with the cash-for-care benefit
+@@ 121
+Services from Nav for the lifelong public-sector AFP.
+@@ 122
+Nav's municipality API for assistive devices and adaptation
+@@ 123
+The API is used to exchange data between the state and municipalities in the field of assistive devices. It is used by the municipalities' shared solution KS Hjelpemiddel, as well as other integrations developed for the municipalities.
+@@ 124
+Pensjon/samordning API for partners
+@@ 125
+Pensjon/v1/tpregisteret API for partners
+@@ 126
+Pensjon/v3/alderspensjon API for partners
+@@ 127
+Decision information for occupational pension schemes
+@@ 128
+Decision information on retirement pension, work assessment allowance, adjustment allowance, disability pension, disability benefit, survivor's pension, war pension and old occupational injury for public occupational pension schemes. AFP calculated under the National Insurance scheme (born before 1963).
+@@ 129
+Report participants who have completed courses to the Norwegian Maritime Authority
+@@ 130
+This service enables course centres to report persons who have completed courses at the centre, so that the information can be registered with the Norwegian Maritime Authority.
+@@ 131
+The Norwegian Maritime Authority's API for sharing personal certificates
+@@ 132
+all personal certificates grouped by seafarer
+@@ 133
+Shareholder in enterprise API
+@@ 134
+Home savings scheme for young people API
+@@ 135
+Property tax basis for hydropower plants API
+@@ 136
+National Population Register - Relationship to the Sámediggi electoral roll
+@@ 137
+National Population Register - Issuer of electronic identity credentials
+@@ 138
+National Population Register - Public and private enterprises with a legal basis
+@@ 139
+Wealth basis for property tax API
+@@ 140
+Reporting of shareholder register statement API
+@@ 141
+Reporting of remuneration to authors of intellectual works API
+@@ 142
+Reporting of payments to self-employed persons API
+@@ 143
+Reporting of home savings scheme for young people API
+@@ 144
+Reporting of gifts to voluntary organisations API
+@@ 145
+Reporting of deposits, loans and interest API
+@@ 146
+Reporting of surplus electricity API
+@@ 147
+Reporting of childcare API
+@@ 148
+Reporting of primary industry, eggs API
+@@ 149
+Reporting of primary industry, agriculture API
+@@ 150
+Reporting of primary industry, grain API
+@@ 151
+Reporting of primary industry, milk API
+@@ 152
+Reporting of primary industry, slaughter API
+@@ 153
+Reporting of primary industry, grants API
+@@ 154
+Reporting of grants, research, vocational training API
+@@ 155
+Claims and payments API
+@@ 156
+VAT register – taxable persons with a duty to submit tax returns API
+@@ 157
+Business specification
+@@ 158
+Pensionable income for the National Insurance scheme API
+@@ 159
+The Norwegian Tax Administration - Segment manager for financial undertakings
+@@ 160
+Tax deduction card for employers API
+@@ 161
+Deduction order API
+@@ 162
+Sub-entity from the A-scheme API
+@@ 163
+Petition for attachment of assets API
+@@ 164
+API for RNB reporting
+@@ 165
+This service will give access to APIs connected with the RNB process. For validation, interaction and reporting purposes alike.
+@@ 166
+Delegated administration of driving logs for annual test number plates
+@@ 167
+Delegated administration of the vehicle's lessee
+@@ 168
+Delegated use of the API for technical vehicle data and owner information
+@@ 169
+Delegated submission of the electronic certificate of conformity (eCOC)
+@@ 170
+Information on vehicles and vehicle owners from the EU/EEA
+@@ 171
+The right gives access to search for vehicles in the EU/EEA, in order to retrieve vehicle information and vehicle owner information.
+@@ 172
+Makes logging in to digital services safe for the citizen.
+@@ 173
+Secure authentication and access control for data exchange between enterprises.
+@@ 174
+Provides efficient and simple digital signing of documents.
+@@ 175
+Governs who can do what with which data in the public sector.
+@@ 176
+Login solution adapted for use as an employee.
+@@ 177
+Personal electronic ID that gives access to public services at a substantial security level.
+@@ 178
+The shared solution shows you which data enterprises have that they can share with others.
+@@ 179
+A simple solution for data sharing - for both consumer and provider.
+@@ 180
+Altinn Studio contains tools for designing and developing services, and a platform for running the services.
+@@ 181
+Service for sending notifications by e-mail and SMS.
+@@ 182
+Digital mailbox for citizens
+@@ 183
+Makes it easy to communicate digitally with citizens.
+@@ 184
+Altinn Melding
+@@ 185
+Secure exchange of messages, such as official letters, notifications and other documents, from a public agency to enterprises or citizens.
+@@ 186
+Transfer of large volumes of data between public agencies and enterprises with a high degree of security and traceability.
+@@ 187
+Efficient exchange of messages between enterprises and citizens.
+@@ 188
+Making dialogues, data and mail available and bringing them together across services.
+@@ 189
+Access and look-up
+@@ 190
+The access solution makes the public administration accessible to citizens.
+@@ 191
+The Contact and Reservation Register
+@@ 192
+The register gives access to the citizen's digital contact information.
+@@ 193
+Gives access to undertakings that can receive electronic documents in EHF format.
+@@ 194
+Portals and user experience
+@@ 195
+Altinn is an internet portal for digital dialogue between the business sector, private individuals and public bodies. Altinn is also a technical platform that public bodies can use to create digital services.
+@@ 196
+norge.no is a guide to public services and information for citizens. The website provides information and guidance on logging in, electronic ID, digital mail and digital communication with the public sector.
+@@ 197
+ki.norge.no is a shared national entry point to information and guidance on artificial intelligence. The website is intended to make it easier for the public and private sectors to understand the rules and adopt AI in an innovative, safe and responsible way.
+@@ 198
+The design system is a shared digital toolbox for developing coherent user experiences. It offers basic components, guidelines and patterns that can be used across digital services.
+@@ 199
+Arbeidsflate is the new inbox in Altinn for dialogue with the public sector. The user interface gives the user a combined overview of all messages, tasks and digital dialogues with the public sector in one place.
+@@ 200
+Digdir's overview of shared solutions
+@@ 201
+The Directorate of Mining with the Commissioner of Mines at Svalbard
+@@ 202
+Appeals board in the municipality
+@@ 203
+Appeals board in the county authority
+@@ 204
+Municipalities with 2,000 to 9,999 inhabitants, low fixed costs and low free disposable income per inhabitant
+@@ 205
+Municipalities with 2,000 to 9,999 inhabitants, low fixed costs and medium free disposable income per inhabitant
+@@ 206
+Municipalities with 2,000 to 9,999 inhabitants, low fixed costs and high free disposable income per inhabitant
+@@ 207
+Municipalities with 2,000 to 9,999 inhabitants, medium fixed costs and low free disposable income per inhabitant
+@@ 208
+Municipalities with 2,000 to 9,999 inhabitants, medium fixed costs and medium free disposable income per inhabitant
+@@ 209
+Municipalities with 2,000 to 9,999 inhabitants, medium fixed costs and high free disposable income per inhabitant
+@@ 210
+Municipalities with 10,000 to 19,999 inhabitants and low free disposable income per inhabitant
+@@ 211
+Municipalities with 10,000 to 19,999 inhabitants and medium or high free disposable income per inhabitant
+@@ 212
+Municipalities with 20,000 to 29,999 inhabitants
+@@ 213
+Municipalities with 30,000 to 44,999 inhabitants
+@@ 214
+Municipalities with 45,000 to 74,999 inhabitants
+@@ 215
+Municipalities with 75,000 to 300,000 inhabitants
+@@ 216
+Municipalities with 600 to 1,999 inhabitants and low or medium free disposable income per inhabitant
+@@ 217
+Municipalities with 600 to 1,999 inhabitants and high free disposable income per inhabitant
+@@ 218
+Municipalities with fewer than 600 inhabitants
+@@ 219
+The municipalities with the highest tax revenues per inhabitant.
+The tax revenues include municipal income and wealth tax, property tax, revenues from concession power and natural resource tax.
+@@ 220
+Operating expenses, may be used under chapter 443, item 1
+@@ 221
+Major equipment purchases and maintenance, may be carried forward
+@@ 222
+Allocation from the EU's border and visa funding schemes, may be carried forward
+@@ 223
+Variable expenses for arrival, reception and return in the police's immigration administration
+@@ 224
+Ancillary expenses in connection with civil duties
+@@ 225
+Special operating expenses – research and development, may be carried forward
+@@ 226
+Searches for persons presumed dead, may be carried forward
+@@ 227
+Investments in Schengen IT systems
+@@ 228
+Research and study activities, may be carried forward
+@@ 229
+Purchase of private child welfare services, may be used under item 1
+@@ 230
+Operating expenses, may be used under item 22
+@@ 231
+Special operating expenses, may be carried forward
+@@ 232
+Major IT projects, may be carried forward
+@@ 233
+Research on taxes and duties
+@@ 234
+Special operating expenses, may be carried forward, may be used under chapter 430, item 1
+@@ 235
+Transfer to the Climate and Energy Fund
+@@ 236
+Grants for repairs, may be carried forward
+@@ 237
+Grants for shore power, may be carried forward
+@@ 238
+Continuation of building projects, may be carried forward
+@@ 239
+Artistic decoration, may be carried forward
+@@ 240
+Planning and design of buildings, may be carried forward
+@@ 241
+Continuation of ordinary building projects, may be carried forward
+@@ 242
+Start-up of ordinary building projects, may be carried forward
+@@ 243
+Continuation of user-financed building projects, may be carried forward
+@@ 244
+Planning, design and start-up of user-financed building projects, may be carried forward
+@@ 245
+Interest on building loans, may be carried forward
+@@ 246
+Purchase of properties, may be carried forward
+@@ 247
+New construction and major maintenance, may be carried forward
+@@ 248
+Operating expenses, user-financed services, may be carried forward, may be used under item 46
+@@ 249
+Operating expenses, may be used under item 45
+@@ 250
+Major equipment purchases and maintenance, may be carried forward, may be used under item 1
+@@ 251
+Major equipment purchases and user-financed services, may be carried forward, may be used under item 22
+@@ 252
+Investments in Schengen IT systems, may be carried forward
+@@ 253
+Special operating expenses, interpreting and translation
+@@ 254
+Special operating expenses, knowledge development, may be carried forward
+@@ 255
+Operating expenses, may be used under chapter 61, item 1
+@@ 256
+Protection cases/ancillary expenses, land consolidation courts, may be carried forward
+@@ 257
+Special operating expenses – Nødnett, may be carried forward
+@@ 258
+Variable expenses, the EU's civil protection mechanism
+@@ 259
+Measures in protected areas, measures for wild reindeer and nature restoration, may be carried forward
+@@ 260
+Commissioned and fee-related activities
+@@ 261
+State acquisitions, protection of natural areas, may be carried forward
+@@ 262
+State acquisitions, preservation of important outdoor recreation areas, may be carried forward
+@@ 263
+Clean-up measures, may be carried forward, may be used under items 69 and 79
+@@ 264
+System for competence and career development
+@@ 265
+Commission expenses, research vessels, may be carried forward
+@@ 266
+Fisheries research and monitoring, may be carried forward
+@@ 267
+Flood and landslide prevention, may be carried forward, may be used under items 45 and 60
+@@ 268
+Crisis and emergency measures in connection with flood and landslide events, may be carried forward, may be used under item 61
+@@ 269
+Commissioned and cooperative activities, may be carried forward
+@@ 270
+Major equipment purchases and maintenance, may be carried forward, may be used under item 22
+@@ 271
+Operating expenses, may be used under chapter 440, item 1
+@@ 272
+Adjustment premium to municipal and county authority pension funds
+@@ 273
+Operating expenses, may be used under items 21 and 45
+@@ 274
+Special operating expenses, may be carried forward, may be used under items 1 and 45
+@@ 275
+New subsea fibre link to Svalbard and Jan Mayen
+@@ 276
+Management of land on Svalbard, may be carried forward
+@@ 277
+Operation and administration of compensation schemes
+@@ 278
+Nuclear studies and project management, may be carried forward
+@@ 279
+Grants to the Centre for the Ocean and the Arctic
+@@ 280
+Special operating expenses for the administration of the state guarantee scheme for loans to small and medium-sized enterprises
+@@ 281
+The Climate and Energy Fund
+@@ 282
+Development and management of national shared solutions, may be carried forward
+@@ 283
+Third-party costs, national shared solutions
+@@ 284
+Operating expenses, may be used under item 27
+@@ 285
+User-generated costs, Altinn, may be carried forward
+@@ 286
+Co-financing scheme for digitalisation projects, may be carried forward
+@@ 287
+Supervision of universal design of ICT, may be used under item 1
+@@ 288
+Rent for common areas etc.
+@@ 289
+Major ICT/digitalisation projects, may be carried forward
+@@ 290
+Grants to entrepreneurs and businesses, incl. loss provisions
+@@ 291
+Flexible mechanisms under the climate cooperation with the EU, may be carried forward
+@@ 292
+International cooperation under Article 6 of the Paris Agreement, may be carried forward
+@@ 293
+Operating expenses, may be carried forward
+@@ 294
+Clean-up at Søve, may be carried forward
+@@ 295
+Rebuilding of Ring 1, may be carried forward
+@@ 296
+Project management, may be carried forward
+@@ 297
+Security installations and barrier systems, may be carried forward
+@@ 298
+Trials of adapted upper secondary education, may be carried forward
+@@ 299
+Sami language, culture and community life
+@@ 300
+Sámi University of Applied Sciences
+@@ 301
+Special operating expenses, Troll research station, may be carried forward
+@@ 302
+External projects, may be carried forward
+@@ 303
+Operation of research infrastructure, may be carried forward
+@@ 304
+Special operating expenses, may be used under item 70
+@@ 305
+Vaccination programme for adults and risk groups, may be carried forward
+@@ 306
+Sales and preparedness products etc., may be carried forward
+@@ 307
+Price Council for Aquaculture
+@@ 308
+New emergency communications network, may be carried forward
+@@ 309
+Environmental data
+@@ 310
+The Mareano programme, may be carried forward
+@@ 311
+Special operating expenses, research, evaluation and knowledge gathering
+@@ 312
+Operating expenses, may be used under item 70
+@@ 313
+Special operating expenses, mediation remuneration, estimated appropriation
+@@ 314
+Major equipment purchases and maintenance, may be carried forward, may be used under item 21
+@@ 315
+Special operating expenses, may be carried forward, may be used under item 45
+@@ 316
+Purchase of places in private care centres, may be used under item 1
+@@ 317
+Operating expenses, may be used under item 21
+@@ 318
+Special operating expenses, may be used under items 70 and 71
+@@ 319
+Special operating expenses – emergency storage of grain
+@@ 320
+Special operating expenses, may be carried forward, may be used under item 60
+@@ 321
+Special operating expenses, may be carried forward, may be used under item 70
+@@ 322
+Special operating expenses, board proceedings etc., may be used under item 1
+@@ 323
+Special operating expenses, may be carried forward, may be used under items 50, 71 and 72
+@@ 324
+Transfer to other administrative bodies, may be carried forward
+@@ 325
+Multi-year projects, cultural environment management, may be carried forward
+@@ 326
+Major equipment purchases and maintenance – ordinary administrative bodies, may be carried forward, may be used under item 50
+@@ 327
+Knowledge development and dissemination of information
+@@ 328
+Special operating expenses, may be carried forward, may be used under item 79
+@@ 329
+Measures to raise competence in child welfare, may be used under item 72
+@@ 330
+Environmental measures, Folldal, may be carried forward
+@@ 331
+Environmental measures, Løkken, may be carried forward
+@@ 332
+Safety and environmental measures, may be carried forward
+@@ 333
+Tests in Norwegian and social studies for adult immigrants
+@@ 334
+Operating expenses, may be used under chapter 410, item 1
+@@ 335
+Fund for CO 2 management
+@@ 336
+Knowledge development in the IA Agreement etc., may be carried forward
+@@ 337
+At disposal for measures in the field of cultural environment
+@@ 338
+The Norwegian Space Agency
+@@ 339
+Research, studies and special operating expenses, may be carried forward
+@@ 340
+Art in public spaces
+@@ 341
+Grants to the Norwegian Veterinary Institute
+@@ 342
+Special operating expenses, may be carried forward, may be used under item 62 and item 71
+@@ 343
+Research, may be carried forward
+@@ 344
+Special operating expenses – coastal mapping, may be carried forward
+@@ 345
+Special operating expenses – the Mareano programme, may be carried forward
+@@ 346
+Research, studies and special operating expenses, may be carried forward, may be used under item 70
+@@ 347
+Special operating expenses, may be used under item 79
+@@ 348
+Development, implementation and coordination of digitalisation and electronic communications policy, may be carried forward, may be used under item 70
+@@ 349
+Special operating expenses, may be used under item 70 and chapter 846, item 62
+@@ 350
+Reimbursement of expenses for DNA analyses, estimated appropriation
+@@ 351
+Training, research, development etc.
+@@ 352
+Special operating expenses, mediation remuneration
+@@ 353
+Grants to state recipients, may be carried forward, may be used under item 70
+@@ 354
+Operating expenses, may be used under items 50 and 70
+@@ 355
+Special operating expenses, may be carried forward, may be used under item 1
+@@ 356
+Research, studies and special operating expenses, may be carried forward, may be used under item 71
+@@ 357
+Transfers to the Svalbard Environmental Protection Fund
+@@ 358
+Special operating expenses – Svalbard Global Seed Vault
+@@ 359
+Research and teaching, may be used under item 21
+@@ 360
+Special operating expenses, may be carried forward, may be used under item 50
+@@ 361
+State measures for wild reindeer in areas affected by hydropower regulation, may be used under item 70
+@@ 362
+Hunting proficiency test etc., may be carried forward
+@@ 363
+Interest and commission etc. on domestic government debt, estimated appropriation
+@@ 364
+Media support
+@@ 365
+Compensation for commercial public service broadcasting
+@@ 366
+Grants to local audio and audiovisual media, may be carried forward
+@@ 367
+Value added tax compensation for voluntary organisations
+@@ 368
+Value added tax compensation for the building of sports facilities
+@@ 369
+Grants to adult education associations etc.
+@@ 370
+Electricity support scheme for voluntary organisations
+@@ 371
+Activity support
+@@ 372
+Music and performing arts institutions
+@@ 373
+Block grant to the Church of Norway
+@@ 374
+Grants to Sjømannskirken – Norwegian Church Abroad
+@@ 375
+Other museum and cultural heritage measures
+@@ 376
+Grants to private and non-profit enterprises, estimated appropriation
+@@ 377
+Grants to organisations and competence centres etc.
+@@ 378
+Grants to literature houses, art venues and companies etc.
+@@ 379
+Artists' grants etc., may be carried forward
+@@ 380
+Guaranteed income and long-term grants, estimated appropriation
+@@ 381
+The Norwegian Fund for Sound and Vision
+@@ 382
+Voluntary work etc., may be carried forward
+@@ 383
+Competence centres, may be carried forward
+@@ 384
+Violence and traumatic stress, may be carried forward
+@@ 385
+Users and next of kin, may be carried forward
+@@ 386
+Other grants, may be used under item 21
+@@ 387
+Grants to faith and life stance communities, estimated appropriation
+@@ 388
+Grants for special legal aid measures
+@@ 389
+International obligations, etc., may be carried forward
+@@ 390
+Grants, may be used under item 21
+@@ 391
+Competence, research and recruitment measures, may be used under item 21
+@@ 392
+Age-friendly housing, may be carried forward
+@@ 393
+Benefits for residents in asylum reception centres
+@@ 394
+International obligations, membership fees etc., may be carried forward
+@@ 395
+Assisted return and reintegration in the home country, may be carried forward
+@@ 396
+International migration work, may be carried forward
+@@ 397
+Grants for activities for children in asylum reception centres
+@@ 398
+Travel expenses and measures for refugees outside Norway, may be carried forward
+@@ 399
+Travel expenses for refugees from abroad
+@@ 400
+Grants for including children and young people
+@@ 401
+Children's and youth organisations
+@@ 402
+Grants for international youth cooperation etc.
+@@ 403
+Development and information work etc., may be used under item 21 and item 62
+@@ 404
+Compulsory care for persons with intellectual disabilities
+@@ 405
+Development areas in mental health care and substance use
+@@ 406
+Bringing persons home in the event of serious mental illness etc.
+@@ 407
+Compensation for victims of violence, estimated appropriation
+@@ 408
+National cultural buildings, may be carried forward
+@@ 409
+Grants, may be carried forward, may be used under item 21
+@@ 410
+National co-financing and mobilisation, may be carried forward
+@@ 411
+Telecommunications security and preparedness, may be carried forward
+@@ 412
+Functional internet access for all, may be carried forward
+@@ 413
+The Research Council of Norway, may be carried forward
+@@ 414
+Remuneration schemes etc., may be carried forward
+@@ 415
+Compensation for copying for private use
+@@ 416
+Compensation payments to the oil pioneers, estimated appropriation
+@@ 417
+Grants to the Research Council of Norway, may be carried forward
+@@ 418
+Grants for sector programmes under the IA Agreement etc., may be carried forward
+@@ 419
+Grants to the Knowledge Centre for Longer Working Lives
+@@ 420
+Grants for sustainable sick leave certification, may be carried forward
+@@ 421
+Grants for research and competence development in national insurance law/EEA law
+@@ 422
+Other grants, may be carried forward, may be used under item 21
+@@ 423
+Measures concerning alcohol and drugs etc., may be carried forward
+@@ 424
+School fruit etc., may be carried forward
+@@ 425
+Participation for persons with disabilities
+@@ 426
+Grants for equality for persons with disabilities
+@@ 427
+Universal design and increased accessibility
+@@ 428
+Training and development of elected representatives
+@@ 429
+Competence development etc., may be carried forward, may be used under item 21
+@@ 430
+Compensation in connection with criminal prosecution, estimated appropriation
+@@ 431
+Grants for integration work run by civil society and voluntary organisations
+@@ 432
+Qualification schemes for interpreters
+@@ 433
+The settlement scheme and integration grants, follow-up
+@@ 434
+Grants to the parliamentary party groups
+@@ 435
+Travel grants for schools
+@@ 436
+Regional film enterprises, may be carried forward
+@@ 437
+The incentive scheme for film and series productions, may be carried forward
+@@ 438
+Film and video game measures
+@@ 439
+International film and media agreements, may be carried forward
+@@ 440
+Grants to the church's family counselling service etc., may be used under item 1
+@@ 441
+Grants to the World Health Organization (WHO)
+@@ 442
+Trial of activity allowance for young people
+@@ 443
+Grants to Redningsselskapet
+@@ 444
+Grants to voluntary organisations in the rescue service
+@@ 445
+Framework funding of shared services delivered by Norsk helsenett
+@@ 446
+Grants for digitalisation in municipal health and care services, may be carried forward
+@@ 447
+The EU's programme for culture and the audiovisual sector etc., may be carried forward
+@@ 448
+Cultural cooperation in the High North
+@@ 449
+The Research Council of Norway – research on education and research, may be carried forward
+@@ 450
+Grants for rental housing in the municipalities
+@@ 451
+Housing measures, may be carried forward
+@@ 452
+Establishment and adaptation in rural municipalities
+@@ 453
+Grants, may be carried forward
+@@ 454
+Grants for violence prevention measures etc., may be used under item 21 and item 61 and chapter 858, item 1
+@@ 455
+Grants to centres for children exposed to violence
+@@ 456
+Grants for research and competence development in child welfare, may be carried forward, may be used under item 23
+@@ 457
+Development and information work etc.
+@@ 458
+Peace and human rights centres
+@@ 459
+The Research Council of Norway – NTP purposes, may be carried forward
+@@ 460
+Grants to Innovation Norway
+@@ 461
+Pilot projects for zero-emission construction sites, may be carried forward
+@@ 462
+Research funds for the Research Council of Norway, may be carried forward
+@@ 463
+Miscellaneous purposes, may be carried forward, may be used under item 21
+@@ 464
+Grants for equality
+@@ 465
+Gender and sexual diversity
+@@ 466
+Voluntary work, may be carried forward
+@@ 467
+Grants to pensioners' organisations etc.
+@@ 468
+Treatment trips abroad
+@@ 469
+Language measures
+@@ 470
+Grants for dictionary work
+@@ 471
+Grants for road safety purposes etc.
+@@ 472
+Grants to international organisations
+@@ 473
+Grants for following up the Children's Transport Plan
+@@ 474
+The Research Council of Norway – Grants to science centres
+@@ 475
+Merkur, may be carried forward
+@@ 476
+Grants for teaching materials etc., may be carried forward, may be used under item 21
+@@ 477
+Special grants
+@@ 478
+Compensation to pharmaceutical wholesalers
+@@ 479
+Kven language and Kven/Norwegian-Finnish culture, may be carried forward
+@@ 480
+Culture and resource centre for Roma
+@@ 481
+Jewish communities in Norway
+@@ 482
+National minorities, may be carried forward
+@@ 483
+The Romani people/Tater, may be carried forward
+@@ 484
+Competence measures in planning and geodata, may be carried forward
+@@ 485
+Housing and area development in cities
+@@ 486
+Grants, military, estimated appropriation
+@@ 487
+Grants to adult education associations
+@@ 488
+Grants to adult education organisations
+@@ 489
+Research and public education – the Research Council of Norway
+@@ 490
+The Norwegian Accounting Standards Board (Norsk Regnskapsstiftelse) – development of standards
+@@ 491
+Grants for competence services in the field of hearing
+@@ 492
+International organisations and networks
+@@ 493
+Public administration development, digitalisation and electronic communications policy, may be used under item 22
+@@ 494
+Grants for prizes and competitions etc.
+@@ 495
+Losses on loans
+@@ 496
+Interest support
+@@ 497
+Nordic and European cooperation, may be carried forward
+@@ 498
+Grants to regional pilgrim centres
+@@ 499
+Foreign war graves in Norway
+@@ 500
+Grants for central measures for church buildings and burial grounds
+@@ 501
+The EU's framework programme for consumer policy, may be carried forward
+@@ 502
+Transfers to private parties
+@@ 503
+Grants for remembrance and learning visits to Utøya
+@@ 504
+Grants to parents who adopt children from abroad, estimated appropriation
+@@ 505
+Grants for professional development
+@@ 506
+Payment of compensation, may be carried forward
+@@ 507
+Special operating expenses, may be carried forward, may be used under chapter 1750, item 79
+@@ 508
+Grants for military support for Ukraine, may be carried forward, may be used under chapter 1750, item 21
+@@ 509
+Ukraine and neighbouring countries, may be carried forward
+@@ 510
+Africa, may be carried forward
+@@ 511
+The Middle East and North Africa, may be carried forward
+@@ 512
+Asia, may be carried forward
+@@ 513
+Afghanistan, may be carried forward
+@@ 514
+Europe and Central Asia, may be carried forward
+@@ 515
+Latin America and the Caribbean, may be carried forward
+@@ 516
+Emergency relief and humanitarian assistance, may be carried forward
+@@ 517
+The UN High Commissioner for Refugees (UNHCR)
+@@ 518
+The EU's framework programme for research and innovation
+@@ 519
+The EU's programme for education, training, youth and sport
+@@ 520
+UNESCO purposes
+@@ 521
+Compensation for damage to foreign embassies
+@@ 522
+Assistance to Norwegian citizens abroad
+@@ 523
+The EEA financial mechanism 2021–2028, may be carried forward
+@@ 524
+The Norwegian financial mechanism 2021–2028, may be carried forward
+@@ 525
+The Climate and Forest Initiative, may be carried forward, may be used under item 21
+@@ 526
+Special operating expenses, may be carried forward, may be used under item 73
+@@ 527
+Health, may be carried forward
+@@ 528
+The World Bank, may be carried forward
+@@ 529
+Regional banks and funds, may be carried forward
+@@ 530
+Debt relief, may be carried forward
+@@ 531
+Food security, fish and agriculture, may be carried forward
+@@ 532
+Renewable energy, may be carried forward
+@@ 533
+Sustainable job creation, business development and trade, may be carried forward
+@@ 534
+Civil society, may be carried forward
+@@ 535
+Environment and climate, may be carried forward
+@@ 536
+Sustainable oceans and measures against marine litter, may be carried forward
+@@ 537
+Business support and company development
+@@ 538
+Governance and public institutions, may be carried forward
+@@ 539
+Education, may be carried forward
+@@ 540
+The Research Council of Norway – the development field, may be carried forward
+@@ 541
+Mandatory contributions to UN organisations etc.
+@@ 542
+Peace and conflict resolution, may be carried forward
+@@ 543
+The UN's efforts for reform and peacebuilding, may be carried forward
+@@ 544
+Global security issues and disarmament, may be carried forward
+@@ 545
+Gender equality, may be carried forward
+@@ 546
+The UN entity for women's rights and gender equality (UN Women)
+@@ 547
+Human rights, may be carried forward
+@@ 548
+The UN High Commissioner for Human Rights (OHCHR)
+@@ 549
+The UN and multilateral cooperation, may be carried forward
+@@ 550
+Exchange schemes, may be carried forward
+@@ 551
+Recruitment to international organisations, may be carried forward
+@@ 552
+Special operating expenses, may be carried forward, may be used under items 72, 73 and 76
+@@ 553
+The Research Council of Norway – the foreign affairs field, may be carried forward
+@@ 554
+Security policy and disarmament, may be carried forward, may be used under item 21
+@@ 555
+Promotion of interests, may be carried forward, may be used under item 22
+@@ 556
+Russia, may be carried forward, may be used under item 21
+@@ 557
+Research, dialogue and human rights etc.
+@@ 558
+Special operating expenses – promotion of interests, may be carried forward, may be used under item 79
+@@ 559
+Climate, environmental measures and oceans etc., may be carried forward, may be used under item 21
+@@ 560
+Global security issues
+@@ 561
+Special operating expenses - business promotion
+@@ 562
+Cultural and information purposes
+@@ 563
+Business promotion
+@@ 564
+Discretionary grants
+@@ 565
+Rural grants, Southern Norway
+@@ 566
+Grants to municipalities and county authorities, estimated appropriation
+@@ 567
+Integration grants, may be carried forward
+@@ 568
+Special grants for the settlement of unaccompanied minor refugees, estimated appropriation
+@@ 569
+Grants to urban areas, may be carried forward, may be used under chapter 1320, item 30
+@@ 570
+Special grants for major public transport projects, may be carried forward
+@@ 571
+Investment grants for round-the-clock care places, may be carried forward
+@@ 572
+Competence, recruitment and innovation
+@@ 573
+Compensation for interest and repayments
+@@ 574
+Grants to host municipalities
+@@ 575
+Grants for public transport
+@@ 576
+Extended specially adapted transport scheme (TT) for users with special needs, may be carried forward
+@@ 577
+Operating grants to vocational colleges
+@@ 578
+Development funds for higher vocational education, may be carried forward
+@@ 579
+Grants for education in the correctional service
+@@ 580
+Grants for nationwide upper secondary programmes
+@@ 581
+Grants for the education of children and young people seeking residence in Norway
+@@ 582
+Interest compensation for school and swimming facilities
+@@ 583
+Grants for Sami in primary and secondary education
+@@ 584
+Measures for completion and qualification in upper secondary education
+@@ 585
+Grants for before- and after-school care (SFO) in areas with challenging living conditions
+@@ 586
+Interest compensation for investments in learning arenas and major equipment that contribute to more practical and varied teaching
+@@ 587
+Grants for teaching in Kven or Finnish
+@@ 588
+Grants for school trips in connection with the action plan against antisemitism
+@@ 589
+Grants to municipalities and county authorities
+@@ 590
+Grants for municipal youth fishing projects
+@@ 591
+Reinforced staffing in kindergartens
+@@ 592
+Grants for a higher ratio of pedagogical staff and increased basic staffing in kindergartens in areas with challenging living conditions
+@@ 593
+Grants for measures to strengthen language development among minority-language children in kindergarten
+@@ 594
+Municipal prevention programme for children and young people
+@@ 595
+Development in the municipalities
+@@ 596
+Grants for the inclusion of children and young people
+@@ 597
+Grants for training in Norwegian and social studies for adult immigrants
+@@ 598
+Competence mapping in reception centres before settlement
+@@ 599
+Business development for mobilisation and qualification
+@@ 600
+Interreg, Arktis 2030 and the Norwegian Barents Secretariat
+@@ 601
+Restructuring and development in areas with particular rural challenges
+@@ 602
+Competence and labour in rural areas
+@@ 603
+Rural growth agreements, may be carried forward
+@@ 604
+Research-based innovation in the regions
+@@ 605
+Development measures in Andøy municipality
+@@ 606
+Grants for small-group teaching
+@@ 607
+Grants for school libraries and books, may be used under item 21
+@@ 608
+Grants for equipment and learning arenas in years 1–10
+@@ 609
+Grants for school environment teams and emergency response teams
+@@ 610
+Fixed-salary scheme for physiotherapists, may be used under item 71
+@@ 611
+Distribution of revenue from the tax on wind power
+@@ 612
+Grants for flood and landslide prevention, may be carried forward, may be used under item 22
+@@ 613
+Interest compensation for transport measures in the counties
+@@ 614
+Military mobility on county roads, may be carried forward
+@@ 615
+Grants for Tretten bridge, may be carried forward
+@@ 616
+Grants for safer school routes and local environments
+@@ 617
+Grants for church buildings of cultural and historical value, may be carried forward
+@@ 618
+Municipal services, may be carried forward
+@@ 619
+Grants for climate measures, climate adaptation and the circular economy, may be carried forward
+@@ 620
+Grants for the climate and nature initiative programmes, may be carried forward
+@@ 621
+Clean-up measures, may be carried forward, may be used under items 39 and 79
+@@ 622
+Grants for green shipping, may be carried forward
+@@ 623
+Grants for Natursats – measures and planning for nature in the municipalities, may be carried forward
+@@ 624
+Grants to municipalities for improving access to the shore zone along the Oslofjord
+@@ 625
+Grants to host municipalities for asylum reception centres
+@@ 626
+Grants to municipalities
+@@ 627
+Grants to volunteer centres
+@@ 628
+Grants for veterinary coverage
+@@ 629
+Grants for chronic wasting disease samples from game found dead
+@@ 630
+Development in the municipalities, may be used under item 72
+@@ 631
+Grants for energy measures in municipal buildings
+@@ 632
+Area-based initiatives in cities, may be carried forward
+@@ 633
+Housing and area development in cities, may be carried forward
+@@ 634
+Reimbursements to the municipalities, persons sentenced to preventive detention etc., may be carried forward
+@@ 635
+Social services and measures for disadvantaged persons, may be carried forward
+@@ 636
+Grants to incest and rape crisis centres, estimated appropriation
+@@ 637
+Grants for upgrading crisis centre buildings
+@@ 638
+Broadband in rural areas
+@@ 639
+Prevention and handling of digital incidents, may be used under item 22
+@@ 640
+Grants for health technology in municipal health and care services
+@@ 641
+Grants for fishing harbour facilities, may be carried forward
+@@ 642
+Policy instruments for voluntary municipal mergers
+@@ 643
+The regional musicians scheme in Northern Norway
+@@ 644
+Bottleneck projects for roads for forestry, may be carried forward
+@@ 645
+Municipal measures, may be carried forward
+@@ 646
+Grants for establishment and adaptation in rural municipalities
+@@ 647
+Roma, may be carried forward
+@@ 648
+Transfers to municipalities and county authorities
+@@ 649
+State universities and university colleges, may be used under item 70
+@@ 650
+Private university colleges, may be used under item 50
+@@ 651
+Private upper secondary schools, estimated appropriation
+@@ 652
+Private schools with specially adapted education for pupils with documented needs, estimated appropriation
+@@ 653
+Special grants to private combined primary and lower secondary schools
+@@ 654
+Various schools providing vocational training, estimated appropriation
+@@ 655
+Private primary and lower secondary schools abroad, estimated appropriation
+@@ 656
+Reduced parental payment in before- and after-school care at private schools
+@@ 657
+Capital and rent grants to private schools
+@@ 658
+The German-Norwegian school in Oslo, estimated appropriation
+@@ 659
+Private upper secondary schools abroad, estimated appropriation
+@@ 660
+Special grants to Møbelsnekkerskolen, Plus-skolen and Hjerleid Handverksskole
+@@ 661
+Pupil exchange abroad

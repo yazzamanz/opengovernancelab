@@ -1,0 +1,258 @@
+@@ 0 § 10-15
+# Securing of evidence
+(1) When there are reasonable grounds to assume that a contravention of § 14-3 has taken place, the tax authorities may demand access to premises, properties, means of transport and other places of storage in order to search for evidence. The tax authorities may demand access to homes and to the premises of third parties when there are particular grounds to assume that evidence is kept there.
+(2) Evidence may be secured only when there are sufficient grounds for doing so. Evidence may not be secured when, in view of the nature of the case and the circumstances otherwise, this would be a disproportionate intervention.
+(3) The tax authorities may seal business premises, books, business papers or electronic storage media for as long as the investigation lasts and this is considered necessary. The tax authorities may take away items, including copies of documents and other information and electronically stored information, that may be of significance as evidence, for closer examination. Original documents may be taken away when the original in itself is assumed to have particular evidential value, when the evidential value will be reduced by copying, or when the document is assumed to be a particularly central piece of evidence of a contravention of the law. When the tax authorities take away original documents under this provision, the person subject to the control shall be given a copy of the documents, provided that this can be done without harm or risk to the control.
+(4) Petitions for access to secure evidence are submitted by the tax authorities to the district court at the place where this can most practically be done.
+(5) The court makes the ruling by a decision before the securing of evidence is put into effect. The court's decision shall state where the securing of evidence is to be carried out, and what type of contravention is assumed to have taken place. If there is a risk that evidence will be destroyed, the decision may be made without the person affected by the ruling being given the opportunity to comment. An appeal against a decision on the securing of evidence does not have suspensive effect. The Criminal Procedure Act §§ 200, 201 first paragraph, 204, 205 third paragraph, 207, 208, 209, 213 and chapter 26 shall apply correspondingly.
+(6) The tax authorities may require assistance from the police to put into effect a decision on the securing of evidence. When evidence is secured in a home, the tax authorities shall have assistance from the police.
+(7) If there is no time to wait for the court's decision, the tax authorities may require the police to close off areas where the evidence may be, until the court's decision is available.
+(8) The Ministry may issue regulations on the carrying out of the securing of evidence.
+@@ 1 § 11-1
+# Bookkeeping orders
+(1) The tax authorities may order taxpayers and third parties that have a bookkeeping obligation under the Bookkeeping Act to fulfil their duty to organise the bookkeeping, specification, documentation and retention of accounting information in accordance with rules laid down in or pursuant to the Bookkeeping Act. The same applies to the duty to retain documentation in accordance with provisions laid down in or pursuant to § 7-3 third paragraph, § 7-11 second paragraph and § 7-12 third paragraph.
+(2) A bookkeeping order is addressed to the board of a company, cooperative undertaking, association, institution or organisation, and is sent to each member. A time limit for compliance shall be set. The time limit shall be a minimum of four weeks and not longer than one year.
+@@ 2 § 11-2
+# Audit orders
+(1) When a taxpayer's annual accounts have been adopted in contravention of provisions laid down in or pursuant to the Accounting Act or the Bookkeeping Act or of generally accepted accounting practice or bookkeeping practice, the tax authorities may order that one or more annual accounts shall be audited by a state-authorised auditor in accordance with the provisions of the Auditors Act for
+a. limited liability companies where a resolution has been passed pursuant to the Limited Liability Companies Act § 7-6
+b. companies as mentioned in the Accounting Act § 1-2 first paragraph no. 13 that are organised under a foreign company form which in all essentials corresponds to the definition of a limited liability company in the Limited Liability Companies Act § 1-1 second paragraph, and that do not have an audit obligation under the Auditors Act § 2-1.
+(2) An audit order may be issued on the basis of circumstances as mentioned in the first paragraph relating to the annual accounts for the last accounting year and the three preceding years.
+(3) An audit order may not apply to more than three accounting years.
+(4) An audit order is addressed to the board of the company.
+(5) The Ministry may issue regulations on notification, requirements for the form and content of the order, the effect of orders in the event of company reorganisations, notification to the Register of Business Enterprises, submission of a declaration of willingness to act and on when an audit order may not be issued.
+@@ 3 § 11-3
+# Orders to retain accounting material
+(1) The tax authorities may, in connection with a control, order taxpayers that have a bookkeeping obligation under the Bookkeeping Act to retain accounting material under the Bookkeeping Act § 13 first paragraph nos. 1 to 4 for more than five years after the end of the accounting year.
+(2) In sole proprietorships, an order under the first paragraph is addressed to the proprietor of the undertaking. In companies, cooperative undertakings, associations, establishments or institutions, the order is addressed to the general manager of the enterprise, or to the chair of the board if the enterprise does not have a general manager.
+@@ 4 § 11-4
+# Appeals against orders
+(1) A person who receives an order under this chapter may appeal against the order in accordance with the rules on appeals against individual decisions in chapter 13 on the grounds that there is no duty or lawful authority to comply with the order. The time limit for appeals is nevertheless three weeks. The tax authorities shall provide information about the right of appeal in connection with the order.
+(2) The tax authorities may decide that the order shall not be put into effect until the appeal has been decided.
+@@ 5 § 12-1
+# Amendment of tax assessments, etc.
+(1) The tax authorities as mentioned in § 2-7 may amend any tax assessment when the assessment is incorrect. The rules shall apply correspondingly if there is no tax assessment under chapter 9.
+(2) Before the assessment is taken up for amendment under the first paragraph, the tax authorities shall consider whether there are grounds for doing so, having regard to, among other things, the taxpayer's circumstances, the time that has passed, the significance of the question and how well the case has been clarified.
+(3) The tax authorities shall take up the tax assessment for amendment when
+a. the amendment follows from, or is presupposed in, the outcome of legal proceedings. This also applies to legal proceedings under § 15-2.
+b. the tax legislation prescribes amendment of the assessment as a result of circumstances that occur after the assessment or
+c. the amendment follows from an agreement as mentioned in the Double Taxation Agreements Act.
+(4) The tax authorities may amend the calculation of wealth and income from companies that are to submit a company return as mentioned in § 8-9.
+@@ 6 § 12-2
+# Discretionary assessment
+(1) The tax authorities may determine the factual basis for the tax assessment by discretion when there is no assessment under chapter 9 or when returns submitted do not provide a sound basis on which to make the assessment.
+(2) The discretionary assessment shall be set at what appears to be correct on the basis of the information in the case.
+@@ 7 § 12-3
+# Amendment of decisions on registration in or deletion from the VAT Register
+The tax authorities may amend decisions on registration in or deletion from the VAT Register or the simplified registration scheme when a decision has at the same time been made under § 12-1 that is directly connected with the registration or deletion decision.
+@@ 8 § 12-4
+# Summary joint settlement
+(1) When an employer has submitted incorrect or incomplete information about benefits to employees, and it entails a disproportionate burden to carry out ordinary amendment cases for each individual employee, the tax authorities may instead make a decision on a summary settlement of wealth and income tax and employer's National Insurance contributions to be borne by the employer (summary joint settlement).
+(2) Matters covered by a decision on summary joint settlement may not be taken up as an ordinary amendment case for the individual taxpayer or be the subject of an appeal from the latter.
+(3) The Ministry may issue regulations on the more detailed content of the conditions under the first paragraph and on the calculation and carrying out of summary joint settlement.
+@@ 9 § 12-5
+# Assessment for several tax periods together
+For a taxpayer that has a tax period of six months or shorter, assessment under § 12-1 may be made collectively, but not for a longer period than one year. Correction of specific items in a tax assessment must be linked to particular tax periods.
+@@ 10 § 12-6
+# Time limits for amendment of tax assessments, etc.
+(1) The time limit for taking up cases for amendment under §§ 12-1, 12-3 and 12-4 is five years after the end of the tax period. For taxes that are not assessed for a particular period of time, the time limit runs from the end of the calendar year in which the ordinary time limit for carrying out assessment under chapter 9 expired. Assessment of VAT compensation may not be taken up for amendment in favour of the taxpayer after the expiry of the time limits as mentioned in the VAT Compensation Act § 10. For amendment of the assessment of top-up tax, the time limit is five years after submission of the tax return. The time limit for contesting the use of Safe Harbour rules laid down pursuant to the Top-Up Tax Act chapter 8 is nevertheless three years after the top-up tax return has been received. When tax has not been assessed under the Taxation Act § 10-70 first paragraph, the time limit for taking up the case for amendment is 15 years after the end of the tax period.
+(2) The time limit is ten years if the taxpayer is subject to aggravated additional tax or is reported to the police for contravention of the penal provisions in the Penal Code §§ 378 to 380. Decisions on amendment that have been made pursuant to the ten-year time limit lapse if the decision on aggravated additional tax is set aside or the report does not lead to a criminal sanction for contravention of the said provisions. The time limit is also ten years in cases where additional tax is not imposed because the conditions in § 14-4 letter d are met.
+(3) After the taxpayer's death, a case concerning amendment within the time limits in the first and second paragraphs may be taken up no later than two years after the death. The two-year time limit does not apply for as long as the estate has neither been taken over by heirs administering the estate themselves nor been finally settled without such takeover.
+(4) Unless there is new information in the case, a case concerning amendment of the tax basis in decisions under §§ 12-1, 12-3 and 12-4 must be taken up no later than four months after the time of the decision if the amendment is to the disadvantage of the taxpayer. The case must in any event be taken up within the time limits in the first to third paragraphs.
+@@ 11 § 12-7
+# Deferred start of time limits
+When the tax legislation prescribes amendment of the tax assessment as a result of circumstances that occur after the assessment, the time limits under § 12-6 are calculated from the end of the calendar year in which the conditions for making the amendment were met.
+@@ 12 § 12-8
+# Exceptions from the time limits for taking up tax assessments, etc. for amendment
+The time limits in § 12-6 do not prevent the tax assessment from being taken up for amendment
+a. when the amendment follows from, or is presupposed in, the outcome of legal proceedings
+b. as a result of a statement from the Parliamentary Ombud in a case to which the taxpayer is a party
+c. when it is clear that difficult life circumstances of the taxpayer have led to an incorrect assessment.
+@@ 13 § 12-9
+# Division of competence between the Petroleum Tax Office and other tax authorities
+The Petroleum Tax Office decides, with binding effect for tax authorities other than the Petroleum Tax Appeals Board, which income and wealth items are covered by the Petroleum Taxation Act § 5 first paragraph, and what shall be regarded as taxable income and deductible cost for financial items as mentioned in the Petroleum Taxation Act § 3 d second to seventh paragraphs.
+@@ 14 § 12-10
+# Amendment of tax assessments in relation to persons with a duty to withhold tax
+The tax authorities may make a decision on amendment of a tax assessment under § 12-1 in relation to a person who has a duty to withhold tax under the Tax Payment Act § 5-4 first paragraph (withholding tax scheme), the Artists' Tax Act, the Svalbard Tax Act and the Jan Mayen Tax Act.
+@@ 15 § 12-11
+# Amendment without an appeal of individual decisions other than tax assessment decisions
+(1) Individual decisions other than tax assessment decisions may be amended by the body that made the decision, without an appeal having been made against it, if
+a. the amendment is not to the detriment of anyone to whom the decision is addressed or whom it directly benefits
+b. notification of the decision has not reached the person concerned, and the decision has not been publicly announced either or
+c. the decision must be regarded as invalid.
+(2) If the conditions under the first paragraph are met, the decision may also be amended by the appeals body or by another superior body.
+(3) If consideration for other private persons or public interests so indicates, an appeals body or superior authority may amend a subordinate body's decision to the detriment of the person to whom the decision is addressed or whom it directly benefits, even if the conditions under the first paragraph letter b or c are not met. Notice that the decision will be reviewed must in that case be sent to the person concerned within three weeks after notice of the decision was sent, and notice that the decision has been reversed must be sent to the person concerned within three months after the same time. If the matter concerns review of a decision in an appeal case, notice that the decision has been reversed must nevertheless be sent to the person concerned within three weeks.
+(4) The limitations on the power to amend a decision without an appeal having been made against it that are otherwise laid down in this provision do not apply when the power of amendment follows from another Act, from the decision itself or from general rules of administrative law.
+@@ 16 § 13-1
+# Which decisions may be appealed against and who has a right of appeal
+(1) An individual decision may be appealed against by the person to whom the decision is addressed. A tax assessment decision may also be appealed against by the person who is ultimately liable for the taxpayer's tax.
+(2) The appeals body's decision in an appeal case may not be appealed against. The appeals body's decision to dismiss the appeal may nevertheless be appealed against, except
+a. when the subordinate body also made a decision to dismiss the appeal
+b. when the subordinate body has considered the question of dismissal and concluded that the conditions for consideration on the merits are met
+c. when the King would be the appeals body
+d. when the appeal has been dismissed by an appeals board.
+@@ 17 § 13-2
+# Appeals from others
+(1) Limited liability companies and public limited liability companies may appeal against decisions on the valuation of the shares in the company.
+(2) Companies whose participants are taxed under the Taxation Act §§ 10-40 to 10-45 may appeal against decisions on the calculation of wealth and income from the company.
+(3) Housing companies may appeal against decisions on the calculation of wealth and income from the company.
+(4) A person who is to pay tax under the Property Tax Act has the same right to appeal under § 13-1 as the taxpayer has against a decision that is of significance for the property tax.
+@@ 18 § 13-3
+# Appeals body
+(1) The appeals body is the administrative body (the appeals body) that is immediately superior to the administrative body that made the individual decision (the subordinate body).
+(2) The Tax Appeals Board is the appeals body for appeals against decisions on the assessment of wealth and income tax, Jan Mayen tax, artists' tax, value added tax, petroleum tax that is not covered by the fourth paragraph, financial activities tax on wages, employer's National Insurance contributions and top-up tax. The same applies to appeals against decisions on registration in or deletion from the VAT Register, when an appeal is at the same time made against a decision under § 12-1 that is directly connected with the registration or deletion decision. The Tax Appeals Board shall not be the appeals body for appeals against decisions on limited ability to pay tax under the Taxation Act § 17-4. The Ministry may issue regulations providing that the Directorate of Taxes is made the appeals body for appeals against decisions on the assessment of wealth and income tax, value added tax and employer's National Insurance contributions when the appeal concerns smaller amounts. Cases that are to be decided by the Tax Appeals Board are prepared for the board by the secretariat for the Tax Appeals Board.
+(3) The Tax Appeals Board for Svalbard is the appeals body for appeals against decisions on the assessment of tax under the Svalbard Tax Act. Cases that are to be decided by the Tax Appeals Board for Svalbard are submitted to the board by the tax office.
+(4) The Petroleum Tax Appeals Board is the appeals body for appeals against decisions on the assessment of tax on wealth in and income from activities under the Petroleum Taxation Act § 5 first paragraph. Cases that are to be decided by the Petroleum Tax Appeals Board are submitted to the board by the Petroleum Tax Office.
+@@ 19 § 13-4
+# Time limit for appeals. Reinstatement after failure to meet the time limit for appeals.
+(1) The time limit for appeals is six weeks.
+(2) If the appellant is dependent on obtaining information from the tax authorities in order to appeal, the appellant may submit an appeal within six weeks after the tax authorities have sent the necessary information. The first time a home is valued under the Property Tax Act § 8 C, the time limit for appealing against decisions that are of significance for the property tax is six weeks from when the tax bill is received from the municipality.
+(3) Even if the time limit for appeals has been exceeded, the tax authorities may consider the appeal if there are grounds for doing so, having regard to, among other things, the appellant's circumstances, the time that has passed, the significance of the question and how well the case has been clarified. The appeal may not be considered as an appeal case if more than one year has passed since the decision was made.
+@@ 20 § 13-5
+# Addressee, form and content of the appeal
+(1) The appeal shall be sent to the body that made the decision appealed against.
+(2) The appeal shall be in writing.
+(3) The appeal shall refer to the decision appealed against and, if required, provide information for the assessment of the right of appeal and of whether the time limit for appeals has been met. It shall contain specific claims and give an account of the circumstances on which the claims are based. An appeal against a decision on the assessment of value added tax made as a result of a tax return not having been received is considered only if the appellant, at the same time as the appeal, submits a tax return for the tax period or periods to which the decision applies.
+(4) If an appeal contains errors or omissions, the administrative body sets a short time limit for correction or completion.
+@@ 21 § 13-6
+# Preparation of appeal cases
+(1) Chapter 5 applies correspondingly to the preparation, etc. of appeal cases, when not otherwise provided by the rules in this provision.
+(2) If the conditions for considering the appeal are not met, the subordinate body shall dismiss the case, cf. nevertheless § 13-4 third paragraph.
+(3) The subordinate body may amend the decision if it finds the appeal to be well founded.
+(4) If no decision as mentioned in the second or third paragraph is made, the documents in the case shall be sent to the appeals body as soon as the case has been prepared. The subordinate body may give a statement in the case.
+(5) The appellant shall be sent a draft of the subordinate body's statement. In cases where the appeals body is a board, the appellant shall be sent a draft of the recommendation for a decision by the board. The first and second sentences nevertheless do not apply to information that may be exempted from access under § 5-4 fifth paragraph.
+@@ 22 § 13-7
+# Competence of the appeals body
+(1) If the conditions for considering the appeal are not met, the appeals body shall dismiss the case, cf. nevertheless § 13-4 third paragraph. The appeals body is not bound by the subordinate body having considered the conditions to be met.
+(2) If the appeal is considered, the appeals body may review all aspects of the case and, in doing so, take new circumstances into account. It shall assess the views put forward by the appellant, and may also take up matters that have not been touched on by the appellant.
+(3) The appeals body may itself make a new decision in the case, or set the decision aside and send the case back to the subordinate body for full or partial reconsideration.
+@@ 23 § 13-8
+# Division of competence between the Petroleum Tax Appeals Board and other tax authorities
+The Petroleum Tax Appeals Board decides, with binding effect for other tax authorities, which income and wealth items are covered by the Petroleum Taxation Act § 5 first paragraph, and what shall be regarded as taxable income and deductible cost for financial items as mentioned in the Petroleum Taxation Act § 3 d second to seventh paragraphs.
+@@ 24 § 13-9
+# Amendment of the appeals boards' decisions
+(1) An appeals board may, within the time limit in § 12-6 first paragraph, amend its tax assessment when there are new circumstances and weighty considerations indicate that the case should be taken up. The time limit in § 12-6 first paragraph nevertheless does not prevent the tax assessment from being taken up for amendment within six months after the decision was sent to the taxpayer.
+(2) An appeals board may, irrespective of the time limits in chapter 12, amend its tax assessment as a result of a statement from the Parliamentary Ombud in a case to which the taxpayer is a party.
+@@ 25 § 14-1
+# Coercive fine
+(1) In order to compel the submission of mandatory information, the tax authorities may impose on a person who has a duty to provide information under chapters 7 and 8, or information requested under §§ 10-1, 10-2, 10-3, 10-5, 10-6 and 10-7, a coercive fine that accrues daily when the information is not provided within the time limits set. The same applies when there are obvious errors in the information provided. A coercive fine may also be imposed on a person who does not fulfil the duties to identify account holders, etc., lessors, service providers or users under § 7-3 third paragraph, § 7-11 second paragraph or § 7-12 third paragraph, and on a person who does not comply with a bookkeeping order under § 11-1 within the time limit set.
+(2) The total coercive fine under the first paragraph first and second sentences may not exceed 50 times the court fee, cf. the Court Fees Act § 1 second paragraph. The total coercive fine under the first paragraph third sentence may not exceed one million kroner.
+(3) The tax authorities may reduce or waive an accrued fine as a result of special reasons that existed when it was imposed.
+(4) A coercive fine does not accrue if compliance is impossible owing to circumstances that are not attributable to the person responsible.
+(5) The Ministry may issue regulations on when mandatory information is regarded as not having been provided and on the level and determination of the coercive fine.
+@@ 26 § 14-2
+# Procedural rules for the imposition of a coercive fine
+(1) In the case of decisions on a coercive fine, advance notification under § 5-6 may be omitted. In the notice of a decision on a coercive fine, cf. § 5-8, the tax authorities shall state which duties as mentioned in § 14-1 first paragraph are regarded as not having been fulfilled, the time limit for when the coercive fine begins to accrue and the amount of the coercive fine.
+(2) The coercive fine accrues to the Treasury.
+@@ 27 § 14-3
+# Additional tax
+(1) Additional tax is imposed on a taxpayer and a person with a duty to withhold tax as mentioned in § 8-8 first and second paragraphs who provides incorrect or incomplete information to the tax authorities or fails to provide mandatory information, when the failure to provide information may lead to tax advantages.
+(2) Additional tax is not imposed when the conduct of the taxpayer or the person with a duty to withhold tax must be regarded as excusable.
+(3) Additional tax may be determined at the same time as the tax on which it is to be calculated, or by a later separate assessment. The time limits in §§ 12-6 to 12-8 apply correspondingly.
+@@ 28 § 14-4
+# Exceptions from additional tax
+Additional tax is not determined
+a. on correct and complete information that has been pre-filled in the tax return
+b. when the incorrect or incomplete information is due to obvious errors of calculation or writing
+c. when a seller fails to calculate value added tax on ordinary recorded turnover, and it is proved that the buyer has a full right of deduction, or the buyer would have been entitled to compensation for the value added tax under the VAT Compensation Act
+d. when the taxpayer voluntarily corrects or supplements information that has been provided or used as a basis previously, so that the correct tax can be assessed. This does not apply if the correction can be regarded as having been prompted by control measures that have been or will be put into effect, or by information that the tax authorities have obtained from others. Additional tax imposed previously does not lapse.
+e. when the additional tax for the individual matter would be less than 1,000 kroner or
+f. when the taxpayer is dead.
+@@ 29 § 14-5
+# Rates and basis of calculation for additional tax
+(1) Additional tax is calculated at 20 per cent of the tax advantage that has been or could have been obtained. The rate shall be ten per cent when the incorrect or incomplete information concerns information that has also been provided by an employer or others under chapter 7, and information that the company has provided under § 8-9 for participants who are taxed under the Taxation Act §§ 10-40 to 10-48.
+(2) Additions to wealth and income that give grounds for applying additional tax are regarded as constituting the uppermost part of the taxpayer's wealth and income.
+(3) If the taxpayer has a loss for tax purposes, the additional tax is calculated on the tax that would have been assessed on the basis of the evaded wealth or income. The same applies when the tax assessed is lower than the tax that would have been assessed on the basis of the evaded wealth or income.
+(4) In the case of timing errors, the additional tax is calculated on the net advantage of the deferred assessment. In this context, there is a timing error when
+a. the incorrect or incomplete information has led to a tax saving which, without new information from the taxpayer being necessary, would have led to a corresponding tax burden in later periods
+b. the taxpayer has himself or herself stated the tax basis in later periods, or refrained from deducting the cost in later periods, before the tax authorities have taken up the matter
+c. the tax authorities have taken up the matter, but the taxpayer shows on the balance of probabilities that the basis would in any event have been included, or the cost not deducted, in later periods.
+(5) A coercive fine imposed under § 14-1 first paragraph first and second sentences shall be deducted from calculated additional tax for failure to submit under § 14-3 first paragraph second sentence.
+@@ 30 § 14-6
+# Aggravated additional tax
+(1) Aggravated additional tax is imposed on a taxpayer and a person with a duty to withhold tax as mentioned in § 8-8 first and second paragraphs who intentionally or with gross negligence provides the tax authorities with incorrect or incomplete information, or fails to provide mandatory information, when the person concerned understands or ought to understand that this may lead to tax advantages. Aggravated additional tax may be imposed only in addition to additional tax under § 14-3. The provision in § 14-4 applies correspondingly.
+(2) Aggravated additional tax may be determined in a separate decision at the same time as or after the determination of additional tax under § 14-3. The provision in § 14-3 third paragraph second sentence applies correspondingly.
+(3) Aggravated additional tax is calculated at 20 or 40 per cent of the tax that has been or could have been evaded. § 14-5 second to fifth paragraphs apply correspondingly.
+(4) If a taxpayer is to pay aggravated additional tax at different rates for the same year, the tax on which aggravated additional tax is to be calculated is apportioned in proportion to the size of the wealth or income to which the different rates are to be applied.
+@@ 31 § 14-7
+# Administrative fine
+(1) The tax authorities may impose an administrative fine on
+a. third parties that do not fulfil their duties to provide information under chapter 7, including the duty to identify account holders, etc., lessors, service providers or users under § 7-3 third paragraph, § 7-11 second paragraph or § 7-12 third paragraph
+b. a person who does not cooperate in a control under § 10-4
+c. a person who does not fulfil his or her duties to keep and retain a staff register laid down pursuant to the Bookkeeping Act
+d. a person with a bookkeeping obligation who intentionally or negligently contravenes his or her duties to record and document cash sales under rules laid down in or pursuant to the Bookkeeping Act § 10 a.
+(2) An administrative fine is not imposed on a third party on whom a coercive fine has been imposed for the same failure to provide information.
+(3) An administrative fine under the first paragraph letters a, c and d shall amount to ten times the court fee, cf. the Court Fees Act § 1 second paragraph. In the event of a repeated contravention within twelve months from the imposition of an administrative fine, the fine shall amount to 20 times the court fee. An additional fine of up to two times the court fee may be imposed for each person, company or the like about whom information has not been submitted, and each person who is not registered in accordance with the provisions on the keeping of a staff register.
+(4) An administrative fine under the first paragraph letter b may amount to up to 50 times the court fee, cf. the Court Fees Act § 1 second paragraph.
+(5) An administrative fine is not imposed if compliance is impossible owing to circumstances that are not attributable to the person responsible.
+(6) The administrative fine accrues to the Treasury.
+(7) The Ministry may issue regulations on the basis for the calculation and on the determination of administrative fines.
+@@ 32 § 14-8
+# Notification
+In a notification under § 5-6 of additional tax and an administrative fine, the time limit for commenting shall be at least three weeks. Notification under § 5-6 may be omitted when an administrative fine is imposed on the spot.
+@@ 33 § 14-9
+# Guidance on the right to silence, etc.
+In a case concerning additional tax or an administrative fine, the tax authorities shall, to the extent necessary for a party to be able to safeguard his or her interests in the case, give the taxpayer and third party guidance on the scope of the right not to answer questions or hand over documents or objects when the answer or the handing over may expose the person concerned to additional tax, an administrative fine or a penalty.
+@@ 34 § 14-10
+# Deferred implementation of decisions on sanctions
+(1) Decisions on additional tax and administrative fines shall not be implemented before the time limit for appeals has expired or the appeal has been decided.
+(2) If a taxpayer or third party intends to have the validity of the decision reviewed by the courts, the decision shall on request not be implemented until after the expiry of the time limit for legal proceedings or until a final court ruling is available.
+@@ 35 § 14-11
+# Competence of the courts in reviewing decisions on administrative sanctions
+When reviewing decisions on additional tax and administrative fines, the court may review all aspects of the case.
+@@ 36 § 14-12
+# Compensation for unreasonably long case processing time
+The Ministry may issue regulations on the determination of compensation if additional tax or an administrative fine has not been determined, waived or dropped within a reasonable time, including the period for which compensation is to be given, how compensation is to be given, how compensation is to be determined and the amount of the compensation.
+@@ 37 § 14-13
+# Penalty for a third party's failure to provide information, etc.
+(1) A third party with a duty to provide information who provides incorrect or incomplete information to the tax authorities, or fails to provide mandatory information, is punished by a fine or imprisonment for up to two years.
+(2) A person who with gross negligence contravenes the description of the offence in the first paragraph is punished by a fine or imprisonment for up to one year.
+@@ 38 § 14-14
+# Penalty for failure to cooperate in a control
+A person who fails to cooperate in a control under § 10-4 is punished by a fine or imprisonment for up to two years.
+@@ 39 § 15-1
+# Legal proceedings by taxpayers, etc.
+(1) A person who has a right of appeal against a decision made by the tax authorities under this Act may bring legal proceedings for review of the decision. Legal proceedings may also be brought for review of the decision in the appeal case.
+(2) The Dispute Act § 1-3 does not apply.
+(3) The tax authorities shall notify the municipality if the taxpayer brings legal proceedings concerning a decision that is of significance for the levying of property tax on power plants.
+@@ 40 § 15-2
+# Legal proceedings by the Ministry or a municipality
+(1) The Ministry may, by legal proceedings, have it reviewed whether a board decision in a case concerning the assessment of tax shall be set aside in full or in part because it is based on an erroneous factual basis or an incorrect understanding of a question of law. This nevertheless does not apply to a decision made on the basis of a binding advance ruling under chapter 6.
+(2) The municipal council may, by legal proceedings, have decisions reviewed that concern the question of what is the correct place of taxation for individual taxpayers. Legal proceedings are brought against the other municipality or municipalities that are party to the dispute.
+(3) The municipal council may, by legal proceedings, have decisions reviewed that concern questions of significance for the levying of property tax. The municipal council may also have reviewed the taxpayer's assessment of the tax basis for power plants that is of significance for the levying of property tax.
+(4) The person to whom the decision is addressed shall be notified of the legal proceedings.
+@@ 41 § 15-3
+# Party status
+(1) In legal proceedings for review of decisions under this Act, the state's status as a party is exercised by the tax authority that made the decision. If the decision was made by a board, the status as a party is exercised by the tax office.
+(2) The Ministry may, in an individual case or in groups of cases, take over the exercise of the status as a party or transfer it to another tax authority.
+(3) Legal proceedings concerning board decisions under § 15-2 first paragraph shall be brought against the board, represented by its chair.
+@@ 42 § 15-4
+# Time limit for legal proceedings
+(1) Legal proceedings must be brought within six months after the decision was sent to the taxpayer. Legal proceedings as mentioned in § 15-2 third paragraph must be brought within six months after notice of the assessment of the tax basis for power plants that is of significance for the levying of property tax was sent to the municipality. Reinstatement may be granted for failure to meet the time limit under the rules in the Dispute Act §§ 16-12 to 16-14.
+(2) In the event of dismissal of an appeal where the question of dismissal is considered under § 13-4 third paragraph first sentence, the time limit for legal proceedings for the decision appealed against runs from when the dismissal decision was sent to the taxpayer, unless the time limit for legal proceedings had already expired when the appeal was sent.
+(3) The time limit for legal proceedings is interrupted if the disputed question is brought before the Parliamentary Ombud by a complaint. A new time limit for legal proceedings of six months runs from when the Ombud's notice that consideration has been concluded has reached the taxpayer, or from when the taxpayer is notified of the authorities' reply to the Ombud's request for reconsideration. The time limit for legal proceedings under the first paragraph is nevertheless not interrupted if the complaint does not lead to a decision on the merits by the Ombud, and this is due to intentional conduct on the part of the taxpayer.
+@@ 43 § 15-5
+# Power to set conditions for bringing legal proceedings
+(1) The administrative body that has made an individual decision pursuant to this Act may decide that it shall not be possible to bring legal proceedings concerning the validity of the decision unless the right to appeal against the decision has been used, and the appeal has been decided by the highest appeals body available.
+(2) It shall in all cases be possible to bring legal proceedings when one year has passed since an appeal was first submitted, and it is not due to neglect on the part of the appellant that the appeals body's decision is not available. Provided that the appeal was submitted within the time limit for appeals, the time limit for legal proceedings under § 15-4 does not expire before the appeals body has made a decision in the case.
+@@ 44 § 15-6
+# Assessment after judgment has been delivered, etc.
+(1) When the court concludes that the taxpayer shall pay only a part of the tax assessed, or shall have back only a part of a repayment claim, and there is not sufficient information to establish the correct amount, the conclusion of the judgment shall state how a new assessment is to be carried out.
+(2) If the court concludes that the authorities' decision in an assessment case cannot be upheld because of formal defects, the decision shall be referred for reconsideration by the tax authority concerned.
+(3) A final court ruling and a settlement are binding on all tax creditors.
+@@ 45 § 15-7
+# Decision in an allocation dispute
+(1) Municipalities that disagree about where a taxpayer's wealth and income shall be taxed under the Taxation Act chapters 2 and 3 may jointly require the Directorate of Taxes to decide the dispute with binding effect.
+(2) Reasons shall be given for the decision in so far as the reasons can be assumed to be of significance beyond the case in question.
+@@ 46 § 16-1
+# Commencement
+The Act enters into force from the time decided by the King.
+From the same time, the Act of 13 June 1980 no. 24 on tax assessment administration (the Tax Assessment Act) is repealed.
+@@ 47 § 16-2
+# Transitional provisions
+(1) § 12-6 applies to tax assessments that are taken up for amendment after the time of the commencement of the Act. The tax authorities may nevertheless not amend assessments for the tax periods 2012 to 2014 to the disadvantage of the taxpayer if there would have been no power to amend the assessment under the rules on time limits in the Tax Assessment Act.
+(2) §§ 14-3 to 14-7 have effect for cases where the failure to provide information was committed after the time of the commencement of the Act. The same applies to cases where a decision is made after the commencement of the Act, but the failure to provide information was committed before the time of the commencement of the Act, in so far as the total additional tax or administrative fine would have been higher under the previous rules.
+(3) The Ministry may issue regulations on transitional provisions.
+@@ 48 § 16-3
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts: – – –

@@ -1,0 +1,423 @@
+@@ 0 heading
+Part One. The courts and their decisions, etc.
+@@ 1 heading
+Chapter 1. Scope of the Act, etc.
+@@ 2 heading
+Chapter 2. Subject-matter jurisdiction of the courts.
+@@ 3 heading
+Chapter 3. Territorial jurisdiction of the courts. Joinder and postponement of criminal cases.
+@@ 4 heading
+Chapter 4. Court records and court sittings.
+@@ 5 heading
+Chapter 5. Judgments, orders and other decisions of the court.
+@@ 6 heading
+Part Ten. Criminal cases connected with the Armed Forces
+@@ 7 heading
+Chapter 33. Criminal cases connected with the Armed Forces
+@@ 8 heading
+Chapter 34. (Repealed)
+@@ 9 heading
+Chapter 35. (Repealed)
+@@ 10 heading
+Chapter 36. (Repealed)
+@@ 11 heading
+Part Eleven. Commencement of the Act, etc.
+@@ 12 heading
+Chapter 37. Commencement of the Act and repeal of Acts.
+@@ 13 heading
+Part Two. The parties.
+@@ 14 heading
+Chapter 6. The prosecuting authority.
+@@ 15 heading
+Chapter 7. Prosecution.
+@@ 16 heading
+Chapter 8. The accused.
+@@ 17 heading
+Chapter 8 a. Aggrieved persons and surviving relatives
+@@ 18 heading
+Chapter 9. Defence counsel.
+@@ 19 heading
+Chapter 9 a. Counsel for the aggrieved person.
+@@ 20 heading
+Part Three. Evidence.
+@@ 21 heading
+Chapter 10. Witnesses.
+@@ 22 heading
+Chapter 11. Experts.
+@@ 23 heading
+Chapter 12. Inspection.
+@@ 24 heading
+Chapter 13. Social inquiry and forensic psychiatric examination
+@@ 25 heading
+Part Four. Coercive measures
+@@ 26 heading
+Chapter 13a. General.
+@@ 27 heading
+Chapter 16 d. Data reading
+@@ 28 heading
+Chapter 17. Charge on property. Administration of the accused's assets.
+@@ 29 heading
+Chapter 17 a. Ban on visits, ban on presence, etc.
+@@ 30 heading
+Chapter 17 b. Use of coercive measures to avert serious crime
+@@ 31 heading
+Chapter 17 c. Prohibition of criminal associations
+@@ 32 heading
+Chapter 17 d. Electronic monitoring of bans on visits and bans on contact
+@@ 33 heading
+Chapter 14. Arrest and remand in custody.
+@@ 34 heading
+Chapter 15. Search
+@@ 35 heading
+Chapter 15 a. Technical tracking
+@@ 36 heading
+Chapter 15 b. Covert camera surveillance
+@@ 37 heading
+Chapter 16. Seizure and production orders.
+@@ 38 heading
+Chapter 16 a. Interception and other control of communications equipment (communications control)
+@@ 39 heading
+Chapter 16 b. Other interception of conversations by technical means
+@@ 40 heading
+Chapter 16 c. Erasure of information recorded in connection with electronic control
+@@ 41 heading
+Part Five. The individual stages of the proceedings.
+@@ 42 heading
+Chapter 18. Investigation.
+@@ 43 heading
+Chapter 19. Indictment.
+@@ 44 heading
+Chapter 20. Optional penalty writ.
+@@ 45 heading
+Chapter 21. Preparation for the main hearing.
+@@ 46 heading
+Chapter 22. Main hearing before the district court.
+@@ 47 heading
+Part Six. Legal remedies.
+@@ 48 heading
+Chapter 23. Appeal against judgments
+@@ 49 heading
+Chapter 24. (Repealed)
+@@ 50 heading
+Chapter 26. Appeal against orders and decisions
+@@ 51 heading
+Chapter 27. Reopening
+@@ 52 heading
+Part Seven. Civil claims
+@@ 53 heading
+Chapter 28. Independent confiscation
+@@ 54 heading
+Chapter 29. Civil claims
+@@ 55 heading
+Part Eight. Costs and compensation in connection with a prosecution.
+@@ 56 heading
+Chapter 30. Costs.
+@@ 57 heading
+Chapter 31. Compensation in connection with a prosecution.
+@@ 58 heading
+Part Nine. Execution
+@@ 59 heading
+Chapter 32. Execution.
+@@ 60 § 1
+Cases concerning penalties are dealt with according to the rules in this Act unless otherwise provided by other legislation.
+@@ 61 § 2
+The following are also dealt with according to the rules in this Act, regardless of whether a penalty is sought at the same time:
+1. a case concerning transfer to compulsory mental health care under the Penal Code § 62 or compulsory care under the Penal Code § 63,
+2. a public case concerning confiscation, including questions about the rights of third parties in assets to which the case relates,
+3. a case concerning loss of the right to drive a motor vehicle, etc. for a specific period or permanently, cf. the Road Traffic Act § 24 a second paragraph, § 33 nos. 1 and 2, cf. no. 6, and § 35 first paragraph. The same applies to a case concerning loss of the right to carry passengers for remuneration (professional driver's permit).
+In cases concerning claims as mentioned in this section, the rules of the Act on the question of guilt apply correspondingly as far as appropriate. Otherwise the rules on the determination of penalties are applied.
+@@ 62 § 3
+Legal claims which the aggrieved person or other injured parties have against the accused may, according to the rules in chapter 29, be brought in connection with a case as mentioned in § 1 or § 2, provided that the legal claim arises from the same act as the case concerns. On the conditions mentioned, the following may also be brought:
+1. claims against the parents of the accused under § 1-2 of the Act of 13 June 1969 no. 26 on compensation in certain circumstances,
+2. claims against the Norwegian Broadcasting Corporation or another institution engaged in broadcasting, or against the owner or publisher of a printed publication, under § 3-6 of the said Act,
+3. claims against an insurance company under chapter II of the Automobile Liability Act of 3 February 1961, and claims otherwise against an insurance company when the accused has taken out liability insurance and the injured party can assert a claim directly against the company,
+4. recourse claims which an insurance company or another party that has paid compensation, national insurance benefits or a pension in connection with the injury or damage has against the accused,
+5. claims for loss of the right of inheritance under § 72 of the Act of 14 June 2019 no. 21 on inheritance and the administration of estates of deceased persons, and claims for loss of the right to division of community property under § 78 a of the Act of 4 July 1991 no. 47 on marriage,
+6. appeals against decisions on the rehoming, sale or putting down of a dog, or on a prohibition on having anything to do with dogs, under the Dog Act §§ 22 first paragraph and 24, cf. § 25 third paragraph.
+7. claims by one spouse against the other spouse that the marriage is invalid or for divorce without prior separation, cf. the Act of 4 July 1991 no. 47 on marriage § 16 third and fourth paragraphs and § 23, in a case under the Penal Code § 253.
+In connection with a criminal case against a senior official, the public authorities may assert a claim for summary dismissal under the State Employees Act § 28.
+The claims mentioned in the first and second paragraphs are regarded as civil claims and are dealt with according to the rules in chapter 29.
+In this Act, the expression aggrieved person also means other injured parties as mentioned in the first paragraph. Nevertheless, this does not apply to §§ 289 a, 397, 398 or to chapter 9 a.
+@@ 63 § 4
+The rules of the Act apply subject to the limitations that are recognised in international law or follow from an agreement with a foreign state.
+The King may by regulations issue provisions on how the Act is to be applied in dealing with criminal cases outside Norwegian territorial waters, and may lay down that parts of the Act shall not apply, and special rules having regard to the circumstances in question.
+@@ 64 § 4a
+The prosecuting authority may give permission for foreign authorities to board a Norwegian vessel and use coercive measures, etc. in accordance with the Protocol of 2005 to the Convention of 10 March 1988 for the Suppression of Unlawful Acts against the Safety of Maritime Navigation article 8bis. Permission should not normally be given if the relevant provisions on the use of coercive measures in the state concerned provide substantially weaker safeguards than the corresponding Norwegian provisions. Conditions may be set for the permission.
+The prosecuting authority decides whether Norway shall act as requesting state under the Protocol article 8bis no. 4 and no. 5.
+The King decides who shall be regarded as the prosecuting authority under this provision and may issue further rules on the work and tasks of the competent authority.
+@@ 65 § 4b
+If a signature on documents is required pursuant to this Act, electronic signing is equivalent to a signature when the technical solution used ensures that the signature is verifiable.
+@@ 66 § 4c
+The King may in regulations issue further provisions on criminal jurisdiction and custody in accordance with articles XII and XIII of the Supplementary Defence Cooperation Agreement between Norway and the USA of 16 April 2021.
+@@ 67 § 5
+All cases under this Act are dealt with at first instance by the district court.
+@@ 68 § 6
+The following come under the court of appeal:
+1. appeals in cases that have been dealt with by the district court and
+2. appeals against the acceptance of an optional penalty writ.
+@@ 69 § 7
+Appeals in cases that have been dealt with by a court of appeal come under the Supreme Court. Appeals against orders and decisions are decided by the Appeals Selection Committee of the Supreme Court.
+@@ 70 § 8
+With the consent of the Appeals Selection Committee of the Supreme Court, an appeal against a judgment that comes under a court of appeal may be brought directly before the Supreme Court when the appeal concerns a question of significance beyond the case at hand, or it is particularly important to have the case decided quickly.
+An application for consent is made together with the notice of appeal and is sent with the case documents to the Appeals Selection Committee. Before consent is given, the opposing party shall have been given the opportunity to comment.
+@@ 71 § 10
+The main hearing is held in the judicial district where the criminal act is assumed to have been committed or in one of the judicial districts where it may have been committed.
+If the criminal act was committed on board a Norwegian ship or aircraft during a journey within or outside the realm, the main hearing may be held in the judicial district where the ship or aircraft has its home port or home base or where it first calls, or where an investigation is first initiated. The same applies when the act was committed on board a Norwegian drilling platform or similar mobile installation during a journey within or outside the realm. For aircraft, the owner's place of residence or business office is regarded as the home base.
+@@ 72 § 11
+If there is no venue here in the realm under § 10, or if prosecution at any of these venues would entail substantial disadvantages for the accused or witnesses, or disproportionate delay or expense, the main hearing may be held where the accused lives or is staying, or where it is assumed that the case can most easily be clarified.
+@@ 73 § 12
+Separate judicial acts are as a rule carried out in the judicial district where the person to be examined lives or is staying, or where the object to which the judicial act relates is assumed to be.
+@@ 74 § 13
+Prosecution of the same person for several criminal acts, or of several persons as accomplices in the same act, may be joined in one case, provided that this can be done without substantial delay or difficulty. If the right to prosecute lies with different parties, such joinder may take place when they agree on it. A decision to carry out or refrain from joinder of prosecution of the same person for several criminal acts may not be appealed against or used as a ground of appeal.
+With the consent of the court, the prosecution of several criminal acts may also otherwise be joined in one case, just as joined cases may be separated when the court so decides or consents.
+@@ 75 § 14
+Criminal acts that are prosecuted in one case under § 13 first paragraph may be prosecuted in any judicial district where any one of them could have been prosecuted.
+If the case is divided after the main hearing has been opened, the court decides whether the part of the case that has been brought before it only because of the joinder shall proceed to judgment.
+@@ 76 § 15
+With the consent of the court before which the case has been brought, the prosecuting authority may transfer the prosecution to another place where there is venue for the case.
+@@ 77 § 16
+With the consent of the accused, the rules on venue may be departed from. If the accused appears, the court does not of its own motion examine whether the case has been brought before the correct venue.
+@@ 78 § 17
+When the criminality of an act depends on whether a certain legal relationship existed when the act was committed, the court may postpone the criminal case until this question has been decided in a civil case. The decision in the civil case is nevertheless not binding for the decision in the criminal case.
+The court may postpone a criminal case until a disputed matter has been further clarified in another criminal case.
+@@ 79 § 18
+In every court sitting a record is kept of the proceedings.
+The court record shall state:
+1. the court, the time and place of the court sitting, the names of the judges, the keeper of the record and the court witness, the parties, the number of the case and what it concerns,
+2. which parties are present, who appears for them, the names of the witnesses and experts who appear, and the documents and other evidence that are produced.
+Information that has been given to the court in writing under § 130 second paragraph shall not be entered in the court record.
+The course of the proceedings is recorded as they take place. In particular, it must be possible to see whether the forms prescribed by law have been observed.
+@@ 80 § 19
+The following are entered in full in the court record:
+1. the parties' claims and those statements that change the subject matter of the case or contain an express acceptance of the opposing party's claim or part of it,
+2. claims, petitions and objections that concern the procedure and are put forward in the court sitting, if they are not withdrawn or immediately granted, and provided that they are either of significance for the decision or are required to be entered,
+3. judicial decisions that are made or read out in the court sitting, and orders that are given by the court or its presiding judge.
+When what is mentioned here is contained in written documents that are attached, or in an earlier court record, it is sufficient to include a reference. The court may require that claims and petitions put forward by the prosecutor or by an advocate on behalf of a party shall be set out in writing to be attached to the court record.
+@@ 81 § 20
+Outside the main hearing, the statements that parties, witnesses or experts give in court sittings shall be entered in the court record and read out for approval as they are given. The additions and corrections made during the reading are entered. Confessions and other particularly important statements should as far as possible be rendered in the examined person's own words. Irrelevant or insignificant details are omitted.
+When a statement wholly or partly corresponds to what the same or another person has previously stated in a court sitting, the court may refer to the earlier statement and read it out for approval.
+During a court sitting for the preparation of the case, the court decides to what extent statements shall be recorded.
+@@ 82 § 21
+During the main hearing the court may decide that statements given by parties, witnesses or experts shall be entered in the court record according to the rules in § 20:
+1. when the court assumes that, in the event of an appeal hearing before the court of appeal, examination will no longer be possible or will have to take place by the taking of evidence outside the main hearing,
+2. when the statement differs on essential points from the person's earlier statement in a court sitting or to the police,
+3. when special reasons otherwise make it desirable.
+If a person who has been examined had nothing to state about the case, this should be mentioned.
+@@ 83 § 21a
+When the court deals with a petition for anonymous testimony, cf. § 130 a or § 234 a, the name of the witness and other information that may lead to the identity of the witness becoming known shall be recorded in a separate document. This document and other documents in the case that contain information that may lead to the identity of the witness becoming known shall be stored in a strictly secure manner in accordance with regulations issued by the King. If the court refuses a petition for anonymous testimony, the ordinary rules on recording and storage nevertheless apply only if the prosecuting authority calls the witness under full identity, cf. § 130.
+The rules in the first paragraph on the recording and storage of documents apply correspondingly to examination in a court sitting pursuant to § 130 a.
+The rules in this provision apply correspondingly as far as appropriate to cases under § 28 fourth paragraph third to sixth sentences, § 242 a, § 264 sixth paragraph, § 267 first paragraph third sentence, cf. § 264 sixth paragraph, and § 292 a.
+@@ 84 § 22
+When there is reason to believe that a statement may entail criminal liability for a false statement or accusation, it should be entered in the court record in full and as far as possible in the person's own words.
+@@ 85 § 23
+During the main hearing and the appeal hearing, statements by parties, witnesses and experts shall be recorded. The court may decide that other parts of the proceedings and other court sittings shall also be recorded.
+Recording may be omitted when
+a. the court does not have the necessary recording equipment available, or
+b. the statements are entered in the court record, cf. § 21.
+The person who is to be examined shall be notified that the statement is being recorded.
+The parties have the same right to borrow recordings as they have to access to the court's other case material. A person whose statement has been recorded has the same right.
+If the recording is to be transcribed, the court may itself see to this or leave it to the parties.
+The recording forms part of the court record and is archived together with the case. The King may issue further regulations on the recording.
+@@ 86 § 24
+When an inspection is carried out outside the main hearing, the court record shall give a full account of the inspection, how it was carried out, the observations made, and the conclusions to which they are assumed to lead. Where it may be of significance, efforts should be made to obtain photographs, drawings, plans and sketches.
+@@ 87 § 25
+In the case of an inspection during the main hearing, the court may use the rules in § 24 when it assumes that, in the event of an appeal hearing before the court of appeal, inspection will no longer be possible or will be deficient because the object is in danger of being destroyed or altered, or will have to take place by the taking of evidence outside the main hearing.
+@@ 88 § 26
+If any of the parties so requests, the court record shall be read out in the court sitting or submitted to the parties. Nevertheless, this does not apply to the part of the court record that is regulated by § 21 a.
+If the court finds that something should be corrected, it does so by an addition or a marginal note. When a party, a judge or the court witness demands that something be corrected, but this is refused, it may be required that the refusal be recorded.
+The court record shall be signed by the judges, the keeper of the record and the court witness.
+@@ 89 § 27
+Documents that are produced in court shall be endorsed to the effect that they have been produced.
+@@ 90 § 28
+A transcript of court records and other documents in a concluded criminal case may be required by
+a. the accused,
+b. the aggrieved person,
+c. surviving relatives, and
+d. any other person who has a legal interest in it.
+The provision in the first paragraph does not apply to a personal particulars report and other documents which the King in regulations decides shall be archived separately. Nor does the provision apply to documents that contain confidential personal data from another public body which that body has not obtained for use in the criminal case. Persons as mentioned in the first paragraph may not, without a legal interest, require a transcript of other documents containing personal data that do not appear from the judgment in the case.
+Any person may require a transcript of a judgment in a specific criminal case in so far as there is no prohibition on public reproduction of the judgment, or, if there is such a prohibition or a transcript is refused under the fourth paragraph, access to the operative part of the judgment. The same also applies to orders that decide appeals and orders on disqualification, dismissal, reopening, compensation in connection with a prosecution and discontinuance. The request may always be refused if the decision is more than five years old or the person requiring a transcript identifies the decision only by the name of the accused. A transcript of a judgment or order may be given even if it contains reproductions from psychiatric reports, social inquiries or other personal data. A transcript of orders in cases as mentioned in § 100 a shall not be given.
+A transcript shall be refused when, having regard to the security of the realm or relations with a foreign state, it would be inadvisable to give a transcript, or when there is reason to fear that the transcript will be used in an unlawful manner. In relation to persons other than the parties, the same applies when the court has given an order of secrecy. A transcript may be refused on the conditions laid down in § 242 a first paragraph. The rules in § 242 a second to sixth paragraphs apply correspondingly as far as appropriate. A transcript may not be given of documents that contain information that may lead to the identity of witnesses who have testified anonymously, cf. § 130 a or § 234 a, becoming known, or that contain information that has previously been exempted from access under the rules in § 28 fourth paragraph, § 242 a, § 264 sixth paragraph or § 267 first paragraph third sentence, cf. § 264 sixth paragraph. Nor may a transcript be given of documents that contain information which the prosecuting authority has previously petitioned to have exempted from access under these provisions, if the prosecuting authority has discontinued the prosecution under § 72 first paragraph second sentence second alternative because its petition was not granted.
+A transcript may not be given of the part of the court record that is mentioned in § 21 a, § 40 fifth paragraph or § 52 third paragraph.
+The question of the right to a transcript is assessed in relation to each individual document.
+If a request for a transcript under this section is refused, a petition may be made for the question to be submitted to the court for decision.
+The King may issue regulations on the inspection and lending of the documents in a criminal case, and on the right to a transcript of the documents in cases not covered by the first or third paragraph. The rules in the fourth and fifth paragraphs apply correspondingly to such regulations. The regulations may on the same conditions regulate the implementation of the public's right of access by the use of information technology.
+@@ 91 § 29
+The King may issue further rules on the arrangement of the court records and on the storage and destruction of court records and other documents.
+@@ 92 § 29a
+The main hearing, and the appeal hearing in the case of an appeal against the assessment of evidence in relation to the question of guilt, shall be conducted with the participants physically present. The court may nevertheless decide that the court sitting shall wholly or partly be held as a remote hearing if this is unobjectionable and the defendant and the prosecuting authority consent. If counsel for the aggrieved person has been appointed in the case, that counsel shall be allowed to comment on the question. The remote hearing shall take place by video transmission. If the conditions in § 281 are met and the main hearing can be conducted without the defendant being present, video transmission is not required for the remote hearing.
+A court sitting to deal with a first remand in custody shall be conducted with the participants physically present. The court may nevertheless decide that the court sitting shall wholly or partly be held as a remote hearing if this is unobjectionable and the accused and the prosecuting authority consent. If counsel for the aggrieved person has been appointed in the case, that counsel shall be allowed to comment on the question. The remote hearing shall take place by video transmission.
+Other court sittings may wholly or partly be held as remote hearings when
+a. this is specifically provided for, or
+b. the court finds it unobjectionable.
+Before the court makes a decision on a remote hearing under the third paragraph letter b, the accused, the prosecuting authority and counsel for the aggrieved person shall be given the opportunity to comment.
+The King may issue regulations on remote hearings.
+@@ 93 § 30
+Judgments are those decisions of the court that convict or acquit the accused, or that otherwise wholly or partly decide the claim to which the case relates. An appeal against a judgment is also decided by judgment when the case is not dismissed, or when the appeal is not dismissed or refused leave to proceed.
+Other decisions are orders when the law so designates them, or when they conclude the case or an independent part of it.
+@@ 94 § 31
+If the court has several members, it shall deliberate and vote behind closed doors before judgment is delivered, unless they immediately agree on the decision.
+Only the keeper of the record is entitled to be present at the deliberations and voting, unless the presiding judge gives special permission to others who, for the sake of their legal education or for similar reasons, wish to be present.
+@@ 95 § 32
+The presiding judge leads the proceedings, puts the questions and counts the votes. Voting takes place orally in the order determined by the presiding judge.
+A judge who has been outvoted shall take part in the subsequent votes to which the case gives rise, unless otherwise provided by law.
+In the Supreme Court, voting takes place in public in the order decided by the presiding judge. Voting may take place in a remote hearing. The presiding judge always votes last. Each of the judges gives reasons for the decision for which he votes.
+@@ 96 § 33
+A separate vote is taken on the question of guilt. The question of guilt does not include questions of the lapse of a penalty owing to limitation or of an increased penalty owing to repetition, except as regards the time when the act prosecuted was committed.
+@@ 97 § 34
+A judge who has voted for acquittal on the question of guilt does not take part in the vote on whether there are such special circumstances as would bring the matter under a stricter or more lenient penal provision, but is regarded as having concurred in the vote that is most favourable to the accused.
+@@ 98 § 35
+A decision on the question of guilt against the accused requires five votes in the court of appeal. Of these, at least one shall be cast by a professional judge.
+Otherwise all decisions are made by a simple majority unless otherwise provided. If the votes are equal, then in decisions on a penalty or legal consequences as mentioned in § 2 nos. 1 and 2, the opinion that is most favourable to the accused applies; otherwise the presiding judge has the casting vote.
+@@ 99 § 36
+If there are more than two opinions when a penalty or other legal consequences are to be determined, and none has a majority, the votes that are least favourable to the accused are added to those next in order until there is a majority of votes.
+@@ 100 § 37
+If there is disagreement on how the questions shall be put or on the outcome of the voting, this is decided by a separate vote. If the votes are then equal, the presiding judge has the casting vote.
+@@ 101 § 38
+The court may not go beyond the matter to which the indictment relates, but is not bound by the more detailed description as regards time, place and other circumstances. Only when it finds special reason to do so does the court examine whether there are circumstances that would bring the matter under a stricter penal provision than that in the indictment.
+As regards the penal provision to be applied to the matter, the court is not bound by the indictment or the claims that have been made. The same applies as regards the penalty and other legal consequences. A penalty or legal consequences as mentioned in § 2 no. 1 may not be imposed in a case that concerns only confiscation.
+Before the court applies a penal provision other than that in the indictment, or imposes a different legal consequence or a greater liability to confiscation than claimed, it shall give the parties the opportunity to comment on the question. The accused shall be given a suitable postponement when the court finds this desirable for the defence.
+@@ 102 § 39
+A judgment shall contain:
+1. a brief account of the subject matter of the case with the claims that have been asserted,
+2. the grounds for the decision,
+3. the operative part of the judgment.
+Copies of the judgment shall in addition provide information on the court, the judges, the time and place of delivery of the judgment, the parties and those who have appeared on their behalf.
+The presiding judge writes the judgment, unless the court decides otherwise. The judgment is signed by the judges who have taken part in the adjudication.
+@@ 103 § 40
+When the accused is convicted, the grounds for the judgment shall, as regards the question of guilt, state specifically and exhaustively the facts that the court has found proven as the basis for the judgment, and refer to the penal provision under which he is convicted. When the accused is convicted, the grounds for the judgment shall also provide information on the reasons to which the court has attached weight in determining the penalty and other legal consequences. The grounds for the judgment shall state whether the Penal Code § 78 letter f has been applied, and it should be indicated what significance the confession has had for the sentencing. The grounds for the judgment shall state whether the Penal Code § 79 letter a has been applied, and the level of penalty for each of the most serious offences should be pointed out. Information on previous convictions or waivers of prosecution is included only to the extent that it is of significance for the judgment.
+If the court, where some of the offences should have entailed a custodial sentence and other offences should have entailed fines, has refrained from imposing the latter and has instead regarded the offences in question as aggravating circumstances, it shall be stated which criminal act or acts the court has regarded as aggravating circumstances.
+If the accused is acquitted, the grounds for the judgment shall state the conditions for criminal liability that are considered not to be met, or the circumstances that exclude a penalty or other legal consequence that has been claimed.
+In all cases that have been dealt with by a court with lay judges, the grounds for the judgment shall state the main points of the court's assessment of the evidence.
+If anonymous testimony has been decided on, cf. § 130 a or § 234 a, the judgment must not contain information that may lead to the identity of the witness becoming known. If, having regard to the rules on the grounds for the judgment in this section, it is necessary to give information on the identity of the witness, the information shall be recorded in a separate document. The document shall be stored in a strictly secure manner in accordance with regulations issued by the King.
+@@ 104 § 41
+The grounds for the judgment shall in all cases state whether the judgment is unanimous or, if that is not the case, which of the members of the court disagree with the operative part of the judgment, and which points the disagreement concerns.
+Judges who do not agree with the operative part of the judgment or the grounds for the judgment may require an account of their opinion to be included in the latter.
+Higher courts may in the grounds for their judgments refer to and adopt earlier judgments in the case.
+In Supreme Court cases, the voting takes the place of the grounds for the judgment.
+@@ 105 § 42
+The judgment should be delivered immediately after the case has been taken up for judgment. If this cannot be done, and it is therefore decided to postpone delivery of the judgment to a later court sitting, the time and place for this shall if possible be determined before the case is taken up for judgment.
+If the accused is present or takes part in the court sitting by remote hearing technology when the case is taken up for judgment, the court shall state how the judgment will be served. If the judgment is to be served under the rules in the Courts of Justice Act § 159 a second or third paragraph, the court shall make the accused aware that he has a duty to appear for the service, and may be arrested if he does not appear. The court shall also inform the accused of the rule in § 310 second paragraph second sentence. It shall be noted in the court record that the information has been given.
+If judgment has not been delivered within three days after the case was taken up for judgment, the reason shall be stated in the court record.
+@@ 106 § 43
+The judgment is delivered in a court sitting, which may be a remote hearing. If several judges take part in the adjudication, they shall all be present. After deliberations and voting have been held under § 31, the court may unanimously decide that only the presiding judge needs to be present when the judgment is delivered. In that case the judgment is signed by the other judges before the presiding judge delivers the judgment by signing it or reading it out. Any judge may require the judgment to be delivered in a court sitting where all the judges are present, even if a decision has been made under the third sentence. When a decision is submitted to a lay judge for signature under the fourth sentence, that person shall be made aware of his or her right under the fifth sentence.
+If the accused is present in the court sitting, the judgment is delivered by being read out. It is nevertheless not necessary to read out the reproduction of the charge or the indictment. As regards the grounds for the judgment, an oral presentation of the essential content may take the place of reading out. If there is a right of appeal, the court shall inform him of the time limit and procedure. He shall be asked whether he accepts the judgment and whether he wishes to have a copy of it.
+If the accused is not present, the judgment is regarded as delivered when it has been signed. The court shall ensure that the judgment is served on the accused as soon as possible, cf. the Courts of Justice Act § 159 a, with such information as mentioned in the second paragraph. He shall at the same time be asked whether he accepts the judgment.
+The court ensures that the judgment is communicated as soon as possible to counsel for the aggrieved person and to aggrieved persons who have had claims decided under § 3.
+The court is bound by its decision once the judgment has been delivered.
+@@ 107 § 43a
+When a judgment is read out or served, the convicted person shall be made aware of
+a. what the judgment entails,
+b. any conditions attached to the judgment, and
+c. possible consequences of breach of the conditions, including consequences of the convicted person committing a new criminal act before the expiry of a probation period or implementation period.
+The judge may give a warning and an admonition, if appropriate in a separate court sitting.
+If the convicted person is to be followed up by the correctional service, and the correctional service was not present when the judgment was delivered, the prosecuting authority immediately notifies the correctional service of the judgment.
+@@ 108 § 44
+If there are clerical errors or errors of calculation or other obvious inaccuracies or omissions in the judgment, the court itself, or the higher court that receives the case, shall correct them of its own motion. If there may be doubt as to how the correction shall be made, the decision is made by the full court. Otherwise the presiding judge may make the correction.
+@@ 109 § 45
+If there are otherwise inaccuracies, contradictions, ambiguities or incomplete points in the grounds for the judgment, they may be corrected on the petition of one party, and after the other has been heard. The petition must be made within two weeks. It shall be decided as soon as possible by the same judges who delivered the judgment. The lay judges need not be summoned, unless any of the parties so requires.
+@@ 110 § 46
+Corrections under §§ 44 and 45 are made by a separate entry in the court record. Reference is made to them by a marginal note at the relevant place.
+All copies that have been handed out shall be required to be returned, either to be corrected or to be exchanged for new ones.
+The court shall ensure that the corrected or new copy is served on the defendant as soon as possible.
+@@ 111 § 47
+An appeal against decisions under §§ 44 - 46 may be brought only on the ground of an error in the procedure or because a correction goes further than the law authorises.
+When a petition has been made for correction under §§ 44 or 45, no time limit for an appeal against the judgment runs before the question has been decided. If an appeal has been brought, the superior court shall be notified.
+If a correction has been made under § 45, a new time limit for an appeal against the judgment runs. The accused shall be informed of this when the correction is served.
+@@ 112 § 48
+If something that should have been decided by the judgment has not been included, a supplementary judgment may be delivered according to the rules in §§ 45 and 46.
+The main hearing is resumed if necessary.
+@@ 113 § 49
+If a person has been sentenced to penalties by different judgments without the Penal Code § 39 third paragraph or § 82 having been observed, the prosecuting authority brings the cases before the court that delivered the last convicting judgment, for a joint decision.
+The decision is made by judgment. The main hearing is resumed if the court finds reason to do so. As far as possible, the court is composed of the same judges who delivered the earlier judgment.
+@@ 114 § 50
+A judgment is final and binding when it has been accepted by the parties or the time limit for appeal has expired. If an appeal has been brought, the judgment becomes final and binding when the case has been finally decided at a higher instance.
+When the judgment becomes final and binding, those consequences of the judgment that do not require any execution take effect.
+@@ 115 § 51
+If a new case is brought concerning a claim that has been decided by a final and binding judgment, the court shall dismiss the case of its own motion. The same applies in cases as mentioned in the Penal Code § 8.
+If a penalty has been imposed in the case, a case with a claim for confiscation may nevertheless be brought later if such a claim was not dealt with in the criminal case. If a claim for confiscation has been adjudicated in the criminal case, a claim for further confiscation may be brought later if the claim adjudicated was limited to objects that can be traced directly back to the criminal act. A confiscation case under this paragraph may be brought only if the defendant is notified that such a case will be brought at the latest when the main hearing in the criminal case starts, before a judgment on a confession is delivered or before an optional penalty writ is accepted. The decision on the question of guilt in the criminal judgment is relied on without review in the later confiscation case to the extent that it is decisive for the question of confiscation.
+@@ 116 § 52
+Orders shall state grounds. In addition, §§ 31 - 37, 41 and 43 apply correspondingly where there is occasion for it. If the court consists of several judges who are all professional judges, only one of the judges needs to be present in the court sitting where the order is delivered. In that case the order is signed by the other judges before the last judge delivers the order by signing it or reading it out. Any judge may nevertheless require the order to be delivered in a court sitting where all the judges are present.
+The court ensures that an order is communicated as soon as possible to the accused or others whom it concerns. If there is a right of appeal, the court shall inform the person concerned of the time limit and procedure.
+If anonymous testimony has been decided on, cf. § 130 a or § 234 a, the accused shall be informed of this. Otherwise he shall not be made aware of the content of the order. The order shall instead be communicated to defence counsel, unless defence counsel has objected to receiving information on the identity of the witness, and to the advocate appointed under § 100 a. Information in the order of which it has been decided that defence counsel shall not be informed, cf. § 130 a third paragraph fourth sentence, shall not be communicated to defence counsel. Defence counsel may appeal against the decision on behalf of the accused. The order shall be stored in a strictly secure manner in accordance with regulations issued by the King.
+Procedural orders may be reversed by the court that delivered them when no acquired right prevents this. Otherwise §§ 44 - 48 and 50 apply correspondingly to orders.
+@@ 117 § 53
+To decisions of the court that are not judgments or orders, §§ 31, 32, 35 - 37, 41 and 52 second paragraph apply correspondingly where there is occasion for it.
+A decision may be reversed by the court that made it when no acquired right prevents this. Otherwise §§ 44 - 48 and 50 apply correspondingly.
+@@ 118 § 54
+If the court has several members and they are not assembled for a sitting, the presiding judge may make decisions that do not by their nature belong to the main hearing or the adjudication, unless otherwise provided by law. If the preparation of the case has been left to another judge, such decisions may be made by him.
+@@ 119 § 55
+The prosecuting authority is independent in dealing with the individual criminal case. No one may instruct the prosecuting authority in individual cases or reverse a prosecution decision.
+The officers of the prosecuting authority shall act objectively in all their work.
+@@ 120 § 55a
+The officers of the prosecuting authority are:
+1. the Director of Public Prosecutions, the Deputy Director of Public Prosecutions and assistant prosecutors at the office of the Director of Public Prosecutions,
+2. the public prosecutors, the deputy public prosecutors and the temporary public prosecutors,
+3. the chiefs of police, the deputy chiefs of police, the head and the deputy head of the Police Security Service, the head and the deputy head of Kripos, the police superintendents, the police prosecutors, and the assistant police prosecutors in so far as they have a law degree (juridisk embetseksamen) or a master's degree in law and serve in an office or position to which prosecuting authority is assigned,
+4. the heads of police stations.
+The King may decide that a senior police official or police officer as mentioned in the first paragraph no. 3 shall belong to the prosecuting authority even if he does not have a law degree (juridisk embetseksamen) or a master's degree in law.
+On the appointment of officers in the prosecuting authority, including officers without prosecutorial powers, an exhaustive and extended police certificate shall be presented, cf. the Police Databases Act § 41. Presentation of an exhaustive and extended police certificate, cf. the Police Databases Act § 41, may be required from persons who are to perform work or service for the prosecuting authority or for a service provider for the prosecuting authority.
+@@ 121 § 56
+The Director of Public Prosecutions is a senior official. He must have a law degree (juridisk embetseksamen) or a master's degree in law. In relation to the rule in the Constitution § 22 he is regarded as a high-ranking official.
+The Director of Public Prosecutions has the overall leadership of the prosecuting authority.
+The King may appoint a Deputy Director of Public Prosecutions who, under authority from the Director of Public Prosecutions or in his absence, may exercise the authority of the Director of Public Prosecutions on his behalf. § 57 first paragraph applies correspondingly to the Deputy Director of Public Prosecutions.
+The Ministry may employ assistant prosecutors at the office of the Director of Public Prosecutions. They must have a law degree (juridisk embetseksamen) or a master's degree in law. These assistant prosecutors deal with the cases left to them by the Director of Public Prosecutions.
+@@ 122 § 57
+The public prosecutors are senior officials. They must have a law degree (juridisk embetseksamen) or a master's degree in law.
+The King determines the number of public prosecutors, their districts of office and the location of the office. Public prosecutors may also be attached to the office of the Director of Public Prosecutions.
+The Ministry may employ deputy public prosecutors. They must have a law degree (juridisk embetseksamen) or a master's degree in law. The deputy public prosecutors deal with the cases left to them by the public prosecutors.
+When the volume of cases makes it necessary, the King may appoint temporary public prosecutors. They deal with the cases that the Director of Public Prosecutions or the public prosecutor concerned leaves to them.
+A public prosecutor who is attached to the office of the Director of Public Prosecutions may, under authority from the Director of Public Prosecutions, exercise the authority of the Director of Public Prosecutions on his behalf.
+The public prosecutor shall supervise the handling of criminal cases in the police and give professional guidance to the prosecuting authority in the police.
+@@ 123 § 58
+The chiefs of police are, as prosecuting authority, subordinate to the Director of Public Prosecutions and the local public prosecutor.
+The Director of Public Prosecutions and the public prosecutors may give orders directly to police officers.
+@@ 124 § 59
+A superior prosecuting authority may wholly or partly take over the handling of a case that comes under a subordinate, or by a decision in the individual case transfer the handling to another subordinate. A superior prosecuting authority may also give orders on the decision of the question of prosecution. At the individual office or police district, the head of office and the chief of police have corresponding authority.
+The Director of Public Prosecutions may issue rules providing that the investigation in certain groups of cases shall be led by an officer other than the one under whom the case would otherwise come.
+@@ 125 § 59a
+The following decisions of the prosecuting authority may, with the limitations that follow from the second paragraph, be appealed against to the immediately superior prosecuting authority:
+1. discontinuance of the case,
+2. waiver of prosecution,
+3. issue of an optional penalty writ,
+4. issue of an indictment,
+5. a decision on transfer to the mediation service (konfliktrådet) under § 71 a,
+6. a decision under § 427 second paragraph second sentence to refuse to include in the criminal case claims against the accused from the directly injured party.
+The decisions of the Director of Public Prosecutions may not be appealed against. Decisions as mentioned in § 67 sixth paragraph may be appealed against to the Director of Public Prosecutions.
+The following have a right of appeal under the first paragraph
+1. the person against whom the decision is directed,
+2. others with a legal interest in appealing,
+3. an administrative body if the decision directly concerns the administrative body's field of responsibility.
+An aggrieved person with counsel for the aggrieved person may also appeal against the content of the charge when a petition has been made for adjudication under § 248. The right of appeal does not apply to a person who can bring the decision before the court. The accused may nevertheless appeal against a waiver of prosecution under § 70. In addition, the accused may not appeal against decisions that initiate criminal prosecution before the court.
+The time limit for appealing is three weeks from the time when notification of the decision reached the appellant. For a person who has not received notification of the decision, the time limit runs from the time when that person obtained or should have obtained knowledge of the decision. In the case of decisions to waive prosecution or to abandon a prosecution that has been commenced, the time limit for appeal for persons other than the one against whom the decision is directed shall nevertheless expire at the latest when three months have passed from the time when the decision was made.
+The person against whom the decision is directed shall be notified of appeals that have been received before the expiry of the time limit for appeal from anyone mentioned in the second paragraph no. 2 or no. 3. If the appeal concerns a decision to waive prosecution or to abandon a prosecution that has been commenced against an accused person, notice of reversal must have been sent to the accused within three months after the prosecuting authority received the appeal.
+The decision of the appeals body in the appeal case may not be appealed against.
+@@ 126 § 60
+An officer who belongs to the prosecuting authority or acts on its behalf is disqualified when he has a relationship to the case as mentioned in the Courts of Justice Act § 106 nos. 1-5. He is also disqualified when there are other special circumstances that are liable to weaken confidence in his impartiality. This applies in particular when an objection of disqualification has been raised by a party.
+If an officer is disqualified, his subordinates in the same office are also regarded as disqualified, unless his immediate superior decides otherwise.
+@@ 127 § 61
+The officer himself decides whether he is disqualified. When a party so requires and it can be done without substantial loss of time, or the officer otherwise himself finds reason to do so, he shall as soon as possible submit the question to his immediate superior for decision. If a question has been raised about the disqualification of the Director of Public Prosecutions, the Ministry may decide that he is not disqualified.
+An officer who considers himself to be disqualified shall as soon as possible notify his immediate superior of this.
+When an officer is disqualified, his immediate superior decides how the case shall be dealt with further.
+Even if an officer is disqualified, he may take such steps as cannot be postponed without harm and cannot be left to another person.
+@@ 128 § 62
+The King in Council issues further rules on the organisation of the prosecuting authority.
+@@ 129 § 62a
+The public prosecuting authority shall prosecute criminal acts unless otherwise provided by law.
+The case shall be discontinued when criminal liability or criminal sanctions cannot be asserted for legal or evidential reasons.
+The case may be discontinued when prosecution is not in the public interest, including when
+a. the matter is trivial, and the interests affected do not weigh decisively in favour of prosecution,
+b. prosecution will entail processing time and costs or other use of resources that are not in reasonable proportion to the significance of the case, or
+c. there is a final and binding decision not to grant a petition to refuse access under § 242 a first paragraph, cf. § 272 a.
+@@ 130 § 63
+The courts act only on the petition of a person entitled to prosecute, and their action ceases when the petition is withdrawn.
+@@ 131 § 65
+The Director of Public Prosecutions decides the question of indictment when it concerns:
+1. offences punishable by imprisonment for up to 30 years,
+2. offences punishable by imprisonment for up to 21 years, except an attempt at such an act,
+3. contravention of the Penal Code chapter 17 or §§ 151 to 154, 175 a, 183 or 211,
+4. criminal acts in the course of their service by senior officials and other officers appointed by the King,
+5. offences committed in a printed publication or in a broadcast, except contravention of the Penal Code §§ 310, 311, 317 and 318,
+6. a case against a foreign national who is not resident in Norway, cf. the Penal Code § 5 third and fifth paragraphs. Nevertheless, this does not apply when criminal prosecution in this country takes place in accordance with an agreement with a foreign state on the transfer of criminal cases.
+In cases dealt with in the first paragraph no. 2, the Director of Public Prosecutions may leave the decision on the question of indictment to the public prosecutor and issue general guidelines providing that decisions that come under the public prosecutor may be made by the prosecuting authority in the police. The Director of Public Prosecutions may also transfer cases to a central body as mentioned in § 67 sixth paragraph.
+@@ 132 § 66
+The public prosecutor decides the question of indictment when it does not come under the Director of Public Prosecutions or the police. In the individual case, the public prosecutor may leave the decision on the question of indictment to the prosecuting authority in the police.

@@ -1,0 +1,437 @@
+@@ 0 heading
+Purpose and scope, definitions, etc.
+@@ 1 heading
+Equity
+@@ 2 heading
+I. Equity
+@@ 3 heading
+II. Equity certificates, etc.
+@@ 4 heading
+Debt capital, etc.
+@@ 5 heading
+I. Debt capital
+@@ 6 heading
+II. Covered bonds
+@@ 7 heading
+III. Securitisation
+@@ 8 heading
+Changes to undertakings, winding up and conversion
+@@ 9 heading
+I. Merger and division of financial institutions
+@@ 10 heading
+II. Winding up of financial institutions
+@@ 11 heading
+III. Conversion of financial institutions that are not organised as limited liability companies or public limited liability companies
+@@ 12 heading
+IV. General rules for financial foundations
+@@ 13 heading
+V. Special rules for savings bank foundations
+@@ 14 heading
+VI. Portfolio transfer
+@@ 15 heading
+Requirements for the activities of financial institutions
+@@ 16 heading
+I. Restrictions on activities, and associated activities
+@@ 17 heading
+II. Requirements for sound activities, asset management, etc.
+@@ 18 heading
+III. Payment service activities and e-money activities
+@@ 19 heading
+IV Investment strategy and exercise of active ownership in life insurance undertakings and pension undertakings
+@@ 20 heading
+Capital and solvency requirements
+@@ 21 heading
+I. Capital requirements for banks, credit undertakings and financing undertakings
+@@ 22 heading
+II. Capital requirements for insurance undertakings
+@@ 23 heading
+III. Capital requirements for pension undertakings
+@@ 24 heading
+IV. Capital requirements for payment institutions and e-money institutions
+@@ 25 heading
+Remuneration schemes in financial institutions
+@@ 26 heading
+Relationship with customers, marketing, etc.
+@@ 27 heading
+I. Relationship with customers, information and marketing, etc.
+@@ 28 heading
+II. Insurance distribution
+@@ 29 heading
+Financial groups and cooperation agreements
+@@ 30 heading
+I. Establishment of financial groups, etc.
+@@ 31 heading
+II. The organisation of financial groups
+@@ 32 heading
+III. Cooperation outside group relationships
+@@ 33 heading
+Activities in financial groups, consolidation, etc.
+@@ 34 heading
+Deposit guarantee scheme for banks
+@@ 35 heading
+I. Deposit guarantee
+@@ 36 heading
+II. Deposit guarantee fund
+@@ 37 heading
+III. Administrative matters
+@@ 38 heading
+Requirement of a permit to establish and carry on activities as a financial institution
+@@ 39 heading
+I. Right and exclusive right to carry on activities in Norway
+@@ 40 heading
+II. The individual types of licences
+@@ 41 heading
+III. Business names
+@@ 42 heading
+Failure of capital adequacy and solvency in banks, credit undertakings and financial groups
+@@ 43 heading
+I. General provisions
+@@ 44 heading
+IX. Financial groups and undertakings with cross-border activities
+@@ 45 heading
+X. Resolution fund
+@@ 46 heading
+II. Preparedness
+@@ 47 heading
+III. Early intervention
+@@ 48 heading
+IV. Crisis management and resolution measures
+@@ 49 heading
+V. Government measures
+@@ 50 heading
+VI. Winding up of undertakings under public administration
+@@ 51 heading
+VI A. The order of coverage of claims (the priority rules)
+@@ 52 heading
+VII. Intervention in contracts and additional powers
+@@ 53 heading
+VIII. Protection of owners, creditors and counterparties
+@@ 54 heading
+Guarantee schemes for insurance activity
+@@ 55 heading
+I. The guarantee scheme for non-life insurance
+@@ 56 heading
+II. Other guarantee schemes
+@@ 57 heading
+Failure of capital adequacy and public administration
+@@ 58 heading
+I. Payment and capital adequacy difficulties
+@@ 59 heading
+II. Public administration
+@@ 60 heading
+III. Special rules for insurance undertakings and pension undertakings
+@@ 61 heading
+Penalties. Sanctions
+@@ 62 heading
+Commencement, transitional provisions, repeal and amendment of other Acts
+@@ 63 heading
+Processing of licence applications
+@@ 64 heading
+Activities of Norwegian financial institutions abroad
+@@ 65 heading
+Activities of foreign financial institutions in Norway
+@@ 66 heading
+Control of owners of qualifying holdings in financial institutions
+@@ 67 heading
+Establishment of financial institutions
+@@ 68 heading
+I. Form of organisation
+@@ 69 heading
+II. Formation
+@@ 70 heading
+III. Other provisions
+@@ 71 heading
+General meeting, governing and supervisory bodies, etc.
+@@ 72 heading
+I. The general meeting
+@@ 73 heading
+II. The board
+@@ 74 heading
+III. General manager
+@@ 75 heading
+IV. Corporate assembly
+@@ 76 heading
+V. Supervisory bodies
+@@ 77 heading
+Officers and employees
+@@ 78 heading
+I. General rules
+@@ 79 heading
+II. Loans and guarantees
+@@ 80 § 1-1
+# Purpose
+The purpose of the Act is to contribute to financial stability, including that financial institutions operate in an appropriate and satisfactory manner. Financial stability means that the financial system is robust enough to receive and pay out deposits and other repayable funds from the public, to arrange financing, to execute payments and to redistribute risk in a satisfactory manner.
+@@ 81 § 1-2
+# Scope
+(1) The Act applies to activities that are carried on or are to be carried on in Norway, and to the activities of Norwegian financial institutions abroad.
+(2) The Act applies to foreign financial institutions that carry on or are to carry on activities through a branch in Norway, or by way of cross-border activities to the extent that follows from the provisions of chapter 5.
+(3) The King decides to what extent the Act shall be made applicable to the Economic Zone of Norway and to Svalbard, Jan Mayen and the dependencies.
+@@ 82 § 1-3
+# Financial institutions
+(1) Undertakings that carry on activities as the following are regarded as financial institutions:
+a. bank,
+b. credit undertaking,
+c. financing undertaking,
+d. insurance undertaking,
+e. pension undertaking,
+f. holding undertaking in a financial group.
+(2) Undertakings that have been granted a permit to carry on activities as a payment institution or e-money institution are also regarded as financial institutions, unless otherwise provided by a provision laid down in or pursuant to this Act.
+@@ 83 § 1-4
+# Financial groups
+(1) A group in which at least one undertaking that is not the parent company is a financial institution is regarded as a financial group.
+(2) A group of undertakings established by a cooperation agreement between mutual insurance undertakings, or between a savings bank and a mutual insurance undertaking, to the effect that the undertakings shall have a joint board and, where applicable, other joint governing bodies, is also regarded as a financial group.
+@@ 84 § 1-5
+# Definitions
+(1) The EEA means the European Economic Area.
+(2) In this Act, home state means the state in which a financial institution has its head office and has been granted a permit to carry on activities as a financial institution.
+(3) Host state means a state other than the home state in which a financial institution provides services through a branch or by way of cross-border activities.
+(4) Banks and credit undertakings are regarded as credit institutions.
+(5) Pension funds and defined contribution pension undertakings are regarded as pension undertakings.
+(6) A place of business that is established by a financial institution, and that may conduct business for the undertaking, is regarded as a branch.
+(7) A marketing office in Norway that has been established by a foreign financial institution, and that is not a branch, is regarded as a representative office.
+(8) Supervisory college means a college of supervisors as mentioned in EEA rules corresponding to Directive 2013/36/EU Article 116, which has been established within the EEA.
+(9) Resolution college means a resolution college as mentioned in § 20-46 and a corresponding college established in other EEA countries.
+(10) The Ministry may in regulations lay down further rules on which undertakings shall be regarded as large undertakings under this Act.
+(11) The Ministry may in regulations lay down further rules on which undertakings shall be regarded as small and non-complex undertakings under this Act.
+@@ 85 § 1-6
+# Exceptions from the Act
+(1) The Act does not apply to Norges Bank, the Norwegian Public Service Pension Fund or undertakings owned by the state that are financed through the central government budget and that are subject to special rules laid down by another Act, unless otherwise provided by a provision laid down in or pursuant to statute.
+(2) In cases of doubt, the Ministry decides whether an undertaking, or the activity carried on by an undertaking, requires a permit under this Act.
+(3) The Ministry may in special cases exempt financial institutions and groups of financial institutions, and particular types of activity carried on by financial institutions, from one or more provisions of the Act, and may set conditions for such exemption. The Ministry may decide that undertakings which under the provision in this section are or become exempt from certain of the provisions of the Act shall be subject to supervision by the Financial Supervisory Authority.
+@@ 86 § 1-7
+# Regulations, etc.
+The Ministry may issue regulations on the implementation, supplementation and delimitation of the Act, and on further requirements for financial institutions out of consideration for promoting financial stability.
+The King in Council may assign to Norges Bank the task of laying down requirements pursuant to this Act for financial institutions out of consideration for promoting financial stability. The decision may lay down that the Central Bank Act § 1-4 second paragraph shall apply correspondingly, and that it shall not be possible to appeal against individual decisions.
+@@ 87 § 1-8
+# Regulations on supervisory and capital requirements for credit institutions and investment firms
+The Ministry may in regulations lay down further rules that implement EEA rules on supervisory and capital requirements for credit institutions and investment firms.
+@@ 88 § 2-1
+# Financing activity
+(1) Financing activity may only be carried on by banks, credit undertakings and financing undertakings that under this Act have a permit to carry on such activity in Norway, unless otherwise provided by the legislation on investment firms, loan intermediaries, insurance intermediaries, management companies for securities funds or alternative investment funds, estate agencies and crowdfunding undertakings. Financing activity may also be carried on by foreign credit institutions that under this Act are entitled to carry on such activity in Norway.
+(2) The following are regarded as financing activity:
+a. granting credit and providing guarantees for one's own account, including financial leasing,
+b. arranging credit and guarantees, and other participation in the financing of activities other than one's own.
+(3) The following are not regarded as financing activity:
+a. activity in a public institution or fund established for special credit purposes,
+b. activity in a foundation whose purpose is not to carry on business activity, or the county governor's management of financial assets under the Guardianship Act,
+c. granting credit to, or providing guarantees for, employees of the undertaking or undertakings in the same group as the lender or guarantor,
+d. granting credit to, or providing guarantees for, an associated company as mentioned in the Accounting Act § 1-4. The exception in the preceding sentence does not apply if the undertaking that grants credit or provides guarantees, or an undertaking in the same group, receives repayable funds from the public.
+e. granting credit as the seller of goods or a service. The same applies to credit to the buyer which by agreement is to be granted by an undertaking in the same group as the seller, if the undertaking finances its credit activity by loans from financial institutions or loans from undertakings that form part of the group, unless the undertaking granting the seller's credit also carries on other financing activity,
+f. financing that is only provided in isolated cases,
+g. granting credit to business activity via a crowdfunding platform operated by a crowdfunding undertaking, unless the party granting the credit is a financial institution.
+(4) The exceptions in the third paragraph letters d and f do not apply if a seller who is not a consumer grants credit in connection with the sale of a dwelling that is linked or is to be linked to a share in a housing cooperative. The Financial Supervisory Authority may by individual decision make exceptions from the first sentence.
+(5) The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section, including laying down duties for, and rules on supervision of, undertakings that are exempt from the prohibition in the first paragraph.
+@@ 89 § 2-2
+# Deposit-taking activity, etc.
+(1) Deposits from an indeterminate group of depositors may only be received by banks that under this Act have a permit to receive deposits and by foreign credit institutions that under this Act are entitled to receive deposits in Norway. The Ministry may lay down further rules on what shall be regarded as deposits from an indeterminate group of depositors.
+(2) Receipt of means of payment in order to issue electronic money is not regarded as deposits from an indeterminate group of depositors. The same applies to means of payment received by payment institutions or e-money institutions in connection with assignments concerning payment services. The Ministry may lay down rules on the right of payment institutions and e-money institutions to receive means of payment in connection with assignments from customers.
+(3) The first paragraph does not prevent cooperative undertakings from receiving deposits from members in accordance with a notification to the Financial Supervisory Authority of the extent of the arrangement and the use of the deposited funds. The Financial Supervisory Authority shall require that satisfactory security be established for the deposits if deposits are received from an indeterminate group, and may lay down rules on such security. The Ministry may issue regulations on supervision of cooperative undertakings that receive deposits, and on protection schemes for the deposits. The Ministry may also decide that the provisions of this paragraph shall apply correspondingly to other associations or undertakings that receive deposits from members.
+(4) The Ministry may decide that a deposit arrangement covered by the third paragraph shall be organised and operated as a separate bank, and may set a time limit for an application for a licence as a bank under the rules in § 2-7.
+@@ 90 § 2-3
+# Payment services, etc.
+(1) Payment services may only be performed by banks, credit undertakings, payment institutions, e-money institutions and account information service providers and by financing undertakings that under this Act have a permit to carry on such activity in Norway. Money remittances may also be performed by undertakings with a permit under § 2-10 third paragraph.
+(2) Payment services may also be performed by foreign credit institutions, payment institutions, e-money institutions and account information service providers that under this Act are entitled to carry on such activity in Norway.
+(3) In this Act, services as specified in the Financial Contracts Act § 1-5 first paragraph are regarded as payment services, with the exception of services that are exempted under regulations laid down on the basis of the fifth paragraph first sentence of this section. Money remittances means a payment service as specified in the Financial Contracts Act § 1-5 first paragraph letter f.
+(4) Unless otherwise laid down, a permit to perform payment services also covers foreign exchange trading in connection with money remittances to and from other countries, and the granting of credit within set credit limits in the execution of a payment service as specified in the Financial Contracts Act § 1-5 first paragraph letters d and e, if the credit is not granted from funds received in order to execute payment transfers, and is short-term and is to be repaid within 12 months at the latest.
+(5) The Ministry may lay down further rules on payment service activities, what shall be regarded as payment services and what shall not be regarded as payment services. The regulations may provide that particular types of activity are subject to a duty of notification.
+@@ 91 § 2-4
+# Issuing of electronic money
+(1) Electronic money may only be issued by banks, credit undertakings and e-money institutions and by financing undertakings that under this Act have a permit to carry on such activity in Norway. Electronic money may also be issued by foreign credit institutions and e-money institutions that under this Act are entitled to carry on such activity in Norway.
+(2) Electronic money means an electronically stored monetary value represented by a claim on the issuer, which is issued on receipt of funds in order to execute payment transactions, and which is accepted as a means of payment by undertakings other than the issuer. Payment transactions means transactions as specified in the Financial Contracts Act § 1-5 sixth paragraph.
+(3) The Ministry may lay down further rules on what shall be regarded as electronic money under the first and second paragraphs, what shall not be regarded as electronic money, and on the issuing of electronic money, and may exempt certain e-money institutions wholly or partly from provisions on e-money institutions laid down in or pursuant to this Act.
+@@ 92 § 2-5
+# Foreign exchange activity
+(1) Foreign exchange activity may only be carried on by banks and by payment institutions, e-money institutions and financing undertakings that have a permit to carry on such activity. Foreign exchange activity may also be carried on by foreign credit institutions, payment institutions and e-money institutions that under this Act are entitled to carry on such activity in Norway.
+(2) Activity consisting of trading in foreign exchange is regarded as foreign exchange activity.
+(3) The Ministry may in regulations lay down further rules on foreign exchange activity. When special reasons so indicate, the Ministry may also make exceptions from the first and second paragraphs.
+@@ 93 § 2-6
+# Insurance activity, etc.
+(1) Insurance activity may only be carried on by insurance undertakings and pension funds that under this Act have a permit to carry on such activity, and by foreign insurance undertakings and pension undertakings that under this Act are entitled to carry on insurance activity in Norway.
+(2) Life insurance activity, non-life insurance activity, credit insurance activity and reinsurance activity are regarded as insurance activity. The assumption of mortality or disability risk, and insurance in the form of the provision of a guaranteed return, are regarded as life insurance. Insurance against damage to or loss of things, rights or other claims and insurance against liability in damages or costs, as well as accident insurance, health insurance and other personal insurance that is not life insurance, are regarded as non-life insurance. The assumption of risk for the due settlement of a claim, including customer credit insurance and suretyship insurance, is regarded as credit insurance.
+(3) Insurance undertakings are not entitled to market or offer insurance against criminal sanctions if the insurance would be contrary to the legal order.
+(4) The Financial Supervisory Authority may decide whether an activity shall be regarded as insurance activity and whether an insurance may or shall be regarded as life insurance, non-life insurance or credit insurance, or whether a pension scheme may or must be taken over by a pension fund or a defined contribution pension undertaking.
+@@ 94 § 2-7
+# Licence as a bank
+A permit to carry on activities as a bank gives the right to receive deposits and other repayable funds from the public, to grant credit and provide guarantees for its own account and to provide payment services. The permit may also cover the following types of activity:
+a. other financing activity,
+b. issuing of electronic money,
+c. transactions for the account of the undertaking or of the customers in the money, foreign exchange and securities markets, including investment services and investment activities under the Securities Trading Act § 2-1 and ancillary services under the Securities Trading Act § 2-6,
+d. other banking services.
+@@ 95 § 2-8
+# Licence as a credit undertaking
+A permit to carry on activities as a credit undertaking gives the right to receive repayable funds other than deposits from the public and to grant credit and provide guarantees for its own account. The permit may also cover the following types of activity:
+a. other financing activity,
+b. transactions for the account of the undertaking in the money, foreign exchange and securities markets, including investment services and investment activities under the Securities Trading Act § 2-1 and ancillary services under the Securities Trading Act § 2-6,
+c. issuing of electronic money,
+d. provision of payment services,
+e. other special services.
+@@ 96 § 2-8a
+# Licence as a credit institution for investment firms
+@@ 97 § 2-9
+# Licence as a financing undertaking
+(1) A permit to carry on activities as a financing undertaking may cover one or more of the following activities:
+a. leasing, factoring and other financing activity,
+b. transactions for the account of the undertaking or of customers in the money or foreign exchange market,
+c. trading in foreign exchange or other special services.
+(2) A financing undertaking may also be granted a permit to carry on activities as an e-money institution, a payment institution or an account information service provider, unless consideration for the undertaking's risk management and financial soundness or other supervisory considerations indicate that such activity should be carried on in a separate undertaking.
+(3) Financing undertakings may not receive repayable funds from the public.
+@@ 98 § 2-10
+# Licence as a payment institution
+(1) A permit to carry on activities as a payment institution gives the right to perform payment services and to receive means of payment from customers for use in the performance of such services. The permit may be limited to apply to one or more of the services mentioned in the Financial Contracts Act § 1-5 first paragraph.
+(2) For undertakings that only have a permit to offer payment initiation services, the Financial Institutions Act § 3-1 third paragraph letter d and letter j and § 13-18 do not apply. Payment initiation service providers shall have liability insurance covering the geographical areas in which they offer services, or provide another similar guarantee to cover any liability in damages. The Ministry may in regulations lay down provisions on liability insurance and a corresponding guarantee, including on calculation of the minimum amount.
+(3) A payment institution may also be granted a permit to carry on activities as a financing undertaking, unless consideration for the undertaking's risk management and financial soundness or other supervisory considerations indicate that such activity should be carried on in a separate undertaking.
+(4) Undertakings with their head office in Norway may be granted a limited permit as a payment institution. The provisions of chapter 4 do not apply to a limited permit. The following applies to activities under a limited permit:
+a. The undertaking may only provide the payment service money remittance, cf. the Financial Contracts Act § 1-5 first paragraph letter f.
+b. The undertaking shall have systems and guidelines for the control and detection of risk in order to ensure that the obligations in all material areas of activity will be fulfilled, including safeguarding of funds received in connection with money remittances.
+c. The undertaking shall have initial capital as specified in § 3-4 second paragraph letter a.
+d. The total amount of payment transactions executed by the enterprise, on average over the preceding 12 months, shall not exceed an amount of five million kroner per month. The Ministry may by individual decision set another maximum amount, but not an amount in Norwegian kroner exceeding the equivalent of three million euros per month.
+e. The undertaking is not entitled to use agents.
+(5) The Ministry may lay down further rules on payment institutions and undertakings with a limited permit under the fourth paragraph, including making exceptions from the rules that apply to financial institutions, and lay down rules on organisation, activities, capital requirements, ownership, safeguarding of funds, use of agents and contractors, conditions for a permit, revocation of a permit, an out-of-court dispute resolution scheme and supervision. The Ministry may by regulations or individual decision make exceptions for activities covered by the fourth paragraph.
+@@ 99 § 2-10a
+# Account information service provider
+(1) A permit as an account information service provider gives the right to offer account information services.
+(2) The rules in chapter 3 apply to account information service providers, with the exception of § 3-1 second paragraph and third paragraph letter a on ownership and letters c, d, i and j, and § 3-3 and § 3-4. The provision in § 3-7 applies with the exception of the first paragraph letters d and e. Chapters 4 and 5 and associated regulations apply correspondingly.
+(3) Account information service providers shall have liability insurance or provide a guarantee to cover any liability in damages.
+(4) Account information service providers shall without undue delay notify the Financial Supervisory Authority of changes in the information that was previously received from the enterprise and that formed the basis for the permit.
+(5) The Ministry may by regulations lay down further rules on the requirements for the activities of account information service providers, conditions for a permit and revocation of a permit, an out-of-court dispute resolution scheme, supervision, liability insurance and a corresponding guarantee, including on calculation of the minimum amount.
+@@ 100 § 2-11
+# Licence as an e-money institution
+(1) A permit to carry on activities as an e-money institution gives the right to issue electronic money and perform payment services, and to receive means of payment from customers for use in the performance of such services. The permit may be limited to apply to one or more of the services mentioned in the Financial Contracts Act § 1-5 first paragraph.
+(2) An e-money institution may also be granted a permit to carry on activities as a financing undertaking, unless consideration for the undertaking's risk management and financial soundness or other supervisory considerations indicate that such activity should be carried on in a separate undertaking.
+(3) The Ministry may issue regulations on e-money institutions, including making exceptions from the rules that apply to financial institutions, and lay down rules on organisation, activities, capital requirements, ownership, safeguarding of funds, redemption of electronic money, use of agents and contractors, conditions for a permit, revocation of a permit, an out-of-court dispute resolution scheme and supervision.
+@@ 101 § 2-12
+# Licences as an insurance undertaking
+(1) An insurance undertaking may be granted a permit to carry on activities as either a life insurance undertaking, a non-life insurance undertaking, a credit insurance undertaking or a reinsurance undertaking. Unless otherwise laid down, an insurance undertaking may also carry on financing activity in connection with the insurance activity.
+(2) A permit is granted for one or more classes of insurance, or for part of a class of insurance. The Ministry may lay down further rules on the division into classes of insurance.
+(3) The permit may be limited to a particular geographical area, to particular customer groups or in another manner.
+(4) Reinsurance undertakings may only assume reinsurance. The Ministry may issue regulations on special purpose undertakings whose purpose is to assume insurance risk from an insurance undertaking, including deciding to what extent the rules in the Act shall apply to such undertakings.
+@@ 102 § 2-13
+# Licence as a life insurance undertaking
+(1) A permit to carry on activities as a life insurance undertaking gives the right to assume insurance that is regarded as life insurance, and other personal insurance as specified in the permit.
+(2) Life insurance undertakings that have taken over a pension scheme with a company pension for an undertaking or a group undertaking that forms part of a group pension scheme may also take over a pension scheme with a defined contribution pension without an insurance element for the same undertaking or for undertakings that form part of the same group relationship.
+(3) Life insurance undertakings may, as a limited part of their activities, assume reinsurance within the classes covered by the permit.
+@@ 103 § 2-14
+# Licence as a non-life insurance undertaking
+(1) A permit to carry on activities as a non-life insurance undertaking gives the right to assume insurance that is regarded as non-life insurance.
+(2) Non-life insurance undertakings with a permit to assume personal insurance that is not life insurance may, unless otherwise laid down in the permit, also assume life insurance in the form of pure risk insurance which under the agreement has a duration of no more than one year and gives a right to payment of compensation as a lump sum, or which meets other product requirements laid down in regulations issued by the Ministry. The Ministry may by regulations lay down further rules on collective insurance (group insurance) linked to mortality risk or disability risk that is covered by the first sentence.
+(3) Non-life insurance undertakings may, as a limited part of their activities, assume reinsurance within the classes covered by the permit.
+(4) Insurance undertakings with a permit to assume non-life insurance may not assume credit insurance, unless the undertaking is entitled to do so under §§ 5-1 or 5-5.
+@@ 104 § 2-15
+# Licence as a credit insurance undertaking
+(1) A permit to carry on activities as a credit insurance undertaking gives the right to assume credit insurance and reinsurance within credit insurance.
+(2) The Financial Supervisory Authority may lay down further rules on which insurance shall be regarded as credit insurance.
+(3) In this Act, credit insurance undertakings are regarded as non-life insurance undertakings unless otherwise provided.
+@@ 105 § 2-16
+# Licence as a pension fund
+(1) A permit to carry on activities as a pension fund gives the right to take over collective pension schemes for undertakings and a municipality that have established and participate in the pension fund. The permit may also give a pension fund the right to carry on activities as a group pension fund, an intermunicipal pension fund or a joint pension fund under the rules in the Insurance Activity Act § 2-2.
+(2) Municipal pension schemes and pension schemes established in accordance with the Company Pensions Act, the Defined Contribution Pensions Act and the Occupational Pensions Act, as well as other collective pension schemes, are regarded as collective pension schemes. A pension scheme established by members of an association of self-employed persons and, where applicable, their employees (association pension scheme) is also regarded as a collective pension scheme.
+(3) The permit may give a pension fund the right either to take over pension schemes that are regarded as life insurance, or to take over pension schemes without an insurance element. The permit also gives the right to take over pension schemes under the Act of 27 June 2008 no. 62 on individual pension schemes for members of a collective pension scheme in the pension fund.
+(4) A pension fund with a permit to take over pension schemes that are regarded as life insurance may not take over pension schemes without an insurance element. If the pension fund has taken over a pension scheme with a company pension for an undertaking or a group undertaking that has a joint pension scheme in the pension fund, the pension fund may take over a pension scheme with a defined contribution pension without an insurance element for the same undertaking or for an undertaking that forms part of the same group.
+(5) Unless otherwise laid down, a pension fund may also carry on financing activity in connection with its activities.
+(6) Pension funds may, unless otherwise laid down in the permit, also issue paid-up policies, pension certificates or pension capital certificates to employees who have left their position and ceased to be members of a collective pension scheme in the pension fund, as well as supplementary agreements to such pension rights. Pension funds that take over collective pension schemes that are regarded as life insurance may, unless otherwise laid down in the permit, also assume insurance of risk of disability or death linked to the members of such a pension scheme.
+(7) The Ministry may by regulations lay down further rules on pension funds and pension schemes covered by this section, including on the right of pension funds to take over pension schemes from several municipalities (intermunicipal pension fund) or from several undertakings (joint pension fund).
+@@ 106 § 2-17
+# Licence as a defined contribution pension undertaking
+(1) A permit to carry on activities as a defined contribution pension undertaking gives the right to take over collective pension schemes without an insurance element and individual pension agreements without an insurance element.
+(2) Unless otherwise laid down, a defined contribution pension undertaking may also carry on financing activity in connection with its activities.
+(3) The Ministry may by regulations lay down further rules on defined contribution pension undertakings.
+@@ 107 § 2-19
+# Business names of banks
+(1) A bank shall use the word "bank", with or without an addition, in its business name.
+(2) A bank founded as a savings bank shall use the word "sparebank" (savings bank) or similar compounds with the word "spare" (save) in its business name. After conversion of a savings bank, the bank may continue to use "sparebank" or "spare" in its business name if the savings bank foundation established upon the conversion owns at least ten per cent of the shares in the bank or the bank's parent company.
+(3) Undertakings other than banks may not, without authority in or pursuant to statute or with the consent of the Ministry, use the word "bank" in their business name or when referring to or marketing their activities. Undertakings other than banks as mentioned in the second paragraph may not, without authority in or pursuant to statute or with the consent of the Ministry, use the word "sparebank" or similar compounds with the word "spare" in their business name or when referring to or marketing their activities.
+@@ 108 § 2-20
+# Business names of insurance undertakings
+(1) Insurance undertakings shall use the word "forsikring" (insurance) or another term with the same meaning, with or without an addition, in their business name.
+(2) Undertakings other than insurance undertakings may not, without authority in or pursuant to statute or with the consent of the Ministry, use such terms in their business name or in references or marketing, unless the undertaking carries on business activity that is linked to insurance activity.
+@@ 109 § 2-21
+# General requirements for the use of names
+(1) Financial institutions shall use business names and other distinguishing marks that make it clear to customers and others which undertaking they are dealing with, and what kind of activity the undertaking carries on.
+(2) Financial institutions shall not use a business name or term that:
+a. causes the undertaking to be easily confused with another financial institution, or gives a misleading impression of what kind of activity the undertaking carries on,
+b. gives the impression that a part of the financial institution is a separate financial institution,
+c. gives the impression that financial institutions that form part of a Norwegian financial group are independent.
+(3) The Ministry may issue regulations on the use of names by financial institutions, and may by regulations or individual decision make exceptions from the first and second paragraphs.
+@@ 110 § 2-22
+# Branch of a foreign financial institution
+A foreign financial institution that is entitled to carry on activities in Norway may use the same business name as it uses in its home state.
+@@ 111 § 3-1
+# Application for a licence, etc.
+(1) An application for a permit, approval or consent under this Act shall be sent to the Financial Supervisory Authority.
+(2) The application shall contain the information that must be regarded as being of significance for the processing of the application, including documentation showing that the undertaking has been formed in accordance with the requirements in chapter 7. The Financial Supervisory Authority may require the applicant to provide further information.
+(3) An application for a permit to establish and carry on activities as a financial institution shall contain the undertaking's articles of association and an organisation and operating plan for the first three years of operation. The plan shall give an account of the organisation of the central parts of activities subject to a licence, and shall as a general rule also give an account of:
+a. the undertaking's ownership and management after its establishment,
+b. the undertaking's governance and control systems,
+c. how the undertaking is to obtain capital to cover capital requirements for the activities covered by the operating plan,
+d. the undertaking's capital and solvency position and a forecast of its financial position in each of the first three years,
+e. budgets for establishment and administration costs,
+f. budgets with a profit and loss account, balance sheet and financing analysis for each of the first three years of operation,
+g. the undertaking's group affiliation,
+h. financial services that the undertaking will offer, with associated operating arrangements,
+i. the undertaking's measures to meet requirements laid down in or pursuant to the Anti-Money Laundering Act,
+j. how payment institutions and e-money institutions are to safeguard customer funds.
+Insurance undertakings shall in addition provide information on which insurance the undertaking will offer, and give an account of the principles for the calculation of premiums and for reinsurance. If the undertaking is to cover risk within the insurance class liability for land vehicles, which does not only cover carrier's liability, information shall be given on the names and addresses of the claims representatives who are to be appointed in each of the other EEA countries.
+(4) An application under the third paragraph shall contain information on qualifications, professional experience and matters mentioned in §§ 9-1 to 9-3, and an ordinary police certificate of conduct under the Police Databases Act § 40, for each individual board member, deputy member and observer on the board, the general manager, other persons who are to form part of the actual management of the activities or parts of them, and other persons with key functions in the undertaking.
+(5) The Ministry may lay down further rules on the requirements for applications from payment institutions and e-money institutions in regulations.
+@@ 112 § 3-2
+# Granting, conditions, etc.
+(1) A permit, approval or consent under this Act is granted by the Ministry. Conditions may be set for the permit, approval or consent, including that the activities be carried on in a particular manner or within certain limits, or other conditions in accordance with the purposes that the legislation on financial institutions is to safeguard.
+(2) A permit to establish and carry on activities as a financial institution shall be refused if:
+a. the financial institution does not have its head office and registered office in Norway, unless the financial institution applies for a permit under chapter 5,
+b. the conditions in §§ 3-3 to 3-5 are not met,
+c. the relationship with close links as defined in the Financial Supervision Act § 3 a second paragraph, or regulations issued pursuant to that provision, is of such a nature that effective and satisfactory supervision of the financial institution cannot be carried out,
+d. it has not been substantiated that the financial institution will be able to meet requirements for sound activities that follow from §§ 8-16 to 8-20, §§ 13-4 to 13-7, § 13-13, chapter 14 and § 16-1,
+e. there is reason to assume that the undertaking will not meet the requirements set in statute or pursuant to statute, or that the activities will be contrary to the legal order.
+(3) In the assessment of whether a permit shall be granted, considerable weight shall be given to whether the undertaking's capital and solvency position is satisfactory, including whether the initial capital is in reasonable proportion to the planned activities, and whether the organisation and operating plan is satisfactory for the activities that are to be carried on. Considerable weight shall also be given to whether the permit may in another manner have unfortunate effects for the financial institution's customers or groups of customers.
+(4) The decision on an application shall be communicated to the applicant within six months after the application was received. For an application for a permit as a payment institution or e-money institution, the time limit is three months. If the application does not contain the information that is necessary to decide whether a permit shall be granted, the time limit is calculated from the time when such information was received, nevertheless so that the application shall in all cases be decided within twelve months after it was received.
+@@ 113 § 3-3
+# Ownership
+(1) The Ministry shall know the identity of the owners of the undertaking and be satisfied that owners of qualifying holdings are suitable to hold such holdings and to exercise such influence in the undertaking as the holdings provide a basis for. Qualifying holding means a holding as mentioned in § 6-1 first paragraph, cf. § 6-1 fourth and fifth paragraphs.
+(2) Three quarters of the share capital of a bank or insurance undertaking shall be subscribed by way of a capital increase without pre-emption rights for shareholders or others. When it is stated in the memorandum of association that the founders or others have acquired or are to acquire a number of shares, such shares may not be disposed of before the undertaking has published the annual accounts for the first full year of operation.
+(3) The Ministry may make exceptions from the requirement of public subscription of the share capital by way of a capital increase as mentioned in the second paragraph. The Ministry may also consent to the entire share capital being subscribed by undertakings in a financial group of which the bank or insurance undertaking is to form part, or by three or more banks that have jointly founded the bank.
+@@ 114 § 3-4
+# Minimum requirements for initial capital
+(1) Banks, credit undertakings and financing undertakings shall have share capital, primary capital and other equity (total initial capital) constituting an amount in Norwegian kroner at least equivalent to 5 million euros.
+(2) E-money institutions shall have total initial capital constituting an amount in Norwegian kroner at least equivalent to 350,000 euros. Payment institutions shall have total initial capital constituting an amount in Norwegian kroner at least equivalent to:
+a. 20,000 euros if the payment institution only provides such a payment service as is mentioned in the Financial Contracts Act § 1-5 first paragraph letter f,
+b. 50,000 euros if the payment institution offers payment initiation services,
+c. 125,000 euros when the payment institution provides one or more of the payment services mentioned in the Financial Contracts Act § 1-5 first paragraph letters a to e.
+(3) Insurance undertakings shall have total initial capital constituting an amount in Norwegian kroner at least equivalent to:
+a. for life insurance undertakings, 3.7 million euros,
+b. for other insurance undertakings, 2.5 million euros, but 3.7 million euros if the undertaking has assumed liability insurance linked to motor vehicles, aircraft or ships or other liability insurance, or credit or guarantee insurance,
+c. for reinsurance undertakings, 3.6 million euros, but 1.2 million euros for reinsurance undertakings that under their articles of association may only assume reinsurance for a particular group of policyholders.
+(4) Pension undertakings shall have total initial capital at least equivalent to 10 times the National Insurance basic amount.
+(5) The Ministry may by regulations adjust the minimum requirements in accordance with price developments and lay down requirements for higher minimum amounts than mentioned. For undertakings mentioned in the first paragraph, the Ministry may in special cases consent to lower total initial capital, but not less than an amount equivalent to 1 million euros. If the minimum requirements in the first to fifth paragraphs are not met, a permit may nevertheless be granted if it contains a condition that the permit does not enter into force before capital equal to the minimum requirement has been registered as paid up.
+@@ 115 § 3-5
+# Requirements for the management of the undertaking
+(1) The undertaking may not have board members, a general manager or other persons in the actual management of the activities or parts of them who:
+a. cannot be assumed to have the necessary qualifications and professional experience to hold the position or office,
+b. have been convicted of a criminal offence, and the criminal offence gives reason to assume that the person concerned will not be able to discharge the position or office in a sound manner,
+c. in a position or in the exercise of other offices have displayed such conduct that there is reason to assume that the person concerned will not be able to discharge the position or office in a sound manner.
+(2) A person may be refused approval as a deputy member of or observer on the board if circumstances as mentioned in the first paragraph exist.
+(3) The first paragraph applies correspondingly to other persons with key functions in the undertaking.
+@@ 116 § 3-6
+# Commencement of activities
+(1) Activities as a financial institution may not be commenced before the undertaking has been registered in the Register of Business Enterprises.
+(2) If the organisation and operating plan under § 3-1 third paragraph is no longer adequate, the undertaking shall submit an updated plan to the Financial Supervisory Authority before the activities are commenced.
+(3) In the event of changes to the organisation and operating plan, the Financial Supervisory Authority may set the conditions regarded as necessary to ensure that the activities are carried on in a sound manner.
+@@ 117 § 3-7
+# Amendment and revocation
+(1) The Ministry may wholly or partly revoke, amend or set new conditions for a permit under this Act if:
+a. the financial institution has not begun its activities within one year from the day the permit was granted, or no longer carries on active operations,
+b. the board or other bodies of the undertaking have been guilty of gross or persistent breach of duties laid down in or pursuant to statute, or under licence conditions or articles of association,
+c. board members, the general manager or another person who forms part of the actual management of the activities or parts of them have acted in such a manner that the requirements for the management under § 3-5 are no longer met, including that persons on the board or in the management leave during the first full year of operation after the activities were commenced,
+d. the ownership of the undertaking has changed through an acquisition contrary to the rules in chapter 6,
+e. the undertaking does not meet capital requirements laid down in or pursuant to this Act, or fails to comply with an order from the Financial Supervisory Authority,
+f. the undertaking would constitute a threat to the stability of or confidence in the payment system if it continued its payment service activities.
+(2) If the permit is revoked, the undertaking and its activities shall be wound up under the rules in chapter 12 section II. The Ministry may make exceptions from the duty to wind up the undertaking so that parts of the activities may be continued.
+(3) If the permit of a financial institution with its head office in Norway that also carries on activities in a foreign state is revoked, the Financial Supervisory Authority shall notify the supervisory authorities in the host state.
+@@ 118 § 3-8
+# Amendment of licence conditions
+(1) A financial institution may apply for amendment of the licence conditions. The application shall contain the information that must be assumed to be of significance for the processing of the application. The provisions of § 3-1 first and second paragraphs and § 3-2 apply correspondingly.
+(2) If an acquisition under chapter 6 of holdings in a financial institution with a permit under § 3-2, cf. § 3-3, results in a group relationship being established between the undertaking and the acquirer, new or amended conditions may be laid down for the permit.
+@@ 119 § 4-1
+# Purchase of a qualifying holding in, and establishment of, a subsidiary in another EEA state
+(1) A Norwegian financial institution shall notify the Financial Supervisory Authority if the undertaking acquires a holding of ten per cent or more of the capital or votes in a financial institution in another EEA state. The same applies to an acquisition that increases the qualifying holding to, respectively, 20, 30 or 50 per cent or more of the capital or votes in the financial institution, or so that the holding gives a controlling influence as mentioned in the Public Limited Liability Companies Act § 1-3 in the financial institution. The provisions of § 6-1 fourth and fifth paragraphs and § 6-5 apply correspondingly to the calculation of the holdings. The provisions of § 17-9 second and third paragraphs apply correspondingly to the disposal of such activities. The Financial Institutions Act § 17-1 first paragraph does not apply.
+(2) A Norwegian financial institution shall notify the Financial Supervisory Authority upon the establishment of a financial institution as a subsidiary in another EEA state. The Financial Institutions Act § 17-1 first paragraph does not apply.
+(3) A notification under the first or second paragraph shall be a copy of the application or notification that is sent to the home state authority of the financial institution or the subsidiary in another EEA state.

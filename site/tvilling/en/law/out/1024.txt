@@ -1,0 +1,984 @@
+@@ 0
+Write «mekler» instead of «meglingsmann» (both mean mediator).
+@@ 1
+the mediator (den meglingsmann)
+@@ 2
+the mediator (den mekler)
+@@ 3
+The Act is now called lov om vegar (veglova), the Roads Act, not «Veglov».
+@@ 4
+The name is old. The meaning is nevertheless clear.
+@@ 5
+Write «Act of 21 June 1963 no. 23 on roads (veglova)».
+@@ 6
+Act of 21 June 1963 no. 23 on roads (veglova)
+@@ 7
+when an insurance contract ceases to apply and various other matters; relationship to the Insurance Contracts Act (trygdeavtalelova)
+@@ 8
+Two names for the same Act in the same section is untidy. The meaning is nevertheless clear.
+@@ 9
+Write «forsikringsavtalelova» in the heading too.
+@@ 10
+examine and take up matters as mentioned in § 12 a-c
+@@ 11
+The reference does not say which paragraph of § 12 it concerns. Letters a to c are in the first paragraph.
+@@ 12
+The reference is incomplete. The meaning is nevertheless clear.
+@@ 13
+Write «§ 12 first paragraph a-c».
+@@ 14
+§ 12 first paragraph a-c
+@@ 15
+In cases as mentioned in § 23 b second sentence
+@@ 16
+The reference does not say which paragraph of § 23 b it concerns. The section has two paragraphs.
+@@ 17
+Write «§ 23 b first paragraph second sentence».
+@@ 18
+§ 23 b first paragraph second sentence
+@@ 19
+The Ministry may by regulations lay down rules on the conditions
+@@ 20
+Two words are written as one: «Departementetkan».
+@@ 21
+Write «Departementet kan» (the Ministry may).
+@@ 22
+Departementet kan
+@@ 23
+is due to the inherent nature of the luggage or of faults or defects in the luggage
+@@ 24
+There is one «av» (of) too many in the sentence.
+@@ 25
+It is only a language error. The meaning is nevertheless clear.
+@@ 26
+Take out the word «av» (of).
+@@ 27
+or of faults or defects
+@@ 28
+or faults or defects
+@@ 29
+when the places of departure and destination are in the same state
+@@ 30
+The word «bestemmelsesstedet» (the place of destination) is misspelt as «bestemmelselsstedet».
+@@ 31
+§§ 7-25, 7-29, 8-8, 8-9, 8-10, 9-1, 9-1 a or 9-2, § 9-3 second paragraph, §§ 9-4, 9-5, 9-7, 10-41 a, 10-42, 10-45, 12-9, 13-3, 13-4 or 15-2
+@@ 32
+The list of rules that can lead to an administrative fine includes § 8-10 and § 13-4. Both have been repealed.
+@@ 33
+Two of the references are empty. The rest of the list works as before.
+@@ 34
+Take § 8-10 and § 13-4 out of the list.
+@@ 35
+8-8, 8-9, 8-10, 9-1, 9-1 a or 9-2, § 9-3 second paragraph, §§ 9-4, 9-5, 9-7, 10-41 a, 10-42, 10-45, 12-9, 13-3, 13-4 or 15-2
+@@ 36
+8-8, 8-9, 9-1, 9-1 a or 9-2, § 9-3 second paragraph, §§ 9-4, 9-5, 9-7, 10-41 a, 10-42, 10-45, 12-9, 13-3 or 15-2
+@@ 37
+limited police authority under the Act of 1 October 1995 no. 53 on the police
+@@ 38
+The date is wrong. The Police Act is from 4 August 1995.
+@@ 39
+Anyone who looks up the date will not find the Act. The meaning is nevertheless clear.
+@@ 40
+Correct the date to 4 August 1995.
+@@ 41
+From the time the Act enters into force, the following amendments are made to other Acts
+@@ 42
+The Act has two sections numbered 6-2. One of them, on amendments to other Acts, is in chapter 7 and should probably have had the number 7-2.
+@@ 43
+Two sections with the same number is untidy. One of them is in practice empty, so it matters little.
+@@ 44
+The section on amendments to other Acts should probably be given the number 7-2.
+@@ 45
+Regulations of 28 June 1968 no. 3 on private occupational pension schemes
+@@ 46
+The explanation of the word foretakspensjon (company pension) refers to regulations that have been repealed.
+@@ 47
+The reader will not find the regulations. The rule otherwise works as before.
+@@ 48
+The Ministry must decide whether the reference can be taken out, or whether it is still needed for older schemes.
+@@ 49
+transfer to compulsory mental health care or compulsory care
+@@ 50
+The word «eller» (or) is misspelt as «reller».
+@@ 51
+Write «eller».
+@@ 52
+The rules on appeals in the Freedom of Information Act (offentlighetsloven) apply as far as they are appropriate
+@@ 53
+The Act is now called offentleglova, not offentlighetsloven.
+@@ 54
+The name belongs to an older Act. The meaning is nevertheless clear.
+@@ 55
+Write «offentleglova». The rules on appeals are in § 32 there.
+@@ 56
+Regulation (EC) 2007/1371 of the European Parliament and of the Council of 23 October 2007 on rail passengers' rights
+@@ 57
+The number and year have changed places. The Regulation has the number 1371/2007.
+@@ 58
+The number is written wrongly. The meaning is nevertheless clear.
+@@ 59
+Write «(EC) No 1371/2007». It has since been replaced by Regulation (EU) 2021/782, so the Ministry should also consider whether the reference should be to that one.
+@@ 60
+Act of 13 June 1980 no. 24 on tax assessment § 3-13
+@@ 61
+The rule refers to the Tax Assessment Act, which has been repealed and replaced by the Tax Administration Act.
+@@ 62
+The Act concerns a committee that was appointed in 2008. The Ministry or the Storting must decide whether the Act can be repealed, or whether it should refer to the Tax Administration Act.
+@@ 63
+When a right acquired by agreement has been registered, it may not be asserted against a buyer
+@@ 64
+The rules on the buyer stand as part of letter b, but they should have been a separate third paragraph.
+@@ 65
+As it stands, it looks as if the rules only apply to rights from inheritance. The meaning is nevertheless clear.
+@@ 66
+Separate the sentences from «When a right» onwards as a third paragraph of their own.
+@@ 67
+maintenance for upbringing under the Child Welfare Act (barnevernloven) and maintenance under the Marriage Act
+@@ 68
+The Act is now called barnevernsloven, not barnevernloven.
+@@ 69
+The name belongs to the old Act. The meaning is nevertheless clear.
+@@ 70
+the authority may order Posten Norge AS to give access to zone keys free of charge
+@@ 71
+The company is now called Posten Bring AS, not Posten Norge AS.
+@@ 72
+The Act uses an old name. The meaning is nevertheless clear.
+@@ 73
+Write «Posten Bring AS» in both places in the section.
+@@ 74
+Posten Norge AS is designated as the provider with a duty to deliver
+@@ 75
+shall be taken into account when setting the administrative fine
+@@ 76
+The word «overtredelsesgebyr» (administrative fine) is misspelt as «ovetredelsesgebyr».
+@@ 77
+The text of § 9 a of the Act was amended by the Act of 6 June 2026 no. 27
+@@ 78
+The circular dates the amending Act to 2026. The Act is from 6 June 2025, and the circular itself says in the same sentence that the amendment entered into force on 1 July 2025.
+@@ 79
+Anyone looking for the amending Act will not find it under that date. The meaning is nevertheless clear.
+@@ 80
+Write «Act of 6 June 2025 no. 27».
+@@ 81
+service, he shall immediately examine whether the document suffers from any defect that that may prevent service. He should then without delay contact
+@@ 82
+The word «som» (that) stands twice in a row.
+@@ 83
+Delete one «som».
+@@ 84
+som som
+@@ 85
+Regulations on the taking of evidence abroad in civil cases
+@@ 86
+the rules in the Courts of Justice Act § 47 and § 48 correspondingly. Letters rogatory are sent through the Ministry of Justice and the Police directly to the Norwegian foreign service mission.
+@@ 87
+The rule says that letters rogatory are sent through «the Ministry of Justice and the Police». The name today is the Ministry of Justice and Public Security.
+@@ 88
+Regulations on mutual marine insurance associations
+@@ 89
+The right the members of the association have to attend to the association's affairs, they exercise at the meeting of the association.
+@@ 90
+The word «gjeldane» is misspelt. The correct spelling is «gjeldande».
+@@ 91
+Correct «gjeldane» to «gjeldande».
+@@ 92
+Statutes for the building insurance of the War Damage Insurance Institution (Krigsskadeskipnaden)
+@@ 93
+If the compensation is paid without without a duty to restore, cf. the last paragraph, the chargee and any other holder are covered
+@@ 94
+The word «uten» (without) stands twice in a row.
+@@ 95
+Delete one «uten».
+@@ 96
+may be wholly or partly refused compensation and ordered to pay back the amount received. Compensation may nevertheless not be refused to the detriment of a rights holder who
+@@ 97
+The word «mottattte» is misspelt. The correct spelling is «mottatte».
+@@ 98
+Correct «mottattte» to «mottatte».
+@@ 99
+Statutes for the motor vehicle insurance of the War Damage Insurance Institution (Krigsskadeskipnaden)
+@@ 100
+The reappraisal is made by three experts, who are appointed by the rural or city district court (herredsrett or byrett) in the judicial district concerned. The court decides who shall be chairman.
+@@ 101
+The meaning is probably clear, but readers must know for themselves who has the task today.
+@@ 102
+Statutes for the movable property insurance of the War Damage Insurance Institution (Krigsskadeskipnaden)
+@@ 103
+Statutes for the stock insurance of the War Damage Insurance Institution (Krigsskadeskipnaden)
+@@ 104
+by a third expert appointed by the appraisers or, if they do not agree, by the rural or city district court (herredsrett or byrett) at the place where the damage occurred.
+@@ 105
+one each, and these two appoint the third. If they do not agree, the appointment is made by the rural or city district court (herredsrett or byrett) at the place where the damage occurred. At the same time as the petition for a reappraisal, the injured party must
+@@ 106
+Regulations on the use of preventive measures
+@@ 107
+in a treatment institution other than those mentioned above, takes place where appropriate under the Penal Code § 39, no. 1 letter a, cf. § 7 fourth paragraph. Also in
+@@ 108
+The word «tifelle» is misspelt. The correct spelling is «tilfelle».
+@@ 109
+Correct «tifelle» to «tilfelle».
+@@ 110
+Instructions for the Attorney General for Civil Affairs
+@@ 111
+and the Ministry of Foreign Affairs. The ministry responsible for the field decides, if necessary after consulting the Ministry of Justice and the Police and the Ministry of Foreign Affairs, questions of entering into a settlement or possibly bringing a ruling before
+@@ 112
+The rule uses the name «the Ministry of Justice and the Police». The name today is the Ministry of Justice and Public Security.
+@@ 113
+Regulations on discipline in civilian national service
+@@ 114
+The rules above apply correspondingly to the new decision.
+@@ 115
+The word «tilsvarede» is misspelt. The correct spelling is «tilsvarende».
+@@ 116
+Correct «tilsvarede» to «tilsvarende».
+@@ 117
+regulations that are subject to public prosecution should normally be reported to the prosecuting authority.
+@@ 118
+The word «påtalemyndigeten» is misspelt. The correct spelling is «påtalemyndigheten».
+@@ 119
+Correct «påtalemyndigeten» to «påtalemyndigheten».
+@@ 120
+påtalemyndigeten
+@@ 121
+påtalemyndigheten
+@@ 122
+Resolution on scientific investigations
+@@ 123
+The application shall contain information on:
+@@ 124
+The word «innenholde» is misspelt. The correct spelling is «inneholde».
+@@ 125
+Correct «innenholde» to «inneholde».
+@@ 126
+Regulations on extradition to Norway
+@@ 127
+is requested to be extradited from, the petition shall contain such information about the residence of the person concerned that the receiving state can establish that the person concerned is resident in
+@@ 128
+The word «vedkommmendes» is misspelt. The correct spelling is «vedkommendes».
+@@ 129
+Correct «vedkommmendes» to «vedkommendes».
+@@ 130
+Regulations on appraisal in the event of natural disaster and fire
+@@ 131
+If the appraisers do not agree on an umpire, nor on the appraised amount, an umpire is appointed by the rural or city district court (herredsrett or byrett) at the place where the fire-damaged property is situated.
+@@ 132
+Regulations on national insurance benefits in health institutions
+@@ 133
+Anyone who on 1 January 1972, during a stay in an institution as dealt with in in the Act on occupational injury insurance of 12 December 1958 no. 10 § 11, points 4 and 5,
+@@ 134
+The word «i» (in) stands twice in a row.
+@@ 135
+Delete one «i».
+@@ 136
+Regulations on bank employees' right of representation
+@@ 137
+of the candidates by first name and surname and information on where in the bank the candidate works. If more than one third of the employees in the bank are women,
+@@ 138
+The word «kanditaten» is misspelt. The correct spelling is «kandidaten».
+@@ 139
+Correct «kanditaten» to «kandidaten».
+@@ 140
+and deputy members to be elected. The names are listed in the order in which they are proposed for election.
+@@ 141
+The word «forslås» is misspelt. The correct spelling is «foreslås».
+@@ 142
+Correct «forslås» to «foreslås».
+@@ 143
+forslås
+@@ 144
+foreslås
+@@ 145
+The term of office begins and ends at the close of the ordinary general meeting. If the employees have not elected new representatives by this time,
+@@ 146
+The word «generalforsamlig» is misspelt. The correct spelling is «generalforsamling».
+@@ 147
+Correct «generalforsamlig» to «generalforsamling».
+@@ 148
+In a majority vote, at least at least half as many deputy members shall be elected as members are elected. In
+@@ 149
+The word «minst» (at least) stands twice in a row.
+@@ 150
+Delete one «minst».
+@@ 151
+Regulations on foreign transport in Norway
+@@ 152
+is given the opportunity to have the question of refusal of entry or expulsion put orally to the Ministry of Transport. The same applies to the question of suspensive
+@@ 153
+The word «forlelagt» is misspelt. The correct spelling is «forelagt».
+@@ 154
+Correct «forlelagt» to «forelagt».
+@@ 155
+The Ministry of Finance delegates to the county governors the authority to decide whether the following measures fall within what may be ordered pursuant to
+@@ 156
+The rule uses the name «fylkesmennene» (the old name for the county governors). The name today is statsforvalteren.
+@@ 157
+Replace «fylkesmennene» with «statsforvalterne».
+@@ 158
+The county governor decides how large a part of the total costs in connection with measures as mentioned under § 1 that
+@@ 159
+The rule uses the name «Fylkesmannen» (the old name for the county governor). The name today is statsforvalteren.
+@@ 160
+Regulations on fire protection, mobile offshore units
+@@ 161
+and control stations shall be arranged in such a way that intrusion of any flammable, toxic and harmful gases and smoke is prevented from entering
+@@ 162
+The word «eventuele» is misspelt. The correct spelling is «eventuelle».
+@@ 163
+Correct «eventuele» to «eventuelle».
+@@ 164
+to achieve reliable operation, account shall be taken of the type of detector with the limitations/recommendations stated by the manufacturer.
+@@ 165
+The word «begrensnigner» is misspelt. The correct spelling is «begrensninger».
+@@ 166
+Correct «begrensnigner» to «begrensninger».
+@@ 167
+on drilling platforms the ventilation system shall be shut down automatically. This involves stopping fans and closing dampers in inlets and outlets.Mechanical
+@@ 168
+The word «innbærer» is misspelt. The correct spelling is «innebærer».
+@@ 169
+Correct «innbærer» to «innebærer».
+@@ 170
+innbærer
+@@ 171
+innebærer
+@@ 172
+for hydrocarbon fire, shall be protected externally. If the risk assessment carried out, which includes the evacuation plan, requirements for operating the unit in the
+@@ 173
+The word «riskikovurdering» is misspelt. The correct spelling is «risikovurdering».
+@@ 174
+Correct «riskikovurdering» to «risikovurdering».
+@@ 175
+Regulations on the inspection of diving systems
+@@ 176
+requirements for lifeboats, as far as this is practically possible in view of the lifeboat's special function as an evacuation unit for divers under pressure.
+@@ 177
+The word «speswielle» is misspelt. The correct spelling is «spesielle».
+@@ 178
+Correct «speswielle» to «spesielle».
+@@ 179
+Regulations on grants for public air-raid shelters
+@@ 180
+On completion and modernisation of public air-raid shelters that have been approved as built under the earlier requirements for construction stages
+@@ 181
+The word «offenlige» is misspelt. The correct spelling is «offentlige».
+@@ 182
+Correct «offenlige» to «offentlige».
+@@ 183
+Regulations on nuclear materials and facilities
+@@ 184
+and nuclear safety to be present in areas where nuclear material is used, processed or stored, and to take part during planning and performance
+@@ 185
+The word «benytttes» is misspelt. The correct spelling is «benyttes».
+@@ 186
+Correct «benytttes» to «benyttes».
+@@ 187
+Fines and other monetary claims in favour of the Treasury are collected by the Norwegian National Collection Agency, cf. Act of 11 January 2013 no. 3 on the Norwegian National Collection Agency § 1.
+@@ 188
+The rule uses the name «the Norwegian National Collection Agency». The authority has been transferred to the Collection Authority.
+@@ 189
+Replace «the Norwegian National Collection Agency» with «the Collection Authority», and remove the reference to the Act of 11 January 2013 no. 3.
+@@ 190
+The Norwegian National Collection Agency collects compensation and other monetary claims awarded to victims or other injured parties in a
+@@ 191
+As soon as enforcement can be demanded, the police shall send the claim to the Norwegian National Collection Agency.
+@@ 192
+The Norwegian National Collection Agency may grant deferment of payment and enter into an agreement on payment by instalments on certain conditions, cf. Act of 11
+@@ 193
+the convicted person for remission of claims for confiscation or costs owed to the public authorities, the Norwegian National Collection Agency, or the Ministry when the case has been sent there for consideration, may decide on a deferment with
+@@ 194
+When special circumstances exist, the Norwegian National Collection Agency may remit fees wholly or partly. Such decisions may not be appealed.
+@@ 195
+the police shall inform victims and other injured parties who have had claims adjudicated in the case that the Norwegian National Collection Agency will give a further account of any collection. The police may obtain consent to
+@@ 196
+The Ministry of Justice and the Police has the overall administrative responsibility for the Bureau for the Investigation of Police Affairs.
+@@ 197
+The Bureau is subordinate to the Director of Public Prosecutions in investigations and other prosecution functions. The Ministry of Justice and the Police lays down instructions for the head and approves the Bureau's organisation plan. It may be decided that a
+@@ 198
+In cooperation with the Ministry of Justice and the Police, the Bureau is responsible for international cooperation within its field of work.
+@@ 199
+Regulations on the management of funds exempt from attachment
+@@ 200
+The county governor has a duty to take on the task of trustee in the case of a prohibition on attachment, unless
+@@ 201
+for the management of funds under the Guardianship Act chapter 7, requires the guardian's consent, the county governor shall obtain consent from the acquirer.
+@@ 202
+The rule uses the name «fylkesmannen» (the old name for the county governor). The name today is statsforvalteren.
+@@ 203
+The county governor may charge a fee for the work as trustee that corresponds to what a bank or lawyer charges
+@@ 204
+Regulations on service by post
+@@ 205
+the Consumer Disputes Tribunal, the Parking Appeals Board, the prosecuting authority, enforcement officers, sheriffs and county governors, cf. the Courts of Justice Act § 163a second paragraph, lawyers who serve witness summonses, cf. § 163a
+@@ 206
+The rule uses the name «fylkesmenn» (the old name for county governors). The name today is statsforvalteren.
+@@ 207
+Replace «fylkesmenn» with «statsforvaltere».
+@@ 208
+Regulations on cranes in open waters
+@@ 209
+2.3.1.Loose gear and fixed accessories for cranes shall have a certificate (ILO Form no. 3 and 4). The original of the test certificate (ILO Form no. 3
+@@ 210
+The word «sertfikat» is misspelt. The correct spelling is «sertifikat».
+@@ 211
+Correct «sertfikat» to «sertifikat».
+@@ 212
+3.4.8.The crane manual shall contain a diagram of the pressure system and electrical systems.
+@@ 213
+The word «eletriske» is misspelt. The correct spelling is «elektriske».
+@@ 214
+Correct «eletriske» to «elektriske».
+@@ 215
+cranes shall be calculated and dimensioned according to a recognised national or international crane standard that takes due account of the special conditions
+@@ 216
+The word «insternasjonal» is misspelt. The correct spelling is «internasjonal».
+@@ 217
+Correct «insternasjonal» to «internasjonal».
+@@ 218
+Regulations on safety measures etc. on ships
+@@ 219
+that at least corresponds to chapter 5A of the Regulations of 27 March 2020 no. 470 on infection control measures etc. in connection with the coronavirus outbreak
+@@ 220
+The exception for sitting in the car on a ferry is tied to the Covid-19 Regulations. They have been repealed.
+@@ 221
+The exception can no longer be used as it is written, and is left without effect.
+@@ 222
+The Ministry must decide whether the fifth paragraph should be repealed, or whether the exception should be tied to something else.
+@@ 223
+certain equipment approved by the Norwegian Maritime Authority, with the exception of radio equipment, which is approved by the Norwegian Post and Telecommunications Authority.
+@@ 224
+The rule uses the name «the Norwegian Post and Telecommunications Authority». The name today is the Norwegian Communications Authority.
+@@ 225
+Replace «the Norwegian Post and Telecommunications Authority» with «the Norwegian Communications Authority».
+@@ 226
+the Norwegian Post and Telecommunications Authority
+@@ 227
+Regulations on watchkeeping on Norwegian ships
+@@ 228
+other is in a manoeuvring situation or the like, e.g. at a mooring place, installation or which is engaged in fishing, except when fishing with lines in tow,
+@@ 229
+The word «innstallasjon» is misspelt. The correct spelling is «installasjon».
+@@ 230
+Correct «innstallasjon» to «installasjon».
+@@ 231
+Regulations on protective measures against fire
+@@ 232
+5.Fire extinguishers shall undergo service/inspection every year by an expert person, and the date of the inspection/service
+@@ 233
+The word «gjennmgå» is misspelt. The correct spelling is «gjennomgå».
+@@ 234
+Correct «gjennmgå» to «gjennomgå».
+@@ 235
+gjennmgå
+@@ 236
+gjennomgå
+@@ 237
+the extinguisher is not in order, shall undergo service. Regarded as experts in this context are persons in the fire service with technical fire training and others who
+@@ 238
+The word «sammeheng» is misspelt. The correct spelling is «sammenheng».
+@@ 239
+Correct «sammeheng» to «sammenheng».
+@@ 240
+Regulations on safety in oil drilling, Svalbard
+@@ 241
+arrangement for equipment for measuring the level and inflow and outflow in in drilling fluid tanks, cf. § 39.
+@@ 242
+Regulations on coercive fines, the Public Health Act
+@@ 243
+of a coercive fine shall thus follow the ordinary administrative rules in the Public Administration Act.
+@@ 244
+The word «forvaltningloven» is misspelt. The correct spelling is «forvaltningsloven».
+@@ 245
+Correct «forvaltningloven» to «forvaltningsloven».
+@@ 246
+the recovery. The coercive fine is recovered by attachment and follows the rules in the Enforcement Act. If a running coercive fine is not paid when due, cf. § 7, should
+@@ 247
+The word «tvangsfullbyrdelseloven» is misspelt. The correct spelling is «tvangsfullbyrdelsesloven».
+@@ 248
+Correct «tvangsfullbyrdelseloven» to «tvangsfullbyrdelsesloven».
+@@ 249
+Regulations on requirements for vehicles
+@@ 250
+the requirements that applied at the time the vehicle was first registered in Norway shall apply.
+@@ 251
+The word «registert» is misspelt. The correct spelling is «registrert».
+@@ 252
+Correct «registert» to «registrert».
+@@ 253
+or by a combination of these methods. Other methods may be accepted if it it can be shown to be probable by calculations or practical tests that the
+@@ 254
+The word «det» (it) stands twice in a row.
+@@ 255
+Delete one «det».
+@@ 256
+det det
+@@ 257
+Regulations on requirements for bicycles
+@@ 258
+The controls (levers, pedals) shall work independently of each other. It must be possible to use it with both hands on the handlebars.
+@@ 259
+The word «uavhenging» is misspelt. The correct spelling is «uavhengig».
+@@ 260
+Correct «uavhenging» to «uavhengig».
+@@ 261
+Other approved Tier 1 capital under § 3a first paragraph letter a may not make up more than 15 per cent
+@@ 262
+The regulations refer three times to letters in § 3a first paragraph. The first paragraph has no letters. Capital types a, b and c are in the second paragraph.
+@@ 263
+The reader is sent to the wrong paragraph. The meaning is nevertheless clear.
+@@ 264
+«§ 3a first paragraph» should be corrected to «§ 3a second paragraph» in all three places in letter d.
+@@ 265
+§ 3a first paragraph
+@@ 266
+crowding or the like that obstructs traffic in a public place, or public order and peace is disturbed in another way, the police shall intervene to
+@@ 267
+The word «alminnnelige» is misspelt. The correct spelling is «alminnelige».
+@@ 268
+Correct «alminnnelige» to «alminnelige».
+@@ 269
+Regulations on fixed penalty writs in road traffic cases
+@@ 270
+stop, square, property, petrol station, pedestrian street, home zone or similar area, the Traffic Rules § 7,
+@@ 271
+The word «lignede» is misspelt. The correct spelling is «lignende».
+@@ 272
+Correct «lignede» to «lignende».
+@@ 273
+Regulations on measures to prevent erosion
+@@ 274
+Materials used in the installation must satisfy the requirements in a norm approved by the Ministry of Agriculture or in the applicable Norwegian Standard where such a standard has been adopted. Non-standardised products
+@@ 275
+The rule uses the name «the Ministry of Agriculture». The name today is the Ministry of Agriculture and Food.
+@@ 276
+The Ministry of Agriculture may depart from the rules in these Regulations when special reasons so indicate. The exemption may not
+@@ 277
+Regulations on the construction of fishing and catching vessels
+@@ 278
+without obstruction from nets/line hauler etc., and also not be «locked» in the open position by snoods/lanyards etc.When setting lines, the hauling hatch shall as a main rule
+@@ 279
+The word «stiling» is misspelt. The correct spelling is «stilling».
+@@ 280
+Correct «stiling» to «stilling».
+@@ 281
+may in this connection be regarded as permanently closed if they satisfy the requirements in § 12, nos. 1.1.2, 1.1.3 and 1.1.4 respectively.
+@@ 282
+The word «tilfredsstiler» is misspelt. The correct spelling is «tilfredsstiller».
+@@ 283
+Correct «tilfredsstiler» to «tilfredsstiller».
+@@ 284
+Cf. § 5 of the Regulations of 15 October 191 on the location etc. of accommodation
+@@ 285
+The year lacks a digit. The regulations are from 1991.
+@@ 286
+Anyone who searches by the date will not find the regulations. The meaning is nevertheless clear.
+@@ 287
+Correct the year to 1991.
+@@ 288
+of accommodation and on the catering service for the crew on fishing and catching vessels.
+@@ 289
+The word «fangsfartøy» is misspelt. The correct spelling is «fangstfartøy».
+@@ 290
+Correct «fangsfartøy» to «fangstfartøy».
+@@ 291
+fangsfartøy
+@@ 292
+fangstfartøy
+@@ 293
+Regulations on pilots' time off duty
+@@ 294
+The 24-hour period in § 8 fourth paragraph of of the Act of 15 August 2014 no. 61 on the pilotage service is counted from the time the pilot
+@@ 295
+Watertight means of closure up to the water level for the equilibrium condition in both intact and damaged condition, when account is taken of wind, cf. § 20 no. 1 and § 21
+@@ 296
+The word «inntakt» is misspelt. The correct spelling is «intakt».
+@@ 297
+Correct «inntakt» to «intakt».
+@@ 298
+The county governor or the county authority, cf. § 1, may require that installations that have not been used for a period
+@@ 299
+Regulations for the coal mines on Svalbard
+@@ 300
+Haulage means in these Regulations the transport of equipment and products.
+@@ 301
+The word «matriell» is misspelt. The correct spelling is «materiell».
+@@ 302
+Correct «matriell» to «materiell».
+@@ 303
+Regulations on plant breeders' rights
+@@ 304
+above 20 % of the current timber price for the assortment concerned, requires prior approval by the Ministry of Agriculture.Grants shall not normally be given for timber transport from areas that lie within
+@@ 305
+forest timber. Grants may also be given for the transport of secondary timber from the sawmill industry.The county governor sets the grant rates for the individual assortments within the limits of the amount allocated. Grants beyond
+@@ 306
+be expected from these areas. The county governor sends the advance applications with recommended proposals to the Ministry of Agriculture by 1 October. These statements are the basis for the allocation to the county the individual
+@@ 307
+The Ministry of Agriculture may in special cases grant exemptions from these Regulations.
+@@ 308
+product groups laid down by the Norwegian Medical Products Agency according to guidelines from the Ministry of Health.
+@@ 309
+The rule uses the name «the Ministry of Health». The name today is the Ministry of Health and Care Services.
+@@ 310
+to a professional end user, cf. the Medicinal Products Act § 15 third and fourth paragraphs
+@@ 311
+The Medicinal Products Act § 15 has only three paragraphs. The rule on sale to professional end users is in the third paragraph.
+@@ 312
+«Third and fourth paragraphs» should be corrected to «third paragraph».
+@@ 313
+third and fourth paragraphs
+@@ 314
+gas cooling water system and sanitary system, that a leakage of gas can spread in in an area that is in principle meant to be a safe area.
+@@ 315
+The maximum excursion of the unit in intact condition and after any single failure or double failure shall not
+@@ 316
+2. Effects on stability of quick release of risers and/or anchor lines
+@@ 317
+Two points in a row have the same number or letter: number 2.
+@@ 318
+A reference to number 2 in § 17 can mean two different rules.
+@@ 319
+Let the last point be number 3.
+@@ 320
+be constructed and have an arrangement that prevents acute pollution from from the vessel's storage or offloading transfer system. Procedures for
+@@ 321
+The word «foruresning» is misspelt. The correct spelling is «forurensning».
+@@ 322
+Correct «foruresning» to «forurensning».
+@@ 323
+and have an arrangement that prevents acute pollution from from the vessel's storage or offloading transfer system. Procedures for operating
+@@ 324
+The word «fra» (from) stands twice in a row.
+@@ 325
+Delete one «fra».
+@@ 326
+fra fra
+@@ 327
+12. Tactical military vehicles that have previously been registered to the Armed Forces must, in order to be registered in the ordinary way,
+@@ 328
+The word «tildligere» is misspelt. The correct spelling is «tidligere».
+@@ 329
+Correct «tildligere» to «tidligere».
+@@ 330
+in historic motor vehicle gatherings and races, but not driving to or from them, a vehicle may, as an exception from no. 2, have the design it had from the manufacturer's
+@@ 331
+The word «kjørtøy» is misspelt. The correct spelling is «kjøretøy».
+@@ 332
+Correct «kjørtøy» to «kjøretøy».
+@@ 333
+kjørtøy
+@@ 334
+kjøretøy
+@@ 335
+it covers buses of class 2 and 3 under § 8-3 and buses of class II and III under § 8-1
+@@ 336
+The regulations refer to the bus classes in § 8-3. That section has been repealed.
+@@ 337
+The reader will not find the explanation of class 2 and 3. Class II and III in § 8-1 still exist.
+@@ 338
+The Ministry must decide whether the reference to § 8-3 should be deleted, or whether the classes should be explained somewhere else.
+@@ 339
+4. Approval: For approval, a a certificate shall be presented from the manufacturer or a competent independent laboratory
+@@ 340
+4.Approval: For approval, a a certificate shall be presented from the manufacturer or a competent independent laboratory
+@@ 341
+manufacturer or a competent independent laboratory showing that the motor vehicle satisfies the above requirements. This does not apply when the motor vehicle is accompanied by a valid
+@@ 342
+through the centre of the reflective device, and within a horizontal angle from at least at least 30° inwards to at least 30° outwards measured from the vertical plane through
+@@ 343
+through the centre of the reflective device, and within a horizontal angle of at least at least 30° to each side, measured from the vertical plane through the reflective device's
+@@ 344
+shall be placed so that the height from the road surface to the lowest edge of of the illuminated surface is 35 cm or more, but the height from the road surface to the uppermost
+@@ 345
+The word «av» (of) stands twice in a row.
+@@ 346
+Delete one «av».
+@@ 347
+the height from the road surface to the uppermost edge of the reflective surface is increased to a maximum of 120 cm. The measurements shall be taken when the tractor or the motorised implement is unladen.
+@@ 348
+The word «masimalt» is misspelt. The correct spelling is «maksimalt».
+@@ 349
+Correct «masimalt» to «maksimalt».
+@@ 350
+2.2The reflection from from each of the reflective devices shall be visible within a vertical angle
+@@ 351
+1. The Directorate of Public Roads may make exceptions from one or more of the provisions in one or more separate directives for vehicles as mentioned in § 3-8–§ 3-10
+@@ 352
+The word «bstemmelsene» is misspelt. The correct spelling is «bestemmelsene».
+@@ 353
+Correct «bstemmelsene» to «bestemmelsene».
+@@ 354
+longitudinal axis, shall be constructed so that it gives way when it is subjected to a force from the front, parallel to the vehicle's longitudinal axis, of 25 kp
+@@ 355
+The word «utsetttes» is misspelt. The correct spelling is «utsettes».
+@@ 356
+Correct «utsetttes» to «utsettes».
+@@ 357
+5. Approval: For approval, a a certificate shall be presented from the manufacturer or a competent independent laboratory
+@@ 358
+to technical bodies within the framework of multilateral or bilateral agreements agreements between the EEA and third countries.
+@@ 359
+The word «avtaler» (agreements) stands twice in a row.
+@@ 360
+Delete one «avtaler».
+@@ 361
+Furthermore, each individual fastening device shall, depending on the vehicle's permitted total weight, have at least the breaking load shown in the table below.
+@@ 362
+The word «tilatte» is misspelt. The correct spelling is «tillatte».
+@@ 363
+Correct «tilatte» to «tillatte».
+@@ 364
+etc. in the above-mentioned legal acts shall be applied, even if they are not expressly mentioned in these Regulations.
+@@ 365
+The word «utrykkelig» is misspelt. The correct spelling is «uttrykkelig».
+@@ 366
+Correct «utrykkelig» to «uttrykkelig».
+@@ 367
+1. When there is express authority for it in the separate directives, EEC type approval may also be given for
+@@ 368
+seats, and with the backrests in an upright position.The space for a seated passenger shall be at least 450 mm wide in the area from the seat cushion and up to 650 mm
+@@ 369
+The word «passsasjer» is misspelt. The correct spelling is «passasjer».
+@@ 370
+Correct «passsasjer» to «passasjer».
+@@ 371
+for a higher current than the capacity for which the cable is dimensioned, taking into account the installation and the maximum ambient temperature.All electrical
+@@ 372
+Regulations on delegation under the Mountain Act
+@@ 373
+Authority assigned to the Ministry under the following rules in the Mountain Act is delegated further from the Ministry of Agriculture to Statskog SF:
+@@ 374
+Authority assigned to the King under the following rules in the Mountain Act is delegated further from the Ministry of Agriculture to Statskog SF:
+@@ 375
+on the grazing of domesticated reindeer in state commons outside reindeer grazing areas under the Domesticated Reindeer Act, shall lie with the Ministry of Agriculture.
+@@ 376
+Regulations on official registration of rights (tinglysing)
+@@ 377
+other information that under an Act or regulations may be registered in the Register of Mortgaged Movable Property,
+@@ 378
+The word «registeres» is misspelt. The correct spelling is «registreres».
+@@ 379
+Correct «registeres» to «registreres».
+@@ 380
+Regulations on forest seed and forest plants
+@@ 381
+The Ministry of Agriculture may grant exemptions from these Regulations.
+@@ 382
+sufficient and suitable safety equipment.
+@@ 383
+The word «hensiktmessig» is misspelt. The correct spelling is «hensiktsmessig».
+@@ 384
+Correct «hensiktmessig» to «hensiktsmessig».
+@@ 385
+The Ministry of Labour and Social Affairs may, after consulting the Ministry of Climate and Environment, the Ministry of Justice and Public Security and
+@@ 386
+The rule uses the name «the Ministry of Labour and Social Affairs». The name today is the Ministry of Labour and Social Inclusion.
+@@ 387
+the occupational injury or occupational disease was established, cf. § 2 third paragraph
+@@ 388
+§ 2 of the regulations has only two paragraphs. The rule on which year the rate applies to is in the second paragraph.
+@@ 389
+«Third paragraph» should be corrected to «second paragraph».
+@@ 390
+and geotechnical activities. Shallow drilling may be carried out to a depth set by the Norwegian Petroleum Directorate. The Norwegian Petroleum Directorate may limit the individual exploration licence to apply to certain types
+@@ 391
+The Ministry of Agriculture may in special cases grant exemptions from the Regulations.
+@@ 392
+2 (§ 6 second paragraph, § 7 and § 8)
+@@ 393
+The list of rules that apply to older high-speed craft includes § 7 of the same regulations. It has been repealed.
+@@ 394
+It is only untidy. The other sections in the list still apply.
+@@ 395
+Take § 7 out of the list.
+@@ 396
+§ 6 second paragraph, § 7 and § 8
+@@ 397
+§ 6 second paragraph and § 8
+@@ 398
+Regulations on energy labelling of combined washer-dryers
+@@ 399
+The Ministry of Petroleum and Energy decides who shall supervise the provisions in these Regulations and lays down instructions for
+@@ 400
+The rule uses the name «the Ministry of Petroleum and Energy». The name today is the Ministry of Energy.
+@@ 401
+Replace «the Ministry of Petroleum and Energy» with «the Ministry of Energy».
+@@ 402
+the Ministry of Petroleum and Energy
+@@ 403
+Arts Council Norway, the Ministry of Culture and the Office of the Auditor General may under the Storting's Appropriation Regulations § 17 check that the grant
+@@ 404
+The rule uses the name «the Ministry of Culture». The name today is the Ministry of Culture and Equality.
+@@ 405
+incorrect information or that the grant has not been used in accordance with the conditions, the Ministry of Culture or Arts Council Norway may demand that all or parts of the grant be repaid.
+@@ 406
+and Environment authorises and the Norwegian Directorate for Civil Protection or whoever the Ministry of Justice and the Police authorises may make exceptions from the provisions in the Regulations within their areas of responsibility. An application
+@@ 407
+and Environment authorises and the Norwegian Directorate for Civil Protection or whoever the Ministry of Justice and the Police authorises supervise, within their areas of responsibility, compliance with the Regulations.
+@@ 408
+Regulations on military requisitions
+@@ 409
+Telecommunications installations and other telecommunications services are addressed to the Norwegian Post and Telecommunications Authority. Requisition of services from the Norwegian Broadcasting Corporation (NRK) or private media installations is addressed to
+@@ 410
+through official channels to the Headquarters Defence Command Norway, which to the extent necessary coordinates with, among others, the Norwegian Post and Telecommunications Authority.
+@@ 411
+An annual report on tasks performed shall be sent from the Coast Guard to the public authority concerned.
+@@ 412
+The word «myndiget» is misspelt. The correct spelling is «myndighet».
+@@ 413
+Correct «myndiget» to «myndighet».
+@@ 414
+Instructions on the Coast Guard Council
+@@ 415
+the Ministry of Justice and the Police;
+@@ 416
+The rule gives «the Ministry of Justice and the Police» a seat on the Coast Guard Council. The name is no longer in use. The ministry is today called the Ministry of Justice and Public Security.
+@@ 417
+the Ministry of the Environment;
+@@ 418
+The rule gives «the Ministry of the Environment» a seat on the Coast Guard Council. The name is no longer in use. The ministry is today called the Ministry of Climate and Environment.
+@@ 419
+point 3.1, exceeds NOK 8 million in total. The aid may be given together with with other aid of minor importance (de minimis) within a limit of NOK 8 million
+@@ 420
+The word «med» (with) stands twice in a row.
+@@ 421
+Delete one «med».
+@@ 422
+med med
+@@ 423
+special deductions under the Taxation Act § 6-80 and § 6-82
+@@ 424
+The Taxation Act § 6-80 has been repealed, but the regulations still refer to it.
+@@ 425
+It is only untidy, because the reference to § 6-82 is still correct.
+@@ 426
+Take out the reference to § 6-80.
+@@ 427
+§ 6-80 and § 6-82
+@@ 428
+cases, payment of paid-in premiums and returns shall be distributed proportionally.
+@@ 429
+The word «forholdmessig» is misspelt. The correct spelling is «forholdsmessig».
+@@ 430
+Correct «forholdmessig» to «forholdsmessig».
+@@ 431
+Regulations on domestic passenger ships
+@@ 432
+GMDSS: the Global Maritime Distress and Safety System Safety System laid down in chapter IV of SOLAS 1974, as later amended.
+@@ 433
+The word «sikkerhetssystem» (safety system) stands twice in a row.
+@@ 434
+Delete one «sikkerhetssystem».
+@@ 435
+vessels with a certificate for the trade area Fjord fishing (Fjordfiske), cf. § 1-21
+@@ 436
+The regulations refer to § 1-21 to explain the trade area Fjord fishing (Fjordfiske). That section has been repealed.
+@@ 437
+The reader will not find the explanation here, but it is in the regulations on trade areas.
+@@ 438
+The reference should probably be to § 21 of the regulations on trade areas, which explains Fjord fishing (Fjordfiske).
+@@ 439
+cf. Regulations of 4 November 1981 no. 3793 on trade areas § 21
+@@ 440
+(1) All equipment to which this chapter applies shall be in accordance with provisions issued by the Norwegian Post and Telecommunications Authority.
+@@ 441
+approved feed routes, 80% of actual expenses are covered, with a maximum rate set by the Ministry of Agriculture after consulting the parties to the agreement. Such expenses are covered only if the feed cannot be delivered from a
+@@ 442
+The Ministry of Agriculture may in special cases depart from provisions in these Regulations. The exemption must not conflict
+@@ 443
+Regulations on the liquidity fund, fishermen's insurance
+@@ 444
+Act of 29 June 2007 no. 75 on securities trading. The management is regulated in more detail in an agreement between the Ministry of Labour and Social Affairs and the investment firm concerned.
+@@ 445
+The fund's audited accounts shall each year be presented to the Ministry of Labour and Social Affairs together with the annual report for the other schemes administered by the Guarantee Fund for Fishermen.
+@@ 446
+the assessment made under § 2, § 2a, § 4 or § 4a
+@@ 447
+The rule on appeals includes § 2a of the same regulations. That section has been repealed.
+@@ 448
+It is only untidy. The patient can still appeal against assessments under the other sections.
+@@ 449
+Take § 2a out of the list.
+@@ 450
+§ 2, § 2a, § 4 or § 4a
+@@ 451
+§ 2, § 4 or § 4a
+@@ 452
+Regulations on the manoeuvring etc. of domestic vessels
+@@ 453
+to demand redemption, is assigned to the county governor (statsforvaltaren). The Ministry of Justice is the appeals body for the county governor's (fylkesmannens) decisions to grant or refuse reinstatement.
+@@ 454
+The rule uses both «statsforvaltaren» and «fylkesmannen» for the same office, the county governor. The name today is statsforvaltaren.
+@@ 455
+Replace «fylkesmannens» with «statsforvaltarens».
+@@ 456
+Regulations on freshwater crayfish
+@@ 457
+The county governor may on application grant an exemption from these Regulations for the catching of crayfish for scientific
+@@ 458
+The county governor may introduce mesh size restrictions, changes to the minimum size and restrict the fishing season in
+@@ 459
+Regulations on transitional provisions to the Accounting Act
+@@ 460
+Late filing fees are collected by the Norwegian National Collection Agency. The Norwegian National Collection Agency may recover the fees by deduction from pay and other similar benefits
+@@ 461
+Regulations on the return of cultural objects
+@@ 462
+The Ministry of Culture shall:
+@@ 463
+The Medical Birth Registry Regulations
+@@ 464
+and research, cf. § 1-3, operation and quality assurance of the registry, and making data available to users.
+@@ 465
+The word «tilgjengeligjøring» is misspelt. The correct spelling is «tilgjengeliggjøring».
+@@ 466
+Correct «tilgjengeligjøring» to «tilgjengeliggjøring».
+@@ 467
+tilgjengeligjøring
+@@ 468
+tilgjengeliggjøring
+@@ 469
+Regulations on compulsory care
+@@ 470
+The State shall cover the contracting party's expenses for carrying out compulsory care. The Ministry of Health may by regulations lay down further rules on the coverage of expenses.
+@@ 471
+The Ministry of Health may by regulations lay down requirements for the professional and material standard at institutions and dwellings
+@@ 472
+the nature of the enterprise so requires. The approval authority may submit the application for approval to the Biotechnology Board (Bioteknologinemnda) for assessment and an opinion before a decision is made. If the approval authority finds it
+@@ 473
+The rule uses the name «Bioteknologinemnda». The name today is Bioteknologirådet (the Norwegian Biotechnology Advisory Board).
+@@ 474
+Replace «Bioteknologinemnda» with «Bioteknologirådet».
+@@ 475
+Bioteknologirådet
+@@ 476
+§ 1 second and third paragraphs and § 2 second paragraph nos. 3 and 4 of the Regulations
+@@ 477
+§ 2 of the regulations has only one paragraph. Nos. 3 and 4 are in the first paragraph.
+@@ 478
+The reader is sent to a paragraph that does not exist, on the question of who is exempt from the fee. The meaning is nevertheless clear.
+@@ 479
+«§ 2 second paragraph» should be corrected to «§ 2 first paragraph».
+@@ 480
+§ 2 first paragraph of the Regulations
+@@ 481
+to an association/club or the like by its chairman/leader. In cases where the card has been issued to an association/club or the like, the card may only be used by the chairman/leader has
+@@ 482
+The word «utstett» is misspelt. The correct spelling is «utstedt».
+@@ 483
+Correct «utstett» to «utstedt».
+@@ 484
+Regulations on grants for the production of certified seed potatoes
+@@ 485
+The Norwegian Agriculture Agency checks that the Regulations are complied with. The Ministry of Agriculture may issue further guidelines for the checks.
+@@ 486
+given in § 19, § 20, § 21, § 25 and § 26
+@@ 487
+The list of limits for content includes § 26 of the same regulations. That section has been repealed.
+@@ 488
+Take § 26 out of the list.
+@@ 489
+§ 21, § 25 and § 26
+@@ 490
+§ 21 and § 25
+@@ 491
+Regulations on transitional provisions, free legal aid

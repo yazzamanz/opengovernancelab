@@ -1,0 +1,227 @@
+@@ 0 § 390
+Reopening may be demanded when a judge or a jury member who has taken part in the hearing of the case was by law excluded from the office of judge or disqualified, and there is reason to assume that this may have been of significance for the decision.
+Reopening may nevertheless not be demanded by a party who has pleaded, or could have pleaded, the error during the case.
+@@ 1 § 391
+In favour of the person charged, reopening may be demanded:
+1. when a judge, jury member, keeper of the court record, official of the police or the prosecuting authority, prosecutor, defence counsel, expert or court interpreter has committed a criminal offence in relation to the case, or a witness has given false testimony in the case, or a document used in the case is false or forged, and it cannot be ruled out that this has influenced the judgment to the detriment of the person charged,
+2. when an international court or the UN Human Rights Committee has found in a case against Norway that
+a. the decision is contrary to a rule of international law by which Norway is bound, and it must be assumed that a new hearing ought to lead to a different decision, or
+b. the procedure on which the decision is based is contrary to a rule of international law by which Norway is bound, if there is reason to assume that the procedural error may have influenced the content of the decision, and reopening is necessary to remedy the harm that the error has caused.
+3. when a new circumstance is disclosed or new evidence is produced that appears likely to lead to an acquittal or dismissal, or to the application of a more lenient penal provision or a substantially more lenient legal consequence. In a case in which no sentence has been imposed of deprivation of liberty, transfer to compulsory mental health care under § 62 of the Penal Code, compulsory care under § 63 of the Penal Code or loss of rights, new information or evidence that the person concerned ought to have pleaded at an earlier time may not be relied on.
+@@ 2 § 392
+Even if the conditions in §§ 390 or 391 are not met, reopening in favour of the person charged may be decided on when the Supreme Court has departed from an interpretation of the law that it has previously relied on, and on which the judgment is based.
+The same applies when special circumstances make it doubtful whether the judgment is correct, and weighty considerations indicate that the question of the guilt of the person charged should be tried anew.
+@@ 3 § 393
+To the detriment of the person charged, the prosecuting authority may demand reopening:
+1. when there is a circumstance as mentioned in § 391 no. 1 or the person charged has committed a criminal offence in relation to the case, and there is reason to assume that this has led to an acquittal or to the application of a substantially too lenient penal provision or a substantially too lenient penalty,
+2. when, because of his or her own confession or other new information or evidence, it must be assumed that he or she is guilty of the criminal act or of a substantially more serious criminal act than the one of which he or she has been convicted.
+If the criminal act alleged to have been committed cannot by law lead to imprisonment for more than 3 years, reopening may take place only on the ground that the person charged has committed a criminal offence in relation to the case.
+@@ 4 § 394
+The petition shall be submitted to the commission for the reopening of criminal cases (the Criminal Cases Review Commission). The petition must state the decision that is challenged, the ground for reopening and evidence of significance for the case.
+If special reasons so indicate, the Commission may decide that a decision directed against a deceased person shall be reopened without anyone having petitioned for it.
+@@ 5 § 395
+The Commission shall have five permanent members and three deputy members who step in in the event of absence. The chair of the Commission, the deputy chair, one other permanent member and two of the deputy members shall hold the degree of cand.jur. or a master's degree in law.
+The chair of the Commission is appointed by the King in Council for a period of 7 years without the possibility of reappointment. The other members and deputy members of the Commission are appointed by the King in Council for a period of 3 years with the possibility of one reappointment. If the Commission would otherwise not form a quorum, substitutes may be appointed by the Ministry for a shorter time or for a single case. An exhaustive and extended police certificate, cf. § 41 of the Police Databases Act, shall be required of persons who are to be appointed as chair, deputy chair or member of the Commission, or who are to be employed by the Commission. An exhaustive and extended police certificate, cf. § 41 of the Police Databases Act, may be required of others who are to perform work or service in cases for the Commission.
+The decisions of the Commission may be appealed against or used as a ground of appeal only where this is expressly stated in the Act. The decision is made by a simple majority if it is not made by the chair or deputy chair of the Commission.
+The King in Council may lay down further rules on the location, working methods and administration of the Commission. Otherwise the Commission itself decides its working methods and employs the necessary number of case officers. The Commission may not be instructed as to its exercise of authority.
+@@ 6 § 396
+The members of the Commission and others who act on its behalf may not take part in the consideration of a case when the person would have been disqualified as a judge under the rules in §§ 106 - 108 of the Courts of Justice Act.
+If someone has previously acted in the case for or on behalf of the Commission, the person concerned is disqualified only if the conditions in § 108 of the Courts of Justice Act are met.
+The other rules in chapter 6 of the Courts of Justice Act apply correspondingly as far as appropriate.
+The members of the Commission and others who act on its behalf have a duty of confidentiality under the rules in § 63 a of the Courts of Justice Act.
+@@ 7 § 397
+The Commission has a duty to give guidance to a person who petitions for reopening, so that he or she can safeguard his or her interests in the best possible way. The Commission shall on its own initiative assess whether the person charged needs guidance.
+The Commission may appoint publicly appointed defence counsel for the person charged when special reasons so indicate. The rules in §§ 101-107 then apply correspondingly. The Commission may appoint victim's counsel under the rules in § 107 a. The rules in §§ 107 b-107 g apply as far as appropriate. The Commission's decisions under § 78 second paragraph on remuneration of defence counsel and victim's counsel are final.
+If the petition concerns a decision that by its nature cannot be reopened, or if it contains no ground that by law can lead to reopening, the Commission may reject the petition without further consideration under the rules on orders. The same applies where the petition for other reasons clearly cannot succeed. The decision may be made by the chair or deputy chair of the Commission. When a decision under the first sentence does not give rise to doubt, it may be made without any other grounds than a reference to this provision.
+If the petition is not rejected under the rules in the third paragraph, it shall be submitted to the other party. If the preliminary examination is based on information other than that which appears from the petition, this shall also be submitted to the parties for comment before the decision is made. This nevertheless does not apply to information with which the person charged is not entitled to become acquainted under § 264, or which originates from the party itself.
+The Commission notifies the aggrieved person and the surviving next of kin in the statutory order of the petition, unless it is rejected under the third paragraph. The aggrieved person and the surviving next of kin in the statutory order shall be informed of their right of access to documents, to comment and to ask to give a statement to the Commission, and of the possibility of having victim's counsel appointed.
+@@ 8 § 398
+The Commission shall on its own initiative ensure that the case is as well elucidated as possible before it decides whether the petition shall be granted. The decision shall be prepared and made without undue delay. The Commission may obtain information in the manner it considers appropriate, cf. §§ 398 a and 398 b, and hold oral hearings.
+The aggrieved person and the surviving next of kin in the statutory order shall be given the opportunity to comment in writing on the petition. The aggrieved person and the surviving next of kin may ask to give a statement to the Commission under the rules in § 398 a.
+If the Commission during the preparation of the case obtains or receives information of significance for the decision, the person charged and the prosecuting authority shall be made acquainted with the information and be allowed to comment on it. The duty to inform the person charged nevertheless does not apply to information with which the person concerned is not entitled to become acquainted under § 264, cf. § 267.
+When it is strictly necessary to avoid a danger of a serious offence against someone's life, health or liberty, the Commission may refuse the convicted person and defence counsel access to information. Before the decision is made, the Commission shall obtain a statement from the police.
+As regards access to documents, §§ 28, 242, 242 a, 264, 264 a and 267 apply correspondingly. The Commission may exempt from access documents that it has itself drawn up for its internal preparation of the case.
+@@ 9 § 398a
+The Commission may summon the person charged for examination under the rules on the taking of evidence outside the main hearing. At least three of the members of the Commission must be present during the examination. The rules in chapter 8 apply correspondingly.
+The Commission may summon witnesses for examination under the rules on the taking of evidence outside the main hearing. At least three of the members of the Commission must be present during the examination. The rules in chapter 10 and § 234 second paragraph apply correspondingly. A decision on witness testimony under § 118 is made by the chair or deputy chair of the Commission and two other members, and shall follow the rules on orders. The decision is made by a simple majority, and may be brought before the court of appeal under the rules on appeals against orders and decisions.
+Decisions as mentioned in §§ 88 and 115 are made by the chair or deputy chair of the Commission.
+Examination sessions under the first and second paragraphs and hearings under § 398 first paragraph are held in open session. The Commission may decide that the session shall be held in closed session
+a. when consideration for privacy or decency so requires,
+b. when special circumstances give reason to fear that publicity will make it difficult to elucidate the case and closed session is therefore required, or
+c. when a person charged is under 18 years of age, the posthumous reputation of the aggrieved person so requires or a witness asks for it for reasons that the Commission finds satisfactory.
+The Commission or a person acting on its behalf may examine the person charged and witnesses under the rules on police interviews.
+@@ 10 § 398b
+The Commission may petition for the taking of evidence under the rules in § 43 second paragraph and §§ 44 et seq. of the Courts of Justice Act. The Commission may also submit a petition to the district court for a personal examination and observation under chapter 13 and for the use of coercive measures under chapters 14-16.
+The Commission may issue production orders under § 210 first sentence, appoint experts under the rules in chapter 11, and carry out inspections under the rules in chapter 12.
+The Commission may in special cases request the prosecuting authority to carry out specified investigative steps.
+The Commission may, notwithstanding any duty of confidentiality, obtain from the National Population Register authority the information that is necessary for the performance of tasks under this Act.
+@@ 11 § 399
+The rules on orders apply to the Commission's decision on whether reopening shall be allowed. Five members, of whom three hold the degree of cand.jur. or a master's degree in law, decide whether the petition shall be granted. The rules in § 54 do not apply. The Commission may reverse a decision on reopening when the person who has petitioned for reversal withdraws the petition and § 400 third paragraph does not prevent it.
+@@ 12 § 400
+If reopening has been decided on, the case shall be referred for a new and complete hearing at a court of the same level as the court that delivered the challenged judgment. If judgment has been delivered at several instances, the court that at last instance tried the aspect of the judgment at which the challenge is directed is regarded as having delivered the judgment.
+If the judgment that is to be reopened was delivered by the district court, the Commission sends its decision to the court of appeal, which designates a district court with an adjacent judicial district to hear the petition. If the judgment was delivered by the court of appeal, the Commission sends its decision to the Appeals Selection Committee of the Supreme Court, which designates a court of appeal with an adjacent judicial district to hear the petition. If the judgment was delivered by the Supreme Court, the case is heard anew by the Supreme Court. If special reasons so indicate, the case may be referred for a new hearing at a court that does not have an adjacent judicial district.
+If reopening has been decided on, the party who has petitioned for reopening may withdraw the petition until the main hearing begins, and, when the opposing party consents, until it is concluded. When a petition for reopening from the prosecuting authority in favour of a convicted person has been granted, and the convicted person has been notified of the decision, the prosecuting authority may withdraw the petition only with the consent of the convicted person. If the case has been received by the court that is to hear it under the first and second paragraphs, the case shall be discontinued.
+The rule in § 351 first sentence applies correspondingly to the new hearing of the case.
+If the person charged is dead, the court shall deliver a judgment of acquittal without a main hearing. In other cases too, the court may with the consent of the prosecuting authority deliver a judgment of acquittal without a main hearing.
+Decisions under this section may not be appealed against or used as a ground of appeal.
+@@ 13 § 400a
+When reopening has been decided on, § 264 a applies correspondingly as far as appropriate.
+@@ 14 § 401
+In relation to an order that dismisses a case, or that dismisses an appeal against a judgment, the rules on the reopening of judgments apply as far as appropriate. The same applies to a decision that refuses leave to proceed with an appeal against a judgment.
+@@ 15 § 427
+In a public prosecution case the prosecuting authority may on petition pursue civil claims as mentioned in § 3. The person to whom the claim belongs must then give further information on the basis for and the size of the claim and on what evidence he or she can offer. As regards the preparation of the claim, § 252 third paragraph second sentence, § 264 b first and third paragraphs and § 265 second paragraph letter d apply.
+If victim's counsel has been appointed for the aggrieved person, the claim shall be pursued under § 428. Other claims against the person charged from the person who has directly suffered loss or injury through the criminal act may be refused inclusion only if the claim is clearly unfounded, or if it would be disproportionately inconvenient for the prosecuting authority if the claim were pursued in connection with the criminal case. The person who has directly suffered loss or injury shall immediately be notified of such a decision and has a right of appeal under § 59 a first paragraph no. 6 of the Criminal Procedure Act.
+The same applies to claims against the parents of the person charged under § 1-2 no. 2 of the Act of 13 June 1969 no. 26 on compensation for damage and to a spouse's claim as mentioned in § 3 no. 7.
+When a civil claim is pursued against someone other than the person charged, the person concerned acquires the status of a party as regards this question. He or she shall, in sufficient time before the summons to the main hearing or another court sitting for adjudication of the case, receive written notice of the claim for relief that will be submitted, of the basis for the claim and of the evidence that will be presented. If this has not been done, the civil claim may be pursued only to the extent that the defendant consents or the court finds that he or she has nevertheless had good enough opportunities to prepare his or her defence.
+The court may refuse to allow the claim to be pursued if it is clearly most appropriate to hear the claim in the forms of civil procedure.
+@@ 16 § 428
+A person who has a civil claim as mentioned in § 3 may pursue it himself or herself in connection with a public prosecution case, provided that a main hearing is held. If victim's counsel has been appointed, the claim shall always be pursued under this provision. When considerations of procedural economy so indicate, and it is justifiable having regard to the interests of the injured person, the court may nevertheless decide that the prosecuting authority or another counsel shall take over responsibility for the civil claim in the court proceedings. An aggrieved person with victim's counsel may pursue the claim under this provision also in cases that are adjudicated under § 248.
+When the aggrieved person pursues his or her claim himself or herself, the person concerned shall be regarded as a party in the hearing of the civil claim. As regards the preparation of the claim, § 264 b second and third paragraphs and § 265 second paragraph letter d apply. Otherwise the rules in the Act are applied to the hearing of the civil claim as far as they are appropriate and nothing else is provided.
+The court may refuse to allow the claim to be pursued if it is clearly most appropriate to hear the claim in the forms of civil procedure.
+@@ 17 § 430
+On the petition of the county governor, the prosecuting authority may submit a claim for judgment that a marriage does not exist, provided that the indictment presupposes this. In the same way a claim may be submitted that a marriage shall be dissolved because of kinship or a previous marriage.
+The rule in § 427 fourth paragraph applies correspondingly.
+@@ 18 § 431
+The court may decide that the hearing of a civil claim shall be postponed until the criminal case has been adjudicated.
+@@ 19 § 432
+If the court finds that the information in the case is insufficient for the size of the claim to be determined, the court may give judgment for the part of the claim that it finds proved.
+When a case is decided by a judgment on a plea of guilty, civil claims may be adjudicated only to the extent that the court finds them beyond doubt.
+As regards the time limit for performance etc., the rules in § 19-7 of the Dispute Act apply.
+A person who considers that he or she has a further claim beyond that for which he or she has been given judgment under the first or second paragraph may bring an action for the remaining claim under the rules in the Dispute Act.
+@@ 20 § 433
+After the main hearing has begun, a petition for adjudication of the civil claim may not be withdrawn without the claim being waived at the same time, unless the defendant or the court consents.
+@@ 21 § 434
+On an appeal against the judgment in the criminal case the parties may demand a new hearing also of the civil claims if the conditions in §§ 427 to 433 are met and the appeal concerns
+a. the assessment of the evidence in relation to the question of guilt,
+b. the decision on a penalty or legal consequence as mentioned in § 2 first paragraph no. 1, and it is not substantially inconvenient to hear the claim during the appeal hearing, or
+c. other grounds of appeal, and the appellate court consents to a joint hearing.
+In a case before the Supreme Court, § 323 applies correspondingly.
+A petition for a new hearing of claims as mentioned in § 3 must, in the case of the person charged, be submitted together with the appeal or cross-appeal in the criminal case, cf. § 310 first paragraph second sentence and § 311 first paragraph second sentence. As regards the petition, § 314 third paragraph applies.
+The prosecuting authority notifies victim's counsel, and otherwise aggrieved persons who have had claims under § 3 decided, of an appeal in the criminal case and the content of the appeal.
+If the appeal is referred for hearing, the court shall serve the referral decision on the aggrieved person, cf. § 325 second paragraph. The aggrieved person shall at the same time be given a time limit for himself or herself petitioning for the hearing of claims as mentioned in § 3, cf. § 428. For petitions for the hearing of claims that have not previously been submitted, § 264 b second paragraph third sentence applies. For petitions for a new hearing of claims, § 314 third paragraph applies. The court sends a copy of the aggrieved person's petition to the person charged with a time limit for a reply.
+A petition from the aggrieved person or the prosecuting authority for the hearing of claims as mentioned in § 3 must be submitted so early that the other party has sufficient time to prepare for the hearing.
+If the appeal in the criminal case is withdrawn, dismissed or not referred for an appeal hearing, or a civil claim is otherwise not decided in the criminal case, the court shall ensure that notice of this is served on the person who has had a claim under § 3 adjudicated. The parties shall at the same time be informed of the right to demand continued proceedings under the rules of the Dispute Act and of the time limit in the third sentence. The party must, within one month after such notice was served on him or her, give the court notice that he or she demands continued proceedings on the civil claim. If such a demand is not made, this part of the case shall be discontinued.
+A separate appeal against decisions on civil claims follows the rules of the Dispute Act.
+@@ 22 § 435
+On the reopening of the criminal case a party may, on the same conditions as mentioned in § 434 first paragraph, demand that the decision on civil claims be reopened for a new trial.
+Reopening of the decision on civil claims in other cases follows the rules of the Dispute Act. The time limit in § 31-6 second paragraph of the Dispute Act nevertheless does not apply.
+The rules in § 308 apply correspondingly.
+If the reopened case ends in the defendant being found not liable for a civil claim, a claim for repayment of compensation paid shall be covered by the State if reopening was petitioned for more than ten years after the claim was adjudicated.
+@@ 23 § 436
+If the person charged is convicted in a public prosecution case, the person charged should as a rule be ordered to compensate the State for necessary costs of the case. In particular, a person charged who can be blamed for having acted during the prosecution in such a way that the costs have become higher than otherwise necessary should be ordered to compensate the additional costs. Costs of the case may also be imposed when a case, after the main hearing has been scheduled, is discontinued because the person charged accepts an optional penalty writ issued earlier.
+When the decision on an appeal or a petition for reopening from the person charged goes against him or her, the rule in the first paragraph applies correspondingly. The same applies when a legal remedy has been used by someone as mentioned in § 308.
+@@ 24 § 437
+In the determination of costs of the case under § 436, expenses for members of the court or officials of the court, or expenses for court premises, are not included.
+If several persons have been charged in a case, the costs are apportioned between them at the discretion of the court. Expenses that relate only to the circumstances of one individual do not concern the others.
+Costs of the case are imposed only if it is assumed to be possible to obtain payment, and are adapted to the financial ability of the person charged.
+@@ 25 § 438
+If a public prosecution ends in acquittal, or if it is discontinued without this being authorised by §§ 69 or 70, the court shall award the person charged compensation from the State for necessary expenses for his or her defence, unless he or she has intentionally brought the suspicion upon himself or herself. Payment to defence counsel is not compensated with a larger amount than defence counsel would have been awarded if he or she had been appointed as publicly appointed defence counsel.
+The necessary travel expenses of the person charged are also covered.
+If a case that has been reopened ends in acquittal, and special reasons make it reasonable, the court may award persons other than the person charged full or partial coverage of costs connected with measures that have been of substantial significance for the case being reopened.
+@@ 26 § 439
+When the aggrieved person himself or herself pursues civil claims during a public prosecution, the provisions on compensation for costs of the case in chapter 20 of the Dispute Act apply correspondingly to costs relating to these claims.
+If the aggrieved person has joined the public prosecution, the rules in §§ 436 and 437 apply correspondingly to his or her costs.
+@@ 27 § 441
+A decision on compensation for costs of the case is made in the judgment or in the order that concludes the case. If such a decision has not been made, or if the prosecution is discontinued without a judgment or order, a claim for costs of the case may be brought for decision by order before the court that has had the case or, if no court has had the case, the district court to which the case belongs under § 12. The claim shall be submitted within one month after it became possible to do so. Before the decision is made, the opposing party shall have had an opportunity to comment.
+@@ 28 § 442
+If the judgment is appealed against, the appellate court tries the question of compensation for costs of the case when the evidence in relation to the question of guilt is tried, and otherwise when the decision directly depends on the outcome of the appeal. In other cases an appeal may be made on the ground that the decision on costs has been made contrary to the law. Such an appeal is heard under the rules in chapter 26.
+@@ 29 § 443
+Defence counsel for the person charged is regarded as authorised to receive compensation awarded under § 438. He or she may demand that the part of the compensation needed to cover what is owed to him or her for outlays and work on the case be paid directly to him or her. The part of the compensation that is used for this may not be made subject to attachment by the other creditors of the person charged, nor be taken into his or her bankruptcy estate or used for set-off against the debt of the person charged to the State.
+@@ 30 § 444
+Unless otherwise provided by § 446, a person charged is entitled to compensation from the State for financial loss that the prosecution has caused him or her
+a. if he or she is acquitted,
+b. if the prosecution against him or her is discontinued, or
+c. in so far as he or she has been arrested or remanded in custody contrary to Article 5 of the European Convention on Human Rights or Article 9 of the UN Covenant on Civil and Political Rights.
+A convicted person is also entitled to compensation for financial loss that is due to an executed penalty exceeding the penalty imposed after reopening.
+@@ 31 § 445
+Even if the conditions for compensation under § 444 are not met, the person charged shall, provided that it appears reasonable, be awarded compensation for financial loss as a result of special or disproportionate harm that the prosecution has caused him or her.
+@@ 32 § 446
+The compensation under §§ 444 to 445 shall be reduced or lapse if the person charged without reasonable cause
+a. has used his or her right to refuse to give a statement or has counteracted the elucidation of the case,
+b. has given occasion for investigative measures or the conviction, or
+c. has failed to limit, to the best of his or her ability, the harm from the prosecution or the judgment.
+The compensation may not be reduced or lapse on the ground that there is suspicion that the person charged is guilty of an offence.
+The compensation under §§ 444 to 445 may be reduced or lapse in cases where the prosecution has been discontinued under § 72 first paragraph second sentence second alternative.
+@@ 33 § 446a
+Damage that occurs in connection with an operation that Norwegian authorities carry out on board a vessel in accordance with the 2005 Protocol to the Convention of 10 March 1988 for the Suppression of Unlawful Acts against the Safety of Maritime Navigation shall be compensated by Norwegian authorities if:
+a. measures have been carried out in a manner that is not authorised by the Protocol, or go beyond what may reasonably be regarded as necessary, or
+b. the suspicion of unlawful acts against the safety of maritime navigation proves to be unfounded, provided that the vessel, the shipowner or the crew has not done anything that gives reason for the suspicion.
+@@ 34 § 447
+A person charged is entitled to redress at rates laid down by the King for violation or other harm of a non-financial nature as a result of arrest or remand in custody, if he or she is acquitted or the prosecution against him or her is discontinued.
+When it appears reasonable, the person charged shall be awarded an appropriate amount in redress even if the conditions in the first paragraph are not met. The King may issue regulations with guidelines on when such redress must be regarded as reasonable, and on what will normally be an appropriate amount.
+A person who is acquitted after a sentence of deprivation of liberty has been executed is entitled to redress for violation or other harm of a non-financial nature. The amount is determined according to the circumstances of the individual case.
+The redress may be reduced or lapse for the reasons mentioned in § 446.
+@@ 35 § 448
+For damage or other inconvenience that persons other than the person charged have been caused by inspection, search, seizure, communications surveillance under chapter 16 a or another measure during the case, compensation may be awarded when this appears reasonable.
+@@ 36 § 449
+A claim for compensation or redress following a criminal prosecution shall be submitted to the police district that has investigated the case. The documents of the case are sent to the Ministry, which decides the claim. The Ministry may ask the prosecuting authority to comment on the claim. The Ministry's decision is not an individual decision under the Public Administration Act.
+Claims that have been decided under the first paragraph may be brought before the court. The action is brought by writ of summons in the judicial district where the claimant lives or is staying, or before Oslo District Court. The case is heard under the rules in the Dispute Act.
+A judge who has taken part in deciding the criminal case against the person charged shall not take part in the hearing of the claim of the person charged for compensation or redress following a criminal prosecution.
+Access to information that belongs to the criminal case may be refused on the conditions laid down in § 242 a first paragraph. The rules in § 242 a second and third paragraphs and § 292 a apply correspondingly as far as appropriate.
+@@ 37 § 450
+In a case concerning compensation or redress following a criminal prosecution the person charged is entitled to free legal advice without a means test under the rules in § 11 of the Legal Aid Act.
+As regards costs of the case in proceedings before the court, the rules in chapter 20 of the Dispute Act apply, but in such a way that the claimant may be ordered to compensate the State's costs of the case only if the action was groundless.
+@@ 38 § 451
+The Ministry may demand repayment of compensation that has been paid to the person charged under the rules in this chapter, if the prosecution against the person charged is later resumed and the person charged is convicted, and it follows from the content of the judgment that compensation should not have been paid.
+A decision under the first paragraph is a basis for enforcement by attachment. In the event of an appeal or an action concerning the attachment under the rules in the Enforcement Act, the court may fully try the size of the repayment claim.
+@@ 39 § 452
+A judgment shall be executed as soon as it is final and enforceable, when not otherwise specifically provided. The same applies to an order that imposes a penalty or costs of the case or other compensation to the State.
+If a final and enforceable judgment is challenged by appeal, or if a petition for reopening has been granted, the court that is to hear the case may by order decide that execution shall be wholly or partly deferred.
+A judgment in which the convicted person was under 18 years of age at the time of the act shall be sent to the authority responsible for execution under § 455 second paragraph within one week after the judgment has become final and enforceable. The prosecuting authority's decision that the case shall be transferred to youth follow-up under § 71 a second paragraph shall be sent to the National Mediation Service within one week after a final decision on prosecution has been made.
+@@ 40 § 453
+Execution of a judgment may be begun before it is final and enforceable if the convicted person asks for it and the prosecuting authority in the circumstances finds it appropriate and unobjectionable.
+The use of legal remedies against a decision on confiscation does not prevent execution of the judgment otherwise.
+@@ 41 § 454
+Claims established in an optional penalty writ are due as soon as the writ has been accepted. From the same time the writ may be executed. If the acceptance is appealed against before the expiry of the time limit for appeal, execution may nevertheless not take place before the case has been decided.
+@@ 42 § 455
+The public prosecutor makes the decision on execution of a judgment. The decision is nevertheless made by the police in a case in which the police have issued the indictment under § 67 second paragraph. In a case decided by an optional penalty writ, the decision is made by the police. For a judgment that decides on execution of alternative imprisonment under § 52 first paragraph letter a or § 52 c first paragraph letter a of the Penal Code, the remaining sentence after release on probation under § 44 second paragraph of the Execution of Sentences Act and imprisonment under § 39 second paragraph of the Penal Code, the decision on execution is made by the regional level of the correctional service.
+Execution of an unconditional sentence of deprivation of liberty and a community sentence is put into effect by the correctional service. Execution of a youth sentence, youth follow-up, mediation by the National Mediation Service and follow-up by the National Mediation Service is put into effect by the National Mediation Service. Execution of other sanctions is put into effect by the police.
+@@ 43 § 456
+Fines and other monetary claims awarded in a public criminal case are collected by the Collection Authority unless the Ministry decides otherwise. The same applies to compensation and other monetary claims awarded to an aggrieved person or another injured person in a public criminal case, if the person entitled so wishes.
+A fine that is not paid or cannot be recovered by deduction from wages or other enforcement shall be executed by serving the alternative imprisonment when the person fined has the ability to pay the fine or considerations of general deterrence so indicate. The decision on serving is made by the police.
+Under further rules laid down by the Ministry of Justice, persons fined may be ordered to pay interest and fees on unpaid fines and any other expenses incurred in enforced recovery. Corresponding rules may be laid down for confiscation imposed. A judgment or optional penalty writ imposing a fine or confiscation is also a basis for enforcement of additional claims under this paragraph.
+@@ 44 § 457
+The King issues further rules on the recovery of fines and other monetary claims.
+@@ 45 § 458
+A penalty that the adjudicating court or the prosecuting authority has recommended be remitted or made conditional by pardon may not be executed before the question of pardon has been submitted to the King.
+If the convicted person otherwise applies for a pardon, the Ministry may defer execution until the application has been decided by the Ministry or the King.
+If the Ministry has found that for the time being it will not recommend an application for a pardon, the Ministry may – when weighty reasons so indicate and the applicant consents – postpone the final consideration of the application for a trial period. The trial period may not be set at longer than 1 year. When special reasons so indicate, the period may be extended. Execution does not take place before consideration of the application has been completed.
+@@ 46 § 459
+Execution of a sentence of deprivation of liberty, a community sentence, a youth sentence, youth follow-up or follow-up by the National Mediation Service shall be deferred if the convicted person or the person charged has become not criminally responsible because of a severely deviant state of mind or the state of health of the person concerned otherwise makes execution inadvisable.
+Otherwise, execution of sanctions as mentioned in the first paragraph may be deferred when weighty reasons so indicate.
+Deferral under the second paragraph may be made conditional on the provision of security. Other conditions may also be set. On deferral of a youth sentence, youth follow-up or follow-up by the National Mediation Service, only conditions under § 31 second paragraph or § 33 second paragraph of the National Mediation Service Act may be set.
+The correctional service makes decisions under these provisions in cases concerning a sentence of deprivation of liberty or a community sentence. The Public Administration Act applies in such cases with the exceptions mentioned in § 7 of the Execution of Sentences Act. The National Mediation Service makes decisions in cases concerning a youth sentence, youth follow-up or follow-up by the National Mediation Service. The Public Administration Act applies in such cases with the exceptions that follow from or under the National Mediation Service Act. If a disagreement arises on whether execution shall be deferred because the convicted person or the person charged has become seriously mentally ill or his or her state of health otherwise makes execution inadvisable, the convicted person or the person charged may demand that the question be decided by order under § 462.
+@@ 47 § 460
+In the execution of a sentence of deprivation of liberty, the whole of the time for which the convicted person has been subject to remand in custody after the judgment was delivered is counted. This applies correspondingly in the execution of a fine, so that a deduction is given under the rules laid down under § 457.
+@@ 48 § 461
+If a convicted person who is at liberty is to serve a sentence of deprivation of liberty or a community sentence, the correctional service gives him or her an order to appear at a set time and place so that execution can be begun.
+If the convicted person fails to comply with an order to present himself or herself, he or she may be fetched by the police on the petition of the correctional service. The same applies if he or she fails to appear during the execution or if, before serving has begun, there is reason to believe that he or she will evade execution of the penalty.
+The National Mediation Service gives a convicted person on whom a youth sentence has been imposed an order to appear at a set time and place so that execution can be begun. If the convicted person fails to comply with an order to present himself or herself, he or she may be fetched by the police on the petition of the National Mediation Service. The same applies if the convicted person does not comply with an order to attend an interview to counteract new breaches, cf. § 31 first paragraph first sentence of the National Mediation Service Act.
+@@ 49 § 462
+If a disagreement arises between the prosecuting authority or the correctional service and the convicted person on the interpretation of the judgment, the calculation of the term of the sentence, or similar questions concerning execution, the convicted person may demand that the question be decided by order of the local court or the court that has given judgment in the case. The same applies correspondingly when there is a dispute as to whether the person against whom execution of the judgment is sought is the convicted person, and when there is a dispute between the prosecuting authority and persons other than the convicted person as to whether a decision on confiscation may be enforced against them.
+@@ 50 § 462a
+If a convicted person has been surrendered or extradited to Norway for execution of a sentence on the basis of a judgment that covers several acts, and surrender or extradition under the law of the foreign state may take place for only some of the acts, the court shall by decision, on the petition of the prosecuting authority, determine a penalty for the acts for which surrender or extradition may take place.
+@@ 51 § 462b
+The King may issue further rules on summoning for and deferral of the execution of penalties.
+@@ 52 § 463
+Criminal cases connected with the Armed Forces follow the general rules of the Act with the exceptions that follow from this Part. The cases are heard in peace and in war by the ordinary courts.
+The King may decide that the wartime provisions of the Military Penal Code and of chapter 8 of the Defence Act shall wholly or partly be applicable to acts carried out by Norwegian military personnel in international operations or in other international efforts.
+@@ 53 § 464
+Military investigators may investigate the criminal cases that appear from § 22 of the Military Police Act.
+Military investigators have equal status with police officers in investigation and the use of coercive measures.
+The prosecuting authority may in the investigation give orders to the military police and other personnel with military police authority.
+@@ 54 § 465
+In cases concerning a violation of § 34, cf. § 95, or § 35, cf. § 96, of the Military Penal Code and where the defendant is not present, the main hearing may in war proceed under the rules in § 281 regardless of the penalty that will be sought, or under § 336 second paragraph regardless of the penalty that has been imposed.
+@@ 55 § 466
+The Director of Public Prosecutions designates a number of officials in the prosecuting authority who shall be responsible for dealing with criminal cases connected with the Armed Forces when the realm is at war or war threatens or the independence or security of the realm is in danger.
+Such designated personnel are, on application from the Director of Public Prosecutions, exempt from service in the Armed Forces in war, when war threatens and during force build-up.
+@@ 56 § 467
+The King may, for criminal cases connected with the Armed Forces, issue regulations on
+a. the prosecuting authority's handling of such cases
+b. a special venue
+c. expert lay judges
+d. the right to hold court abroad.
+@@ 57 § 482
+This Act enters into force from the time decided by a separate Act.
+@@ 58 § 483
+When this Act enters into force, the following are repealed: – – –

@@ -1,0 +1,421 @@
+@@ 0 heading
+Part One. General provisions
+@@ 1 heading
+Purpose and scope of the Act
+@@ 2 heading
+Municipal and county self-government
+@@ 3 heading
+Division into municipalities, names of municipalities, etc.
+@@ 4 heading
+Information on the activities of the municipality and the county authority
+@@ 5 heading
+Part Two. Elected representatives
+@@ 6 heading
+Municipal organisation. Elected bodies
+@@ 7 heading
+Mayor
+@@ 8 heading
+Elections to elected bodies
+@@ 9 heading
+Rights and duties of elected representatives
+@@ 10 heading
+Municipal and county undertakings
+@@ 11 heading
+Parliamentary form of government
+@@ 12 heading
+Procedure in elected bodies
+@@ 13 heading
+Part Three. Participation of residents
+@@ 14 heading
+Participation of residents
+@@ 15 heading
+Part Four. The administration
+@@ 16 heading
+The administration
+@@ 17 heading
+Part Five. Finances
+@@ 18 heading
+Financial management
+@@ 19 heading
+Full cost
+@@ 20 heading
+Reporting by municipalities and county authorities to the state
+@@ 21 heading
+Part Six. Intermunicipal cooperation
+@@ 22 heading
+Intermunicipal cooperation
+@@ 23 heading
+Intermunicipal political council
+@@ 24 heading
+Municipal task partnership
+@@ 25 heading
+Host municipality
+@@ 26 heading
+Representation of both sexes on the boards of limited liability companies
+@@ 27 heading
+Part Seven. Internal supervision
+@@ 28 heading
+The supervisory responsibility of the municipal council and the county council
+@@ 29 heading
+The activities of the control committee
+@@ 30 heading
+Auditing
+@@ 31 heading
+Internal control
+@@ 32 heading
+Ownership governance
+@@ 33 heading
+Part Eight. State control and supervision
+@@ 34 heading
+Review of legality
+@@ 35 heading
+State control of municipalities and county authorities with financial imbalance
+@@ 36 heading
+Attachment and bankruptcy. Suspension of payments and state supervisory board
+@@ 37 heading
+Part Nine. Commencement, transitional provisions and amendments to other Acts
+@@ 38 § 1-1
+# Purpose of the Act
+The purpose of the Act is to promote municipal and county self-government and to lay down the necessary framework for it. The Act shall facilitate local government by the people and a strong and representative local democracy with active participation of residents.
+The Act shall facilitate the ability of municipalities and county authorities to provide services and carry out community development for the good of the residents. The Act shall also facilitate the exercise of public authority by municipalities and county authorities. Furthermore, the Act shall contribute to municipalities and county authorities being efficient, trust-building and sustainable.
+@@ 39 § 1-2
+# Scope of the Act
+The Act applies to the activities of municipalities and county authorities.
+@@ 40 § 2-1
+# Municipal and county self-government
+Norway is divided into municipalities and county authorities, each with its own popularly elected leadership.
+Each municipality and county authority is a separate legal person and may make decisions on its own initiative and responsibility.
+The municipalities and county authorities exercise their self-government within national limits. Restrictions on municipal and county self-government must have a legal basis in an Act.
+@@ 41 § 2-2
+# Principles for the relationship of national authorities to municipal and county self-government
+Municipal and county self-government should not be restricted more than is necessary to safeguard national objectives.
+Public tasks should preferably be assigned to the level of administration that is closest to the residents.
+Within the limits of national economic policy, municipalities and county authorities should have unrestricted revenues that give them financial freedom of action.
+@@ 42 § 3-1
+# Division into municipalities and names of municipalities
+Each municipality belongs to a county. Each county except Oslo constitutes a county authority.
+Changes to the division into municipalities and county authorities are made in accordance with rules laid down by an Act.
+Decisions to change the name of a municipality are made by the King. Before questions of a change of name may be decided, the municipality or municipalities affected shall be given the opportunity to express their views.
+The county authority shall have the same name as the county.
+@@ 43 § 3-2
+# Municipal coats of arms and municipal flags
+The municipal council itself makes decisions on the municipal coat of arms and municipal flag. The county council itself makes decisions on the county coat of arms and county flag.
+It shall not be possible to confuse municipal and county coats of arms and flags with existing municipal or county coats of arms or flags, other emblems covered by the Penal Code § 165 letter b or § 166, a state flag, or anything that may be perceived as such emblems or flags.
+The municipality and the county authority shall without undue delay send decisions on municipal or county coats of arms and flags to the National Archives. The National Archives shall publish the coats of arms and flags received without undue delay. The Ministry may issue regulations on the submission and publication.
+@@ 44 § 4-1
+# Information on the activities of the municipality and the county authority
+Municipalities and county authorities shall actively provide information on their own activities and on activities that other legal persons carry out on behalf of municipalities and county authorities. They shall also make arrangements so that everyone can have access to such information.
+@@ 45 § 5-1
+# Elected bodies
+Elected bodies shall be established in accordance with the provisions of this Act or in accordance with provisions on such bodies in other Acts.
+Elected bodies under this Act are
+a. the municipal council and the county council
+b. the municipal executive committee and the county executive committee
+c. the municipal executive board and the county executive board
+d. committees, including municipal district committees and control committees
+e. working committees
+f. a joint, elected board in host municipality cooperation
+g. municipal council standing committees and county council standing committees
+h. the board for parts of the municipal or county activities in municipalities or county authorities with a parliamentary form of government
+i. the council of representatives and other governing bodies of an intermunicipal political council
+j. the council of representatives of a municipal task partnership
+k. a municipal or county elected body with a legal basis in special legislation.
+Elected bodies mentioned in the second paragraph letters a to d and g shall have names that include the designation used for the body there. In the name, the designation city (by) or rural municipality (herad) may be used instead of the designation municipality (kommune).
+In this Act, elected representatives means
+a. members of the municipal council and the county council
+b. persons whom an elected body has elected to an elected body or another municipal body under § 5-2
+c. members of municipal district committees elected by direct election under § 5-8
+d. the leader of the municipal executive board and the leader of the county executive board designated by the mayor under § 10-5 first paragraph
+e. members of the municipal executive board or the county executive board who have been appointed by the leader of the municipal executive board or the leader of the county executive board under § 10-5 second paragraph.
+Persons mentioned in § 7-3 first paragraph letters b and c who have been elected to a subordinate governing body in a municipal task partnership are nevertheless not to be regarded as elected representatives.
+@@ 46 § 5-2
+# Other municipal bodies
+Other municipal bodies shall be established in accordance with the provisions of this Act.
+Other municipal bodies under this Act are
+a. joint committees of the parties
+b. the board of an institution
+c. subordinate governing bodies of a municipal task partnership
+d. the board of a municipal or county undertaking
+e. councils of the elderly, councils for persons with disabilities and youth councils or another participation body for young people, and working committees for these.
+Otherwise, the same provisions apply as for elected bodies under § 5-1.
+@@ 47 § 5-3
+# Municipal council and county council. Internal delegation
+The municipal council is the supreme body of the municipality, and the county council is the supreme body of the county authority.
+The municipal council makes decisions on behalf of the municipality, and the county council makes decisions on behalf of the county authority, unless otherwise provided by an Act.
+The municipal council and the county council may delegate authority to make decisions to other elected bodies, the mayor or the chief executive within the limits of this Act or another Act.
+@@ 48 § 5-4
+# The power of the municipal council and the county council to delegate decision-making authority to other legal persons
+In matters concerning tasks imposed by an Act, the municipal council and the county council may delegate the authority to make decisions to other legal persons in so far as the legislation allows for this.
+In other matters, the municipal council and the county council may delegate authority to make decisions to other legal persons if the matter is not of importance in principle.
+@@ 49 § 5-5
+# Composition of the municipal council and the county council
+The members of the municipal council and the county council are elected in accordance with rules laid down by an Act.
+The municipal council itself determines the number of its members. The number of members shall be an odd number, and it shall satisfy the following requirements as to the minimum number of members:
+a. The municipal council shall have at least 11 members in municipalities that do not have more than 5,000 residents.
+b. The municipal council shall have at least 19 members in municipalities with more than 5,000 but not more than 10,000 residents.
+c. The municipal council shall have at least 27 members in municipalities with more than 10,000 but not more than 50,000 residents.
+d. The municipal council shall have at least 35 members in municipalities with more than 50,000 residents but not more than 100,000 residents.
+e. The municipal council shall have at least 43 members in municipalities with more than 100,000 residents.
+The county council itself determines the number of its members. The number of members shall be an odd number, and it shall satisfy the following requirements as to the minimum number of members:
+a. The county council shall have at least 19 members in county authorities that do not have more than 150,000 residents.
+b. The county council shall have at least 27 members in county authorities with more than 150,000 but not more than 200,000 residents.
+c. The county council shall have at least 35 members in county authorities with more than 200,000 but not more than 300,000 residents.
+d. The county council shall have at least 43 members in county authorities with more than 300,000 residents.
+If the municipal council or the county council wishes to change the number of members, it must itself decide this by the end of December in the penultimate year of the electoral term. The change applies from the next electoral term.
+It is the number of residents in the municipality or county authority at the penultimate turn of the year before the election that decides what the minimum lawful number of members is. If it proves that the number of members at this time is too small in relation to the number of residents, and no decision has been made to increase the number of members, the number of members is increased to the statutory minimum at the next election.
+@@ 50 § 5-6
+# Municipal executive committee and county executive committee
+The municipal council and the county council themselves elect a municipal executive committee and a county executive committee with a minimum of five members. Municipalities and county authorities that have introduced a parliamentary form of government shall not have a municipal executive committee or county executive committee.
+Members and deputy members of the municipal executive committee and the county executive committee are elected for four years by and from among the members of the municipal council or the county council. The election is held as a proportional election when at least one member so requires, and otherwise as an election by agreement.
+The municipal executive committee and the county executive committee may establish a working committee consisting of members of the municipal executive committee or the county executive committee. The municipal executive committee and the county executive committee may themselves at any time reorganise or dissolve such working committees.
+The municipal executive committee and the county executive committee may give the working committee authority to make decisions in matters that are not of importance in principle, unless the municipal council or the county council itself has decided otherwise.
+The municipal executive committee and the county executive committee make recommendations for the decisions of the municipal council or the county council in financial matters as mentioned in § 14-3 third paragraph and for tax decisions. The municipal executive committee and the county executive committee may be assigned decision-making authority in all matters unless otherwise provided by an Act.
+@@ 51 § 5-7
+# Committees
+The municipal council and the county council may themselves establish committees for municipal and county purposes and for parts of the municipal or county activities. The municipal council may itself also establish committees with responsibility for a geographical part of the municipality (municipal district committees). Committees under this section shall have at least three members.
+The municipal council and the county council themselves elect a chair, a deputy chair and other members and deputy members of the committee. The municipal council and the county council themselves determine what kinds of matters the committee shall consider. The committee may be assigned decision-making authority unless otherwise provided by an Act.
+The committee may establish a working committee with members elected from among the members of the committee. This requirement does not apply when municipal district committees elect working committees. The committee may itself at any time reorganise or dissolve such working committees.
+The committee may give the chair or the working committee authority to make decisions in matters that are not of importance in principle, unless the municipal council or the county council itself has decided otherwise. Municipal district committees may in addition give the head of the administration in the municipal district corresponding authority.
+The municipal council and the county council may themselves at any time reorganise or dissolve committees.
+@@ 52 § 5-8
+# Direct election to municipal district committees
+The municipal council may itself decide that the members of one or more municipal district committees shall be elected by the residents of the municipal district (direct election). Where the members of the municipal district committee have been elected by direct election, the committee itself elects a chair and a deputy chair. In the case of direct election to municipal district committees, the provisions of the Election Act apply as far as appropriate.
+Municipal district committees elected by direct election may not be reorganised or dissolved during the term.
+The Ministry may issue regulations on direct election to municipal district committees.
+@@ 53 § 5-9
+# Municipal council standing committees and county council standing committees
+The municipal council and the county council may themselves establish municipal council standing committees and county council standing committees as bodies that prepare matters for the municipal council and the county council. Such standing committees shall have at least three members. The standing committees may not be given decision-making authority.
+The municipal council and the county council themselves divide all the members of the municipal council and the county council into municipal council standing committees and county council standing committees and elect the chair and deputy chair of the standing committees. The mayor may be exempted from election to the standing committees if the municipal council or the county council so decides. Deputy members of the standing committees are elected from among the deputy members of the municipal council and the county council.
+The election is conducted on the basis of a recommendation containing proposals for members and deputy members of the standing committees. The recommendation shall contain as many names as the number of members of each standing committee, and it shall state the group that each member represents. The recommendation may also contain names of deputy members. The number of deputy members may be up to two more than the permanent members. The recommendation is adopted by a simple majority.
+The standing committees shall be composed proportionally according to the distribution of the sexes in the municipal council or the county council. Deputy members of the standing committees are elected in the same way.
+If a member leaves the municipal council or the county council, the new member of the municipal council or the county council shall take over the standing committee office of the previous member.
+The standing committee may establish working committees with members from the standing committee unless the municipal council or the county council itself has decided otherwise. The standing committee may itself at any time reorganise or dissolve such working committees unless the municipal council or the county council itself has decided otherwise.
+The municipal council and the county council may themselves at any time reorganise or dissolve municipal council standing committees and county council standing committees.
+@@ 54 § 5-10
+# Board of an institution
+The municipal council and the county council may themselves establish separate boards for municipal or county institutions. Such boards shall have at least three members.
+The municipal council and the county council themselves issue provisions on the composition of the board. It may be laid down that the board shall wholly or partly be appointed by the chief executive, or that the board shall wholly or partly be elected by the employees or users of the institution concerned. Members who are not to be appointed or elected under the second sentence are elected by the municipal council or the county council itself.
+The municipal council and the county council may themselves give the board of municipal or county institutions authority to make decisions concerning the operation and organisation of the enterprise.
+The municipal council and the county council may themselves at any time reorganise or dissolve such boards.
+@@ 55 § 5-11
+# Joint committees of the parties (administration committees)
+In all municipalities and county authorities, one or more joint committees of the parties (administration committees) shall be established to consider matters concerning the relationship between the employees and the municipality or county authority as employer. If at least 3/4 of the employees so wish, such committees may be replaced by other arrangements.
+Joint committees of the parties are composed of representatives of the municipality or county authority and of the employees. The representatives of the employees are elected by and from among the employees for two years at a time. The majority of the committee shall consist of representatives of the municipality or county authority. The municipal council and the county council themselves elect the representatives of the municipality or county authority and, from among these, the chair and deputy chair of the committee.
+The rules on eligibility in §§ 7-2 and 7-3 apply to the representatives of the employees, apart from the residence requirement.
+Otherwise, the same provisions apply as for other committees under § 5-7.
+@@ 56 § 5-12
+# Council of the elderly, council for persons with disabilities and youth council or another participation body for young people
+The municipal council and the county council shall themselves elect a council of the elderly, a council for persons with disabilities and a youth council or another participation body for young people.
+The majority of the members of the council of the elderly shall have reached the age of 60 at the time of the election.
+The youth council or another participation body for young people shall have a term of office of up to two years. The members of the youth council or another participation body for young people shall not have reached the age of 19 at the time of the election.
+The councils or another participation body for young people are advisory bodies to the municipality or county authority and have the right to express their views in matters concerning, respectively, the elderly, persons with disabilities and young people.
+The councils or another participation body for young people may establish working committees with members elected from among the members of the council or another participation body for young people. The councils or another participation body for young people may themselves at any time reorganise or dissolve such working committees.
+In the election of the chair and deputy chair of a youth council or another participation body for young people, each individual member may require a written ballot.
+The Ministry issues regulations on the tasks, organisation and procedure of the councils or another participation body for young people.
+@@ 57 § 5-13
+# Rules of procedure for elected bodies
+Elected bodies shall have rules of procedure that lay down
+a. the body's area of activity and any decision-making authority
+b. the period for which the body has been established
+c. any other key provisions on the activities of the body.
+The duty under the first paragraph does not apply to the council of representatives and other governing bodies of an intermunicipal political council, the council of representatives and other governing bodies of a municipal task partnership, and the board of a municipal or county undertaking.
+@@ 58 § 5-14
+# Rules on delegation and recommendations
+The municipal council and the county council themselves lay down rules on how decision-making authority and the right to make recommendations shall be delegated. This shall be done by 31 December of the year after the municipal council and the county council were constituted. The most recently adopted rules and any other decisions on delegation and the right to make recommendations apply until new rules have been laid down.
+@@ 59 § 5-15
+# Transfer of authority over collective agreements
+The municipal council and the county council may themselves give an association of municipalities and county authorities authority to enter into and terminate collective agreements, and to give or receive collective notice of termination of employment on behalf of the municipality or county authority.
+@@ 60 § 6-1
+# Authority and tasks of the mayor
+The mayor of the municipality chairs the meetings of the municipal council and the municipal executive committee. The mayor of the county authority chairs the meetings of the county council and the county executive committee.
+The mayor is the legal representative of the municipality or county authority and signs on behalf of the municipality or county authority unless the authority has been assigned to others.
+The mayor has the right to attend, speak and make proposals in all municipal or county elected bodies except the municipal executive board and the county executive board and bodies under them. In the control committee, the mayor nevertheless has only the right to attend and speak. The mayor has the right to vote only in bodies of which he or she is an elected member. The mayor may have another member of the municipal council or the county council represent him or her in the bodies of which he or she is not a member.
+The municipal council and the county council may themselves give the mayor authority to
+a. make decisions in matters that are not of importance in principle
+b. make decisions in urgent matters under § 11-8 first paragraph
+c. establish committees that shall prepare matters that are not of importance in principle.
+The municipal executive committee and the county executive committee may themselves give the mayor authority to make decisions in matters that are not of importance in principle, unless the municipal council or the county council itself has decided otherwise.
+The mayor shall report to the municipal council or the county council on how the delegated authority has been used.
+@@ 61 § 6-2
+# Election of mayor and deputy mayor
+The municipal council and the county council themselves elect the mayor and deputy mayor from among the members of the municipal executive committee or the county executive committee.
+The person to be elected must have consented to stand for election before the election. The mayor and the deputy mayor are elected for the whole electoral term.
+In municipalities and county authorities that have introduced a parliamentary form of government, the mayor and deputy mayor shall be elected from among the members of the municipal council or the county council.
+If the mayor temporarily leaves office, the deputy mayor moves up as mayor. A new deputy mayor shall then be elected temporarily. If the mayor permanently leaves office, a new mayor shall be elected. If the deputy mayor temporarily leaves office, a new deputy mayor shall be elected temporarily. If the deputy mayor permanently leaves office, a new deputy mayor shall be elected.
+@@ 62 § 7-1
+# Constituent meeting of the municipal council and the county council
+After the determination of the result of the municipal council election or the county council election has been completed, the incumbent mayor shall convene a constituent meeting of the newly elected municipal council or county council. The members shall be summoned with at least 14 days' notice, and the meeting shall be held by the end of the month of October. At least 2/3 of the members must be present for the municipal council or the county council to be able to make decisions.
+As the first item of business at the constituent meeting, the municipal council and the county council decide whether the municipal council election or the county council election is valid, cf. the Election Act § 15-2 first paragraph and § 15-3 first paragraph. If the municipality has held a direct election to municipal district committees, the municipal council also decides whether this election is valid, before other elections are held.
+When it has been decided that elections as mentioned in the second paragraph are valid, the municipal executive committee or county executive committee, the mayor, the deputy mayor and the control committee are elected for the new electoral term. At the constituent meeting, members of other elected municipal or county bodies and chairs of these bodies should also be elected. The election of a chair may be left to the body itself unless this Act or another Act provides otherwise.
+The municipal council, county council, municipal executive committee, county executive committee and control committee take up their functions from the constituent meeting. Other elected bodies, the mayor and the deputy mayor take up their functions as soon as they have been elected.
+For elected bodies where new members are not elected at the constituent meeting, the term of office of the incumbent members is extended until a new election has been held, but no longer than until the first turn of the year in the new electoral term.
+If the electoral term of the incumbent members of the municipal council or the county council is extended because of a repeat election, cf. the Election Act § 17-3 first paragraph and § 18-6 first paragraph, the term of office is correspondingly extended for members of other elected bodies in the municipalities and county authorities, with an addition of up to two months.
+If the newly elected members of the municipal council or the county council remain in office in the event of a repeat election, cf. the Election Act § 17-3 second paragraph and § 18-6 second paragraph, the term of office of the members of other elected bodies in the municipalities and county authorities is extended until the repeat election to the municipal council or the county council has been finally approved, with an addition of up to two months.
+@@ 63 § 7-2
+# Eligibility and duty to accept election
+This provision applies to elections to
+a. the municipal executive board and the county executive board
+b. committees, including municipal district committees, control committees and joint committees of the parties
+c. a joint, elected board in host municipality cooperation
+d. the board of an institution
+e. boards under § 10-8
+f. the council of representatives and other governing bodies of an intermunicipal political council
+g. the council of representatives and other governing bodies of a municipal task partnership
+h. the board of a municipal or county undertaking
+i. a municipal or county elected body with a legal basis in special legislation
+j. working committees elected by municipal district committees.
+Eligibility and the duty to accept election to the municipal council and the county council are regulated in the Election Act §§ 3-2 and 3-4.
+A person is eligible and has a duty to accept election if the following conditions are satisfied:
+a. He or she has the right to vote in municipal council and county council elections.
+b. He or she is registered in the National Population Register as resident in the municipality or in one of the municipalities in the county at the time of the election in question.
+c. He or she has consented in writing to stand for election.
+When the board of an institution, a board under § 10-8, a governing body of a municipal task partnership other than the council of representatives, or the board of a municipal or county undertaking is to be elected, those who are registered in the National Population Register as resident in another municipality when the election takes place are also eligible.
+Persons who have not reached voting age, but who otherwise satisfy the conditions for eligibility and the right to vote, are eligible, but do not have a duty to accept election.
+@@ 64 § 7-3
+# Excluded from election
+The following are excluded from election to bodies mentioned in § 7-2:
+a. the county governor and the assistant county governor
+b. the chief executive of the municipality or county authority and his or her deputy
+c. directors of municipal services, heads of agencies and managers at a corresponding level
+d. secretaries to the municipal council or the county council
+e. the person who is responsible for the accounting function in the municipality or county authority
+f. those who carry out the audit of the municipality or county authority
+g. employees of the secretariat who perform services for the control committee in the municipality or county authority
+h. employees of the secretariat of the municipal executive board or the county executive board who have been delegated authority by the board.
+The first paragraph letters b and c do not apply to elections to subordinate governing bodies in municipal task partnerships.
+Members and deputy members of the control committee may not be elected as
+a. mayor or deputy mayor
+b. member or deputy member of the municipal executive committee or the county executive committee
+c. member or deputy member of a municipal or county elected body with decision-making authority
+d. member of the municipal executive board or the county executive board
+e. member or deputy member of a municipal council standing committee or county council standing committee.
+In elections to municipal district committees, the municipal council may itself decide that only those who are registered in the National Population Register as resident in the municipal district are eligible.
+The person who is responsible for the accounts of a municipal or county undertaking is not eligible for the board of the undertaking. The person who is responsible for the accounts or carries out the audit of an intermunicipal political council or a municipal task partnership is not eligible for the council of representatives or other governing bodies of the enterprise.
+A candidate who would otherwise have been excluded from election because of his or her position is nevertheless eligible if he or she has left the position when the body takes up its functions.
+@@ 65 § 7-4
+# Proportional election, election by agreement or majority election
+Members of elected bodies shall be elected by proportional election if at least one member so requires. In other cases, the members shall be elected by agreement.
+The chair and deputy chair of elected bodies shall be elected by majority election.
+@@ 66 § 7-5
+# Lists of candidates in proportional elections
+Proportional elections take place on the basis of lists with proposals for candidates. The lists shall have been submitted in advance. Parties or groups that are represented in the electing body may submit only one list of candidates each. The number of names on the list may be twice as high as the number of members to be elected. Candidates from a party or a group may be entered only on the list of candidates of that party or group or on a joint list originating from several parties or groups.
+If four members or more are to be elected, each sex shall be represented by at least 40 per cent among the proposed candidates on the individual list. If two or three members are to be elected, both sexes shall be represented. In elections to elected bodies that by law shall consist only of members of the municipal council or county council, and in elections of working committees for elected bodies, the rules in this paragraph shall be followed as far as possible.
+The list of candidates shall be signed by at least one member of the party or group that puts forward the proposal. The person who signs the proposal must be a member of the electing body.
+The electing body itself decides whether the election shall be conducted by written ballot or whether it shall be conducted by a show of votes.
+@@ 67 § 7-6
+# Determination of the result in proportional elections
+In determining the result, the seats of the body are distributed among the various lists according to how many votes each list has received, using the divisors 1, 2, 3, 4 and so on. If several lists have the same quotient, the seat goes to the one of the lists that has received the most votes. If the lists have received the same number of votes, the election is decided by drawing lots.
+When it has been decided how many seats a list will receive, the members from the individual list are designated in the order in which they are entered on the submitted list of candidates.
+If a list receives at least four members of the body, each sex shall be represented by at least 40 per cent from the list. If the list receives three or fewer members of the body, both sexes shall be represented from the list. If it proves that the designation under the second paragraph will result in the requirements in the first or second sentence not being satisfied, candidates of the under-represented sex shall move up the list until the requirement is satisfied.
+In elections to elected bodies that by law shall consist only of members of the municipal council or the county council, and in elections of working committees for elected bodies, the rules in the third paragraph shall be followed as far as possible.
+Each list shall be allotted deputy members. As far as possible, there shall be two more deputy members than permanent members. The deputy member seats are distributed in accordance with the second and third paragraphs.
+@@ 68 § 7-7
+# Election by agreement
+The municipal council or the county council may itself unanimously decide that elections to elected bodies shall take place as elections by agreement under this section.
+The election is conducted on the basis of a recommendation with proposals for members and deputy members. The recommendation shall contain as many names as there are members to be elected, and it shall be stated which party or which group the members represent. The recommendation may also contain names of deputy members for each party or each group. The number of deputy members may be up to two more than the permanent members from the party or group. The recommendation is adopted unanimously by the municipal council or the county council.
+If the body is to consist of at least four members, each sex shall be represented in the body by at least 40 per cent. If the body is to consist of three or fewer members, both sexes shall be represented in the body. If it proves that an election under the second paragraph will result in the requirements in the first or second sentence not being satisfied, the necessary number of candidates of the under-represented sex shall be inserted in order to satisfy the requirement. In elections to elected bodies that by law shall consist only of members of the municipal council or county council, and in elections of working committees for elected bodies, the rules in this paragraph shall be followed as far as possible.
+When deputy members are to be elected, the procedure in the third paragraph shall be followed.
+@@ 69 § 7-8
+# Majority election
+In a majority election, the person who has received more than half of the votes cast is elected. If no one receives more than half of the votes, a new vote is held. The person who receives the most votes in the new vote is elected. If two or more candidates receive the same number of votes, the election is decided by drawing lots.
+Majority elections shall be conducted by a show of votes.
+@@ 70 § 7-9
+# Leaving office and exemption
+An elected representative who is no longer eligible for an elected body leaves the body permanently. An elected representative who is registered as having moved out of the municipality or county authority, and is therefore no longer eligible, may nevertheless re-enter the office if he or she moves back within two years.
+If an elected representative cannot attend to his or her office without this causing substantial inconvenience to him or her, the municipal council or the county council may on application exempt the elected representative from the office temporarily or for the remainder of the electoral term. When the application is assessed, weight shall be given to whether the grounds for the application were known at the time when the elected representative consented to being elected. A person who has not reached voting age is entitled to exemption if he or she applies for it.
+An elected representative who has been granted temporary exemption does not have the right to re-enter the office before the exemption period is over.
+@@ 71 § 7-10
+# Moving up, new election and supplementary election
+If members are prevented from attending a meeting of an elected body, deputy members are summoned from the group in which there is an absence. Deputy members shall as far as possible be summoned in the numerical order in which they have been elected.
+If members of the municipal council, the county council or directly elected municipal district committees leave permanently, and they have been elected by proportional election, deputy members from the same list shall take their places in the numerical order in which the deputy members have been elected. If members of the municipal council leave permanently, and they have been elected by majority election, deputy members shall take their places in the numerical order in which they have been elected.
+If a member or deputy member of an elected body other than a municipal council, county council, municipal council standing committee, county council standing committee or directly elected municipal district committee leaves permanently, a new member or deputy member shall be elected. The new member shall be elected from the same group as that to which the departing member belonged. If this will result in one sex being represented by less than 40 per cent of the members of the body, a new member of the under-represented sex shall, if possible, be elected.
+If the chair of an elected body leaves the body permanently, a new chair shall be elected.
+If the number of deputy members, or of a group's deputy members, of the municipal executive committee, the county executive committee or another elected body elected by the municipal council or the county council has become too low, the municipal council or the county council may itself elect one or more permanent or temporary deputy members. These deputy members shall be elected from the group that has too low a number of deputy members (supplementary election). If it proves that this procedure results in one sex being represented by less than 40 per cent of the deputy members of the body or of the group's deputy members, a new deputy member of the under-represented sex shall, if possible, be elected. The municipal executive committee or the county executive committee may be delegated authority to elect deputy members of other bodies.
+In a new election under the third paragraph and a supplementary election under the fifth paragraph, the group may itself propose who shall be elected. The group shall then inform the municipal council, the municipal executive committee, the county council or the county executive committee, which shall elect the proposed candidate if the statutory conditions are satisfied. In a new election under the third paragraph, the new member or deputy member moves into the vacant seat. In a supplementary election under the fifth paragraph, the newly elected deputy member shall be placed at the bottom of the list of deputy members.
+In a new election under the third paragraph to a working committee, the group in the elected body that established the working committee may itself propose who shall be elected. The group shall then inform the elected body that established the working committee. The elected body shall elect the proposed candidate if the statutory conditions are satisfied.
+@@ 72 § 7-11
+# Substitute members
+If an elected representative in bodies other than the municipal council, the county council or directly elected municipal district committees has been granted exemption for at least three months, the municipal council or the county council may itself elect a substitute member for the period to which the exemption applies. The same applies if an exemption of indefinite duration has been granted that is assumed to last more than three months. The substitute member shall be elected from the same group as that to which the exempted member belonged.
+In the election of a substitute member under the first paragraph, the group may itself propose who shall be elected. The group shall then inform the municipal council or the county council, which shall elect the proposed candidate if the statutory conditions are satisfied.
+In the election of a substitute member of a working committee, the group in the elected body that established the working committee may itself propose who shall be elected. The group shall then inform the elected body that established the working committee. The elected body shall elect the proposed candidate if the statutory conditions are satisfied.
+@@ 73 § 7-12
+# Suspension, etc.
+If a charge or an indictment is brought against an elected representative for a criminal offence mentioned in the Penal Code §§ 151 to 154, § 170 letter b, §§ 171 to 175, 209 to 210, 351 to 352, chapter 27 or chapter 30, and the offence is connected with the performance of service or an office for the municipality or county authority, the municipal council or the county council may itself decide to suspend the elected representative from the office until the case has been decided with final and binding effect. If the matter concerns offences mentioned in the Penal Code §§ 151 to 154, the condition that the offence shall be connected with the performance of an office or service for the municipality or county authority does not apply.
+If an indictment is brought against the mayor for an offence that is punishable by imprisonment for more than three years, the municipal council or the county council may itself decide to suspend the mayor from office until the case has been decided with final and binding effect. The decision shall be made by at least 2/3 of the votes cast.
+An elected representative who has been suspended is entitled to compensation for loss of earnings, to remuneration for work or to remuneration upon release from ordinary work under the rules in §§ 8-3, 8-4 and 8-5 for up to one year. This nevertheless applies only if the elected representative has an office that constitutes at least a 20 per cent position.
+The municipal council or the county council may itself decide to remove the mayor from office if the mayor by his or her conduct shows that he or she is unfit to attend to the office. The decision shall be made by at least 90 per cent of the votes cast.
+A decision to suspend an elected representative or to remove an elected representative from the office of mayor is an individual decision under the Public Administration Act § 2.
+@@ 74 § 8-1
+# Right and duty to participate in meetings
+Members of a municipal or county elected body have a duty to participate in the meetings of the body unless they have a valid reason for absence.
+Members of a municipal or county elected body have the right to attend, speak and make proposals at the meetings of the body. The right to attend, speak and make proposals may not be given to others than the members of the body, unless otherwise provided by an Act.
+Members who are present in a municipal or county elected body when a matter is put to the vote have a duty to vote. In elections and decisions on appointments, it is permitted to cast a blank vote.
+@@ 75 § 8-2
+# Right to time off work
+Employees are entitled to time off from their work when it is necessary because of a duty to attend meetings of municipal or county elected bodies.
+Employees who hold a municipal or county office full-time or part-time also have the right to leave of absence from their work for four years or for the remainder of the electoral term.
+The first and second paragraphs apply correspondingly to elected representatives resident in another Nordic country.
+@@ 76 § 8-3
+# Coverage of expenses and financial loss
+A person who holds a municipal or county office of trust is entitled to travel, subsistence and accommodation allowances for journeys in connection with the office. The municipal council or the county council itself issues regulations on such allowances.
+A person who incurs expenses as a result of a municipal or county office of trust is entitled to have the expenses covered up to a certain amount per day. The municipal council or the county council itself issues regulations on the coverage of such expenses.
+A person who loses income because he or she holds a municipal or county office of trust is entitled to compensation up to a certain amount per day. The municipal council or the county council itself issues regulations on such compensation. Different rates shall be set for documented and undocumented losses.
+@@ 77 § 8-4
+# Remuneration for work
+A person who holds a municipal or county office of trust is entitled to remuneration for his or her work. The municipal council or the county council itself issues regulations on such remuneration.
+@@ 78 § 8-5
+# Remuneration upon release from ordinary work
+The municipal council or the county council may itself decide that elected representatives who are released from their ordinary work shall receive one fixed remuneration instead of coverage of lost income under § 8-3 third paragraph and remuneration for work under § 8-4.
+@@ 79 § 8-6
+# Post-office remuneration
+Elected representatives who have the office as their main occupation may apply for post-office remuneration when they leave the office. The municipal council or the county council shall itself issue regulations on the length that such post-office remuneration may have, but not beyond the ordinary period of notice for permanent employees of the municipality or county authority.
+The right to post-office remuneration shall be reduced krone for krone against other income. The same applies to ordinary income that the elected representative voluntarily forgoes.
+Pension income under the National Insurance Act chapter 19 and chapter 20 shall not be regarded as income under the second paragraph.
+@@ 80 § 8-7
+# Pension scheme
+The municipal council and the county council may themselves decide to establish or join a pension scheme for elected representatives in the municipality or county authority.
+The King may issue regulations on such pension schemes.
+@@ 81 § 8-8
+# Right to sickness benefit
+The municipalities and county authorities shall ensure that elected representatives who have the office as their main occupation have the same right to sickness benefit as employees of the municipality or county authority.
+@@ 82 § 8-9
+# Rights in the event of occupational injury
+The municipalities and county authorities shall ensure that elected representatives who have the office as their main occupation have the same right to benefits in the event of occupational injury as employees of the municipality or county authority.
+@@ 83 § 8-10
+# Leave of absence
+The municipal council and the county council shall themselves issue regulations on leave of absence for elected representatives who have the office as their main occupation. Leave of absence may be granted only in accordance with the Working Environment Act §§ 12-1 to 12-10, 12-12 and 12-15.
+During the leave of absence, the elected representatives retain the remuneration for up to two weeks, unless they waive it. During pregnancy leave, care leave, maternity leave, parental leave and leave in the event of a child's or childminder's illness, the municipality and the county authority shall ensure that the elected representatives have the right to retain the remuneration under the same rules as apply to employees of the municipality or county authority.
+@@ 84 § 9-1
+# Establishment of municipal or county undertakings
+The municipal council or the county council shall itself make decisions on the establishment of municipal or county undertakings and shall elect a board and adopt articles of association for the undertaking.
+Municipal and county undertakings are part of the municipality or county authority.
+Municipal and county undertakings shall be registered in the Register of Business Enterprises.
+The other chapters of this Act apply correspondingly to undertakings as far as appropriate.
+@@ 85 § 9-2
+# Delegation of authority to the municipal executive board or the county executive board
+In municipalities and county authorities with a parliamentary form of government, the municipal council or the county council may itself delegate the authority it has under the provisions of this chapter to the municipal executive board or the county executive board. The authority to make decisions to establish or dissolve a municipal or county undertaking may nevertheless not be delegated. The executive board may further delegate the authority it has been delegated to individual members of the executive board unless the municipal council or the county council itself has decided otherwise.
+@@ 86 § 9-3
+# Articles of association
+The undertaking shall have articles of association that shall at least state
+a. the name of the undertaking
+b. the purpose of the undertaking
+c. the name of the municipality in which the undertaking shall have its registered office
+d. the number of board members
+e. other matters that by law shall be laid down in articles of association.
+Amendments to the articles of association are adopted by the municipal council or the county council itself.
+@@ 87 § 9-4
+# Management of the undertaking
+The undertaking is managed by a board and a general manager.
+@@ 88 § 9-5
+# Composition of the board
+The board of municipal and county undertakings shall have at least three members. The municipal council or the county council itself elects the chair, deputy chair and other members of the board. This does not apply to board members whom the employees shall elect under § 9-6.
+The general manager of the undertaking may not be a member of the board.
+@@ 89 § 9-6
+# Right of employees to elect board members
+A majority of the employees of the undertaking may require that up to 1/5 of the members of the board, with deputy members, shall be elected by and from among the employees. The representatives of the employees do not have the right to participate in the consideration of matters concerning the employer's preparation for negotiations with employees, industrial disputes, legal disputes with employees' organisations or termination of collective agreements. If the undertaking has authority to make individual decisions or issue regulations, cf. the Public Administration Act § 2, the representatives of the employees on the board shall not participate in the consideration of these matters.
+The King may issue regulations on how the number of employees of the undertaking shall be calculated. The King may also issue regulations on the election, including on conditions for the right to vote, eligibility and method of election, on the settlement of disputes about the election and on the cessation of office as a board member.
+@@ 90 § 9-7
+# Term of office of board members
+The term of office of board members is two years unless otherwise laid down in the articles of association of the undertaking. The term of office may not be more than four years.
+When special circumstances exist, a board member has the right to leave the board before the term of office is over.
+The municipal council or the county council may itself at any time, by a new election, replace board members whom it has itself elected.

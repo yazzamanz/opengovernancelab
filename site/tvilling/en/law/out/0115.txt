@@ -1,0 +1,329 @@
+@@ 0 § 3-1
+# Personal taxpayers and estates of deceased persons
+(1) A personal taxpayer shall pay tax to the municipality of residence, with the exceptions that follow from the provisions of this chapter.
+(2) The municipality of residence is the municipality in which the taxpayer is resident at the end of 1 January of the income year. A taxpayer who has moved from his or her former place of residence is still regarded as resident in the former municipality of residence if the taxpayer has not arrived at the new place of residence at that time. A taxpayer who has not been resident in any municipality in this country on 1 January of the income year shall pay tax on wealth and income to the municipality in which the person concerned first took up residence or stayed.
+(3) The estate of a deceased person shall pay tax on wealth and income to the municipality that would have been regarded as the deceased's municipality of residence, unless wealth or income is to be taxed in another municipality in the realm under another provision of this chapter.
+(4) A personal taxpayer is regarded as resident in the municipality in which the person concerned has his or her home. A stay away from home as a result of work or for other reasons does not change the place of residence unless the circumstances are otherwise such that the taxpayer must be considered to have his or her home at the new place of stay.
+(5) A person who lives together with a spouse or children is regarded as having his or her home where the spouse or children are resident. For a taxpayer who supports and lives together with siblings, their shared dwelling is considered to be the home.
+(6) A person without a fixed place of stay is regarded as resident in the municipality in which the person concerned, judging by his or her other circumstances, must be assumed to have his or her home. A person who has in fact moved from the realm, but who is still resident here for tax purposes, is regarded as resident in the municipality in which the person concerned was liable to tax at the time of moving out. A Norwegian seafarer who has in fact moved from the realm, but who is still resident here for tax purposes, is regarded as resident in the municipality in which the shipping company has its office if the person concerned was transferred to assessment in that municipality for the income year 2003 or earlier.
+(7) The Ministry may in regulations issue further provisions on residence for tax purposes for personal taxpayers.
+@@ 1 § 3-2
+# Non-personal taxpayers (limited liability companies, public limited liability companies, etc.)
+Companies and institutions shall pay tax only to the State, cf. § 2-36 second paragraph.
+@@ 2 § 3-3
+# Taxation of real property and activity at the place where it is located
+(1) Wealth in and income from real property or installations, and activity connected with real property or installations, are taxed in the municipality in which the property or installation is located.
+(2) Taxation by location under the first paragraph covers, among other things:
+a. dwelling houses, blocks of rented flats, holiday homes,
+b. commercial buildings, shops, kiosks, hotels, places serving food and drink,
+c. factories, industrial installations, workshops, shipyards, warehouses,
+d. a personal taxpayer's activity that is connected with an office which is open for substantially the same hours as is usual for such activity, or at regular times that have been announced in advance, if the wealth or income is not taxed under any other provision of this section,
+e. electricity works, cf. § 18-7,
+f. agriculture, forest, building plots, other land,
+g. fishing stations, aquaculture installations, storage installations for lobsters and the like,
+h. installations for the exploitation of natural deposits (mines, quarries, gravel and sand pits and the like),
+i. waterfalls.
+(3) Taxation by location under the first and second paragraphs also covers
+a. gains on the realisation of real property and rights connected with real property,
+b. a mortgagee's taking over of real property for use,
+c. retirement provision from a farm (føderåd, kår), ground rent or fixed ground charges that encumber real property.
+(4) Income from activity in the sale of goods of one's own manufacture is taxed in the municipality of manufacture. If sales take place from a warehouse in another municipality, 1/10 of the income is taxed in the municipality of the warehouse. Wealth in stocks of raw materials and manufactured goods is taxed in the municipality of manufacture.
+(5) A company whose activity consists of the storage and sale of petroleum or the like is taxed on 1/3 of the income in the municipality of the office and on 2/3 of the income in the municipality or municipalities in which the storage facility is located. Between several municipalities with storage facilities, the income is allocated for taxation in proportion to the quantity of goods withdrawn from storage within each municipality in the course of the year. Wealth in stocks is taxed on the basis of the stock in the individual municipality.
+(6) Income from felling in one's own forest is taxed in full in the municipality in which the property is located. Forest levy funds that are approved for transfer to investment in forest in another municipality are taken to income there.
+(7) If a right in common land in another municipality (right of ownership or use, including the right to summer mountain pasture) with an associated installation belongs to real property, wealth in and income from the right are taxed as to 3/4 in the municipality in which the entitled property is located, and as to 1/4 in the municipality in which the common land is located. The Ministry may give permission for the municipalities concerned to agree on another method of allocation with effect for those entitled to use. The agreement shall apply for a limited time or until the end of the first budget year after one of the parties has given notice of termination of the agreement.
+(8) Taxation takes place under the provisions of this section, whether the activity is carried on for a longer or shorter period, and regardless of whether the activity has ceased at the end of the income year.
+(9) This section does not apply to income from companies assessed at partner level and wealth in such companies, cf. §§ 10-40 to 10-49.
+@@ 3 § 3-4
+# Foreign nationals and foreign companies or institutions
+(1) A person who is not resident, and a company or institution that is not domiciled, in the realm, and that has limited tax liability under § 2-3 first paragraph a and b, is taxed in the municipality that follows from § 3-3. If § 3-3 is not applicable, taxation shall take place to the municipality in which the business or activity is carried on.
+(2) A taxpayer who is liable to tax under § 2-3 first paragraph d and second paragraph shall pay tax to the municipality in which the person concerned was staying on 1 January of the income year. If such a taxpayer was not staying in any municipality in this country at that time, the tax is paid to the municipality in which the person concerned was staying when the tax liability under § 2-3 first paragraph d and second paragraph arose.
+(3) A taxpayer who is liable to tax under § 2-3 first paragraph e and f is taxed on remuneration received, etc. to the municipality or municipalities in which the production activity of the company concerned is carried on or, if the company does not carry on production activity, to the municipality in which the office is located or the management is exercised. If the general costs are allocated between several limited liability companies or public limited liability companies, remuneration as mentioned in the first sentence shall be allocated to the same companies and in the same manner.
+(4) A taxpayer who is liable to tax under § 10-70 shall pay tax to the municipality in which the company has its office (head office).
+(5) A person who is not resident in the realm and who regularly carries on salvage with continuous activity on Norwegian territory is taxed on wealth in and income from the activity carried on here, to the municipality in which the ship concerned has been stationed longest in the income year.
+@@ 4 § 3-5
+# Special rules for members of the Storting and the Government, etc.
+(1) Members of the Storting and the Government who must stay away from home as a result of the political office may retain this dwelling as their place of residence. The same applies to state secretaries and political advisers in the ministries and at the Office of the Prime Minister. This dwelling must be located at least 40 kilometres from the place of work, be of full standard and be at the person's disposal through a genuine ownership or tenancy on ordinary terms.
+(2) A spouse and children in the person's household shall be regarded as resident at the same place, unless they have a particularly weak connection to the dwelling.
+(3) On moving to another dwelling that also satisfies the distance requirement, the person with his or her household may be regarded as resident there on the same conditions. Persons mentioned in the first paragraph who in the course of their term of office establish themselves in such a dwelling that satisfies the distance requirement may on further conditions be regarded as resident there.
+(4) A stay in the Prime Minister's official residence does not change the place of residence as long as the Prime Minister also has a private dwelling of his or her own at his or her disposal through a genuine ownership or tenancy. A spouse and children in the Prime Minister's household shall be regarded as resident at the same place, unless they have a particularly weak connection to the private dwelling.
+(5) The Ministry may issue regulations on the requirements for having a dwelling at one's disposal, including frequency of visits, the requirements for a dwelling of full standard and the conditions for the right under the third paragraph second sentence to establish a place of residence during the term of office.
+(6) The Ministry may issue regulations providing that persons as mentioned in the first and third paragraphs may waive tax advantages that apply to residents of Finnmark or Nord-Troms.
+@@ 5 § 4-1
+# Main rule on wealth
+(1) Taxable wealth is set at the market value as at 1 January of the tax assessment year of the taxpayer's assets with economic value, with a deduction for debt for which the taxpayer is liable.
+(2) For a taxpayer with a different accounting year under a provision in regulations adopted pursuant to the Tax Administration Act § 8-16, the assessment of wealth shall cover the wealth at the end of the last accounting year before 1 January of the tax assessment year.
+@@ 6 § 4-2
+# Assets that are not included
+(1) In the assessment of taxable wealth, the following assets are excepted:
+a. a right that is dependent on the fulfilment of a condition,
+b. a time-limited right of use,
+c. a time-limited right to a periodic payment,
+d. a claim for wages, an interest instalment or dividend on a share, a unit in a securities fund and another security, as long as the claim has not fallen due for payment,
+e. the right to an intellectual work or patent, as long as the right has not passed out of the ownership of the author or inventor,
+f. goodwill,
+g. technical, commercial or other knowledge,
+h. crops that are necessary for the operation of the farm,
+i. ownership share capital, and the share premium fund and equalisation fund in savings banks,
+j. a life insurance policy taken out to satisfy the requirement for a compulsory contribution to a pension fund or widows' pension fund.
+k. A claim for a gain as mentioned in § 5-50 second paragraph that has not fallen due for payment.
+(2) Notwithstanding the provision in the first paragraph c, annuity insurance as mentioned in the Insurance Contracts Act § 10-2 letter d shall be included in the assessment of taxable wealth, provided that the insurance has been taken out with a company that has or has had a permit to carry on insurance activity in this country. This nevertheless does not cover rights under the National Insurance Act, the Company Pensions Act, the Defined Contribution Pensions Act and the Occupational Pensions Act, or rights under public occupational pension schemes and other pension schemes that are required by statute or pursuant to statute. The same applies to collective annuity insurance as mentioned in the Insurance Contracts Act § 10-2 letter f, and to claims not yet due in connection with a disability pension that is being paid.
+(3) The Ministry may issue regulations providing that types of life insurance and pension savings products other than those mentioned under the first paragraph j shall also not be included in the wealth.
+@@ 7 § 4-3
+# Obligations for which no deduction is given
+(1) In the assessment of taxable wealth, no deduction is given for
+a. an obligation that is dependent on the fulfilment of a condition,
+b. a time-limited right of use that rests on the taxpayer's wealth,
+c. the capital value of retirement provision (føderåd) encumbering real property and the value of a time-limited duty to make a periodic payment,
+d. an interest instalment or dividend on a security as long as the payment obligation has not fallen due,
+e. advance tax and tax payable in instalments that have not fallen due, and outstanding tax that has not been assessed at the end of the income year,
+f. tax, national insurance contributions or additional tax and interest that are assessed on an amendment of the tax assessment after the end of the income year.
+(2) Notwithstanding the provision in the first paragraph c, a deduction is given for the value of a duty to pay an annuity that is taxable wealth under § 4-2 second paragraph.
+@@ 8 § 4-4
+# Obligation under a securities lending agreement
+In the assessment of taxable wealth, a deduction is given for an obligation to return an identical security under a securities lending agreement as mentioned in § 9-11.
+@@ 9 § 4-10
+# Real property, including a share in a housing company
+(1) The value of real property may be set lower than the market value.
+(2) The value of a primary dwelling is set at 25 per cent of a calculated market value. If the taxpayer so requires, the value shall be reduced to 25 per cent of the documented market value of the property. The percentage shall nevertheless be 70 for the part of the calculated or documented market value that exceeds 14,000,000 kroner.
+(3) The value of a secondary dwelling is set at 100 per cent of a calculated market value. If the taxpayer so requires, the value shall be reduced to 100 per cent of the documented market value of the property.
+(4) The calculated market value under the second and third paragraphs is set at the product of the area of the dwelling and a rate per square metre. The rate per square metre is set at a calculated market value per square metre, taking into account the type of dwelling, year of construction, area and geographical location. The rates per square metre are set annually by the Directorate of Taxes on the basis of calculations from Statistics Norway.
+(5) The valuation of a residential unit in a housing company covered by § 7-3 follows the rules in the second and third paragraphs. The remaining value of a share in such a company is set at the shareholder's share of the housing company's net wealth apart from the residential units. Contributions from the shareholders are not deductible in the calculation of the housing company's wealth.
+(6) The value of a holiday home shall be reduced at the request of the taxpayer if it exceeds 30 per cent of the documented market value of the property.
+(7) The value of commercial property is set at 80 per cent of the calculated rental value of the property. Valuation under the first sentence may be carried out by using differentiated rates per square metre. If the taxpayer so requires, the value shall be reduced to 80 per cent of the documented market value of the property.
+(8) The Ministry may issue regulations to supplement and implement this section.
+@@ 10 § 4-11
+# Agricultural property, forest and reindeer herds
+(1) Agricultural property is valued as a whole together with buildings and rights that belong to the property.
+(2) The value of forest is set at the yield value that the forest has in the longer term with rational management and operation in accordance with regulations, cf. the Tax Administration Act § 9-8 third paragraph.
+(3) A reindeer herd is valued on the basis of the number of calves under one year and animals of one year or more at 15 and 30 per cent respectively of the slaughter price obtained as a national average for animals of one year or more in the year before the income year.
+@@ 11 § 4-12
+# Shares, equity certificates and units in securities funds
+(1) A listed share is generally valued at 80 per cent of the quoted value on 1 January of the tax assessment year.
+(2) An unlisted share is valued at 80 per cent of the share's proportionate part of the total wealth value for tax purposes of the limited liability company or public limited liability company on 1 January of the year before the tax assessment year, allocated according to nominal value.
+(3) An unlisted share in a foreign company is valued at 80 per cent of the assumed sales value of the share on 1 January of the tax assessment year. The share shall be valued under the second paragraph when the taxpayer so requires and can show on the balance of probabilities the company's wealth value for tax purposes.
+(4) The Ministry may
+a. issue regulations on the calculation of the share value in the second paragraph, and on documentation requirements under the third paragraph,
+b. lay down a form for use in the calculation,
+c. by regulations decide that unlisted shares that are subject to other price quotation are to be valued as provided in the first paragraph,
+d. by regulations issue provisions on the coordination between different tax offices of the valuation of unlisted shares in foreign companies.
+(5) An equity certificate in a savings bank, mutual insurance company, credit and mortgage association and self-owned financing undertaking is valued at 80 per cent of the quoted value on 1 January of the tax assessment year. If the price is not quoted or known, the value is set at the assumed sales value.
+(6) A unit in a securities fund is valued at the unit value on 1 January of the tax assessment year. The share portion of a securities fund, cf. the Taxation Act § 10-20, is valued at 80 per cent of the value of the share portion.
+(7) In the assessment of the wealth value for tax purposes of an unlisted company, assets and debt are included at full value, without a percentage reduction under provisions of this chapter. This nevertheless does not apply to aquaculture permits, cf. § 4-17 third paragraph.
+@@ 12 § 4-13
+# Special time of valuation for certain shares
+(1) For a limited liability company or public limited liability company in which the share capital in the year before the tax assessment year has been increased or reduced by payment from or to the shareholders, the value on 1 January of the tax assessment year is used as the basis for the tax assessment. The same applies if the company in the preceding year has acquired its own shares without writing down the share capital, or if the share in the year before the tax assessment year has been removed from listing on a stock exchange. Otherwise § 4-12 second paragraph applies.
+(2) For shares in unlisted companies owned by a taxpayer liable to wealth tax, the time of valuation shall be 1 January of the tax assessment year if the company in the course of the income year:
+a. has been founded,
+b. has been the acquiring company in a simplified merger under the Limited Liability Companies Act § 13-24, or
+c. has been the acquiring company in a reverse parent-subsidiary merger under the Limited Liability Companies Act or the Public Limited Liability Companies Act §§ 13-2 et seq.
+@@ 13 § 4-14
+# Bearer bonds, bonds registered in a central securities depository and similar securities
+A bearer bond, a bond registered in a central securities depository and a similar security are valued at the quoted value, or at the assumed market value if the price is not quoted.
+@@ 14 § 4-15
+# Mortgage bonds, promissory notes, bank deposits and other outstanding claims
+A mortgage bond, promissory note, bank deposit and other outstanding claim are valued at nominal value. A claim that is not expected to be met in whole or in part is valued at what the claim will with reasonable certainty bring in.
+@@ 15 § 4-16
+# Life insurance policies, etc.
+(1) The value of a life insurance policy that is not covered by § 4-2 first paragraph j, cf. § 4-2 third paragraph, and of annuity insurance as mentioned in § 4-2 second paragraph, is set at the surrender value. No account is taken of an agreement or insurance terms to the effect that surrender of the insurance cannot be demanded. If the surrender value has not been satisfactorily stated, it is determined by discretionary assessment.
+(2) The Ministry may issue regulations to supplement and implement this section.
+@@ 16 § 4-17
+# Stock-in-trade and operating assets
+(1) Stocks of goods and raw materials in an activity are valued at the same value as is used as the basis for the tax assessment, cf. § 14-5 second paragraph.
+(2) Operating assets, except property as mentioned in the Taxation Act § 4-10 third and seventh paragraphs and aquaculture permits, are valued at 70 per cent of the wealth value for tax purposes.
+(3) Aquaculture permits are valued at 25 per cent of the market value.
+@@ 17 § 4-18
+# Wealth of a foreign insurance company
+For a foreign insurance company that is liable to tax in the realm under § 2-3 first paragraph a and b, the wealth is valued at ten times the company's calculated annual income, unless the value of the company's real properties or installations within the realm, after deduction of debt, constitutes a larger amount.
+@@ 18 § 4-19
+# Reduction of debt for assets with a valuation discount
+(1) When a taxpayer has an asset as mentioned in:
+a. § 4-10 third paragraph (secondary dwelling) and § 4-10 seventh paragraph (commercial property),
+b. § 4-12 first to third and fifth to sixth paragraphs,
+c. § 4-17 second and third paragraphs,
+d. § 4-40 first sentence,
+the taxpayer's deduction for debt shall be reduced under the rules in the second and third paragraphs.
+(2) The part of the taxpayer's debt that corresponds to the ratio between the value of an asset that gives grounds for reduction under the first paragraph and the value of the taxpayer's total assets is valued at the same percentage rate as the asset. For spouses, the reduction of debt is calculated on the basis of the spouses' total assets and debt.
+(3) In the calculation of the ratio under the second paragraph, a primary dwelling and the assets mentioned in the first paragraph are included without a percentage reduction.
+(4) In the calculation of the value of an unlisted share under § 4-12 second and third paragraphs and of an interest in a company assessed at partner level under § 4-40, where the company owns aquaculture permits that are valued under § 4-17 third paragraph, the part of the company's debt that corresponds to the ratio between the market value of the aquaculture permit and the value of the company's total assets shall be valued at 25 per cent.
+@@ 19 § 4-20
+# Tax-free amount for cash and private household contents, etc.
+(1) A personal taxpayer's wealth in
+a. cash, cheques, bank drafts or other liquid funds is included only with the part that exceeds 3,000 kroner,
+b. private household contents and movable property, except motor vehicles, caravans and pleasure craft, is included only with the part of the total value that exceeds 100,000 kroner.
+(2) Persons who are taxed jointly have one common tax-free amount under the first paragraph.
+@@ 20 § 4-21
+# Tax exemption for deposit accounts with small amounts
+The Ministry may decide that deposit accounts with small amounts shall be excepted in the assessment of taxable wealth, and may determine which amounts and number of accounts the exemption shall cover.
+@@ 21 § 4-22
+# Tax exemption for certain lump-sum compensation and insurance payments to children
+(1) A taxpayer who reaches the age of 21 or less in the income year is exempt from wealth tax on:
+a. lump-sum compensation for personal injury and loss of a provider that is mainly calculated under the principles in the Compensatory Damages Act chapter 3 and the Occupational Injury Insurance Act.
+b. lump-sum compensation for personal injury and loss of a provider under the law of damages of another state, in so far as the compensation is determined under mainly corresponding principles to those in the Norwegian law of damages.
+c. a lump-sum payment from accident, sickness or disability insurance in the event of injury, sickness or disability.
+d. a lump-sum payment from accident insurance or insurance payable on death in the event of loss of a provider.
+(2) The Ministry may issue regulations to supplement and implement this section.
+@@ 22 § 4-30
+# Allocation of the deduction for debt between municipalities
+(1) If a taxpayer has wealth in several municipalities, the debt is deducted proportionately according to the size of the gross wealth in each municipality.
+(2) If the taxpayer's wealth in a municipality consists only of wealth in his or her own holiday home, this wealth shall not be included in the basis for the allocation of debt in so far as the deduction for debt is covered by the taxpayer's wealth in other municipalities. The preceding sentence does not apply to rental cabins.
+(3) The first and second paragraphs apply separately to each spouse when the spouses have the tax allocated under § 2-13. If one spouse's total debt exceeds that person's total gross wealth, the excess amount shall be transferred for deduction by the other spouse and included in any allocation of that spouse's debt between several municipalities.
+@@ 23 § 4-31
+# Allocation of the deduction for debt between Norway and other countries
+(1) When a taxpayer as mentioned in § 2-1 and § 2-2 has real property, or carries on or participates in activity, abroad, and wealth in such real property or activity is exempt from taxation in Norway under an agreement with a foreign state, the taxpayer's deduction for debt shall be limited under the rules in the second to fourth paragraphs. For a personal taxpayer who has general tax liability to Norway under § 2-1, the deduction for debt shall not be reduced as a result of the taxpayer owning a dwelling or holiday home in another EEA state where the tax agreement between Norway and the other state is based on the exemption method for the avoidance of double taxation. When the taxpayer is entitled to and wholly or partly claims a deduction for the debt in the other EEA state, the deduction for debt in Norway is reduced correspondingly, but limited upwards to a proportion that corresponds to the ratio between the total value of the taxpayer's real property and assets as mentioned in the first sentence, and the value of the taxpayer's total assets.
+(2) A taxpayer with a duty to keep accounts is not given a deduction for debt that corresponds to the ratio between the value of real property and assets in activity as mentioned in the first paragraph and the value of the taxpayer's total assets, based on the book value in accounts prepared in accordance with the Accounting Act. In the allocation of debt under the preceding sentence, property as mentioned in the first paragraph second sentence shall be included only in the value of the taxpayer's total assets. For a taxpayer that is a financial institution under the Financial Institutions Act § 1-3 first paragraph, no deduction is given for debt that under an agreement with a foreign state shall be attributed to real property and activity abroad, as mentioned in the first paragraph.
+(3) Taxpayers other than those mentioned in the second paragraph are not given a deduction for debt that corresponds to the ratio between the value of real property and assets in activity as mentioned in the first paragraph and the value of the taxpayer's total assets, based on the value in the tax assessment. In the allocation of debt under the preceding sentence, property as mentioned in the first paragraph second sentence shall be included only in the value of the taxpayer's total assets.
+(4) When § 2-37 fourth paragraph is applied, account is taken in the calculation of the part of the foreign company's debt that by proportionate calculation falls on the value of the property or installation, etc. concerned, to the extent that the taxpayer is considered to be the owner of these.
+(5) A taxpayer who is liable to tax under § 2-3 is given a deduction only for debt incurred to promote activity on which tax is to be paid in the realm. A foreign insurance company that has its wealth assessed under § 4-18 is not given a deduction for debt.
+(6) The Ministry may issue regulations to supplement and implement the rules in the first to third paragraphs.
+@@ 24 § 4-40
+# Assessment of wealth for a participant in a company assessed at partner level
+For a participant in a company assessed at partner level that is covered by § 10-40, the value of the participant's interest in the company is set in the assessment of wealth at a proportion of the company's net wealth calculated as if the company were a taxpayer. In the assessment of the company's net wealth, assets and debt are included at full value, without a percentage reduction under provisions of this chapter. This nevertheless does not apply to aquaculture permits, cf. § 4-17 third paragraph. The value of the participant's interest in the company is set at 80 per cent of the proportion of the net wealth calculated under this section.
+@@ 25 § 4-41
+# Limitation of deduction for limited partners and silent partners
+Limited partners and silent partners are given a deduction for a share of negative wealth within the part of the contribution obligation that has not been called up.
+@@ 26 § 4-50
+# Taxation of wealth for a person entitled to income or use
+If it has been decided by will or another valid disposition that the enjoyment of the income from a capital sum or the enjoyment of the use of a property shall for a shorter or longer time accrue to one person, but that the capital or the property itself shall pass to another person, foundation or institution, the person entitled to the interest or use is taxed on the wealth in the capital or the property as long as this right continues.
+@@ 27 § 4-51
+# Failure to comply with the duty to notify on realisation of shares and equity certificates, etc.
+If a submitted shareholder statement lists a person who has failed to notify the board of the company or institution that a share or equity certificate, etc. has been realised, the person concerned shall be taxed as the owner of the share or equity certificate, etc., unless the person concerned shows who is the real owner.
+@@ 28 § 4-52
+# Deduction for funds for insurance and annuity companies
+Insurance and annuity companies are given a deduction for the premium reserve and for other funds that are to cover or secure obligations the company has undertaken in agreements with the insured. Bonus funds are deductible only in the case of insurance covered by § 6-46 second paragraph and § 6-47 first paragraph letter c.
+@@ 29 § 4-53
+# Deduction for debt for the State, health trusts, county authorities and municipalities
+(1) The State, health trusts, county authorities and municipalities are given a deduction for debt with an amount that corresponds to half of the taxable gross wealth.
+(2) When taxable activity is carried on in connection with municipal property as mentioned in § 2-5 second paragraph b no. 2, no deduction is given for debt.
+@@ 30 § 4-54
+# Aquaculture and fishing permits
+(1) Aquaculture permits and fishing permits that are taxable under §§ 4-1 et seq. are included in the taxable wealth regardless of when the permit was acquired.
+(2) In the valuation of an unlisted share under § 4-12 second paragraph for the income year 2022, the starting point for assessing the wealth value of aquaculture permits is the auction prices obtained per tonne of MTB (maximum permitted biomass) for the production area concerned in 2022. The same applies correspondingly to aquaculture permits in a production area without an auction or without sales, where the starting point is auction prices in nearby areas or the average auction price weighted by total tonnes of MTB for all areas.
+@@ 31 § 4-55
+# Compensation for loss of a primary dwelling
+Compensation for loss of a primary dwelling after fire or natural damage is valued at the same percentage of the market value as applies to primary dwellings. Such valuation applies only to the income year in which the compensation is paid.
+@@ 32 § 5-1
+# Main rule on income
+(1) Any advantage gained from work, capital or activity, and pensions, retirement provision from a farm (føderåd) and annuities, are regarded as taxable income.
+(2) A gain on the realisation of an asset outside an activity is regarded as taxable income, cf. § 5-30. On the realisation of an asset, special rules in chapter 9 apply, including on limitation of the tax liability under the preceding sentence.
+(3) A discount that a lender credits to a borrower on early repayment of a fixed-rate loan is regarded as taxable income.
+@@ 33 § 5-2
+# Withdrawals
+(1) An advantage on withdrawal for own use and transfer by gift – including from a limited liability company and public limited liability company – of an asset, goods or service is regarded as taxable income. On withdrawal from a sole proprietorship or co-ownership, the tax liability applies only where the cost price has been wholly or partly deducted in the tax assessment. The tax liability does not apply to a gift as mentioned in § 9-7 fourth paragraph. The advantage is set at the amount that would have been regarded as taxable income if the transaction had been carried out at market value, cf. chapter 9.
+(2) The tax liability under the first paragraph does not apply to a gift where the recipient takes over the donor's input value, risk-free return basis, unused risk-free return allowance and other tax positions connected with the share or interest under the rules in § 10-33 or § 10-46.
+@@ 34 § 5-3
+# Valuation of items of income
+An advantage that consists of something other than Norwegian currency is valued at market value.
+@@ 35 § 5-10
+# Advantage gained from work
+Advantage gained from work covers, among other things:
+a. wages, fees, holiday pay and other remuneration gained from work in and outside an employment relationship, but not in an activity. Other remuneration is regarded as including, among other things, profit-related bonuses, gratuities, redundancy pay (ventepenger), tips, commission, premiums, prizes, scholarships and similar payments, and benefits covered by §§ 5-11 to 5-14,
+b. remuneration as a member of a board, supervisory board, committee, council and the like,
+c. benefits that replace income from work, including
+1. unemployment benefit during unemployment under the National Insurance Act chapter 4
+2. sickness benefit under the National Insurance Act chapter 8 and benefit under chapter 9
+3. parental benefit under the National Insurance Act chapter 14
+4. daily allowances under private sickness and accident insurance, see nevertheless the exception in § 5-15 first paragraph j no. 4,
+d. consideration to an employee in connection with the termination of an employment relationship by summary dismissal, notice of dismissal or agreement with the employer,
+e. compensation for non-economic loss in the event of unfair dismissal with notice or wrongful summary dismissal, cf. the Working Environment Act § 15-12 and § 15-14, in so far as the compensation exceeds 1 1/2 times the National Insurance basic amount.
+@@ 36 § 5-11
+# Expense allowance
+(1) Expense allowance means payments that an employee receives to cover costs in connection with the performance of work.
+(2) An expense allowance is taxable in so far as it
+a. gives a surplus after costs in connection with the work have been covered, or
+b. covers private costs, even if the costs are deductible.
+(3) The rules on withholding of advance tax from expense allowances apply correspondingly in the tax assessment, cf. the Tax Payment Act § 5-8 third paragraph.
+(4) The Ministry may issue regulations to supplement the first paragraph.
+@@ 37 § 5-12
+# Benefits in kind
+(1) A benefit in kind means any economic advantage provided in a form other than cash, cheques and similar means of payment.
+(2) The value of benefits in kind is determined under § 5-3 unless otherwise specially provided.
+(3) In the case of wholly or partly free board and lodging, the advantage is set at the value determined for the calculation of withholding of advance tax under the Tax Payment Act § 5-8 second paragraph.
+(4) The advantage of a low-interest loan in an employment relationship is set at the difference between a standard interest rate and the actual interest rate of the loan. The Ministry sets the standard interest rate for use in calculating the advantage of a low-interest loan in an employment relationship. The advantage of a low-interest loan from an employer is not regarded as income when the loan – at the time it is given – does not exceed 3/5 of the basic amount in the National Insurance scheme and the repayment period is at most one year. The Ministry may issue regulations to supplement and implement this section.
+(5) The advantage of private use of electronic communications paid for by the employer is calculated under rates set by the Ministry. The Ministry may issue regulations to supplement and implement the first sentence.
+(6) The advantage of an employer's payment of premiums for a collective annuity is set at the individual member's share of the annual premium to the scheme. An advantage under the first sentence is not regarded as income when a deduction is given for the premium payment under §§ 6-45 and 6-72.
+(7) The Ministry shall issue regulations on the valuation of the advantage of free or low-cost housing at a place of service abroad and supplementary rules on the delimitation of the tax liability.
+@@ 38 § 5-13
+# In particular on private use of an employer's car
+(1) The advantage of private use of an employer's car is set at 30 per cent of the car's list price as new, up to an amount set by the Ministry in regulations, and 20 per cent of the list price in excess of that. For cars older than 3 years as at 1 January of the income year, only 75 per cent of the car's list price is taken into account. Payment for the use of the employer's car does not affect the determination of the advantage. The same applies correspondingly when the employee himself or herself covers car costs.
+(2) For private use of an employer's car that falls outside the standard rules, or where the list price is not proportionate to the advantage of the private use, the rules on withholding of advance tax apply correspondingly in the tax assessment, cf. the Tax Payment Act § 5-8 second paragraph.
+(3) The Ministry may issue regulations to supplement and implement this section. This includes that regulations may be issued on special rules for cars with particularly extensive occupational driving and for electric cars.
+@@ 39 § 5-14
+# In particular on options and shares acquired through options in employment relationships
+(1) For an advantage from an option, etc. in an employment relationship, the following applies:
+a. An advantage from the exercise or sale of a right to acquire or a right to sell a share or equity certificate in an employment relationship is regarded as an advantage gained from work under § 5-10. Both a right to acquire an existing share or equity certificate and a right to subscribe for a share or equity certificate in a later issue are regarded as such a right. This also applies if the right is connected with a claim or security. The advantage is determined as follows:
+1. On the exercise of a right to acquire a share or equity certificate, the advantage is set at the difference between the market value of the share or equity certificate and the exercise price, less the taxpayer's cost price for the right. On the exercise of a right to sell a share or equity certificate, the advantage is set at the difference between the exercise price and the market value of the share or equity certificate, less the cost price.
+2. On the sale of the right, the advantage is set at the difference between the sale price and the cost price. A transfer of such a right to a close associate is not regarded as a sale under this letter. Regarded as close associates are in all cases persons to whom the taxpayer is related by blood or marriage in the ascending or descending line, and in the first and second collateral line. Exercise by the close associate in relation to another person who is not a close associate is regarded as exercise or sale by the taxpayer.
+b. The Ministry shall issue regulations on the timing of and calculation of the taxable income of the individual year under letter a.
+c. The Ministry may issue regulations to supplement and implement taxation under this paragraph.
+(2) An advantage from an option in an employment relationship in a company in the start-up and growth phase, and the acquisition of shares on the exercise of such an option, is not regarded as an advantage gained from work. The input value of shares acquired on the exercise of such options is set at the sum of what the taxpayer has paid for the option and the share, plus any costs the taxpayer has had in connection with the acquisition of the option and the share. The Ministry shall issue regulations to supplement and implement this paragraph, including on further conditions relating to the company, the employee and the option.
+@@ 40 § 5-15
+# Tax-free income from work
+(1) The following are not regarded as income
+a. an employer's covering of costs of an employee representative's performance of his or her office in an employees' organisation,
+b. benefit paid to participants in labour market measures (tiltakspenger), etc. during participation in work-related measures under regulations issued pursuant to the Act on labour market services § 13,
+c. wages or other income that is exempt from taxation pursuant to a mutual agreement concluded pursuant to the Act on immunity and privileges for international organisations, etc.,
+d. remuneration to cover increased living costs that is paid to a Norwegian public official abroad. The Ministry may issue regulations on what shall be regarded as remuneration to cover costs as mentioned,
+e. the following benefits to seafarers, etc.:
+1. income on board ship in the form of
+- the value of free board and lodging on board, with the exception of free board on an installation on the continental shelf for an employee with total personal income of more than 600,000 kroner,
+- extra pay, compensation for personal effects and other remuneration in the event of shipwreck,
+- war risk supplement earned during voyages in a declared war zone,
+2. a benefit from Nortraship's Seamen's Fund and payment in accordance with the decision of the Storting of 27 April 1972 concerning Norwegian seamen who sailed for Nortraship in the period 1 July 1940 to 30 June 1945,
+f. the following benefits to persons performing compulsory service in the Armed Forces and compulsory civilian service: daily allowances, discharge allowance, education bonus of the same amount and dependants' supplement, etc. to persons performing compulsory service who are not employed, and to team leaders and crew in the Civil Defence under the public pay scale,
+g. remission of education loans in the Norwegian State Educational Loan Fund pursuant to the Act on education support § 10 third paragraph,
+h. the following compensation in and outside an employment relationship:
+1. compensation for permanent injury under the Compensatory Damages Act § 3-2 and compensation (redress) for damage of a non-economic nature under the same Act §§ 3-5 and 3-6
+2. compensation for permanent injury in the event of occupational injury under the National Insurance Act § 13-17,
+i. payment for work that is not income from an activity, when the amount is below the limit for the duty to provide information under regulations issued pursuant to the Tax Administration Act § 7-13, cf. § 7-2,
+j. The following income outside an employment relationship:
+1. artists' stipends granted by the Storting
+2. cultural prizes and prizes of honour awarded by the State, a county authority or a municipality
+3. scientific gifts of honour and rewards awarded through a university, university college, scientific fund and the like
+4. daily allowances paid under private sickness and accident insurance of up to 20 kroner per day
+5. contributions from a trade union to a wage earner
+6. the value of leisure-time work on one's own dwelling, cabin or building belonging to a housing cooperative association to earn one's own contribution in the association
+7. the value of one's own housekeeping and of crafts and handicraft work in the home for one's own needs,
+k. an advantage gained through the work of a person who caused harm for the person harmed, carried out under a written agreement concluded in mediation by the mediation service or under a youth plan or plan, cf. the National Mediation Service Act.
+l. an advantage from the renting of the Armed Forces' official housing.
+m. payments from the State's compensation and redress scheme for pioneer divers and payments from the compensation scheme for oil pioneers injured by chemicals.
+n. income from work of up to 10,000 kroner for children who at the end of the income year are 12 years old or younger.
+o. standardised compensation for loss of income for children under the Compensatory Damages Act § 3-2 a second paragraph.
+p. an employer's covering of the following additional costs for a taxpayer who stays away from home on account of the work:
+1. Expenses for board up to rates set by the Ministry or higher expenses for board if these are documented. Tax exemption is not given for the covering of board if food can be stored and prepared in the commuter dwelling.
+2. Documented expenses for lodging.
+3. Expenses for home visits under corresponding rules to those in the Taxation Act § 6-44. The upper limit on the amount does not apply to an employer's covering of actual documented expenses for visits by scheduled flight to a home within the EEA.
+The tax exemption does not apply to an employer's covering of expenses for board, lodging and home visits for an employee who is a commuter, and who receives the standard deduction for foreign employees or who is taxed under the special rules for foreign employees in the Taxation Act chapter 20.
+q. consideration and payments that the police and the Police Security Service make to sources, contacts and informants as part of the protected intelligence activity of the police and the security service.
+(2) The Ministry may decide that minor benefits in kind and other minor advantages shall be tax-free within set limits, and may in that connection set limits on amounts. The Ministry may also issue regulations on tax exemption for an employer's covering of the cost of kindergarten for employees' children. A benefit in the form of education in an employment relationship is tax-free under further rules issued by the Ministry. The Ministry may issue further rules and lay down conditions for security measures financed by an employer, etc. to be received tax-free. The Ministry may issue supplementary rules and set rates for tax-free benefits that may be received by employees who on account of the work must live away from home.
+@@ 41 § 5-16
+# Free housing for members of the Storting and the Government, etc.
+(1) The advantage of free housing for members of the Storting and the Government, state secretaries and political advisers in the ministries and at the Office of the Prime Minister is not regarded as income. The exemption applies only as long as the person has another dwelling that constitutes the place of residence under § 3-5. If this dwelling is let, the exemption applies only as long as the income is tax-free under § 7-2 first paragraph letter a.
+(2) The advantage of the Prime Minister's private use of the Prime Minister's official residence is not regarded as income.
+@@ 42 § 5-20
+# Advantage gained from capital
+(1) Advantage gained from capital covers, among other things, the return outside an activity on
+a. real property and movable property
+b. financial assets (means of payment, claims and securities, etc.)
+c. intangible rights (copyrights and patent rights, etc.)
+d. rights in capital as mentioned under a to c.
+The Ministry may issue regulations to supplement and implement this paragraph.
+(2) The following are regarded as advantage gained from capital
+a. the annual return on the savings part of a life insurance (endowment insurance) with a guaranteed return, for the policyholder,
+b. the return on the savings part of a life insurance (endowment insurance) with investment choice without a guaranteed return.
+c. a payment from agreements on individual saving for a pension, cf. § 6-47 first paragraph letter d. The payment of disability benefits from such agreements is nevertheless not regarded as capital income.
+The Ministry may issue regulations on the calculation of the return. This paragraph applies to life insurance (endowment insurance) in an insurance company domiciled in a state within the EEA.
+(3) The use of another person's assets free of charge is regarded as taxable income.
+@@ 43 § 5-21
+# Tax-free capital income
+(1) Consumer items such as clothes, household contents, private cars, pleasure boats and the like are not regarded as income-generating when they are used by the owner or the owner's family.
+(2) A payment from life insurance (endowment insurance) is not regarded as income, except
+a. in the case of payment from an insurance company domiciled in a state outside the EEA, or
+b. where the insurance has been taken out by an employer for the benefit of an employee, co-owner, shareholder or their closest family, cf. § 10-11 second paragraph, to the extent that these have not previously been taxed on premiums paid.
+c. where taxation takes place on payment under § 5-20 second paragraph.
+(3) The Ministry may decide that the return on deposit accounts with small amounts shall not be regarded as income, and may determine which amounts and how many accounts the exemption shall cover.
+(4) The Ministry may issue regulations to supplement and implement the provision in the second paragraph letter a.
+@@ 44 § 5-22
+# Taxation of interest income on loans from a personal taxpayer to companies, etc.
+(1) The provisions of this section apply to interest on loans from a personal taxpayer to a limited liability company, public limited liability company, equivalent company and association under § 10-1, a corresponding foreign company, and to a company assessed at partner level, cf. § 10-40. The provision does not apply to loans connected with bonds issued in series (mengdegjeldsbrev) that are traded in organised markets within six months of issue, and bank deposits. The tax liability under this section is in addition to the general tax liability for interest income, cf. § 5-20.
+(2) Interest income under the first paragraph is taxable for the recipient. Taxable income is set at interest actually accrued, which is reduced by the recipient's tax rate for general income before a deduction is made for the risk-free return. Taxable income under this provision shall be adjusted upwards by 1.72.
+(3) The Ministry may issue regulations to supplement and implement this section, and in that connection lay down further rules on the calculation of the risk-free return and taxable interest income.

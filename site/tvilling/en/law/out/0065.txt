@@ -1,0 +1,142 @@
+@@ 0 § 21-6
+# Write-down of subordinated loan capital
+(1) If an audited statement of financial position shows that a substantial part of the subordinated loan capital has been lost, the provisions of § 21-5 first paragraph and second paragraph first sentence apply correspondingly, unless the loan agreement does not give the undertaking the right to make such a write-down.
+(2) For subordinated loans that are raised after the Act has entered into force and have a term of more than five years, the subordinated loan capital may be written down under the rules in the first paragraph even if the loan agreement does not contain provisions on this, unless otherwise expressly provided in the consent to the raising of the loan.
+@@ 1 § 21-7
+# Scope
+(1) The provisions of §§ 21-7 to 21-20 apply to insurance undertakings, pension undertakings and holding undertakings that are not covered by § 20-1 first paragraph letter b.
+(2) The Ministry may in regulations lay down that the provisions of §§ 21-7 to 21-20 shall apply correspondingly also to a branch in Norway of an insurance undertaking or pension undertaking. In a decision on public administration of a branch as mentioned in the first sentence, more detailed rules may in such case be laid down, including exceptions from or the application of provisions of §§ 21-7 to 21-20.
+(3) The Ministry may in regulations lay down more detailed rules to supplement and implement the rules on public administration in §§ 21-7 to 21-16. Such regulations may depart from rules in §§ 21-7 to 21-16, the rules in the Bankruptcy Act and the Enforcement Act.
+@@ 2 § 21-8
+# Debt negotiations or bankruptcy
+Debt negotiations or bankruptcy under the Bankruptcy Act may not be opened in undertakings covered by § 21-7. The same applies to undertakings that are placed under public administration under § 21-11 second paragraph.
+@@ 3 § 21-9
+# Failing financial soundness
+(1) If the Financial Supervisory Authority has reason to assume:
+a. that an undertaking is not able to meet its obligations as they fall due,
+b. that an undertaking is not in a position to meet the applicable own funds requirements in accordance with an order from the Financial Supervisory Authority, or
+c. that an undertaking's assets and income taken together are not sufficient to cover the obligations in full,
+such notification as stated in the second paragraph shall be given immediately.
+(2) The Financial Supervisory Authority shall notify Norges Bank and the guarantee scheme that covers the undertaking.
+(3) The bodies that have received notification under the second paragraph shall give the Financial Supervisory Authority their assessment of whether the undertaking can be secured a sufficient financial basis for continued sound operation. If support is offered, an account shall be given of its nature and extent.
+@@ 4 § 21-10
+# Notification to the Ministry
+If the Financial Supervisory Authority assumes that the undertaking cannot be secured a financial basis for continued sound operation, this shall immediately be notified to the Ministry. The notification shall contain an assessment of whether the undertaking should be placed under public administration.
+@@ 5 § 21-11
+# Decision on public administration
+(1) If it must be assumed that the undertaking cannot cover its obligations as they fall due, and that the undertaking cannot be secured a sufficient financial basis for continued sound operation, the Ministry may make a decision that the undertaking be placed under public administration. The same applies if the undertaking is unable to meet the own funds requirements, unless consent is given for the undertaking temporarily to have lower own funds than prescribed. Before a decision is made, the board of the undertaking shall if possible be given an opportunity to make a statement. The provisions of § 21-2 apply correspondingly if the undertaking is not placed under public administration.
+(2) If the Ministry makes a decision that a holding undertaking in a financial group shall be placed under public administration, other undertakings that form part of the financial group may also be placed under public administration.
+(3) A decision on public administration shall be announced as soon as possible. The decision shall be notified to the Register of Business Enterprises and announced in the Brønnøysund Register Centre's electronic announcement publication. The decision shall also be registered in a central securities depository and registered with the registrar for the registration of title to real property.
+(4) After the decision on public administration has been made, the undertaking shall add to its business name: "Under public administration".
+@@ 6 § 21-12
+# Effects of a decision on public administration
+(1) When a decision on public administration has been made, the following effects arise:
+a. The undertaking's former governing bodies cease to function. The administration board takes over the authority vested in these bodies. The last functioning board shall nevertheless decide matters that cannot be postponed until the administration board has taken office.
+b. The members of the board and the auditor shall give the administration board all information about the undertaking's position and activities.
+c. The undertaking may not take on new commitments or increase earlier commitments without the approval of the Financial Supervisory Authority.
+d. Payment to creditors may not take place without the approval of the Financial Supervisory Authority.
+e. The Creditors' Recovery Act and the Financial Collateral Act apply correspondingly. The reference date is the day of the decision to place the undertaking under administration.
+f. Creditors with claims that arose before the decision on public administration may not levy execution or in any other way obtain security for such claims in assets belonging to the undertaking.
+(2) Obligations that have arisen during the administration shall be regarded as preferential debts of the estate. The same applies to remuneration to an auditor for assignments carried out pursuant to § 21-3 second paragraph.
+(3) The Ministry may give the administration board permission to call upon the undertaking's creditors by a preclusive notice to creditors. The notice may not include tax claims. The time limit and the manner of announcement are laid down in the permission.
+@@ 7 § 21-13
+# Administration board and auditor
+(1) The administration board shall consist of at least three members with personal deputies appointed by the Financial Supervisory Authority. The chair shall as a rule be an advocate.
+(2) The Financial Supervisory Authority appoints one or more auditors.
+(3) The Financial Supervisory Authority lays down rules for the work of the administration board and the auditor and determines their remuneration. The Financial Supervisory Authority may revoke the appointment of board members and auditors.
+@@ 8 § 21-14
+# Tasks and powers of the administration board and the auditor
+(1) The administration board shall as quickly as possible seek to find arrangements that enable the undertaking's activities to be carried on with a sufficient financial basis, or seek to have the undertaking merged with, or its activities transferred to, other financial institutions, or carry out the winding-up of the undertaking.
+(2) The administration board shall as soon as possible draw up internal guidelines for the operation of the undertaking. The board shall ensure that a creditors' committee is set up with which it can consult, and may engage experts to assist in the administration of the estate.
+(3) Decisions of material importance to the undertaking shall be approved by the Financial Supervisory Authority before they are implemented.
+(4) The administration board shall, within three months after it has been appointed, give the Financial Supervisory Authority an assessment of the undertaking's position and present a plan for the board's further work. The Financial Supervisory Authority may extend the time limit.
+(5) The auditor shall audit the financial institution's conduct of business and prepare an auditor's report.
+@@ 9 § 21-15
+# Release from administration
+(1) If the administration board finds that there is a sufficient financial basis for continued sound operation, the board shall propose that the Ministry make a decision that the undertaking shall be released from administration.
+(2) The proposal may be based on claims being reduced to the extent that it is assumed that there is no cover for them, and on dates being set for payment to creditors. A proposal for the reduction of claims, including claims relating to subordinated loan capital, shall be drawn up in accordance with the Creditors' Recovery Act and § 20-32. The proposal shall contain provisions on the payment of interest on claims that are covered.
+(3) The Ministry may make a decision that the undertaking shall be released from administration. The decision may provide that claims, including claims for interest, shall be reduced to the extent that it is assumed that there is no cover for them, and may set dates for payment to creditors. The Ministry may decide that funds shall be set aside to secure corresponding cover of disputed claims. Disputed claims are examined by the district court.
+(4) The administration board shall ensure that new officers are elected before the undertaking is released from administration. The administration board functions until the new election has taken place. The Financial Supervisory Authority issues the necessary transitional rules.
+(5) A decision that an undertaking shall be released from administration, and the conditions for this, shall be notified and announced as provided in § 21-11 third paragraph.
+@@ 10 § 21-16
+# Winding-up
+(1) If, within one year after an undertaking has been placed under administration, it is not likely that the undertaking can in the near future be released from administration, be merged with one or more other financial institutions or have its activities taken over by one or more other financial institutions, the administration board shall wind up the undertaking's activities and carry out settlement with the creditors. The Ministry may set a different time limit.
+(2) In the settlement of the estate and winding-up, the rules in the Bankruptcy Act chapter VIII et seq. apply correspondingly as far as they are appropriate. The Financial Supervisory Authority makes the decisions that are to be made pursuant to the Bankruptcy Act, with the exception of the examination of claims, which is carried out by the district court.
+(3) When the winding-up has been completed, the board presents final accounts with a proposal for distribution for approval by the Financial Supervisory Authority, which orders that they be announced, and sends notification to the Register of Business Enterprises that the undertaking shall be deleted from the register.
+@@ 11 § 21-17
+# Scope
+The provisions of §§ 21-17 to 21-20 apply to insurance undertakings and pension undertakings. For pension undertakings, the provisions of §§ 21-17 to 21-20 also apply to pension agreements that are not based on an insurance contract.
+@@ 12 § 21-18
+# Insurance obligations
+(1) After a decision on public administration has been made, the insurance undertaking may not write new insurance policies or renew insurance policies. When special reasons so indicate, the Financial Supervisory Authority may nevertheless permit this to be done.
+(2) When an insurance undertaking is under public administration, claims arising from an insurance contract relating to direct insurance, including interest, shall be covered before other claims, except preferential claims against the estate.
+(3) The priority of life insurance claims applies to a total amount at least corresponding to the value of the technical provisions in the undertaking.
+@@ 13 § 21-19
+# Termination of non-life insurance policies and certain life insurance policies
+(1) Three months after a decision on public administration has been made, all non-life insurance policies cease to apply. The administration board shall, as early as possible and to the extent possible, give the policyholders, the insured persons and others with financial interests connected with the insurance cover written notice of when the insurance terminates. Notice may be sent by means of electronic communication if the person concerned has expressly accepted this.
+(2) Claims arising from an insurance contract on direct insurance, and which arise in the period between the decision on public administration and the time of termination of the insurance contract, are entitled to cover under the rules in § 21-18 second paragraph.
+(3) A refund of premium paid in advance (return premium) for the time after the insurance policies terminate may not be claimed for amounts below a limit laid down by the Ministry.
+(4) The provisions of this section apply correspondingly to risk insurance policies that give a right to payment as a result of the insured person's death or disability.
+@@ 14 § 21-20
+# Disposal of a life insurance portfolio
+(1) On the winding-up of a life insurance undertaking, the administration board shall attempt to have the entire insurance portfolio taken over by one or more life insurance undertakings. The administration board shall prepare an account of the offers that have been considered by the administration board. If the transfer agreement will entail a reduction of the sums insured, this shall be stated. The same applies if the transfer agreement will entail that paid-up policies are converted into paid-up policies with investment choice.
+(2) The accounts and the proposed transfer agreement shall be announced in Norsk Lysingsblad, in the newspaper or newspapers in which the decision on public administration was announced, and in other newspapers that the Financial Supervisory Authority may decide. The administration board shall in addition send the announcement to all policyholders and insured persons whose place of residence is known. The announcement may be sent by means of electronic communication if the policyholder or the insured person has expressly accepted this. In the announcement, all policyholders and insured persons shall be notified that they must give notice within a time limit if they wish to object to the transfer. If, by the expiry of the time limit, no objection to the transfer has been received from at least one fifth of the policyholders and insured persons to whom the announcement has been sent, the administration board shall, with the consent of the Financial Supervisory Authority, enter into the agreement on transfer. The transfer entails that the obligations under the insurance contracts pass to the undertaking taking over.
+(3) If it does not prove possible to transfer the insurance portfolio, the Ministry shall determine a final reduction of the sums insured in accordance with the settlement carried out and convene a general meeting of policyholders for the formation of a mutual undertaking. The general meeting is convened with two months' notice. The notice of the meeting is announced and sent out as mentioned in the second paragraph.
+(4) The general meeting adopts articles of association by a simple majority and elects the board and other officers of the undertaking. The board shall send a report to the Ministry with an application for a licence.
+@@ 15 § 22-1
+# Penalties
+Any person who intentionally or negligently contravenes this Act or a provision or order issued pursuant to the Act shall be punished by fines, or in particularly aggravating circumstances by imprisonment for up to 1 year, if the matter does not fall under any stricter penal provision.
+@@ 16 § 22-2
+# Orders and coercive measures
+(1) The Ministry may order that circumstances in contravention of this Act or a provision issued pursuant to the Act shall cease. The Ministry may set a time limit for the circumstances to be brought into conformity with the order.
+(2) The Ministry may impose on any person who does not comply with an order under the first paragraph a coercive fine payable to the state. The coercive fine may be imposed in the form of a single fine or a running fine. The Ministry may in regulations issue more detailed rules on the determination of a coercive fine, including the size of the fine.
+(3) An ownership interest acquired in contravention of rules on ownership control shall immediately be sold by forced sale. The same applies if a permit has been revoked under § 6-4 fifth paragraph. The Enforcement Act § 10-6, cf. § 8-16, does not apply. Voting rights may not be exercised for such ownership interests. If the Ministry has reason to assume that an owner of a qualifying holding in a financial institution displays or will display conduct that will be contrary to sound and prudent management of the financial institution, the Ministry may make a decision on an order or prohibition under the rules in the first and second paragraphs, including that voting rights may not be exercised for the ownership interests.
+@@ 17 § 22-2a
+# Administrative measures against holding undertakings in financial groups
+@@ 18 § 22-3
+# Duty to provide information
+Any person who has an ownership interest in a financial institution or a parent company in a financial group is obliged, at the request of the Financial Supervisory Authority, to provide information that is necessary for carrying out the supervision of and compliance with this Act.
+@@ 19 § 22-4
+# Administrative fine for contravention of rules on the audit committee and the election of an auditor
+(1) The Financial Supervisory Authority may impose an administrative fine on a financial institution for breach of the following provisions:
+a. §§ 8-18 and 8-19 and the provisions of the Audit Regulation, cf. the Auditors Act § 12-1, on the tasks of the audit committee
+b. the Audit Regulation, cf. the Auditors Act § 12-1, Article 16 on the election of an auditor
+c. the Audit Regulation, cf. the Auditors Act § 12-1, Article 17 on the duration of the audit engagement.
+(2) An administrative fine may be set of up to 10 million kroner, or up to 2 per cent of the total annual turnover according to the most recently approved annual accounts. For a parent company or a subsidiary of a parent company that is required to prepare consolidated accounts under Directive 2013/34/EU, the relevant total turnover shall be the total annual turnover, or corresponding income under relevant accounting directives, according to the most recently approved consolidated accounts.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 20 § 22-5
+# Factors in decisions on an administrative fine
+In deciding whether an administrative fine shall be imposed and in determining the amount of an administrative fine, account may be taken of, among other things
+a. the gravity and duration of the contravention
+b. the financial strength of the contravener, in particular total turnover or annual income and assets
+c. the size of the gain obtained or loss avoided through the contravention
+d. losses inflicted on third parties as a result of the contravention
+e. the degree to which the contravener has cooperated with the Financial Supervisory Authority
+f. previous contraventions.
+@@ 21 § 22-6
+# Limitation, etc.
+(1) The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The limitation period is interrupted by the Financial Supervisory Authority sending advance notice or making a decision.
+(2) The Ministry may lay down regulations on interest on late payment of an administrative fine and more detailed provisions on limitation.
+@@ 22 § 22-7
+# Duty of confidentiality of the Financial Supervisory Authority, etc.
+(1) Any person who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons regarding the identity of persons who have given reports, tips or similar information about contraventions of the Act and associated regulations, and regarding other information that may make the identity known, unless use of the information is necessary as part of further investigations of the contravention or subsequent legal proceedings in the case. The duty of confidentiality under the first sentence also applies to the identity of the natural person to whom the information relates. The duty of confidentiality under the first and second sentences also applies towards the parties to the case and their representatives.
+(2) Any person who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons regarding information that concerns sanctions and other measures connected with contravention of rules in this Act, or regulations issued pursuant to the Act, if publication of the information may create serious unrest in the financial markets or inflict disproportionately great harm on the parties affected. The Public Administration Act § 13 and §§ 13 b to 13 e do not apply to information as mentioned in the first sentence.
+(3) The Ministry may in regulations issue rules that supplement the provisions of this section.
+@@ 23 § 22-9
+# Prohibition against holding a management function
+@@ 24 § 23-1
+# Commencement
+The Act applies from the time decided by the King. The King may bring the individual provisions of the Act into force at different times.
+@@ 25 § 23-2
+# Transitional provisions
+(1) Financial institutions that carry on activities covered by this Act when it enters into force must meet the requirements of the Act within one year after commencement, unless otherwise laid down in transitional rules issued pursuant to this provision.
+(2) Regulations issued pursuant to the Act of 24 May 1961 no. 1 on savings banks, the Act of 24 May 1961 no. 2 on commercial banks and the Act of 10 June 1988 no. 40 on financing activities and financial institutions also apply after this Act has entered into force.
+(3) The Ministry may issue transitional rules.
+@@ 26 § 23-3
+# Repeal and amendment of other Acts
+From the time the Act enters into force, the following amendments are made to other Acts: – – –
+3. The Act of 24 May 1961 no. 1 on savings banks is repealed.
+4. The Act of 24 May 1961 no. 2 on commercial banks is repealed.
+5. The Act of 10 June 1988 no. 40 on financing activities and financial institutions is repealed.
+6. The Act of 6 December 1996 no. 75 on guarantee schemes for banks, the guarantee schemes of insurance companies and public administration, etc. of financial institutions is repealed.
+– – –

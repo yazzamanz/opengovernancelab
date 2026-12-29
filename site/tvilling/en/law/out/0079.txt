@@ -1,0 +1,281 @@
+@@ 0 heading
+Management arrangement for the State's direct financial interest
+@@ 1 heading
+Commencement and amendment of Acts
+@@ 2 heading
+Exploration licence
+@@ 3 heading
+Production licence, etc.
+@@ 4 heading
+Production, etc. of petroleum
+@@ 5 heading
+Cessation of the petroleum activities
+@@ 6 heading
+Registration and charging
+@@ 7 heading
+Liability for pollution damage
+@@ 8 heading
+Special rules on compensation to Norwegian fishermen
+@@ 9 heading
+Special requirements for safety
+@@ 10 § 1-1
+# The right to subsea petroleum deposits and resource management
+The Norwegian State has the right of ownership to subsea petroleum deposits and the exclusive right to resource management.
+@@ 11 § 1-2
+# The resource management
+The resource management is carried out by the King in accordance with the provisions of this Act and decisions made by the Storting.
+The petroleum resources shall be managed in a long-term perspective so that they benefit Norwegian society as a whole. In this, the resource management shall provide the country with revenues and contribute to ensuring welfare, employment and a better environment and to strengthening Norwegian business and industrial development, while at the same time taking necessary account of regional policy interests and other activity.
+@@ 12 § 1-3
+# Requirement of a licence, etc.
+No one other than the State may conduct petroleum activities without the licences, approvals and consents required pursuant to this Act. The other provisions of the Act and the regulations issued pursuant to it apply to such activities as far as they are appropriate.
+@@ 13 § 1-4
+# Scope
+The Act applies to petroleum activities connected with subsea petroleum deposits subject to Norwegian jurisdiction. The Act also applies to petroleum activities inside and outside the realm and the Norwegian continental shelf when this follows from international law or from an agreement with a foreign state.
+The Act applies to utilisation of produced petroleum which takes place on Norwegian land territory or seabed subject to private ownership only when such utilisation is necessary for, or constitutes an integrated part of, production or transport of petroleum.
+When a pipeline in Norwegian internal waters, in Norwegian territorial waters or on the continental shelf starts in an area outside Norwegian jurisdiction, the King may, to the extent that it follows from international law, decide which rules in this Act shall apply to such a pipeline with associated equipment.
+Liability for pollution damage under chapter 7 and damage resulting from pollution and waste under chapter 8 are governed by the special rules laid down there.
+The Act does not apply to Svalbard, including its internal waters and territorial waters.
+The King may by regulations give more detailed rules to supplement and delimit the provisions of this section, including on which utilisation is considered necessary for, or constitutes an integrated part of, production or transport of petroleum as mentioned in the second paragraph. In cases of doubt, the King may decide whether or not a facility or an activity is covered by the Act.
+@@ 14 § 1-5
+# Other Norwegian law
+Norwegian law other than this Act, including provisions on a licence, consent or approval required under the legislation, also applies to petroleum activities. This applies unless otherwise follows from an Act, a provision issued by the King, international law or an agreement with a foreign state.
+Other Norwegian law nevertheless does not apply to mobile facilities under a foreign flag other than those that are permanently placed, unless otherwise laid down by an Act or by a decision of the King in Council.
+@@ 15 § 1-6
+# Definitions
+In this Act the following definitions apply:
+a. petroleum, all liquid and gaseous hydrocarbons existing in their natural state in the subsoil, as well as other substances produced in connection with such hydrocarbons.
+b. petroleum deposit, an accumulation of petroleum in a geological unit, delimited by rock types at structural or stratigraphic boundaries, by the contact surface between petroleum and water in the formation, or by a combination of these, so that the petroleum covered is everywhere in pressure communication through liquid or gas. In cases of doubt, the Ministry decides what shall be considered to be a petroleum deposit.
+c. petroleum activities, all activities connected with subsea petroleum deposits, including exploration, exploration drilling, production, transport, utilisation and cessation, as well as planning of such activities, but nevertheless not transport of petroleum in bulk by ship.
+d. facility, installation, plant and other equipment for petroleum activities, but nevertheless not supply and support vessels or ships that transport petroleum in bulk. Facility also includes pipeline and cable unless otherwise provided.
+e. exploration, geological, petrophysical, geophysical, geochemical and geotechnical activities, including shallow drilling, as well as operation and use of a facility to the extent that it is used for exploration.
+f. exploration drilling, drilling of wildcat and appraisal wells, as well as operation and use of a facility to the extent that it is used for exploration drilling.
+g. production, the production of petroleum, including drilling of production wells, injection, improved recovery, treatment and storage of petroleum for transport, and offtake of petroleum for transport by ship, as well as construction, placing, operation and use of a facility for production.
+h. transport, shipment of petroleum by pipeline as well as construction, placing, operation and use of a facility for transport.
+i. utilisation, cooling to liquefy gas, refining and petrochemical activity, generation and transmission of electric power and other use of produced petroleum, storage of petroleum, as well as construction, placing, operation and use of a facility for utilisation.
+j. licensee, a natural or legal person, or several such persons, holding a licence for exploration, production, transport or utilisation under this Act or earlier legislation. If a licence has been granted to several such persons jointly, the term licensee may include both the licensees collectively and the individual participant.
+k. operator, the one who on behalf of the licensee is in charge of the day-to-day management of the petroleum activities.
+l. the continental shelf, Norway's continental shelf as laid down in Act of 18 June 2021 no. 89.
+m. Upstream gas pipeline network, any gas pipeline or any gas pipeline network that is operated or established within the framework of an oil or gas production project, or that is used to convey natural gas from one or more production plants of this type to a processing plant, a terminal or a final landing terminal. Those parts of such networks and plants that are used for local production activities at a deposit where the natural gas is produced are not considered to be an upstream gas pipeline network.
+n. Natural gas undertaking, any natural or legal person that carries out at least one of the following functions: production, transmission, distribution, supply, purchase or storage of natural gas, including liquefied natural gas (LNG), and that is responsible for the commercial and technical tasks or maintenance related to these functions, with the exception of final customers,
+o. eligible customers, all customers domiciled in an EEA state, except household customers. From and including 1 July 2007, all customers.
+@@ 16 § 2-1
+# Granting of exploration licence, etc.
+After an area has been opened pursuant to § 3-1, the Ministry may grant a legal person a licence to explore for petroleum in limited areas of the seabed or in its subsoil. An exploration licence may also be granted to a natural person domiciled in an EEA state.
+The exploration licence gives the right to explore for petroleum. It does not give an exclusive right to exploration in the areas mentioned in the licence, nor any preferential right when a production licence is granted. A production licence may be granted to others, or a licence may be given under § 4-3, in areas covered by exploration licences, without liability being capable of being asserted or a refund of fees paid being capable of being claimed.
+An exploration licence is granted for 3 calendar years unless another duration is laid down.
+The Ministry may give a licensee holding an exploration licence consent to other explorations.
+The King may issue regulations on what an application for an exploration licence shall contain, what such a licence covers, the detailed conditions for the licence and on the fee that shall be paid.
+@@ 17 § 2-2
+# The area of an exploration licence
+The exploration licence shall state the area it covers. The exploration licence does not give the right to exploration in areas covered by production licences, unless the Ministry decides otherwise pursuant to § 3-11.
+@@ 18 § 3-1
+# Opening of new areas
+Before new areas are opened with a view to the granting of production licences, the various interests that apply in the area in question shall be weighed against each other. In this weighing, an assessment shall be made of the commercial and environmental effects of the petroleum activities and the possible danger of pollution, as well as the economic and social effects that the petroleum activities may have.
+The question of opening new areas shall be submitted to local authorities and to central interest organisations that may be assumed to have a particular interest in the matter.
+Furthermore, it shall be made known by public announcement which areas are planned to be opened for petroleum activities and the nature and extent of the activities concerned. Interested parties shall be given a time limit of at least 3 months to express their views.
+The Ministry decides which procedure shall be followed in the individual case.
+@@ 19 § 3-2
+# Division of the continental shelf
+The sea areas within the outer limit of the continental shelf are divided into blocks with a size of 15 minutes of latitude and 20 minutes of longitude, unless adjacent land areas, boundaries with the continental shelves of other states or other circumstances indicate otherwise.
+@@ 20 § 3-3
+# Production licence
+The King in Council may grant a production licence on further specified conditions. A production licence may cover one or more blocks or parts of blocks.
+A production licence may be granted to a legal person that is founded in accordance with Norwegian legislation and is registered in the Register of Business Enterprises, when nothing else follows from international agreements. A production licence may also be granted to a natural person domiciled in an EEA state.
+A production licence gives the exclusive right to exploration, exploration drilling and production of petroleum deposits in areas covered by the licence. The licensee becomes the owner of the petroleum that is produced.
+The King may set as a condition for the granting of a production licence that the licensees enter into agreements with specified content with each other.
+@@ 21 § 3-4
+# Agreements with a view to applying for a production licence
+Agreements on cooperation entered into with a view to applying for a production licence shall be submitted to the Ministry. The Ministry may require changes to such agreements.
+@@ 22 § 3-5
+# Announcement and granting
+Before a production licence is granted, the Ministry shall as a rule announce the area for which a production licence may be applied for.
+The announcement shall be published in the Norwegian Gazette (Norsk lysingsblad) and the Official Journal of the European Communities. The notice shall set a time limit for applications which shall not be shorter than 90 days, and it shall contain the information that the Ministry decides.
+The granting of a production licence shall take place on the basis of factual and objective criteria as well as the requirements and conditions stated in the notice. The King is not obliged to grant a production licence on the basis of the applications received.
+The King may grant a production licence without announcement. Before such granting takes place, the licensee of a production licence in adjacent areas shall be given an opportunity to apply for the granting of the area in question. It shall be announced in the Norwegian Gazette (Norsk lysingsblad) and the Official Journal of the European Communities which blocks are concerned.
+The King issues further regulations on what an application for a production licence shall contain and on payment of a processing fee.
+@@ 23 § 3-6
+# State participation
+The King may decide that the State shall participate in petroleum activities under this Act.
+@@ 24 § 3-7
+# Operator
+When a production licence is granted, the Ministry shall appoint or approve an operator.
+A change of operator shall be approved by the Ministry. When special reasons so indicate, the Ministry may make a change of operator.
+If the Ministry appoints or approves an operator that is not a licensee under the production licence, the provisions on the licensee's obligations laid down in or pursuant to this Act apply correspondingly to the operator unless otherwise expressly provided. An operator that is not a licensee under the production licence is nevertheless not liable under § 5-4 second paragraph.
+This provision applies correspondingly in relation to a specific licence for installation and operation of facilities under § 4-3.
+@@ 25 § 3-8
+# Work obligation
+The King may impose on the licensee a further specified work obligation for the area covered by the production licence.
+@@ 26 § 3-9
+# The duration of a production licence, etc.
+The production licence is granted for up to 10 years. If the production licence is granted for a shorter period, the Ministry may later extend the licence within the limit of 10 years.
+A licensee that has fulfilled the work obligation under § 3-8 and the conditions that otherwise apply to the individual production licence may demand that the production licence be extended beyond the period laid down pursuant to the first paragraph. The extension period shall be laid down in the individual production licence and shall as a main rule be up to 30 years, but may in special cases be up to 50 years.
+The King shall, when the licence is granted, lay down how large a part of the area of the production licence the licensee may demand an extension for under the second paragraph. The Ministry may, on application, consent to the licensee retaining more than the area laid down when the licence was granted under this provision.
+The King may issue regulations on how the areas relinquished under the third paragraph shall be delimited.
+The Ministry may, on application from the licensee, when special reasons so indicate, extend the production licence beyond the extension in the second paragraph. An application for extension must have been received no later than 5 years before the expiry of the production licence, unless the Ministry consents to or decides otherwise. The Ministry lays down the conditions for such special extension.
+@@ 27 § 3-10
+# Division of the area of a production licence
+The Ministry may, on application from the licensee, approve that a part of the area of the production licence be separated and issue a separate production licence for the separated area.
+The King may issue regulations on how the separated area shall be delimited.
+@@ 28 § 3-11
+# Right of others to explorations
+In special cases the Ministry may give others than the licensee the right to carry out explorations in an area covered by a production licence. The Ministry lays down which explorations may be carried out and the duration of the explorations.
+@@ 29 § 3-12
+# Right of others to place facilities, etc.
+The licensee may not object to others laying a pipeline, cable or line of another kind or placing other facilities on, in or above the area covered by the production licence. Such facilities must not cause unreasonable inconvenience to the licensee.
+The provision in the first paragraph applies correspondingly to necessary route and ground surveys prior to such placing. For basic surveying, the Act on property registration applies.
+@@ 30 § 3-13
+# Natural deposits other than petroleum deposits, etc.
+A production licence does not prevent others than the licensee from being given the right to carry out explorations for and extraction of natural deposits other than petroleum deposits, when this does not entail unreasonable inconvenience for the petroleum activities that the licensee conducts pursuant to the production licence. The same applies to scientific surveys.
+If other natural deposits have been discovered in an area covered by a production licence, and continued activity cannot take place without entailing unreasonable inconvenience for the petroleum activities that the licensee conducts pursuant to the production licence, the King decides which of the activities shall be postponed and, where relevant, to what extent. In the decision, account shall be taken of the kind of discovery made, investments made, the stage the activity has reached, the duration and extent of the activity and its economic and social significance, etc. seen in relation to the petroleum activities conducted pursuant to the production licence.
+Anyone whose activity is postponed may demand that the licence be extended for a period corresponding to the postponement. If the postponement concerns only a limited part of the activity that may be carried out under the licence, the Ministry may lay down a shorter period for the extension, decide that no extension shall be given or that an extension shall be given only for a part of the area to which the licence applies.
+If the postponement means that the work obligation under § 3-8 cannot be carried out within the time limit laid down, the time limit shall be extended to the extent necessary.
+If the petroleum activities are postponed, the area fee for the period the postponement lasts shall be waived or reduced at the discretion of the Ministry. A fee paid in advance shall not be repaid.
+If postponement under the second paragraph must be assumed to be of particularly long duration, the licence concerned may instead be revoked.
+The King may decide that the one permitted to maintain its activity wholly or partly shall refund costs incurred and, to a reasonable extent, cover other loss for the one who must postpone or restrict its activity.
+@@ 31 § 3-14
+# Relinquishment of areas
+The licensee may, in the period mentioned in § 3-9 first paragraph, relinquish parts of the area covered by the production licence with 3 months' notice. Thereafter, relinquishment of parts of the area may take place at the end of each calendar year, provided that notice of such relinquishment has been given at least 3 months in advance. The Ministry may require that the obligations following from the production licence and the conditions for it shall be fulfilled before relinquishment.
+The King may issue regulations on how the areas relinquished shall be delimited.
+@@ 32 § 3-15
+# Surrender of a production licence
+The licensee may, in the period mentioned in § 3-9 first paragraph, surrender the production licence in its entirety with 3 months' notice. Thereafter, surrender may take place at the end of each calendar year, provided that notice of surrender has been given at least 3 months in advance. The Ministry may require that the obligations following from the production licence and the conditions for it shall be fulfilled before surrender.
+@@ 33 § 4-1
+# Prudent production
+Production of petroleum shall take place in such a manner that as much as possible of the petroleum found in each individual petroleum deposit, or in several petroleum deposits together, is produced. The production shall take place in accordance with prudent technical and sound economic principles and in such a way that waste of petroleum or reservoir energy is avoided. To achieve this, the licensee shall continuously assess the production strategy and technical solutions and implement necessary measures.
+@@ 34 § 4-2
+# Plan for development and operation of petroleum deposits
+If the licensee decides to develop a petroleum deposit, the licensee shall submit to the Ministry for approval a plan for development and operation of the petroleum deposit.
+The plan shall contain a description of economic, resource-related, technical, safety-related, commercial and environmental aspects as well as information on how a facility may be disposed of on cessation of the petroleum activities. The plan shall also contain information on facilities for transport or utilisation covered by § 4-3. If a facility is to be placed on the territory, the plan shall in addition give information on which licences, etc. have been applied for under otherwise applicable legislation.
+The Ministry may, when special reasons so indicate, require the licensee to give a more detailed account of the environmental effects, the possible danger of pollution and the effects on other affected activities for a larger overall area.
+If development is planned in two or more stages, the plan shall as far as possible cover the entire development. The Ministry may limit the approval to apply to individual stages.
+Substantial contractual obligations must not be entered into, or construction work be started, before the plan for development and operation has been approved, unless the Ministry consents to this.
+The Ministry may, on application from the licensee, waive the requirement of a plan for development and operation.
+The Ministry shall be notified of and approve any substantial deviation from or change in the assumptions for a submitted or approved plan and substantial changes to facilities. The Ministry may require that a new or amended plan be submitted for approval.
+@@ 35 § 4-3
+# Specific licence for installation and operation of facilities
+The Ministry may, on further specified conditions, give a specific licence for installation and operation of a facility when the right to installation and operation does not follow from an approved plan for development and operation pursuant to § 4-2.
+An application shall be submitted with a plan for construction, placing, operation and use of facilities as mentioned in the first paragraph, including offtake facilities, pipelines, liquefaction plants, plants for generation and transmission of electric energy and other facilities for transport or utilisation of petroleum.
+A licence may be given for a specified period, and may, on application from the licensee, be extended by the Ministry.
+The provisions of § 4-2, except the first and fifth paragraphs, apply correspondingly unless the Ministry decides otherwise.
+@@ 36 § 4-4
+# Determination of production schedule, etc.
+The Ministry shall, before or at the same time as approval is given pursuant to § 4-2 or a licence is given under § 4-3, approve the production schedule. A production schedule other than that which follows from § 4-1 may be laid down if the consideration of resource management or other significant social considerations so indicate.
+Burning of petroleum in excess of what is necessary for safety reasons for normal operation is not permitted unless the Ministry approves this.
+On application from the licensee, the Ministry lays down, for specified periods, the quantity that may at any time be produced, injected or cold vented. The application shall be submitted at the times and have such content as the Ministry decides. In laying this down, the Ministry shall base itself on the production schedule on which the development plan is based, unless new information on the deposit or other circumstances indicate otherwise.
+When weighty social considerations make it necessary, the King in Council may, for one or more petroleum deposits, lay down production schedules other than those laid down or approved pursuant to the first and third paragraphs, including ordering improved recovery. If the decision under this paragraph is to reduce production in relation to the production schedule laid down or approved, the Ministry shall to a reasonable extent seek to distribute the reduction proportionately among the petroleum deposits in question. In such distribution, particular account shall be taken of long-term agreements on the supply of gas and of petroleum deposits that lie partly on the continental shelf of another state.
+On application from the licensee, the Ministry may approve test production of a petroleum deposit. The duration, quantity and other conditions for such test production are laid down by the Ministry.
+The Ministry may order the licensee to prepare a report on field-related matters, including alternative schemes for production and, where relevant, injection, and the total recovery factor under different production schedules.
+@@ 37 § 4-5
+# Postponement of exploration drilling and development
+The Ministry may decide that exploration drilling or development of a deposit shall be postponed.
+The provisions on extension of the licence, extension of the time limit for carrying out the work obligation and payment of area fee during the postponement period in § 3-13 third, fourth and fifth paragraphs apply correspondingly.
+@@ 38 § 4-6
+# Preparation, start and continuation of production
+The Ministry may make a decision that production shall be prepared, started or continued, including that ongoing production shall be continued or increased, if it is profitable for society, necessary in order to be able to develop an efficient transport system or in order to be able to ensure efficient utilisation of facilities covered by §§ 4-2 and 4-3. Such a decision may also be made if it is efficient for reasons of reservoir technology, or desirable that two or more petroleum deposits be produced in connection with each other, or when other significant social considerations so indicate.
+If the decision under the first paragraph is that production shall be prepared or started, the licensee shall be given a time limit of two years to submit a plan under § 4-2 and a progress plan. If the decision is for continuation of production, the licensee shall be given a time limit of at least 6 months to submit a plan for the implementation.
+If the plan under the second paragraph is not submitted by the expiry of the time limit, or the licensee informs the Ministry that it will not prepare, start or continue production of the deposit, or the licensee without reasonable cause and despite an order does not take the necessary steps to implement the plan, the Ministry may implement measures to start or continue production, including revoking the production licence or parts of the area of the production licence as far as this is considered necessary for efficient production. The same applies if the licensee submits a plan that the Ministry does not find satisfactory, but nevertheless so that the licensee shall be given a time limit of at least 6 months to submit an amended plan.
+If the production licence is revoked pursuant to the third paragraph, the licensee's expenses for exploration and exploration drilling in connection with the deposit concerned shall be covered by the State.
+@@ 39 § 4-7
+# Coordinated petroleum activities
+If a petroleum deposit extends over several blocks that do not have the same licensee, or onto the continental shelf of another state, agreement shall be sought on the most efficient coordination of petroleum activities in connection with the petroleum deposit and on apportionment of the petroleum deposit. The same applies when, for several petroleum deposits, coordinated petroleum activities are clearly efficient.
+Agreements on coordinated exploration drilling shall be notified to the Ministry. Agreements on coordinated production, transport, utilisation and cessation of petroleum activities shall be submitted to the Ministry for approval. If agreement on such agreements is not reached within a reasonable time, the Ministry may decide how such coordinated petroleum activities shall take place, including apportion the deposit.
+@@ 40 § 4-8
+# Use of facilities by others
+The Ministry may decide that facilities covered by §§ 4-2 and 4-3 and owned or used by a licensee may be used by others if the consideration of efficient operation or social considerations so indicate, and the Ministry finds that such use is not to the unreasonable detriment of the licensee's own needs or of someone who has already been secured a right of use. Natural gas undertakings and eligible customers domiciled in an EEA state shall nevertheless have a right of access to upstream gas pipeline networks, including plants that provide associated technical services in connection with such access. The Ministry gives more detailed rules by regulations and may lay down conditions and issue orders for such access in the individual case.
+An agreement on use of facilities covered by § 4-2 and § 4-3 shall be submitted to the Ministry for approval unless the Ministry decides otherwise. The Ministry may, on approval of an agreement under the first sentence, or if agreement on such an agreement is not reached within a reasonable time, as well as on an order under the first paragraph, lay down tariffs and other conditions or later amend the conditions that have been agreed, approved or laid down, in order to ensure that projects are carried out on the basis of the consideration of resource management and that the owner of the facility is given a reasonable profit based on, among other things, investment and risk.
+The Ministry may, on corresponding conditions as mentioned in the first paragraph first sentence, decide that facilities may be used by others in connection with treatment, transport and storage of CO 2. The second paragraph applies correspondingly.
+@@ 41 § 4-9
+# Special operator responsibility for the overall operation of upstream gas pipeline networks, etc.
+The Ministry may appoint the one who shall have a special operator responsibility for the overall operation of upstream gas pipeline networks and associated plants, including make a change of operator when special reasons so indicate.
+The overall operation of upstream gas pipeline networks and associated plants shall take place in accordance with prudent technical and sound economic principles. The one who has the special operator responsibility as mentioned in the first paragraph shall act neutrally and without discrimination.
+The King may give more detailed rules on responsibility as mentioned in the first and second paragraphs, including decide that the one who shall have this responsibility shall also make decisions concerning access to upstream gas pipeline networks, and that this party may order owners and users of upstream gas pipeline networks and associated plants, and licensees of production licences where petroleum is produced, to adapt their activities. It shall be possible to issue such an order to ensure prudent resource management and efficient operation of the upstream gas pipeline network in question.
+The King may lay down that Act of 10 February 1967 on procedure in cases concerning the public administration shall not apply to the one who has a special operator responsibility under the first paragraph.
+@@ 42 § 4-10
+# Area fee, production fee, etc.
+For production licences, the licensee shall, after the expiry of the period laid down pursuant to § 3-9 first paragraph first sentence, pay a fee per km 2 (area fee).
+The licensee shall furthermore pay a fee calculated on the basis of the quantity and value of petroleum produced at the shipment point of the production area (production fee). For petroleum that is injected, exchanged or stored before delivery for landing or consumption, the production fee is calculated on the basis of the quantity and value at the shipment point for the original production area at the time when the petroleum is contractually delivered for landing or consumption. Production fee shall nevertheless not be paid for petroleum produced from deposits where the development plan is approved or the requirement of a plan for development and operation is waived after 1 January 1986.
+When a production licence is granted, a one-time fee (cash bonus) may be required and a fee may be laid down which shall be calculated on the basis of the size of the production (production bonus).
+The Ministry may, with 6 months' notice, decide that production fee shall wholly or partly be paid in the form of produced petroleum. In such cases the Ministry may require that the licensee shall ensure that such petroleum is transported, treated, stored and made available at prices, with priority and on other conditions that are not less favourable than those that apply to the licensee's petroleum from the production area concerned. The Ministry may, with 6 months' notice, decide that the fee shall again be paid in money.
+Petroleum that the State has the right to take out as production fee and the State's right to transport, treatment and storage of such petroleum may be transferred to others. Such transfer may not entail liability for the State for future obligations.
+The King may issue regulations on the size of the fees and bonuses mentioned in the first, second and third paragraphs and on the method of calculation, including provisions on the determination of the value that shall form the basis for the calculation, on measurement of petroleum, including for tax and fee purposes, and on information the licensee shall give on the production. The King may decide that fees as mentioned in the first and second paragraphs shall wholly or partly not be paid or that the duty to pay such fees shall be postponed.
+Claims for fees with the addition of interest and costs are a basis for enforcement of an execution lien.
+@@ 43 § 4-11
+# Landing of petroleum
+The King decides where and in what manner landing of petroleum shall take place.
+@@ 44 § 4-12
+# Delivery for national needs
+The King may decide that the licensee shall deliver from its production to cover national needs and arrange transport to Norway. The King may furthermore decide to whom such petroleum shall be delivered.
+For the petroleum delivered, a price shall be paid which is determined in the same manner as the price used as a basis in the calculation of production fee, with the addition of transport costs. For the transport, § 4-10 fourth paragraph applies correspondingly. If agreement is not reached on the other conditions for delivery, these are laid down by the Ministry.
+@@ 45 § 4-13
+# Delivery in the event of war, threat of war, etc.
+In the event of war, threat of war or other extraordinary crisis, the King may decide that the licensee shall make petroleum available to Norwegian authorities.
+The provisions of § 4-12 second paragraph apply correspondingly unless the special situation indicates otherwise. In such a situation the King determines the price with binding effect.
+@@ 46 § 5-1
+# Cessation plan
+The licensee shall submit a cessation plan to the Ministry before a licence under § 3-3 or § 4-3 expires or is surrendered, or the use of a facility finally ceases. The plan shall include proposals for continued production or shutdown of production and disposal of facilities. Such disposal may, among other things, be further use in the petroleum activities, other use, complete or partial removal or abandonment. The plan shall contain the information and assessments considered necessary to make a decision under § 5-3. The Ministry may require further information and assessments, or require a new or amended plan.
+Unless the Ministry consents to or decides otherwise, the time for submitting the cessation plan shall be five years at the earliest, but two years at the latest, before the use of a facility is assumed to finally cease. A corresponding time limit applies on expiry of a licence granted pursuant to §§ 3-3 and 4-3, provided that the licence expires before the use of the facility is assumed to finally cease.
+The Ministry may waive the requirement to submit a cessation plan.
+On revocation of a licence, the provisions of this section apply correspondingly as far as they are appropriate.
+@@ 47 § 5-2
+# Notification of cessation of use
+The licensee shall notify the Ministry of the time of cessation if the use of a facility is assumed to finally cease before the licence expires.
+@@ 48 § 5-3
+# Decision on disposal
+The Ministry shall make a decision on disposal and lay down a time limit for implementation of the decision. In the assessment on which the decision is based, weight shall be given, among other things, to technical, safety-related, environmental and economic aspects and to consideration for other users of the sea. The Ministry may lay down further conditions in connection with the decision.
+The licensee and the owner are obliged to ensure that a decision on disposal is implemented, unless the Ministry decides otherwise. The obligation to implement the disposal decision applies even if the disposal decision is made or shall be implemented after the expiry of the licence.
+If a licence or a share in a licence is transferred, cf. § 10-12 first paragraph, the transferring licensee shall have secondary financial liability towards the other licensees for the costs of implementing the decision on disposal. The transferring licensee shall also have secondary liability towards the State if expenses related to the Ministry's decision on measures, cf. the sixth paragraph, are not covered by a licensee or another responsible party. The financial liability under the first and second sentences is calculated on the basis of the size of the share transferred and is asserted against the transferring licensee after deduction of the tax value of the costs incurred in implementing the disposal decision. The obligations of the transferring licensee continue to exist on later transfers of the share or parts of it, but nevertheless so that a claim shall first be directed at the company that last transferred the share. The financial liability is limited to costs related to facilities, including wells, that existed at the time of transfer.
+If a facility has been transferred pursuant to § 10-12, the licensee and the owner are jointly obliged to ensure that a decision on disposal is implemented, unless the Ministry decides otherwise.
+If the decision is that the facility shall continue to be used in the petroleum activities or for other use, the licensee, the owner and the user are jointly obliged to ensure that future decisions on disposal are implemented, unless the Ministry decides otherwise.
+If a decision on disposal is not implemented within the time limit laid down, the Ministry may implement necessary measures on behalf of the licensee or another responsible party and for their account and risk. Expenses for such measures are a basis for enforcement of an execution lien.
+Use of a facility for anything other than petroleum activities, complete or partial removal or abandonment may not be decided under this Act for a facility on land or seabed subject to private ownership.
+@@ 49 § 5-4
+# Liability
+The one obliged to implement a disposal decision under § 5-3 is liable for damage or inconvenience caused intentionally or negligently in connection with disposal of the facility or implementation of the decision otherwise.
+If the decision is for abandonment, the licensee or the owner is liable for damage or inconvenience caused intentionally or negligently in connection with the abandoned facility, unless the Ministry decides otherwise.
+If there are several liable parties under the first or second paragraph, they are jointly and severally liable for financial obligations, unless the Ministry decides otherwise.
+On a decision for abandonment, it may be agreed between the licensees and the owners on the one side and the State on the other side that future maintenance and liability shall be taken over by the State in return for an agreed financial compensation.
+@@ 50 § 5-5
+# Encumbrances
+If the State requires a facility to be removed, the encumbrances on it lapse. The same applies if the State takes over the facility under § 5-6, but nevertheless so that rights of use established with the consent of the Ministry continue to exist.
+@@ 51 § 5-6
+# Takeover by the State
+The State has the right to take over the licensee's fixed facility when the licence expires, is surrendered or is revoked, or when the use of such facilities finally ceases.
+The King decides with binding effect whether and to what extent consideration shall be paid for the takeover.
+On takeover of a facility on land or seabed subject to private ownership, consideration is paid to the extent that this follows from otherwise applicable rules.
+If the State has given notice that it will use its right to take over fixed facilities, the takeover takes effect 6 months after the licence has expired or lapsed in another manner, or the use of the facility has finally ceased, unless otherwise agreed or the Ministry decides otherwise.
+On takeover by the State, the facility with associated equipment shall be in such condition as prudent maintenance for operational functioning would indicate. A dispute about this and, where relevant, about the compensation that shall be paid to the State for lack of maintenance is decided by judicial appraisal.
+@@ 52 § 6-1
+# Registration of licences
+The Ministry shall keep a register of all production licences, the Petroleum Register. The Ministry may by regulations decide that the register shall also include a licence as referred to in § 4-3.
+In the register, each licence is given its own page. The Ministry shall keep a journal of the documents to be registered. The Ministry may issue further regulations on how the journal and register shall be arranged and kept, on a duty of notification for the licensee on transfer and other changes concerning the licence and on the procedure otherwise for the registration. This may also include provisions on which fees may be charged.
+Act of 7 June 1935 no. 2 on registration of title, chapters 2 and 3, applies correspondingly as far as they are appropriate and nothing else follows from this Act or regulations issued pursuant to the Act.
+@@ 53 § 6-2
+# Charging of licences
+The Ministry may consent to the licensee charging the entire licence or to the individual licensee charging its share in it as part of the financing of the activities connected with the licence. In special cases the Ministry may consent to the financing including activities under a licence other than the one that is charged.
+When consent to charging is given under the first paragraph, the Ministry may give an undertaking that forced sale and forced use under Act of 26 June 1992 no. 86 on enforcement will be able to take place without the conditions of the licence being changed.
+A charge under this section is given legal protection by registration in the Petroleum Register.
+@@ 54 § 6-3
+# The extent of the charge, etc.
+When the entire licence is charged under § 6-2, the charge covers the rights that at any time follow from the licence as well as the chargor's other rights connected with activities carried out under the licence.
+The charge does not cover rights in facilities that are registered in another register of real rights or rights in facilities placed on land or seabed subject to private ownership.
+Nor does the charge cover rights in mobile construction machinery that may be charged under the Mortgages and Pledges Act § 3-8 or rights in other movable property that may be registered in another register of real rights. The rules in the Mortgages and Pledges Act § 3-4 and § 3-7 apply correspondingly as far as they are appropriate.
+When a share in a licence is charged under § 6-2, the charge covers the chargor's undivided share of the assets that at any time are connected with the licence as well as the chargor's other rights connected with activities carried out under the licence.
+@@ 55 § 6-4
+# The right of the chargee, etc.
+The Ministry shall give the chargee written notice of revocation or surrender of a licence or of a share in it, with information that the charge lapses if a forced sale is not petitioned for without undue delay. If a forced sale has been petitioned for in time, a new licence may not be granted in conflict with the right of the chargee.
+A charge as mentioned in the first paragraph may not be transferred or charged without the consent of the Ministry. Nor may it, without such consent, be subject to an execution lien, arrest or debt settlement proceedings or form part of the chargee's bankruptcy estate.
+@@ 56 § 7-1
+# Definition
+Pollution damage means damage or loss caused by pollution as a consequence of effusion or discharge of petroleum from a facility, including a well, and expenses for reasonable measures to avert or limit such damage or such loss, as well as damage or loss caused by such measures. Damage or loss suffered by a fisherman due to reduced fishing opportunities is also considered to be pollution damage.
+Ships used for stationary drilling are considered to be a facility. Ships used for storage of petroleum in connection with production plants are considered to be part of the facility. The same applies to ships for transport of petroleum during the time that loading from the facility is taking place.
+@@ 57 § 7-2
+# Scope and choice of law
+The provisions of this chapter apply to liability for pollution damage from a facility when the damage occurs in the realm or within the outer limits of the continental shelf or affects a Norwegian vessel, Norwegian fishing gear or a Norwegian facility in adjacent sea areas. As regards measures to avert or limit pollution damage, it is sufficient that damage may occur in such an area.
+The provisions of this chapter also apply to pollution damage from a facility used in petroleum activities under this Act when the damage occurs on land or in territorial waters belonging to a state that has acceded to the Environmental Protection Convention of 19 February 1974.
+The King may, notwithstanding the provisions of this Act, by agreement with a foreign state lay down rules on liability for pollution damage caused by petroleum activities under this Act. Such rules nevertheless do not limit the right to compensation under this Act as regards injured parties under Norwegian jurisdiction.
+@@ 58 § 7-3
+# The liable party and the extent of the liability
+The licensee is liable for pollution damage without regard to fault. The provisions on the licensee's liability apply correspondingly to an operator that is not a licensee when the Ministry has so decided when approving the operator status.
+If there are several licensees under the licence and one of them is operator, or the Ministry has made a decision under the first paragraph, claims for compensation shall first be directed at the operator. If any part of the compensation is not covered by the operator when due, it shall be covered by the licensees in proportion to their share in the licence. If anyone does not cover their share, this is distributed proportionately among the others.
+If it is proved that an unavoidable natural event, act of war, act of a public authority or similar force majeure has contributed to a considerable degree to the damage or its extent under circumstances beyond the control of the liable party, the liability may be reduced as far as is reasonable, with particular regard to the extent of the activity, the situation of the injured party and the insurance opportunities on both sides.
+In the case of pollution damage from a facility in an area outside the Norwegian continental shelf, the one who has a licence from the competent authority to conduct the activity with which the facility is connected is considered to be the licensee.

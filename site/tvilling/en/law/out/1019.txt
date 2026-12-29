@@ -1,0 +1,556 @@
+@@ 0
+The central, regional or local food safety authority conducts supervision and may make the decisions necessary to implement the provisions laid down in or pursuant to this Act, including prohibiting import, export and sale or ordering withdrawal from the market, isolation, killing, destruction, disposal, restrictions on movement and use, labelling or special treatment.
+@@ 1
+The Norwegian Railway Authority shall supervise compliance with the provisions of these Regulations and individual decisions made in accordance with them.
+@@ 2
+The Norwegian Food Safety Authority conducts supervision and may make the necessary individual decisions, cf. the Food Act § 23, to achieve compliance with provisions laid down in or pursuant to these Regulations, with the exception of § 13a to § 13d.
+@@ 3
+The Norwegian Directorate for Civil Protection conducts supervision and may make the necessary individual decisions in accordance with the Fire and Explosion Prevention Act § 37 to § 40 to achieve compliance with the provisions laid down in or pursuant to the Regulations § 13a second paragraph to § 13d.
+@@ 4
+(1) The Norwegian Directorate for Civil Protection, or the party authorised by the Norwegian Directorate for Civil Protection, supervises compliance with those parts of the Regulations that concern the physical and mechanical properties, fire and explosion properties and electrical and radioactive properties of toys.
+@@ 5
+(2) The Norwegian Environment Agency, or the party authorised by the Norwegian Environment Agency, supervises compliance with those parts of the Regulations that concern the chemical, hygienic, noise-emitting and biological properties of toys.
+@@ 6
+The county governor and the Norwegian Board of Health Supervision shall supervise the marketing of cosmetic procedures, cf. Act of 15 December 2017 no. 107 on state supervision of health and care services etc.
+@@ 7
+The environmental protection authorities or the party authorised by the Ministry monitor the state of the environment and supervise compliance with the provisions laid down in and pursuant to this Act.
+@@ 8
+The Board of Health Supervision in Rogaland (from 1 January 2012 the County Governor of Rogaland) is delegated authority to conduct supervision and make individual decisions in accordance with Act of 19 December 2003 no. 124 on food production and food safety and regulations issued pursuant to it, in respect of offshore petroleum enterprises.
+@@ 9
+The Norwegian Building Authority is the supervisory authority for products for construction works.
+@@ 10
+The Norwegian Board of Health Supervision has the overall professional supervision of child welfare activities in the individual municipalities and of child welfare institutions, municipal housing measures with round-the-clock staffing, centres for parents and children and care centres for unaccompanied minor asylum seekers, as well as of other state services and measures under this Act.
+@@ 11
+The county governor shall supervise that child welfare institutions, municipal housing measures with round-the-clock staffing, centres for parents and children and care centres for unaccompanied minor asylum seekers are run in accordance with this Act and regulations under the Act.
+@@ 12
+The Norwegian Labour Inspection Authority supervises compliance with the requirements in the first paragraph.
+@@ 13
+The Ministry supervises schools approved under this Act and shall in that connection have access to school premises and documentation.
+@@ 14
+The Norwegian Public Roads Administration supervises designated technical services and may withdraw the designation of a technical service for a period or permanently
+@@ 15
+The Civil Aviation Authority supervises the implementation of the provisions of the Working Environment Act in accordance with these Regulations.
+@@ 16
+The Norwegian Communications Authority supervises that requirements laid down in or pursuant to the Regulations are met.
+@@ 17
+The Ministry supervises compliance with the provisions of these Regulations.
+@@ 18
+The Ministry may delegate the authority to conduct supervision to other state bodies.
+@@ 19
+For a single occasion and in special cases, the Ministry may engage other experts to conduct supervision as mentioned in the first paragraph.
+@@ 20
+The undertaking shall implement preventive measures and routines to limit such risk and make it possible for the Financial Supervisory Authority to supervise the undertaking.
+@@ 21
+The Ministry supervises that the maintenance is adequate and may issue further rules on this.
+@@ 22
+The County Governor of Troms and Finnmark shall supervise the family counselling service in Svalbard, cf. the Family Counselling Offices Act § 3.
+@@ 23
+The Norwegian Digitalisation Agency conducts supervision under the Regulations.
+@@ 24
+The Norwegian Offshore Directorate supervises compliance with the provisions laid down in these Regulations or decisions made pursuant to them.
+@@ 25
+The Norwegian Data Protection Authority supervises the processing of personal data under § 9 third paragraph and § 10 third paragraph.
+@@ 26
+The Norwegian Media Authority supervises compliance with other provisions laid down in and pursuant to this Act.
+@@ 27
+The Norwegian Labour Inspection Authority supervises compliance with the duty to notify under § 1d.
+@@ 28
+The Norwegian Food Safety Authority conducts supervision and may make the decisions necessary to implement the provisions of these Regulations, cf. the Food Act § 23 and the Animal Protection Act § 23.
+@@ 29
+The Norwegian Agriculture Agency supervises that the conditions for permission for a reduced rate of customs duty are met.
+@@ 30
+(1) The Norwegian Coastal Administration supervises compliance with the provisions of these Regulations.
+@@ 31
+The Norwegian Board of Health Supervision and the county governor supervise and may make decisions concerning the health and care services' handling of all medical devices in the provision of health and care services, under Act of 15 December 2017 no. 107 on state supervision of health and care services etc.
+@@ 32
+The Norwegian Directorate for Civil Protection, or the party authorised by the Directorate, supervises and may make decisions concerning the handling by any public or private enterprise of electromedical equipment and electrical equipment for use in animal health services under Act of 24 May 1929 no. 4 on supervision of electrical installations and electrical equipment (the Electrical Supervision Act).
+@@ 33
+The Norwegian Medical Products Agency supervises and may make decisions concerning the health and care services' assembly of medical devices under § 13 and § 14 of these Regulations, cf. Act of 7 May 2020 no. 37 on medical devices.
+@@ 34
+The county governor shall have the overall supervision of the nursing services in the county and ensure that regulations and guidelines are followed.
+@@ 35
+The Ministry or the party it authorises shall supervise the storage site at least once a year until three years after closure, and thereafter every five years until the responsibility has been transferred to the State represented by the Ministry of Energy.
+@@ 36
+(3) The Financial Supervisory Authority is the national supervisory authority, cf. § 19-1, and has local supervisory authority under the Market Abuse Regulation Article 22.
+@@ 37
+(5) The Financial Supervisory Authority shall see to it that the investment firms it supervises have appropriate and clear guidelines and routines, in accordance with statute and provisions laid down pursuant to statute, for the assessment, management and control of risk and capital needs.
+@@ 38
+The Financial Supervisory Authority shall have access to and supervise documentation, including recordings of telephone conversations and storage of electronic communications, under § 9-16 no. 8 and § 9-17, made by a branch or tied agent established in Norway under § 9-34 first paragraph no. 2.
+@@ 39
+The Financial Supervisory Authority supervises branches of undertakings with their head office outside the EEA that have permission to provide investment services or carry on investment activities under § 9-36.
+@@ 40
+The Norwegian Communications Authority supervises the provisions of these Regulations, cf. the Electronic Communications Act § 15-1.
+@@ 41
+The Norwegian Food Safety Authority conducts supervision and may make the decisions necessary to achieve compliance with provisions laid down in these Regulations, cf. the Food Act § 23, § 24, § 25 and § 26 and the Animal Welfare Act § 30, § 32, § 33, § 34 and § 35.
+@@ 42
+The Norwegian Food Safety Authority conducts supervision and may make the necessary individual decisions, cf. the Cosmetics Act § 16, to achieve compliance with provisions laid down in or pursuant to these Regulations.
+@@ 43
+The Norwegian Maritime Authority supervises compliance with the duty to notify in § 9-3 and the duty to deliver in § 9-3a.
+@@ 44
+The Governor of Svalbard or the party authorised by the Ministry supervises compliance with the Regulations.
+@@ 45
+The Norwegian Food Safety Authority conducts supervision and may make the individual decisions necessary to implement the Regulations.
+@@ 46
+The Norwegian Food Safety Authority conducts supervision and may make the necessary decisions in accordance with the Food Act § 23 to § 26, for all the provisions of these Regulations.
+@@ 47
+The Norwegian Food Safety Authority conducts supervision and may make the decisions necessary to implement the provisions of these Regulations, cf. the Food Act § 23.
+@@ 48
+The Financial Supervisory Authority supervises the Norwegian Natural Perils Pool (Norsk naturskadepool) under the rules in the Financial Supervision Act.
+@@ 49
+The Norwegian Water Resources and Energy Directorate supervises compliance with provisions laid down in these Regulations.
+@@ 50
+The Norwegian Directorate of Health is responsible for supervising the sale of tobacco products and tobacco surrogates to consumers
+@@ 51
+The Norwegian Directorate of Health is responsible for supervising registered wholesalers of tobacco products and tobacco surrogates, and licence holders.
+@@ 52
+The Norwegian Public Roads Administration may supervise the training institution.
+@@ 53
+The Norwegian Directorate of Health conducts supervision and may make the decisions necessary to implement the provisions of these Regulations, cf. the Food Act § 23.
+@@ 54
+The Norwegian Medical Products Agency and the Norwegian Food Safety Authority supervise the sale of medicinal products under these Regulations.
+@@ 55
+The Norwegian Consumer Authority supervises advertising under rules laid down in:
+@@ 56
+The Norwegian Data Protection Authority supervises § 5A-4 third paragraph.
+@@ 57
+The Norwegian Media Authority supervises compliance with other provisions of the Broadcasting Act and the Regulations and provisions laid down pursuant to these.
+@@ 58
+The county governor supervises the municipality's and the county authority's fulfilment of duties imposed under § 11 first paragraph and in regulations issued pursuant to § 11 second paragraph.
+@@ 59
+(1) The Financial Supervisory Authority supervises, under the Financial Supervision Act, activities that proxy advisors carry on under this Act.
+@@ 60
+The county governor, through at least two representatives, shall conduct on-site supervision at asylum reception centres where unaccompanied minors live.
+@@ 61
+The Norwegian Water Resources and Energy Directorate supervises compliance with the provisions laid down in or pursuant to these Regulations.
+@@ 62
+The Norwegian Railway Authority conducts supervision under these Regulations.
+@@ 63
+(1) The Financial Supervisory Authority is the supervisory authority as mentioned in the Securitisation Regulation Article 29.
+@@ 64
+(4) The Financial Supervisory Authority supervises undertakings being wound up under the rules in this Act.
+@@ 65
+The Financial Supervisory Authority shall supervise financial foundations and their activities under the rules in the Financial Supervision Act.
+@@ 66
+(1) The Financial Supervisory Authority shall see to it that insurance undertakings it supervises have an appropriate system for risk management and internal control, adequate technical provisions to secure their insurance obligations, and own funds that are adequate in view of the risk and scope of the activities.
+@@ 67
+The main features of draft resolution plans under § 20-6 for systemically important undertakings where the Financial Supervisory Authority is the consolidating supervisor and a resolution college has been established for the undertaking shall be submitted to the Ministry both before the draft is sent to the resolution college for the first time and before the final resolution plan to be adopted is sent to the resolution college.
+@@ 68
+The Norwegian Food Safety Authority and the county governor supervise these Regulations.
+@@ 69
+The Financial Supervisory Authority supervises undertakings that have permission to carry on activities in the crypto-asset market under the Crypto-Assets Regulation Parts III, IV and V, as well as compliance with the rules laid down in or pursuant to this Act.
+@@ 70
+The Norwegian Directorate for Civil Protection and the Norwegian Ocean Industry Authority, or the party they authorise, conduct supervision under the Regulations and may within their areas of supervision make the decisions and set the conditions necessary to implement the provisions of the Regulations.
+@@ 71
+The Norwegian Board of Health Supervision and the county governor supervise, within their area of responsibility, compliance with the provisions of the Regulations, and make the necessary decisions authorised by the Health Supervision Act § 3, the Infection Control Act § 7-10a, the Specialist Health Services Act § 7-1 and the Municipal Health Services Act § 6-3.
+@@ 72
+The municipality supervises, within its area of responsibility, compliance with the provisions of the Regulations, and makes the necessary decisions authorised by the Infection Control Act and the Municipal Health Services Act chapter 4a.
+@@ 73
+The Norwegian Food Safety Authority supervises, within its area of responsibility, compliance with the provisions of the Regulations, and makes the necessary decisions authorised by the Animal Health Personnel Act and the Food Act.
+@@ 74
+The Norwegian Food Safety Authority conducts supervision and may make the individual decisions necessary to achieve compliance with the provisions laid down in these Regulations, cf. the Animal Welfare Act § 30.
+@@ 75
+The Norwegian Food Safety Authority supervises compliance with the provisions of these Regulations for chemicals that fall within the scope of the Food Act.
+@@ 76
+The Norwegian Environment Agency supervises compliance with the provisions of these Regulations for other chemicals.
+@@ 77
+The county governor has been given authority to supervise the health and care services and is then directly subordinate to the Norwegian Board of Health Supervision.
+@@ 78
+The Norwegian Board of Health Supervision has the overall professional supervision of the health and care services in the country and shall exercise authority in accordance with what is laid down in Acts and regulations.
+@@ 79
+The county governor shall supervise the health and care services and all health personnel and other personnel in the county who provide health and care services.
+@@ 80
+The county governor shall supervise whether the services are in accordance with what is laid down in Acts and regulations.
+@@ 81
+The Norwegian Food Safety Authority carries out measures, conducts supervision and makes the necessary individual decisions, cf. the Food Act § 23, to achieve compliance with provisions laid down in these Regulations.
+@@ 82
+The Norwegian Communications Authority supervises that the requirements in the Regulations are met, and may, among other things, obtain information and impose sanctions under the Electronic Communications Act chapter 15.
+@@ 83
+(1) The Norwegian Labour Inspection Authority supervises, within its area of authority, compliance with the duties under §§ 7-11, 7-12 and 7-15.
+@@ 84
+The Norwegian Data Protection Authority supervises health registries kept in the user-managed room scheme (brukerromsordningen), cf. the Health Registry Act § 26.
+@@ 85
+(1) The Civil Aviation Authority is the national supervisory authority under the Performance and Charging Regulation, cf. Regulations of 19 December 2014 no. 1846 on the establishment and implementation of the Single European Sky § 1 no. 11, cf. § 3, and Regulation (EC) No 550/2004 on the provision of air navigation services in the Single European Sky (the Service Provision Regulation) Article 2.
+@@ 86
+The Norwegian Food Safety Authority conducts supervision and may make the decisions necessary to implement the provisions laid down in these Regulations in accordance with the Food Act.
+@@ 87
+The Norwegian Board of Health Supervision shall, in accordance with the Health Supervision Act, supervise compliance with the provisions of the Act.
+@@ 88
+The Norwegian Data Protection Authority shall supervise that the processing of the health data and personal data derived from the material in a biobank takes place in line with the General Data Protection Regulation, the Personal Data Act and the Patient Records Act.
+@@ 89
+The Norwegian Coastal Administration supervises compliance with the duty to report in accordance with this chapter.
+@@ 90
+The Ministry is the supervisory authority and supervises that requirements for pharmacy activities in Acts and regulations are met.
+@@ 91
+(2) The Financial Supervision Act § 7 fourth to seventh paragraphs applies to employees of the Norwegian Consumer Authority and members of the Market Council to the extent that these may supervise activities as mentioned in the Financial Supervision Act § 1 first paragraph.
+@@ 92
+The Ministry supervises compliance with provisions laid down in or pursuant to the Energy Act.
+@@ 93
+The Norwegian Media Authority or the Media Appeals Board may make decisions under the first paragraph second sentence with interim effect if there are reasonable grounds to assume that there is a breach of provisions that the Norwegian Media Authority supervises under the Marketing Control Act § 47, and there is a risk of serious harm to the interests of consumers.
+@@ 94
+If an infringement of provisions that the Norwegian Media Authority supervises under the Marketing Control Act § 47 first paragraph entails a risk of serious harm to the interests of consumers, and there are no other effective means of stopping the infringement, the court may, on petition from the Norwegian Media Authority, order
+@@ 95
+The Norwegian Maritime Authority supervises compliance with the provisions of these Regulations.
+@@ 96
+The Norwegian Consumer Authority and the Market Council shall, out of consideration for consumers, supervise that traders comply with the provisions laid down in §§ 8 to 12.
+@@ 97
+The Norwegian Food Safety Authority conducts supervision and may make the decisions necessary to achieve compliance with provisions laid down in these Regulations, cf. the Food Act § 23, § 24, § 25 and § 26 and the Animal Welfare Act § 30, § 32, § 33, § 34, and § 35.
+@@ 98
+The Norwegian Environment Agency supervises compliance with the provisions laid down in or pursuant to these Regulations, cf. the Nature Diversity Act § 63 to § 65.
+@@ 99
+The Norwegian Environment Agency supervises compliance with the Regulations.
+@@ 100
+The Regulations apply to anyone whom the Norwegian Food Safety Authority supervises under Act of 19 December 2003 no. 124 on food production and food safety etc.
+@@ 101
+Enterprises or persons that the Norwegian Food Safety Authority supervises and that have an organisation number in accordance with Act of 3 June 1994 no. 15 on the Central Coordinating Register for Legal Entities shall, on request from the Norwegian Food Safety Authority, state:
+@@ 102
+Enterprises or persons that the Norwegian Food Safety Authority supervises and that do not have an organisation number in accordance with Act of 3 June 1994 no. 15 on the Central Coordinating Register for Legal Entities shall, on request from the Norwegian Food Safety Authority, state:
+@@ 103
+(1) The Norwegian Maritime Authority is the market surveillance authority and supervises compliance with the Regulations.
+@@ 104
+The Norwegian Consumer Authority supervises compliance with the provisions of the Act.
+@@ 105
+The Norwegian Agriculture Agency supervises that payments of grants are correct.
+@@ 106
+The Norwegian Food Safety Authority conducts supervision and makes the individual decisions necessary to implement these Regulations, including individual decisions on authorisation.
+@@ 107
+The Norwegian Directorate for Civil Protection conducts supervision under these Regulations.
+@@ 108
+The Norwegian Board of Health Supervision has the overall professional supervision of the centres.
+@@ 109
+The county governor shall supervise that the centres comply with the Child Welfare Act and regulations under the Act.
+@@ 110
+The county governor in the county where the institution is located is responsible for the supervision.
+@@ 111
+The county governor shall supervise each centre as often as circumstances indicate and at least every two years.
+@@ 112
+The customs authorities may conduct supervision in line with the provisions laid down pursuant to the Act when CBAM goods are brought to the Norwegian continental shelf or the Norwegian economic zone.
+@@ 113
+The Norwegian Directorate of Health supervises the ban on advertising.
+@@ 114
+The Norwegian Consumer Authority and the Market Council supervise and make decisions under the Marketing Control Act on acts covered by these Regulations.
+@@ 115
+The Norwegian Public Roads Administration shall supervise enterprises that carry out basic training and refresher training subject to approval in accordance with the Regulations.
+@@ 116
+The Financial Supervision Act § 7 fourth to seventh paragraphs applies to employees of the Norwegian Consumer Authority and members of the Market Council to the extent that these may supervise activities as mentioned in the Financial Supervision Act § 1 first paragraph.
+@@ 117
+The Norwegian Digitalisation Agency shall supervise compliance with the requirements in § 18, cf. § 41 on universal design of ICT and § 19 a second paragraph on the duty to issue a statement.
+@@ 118
+The Financial Supervisory Authority supervises compliance with the provisions of this Act and of regulations issued pursuant to this Act under the rules in the Financial Supervision Act.
+@@ 119
+(1) The Financial Supervisory Authority supervises undertakings that have permission to carry on activities in the crypto-asset market under the Crypto-Assets Regulation Parts III, IV and V, as well as compliance with the rules laid down in or pursuant to this Act.
+@@ 120
+The Norwegian Directorate for Civil Protection shall ensure that the Regulations are followed up, including conducting the necessary supervision.
+@@ 121
+The Norwegian Communications Authority supervises that the Regulations and permits under § 4 are complied with.
+@@ 122
+The Norwegian Agriculture Agency supervises that payment of price reduction grants is correct, and has access to all accounts, correspondence and records relating to the grant.
+@@ 123
+The Norwegian Directorate of Health supervises compliance with the requirements in these Regulations.
+@@ 124
+(1) The Supervisory Authority for Lawyers shall supervise that lawyers, associate lawyers, persons with a foreign licence to practise law who practise law on a permanent basis in Norway, law firms and organisations or units with organisation lawyers act in accordance with rules laid down in or pursuant to statute.
+@@ 125
+The Norwegian Food Safety Authority conducts supervision and may make the individual decisions necessary to achieve compliance with provisions laid down in or pursuant to this Act.
+@@ 126
+(1) The Norwegian Consumer Authority and the Market Council shall, out of consideration for consumers, supervise that the provisions laid down in or pursuant to this Act are complied with by a commercial service provider.
+@@ 127
+The county authority supervises and gives guidance on the implementation of and compliance with these Regulations.
+@@ 128
+The Norwegian Railway Authority conducts supervision under § 3, § 4 and § 5 of these Regulations.
+@@ 129
+The Norwegian Data Protection Authority supervises the Norwegian Patient Registry, cf. the Health Registry Act § 26 and the Personal Data Act § 20.
+@@ 130
+The Norwegian Food Safety Authority conducts supervision and may make the necessary individual decisions, cf. the Animal Welfare Act § 30 first paragraph, to achieve compliance with provisions laid down in or pursuant to these Regulations.
+@@ 131
+The Norwegian Medical Products Agency may make decisions under the preceding sentence with interim effect if there are reasonable grounds to assume that there is a breach of provisions that the Norwegian Medical Products Agency supervises under this chapter and there is a considerable health risk.
+@@ 132
+The Norwegian Labour Inspection Authority, the Norwegian Directorate for Civil Protection, the Norwegian Environment Agency and the Norwegian Ocean Industry Authority supervise compliance with these Regulations within their respective areas of authority.
+@@ 133
+(7) The Norwegian Labour Inspection Authority supervises compliance with the provisions of the first and second paragraphs.
+@@ 134
+The Norwegian Public Roads Administration supervises that tyre suppliers, tyre distributors and anyone else who displays tyres in classes C1, C2 and C3 at a point of sale or for distance selling meet the requirements listed in Art. 4, 5, 6, 7 and 8, cf. Annexes I, II, III, IV and VII to this Regulation, cf. § 1.
+@@ 135
+The Norwegian Medical Products Agency supervises the compliance of wholesalers of medicinal products with the provision.
+@@ 136
+The Norwegian Medical Products Agency supervises wholesalers and brokers of medicinal products and may in that connection require the production of the statements and information considered necessary for the supervision.
+@@ 137
+The Norwegian Labour Inspection Authority, the Petroleum Safety Authority and the Norwegian Directorate for Civil Protection, or the party they authorise, conduct supervision under the Regulations and may within their areas of supervision make the decisions and set the conditions necessary to implement the provisions of the Regulations.
+@@ 138
+(2) The Financial Supervisory Authority supervises compliance by agents of foreign payment institutions with the provisions of the first paragraph.
+@@ 139
+The Norwegian Board of Health Supervision has the overall professional supervision of the child welfare institutions.
+@@ 140
+The county governor shall supervise that child welfare institutions comply with the Child Welfare Act and regulations under the Act.
+@@ 141
+As part of the supervision, the county governor shall conduct on-site supervision at institutions as often as necessary, but at least twice every year.
+@@ 142
+The Norwegian Directorate for Civil Protection conducts supervision and may make decisions in accordance with the Fire and Explosion Prevention Act § 33 to § 40 to achieve compliance with the provisions of Regulation (EU) 2019/1009 on ammonium nitrate fertilisers of high nitrogen content that are to safeguard against the danger of fire and explosion, such as:
+@@ 143
+The Norwegian Food Safety Authority accordingly also conducts supervision and makes decisions to achieve compliance with provisions on ammonium nitrate fertilisers of high nitrogen content when this is done to safeguard considerations other than protection against the danger of fire and explosion.
+@@ 144
+The Norwegian Medical Products Agency supervises the collection, testing, processing, storage and distribution of blood and blood components for use in fractionation, as well as blood components for transfusion until these are released for use, and makes the necessary decisions, cf. Act of 4 December 1992 no. 132 on medicinal products § 28.
+@@ 145
+The Norwegian Board of Health Supervision supervises, within its area of responsibility, the collection, testing, processing, storage, distribution and issue of blood and blood components for use in fractionation, as well as blood components for transfusion until these are released for use, and blood components released for transfusion, and makes the necessary decisions, cf. Act of 15 December 2017 no. 107 on state supervision of health and care servi
+@@ 146
+The Norwegian Consumer Authority and the Market Council shall, out of consideration for consumers, supervise that traders comply with the provisions laid down in § 38 b, cf. § 38 c.
+@@ 147
+The Norwegian Public Roads Administration supervises enterprises that carry out work on alcohol interlocks and that they comply with these Regulations.
+@@ 148
+The Norwegian Food Safety Authority supervises such control bodies as are mentioned in Regulation (EU) 2018/848 Article 40.
+@@ 149
+The Norwegian Environment Agency is the supervisory authority for the Regulations and supervises compliance with the provisions of these Regulations and decisions made pursuant to the Regulations.
+@@ 150
+(1) The Norwegian Labour Inspection Authority supervises compliance with the provisions of these Regulations, and issues the orders and makes the individual decisions that are otherwise necessary for the implementation of the Regulations, cf. the Working Environment Act chapter 18.
+@@ 151
+The Civil Aviation Authority supervises operators of aircraft without a pilot on board.
+@@ 152
+The county governor shall supervise that the municipality meets the requirements in the Civil Protection Act § 14 and § 15 and provisions laid down pursuant to these.
+@@ 153
+The county governor (Fylkesmannen) shall supervise the municipalities' fulfilment of the requirements in the Civil Protection Act § 14 and § 15 and provisions laid down pursuant to these.
+@@ 154
+The Norwegian Labour Inspection Authority supervises compliance with the provisions of these Regulations.
+@@ 155
+The Norwegian Directorate for Civil Protection, or the party authorised by the Directorate, supervises compliance with the Regulations.
+@@ 156
+The municipality supervises compliance with the provisions of these Regulations.
+@@ 157
+The municipality may nevertheless not conduct supervision under these Regulations of
+@@ 158
+The Norwegian Directorate for Civil Protection supervises compliance with the provisions of these Regulations by enterprises that are subject to consent under § 17 and by military enterprises, including installations and stores.
+@@ 159
+The Directorate may, in addition to the municipality, supervise that persons and enterprises other than those subject to consent under § 17 comply with the provisions of these Regulations when
+@@ 160
+The municipalities shall supervise solariums as often as the need indicates.
+@@ 161
+The Ministry monitors the state of the environment and supervises compliance with the provisions laid down in and pursuant to the Act.
+@@ 162
+Supervision of debt collection activities carried on pursuant to a debt collection licence under § 5 is conducted by the Financial Supervisory Authority under the Financial Supervision Act.
+@@ 163
+The Civil Aviation Authority supervises compliance with § 31 and the FUA Regulation.
+@@ 164
+The Norwegian Public Roads Administration supervises that anyone who displays new passenger cars at a point of sale or for distance selling complies with the provisions on environmental labelling and environmental information as laid down in § 2 and in the provisions on promotional literature in § 5.
+@@ 165
+The Norwegian Public Roads Administration may also supervise manufacturers and importers of new passenger cars to see whether they comply with the provisions on promotional literature in § 5.
+@@ 166
+The Norwegian Food Safety Authority conducts supervision and makes decisions to implement the provisions laid down in and pursuant to these Regulations, including decisions on coercive fines under the Animal Welfare Act § 35 and the Food Act § 26.
+@@ 167
+The county governor conducts supervision and makes decisions to implement the provisions laid down in or pursuant to § 5 first paragraph, § 10 first paragraph, § 12 first paragraph first sentence and fourth paragraph, § 15 first and second paragraphs, § 15a, § 15b, § 16 fourth paragraph and fifth paragraph second sentence, § 17 second paragraph, § 34 third paragraph third sentence, § 40b to § 40 e, § 40g, § 40h, § 41 first paragraph letters a, b, e–h and k–l and sec
+@@ 168
+The Norwegian Directorate for Civil Protection, or the party authorised by the Directorate, and the Norwegian Ocean Industry Authority conduct supervision under the Regulations and may within their areas of supervision make the decisions and set the conditions necessary to implement the provisions of the Regulations.
+@@ 169
+The Norwegian Agriculture Agency supervises that statements of payments made or claims for payment are correct, and has access to all accounts, correspondence and records relating to the price equalisation scheme.
+@@ 170
+The Financial Supervisory Authority supervises debt collection activities under the rules in the Financial Supervision Act with regulations.
+@@ 171
+The Norwegian Medical Products Agency conducts repeated supervision of compliance with the provisions of these Regulations.
+@@ 172
+The Ministry supervises compliance with the provisions laid down in or pursuant to this Act by all who carry on petroleum activities covered by the Act.
+@@ 173
+The Norwegian Food Safety Authority conducts supervision and makes decisions to implement the provisions laid down in and pursuant to these Regulations in accordance with the Food Act § 23 on supervision and decisions, and may in this connection make decisions under § 24 on special disinfection and decontamination, § 25 on closure and suspension of activities and § 26 on coercive fines.
+@@ 174
+The Ministry, or the party authorised by the Ministry, supervises compliance with these Regulations.
+@@ 175
+The Norwegian Railway Authority is the supervisory authority under these Regulations.
+@@ 176
+Owing to the special nature of the objects, the Norwegian Radiation and Nuclear Safety Authority shall have the coordinating role in supervision and the exercise of authority in respect of objects requiring protection that are covered by Act of 12 May 1972 no. 28 on nuclear energy activities.
+@@ 177
+The Norwegian Agriculture Agency supervises that payments of grants are correct and has access to all accounts, correspondence and records relating to the grant.
+@@ 178
+(1) The Financial Supervisory Authority supervises occupational pension schemes.
+@@ 179
+The Norwegian Agriculture Agency supervises compliance with the Regulations.
+@@ 180
+The Norwegian Board of Health Supervision supervises medical and health research and the management of research biobanks.
+@@ 181
+The Norwegian Data Protection Authority supervises the use of health data under this Act in accordance with the General Data Protection Regulation and the Personal Data Act.
+@@ 182
+The Norwegian Food Safety Authority conducts supervision and makes the decisions necessary to implement the provisions laid down in and pursuant to these Regulations.
+@@ 183
+(1) The Financial Supervisory Authority supervises compliance with the provisions of this Act in accordance with the provisions of this Act and the Financial Supervision Act.
+@@ 184
+The county governor shall conduct supervision in consultation with the Governor of Svalbard.
+@@ 185
+The Civil Aviation Authority supervises the implementation of the Working Environment Act with associated regulations as regards the working environment of crew members.
+@@ 186
+The Norwegian Communications Authority supervises the implementation of the Regulations, with the exception of § 4-6 eighth paragraph, and may impose sanctions under the Electronic Communications Act chapter 15.
+@@ 187
+The rates shall be set so that the total fees over time do not exceed the actual expenses NVE has for case processing and supervision under the Act on electricity certificates and these Regulations.
+@@ 188
+The Norwegian Directorate for Civil Protection, the Norwegian Labour Inspection Authority, the Norwegian Environment Agency, the Norwegian Ocean Industry Authority and the Norwegian Industrial Safety Organisation conduct supervision under the Regulations and may, within their areas of supervision, make the decisions and set the conditions necessary to implement the Regulations.
+@@ 189
+(3) The county authority conducts the necessary supervision of compliance with the provisions on internal control laid down in or pursuant to this Act.
+@@ 190
+The Norwegian Energy Regulatory Authority supervises compliance with provisions laid down in or pursuant to these Regulations.
+@@ 191
+The Norwegian Environment Agency, or the party authorised by the Norwegian Environment Agency, supervises compliance with that part of the Regulations that concerns hygienic and chemical properties and chemical labelling.
+@@ 192
+The Norwegian Directorate for Civil Protection, or the party authorised by the Norwegian Directorate for Civil Protection, supervises compliance with that part of the Regulations that concerns physical and mechanical properties, fire and explosion properties and electrical and radioactive properties.
+@@ 193
+(1) The Financial Supervisory Authority supervises schemes for individual pension savings.
+@@ 194
+The National Police Directorate shall supervise the residential facility.
+@@ 195
+The Norwegian Food Safety Authority conducts supervision and may make the individual decisions necessary to achieve compliance with provisions laid down in or pursuant to these Regulations under the Animal Welfare Act § 30.
+@@ 196
+The Norwegian Medical Products Agency supervises compliance with the provisions of these Regulations.
+@@ 197
+The Norwegian Board of Health Supervision supervises the health services provided in trials, cf. Act of 15 December 2017 no. 107 on state supervision of health and care services etc.
+@@ 198
+The Norwegian Medical Products Agency supervises compliance with the requirement of good clinical practice in connection with clinical trials.
+@@ 199
+The County Governor of Troms and Finnmark shall supervise the child welfare service in Svalbard and otherwise perform the tasks that follow from the Child Welfare Act § 16-7.
+@@ 200
+The Norwegian Labour Inspection Authority supervises compliance with the provisions of these Regulations.
+@@ 201
+The Norwegian Food Safety Authority conducts supervision under the Food Act in Svalbard.
+@@ 202
+The Norwegian Food Safety Authority conducts supervision under the Cosmetics Act in Svalbard.
+@@ 203
+The Norwegian Competition Authority supervises compliance with the provisions of this Act.
+@@ 204
+The Norwegian Coastal Administration supervises compliance with the provisions of the Regulations.
+@@ 205
+The Ministry may exercise supervision by means of:
+@@ 206
+The Norwegian Water Resources and Energy Directorate and the Norwegian Environment Agency supervise that provisions laid down in or pursuant to the Regulations are complied with.
+@@ 207
+(1) The Financial Supervisory Authority supervises compliance with the provisions of this Act.
+@@ 208
+The Norwegian Food Safety Authority conducts supervision under these Regulations and may make decisions to ensure that the Regulations are complied with.
+@@ 209
+(1) The Financial Supervisory Authority conducts control and supervision under the Financial Supervision Act of
+@@ 210
+(1) The Financial Supervisory Authority is the national supervisory authority under the Benchmarks Regulation and supervises compliance with provisions laid down in or pursuant to this Act.
+@@ 211
+It shall be stated in the agreement that the Norwegian Medical Products Agency and the supervisory authority under § 56 have the right to supervise the third-country supplier's activities and premises, including on-site inspection, during the term of the agreement and for a period of two years after the expiry of the agreement.
+@@ 212
+The police supervise compliance with the provisions of the Regulations.
+@@ 213
+The Green Booklet (Grønt hefte) 2027 (the income system for municipalities and county authorities)
+@@ 214
+the cost index in the expenditure equalisation
+@@ 215
+After the presentation of the national budget and the Green Booklet for 2027, the Ministry of Local Government and Regional Development has discovered an error in the calculations of the cost index in the expenditure equalisation in the block grant to the municipalities in 2027.
+@@ 216
+The figures for block grants to the municipalities in the Green Booklet 2027 are based on an error in the cost index. The Ministry says so itself in circular H-3/26. The corrected figures are in annex 1 to the circular.
+@@ 217
+A municipality that uses the Green Booklet in its budget is working with the wrong amount. Measured against annex 1, 315 municipalities get more than what is stated in the Green Booklet, and 42 get less.
+@@ 218
+Use annex 1 to H-3/26. The Ministry should put a notice of the correction on the page where the Green Booklet is found, or publish a corrected edition.
+@@ 219
+when the board deals with such matters as are mentioned in the Civil Servants Act §§ 8 to 10 and §§ 12 to 17 no. 3
+@@ 220
+The rule refers to specific sections of the Civil Servants Act (tjenestemannsloven), which has been repealed.
+@@ 221
+It is unclear in which matters the employees' representatives are to take part in the board.
+@@ 222
+The Ministry must decide which sections of the State Employees Act (statsansatteloven) should be referred to. Lovdata points to §§ 15 to 16, 24 to 27 and 29 to 31.
+@@ 223
+Act of 4 July 2003 no. 83 on electronic communications § 12-3
+@@ 224
+Number 30 still refers to the old Electronic Communications Act, which has been repealed. By mistake, the new Act was inserted in number 28, where the Land Act stood before.
+@@ 225
+The list refers to a repealed Act, and the Land Act has dropped out of it. This makes it unclear whether the rules here apply to interventions under the Land Act.
+@@ 226
+Move the reference to the new Electronic Communications Act from number 28 to number 30, and probably put the Land Act (Act of 12 May 1995 no. 23) back in number 28.
+@@ 227
+Act of 13 December 2024 no. 76 on electronic communications § 10-1
+@@ 228
+received such notice as laid down in the Co-ownership Act § 11 fourth paragraph first sentence
+@@ 229
+The section refers twice to the Co-ownership Act § 11 fourth paragraph, which no longer exists. The section now has only three paragraphs.
+@@ 230
+A spouse who wants to buy out the other's share cannot find the rule that starts the time limit of six weeks.
+@@ 231
+The Ministry must decide what should be referred to. Lovdata points to the Act on redemption rights §§ 12 and 13.
+@@ 232
+The same applies to anyone who, contrary to the rules in § 12-14, removes or touches aircraft
+@@ 233
+The penal provision refers to § 12-14, which has been repealed.
+@@ 234
+The Act does not show which rule a person must have broken to be punished for removing wreckage.
+@@ 235
+The Ministry must decide which rule the penal provision should refer to today, or whether the sentence should be taken out.
+@@ 236
+If an investigation is carried out under § 12-12, the right to bring criminal proceedings becomes time-barred after 5 years at the earliest
+@@ 237
+The rule refers to § 12-12, but that section is now about a prohibition on evidence. Investigation of accidents is in § 12-6.
+@@ 238
+It becomes unclear when the longer time limit for bringing criminal proceedings applies.
+@@ 239
+The reference should probably be to § 12-6.
+@@ 240
+the person concerned has contravened the provisions of §§ 6-1 or 6-12
+@@ 241
+The rule on breath tests refers to § 6-1, which is about the pilot-in-command. Being under the influence is in § 6-11.
+@@ 242
+As it stands, the condition for taking a breath test does not fit with the rule on being under the influence.
+@@ 243
+Write «§§ 6-11 or 6-12», as it says in the next paragraph.
+@@ 244
+§§ 6-1 or 6-12
+@@ 245
+§§ 6-11 or 6-12
+@@ 246
+financing that is provided only in isolated cases
+@@ 247
+The exception for finance agents and financial advisers has dropped out of the list by mistake. Two amending Acts in 2026 did not take account of each other.
+@@ 248
+It looks as if finance agents and financial advisers are no longer exempt from the requirement for a permit.
+@@ 249
+The Ministry must decide whether the exception «activity as a finance agent or financial adviser» should be put back in.
+@@ 250
+Grants for upgrading a home
+@@ 251
+the conditions for applying
+@@ 252
+at least one person in the household is 62 years old or older
+@@ 253
+The Norwegian State Housing Bank's page says that you can apply if at least one person in the household is 62 years old or older. The Regulations say that the grant is given to private individuals who are 62 years old or older and are going to upgrade their own home. They do not mention the household.
+@@ 254
+An applicant under 62 who lives with someone who is older cannot tell from the Regulations whether the application can be granted.
+@@ 255
+The Norwegian State Housing Bank must clarify whether the person who receives the grant must be 62 years old, or whether it is enough that someone else in the household is, and write the same on the page and in the Regulations.
+@@ 256
+Regulations of 11 December 2001 no. 1451 on excise duties § 5-3 third paragraph, § 5-4, § 5-6 second paragraph and § 5-7 as far as appropriate
+@@ 257
+The Regulations take the conditions for wholesale from four sections of the old Excise Duty Regulations. These will be repealed on 1 January 2027, and the same rules get different numbers and partly different content.
+@@ 258
+The requirement of good conduct for those who sell alcohol wholesale with duty paid is found only through this reference. From the new year, the applicant and the tax office must work out for themselves what applies.
+@@ 259
+The Ministry must choose which sections of the new Regulations should be referred to. Good conduct is now in § 4-2-1, deregistration in § 2-3-4 and premises in § 2-5-1.
+@@ 260
+for medical consumables prescribed under § 5 first paragraph no. 12
+@@ 261
+§ 5 first paragraph has no no. 12. The list there has letters a to h.
+@@ 262
+Patients and pharmacies cannot see here which consumables are free of a patient charge.
+@@ 263
+Probably § 5 first paragraph letter h on tuberculosis is meant, but the Ministry must confirm this.
+@@ 264
+on the courts of justice (the Courts of Justice Act) § 218 second paragraph no. 1, if
+@@ 265
+The Courts of Justice Act § 218 is now about lawyers at the Supreme Court, and the second paragraph has no no. 1. § 219a of the Courts of Justice Act, which is mentioned in letter a, is also gone. The rules on legal assistance are in the Lawyers Act.
+@@ 266
+A person who provides legal assistance and wants to carry on estate agency does not find the conditions in the places referred to.
+@@ 267
+The Ministry should refer to the Lawyers Act chapter 14, as the Estate Agency Act § 2-1 does, and decide which conditions should apply now.
+@@ 268
+Regulations on the recognition of qualifications
+@@ 269
+may be appealed to the Ministry of Education and Research
+@@ 270
+Two sets of regulations each point to a different appeals body for decisions on recognition of foreign vocational education for kindergartens. These say that the appeal goes to the Ministry of Education and Research. The Regulations on the appeals board say that the board deals with the appeal.
+@@ 271
+A person who is refused recognition of their education as a head teacher or pedagogical leader in a kindergarten may send the appeal to the wrong place.
+@@ 272
+The Ministry of Education and Research must decide who is the appeals body. The rule on the appeals board is the newest, so it is probably § 11 that should be amended.
+@@ 273
+For projects under the first paragraph letter c, the distance from the neighbouring boundary shall be at least 4.0 metres.
+@@ 274
+The first paragraph has only letters a and b. The requirement of four metres to the neighbouring boundary therefore applies to an item that does not exist.
+@@ 275
+It is unclear which solar energy installations the distance requirement applies to.
+@@ 276
+Probably the second paragraph, on free-standing solar energy installations, is meant.
+@@ 277
+first paragraph letter c

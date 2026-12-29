@@ -1,0 +1,984 @@
+@@ 0
+GI-17/2020 – instructions on changes to the subsistence requirement for first-time applications in cases other than family immigration (Immigration Regulations § 10-7)
+@@ 1
+Circular H-1/21 The National Budget for 2021 - The financial arrangements for municipalities and county authorities
+@@ 2
+GI-13/2020 – Instructions on the application of the Immigration Act § 17 first paragraph letter l – rejection on grounds of internal security or public order
+@@ 3
+Instructions on the processing of applications for seasonal permits from nationals of countries to which it is difficult to return during the COVID-19 pandemic
+@@ 4
+Commencement of temporary amendment to the Immigration Regulations – residence permits for former seasonal workers who are unable to return to their home country during the COVID-19 pandemic
+@@ 5
+Commencement of temporary amendment to the Immigration Regulations – renewed residence permits for seasonal workers who are already staying in Norway during the COVID-19 pandemic
+@@ 6
+GI-02/2021 Instructions on cases where it matters whether the procedures of the Return Directive have been «applied»
+@@ 7
+G-14/2021 – Commencement of new § 8-14 of the Immigration Regulations – one-time solution for foreign nationals who have stayed in Norway for more than 16 years
+@@ 8
+M-1/2021 - Concession, price control and residence obligation
+@@ 9
+GI-03/2021 – instructions on the application of the Immigration Act § 31 first paragraph, cf. the Refugee Convention Art. 1 D
+@@ 10
+G-18/2021 – Revised circular on the commencement of amendments to the Immigration Regulations – continued residence for British citizens and their family members after the United Kingdom's withdrawal from the EU
+@@ 11
+GI-04/2021 – Transfer to Norway of local personnel who have been employed by the Norwegian Armed Forces or Norway's embassy in Afghanistan at the end of the Resolute Support Mission (RSM)
+@@ 12
+Circular H-2/21 Calculation assumptions for pension costs in the financial year 2022
+@@ 13
+Circular I-3/2021 On testing at border crossing points and the duty to wait until the test result is available – replaces circular I-2/2021
+@@ 14
+Circular H-3/21 The Local Government Bill 2022 and the Revised National Budget 2021
+@@ 15
+Registration of state bodies in the Central Coordinating Register for Legal Entities - updated January 2026
+@@ 16
+G-27/2021 – Revised circular on the commencement of regulations on entry restrictions for foreign nationals for reasons of public health
+@@ 17
+F-01-21 Instructions - Determination of the time of application and notification for citizenship when there are long waiting times for appointments with the police and at foreign service missions
+@@ 18
+Instructions GI-06/2021 – Addendum 1 to GI-04/2021 - Transfer to Norway of local personnel who have been employed by the Norwegian Armed Forces or Norway's embassy in Afghanistan at the end of the Resolute Support Mission (RSM)
+@@ 19
+GI-07/2021 – Addendum 2 to GI-04/2021 - Transfer to Norway of local personnel who have been employed by the Norwegian Armed Forces or Norway's embassy in Afghanistan at the end of the Resolute Support Mission (RSM)
+@@ 20
+GI-18/2021 – instructions on the processing of applications for residence permits from Afghan nationals who have been evacuated to Norway in connection with consular assistance to Norwegian nationals, etc.
+@@ 21
+Commencement of amendments to the Immigration Regulations § 6-18 (financial basis for residence permits for self-employed persons)
+@@ 22
+GI-20/2021 – Instructions on the accommodation of Afghan nationals who have been or are being evacuated from Afghanistan as a result of ongoing evacuation operations to Norway
+@@ 23
+Instructions on the interpretation of the Immigration Act § 113 third paragraph and § 114 third paragraph on the right of residence for children of EEA nationals who are enrolled at an approved educational institution
+@@ 24
+Circular I-5/2021 On testing after arrival in Norway and the duty to wait until the test result is available – replaces circular I-3/2021
+@@ 25
+Circular I-6/2021 on municipal infection control measures
+@@ 26
+G-36/2021 – Revised circular on the commencement of regulations on entry restrictions for foreign nationals for reasons of public health
+@@ 27
+Instructions GI-22/2021 – Family immigration with children evacuated from Afghanistan without caregivers
+@@ 28
+Instructions GI-23/2021 – the power to grant derived asylum status where revocation of the sponsor's permit is being considered under the Immigration Act § 63
+@@ 29
+GI-12/2021 Instructions on leave to enter for Afghan nationals who need an entry permit in connection with consular assistance for the evacuation of Norwegian nationals
+@@ 30
+Instructions GI-15/2021 – Extension and adjustment of temporary instructions to the police concerning evacuation from the airport in Kabul
+@@ 31
+GI-16/2021 – revised instructions on granting leave to enter to former locally employed personnel and others for the Norwegian Armed Forces in connection with evacuation from Afghanistan
+@@ 32
+GI-19/2021 – Revised instructions on the transfer to Norway of local personnel who have been employed by NATO at the end of the Resolute Support Mission (RSM)
+@@ 33
+GI-21/2021 – Exception from instructions GI-08/2018 for a group evacuated from Afghanistan after the end of the Resolute Support Mission (RSM)
+@@ 34
+G-10/2021 – commencement of amendments to the Immigration Regulations – collection and storage of biometric personal information in immigration cases
+@@ 35
+F-02-21 Circular - Commencement of the Act on amendments to the Immigration Act and the Norwegian Nationality Act
+@@ 36
+G-37/2021 – Revised circular on the commencement of amendments to the Immigration Regulations – continued residence for British citizens and their family members after the United Kingdom's withdrawal from the EU
+@@ 37
+G-38/2021 - New fee rate for lawyers etc. in criminal cases and in legal aid cases and new fixed-fee rates for medical experts
+@@ 38
+The common guidelines 2022
+@@ 39
+Circular H-2/22 The National Budget for 2022 - The financial arrangements for municipalities and county authorities
+@@ 40
+Instructions on the interpretation of the conditions for a derived right of residence for third-country nationals who are family members of EEA nationals
+@@ 41
+GI-01/2022 – instructions on the repeal of instructions GI-16/2020
+@@ 42
+F-01-22 Admission to higher education - admission calendar
+@@ 43
+GI-02/2022 – Instructions on the interpretation of the Immigration Act § 32 first paragraph letter d – refusing consideration on the merits with reference to a safe third country and the possibility of return to a safe third country
+@@ 44
+Circular on amendments to the Burial Ground Regulations (urn walls etc.)
+@@ 45
+Instructions on the interpretation of the Norwegian Nationality Act § 8
+@@ 46
+Circular on extraordinary electricity costs in debt settlement and attachment of earnings
+@@ 47
+GI–09/2022 Revised instructions on medical evacuation of Ukrainian nationals etc. from neighbouring countries within the framework of the EU Civil Protection Mechanism (UCPM)
+@@ 48
+GI-08/2022 – Family immigration with children evacuated from Afghanistan without caregivers (DNA test, passport requirement and siblings over 18 years of age)
+@@ 49
+GI-11/2022 – Instructions on the transfer to Norway of former local employees of the Norwegian authorities in Afghanistan, cf. NATO's international operations in Afghanistan
+@@ 50
+Circular H-3/22 Calculation assumptions for pension costs in the financial year 2023
+@@ 51
+Circular H-4/22 The Local Government Bill 2023 and the Revised National Budget 2022
+@@ 52
+GI-14/2022 Revised instructions on medical evacuation of Ukrainian nationals etc. from neighbouring countries within the framework of the EU Civil Protection Mechanism (UCPM)
+@@ 53
+Central government advisory guidelines for financial assistance for 2022
+@@ 54
+Circular A-2/2022 Central government advisory guidelines for financial assistance for 2022
+@@ 55
+Commencement of amendments to the Norwegian Nationality Regulations – changes to the language requirement
+@@ 56
+Circular H-8/22 Comments on the regulations on implementing the division of Troms og Finnmark county
+@@ 57
+Circular H-7/22 Comments on the regulations on implementing the division of Vestfold og Telemark county
+@@ 58
+Circular H-6/22 Comments on the regulations on implementing the division of Viken county
+@@ 59
+Circular H-5/22 Comments on the regulations on implementing the division of Ålesund municipality
+@@ 60
+Commencement of amendment to the Immigration Regulations – exception from the residence permit requirement for British musicians, artists and accompanying support staff covered by the Free Trade Agreement between the EEA EFTA States and the United Kingdom
+@@ 61
+GI-18/2022 – repeal of instructions GI-08/2015 and instructions GI-04/2019
+@@ 62
+GI-05/2022 Transfer from Moldova to Norway of persons displaced from Ukraine
+@@ 63
+G-04/2022 – Circular on the assistance of the Norwegian Armed Forces to public authorities and other emergency preparedness actors with responsibility for public security, critical societal functions or critical infrastructure, etc.
+@@ 64
+Circular H-10/22 The National Budget for 2023 - The financial arrangements for municipalities and county authorities
+@@ 65
+G-02/2022 – Circular on letters rogatory in civil cases
+@@ 66
+Circular N-4/2022 on self-declaration for licence holders - corrected
+@@ 67
+GI-01/2023 – Instructions on the possibility of applying for family immigration before a time-limited entry ban expires
+@@ 68
+GI-16/2022 Relocation of asylum seekers to Norway from France/Ocean Viking
+@@ 69
+GI-17/2022 Relocation of asylum seekers to Norway – temporary declaration of solidarity for the Mediterranean countries
+@@ 70
+G-01/2023 – Commencement of amendments to the Immigration Regulations § 7-5 a – extension of temporary collective protection for displaced persons from Ukraine
+@@ 71
+Instructions on the interpretation of the condition in the Immigration Act § 112 first paragraph letters c and d of having comprehensive sickness insurance
+@@ 72
+GI-02/2023 – revised instructions that the Directorate of Immigration may refrain from conducting an asylum interview in certain cases
+@@ 73
+Circular H-1/23 Common guidelines in the allocation letters for 2023
+@@ 74
+GI-04/2023 – Instructions that the Immigration Regulations § 14-5 fifth paragraph on advance notification of expulsion for exceeding the deadline for departure may be put into use
+@@ 75
+Circular on amendments to the Burial Ground Regulations etc. (moving of names, duty of confidentiality etc.)
+@@ 76
+Commencement of amendment to the Immigration Regulations § 19-8
+@@ 77
+GI-03/2023 – Instructions on the processing of cases that may affect fundamental national interests or foreign policy considerations under the Immigration Act chapter 14, and cases under the export control rules
+@@ 78
+Instructions GI-08/2023 Revised instructions on leave to enter for Sudanese nationals who need an entry permit in connection with consular assistance for the evacuation of Norwegian nationals
+@@ 79
+Instructions GI-09/2023 – The Immigration Act § 28 first paragraph letter a, women and girls from Afghanistan
+@@ 80
+Instructions on suspending the processing of cases under the Immigration Regulations § 19-7
+@@ 81
+Circular H-2/23 Calculation assumptions for pension costs in the financial year 2024
+@@ 82
+Circular H-3/23 The Local Government Bill 2024 and the Revised National Budget 2023
+@@ 83
+Instructions GI-11/2023 – The Immigration Act § 37 first paragraph letter e – cessation and revocation of refugee status and residence permit because of expulsion following a criminal conviction
+@@ 84
+G-04/2023 – Commencement of amendments to the rules of the Immigration Regulations on the form of decision-making etc. in the Immigration Appeals Board
+@@ 85
+Instructions GI-13/2023 Adaptations of the voluntary return scheme for medically evacuated Ukrainians (medevac patients)
+@@ 86
+GI-12/2023 - Instructions on the method for assessing the best interests of the child in the expulsion of a parent
+@@ 87
+Circular I-3/2023 on public dental services for people with mental health problems
+@@ 88
+GI-18/2023 Instructions on entry permits under the Immigration Act § 35 in connection with assisted departure for family members of Norwegian nationals from Gaza
+@@ 89
+GI-19/2023 – Revised instructions on entry permits in connection with assisted departure for Norwegian nationals and their family members from Israel, Palestine and Lebanon
+@@ 90
+GI-23/2023 – instructions on the interpretation of the Immigration Act § 95 – offer of accommodation to asylum seekers etc.
+@@ 91
+G-05/2023 – Commencement of new regulations on grants for international migration work
+@@ 92
+GI-24/2023 – Instructions on the repeal of instructions GI-07/2022
+@@ 93
+G-02/2023 – Commencement circular – incorporation of the Supplementary Defense Cooperation Agreement between Norway and the USA, etc.
+@@ 94
+GI-22/2023 Revised instructions on entry permits under the Immigration Act § 35 in connection with assisted departure for family members of Norwegian nationals from Gaza
+@@ 95
+Circular I-1/2024 on changes to the exempt amount and user charges for municipal health and care services
+@@ 96
+Circular H-4/23 The National Budget for 2024 - The financial arrangements for municipalities and county authorities. Changes to the National Budget for 2023.
+@@ 97
+V-006/2023 N: Circular on preparing applications for grants for 2025
+@@ 98
+V-007/2023 N: Circular on preparing applications for grants for 2025
+@@ 99
+V-008/2023 N: Circular on preparing applications for grants for 2025
+@@ 100
+V-009/2023 N: Circular on preparing applications for grants for 2025
+@@ 101
+V-010/2023 N: Circular on preparing applications for grants for 2025
+@@ 102
+Circular N-2/2023 Fares for zero-emission vehicles on ferries
+@@ 103
+V-011/2023 N: Circular on preparing applications for grants for 2025
+@@ 104
+Instructions on the application of the Immigration Act §§ 115 first paragraph and 116 first paragraph and the Immigration Regulations §§ 19-17 and 19-18
+@@ 105
+G-01/2024 – Commencement of amendments to the Immigration Regulations § 7-5 a – extension of temporary collective protection for displaced persons from Ukraine
+@@ 106
+GI-01/2024 – Revised instructions clarifying the group of persons covered by the Immigration Regulations § 7-5 a (children born after 24 February 2022)
+@@ 107
+Circular D-2/24 Common guidelines in the allocation letters 2024
+@@ 108
+G-03/2024 – Commencement of amendments to the Immigration Regulations – simplifications of the rules
+@@ 109
+G-nr 02/2024 - Circular on administrative cooperation between the education sector and the correctional service
+@@ 110
+GI-02/2024 – revised instructions on the possibility of renewing a temporary residence permit and travel document pending a decision in a case concerning cessation/revocation under the Immigration Act § 37 first paragraph letters a to d and § 63
+@@ 111
+Instructions GI-05/2024 – consequences of an application for a residence permit on new grounds when the applicant already has a residence permit in Norway
+@@ 112
+G-04/2024 – Commencement of amendments to the Immigration Regulations § 16-9 – rules on board meetings in expulsion cases affecting children
+@@ 113
+GI-06/2024 - Rejection of Russian nationals with Schengen visas for tourism purposes and other non-essential travel under the Immigration Act § 126 first paragraph
+@@ 114
+G-05/2024 – Commencement of amendments to the Immigration Regulations § 7-5 a – limitation of the group of persons covered by the scheme of temporary collective protection for displaced persons from Ukraine
+@@ 115
+Circular insurance cover occupational injury insurance – for voluntary rescue crews during operations, exercises and organised training
+@@ 116
+Amendments to the burial ground rules (Regulations on Digital Notification of Funerals etc.)
+@@ 117
+Circular H-2/24 - The Local Government Bill 2025 and the Revised National Budget 2024
+@@ 118
+Instructions on the processing of cases under the Norwegian Nationality Act that may affect fundamental national interests or foreign policy considerations
+@@ 119
+Circular I-3/2024 Strengthened county dental services for young adults in 2024
+@@ 120
+Instructions GI-08/2024 – assessment of the requirement of completed Norwegian language training for the right to a permanent residence permit under the Immigration Act § 62
+@@ 121
+Instructions on the processing of applications for residence cards from family members of Norwegian nationals who have exercised rights under the Free Movement Directive in the United Kingdom
+@@ 122
+Circular N-1/2024 on the guarantee amount for taxi dispatch centres for 2024
+@@ 123
+G-07/2024 – Commencement of amendments to the Immigration Regulations § 7-5 a – limitation of the group of persons covered by the scheme of temporary collective protection for persons displaced from Ukraine
+@@ 124
+Instructions AI - 3/2024 Clarification of practice following Norway's recognition of Palestine
+@@ 125
+GI-10/2024 – Instructions concerning stays abroad for employees in the defence sector with temporary collective protection
+@@ 126
+Circular I-5/2024 Guidelines for immunisation against hepatitis A and B reimbursed by the National Insurance scheme
+@@ 127
+G-09/2024 – Commencement of new § 16-4 sixth paragraph of the Immigration Regulations – strengthened right to appear in person in grand board cases in the Immigration Appeals Board (UNE)
+@@ 128
+Circular I-6/2024 to regulations of 19 December no. 1820 on requirements to keep separate accounts etc.
+@@ 129
+Circular A-2/2024 Central government advisory guidelines for financial assistance for 2025
+@@ 130
+Circular H-1/25 The National Budget for 2025 - The financial arrangements for municipalities and county authorities. Changes to the National Budget for 2024.
+@@ 131
+G-01/2025 - Commencement of amendments to the Immigration Regulations – raising of the subsistence requirement to 3.2 times the National Insurance basic amount
+@@ 132
+G-02/2025 - Commencement of amendments to the rules of the Immigration Regulations on expulsion of a foreign national who has children in Norway
+@@ 133
+Circular D-1/25 Common guidelines in allocation letters 2025
+@@ 134
+Revised instructions on the interpretation of the Norwegian Nationality Regulations §§ 4-1 and 4-2
+@@ 135
+GI-01/2025 - Instructions on the implementation of travel restrictions against individuals (foreign nationals) as a result of sanctions from the United Nations Security Council and restrictive measures from the European Union that Norway has aligned itself with
+@@ 136
+G-03/2025 – Commencement of amendments to the Immigration Regulations § 7-5 a – third extension of residence permits under the scheme of temporary collective protection for displaced persons from Ukraine
+@@ 137
+GI–03/2025 Revised instructions on medical evacuation and reception of patients from Gaza for treatment in Norway within the framework of the EU Civil Protection Mechanism (UCPM)
+@@ 138
+Circular I-2/2025 on extended county dental services in 2025
+@@ 139
+GI-04/2025 – Instructions on the interpretation of the Immigration Act § 31 second paragraph (exclusion from the right to recognition as a refugee under § 28 first paragraph letter b – foreign nationals sentenced to compulsory mental health care)
+@@ 140
+Instructions clarifying practice on the residence period requirement for stateless persons
+@@ 141
+EI-03/2025 – Instructions to follow the Ministry of Foreign Affairs' Guidelines of 1992 for processing applications for the export of defence-related products and technology and services for military purposes
+@@ 142
+GI-06/2025 – Instructions on the subsistence requirement for doctoral candidates who are to be job seekers – application of the Immigration Act § 58 (requirements for subsistence and housing)
+@@ 143
+GI-08/2025 – revised instructions – the Immigration Act § 94 second paragraph – exception from the condition of a completed asylum interview when applying for a temporary work permit
+@@ 144
+Instructions on the interpretation of the Norwegian Nationality Act § 14
+@@ 145
+Circular H-3/25 Calculation assumptions for pension costs in the financial year 2025
+@@ 146
+G-04/2025 – commencement of amendments to the Immigration Regulations (permanent residence permit)
+@@ 147
+Instructions on the interpretation of the Immigration Regulations § 19-7 first paragraph letter f
+@@ 148
+Circular H-2/25 The Local Government Bill 2026 and the Revised National Budget 2025
+@@ 149
+Circular H-4/25 Calculation assumptions for pension costs in the financial year 2026
+@@ 150
+Amendments to the exemption rule etc.
+@@ 151
+GI-09/2025 - Instructions on exemption from fees for family members of medically evacuated persons from Gaza and the persons accompanying them
+@@ 152
+GI-10/2025 instructions on applications for temporary and permanent residence permits under the Immigration Regulations §§ 19-34 and 19-35 received after the application deadline
+@@ 153
+Circular N-1/2026 on the guarantee amount for licences 2026
+@@ 154
+Circular F-01-25 Regulations on admission to higher education
+@@ 155
+Circular I-3/2025 on the right to necessary health care from the specialist health service
+@@ 156
+GI-11/2025 – revised instructions on the interpretation of the Immigration Act §§ 37 and 63 when the refugee has travelled to the home country contrary to the conditions for residence in Norway
+@@ 157
+G-05/2025 - New fee rate for lawyers etc. in criminal cases and in legal aid cases and new fixed-fee rates for medical experts
+@@ 158
+Circular A-1/2025 Central government advisory guidelines for financial assistance for 2026
+@@ 159
+Circular H-5/25 The National Budget for 2026 - The financial arrangements for municipalities and county authorities
+@@ 160
+Revised instructions on the interpretation of the Norwegian Nationality Act § 26 – revocation of citizenship because of incorrect information
+@@ 161
+Circular D-1/26 Common guidelines in allocation letters 2026
+@@ 162
+GI-01/2026 – Expulsion under the EEA rules in cases where no penalty has been imposed
+@@ 163
+Circular on cooperation between the correctional service and the health and care services on inmates with substance use problems and/or mental health problems and disorders
+@@ 164
+Circular N-2/2026 on discount schemes in public transport
+@@ 165
+Simplified financial reporting for sub-units of religious and life stance communities and the auditor's control
+@@ 166
+GI-02/2026 – Processing of cases under the Immigration Act § 38 where the applicant is from Syria
+@@ 167
+G-02/2026 – Commencement of amendments to the Immigration Regulations § 7-5 a – limitation of the group of persons covered by the scheme of temporary collective protection for persons displaced from Ukraine – men aged 18 to 60
+@@ 168
+Rate for calculating state grants to religious and life stance communities 2026
+@@ 169
+GI-03/2026 Instructions on the interpretation of the provision of the Immigration Act on expulsion of EEA nationals who are minors
+@@ 170
+Instructions on the processing of registration certificates and applications for residence cards where the sponsor becomes a Norwegian national
+@@ 171
+Circular 01/26 Grant rates for types of facility eligible for grants for the application year 2027
+@@ 172
+G-03/2026 – commencement of amendments to the Immigration Regulations § 17-2 on exceptions from the asylum interview requirement
+@@ 173
+Circular H-1/26 The Local Government Bill 2027 and the Revised National Budget 2026
+@@ 174
+Circular H-2/26 Calculation assumptions for pension costs in the financial year 2027
+@@ 175
+Commencement of the Immigration Regulations § 19-5b on the right of residence under the EEA Regulation on freedom of movement for workers
+@@ 176
+GI-05/2026 Instructions on the right of entry and residence under the Immigration Act chapter 13, for third-country nationals who have an entry ban under chapter 8
+@@ 177
+GI-04/2026 – Instructions on the processing of cases that may affect fundamental national interests or foreign policy considerations under the Immigration Act chapter 14, § 35, and cases under the export control rules
+@@ 178
+G-04/2026 – Commencement of new regulations on support for return and reintegration
+@@ 179
+Common guidelines in allocation letters – procedures for selection and follow-up (trial scheme)
+@@ 180
+Common guidelines in allocation letters 2027-2029
+@@ 181
+GI-06/2026 - Lawyers' right to be present etc. at presentation before the authorities of the home country in immigration cases
+@@ 182
+EI-02/2026 - Instructions on the assessment of documentation for the export of category B military equipment
+@@ 183
+Instructions AI-4/2026 Clarification of practice following Norway's recognition of Palestine
+@@ 184
+GI-07/2026 - Instructions on opening cases on cessation and revocation of refugee status and residence permits for nationals of Afghanistan, cf. the Immigration Act § 37 first paragraph letter e
+@@ 185
+Rules on state universities' and university colleges' binding cooperation and ownership in limited liability companies
+@@ 186
+EI-03/2026 Instructions on the assessment of applications for approval of cooperation agreements
+@@ 187
+EI-01/2026 - Instructions on practice for licensing and guidance related to technology transfer
+@@ 188
+GI-09/2026 - Rejection of Russian and Belarusian professional athletes who compete under a Russian, Belarusian or neutral flag, and accompanying support staff, under the Immigration Act § 126 first paragraph
+@@ 189
+GI-10/2026 - Instructions to the Directorate of Immigration on the accommodation of asylum seekers
+@@ 190
+GI-08/2026 - Revised instructions on lawyers' right to be present etc. at presentation before the authorities of the home country in immigration cases
+@@ 191
+Instructions on the application of the Immigration Act § 23 first paragraph letter d to applications for residence permits from researchers etc.
+@@ 192
+Circular H-3/26 The National Budget for 2027 – The financial arrangements for municipalities and county authorities 2027 and changes to the National Budget for 2026
+@@ 193
+lov:2007-06-08-19/kapii
+@@ 194
+lov:2008-06-27-71/§34-3
+@@ 195
+lov:2009-06-19-58/§22-2
+@@ 196
+lov:2009-06-19-73/§6
+@@ 197
+The tax on most of the goods and services we buy.
+@@ 198
+The state's share of the tax on wages, pensions and other income, bracket tax and wealth tax.
+@@ 199
+What employers pay to the National Insurance scheme on the wages they pay out.
+@@ 200
+What people pay to the National Insurance scheme on wages, pensions and business income.
+@@ 201
+Tax on profits outside oil and gas, financial activities tax and withholding tax on dividends, interest and rent paid abroad.
+@@ 202
+Taxes on such things as cars, fuel, CO₂ emissions, electricity, alcohol, tobacco and home purchases, sector levies and customs duties.
+@@ 203
+Interest on loans the state has given, dividends from companies other than Equinor, and transfers from Norges Bank and the Government Pension Fund Norway.
+@@ 204
+Fees, sales, refunds and other income of ministries and agencies.
+@@ 205
+What the state takes from the Government Pension Fund Global to cover what the other revenues do not cover.
+@@ 206
+Tax from the oil companies, the state's own shares in the fields, CO₂ tax on the continental shelf and dividends from Equinor. The money goes into the oil fund.
+@@ 207
+Pensioners and surviving relatives
+@@ 208
+Old-age pension, contractual early retirement pension, the state's grant to the Norwegian Public Service Pension Fund and benefits for surviving relatives.
+@@ 209
+Sickness benefit, work assessment allowance, disability benefit, and support for assistive devices and basic needs.
+@@ 210
+Child benefit, parental benefit, cash-for-care benefit, advance payment of child maintenance and benefits for single parents.
+@@ 211
+Unemployment benefit, labour market measures and wage guarantee in bankruptcy.
+@@ 212
+Students and pupils
+@@ 213
+Grants, and what the student loans cost the state in interest and write-offs.
+@@ 214
+Those who receive housing allowance
+@@ 215
+Housing allowance from Husbanken.
+@@ 216
+Electricity customers
+@@ 217
+Norgespris, electricity support and other schemes that make electricity cheaper.
+@@ 218
+Municipalities and county authorities
+@@ 219
+Block grants and other grants. The municipalities spend the money on such things as schools, kindergartens and care.
+@@ 220
+The appropriations to the four regional health authorities.
+@@ 221
+Doctors, dentists and medicines
+@@ 222
+What the National Insurance scheme pays to general practitioners, specialists, dentists, psychologists, physiotherapists and pharmacies.
+@@ 223
+Universities, schools and research
+@@ 224
+Universities, university colleges, private schools, folk high schools and research through the Research Council of Norway.
+@@ 225
+Operation of and investments in ministries and agencies, including the police, Nav, the courts, the prisons and the Norwegian Tax Administration.
+@@ 226
+Operations, equipment and buildings. Military support for Ukraine is listed under other countries.
+@@ 227
+National roads, railways, ferries, trains and air routes the state pays for.
+@@ 228
+Support for Ukraine, development aid, EEA funds, international organisations and the foreign service.
+@@ 229
+Farmers and reindeer husbandry
+@@ 230
+The support under the Agricultural Agreement and the Reindeer Husbandry Agreement, and other grants to agriculture.
+@@ 231
+Grants to and purchases of services from business, including CO₂ compensation, postal services and business-oriented research.
+@@ 232
+Culture, voluntary organisations and religious communities
+@@ 233
+NRK, theatres, museums, sport, voluntary organisations, the Church of Norway and other religious and life stance communities.
+@@ 234
+Those who have lent money to the state
+@@ 235
+The interest on the national debt.
+@@ 236
+Grants that do not belong in one of the other groups, including to private and non-profit enterprises.
+@@ 237
+municipality and county authority
+@@ 238
+Act on the Right to Fish in the Tana Watercourse in the County of Finnmark
+@@ 239
+Act containing certain Provisions on the Treatment of Corpses
+@@ 240
+Act on the Manufacture of Ethyl Ether
+@@ 241
+Military Penal Code – milstrl
+@@ 242
+Act on cableways and ski tows
+@@ 243
+Act on defence secrets
+@@ 244
+Appraisal Procedure Act – skjl
+@@ 245
+Act on the placing of signals and markers for surveying work
+@@ 246
+Act on punishment for taking part in and aiding and abetting smuggling into other countries
+@@ 247
+Act on totalisator betting
+@@ 248
+Act on the manufacture and sale of alcoholic beverages in Svalbard
+@@ 249
+Act on the administration of estates
+@@ 250
+Act on certain provisions on the legal status of foreign consuls
+@@ 251
+Act concerning measures to prevent participation in war in a foreign country
+@@ 252
+Act on authority for the King, or the person he authorises, to prohibit Norwegian ships from being used to carry people who intend to take part in war, weapons, ammunition, aircraft or parts thereof to foreign countries
+@@ 253
+Act on prohibition against wearing a uniform, etc.
+@@ 254
+Act on estate agency
+@@ 255
+Act on enemy property, etc.
+@@ 256
+Act on the construction and protection of fuel installations
+@@ 257
+Act on various measures for carrying out the marking and surveillance of the national border
+@@ 258
+Act on the sale of raw fish
+@@ 259
+Act on a levy on building and contracting activities to cover expenses for building research and geotechnical research
+@@ 260
+Act on the Home Guard
+@@ 261
+Act on compulsory military service
+@@ 262
+Act on prohibition against stipulating a right of pre-emption concerning fish or fish products
+@@ 263
+Act on the supervision of financial undertakings, etc.
+@@ 264
+Act on the extradition of offenders to Denmark, Finland, Iceland and Sweden
+@@ 265
+Act on missing persons, etc.
+@@ 266
+Act on copyright in intellectual works, etc.
+@@ 267
+Act on savings banks
+@@ 268
+Act on commercial banks
+@@ 269
+Act on firearms and ammunition, etc.
+@@ 270
+Act on the Storting's Ombudsman for Public Administration (Parliamentary Ombudsman Act)
+@@ 271
+Act on the Choice of Law in Sales – intprkjl
+@@ 272
+Act on exemption from military service on grounds of conviction
+@@ 273
+Act on prohibition against foreign nationals engaging in fishing, etc.
+@@ 274
+Act relating to Chance Acquisition of Property – hendl
+@@ 275
+Act on religious communities and various other matters
+@@ 276
+Act on the launching of objects from Norwegian territory, etc.
+@@ 277
+Act on population registration
+@@ 278
+Act on nature conservation
+@@ 279
+Act on inheritance, etc.
+@@ 280
+Act on holidays for fishermen
+@@ 281
+Act on transplantation, hospital autopsies and the donation of bodies, etc.
+@@ 282
+Act on termination of pregnancy
+@@ 283
+Act on the handling of consumer disputes
+@@ 284
+Act on equality between the sexes (Gender Equality Act)
+@@ 285
+Act on the surveying, division and registration of land (Land Subdivision Act)
+@@ 286
+Act on land consolidation, etc.
+@@ 287
+Act on language use in the public service
+@@ 288
+Act on the implementation of sanctions against Iran
+@@ 289
+Act on tax assessment administration (Tax Assessment Act)
+@@ 290
+Act on oaths of office under the Constitution
+@@ 291
+Act on the hunting and trapping of game
+@@ 292
+Act on grants to life stance communities
+@@ 293
+Act on prohibition against professional boxing
+@@ 294
+Act on the municipal health services
+@@ 295
+Act on civil servants, etc.
+@@ 296
+Act on state supervision of the health and care services, etc.
+@@ 297
+Act on Norges Bank and the monetary system, etc.
+@@ 298
+Act on the registration of undertakings (Business Enterprise Registration Act)
+@@ 299
+Act on adoption (Adoption Act)
+@@ 300
+Sale of Goods Act – kjl
+@@ 301
+Act on military disciplinary authority
+@@ 302
+Act on police authority in the armed forces
+@@ 303
+Act on financing activity and financial institutions (Financing Activity Act)
+@@ 304
+Act on official statistics and Statistics Norway (Statistics Act)
+@@ 305
+Act on the pilot service, etc.
+@@ 306
+Craftsmen's Services Act – hvtjl
+@@ 307
+Integrated Circuit Layout Designs Act – kretsml
+@@ 308
+Act on mediation in conflict councils (Conflict Council Act)
+@@ 309
+Act on the approval and operation of devices for use in funfairs and amusement parks
+@@ 310
+Act on the transfer of sentenced persons – domfovfl
+@@ 311
+Act on state-owned enterprises
+@@ 312
+Act on municipal and county councils for the elderly
+@@ 313
+Act on social services, etc.
+@@ 314
+Act on child welfare services (Child Welfare Act)
+@@ 315
+Act on gaming, etc.
+@@ 316
+Act on municipalities and county authorities (Local Government Act)
+@@ 317
+EEA Act – EØSL
+@@ 318
+Act on state aid
+@@ 319
+Act on archives
+@@ 320
+Act on the authorisation of external accountants
+@@ 321
+Act on the Central Coordinating Register for Legal Entities
+@@ 322
+Act on redemption rights – løysl
+@@ 323
+Act on medical devices – medutstl
+@@ 324
+Act on lotteries, etc.
+@@ 325
+Act on package travel and travel guarantees (Package Travel Act)
+@@ 326
+Act on prohibition against female genital mutilation
+@@ 327
+Act on the Church of Norway (Church Act)
+@@ 328
+Act on the Norwegian Church Endowment (Opplysningsvesenets fond)
+@@ 329
+Act on the conveyance of nationwide postal items (Postal Act)
+@@ 330
+Act on guarantee schemes for banks, the guarantee schemes of insurance companies and public administration, etc.
+@@ 331
+Act on owner-occupied units (Property Unit Ownership Act)
+@@ 332
+Housing Construction Act – buofl
+@@ 333
+Act on ownership in the media (Media Ownership Act)
+@@ 334
+Act on protective security services (Security Act)
+@@ 335
+Act on the Intelligence Service
+@@ 336
+Act on primary and lower secondary school and upper secondary education
+@@ 337
+Act on auditing and auditors (Auditors Act)
+@@ 338
+Act on conversion into Postbanken AS – Postbl
+@@ 339
+Act on special measures against the Federal Republic of Yugoslavia
+@@ 340
+Act on financial contracts and financial assignments (Financial Contracts Act)
+@@ 341
+Act on the registration of crude oil trading – råolregl
+@@ 342
+Act on Kommunalbanken AS – Kombl
+@@ 343
+Act on public procurement
+@@ 344
+Act on the processing of personal data (Personal Data Act)
+@@ 345
+Act on computerised reservation systems for passenger transport, etc.
+@@ 346
+Act on export duty on fish products – fiskekspal
+@@ 347
+Act on the duty to provide information and the right of withdrawal, etc.
+@@ 348
+Act on compensation from the state for personal injury caused by a criminal act, etc. (Criminal Injuries Compensation Act).
+@@ 349
+Act on the implementation of international, non-military measures in the form of interruption or limitation of economic or other relations with third states or movements.
+@@ 350
+Execution of Sentences Act – strgjfl
+@@ 351
+Act on health registries and the processing of health data (Health Registry Act).
+@@ 352
+Act on electronic signatures.
+@@ 353
+Act on the foreign service.
+@@ 354
+Consumer Purchases Act – fkjl
+@@ 355
+Act on the provision of basic banking services through the counter network of Posten Norge AS.
+@@ 356
+Act on elections to county councils and municipal councils (Election Act).
+@@ 357
+Act on the registration of financial instruments (Securities Register Act) and amendments to certain other Acts.
+@@ 358
+Act on folk high schools (Folk High School Act).
+@@ 359
+Act on tertiary vocational education.
+@@ 360
+Act on special measures against the Republic of Zimbabwe.
+@@ 361
+Act on an introduction scheme for newly arrived immigrants (Introduction Act).
+@@ 362
+Act on electronic communications (Electronic Communications Act).
+@@ 363
+Act on the Office of the Auditor General.
+@@ 364
+Act on personnel in the Norwegian Armed Forces.
+@@ 365
+Act on universities and university colleges.
+@@ 366
+Act on prohibition against discrimination on the basis of ethnicity, religion, etc. (Anti-Discrimination Act).
+@@ 367
+Act on the Equality and Anti-Discrimination Ombud and the Equality and Anti-Discrimination Tribunal (Anti-Discrimination Ombud Act).
+@@ 368
+Act on insurance mediation.
+@@ 369
+Act on councils or other representation arrangements in municipalities and county authorities for people with disabilities, etc.
+@@ 370
+Act on the handling of ethics and integrity in research.
+@@ 371
+Act on regulated markets (Stock Exchange Act)
+@@ 372
+Act on the registration of fundraising campaigns
+@@ 373
+Act on customs duties and the movement of goods (Customs Act)
+@@ 374
+Act on the duty to notify the closure of business activity (Restructuring Act)
+@@ 375
+Act on editorial freedom in the media
+@@ 376
+Act on prohibition against discrimination on the basis of disability (Anti-Discrimination and Accessibility Act)
+@@ 377
+Act on arrest and surrender between the Nordic states on account of criminal offences (Nordic Arrest Warrant Act)
+@@ 378
+Act on measures against money laundering and terrorist financing, etc. (Anti-Money Laundering Act)
+@@ 379
+Act on harbours and fairways
+@@ 380
+Act on the acquisition and extraction of mineral resources (Minerals Act)
+@@ 381
+Act on remuneration for members of the Storting (Storting Remuneration Act)
+@@ 382
+Act on municipal water and sewerage installations
+@@ 383
+Act on Export Credit Norway (Eksportkreditt Norge AS) (Export Credit Act)
+@@ 384
+Act on the Norwegian National Collection Agency (SI Act)
+@@ 385
+Act on prohibition against discrimination on the basis of sexual orientation, gender identity and gender expression (Sexual Orientation Anti-Discrimination Act)
+@@ 386
+Act on prohibition against discrimination on the basis of ethnicity, religion and life stance (Ethnicity Anti-Discrimination Act)
+@@ 387
+Act on the sale of books (Book Act)
+@@ 388
+Act on the pilotage scheme
+@@ 389
+Act on missing persons – fsvl
+@@ 390
+Act on the Consumer Complaints Board (Consumer Complaints Act)
+@@ 391
+Equality and Anti-Discrimination Act – ldl
+@@ 392
+Act on transitional rules etc. on the United Kingdom's withdrawal from the European Union
+@@ 393
+Act on the Ombudsperson for Older People (Ombudsperson for Older People Act)
+@@ 394
+Not stated / occupations that cannot be identified
+@@ 395
+Officers of the rank of second lieutenant and above
+@@ 396
+Non-commissioned officers of the rank of sergeant
+@@ 397
+Senior managers in public administration
+@@ 398
+Senior managers in interest organisations
+@@ 399
+Chief executives
+@@ 400
+Finance managers
+@@ 401
+Strategy and planning managers
+@@ 402
+PR and information managers
+@@ 403
+Research and development managers
+@@ 404
+Managers of building and construction activity
+@@ 405
+Managers of logistics and transport, etc.
+@@ 406
+Managers of ICT units
+@@ 407
+Managers of childcare services
+@@ 408
+Managers of health services
+@@ 409
+Managers of care of older people
+@@ 410
+Managers of education and teaching
+@@ 411
+Other managers of production and services
+@@ 412
+Geologists and geophysicists
+@@ 413
+Environmental protection advisers
+@@ 414
+Graduate engineers (industry and production)
+@@ 415
+Graduate engineers (building and construction)
+@@ 416
+Graduate engineers (mechanical and marine engineering)
+@@ 417
+Graduate engineers (chemistry)
+@@ 418
+Graduate engineers (geosciences, petroleum technology, metallurgy, etc.)
+@@ 419
+Other graduate engineers (except electrotechnology)
+@@ 420
+Graduate engineers (electronics)
+@@ 421
+Surveyors, cartographers, etc.
+@@ 422
+Midwives
+@@ 423
+Veterinarians
+@@ 424
+Pharmacists
+@@ 425
+Nutritionists
+@@ 426
+Audiologists and speech therapists
+@@ 427
+University and university college lecturers/teachers
+@@ 428
+Vocational teachers
+@@ 429
+Teachers with a master's degree etc. (upper secondary school)
+@@ 430
+Primary and lower secondary school teachers
+@@ 431
+Preschool/kindergarten teachers
+@@ 432
+Specialists in education
+@@ 433
+Special needs teachers / special needs educators
+@@ 434
+Other music teachers
+@@ 435
+Other teachers
+@@ 436
+Auditors, accounting advisers
+@@ 437
+Organisation advisers, etc.
+@@ 438
+Senior case officers in public and private enterprises
+@@ 439
+Personnel and careers advisers
+@@ 440
+Advertising and marketing advisers
+@@ 441
+Information advisers
+@@ 442
+Other software and application developers
+@@ 443
+Legal professionals and lawyers
+@@ 444
+Archivists and curators
+@@ 445
+Librarians and other information workers
+@@ 446
+Advisers/researchers, economics
+@@ 447
+Advisers/researchers, social sciences
+@@ 448
+Advisers/researchers, humanities
+@@ 449
+Advisers in social fields
+@@ 450
+Conductors, composers, musicians and singers
+@@ 451
+Choreographers and dancers
+@@ 452
+Building engineers
+@@ 453
+Electronics engineers
+@@ 454
+Mechanical engineers
+@@ 455
+Chemical engineers
+@@ 456
+Other engineers
+@@ 457
+Supervisor, building and construction
+@@ 458
+Biotechnicians (non-medical laboratories)
+@@ 459
+Deck officers and pilots
+@@ 460
+Biomedical laboratory scientists
+@@ 461
+Medical secretaries
+@@ 462
+Health and environmental inspectors
+@@ 463
+Accountants
+@@ 464
+Buyers
+@@ 465
+Executive secretaries
+@@ 466
+Tax officials
+@@ 467
+Social care workers in social fields
+@@ 468
+Sports and activity instructors
+@@ 469
+User support, ICT
+@@ 470
+Radio and TV technicians
+@@ 471
+Payroll staff
+@@ 472
+Stock clerks and materials managers
+@@ 473
+Transport clerks
+@@ 474
+Tour leaders and guides
+@@ 475
+Cleaning supervisors in businesses
+@@ 476
+Fast-food and café staff, etc.
+@@ 477
+Kindergarten and after-school assistants, etc.
+@@ 478
+Carpenters and joiners
+@@ 479
+Plumbers and HVAC fitters
+@@ 480
+Construction machinery and industrial mechanics
+@@ 481
+Dry-cleaning and laundry machine operators
+@@ 482
+Car, taxi and van drivers
+@@ 483
+Construction machinery operators
+@@ 484
+Cleaners in businesses
+@@ 485
+Labourers in horticulture, etc.
+@@ 486
+Labourers in civil engineering
+@@ 487
+Kitchen assistants
+@@ 488
+Working with people and responsibility on site
+@@ 489
+Case processing and advice
+@@ 490
+Office, finance, personnel and IT
+@@ 491
+Annex-to-the-authorisationEnterprise

@@ -1,0 +1,934 @@
+@@ 0
+The county governor may examine whether the content of the decision is lawful, whether it was made by the right body and whether it came about in a lawful way.
+@@ 1
+The Norwegian Directorate of Health supervises compliance with the provisions on private import of alcoholic beverages laid down in or under this Act.
+@@ 2
+The Norwegian Directorate of Health supervises compliance with the provisions on the advertising ban laid down in or under this Act.
+@@ 3
+If an infringement of provisions that the Norwegian Directorate of Health supervises under § 9-3 entails a risk of serious harm to the interests of consumers, and there are no other effective means of stopping the infringement, the court may, on a petition from the Norwegian Directorate of Health and under the rules in the Marketing Control Act §§ 43 a to 43 c, order
+@@ 4
+Appeals, advance notice and notification of decisions, etc.
+@@ 5
+The appeals body is the Ministry or the appeals body that the Ministry designates.
+@@ 6
+The county governor is the appeals body for
+@@ 7
+Making available archives that have been handed over or transferred for long-term preservation
+@@ 8
+Applies to archives transferred for long-term preservation, not to other local history collections.
+@@ 9
+Handing over, transfer and deposit of archives for long-term preservation
+@@ 10
+Applies to the municipality's own archives, not to local history collections.
+@@ 11
+Agreements on private archives that are to be preserved
+@@ 12
+Applies only to private archives for which an agreement has been made.
+@@ 13
+The National Archives supervises that the bodies comply with the provisions in §§ 5 to 15 and regulations issued under these provisions.
+@@ 14
+The National Archives supervises that the county authorities and the municipalities comply with the provisions in the Local Government Act § 25-1.
+@@ 15
+The National Archives also supervises preservation institutions that carry out tasks connected with long-term preservation on behalf of county authorities or municipalities.
+@@ 16
+Applies only when something is put up on a public road or street, not in squares and parks outside the road.
+@@ 17
+Regulations on utility lines in public roads
+@@ 18
+The municipality is the appeals body for decisions concerning municipal roads.
+@@ 19
+Tasks of the county authority and the municipality
+@@ 20
+Deals with cultural events in general terms. Does not mention event grants or deficit guarantees, and does not cover other types of events.
+@@ 21
+Deals with measures for cultural life in general. Does not mention studios and gives no right to rent one.
+@@ 22
+Completion of projects
+@@ 23
+Deals with submitting the final report, not with how the waste plan is made.
+@@ 24
+Regulations on technical requirements for construction works (TEK17)
+@@ 25
+Deals with the waste plan for projects above certain sizes, not with the final report.
+@@ 26
+Final report on the actual disposal of waste
+@@ 27
+Deals with the content of the final report, not with the waste plan.
+@@ 28
+The county governor in the county where the municipality is located. The Act says the Ministry, which has passed the task on.
+@@ 29
+Relationship to the Public Administration Act, and appeals
+@@ 30
+The Ministry is the appeals body for individual decisions under this Act.
+@@ 31
+Assignment of authority to the county governor under the Planning and Building Act
+@@ 32
+The Ministry's authority as appeals body for municipal decisions under the Planning and Building Act § 1-9 fifth paragraph is delegated to the county governor in the county to which the municipality belongs.
+@@ 33
+The Norwegian Building Authority supervises undertakings with central approval, and may in that connection require the production of documentation as mentioned in chapters 9, 10, 11 and 13.
+@@ 34
+Who arranges the funeral.
+@@ 35
+General requirements of due care
+@@ 36
+Regulations on fire prevention
+@@ 37
+The municipal council, or an appeals board it has elected. If the decision was made by the municipal council itself, the appeal goes to the central supervisory authority.
+@@ 38
+For other decisions made by the municipality, the Public Administration Act § 28 second paragraph applies.
+@@ 39
+The central supervisory authority is the appeals body for decisions made by the municipal council or the county governor.
+@@ 40
+The municipality's responsibility and supervision
+@@ 41
+Regulations on environmental health protection
+@@ 42
+Deals with health hazards in the environment in general. Does not mention bathing places or samples of bathing water.
+@@ 43
+The municipality's individual decisions may be appealed to the county governor under the Public Health Act § 19.
+@@ 44
+The municipality shall supervise compliance with these Regulations and make the necessary individual decisions authorised by the Public Health Act chapter 3.
+@@ 45
+Says when other flags may be used on the municipality's flagpoles, but not how to apply, and does not apply to banners.
+@@ 46
+Applies only to what is put up within the road area, and does not mention banners or flags.
+@@ 47
+Applies only to banners and flags that are advertising beside a public road; the municipality decides for municipal roads.
+@@ 48
+Duty of health personnel to help look after minor children who are next of kin to parents or siblings
+@@ 49
+The duty lies with health personnel, not with the municipality as such. Group activities, and support where no one in the family is a patient, are not mentioned.
+@@ 50
+The kindergarten shall, in cooperation and understanding with the home, meet the children's need for care and play, and promote learning and formation as a basis for all-round development.
+@@ 51
+Purpose
+@@ 52
+Children who reach the age of one no later than the end of August in the year for which a kindergarten place is applied for have, on application, the right to a place in a kindergarten from August in accordance with this Act and its regulations. […] The child has the right to a kindergarten place in the municipality where the child is resident.
+@@ 53
+Right to a place in a kindergarten
+@@ 54
+Coordinated admission process in the municipality
+@@ 55
+Regulations on case processing for kindergarten admissions
+@@ 56
+The municipality's appeals body is the body that hears appeals.
+@@ 57
+3 weeks from when you were told of the decision.
+@@ 58
+The time limit for appeals is 3 weeks from the time when notification of the decision reached the applicant concerned.
+@@ 59
+In writing to the municipality. State which decision you are appealing against, and why.
+@@ 60
+The appeal must be submitted in writing to the municipality and must state the decision appealed against and the grounds on which the appeal is based.
+@@ 61
+Sending further documentation for kindergarten admission
+@@ 62
+Appeal against an individual decision - kindergarten
+@@ 63
+Application for a kindergarten place from a specialist body
+@@ 64
+Decision on a kindergarten place - appeal or statement of reasons
+@@ 65
+The Act shall ensure that children and young people who live in conditions that may harm their health and development receive the necessary help, care and protection at the right time.
+@@ 66
+Purpose of the Act
+@@ 67
+Children have the right to necessary child welfare measures when the conditions for measures are met.
+@@ 68
+Children's right to necessary child welfare measures
+@@ 69
+The municipality's overall responsibility for the child welfare service
+@@ 70
+Parking on terms offered to the general public, etc.
+@@ 71
+The Norwegian Public Roads Administration shall supervise that parking on terms is operated and enforced in accordance with these Regulations.
+@@ 72
+The municipality's responsibility for preventing neglect
+@@ 73
+Requires coordination, but does not mention BTI or a particular way of working.
+@@ 74
+The municipality's duty of cooperation and coordination
+@@ 75
+Deals with cooperation by the health and care services.
+@@ 76
+Cooperation and coordination
+@@ 77
+Deals with pupils and with cooperation by the school, SFO (the before- and after-school programme) and PPT (the educational and psychological counselling service).
+@@ 78
+Deals with cooperation by the kindergarten and PPT (the educational and psychological counselling service).
+@@ 79
+The pupils' duty to take part and the duty of the municipality and the county authority to follow up
+@@ 80
+The child welfare service's review of reports of concern
+@@ 81
+The child welfare service's right and duty to carry out investigations
+@@ 82
+Duty to report to the child welfare service
+@@ 83
+The municipality's duty to consider the use of coercion after a report from next of kin
+@@ 84
+Applies only to reports from next of kin about extensive substance abuse.
+@@ 85
+Medical examination
+@@ 86
+Applies only to a medical examination where compulsory mental health care may be needed, when the person concerned evades examination.
+@@ 87
+Applies only to property tax, not to fees and other claims from the municipality.
+@@ 88
+The municipality shall give individually adapted assistance to disadvantaged people in the housing market. […] The assistance may, among other things, consist of giving advice and guidance on finances, managing a home, central government and municipal services or other matters of importance to the housing situation. The municipality may also give practical assistance, such as help to apply for support, loan and grant schemes or housing at the municipality's disposal, assistance in a specific purchase or rental process or assistance to prevent eviction.
+@@ 89
+Duty to give individually adapted assistance to disadvantaged people in the housing market
+@@ 90
+Housing for disadvantaged people
+@@ 91
+Case processing and appeals
+@@ 92
+In appeals against individual decisions, the county governor is the appeals body.
+@@ 93
+Individual decisions that the municipality has made under this Act may be appealed to the county governor.
+@@ 94
+Assistance to disadvantaged people in the housing market (municipal rental housing)
+@@ 95
+Apply for municipal housing
+@@ 96
+Brønnøy municipality
+@@ 97
+Information form for the allocation of municipal housing
+@@ 98
+The county governor shall supervise that the municipality fulfils its duties under chapter 4, § 13 second paragraph first sentence, third paragraph, fourth paragraph first sentence and § 16 first paragraph.
+@@ 99
+The county governor shall also supervise the municipality's internal control of the duties under chapter 4, cf. the Local Government Act § 25-1.
+@@ 100
+The Norwegian Board of Health Supervision has the overall professional supervision of the municipality's activities in the labour and welfare administration.
+@@ 101
+Requirement for a police certificate of conduct
+@@ 102
+Deals only with the requirement for a police certificate of conduct for assignments, not with how to apply or be selected.
+@@ 103
+Deals only with the police certificate of conduct for support contacts in the child welfare service.
+@@ 104
+Housing for unaccompanied minor refugees and asylum seekers
+@@ 105
+Deals with the housing, not with the care and follow-up afterwards.
+@@ 106
+Applies to all children with a particular need for help, and does not specifically mention unaccompanied minor refugees.
+@@ 107
+Deals with housing assistance for a person who has been settled, not with the settlement agreement or other follow-up.
+@@ 108
+Applies to everyone who needs help with housing, and does not specifically mention refugees.
+@@ 109
+Persons who are settled in a municipality that receives an integration grant
+@@ 110
+Regulations on social services, persons without a permanent residence
+@@ 111
+Deals with social services after settlement, not with the settlement itself or the housing.
+@@ 112
+Deals with information and motivation on fire safety, and does not mention courses and drills on request.
+@@ 113
+The municipality shall carry out supervision in the areas set out in this Act or in regulations issued under it.
+@@ 114
+The fire service shall: […] carry out preventive fire inspections […] be the response force in the event of fire […] arrange for chimney sweeping and inspection of heating installations.
+@@ 115
+Establishment and operation of a fire service
+@@ 116
+Chimney sweeping and inspection of heating installations
+@@ 117
+Checking and maintenance of heating installations
+@@ 118
+BPA (user-controlled personal assistance) is an alternative way of organising services for persons with disabilities. The aim is to help persons who need assistance to have an active life that is as independent as possible despite the disability. […] Within the time limits set by the municipality's decision, the user may direct what the assistants are to do and at what times assistance is to be given.
+@@ 119
+Right to user-controlled personal assistance
+@@ 120
+The processing of building applications under the Act shall ensure that projects are in accordance with Acts, regulations and planning decisions.
+@@ 121
+When the application is complete, the municipality shall as soon as possible, and no later than within the time limit set out in § 21-7, grant a permit if the project is not in conflict with provisions laid down in or under this Act.
+@@ 122
+Processing of the application by the municipality
+@@ 123
+Time limits with special effects
+@@ 124
+Projects covered by the building application provisions
+@@ 125
+Duty to apply
+@@ 126
+Projects subject to application that require responsible undertakings
+@@ 127
+Permit for a project (building application)
+@@ 128
+The Ministry shall supervise compliance with the duty of regional planning under this Act.
+@@ 129
+The municipality has a duty to supervise in building cases that the project is carried out in accordance with the permits granted and provisions laid down in or under this Act, and that the responsible undertaking is qualified.
+@@ 130
+The municipality shall carry out supervision to such an extent that it can uncover breaches of the rules.
+@@ 131
+The municipality shall carry out supervision where orders have already been given and when it becomes aware of unlawful matters that are more than trivial.
+@@ 132
+The municipality shall supervise particular matters in accordance with further regulations from the Ministry.
+@@ 133
+The municipality may carry out supervision at any time during the building case and for up to 5 years after a certificate of completion has been issued, cf. § 23-3 seventh paragraph.
+@@ 134
+The Ministry may, at the wish of the municipality, supervise responsible undertakings.
+@@ 135
+Road construction in forests
+@@ 136
+Decisions made by the municipality under these Regulations may be appealed to the County Governor.
+@@ 137
+Decisions the municipality makes under this Act or regulations issued under the Act may be appealed to the county governor unless the Ministry has laid down another appeals body.
+@@ 138
+The municipality shall supervise compliance with the provisions of these Regulations and decisions made under them, cf. the Forestry Act § 20 and the Land Act § 19.
+@@ 139
+The county governor may also carry out supervision, cf. the Land Act § 19.
+@@ 140
+The municipality shall supervise compliance with the provisions of the Act, and check that decisions made under the Act are carried out.
+@@ 141
+The pupils shall have the subject they have chosen from year 8 to year 10. They may nevertheless change subject during the first half-year in consultation with the school. The municipality may approve a change of subject at a later time if there are special reasons for it.
+@@ 142
+Teaching in foreign languages, in-depth studies or practical work skills in years 8 to 10
+@@ 143
+Application to change language subject, in-depth subject or practical work skills subject
+@@ 144
+The purpose of the day activity service may be help with self-care, social support, activation and training in everyday tasks and the like.
+@@ 145
+The municipality's responsibility for health and care services
+@@ 146
+Day activities for people with dementia living at home
+@@ 147
+Applies only to people with dementia living at home, not to other older people.
+@@ 148
+Says that the service shall work for activity measures for older people, but gives no right to a place and does not mention day centres.
+@@ 149
+Tasks and content of the services
+@@ 150
+Quality regulations for the nursing and care services
+@@ 151
+Deals with the municipality's written procedures for users of nursing and care services, and does not mention day centres.
+@@ 152
+Says that the service shall work for activity measures, but gives no right to a place and does not mention day centres or work.
+@@ 153
+Deals with the municipality's written procedures for users of nursing and care services, and does not mention a separate day service.
+@@ 154
+Regulations on the transfer of authority to the municipality, the county governor, the Norwegian Agriculture Agency and the Directorate of Mining under the Concession Act, the Land Act and the Allodial Rights Act
+@@ 155
+Appeals against and reversal of municipal or county authority decisions
+@@ 156
+Decisions the municipality makes under this Act or regulations issued under the Act may be appealed to the county governor.
+@@ 157
+The municipality's decisions under § 1 may be appealed to the county governor.
+@@ 158
+The municipality and the county governor supervise compliance with the provisions laid down in or under §§ 8 to 12.
+@@ 159
+Who may request cadastral registration
+@@ 160
+Deals with health services in the home in general and does not mention digital follow-up.
+@@ 161
+Power to grant exemptions
+@@ 162
+The kindergarten shall have at least one employee per three children when the children are under three years old and one employee per six children when the children are over three years old. […] The municipality may grant exemption from the basic staffing requirement in the second paragraph first sentence for up to one year at a time when special considerations so indicate.
+@@ 163
+Temporary exemption from the norm for pedagogical staffing
+@@ 164
+Regulations on pedagogical staffing and exemption in kindergartens
+@@ 165
+Temporary exemption from the education requirement and the requirement for Norwegian language skills
+@@ 166
+The municipality's decisions under § 2 and § 3 may be appealed to the county governor.
+@@ 167
+Exemption from the education and Norwegian language requirements
+@@ 168
+Exemption from the norm for pedagogical staffing
+@@ 169
+Exemption from the basic staffing requirement
+@@ 170
+Application for temporary exemption from requirements in the Kindergarten Act
+@@ 171
+The utility line owner's duty to document their own utility lines
+@@ 172
+Deals with surveying and documentation for which the owner of the line is responsible, not with pressure testing, water samples or inspection.
+@@ 173
+Deals with building projects subject to application that have been adjusted along the way, not with pressure testing or water samples.
+@@ 174
+Requirements for the construction of roads, main lines for water and waste water and main installations for surface water
+@@ 175
+Applies only to installations that the municipality is to take over, and does not say how they are inspected.
+@@ 176
+When you take over a property, you sometimes need permission. This is called a concession.
+@@ 177
+In some of the cases where you do not have to apply, you confirm this yourself on a form, a self-declaration, which you send to the municipality.
+@@ 178
+Regulations on exemption from concession, etc.
+@@ 179
+The municipality enters the information in the cadastre, the official register of properties in Norway, and tells you when this has been done.
+@@ 180
+The county governor is the appeals body for decisions made by the municipality under the Act.
+@@ 181
+Self-declaration of exemption from concession on acquisition of real property
+@@ 182
+Applies to everyone who offers parking on terms, not only the municipality, and not to charging spaces outside such areas.
+@@ 183
+Fixed-term appointments and ombudspersons
+@@ 184
+Deals with ombudspersons in general and does not mention schools or kindergartens.
+@@ 185
+The county governor may supervise the lawfulness of the municipality's or the county authority's fulfilment of duties imposed in or under an Act.
+@@ 186
+The county governor may carry out such supervision only where an Act gives a legal basis for supervision.
+@@ 187
+The county governor may order the municipality or the county authority to rectify matters that are in conflict with the provisions whose fulfilment the county governor supervises.
+@@ 188
+Manager and deputy
+@@ 189
+Applies only to a change of manager for a licence to sell or serve alcohol.
+@@ 190
+Transfer, death and bankruptcy
+@@ 191
+Applies only to a change of owner for a licence to sell or serve alcohol.
+@@ 192
+Notification of changes at the place serving food and drink
+@@ 193
+Applies only to a serving licence: a new general manager, changes in the group of persons concerned and discontinued operation.
+@@ 194
+The municipality's decisions under this Act may be appealed to the county governor.
+@@ 195
+Conditions
+@@ 196
+Regulations on grants for production failure in plant and honey production
+@@ 197
+Application, etc.
+@@ 198
+Administration, appeals and exemption
+@@ 199
+The municipality gives its opinion on the application, but it is the county governor who decides it.
+@@ 200
+The municipality, the county governor and the Norwegian Agriculture Agency supervise that payments of grants are correct, and have access to all accounts, correspondence and records relating to them.
+@@ 201
+Requirement to pass the licensee examination
+@@ 202
+Examination authority
+@@ 203
+Regulations on the licensee examination – places serving food and drink
+@@ 204
+Public search for sick or injured game outside the practice of hunting
+@@ 205
+Tasks of the county authority and the municipality under the Act, right of appeal and reversal
+@@ 206
+The county governor is the appeals body for individual decisions made by the municipality under this Act or regulations issued under this Act.
+@@ 207
+Assistance measures for young people over the age of 18
+@@ 208
+Requires the municipality to do preventive work and coordinate services for children and families, but does not require a family centre.
+@@ 209
+Covers the health centre part of the service, not open meeting places and other low-threshold services.
+@@ 210
+Content of the health centre service
+@@ 211
+Regulations on the health centre and school health service
+@@ 212
+Covers guidance through the health centre, not the other parts of a family centre.
+@@ 213
+Cooperation with children, family and network
+@@ 214
+Deals with the child welfare service and does not mention family group conferences as a method.
+@@ 215
+Anyone who is resident in a Norwegian municipality has the right to be on the list of a doctor with a regular GP agreement.
+@@ 216
+Patient rights in the regular GP scheme
+@@ 217
+The regular GP shall carry out all general practice tasks in physical health, mental health and substance use for the residents on the list unless otherwise specified in an Act or regulations.
+@@ 218
+The regular GP's tasks in relation to the residents on the list
+@@ 219
+Applies to all landowners, and only to trees near the neighbour's property that cause damage or particular inconvenience. The municipality is not specifically mentioned.
+@@ 220
+Gives only neighbours a right to demand rectification when the tree is in conflict with the Act, and the Act has exceptions. Other wishes to have trees felled are not covered.
+@@ 221
+Opening of hunting of cervids and requirement for a culling permit
+@@ 222
+Culling permit for elk and red deer
+@@ 223
+Regulations on the management of cervids
+@@ 224
+Culling permit for roe deer
+@@ 225
+The appeals body for decisions made by the municipality is the county governor
+@@ 226
+Deals with activity measures for children in general and does not mention the school holidays.
+@@ 227
+Cultural, leisure and holiday activities
+@@ 228
+Applies only to activities that receive central government grants to include children and young people.
+@@ 229
+Right to buy out a leased plot for a dwelling house and a holiday home
+@@ 230
+Deals with the purchase of a leased plot for a home or holiday home from anyone who leases out land, not only the municipality.
+@@ 231
+Making a claim to buy out the plot
+@@ 232
+Deals only with how the lessee claims the right to buy the plot.
+@@ 233
+Transfer of ground lease rights
+@@ 234
+Deals only with transfer of the lease to a new lessee.
+@@ 235
+Fishing on municipal and county authority land
+@@ 236
+Deals with fishing on property that the municipality or the county authority owns, not with fishing permits from private rights holders.
+@@ 237
+Deals only with free fishing permits for children under the age of 16, for freshwater fish and in a certain period of the year.
+@@ 238
+Removal and storage of vehicles, etc.
+@@ 239
+The authority lies with the police, and the municipality has it only when it is given in regulations.
+@@ 240
+Removal of vehicles
+@@ 241
+Regulations on public parking charges
+@@ 242
+Applies only to municipalities that have applied for and been given the authority.
+@@ 243
+Removal of motor vehicles
+@@ 244
+Applies to parking spaces with terms, such as payment or a time limit, not to other places where a vehicle may have been abandoned.
+@@ 245
+The municipality or the police, whichever imposed the charge. If your appeal does not succeed, you may demand that the case be brought before the district court within 3 weeks.
+@@ 246
+The municipality/the police process the appeal, and give written reasons if the appellant does not succeed.
+@@ 247
+If an appeal against a charge imposed is not upheld, a demand may be made within three weeks after the appellant has been notified of the result that it be brought before the district court.
+@@ 248
+3 weeks from when you got the charge.
+@@ 249
+A charge imposed may be appealed against within three weeks after it was imposed.
+@@ 250
+To the municipality where you got the charge, or to the police when they are the ones who imposed it.
+@@ 251
+The appeal shall be sent to the municipality where the charge was imposed.
+@@ 252
+Applies to wild oats, not to cockspur grass.
+@@ 253
+Removal of agricultural property from the public register
+@@ 254
+Deals only with inspection when the wild oats are gone.
+@@ 255
+The Norwegian Food Safety Authority carries out supervision and may make the necessary individual decisions, cf. the Food Act § 23, to achieve compliance with provisions laid down in or under these Regulations.
+@@ 256
+The public libraries shall have the task of promoting information, education and other cultural activity, through active dissemination and by making books and other media available free of charge to everyone who lives in the country.
+The public libraries shall be an independent meeting place and arena for public discussion and debate.
+@@ 257
+Objective
+@@ 258
+Deals with prevention, advice and guidance in general and does not mention home visits to older people.
+@@ 259
+Deals with advice to the whole population and does not mention home visits.
+@@ 260
+Applies only to parents who take part in the introduction programme.
+@@ 261
+Content of the introduction programme
+@@ 262
+Deals with the work of the health centre and does not mention separate courses in interaction between parents and children.
+@@ 263
+Individual decisions made under these Regulations may be appealed to the county governor under the Integration Act § 47.
+@@ 264
+Individual decisions made under the Act may be appealed to the county governor.
+@@ 265
+The county governor may supervise the municipality's fulfilment of duties under chapters 3 to 6, §§ 39, 40, 43 and 50 of the Act and the duty to have internal control under the Local Government Act § 25-1.
+@@ 266
+The county governor may supervise the county authority's fulfilment of duties under §§ 11 and 30 of the Act.
+@@ 267
+To clarify further the framework for and content of the project, a pre-application conference may be held between the developer, the municipality and other specialist authorities affected. […] A pre-application conference may be required by the developer or the planning and building authorities.
+@@ 268
+Pre-application conference
+@@ 269
+Pre-application conference in a building case
+@@ 270
+Enquiry about a pre-application conference
+@@ 271
+Request for a pre-application conference
+@@ 272
+Information to be given when applying for a permit for a project
+@@ 273
+Says what information on water and waste water the building application shall contain when relevant, but does not require a separate advance statement.
+@@ 274
+(order to clean up waste and the like or pay for the clean-up)
+@@ 275
+(prohibition of littering)
+@@ 276
+Says what is prohibited, but not how the municipality follows up a report.
+@@ 277
+Choice and approval of foster homes
+@@ 278
+Follow-up of children in foster homes and follow-up of the foster family
+@@ 279
+Supervision of children in foster homes
+@@ 280
+Approval of foster homes by the municipality responsible for care
+@@ 281
+Deals with public health measures in general, and the municipality itself chooses which ones. Does not mention pitches or facilities.
+@@ 282
+The section does not mention healthy living centres, courses or exercise, only prevention through advice and guidance.
+@@ 283
+Deals with advice and guidance on one's own health; healthy living centres and exercise groups are not mentioned.
+@@ 284
+Exemption from activities in the teaching on grounds of belief
+@@ 285
+Some people who take over a farm must live there. This is called the duty of residence. If you are not going to live there, you must apply to the municipality for permission (concession).
+@@ 286
+(exceptions based on the position of the acquirer)
+@@ 287
+(application for concession)
+@@ 288
+Anyone who owns agricultural land must make sure that the land is used. This is called the duty to farm.
+@@ 289
+You may apply to the municipality to be released from the duty to farm, entirely or for a time.
+@@ 290
+Exemption from the duty to farm
+@@ 291
+Processing of agricultural cases
+@@ 292
+Exemption from the duty to farm
+@@ 293
+Exemption from teaching in foreign languages, in-depth studies or practical work skills in years 8 to 10
+@@ 294
+Exemption from writing instruction in one of the Norwegian written languages
+@@ 295
+Persons who can document a minimum of knowledge of Norwegian or Sami may on application be exempted from the duty to take part in Norwegian language training. Persons who can document a minimum of knowledge of Norwegian society may on application be exempted from the duty to take part in social studies training.
+Exemption may be granted if there are special health reasons or other weighty reasons that prevent participation in the training.
+@@ 296
+Exemption from the duty to take part in Norwegian language and social studies training
+@@ 297
+Responsibility for Norwegian language and social studies training
+@@ 298
+Exemption from the duty of Norwegian language training on the basis of documented knowledge
+@@ 299
+Exemption for special health reasons or other weighty reasons
+@@ 300
+Exemption from Norwegian language and social studies training
+@@ 301
+Application for exemption from the duty of Norwegian language and social studies training.
+@@ 302
+Application for exemption from the duty of Norwegian language and social studies training
+@@ 303
+Exemption from assessment with grades for pupils who receive individually adapted education
+@@ 304
+Exemption from assessment with grades for pupils who receive introductory education
+@@ 305
+Exemption from assessment with grades in one of the Norwegian written languages
+@@ 306
+Exemption from assessment with grades in physical education
+@@ 307
+Exemption from examinations
+@@ 308
+Applies to leisure funds that receive central government grants, for children and young people in the target group. Funds that the municipality pays for itself are not covered.
+@@ 309
+Open meeting place
+@@ 310
+Applies only to meeting places that receive central government grants to include children and young people.
+@@ 311
+Deals with activity measures for children in general and does not mention youth clubs.
+@@ 312
+Requirements for the volunteer centre
+@@ 313
+Regulations on grants to volunteer centres
+@@ 314
+Deals with requirements for volunteer centres that are to receive central government grants through the municipality, not with a local register of volunteers.
+@@ 315
+Who may apply
+@@ 316
+Deals with the municipality's application for central government grants to volunteer centres, not with a local register of volunteers.
+@@ 317
+Says what a volunteer centre shall be, but does not require the municipality to have one. A local register is not mentioned.
+@@ 318
+The municipality shall have both a physiotherapist and an occupational therapist attached to it.
+@@ 319
+The physiotherapist examines and treats, helps with rehabilitation exercises and prevents ailments. You can also get guidance and an assessment of whether you need assistive devices.
+@@ 320
+Regulations on functional and quality requirements for physiotherapists with a municipal operating agreement
+@@ 321
+Right to necessary help from the municipality's health and care service
+@@ 322
+Physiotherapy at Follo barne- og ungdomsskole
+@@ 323
+Referral to physiotherapy and occupational therapy for children and young people
+@@ 324
+Application for physiotherapy and occupational therapy for children and young people
+@@ 325
+Application for physiotherapy and occupational therapy for adults
+@@ 326
+(requirements for waste treatment facilities)
+@@ 327
+Deals with the duty to have facilities and receive household waste, not with whether there must be a staffed station or what opening hours it has.
+@@ 328
+Duty of separate collection of waste
+@@ 329
+Applies only to these types of waste, and the collection may also be done by pick-up at home.
+@@ 330
+Decisions made by the municipality under the provisions of these Regulations may be appealed to the county governor.
+@@ 331
+The county governor supervises compliance with the duties under this chapter for dealers, municipalities and treatment operators that do not have a permit from the Norwegian Environment Agency.
+@@ 332
+The Norwegian Environment Agency otherwise supervises compliance with the provisions of this chapter and decisions made under the provisions of this chapter.
+@@ 333
+The Norwegian Environment Agency supervises compliance with § 4-4 to § 4-6, and the county governor supervises compliance with § 4-7.
+@@ 334
+The Norwegian Environment Agency supervises compliance with the provisions of this chapter and decisions made under the provisions of this chapter.
+@@ 335
+The Norwegian Environment Agency supervises compliance with the provisions of this chapter and decisions made under the provisions of this chapter.
+@@ 336
+The Norwegian Environment Agency supervises compliance with the provisions of this chapter by enterprises and waste treatment facilities that have a permit from the Norwegian Environment Agency and by exporters.
+@@ 337
+The county governor supervises compliance with provisions of this chapter by other enterprises and waste treatment facilities.
+@@ 338
+Operating approval of municipal and private kindergartens
+@@ 339
+Approval of enterprises
+@@ 340
+Regulations on health and environment in kindergartens, schools and before- and after-school programmes
+@@ 341
+The municipality's individual decisions under § 19 and § 20 may be appealed to the county governor under the Public Health Act § 19.
+@@ 342
+The municipality supervises that the enterprises meet the requirements of the Regulations.
+@@ 343
+The purpose of the Regulations is to help ensure that the environment in kindergartens, schools, before- and after-school programmes and homework help schemes promotes the health, well-being, play and learning of children and pupils, and that illness, injury and serious incidents are prevented.
+@@ 344
+Before operation starts, the enterprise shall be approved by the municipality.
+@@ 345
+Duty to notify and approval
+@@ 346
+Approval of schools and kindergartens (health and environment)
+@@ 347
+Step 1 - Application for a statement on plans from Miljø og helse (Environment and Health)
+@@ 348
+Step 2 - Application for approval
+@@ 349
+(approval of cultivation of new land)
+@@ 350
+The municipality's decisions may be appealed to the county governor.
+@@ 351
+The municipality shall supervise compliance with the provisions of these Regulations and decisions made under them, cf. the Land Act § 19.
+@@ 352
+Application for approval of a hunting area
+@@ 353
+Approval and alteration of hunting areas
+@@ 354
+Municipal collection of household waste, etc.
+@@ 355
+Deceased persons who were resident in the municipality at the time of death have the right to a free grave in a cemetery here.
+@@ 356
+Right to a grave.
+@@ 357
+If no one arranges a funeral, it shall be arranged by the municipality where the deceased was resident at the time of death or, if the deceased was not resident in this country, by the municipality where the death took place.
+@@ 358
+Individual decisions made by the cemetery authority or the municipality under the Act or under rules laid down under the Act may be appealed to the county governor.
+@@ 359
+Funeral when no one else arranges it
+@@ 360
+Children have the right to public primary and lower secondary education from the year they reach the age of six until they have completed year 10.
+@@ 361
+Right to primary and lower secondary education
+@@ 362
+The municipality's legal and financial responsibility
+@@ 363
+Habilitation and rehabilitation are targeted processes of cooperation in different arenas between patient, user, next of kin and service providers. […] The purpose is that the individual patient and user who has, or is at risk of having, limitations in their physical, mental, cognitive or social functional ability shall be given the opportunity to achieve the best possible functional and coping ability, independence and participation in education and working life, socially and in society.
+@@ 364
+Definition of habilitation and rehabilitation
+@@ 365
+Regulations on habilitation, rehabilitation and coordinator
+@@ 366
+The municipality's overall responsibility for health and care services
+@@ 367
+Habilitation and rehabilitation
+@@ 368
+Health services in the home means various health services provided to people living at home.
+@@ 369
+The service consists of assistance with the practical tasks of everyday life, self-care and personal care.
+@@ 370
+The municipality's power to set user fees and payment rates for practical assistance and training
+@@ 371
+Regulations on user fees for health and care services
+@@ 372
+Calculation of user fees for practical assistance and training
+@@ 373
+Total income-graded expenditure ceiling for practical assistance and training
+@@ 374
+Appeals and reversal
+@@ 375
+In appeals against decisions on payment of user fees under chapters I and II, the provisions of the Patients' and Users' Rights Act chapter 7 apply.
+@@ 376
+Health services in the home (home nursing)
+@@ 377
+Practical assistance and training (home help)
+@@ 378
+Application for health and care services
+@@ 379
+Health and care services for persons held at immigration detention centres
+@@ 380
+Health and care services for inmates in prisons in the correctional service
+@@ 381
+Power to provide health care that the patient opposes
+@@ 382
+Decisions on health care that the patient opposes
+@@ 383
+Decisions on health care under § 4A-5 may be appealed to the county governor by the patient or the patient's closest next of kin.
+@@ 384
+3 weeks from when you learned or should have learned of the decision.
+@@ 385
+The time limit for appealing to the county governor is three weeks from when the person concerned learned or should have learned of the decision.
+@@ 386
+The services for pregnant women, newborns, women in the postnatal period and their partners and children and young people aged 0–20 in the health centre service shall include: […] antenatal and postnatal care and other health examinations, counselling, follow-up and referral as needed, […]
+@@ 387
+The services for children and young people in the school health service shall include: […] health information, health examinations of individual pupils, guidance and counselling with follow-up and referral as needed, […]
+@@ 388
+Content of the health service in schools
+@@ 389
+Children's right to health checks
+@@ 390
+The municipality's responsibility for the health centre and school health service
+@@ 391
+Health centre service 0–5 years
+@@ 392
+School health service and health centre for young people
+@@ 393
+Applies to everyone staying in the municipality, and does not require a separate service for refugees.
+@@ 394
+Duty to undergo tuberculosis screening
+@@ 395
+Deals only with the duty to undergo tuberculosis screening, not with the rest of the health services.
+@@ 396
+Gives a general right to necessary help, and does not mention refugees or asylum seekers.
+@@ 397
+The county governor decides appeals against municipal or intermunicipal decisions unless otherwise provided in the Act.
+@@ 398
+Exemption from tuberculosis screening
+@@ 399
+The county governor decides appeals against decisions.
+@@ 400
+The county governor shall supervise plans for and the implementation of tuberculosis control.
+@@ 401
+The Norwegian Board of Health Supervision has the overall supervision of tuberculosis control in the country.
+@@ 402
+Applies to archives transferred for long-term preservation. Does not mention pictures or the sale of copies.
+@@ 403
+Applies only to private archives handed over to the institution by agreement. Does not mention pictures.
+@@ 404
+Deals with guidance on rules and rights in all areas, and does not mention events or practical advice.
+@@ 405
+Deals with assessment in general; memory teams, dementia coordinators and advice to next of kin are not mentioned.
+@@ 406
+The municipality's responsibility towards next of kin
+@@ 407
+Applies only to next of kin with particularly burdensome care work, not to the person who has dementia.
+@@ 408
+Regulations on the storage and use of fertiliser, etc.
+@@ 409
+Authority to issue regulations and make individual decisions
+@@ 410
+Decisions made by the municipality under these Regulations may be appealed to the county governor.
+@@ 411
+The municipality carries out supervision and may make the necessary individual decisions to achieve compliance with provisions laid down in or under these Regulations.
+@@ 412
+In addition, the Norwegian Food Safety Authority may carry out supervision and make the necessary individual decisions under § 22 first paragraph and second paragraph letters a) to d), § 24 and § 25.
+@@ 413
+The municipality shall arrange for the collection of household waste.
+@@ 414
+The municipality shall arrange for the emptying of small treatment devices such as sludge separators and catch basins for the desludging of sanitary waste water and surface water.
+@@ 415
+(municipal emptying of sludge from sludge separators (septic tanks), privies, etc.)
+@@ 416
+Emptying of sludge separators (sludge emptying)
+@@ 417
+Collection of household waste (refuse collection)
+@@ 418
+Deals with the municipality's processing of applications for gaming funds for facilities, not with the municipality's own grants or operating support for sports clubs.
+@@ 419
+Announcement of a new application year
+@@ 420
+Applies only to applications for gaming funds for facilities, not to the municipality's own sports grants.
+@@ 421
+Parties entitled to apply for all categories of facilities and local community facilities
+@@ 422
+Says who may apply for gaming funds for facilities, including sports clubs. Operating support and the municipality's own grants are not covered.
+@@ 423
+The municipality shall draw up an individual plan for patients and users who need long-term and coordinated services under this Act.
+@@ 424
+The coordinator shall arrange for the necessary follow-up of the individual patient or user, and ensure coordination of the services and progress in the work on the individual plan.
+@@ 425
+For families who have or are expecting a child with a serious illness, injury or disability, and who will need long-term and complex or coordinated health and care services and other welfare services, the municipality shall appoint a child coordinator if the parents or the person consenting on behalf of the child so wish.
+@@ 426
+Right to an individual plan
+@@ 427
+Pupils have the right to individually adapted education if they need it in order to benefit satisfactorily from the education.
+@@ 428
+Individually adapted education (special needs education)
+@@ 429
+Municipal emergency preparedness duty – emergency preparedness plan for the municipality
+@@ 430
+Requires a plan for information to the population, but does not mention fixed meeting points.
+@@ 431
+Regulations on municipal emergency preparedness duty
+@@ 432
+Requires a plan for crisis communication, but does not mention fixed meeting points.
+@@ 433
+The county governor supervises the lawfulness of the municipality's fulfilment of duties under these Regulations.
+@@ 434
+Imposes a duty to give guidance, but does not say that the municipality must have a service centre or a counter.
+@@ 435
+Information about the activities of the municipality and the county authority
+@@ 436
+Deals with information about the municipality's activities, not with personal help at a counter or by telephone.
+@@ 437
+Introductory education for pupils in primary and lower secondary school who have lived in Norway for a short time
+@@ 438
+Applies to all case documents, including building cases, but not to information that is exempt from access.
+@@ 439
+How the body shall give access and make documents available
+@@ 440
+Deals with copies of documents in general, and does not mention building cases.
+@@ 441
+Making documents available on the Internet
+@@ 442
+Deals with online publication in general, and does not mention building cases.
+@@ 443
+1. The data subject shall have the right to obtain from the controller confirmation as to whether personal data concerning them are being processed and, where that is the case, access to the personal data and the following information: […] the purposes of the processing, […]
+@@ 444
+The data subject's right of access
+@@ 445
+Right to lodge a complaint with a supervisory authority
+@@ 446
+every data subject shall have the right to lodge a complaint with a supervisory authority
+@@ 447
+The Norwegian Data Protection Authority is the supervisory authority under the General Data Protection Regulation Article 51
+@@ 448
+The article on complaints mentions no time limit.
+@@ 449
+Request for access - Own personal data
+@@ 450
+The Norwegian Data Protection Authority is the supervisory authority under the General Data Protection Regulation Article 51 and is an independent administrative body administratively subordinate to the King and the Ministry.
+@@ 451
+Deals with the public list, not with logged-in access or how the valuation is calculated.
+@@ 452
+Applies only to the tax bill that is sent to the owner.
+@@ 453
+Access to the cadastre
+@@ 454
+Disclosure and processing of information from the cadastre
+@@ 455
+Public fees and payment for cadastral information
+@@ 456
+Access to the cadastre under the Cadastre Act § 29
+@@ 457
+Deals only with how you request access.
+@@ 458
+Duty to keep a register of documents. Making registers and documents available on the Internet
+@@ 459
+Deals only with putting documents online.
+@@ 460
+Administration of the grant scheme
+@@ 461
+Regulations on grants for integration work run by voluntary organisations
+@@ 462
+Applies only to municipalities that the central government has selected, not to the municipalities' own integration grants.
+@@ 463
+Which organisations may receive grants
+@@ 464
+Deals with the central government scheme that selected municipalities administer, not with the municipalities' own grants.
+@@ 465
+Deals only with appeals against decisions in the central government scheme.

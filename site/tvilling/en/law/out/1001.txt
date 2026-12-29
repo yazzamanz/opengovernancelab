@@ -1,0 +1,638 @@
+@@ 0
+One may test plant protection products that are not approved, or approved plant protection products in crops for which the plant protection product is not approved.
+@@ 1
+The enterprise shall register: name, address, contact information, organisation number or national identity number of the importer of the goods, other necessary information and the product group, stated with at least the first four digits of the product group according to the classification in the Norwegian customs tariff.
+@@ 2
+All enterprises that are going to start importing foodstuffs.
+@@ 3
+The importer of the goods shall be registered with the supervisory authority before the consignment is brought into the country.
+@@ 4
+This is a notification of a new enterprise to the Norwegian Food Safety Authority.
+@@ 5
+Information on the producer, consignor, importer, first recipient, product group according to the Norwegian customs tariff, time of arrival, border control post, etc.
+@@ 6
+The target group is all enterprises and private individuals that are going to import foodstuffs, feed, live animals, etc. that shall undergo border control at the first border crossing into the EEA.
+@@ 7
+The notification must reach the border control a certain time before arrival. The time limits are stated in the respective rules.
+@@ 8
+The Norwegian Food Safety Authority's staff at the border control post complete the CHED/application after the control is finished. The CHED must be approved for the goods to be imported.
+@@ 9
+Information on the variety for which approval is sought: species, variety name, region of origin, description of the variety, conservation value, how the variety is intended to be maintained, other relevant information.
+@@ 10
+Documentation describing the variety
+Documentation describing the variety's value for use and cultivation properties
+@@ 11
+Applies to enterprises that wish to have a plant variety approved as a conservation variety on the Norwegian official list of varieties. Such approval is necessary in order to sell seed of these varieties.
+@@ 12
+The variety is entered as a conservation variety on the Norwegian official list of varieties and the EU common catalogue of varieties. Gives the right to market plant propagating material of the variety.
+@@ 13
+Gives the person who receives the authorisation the right to represent the applicant in all matters concerning the application.
+@@ 14
+Gives the person who receives the authorisation the right to represent the applicant in all matters concerning the application
+@@ 15
+The registration shall contain the enterprise's name, address, contact information, organisation number or personal identity number, other necessary information, and information on the product group as classified by chapter in the customs tariff
+@@ 16
+The form applies to all enterprises that are going to start importing live animals, germinal products and live aquatic animals.
+@@ 17
+No later than 30 days before import.
+@@ 18
+Regulations on trade in live animals, etc.
+@@ 19
+The notification shall contain at least the following information:
+1) The enterprise's name, address and organisation number or personal identity number.
+2) Time of arrival and place of destination.
+3) Country of dispatch.
+4) Number of units in the consignment.
+5) Product group, stating the customs tariff number (eight digits) according to the classification in the Norwegian customs tariff.
+6) The identity of the consignment.
+@@ 20
+The form applies to all enterprises that are going to import live animals, germinal products and live aquatic animals.
+@@ 21
+The notification shall have been received no later than 24 hours before arrival at the place of destination.
+@@ 22
+Enterprises have a duty to give notification of the import of live animals, germinal products and live aquatic animals. The Norwegian Food Safety Authority receives the notification, and carries out controls of consignments on the basis of an assessment.
+@@ 23
+Information on the variety for which approval is sought: species, variety name, description of the variety and its commercial value, other relevant information
+@@ 24
+Applies to enterprises that wish to have a plant variety approved as a traditional vegetable variety on the Norwegian official list of varieties. Such approval is necessary in order to sell seed of these varieties.
+@@ 25
+The variety is entered as a traditional vegetable variety on the Norwegian official list of varieties and indirectly on the EU common catalogue of varieties. Gives the right to market plant propagating material of the variety.
+@@ 26
+Relevant file attachments are the auditor's report for enterprises subject to audit and, where applicable, a description of uncertainty about continued operation.
+@@ 27
+General partnerships and sole proprietorships that do not have special requirements of their own in law may use the form if the following conditions are met:
+The enterprise has a duty to keep accounts.
+The accounting rules for small undertakings have been followed.
+None of the partners in the general partnership on the balance sheet date is a legal person with limited liability.
+@@ 28
+Regulations to the Accounting Act
+@@ 29
+Information on where beehives are to be moved from and where they are to be moved to.
+Purpose of the move
+Number of hives
+@@ 30
+Beekeepers
+@@ 31
+Exception from the prohibition on moving - permit to move beehives in the prohibition period
+@@ 32
+Regulations on measures against fire blight (Erwinia amylovora)
+@@ 33
+Monthly deliveries shall be reported electronically for each producer from whom eggs have been collected by the 15th of the following month.
+@@ 34
+Egg packing centres that collect eggs directly from the producer and pass on price subsidies and collect levies on behalf of the Norwegian Agriculture Agency.
+@@ 35
+By the 15th of each following month.
+@@ 36
+Regulations on the collection of the marketing levy
+@@ 37
+All large industrial enterprises and a sample of small industrial enterprises.
+@@ 38
+The target group is all those subject to our supervision who are ending an activity, and where we are to receive this message
+@@ 39
+When an activity is ended and this is to be notified to the Norwegian Food Safety Authority
+@@ 40
+What must be described in order to process the application
+@@ 41
+The target group is those who wish to apply for an exemption from a requirement in the rules
+@@ 42
+Information on the audit client and how the auditor has carried out the audit engagement. The form has the following headings:
+1. Audit firm
+2. Audit client
+3. Appointed auditor responsible for the engagement
+4. Accounting information
+5. Auditor's report
+6. Information on time spent
+7. Fees
+8. Communication
+9. Performance of the audit
+10. The anti-money laundering rules
+11. Any comments
+12. Mandatory sustainability assurance
+13. Non-mandatory sustainability assurance
+@@ 43
+Only approved audit firms that audit public-interest entities shall complete the form. The definition of public-interest entity follows from the Auditors Act § 1-2 sixth paragraph.
+@@ 44
+Complete census of all active agricultural holdings (undertakings).
+@@ 45
+The interim balance sheet, information in notes and, where applicable, the auditor's report shall be added by you as file attachments in PDF format.
+@@ 46
+Limited liability companies, public limited liability companies and European companies that are going to carry out transactions made on the basis of an interim balance sheet shall use this form. Such transactions are:
+•Agreements with related parties under the Limited Liability Companies Act § 3-8 and the Public Limited Liability Companies Act § 3-8.
+•Distribution of extraordinary dividends under the Limited Liability Companies Act § 8-2 a and the Public Limited Liability Companies Act § 8-2 a.
+•Credit, etc. to shareholders and officers under the Limited Liability Companies Act § 8-7 and the Limited Liability Companies Act § 8-9, and the Public Limited Liability Companies Act § 8-7 and the Public Limited Liability Companies Act § 8-9.
+•Company-financed acquisitions of shares under the Limited Liability Companies Act § 8-10 and the Public Limited Liability Companies Act § 8-10.
+•Acquisition of own shares under the Limited Liability Companies Act § 9-3 and the Public Limited Liability Companies Act § 9-3.
+•Increase of share capital by a bonus issue under the Limited Liability Companies Act § 10-20 and the Public Limited Liability Companies Act § 10-20.
+•Reduction of share capital under the Limited Liability Companies Act § 12-2 and the Public Limited Liability Companies Act § 12-2.
+•Merger resolution under the Public Limited Liability Companies Act chapter 13.
+@@ 47
+You report when transactions are to be made on the basis of an interim balance sheet.
+Limited liability companies, public limited liability companies and European companies that are going to carry out transactions made on the basis of
+an interim balance sheet shall use this form. Such transactions are:
+•Agreements with related parties under the Limited Liability Companies Act § 3-8 and the Public Limited Liability Companies Act § 3-8.
+•Distribution of extraordinary dividends under the Limited Liability Companies Act § 8-2 a and the Public Limited Liability Companies Act § 8-2 a.
+•Credit, etc. to shareholders and officers under the Limited Liability Companies Act § 8-7 and the Limited Liability Companies Act § 8-9, and the Public Limited Liability Companies Act § 8-7 and the Public Limited Liability Companies Act
+§ 8-9.
+•Company-financed acquisitions of shares under the Limited Liability Companies Act § 8-10 and the Public Limited Liability Companies Act § 8-10.
+•Acquisition of own shares under the Limited Liability Companies Act § 9-3 and the Public Limited Liability Companies Act § 9-3.
+•Increase of share capital by a bonus issue under the Limited Liability Companies Act § 10-20 and the Public Limited Liability Companies Act § 10-20.
+•Reduction of share capital under the Limited Liability Companies Act § 12-2 and the Public Limited Liability Companies Act § 12-2.
+•Merger resolution under the Public Limited Liability Companies Act chapter 13.
+@@ 48
+Regulations on the registration and publication of interim balance sheets
+@@ 49
+Documentation of who owns the enterprise applying for the licence.
+* Overview of accounts used for transaction purposes
+* Overview of tobacco products and tobacco equipment covered by the licence application, including product groups, product description, name, any registered trade mark, design, brand, model or make and serial number of the production equipment.
+* Description of how the tobacco products are intended to be used and in which market they are intended to be sold, and an account of whether the supply is in proportion to the demand that can reasonably be expected.
+* Plan for the internal control system, including routines for the proper flow and storage of goods and, where applicable, documentation of insurance and physical security of the stock and production premises.
+* Documents of title and floor plan of the enterprise's premises.
+* Extended and exhaustive police certificate
+@@ 50
+Enterprises engaged in the import, export or production of tobacco products or equipment for tobacco production
+@@ 51
+Right to import, export and/or produce tobacco products and equipment for tobacco production
+@@ 52
+Registration and licensing scheme for tobacco products, etc.
+@@ 53
+Insurance, termination plan, policy and practice, etc.
+@@ 54
+policy and practice, termination plan, etc.
+@@ 55
+Providers of self-declared eID schemes
+@@ 56
+Updating of information
+@@ 57
+Entered on a list of registered providers of eID schemes with information on which eID levels the provider has self-declared.
+@@ 58
+Investment in machinery and equipment, transport, and building and construction.
+@@ 59
+All enterprises with more than 100 employees, and a sample of enterprises with 10 employees or more. In addition, all major investment projects are included.
+@@ 60
+Survey carried out every 3rd year
+@@ 61
+The form is mainly sent to undertakings (legal entities) in main industry sections H, I, J, K, M, N and O that have employees. Undertakings of great importance in a service industry may be included even though they do not have employees. Undertakings (legal entities) outside main industry sections H, I, J, K, M, N, O that have subordinate establishments within main industry sections H, I, J, K, M, N, O may also be included in the sample if their establishment(s) are of great importance to the service industry in question of which the establishment(s) form part.
+@@ 62
+Digitalisation measures
+Digital services
+Digital procurement
+Information and ICT security
+Sharing and reuse of data
+ICT specialists and ICT skills
+@@ 63
+All central government units with fewer than 10 employees are excluded from the survey.
+The population is also delimited by sector codes. The population consists of units with sector codes 6100 (central government administration), 1110 (central government business operations), 1120 (state-owned limited liability companies), 3100 (Norges Bank), 3900 (state lending institutions, etc.).
+@@ 64
+The deadline for replies varies from year to year. A reminder is sent out after the deadline with a new deadline of two weeks.
+@@ 65
+Those with a duty to register in the VAT Register.
+@@ 66
+Without undue delay from the time when the conditions for registration in the VAT Register are met.
+@@ 67
+Right to invoice with value added tax.
+@@ 68
+The largest credit institutions under supervision in Norway, based on total assets, shall report
+Funding Plans to the Financial Supervisory Authority of Norway. The selection shall together make up at least 75 per cent of the
+aggregate total assets of Norwegian credit institutions.
+@@ 69
+The largest credit institutions under supervision in Norway, based on total assets, shall report
+Funding Plans to the Financial Supervisory Authority of Norway. The selection shall together make up at least 75 per cent of the
+aggregate total assets of Norwegian credit institutions.
+@@ 70
+Applies to drone operators
+@@ 71
+Information on where and how the asbestos removal is to be carried out, who is to carry out the work, and how safety is ensured.
+@@ 72
+A risk assessment is required in some cases.
+@@ 73
+Enterprises with a permit for work with asbestos shall send the Norwegian Labour Inspection Authority a notification of planned asbestos work as early as possible.
+@@ 74
+For work with asbestos or material containing asbestos, the Norwegian Labour Inspection Authority shall be notified in advance. Enterprises with a permit for work with asbestos shall send the Norwegian Labour Inspection Authority a notification of planned asbestos work no later than one week before the work starts.
+@@ 75
+Regulations on the performance of work
+@@ 76
+An environmental risk and emergency preparedness analysis must be enclosed with the application, as well as relevant technical documentation. This may, for example, be illustrations and reports from environmental surveys.
+@@ 77
+Enterprises that need a permit to carry out exploration drilling offshore.
+@@ 78
+Added "other substances" in food supplements
+@@ 79
+Specification and method of analysis for the substance/substances to which the notification or application relates
+Description of the method of manufacture of the substance/substances to which the notification or application relates
+Toxicological studies and assessments of the substance/substances to which the notification or application relates
+@@ 80
+Food enterprises in Norway and abroad
+https://www.mattilsynet.no/skjema/melding_om_og_soknad_om_tillatelse_til_tilsetning_av_visse_andre_stoffer_til_kosttilskudd.37303/binary/Melding%20om%20og%20s%C3%B8knad%20om%20tillatelse%20til%20tilsetning%20av%20visse%20%C2%ABandre%20stoffer%C2%BB%20til%20kosttilskudd
+@@ 81
+Before it is sold on the Norwegian market
+@@ 82
+Sale on the Norwegian market
+@@ 83
+Regulations on the addition of vitamins, etc. to foodstuffs
+@@ 84
+Added vitamins and minerals in foodstuffs
+@@ 85
+Specification and method of analysis for the substance/substances to which the notification or application relates.
+Description of the method of manufacture of the substance/substances to which the notification or application relates.
+Toxicological studies and assessments of the substance/substances to which the notification or application relates.
+@@ 86
+Food enterprises in Norway and abroad
+@@ 87
+Addition of vitamins and/or minerals to foodstuffs
+@@ 88
+Sale on the Norwegian market.
+@@ 89
+Reporting of consumer loans covered by §15 of the Lending Regulations
+@@ 90
+A selection, based on the volume of consumer loans granted
+@@ 91
+Organisation of working hours.
+@@ 92
+Minutes of the discussion meeting with the employees' elected representative/employee representative.
+Draft work schedule.
+If the enterprise applies under the Working Environment Act § 10-12 seventh paragraph: Agreement on reduced off-duty time and confirmation that the employees wish to work under the arrangement.
+@@ 93
+Calculation of average normal working hours.
+@@ 94
+Authorisation from the employer on whose behalf you are applying, if you are applying for hired workers.
+Minutes of the discussion meeting between the employer and the elected representative or a representative of the employees.
+Overview of overtime hours.
+@@ 95
+Extended weekly and/or annual limit for overtime work.
+@@ 96
+All purchases (deliveries) shall be reported electronically. There are specified requirements for the form of the reporting (file format), which are provided by contacting the Norwegian Agriculture Agency, attn. the case officer, or by studying the circular here: https://www.landbruksdirektoratet.no/nb/industri-og-handel/pristilskudd-og-avgifter/pristilskudd-for-korn-og-kraftfor?resultId=0.0&searchQuery=rundskriv+korn
+@@ 97
+Applies to all who buy grain, oilseeds, feed peas, lupins and field beans from the primary producer for the production of cereal products or livestock feed or for resale
+@@ 98
+Reporting shall take place by 30 September for purchases made in the period from 1 July of the previous year up to and including 30 June of the current year. One may report as many times as one wishes.
+@@ 99
+Cf. § 20 of the Postal Services Act, the provider shall register with the authority no later than at the same time as the postal service is offered.
+@@ 100
+Buyers of catch/fish (wild living marine resources) at first hand.
+@@ 101
+Registration in the Directorate of Fisheries' register of buyers/permit to buy catch/fish at first hand.
+@@ 102
+Regulations on registration as a buyer of catch
+@@ 103
+See https://konkurransetilsynet.no/fusjoner-og-oppkjop-§16/informasjon-om-meldeplikt/
+for a more detailed description of the information.
+Certain types of concentrations between undertakings that are little suited to affecting competition may
+be submitted by a simplified notification, even if the transaction exceeds the threshold values.
+The content requirements for a simplified notification are set out in the Regulations on the notification of
+concentrations between undertakings § 4 second paragraph.
+@@ 104
+The latest version of the agreement on the concentration, with annexes.
+@@ 105
+Concentrations where the undertakings involved have a combined turnover in Norway
+of less than NOK 1 billion are exempt from the duty to notify. A concentration is
+also exempt from the duty to notify if only one of the undertakings involved has an annual
+turnover in Norway of more than NOK 100 million. It is sufficient that one of these conditions
+is met for the concentration to be exempt from the duty to notify.
+Certain types of concentrations between undertakings that are little suited to affecting competition may
+be submitted by a simplified notification, even if the transaction exceeds the threshold values.
+@@ 106
+The notification must be submitted and its processing completed before the measure can be implemented.
+@@ 107
+The measure may be implemented (no conditions), or implemented with remedies (conditions), or prohibited. In the case of implementation with remedies, a duty to report may be imposed.
+@@ 108
+The target group for the form is only those telecommunications providers that have been allocated 8- or 12-digit number series.
+@@ 109
+A quarterly survey with a sample of 2,750 units
+@@ 110
+The first mandatory delivery is in 2024 with reference period 2023; after this the form is sent out every other year.
+@@ 111
+Prices of goods and services for the construction industry
+Contact details
+@@ 112
+Enterprises that sell goods or services for which prices are needed in order to compile the construction cost index for civil engineering works.
+@@ 113
+Around the 6th of the last month of each quarter.
+@@ 114
+Collects information on the training undertakings offer their employees, including: training strategy, costs and financing of the training, the scope and intensity of the training, and its content.
+@@ 115
+The target group comprises only undertakings in the stated industries that have 10 or more employees as at 31.12.2020.
+@@ 116
+The survey was last carried out in May/June 2020 and is not to be carried out again until 2025.
+@@ 117
+Buyers of fruit and vegetables
+@@ 118
+Buyers of milk (dairies), eggs, poultry and potatoes.
+@@ 119
+Enterprises with employees:
+An enterprise that has employees must enclose documentation that it is affiliated to an approved occupational health service, meets the requirements for the safety representative service, has written employment contracts for all groups of employees in line with the requirements of the Working Environment Act, and has an arrangement that ensures the employees financial compensation in the event of occupational injury. The enterprise must also enclose documentation of a valid discharge permit from the municipality, if it is covered by the Pollution Regulations §15-1.
+Enterprises without employees:
+The enterprise must also enclose documentation of a valid discharge permit from the municipality, if it is covered by the Pollution Regulations §15-1.
+@@ 120
+The approval scheme applies to enterprises that wholly or partly offer manually performed car care, wheel changing on cars and wheel storage. This also applies to an enterprise that hires out persons who perform such services.
+Enterprises that are subject to approval as a workshop or inspection body, or that carry out work on cars that requires a special work permit, under the Road Traffic Act with regulations, shall not apply for approval.
+@@ 121
+Approved enterprises that offer services in manual car care, wheel changing on cars and wheel storage may offer these services lawfully. All those who apply for approval will appear in the public list of approved car washes, tyre changing and tyre hotels.
+Enterprises that have been approved shall confirm every year that they still meet the requirements. Every three years the enterprises must also enclose updated documentation showing that they still meet the requirements for approval.
+@@ 122
+Regulations on public approval of enterprises that offer car care, wheel changing and wheel storage, and on the purchase of such services
+@@ 123
+Which biological agents are to be used and which infection risk group the biological agent belongs to.
+@@ 124
+The duty to notify applies first and foremost in production and research work, where the first use of biological agents in infection risk groups 2, 3 and 4, and each new agent in infection risk group 4, shall be notified. It also applies to laboratories that carry out diagnosis of biological agents in infection risk group 4, but here notification shall only be sent the first time one works with such an agent, not for each new agent.
+@@ 125
+The use of biological agents shall be notified to the Norwegian Labour Inspection Authority 30 days before the work begins. The purpose of the notifications is that the Norwegian Labour Inspection Authority shall be able to know that a risk assessment has been made, and that measures to protect the employees are planned.
+Enterprises in production and research work shall give notification before the first use of biological agents in infection risk groups 2, 3 and 4, and each new agent in infection risk group 4. It also applies to laboratories that carry out diagnosis of biological agents in infection risk group 4, but here notification shall only be sent the first time one works with such an agent, not for each new agent.
+@@ 126
+The application must contain:
+An unambiguous description of the equipment (lifting equipment and personnel basket) for which an exemption is sought. State the make, type (for example mobile crane, tower crane, lorry-mounted crane, overhead travelling crane), type designation, model year and serial number.
+A written statement of reasons why the enterprise cannot use equipment that is approved for lifting persons and why it cannot obtain/hire such approved equipment.
+Documentation confirming that the enterprise has routines that meet the requirements for the content of the systematic health, environment and safety work. The enterprise's routines must as a minimum include:
+- Routine for inspection and checking of the equipment before the work operation starts, after setting up, and daily inspection/checking.
+- Routine for ensuring that the requirement for expert inspection is met for equipment to which this applies.
+- Routine for following up non-conformities and undesired incidents that affect safety when lifting persons.
+@@ 127
+Enterprises that wish to use work equipment that is not intended for lifting persons in temporary work operations.
+@@ 128
+An application for exemption must be submitted and its processing completed before the work starts.
+@@ 129
+Exemption from the requirements for lifting persons for temporary work at height.
+@@ 130
+With whom the undertaking has an agency agreement, if any, handling of client funds, statutory insurance, any cross-border activity.
+@@ 131
+An undertaking may only be granted a permit as an insurance distribution undertaking if it is organised as a limited liability company, public limited liability company, general partnership, savings bank, association, cooperative or sole proprietorship. Furthermore, it must fall within the definition of insurance intermediary (agent, ancillary agent or broker).
+@@ 132
+Permit to carry on insurance distribution activity. The undertaking is entered in the Financial Supervisory Authority of Norway's register of enterprises.
+@@ 133
+Suitability assessment of employees in the undertaking applying for registration as an insurance agent or ancillary insurance agent (1186). Confirmation of statutory insurance.
+@@ 134
+Insurance undertakings that enter into an agreement on distribution with another undertaking shall confirm that the conditions for registration of the undertaking as an insurance agent or ancillary insurance agent are met.
+@@ 135
+The police certificate obtained and the confirmation from the Brønnøysund Register Centre for the employees in the undertaking applying for registration as an insurance intermediary (1186) must not be more than 3 months old when the form is completed.
+@@ 136
+What kind of licence the undertaking has had (ancillary agent or agent) and the reason for the termination of the agency agreement with the undertaking.
+@@ 137
+The form applies to insurance undertakings on the termination of agency agreements.
+@@ 138
+On the termination of an agreement on insurance distribution, the insurance undertaking shall immediately notify the Financial Supervisory Authority of Norway in the manner decided by the Financial Supervisory Authority of Norway.
+@@ 139
+Information on the inspector's name, age, education and experience and other matters that are assumed to be of possible significance.
+@@ 140
+Enterprises that have tanks where there is also a need for work and maintenance. It is the enterprise that is going to use an inspector (carry out work in a tank) that is responsible for notifying the Norwegian Labour Inspection Authority.
+@@ 141
+Only registered inspectors may carry out inspection and necessary measurements and issue a work certificate for work in a tank when the working atmosphere is free of danger.
+@@ 142
+Regulations on administrative arrangements
+@@ 143
+Sales organisations for fish
+@@ 144
+RF-1301 (timber)
+@@ 145
+Buyers of timber
+@@ 146
+Buyers of fur skins
+@@ 147
+Shall only be used when there is a need for registration, deregistration and change of contact information in the Norwegian Tax Administration's register of data providers for third-party information.
+@@ 148
+On a change of contact details
+@@ 149
+Financial institutions shall comply with the rules on international reporting and submit specified information to the Norwegian Tax Administration for the automatic exchange of information.
+@@ 150
+Foreign savings institutions in an EEA state
+@@ 151
+When a BSU account is opened in another EEA state, documentation is required from taxpayers who have opened a BSU account in another EEA state.
+@@ 152
+FSFIN Regulations to the Taxation Act
+@@ 153
+Those who act as intermediaries for the letting of real property
+@@ 154
+Applies only to limited liability companies in the start-up and growth phase
+@@ 155
+The following information is collected in the form:
+Contact information
+Legal matters
+Operating assets
+Products (goods and services)
+External parties
+@@ 156
+* Overview of accounts used for transaction purposes
+* Overview of tobacco products and tobacco equipment covered by the licence application, including product groups, product description, name,
+any registered trade mark, design, brand, model or make and serial number of the production equipment.
+* Description of how the tobacco products are intended to be used and in which market they are intended to be sold, and an account of whether the supply is in
+proportion to the demand that can reasonably be expected.
+* Plan for the internal control system, including routines for the proper flow and storage of goods and, where applicable, documentation of insurance and physical
+security of the stock and production premises.
+* Documents of title and floor plan of the enterprise's premises.
+* Extended and exhaustive police certificate
+@@ 157
+The target group is units that report under the IFRS accounting standard. By using administrative data, Statistics Norway has halved the number of units in this target group that need to take part in the survey
+@@ 158
+This is a qualified guess - but may differ by 1-2 weeks
+@@ 159
+- itemised statement of seed grain in stock as at 30 June approved for sale for use in the next growing season. Species, variety and place of storage shall be stated.
+- statement of sales in the last three grain seasons, including the year of application, itemised by species and variety. The grant is given only for spring grain.
+@@ 160
+Seed grain businesses that have carried over stocks of seed grain between seasons.
+@@ 161
+1 October of the current year is the application deadline for the grant.
+@@ 162
+Grant for the storage of seed grain.
+@@ 163
+Regulations on the emergency storage of seed grain
+@@ 164
+Producers of flour for human consumption and cereal products
+@@ 165
+The 15th of the month after the production eligible for the grant. Final deadline 15 February of the following year.
+@@ 166
+Self-declaration
+@@ 167
+Relevant manuals and documentation as required in Easy Access Rules for Aerodromes (EU 139/2014).
+@@ 168
+Fishermen, sealers and whalers.
+It is the owners of the vessels who apply for compensation for the CO2 tax.
+3,405 vessels applied for and received compensation for the CO2 tax for the operating year 2022, paid in the year 2023.
+@@ 169
+The deadline is 28 February of the year after the operating year in question.
+@@ 170
+Compensation for the CO2 tax.
+@@ 171
+Regulations on a temporary grant as compensation for the CO2 tax on fuel for fishing, sealing and whaling
+@@ 172
+The grant is paid on the basis of documentation presented of the purchase and installation of approved equipment, in accordance with the Regulations on position reporting and electronic reporting for Norwegian fishing, sealing and whaling vessels § 4.
+@@ 173
+The target group is professional fishermen with registered and marked fishing vessels under 15 metres.
+@@ 174
+Grant of NOK 7,000
+@@ 175
+The ERS Regulations
+@@ 176
+Reporting every 2nd month
+@@ 177
+Regulations on pharmaceutical wholesalers
+@@ 178
+After registration the enterprise may establish and carry on activity that is regulated in the Regulations on seed potatoes, e.g. production, sale, etc.
+@@ 179
+Regulations on seed potatoes
+@@ 180
+Information is collected on shares of turnover in different service areas for the undertaking in each industry, and prices of specified services.
+@@ 181
+The target group varies considerably from industry to industry. There will also be differing needs to use the form for different industry subgroups.
+@@ 182
+Business specification RF-1547
+@@ 183
+All personal taxpayers who carry on business are in the target group
+A NUF shall only submit this return provided that it is considered to be a sole proprietorship. The assessment of this depends on which form of organisation the undertaking has abroad.
+@@ 184
+Enclosed documentation, including insurance, termination plan, policy and practice, conformity assessment report.
+@@ 185
+The provider's policy and practice, conformity assessment report
+@@ 186
+Providers of trust services
+@@ 187
+Possibility of issuing qualified electronic certificates
+@@ 188
+Information on safety matters that are to be checked by an approved undertaking.
+@@ 189
+The form is used for periodic mandatory inspections of fishing vessels from 9 to 15 metres in overall length. The inspections are carried out by approved undertakings that are authorised by the Norwegian Maritime Authority to carry out the inspections.
+@@ 190
+The form shall be submitted every five years for vessels of 9-10.67 metres and every 30 months for vessels with an overall length of 10.67-15 metres.
+@@ 191
+Regulations on fishing vessels under 15 m
+@@ 192
+Information on scheduled transport production, demand and finances.
+@@ 193
+The population is all public transport companies in the scheduled bus industry (except purely closed school routes), the scheduled passenger boat industry (except Hurtigruten and ferry routes), tramways, suburban railways and railways in Norway.
+@@ 194
+Deadline of 3-4 weeks.
+@@ 195
+Information on freight and passenger transport.
+@@ 196
+The infrastructure manager (the Norwegian National Rail Administration) has an overview of companies with a licence. These companies are sent the form.
+@@ 197
+The vessel instructions identify the vessel and contain key data on the vessel, including on the vessel's capacities and limitations.
+@@ 198
+Applies to owners of fishing vessels and approved undertakings that issue vessel instructions.
+@@ 199
+Vessels of 9-10.67 shall have new vessel instructions every five years and vessels of 10.67-15 metres shall have new vessel instructions every 30 months.
+@@ 200
+Findings, with the number and type of non-conformities from the vessel inspection, are reported to the Norwegian Maritime Authority
+@@ 201
+Approved undertakings shall report to the Norwegian Maritime Authority after completed certification of fishing vessels.
+@@ 202
+Reporting takes place after each vessel inspection, every five years for fishing vessels of 9-10.67 metres in overall length and every 30 months for fishing vessels of 10.67-15 metres in overall length.
+@@ 203
+The inspection form for a full inspection contains information on the inspection carried out by approved undertakings, including a description of the non-conformities found.
+@@ 204
+Approved undertakings and owners of fishing vessels of 8-15 metres in overall length.
+@@ 205
+The inspection form is used for the initial inspection of new builds, when vessels are transferred to the Norwegian flag, and for the inspection of vessels with expired vessel instructions. The inspection form is the basis on which an approved undertaking may issue vessel instructions for a vessel.
+@@ 206
+Temporary vessel instructions give information that identifies the vessel and contain information on the vessel's main dimensions, capacities and limitations. The instructions are issued by an approved undertaking.
+@@ 207
+The instructions are required for fishing vessels of 8-15 metres and are issued by approved undertakings.
+@@ 208
+Temporary vessel instructions may be issued both on first-time registration and on certification of vessels in service. They may be issued if a vessel has non-conformities that do not have to be rectified before sailing, but for which a time limit for rectification is given.
+@@ 209
+For investment firms, central counterparties, data reporting services providers and market operators:
+The undertaking will not meet capital and liquidity requirements, and in the event of great risk connected with the operation of the undertaking.
+For a central counterparty:
+In addition, other material changes of significance for the permit.
+For an operator of a trading venue and companies in the same group:
+Suspicion of breach of the Securities Trading Act chapter 3, disorderly market conditions, material breaches of the rules of a trading venue, used unreasonable business methods, acted contrary to good business practice or the Securities Trading Act.
+For issuers, their board members and other officers, senior employees and auditor:
+Account of why financial reporting from the issuer does not give a true and fair view in accordance with the rules.
+Please note the reporting duties under EEA rules laid down in the Securities Act and associated regulations.
+@@ 210
+The duty to notify under the Securities Trading Act § 19-2 (3) applies to investment firms, central counterparties, data reporting services providers and market operators.
+The duty to notify under the Securities Trading Act § 19-2 (4) applies to operators of trading venues and companies in the same group.
+The duty to notify under the Securities Trading Act § 19-2 (7) applies to issuers and their auditor.
+@@ 211
+EVENTS:
+Non-conformity with capital and liquidity requirements, and increased risk connected with the operation of the undertaking
+Material changes of significance for the permit as a central counterparty.
+On suspicion of breach of the Securities Trading Act chapter 3, disorderly market conditions, material breaches of the rules of a trading venue.
+Used unreasonable business methods, acted contrary to good business practice or otherwise acted contrary to the Securities Trading Act.
+Financial reporting from the issuer that does not give a true and fair view in accordance with the relevant rules for financial reporting.
+State the grounds and underlying assessments.
+TIME LIMITS:
+The duty to notify arises "immediately". This means that the undertaking shall give notification when the non-conformity arises, without further investigation of it.
+@@ 212
+Financial reporting under the Securities Trading Regulations § 17-3 and § 17-5.
+The submission shall consist of the annual accounts and annual report, interim accounts and pro forma figures and corresponding statements with additional information in prospectuses approved by the prospectus authority or registered in the Register of Business Enterprises.
+The board's proposal for annual accounts, annual report, statement from the persons responsible at the issuer and auditor's report shall be sent to the Financial Supervisory Authority of Norway as soon as they are available.
+In the case of supervision, requested documentation must be enclosed.
+@@ 213
+In the case of supervision, requested documentation must be enclosed.
+@@ 214
+Applies to issuers of transferable securities that are listed, or for which listing is sought, on a regulated market in the EEA, with Norway as home state.
+The form does not apply to the State, Norges Bank, municipalities, county authorities, municipal and county authority undertakings, or intermunicipal companies.
+@@ 215
+The documents mentioned shall be submitted within the time limit set in the notice of supervision.
+@@ 216
+Permit as an issuer of transferable securities that are admitted to trading on a regulated market.
+@@ 217
+Written notification of a decision on full or partial discontinuation of the arrangement with account operators
+Submission of the decision when it is decided to dissolve or wind up the enterprise.
+Written notification if there is reason to fear that VPS in the near future will not be able to meet requirements laid down in the Act, perform its core functions, meet its obligations as they fall due, or maintain the enterprise, because of a serious loss of confidence, losses that may materially weaken or threaten its financial soundness, or other circumstances that have arisen. The notification shall contain all financial and market-related situations and give an account of the causes of the difficulties.
+Written notification of a decision to dispose of a material part of VPS's activity, of a merger/demerger and of the establishment of a subsidiary/branch abroad.
+@@ 218
+1. Notification of the discontinuation of the arrangement with account operators is sent no later than 12 months before the change
+2. Notification of the winding up or dissolution of activity in VPS shall be sent without undue delay.
+3. Notification under the Central Securities Depositories Act § 10-2 is sent when there is reason to fear that VPS in the near future will not be able to meet the requirements mentioned. The notification shall then be sent without undue delay.
+4. Notification of disposal, merger, demerger and establishment of a subsidiary/branch shall be sent without undue delay.
+@@ 219
+For administrators:
+Reporting of suspicious or abnormal input data.
+Reports from the compliance function on request.
+Submission of the Code of conduct for critical benchmarks.
+Notify market manipulation or attempted manipulation of a benchmark.
+Notification of cessation of provision of a critical benchmark
+Contributors' breach of a mandatory requirement to produce input data for the determination of a benchmark
+Notification if a non-significant or significant benchmark falls below the threshold values of EUR 50 BN over a period of 6 months.
+Notification of making use of exemptions under BMR Article 25 for significant benchmarks
+Notification of changes in the framework that the administrator shall establish and comply with under the BMR.
+For contributors:
+Notification of cessation of contributions/input data to a benchmark
+For both administrators and contributors:
+Reporting of breaches and non-conformities where the benchmarks are based on input data from contributors
+@@ 220
+The form applies to administrators of and contributors to benchmarks.
+@@ 221
+Submission of the Code of conduct within 15 days after the benchmark was recognised as critical
+Notification of cessation of provision of a critical benchmark is submitted immediately.
+Contributors' breach of a mandatory requirement to produce input data is notified as soon as possible.
+Notification if a significant benchmark falls below the threshold values of EUR 50 BN over a period of 6 months is submitted immediately.
+Notification if a non-significant benchmark falls below the threshold values of EUR 50 BN over a period of 6 months is submitted immediately.
+Notification of making use of exemptions under BMR art. 25 for significant benchmarks is submitted immediately.
+Notification of changes in the framework, which is submitted without undue delay.
+Notification of cessation of contributions/input data to a benchmark is submitted immediately.
+All other events under Collection of information shall be reported to the Financial Supervisory Authority of Norway without undue delay.
+@@ 222
+Applies to undertakings that are subject to supervision by the Financial Supervisory Authority of Norway under the Financial Supervision Act § 1.
+An auditor who audits the annual accounts of an undertaking has a duty to report immediately to the Financial Supervisory Authority of Norway any matter concerning the enterprise of which the auditor becomes aware in the course of the audit work and which may:
+1. involve a breach of provisions that regulate the undertaking's activity, if the breach may lead to withdrawal of the undertaking's permit to carry on the activity,
+2. harm the continued operation of the undertaking, or
+3. lead to the accounts not being approved or to reservations being made.
+@@ 223
+Non-conformities and matters under the Financial Supervision Act § 3a shall be reported immediately, in other words right after they have been identified.
+@@ 224
+Regular reporting of measures implemented to avoid settlement fails and of any settlement fails that have occurred (art. 7)
+Quarterly reporting on the aggregate volume, number and value of all securities transactions outside the securities settlement system (art. 9)
+Monthly and annual reporting under Regulation (EU) No 575/2013 on the extent and management of intraday liquidity risk (art. 54)
+Regular reporting on how it measures, monitors and manages its liquidity risk (art. 59)
+Duty to report under Articles 40-43 of (EU) 2017/392, which is a technical standard specifying the CSDR.
+@@ 225
+The duty to notify and report applies to central securities depositories.
+@@ 226
+The reporting is regular, monthly, quarterly or annual respectively, depending on the content of the duty to report. See further information under Collection of information.
+@@ 227
+Non-financial counterparty:
+Immediate reporting of positions in OTC derivative contracts when the positions exceed the clearing threshold (art. 10)
+Notice when making use of the exemption in Article 11 (9) (art. 11)
+Central counterparty:
+Application for authorisation to carry on clearing (art. 14 and 17)
+Notice of material changes that affect the conditions for authorisation, and on extension of the services offered (art. 14 and 15)
+Submission of records on request (art. 29)
+Notice of changes in the management (art. 31)
+Notification of a desired acquisition or sale of a central counterparty, indirect or direct, that entails control of 10, 20, 30 or 50 % of the capital (art. 31)
+Account of the costs and revenues of services offered, on request (art. 38)
+Notification of margin requirements (art. 41)
+Notice where there is a risk that the clearing members will not meet their future obligations (art. 48)
+Notice of results from independent validation (art. 49)
+@@ 228
+The duties to report apply to central counterparties and trade repositories.
+Legal entities that wish to acquire/sell a central counterparty shall notify the Financial Supervisory Authority of Norway.

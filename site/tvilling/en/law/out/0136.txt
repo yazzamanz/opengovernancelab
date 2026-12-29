@@ -1,0 +1,165 @@
+@@ 0 § 7-32
+# Loans and security provided to senior persons, shareholders, etc.
+(1) Loans to, or security provided for the benefit of, the general manager and the chair of the board shall be specified. For each loan, information shall be given on the terms that apply, including the interest rate and the repayment schedule.
+(2) Information shall be given on total loans to, and total security provided for the benefit of, employees, shareholders and members of the board and the corporate assembly. In limited liability companies and public limited liability companies, the information shall also include loans to, or security provided for the benefit of, related parties of shareholders, and members of the board and the corporate assembly. Information shall be given on the terms that apply to such loans or security. Loans or security amounting to more than 5 per cent of the equity according to the balance sheet shall be specified. The following are regarded as related parties under this section:
+1. a spouse and a person with whom the person concerned lives in a relationship resembling marriage,
+2. relatives in the direct ascending or descending line and siblings,
+3. relatives in the direct ascending or descending line and siblings of a person as mentioned in no. 1,
+4. the spouse of, and a person living in a relationship resembling marriage with, someone mentioned in no. 2,
+5. undertakings in which the person concerned or someone mentioned in nos. 1 to 4 has such controlling influence as is mentioned in § 1-3 second paragraph.
+@@ 1 § 7-33
+# Contingent outcomes
+Information shall be given on circumstances at the end of the accounting year with a contingent outcome.
+@@ 2 § 7-34
+# Extraction of petroleum, power production, etc.
+An entity with a duty to keep accounts that has significant activity in the extraction of petroleum, power production or mining shall provide information on estimated reserves and the remaining extraction or utilisation period, licence period and other financial conditions. Information shall be given separately on future expenses for disposal and clean-up.
+@@ 3 § 7-35
+# Accounting principles, etc.
+(1) Information shall be given on the accounting principles applied.
+(2) Information shall be given on whether the comparative figures have been restated. If they are restated, the restatement shall be explained, cf. § 6-6.
+@@ 4 § 7-36
+# Groups, associated companies, etc.
+(1) An entity with a duty to keep accounts that is a subsidiary shall state the business name and registered office of the parent company that prepares consolidated accounts in which the entity with a duty to keep accounts is included in the consolidation.
+(2) If a subsidiary has been excluded from the consolidation under § 3-8, this shall be stated and the reasons given.
+(3) For an investment accounted for by the equity method, information shall be given on the acquisition cost and the equity recognised in the balance sheet at the time of acquisition. For each investment, information shall be given on the opening balance, the result recognised as income, other changes during the year and the closing balance. Information shall be given on excess values and goodwill and on the amortisation of excess values and goodwill.
+(4) A parent company that does not prepare consolidated accounts shall give information on transactions with subsidiaries and internal gains on these.
+(5) For receivables, other long-term liabilities and current liabilities, the total amount relating to undertakings in the same group, associated companies and jointly controlled activities shall be stated. § 6-6 second paragraph on comparative figures applies correspondingly.
+(6) Information shall be given on total obligations in the form of charges, other provision of security and guarantees for the benefit of undertakings in the same group.
+@@ 5 § 7-37
+# Fair value of financial instruments
+For each category of financial instruments and commodity derivatives measured under § 5-8, information shall be given on the fair value and the change in value for the period recognised in the profit and loss account. In addition, information shall be given on material information on which the measurement is based.
+@@ 6 § 7-37a
+# Financial derivatives
+Information shall be given on the characteristics and extent of financial derivatives measured at fair value under § 5-8 first paragraph, broken down by classes of derivatives. The information shall include material terms and circumstances that may affect the amount, timing and uncertainty of future cash flows.
+@@ 7 § 7-38
+# Specification of the profit and loss account
+(1) Items in the layout for the profit and loss account that have been combined under § 6-3 second paragraph shall be specified. Payroll costs shall be specified as wages and salaries, national insurance contributions, pension costs and other benefits. § 6-6 second paragraph on comparative figures applies correspondingly.
+(2) § 6-6 on comparative figures applies correspondingly.
+@@ 8 § 7-39
+# Fixed assets
+(1) For tangible fixed assets and intangible assets, information shall be given on:
+1. acquisition cost, with a specification of capitalised borrowing costs related to self-constructed fixed assets,
+2. additions and disposals during the accounting year,
+3. total depreciation and amortisation, write-downs and reversals of write-downs, and
+4. depreciation and amortisation, write-downs and reversals of write-downs in the accounting year.
+(2) Information shall be given on the useful economic life and choice of amortisation schedule for intangible assets.
+(3) Goodwill shall be specified for each individual business acquisition. Reasons shall be given for an amortisation schedule for goodwill that is longer than five years.
+@@ 9 § 7-40
+# Receivables, liabilities, guarantee obligations
+(1) Information shall be given on how large a part of the receivables of the entity with a duty to keep accounts falls due later than one year after the end of the accounting year.
+(2) Information shall be given on how large a part of the liabilities of the entity with a duty to keep accounts falls due for payment more than five years after the end of the accounting year, how large a part of the liabilities of the entity with a duty to keep accounts is secured by a charge or similar security in the assets of the entity with a duty to keep accounts, and the balance sheet value of the charged assets.
+(3) Information shall be given on the sum of guarantee obligations that have not been recognised in the accounts. Information shall be given separately if such guarantee obligations are secured by a charge.
+@@ 10 § 7-42
+# Number of shares, shareholders, etc.
+(1) If the company has a holding of its own shares under the Limited Liability Companies Act chapter 9, information shall be given on the number, the nominal value of the shares and the proportion of the share capital that the shares represent.
+(2) Information shall be given on changes in the holding of own shares and the subsidiaries' holding of shares in the parent company during the accounting year. Information shall at least be given on:
+1. the background to acquisitions that have taken place,
+2. the number of shares acquired, the consideration for these and the proportion of the share capital they represent,
+3. the number of shares disposed of, the consideration for these and the proportion of the share capital they represent.
+(3) Cooperative undertakings that have member capital accounts in accordance with the Cooperatives Act § 29 shall provide information on the year's payments and allocations. Information shall also be given on any provisions of the articles of association and resolutions of the annual meeting or proposed resolutions relating to member capital accounts.
+@@ 11 § 7-45
+# Loans and security provided to senior persons, shareholders, etc.
+Information shall be given on total loans to, and total security provided for the benefit of, members of the board, stating the interest rate, main terms and any amounts repaid, written off or waived. The same applies to members of another administrative, management or supervisory body.
+@@ 12 § 7-46
+# Going concern
+If there is uncertainty about the ability to continue as a going concern, information shall be given on the uncertainty.
+@@ 13 § 8-1
+# Public access
+(1) The annual accounts, the annual report, the auditor's report and the assurance report on the sustainability reporting are public. Everyone has the right to acquaint themselves with the content of this reporting at the premises of the entity with a duty to keep accounts or at the Register of Company Accounts. An entity with a duty to keep accounts that is to prepare sustainability reporting under § 2-3 shall make the annual report available on its website. The first and second sentences apply correspondingly to the sustainability report, the assurance report and the statements mentioned in § 8-2 fourth paragraph.
+(2) Annual accounts, annual reports and auditor's reports prepared on the basis of a duty to keep accounts under § 1-2 first paragraph no. 13 (branch accounts) are not public. This also applies to an entity with a duty to keep accounts under § 1-2 first paragraph no. 13 that in addition has a duty to keep accounts on another basis. The Register of Company Accounts may not make the content of the documents known to others than control authorities and authorities that prepare official statistics. The first to third sentences do not apply if the entity with a duty to keep accounts has not adopted annual accounts that have been prepared, audited and published in accordance with the legislation of the home state. Nor do the first to third sentences apply if these annual accounts have not been prepared in accordance with the rules in the Accounting Directive (Directive 2013/34/EU as subsequently amended) or in an equivalent manner. The same applies if the entity with a duty to keep accounts has not fulfilled the duty of submission under § 8-2 second paragraph.
+(3) The Ministry may issue further rules on how the content of the documents shall be made available, and may lay down provisions on the payment of a fee. If access is requested from the entity with a duty to keep accounts itself, the fee shall not exceed the costs of the entity with a duty to keep accounts in connection with the access. Such a request may be refused if the documents are available in the Register of Company Accounts.
+@@ 14 § 8-2
+# Submission to the Register of Company Accounts
+(1) No later than one month after the adoption of the annual accounts, entities with a duty to keep accounts shall send one copy of the annual accounts, the annual report, the auditor's report, the assurance report on the sustainability reporting and, where applicable, the report on payments to governments, etc. under § 2-10 to the Register of Company Accounts, accompanied by a covering letter. Information shall be given on when the annual accounts were adopted.
+(2) An entity with a duty to keep accounts as mentioned in § 1-2 first paragraph no. 13 shall submit one copy of the annual accounts, the annual report and the auditor's report for the undertaking of which the branch is a part, as these accounting documents have been prepared, audited and published pursuant to the legislation of the home state, no later than at the same time as these annual accounts are to be published under the legislation of the home state, accompanied by a covering letter. Information shall be given on when the annual accounts were adopted, and when they are to be published under the legislation of the home state. The accounting documents shall be prepared in or translated into Norwegian, Danish, Swedish or English.
+(3) A subsidiary that is exempt from the duty to prepare sustainability reporting because the subsidiary is covered by the consolidated sustainability reporting of a parent company established outside the EEA, cf. § 2-3 fifth paragraph, shall submit the consolidated sustainability reporting, cf. § 2-3 seventh paragraph.
+(4) An entity with a duty to keep accounts that is a subsidiary or branch as mentioned in § 2-8 shall submit the sustainability report mentioned in § 2-8 first to fifth paragraphs, the assurance report mentioned in § 2-8 sixth paragraph and, where applicable, the statements mentioned in § 2-8 fifth and sixth paragraphs.
+(5) The Register of Company Accounts is kept by the body designated by the King. The content of the documents submitted shall be kept available at the Register of Company Accounts for 10 years.
+(6) The Ministry may issue regulations providing that certain entities with a duty to keep accounts shall be exempt from the duty under the first paragraph. The Ministry may lay down further rules on submission to the Register of Company Accounts and requirements for the content of the covering letter mentioned in the first paragraph, and may issue rules requiring the entities with a duty to keep accounts to submit electronically. The Ministry may further issue rules providing that provisions laid down in or pursuant to § 8-1 shall apply correspondingly to information that the entity with a duty to keep accounts has sent to the Register of Company Accounts in the covering letter or in another manner.
+(7) The Business Enterprises Register Act § 6-2 on registration and announcement of company information and documents in the official languages of the Union applies correspondingly to the submission of translations of the annual accounts, the annual report and the auditor's report. The Business Enterprises Register Act § 9-4 on the exchange of information under Directive (EU) 2017/1132 applies correspondingly to information in the Register of Company Accounts.
+@@ 15 § 8-3
+# Late filing fee
+(1) If annual accounts, an annual report, an auditor's report or a covering letter that is to be sent to the Register of Company Accounts has not been dispatched before 1 August in the year after the accounting year, or if after this deadline there are defects in submitted documents as mentioned under further rules laid down by the Ministry, the entity with a duty to keep accounts shall pay a late filing fee until the duty of submission has been fulfilled or the defects have been rectified, but not for more than 26 weeks. If the accounting year ended on a date from 1 January to 30 June, the deadline under the first sentence is 1 February. A late filing fee in connection with a duty of submission under § 8-2 second paragraph does not accrue until at the earliest one month after the foreign undertaking is to publish the annual accounts pursuant to the rules on this in the home state. The Ministry may by regulations postpone the deadlines under the first and second sentences by up to one month, and issue other rules on late filing fees.
+(2) If an accrued late filing fee is not paid within three weeks after a demand from the Register of Company Accounts, the board members of the entity with a duty to keep accounts are jointly and severally liable for the accrued fee. If the entity with a duty to keep accounts does not have a board, the participants or members and the general manager are jointly and severally liable for the fee. The liability of a jointly and severally liable debtor under this paragraph is limited to fees accrued up to the time when the person concerned left office.
+(3) The Register of Company Accounts may wholly or partly waive the late filing fee if it is shown to be probable that the failure to comply with the duty of submission is a result of circumstances beyond the control of the entity with a duty to keep accounts, or if special reasons of fairness connected with the imposition so indicate. The Register of Company Accounts may wholly or partly exempt persons from joint and several liability under the second paragraph in accordance with the rules on waiver of fees.
+(4) An imposed fee is a basis for enforcement of an attachment of assets. The imposition of a late filing fee is not regarded as an individual decision under the Public Administration Act.
+@@ 16 § 8-4
+# Collection of fees
+Claims as mentioned in § 8-3 are collected by the Collection Authority unless the Ministry decides otherwise.
+@@ 17 § 8-5
+# Penalties
+Anyone who contravenes provisions on bookkeeping or accounting is punished under the Penal Code §§ 392 to 394.
+@@ 18 § 9-1
+# Duty to prepare separate accounts, etc.
+(1) In order to contribute to control that the provisions of Article 59 of the EEA Agreement are complied with, the King may lay down in regulations that undertakings to which public authorities have granted special or exclusive rights, or which have been entrusted with the task of performing services of general economic interest and receive state aid in any form whatsoever, including subsidies, support or compensation, in connection with this service, and which moreover carry on other forms of activity, shall for each accounting year prepare a statement with a profit and loss statement for the various parts of the enterprise. The King may issue further rules on the form, auditing, registration, documentation and retention of such statements. The King may also issue rules on a duty to submit statements as mentioned in the first sentence to public authorities and on access for public authorities and others to registered accounting information and accounting material.
+(2) The duty under the first paragraph applies regardless of whether the undertaking has a duty to keep accounts under this Act.
+@@ 19 § 9-2
+# Profit and loss statement and balance sheet statement for use in public control and statistics
+(1) An entity with a duty to keep accounts that pursuant to § 3-9 third or fourth paragraph prepares company accounts in accordance with international accounting standards laid down pursuant to § 3-9 second paragraph shall prepare a separate profit and loss statement and balance sheet statement outside the annual accounts in accordance with chapter 6 and, where applicable, a specification of the operating costs in accordance with § 7-8 b.
+(2) The requirement under the first paragraph does not apply if the entity with a duty to keep accounts has, in the company accounts, set out the profit and loss account and the balance sheet in accordance with the provisions of chapter 6 and, where applicable, in accordance with § 7-8 b.
+(3) The provisions of § 8-2 first paragraph, § 8-3 and § 8-4 apply correspondingly to a profit and loss statement and balance sheet statement that are to be prepared under this section. The Register of Company Accounts may not make the content known to others than control authorities and authorities that prepare official statistics.
+@@ 20 § 9-3
+# Duty of public bodies to provide information to the Register of Company Accounts
+The Ministry may by regulations decide that administrative bodies shall provide the Register of Company Accounts with information that is suitable for establishing a duty to keep accounts under § 1-2 first to fourth paragraphs. The regulations may lay down that the information shall be provided notwithstanding any duty of confidentiality.
+@@ 21 § 10-1
+# Rules that supplement or derogate from the Act
+For entities with a duty to keep accounts as mentioned in § 1-2 first paragraph nos. 5 to 11 or 13, the Ministry may issue regulations that supplement or derogate from chapters 2 to 7 and that exempt entities with a duty to keep accounts as mentioned in § 1-2 first paragraph no. 13 from the duty to keep accounts.
+@@ 22 § 10-2
+# Commencement
+The Act enters into force on 1 January 1999.
+@@ 23 § 10-3
+# Transitional provisions
+(1) For companies that have a reserve fund at the commencement of the Act, an amount equal to the sum of the share premium allocations over the last ten years shall be transferred to the share premium fund, cf. the Limited Liability Companies Act § 12-1 second paragraph no. 3. The remaining reserve fund is regarded as other equity.
+(2) For entities with a duty to keep accounts that have a revaluation fund at the commencement of the Act, the revaluation fund is regarded as a share premium fund.
+(3) For entities with a duty to keep accounts that have a reversal fund at the commencement of the Act, the reversal fund is regarded as other equity.
+(4) For companies that have a redemption fund at the commencement of the Act, the redemption fund is regarded as a share premium fund.
+(5) Entities with a duty to keep accounts that follow an accounting year other than the calendar year shall change the accounting year in accordance with § 1-7 no later than two years after the commencement of the Act.
+(6) The King may issue further transitional provisions.
+@@ 24 § v22b-a1
+# Aim
+The aim of this Regulation is to adopt and apply international accounting standards in the Community [EEA] with a view to harmonising the financial information presented by the companies referred to in Article 4 in order to ensure a high degree of transparency and comparability of financial statements and thereby an efficient functioning of the capital market in the Community [EEA] and of the internal market.
+@@ 25 § v22b-a2
+# Definitions
+In this Regulation, «international accounting standards» means International Accounting Standards (IAS) and International Financial Reporting Standards (IFRS) and related interpretations (SIC/IFRIC interpretations), subsequent amendments to these standards and related interpretations, and future standards and related interpretations issued or adopted by the International Accounting Standards Board (IASB).
+@@ 26 § v22b-a3
+# Adoption and use of international accounting standards
+1. In accordance with the procedure laid down in Article 6 no. 2, the Commission shall decide how the international accounting standards shall be applied in the Community.
+2. The international accounting standards may only be adopted if
+- they are not contrary to the principle laid down in Article 2 no. 3 of Directive 78/660/EEC and Article 16 no. 3 of Directive 83/349/EEC and if they are in the European public interest,
+- they meet the criteria of understandability, relevance, reliability and comparability required of the financial information needed for making economic decisions and assessing the stewardship of management.
+3. The Commission shall, in accordance with the procedure laid down in Article 6 no. 2 and no later than 31 December 2002, decide on the application in the Community of the international accounting standards that exist upon the entry into force of this Regulation.
+4. Adopted international accounting standards shall be published in full in each of the official languages of the Community, as Commission Regulations, in the Official Journal of the European Communities.
+@@ 27 § v22b-a4
+# Consolidated accounts of companies with publicly traded securities
+For each accounting year starting on 1 January 2005 or later, companies governed by the law of a Member State [EEA State] shall prepare their consolidated accounts in accordance with the international accounting standards adopted in accordance with the procedure laid down in Article 6 no. 2 if, on the balance sheet date, their securities are listed on a regulated market in a Member State [EEA State] pursuant to Article 1 no. 13 of Council Directive 93/22/EEC of 10 May 1993 on investment services in the securities field.
+@@ 28 § v22b-a5
+# Options in respect of annual accounts and of companies whose securities are not publicly traded
+The Member States [EEA States] may permit or require that
+a. the companies referred to in Article 4 prepare their annual accounts,
+b. companies that are not referred to in Article 4 prepare their consolidated accounts and/or annual accounts,
+in accordance with the international accounting standards adopted in accordance with the procedure laid down in Article 6 no. 2.
+@@ 29 § v22b-a6
+# Committee procedure
+1. The Commission shall be assisted by an accounting regulatory committee, hereinafter referred to as «the Committee».
+2. Where reference is made to this number, Articles 5 and 7 of Decision 1999/468/EC apply, having regard to the provisions of Article 8 of the Decision. The period laid down in Article 5 no. 6 of Decision 1999/468/EC shall be three months.
+3. The Committee adopts its rules of procedure.
+@@ 30 § v22b-a7
+# Reporting and coordination
+1. The Commission shall regularly be in contact with the Committee on questions concerning active IASB projects and their status and any related documents issued by the IASB, in order to coordinate positions and to facilitate discussions on the adoption of the standards that the said projects and documents may give rise to.
+2. The Commission shall inform the Committee duly and in good time if the Commission intends to propose that a standard shall not be adopted.
+@@ 31 § v22b-a8
+# Notification
+If Member States adopt measures pursuant to Article 5, they shall immediately notify the Commission and the other Member States of this.
+@@ 32 § v22b-a9
+# Transitional provisions
+By way of exception from Article 4, the Member States [EEA States] may lay down that the requirements of Article 4 apply only for accounting years starting in January 2007 or later to those companies
+a. whose debt instruments only are admitted to listing on a regulated market in a Member State pursuant to Article 1 no. 13 of Directive 93/22/EEC, or
+b. whose securities are admitted to listing for public trading in a third state and which for that purpose have applied internationally accepted standards as from an accounting year that started before this Regulation was published in the Official Journal of the European Communities.
+@@ 33 § v22b-a10
+# Information and review
+The Commission shall review the operation of this Regulation and present a report on this to the European Parliament and the Council by 1 July 2007.
+@@ 34 § v22b-a11
+# Entry into force
+This Regulation enters into force on the third day after it has been published in the Official Journal of the European Communities.
+This Regulation is binding in its entirety and directly applicable in all Member States.
+Done at Brussels, 19 July 2002.

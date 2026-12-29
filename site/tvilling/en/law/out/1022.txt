@@ -1,0 +1,892 @@
+@@ 0
+The regulations refer to several sections of the old Universities and University Colleges Act. In the current Act, § 4-8 deals with the board's procedures, and rules on exclusion are in chapter 12.
+@@ 1
+Students who risk being excluded end up at the wrong rule in the current Act.
+@@ 2
+The Ministry or the school must insert the current sections. This probably means, among others, § 12-3 on suitability, § 12-4 on cheating, § 12-5 on disruptive behaviour and § 12-11 on the register.
+@@ 3
+Regulations on management and quality improvement in the health and care services
+@@ 4
+The duty to have internal control is in the fourth paragraph. The third paragraph deals with public health and prioritisation.
+@@ 5
+The section decides who the regulations apply to, and the reader comes to the wrong rule.
+@@ 6
+Refer to § 2-1 a fourth paragraph.
+@@ 7
+Regulations on admission etc. at Fagskolen Aldring og helse
+@@ 8
+cf. the Tertiary Vocational Education Act § 12 second paragraph and the regulations on tertiary vocational education chapter 3
+@@ 9
+The regulations refer several times to the Tertiary Vocational Education Act § 12 for police certificates. In the current Act, § 12 deals with the rector, and police certificates are in § 27.
+@@ 10
+Applicants and students end up at the wrong rule in the current Act.
+@@ 11
+This probably now means the Tertiary Vocational Education Act § 27 on police certificates. It must be corrected everywhere in the section.
+@@ 12
+The Defence Act § 7 and the regulations on compulsory military service chapter 3 apply to the councils'
+@@ 13
+The regulations refer to the Defence Act § 7 on personal data. That section has been repealed, and rules on this are now in § 57 a.
+@@ 14
+The councils in the Home Guard do not find the rules they are to follow when they process personal data.
+@@ 15
+This probably now means the Defence Act § 57 a on the processing of personal data.
+@@ 16
+Regulations for studies at Tone Lise Akademiet
+@@ 17
+meets the requirements of the Universities and University Colleges Act § 5-1 (1) and the Tertiary Vocational Education Act § 13
+@@ 18
+The regulations refer to sections of two Acts that have been repealed. The numbers do not fit the current Acts, where rules on the appeals board are in § 14-1 of the Universities and University Colleges Act and § 20 of the Tertiary Vocational Education Act.
+@@ 19
+Students who want to appeal end up at the wrong rule. The list of cases the board deals with also uses old section numbers.
+@@ 20
+This probably now means § 14-1 and § 20. The section numbers in the list of cases must also be corrected.
+@@ 21
+the Universities and University Colleges Act § 5-1 (1) and the Tertiary Vocational Education Act § 13
+@@ 22
+the Universities and University Colleges Act § 14-1 and the Tertiary Vocational Education Act § 20
+@@ 23
+Regulations for the degree of ph.d. at UiI
+@@ 24
+in accordance with the rules in the Act on universities and university colleges § 3-5 first paragraph
+@@ 25
+The regulations refer to § 3-5 for having courses from other places approved. In the current Act, § 3-5 deals with quality assurance, and approval is in § 9-1.
+@@ 26
+Anyone taking a doctoral degree ends up at the wrong rule in the current Act.
+@@ 27
+This probably now means § 9-1 on approval of education from other Norwegian universities and university colleges.
+@@ 28
+§ 3-5 first paragraph
+@@ 29
+Regulations on admission, studies and examinations at Handelshøyskolen BI
+@@ 30
+and in the regulations of 1 December 2005 no. 1392 on requirements for master's degrees
+@@ 31
+The regulations are based on two sets of regulations from 2005, on degrees and on requirements for master's degrees. Both have been repealed, and the rules are now in the regulations on universities and university colleges.
+@@ 32
+The reader is sent to repealed rules. The degrees the school awards are nevertheless clear.
+@@ 33
+Refer to chapter 2 of the regulations on universities and university colleges, and delete the reference to the regulations of 16 December 2005 no. 1574.
+@@ 34
+the regulations of 1 December 2005 no. 1392 on requirements for master's degrees
+@@ 35
+the regulations of 28 June 2024 no. 1392 to the Universities and University Colleges Act chapter 2
+@@ 36
+Requirements on scope are laid down on the basis of the regulations of 1 December 2005 no. 1392 on requirements for master's degrees
+@@ 37
+The regulations refer to regulations from 2005 on requirements for master's degrees. Those have been repealed, and the requirements are now in the regulations on universities and university colleges.
+@@ 38
+Students and staff are sent to requirements that have been moved.
+@@ 39
+Refer to chapter 2 of the regulations on universities and university colleges, where the requirements for master's degrees now are.
+@@ 40
+Decisions made by the Norwegian Labour Inspection Authority may be appealed to the Directorate of the Norwegian Labour Inspection Authority. The Ministry of Labour and Social Affairs is the appeals body for decisions made by the directorate.
+@@ 41
+The rule gives «the Ministry of Labour and Social Affairs» as the appeals body. The name today is the Ministry of Labour and Social Inclusion.
+@@ 42
+Replace «the Ministry of Labour and Social Affairs» with «the Ministry of Labour and Social Inclusion».
+@@ 43
+the Ministry of Labour and Social Affairs
+@@ 44
+Regulations for the master's programme at BAS
+@@ 45
+shall be credited pursuant to the Act on universities and university colleges § 3-5
+@@ 46
+The regulations refer twice to § 3-5 for having other education approved. In the current Act, § 3-5 deals with quality assurance, and approval is in chapter 9.
+@@ 47
+Students who want to have education from another place approved end up at the wrong rule in the current Act.
+@@ 48
+This probably now means § 9-1 here, and § 9-2 on prior learning and experience in the second paragraph.
+@@ 49
+Regulations on admission, studies and examinations at Sirius Naturterapeutisk skole AS
+@@ 50
+cf. Act of 4 July 2003 no. 80 on an introduction programme and Norwegian language training for newly arrived immigrants (the Introduction Act) § 19 second paragraph
+@@ 51
+The regulations refer to the Introduction Act for the test in Norwegian. That Act has been repealed and replaced by the Integration Act.
+@@ 52
+Applicants to the vocational college are sent to an Act that does not apply. The requirement of level B1 is nevertheless clear.
+@@ 53
+This probably now means the Integration Act § 37 on tests.
+@@ 54
+Act of 4 July 2003 no. 80 on an introduction programme and Norwegian language training for newly arrived immigrants (the Introduction Act) § 19 second paragraph
+@@ 55
+Act of 6 November 2020 no. 127 on integration through training, education and work (the Integration Act) § 37
+@@ 56
+Regulations on the scheme for collective redress to the Romani people/Taters
+@@ 57
+Decisions may be appealed to the Ministry of Local Government and Modernisation.
+@@ 58
+Regulations on the degree of philosophiae doctor at Samisk høgskole
+@@ 59
+in accordance with the rules in the Universities and University Colleges Act, § 3-5 first paragraph
+@@ 60
+Regulations for admission, studies and examinations at HØFY
+@@ 61
+may not be appealed (cf. the Act on universities and university colleges § 5-3 (5))
+@@ 62
+The regulations refer several times to § 5-3 for appeals against grades. In the current Act, § 5-3 deals with the duty of confidentiality, and appeals against grades are in § 11-10 and § 11-11.
+@@ 63
+Students who want to appeal against their grade end up at the wrong rule in the current Act.
+@@ 64
+This probably now means § 11-10 fourth paragraph here. The other references to § 5-3 in the section must also be corrected.
+@@ 65
+Regulations on project grants for national minorities
+@@ 66
+the Child Welfare Act § 4-31 on the prohibition against taking the child out of Norway
+@@ 67
+The regulations refer to § 4-31 of the old Child Welfare Act. It has been repealed, and the prohibition is now in § 5-6 of the new Child Welfare Act.
+@@ 68
+The police and the child welfare service do not find the rule that decides when a child's passport can be revoked.
+@@ 69
+Refer to the new Child Welfare Act § 5-6, which has the same prohibition.
+@@ 70
+Regulations on grants to user-led organisations working against poverty
+@@ 71
+the Directorate of Labour and Welfare. If the appeal is not upheld, it is forwarded to the Ministry of Labour and Social Affairs for a final decision.
+@@ 72
+that the membership fee at least equals the minimum amount in § 2-1 second paragraph
+@@ 73
+The minimum amount for membership fees is in § 2-3 second paragraph. § 2-1 has only one paragraph and does not mention any amount.
+@@ 74
+The reference should be to § 2-3 second paragraph.
+@@ 75
+lump-sum benefit under the National Insurance Act § 4-17
+@@ 76
+The regulations refer to § 4-17 of the National Insurance Act for the lump-sum benefit on birth. That section has been repealed, and the lump-sum benefit is in § 14-17.
+@@ 77
+Residents of asylum reception centres and those who grant the benefit do not find the rule that is referred to.
+@@ 78
+This is probably a slip of the pen for the National Insurance Act § 14-17 on lump-sum benefit.
+@@ 79
+Regulations on medicinal products for animals
+@@ 80
+registration of medicinal products for certain ornamental and companion animals, cf. § 4-3 second paragraph
+@@ 81
+§ 4-3 has no second paragraph, and no other section of the regulations mentions companion animals.
+@@ 82
+Anyone who is to register such a medicinal product does not find the rules that are referred to.
+@@ 83
+The Ministry must decide which rule applies to these medicinal products, and correct the reference.
+@@ 84
+the rules in the regulations § 1-4, § 2-1, § 3-11 and § 5-2 apply
+@@ 85
+The regulations say that § 3-11 applies to some lenders, and then make exceptions from parts of it. The section has been repealed.
+@@ 86
+The lenders are sent to a rule that does not exist, and the sentence after it has nothing to refer to.
+@@ 87
+The Ministry must delete § 3-11 and rewrite the sentence that begins with «With the exception of § 3-11».
+@@ 88
+on corresponding conditions as for approved exporters, cf. § 5-12-4 second paragraph letters b to d
+@@ 89
+The conditions for approved exporters are in § 5-11-4. § 5-12-4 deals with something else and has no second paragraph.
+@@ 90
+This probably means § 5-11-4 second paragraph letters b to d.
+@@ 91
+the site and the facility to which it is tied under § 4-11, cf. § 4-13
+@@ 92
+The section refers to itself. The rule that the permit is tied to one site is in § 4-12.
+@@ 93
+in the event of a breach of § 4-14 on the holder's control of the permit and the aquaculture facility
+@@ 94
+The section refers to itself. The rules on the holder's control are in § 4-13.
+@@ 95
+Anyone reading the rule on when the permit lapses is sent round in a circle.
+@@ 96
+when the time limit of the permit has expired under § 4-17 first sentence
+@@ 97
+The regulations no longer have a § 4-17. The rules on how long the permit lasts are in § 4-15.
+@@ 98
+This probably means § 4-15 first paragraph first sentence.
+@@ 99
+§ 4-17 first sentence
+@@ 100
+§ 4-15 first paragraph first sentence
+@@ 101
+Regulations on studies and examinations at the University of South-Eastern Norway (USN)
+@@ 102
+laid down in the regulations of 1 December 2005 no. 1392 on requirements for master's degrees
+@@ 103
+Refer to chapter 2 of the regulations on universities and university colleges. The reference to § 6 of the old regulations in the second paragraph must also be corrected.
+@@ 104
+Regulations on requirements for gas meters
+@@ 105
+the regulations of 20 December 2016 no. 1753 on requirements for internal control systems for measuring instruments and measurements
+@@ 106
+The regulations refer to regulations on internal control from 2016. Those have been repealed and replaced by new ones with the same name.
+@@ 107
+Those who use gas meters are sent to requirements that no longer apply.
+@@ 108
+Refer to the new regulations from 2026 with the same name.
+@@ 109
+the regulations of 20 December 2016 no. 1753
+@@ 110
+the regulations of 12 March 2026 no. 399
+@@ 111
+motor vehicle N2 or N3 in § 3-1
+@@ 112
+All four references in the first paragraph point to the section before the right one. For example, the length for motor vehicles is in § 3-2, not in § 3-1, and § 3-3 applies to buses, not drawbar trailers.
+@@ 113
+Anyone who is to carry a truck-mounted forklift does not find the lengths that may be exceeded in the places referred to.
+@@ 114
+Replace § 3-1 with § 3-2 for motor vehicles, § 3-3 with § 3-4 for drawbar trailers and trailers, § 3-4 with § 3-5 for semi-trailers and § 3-5 with § 3-6 for road trains.
+@@ 115
+provision pursuant to the Criminal Procedure Act § 463 fifth paragraph second sentence
+@@ 116
+The reference is to the fifth paragraph of the Criminal Procedure Act § 463, but the section has only two paragraphs.
+@@ 117
+Anyone who looks up the reference does not find the rule there.
+@@ 118
+This probably means § 463 second paragraph, where the King is given authority to decide that the wartime rules shall apply.
+@@ 119
+the rules in the Act of 20 May 1988 no. 32 on military disciplinary authority
+@@ 120
+The Act of 1988 on military disciplinary authority has been repealed. The rules are now in the Defence Act.
+@@ 121
+This probably now means the Defence Act §§ 65 to 83.
+@@ 122
+Act of 20 May 1988 no. 32 on military disciplinary authority
+@@ 123
+the Defence Act §§ 65 to 83
+@@ 124
+Otherwise the Enforcement Act § 3-6 first and second paragraphs apply
+@@ 125
+The rules on what is accepted as security are now in the Enforcement Act § 3-4, not in § 3-6.
+@@ 126
+Anyone who follows the reference comes to the wrong place.
+@@ 127
+This probably means § 3-4 first and second paragraphs.
+@@ 128
+Act of 14 July 1950 no. 2 on various measures for carrying out the marking and surveillance of the national border
+@@ 129
+The list mentions an Act that has been repealed by the Border Act. The Border Act has its own rule on compulsory acquisition of land, but is not on the list.
+@@ 130
+Anyone reading the list is not told whether the Expropriation Act applies when someone must give up land under the new Act.
+@@ 131
+The Border Act should probably be here instead. The Ministry must decide this.
+@@ 132
+Act of 20 April 2018 no. 8 on border surveillance and border control of persons (the Border Act)
+@@ 133
+time limit under the Act of 20 May 1988 no. 32 on military disciplinary authority
+@@ 134
+the Defence Act §§ 65 to 83
+@@ 135
+has a permit under the Act of 9 June 1961 no. 1 on firearms and ammunition etc. to possess firearms
+@@ 136
+The Weapons Act of 1961 has been repealed and replaced by a new Weapons Act.
+@@ 137
+Anyone who follows the reference comes to an Act that no longer applies.
+@@ 138
+This probably now means the Weapons Act, Act of 20 April 2018 no. 7.
+@@ 139
+9 June 1961 no. 1 on firearms and ammunition etc.
+@@ 140
+20 April 2018 no. 7 on weapons, firearms, weapon parts and ammunition
+@@ 141
+the rules in the Act of 9 June 1961 no. 1 on firearms and ammunition etc.
+@@ 142
+ammunition under chapter IV of the Act on firearms and ammunition etc. of 9 June 1961
+@@ 143
+This probably now means the Weapons Act, Act of 20 April 2018 no. 7. The Ministry must find out which rules in it correspond to the old chapter IV.
+@@ 144
+acquired or transferred under the Act of 9 June 1961 no. 1 on firearms and ammunition etc.
+@@ 145
+the rules in the Act of 9 June 1961 on firearms and ammunition etc.
+@@ 146
+9 June 1961 on firearms and ammunition etc.
+@@ 147
+regulated by the Act of 9 June 1961 on firearms and ammunition etc.
+@@ 148
+collection of charges in accordance with the Act of 16 March 2012 no. 12 on municipal water and sewerage facilities
+@@ 149
+The Act of 2012 has been repealed and replaced by a new Act on municipal water and sewerage facilities.
+@@ 150
+The municipality that wants to have its costs covered is referred to an Act that no longer applies.
+@@ 151
+This probably now means the Act of 6 June 2025 no. 26.
+@@ 152
+Act of 16 March 2012 no. 12
+@@ 153
+Act of 6 June 2025 no. 26
+@@ 154
+maintenance contribution has been set under the Act of 17 July 1992 no. 100 § 9-2
+@@ 155
+The Child Welfare Act of 1992 has been repealed. The rule on maintenance contributions is now in the new Child Welfare Act § 15-12.
+@@ 156
+This probably now means the new Child Welfare Act § 15-12, as the new Children Act § 9-10 says.
+@@ 157
+Act of 17 July 1992 no. 100 § 9-2
+@@ 158
+The rules in chapter 10 and § 234 second paragraph apply correspondingly.
+@@ 159
+The reference is to § 234 second paragraph, which has been repealed.
+@@ 160
+The Ministry must decide whether the reference is to be deleted, or whether it is to point to what remains of § 234.
+@@ 161
+the Accounting Act § 8-5 first paragraph first and third sentences, cf. third paragraph first sentence
+@@ 162
+The section refers to several sentences and paragraphs of the Accounting Act § 8-5 and the Bookkeeping Act § 15. Both now have only one paragraph with one sentence.
+@@ 163
+It is unclear in which cases on accounting and bookkeeping the police themselves may bring charges.
+@@ 164
+The Ministry must decide which offences are meant, probably on the basis of the Penal Code §§ 392 to 394.
+@@ 165
+against the debtor's auditor under the Auditors Act §§ 9-1 and 9-2
+@@ 166
+The reference fits the old Auditors Act. In the current Act, § 9-1 deals with the purpose of auditing.
+@@ 167
+This probably means the rules on sanctions in the Auditors Act chapter 14. The Ministry must choose which sections.
+@@ 168
+the Defined Contribution Pensions Act § 4-3 fourth paragraph, the Company Pensions Act § 3-7 fourth paragraph or the Occupational Pensions Act § 3-6 fourth paragraph
+@@ 169
+The paragraph refers to the fourth paragraph of three sections on temporary lay-offs. None of them exist any longer. They were temporary rules that lapsed after 28 February 2022.
+@@ 170
+The paragraph no longer has anything to refer to, and it is unclear whether it still has any effect.
+@@ 171
+The Ministry must decide whether the paragraph is to be repealed, or whether the rule on laid-off employees is to continue to apply and then refer to other provisions.
+@@ 172
+Whether a foreign divorce shall be accepted as valid when a marriage is contracted in this country is decided by the Ministry under the rules in the Act of 2 June 1978 no. 38 § 4.
+@@ 173
+The Marriage Act says that the Ministry decides whether a foreign divorce is valid. The Act it refers to gives the task to the county governor.
+@@ 174
+Anyone who was divorced abroad and wants to marry in Norway may send the application to the wrong place.
+@@ 175
+Write the county governor instead of the Ministry.
+@@ 176
+the Contracts Act § 38 third paragraph does not apply
+@@ 177
+The reference is to the third paragraph of the Contracts Act § 38, but the section has only one paragraph.
+@@ 178
+It is unclear which rule is not to apply when the commercial traveller receives severance compensation.
+@@ 179
+The Ministry must decide whether the exception is to be deleted, or whether it is to refer to the rules on non-competition clauses in the Working Environment Act chapter 14 A.
+@@ 180
+but not §§ 11-2 and 12-3 third and fourth paragraphs
+@@ 181
+The section makes an exception for § 12-3 third and fourth paragraphs, but § 12-3 has only one paragraph.
+@@ 182
+It is unclear which part of § 12-3 is not to apply.
+@@ 183
+The Ministry must decide whether the exception for § 12-3 is to be deleted or refer to another provision.
+@@ 184
+11-2 and 12-3 third and fourth paragraphs
+@@ 185
+the holder of the landing site has a charge on objects mentioned in the second paragraph
+@@ 186
+The rule refers to objects in the second paragraph, but the second paragraph deals with who is allowed to move about on the landing site. The objects are in the third paragraph.
+@@ 187
+The reader is sent to the wrong place to see what is covered by the charge.
+@@ 188
+It should probably say «third paragraph».
+@@ 189
+mentioned in the second paragraph
+@@ 190
+mentioned in the third paragraph
+@@ 191
+The Enforcement Act § 3-6 first and second paragraphs apply correspondingly to what is accepted as security
+@@ 192
+Act of 29 November 1996 no. 68 on tax to Svalbard § 3-1 fourth paragraph b
+@@ 193
+The rule on tax on income from sole proprietorships is now in § 3-2 of the Svalbard Tax Act, not in § 3-1.
+@@ 194
+Act of 2 July 1999 no. 61 on the specialist health services etc. § 2-1a sixth paragraph
+@@ 195
+The rule on agreements with others who provide services is in the seventh paragraph. The sixth paragraph deals with assistance in the event of accidents.
+@@ 196
+Anyone who wants to see what the agreement the doctor must have is based on comes to a rule on something else.
+@@ 197
+Anyone who wants to see what the agreement the psychologist must have is based on comes to a rule on something else.
+@@ 198
+in accordance with the Auditors Act § 1-1 third paragraph and good auditing practice
+@@ 199
+The reference is to the third paragraph of the Auditors Act § 1-1, but the section has only two paragraphs.
+@@ 200
+The auditor does not find the rule the check is to follow.
+@@ 201
+The Ministry must decide which provision of the Auditors Act of 2020 is meant.
+@@ 202
+statement on corporate governance under the Accounting Act § 3-3 b
+@@ 203
+The Accounting Act § 3-3 b has been repealed. The rule on corporate governance is now in § 2-9.
+@@ 204
+§ 6 a (collection of biometric personal information for carrying out passport control)
+@@ 205
+The section refers to § 6 a, which has been repealed.
+@@ 206
+The King is given authority to let a rule apply that no longer exists.
+@@ 207
+The reference to § 6 a can probably be deleted. The Ministry must confirm this.
+@@ 208
+exceptions from prosecution pursuant to this Act and the Military Penal Code of 22 May 1902, § 107
+@@ 209
+The rule refers to § 107 of the Military Penal Code. That section has been repealed. War crimes are now in the Penal Code chapter 16.
+@@ 210
+It is unclear which penal provisions the King may grant exceptions from.
+@@ 211
+The Ministry must decide whether the reference is to be to the Penal Code § 107 or another rule on war crimes, or whether the reference is to be taken out.
+@@ 212
+a shareholding of more than 80 per cent at the beginning of the income year, cf. § 10-20 third paragraph letter a
+@@ 213
+The reference is to the third paragraph letter a, but the third paragraph of § 10-20 has no letters. The rule on 80 per cent is in the second paragraph letter a.
+@@ 214
+For the cumulation of aid, § 3 of the regulations of 4 December 1992 no. 907 on state aid applies.
+@@ 215
+The regulations of 1992 on state aid have been repealed.
+@@ 216
+Anyone who is to assess how much aid may be added together does not find the rule.
+@@ 217
+The Ministry must decide which rule on total aid is to apply now.
+@@ 218
+reserve for unrealised gains under the Limited Liability Companies Act § 3-3 a or the Public Limited Liability Companies Act § 3-3 a
+@@ 219
+The rule on the reserve for unrealised gains is now in § 3-2 of both Acts, not in § 3-3 a.
+@@ 220
+This probably means § 3-2 of both Acts.
+@@ 221
+the Limited Liability Companies Act § 3-3 a or the Public Limited Liability Companies Act § 3-3 a
+@@ 222
+the Limited Liability Companies Act § 3-2 or the Public Limited Liability Companies Act § 3-2
+@@ 223
+The Defined Contribution Pensions Act § 7-4 fifth paragraph applies correspondingly to combined pension schemes if a surviving spouse, registered partner or cohabitant is granted a pension under the rules in the Defined Contribution Pensions Act § 7-4 third paragraph
+@@ 224
+The rules on pensions for survivors are in the Defined Contribution Pensions Act § 7-7. § 7-4 deals with retirement pensions and has only three paragraphs.
+@@ 225
+This probably means § 7-7 fifth paragraph and § 7-7 third paragraph.
+@@ 226
+The Defined Contribution Pensions Act § 7-7 fifth paragraph applies correspondingly to combined pension schemes if a surviving spouse, registered partner or cohabitant is granted a pension under the rules in the Defined Contribution Pensions Act § 7-7 third paragraph
+@@ 227
+This also applies in the case of a move as mentioned in § 4-9 fifth paragraph.
+@@ 228
+The reference is to the fifth paragraph of § 4-9, but the section has only four paragraphs. Moves are in the fourth paragraph.
+@@ 229
+persons who under the Mental Health Care Act § 5-6 it has been decided to transfer to an institution under the correctional services
+@@ 230
+The Mental Health Care Act § 5-6 has been repealed.
+@@ 231
+The Ministry must decide whether the sentence is to be deleted, or whether it is still needed for anyone who was transferred under the old rule.
+@@ 232
+the regulations of 16 June 1983 no. 1122 on the prevention of pollution from ships (the MARPOL Regulations)
+@@ 233
+The regulations of 1983 have been repealed.
+@@ 234
+Anyone who wants to know which waste incineration on ships is permitted is referred to regulations that do not apply.
+@@ 235
+This probably now means the regulations of 30 May 2012 no. 488. The Ministry must confirm this.
+@@ 236
+conflicts with the Act of 18 May 1990 no. 11 on place names § 3 letter a
+@@ 237
+The Place Names Act § 3 no longer has a letter a.
+@@ 238
+Anyone who is to assess a farm name as a surname must find out for themselves which condition is meant.
+@@ 239
+This probably means the condition on protected surnames in the Place Names Act § 3 first paragraph. The Ministry must confirm this.
+@@ 240
+the Auditors Act §§ 4-1 to 4-7 and § 5-2 third paragraph, apply correspondingly to the investigators
+@@ 241
+The reference fits the old Auditors Act. In the current Act, chapter 4 has only two sections, and § 5-2 does not exist.
+@@ 242
+Anyone who is to carry out an investigation does not find the rules on independence where the Act says.
+@@ 243
+This probably means the Auditors Act §§ 8-1 to 8-7, which the Limited Liability Companies Act § 5-26 refers to. The Ministry must decide what is to replace § 5-2 third paragraph.
+@@ 244
+the same rules as apply to auditors, cf. the Auditors Act § 6-1
+@@ 245
+The auditor's duty of confidentiality is now in the Auditors Act § 10-1. § 6-1 deals with a register.
+@@ 246
+against the undertaking or undertakings that are party to the case before the Norwegian Competition Tribunal, cf. the fifth paragraph
+@@ 247
+The fifth paragraph of § 39 refers to «the fifth paragraph», that is, to itself. The rule on when the state itself may bring legal proceedings is in the sixth paragraph.
+@@ 248
+The reader is not led to the rule on legal proceedings by the state, which decides when an undertaking can be sued.
+@@ 249
+cf. the Company Pensions Act § 3-9 second and third paragraphs
+@@ 250
+The rules on older employees are now in the Company Pensions Act § 3-8. § 3-9 has only two paragraphs.
+@@ 251
+This probably means § 3-8 second and third paragraphs.
+@@ 252
+§ 3-9 second and third paragraphs
+@@ 253
+§ 3-8 second and third paragraphs
+@@ 254
+The rules on the duty of confidentiality in the Auditors Act § 6-1 do not prevent
+@@ 255
+The Auditors Act § 6-1 on the duty of confidentiality does not prevent
+@@ 256
+a package of services or products put together under § 10-10 ninth paragraph
+@@ 257
+The rules on packages of services are in § 10-10 tenth paragraph, not in the ninth paragraph.
+@@ 258
+Change to § 10-10 tenth paragraph, as the third paragraph of the section already does.
+@@ 259
+The following financial instruments are not regarded as complex under § 10-15 fourth paragraph no. 1
+@@ 260
+The rule on instruments that are not complex is in § 10-15 fifth paragraph, not in the fourth paragraph. The same error is at the end of the first paragraph.
+@@ 261
+This probably means § 10-15 fifth paragraph no. 1, and the fifth paragraph also in the last number.
+@@ 262
+including when the authority to issue orders has been delegated under § 19-1 fourth paragraph
+@@ 263
+The reference is to § 19-1 fourth paragraph, which has been repealed.
+@@ 264
+The Ministry must decide whether the words on delegation are to be deleted or refer to another provision.
+@@ 265
+Appeals against such decisions follow the rules in § 19-12.
+@@ 266
+The sentence refers to § 19-12, which has been repealed.
+@@ 267
+Anyone who wants to appeal does not find the rules on appeals where the Act says.
+@@ 268
+It has been enacted that the sentence is to be removed by the Act of 18 December 2026 no. 83, but the amendment has not yet been brought into force.
+@@ 269
+visa for a visit of up to three months during a period of six months
+@@ 270
+The Act counts the length of the visit in months. The regulations, which apply to the same visa, say 90 days during any period of 180 days.
+@@ 271
+pension insurance agreement under the Defined Contribution Pensions Act § 7-3 first paragraph letter b
+@@ 272
+The rule on pension insurance agreements is in § 7-3 second paragraph letter b, not in the first paragraph.
+@@ 273
+§ 7-3 first paragraph letter b
+@@ 274
+Where the municipality finds that the project is not sufficiently covered by responsibility, cf. § 21-4 second paragraph, it may require additional responsible undertakings.
+@@ 275
+The fourth paragraph refers to the second paragraph of § 21-4. That paragraph deals with postponing the case when the owner has received advance notice of expropriation. That the municipality is to check that the responsibility covers the project is in the third paragraph.
+@@ 276
+Anyone who wants to see what the municipality is to check is sent to the wrong paragraph. DiBK's checklist has included the same old reference.
+@@ 277
+institution designated by a regional health authority, cf. the Specialist Health Services Act § 2-1a fourth paragraph
+@@ 278
+The rule on designating institutions is in the fifth paragraph. The fourth paragraph deals with planning and following up the activities.
+@@ 279
+The municipality and the institution come to the wrong rule in a case about holding someone back.
+@@ 280
+Refer to § 2-1 a fifth paragraph.
+@@ 281
+shall confirm that information as mentioned in the first paragraph nos. 1, 6 and 7 meets the requirements
+@@ 282
+The numbered items of information are in the second paragraph, not in the first paragraph.
+@@ 283
+This probably means the second paragraph nos. 1, 6 and 7.
+@@ 284
+the first paragraph nos. 1, 6 and 7
+@@ 285
+the second paragraph nos. 1, 6 and 7
+@@ 286
+which the merger agreement stipulates, cf. § 5-3 first paragraph no. 5
+@@ 287
+The content of the merger agreement is in § 5-3 second paragraph, not in the first paragraph.
+@@ 288
+Change to § 5-3 second paragraph no. 5. The same section refers correctly to the second paragraph no. 4.
+@@ 289
+§ 5-3 first paragraph no. 5
+@@ 290
+For the recovery of administrative fines, § 19 sixth paragraph applies correspondingly.
+@@ 291
+The reference is to § 19 sixth paragraph, which has been repealed.
+@@ 292
+Anyone who looks up the reference finds no rule on collection of the fine there.
+@@ 293
+The Ministry must decide whether the sentence is to be deleted, or whether it is to refer to another rule on collection.
+@@ 294
+Act of 4 July 2003 no. 83 on electronic communications § 12-3
+@@ 295
+The Act of 2003 has been repealed. The rule on valuation proceedings is now in § 10-1 of the new Electronic Communications Act.
+@@ 296
+This probably now means § 10-1 of the Act of 13 December 2024 no. 76.
+@@ 297
+Act of 13 December 2024 no. 76 on electronic communications § 10-1
+@@ 298
+The Insurance Activity Act no longer has a § 9-16.
+@@ 299
+The Ministry must decide which provision is to replace the reference.
+@@ 300
+undertakings that are not included in the apportionment under the Financial Supervision Act § 9
+@@ 301
+The rule on how the costs of supervision are shared is now in the Financial Supervision Act § 6-1, not in § 9.
+@@ 302
+close links as defined in the Financial Supervision Act § 3 a second paragraph
+@@ 303
+The explanation of close links is now in the Financial Supervision Act § 3-3 third paragraph, not in § 3 a.
+@@ 304
+or disciplinary action under the Military Disciplinary Act § 1
+@@ 305
+The Military Disciplinary Act has been repealed. The rule on who may be subject to disciplinary action is now in § 65 of the same Act.
+@@ 306
+This probably means § 65 of the Defence Act.
+@@ 307
+the Military Disciplinary Act § 1
+@@ 308
+has a duty of confidentiality under the Child Welfare Act § 6-7
+@@ 309
+The rule refers to the old Child Welfare Act, which has been repealed. The current Child Welfare Act has no § 6-7. The duty of confidentiality is in § 13-1.
+@@ 310
+The duty of confidentiality lasts for 100 years, but the person who has it is referred to a rule that no longer exists.
+@@ 311
+The reference should probably be to the new Child Welfare Act § 13-1.
+@@ 312
+through the EU's online complaints portal pursuant to the requirements of the regulation on online dispute resolution for consumer disputes, cf. the Approval Act § 26
+@@ 313
+The section refers to the Approval Act § 26 on the EU's complaints portal, but § 26 has been repealed.
+@@ 314
+The Norwegian Consumer Authority is to receive complaints through a portal that the Approval Act no longer has rules on.
+@@ 315
+The Ministry must decide whether the paragraph on the EU's complaints portal is to be repealed.
+@@ 316
+cf. the Criminal Procedure Act § 427 fifth paragraph and § 428 fourth paragraph
+@@ 317
+The rule on refusing a claim because it is better suited to a civil case is in § 428 third paragraph, not in the fourth paragraph.
+@@ 318
+and fourth paragraph letter b cf. the Planning and Building Act § 6-4 first paragraph letter e
+@@ 319
+The Planning and Building Act § 6-4 deals with central government land-use plans and has no letters. It says nothing about safety against landslides and avalanches.
+@@ 320
+Applicants and case officers are sent to the wrong place in the rules when they go through the checklist.
+@@ 321
+This probably means SAK10 § 6-4 first paragraph letter e. «Fourth paragraph letter b» before it is correct and is to stay.
+@@ 322
+item 12.4: Does the outdoor area have a suitable design and location?
+@@ 323
+TEK17 § 8-4 first and fourth paragraphs
+@@ 324
+The section deals with pedestrian access and walking routes and has only two paragraphs. It says nothing about how suitable the outdoor area is.
+@@ 325
+This probably means TEK17 § 8-3 first and second paragraphs.
+@@ 326
+TEK17 § 8-3 first and second paragraphs
+@@ 327
+item 13.4: Is the project to be approved with regard to a selected habitat type?
+@@ 328
+The third paragraph gives other authorities a time limit for replying to the municipality, and the section says nothing about selected habitat types.
+@@ 329
+This probably means the Nature Diversity Act § 56 first paragraph.
+@@ 330
+the Nature Diversity Act § 56 first paragraph
+@@ 331
+item 14.19: Can the height of the construction works be approved?
+@@ 332
+and TEK17 § 6-4 first paragraph letters a, b and d.
+@@ 333
+The section deals with the area of minor projects and has no letters. It says nothing about height.
+@@ 334
+This probably means SAK10 § 6-4 first paragraph letters a, b and d.
+@@ 335
+item 15.2: Do the construction works have the necessary parking and standing space adapted to the function of the construction works?
+@@ 336
+The section deals with stairs in outdoor areas, not with parking.
+@@ 337
+This probably means TEK17 § 8-8, which deals with parking spaces and standing areas.
+@@ 338
+item 16.16: Is there an application for exemption from provisions on universal design, cf. the Planning and Building Act §§ 19-1 and 31-2 ?
+@@ 339
+The section says which requirements apply to projects on existing construction works, and says nothing about applying for an exemption.
+@@ 340
+This probably means the Planning and Building Act § 31-4. The same reference is in the question itself. § 19-1 is already in the item.
+@@ 341
+item 18.13: Is supervision to be carried out in the building case?
+@@ 342
+The section is empty today and therefore says nothing about supervision in the building case.
+@@ 343
+A reference can be made to the Planning and Building Act §§ 25-1 and 25-2 and SAK10 § 15-1. The Directorate must decide this.
+@@ 344
+item 18.6: Conditions on notifying the municipality on the expiry of temporary projects
+@@ 345
+Letter c applies to projects that are exempt from the duty to apply, and the section says nothing about notification for temporary projects.
+@@ 346
+This probably means the Planning and Building Act § 20-4 first paragraph letter c. The same error is in the explanation of the item.
+@@ 347
+the Planning and Building Act § 20-4 first paragraph letter c
+@@ 348
+item 2.1: Have the neighbours been correctly notified of the project, or is it correctly exempt from neighbour notification?
+@@ 349
+cf. the Planning and Building Act § 6-4 first paragraph letter i
+@@ 350
+The Planning and Building Act § 6-4 deals with central government land-use plans and has no letter i. It says nothing about neighbour notification.
+@@ 351
+This probably means SAK10 § 6-4 first paragraph letter i.
+@@ 352
+SAK10 § 6-4 first paragraph letter i
+@@ 353
+item 4.4: Is an environmental remediation description or a report from environmental mapping to be prepared?
+@@ 354
+§ 9-9 deals with the final report for the waste, and says nothing about an environmental remediation description or a report from environmental mapping.
+@@ 355
+item 6.34: Can a permit be granted on conditions for postponement of the duty to construct infrastructure for surface water?
+@@ 356
+The section deals with how surface water is to be handled on the property, and says nothing about postponing the duty to construct infrastructure.
+@@ 357
+item 6.8: Has a main sewer been laid up to the property?
+@@ 358
+cf. the Planning and Building Act § 6-4 first paragraph letter g
+@@ 359
+The Planning and Building Act § 6-4 deals with central government land-use plans and has no letter g. It says nothing about a sewer up to the property.
+@@ 360
+This probably means SAK10 § 6-4 first paragraph letter g.
+@@ 361
+SAK10 § 6-4 first paragraph letter g
+@@ 362
+1.9 Exemption from the municipal master plan and zoning plan, page 16 of the PDF
+@@ 363
+It is required that the considerations behind the provision from which an exemption is granted are not significantly set aside.
+@@ 364
+The circular mentions only the considerations behind the provision. The Act also mentions the considerations in the purpose provision of the Act and national or regional interests.
+@@ 365
+The case officer may overlook two conditions for granting an exemption in sea areas.
+@@ 366
+Include all the conditions in § 19-2 second paragraph.
+@@ 367
+the considerations behind the provision from which an exemption is granted are not
+@@ 368
+the considerations behind the provision from which an exemption is granted, the considerations in the purpose provision of the Act and national or regional interests are not
+@@ 369
+10.2 Key provisions, page 51 of the PDF
+@@ 370
+The municipality may otherwise under § 14 collect a reasonable fee for a bathing beach, campsite or other developed outdoor recreation area that is in proportion to the measures that have been carried out.
+@@ 371
+The circular says that the municipality may collect a fee for a bathing beach and campsite. Under the Outdoor Recreation Act § 14, it is the owner or the user who may charge the fee, with a licence from the municipality.
+@@ 372
+The circular mixes up who may charge payment and who gives permission for it.
+@@ 373
+Write that the owner or user may charge a reasonable fee with a licence from the municipality.
+@@ 374
+Circular H-8/15: Circular on the Planning and Building Act § 29-4. Location, height and distance from the neighbouring boundary of construction works
+@@ 375
+6.1 There are strict conditions for being able to grant an exemption from § 29-4 second paragraph, page 15 of the PDF
+@@ 376
+Firstly, the considerations behind the provision from which an exemption is granted, and the considerations in the purpose provision of the Act, must not be significantly set aside.
+@@ 377
+The circular does not mention national and regional interests. The Act now says that these may not be significantly set aside either.
+@@ 378
+The case officer may overlook a condition for granting an exemption.
+@@ 379
+Include national and regional interests, as the Act does.
+@@ 380
+the considerations in the purpose provision of the Act, not
+@@ 381
+the considerations in the purpose provision of the Act and national or regional interests not
+@@ 382
+Circular I-4/2015: Right to round-the-clock health and care services
+@@ 383
+2. Briefly on current law, page 2 of the PDF
+@@ 384
+Even though it is not clearly stated in the Act, it is settled law that the municipality is obliged to provide round-the-clock services where this is necessary.
+@@ 385
+The circular says that the duty to offer round-the-clock services is not clearly stated in the Act. It is now: § 3-2 a came into the Act in 2016.
+@@ 386
+The circular presents the duty as having a weaker basis than it has.
+@@ 387
+Refer to the Health and Care Services Act § 3-2 a, and to the requirement there on regulations, decisions and waiting lists. The Ministry should consider whether the circular is still needed.
+@@ 388
+10.1 General points on the control and follow-up tasks of the municipality and the county governor, page 61 of the PDF
+@@ 389
+If a concession has been refused, and the purchase contract lays down that the concession applicant bears the risk of a concession being granted, the municipality must ensure that the concession applicant sells the property on to someone who can obtain a concession or who does not need a concession, see annex 9.
+@@ 390
+The circular lets it depend on the contract who bears the risk when a concession is refused. Under § 15 a, the agreement cannot be enforced when the refusal is due to too high a price or the form of ownership.
+@@ 391
+The municipality may follow up a sale that is no longer valid.
+@@ 392
+Include the rule in § 15 a on concession risk.
+@@ 393
+9.1 Case processing, page 58 of the PDF
+@@ 394
+Where the seller, before the transfer, asks the municipality for information on the price level, the municipality should, as part of an administratively sound processing of the case, comply with such a request.
+@@ 395
+The circular says that the municipality should give information on the price level. The Act now gives the owner a right to demand a binding advance statement on the price. The circular mentions the right in item 5.2.11, but says that it has not been incorporated yet.
+@@ 396
+The owner may get non-binding guidance instead of the answer the Act gives a right to.
+@@ 397
+Describe the right to a binding advance statement under § 9 a second paragraph.
+@@ 398
+Fishing trails under § 8 of the regulations shall be laid so that they cover the need for transport to important fishing lakes more than five kilometres from a ploughed road and be laid outside cabin areas.
+@@ 399
+The circular refers to § 8 of the regulations on fishing trails. § 8 now deals with the prohibition against motor traffic in spring in Finnmark and Nord-Troms, and rules on fishing trails are no longer there.
+@@ 400
+The reader does not find the rule that is referred to.
+@@ 401
+Take out the paragraph on fishing trails.
+@@ 402
+8.3 Procedure for municipal regulations
+@@ 403
+It is expressly stated in the wording of § 5 first paragraph that it is the municipal council that has the authority
+@@ 404
+The circular says that § 5 places the authority with the municipal council, and that it cannot be delegated. The Act now says «the municipality», and the prohibition against delegation has been taken out.
+@@ 405
+The municipality may believe that only the municipal council can issue such regulations under this section.
+@@ 406
+Correct the text to «the municipality», and take out the sentence on delegation. Who in the municipality may adopt regulations follows from other rules.
+@@ 407
+The conditions of the Act
+@@ 408
+where there are special schemes with recreational trails, cf. § 5 of the Act and § 4 of the regulations
+@@ 409
+The circular refers to § 4 of the regulations on recreational trails. The section has been repealed. Trails are now in § 4 a.
+@@ 410
+The reader is sent to a section without content.
+@@ 411
+Refer to § 4 a of the Act and of the regulations. The scheme now applies in the whole country, so the mention of Finnmark and Nord-Troms must also be corrected.
+@@ 412
+§ 5 of the Act and § 4 of the regulations
+@@ 413
+§ 4 a of the Act and § 4 a of the regulations
+@@ 414
+Regulations on process servers and service of documents
+@@ 415
+may obtain an advance on the travel allowance by contacting the chief of police in the towns or the district sheriff in the rural districts (see regulations on the payment of witness allowances of 25 January 1954 §§ 1 and 3).
+@@ 416
+The rule asks witnesses in the countryside to contact «the district sheriff». Under the Police Act, the country is today divided into police station districts, with a police station chief and an enforcement officer.
+@@ 417
+The Ministry must decide whether it is the police station chief, the enforcement officer or the police that should be there today.
+@@ 418
+Regulations on the use of seat belts etc.
+@@ 419
+the regulations of 5 July 2012 no. 817 on approval of cars and trailers for cars § 4
+@@ 420
+The regulations refer to the vehicle categories in the car regulations of 2012. Those have been repealed.
+@@ 421
+The reader must find out for themselves where the vehicle categories are now explained. The meaning can nevertheless be understood.
+@@ 422
+This probably now means § 1-5 of the car regulations of 2022, which has definitions and vehicle classes.
+@@ 423
+the regulations of 28 June 2022 no. 1233 on approval of cars and trailers for cars § 1-5
+@@ 424
+satisfies requirements for ventilation pursuant to § 10 sixth paragraph
+@@ 425
+§ 10 has only five paragraphs, and none of them deals with ventilation. The requirements for fans and airing are in § 11.
+@@ 426
+Anyone who is to place the main valve inside a room does not find the ventilation requirement in the place referred to.
+@@ 427
+This probably means § 11 sixth paragraph, which requires a fan where gas may accumulate.
+@@ 428
+§ 9 except the first paragraph first sentence applies correspondingly.
+@@ 429
+§ 4b refers to § 9, which deals only with commencement. The same rule in § 4a refers to § 8 on the prohibition period in spring.
+@@ 430
+The reader is sent to the wrong place in the rules, and must find the right rule for themselves.
+@@ 431
+another Norwegian undertaking as mentioned in the Act on financing activity and financial institutions § 1-4 first paragraph nos. 1 to 3
+@@ 432
+The section says who may provide security by referring to an Act that has been repealed.
+@@ 433
+It is unclear which undertakings may provide security today.
+@@ 434
+Refer to the Financial Institutions Act (Act of 10 April 2015 no. 17). The Ministry must choose which financial institutions in § 1-3 may provide security.
+@@ 435
+If the sale is subject to value added tax under the Act of 19 June 1969 no. 66 on value added tax
+@@ 436
+The section refers to the Value Added Tax Act of 1969 and its § 18, which has been repealed. The rule that taxes are included in the basis for calculation is now in the Value Added Tax Act of 2009 § 4-2.
+@@ 437
+The reader is sent to a rule that no longer applies, and must find the one that applies for themselves.
+@@ 438
+Refer to the Act of 2009. The reference to § 18 later in the sentence must also be corrected, probably to § 4-2 first paragraph letter a.
+@@ 439
+Act of 19 June 1969 no. 66 on value added tax
+@@ 440
+Act of 19 June 2009 no. 58 on value added tax
+@@ 441
+if the applicant assumes that a by-law on a duty to connect will be introduced under the Planning and Building Act § 66a
+@@ 442
+§ 5-2 refers to § 66a of the old Planning and Building Act, while § 5-1 of the same regulations refers to § 27-5 of the Act in force. Under § 27-5, a duty to connect is decided in a plan, not by a by-law.
+@@ 443
+Write that the applicant assumes that a duty to connect will be decided in a plan under the Planning and Building Act § 27-5.
+@@ 444
+Regulations on fees for radio operator certificates
+@@ 445
+For functions that come under § 1, a fee shall be paid to Televerket.

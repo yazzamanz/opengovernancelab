@@ -1,0 +1,382 @@
+@@ 0
+In Regulations of 10 October 2017 no. 1631 on pressure equipment § 33, where it says «personnel have a duty of confidentiality concerning all information they gain knowledge of when they they carry out their tasks under § 25, except in relation to the competent authorities in», «they they» shall be changed to «they».
+@@ 1
+In Regulations of 30 October 2017 no. 2479 on admission, examinations, disciplinary sanctions and the handling of appeals for Lofoten reiselivfagskole § 3-5, where it says «(5) For a practice period that is not passed, there there is an opportunity to take the practice period once more, unless otherwise provided in», «there there» shall be changed to «there».
+@@ 2
+Regulations on equipment etc. in potentially explosive areas
+@@ 3
+(5) The Labour Inspection Authority, the Directorate for Civil Protection and the Ocean Industry Authority may on application permit products where the procedures mentioned in the first, second and
+@@ 4
+In Regulations of 29 November 2017 no. 1849 on equipment and safety systems for use in potentially explosive areas § 24, where it says «The Labour Inspection Authority, the Petroleum Safety Authority and the Directorate for Civil Protection, or whoever they authorise, supervise», «the Petroleum Safety Authority» shall be changed to «the Ocean Industry Authority».
+@@ 5
+In Regulations of 15 December 2017 no. 2037 on the municipality's authority in minor hydropower cases § 2, where it says «in the guidelines for small hydropower plants in force at any time that have been laid down by the Ministry of Petroleum and Energy.», «the Ministry of Petroleum and Energy» shall be changed to «the Ministry of Energy».
+@@ 6
+In Regulations of 23 May 2018 no. 747 on the Ministry of Local Government and Modernisation's grant items for rural and regional policy administered by the county authorities (Regulations for rural and regional policy instruments) § 21, where it says «The county authorities are responsible to the Ministry of Local Government and Modernisation for the funds that are delegated to other administrators and that the administration takes place in accordance with», «the Ministry of Local Government and Modernisation» shall be changed to «the Ministry of Local Government and Regional Development».
+@@ 7
+In Regulations of 23 May 2018 no. 747 on the Ministry of Local Government and Modernisation's grant items for rural and regional policy administered by the county authorities (Regulations for rural and regional policy instruments) § 3, where it says «The opportunity to apply for grant funds shall be announced through the Ministry of Local Government and Modernisation's electronic administration portal, regionalforvaltning.no. If this is not sufficient», «the Ministry of Local Government and Modernisation» shall be changed to «the Ministry of Local Government and Regional Development».
+@@ 8
+In Regulations of 30 May 2018 no. 777 on alcohol interlocks, alcohol interlock workshops etc. § 18, where it says «Description of procedures for and records of the handling of non-conformities.», «registeringer» shall be changed to «registreringer» (records).
+@@ 9
+In Regulations of 1 July 2018 no. 1139 on the legal deposit of generally available documents § 17, where it says «The board shall have three members with personal deputy members. The Ministry of Culture appoints the members. The chair shall be a lawyer.», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 10
+In Regulations of 26 September 2018 no. 1467 on tachograph workshops § 15, where it says «Description of procedures for and records of the handling of non-conformities.», «registeringer» shall be changed to «registreringer» (records).
+@@ 11
+Regulations on cryptographic security
+@@ 12
+at least once a year check the performance of the cryptographic security service
+@@ 13
+In Regulations of 20 December 2018 no. 2055 on cryptographic security § 12, where it says «to exercise control in accordance with § 7 no. 2», «§ 7 no. 2» shall be changed to «§ 7 letter b».
+@@ 14
+In Regulations of 15 February 2019 no. 223 on admission, studies, examinations and the handling of appeals at Campus BLÅ Fagskole AS § 4-6, where it says «(2) If the student falls ill during the examination, he/she may leave the examination room. A medical certificate must be submitted within 1 (one) week after», «kan kan/hun» shall be changed to «kan han/hun» (he/she may).
+@@ 15
+In Regulations of 21 June 2019 no. 870 «Instructions on guarding and securing objects by the use of security forces from the police and the Armed Forces in peace, crisis and armed conflict» § 6, where it says «security authority, the Directorate for Civil Protection with the Civil Defence, the county governors and other authorities with responsibility for critical infrastructure and civil protection may be», «fylkesmennene» shall be changed to «statsforvalterne» (the old and the new title of the county governors).
+@@ 16
+In Regulations of 13 August 2019 no. 1061 on benefit to cover expenses for midwifery assistance § 1, where it says «A benefit benefit is provided to cover expenses for midwifery assistance at antenatal consultations,», «benefit benefit» shall be changed to «benefit».
+@@ 17
+In Regulations of 31 August 2019 no. 2291 on admission, studies and examinations at Agder Kunstfagskole § 10-1, where it says «individual decision on expulsion for up to one year if the student, in spite of of a written warning, repeatedly behaves in a way that has a grossly», «of of» shall be changed to «of».
+@@ 18
+In Regulations of 31 August 2019 no. 2291 on admission, studies and examinations at Agder Kunstfagskole § 3-3, where it says «not be given the possibility of admission for up to one year. During the exclusion period the applicant may not not apply for admission again with other and valid documentation. The matter will be», «not not» shall be changed to «not».
+@@ 19
+In Regulations of 12 November 2019 no. 2240 on the degree of philosophiae doctor at Sámi University of Applied Sciences § 5-5, where it says «a separate agreement is entered into on how questions relating to, for example, employment, funding, rights and results shall be resolved.», «arbeidssforhold» shall be changed to «arbeidsforhold» (employment).
+@@ 20
+In Regulations of 19 December 2019 no. 2112 on the Ministry of Local Government and Regional Development's grant funds for Arktis 2030 § 3, where it says «The opportunity to apply for grant funds shall be announced through the Ministry of Local Government and Modernisation's electronic administration portal, regionalforvaltning.no. If this is not sufficient», «the Ministry of Local Government and Modernisation» shall be changed to «the Ministry of Local Government and Regional Development».
+@@ 21
+In Regulations of 4 February 2020 no. 105 on capacity adjustments for permits for aquaculture with food fish in the sea of salmon, trout and rainbow trout in 2020 § 21, where it says «up to 94 per cent of the nominal value of the permit from and including 6 months after the commencement of these Regulations, cf. Regulations of 17 June 2008 no. 822 on the operation of», «ikraftredelsen» shall be changed to «ikrafttredelsen» (the commencement).
+@@ 22
+In Regulations of 22 March 2020 no. 889 on a board for the consideration of appeals concerning compensation from the Labour and Welfare Service § 3, where it says «The members are appointed by the Ministry of Labour and Social Affairs for one year at a time.», «the Ministry of Labour and Social Affairs» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 23
+In Regulations of 22 March 2020 no. 889 on a board for the consideration of appeals concerning compensation from the Labour and Welfare Service § 7, where it says «The members are remunerated per hour worked according to rates laid down by the Ministry of Labour and Social Affairs.», «the Ministry of Labour and Social Affairs» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 24
+In Regulations of 22 June 2020 no. 1399 on price reduction of milk sold to schools and kindergartens § 7, where it says «and skimmed milk, specified by package size. In addition, the applicant shall provide information on prices obtained for milk within the scheme.», «infomere» shall be changed to «informere» (provide information).
+@@ 25
+In § 48 first paragraph the occupations are numbered from 1 to 33.
+@@ 26
+In Regulations of 30 September 2020 no. 1921 on forensic psychiatric examinations and experts § 2, where it says «shall be a doctor or psychologist and have authorisation under the Health Personnel Act § 48 letter n or t», «§ 48 letter n or t» shall be changed to «§ 48 first paragraph no. 14 or 25».
+@@ 27
+In Regulations of 20 October 2020 no. 2103 on higher vocational education at Fagskolen i Møre og Romsdal § 5-2, where it says «Decision that a student is not suited for the education and decision on on exclusion from the education, cf. § 3-3 and § 3-4», «on on» shall be changed to «on».
+@@ 28
+In Regulations of 8 December 2020 no. 2896 on study associations approved by the Ministry of Culture and Equality § 1, where it says «The Regulations shall apply to study associations approved by the Ministry of Culture.», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 29
+laid down by Regulation (EEC) No 3037/90
+@@ 30
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=x:6352c9451eefab7d28f3348d346a) and has been checked here against Lovdata's text.
+@@ 31
+In Regulations of 11 December 2020 no. 2745 on the implementation of EEA legal acts on European statistics § 2, where it says «Regulation (EC) No 3037/90 on the statistical classification of economic activities», «(EC) No 3037/90» shall be changed to «(EEC) No 3037/90».
+@@ 32
+In Regulations of 15 December 2020 no. 2878 «Storting resolution on tax on income and wealth etc. for the income year 2021 (the Storting's tax resolution)» § 3-2, where it says «taxpayer and estate of a deceased person in Troms og Finnmark county, with the exception of taxpayer and estate of a deceased person in the municipalities of Balsfjord, Bardu, Dyrøy, Gratangen, Harstad,», «skatteplitig» shall be changed to «skattepliktig» (taxpayer).
+@@ 33
+In Regulations of 13 January 2021 no. 84 on grants to user-led organisations working against poverty § 9-4, where it says «Evaluation is decided on by the Directorate of Labour and Welfare after consulting the Ministry of Labour and Social Affairs. The Ministry may also decide that an evaluation shall be carried out.», «the Ministry of Labour and Social Affairs» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 34
+In Regulations of 22 January 2021 no. 176 on admission, studies and examinations at Norsk Fotofagskole § 2-2, where it says «applicants. The interview is a supporting process for the applicant to give reasons for their choice of of works in the portfolio, give reasons for these and contribute supplementary information.», «of of» shall be changed to «of».
+@@ 35
+In Regulations of 16 February 2021 no. 530 on admission, studies and examinations at International Stunt Academy § 11-1, where it says «individual decision on expulsion for up to one year if the student, in spite of of a written warning, repeatedly behaves in a way that has a grossly», «of of» shall be changed to «of».
+@@ 36
+In Regulations of 16 February 2021 no. 530 on admission, studies and examinations at International Stunt Academy § 4-3, where it says «not be given the possibility of admission for up to one year. During the exclusion period the applicant may not not apply for admission again with other and valid documentation. The matter will be», «not not» shall be changed to «not».
+@@ 37
+In Regulations of 23 February 2021 no. 557 on grants for the development, launch and dissemination of computer games § 3-8, where it says «prioritised focus areas or considerations laid down by the Ministry of Culture or the grant administrator.», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 38
+In Regulations of 23 February 2021 no. 557 on grants for the development, launch and dissemination of computer games § 5-3, where it says «In the assessment, weight may be given to prioritised focus areas or considerations laid down by the Ministry of Culture or the grant administrator.», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 39
+In Regulations of 23 February 2021 no. 557 on grants for the development, launch and dissemination of computer games § 6-5, where it says «prioritised focus areas or considerations laid down by the Ministry of Culture or the grant administrator», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 40
+In Regulations of 9 September 2021 no. 2742 on the interoperability of the railway system (the Interoperability Regulations) § 6-11, where it says «If the applicant wishes to extend the area of use for a vehicle that has already been given a permit, the documentation shall be supplemented with the», «kjørety» shall be changed to «kjøretøy» (vehicle).
+@@ 41
+In Regulations of 24 November 2021 no. 3370 on admission to studies and courses at the University of Agder § 7, where it says «(4) There is no requirement for knowledge of Norwegian for applicants to English-language study programmes and courses and students taking part in international exchange programmes.», «studieprogam» shall be changed to «studieprogram» (study programmes).
+@@ 42
+issue an audit report in accordance with the Auditors Act and good auditing practice
+@@ 43
+§ 8-3 has two paragraphs.
+@@ 44
+In Regulations of 18 January 2022 no. 90 on grants to voluntary children's and youth organisations § 8-1, where it says «audit report from a state-authorised auditor, see § 8-3 fourth paragraph», «fourth paragraph» shall be changed to «second paragraph».
+@@ 45
+In Regulations of 11 February 2022 no. 250 on the Ministry of Local Government and Regional Development's grants for Research-based innovation in the regions FORREGION administered by the county authorities § 6, where it says «at the time of application has received or applied for other public support in the the current year.», «the the» shall be changed to «the».
+@@ 46
+A financial undertaking may be founded by one or more founders.
+@@ 47
+§ 7-5 was rewritten by Act of 19 June 2026 no. 40.
+@@ 48
+does not apply to owner undertakings as mentioned in § 17-6 second paragraph letter c
+@@ 49
+In Regulations of 29 March 2022 no. 484 «Decision on delegation of authority from the Ministry of Finance to the Financial Supervisory Authority» § 10, where it says «Lay down that the section shall apply to owner undertakings as mentioned in § 17-6 first paragraph letter c», «first paragraph» shall be changed to «second paragraph».
+@@ 50
+The section is amended on 1 January 2027 (Regulations of 18 December 2026 no. 2981). The error may have been corrected by then.
+@@ 51
+Regulation (EU) 2018/858 applies as Norwegian regulations
+@@ 52
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=x:21ff562efa532bd553926b0e4e6d) and has been checked here against Lovdata's text.
+@@ 53
+In Regulations of 28 June 2022 no. 1233 on the approval of cars and trailers for cars (the Car Regulations) § 5-2, where it says «meets the conditions in Regulation (EC) 2018/858 Articles 45 and 46», «(EC) 2018/858» shall be changed to «(EU) 2018/858».
+@@ 54
+Regulations on rates for grants for the import of carbohydrate products
+@@ 55
+The rates for the period 1 March 2024 to 31 May 2024 are as follows
+@@ 56
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=c2f64d201f5b3bf6ef4fbb90546b) and has been checked here against Lovdata's text.
+@@ 57
+In Regulations of 29 June 2022 no. 1241 on rates for grants for the import of carbohydrate products § 1, where it says «The rates for the period 1 December 2023 to 30 February 2024 are as follows», «30 February 2024» shall be changed to «29 February 2024».
+@@ 58
+In Regulations of 17 November 2022 no. 1978 on gambling (the Gambling Regulations) § 91, where it says «that has a permit under § 43 shall also pay a fee of 300 kroner per per draw the Gambling Authority carries out, cf. § 47.», «per per» shall be changed to «per».
+@@ 59
+Regulations on grants for development and collaboration projects in child welfare
+@@ 60
+own funding, that is, financial means that the applicant places at the disposal of the project
+@@ 61
+In Regulations of 22 November 2022 no. 2034 on grants for development and collaboration projects in child welfare § 9, where it says «the own funding that is entered in the budget, cf. § 5 fifth paragraph letter h», «fifth paragraph» shall be changed to «third paragraph».
+@@ 62
+The remaining amount is distributed with 64 per cent to sports purposes
+@@ 63
+§ 12 has four paragraphs.
+@@ 64
+In Regulations of 5 December 2022 no. 2122 on the distribution of Norsk Tipping's profits to sports purposes § 1, where it says «profits to sports purposes, cf. the Act on gambling § 12 fifth paragraph no. 5», «fifth paragraph no. 5» shall be changed to «first paragraph no. 5».
+@@ 65
+a fee of NOK 109,000 shall be paid, which is paid to the State at the Norwegian Offshore Directorate.
+@@ 66
+The rules in force today use the name the Norwegian Offshore Directorate.
+@@ 67
+In Regulations of 20 December 2023 no. 2167 on the exploration for and extraction of shell sand, sand and gravel in coastal areas § 4, where it says «the application to the Directorate of Fisheries, the Norwegian Environment Agency, the Norwegian Water Resources and Energy Directorate, the Norwegian Petroleum Directorate, the Directorate of Mining, the Institute of Marine Research, the Norwegian Coastal Administration, the National», «the Norwegian Petroleum Directorate» shall be changed to «the Norwegian Offshore Directorate».
+@@ 68
+In Regulations of 20 December 2023 no. 2167 on the exploration for and extraction of shell sand, sand and gravel in coastal areas § 5, where it says «the application to the Directorate of Fisheries, the Norwegian Environment Agency, the Norwegian Water Resources and Energy Directorate, the Norwegian Petroleum Directorate, the Directorate of Mining, the Institute of Marine Research, the Norwegian Coastal Administration, the National», «the Norwegian Petroleum Directorate» shall be changed to «the Norwegian Offshore Directorate».
+@@ 69
+In Regulations of 20 December 2023 no. 2167 on the exploration for and extraction of shell sand, sand and gravel in coastal areas § 8, where it says «shall make the final decision on the application for approval of a plan for extraction and make the decision public in line with the Regulations on impact assessment § 29 and § 30.», «offenliggjøre» shall be changed to «offentliggjøre» (make public).
+@@ 70
+In Regulations of 17 January 2024 no. 79 on sector charges and fees to the Norwegian Communications Authority § 14, where it says «power density of 18 dBm / 5 MHz EIRP for the base stations. Medium power means a maximum permitted spectral power density of 36 dBm / 5 MHz EIRP for», «inneberer» shall be changed to «inneber» (means).
+@@ 71
+In Regulations of 3 June 2024 no. 901 to the Private Schools Act (the Private Schools Regulations) § 7-4, where it says «If the school does not make a new decision, the school shall together with the appeal send a a statement of reasons from the subject teacher for how the mark has been set, and a», «a a» shall be changed to «a».
+@@ 72
+In Regulations of 4 June 2024 no. 1483 on degrees, admission, studies and examinations at VID Specialized University § 7-1, where it says «bachelor's theses or similar independent work at undergraduate level», «lignede» shall be changed to «lignende» (similar).
+@@ 73
+In Regulations of 21 November 2024 no. 2989 on grants from the Merkur programme (the Merkur Regulations) § 34, where it says «into force on 1 January 2025. From the same time, Regulations of 23 May 2018 no. 748 on on grants from the Merkur programme (the Merkur Regulations) are repealed.», «on on» shall be changed to «on».
+@@ 74
+In Regulations of 18 December 2024 no. 3313 on data centres § 2-8, where it says «protective measures or remedial measures that the customer can put into effect. If it it would be appropriate, the data centre operator shall also inform about the actual», «it it» shall be changed to «it».
+@@ 75
+In Regulations of 20 December 2024 no. 3410 on electronic communications networks and electronic communications services (the Electronic Communications Regulations) § 4-11, where it says «(Commission Implementing Regulation (EU) No 1203/2012), no. 5cub (Commission Implementing Regulation (EU) 2021/2228) and no. 5cuc (Commission», «kommisjonenes» shall be changed to «kommisjonens» (the Commission's, not the commissions').
+@@ 76
+In Regulations of 29 January 2025 no. 116 on the production, sale and import of fertiliser products of organic origin and certain inorganic fertiliser products (the Fertiliser Products Regulations) § 35, where it says «water-soluble chloride in the product shall be declared in per cent by mass if it exceeds exceeds 0.3 per cent by weight», «exceeds exceeds» shall be changed to «exceeds».
+@@ 77
+In Regulations of 5 June 2025 no. 1370 on studies at Queen Maud University College of Early Childhood Education § 2-4, where it says «(5) If quotas are used, it it shall be made known to the applicants what the criteria are for belonging to the quotas and», «it it» shall be changed to «it».
+@@ 78
+In Regulations of 26 June 2025 no. 1539 on higher vocational education at Fagskolen Vestfold og Telemark § 4-3, where it says «(11) For a practice period that is not passed, there there is an opportunity to take the practice period one more time, unless otherwise provided in», «there there» shall be changed to «there».
+@@ 79
+In Regulations of 4 July 2025 no. 1471 on national guidelines for audiologist education § 24, where it says «and responsibly in different situations and show ability for reflection and critical thinking», «tekning» shall be changed to «tenkning» (thinking).
+@@ 80
+In Regulations of 4 July 2025 no. 1476 on national guidelines for social educator (vernepleier) education § 2, where it says «and systematically in order to offer services characterised by critical and innovative thinking.», «tekning» shall be changed to «tenkning» (thinking).
+@@ 81
+In Regulations of 16 December 2025 no. 3020 on higher vocational education at Nordland fagskole § 4-6, where it says «(3) For a practice period that is not passed, there there is an opportunity to take the practice period once more, unless otherwise provided in», «there there» shall be changed to «there».
+@@ 82
+In Regulations of 14 January 2026 no. 44 on the regulation of fishing with vessels flying the Russian flag in Norway's economic zone and the fishery zone around Jan Mayen in 2026 § 5, where it says «that follows from Regulations of 1 July 2011 no. 755 on the regulation of fishing fishing to protect vulnerable marine ecosystems, fishing with bottom trawl for redfish is», «fishing fishing» shall be changed to «fishing».
+@@ 83
+In Regulations of 26 May 2026 no. 897 on government grants for artists § 16, where it says «than 12 months beyond the period the grant recipient is entitled to benefit under the National Insurance Act chapter 14.», «folketrygdeloven» shall be changed to «folketrygdloven» (the National Insurance Act).
+@@ 84
+In Regulations of 11 June 2026 no. 1612 on studies and examinations at Sámi University of Applied Sciences § 3-3, where it says «(2) The students have a duty to to familiarise themselves with their study plans and course descriptions.», «to to» shall be changed to «to».
+@@ 85
+In Regulations of 9 July 2026 no. 1544 on extraordinary measures in the fishing for anadromous salmonids in watercourses and sea areas in 2026 § 2, where it says «Namsfjorden inside a line from Utvorda to Bjørvika), Flatanger (inside inside a line from Utvorda to Bjørvika) 15 July–28 July: Mon. at 15–Wed. at», «inside inside» shall be changed to «inside».
+@@ 86
+In Regulations of 9 September 2026 no. 1996 for the degree of philosophiae doctor (ph.d.) at Kristiania University of Applied Sciences § 2-5, where it says «Admission shall be refused if if one or more of the following conditions are met:», «if if» shall be changed to «if».
+@@ 87
+In Regulations of 18 November 2026 no. 2851 on admission to studies and courses at the University of Agder § 7, where it says «(4) There is no requirement for knowledge of Norwegian for applicants to English-language study programmes and courses and students taking part in international exchange programmes.», «studieprogam» shall be changed to «studieprogram» (study programmes).
+@@ 88
+§ 86 was repealed by Act of 19 June 2015 no. 65.
+@@ 89
+In Act of 22 May 1902 no. 13 «Military Penal Code» § 32, where it says «except in the cases mentioned in §§ 47, 49, 69 and 86», «§§ 47, 49, 69 and 86» shall be changed to «§§ 47, 49 and 69».
+@@ 90
+Public pension scheme that provides a contractual early retirement pension before the age of 65
+@@ 91
+The Coordination Act § 1 has two paragraphs, and the first paragraph has letters a to e. Newer text, such as § 4 of the Act on a pension scheme for employees at sea, refers to «§ 1 first paragraph letter d» without «no. 1».
+@@ 92
+In Act of 13 December 1946 no. 21 on war pensions for military persons § 18, where it says «contractual early retirement pension covered by the Coordination Act § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 93
+In Act of 13 December 1946 no. 22 on war pensions for Home Forces personnel and civilians § 23, where it says «contractual early retirement pension covered by the Coordination Act § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 94
+In Act of 3 December 1948 no. 7 on a pension scheme for employees at sea § 28, where it says «contractual early retirement pension covered by the Coordination Act § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 95
+In Act of 3 December 1948 no. 7 on a pension scheme for employees at sea § 29, where it says «contractual early retirement pension covered by the Coordination Act § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 96
+Norsk Lovtidend, Act of 17 June 2016 no. 71: «The following Acts are repealed: Act of 22 March 1946 no. 4 on enemy property etc.»
+@@ 97
+In Act of 26 June 1953 no. 11 on a pension scheme for pharmacy activities etc. [the Pharmacy Pensions Act] § 8, where it says «is calculated on the basis of full period of service. If the pension is calculated on the basis of a reduced period of service, a proportionate reduction shall be made. Child supplement is paid out the», «tjenstetid» shall be changed to «tjenestetid» (period of service).
+@@ 98
+§ 8 was repealed by Act of 7 June 1985 no. 47.
+@@ 99
+§ 4 is repealed.
+@@ 100
+In Act of 14 December 1956 no. 4 on a levy on the public performance of performing artists' performances etc. § 5, where it says «may be liable to the levy under §§ 3 and 4», «§§ 3 and 4» shall be changed to «§ 3».
+@@ 101
+In Act of 28 June 1957 no. 12 on pension insurance for fishermen [the Fishermen's Pension Act] § 21, where it says «contractual early retirement pension covered by the Coordination Act § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 102
+In Act of 28 June 1957 no. 12 on pension insurance for fishermen [the Fishermen's Pension Act] § 8, where it says «full contractual early retirement pension as mentioned in the Coordination Act § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 103
+In Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits (the Coordination Act) § 19, where it says «contractual early retirement pension covered by the Act's § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 104
+In Act of 18 July 1958 no. 2 on public service disputes [the Public Service Disputes Act] § 6, where it says «under a single ministry. A nationwide organisation that organises employees from one occupation (occupational organisation) shall present its demands in a registered», «arbeidsstakere» shall be changed to «arbeidstakere» (employees).
+@@ 105
+In Act of 12 December 1958 no. 10 on occupational injury insurance [the Occupational Injury Insurance Act] § 12, where it says «contractual early retirement pension covered by the Coordination Act § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 106
+In Act of 12 December 1958 no. 10 on occupational injury insurance [the Occupational Injury Insurance Act] § 19, where it says «contractual early retirement pension covered by the Coordination Act § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 107
+Norsk Lovtidend, Act of 19 December 2003 no. 124 (the Food Act): «The following Acts are repealed: Act of 8 June 1962 no. 4 on animal health (the Livestock Act).»
+@@ 108
+In Act of 23 October 1959 no. 3 on the expropriation of real property (the Expropriation Act) § 30, «Act of 8 June 1962 no. 4 on measures against animal diseases (the Livestock Act)» shall be changed to «Act of 19 December 2003 no. 124 on food production and food safety etc. (the Food Act)».
+@@ 109
+The Storting has passed a new § 30 in which the Food Act is on the list (Act of 20 December 2023 no. 110, amended by Act of 29 November 2024 no. 73). The new section has not entered into force.
+@@ 110
+Act of 2 December 1955 no. 2 on health preparedness is repealed
+@@ 111
+against compensation require real property to be surrendered to the State for ownership, use or other special right of disposal
+@@ 112
+In Act of 23 October 1959 no. 3 on the expropriation of real property (the Expropriation Act) § 30, «Act of 2 December 1955 no. 2 on health preparedness» shall be changed to «Act of 23 June 2000 no. 56 on health and social preparedness (the Health Preparedness Act)».
+@@ 113
+The Storting has passed a new § 30 in which the Health Preparedness Act is on the list (Act of 20 December 2023 no. 110, amended by Act of 29 November 2024 no. 73). The new section has not entered into force.
+@@ 114
+duty for traders to surrender movable property and real property for temporary disposal
+@@ 115
+Norsk Lovtidend, Act of 16 December 2011 no. 65: «The following Act is repealed: Act of 14 December 1956 no. 7 on supply and preparedness measures.»
+@@ 116
+In Act of 23 October 1959 no. 3 on the expropriation of real property (the Expropriation Act) § 30, «Act of 14 December 1956 no. 7 on supply and preparedness measures» shall be changed to «Act of 16 December 2011 no. 65 on business preparedness (the Business Preparedness Act)».
+@@ 117
+The Storting has passed a new § 30 in which the Business Preparedness Act is on the list (Act of 20 December 2023 no. 110, amended by Act of 29 November 2024 no. 73). The new section has not entered into force.
+@@ 118
+Act of 17 July 1953 no. 9 on municipal preparedness duty, civil protection measures and the Civil Defence is repealed
+@@ 119
+The Ministry may require the surrender of ownership, right of use or other special right of disposal over real property
+@@ 120
+In Act of 23 October 1959 no. 3 on the expropriation of real property (the Expropriation Act) § 30, «Act of 17 July 1953 no. 9 on the civil defence» shall be changed to «Act of 25 June 2010 no. 45 on civil protection and preparedness (the Civil Protection Act)».
+@@ 121
+The Storting has passed a new § 30 in which the Civil Protection Act is on the list (Act of 20 December 2023 no. 110, amended by Act of 29 November 2024 no. 73). The new section has not entered into force.
+@@ 122
+In Act of 21 June 1963 no. 23 on roads (the Roads Act) § 27, where it says «of the toll collection. A charge on the right to collect tolls acquires legal protection by being registered in the land register on the property or properties mentioned in», «rettvern» shall be changed to «rettsvern» (legal protection).
+@@ 123
+In Act of 15 December 1967 no. 9 on patents (the Patents Act) § 66 j, where it says «g, the Norwegian Industrial Property Office shall announce that a new translation has been filed and keep it available to everyone. Thereafter the corrected translation applies.», «tilgjenglige» shall be changed to «tilgjengelige» (available).
+@@ 124
+The Act was repealed by Act of 14 June 2002 no. 20.
+@@ 125
+The Act shall facilitate that children, young people and adults receive good education
+@@ 126
+The new Act is Act of 9 June 2023 no. 30.
+@@ 127
+In Act of 14 June 1974 no. 39 on explosive goods [applies only to Svalbard] § 18, «Act of 17 July 1998 no. 61 on primary and lower secondary school and upper secondary education» shall be changed to «Act of 9 June 2023 no. 30 on primary and lower secondary education and upper secondary education».
+@@ 128
+In Act of 28 June 1974 no. 58 on allodial rights and the right of primary heirs to farms (the Allodial Rights Act) § 40, where it says «case demand to redeem the property, if the claim is put forward before the end of the period for which the owner has been ordered to reside on the property or which follows from», «tidsromet» shall be changed to «tidsrommet» (the period).
+@@ 129
+In Act of 13 June 1975 no. 35 on the taxation of subsea petroleum deposits etc. (the Petroleum Taxation Act) § 3, where it says «the value of operating assets that are depreciated under the rules in letter b at the tax written-down value.», «skattmessig» shall be changed to «skattemessig» (tax, for tax purposes).
+@@ 130
+In Act of 8 April 1981 no. 7 on children and parents (the Children Act) § 76, where it says «The maintenance enforcement officer may without delay set provisional maintenance. If it is urgent, such a decision may be made without», «fatsetje» shall be changed to «fastsetje» (set).
+@@ 131
+In Act of 22 May 1981 no. 25 on procedure in criminal cases (the Criminal Procedure Act) § 21, where it says «differs from the person's earlier statement in a court hearing or to the police,», «politet» shall be changed to «politiet» (the police).
+@@ 132
+In Act of 21 December 1990 no. 72 on a tax on emissions of CO2 in petroleum activities on the continental shelf § 2, where it says «of the quantities that correspond to the Norwegian licensees' ownership shares in the installation concerned.», «vedkommede» shall be changed to «vedkommende» (concerned).
+@@ 133
+§ 7-3 was repealed by Act of 20 June 2025 no. 102, from 1 July 2026.
+@@ 134
+In Act of 19 June 1992 no. 59 on rural commons § 7-7, where it says «otherwise follows from an arrangement under §§ 7-3, 7-4 and 7-5», «§§ 7-3, 7-4 and 7-5» shall be changed to «§§ 7-4 and 7-5».
+@@ 135
+In Act of 24 June 1994 no. 39 on maritime activities (the Maritime Code) § 8, where it says «For ships entered in the ship register, the owner chooses the home port among the the towns and other built-up areas on the coast that the authority the Ministry», «the the» shall be changed to «the».
+@@ 136
+In Act of 28 February 1997 no. 19 on national insurance (the National Insurance Act) § 19-17, where it says «contractual early retirement pension for which pension points are credited, see § 3-19 sixth paragraph», «§ 3-19 sixth paragraph» shall be changed to «§ 3-19».
+@@ 137
+In Act of 6 June 1997 no. 32 on the regulation of imports and exports § 3, where it says «who has authority from it may issue further provisions to supplement and implement the Act.», «gjenomføring» shall be changed to «gjennomføring» (implementation).
+@@ 138
+In Act of 17 July 1998 no. 56 on annual accounts etc. (the Accounting Act) § 7-31, where it says «group, has affected the calculation of the remuneration that has been paid in in the financial year. For agreements on share-value-based remuneration that are not», «in in» shall be changed to «in».
+@@ 139
+Of these sections, only § 6-82 still applies.
+@@ 140
+In Act of 26 March 1999 no. 14 on tax on wealth and income (the Taxation Act) § 8-13, where it says «is considered to be letting where the responsibility for crewing the vessel does not rest with the lessor or a closely related company. As a closely related company under this paragraph», «uteieren» shall be changed to «utleieren» (the lessor).
+@@ 141
+In Act of 26 March 1999 no. 14 on tax on wealth and income (the Taxation Act) § 8-3, where it says «Taxation shall take place at the latest in the tax assessment for the seventh year», «skattefasttingen» shall be changed to «skattefastsettingen» (the tax assessment).
+@@ 142
+In Act of 2 July 1999 no. 63 on patients' and users' rights (the Patients' and Users' Rights Act) § 8-7, where it says «shall to a reasonable extent give anyone who asks for it information, advice and guidance on matters that fall within the ombudsman's area of work.», «veileding» shall be changed to «veiledning» (guidance).
+@@ 143
+§ 59 a was repealed by Act of 20 May 2022 no. 29, from 1 July 2022. § 59 still applies.
+@@ 144
+In Act of 2 July 1999 no. 64 on health personnel etc. (the Health Personnel Act) § 65 a, where it says «corresponding sanctions in §§ 56-59 a and §§ 63-64», «§§ 56-59 a» shall be changed to «§§ 56-59».
+@@ 145
+In Act of 2 July 1999 no. 64 on health personnel etc. (the Health Personnel Act) § 68, where it says «appeals body for decisions under §§ 53, 56-59 a and 62-65 a», «56-59 a» shall be changed to «56-59».
+@@ 146
+In Act of 2 July 1999 no. 64 on health personnel etc. (the Health Personnel Act) § 71, where it says «under §§ 53, 56 to 59 a and 62 to 65 a», «56 to 59 a» shall be changed to «56 to 59».
+@@ 147
+In Act of 24 March 2000 no. 16 on occupational pensions (the Occupational Pensions Act) § 4-2, where it says «member and constitutes the time from when the member is admitted to the pension scheme and and until the member will reach the qualifying age laid down in the rules,», «and and» shall be changed to «and».
+@@ 148
+In Act of 18 May 2001 no. 21 on the execution of sentences etc. (the Execution of Sentences Act) § 33, where it says «If security reasons do not speak against it, the Correctional Service may grant inmates leave of», «sikkerhetmessige» shall be changed to «sikkerhetsmessige» (security).
+@@ 149
+Act of 16 December 2022 no. 90 replaced it from 1 January 2023.
+@@ 150
+In Act of 15 June 2001 no. 59 on foundations (the Foundations Act) § 8, «Act of 18 June 1993 no. 109 on the authorisation of accountants» shall be changed to «Act of 16 December 2022 no. 90 on accountants».
+@@ 151
+the district court shall by order as soon as possible decide whether a bid shall be confirmed
+@@ 152
+The enforcement authorities are the enforcement officer and the district court.
+@@ 153
+In Act of 28 November 2003 no. 98 on concession on the acquisition of real property etc. (the Concession Act) § 13, where it says «The enforcement court shall send notification to the Ministry when it confirms a bid», «The enforcement court» shall be changed to «The district court».
+@@ 154
+contravenes regulations issued under § 14
+@@ 155
+In Act of 5 March 2004 no. 12 on competition between undertakings and control of concentrations between undertakings (the Competition Act) § 29, where it says «contravenes regulations issued under 14, §§ 18 ninth paragraph or 23», «under 14, §§ 18 ninth paragraph or 23» shall be changed to «under §§ 14, 18 ninth paragraph or 23».
+@@ 156
+Claims as mentioned in § 11 are collected by the Collection Authority unless the Ministry decides otherwise.
+@@ 157
+In Act of 3 June 2005 no. 37 on education support (the Education Support Act) § 19, where it says «The Ministry supervises the Loan Fund and the Norwegian National Collection Agency for the cases dealt with under this Act. The Loan Fund sends each year according to the Ministry's», «the Norwegian National Collection Agency» shall be changed to «the Collection Authority».
+@@ 158
+In Act of 10 June 2005 no. 44 on insurance activity (the Insurance Activity Act) § 3-16, where it says «If the undertaking's risk result is negative for a group of contracts, the contract's share may», «foretakts» shall be changed to «foretakets» (the undertaking's).
+@@ 159
+The following undertakings are subject to audit
+@@ 160
+Act of 15 January 1999 no. 2 on auditing and auditors is repealed from the time the Act enters into force
+@@ 161
+In Act of 17 June 2005 no. 67 on the payment and collection of tax and duty claims (the Tax Payment Act) § 10-32, where it says «the rules in the Taxation Act and the rules in this paragraph apply correspondingly to the consideration shares or units received. If a sole proprietorship is transferred or», «motatte» shall be changed to «mottatte» (received).
+@@ 162
+The section becomes § 10-41 from 1 January 2027. The spelling mistake is not corrected then.
+@@ 163
+In Act of 17 June 2005 no. 85 on legal relations and the management of land and natural resources in Finnmark (the Finnmark Act) § 45, where it says «For rights that have been established in a final and enforceable judgment from the Uncultivated Land Tribunal or in a declaration or», «fastlått» shall be changed to «fastslått» (established).
+@@ 164
+It has been decided that the spelling mistake is to be corrected from 1 January 2027 (Act of 19 June 2026 no. 41).
+@@ 165
+The Ministry of Labour and Social Inclusion is listed as the ministry responsible for the Act at Lovdata.
+@@ 166
+In Act of 16 June 2006 no. 20 on the labour and welfare administration (the Labour and Welfare Administration Act) [the Nav Act] § 11, where it says «on health and social preparedness § 4-1 may also include employees in the agency. With the consent of the Ministry of Labour, the Ministry of Health and Care Services may order employees in the agency to serve in the health and social services agency», «the Ministry of Labour» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 167
+The present Act is Act of 20 November 2020 no. 128 on auditing and auditors.
+@@ 168
+In Act of 15 June 2007 no. 40 on reindeer husbandry (the Reindeer Husbandry Act) § 48, where it says «the rules in Act of 15 January 1999 no. 2 on auditing and auditors», «Act of 15 January 1999 no. 2» shall be changed to «Act of 20 November 2020 no. 128».
+@@ 169
+In Act of 29 June 2007 no. 75 on securities trading (the Securities Trading Act) § 21-10, where it says «under Directive 2013/34 EU, be the total annual turnover, or corresponding income under relevant accounting directives, according to the latest available», «tilvarende» shall be changed to «tilsvarende» (corresponding).
+@@ 170
+The Land Registration Act § 26 was repealed from 18 April 2017.
+@@ 171
+In Act of 26 March 2010 no. 8 on the protection of trademarks (the Trademarks Act) § 56 b, where it says «the Land Registration Act §§ 23 to 26 and §§ 30 to 32 a apply correspondingly», «§§ 23 to 26» shall be changed to «§§ 23 to 25».
+@@ 172
+the administrative area for Sámi languages: municipalities divided into the categories
+@@ 173
+In Act of 24 June 2011 no. 30 on municipal health and care services etc. (the Health and Care Services Act) § 3-10, where it says «the administrative area for the Sámi language, cf. the Sámi Act § 3-1 no. 1», «§ 3-1 no. 1» shall be changed to «§ 3-1 letter a».
+@@ 174
+In Act of 25 November 2011 no. 44 on securities funds (the Securities Funds Act) § 11-3, where it says «the activity under this Act. The Financial Supervisory Authority may convene the board of of the management company and depositary and has the right to be represented in», «of of» shall be changed to «of».
+@@ 175
+In Act of 16 December 2011 no. 60 on a pension scheme for members of the Storting and members of the Government (the Storting and Government Pensions Act) § 3-4, where it says «on the coordination of pension and national insurance benefits § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 176
+In Act of 16 December 2011 no. 60 on a pension scheme for members of the Storting and members of the Government (the Storting and Government Pensions Act) § 4-4, where it says «on the coordination of pension and national insurance benefits § 1 no. 1 first paragraph letter d», «§ 1 no. 1 first paragraph letter d» shall be changed to «§ 1 first paragraph letter d».
+@@ 177
+In Act of 10 April 2015 no. 17 on financial undertakings and financial groups (the Financial Undertakings Act) § 20-12, where it says «in a Norwegian financial group and, where relevant, undertakings that form part of the group. Before there there is a decision under the first to third paragraphs, the Financial Supervisory Authority shall», «there there» shall be changed to «there».
+@@ 178
+In Act of 10 April 2015 no. 17 on financial undertakings and financial groups (the Financial Undertakings Act) § 20-36, where it says «(1) The Financial Supervisory Authority may, when there there is an order of suspension under § 20-35 first paragraph, also give an order to», «there there» shall be changed to «there».
+@@ 179
+The Storting has passed new text for the section (Act of 18 December 2026 no. 83). It has not entered into force, and «there there» stands there too.
+@@ 180
+In Act of 10 April 2015 no. 17 on financial undertakings and financial groups (the Financial Undertakings Act) § 21-13, where it says «(1) The administration board shall consist of at least three members with personal deputy members appointed by the Financial Supervisory Authority. The chair shall as a rule be an advocate.», «varemedlemmer» shall be changed to «varamedlemmer» (deputy members).
+@@ 181
+§ 2-18 was repealed from 1 July 2023.
+@@ 182
+In Act of 10 April 2015 no. 17 on financial undertakings and financial groups (the Financial Undertakings Act) § 5-1, where it says «permit under the rules in §§ 2-7 to 2-18», «§§ 2-7 to 2-18» shall be changed to «§§ 2-7 to 2-17».
+@@ 183
+In Act of 10 April 2015 no. 17 on financial undertakings and financial groups (the Financial Undertakings Act) § 5-6, where it says «under the rules in §§ 2-7 to 2-18», «§§ 2-7 to 2-18» shall be changed to «§§ 2-7 to 2-17».
+@@ 184
+The section gets new text on 1 January 2027, but it still refers to § 2-18.
+@@ 185
+§ 26 was repealed by Act of 20 June 2025 no. 41, from 1 July 2025.
+@@ 186
+In Act of 17 June 2016 no. 29 on the approval of appeals bodies for consumer cases (the Approval Act) § 1, where it says «The Act's §§ 23 and 26 apply to the Consumer Authority.», «§§ 23 and 26» shall be changed to «§ 23».
+@@ 187
+Persons who are members of an approved weapon collectors' organisation
+@@ 188
+In Act of 20 April 2018 no. 7 on weapons, firearms, weapon parts and ammunition (the Weapons Act) § 28, where it says «Shooters' or weapon collectors' organisations must be approved by the police for documented membership to be able to give grounds for a licence to acquire firearms, weapon parts and ammunition under § 12.», «§ 12» shall be changed to «§§ 12 and 13».
+@@ 189
+The Financial Supervisory Authority grants approval as a state-authorised auditor
+@@ 190
+is from this time a state-authorised auditor

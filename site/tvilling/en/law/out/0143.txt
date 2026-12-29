@@ -1,0 +1,370 @@
+@@ 0 heading
+Chapter 1. General provisions
+@@ 1 heading
+Chapter 9. Preparedness
+@@ 2 heading
+Chapter 10. Miscellaneous provisions
+@@ 3 heading
+Chapter 11. Commencement. Amendments to other Acts.
+@@ 4 heading
+Chapter 2. Case processing
+@@ 5 heading
+Chapter 3. Electrical installations
+@@ 6 heading
+Chapter 4. Trading in electrical energy
+@@ 7 heading
+Chapter 4 A. Sale of electrical energy from electricity suppliers to consumers
+@@ 8 heading
+Chapter 5. District heating plants, etc.
+@@ 9 heading
+Chapter 6. System responsibility, rationing and quality of supply
+@@ 10 heading
+Chapter 7. Energy planning and cost-benefit analyses
+@@ 11 heading
+Chapter 8. Energy performance of buildings and energy audits in large undertakings
+@@ 12 § 1-1
+# (Scope)
+This Act applies to the generation, conversion, transmission, trading, distribution and use of energy.
+The Act does not apply in Norwegian territorial waters.
+The Ministry may, in regulations or in the individual case, limit the application of particular provisions of this Act with regard to facilities, purposes or activities covered by the Offshore Energy Act.
+The Act does not apply to the acquisition of ownership of or rights of use to waterfalls or to the regulation and development of watercourses.
+The Ministry determines what output or how many subscribers a district heating plant shall have for the Act to apply. Plants that are exempted from the Act may be ordered to connect to other plants pursuant to the provisions of § 5-3.
+The King may decide that parts of the Act shall be made applicable to Svalbard.
+@@ 13 § 1-2
+# (Purpose)
+The Act shall ensure that the generation, conversion, transmission, trading, distribution and use of energy take place in a way that is rational for society, including that account shall be taken of public and private interests that are affected.
+@@ 14 § 1-3
+# (Definitions)
+In this Act, electrical installation means: A collective term for electrical equipment and associated structural works for the generation, conversion, transmission and distribution of electrical energy.
+In this Act, district heating plant means: A term for technical equipment and associated structural works for the production, transmission and distribution of hot water or another heat carrier to external consumers.
+In this Act, integrated undertaking means: An undertaking or a group of undertakings that carries on transmission, conversion or distribution of electrical energy (network activities) in addition to other activities. A group of undertakings is covered if a natural or legal person can exercise direct or indirect control over undertakings in the group.
+In this Act, building means: A structure with a roof and walls that is permanently attached to the ground, in which energy is used to influence the indoor climate. Part of such a structure that is designed or altered for separate use is also regarded as a building.
+Energy audit means a systematic survey of the energy use in an undertaking with a view to obtaining an overview of possible energy efficiency measures. The survey covers buildings, industrial processes, transport and other activities.
+In this Act, control in the third paragraph and §§ 4-6 and 4-7 means: Rights, agreements or other means which, individually or together, having regard to the factual or legal circumstances, make it possible to exercise decisive influence over the activities of an undertaking, in particular:
+a. ownership of or the right to use all or part of the assets of an undertaking
+b. rights or agreements which confer decisive influence over the bodies of an undertaking with regard to their composition, voting or decisions.
+In this Act, rights means: voting rights, the right to appoint persons to the board, to a senior position or with authority to represent the enterprise externally, and the holding of a majority share.
+Substantial refurbishment means a refurbishment where the costs are higher than 50 per cent of the investment costs for a new comparable installation. The fitting of equipment for the capture of CO 2 with a view to storing it geologically is not regarded as refurbishment in this context.
+@@ 15 § 1-4
+# (Installations of the State)
+The provisions of the Act in § 2-4 second and third paragraphs and §§ 3-2, 3-3, 3-4, 3-4 a, 3-6 and 10-3 do not apply to the installations of the State.
+@@ 16 § 1-5
+# (Transmission network)
+The transmission network comprises installations for the transmission of electrical energy at a minimum of 200 kV, and installations at 132 kV that are of material importance to the operation of these installations.
+The transmission network also comprises installations for the conversion of electrical energy, when the conversion installation is directly connected to transmission installations as mentioned in the first paragraph and transforms to a voltage of at least 33 kV.
+The transmission network does not comprise installations as mentioned in the first and second paragraphs that serve only a single user or a small number of users.
+The Ministry may determine by individual decision which installations shall form part of the transmission network in accordance with this provision. Installations that form part of the central grid at the commencement of this provision form part of the transmission network unless the Ministry makes another decision.
+@@ 17 § 2-1
+# (Notification with proposed assessment programme)
+If a project is covered by the requirement for notification with a proposed assessment programme pursuant to the Planning and Building Act chapter 14, the licensing authority shall have received such notification and adopted the assessment programme before an application for a licence pursuant to this Act may be made.
+The licensing authority may by individual decision terminate the processing of a notification with a proposed assessment programme if it is clear that the application for a licence for the project will be refused because
+a. the company that submitted the notification has been dissolved or placed in bankruptcy
+b. the project is wholly or partly planned to be located in an area covered by a protection decision pursuant to the Nature Diversity Act or the Storting's decision on the protection of watercourses, and the project will have a direct effect on the protected values
+c. the project is wholly or partly planned to be located in an area where there is a particular risk of natural damage
+d. the project will entail material disadvantages for the environment or other land use that clearly exceed the benefit of the project.
+If the proposer has not applied for a licence within two years after the assessment programme was adopted, the project must be notified anew before an application for a licence may be made. The licensing authority may extend the time limit on application.
+@@ 18 § 2-2
+# (Application)
+Applications pursuant to this Act are sent to the licensing authority.
+For applications covered by the Planning and Building Act chapter 14, impact assessments shall be attached to the application.
+The application shall provide the information necessary to assess whether a permit should be granted and what conditions shall be set. The Ministry may determine what information or investigations the applicant must provide, including requirements for external quality assurance to be carried out. If external quality assurance is required, the Ministry shall issue a statement on need and choice of concept before the project may be notified and applied for.
+At the same time as an application for hydropower development pursuant to the watercourse legislation, an application for the construction of installations for the generation, conversion and transmission of electrical energy shall as a rule be submitted.
+An application that satisfies the applicable requirements shall be made available on the licensing authority's website, announced in one or more newspapers commonly read in the district and sent for consultation. Public bodies affected by the project, and others whom the project directly concerns, shall be sent the application in connection with the consultation. A time limit shall be set for submitting comments to the licensing authority. The applicant shall pay the costs of the announcement and the consultation. Announcement and consultation may be omitted when it is clear that the application will be refused, or it is found unnecessary for other reasons.
+The rules on objections in the Planning and Building Act §§ 5-4 to 5-6 apply as far as appropriate to the processing of applications pursuant to § 3-1 and § 10-4 second paragraph. The same bodies that have a right of objection pursuant to the Planning and Building Act also have a right to appeal against the licensing decision pursuant to the rules in the Public Administration Act chapter VI. The Ministry may issue regulations on the use of objections in licensing cases pursuant to this Act.
+The processing of an application pursuant to this Act may be postponed pending an energy study pursuant to regulations laid down under § 7-1.
+@@ 19 § 2-3
+# (Deficient notification or application)
+If a notification pursuant to § 2-1 or an application pursuant to § 2-2 has errors or deficiencies that can be rectified, the licensing authority shall set a time limit for rectification and give the necessary guidance with information on the consequences of rectification not being made within the time limit.
+A notification or application which after the expiry of the time limit for rectification still contains errors or deficiencies shall be dismissed. The same applies if the notification or application contains errors or deficiencies that cannot be rectified.
+The licensing authority may grant reinstatement where the time limit for rectification has been exceeded.
+@@ 20 § 2-4
+# (Decisions)
+The King may issue regulations providing that specified decisions pursuant to § 3-1 shall be made by the King in Council. A licence pursuant to this Act may not be replaced by legally binding plans pursuant to the Planning and Building Act. A licence for an onshore wind power installation pursuant to § 3-1 may not be granted before the project has been cleared in a plan pursuant to the Planning and Building Act.
+Licences pursuant to chapters 3, 4 and 5 are granted for a limited period of up to 50 years counted from when the licence was granted.
+Licences are granted to a specific person, company, association, municipality or county authority.
+The licensing authority may order the party granted a licence pursuant to § 3-1 to pay the costs of the announcement of the licensing decision.
+@@ 21 § 2-5
+# (Regulatory authority and appeals board)
+The Ministry designates a regulatory authority and an appeals board pursuant to this Act and issues regulations on their organisation, tasks and authority.
+The regulatory authority and the appeals board are independent and may not be instructed on the exercise of the authority assigned to them. Individual decisions made by the regulatory authority may be appealed only to the appeals board.
+The regulatory authority and the appeals board may not be instructed in the use of budget funds allocated to them.
+The regulatory authority shall cooperate with the regulatory authorities of other countries and international institutions in accordance with Norway's obligations under EEA law.
+@@ 22 § 3-1
+# (Licence for installations)
+Installations for the generation, conversion, transmission and distribution of electrical energy may not be built, owned or operated without a licence. The same applies to the alteration or extension of existing installations, cf. § 10-4 second paragraph.
+The Ministry determines by regulations what voltage or what installed capacity an electrical installation shall have for the first paragraph to apply. The Ministry may by regulations lay down exceptions from the licensing requirement or specified limitations for installations exempt from licensing.
+For installations subject to licensing for the transmission or conversion of electrical energy with associated electrical equipment and structural works pursuant to the first paragraph, the Planning and Building Act § 1-3 second paragraph applies.
+The Ministry may decide that any power installation with a final licence pursuant to this Act, and which is not exempted from the Planning and Building Act pursuant to the third paragraph, shall without further action have effect as a central government land-use plan pursuant to the Planning and Building Act § 6-4.
+@@ 23 § 3-1a
+# (Detailed plan)
+The licensing authority may decide that the licensee shall prepare a detailed plan for the construction and operation of installations with a licence pursuant to § 3-1. The detailed plan shall show and give an account of the final development solution, all planned land interventions, how the environment and landscape shall be safeguarded in the construction and operating phases, and otherwise supplement the licence as far as necessary. If the development solution described in the detailed plan may have changed effects on environmental and societal interests compared with the development solution on which the licence was based, the detailed plan shall contain the necessary assessments and descriptions of the changed effects. Construction work may not start before the detailed plan has been approved by the licensing authority.
+Conditions may be laid down in the licence on the preparation of, the content of and the time limit for submission of the detailed plan. The licensing authority may extend the time limit on application from the licensee.
+§ 2-2 fifth paragraph and sixth paragraph second sentence apply correspondingly to the processing of detailed plans pursuant to this section.
+@@ 24 § 3-1b
+# (Time limits for construction and commissioning)
+A licence pursuant to § 3-1 lapses if the work has not been started within five years from when the licence was granted. The installation shall be put into operation within five years from the time when the work was started.
+The length of the time limits may be departed from in the licence. The time limits may on application be extended by the licensing authority by up to two years at a time. A decision on extension of a time limit is made by individual decision.
+The time limits pursuant to the first and second paragraphs do not include time that it has been impossible to use because of extraordinary circumstances (force majeure).
+@@ 25 § 3-2
+# (Area licence)
+Within an area, a licence may be granted for the construction, ownership and operation of installations for the distribution of electrical energy between voltage levels determined by the Ministry.
+Licences pursuant to the first paragraph also cover necessary network installations established to fulfil the duty pursuant to § 3-4 a second paragraph.
+@@ 26 § 3-3
+# (The area licensee's duty to supply)
+The party granted an area licence pursuant to § 3-2 shall supply electrical energy to all customers within the geographical area to which the licence applies. The area licensee has a duty to connect new installations for the withdrawal of electrical energy and if necessary to invest in network installations within the geographical area to which the licence applies. The same duty applies to increases in consumption that entail a need for investments in networks. The duty to make necessary investments in network installations pursuant to the second and third sentences also applies to installation licensees where the connection triggers a need for investment.
+The regulatory authority may grant exemption from the duty to supply, connect or invest pursuant to the first paragraph when special reasons so indicate.
+The Ministry may issue regulations on the duty to supply, including on prices, the terms and conditions of licensees and end users, implementation, organisation and information.
+The regulatory authority shall by individual decision
+a. determine or approve conditions for the duty to supply, or
+b. determine or approve methods for determining conditions as mentioned in letter a.
+@@ 27 § 3-4
+# (The installation licensee's duty to connect withdrawal customers)
+The party granted an installation licence pursuant to § 3-1 for network installations has a duty to connect new installations for the withdrawal of electrical energy and if necessary to invest in network installations. The same duty applies to increases in consumption that entail a need for investments in networks. The duty to make necessary investments in network installations pursuant to this provision applies to all licensees where the connection triggers a need for investment.
+The Ministry may in extraordinary cases grant exemption from the duty to connect and invest for withdrawal customers.
+The regulatory authority shall by individual decision
+a. determine or approve conditions for the connection of installations, or
+b. determine or approve methods for determining conditions as mentioned in letter a.
+@@ 28 § 3-4a
+# (Duty to connect installations for the generation of electrical energy)
+All parties holding a licence for network installations pursuant to this chapter have a duty to connect new installations for the generation of electrical energy and if necessary to invest in network installations. The same duty applies to increases in generation that entail a need for investments in networks. The duty to make necessary investments in network installations pursuant to this provision applies to all licensees where the connection triggers a need for investment.
+The area licensee shall on request build the necessary network installations all the way to an installation for the generation of electrical energy that is connected to a network with a voltage of up to and including 22 kV within the geographical area to which the licence applies.
+The Ministry may grant exemption from the duty to connect and invest for generation if the project is not rational for society.
+The regulatory authority shall by individual decision
+a. determine or approve conditions for the connection of installations, or
+b. determine or approve methods for determining conditions as mentioned in letter a.
+@@ 29 § 3-5
+# (Conditions)
+For licences pursuant to §§ 3-1 and 3-2, the Ministry may issue further regulations and lay down conditions:
+1. out of regard for the demand for electrical energy and for a rational energy supply.
+2. on the start of work, construction, execution, commissioning, maintenance, operation and closure of the electrical installation.
+3. on the utilisation of the individual power plant.
+4. to avoid damage to nature and cultural assets.
+5. on the licensee's organisation and competence, the competence of the party entrusted with operating tasks and provisions regulating the contracting out of operations.
+The Ministry may in connection with the individual licence lay down further conditions if this is found to be required by public or private interests.
+@@ 30 § 3-6
+# (Expropriation of electrical installations)
+The Ministry may make decisions on the expropriation of installations for the conversion, transmission and distribution of electrical energy.
+Expropriation may take place only on the expiry of the period for which the licence has been granted, and must be made in favour of another energy utility or the State.
+@@ 31 § 3-7
+# (Coordinating distribution system operator)
+The Ministry may issue regulations on the designation of a licensee pursuant to §§ 3-1 and 3-2 as coordinating distribution system operator. The Ministry may issue regulations on the operator's tasks and authority in relation to parties that wholly or partly own or are connected to networks.
+@@ 32 § 3-8
+# (Decision on prioritisation of a withdrawal customer out of regard for national security interests)
+When it is necessary to safeguard national security interests, the King may make a decision that licensees pursuant to chapter 3 shall prioritise network connection or an increase in capacity for a specific withdrawal customer.
+The decision shall be framed in such a way that it entails the least possible inconvenience for third parties. Connected customers may not be deprived of capacity that has been taken into use.
+Before a decision is made, the Ministry shall obtain advisory statements from other relevant ministries with an assessment of the need to prioritise the withdrawal customer in question. A decision may be made without regard to provisions of the Energy Act with regulations, licences and licence conditions.
+A decision pursuant to the first paragraph is a special basis for enforcement pursuant to the Enforcement Act chapter 13.
+The King may issue regulations on the prioritisation of network connection or increases in capacity, to supplement and implement the provision.
+@@ 33 § 4-1
+# (Trading licence)
+Without a licence from the regulatory authority, no one other than the State may engage in trading in electrical energy. In cases of doubt, the regulatory authority decides whether a licensing requirement exists.
+For licences pursuant to the first paragraph, the regulatory authority may lay down conditions on:
+1. the internal organisation and accounting of the licensee.
+2. market access for all who demand network services by offering non-discriminatory and objective point tariffs and terms.
+3. neutral conduct by the network owner.
+4. the determination and calculation of tariffs and income from the sale of network services.
+5. information to customers connected to the licensee's network.
+6. other activities in connection with the development and utilisation of common infrastructure.
+7. the coordination of networks and network services.
+8. affiliation to an appeals body approved pursuant to the Approval Act. Such a condition may also be imposed on companies that have previously been granted a licence.
+9. the retention of relevant information from transactions concerning the supply of electrical energy entered into with wholesale customers and the system operator. Such a condition may also be imposed on companies that have previously been granted a licence.
+The regulatory authority may lay down further conditions if this is found to be required out of regard for public interests.
+The regulatory authority may in special cases grant exemption from conditions as mentioned in the second and third paragraphs.
+The Ministry may issue regulations on the content of conditions as mentioned in the second paragraph.
+The Ministry may issue regulations on amendment following an appeal and on powers of reversal, departing from the provisions of the Public Administration Act §§ 34 and 35 in the event of errors in the data on which individual decisions determining the network companies' revenue caps are based.
+@@ 34 § 4-2
+# (Interconnectors with other countries)
+To own or operate interconnectors with other countries that are covered by § 3-1, a separate licence from the Ministry is required. A licence may be granted only to the system operator pursuant to § 6-1 or to an undertaking in which the system operator has a controlling influence. In the assessment of whether a licence should be granted, weight shall be given to the socio-economic profitability of the project, its relationship to any competing projects and transparent and non-discriminatory considerations otherwise.
+The Ministry may in the licence lay down conditions for trade involving use of the interconnector. Other conditions required by public interests may otherwise be set in the licence. Requirements that follow from the rules of the EEA Agreement on cross-border trade in electricity must be met.
+A licence pursuant to the first paragraph may nevertheless be granted to others when the interconnector is connected to installations for the generation or consumption of electrical energy at sea and crosses the delimitation line between Norway's continental shelf and the shelf of another state. The same applies to smaller interconnectors with other countries below transmission network level in border areas. For these, a simplified assessment may be made of whether a licence should be granted, and conditions in the licence may be adapted to the use of the interconnector in the area in question.
+When a licence has been granted pursuant to the first paragraph, the regulatory authority shall, within the framework of the licence conditions, by individual decision
+a. determine or approve conditions for access to the interconnector, or
+b. determine or approve methods for determining conditions as mentioned in letter a.
+@@ 35 § 4-3
+# (Metering, settlement and invoicing)
+The Ministry issues regulations on metering, settlement and invoicing.
+Authority pursuant to the rules mentioned in the first paragraph to coordinate the metering and settlement of electricity trading is assigned to the party designated by the regulatory authority, on conditions laid down in more detail. The party responsible for settlement shall ensure that all input and all withdrawal of electrical energy is correctly settled so that economic balance is achieved in the electricity market.
+Anyone who wholly or partly owns or operates a network, generation or an organised marketplace, as well as traders and end users, has a duty to comply with the instructions of the party responsible for settlement in the coordination of settlement, and to follow the provisions on metering, settlement and invoicing laid down in or pursuant to this Act. Decisions made by the party responsible for settlement in the exercise of the responsibility for settlement are exempt from the Public Administration Act chapters IV-VI and VIII.
+The party responsible for settlement as mentioned in the second paragraph has a duty to issue guarantees of origin for electrical energy generated on request from entitled producers. The Ministry issues regulations on the design and implementation of the scheme, including on eligible generation, issue, the content and redemption of guarantees of origin, fees for issue, reporting and control, etc.
+The regulatory authority shall by individual decision
+a. determine or approve conditions on the exercise of the responsibility for settlement, or
+b. determine or approve methods for determining conditions as mentioned in letter a.
+@@ 36 § 4-4
+# (Restructuring of energy use and energy production)
+The Ministry may decide that a trading licensee that charges tariffs for network services shall add a surcharge to the tariff for the withdrawal of electrical energy for final consumption in the network, which shall be paid as a contribution to an energy fund.
+The resources of the fund shall be used for measures aimed at the restructuring of energy use and energy production in accordance with statutes laid down by the Ministry.
+A contribution owed constitutes grounds for enforcement by attachment. If the contribution is not paid by the due date, interest is payable as laid down pursuant to the Act of 17 December 1976 no. 100 on interest on overdue payments, etc.
+The Ministry issues regulations on the design and implementation of the scheme, including on the size of the surcharge, the basis, calculation of the contribution, payments to the fund, interest, collection and control, etc.
+The Act of 10 February 1967 on procedure in cases concerning the public administration (Public Administration Act) chapters IV, V and VI does not apply when the manager of the Energy Fund makes individual decisions on behalf of the State on the allocation of resources from the Energy Fund.
+@@ 37 § 4-5
+# (Organised marketplaces)
+Without a licence from the regulatory authority, no one other than the State may undertake the organisation or operation of a marketplace for trading in electrical energy. In cases of doubt, the regulatory authority decides whether a licensing requirement exists.
+Conditions may be set in the licence if this is found to be required by public interests. The Ministry may issue regulations on the participants' duty to provide information and on the conditions the regulatory authority may set in the licence.
+The regulatory authority shall by individual decision
+a. determine or approve conditions for trade on marketplaces as mentioned in the first paragraph, or
+b. determine or approve methods for determining conditions for trade on marketplaces as mentioned in letter a.
+@@ 38 § 4-5a
+# (Organised marketplaces subject to EEA rules)
+A party that is to act in Norway as an operator responsible for the organisation or operation of marketplaces for trading in electrical energy pursuant to rules harmonised through the EEA Agreement shall apply to the regulatory authority for a decision on designation.
+Operators that are designated in another EEA state, and that wish to extend their activities to bidding zones within the electricity market in Norway, shall notify the regulatory authority no later than two months before the activities start.
+The regulatory authority shall by individual decision
+a. determine or approve conditions for trade on marketplaces as mentioned in the first and second paragraphs, or
+b. determine or approve methods for determining conditions for trade on marketplaces as mentioned in letter a.
+The regulatory authority may by individual decision lay down further conditions for operators mentioned in the first and second paragraphs in order to facilitate effective competition, safeguard system security and promote an efficient electricity market.
+The Ministry may issue regulations on the participants' duty to provide information, criteria for the designation of operators pursuant to the first paragraph and the conditions that may be laid down pursuant to the fourth paragraph.
+@@ 39 § 4-6
+# (Requirement for legal unbundling)
+In an integrated undertaking, network activities shall be organised as a separate independent legal entity, separated from other activities. Network undertakings shall not have direct or indirect control over undertakings that carry on other activities. Undertakings that carry on generation or trading of electrical energy or district heating activities subject to licensing shall not have direct or indirect control over network undertakings.
+The first paragraph does not preclude cooperation on a joint operations centre between network undertakings and undertakings that carry on generation of electrical energy or district heating activities, as long as the network undertaking has control of and responsibility for the network functions of the operations centre. The Ministry may issue regulations on the right of network undertakings to sell or lease out their own capacity, including operational control functions, surplus capacity and in emergency situations.
+The Ministry may grant exemption from all or parts of the requirement for legal unbundling.
+The Ministry may issue further regulations on legal unbundling and lay down conditions in a licence pursuant to § 4-1 on matters as mentioned in this provision.
+@@ 40 § 4-7
+# (Requirement for functional unbundling)
+Persons in the management of network undertakings may not take part in the management of undertakings that carry on other activities within the integrated undertaking.
+The parent company or controlling owner in the integrated undertaking shall not give instructions to network undertakings on day-to-day operations or on decisions concerning the development or upgrading of the network. This does not preclude overall governance by means of the financial framework of the network undertaking.
+The requirements in the first and second paragraphs do not apply to network undertakings with fewer than 100,000 network customers.
+The Ministry may grant exemption from all or parts of the requirement for functional unbundling.
+The Ministry may issue regulations on functional unbundling.
+@@ 41 § 4-8
+# (Requirement for ownership unbundling in the transmission network)
+Anyone who operates or has direct or indirect control over an enterprise engaged in the generation or trading of electrical energy may not own installations in the transmission network or have direct or indirect control over or rights in an enterprise that owns such installations, or that has system responsibility. Anyone who owns installations in the transmission network, or has direct or indirect control over an enterprise that owns such installations or that has system responsibility, may not directly or indirectly have control over or rights in an enterprise engaged in the generation or trading of electrical energy.
+Anyone who has control over or rights in an enterprise engaged in the generation or trading of electrical energy may not appoint
+a. persons to the board of an enterprise that owns installations in the transmission network, or that has system responsibility
+b. persons to a senior position in an enterprise as mentioned in letter a
+c. persons who may externally represent an enterprise as mentioned in letter a.
+Persons as mentioned in letters a to c may not hold a corresponding position in an enterprise that carries on generation or trading of electrical energy.
+Installations in the transmission network shall be transferred to the enterprise with system responsibility.
+The Ministry may make individual decisions or issue regulations on further requirements for ownership unbundling. This may include time limits for implementation of the requirements in this section.
+The Ministry may issue regulations that make exceptions from the requirements in this section.
+@@ 42 § 4-9
+# (Expropriation of installations in the transmission network)
+The Ministry may on application make a decision to consent to the expropriation of installations in the transmission network in favour of the enterprise with system responsibility. The Ministry may consent to the expropriation being put into effect before there is a final and binding valuation, cf. the Expropriation Act § 25.
+@@ 43 § 4-10
+# (Certification as transmission system operator (TSO))
+The owner of installations in a transmission network shall apply to the regulatory authority for certification as transmission system operator. The regulatory authority shall check that the requirements pursuant to § 4-8 are met.
+The owner of installations in a transmission network shall notify the regulatory authority of any planned transaction that necessitates an assessment of the requirements that follow from § 4-8 or regulations issued pursuant to § 4-8.
+The regulatory authority shall initiate a certification procedure on receipt of a notification, on its own initiative or on a reasoned request from the EFTA Surveillance Authority. A decision shall be made within four months after the procedure was initiated. If there is no decision within four months, a decision on certification shall be deemed to have been given.
+The regulatory authority shall without undue delay inform the EFTA Surveillance Authority of a decision on certification or tacit approval pursuant to the third paragraph third sentence, and on request forward relevant information relating to the certification.
+The Ministry may issue regulations on certification, including on interconnectors with other countries and certification of undertakings domiciled in states outside the EEA.
+@@ 44 § 4-11
+# (Regulations of the regulatory authority)
+The Ministry may issue regulations providing that the regulatory authority may issue regulations on methods for calculating the network companies' allowed and actual revenues and the handling of deviations between these, and on neutral conduct by the network owner.
+Conditions set in licences shall be in accordance with regulations laid down.
+@@ 45 § 4A-1
+# Scope and definitions
+The provisions of this chapter apply to agreements on the purchase of electrical energy (electricity agreements) entered into between an electricity supplier and a consumer.
+In this chapter, electricity supplier means an undertaking with a trading licence pursuant to § 4-1 that sells electrical energy to consumers. In this chapter, consumer means a natural person who is not acting mainly in the course of business activities.
+The provisions of this chapter may not be departed from by agreement to the detriment of a consumer.
+@@ 46 § 4A-2
+# Information on costs on the consumer's termination of an electricity agreement
+If an electricity agreement contains terms on costs on termination that the electricity supplier or the consumer shall pay on termination, a worked example shall be given in the terms of the agreement showing how the costs are calculated.
+The electricity supplier shall, at the consumer's request, free of charge and within five working days at the latest, state what cost, if any, a termination of the electricity agreement will amount to. The calculation of the cost shall be given to the consumer in writing and in such a way that the information is available in the future in unaltered form. The calculation of the cost is binding on the electricity supplier for 48 hours. The right to information pursuant to the first and second sentences shall be stated in the terms of the agreement.
+The Ministry may issue regulations on how the worked example pursuant to the first paragraph and the calculation of the cost pursuant to the second paragraph shall be given.
+@@ 47 § 4A-3
+# Cooling-off period for telephone sales, doorstep sales, stand sales and shop sales
+An offer of an electricity agreement in telephone sales, doorstep sales, stand sales and shop sales shall be given in writing and in such a way that the information is available in the future in unaltered form. The consumer may accept such an offer of an electricity agreement no earlier than 24 hours after the offer was received and is not bound until the offer has been accepted in writing.
+The electricity supplier shall be able to document the consumer's acceptance and hand over the acceptance to the authorities on request.
+@@ 48 § 4A-4
+# Right of termination on changes to the electricity agreement
+If an electricity agreement contains a right for the electricity supplier to make changes to the agreement unilaterally, a change to the detriment of the consumer may enter into force no earlier than 30 days after the consumer has received written notice of the change.
+A consumer who has received a notice pursuant to the first paragraph may terminate the agreement free of charge before the change is made effective. The right of termination nevertheless does not apply to price increases due to increased public taxes and charges related to the sale of energy, when the increase in taxes and charges was not publicly known at the time of the agreement.
+The Ministry may issue regulations on how consumers shall be notified of changes to the electricity agreement.
+@@ 49 § 4A-5
+# Supervision
+The Norwegian Consumer Authority and the Market Council shall supervise compliance with the provisions of §§ 4 A-1 to 4 A-4. Supervision of the provisions shall be carried out in accordance with the rules in the Marketing Control Act §§ 32 to 41, § 42 first paragraph second sentence and §§ 43 to 43 c. The provisions of chapter 10 of this Act do not apply to supervision pursuant to the first and second sentences.
+In the event of an intentional or negligent contravention of rules mentioned in the first paragraph first sentence that is regarded as material or has taken place repeatedly, an administrative fine may be imposed on the party responsible. The Ministry may issue regulations on the assessment of the amount of such administrative fines.
+@@ 50 § 5-1
+# (Licence for district heating plants)
+District heating plants may not be built, owned or operated without a licence. The same applies to the alteration and extension of district heating plants, cf. § 10-4 second paragraph.
+The Ministry may determine what output or how many subscribers a district heating plant shall have for this provision to apply.
+The Ministry may determine that this provision does not apply to district heating plants that supply public institutional buildings, larger commercial buildings, industrial activities, housing cooperatives or jointly owned residential properties.
+@@ 51 § 5-2
+# (Conditions)
+For licences pursuant to § 5-1, the Ministry may issue further regulations and lay down conditions:
+1. on the start of work, construction, execution, commissioning, maintenance, operation and closure of the district heating plant.
+2. on the licensee's organisation and competence, the competence of the party entrusted with operating tasks and provisions regulating the contracting out of operations.
+The Ministry may in connection with the individual licence lay down further conditions if this is found to be required by public or private interests.
+@@ 52 § 5-3
+# (Duty to connect)
+The Ministry may order any district heating plant to connect to other district heating plants provided that the plant has a heating system that can be connected.
+@@ 53 § 5-4
+# (Duty to supply)
+The licensee has a duty to provide connected subscribers with district heating, either itself or through an agreement with another supplier in accordance with the plan for the plant or as agreed with the subscribers. If a duty to connect has been imposed pursuant to the Planning and Building Act § 27-5 and the buildings cannot be connected to the district heating plant because of delays in relation to the time limit set for completion, the licensee may be ordered by the Ministry to secure a temporary heat supply for the buildings.
+The duty to provide district heating ceases in the event of war, strike, lockout or other sudden and unforeseen events that mean that supply will become impossible or unreasonably burdensome. The supply of district heating may be interrupted when there is a risk of personal injury or damage to property or when it is necessary for repair and maintenance.
+The licensee has a duty to take temporary measures to remedy, to the greatest extent possible, damage and inconvenience in the event of a halt in supplies when this is possible.
+@@ 54 § 5-5
+# (Price)
+Payment for district heating may be charged in the form of a connection fee, a fixed annual fee and a price for the use of heat. The price of district heating shall not exceed the price of electric heating in the supply area in question.
+The licensing authority shall be notified of prices and other terms of supply, and changes to these, from plants subject to licensing.
+Anyone who has been ordered to connect to a district heating plant pursuant to the Planning and Building Act § 27-5 has the right to complain to the licensing authority about prices and other terms of supply. The licensing authority may issue orders on changes to the price or the terms of supply otherwise.
+When a duty to connect to a district heating plant has been imposed pursuant to the Planning and Building Act § 27-5, the subscriber shall pay the connection fee and the fixed annual fee regardless of whether district heating is used or not.
+@@ 55 § 5-6
+# (Duty to negotiate)
+The licensee has a duty, on request from anyone who wishes to enter into an agreement on third-party supply or third-party access to the district heating plant, to negotiate with the party concerned in good faith and with the aim of reaching agreement. If the parties do not reach agreement, the licensee shall give reasons why third-party supply or third-party access is refused.
+The duty to negotiate pursuant to the first paragraph nevertheless does not apply if third-party supply or third-party access cannot be carried out for obvious technical reasons. The licensee shall describe what obvious technical reasons exist and give reasons for the refusal.
+Disputes between the licensee and anyone who wishes to enter into an agreement as mentioned in the first paragraph may be brought before the Ministry on the written petition of one of the parties. The Ministry may mediate in the case after the parties have been given the opportunity to comment. The Ministry may by regulations lay down further provisions on such mediation.
+@@ 56 § 5-7
+# (Closure)
+District heating plants operated pursuant to a licence under this Act must not be closed down without the permission of the Ministry.
+On the expiry of the licence period, a renewed licence pursuant to this Act may be granted on application. If such a licence is not granted, the plant may be taken over without payment by the State, a county authority or a municipality.
+If the plant is not taken over by the public authorities, and a new licence is not granted either, the owner has a duty to remove the plant within a specified time limit. The Ministry may decide that buried parts of the plant shall not be dug up again.
+On closure of the plant, the owner is obliged to implement measures that the public authorities require in order to avert danger or damage to the surroundings and to properties affected by the plant, and to safeguard the interests of the subscribers.
+@@ 57 § 5-8
+# (Metering and invoicing)
+The Ministry may issue regulations on the metering and invoicing of district heating and district cooling and on the metering and invoicing of energy use in each individual unit in buildings that have a common heating system for space heating or tap water or a common cooling system for space cooling or tap water.
+@@ 58 § 6-1
+# (System responsibility)
+The Ministry issues regulations on system responsibility.
+The Ministry assigns the authority to exercise system responsibility on conditions laid down in more detail. The system operator shall ensure that there is at all times an instantaneous balance between the total generation and the total use of power, having regard to the exchange of power with connected foreign systems.
+Anyone who wholly or partly owns or operates a network, generation or an organised marketplace, as well as traders and end users, has a duty to comply with the instructions of the system operator under the system responsibility, and to follow the provisions on system responsibility laid down in or pursuant to this Act. Decisions made by the system operator in the exercise of system responsibility are exempt from the Public Administration Act chapters IV-VI and VIII.
+The regulatory authority shall by individual decision
+a. determine or approve conditions on
+1. system and balancing services,
+2. the planning, commissioning or connection of installations in the power system, such as the use of standard conditions,
+3. the system operator's allocation of capacity and handling of bottlenecks in the transmission grid, including for interconnectors with other countries pursuant to § 4-2,
+4. the exercise of system responsibility, or
+b. determine or approve methods for determining conditions on matters as mentioned in letter a.
+@@ 59 § 6-2
+# (Rationing)
+The Ministry may put rationing into effect, including compulsory restrictions on supply or requisitioning, when extraordinary circumstances so indicate.
+The Ministry designates a rationing authority that is responsible for the planning and administrative implementation of measures in connection with rationing pursuant to the first paragraph.
+The rationing authority may delegate authority to make decisions in connection with the implementation of rationing to the Power Supply Preparedness Organisation (KBO). Chapter VI on appeal and reversal in the Act of 10 February 1967 on procedure in cases concerning the public administration (Public Administration Act) does not apply to individual decisions made by the rationing authority or KBO in connection with the implementation of rationing. Nor does the Public Administration Act chapter II on disqualification apply to cases dealt with by KBO. Cases shall nevertheless be prepared and decided following sound, objective and neutral case processing.
+The Ministry may issue regulations on means of avoiding power rationing, the planning and implementation of power rationing, the requisitioning of power and compulsory restrictions on supply.
+@@ 60 § 6-3
+# (Quality of supply)
+The Ministry issues regulations on the quality of supply in the power system and on the duty to provide information in that connection.
+@@ 61 § 7-1
+# (Energy planning)
+Anyone who holds a licence pursuant to §§ 3-1, 3-2 and 5-1 has a duty to take part in energy planning.
+The Ministry issues regulations and conditions on the planning.
+@@ 62 § 7-2
+# (Installations covered by the duty to carry out a cost-benefit analysis)
+A developer shall carry out a cost-benefit analysis of the possibilities of utilising waste heat when planning the following installations:
+a. thermal power plants with more than 20 MW total rated thermal input
+b. industrial installations with more than 20 MW total rated thermal input that will have waste heat at a usable temperature
+c. district heating plants and district cooling plants
+d. energy production installations with more than 20 MW total rated thermal input that are planned to be connected in an existing district heating or district cooling plant
+e. data centres with more than 2 MW total electrical power input
+f. other installations with more than 20 MW total electrical power input.
+The same applies to substantial refurbishment of installations as mentioned in the first sentence letters a, b and d.
+The Ministry may issue regulations on which developers and installations are covered by the first paragraph.
+@@ 63 § 7-3
+# (Content of cost-benefit analyses)
+A cost-benefit analysis for installations as mentioned in § 7-2 shall contain an assessment of costs and benefits that may arise from carrying out the following measures:
+a. operating a thermal power plant as a high-efficiency combined heat and power plant
+b. refurbishing a thermal power plant so that it can operate high-efficiency combined heat and power production
+c. operating an industrial installation so that the waste heat is used to meet an economically justified demand
+d. utilising waste heat from nearby installations and data centres when new district heating or district cooling plants are planned, or when installations for energy production in existing district heating or district cooling plants are planned to be built or substantially refurbished
+e. operating data centres as mentioned in § 7-2 first paragraph letter e and installations as mentioned in § 7-2 first paragraph letter f so that waste heat is used to meet an economically justified demand.
+The Ministry may issue regulations on the further definition of the measures in the first paragraph and the content and performance of a cost-benefit analysis.
+@@ 64 § 7-4
+# (Approval and follow-up of cost-benefit analyses)
+A cost-benefit analysis pursuant to § 7-2 and § 7-3 shall be approved by the Ministry before the construction or refurbishment is started. The Ministry may issue regulations on the submission, approval and use of the cost-benefit analyses.
+The Ministry may determine by individual decision that an installation may not be built or refurbished without the waste heat being utilised, if the cost-benefit analysis shows that the benefits of this are greater than the costs. This does not apply to installations as mentioned in § 7-2 first paragraph letters e and f.
+@@ 65 § 8-1
+# (Energy performance certificate)
+An energy performance certificate for a building shall consist of documentation of the factual information on which the calculation is based, an energy label and a list of energy measures.
+The energy performance certificate is valid for 10 years.
+The Ministry issues regulations on the design of, the content of, calculation methods for and issue of the energy performance certificate and its use in marketing, and on the storage of information, including personal data.
+The Ministry may issue regulations on qualification requirements for those who carry out energy performance certification.
+The Ministry may issue regulations on which buildings are exempt from requirements in §§ 8-2 and 8-3 on energy performance certificates, which buildings are regarded as frequently visited by the public as mentioned in §§ 8-2 and 8-3, and who is responsible for fulfilling the duties relating to energy labelling.

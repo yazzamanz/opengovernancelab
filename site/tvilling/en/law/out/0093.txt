@@ -1,0 +1,174 @@
+@@ 0 § 51
+# (procedure for determining compensation)
+The State shall, no later than one year after the protection decision was made, make an offer of compensation under § 50 to an owner or holder of rights who has submitted a written claim for this within four months of the protection decision. The Ministry may extend the time limit and may also grant reinstatement where the time limit has been exceeded. Provisions of the Act of 17 June 2005 no. 90 relating to mediation and procedure in civil disputes (Dispute Act) on reinstatement apply as far as appropriate.
+If the offer is not accepted, the owner or holder of rights may, no later than six months after it was made, submit a demand to the county governor that the State petition for an appraisal conducted by the district court to determine compensation under § 50.
+The appraisal shall be held in accordance with the rules of the Act of 1 June 1917 no. 1 relating to appraisal and expropriation cases (Appraisal Procedure Act) and the rules of this paragraph. The district court may grant reinstatement where the time limit in the second paragraph has been exceeded, in accordance with the rules of the Dispute Act. For costs of the case in a first-instance appraisal, § 42 of the Appraisal Procedure Act applies. In the case of a reappraisal petitioned for by the State, the State shall cover the landowner's necessary costs. In the case of a reappraisal petitioned for by the landowner, the rules of chapter 20 of the Dispute Act apply.
+@@ 1 § 52
+# (selected habitat types)
+To promote the objective in § 4, the King in Council may adopt regulations designating specific habitat types as selected in all or parts of the country. The regulations may set out further criteria for which type of occurrences of the habitat type are covered by the rules of this chapter.
+When deciding whether a habitat type shall be selected, particular weight shall be given to whether
+a. the habitat type has a development or condition that is contrary to the objective in § 4,
+b. the habitat type is important for one or more priority species,
+c. a substantial proportion of the range of the habitat type is in Norway, or
+d. there are international obligations associated with the habitat type.
+When there is documentation that a habitat type, according to scientific criteria, is assumed to have a condition or development that is substantially contrary to the objective in § 4, the authorities under this Act shall – on their own initiative or at the demand of an organisation or others with a legal interest – assess whether regulations should be issued under the first paragraph.
+When selecting a habitat type for which active management or other types of measures are a precondition for safeguarding the habitat type, the State shall present an action plan to secure the habitat type.
+@@ 2 § 53
+# (general significance of selection)
+When the duty of care under § 6 is exercised, special consideration shall be given to occurrences of selected habitat types in order to avoid deterioration of the range of the habitat type and the ecological condition of the occurrences.
+In the exercise of public authority, including when an administrative agency awards grants, and in the management of real property, special consideration shall be given to occurrences of a selected habitat type so that deterioration of the range of the habitat type and the ecological condition of the occurrences is avoided. Before a decision is made to carry out an intervention in an occurrence of a selected habitat type, the consequences for the selected habitat type must be clarified. The King may issue regulations on the performance and processing of such an impact analysis.
+When assessing whether the range or ecological condition of the selected habitat type is deteriorating, weight shall be given to the significance of the occurrence for the overall range and quality of the habitat type and to whether a corresponding occurrence can be established or developed in another place. The developer may be ordered to bear reasonable costs of safeguarding, creating or developing such an occurrence.
+A legally binding plan under the Planning and Building Act which clarifies the land use for an occurrence of a selected habitat type and which has been adopted after regulations under § 52 have been issued, takes precedence over the rules in the first to third paragraphs.
+The municipality may by regulations decide that the rules in §§ 53 to 56 shall also apply to the municipality's management of occurrences of other specified habitat types in the municipality.
+The public authorities may enter into a specific agreement with a landowner or holder of rights on the management of an occurrence of a selected habitat type.
+@@ 3 § 54
+# (duty of notification for forestry measures)
+Forestry measures which affect occurrences of selected habitat types and which do not require a permit shall be notified to the municipality before the measure is initiated. A response from the municipality shall have been received before the measure is carried out. The municipality shall assess the measure in accordance with the rules in § 53 second and third paragraphs. If the municipality finds that the measure may cause deterioration of the range of the habitat type and the ecological condition of the occurrences, the municipality may refuse the measure or issue specific orders on how the measure shall be carried out in accordance with the rules in § 6 fourth paragraph or § 8 second paragraph of the Act of 27 May 2005 no. 31 relating to forestry (Forestry Act). A time limit for the response may be laid down in regulations under § 52 first paragraph.
+@@ 4 § 55
+# (duty of notification for agricultural measures)
+Agricultural measures which affect occurrences of selected habitat types and which do not require a permit shall be notified to the municipality before the measure is initiated. A response from the municipality shall have been received before the measure is carried out. The municipality shall assess the measure in accordance with the rules in § 53 second and third paragraphs. If the municipality finds that the measure may cause deterioration of the range of the habitat type and the ecological condition of the occurrences, the municipality may refuse the measure or issue specific orders on how the measure shall be carried out in accordance with regulations under § 11 first paragraph of the Act of 12 May 1995 no. 23 relating to land (Land Act).
+Owners or users of agricultural properties that contain occurrences of selected habitat types may apply to the municipality for approval of an environmental plan. Such approval means that the duty of notification under the first paragraph does not apply to agricultural measures carried out in accordance with the plan.
+@@ 5 § 56
+# (public announcement and appeal)
+A permit for measures in occurrences of a selected habitat type shall be announced in at least one newspaper that is commonly read in the place or in the manner that follows from the individual Act. In the case of selected habitat types in the sea, the announcement is made in a manner that is appropriate to enable affected interests to become aware of the permit.
+If a permit, or a refusal of a permit, for measures in an occurrence of a selected habitat type is appealed against under otherwise applicable rules, the superior environmental authority shall be given the opportunity to comment on the appeal.
+The municipality reports on occurrences of selected habitat types through the ordinary reporting routines between municipalities and central government authorities.
+@@ 6 § 56a
+# (prohibition against commercial extraction of peatland)
+Commercial extraction of peatland for peat products or other technical purposes is prohibited. The prohibition does not apply to extraction from areas that have been opened for commercial extraction of peatland before 1 January 2026, or extraction of smaller quantities of peat for the restoration of buildings or antiquarian purposes.
+@@ 7 § 57
+# (management of genetic material)
+Genetic material from nature is a common resource that belongs to the community in Norway and is managed by the State. Its utilisation shall be to the greatest possible benefit of the environment and people in both a national and an international perspective, where weight is also given to an appropriate distribution of the benefits from the utilisation of genetic material and in such a way that the interests of indigenous peoples and local populations are safeguarded.
+@@ 8 § 58
+# (collection and utilisation of genetic material from nature)
+The King may decide that collection from nature of biological material for the purpose of utilising the genetic material, or utilisation of such material, requires a permit from the Ministry. If there is a permit for collection, a new permit is not required for later utilisation, but the conditions of the permit apply correspondingly to the acquirer of the material or of the results of the collection. Collection for public collections and for use and further breeding in agriculture and forestry does not require a permit.
+The first paragraph does not restrict the right that an owner or other entitled person has on another basis to refuse access
+a. to the biological material, or
+b. to the land
+from which the genetic material is collected.
+The authority may, in the permit under the first paragraph, make exceptions from the provisions of chapter III.
+The King may issue regulations on what information the application shall contain, including on information about the use of the knowledge of indigenous peoples or local populations. The regulations may also lay down further rules on what conditions may be set; among other things, a condition may be set that benefits from the utilisation of genetic material collected from nature within Norwegian jurisdiction shall accrue to the State. The regulations may also specify how the interests of the landowners, indigenous peoples and the local population are to be safeguarded in a reasonable manner. Conditions may be set for further utilisation of material that are necessary to ensure that the purpose in § 57 is safeguarded.
+@@ 9 § 59
+# (genetic material in public collections)
+Public collections shall be managed in accordance with the principles in § 57. The person who manages the collection has a duty to register and make publicly available what genetic material is taken out of the collection.
+Public collection means a collection of genetic material that is managed by or on behalf of the State and to which everyone is given access on specified conditions.
+Any person who receives genetic material originating from a public collection shall refrain, in Norway or abroad, from claiming any intellectual property right or other right that limits the use of the material, including for use for food or agricultural purposes, unless processing has taken place that has resulted in a substantial change to the material.
+If intellectual property rights to genetic material are established contrary to the third paragraph, the authorities under the Act shall consider initiating measures, including, where relevant, bringing legal proceedings, to ensure that the purpose in § 57 is safeguarded.
+Anyone may invoke conditions under the third paragraph or other conditions that have been set for the withdrawal against a person who, contrary to the conditions, seeks to enforce an intellectual property right.
+The King may issue further regulations on withdrawal from collections, including setting conditions as mentioned in § 58 fourth paragraph last sentence.
+For withdrawal of genetic material covered by the Treaty of 3 November 2001 on Plant Genetic Resources for Food and Agriculture or by another intergovernmental agreement, the standard conditions laid down under the agreement apply.
+@@ 10 § 60
+# (genetic material from other countries)
+Import for utilisation in Norway of genetic material from a state that requires consent for collection or export may only take place in accordance with such consent. The person who has control of the material is bound by the conditions that have been set for the consent. The State may enforce the conditions by legal proceedings for the benefit of the person who set them.
+When genetic material, or traditional knowledge associated with such material, from another country is utilised in Norway for research or commercial purposes, it shall be accompanied by information on the country from which the genetic material or the knowledge was received or collected (provider country). If national law in the provider country requires consent for the collection of biological material or the use of traditional knowledge, it shall be accompanied by information on whether such consent has been obtained and on whether there are mutually agreed terms.
+If the provider country is a country other than the country of origin of the genetic material or the traditional knowledge, it shall also be accompanied by information on the country of origin. Country of origin means the country where the material was collected from its natural surroundings and, for traditional knowledge, the country where the knowledge was developed. If national law in the country of origin requires consent for the collection of genetic material or the use of traditional knowledge, it shall be accompanied by information on whether such consent has been obtained and on whether there are mutually agreed terms. If the information under this paragraph is unknown, this shall be stated.
+The King may issue regulations on
+a. further requirements for the information that shall be available under the second and third paragraphs, and requirements for additional information
+b. a duty for the utiliser to retain the information and transfer it to later users
+c. the utiliser being required to give a declaration to a designated authority on fulfilment of the information requirements when funds are received for research that includes the utilisation of genetic material or traditional knowledge associated with such material, and when products are developed through the utilisation of such material or such knowledge
+d. the designated authority's processing and onward communication of the information.
+Material covered by the Treaty of 3 November 2001 on Plant Genetic Resources for Food and Agriculture shall, when this material is utilised in Norway for research or commercial purposes, be accompanied by information that the material has been acquired in accordance with the Standard Agreement under the Treaty.
+@@ 11 § 61
+# (implementation of the International Treaty on Plant Genetic Resources for Food and Agriculture)
+The King may issue regulations on the implementation of the Treaty of 3 November 2001 on Plant Genetic Resources for Food and Agriculture in Norwegian law. The regulations may provide further clarifications of and exceptions from the provisions of this chapter.
+@@ 12 § 61a
+# (access to and utilisation of traditional knowledge associated with genetic material)
+Arrangements shall be made so that the interests of indigenous peoples and local communities are safeguarded and respected in connection with access to and utilisation of knowledge associated with genetic material that has been developed, passed on and preserved by an indigenous people or a local community (traditional knowledge). The King may issue regulations providing that access to and utilisation of traditional knowledge requires consent from the indigenous people or the local community, and on sanctions, including rules on remuneration and redress, in the event of unlawful access and utilisation. The King may decide that regulations issued pursuant to the second sentence shall also apply to traditional knowledge that has been developed, passed on and preserved by indigenous peoples or local communities in another state, provided that access to or utilisation of the knowledge requires consent under the legislation of the state concerned.
+@@ 13 § 62
+# (authority under the Act)
+The King is the highest authority under this Act.
+The King may issue regulations providing that the municipality is assigned authority under specified provisions in or pursuant to this Act, and on the assignment of authority under chapter V to municipalities that consent to it. The Ministry nevertheless has the same authority to reverse the municipality's decisions under chapter V as a superior body has under the provisions of the Public Administration Act on reversal. The King may decide that a specially appointed body is the management authority for an area protected under chapter V.
+The Norwegian Environment Agency is the appeals body for decisions made by the municipality under this Act, unless otherwise decided. The county governor has a right of appeal against decisions that the municipality or a specially appointed body has made pursuant to the Act.
+The King may issue regulations on the municipalities' exercise of authority or performance of tasks under the Act.
+@@ 14 § 63
+# (supervision)
+The Ministry supervises the state of the environment and compliance with the provisions laid down in and pursuant to the Act. The supervisory authority decides in which areas supervision shall be carried out. The supervisory authority shall exercise control to such an extent that it can uncover breaches of the rules.
+During the exercise of supervision, the person being inspected or the person responsible for the enterprise shall give the supervisory authority the necessary assistance and information. The supervisory authority may stop persons, vessels and motor vehicles if this is necessary for the exercise of the supervision. Weight shall be given to carrying out supervision that is as effective as the circumstances indicate, with the least possible strain on the environment.
+The authorities shall, through advice, guidance and information, work to promote the purposes of this Act.
+@@ 15 § 64
+# (inspection)
+When it is necessary in order to perform tasks under the Act, the supervisory authority or the police shall have unimpeded access to property where activity is taking place that may affect biological, geological and landscape diversity, or where such diversity may be assumed to be affected. The supervisory authority may also demand to have presented to it and to examine documents or other material that may be of significance for tasks under the Act.
+@@ 16 § 65
+# (duty to provide information)
+Any person who has or undertakes something that may affect biological, geological and landscape diversity has a duty, when ordered by the supervisory authority and notwithstanding any duty of confidentiality, to provide the information that the supervisory authority needs in order to perform its tasks under this Act.
+If damage to biological, geological and landscape diversity, or a risk of serious damage of this kind, arises as a result of activities regulated under this Act, the person responsible shall as quickly as possible notify the authority under the Act, unless the risk has already been averted or the damage restored.
+@@ 17 § 66
+# (internal control)
+To ensure that requirements laid down in or pursuant to the Act are complied with, the Ministry may issue regulations on internal control and internal control systems.
+@@ 18 § 67
+# (amendment and reversal of permits)
+The authority under this Act may revoke or amend the conditions of a permit granted pursuant to the Act, or set new conditions, and if necessary withdraw the permit if
+a. it is necessary to prevent unforeseen substantial harmful effects on biological, geological and landscape diversity,
+b. the harmful effects can be reduced without unreasonable cost to the developer,
+c. new technology makes it possible to reduce substantially the disadvantages for biological, geological and landscape diversity,
+d. reversal or amendment is necessary to achieve quality standards laid down under § 13,
+e. the developer contravenes provisions laid down in or pursuant to the Act, and the contravention is considerable, is repeated or persists, or
+f. it otherwise follows from reversal rules that apply in other respects.
+A permit may in all cases be withdrawn or amended when ten years have passed since it was granted. The authority may relax restrictions and conditions in a permit if experience shows that this can be done without harmful effects of significance for biological, geological and landscape diversity.
+In decisions under the first and second paragraphs, account shall be taken of the costs that an amendment or reversal will entail for the developer and the advantages and disadvantages that amendment or reversal will otherwise entail.
+@@ 19 § 68
+# (register of environmental decisions)
+The King may issue regulations on the establishment of a register of environmental decisions and a duty to enter decisions in the register. The register shall, among other things, include decisions under §§ 24 fifth paragraph, 34 first paragraph, 45 first and second paragraphs, 48 first paragraph and decisions as mentioned in 56 first paragraph first sentence.
+@@ 20 § 69
+# (rectification and mitigating measures)
+The authority under the Act may order the person responsible to rectify or stop circumstances that are contrary to the Act or decisions made under the Act.
+Any person who, by contravening the Act or decisions made under the Act, causes a risk of deterioration of biological, geological and landscape diversity shall implement measures to prevent such deterioration from occurring. If the deterioration has already occurred, the duty applies to the prevention of further deterioration and – if possible – restoration of the former state of the diversity by collection, clearing, removal, levelling or other suitable measures. Measures that may in themselves cause environmental deterioration of some significance shall only be initiated with the consent of the authority under the Act or on an order under the first paragraph.
+The duty of prevention, remediation and restoration does not apply to the extent that, in light of the costs and effects of the measures, the environmental effects of the contravention and the contravener's guilt and financial position, it would be particularly unreasonable.
+Measures under this section may consist of killing alien organisms to which the contravention relates, or returning living organisms to their place of origin.
+@@ 21 § 70
+# (unforeseen environmental consequences of lawful activity)
+If it turns out that measures in accordance with the Act or decisions made pursuant to the Act entail substantial unforeseen consequences for biological, geological and landscape diversity, the person responsible shall take reasonable measures to avert or limit damage and disadvantages.
+The authority under the Act may order the person responsible to carry out, within a set time limit, measures as mentioned in the first paragraph. When this can be done without particular disadvantage to the person responsible, the authority may order restoration of the former state of the diversity.
+@@ 22 § 71
+# (direct implementation)
+If an order containing requirements as mentioned in § 69 first paragraph or § 70 second paragraph is not complied with by the person responsible, the authority under the Act may arrange for the measures to be implemented. The authority under the Act may also arrange for the measures to be implemented if they are urgent out of consideration for biological, geological and landscape diversity, or if no person responsible can be identified.
+Expenses for measures under the first paragraph may be claimed from the person responsible. The claim is a basis for enforcement by attachment.
+@@ 23 § 72
+# (use of another person's property in the implementation of measures)
+If it is necessary for the implementation of measures under §§ 69, 70 or 71, use may be made of the property of the person responsible or – if necessary – the real property of others.
+If use is made of the real property of others under the first paragraph, the person concerned shall have compensation from the person responsible for loss due to damage and inconvenience. The State guarantees the amount.
+If it is necessary in order to implement management measures under § 47, the authorities under the Act may use motorised transport on real property that is not part of the protected area.
+@@ 24 § 72a
+# (administrative seizure)
+When something is assumed to have been imported, exported, traded or released into the environment contrary to provisions made pursuant to § 26 or in chapter IV, the authority under the Act may carry out seizure. Seizure may take place even if the offender has not acted intentionally or negligently. Seizure is carried out against the offender, the person on whose behalf the offender has acted or against the owner. The duration of the seizure shall not exceed six months. The time limit runs from the time of actual seizure. A written decision on seizure is a basis for enforcement under chapter 13 of the Enforcement Act.
+The King may issue regulations with further rules on the determination and implementation of seizure.
+@@ 25 § 72b
+# (administrative confiscation)
+When something has been imported, exported, traded or released into the environment contrary to provisions made pursuant to § 26 or in chapter IV, the authority under the Act may make a decision on confiscation. Confiscation may take place even if the offender has not acted intentionally or negligently. Confiscation is carried out against the offender, the person on whose behalf the offender has acted or against the owner. For things of substantial value, confiscation under the Penal Code, not the Nature Diversity Act, shall as a main rule be used.
+The authority under the Act may decide that what has been confiscated shall be destroyed, killed, accrue to the Treasury or be returned to the authorities of the country of export. If the offender has acted intentionally or negligently, the authority under the Act may make a decision that the offender shall cover expenses in connection with confiscation. When assessing whether a decision on the covering of expenses shall be made, weight shall be given, among other things, to whether the decision will have an unreasonably burdensome effect.
+A final decision on the covering of expenses in connection with confiscation is a basis for enforcement by attachment. A final decision on confiscation of things is a basis for enforcement under chapter 13 of the Enforcement Act.
+The King may issue regulations with further rules on the determination and implementation of confiscation.
+@@ 26 § 73
+# (coercive fine)
+To ensure that provisions laid down in or pursuant to this Act are implemented, the authority under the Act may make a decision on a coercive fine.
+A coercive fine may be imposed when a contravention of a provision has been discovered. The coercive fine begins to run if the person responsible exceeds the time limit for rectifying the matter that the authority under the Act has set. A coercive fine may be imposed in advance if special reasons so indicate, and then runs from the time when any contravention begins. It may be decided that the coercive fine runs for as long as the unlawful situation lasts, or that it falls due for each contravention. A coercive fine nevertheless does not run if compliance is impossible because of circumstances that are not attributable to the person responsible. A coercive fine may be imposed as a running fine or a one-off fine.
+The coercive fine is imposed on the person responsible for the contravention. If the contravention has taken place on behalf of a company or another association, a foundation or a public body, the coercive fine shall usually be imposed on that entity. If a coercive fine has been imposed on a company that is part of a group, an accrued coercive fine may also be recovered from the parent company.
+@@ 27 § 74
+# (administrative fine)
+The authority under the Act may impose an administrative fine on any person who contravenes § 6, § 15 first and second paragraphs, § 17 fourth paragraph first sentence, § 17 a second and third paragraphs, § 22, § 24 first paragraph, § 25, § 26, § 27 second paragraph, § 28, § 29 first and fourth paragraphs, § 30 first and second paragraphs, § 31 second paragraph second sentence, § 34, § 35 second paragraph, § 36 second paragraph, § 37 third paragraph, § 38 second sentence, § 39 fifth paragraph, § 44 second paragraph, § 45 first and second paragraphs, § 54 first to fourth sentences, § 55 first paragraph, § 56 a, § 58 first paragraph, § 59 first and sixth paragraphs, § 60 first paragraph, § 61, § 63 second paragraph first sentence and § 66.
+An administrative fine may also be imposed on any person who contravenes
+a. provisions of regulations issued under any of the provisions mentioned in the first paragraph
+b. duties that follow from individual decisions made under any of the provisions mentioned in the first paragraph
+c. provisions of regulations as mentioned in § 77 first sentence
+d. duties that follow from individual decisions as mentioned in § 77 first sentence.
+Natural persons may only have an administrative fine imposed on them for intentional or negligent contraventions.
+The King may issue regulations on the determination of the amount of an administrative fine.
+The right to impose an administrative fine becomes time-barred 2 years after the contravention has ceased. The time limit is interrupted by the giving of advance notice or the making of a decision on an administrative fine.
+@@ 28 § 75
+# (penalties)
+Any person who intentionally or negligently contravenes the provisions in or pursuant to §§ 15 to 18, §§ 20 to 22, § 24 first paragraph letters a and b, § 25, § 26, § 28 second to fourth paragraphs, §§ 29 to 31, §§ 34 to 39, §§ 45, 54, 55, 56 a, §§ 58 to 61, § 63 second paragraph first sentence, §§ 64 to 69 or an order under § 70 is punishable by fines or imprisonment for up to one year. Any person who intentionally or negligently contravenes provisions of regulations or of individual decisions as mentioned in § 77 first sentence is punishable in the same way.
+Gross contravention of the first paragraph is punishable by fines or imprisonment for up to five years. When deciding whether the contravention is gross, particular weight is given to whether it has resulted in or caused a risk of considerable damage to biological, geological and landscape diversity, whether the damage to biological, geological and landscape diversity must be regarded as irreparable, the degree of guilt, and whether the contravener has taken preventive or mitigating measures.
+If a contravention of one or more of the provisions mentioned in the first paragraph at the same time entails contravention of the rules of other Acts, the rules of the Nature Diversity Act on penalties apply only to the extent that a corresponding penalty is not provided for in the Act concerned.
+@@ 29 § 76
+# (commencement)
+The Act applies from the time decided by the King. The King may decide that the Act shall enter into force at different times for different provisions or different groups of organisms.
+@@ 30 § 77
+# (transitional provisions)
+Decisions on delegation of authority, regulations or individual decisions made under provisions that are repealed or amended by this Act remain in force until the King decides otherwise. §§ 47 and 48 also apply to older protection decisions. § 34 fourth paragraph and § 36 second paragraph also apply to older decisions on the establishment of protected areas. For an owner or holder of rights who has had areas protected as a national park or protected landscape and where the ordinary time limit for submitting a claim for compensation has not expired on 1 January 2002, the question of compensation is governed by §§ 50 and 51 of this Act. The King may issue regulations with transitional provisions for adaptation from earlier legislation to this Act.
+Decisions on delegation of authority to municipalities made before the commencement of the Act relating to amendments to sectoral legislation to ensure that tasks are assigned to municipalities and county authorities in Acts and regulations shall continue to apply.
+@@ 31 § 78
+# (amendments to other Acts)
+– – –
+7. The Act of 29 May 1981 no. 38 relating to wildlife is amended as follows:
+§ 26 no. --- 9 is repealed.
+– – –

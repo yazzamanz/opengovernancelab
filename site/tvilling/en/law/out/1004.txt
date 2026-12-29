@@ -1,0 +1,707 @@
+@@ 0
+Tyre changes that may affect taximeters in taxis.
+@@ 1
+Users of taximeters.
+@@ 2
+If a seal is broken, a new seal shall be fitted. The identity mark on the new seal shall be stated.
+@@ 3
+Regulations on requirements for taximeters
+@@ 4
+Give information about a new licence holder.
+@@ 5
+New licence holder for the use of a taximeter.
+@@ 6
+Information shall be given if a taximeter changes licence holder.
+@@ 7
+The form collects necessary information from clients in Norway, and from employers abroad, so that the immigration authorities can assess whether the conditions for a residence permit for the provision of services are met.
+@@ 8
+residence permit for posted workers
+@@ 9
+Turnover, hours spent and prices.
+@@ 10
+What has been done to avoid money laundering, and compliance with the rules
+@@ 11
+Applies to e-money institutions, account information service providers and Norwegian payment institutions with and without a full licence
+@@ 12
+The deadlines are 1 April for annual data, and 1 October for half-yearly data and submission of the official annual report with attachments
+@@ 13
+Applies only to financial foundations and savings bank foundations
+@@ 14
+Various matters about the activity
+@@ 15
+Applies only to mutual marine insurance associations subject to the Act on marine insurance associations of 3 July 1953
+@@ 16
+AIF managers that manage alternative investment funds shall regularly report to the Financial Supervisory Authority of Norway on the most important markets and instruments in which the manager trades on behalf of the alternative investment funds. Information shall also be reported on the investment strategies of the managed funds, the main categories of instruments traded and the funds' largest exposures and concentrations.
+@@ 17
+AIF managers that manage alternative investment funds shall regularly report to the Financial Supervisory Authority of Norway on the most important markets and instruments in which the manager trades on behalf of the alternative investment funds.
+@@ 18
+Managers of alternative investment funds (AIF managers) shall regularly report information about the manager and the alternative investment funds (AIFs) that are managed. The reporting duty applies to managers with a permit and managers that are registered with the Financial Supervisory Authority of Norway. Managers that are established outside the EEA and that market alternative investment funds in Norway shall also report to the Financial Supervisory Authority of Norway.
+@@ 19
+No longer carries on activity that requires a licence.
+@@ 20
+The target group is all approved audit firms that are registered in the Register of Auditors.
+@@ 21
+In the event of changes to information that shall be registered in the Register of Auditors.
+@@ 22
+Number of complaints received from customers in the period, broken down by product/service
+@@ 23
+The form applies to banks, finance companies, e-money institutions, payment institutions, insurance companies, insurance intermediaries, and Norwegian branches from other EEA states of the undertakings mentioned
+@@ 24
+The form does not apply to undertakings, only to individuals.
+@@ 25
+Entities confirm the deletion of a licence and lose the right to carry on external accounting activity by way of business for others.
+@@ 26
+The form applies to individuals, not undertakings.
+@@ 27
+The form is made for auditors who wish to delete their approval as a state authorised or registered auditor.
+@@ 28
+The form applies only to approved accounting firms that no longer carry on accounting activity..
+@@ 29
+For accounting firms that no longer need authorisation as an accounting firm. This shall be reported in order to keep the register information correct.
+@@ 30
+For points of sale for tobacco products and tobacco surrogates, the following information shall be registered:
+1. The enterprise's name, organisation number and address
+2. The point of sale's name, organisation number, address and municipality. If necessary, the land registry numbers (farm and title number) may be registered instead of the address
+3. Industry code
+4. Contact information in the form of the name of a contact person, telephone number and e-mail address
+5. Which categories of tobacco products and tobacco surrogates are sold
+6. Date on which sales start
+7. For temporary sales, the sales period shall be registered. Temporary sales means sales for a period of up to 30 days a year
+8. Whether the point of sale carries on duty-free sales to consumers at an airport, sales on trains that are means of public transport, on board ships that are means of public transport and on board cruise ships on trips lasting several days.
+@@ 31
+The legal entity that is responsible for the sale of tobacco products etc. has a duty to register.
+@@ 32
+By 31 December 2017 for those who sell tobacco products and tobacco surrogates today.
+From 1 January 2018, enterprises must register no later than 14 days before sales start.
+@@ 33
+Right to sell tobacco products and tobacco surrogates
+@@ 34
+The information collected is the number of complaints from the undertaking's customers in the last year.
+@@ 35
+The sample consists only of the undertakings that have a permit to provide investment services in Norway.
+@@ 36
+Which environmental measures the grant is applied for
+@@ 37
+The undertaking encloses attachments if necessary.
+@@ 38
+There are different deadlines in the counties.
+@@ 39
+A photo and a copy of proof of identity must be uploaded.
+@@ 40
+To order the individual HSE cards, you need a photo and valid proof of identity.
+The enterprise and the employees must be registered in the following registers to have an HSE card issued: the Central Coordinating Register for Legal Entities
+The Register of Employers and Employees (the Aa Register)
+The National Population Register
+The duty to report to the Norwegian Tax Administration for foreign companies on assignments in Norway
+The Value Added Tax Register (VAT)
+The Norwegian Labour Inspection Authority's register of staffing agencies
+For HSE cards in cleaning enterprises, the enterprise must be registered in the public register of cleaning enterprises. For HSE cards for car care, wheel changing and wheel storage, the enterprise must be registered in the public list of car washes, tyre changing and tyre hotels. It is also checked that foreign nationals are allowed to work in Norway. Citizens of EU/EEA countries have the right to work in Norway.
+@@ 41
+All enterprises that wholly or partly offer cleaning services, car care, wheel changing and/or wheel storage, or carry out work at building and construction sites, are ordered to equip employees with HSE cards from the Norwegian Labour Inspection Authority.
+- Foreign employees employed by foreign companies on assignments at building and construction sites in Norway. This also applies to short-term assignments.
+- Sole proprietorships (also those who work alone).
+- Hired workers. It is the enterprise that hires them out (the employer) that shall ensure that the employees are equipped with HSE cards.
+- Employees who carry out work in support functions, such as canteen operation, when they are permanently established within the area of the site.
+- Persons who transport goods to building and construction sites, if the work is done regularly.
+- Cleaners shall have HSE cards for cleaning enterprises
+@@ 42
+The HSE card shows which enterprise you work for, and who you are. The card shall be worn visibly at work. The card is valid for two years.
+@@ 43
+Regulations on approval of cleaning enterprises etc.
+@@ 44
+Regulations on HSE cards at building and construction sites
+@@ 45
+Enterprises that have no employees shall send in the application without attachments (documentation). An enterprise that has employees must enclose documentation that they are affiliated with an approved occupational health service, meet the requirements for the safety service, have written employment contracts for all groups of employees in line with the requirements of the Working Environment Act, meet the requirements in the regulations on general application of the collective agreement for cleaning enterprises, and have a scheme that secures the employees financial compensation in the event of occupational injury.
+@@ 46
+All enterprises that sell cleaning services shall be publicly approved, regardless of which industry code they are registered with. Cleaning enterprise means an enterprise that wholly or partly offers cleaning services, including hiring out persons who carry out cleaning services.
+@@ 47
+Approved cleaning enterprises may lawfully offer cleaning services. It is unlawful to offer cleaning services without public approval. All who apply for approval will
+be listed in the public register of cleaning enterprises (the cleaning register).
+@@ 48
+Information on solvency margin capital, requirement and coverage
+@@ 49
+Regulations on pension undertakings
+@@ 50
+Circumstances that have affected egg production, and that may explain low egg production in the reporting year. It must be possible to document the cause(s).
+@@ 51
+Undertakings that have had less direct sale than the number of hens would suggest must document the cause of the lower production (for example early slaughter, disease, operational problems).
+@@ 52
+Undertakings that have egg production from more than 50 hens shall report the quantity of eggs sold directly to consumers.
+@@ 53
+The reporting shall take place before 1 June of the year after the sale took place.
+The form shall be used by undertakings with egg production that have NOT received a letter and a reporting form with pre-filled figures from the Norwegian Agriculture Agency.
+@@ 54
+Agricultural holdings with agricultural operations.
+@@ 55
+Sample. Units that grow potatoes, meadow and other coarse fodder crops. About 10% of the population is drawn, 3,000 in all in the sample.
+@@ 56
+Campsites with a total capacity of at least 20 units .
+@@ 57
+Sample of establishments that produce or import important goods. Establishments with fewer than 10 employees are normally not included
+@@ 58
+Suppliers of gas to the bus industry.
+@@ 59
+Quarterly reporting with a 14-day deadline for the respondent.
+@@ 60
+Suppliers of buses to the Norwegian market.
+@@ 61
+Quarterly reporting with a two-week deadline.
+@@ 62
+Suppliers of biodiesel to the bus industry.
+@@ 63
+The application for registration of a well shall be sent in 14 days before the expected start of drilling.
+@@ 64
+Drilling of a well
+@@ 65
+Operators for production licences where wells are drilled
+@@ 66
+Drilling of wells
+@@ 67
+Personal data, diagnosis, Grounds for treatment and duration, Who carries out the wound treatment, the doctor's signature.
+@@ 68
+When a user has paid more than the annual sum in user charges in a calendar year, the
+user may apply to have 90 per cent of the expenses that exceed the user charge covered.
+@@ 69
+Investments.
+For 2024, an additional form for the survey was also collected, called the RA-1000 form, which the undertakings had to fill in in Excel and report in Altinn. Here, those who had several plants were to report figures for the individual plants and/or at municipality level. No financial figures were collected, but some quantity figures for production and consumption, as well as power. This was an assignment from NVE. The time this took depended on whether they had many plants or not. Based on information on time spent, one hour of extra work has been calculated for this. The form RA-0232 itself is stated to have a median time of 180 minutes. The estimate for the additional form is 60 minutes; 240 minutes in total.
+@@ 70
+Applies to all district heating plants that, through a pipe system, supply heat from a heating plant with a design output of at least 1 MW to buildings that are geographically separate from the heating plant.
+From 2021, plants under 1 MW may also be included if the undertaking's total output is over 1 MW
+The survey also covers district cooling plants.
+The survey is at undertaking level. An undertaking may have several plants. The number in the target group may vary a little from year to year if district heating undertakings either are closed down or are added, or if some of the undertakings merge with other district heating undertakings
+For 2024, an additional form for the survey was also collected, called the RA-1000 form, which the undertakings had to fill in in Excel and report in Altinn, with data at plant and/or municipality level.
+Industrial establishments that produce heat only for their own use shall not be included in the survey.
+@@ 71
+The date is approximate, and may change by a few days
+@@ 72
+The units that produce CO gas are asked about deliveries of CO gas to other enterprises.
+Questions are also asked about acquisitions of, and costs for, coal, coke, petroleum coke, wood chips and CO gas, in order to be able to calculate prices. Acquisitions may differ from consumption, which is asked about elsewhere in the form. For 2024, we have also asked whether they have produced or used hydrogen.
+@@ 73
+It is a full count and therefore a fixed sample. All enterprises that produce coal or use coal, coke, petroleum coke or other energy products as raw material, or use CO gas as energy. It is the same sample every year1), and it shall cover all industry that uses this type of energy product for these purposes. Groups that use insignificant quantities of coal and coke (e.g. farriers and blacksmiths) are not included.
+1)Enterprises that close down or stop using relevant energy are taken out of the sample, and if new enterprises that use the energy products mentioned above are discovered, they are included.
+@@ 74
+The date of the reporting deadline may vary by a few days from year to year
+@@ 75
+Operators on the Norwegian continental shelf that have licences in the exploration phase
+@@ 76
+The deadline is set to the nearest Friday at the turn of the month January/February, April/May, July/August and October/November.
+@@ 77
+Hotels and similar accommodation establishments, full count.
+@@ 78
+Operators on the Norwegian continental shelf that have pipelines under development
+@@ 79
+Operators on the Norwegian continental shelf that have pipelines in operation
+@@ 80
+Operators on the Norwegian continental shelf that have a receiving terminal for crude oil and/or natural gas
+@@ 81
+Operators on the Norwegian continental shelf that have offices and/or bases on land in connection with production
+@@ 82
+Operators on the Norwegian continental shelf that have fields under development
+@@ 83
+Operators on the Norwegian continental shelf that have fields in operation
+@@ 84
+Import and export of units that are covered by chapters 89.01, 89.02, 89.05 (part), 89.06(part) of the customs tariff nomenclature, but that are wholly or partly exempt from mandatory customs declaration
+@@ 85
+The form is sent 1 time a month ( monthly) and the date of sending varies. It is usually from the 5th to the 15th of each month
+@@ 86
+Licensees in fields on the Norwegian continental shelf that supply dry gas
+@@ 87
+Shall be submitted within the reporting month. No specific date. May vary.
+@@ 88
+A sample of all legal entities that are registered as owner/ lessee of lorries with a payload of 3.5 tonnes or more, up to 35 tonnes gross weight.
+The estimate of the number in the target group is per year.
+@@ 89
+The Motor Vehicle Register
+@@ 90
+Reporting from health trusts (HF) that carry out ambulance services.
+@@ 91
+In the form, the regional health authorities shall report an overview of how many private contract specialists (doctors and psychologists) they have contracts with, and the type of specialty.
+@@ 92
+This form shall be answered only by the regional health authorities, which shall report the use of contract specialists (doctors and psychologists).
+@@ 93
+To be exempted from the area fee for the part of the production licence's area that includes deposits included in a plan for development and operation (PDO), the operator for the individual production licence must send in a proposal for the delimitation of the area in question to the Norwegian Offshore Directorate. Correspondingly, an application must be sent in for exemption for areas that delimit prospects that have been drilled or are geologically dependent on prospects that have been drilled. The term deposit is defined in the Petroleum Act § 1-6 letter b, and prospect is defined in the Regulations on resource management in the petroleum activities (the Resource Management Regulations) § 3. The area for which exemption from the fee is applied for (AFEX) and the outline of the deposit (Deposit) shall be sent in as two separate XML documents with reference to the schema file. For information on the document format, see the address given on the Norwegian Offshore Directorate's website.
+@@ 94
+Map in PDF format showing the exemption area
+Structure map in PDF format showing the outline of the deposit
+XML file showing the exemption area for the deposit
+XML file showing the outline of the deposit
+@@ 95
+Operators on the Norwegian continental shelf
+@@ 96
+The form for half-yearly payment of CO2 tax shall contain information on field/facility, tax amount and total half-yearly payment.
+The form per facility, with tax calculation per product, shall contain information on field/facility, Norwegian share, product and fuel, flaring, emissions, total sum, tax rate and tax amount per tax rate. In addition, a box for previously paid, difference, interest and total sum.
+@@ 97
+Form 1, CO2 tax, half-yearly payment
+Form 2, CO2 tax, tax calculation per product
+@@ 98
+Operators on the Norwegian continental shelf
+All operators that have taxable fuel, flaring and diesel consumption on their facility are the target group. The operator reports/pays for the field owners
+@@ 99
+The reporting (forms 1 and 2) shall take place as of 1 February and 1 August.
+@@ 100
+Deleg. to the Petroleum Directorate under the Act on CO2 tax
+@@ 101
+Regulations on excise duties
+@@ 102
+The duty to notify under the Petroleum Regulations § 79a does not apply to matters that have already been notified to the Norwegian Ocean Industry Authority (Havtil) under the Regulations on management and the duty to provide information in the petroleum activities and at certain onshore facilities (the Management Regulations) § 29. In such cases, the Norwegian Ocean Industry Authority will immediately notify the Norwegian Offshore Directorate.
+Notification and reporting to the Norwegian Offshore Directorate will mainly concern the following matters:
+Exploration drilling
+Production
+Other types of notification
+The operator shall as soon as possible notify the Norwegian Offshore Directorate of incidents and other matters connected with:
+Facilities - full shutdown for more than one day or an expected delivery shortfall of over 15 million Sm3 of gas or 15,000 Sm3 of oil and condensate
+Central hubs
+Onshore facilities
+See also https://www.sodir.no/
+@@ 103
+The form that shall be sent electronically to the Norwegian Offshore Directorate is available in both PDF and Word format
+@@ 104
+Notification is given to the Norwegian Offshore Directorate's duty telephone, (see the form) and with subsequent confirmation by e-mail to the Norwegian Offshore Directorate's emergency duty officer.
+For all notification, the operator shall give the following information:
+Field name / facility / name of plant
+Description of the incident
+Consequence for production
+Estimated duration of deferred production
+Contact point at the operator.
+Reporting
+When the situation is back to normal, the operator shall send a report with the following information to the Norwegian Offshore Directorate's emergency duty officer.
+Field name / facility / name of plant
+Description of the incident and remedial measures
+Actual consequence for deliveries and possible consequences for further operation
+The text above corresponds in all essentials to the content of a letter sent to the operating companies on 7.3.2006, reference OD 06/237.
+@@ 105
+Information that shall be reported weekly in connection with the survey activity is found in the Resource Management Regulations § 6 for surveys under a survey licence and/or a production licence
+Information that shall be reported weekly in connection with route surveys and other soil surveys starting is found in the Petroleum Regulations § 30
+@@ 106
+Notice of surveys is reported on a separate website
+@@ 107
+All holders of a survey licence and a production licence, exploitation and exploration licence
+@@ 108
+Weekly for as long as the survey is in progress, usually about 3 weeks
+@@ 109
+Where the respondent has received contributions or has agreements and debt above what the law has set as threshold values, identifying information is given about individuals/individual undertakings
+@@ 110
+Identification of contributions given in connection with an election campaign
+@@ 111
+Each individual contribution shall be reported within four weeks of receipt. or no later than the Friday before election day
+@@ 112
+(Form NPD form S-2, with reference to the guidance / Gul bok / Yellow book chapter 5.2.1.1).
+Form Sodir form S-2, with reference to the guidance / Gul bok / Yellow book chapter 5.2.1.1.
+@@ 113
+All companies that have rights to collect seismic data on the Norwegian continental shelf
+@@ 114
+The information must be sent in to have data that is subject to registration stored
+The Resource Management Regulations § 25 has the following comment: The Norwegian Offshore Directorate may, on application, grant exemption from the requirements for routine reporting of data, see the conditions in the comment. Form S-2 shall be attached to this type of application.
+@@ 115
+The form applies to companies that meet the conditions for approval as an accounting firm. The form does not apply to sole proprietorships. The authorisation duty covers companies that run an accounting office or in other ways undertake bookkeeping or annual accounts for external undertakings. The company must apply for approval before such activity starts.
+@@ 116
+The company has the right to use the title authorised accounting firm and to keep accounts for third parties
+@@ 117
+The form applies to companies that meet the conditions for approval as an audit firm.
+@@ 118
+May carry out audits of annual accounts
+@@ 119
+Applies to audit firms that are already registered with the right to carry on audit activity in the Register of Auditors, and that shall give notice that the audit firm no longer has audit engagements.
+@@ 120
+Loses the right to take on engagements for the audit of annual accounts and auditor's confirmation.
+@@ 121
+Information is collected on what turnover the enterprise has had in the period asked about.
+@@ 122
+The reply deadline is always closest to the 15th of each month of sending.
+@@ 123
+Covers large undertakings with establishments classified in the industries mining and quarrying and manufacturing. The sample is based on so-called cut-off samples, where all undertakings with at least one establishment with at least 20 persons employed at the time of sampling are included. For some industries, the cut-off limit is set at 10 persons employed. Today's statistics cover about 90 per cent of production in Norway as a whole, but the coverage within individual industries varies somewhat.
+@@ 124
+Contact information
+Legal matters
+Products (goods and services)
+Other information
+prices of goods
+@@ 125
+Enterprises that sell goods or services for which prices are needed to compile the construction cost index for housing.
+@@ 126
+The very last submission deadline is about the 5th of the month, but this varies by a few days either way throughout
+the year.
+@@ 127
+The enterprise's R&D activity (R&D personnel, costs of own R&D and purchased R&D, financing of R&D, type of R&D)
+@@ 128
+Sample of undertakings in the specified industries.
+@@ 129
+Data collection starts in May and ends around the turn of the year.
+@@ 130
+Applies to management companies for securities funds. At the end of 2022, we have 22 Norwegian management companies that send in information for about 400 funds.
+@@ 131
+Prices of chassis
+@@ 132
+Sample of importers of chassis
+@@ 133
+Quarterly reporting with a 14-day reply deadline for the respondent
+@@ 134
+Prices of bodywork
+@@ 135
+Sample of establishments that fit bodywork on lorries
+@@ 136
+Prices of tyres
+@@ 137
+Application form for use when applying for a deviation/exemption. The form shall, among other things, contain a description of the deviation.
+@@ 138
+Notification form, Declaration of nationality, Payment information etc.
+@@ 139
+Sample within wholesale trade in hardware, plumbing supplies etc.
+@@ 140
+Wage statistics
+@@ 141
+Norwegian agents that arrange guests for private Norwegian holiday homes, cabins and flats
+@@ 142
+Sent in by the 10th of each month via ALTINN
+@@ 143
+Prices of electricity
+@@ 144
+The form shall be sent in three weeks after it is sent out
+@@ 145
+Prices of power
+@@ 146
+The form shall be sent in three weeks after it is sent out.
+@@ 147
+In preparation for the survey, a representative sample of industrial enterprises shall be set up that can form the basis for scaling up to national figures.
+@@ 148
+Reporting every 5-7 years
+@@ 149
+Identification of the vessel. Identification of the builder. Identification of the buyer/first owner.
+Confirmation of whether the vessel has been delivered.
+@@ 150
+Notification form, Declaration of nationality, Payment information- etc.
+@@ 151
+Used to confirm changes of ownership that have taken place/when the change of ownership took place.
+Identification of the vessel. Identification of the seller. Identification of the buyer.
+@@ 152
+Identification of the vessel. Identification of the owner. Identification of the company responsible for operation.
+@@ 153
+Operator, test no. (DST), perforation/sample depth, fluid type, sampling date and time, gravity, comments - the completed form is enclosed with the fluid sample
+@@ 154
+Together with the fluid sample, a completed version of a form shall be sent in.
+@@ 155
+Licensees on the Norwegian continental shelf
+@@ 156
+Duty to submit under regulations, the information shall accompany the sample
+@@ 157
+3 forms shall be filled in:
+Front page: name of fisheries expert, survey name, name of vessel and escort vessel, geographical area, time period, client, reference no.
+Daily logbook: date/time, position, the weather, text
+Additional form for statistical purposes: survey name, vessel name, area, type of seismic survey, name of fisheries expert
+@@ 158
+The report shall be sent in no later than 2 weeks after the survey is completed
+@@ 159
+The form applies to fisheries experts under the Resource Management Regulations §§ 9 and 11. Special competence and examination requirements are set for the role.
+Only relevant for fisheries experts on seismic data collection on the Norwegian shelf.
+Industry: Certified fisheries experts.
+@@ 160
+It is activities at the geographical location that shall be logged / collected.
+The deadline for sending in the logbook is no later than 2 weeks after the survey is completed.
+@@ 161
+Data on the well in question that is to be drilled. The drilling programme is prepared by the operating company, and is not a fixed template, but the required information is described on the website
+@@ 162
+Operating companies that drill wells
+@@ 163
+Valid Blue Card from an approved insurance company.
+@@ 164
+Shipping companies for passenger ships, cargo ships
+@@ 165
+Application for the issue of a CLB Bunkers Convention certificate, CLC Oil pollution damage certificate or PLR Certificate of insurance for passengers and luggage at sea.
+@@ 166
+Regulations on certificates of insurance and other security under the Maritime Code etc.
+@@ 167
+Information about the childminder, information about the field kindergarten and the signature of the leader of the reindeer grazing district/summer siida/reindeer herding association.
+@@ 168
+Employment contract between the reindeer grazing district/summer siida/reindeer herding association and the childminder
+@@ 169
+Reindeer grazing districts, summer siidas and reindeer herding associations
+@@ 170
+No later than two weeks before the reindeer husbandry activity is to be carried out.
+@@ 171
+Regulations for the Reindeer Husbandry Development Fund
+@@ 172
+The ASR is a report on the operation of the fields, challenges and measures carried out, as well as production development and plans for the coming year.
+The ÅSR also forms the basis for evaluation of the production permit, see the Regulations to the Act on petroleum activities § 23, Determination of production profile etc., and supports reporting to the Revised National Budget (RNB),
+@@ 173
+-The long-term plan (LRP) for the field
+-Tables in Excel format on resources, wells and prospectivity
+@@ 174
+Operators that operate fields with production.
+In 2022, there were 12 operators that submitted an ASR for their fields. The number changes as new operators start new fields, or operators sell out of the shelf
+@@ 175
+Report on completed negotiations on the use of facilities by others
+The report is submitted under § 14 of the Regulations on the use of facilities by others, laid down by the Ministry of Petroleum and Energy on 20.12.2005. The owner and the user fill in the report. The user of the facility ensures that the report is sent to the Petroleum Directorate, which will arrange for publication.
+Contents:
+1. Main elements of the agreement entered into on the use of facilities by others
+2. Information about the user's field and streams
+3. Information about the negotiation process
+@@ 176
+Companies that are licensees in production licences on the Norwegian shelf
+@@ 177
+Regulations on the use of facilities by others
+@@ 178
+Document template that is available to shipping companies that are to make their own DMLC II. Shall be signed by the Norwegian Maritime Authority after inspection on board.
+@@ 179
+Enterprises that are registered as liable to excise duty with the Norwegian Tax Administration have a duty to submit returns/shall submit form RF-1347 (via Elsær 2.0). Producers of goods subject to excise duty, grid companies (electricity), defined emitters of NOx, fish sales organisations, fish farmers (sea), waste incineration plants and importers of alcohol and motor fuel have a duty to register. Importers of other goods subject to excise duty have the option to register.
+@@ 180
+Quarterly report. on el. power, traffic insur., NOx, farmed fish and wild mar. res. Submission deadline for excise duty returns is the 18th of the mth. after the tax period, except el. power, traffic insur., farmed fish and wild mar. res., where it is 1 mth. and 18 d
+@@ 181
+Applies to all firms that export goods subject to licensing.
+@@ 182
+Applies to large public and private ports.
+@@ 183
+The deadline for submitting the form is one month after the end of the quarter
+@@ 184
+Applies to small public port authorities and municipalities, and small private undertakings that own their own quay that lies outside a public port authority.
+@@ 185
+Reply deadline about 3 weeks after the end of the quarter.
+@@ 186
+Regulations on the duty to provide information for the wage statistics
+@@ 187
+Three variants of this form, the data collected are the same. These are distributed according to which industry grouping they belong to. The variants have the following form numbers RA-0514, RA-0672, RA-0673
+@@ 188
+Sample based on pollution databases from the Norwegian Environment Agency
+@@ 189
+Reporting every quarter, with an extended form every 2nd year, 2nd quarter.
+@@ 190
+Units that have at least 300 m2 of greenhouse area for the production of vegetables, berries and herbs, or at least 1 decare of fruit or berries, or at least 2 decares of vegetables in the open have a duty to respond to the survey.
+@@ 191
+Sample of undertakings with connections abroad
+@@ 192
+The deadline is within one month after the form is sent out, often around the middle of May.
+@@ 193
+Delegation to the Ministry of Finance under the Statistics Act
+@@ 194
+Self-check form that a service station for inflatable life-saving equipment (SOR) shall send to the Norwegian Maritime Authority ahead of an annual audit.
+@@ 195
+Regulations on marine equipment
+@@ 196
+Regulations on life-saving appliances on ships
+@@ 197
+Electrical installers registered in DSB's Register of Electrical Enterprises.
+@@ 198
+Certificate template used by an electrical installer after inspection. A copy shall be sent to the Norwegian Maritime Authority for information.
+@@ 199
+Issue of DMLC I
+@@ 200
+Certificate template for gas-fired installations that shall be issued by the installer. A copy shall be sent to the Norwegian Maritime Authority for information.
+@@ 201
+The Small Craft Act – småbåtl
+@@ 202
+Regulations on securing gas-fired installations
+@@ 203
+For shipping companies with passenger ships, cargo ships or fishing vessels. Applies to vessels with a length of 24 metres or more, but with a gross tonnage of less than 400.
+@@ 204
+Document template that shall be filled in by the shipping company for vessels between 24 m and 400 gross tonnage. Shall be kept on board for inspection. EU requirement (Regulation 782/2003EC)
+@@ 205
+Regulations on environmental safety for ships etc.
+@@ 206
+Ordering an audit of a vessel or undertaking (shipping company, educational institution, service station, approved undertaking, radio inspection undertaking).
+@@ 207
+The deadline is within one month after the end of a quarter.
+@@ 208
+Sample of the group, management companies for securities funds
+@@ 209
+Sample of the group, companies that act as securities depositaries
+@@ 210
+Reporting at undertaking level for public health trusts (HF), at enterprise level for private ones.
+@@ 211
+Reported at enterprise level for private ones, and at undertaking level for public ones (HF).
+@@ 212
+Reported at undertaking level for public health trusts (HF), at enterprise level for private ones
+@@ 213
+Reported only for private enterprises.
+@@ 214
+Reported at undertaking level for public health trusts (HF), at enterprise level for private ones.
+@@ 215
+Invoiced hourly rates broken down by job category and level of competence.
+@@ 216
+Sample of enterprises with 10 employees or more.
+@@ 217
+Turnover and volume.
+@@ 218
+A sample of undertakings in industry 51.10 Passenger air transport must submit the form
+@@ 219
+There are 4 publications a year, February, May, August and October, with a submission deadline about 6 weeks before the publication date.
+@@ 220
+Prices of one or more storage services.
+@@ 221
+The savings banks and commercial banks that have the largest market shares in currency trading/trading in financial instruments.
+@@ 222
+Income and expenses in connection with the export and import of services, and purchase and sale of goods outside Norway.
+@@ 223
+Sample of undertakings
+@@ 224
+All foreign life insurance branches with activity in Norway, except those that submit to the FORT survey. Org. form: NUF
+@@ 225
+Prices of payments to and from abroad
+@@ 226
+A sample of commercial banks and savings banks
+@@ 227
+Emissions, noise, safety
+Accounting information
+@@ 228
+All foreign non-life insurance branches with activity in Norway, except those that submit to the FORT survey. Org. form: NUF
+@@ 229
+Charitable organisations that engage a private individual for work assignments where the wage costs are not part of business activity
+@@ 230
+Commercial banks and savings banks
+@@ 231
+Regulations on the implementation of the duty to provide information under § 5-3 of the Central Bank Act
+@@ 232
+A sample of Norwegian undertakings that directly or indirectly have at least a 20% ownership interest in a foreign company or entity
+@@ 233
+Collection of data on foreign direct investment. The respondent must send a form for each transaction, hence the code Event
+@@ 234
+Number of cards issued, divided by contact technology, areas of use and method of settlement
+@@ 235
+Commercial banks and savings banks, financing activity
+@@ 236
+Number of transactions and turnover with cards, broken down geographically and by merchant category codes
+@@ 237
+Operators with a licence from the Financial Supervisory Authority of Norway (FT) as banks, finance companies or payment institutions and that have a direct licence from an international card company as issuers or acquirers.
+@@ 238
+Number of merchants/petrol stations and terminals at the petrol stations. Number of fuel cards.
+@@ 239
+Registered use of cards - number of transactions and turnover - in the oil companies' payment terminals.
+@@ 240
+Customer registers with information on the type of waste collected, quantity and treatment.
+@@ 241
+Customer register in csv (Excel) format
+@@ 242
+Sample of establishments
+@@ 243
+The population for the survey covers undertakings with at least 10 persons employed. For organisational forms such as ENK, DA, ANS, the owners of these types of undertaking are counted as persons employed.
+@@ 244
+The 2021 survey was sent out via Altinn on 25 February 2021
+@@ 245
+Domestic entities that issue bonds and short-term paper abroad.
+@@ 246
+Applies to all enterprises that are located in Svalbard.
+@@ 247
+For approval of a new system, or a change to an existing system, for registration of persons.
+@@ 248
+Regulations on passenger registration on ships
+@@ 249
+Regulations on trading areas for cargo ships in NIS
+@@ 250
+Used by the shipowner before a vessel subject to host State control is put into operation.
+@@ 251
+Shipping companies for passenger ships, cargo ships, fishing vessels.
+@@ 252
+Used by the shipowner to give notice that the building process for a vessel has started.
+@@ 253
+The form is used for incidents and accidents at sea.
+@@ 254
+Regulations on the duty to notify and report at sea
+@@ 255
+Shipping companies for cargo ships, fishing vessels
+@@ 256
+Self-check form that the shipping company shall send to the Norwegian Maritime Authority ahead of an inspection for an oil pollution prevention certificate.
+@@ 257
+Self-check form that the shipping company shall fill in for vessels that operate under FOR-2009-11-24-1400 Regulations on the operation of vessels carrying 12 or fewer passengers etc. Shall be kept on board for inspection.
+@@ 258
+The 12-pax Regulations
+@@ 259
+Collection of the price of one or more typical services.
+@@ 260
+Sample of undertakings in the industry.
+@@ 261
+Permit to acquire the listed types of explosives
+@@ 262
+Drilling and geological information
+@@ 263
+Daily during drilling and well activity
+@@ 264
+Sample of undertakings with more than 4 employees
+@@ 265
+Certificate of good conduct; in some cases, risk assessments must be enclosed
+@@ 266
+Permission to store explosives
+@@ 267
+Certificate of good conduct in addition to risk analyses and information on production methods and storage.
+@@ 268
+All enterprises that are to produce (manufacture) explosives.
+@@ 269
+Permit to produce an explosive product.
+@@ 270
+Number of flights and number of passengers
+@@ 271
+10 days after the end of the month.
+@@ 272
+Reply deadline about three weeks after the end of the middle month of the quarter.
+@@ 273
+Hours worked by own employees and hired workers
+@@ 274
+Hours worked, own employees and hired workers
+@@ 275
+Information on the use of vehicles that have been drawn for the survey.
+@@ 276
+Owners of vans, combined vehicles and lorries with a permitted payload under 3500 kg.
+@@ 277
+Data collection for 2018 has ended. No new survey is planned for now, but it is assumed to be every 5 years.
+@@ 278
+Information on affiliation with an approved occupational health service, information on and requirements for enclosed documentation of health checks carried out, training completed for the employees concerned, and work instructions with a description of protective measures.
+Information on previous experience of asbestos work, what type of work the enterprise is applying for a permit for, work instructions, type of work to be carried out, how the work will be organised and led, confirmation of completed training and health examinations. Where relevant, a statement from the safety service and the occupational health service.
+@@ 279
+Instructions for the type of work the enterprise is applying for a permit for, a description of how the enterprise will organise and lead the work, and, where relevant, a statement from the safety representative and the occupational health service.
+@@ 280
+All enterprises that have employees who are to carry out demolition, repair or maintenance work on material containing asbestos must apply for a permit for such work from the Norwegian Labour Inspection Authority. Only those who have such a permit may work with asbestos.
+@@ 281
+All enterprises that are granted a permit to work with asbestos receive a permit that is valid for 3 years. After this period, the enterprise must apply again. All who are granted a permit will be listed in the public register of enterprises with a permit for asbestos work (https://www.arbeidstilsynet.no/godkjenninger/virksomheter-med-tillatelse-asbest/).
+@@ 282
+The Norwegian Labour Inspection Authority shall receive advance notice of temporary building or construction work where the work will last for more than 15 working days or the expected amount of work will exceed 250 person-days. In cases where the building or construction work does not exceed these limits, there is no duty to send in advance notice.
+@@ 283
+Applies to temporary work that will last for more than 15 working days, or work where the expected amount of work will exceed 250 person-days. The advance notice shall be sent to the Norwegian Labour Inspection Authority no later than one week before the work starts.
+@@ 284
+Copy of the application to the municipality with drawings (site plan, floor plan, section, facade and interior drawings), self-declaration with the Norwegian Labour Inspection Authority's pre-accepted solutions, documentation of the employees' participation, documentation of the employer's participation, documentation that the occupational health service has assisted (where there is a duty to have one), any other attachments.
+@@ 285
+All enterprises (developers) that wish to carry out projects that require an application under the Planning and Building Act, where the project shall or probably will be used by an enterprise that falls under the Working Environment Act, must apply for the consent of the Norwegian Labour Inspection Authority. Consent shall be in place before the municipal permit to start work. The application may be sent digitally. Information on digital applications is found on the Norwegian Labour Inspection Authority's website. If the application is not made digitally, it is made using this form.
+@@ 286
+Undertakings with the company form NUF that are not a limited liability company or public limited liability company in their home country must enclose a bank guarantee of at least 30,000 kroner. Other undertakings that are not an AS or ASA must enclose a bank guarantee of at least 30,000 kroner.
+Undertakings with the company form NUF that are not a limited liability company or public limited liability company in their home country must
+enclose documentation of their registration.
+@@ 287
+All enterprises whose purpose is to hire out labour in Norway shall be registered as a staffing agency with the Norwegian Labour Inspection Authority. It is forbidden to buy staffing services from enterprises that are not listed in this register. All registered staffing agencies will be listed in the public register of staffing agencies.
+@@ 288
+Regulations on public approval of staffing agencies
+@@ 289
+Information on invoiced kWh and metering points
+@@ 290
+For companies with an area licence that charge tariffs for the withdrawal of electrical energy from the distribution grid
+@@ 291
+The undertaking's business plan and budget.
+@@ 292
+Owners of the undertaking. Police certificate. The undertaking's business plan and budget.
+@@ 293
+The application must be sent in before estate agency or debt collection activity starts.
+@@ 294
+Information on the employees' experience, qualifications and good conduct
+@@ 295
+persons who are to be assessed for suitability as an owner, manager, board member etc. in a bank, payment institution, e-money institution, finance company, credit institution, insurance undertaking, pension undertaking and holding undertaking in a financial group
+@@ 296
+Undertakings that are granted a permit gain rights to offer services in accordance with the licence/permit given.
+@@ 297
+minutes of the general meeting
+@@ 298
+Application for approval of articles of association and amendments to articles of association
+@@ 299
+Contact the Financial Supervisory Authority of Norway about requirements
+@@ 300
+new outsourcing agreements
+@@ 301
+The target group is owners of enterprises and installations that are subject to direct supervision by the central supervisory authority (DSB).
+The data collected are linked to one defined installation. An owner may have several defined installations that are subject to supervision.
+Examples of "installation": grid company, power company, industrial enterprise, ship, marine equipment, fish farm, offshore installation.
+@@ 302
+Scale of fees for power current installations
+@@ 303
+The registration shall contain information on
+a) the name, address and organisation number of the party with a duty to register
+b) work tasks that the party with a duty to register offers
+c) types of installation and equipment that the party with a duty to register works on
+d) the name and national identity number of the person who exercises the professional responsibility for the work
+e) references to documented qualifications of the person who exercises the professional responsibility for the work
+f) the number of employees who work on electrical tasks.
+@@ 304
+Anyone who offers to carry out or carries out work connected with electrical installations and repair of electrical equipment shall be registered as an undertaking in the Register of Electrical Enterprises. The duty to register also applies to all sub-entities of an undertaking that carry out work connected with electrical installations and repair of electrical equipment.

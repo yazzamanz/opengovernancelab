@@ -1,0 +1,798 @@
+@@ 0
+The losses from a major event come in any case. We only get the gains in full if the country has prepared. Each choice in the game that prepares the country counts equally here.
+@@ 1
+Event: robots that can do most things
+@@ 2
+The figures apply when the robots have spread fully. We only count the work robots can do according to McKinsey's estimate, not that they become as good as humans at everything.
+@@ 3
+Event: a personal AI teacher for everyone
+@@ 4
+The effect on the pupils only comes when they are in work. Adults who learn something new have an effect straight away.
+@@ 5
+The state's income from oil and gas from 2028
+@@ 6
+A simple rule that matches 2025 and 2026 to within six per cent. 2026 and 2027 use the estimate and the adopted budget. A choice to explore more only has an effect once the field has been developed.
+@@ 7
+AI and digital tools in hospitals and in care
+@@ 8
+What they free up varies from nothing to double what has been chosen. The Office of the Auditor General found in 2026 that almost all municipalities have adopted welfare technology, but have realised gains only to a small extent.
+@@ 9
+AI in schools
+@@ 10
+Pupils with an open chat model did 17 per cent worse when it was taken away. A tutor with safeguards avoided most of this. In a quarter of the futures, AI therefore does harm.
+@@ 11
+AI in office work in the public sector
+@@ 12
+The figures apply to case officers, advisers and office staff in the state, the municipalities, the counties and the hospitals. Managers are not included. In 2025 only three per cent of state enterprises said that digital tools had to a large extent led to fewer employees.
+@@ 13
+Power and new industry
+@@ 14
+New industry provides value and exports for the power it uses. If there is a shortage of power in a normal year, it must be bought from other countries. New power on land costs roughly what it can be sold for. Offshore wind costs more, and the state must pay the rest.
+@@ 15
+The points for the five goals
+@@ 16
+How much each thing counts in a goal is a choice and not a figure anyone has measured. For the basic needs, the weakest need counts for half, because a guarantee is no better than its weakest link.
+@@ 17
+Food and crops
+@@ 18
+Bad grain years give less Norwegian food, and get worse when it is warmer. The first value is set from the drought in 2018.
+@@ 19
+Norwegian, open AI
+@@ 20
+It can make the tools better and cheaper for all municipalities. No measurement has been found. Open models were around four months behind the best closed ones in 2026, and Switzerland has built a completely open model.
+@@ 21
+More people moving here than in the main path
+@@ 22
+Fewer are in work at the start, and more public buildings and roads are needed. How many are in work differs greatly between groups.
+@@ 23
+The public sector's purchases of IT
+@@ 24
+The state bought for 21.9 billion in 2025, and the municipalities for over 12 in 2023.
+@@ 25
+Need for health and care at each age
+@@ 26
+Set so that the need grows by 37 per cent from 2019 to 2040, as in the estimate the report refers to.
+@@ 27
+Pensions grow a little more slowly than wages, and each new group draws a little less. Later retirement puts more people in work, but gives only slightly lower payments, because the pension is higher when it is drawn later.
+@@ 28
+In Japanese nursing homes with robots there were more employees, not fewer, so here robots make it easier to recruit and keep people, up to a ceiling. In industry the effect is set at a quarter of what has been measured in 17 countries.
+@@ 29
+Damage from weather
+@@ 30
+Each degree brings more damage, and there is more to damage as we get richer. The public sector pays as much as the insurance does.
+@@ 31
+Tax and work
+@@ 32
+Higher tax makes some people work less. How much is disputed.
+@@ 33
+Good luck and bad luck
+@@ 34
+In each future, oil, the fund, weather and fish fluctuate. Weather and year classes are drawn from real years. How much the rest fluctuates is calculated from past years.
+@@ 35
+Others respond with the same average tariff on our goods. How much trade falls has been measured in several studies. What it costs the country has not been tested against a Norwegian figure.
+@@ 36
+Cutting emissions
+@@ 37
+The first cuts are the cheapest. It becomes more expensive when it goes fast, and when there is little left. Only cuts beyond today's pace cost anything here, because the rest has already been adopted. The cost comes every year, not only in the year the cut is made.
+@@ 38
+The reader can change this. Three per cent is what the fiscal rule expects the fund to yield. The oil price from 2029 is close to Statistics Norway's latest estimate for that year.
+@@ 39
+Ready-made worlds to choose from
+@@ 40
+Each button under «The world outside Norway» moves one or two scales. How far it moves them has been chosen to show what happens when the world changes a lot. It is not a prediction.
+@@ 41
+The fishing pressure is 0.40 when the spawning stock is above the precautionary level, and rises evenly to 0.60 between two and three times the level. Below the level it falls in step with the stock.
+@@ 42
+Cod in the Barents Sea
+@@ 43
+The International Council for the Exploration of the Sea (ICES)
+@@ 44
+The International Council for the Exploration of the Sea (ICES), copy at the Faroe Marine Research Institute
+@@ 45
+The fishing pressure is 0.14 when the spawning stock is above the precautionary level. Below the level it falls evenly to 0.05 at the critical limit, and is 0.05 below that limit too.
+@@ 46
+Norwegian spring-spawning herring
+@@ 47
+Sickness benefit, disability benefit and parental benefit
+@@ 48
+Hospitals and health
+@@ 49
+Defence and support for Ukraine
+@@ 50
+Schools, studies and kindergartens
+@@ 51
+Roads and railways
+@@ 52
+Oil and gas, into the oil fund
+@@ 53
+Interest and dividends
+@@ 54
+Tax from people
+@@ 55
+Tax from companies
+@@ 56
+Excise duties and customs duties
+@@ 57
+Cuts emissions and builds power early, raises taxes little by little and lets people stay in work longer. Uses AI, robots and open systems throughout the period, but never as much as the game allows. Oil is phased down from 2038.
+@@ 58
+The AI Claude, using its judgement
+@@ 59
+Takes a lot of everything that works in the model: digital tools, later retirement, protection and cuts in emissions. The program was written by AI and has tried over ten thousand changes. It finds what gives the most points in the game, not what is best for the country. We have barred it from changing immigration, and the state budget must balance in 2060.
+@@ 60
+The search program, when all five goals count equally
+@@ 61
+Holds on to oil longer, makes imported food more expensive to get more food from Norwegian farms, and cuts taxes. The program was written by AI and has tried over ten thousand changes. It finds what gives the most points in the game, not what is best for the country. We have barred it from changing immigration, and the state budget must balance in 2060.
+@@ 62
+The search program, when the basic needs count most
+@@ 63
+Does not explore for new oil in the first years, and then continues as expected. Cuts emissions as fast as the game allows. Builds little new power, and fishes much less than the advice. The program was written by AI and has tried over ten thousand changes. It finds what gives the most points in the game, not what is best for the country. We have barred it from changing immigration, and the state budget must balance in 2060.
+@@ 64
+The search program, when climate and nature count most
+@@ 65
+For: This may free up the most work. Against: No one knows whether it will. In Sweden, AI cut much of the reading of breast images, while a Norwegian hospital saved no time for the radiologists.
+@@ 66
+AI and robots, built openly in Norway
+@@ 67
+Who will do the work in health and care?
+@@ 68
+For: It brings both more hands and more tax. Against: It hits hardest those who have heavy work or poor health.
+@@ 69
+More people stay in work longer
+@@ 70
+For: Most of those who come are of working age. Against: They need housing and services from day one, and fewer of them are in work in the first years.
+@@ 71
+More people come here to work
+@@ 72
+For: The money is certain, and the Storting can decide it itself every year. Against: Each family has less to live on, and some will work a little less.
+@@ 73
+Higher taxes
+@@ 74
+How is the state budget to balance?
+@@ 75
+For: It gives the state more to save. Against: A new field takes many years, the price may fall, and emissions go up.
+@@ 76
+Explore for more oil and gas
+@@ 77
+For: Fewer hours go on paperwork. Against: It costs money first, and the IT bill grows. If work is not really saved, it becomes more expensive than today.
+@@ 78
+Automate public offices on shared, open systems
+@@ 79
+For: Norway gets closer to the targets in the Climate Change Act. Against: Each new cut costs more than the last, and it requires power that has not been built yet.
+@@ 80
+Cut twice as fast
+@@ 81
+How fast should emissions come down?
+@@ 82
+For: The electricity is then there when the cars, the ferries and the factories need it. Against: Wind turbines and dams take up nature, and the cuts come later.
+@@ 83
+Build more power first, then cut
+@@ 84
+For: Emissions from the continental shelf fall faster than otherwise. Against: The state has less to save, and people who make their living from oil must find other work.
+@@ 85
+Cheap and clean energy
+@@ 86
+What if there is a breakthrough that makes clean energy much cheaper all over the world?
+@@ 87
+People and businesses that use electricity. The climate. Countries without oil and hydropower.
+@@ 88
+The oil fund, because oil becomes cheap. Municipalities and the state, which own the hydropower. Those who work on the continental shelf.
+@@ 89
+Should we set aside more of the oil money before the price falls?
+@@ 90
+Where should new power be allowed to stand?
+@@ 91
+What will we live on when our neighbours also have cheap power?
+@@ 92
+New hydropower, onshore wind power and solar power cost about 50 øre per kWh, and nuclear power 194 øre, NVE calculates.
+@@ 93
+NVE: Updated energy costs for different types of power production (press release at NTB)
+@@ 94
+The USA aims to cut the price of heat from deep underground by 90 per cent by 2035, to 45 dollars per MWh.
+@@ 95
+AI handles the cases, people supervise
+@@ 96
+What if most of the case processing in the public sector can be done by AI, with people checking?
+@@ 97
+Those who are waiting for an answer, and those who do not know what they are entitled to. The budget, if the money is realised.
+@@ 98
+Employees who do routine work. Those who get the wrong answer, if the complaint does not reach a human being.
+@@ 99
+Which cases should a human being always decide?
+@@ 100
+Who answers for it when the AI gets it wrong?
+@@ 101
+Should the time be used for more services or for using fewer people?
+@@ 102
+The British state handles 143 million complex routine cases a year. Researchers believe that 84 per cent of them are easy to automate.
+@@ 103
+The Alan Turing Institute: AI for bureaucratic productivity
+@@ 104
+McKinsey believes that AI agents can do 44 per cent of the working hours in the USA.
+@@ 105
+What if AI finds medicines for the diseases we get when we grow old? You choose whether they are open to all or patented.
+@@ 106
+Those who get well, and those who care for them. Countries that cannot afford expensive medicines, if they are open.
+@@ 107
+Companies that live off patents, if the medicines are open. The pension system, because people live longer.
+@@ 108
+Who will pay for the trials when no one has a patent?
+@@ 109
+Should Norwegian health data be used to find the medicines, and what should we get in return?
+@@ 110
+When should the retirement age go up?
+@@ 111
+An AI cannot be named as the inventor of a patent in Europe. A human being who has used AI can. Medicines from AI therefore do not become open by themselves. Someone must choose it.
+@@ 112
+The European Patent Organisation: Press release on J 8/20 and J 9/20
+@@ 113
+When a patent expires, the state cuts the price by 59 or 81 per cent at the second step.
+@@ 114
+The Norwegian Medical Products Agency: Consultation paper on the stepped price model
+@@ 115
+Prices and interest rates rise sharply
+@@ 116
+What if prices rise fast, and Norges Bank raises the interest rate?
+@@ 117
+Those who have money in the bank and little debt.
+@@ 118
+Young families with large loans. Those who rent their home. Businesses that are going to build something new.
+@@ 119
+Who should get help when loans become expensive?
+@@ 120
+Should the state spend less money so that the interest rate can be lowered sooner?
+@@ 121
+Norges Bank's target is for prices to rise by 2 per cent a year.
+@@ 122
+The policy rate is 4.5 per cent after the meeting in December 2026.
+@@ 123
+Cheap robots that can do most things
+@@ 124
+What if robots that resemble humans become cheap and can do much of what we do, including in care of the elderly?
+@@ 125
+Older people who get help when they need it, and employees who are spared heavy lifting. Those who own the robots.
+@@ 126
+Those who have the work the robots can do. Older people, if the robot comes instead of people and not in addition.
+@@ 127
+What should always be done by a human being in care?
+@@ 128
+Who should own the robots and the data they collect?
+@@ 129
+How should the gains be shared?
+@@ 130
+Such a robot cost about 200,000 dollars in rich countries in 2024. Morgan Stanley expects 50,000 dollars in 2050.
+@@ 131
+Bank of America expects the parts in a Chinese robot to go from 35,000 dollars in 2025 to under 17,000 in 2030.
+@@ 132
+Fortune: Bank of America on humanoid robots
+@@ 133
+Every pupil and every adult gets their own AI teacher
+@@ 134
+What if everyone gets teaching made for them, throughout their lives?
+@@ 135
+Pupils who are falling behind, and those who are bored. Adults who have to change occupation.
+@@ 136
+Pupils who let AI do the thinking. Those who need a human being the most, if AI comes instead of the teacher.
+@@ 137
+What should the teacher do when AI can explain everything?
+@@ 138
+Who should own the data on how children learn?
+@@ 139
+Should adults have a right to new training in mid-life?
+@@ 140
+A trial in Nigeria with AI as a tutor after school hours gave better results in English.
+@@ 141
+Pupils who were given an ordinary chat model did 17 per cent worse when it was taken away. A tutor with safeguards avoided most of this.
+@@ 142
+Trial with almost a thousand pupils
+@@ 143
+Which rules must be changed so that factory-made housing units can be approved once and put up easily?
+@@ 144
+Ready-made housing units that are approved once
+@@ 145
+Requirements for products for construction works
+@@ 146
+The Ministry may issue regulations on technical specifications and on approval and control systems that shall be used as the basis for documentation and supervision
+@@ 147
+The Ministry may issue regulations on approval of series-produced housing units. An approved housing unit shall be regarded as complying with the technical requirements covered by the approval, in all municipalities. The regulations shall lay down what is to be tested, which climatic conditions the approval applies to, who grants approval, how long the approval lasts, control of production, the supplier's duty to rectify defects and when the approval may be withdrawn. The approval does not cover siting, building ground, road, water, wastewater or the relationship to plans.
+@@ 148
+The manufacturer gets one answer that applies throughout the country, and the control is moved to the factory.
+@@ 149
+Power is moved from the individual building case to one body. If it gets something wrong, the error affects many homes.
+@@ 150
+The section allows the Ministry to create approvals for products that are to go into a construction work. It does not say that a whole housing unit can be approved in this way.
+@@ 151
+That what is built into a house is safe and does what it is supposed to do.
+@@ 152
+Documentation of compliance with requirements. General
+@@ 153
+It shall be documented that the requirements in the regulations are met in the completed construction work.
+@@ 154
+(4) An approval under the Planning and Building Act § 29-7 third paragraph is sufficient documentation for the requirements covered by the approval.
+@@ 155
+The paperwork is done once for each type, not for each house.
+@@ 156
+Damage during transport and assembly is not picked up by an approval of the type.
+@@ 157
+The requirement applies to each completed construction work. Two identical housing units must therefore be documented separately.
+@@ 158
+That someone can show that the house is safe, even many years later.
+@@ 159
+Mandatory requirements for independent control
+@@ 160
+Independent control in accordance with § 14-6 shall be carried out of moisture protection in the construction, where subject to application, of wet rooms in dwellings
+@@ 161
+For a housing unit that is approved under the Planning and Building Act § 29-7 third paragraph, the control under the first paragraph may be carried out in the factory for what has been completed there. Work carried out on the site shall be controlled under the first paragraph.
+@@ 162
+The bathroom is checked while the walls are open.
+@@ 163
+The controller must be independent of the factory, also when it is located in another country.
+@@ 164
+The control takes place at each house. Housing units of up to 30 square metres are already exempt. A finished bathroom from a factory is difficult to check afterwards.
+@@ 165
+Against damp, rot and draughts, which often only become visible after several years.
+@@ 166
+To ensure that every project has a proper and intended lifetime, particular account shall be taken, in design and execution, of geographical differences and climatic conditions at the site.
+@@ 167
+Can stand. An approval must say which snow, wind and cold it applies to, otherwise it is not worth much in a new place.
+@@ 168
+Life, health and property, and that the house withstands the weather where it stands.
+@@ 169
+Requirements for accessible housing units
+@@ 170
+Housing units in a building without a lift requirement that have all main functions on the building's entrance level shall be accessible on the entrance level
+@@ 171
+Can stand, and should apply to the housing units that are to be guaranteed. Small housing units are exempt today.
+@@ 172
+That people who use a wheelchair or have difficulty walking can live there.
+@@ 173
+Application of the regulations to particular projects
+@@ 174
+with one housing unit on one storey without a basement which does not at any point exceed a height of 4.5 m above the ground and a holiday home with one housing unit shall meet the requirements in
+@@ 175
+Small housing units of up to 30 square metres already have a shorter list of requirements. It shows that the authorities have accepted separate requirements for a separate type of house.
+@@ 176
+A lower, but fixed level for the smallest houses.
+@@ 177
+Minimum level for energy efficiency
+@@ 178
+The following minimum level shall always be met
+@@ 179
+Can stand. The requirements for walls, roofs, windows and airtightness can be measured in the factory.
+@@ 180
+That people can afford to heat their home, and that there is enough electricity for more people.
+@@ 181
+Construction waste and reuse
+@@ 182
+Construction works shall be designed and built in such a way that later dismantling is facilitated
+@@ 183
+Can stand. A housing unit that can be moved and taken apart fits well with this requirement.
+@@ 184
+That houses last, and that the parts can be used again.
+@@ 185
+If a product for construction works may lawfully be marketed in another EEA country, the product shall be accepted for marketing in Norway without new testing or control.
+@@ 186
+Helps for products that are already sold lawfully in an EEA country. If the housing unit comes directly from a country outside the EEA, the rule offers no shortcut.
+@@ 187
+Free trade in construction products in the EEA.
+@@ 188
+The manufacturer, the manufacturer's representative, the importer and the distributor shall ensure that essential characteristics of construction products are documented
+@@ 189
+Can stand. Anyone who brings in housing units from abroad must be able to show what the parts in them can withstand.
+@@ 190
+That someone answers for the product, even when the factory is far away.
+@@ 191
+Control. Declaration of conformity. Documentation
+@@ 192
+Anyone who is responsible for the design, execution or alteration of installations shall issue a declaration of conformity with the safety requirements
+@@ 193
+Can stand. The electrical installation is often complete from the factory, and someone must vouch for it under Norwegian requirements before it is put into use.
+@@ 194
+Against fire and electric shock.
+@@ 195
+Requirements for responsible undertakings. Scope and duration of the responsibility
+@@ 196
+The municipality may issue an order for rectification or repair within five years after the certificate of completion has been issued
+@@ 197
+Can stand. AI believes that the supplier of an approved type should answer for defects for longer than this, because the same defect may be found in many homes.
+@@ 198
+That defects are put right by those who caused them.
+@@ 199
+The following projects are exempt from the rules in § 20-3
+@@ 200
+f. erection of a series-produced housing unit that is approved under § 29-7 third paragraph, except groundwork and connection to water and wastewater
+@@ 201
+The application can be decided within three weeks when it complies with the plan, and the owner does not have to pay undertakings to document the house again.
+@@ 202
+The short time limit for such applications also applies when neighbours have objections. The Act must say clearly who answers for the interface between house and ground.
+@@ 203
+The person who is going to live there can today be responsible for the application themselves only for small projects on built-up property, for buildings that stand for a short time, or when the municipality accepts it.
+@@ 204
+That those who build without an undertaking only do what is simple enough.
+@@ 205
+In its case processing, the municipality shall rely on the information from the project owner or the responsible undertaking that the project meets technical requirements.
+@@ 206
+Already makes it possible to build on a common approval. AI therefore sees no need to amend it.
+@@ 207
+That the municipality spends its time on what it does best, and that the responsibility lies with the one who builds.
+@@ 208
+If the municipality has not decided the application by the expiry of the time limit, the permit is deemed to have been granted.
+@@ 209
+Makes quick answers possible when the housing unit complies with the plan. If an exemption from the plan must be applied for, the time limit is longer.
+@@ 210
+That people get an answer in time.
+@@ 211
+Minor projects on built-up property
+@@ 212
+Detached residential building of up to 30 m2 usable floor area (BRA) with one housing unit on one storey without a basement
+@@ 213
+Small housing units can already be put up by the owner, but only on a property that is already built on.
+@@ 214
+That only simple projects are spared the requirement for undertakings.
+@@ 215
+Legal effect of a zoning plan
+@@ 216
+binding on new projects
+@@ 217
+Can stand. But an approved housing unit cannot be put up where the plan says no. Many applications for small houses concerned exemptions from the plan.
+@@ 218
+That the residents and the neighbours know what can be built, and have had their say.
+@@ 219
+Provisions in a zoning plan
+@@ 220
+the number of dwellings in an area, maximum and minimum dwelling size
+@@ 221
+The municipality can already allow small housing units in separate areas. Ready-made plan provisions that the municipalities can choose from may make it easier.
+@@ 222
+Neighbourhoods, outdoor spaces and community.
+@@ 223
+The advantages of granting an exemption shall be clearly greater than the disadvantages.
+@@ 224
+Can stand. If many housing units are to be put up, the municipality should amend the plan and not grant exemptions one at a time.
+@@ 225
+Building ground, environmental conditions, etc.
+@@ 226
+Land may only be built on, or property created or altered, if there is sufficient safety against danger or significant inconvenience as a result of natural or environmental conditions.
+@@ 227
+Must stand. No approval of the house can say whether the site is safe.
+@@ 228
+People against landslides, floods and contaminated ground.
+@@ 229
+In a building with rooms for permanent occupancy, the annual mean value for radon concentration shall not exceed
+@@ 230
+Can stand. The barrier can be built in at the factory, but the ground differs from site to site.
+@@ 231
+Those who live there, against radon from the ground.
+@@ 232
+A building may not be erected or taken into use for occupation by people or animals unless there is adequate access to hygienically safe and sufficient drinking water, as well as water for firefighting.
+@@ 233
+Must stand. Much of the cost outside the factory lies here. The municipality can save time by preparing sites for many housing units at once.
+@@ 234
+Clean water and water to put out fires.
+@@ 235
+the disposal of wastewater shall be secured and in accordance with the Pollution Control Act
+@@ 236
+Must stand. The municipality can accept another arrangement when connection becomes disproportionately expensive.
+@@ 237
+Health and water in nature.
+@@ 238
+Can stand. In practice it decides how quickly a new development area can be taken into use.
+@@ 239
+That there are roads, water and wastewater before people move in.
+@@ 240
+Before an application is submitted, neighbours and neighbours opposite shall be notified by the applicant
+@@ 241
+Can stand. When a detailed plan has been out for consultation, there is already an exemption from a new notification.
+@@ 242
+The neighbours' right to speak up.
+@@ 243
+in the municipality's judgement possesses good visual qualities both in itself and in relation to its function and its built and natural surroundings and siting
+@@ 244
+Can stand, but gives the municipality the right to say no to an approved housing unit because of its appearance. A few façades that have been cleared in advance may help.
+@@ 245
+That new houses fit in where they stand.
+@@ 246
+Temporary buildings, structures or installations
+@@ 247
+The Ministry may issue regulations on requirements for temporary buildings, structures and installations.
+@@ 248
+Makes short trials possible. AI believes it is the wrong route for permanent homes, because temporary buildings have fewer requirements.
+@@ 249
+The surroundings against temporary buildings that remain standing.
+@@ 250
+Documentation for the operating phase
+@@ 251
+The documentation shall provide a basis for how the start-up, management, operation and maintenance of the construction work, technical installations and facilities are to be carried out in a satisfactory manner.
+@@ 252
+Can stand. The same guide can be used for all housing units of the same type.
+@@ 253
+That the person who owns the house can take care of it.
+@@ 254
+Supervision of products for construction works
+@@ 255
+The supervisory authority may also prohibit the use of and issue orders to recall such products from the market
+@@ 256
+Products can already be recalled. AI believes the framework should have the same possibility for a whole housing unit, so that the residents have the defect put right without having to move.
+@@ 257
+Data protection by design and by default
+@@ 258
+implement appropriate technical and organisational measures, e.g. pseudonymisation
+@@ 259
+Must stand. Sensors and AI in the housing unit should work locally, collect as little as possible and be possible to switch off.
+@@ 260
+Privacy in one's own home.
+@@ 261
+Responsibility for organisation and planning
+@@ 262
+The municipality shall have an overview of the need for both ordinary and adapted housing for people who are disadvantaged in the housing market.
+@@ 263
+Provides a place to start: The overview shows who needs a housing unit first. The Act imposes a duty to assist, but gives no guarantee of a home.
+@@ 264
+That those who are unable to find housing themselves are seen.
+@@ 265
+may not be adopted until three months after the date on which the EFTA Surveillance Authority receives notification
+@@ 266
+Must be followed when the requirements for the housing units are to become regulations. Allow for the waiting time in the plan.
+@@ 267
+That new requirements in one country do not shut out goods from others.
+@@ 268
+Statistics Norway 09174 (hours worked and full-time equivalents by industry) and 05803 (population, average of 1 January in two years). Hours of paid work per inhabitant per week.
+@@ 269
+Administration of brokering
+@@ 270
+Used to configure Broker resources
+@@ 271
+Administer organisational affiliation in Ansattporten
+@@ 272
+This gives access to configure which groups, domains and e-mail addresses can represent the enterprise in Ansattporten through EntraID.
+@@ 273
+Data.norge.no: Read access to the registration solution
+@@ 274
+With the registration solution, enterprises can document their descriptions and make them available on data.norge.no. Users with read access can see the enterprise's registered descriptions in the solution. Data.norge.no is Norway's national portal for sharing data. It gives an overview of both open and access-restricted data, and shows what kind of data enterprises offer. This makes it easier to see how we can share and understand data in a common way.
+@@ 275
+Data.norge.no: Write access to the registration and harvesting solution
+@@ 276
+With the registration and harvesting solution, enterprises can document their descriptions and make them available on data.norge.no. Users with write access can register, change and update descriptions in these solutions. Data.norge.no is Norway's national portal for sharing data. It gives an overview of both open and access-restricted data, and shows what kind of data enterprises offer. It makes it easier to see how we can share and understand data in a common way.
+@@ 277
+Data.norge.no: Enterprise administrator access to the registration and harvesting solution
+@@ 278
+With the registration and harvesting solution, enterprises can document their descriptions and make them available on data.norge.no. Access as enterprise administrator gives more rights than if you only have write access. Among other things, you get access to more administrative functions in the registration and harvesting solution. Data.norge.no is Norway's national portal for sharing data. It gives an overview of both open and access-restricted data, and shows what kind of data enterprises offer. It makes it easier to see how we can share and understand data in a common way.
+@@ 279
+MinID-i-skolen
+@@ 280
+Gives access to MOTS for a head teacher with the role “Main administrator” at the school concerned
+@@ 281
+Gives access to Min side in Samarbeidsportalen. «Access» is required to log in to the solution, and gives the right to see which products the organisation has activated, see information registered about the organisation, and see and submit support cases and the like.
+@@ 282
+Self-service for APIs in ID-porten/Maskinporten
+@@ 283
+The service gives access to administer scopes in Digdir's self-service on Samarbeidsportalen in the test AND production environments.
+@@ 284
+Self-service for clients in ID-porten/Maskinporten
+@@ 285
+The service gives access to administer clients in the self-service solution on Samarbeidsportalen. sjolvbetjening.samarbeid.digdir.no sjolvbetjening.test.samarbeid.digdir.no
+@@ 286
+Self-service for suppliers in ID-porten/Maskinporten
+@@ 287
+The service gives access to administer clients in ID-porten on behalf of other enterprises.
+@@ 288
+Enterprise administration in eInnsyn
+@@ 289
+This service is the administration portal for public enterprises that use eInnsyn. Once logged in, administrators can manage the enterprise's technical and organisational set-up. Key functions include generating API keys for secure data integration, maintaining the enterprise hierarchy to ensure correct indexing, and administering contact points for access requests.
+@@ 290
+The user portal for central approval
+@@ 291
+Central approval of undertakings is a voluntary scheme that describes professional competence, quality assurance routines and that the undertaking has paid taxes and duties. In the user portal you can apply for central approval, appeal against decisions, respond to supervision, download the approval mark for websites and print, and update invoicing and contact information.
+@@ 292
+This is the external service portal for the National Installation Register (Nireg).
+@@ 293
+DFØ Accounting – System integration
+@@ 294
+Gives an external system access to DFØ's APIs for accounting. The access applies only to API areas for which the system has a Maskinporten scope, and is further limited through the system user's access profile at DFØ.
+@@ 295
+DSB - Access to the DLE portal
+@@ 296
+The DLE portal is a digital tool for all information about electrical enterprises in Norway. This digital platform gives a comprehensive overview of supervision history, professionally responsible persons and other relevant information for each enterprise. The DLE portal is a tool that makes supervision work more efficient and contributes to increased electrical safety in the country.
+@@ 297
+DSB - Access to FAST
+@@ 298
+FAST is a digital platform that gives an overview of facilities that handle either hazardous substances, explosives, or both. The platform gives detailed information about which substances and explosives are stored, previous incidents and results from supervision.
+@@ 299
+DSB - Access to Nødnett Operating Status
+@@ 300
+Nødnett Operating Status gives information about loss of coverage in Nødnett. It can help you to plan for and handle various incidents.
+@@ 301
+DSB - Access to explosives applications for enterprises
+@@ 302
+This service is a digital portal used to submit and administer applications and notifications connected with the enterprise's handling of explosives. The portal serves as a link between the enterprise and DSB, and makes it possible to document professional competence, storage capacity and occupational need in a secure manner. Through the solution you can upload necessary attachments such as police certificates and other certificates, follow the status of submitted cases, and receive decisions and feedback directly in the system. This ensures a clear and safe process so that explosives are handled in line with the rules.
+@@ 303
+DSB – Access to ELVIS
+@@ 304
+ELVIS is a case processing system for the Register of Electrical Enterprises. Users of ELVIS are enterprises responsible for supervision (DSB and DLE).
+@@ 305
+Enova support offers for consumers
+@@ 306
+Service for applying for support for energy-efficient measures in Enova's consumer solution.
+@@ 307
+Reporting of energy audits
+@@ 308
+Undertakings that carry on economic activity in Norway and that on average use more than 2.5 GWh of energy each year are required to carry out an energy audit every 4th year and to document this by reporting here. The energy audit shall give the enterprise an overview of its own energy use, and identify opportunities for improving energy efficiency. The reporting shall document that the audit has been carried out in line with the requirements of the regulations, and give a summary of the results of the audit.
+@@ 309
+Case officer access for the Aquaculture Register
+@@ 310
+Correction of catches
+@@ 311
+Application that enables the sales organisations to adjust the catch charged against vessels' structural quotas
+@@ 312
+Gives access to register or update a VMS installation on board a vessel in Min side.
+@@ 313
+Processing of operating plans for aquaculture facilities in seawater
+@@ 314
+See biomass and operating plan
+@@ 315
+Gives access to see information on biomass and operating plan in Min side.
+@@ 316
+Submit a price return – the Price Council for Aquaculture
+@@ 317
+Gives access to register and submit a price return to the Price Council for Aquaculture in Min side.
+@@ 318
+Application and reporting portal for aquaculture
+@@ 319
+Case officer rights for Akvakulturportalen
+@@ 320
+Self-service for insight into motorists' own customer relationships with Fjellinjen.
+@@ 321
+The authorisation gives access to act on behalf of a health trust in Fristbruddportalen
+@@ 322
+Fristbruddportalen - Supplier
+@@ 323
+The authorisation gives access to act on behalf of a supplier in Fristbruddportalen
+@@ 324
+Gives access to the UVReg portal
+@@ 325
+Decision search, blue prescription
+@@ 326
+Blåreseptvedtak is an electronic enquiry service that can be used by employees of pharmacies and surgical appliance shops to find out whether the customer has a decision on individual benefit for medicines or nutritional products on blue prescription or in connection with occupational injury. The service is used when dispensing on blue prescription. Employees with the role of pharmacist (master's degree), pharmacist (bachelor's degree) or pharmacy technician in the Health Personnel Register have access to the service. The general manager must delegate access to the service here in Altinn to employees who do not have one of these roles. The access must be removed when the employee no longer has an official need.
+@@ 327
+Kobo is a digital service for municipal housing.
+@@ 328
+Kobo - Homes and tenants (Altinn 3)
+@@ 329
+Kobo - Cases and persons (Altinn 3)
+@@ 330
+My customer relationship with Husbanken (Altinn 3)
+@@ 331
+My customer relationship gives an overview of the enterprise's loans and grants from Husbanken. You can see details of loans and grants, and change terms if relevant.
+@@ 332
+Application for loans and grants from Husbanken (Altinn 3)
+@@ 333
+In this service, enterprises and municipalities can apply for loans and grants from Husbanken.
+@@ 334
+The service identifies persons in the approved security enterprise who meet the requirements for carrying out security risk analyses and preparing security plans in accordance with the Regulations on security of port facilities and the Regulations on security of ports.
+@@ 335
+The service identifies approved individuals/enterprises connected with the port facility who are authorised to read security risk analyses.
+@@ 336
+Updating of the reindeer husbandry land use map
+@@ 337
+The solution is used when reindeer grazing districts are to make changes to the reindeer husbandry land use map.
+@@ 338
+Sustainable use of plant protection products – earmarked funds
+@@ 339
+You shall use the service to apply for earmarked funds for sustainable use of plant protection products, by agreement with the Norwegian Agriculture Agency. In addition, you shall use the service to request payment of grants during the project period and on final reporting.
+@@ 340
+Compensation after the winding-up of fur farming - the Norwegian Agriculture Agency
+@@ 341
+Undertakings and private individuals that meet the conditions in § 3 of the Act on the prohibition of the keeping of fur animals may claim compensation for losses resulting from the winding-up of the fur farming enterprise.
+@@ 342
+Compensation following an order to destroy plants
+@@ 343
+The scheme is intended to help provide financial compensation to reduce the burden of various control measures against plant pests, animal diseases and infectious agents.
+@@ 344
+Compensation following an order to slaughter livestock
+@@ 345
+Compensation for the costs of measures resulting from radioactivity
+@@ 346
+Compensation may be granted for the costs of measures that have been ordered to reduce the level of radioactivity in grazing animals before slaughter.
+@@ 347
+Compensation for movement restrictions on bees
+@@ 348
+An enterprise that is engaged in honey production and that has been subject to a decision on movement restrictions on production hives is entitled to compensation when this leads to a shortfall in honey production.
+@@ 349
+Compensation for voluntary slaughter of sheep and goats
+@@ 350
+You shall use this service when you are applying for compensation or sending in further documents.
+@@ 351
+Compensation for losses during an ordered stay period
+@@ 352
+The research funds for agriculture and the food industry
+@@ 353
+You shall use the service to apply for funds for studies and preliminary projects. In addition, you can request payment of grants during the project period and on final reporting.
+@@ 354
+Fertiliser register
+@@ 355
+This is the interface for submitting applications and notifications connected with the Regulations on the storage and use of fertiliser (the Fertiliser Register)
+@@ 356
+Approval of a plan for cultivating new land
+@@ 357
+Processing of an application for approval of a plan for cultivating new land is about ensuring that such cultivation takes place in a way that takes account of the natural and cultural landscape, including consideration for biological diversity, cultural monuments and the landscape, while emphasis shall also be placed on ensuring good operational solutions.
+@@ 358
+Approval of reindeer marks
+@@ 359
+The form shall be used to apply for approval of a reindeer mark.
+@@ 360
+Action plan for sustainable use of plant protection products – grants for national projects
+@@ 361
+You shall use the service to apply for grants for national projects that follow up the goals of the action plan for sustainable use of plant protection products. In addition, you shall use the service to request payment of grants during the project period and on final reporting.
+@@ 362
+Reporting of grain data
+@@ 363
+The service can be used by grain traders who are to report «grain data» and by contract seed cleaners and seed grain traders who are to report «seed grain data» to the Norwegian Agriculture Agency.
+@@ 364
+Reporting of concentrated feed sales
+@@ 365
+Those who sell concentrated feed report here.
+@@ 366
+Reporting from egg packing centres
+@@ 367
+The reporting applies to egg packing centres that report directly to the Norwegian Agriculture Agency.
+@@ 368
+Reporting from slaughterhouses
+@@ 369
+The reporting applies to slaughterhouses that report directly to the Norwegian Agriculture Agency.
+@@ 370
+Reporting and grants in connection with the slaughter of reindeer
+@@ 371
+The service can be used by those who are to report and apply for grants in connection with the slaughter of reindeer.
+@@ 372
+The Climate and Environment Programme (KMP) - grants for county-level measures
+@@ 373
+You must use the application form to be able to apply for county-level project funds from the Climate and Environment Programme.
+@@ 374
+The Climate and Environment Programme (KMP) – grants for national projects
+@@ 375
+You must use the application form to be able to apply for grants and request payment for national projects from the Climate and Environment Programme.
+@@ 376
+The Climate and Environment Programme (KMP) – earmarked funds
+@@ 377
+You shall only use this service to apply for earmarked funds from the Climate and Environment Programme, by agreement with the Norwegian Agriculture Agency.
+@@ 378
+Compensation after the winding-up of the keeping of fur animals
+@@ 379
+Undertakings and private individuals that meet the conditions in the Regulations on compensation after the winding-up of the keeping of fur animals, etc. may apply for compensation for non-realisable operating and fixed capital, the number of breeding females and for major expenses on operating assets and fixed assets in the fur farming enterprise.
+@@ 380
+Compensation for loss of production due to MRSA
+@@ 381
+An enterprise that is engaged in pig production and has had MRSA detected and been ordered to slaughter the pig herd is entitled to apply for financial compensation for loss of production.
+@@ 382
+Compensation for demolition and clearing of fur animal houses
+@@ 383
+Undertakings and private individuals that meet the conditions in the Regulations on compensation after the winding-up of the keeping of fur animals, etc. may apply for compensation for demolition and clearing of fur animal houses.
+@@ 384
+Compensation to onion producers affected by the new limit value for cadmium
+@@ 385
+Undertakings that produce onions may apply for compensation if all or part of the onion crop is rejected as a result of the new limit value for cadmium applying from 1 July 2026.
+@@ 386
+Skills development for fur farmers
+@@ 387
+Fur farmers who are entitled to compensation under the Regulations of 27 November 2019 on compensation after the winding-up of the keeping of fur animals may apply for grants for skills development.
+@@ 388
+The quota scheme for milk
+@@ 389
+The service is used to see information and submit applications concerning the quota scheme for milk. The owner of a basic quota can apply to sell, buy or move a basic quota, and to register the use of the basic quota. Milk producers can see their available quota and get an overview of milk deliveries.
+@@ 390
+The purpose of grants for measures in World Heritage areas is to strengthen agriculture in the World Heritage areas.
+@@ 391
+Funds to promote equestrian sport, horse keeping and breeding
+@@ 392
+The service shall be used to apply for grants, request payment and report on the use of the funds. The Norwegian Agriculture Agency usually announces funds once a year.
+@@ 393
+Grants and compensation from the Norwegian Agriculture Agency, including production grants, regional environmental grants and natural damage compensation, are paid to this bank account number.
+@@ 394
+The service is used to submit an application and a request for payment of National facilitation funds.
+@@ 395
+Look-up in the mark register for reindeer husbandry
+@@ 396
+To get information about an individual reindeer mark, you can look it up in the Mearka app on your mobile phone.
+@@ 397
+The price equalisation scheme for milk
+@@ 398
+The participants in the scheme (dairy companies) shall report to the Norwegian Agriculture Agency here.

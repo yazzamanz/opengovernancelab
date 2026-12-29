@@ -1,0 +1,256 @@
+@@ 0 heading
+Chapter I. Scope of the Act. Definitions.
+@@ 1 heading
+Chapter VIII a. Substances that may be used in the illicit manufacture of narcotics
+@@ 2 heading
+Chapter IX. Miscellaneous provisions.
+@@ 3 heading
+Chapter X. Penalties, confiscation and enforced collection.
+@@ 4 heading
+Chapter XI. Commencement. Amendments to other Acts.
+@@ 5 heading
+Chapter I a. Veterinary medicinal products
+@@ 6 heading
+Chapter II. Clinical trials of medicinal products.
+@@ 7 heading
+Chapter III. Requirements for medicinal products. Standards.
+@@ 8 heading
+Chapter IV. Proprietary medicinal products.
+@@ 9 heading
+Chapter V. Manufacture and import of medicinal products.
+@@ 10 heading
+Chapter VI. Wholesale activity, brokering and retail sale of medicinal products
+@@ 11 heading
+Chapter VII. Advertising of medicinal products, etc.
+@@ 12 heading
+Chapter VIII. Narcotics
+@@ 13 § 1
+This Act applies to medicinal products and certain other goods for medical use. Irrespective of § 2 first paragraph, this Act also applies to the substances, drugs, plants, fungi and mixtures that the King has designated as narcotics pursuant to § 22.
+Chapter I a applies to veterinary medicinal products. This nevertheless does not apply to medicinal products as mentioned in the Regulation on veterinary medicinal products Article 2 no. 7 letters a, b and d or to other veterinary medicinal products that do not fall within the scope of the Regulation. The Act and associated regulations apply to these medicinal products, with the exception of the provisions of chapter I a.
+@@ 14 § 2
+In this Act, medicinal products means substances, drugs and preparations that are intended for or are purported to be for use in preventing, curing or alleviating disease, symptoms of disease or pain, affecting physiological functions in humans or animals, or, by internal or external use, detecting disease.
+The King issues further regulations on what shall be regarded as medicinal products. The regulations may lay down that certain substances, drugs or preparations shall always be regarded as medicinal products irrespective of whether they also have another use, and that certain substances, drugs or preparations that fall within the provision in the first paragraph shall nevertheless not be regarded as medicinal products.
+In cases of doubt, the Ministry decides whether a product shall be regarded as a medicinal product under the Act and the regulations.
+The King issues general regulations on the import and sale of medicinal products, including on declaration of contents, on declarations or certificates that shall be given or obtained upon purchase or import, and on precautionary rules that shall be observed upon supply.
+@@ 15 § 2a
+As regards the use of veterinary medicinal products, the Act also applies in areas of jurisdiction established pursuant to the Act of 17 December 1976 no. 91 on the Economic Zone of Norway and on the continental shelf.
+The King may issue regulations providing that the Act and regulations issued under the Act shall apply in whole or in part to Svalbard and Jan Mayen, and may lay down special rules having regard to the local conditions.
+@@ 16 § 2b
+# Implementation of the Regulation on veterinary medicinal products
+The EEA Agreement Annex II chapter XIII on medicinal products no. 22 (Regulation (EU) 2019/6 on veterinary medicinal products (the Regulation on veterinary medicinal products)) applies as law with the adaptations that follow from Annex II, Protocol 1 to the Agreement and the Agreement otherwise.
+The Ministry may issue regulations on amendments to the Regulation in accordance with legal acts that are adopted by the European Commission and incorporated into the EEA Agreement.
+@@ 17 § 2c
+# Application of the other provisions of the Act
+The Act §§ 2 third and fourth paragraphs, 2 a, 3, 8 fifth paragraph, 10 third to fifth paragraphs, 14 fifth paragraph, 16, 17, 18, 25 b, 28, 28 a, 29, 30, 30 a, 30 b, 31 and 32 second paragraph also apply to medicinal products covered by the Regulation on veterinary medicinal products. For medicinal products covered by the Regulation Article 2 no. 6 letter a, the Act §§ 12 and 13 apply in addition.
+@@ 18 § 2d
+# Regulations on veterinary medicinal products
+The Ministry may issue regulations on
+a. the package leaflet being provided in paper format, electronic format or both of these formats, and on the use of a national identification code on the packaging of the medicinal product
+b. registration of the use of medicinal products for food-producing animals in accordance with the Regulation on veterinary medicinal products Article 108 no. 4 and use of veterinary medicinal products in accordance with the Regulation Articles 110 to 114 and 116
+c. prohibition of the manufacture, import, distribution, possession, sale and supply of immunological veterinary medicinal products in accordance with the Regulation on veterinary medicinal products Article 110 no. 1
+d. requirements for animal health personnel's reporting of suspected adverse reactions in accordance with the Regulation on veterinary medicinal products Article 79 no. 2
+e. labelling of homeopathic medicinal products, the granting and refusal of applications for registration of homeopathic medicinal products and for amendment of registration, suspension and revocation of the registration, and on a duty to propose changes to the medicinal product and its documentation
+f. wholesale activity with veterinary medicinal products, including on applications for a permit, case processing, approval and refusal and suspension, revocation and amendment of the permit, on requirements for wholesalers' personnel, premises, storage and handling of veterinary medicinal products and the persons and enterprises to which wholesalers may supply medicinal products
+g. parallel trade in veterinary medicinal products in accordance with the Regulation on veterinary medicinal products Article 102 no. 3
+h. advertising of veterinary medicinal products in accordance with the Regulation on veterinary medicinal products Article 122
+i. implementation and supplementation of the Regulation on veterinary medicinal products
+j. exceptions from requirements concerning
+1. marketing authorisation for medicinal products for certain pet animals and in accordance with the Regulation on veterinary medicinal products Article 110 nos. 2 and 3, Articles 112 to 114 and Article 116
+2. use of the Norwegian language for the summary of product characteristics, labelling and package leaflet for veterinary medicinal products
+3. manufacturing authorisation for the preparation, dividing up or presentation of medicinal products, or for changes in the packaging, when these operations are carried out solely in connection with retail sale to the public
+4. wholesale authorisation for the supply of limited quantities of veterinary medicinal products from one retailer in Norway to another
+The supervisory authority may in special cases grant exceptions from the requirement for a marketing authorisation, provided that this will not conflict with § 2 b.
+@@ 19 § 3
+The King issues regulations on clinical trials of medicinal products on humans and animals. The regulations may, among other things, lay down what shall be regarded as clinical trials of medicinal products, that such trials shall be approved by the authority that the King decides, and the further conditions for approval.
+The Ministry may issue regulations on a fee for processing applications for clinical trials of medicinal products.
+@@ 20 § 4
+A medicinal product shall satisfy specific quality requirements, be effective and, in normal use, not have harmful effects that are disproportionate to the expected effect.
+The King may prohibit the sale of a medicinal product that does not satisfy requirements for quality, safety and efficacy. Before a decision is made, the question shall be submitted to the Board on Proprietary Medicinal Products mentioned in § 11 for its opinion.
+@@ 21 § 5
+The King may by regulations lay down standards for the quality, manufacture, handling and storage, etc. of medicinal products.
+@@ 22 § 6
+The King issues regulations on the pricing of medicinal products.
+It is prohibited to give discounts that have not been fixed at the time of the sale of a medicinal product. The prohibition does not apply to discounts that follow from an agreement between the public authorities and the rights holder of the medicinal product to secure public funding of the medicinal product. The King may by regulations issue supplementary provisions on the prohibition.
+The King may by regulations order pharmacies to supply selected substitutable medicinal products at a stepped price. The Ministry sets the stepped price by taking as its starting point the maximum retail price from pharmacies for the original medicinal product and reducing this price by fixed percentage rates after competition from generic and biosimilar medicinal products has arisen. The King may by regulations order wholesalers of medicinal products to supply medicinal products with a set stepped price to pharmacies at a price which, with the addition of the maximum pharmacy mark-up, is not higher than that pharmacies can sell the medicinal product at the stepped price. The King may by regulations issue further provisions on the pricing, which medicinal products may be given a stepped price, and the duty to supply the medicinal products that are covered.
+The King may by regulations impose on wholesalers a maximum mark-up for the distribution of medicinal products that pharmacies have negotiated directly with a supplier. The Ministry may issue regulations on the maximum wholesale mark-up for the distribution of medicinal products funded by the health trusts, and on the implementation of such distribution.
+The Ministry may by regulations lay down rules on the procedure for approving medicinal products for public reimbursement. In the event of an appeal against a decision on pre-approved reimbursement of a medicinal product under the National Insurance scheme, the appeals body may only review the legality.
+The public authorities and the rights holder of the medicinal product may enter into a reimbursement contract on public funding of a medicinal product. The contract may include provisions that the rights holder of the medicinal product shall in whole or in part refund the public authorities' expenses resulting from the medicinal product being prescribed to more patients than assumed, or provisions that in some other way reduce the public authorities' expenses. The contract shall have rules on how the parties may bring their liability under the contract to an end. The King may by regulations lay down further rules on the use of reimbursement contracts.
+@@ 23 § 8
+The following medicinal products must have a marketing authorisation before they may be sold:
+a. Medicinal products that are manufactured industrially or by the use of an industrial process.
+The Ministry may by regulations issue further rules on which medicinal products shall have a marketing authorisation before they may be sold.
+A marketing authorisation is granted on the basis of an assessment of the quality, safety and efficacy of the preparation.
+Before a marketing authorisation is granted, the preparation's name, prescription status, summary of product characteristics, labelling, packaging, package leaflet and other presentation shall have been approved.
+In the event of an appeal against the refusal of an application for a marketing authorisation, only the legality may be reviewed.
+The Ministry may by regulations issue further rules for the approval of the individual elements of the marketing authorisation.
+@@ 24 § 9
+A marketing authorisation for a medicinal product applies for a period of five years and may be renewed. A marketing authorisation that has been renewed on the basis of an application submitted after 1 July 2006 has unlimited validity. An application for a renewed marketing authorisation must be received at least six months before the expiry of the marketing authorisation. A temporary marketing authorisation may be granted for a shorter period.
+When there are special grounds, the marketing authorisation may be made conditional on the preparation only being for use by certain hospitals or being prescribed by certain specialists.
+The Ministry may revoke the marketing authorisation if:
+a. The preparation is no longer considered to satisfy the requirements for quality, safety or efficacy.
+b. The proprietary medicinal product does not have the stated qualitative and quantitative composition.
+c. The provisions that apply to medicinal products are not complied with.
+@@ 25 § 10
+The King issues further regulations on conditions for a marketing authorisation, obligations connected with marketing authorisations and sanctions for breach of these. The King may issue regulations with provisions on the sale and control of medicinal products as mentioned in § 8 first paragraph. The Ministry may by regulations decide that the European Medicines Agency may order holders of a marketing authorisation to make specific information available to the Agency.
+The King may in special cases grant exceptions from the requirements in § 8.
+The Ministry may issue regulations on a fee to cover expenses in connection with applications for a marketing authorisation for medicinal products, including applications for renewal and variation of a marketing authorisation.
+The Ministry may issue regulations on a sector levy on the sale of medicinal products from the holder of the marketing authorisation for the medicinal product. The sector levy shall cover the authorities' expenses for quality control, monitoring of adverse reactions, information on medicinal products, regulatory and scientific guidance, health technology assessments, supervision of advertising of medicinal products and the setting of prices of medicinal products. The sector levy shall also cover the authorities' expenses for participation in scientific committees and permanent working groups in the EU/EEA cooperation, quality assurance and the issue of documents connected with marketing authorisations and marketing in Norway that are not covered by fees or income from assignments.
+The Ministry may issue regulations on a fee for the authorities' work in issuing certificates for medicinal products.
+@@ 26 § 11
+The Ministry appoints a Board on Proprietary Medicinal Products, which shall be an adviser to the Ministry in cases concerning marketing authorisation for proprietary medicinal products and concerning revocation of a marketing authorisation granted under §§ 8 and 9.
+The Ministry issues further regulations on the board.
+@@ 27 § 12
+Manufacture means the production, packaging, repackaging, labelling, relabelling and release of medicinal products, as well as the necessary controls in connection with these activities.
+Manufacture may not take place without approval from the Ministry.
+For pharmacies, the approval follows from a separate manufacturing authorisation granted pursuant to the Pharmacy Act.
+The Ministry may by regulations, among other things, set requirements for the professional qualifications of the persons responsible for production and control. The regulations may also set requirements for premises, equipment, etc.
+Approval under the 2nd paragraph is not required for hospitals and other health institutions as regards preparations that must be prepared immediately before use.
+Approval may be granted conditionally and for a limited period and may be revoked if the conditions for the permit are not fulfilled.
+@@ 28 § 13
+Import of medicinal products from states outside the European Economic Area may not take place without approval from the Ministry unless otherwise provided by this Act.
+The approval may be granted for a limited period and may be revoked if the conditions for the permit are not fulfilled.
+The Ministry may by regulations issue further provisions on import under the first paragraph.
+Import of medicinal products from states within the European Economic Area may only be carried out by a person who has approval for wholesale activity under § 14, unless otherwise provided by this Act.
+Manufacturers of medicinal products who have approval under § 12 may import the raw materials, etc. that are necessary for the production covered by the manufacturing approval.
+The Ministry may give private individuals the right to import medicinal products for their own use, without approval under the first or third paragraph being required. The Ministry may by regulations lay down further provisions on such import.
+@@ 29 § 13a
+Medicinal products that are imported in contravention of § 13 with regulations may be withheld, seized and destroyed.
+When products are withheld, the recipient shall be notified that the medicinal products will be considered for seizure and destruction. The recipient shall be given the opportunity to comment on the case within a specified time limit.
+If the recipient does not submit comments within the time limit, the medicinal products may be seized and destroyed. The Public Administration Act §§ 23, 24, 25 and 27 do not apply where the recipient has not responded within the time limit.
+The King may issue regulations on the implementation of this provision, including setting time limits for responding to a notice given under the second paragraph.
+The King may by regulations make exceptions from the right of appeal against decisions made pursuant to this provision.
+@@ 30 § 13b
+# Withholding, seizure and destruction of veterinary medicinal products
+Veterinary medicinal products that are imported in contravention of chapter I a or regulations issued pursuant to chapter I a may be withheld, seized and destroyed.
+When products are withheld, the recipient shall be notified that the medicinal products will be considered for seizure and destruction, and be given the opportunity to comment on the case within a specified time limit.
+@@ 31 § 14
+Wholesale activity with medicinal products for human use comprises all forms of activity that consist of procuring, storing, selling, supplying or exporting medicinal products, with the exception of ordinary pharmacy activity and other supply of medicinal products to the general public. Wholesaler means the holder of a wholesale authorisation or of another permit that gives the right to carry on wholesale activity with medicinal products.
+Wholesale activity with medicinal products requires a separate approval from the Ministry. Manufacturers under § 12 and importers under § 13 first paragraph may nevertheless, without separate approval, carry on wholesale activity with the medicinal products to which the manufacturing or import approval applies.
+The Ministry may issue regulations on conditions for approval for wholesale activity and requirements for the professional qualifications of the responsible person, for premises, handling of goods, etc. The Ministry may also issue regulations providing that wholesalers who supply medicinal products to pharmacies are to have certain public service obligations imposed on them.
+Approval may be granted conditionally and for a limited period and may be revoked if the conditions for approval are not fulfilled.
+The Ministry may order wholesalers and others who carry on wholesale activity to record information on sales, logistical challenges, availability of medicinal products and forecasts of demand for medicinal products. The information shall be made available to the Ministry. The Ministry may issue regulations on how the information shall be stored and made available. The Ministry may by regulations decide that the European Medicines Agency may order wholesalers and others who carry on wholesale activity to make information on logistical challenges available to the Agency.
+Wholesalers and others who carry on wholesale activity have a duty to give the Ministry electronic access to information on stock status where there is a risk to the supply of medicinal products in Norway. The Ministry may issue regulations on the implementation of the first sentence.
+@@ 32 § 15
+Wholesalers may only obtain supplies of medicinal products from other wholesalers or from manufacturers and importers with the right to carry on wholesale activity under § 14 second paragraph, second sentence.
+Wholesalers may, with the exceptions laid down in or pursuant to this Act, only supply medicinal products to other wholesalers, manufacturers under § 12, importers under § 13, 1st paragraph or to persons or enterprises that carry on retail sale under § 16.
+Wholesalers may supply medicinal products to professional end users. The Ministry may issue regulations on such sale and on who shall be regarded as professional end users.
+@@ 33 § 15a
+Brokering of medicinal products means any form of activity connected with the sale or purchase of medicinal products, except wholesale activity and retail sale, that does not involve physical handling and that consists of negotiating independently and on behalf of another legal or natural person.
+Broker of medicinal products means an enterprise or person that engages in brokering of medicinal products under the first paragraph.
+The Ministry may by regulations lay down further requirements for brokers of medicinal products.
+@@ 34 § 16
+Retail sale means the sale of medicinal products to the general public, including health institutions or other users of medicinal products.
+Retail sale of medicinal products must, with the exceptions laid down in or pursuant to this Act, only be conducted by pharmacies and medicine outlets subordinate to a pharmacy.
+Goods that are regarded as medicinal products under this Act may, for technical, scientific and other non-medical use, be sold by pharmacies, manufacturers, wholesalers and others who have been granted a permit in accordance with regulations issued by the Ministry.
+The Ministry may by regulations decide that certain non-prescription medicinal products shall be able to be sold by shopkeepers, and issue further provisions for such sale. Regulations may lay down a duty to pay a sector levy for the sale of medicinal products under this section to cover expenses for the authorities' administration and supervision of the sales scheme.
+@@ 35 § 17
+Doctors, dentists and veterinarians may be granted a permit by the Ministry to supply medicinal products, dressings and other nursing articles against payment when access to a pharmacy is difficult. The medicinal products shall have been obtained from the pharmacy in a ready-prepared state.
+Even if a permit as mentioned in the first paragraph has not been granted, a doctor, dentist and veterinarian may claim reimbursement of outlays for medicinal products that have been used during the treatment of a patient or an animal, or that have been supplied for use until the products can be obtained from a pharmacy.
+In places where access to a pharmacy or doctor is difficult, the Ministry may grant a permit for an authorised nurse to have a small stock of medicinal products, etc. for use in cases that arise. In special cases, the Ministry may grant such a permit to persons other than an authorised nurse. It is not permitted to charge any profit on supply from such a stock. The goods shall be supplied from a specific pharmacy, which undertakes to exercise the necessary supervision.
+The Ministry may issue further rules on the supply of medicinal products, etc. under this section, including on what price or profit may be charged for supply under the first paragraph.
+@@ 36 § 18
+The Ministry may issue regulations on a sector levy on the sale of medicinal products from wholesalers and others who carry on wholesale activity. The wholesaler and others who carry on wholesale activity shall require the sector levy to be covered by the purchaser of the medicinal product. The sector levy shall cover grants to pharmacies and Relis, freight reimbursement for medicinal products and the authorities' expenses for the administration of pharmacies.
+@@ 37 § 18a
+Where there is a risk to the supply of medicinal products in Norway, the Ministry may impose on wholesalers and others who carry on wholesale activity restrictions on the sale, supply and parallel export of medicinal products.
+The Ministry may issue regulations on the implementation of the first paragraph.
+@@ 38 § 19
+Advertising of medicinal products shall be sober and truthful.
+The King issues regulations on advertising of medicinal products, including the distribution of samples for advertising purposes. The regulations may, among other things, give rules on revocation of the marketing authorisation for breach of the advertising provisions and include a prohibition of certain forms of advertising. The regulations may also give provisions on temporary measures.
+@@ 39 § 20
+It is prohibited in advertising or the like, by text or images, directly or indirectly, to express that a substance, drug or preparation that is not a medicinal product is recommended as a means of preventing, curing or alleviating disease, symptoms of disease or pain or affecting physiological functions in humans or animals. When there are special grounds, the Ministry may grant exceptions from this provision.
+In the event of contravention of the first paragraph, the Ministry may order the manufacturer or the advertiser to ensure that an approved correction is sent out or published in a corresponding manner to the unlawful advertising.
+If, despite a warning, a product continues to be advertised in contravention of the provisions of the first paragraph, the product may by judgment be prohibited from being sold under the name that was used in the unlawful advertising.
+@@ 40 § 21
+In advertising, incorrect, misleading or deceptive information about the medical effect or properties of a product may not be given by text or images or in any other way, directly or indirectly. The second and third paragraphs of § 20 apply correspondingly.
+When special grounds so indicate, the King may by regulations prohibit all medical advertising to the general public for specific products or groups of products.
+When special grounds so indicate, the Norwegian Medical Products Agency may issue regulations prohibiting all medical advertising to the general public for specific products or groups of products on television, on-demand audiovisual media services or video-sharing platforms.
+@@ 41 § 21a
+If a contravention of provisions that the Norwegian Medical Products Agency supervises under the Medicines Act chapter VII with associated regulations entails a significant health risk, and there are no other effective means of stopping the contravention, the Norwegian Medical Products Agency may order
+a. a hosting service provider or an owner of an online interface to remove content on the interface or include a clear warning that consumers see when they access the online interface,
+b. an internet service provider to restrict access to an online interface,
+c. a hosting service provider to remove, disable or restrict access to an online interface,
+d. a registry for top-level domains or a domain registrar to delete, suspend or re-register a fully qualified domain name to the Norwegian Medical Products Agency.
+In the assessment of whether an order shall be given, account shall be taken of, among other things, the freedom of information and expression, the interests of consumers, the interests of the parties and the possibilities for less intrusive measures.
+If there are reasonable grounds to assume that there is a breach of provisions that the Norwegian Medical Products Agency supervises under chapter VII, the Norwegian Medical Products Agency may give an order under the first paragraph with temporary effect. A decision with temporary effect shall apply for a specific period that may not exceed three weeks from the time it takes effect. The decision may be renewed if the conditions are fulfilled.
+@@ 42 § 21b
+# Limitations on the King's authority. Right of appeal
+The King may not instruct the Norwegian Medical Products Agency in cases concerning advertising of medicinal products where decisions in the case are directed at providers of television, on-demand audiovisual media services or video-sharing platforms, or reverse decisions in such cases.
+Individual decisions in cases under the first paragraph may be appealed to the Market Council.
+The King may issue regulations providing that other individual decisions concerning advertising of medicinal products that have been made by the Norwegian Medical Products Agency may also be appealed to the Market Council.
+@@ 43 § 22
+The King determines which substances, drugs, plants, fungi and mixtures (narcotics) shall fall within the provisions of this chapter and issues regulations on the manufacture, trade (sale, purchase, other transfer and intermediary activity), import, export, transit, supply, dispatch and storage of these, and on the cultivation of plants that are to be used for the manufacture of narcotics.
+The regulations may include a prohibition of the possession, use, manufacture, acquisition, trade, import, export and transit of certain narcotics. The regulations shall also apply to free ports, free warehouses and transit warehouses.
+@@ 44 § 23
+Manufacture of narcotics must only take place to the extent that is expressly laid down in a permit under § 12.
+Import of narcotics, wholesale activity and retail sale of narcotics may only take place to the extent that this is expressly laid down in a permit under §§ 13, 14 and 16. Pharmacies are exempt from this provision.
+Unless otherwise provided in regulations, import, export and transit of narcotics must only take place under a separate permit (certificate) for each occasion and on the conditions laid down in the permit or in regulations. The permit is issued by the authority that the King decides.
+Trade in, supply of and dispatch of narcotics is only permitted for medical and scientific use. The Ministry may by regulations permit industrial use of narcotics.
+Manufacturers and sellers are obliged to give the notifications and information that the Ministry requires.
+@@ 45 § 23a
+A fee may be charged for the processing of applications for a separate permit for the import and export of narcotics. The Ministry may by regulations issue further provisions on fees, including on the amount of the fee.
+@@ 46 § 24
+It is prohibited, without lawful authority, to be in possession of or to use narcotics and to obtain the opportunity to purchase such goods under false information, e.g. on name, place of residence, disease or signs of disease.
+Such products may not be used for any purpose other than that for which they have been supplied, and may not without lawful authority be transferred to or acquired by persons other than the person to whom the prescription or requisition has been issued. A prescription or requisition may not be transferred to or acquired by persons other than the person to whom it has been issued.
+@@ 47 § 24a
+It is prohibited, without lawful authority, to acquire, possess or use a substance that under regulations issued under the Penal Code § 234 first paragraph is regarded as a doping agent. The prohibition also applies to preparations that contain such substances.
+§ 24 second paragraph applies correspondingly.
+@@ 48 § 25
+A statutory duty of confidentiality does not prevent information on possible abuse of narcotics from being given to the Norwegian Board of Health Supervision.
+Doctors, dentists, veterinarians, pharmacists and pharmacy managers, psychologists, temperance boards and the police are obliged on request to give the Norwegian Board of Health Supervision information on specific persons' possible abuse of narcotics, or on other specifically stated cases of abuse or contravention of provisions in Acts or regulations on these goods. In a case concerning a penalty or confiscation due to contravention of such provisions, the court may, notwithstanding the Criminal Procedure Act § 119, receive witness testimony on these matters.
+Information on abuse that has been given to the Norwegian Board of Health Supervision under this section, or of which it has become aware in another way, may, notwithstanding a duty of confidentiality, be given to doctors, pharmacies, psychologists, temperance boards and, if there is suspicion of an unlawful act, to the police.
+@@ 49 § 25a
+The King may issue regulations providing that separate approval is required for the import, export, transit, manufacture, receipt, possession, handling and sale of substances that may be used in the illicit manufacture of narcotics, in order to prevent the spread of such substances.
+The King may issue regulations on requirements for the content of an application for approval for the import, export, transit, manufacture, receipt, possession, handling and sale of the substances, for the content of documents relating to the trade, on labelling and on a duty to report to the control authority in the field.
+The King may decide who shall be the control authority. The control authority shall assess applications for approval and carry out supervision.
+When applying for a licence under regulations issued pursuant to this section, a police certificate shall be presented for the applicant and the responsible employee. If the applicant is a legal person, the requirement for a police certificate applies to the general manager of the enterprise. The certificate shall be an exhaustive police certificate limited to contraventions of the narcotics legislation.
+A fee may be charged for the issue of a licence or for registration under regulations issued pursuant to this section. The amount of the fee is set by the Ministry.
+@@ 50 § 25b
+The right of health personnel and animal health personnel to requisition prescription-only medicinal products follows from separate legislation. The Ministry may by regulations decide that other groups may be given a limited right to requisition prescription-only medicinal products.
+The Ministry may by regulations issue further provisions on the requisitioning of medicinal products, including on the design and completion of prescriptions and requisition forms. It may also be decided that specific medicinal products shall be wholly or partly excepted from the right to requisition.
+@@ 51 § 26
+The King issues regulations on what shall be regarded as spirit, spirituous liquor and wine for medical use, and on the sale and supply of such goods.
+The regulations may lay down general restrictions on the right of doctors, dentists and veterinarians to requisition spirit, spirituous liquor and wine for medical use.
+The Ministry may restrict a pharmacy's right to purchase spirit, spirituous liquor and wine for medical use if there are reasonable grounds to assume that abuse is taking place in the supply or use of such goods at the pharmacy.
+@@ 52 § 26a
+The Ministry may issue regulations on case processing rules supplementing the rules in the Services Act for the approval of enterprises that engage in the prescription, manufacture, distribution, etc. of medicated feed for animals, birds, fish and other aquatic organisms, including on the time limit for case processing and the legal effects of exceeding the time limit. Exceptions from the Services Act § 11 second paragraph may only be made when this is justified on the basis of overriding reasons in the public interest, including consideration for the interests of private individuals that merit protection. The case processing rules may depart from the rules in the Public Administration Act.
+@@ 53 § 27
+The Ministry may by regulations decide that goods that are not regarded as a medicinal product under this Act, but that are sold for specifically medical use, or for other special use in health care and nursing, shall be subject to special control, in order to ensure that the goods meet the requirements that must be set out of consideration for life and health.
+The Ministry may issue regulations with further rules on the control of goods under the first paragraph. The regulations may, among other things, lay down rules on what requirements the goods shall satisfy, on approval of the goods and of manufacturers and sellers and on supervision of manufacture and sale. The regulations may set a fee to cover the expenses of approval, control and examinations.
+@@ 54 § 28
+The Ministry supervises compliance with the provisions of this Act and provisions issued under this Act. The Ministry determines which authorities are the competent authority under the Regulation on veterinary medicinal products.
+The Ministry may require the handing over of, and seize, the statements, documents and information that are necessary to carry out the supervision, and carry out the necessary controls of enterprises, production, sale and marketing activities, etc. that are affected by this Act, for as long as and to the extent that it is necessary. A statutory duty of confidentiality does not prevent the supervision.
+In connection with the supervision, the Ministry may, free of charge, take or require the handing over of samples of medicinal products and samples of substances used during the manufacture of medicinal products from the enterprises that are affected by this Act.
+The Ministry may issue an order for rectification if provisions of this Act or provisions issued under this Act are not complied with. The order is directed to the person responsible for the enterprise.
+If the duty under § 14 sixth paragraph is not fulfilled, the Ministry may make a decision that the wholesaler shall pay a running coercive fine for each day that passes after the expiry of the time limit set for fulfilment, until the duty is fulfilled. A decision on a coercive fine is grounds for enforcement of an attachment of assets.
+If a time limit for compliance with an order is exceeded, the Ministry may set a coercive fine against the responsible person in the form of a one-off fine or a running daily fine. A coercive fine may correspondingly be set for breach of a written confirmation obtained from the trader that the trader shall offer remedial measures to affected consumers. The amount of the coercive fine is set having regard to how important it is that the order or binding remedial measures are carried out and what costs these are considered to entail.
+If there is doubt as to whether goods that are to be imported or placed on the market contain a substance that falls within this Act, the Ministry may require the manufacturer or the importer to give information on the constituent substances to the extent that this is necessary to decide the question.
+The Ministry may prohibit import or sale until the information has been given.
+In the event of contravention of the Medicines Act §§ 19 and 21 or regulations issued under these provisions, or Regulation (EU) 2019/6 Articles 119 to 121 or regulations on advertising issued under § 2 d, the Ministry may obtain written confirmation from the offender that the unlawful situation shall cease. In cases where the marketing of a medicinal product has been unlawful, the Ministry may obtain written confirmation that the trader shall offer remedial measures to affected consumers.
+@@ 55 § 28a
+The EFTA Surveillance Authority may make decisions on administrative fines and coercive fines for contravention of obligations that follow from a marketing authorisation issued under the centralised procedure.
+The Ministry may impose an administrative fine on a person who intentionally or negligently contravenes the provisions of § 13 first and fourth paragraphs, § 14 second paragraph, § 16 second paragraph, §§ 18 a to 21 and § 23 fifth paragraph. The same applies to a person who contravenes the Regulation on veterinary medicinal products Articles 58 nos. 3, 4 and 10, 88 no. 1 letter c, 99 no. 1, 119, 120 and 121. The same applies to contravention of regulations issued pursuant to these provisions or § 10 first paragraph first sentence when it is laid down in regulations that the contravention may lead to such a sanction.
+Where the trader, or someone acting on the trader's behalf, intentionally or negligently contravenes an order on on-site control under § 28 second paragraph, an administrative fine may be imposed on the trader.
+The Ministry may issue regulations on which considerations may or shall be given weight in the assessment of whether an administrative fine shall be imposed.
+The Ministry lays down by regulations further provisions on the setting and payment of administrative fines and coercive fines, including on interest and additional charges if the administrative fine or the coercive fine is not paid when due.
+The Ministry's right to impose an administrative fine becomes time-barred after 2 years. The time limit is calculated from the time the contravention took place. The time limit is interrupted by the Ministry giving advance notice of or making a decision on an administrative fine. The Ministry may issue further provisions on limitation by regulations, including departing from the provisions on the limitation period and interruption of the time limit for special types of contraventions.
+@@ 56 § 29
+A person who has medicinal products in their possession has a duty to store them in a proper manner.
+@@ 57 § 30
+Any person who by virtue of a position or office under the Act becomes aware of an operational or business secret shall, with the limitations that follow from their duties under the Act, keep silent about what they thus learn. No one may in business activity make use of what they thus learn. The duty of confidentiality also applies after the person concerned has left the position or office. The Ministry may consent to exceptions from the duty of confidentiality under this provision when strong public interest considerations indicate that the information should be given. The duty of confidentiality shall nevertheless not prevent the exchange of information (coordination) as provided for in the Act on the Register of Reporting Obligations. The Public Administration Act §§ 13 to 13 e and 13 g do not apply.
+@@ 58 § 30a
+The pharmaceutical industry, wholesalers of medicinal products and pharmacies may require the presentation of an ordinary police certificate, cf. the Police Databases Act § 40. The certificate is limited to covering contraventions of the narcotics legislation.
+@@ 59 § 30b
+A sector levy and a fee under this Act are grounds for enforcement of an attachment of assets.
+@@ 60 § 31
+A person who intentionally or negligently contravenes this Act, or regulations, prohibitions or orders issued under the Act, is punished by fines or by imprisonment for up to 3 months, or by both. In the event of contravention of the Regulation on veterinary medicinal products, a penalty only applies to contravention of Articles 88 no. 1 letter c and 99 no. 1.
+Possession and use of narcotics, cf. § 24 first paragraph, and acquisition, possession and use of doping agents, cf. § 24 a first paragraph, are punished by fines or imprisonment for up to 6 months, or both.
+If the criminal act concerns the transfer of a medicinal product that is not regarded as a narcotic and there are particularly aggravating circumstances, the penalty is fines or imprisonment for up to 2 years, or both.
+An attempt is punished as a completed contravention.
+@@ 61 § 32
+If the conditions for confiscation under the Penal Code are fulfilled, the prosecuting authority may decide that seized substances that are listed on the narcotics list are to be confiscated. The decision shall be in writing and state the grounds. The owner or possessor shall as far as possible be notified of the prosecuting authority's decision and may require the case to be brought before the court within 1 month after the seizure was made.
+The Ministry decides what shall be done with confiscated medicinal products.
+The Ministry also decides what shall be done with narcotics that are to be regarded as lost property.
+@@ 62 § 34
+The Act enters into force from the time the EEA Agreement enters into force for Norway.
+From the time the Act enters into force, the Act of 20 June 1964 no. 5 on medicinal products, etc. is repealed.
+From the same time, the following amendments are made to other Acts: – – –

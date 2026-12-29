@@ -1,0 +1,195 @@
+@@ 0 heading
+Chapter I. Purpose and scope of the Act
+@@ 1 heading
+Chapter II. Commercial permit
+@@ 2 heading
+Chapter III. Special permit
+@@ 3 heading
+Chapter IV. Particular restrictions on fishing and hunting, etc.
+@@ 4 heading
+Chapter V. Registration and marking of vessels
+@@ 5 heading
+Chapter VI. Sanctions, etc.
+@@ 6 heading
+Chapter VII. Commencement and amendments to other Acts
+@@ 7 § 1
+# Purpose of the Act
+The purpose of this Act is:
+a. to adapt the catch capacity of the fishing fleet to the resource base in order to ensure rational and sustainable utilisation of the marine resources,
+b. to increase profitability and value creation in the industry and thereby safeguard settlement and jobs in the coastal districts, and
+c. to facilitate that the harvesting of the marine resources shall continue to benefit the coastal population.
+@@ 8 § 1a
+# Relationship to international law
+The Act shall be applied in accordance with the rules of international law on indigenous peoples and minorities.
+@@ 9 § 2
+# Scope
+The Act regulates the right to engage in commercial fishing and hunting and other harvesting of wild living marine resources with vessels that are Norwegian under the rules in the Maritime Code §§ 1 to 4 and vessels owned by a foreign national resident in Norway when the greatest length of the vessel is less than 15 metres. Vessels that are Norwegian under the Maritime Code § 1 third paragraph are nevertheless not covered by this Act, unless the vessel is owned by a person resident in Norway and the greatest length of the vessel is less than 15 metres. Vessels covered by the first and second sentences are regarded in this Act as Norwegian vessels.
+The Act nevertheless does not apply to the harvesting of anadromous salmonids as defined in the Act of 15 May 1992 no. 47 on salmonids and freshwater fish, etc. § 5 letter a. The Ministry may in regulations decide that all or parts of this Act shall not apply to the harvesting of one or more species that are not fish, crustaceans, molluscs or marine mammals.
+@@ 10 § 3
+# Commercial fishing and hunting – definition
+Commercial fishing and hunting means in this Act all harvesting of wild living marine resources when the person pursuing the occupation has this as a livelihood, alone or together with another trade, and where a vessel is used.
+Scientific investigations or practical fishing trials carried out with a permit from the Directorate of Fisheries, cf. the Act on the management of wild living marine resources § 66, are not to be regarded as commercial fishing and hunting under this Act.
+The King may by regulations issue further provisions on when fishing and hunting shall be regarded as commercial, including rules on requirements for income earned from fishing and hunting.
+@@ 11 § 4
+# Requirement for a commercial permit
+A vessel may not be used for commercial fishing or hunting unless a commercial permit has been granted by the Ministry. Conditions may be set for such a permit.
+A commercial permit is granted to the owner of the vessel for one specific vessel. The permit does not give a right to use another vessel. Persons other than the natural or legal person who holds the permit may not engage in fishing or hunting with the vessel without a permit of their own.
+A commercial permit only gives a right to engage in fishing or hunting in accordance with the provisions laid down at any given time in or pursuant to the Act on the management of wild living marine resources or this Act.
+@@ 12 § 5
+# Nationality requirement
+A commercial permit may only be granted to a person who is a Norwegian citizen or has equal status with a Norwegian citizen. A foreign national resident in Norway is regarded as having equal status with a Norwegian citizen. A foreign national resident in Norway may only be granted a commercial permit when the greatest length of the vessel is less than 15 metres.
+The following companies and associations are regarded as having equal status with a Norwegian citizen:
+a. a limited liability company, public limited liability company and other company with limited liability when the company's head office and the seat of the board are in Norway, when the majority of the board, including the chair of the board, consists of Norwegian citizens who are resident in Norway and have lived here for the last two years, and when Norwegian citizens own shares or interests corresponding to at least 6/10 of the company's capital and can exercise voting rights in the company with at least 6/10 of the votes.
+b. a shipowning partnership or other Norwegian company when the members have unlimited liability for the company's obligations, and when Norwegian citizens are co-owners of at least 6/10.
+c. a limited partnership when Norwegian citizens own at least 6/10 of the general partnership capital, and when Norwegian citizens own at least 6/10 of the limited partnership capital.
+In the application of this section, what is owned by the Norwegian State, by an institution or fund governed by the Norwegian State and by Norwegian municipalities shall be regarded as equal to what is owned by Norwegian citizens.
+@@ 13 § 5a
+# Residence requirement
+It is prohibited to use a vessel for commercial fishing or hunting if not at least half of the crew and the share fishermen as well as the master of the vessel are resident in a coastal municipality or in a municipality neighbouring a coastal municipality. The requirement concerning the residence of the master of the vessel does not apply if the master of the vessel is also the owner of the vessel. On application, an exemption may be granted from the residence requirement for a master of a vessel resident elsewhere in Norway, or in the Nordic countries or the EEA otherwise.
+The King may by regulations make exceptions from the prohibition in the first paragraph for vessels used for commercial fishing or hunting in waters that are outside Norwegian or another state's national jurisdiction, and that are regulated by international organisations or agreements to which Norway is a party and which give Norway access to fishing and hunting.
+The requirement in the first paragraph does not apply to the extent that a permit has been granted that makes an exception from the first paragraph pursuant to the Marine Resources Act § 23 b fourth paragraph.
+@@ 14 § 6
+# Requirement of previous activity in fishing or hunting
+A commercial permit may only be granted to a person who has engaged in commercial fishing or hunting on or with a Norwegian vessel for at least three of the last five years and is still connected to the fishing and hunting occupation.
+For a company or association, a commercial permit may only be granted if persons who meet the requirement in the first paragraph hold more than 50 per cent of the ownership interests and in fact have corresponding control over the enterprise.
+The Ministry may in particular cases, when commercial and regional considerations so indicate, by individual decision make exceptions from the requirement in the first and second paragraphs of previous activity in fishing or hunting. The King may by regulations make exceptions from the requirement of previous activity, including for vessels under a certain size.
+When it is necessary for the implementation of an agreement with a foreign state, the King may by regulations lay down further rules, including rules other than those laid down in the first paragraph, for permits under § 4.
+@@ 15 § 7
+# Particular provisions on commercial permits
+An application for a commercial permit may be refused if:
+a. granting it is not desirable out of consideration for the regional distribution of the fishing fleet, consideration for the resource base or the purpose of the Act otherwise. The King may by regulations issue further rules on when an application for a commercial permit may be refused.
+b. the vessel has previously been taken out of fishing pursuant to a scrapping or structural quota scheme or similar scheme.
+c. the owner of the vessel or others who have operated a vessel on behalf of the owner of the vessel have grossly or repeatedly contravened provisions issued in or pursuant to this Act or other fisheries legislation.
+When a vessel is to be taken over by inheritance under the rules in the Inheritance Act chapter 2, 3 or 4, the new owner shall be granted a time-limited commercial permit for up to five years until the activity requirement in § 6 first paragraph is met. Such a time-limited commercial permit may also be granted on transfer of the vessel as part of a generational handover in favour of persons who may acquire a right of inheritance under the Inheritance Act chapter 2. A surviving spouse or cohabitant in an undivided estate, cf. the Inheritance Act chapters 5 and 6, may be granted a commercial permit without limit of time for as long as the undivided estate exists if the vessel forms part of the assets taken over undivided.
+The King may by regulations issue further provisions on the granting of a commercial permit on acquisition of a vessel in cases as mentioned in the second paragraph, on forced sale and bankruptcy, and on the procedure for forced sale of a fishing vessel where a commercial permit is attached to the vessel. Companies and associations that are covered by the Financial Institutions Act § 1-3, and that have the right to engage in financing activities in Norway, may pursuant to such regulations be granted a temporary commercial permit on forced sale and bankruptcy without regard to § 5.
+@@ 16 § 8
+# Requirements for vessels
+A commercial permit shall not be granted if the vessel is not equipped for or suited to engaging in fishing or hunting. The King may by regulations issue rules on requirements for the vessel, including rules that the vessel may not be entered in the register of Norwegian fishing vessels if it does not meet the requirements set by the maritime authorities or other authorities.
+@@ 17 § 9
+# Transfer of shares, ownership interests, etc.
+A share or interest in a company or association that directly or indirectly owns a vessel registered in the register of fishing vessel marks may not be transferred to another owner unless the Ministry has in advance granted permission for the change in the ownership structure.
+The King may by regulations issue rules on a duty to notify changes of ownership. When such a duty to notify has been introduced, the prohibition on transfer before permission has been granted does not apply. The rules on the duty to notify may nevertheless contain a prohibition on transfer before a certain time limit after the notification has been sent.
+@@ 18 § 10
+# Lapse of a commercial permit
+A commercial permit lapses when the owner loses the right of ownership to the vessel, including on forced sale, scrapping and shipwreck.
+@@ 19 § 11
+# Revocation of a commercial permit
+A commercial permit shall be revoked when the owner of the vessel:
+a. no longer meets the requirements in § 5,
+b. has not engaged in commercial fishing or hunting for at least three of the last five years on or with a Norwegian vessel and is not connected to the fishing and hunting occupation either.
+A commercial permit may be revoked when:
+a. the vessel has not been used in commercial fishing or hunting for a specified period laid down by the Ministry in regulations or in the commercial permit,
+b. the vessel or the owner of the vessel no longer fulfils conditions laid down in or pursuant to this Act,
+c. the conditions on which the permit is based have changed substantially,
+d. the owner of the vessel has, knowing better, given incorrect information or concealed circumstances of material importance for the decision to grant such a permit,
+e. the owner of the vessel or others who have operated the vessel have grossly or repeatedly contravened provisions issued in or pursuant to this Act or other fisheries legislation, or
+f. a right to revoke follows from general rules of administrative law.
+In less serious cases the Ministry may decide that a commercial permit shall be revoked for a specific period.
+The King may issue supplementary rules for the revocation of permits.
+@@ 20 § 12
+# Requirement of a special permit for certain forms of fishing and hunting
+No one may use an ocean-going fishing vessel for commercial fishing and hunting without a special permit. Conditions may be set for such a permit. The provisions in §§ 7 and 8 apply correspondingly to the granting of a special permit.
+The King may by regulations issue further rules on what is to be regarded as an ocean-going fishing vessel and lay down a requirement of a special permit for using vessels other than ocean-going fishing vessels for commercial fishing and hunting.
+The King may by regulations lay down further rules for the granting of special permits.
+@@ 21 § 13
+# Relationship to the commercial permit
+A commercial permit must exist in order for a special permit to be granted.
+@@ 22 § 14
+# Exceptions from the requirement of a special permit
+The King may by regulations make exceptions from the requirement of a special permit for vessels under a certain size, and for fishing and hunting for specific species, with specific gear or in specific areas.
+@@ 23 § 15
+# Extent of a special permit
+A special permit pursuant to § 12 is granted to the owner of the vessel for one specific vessel. The permit does not give a right to use another vessel. Persons other than the natural or legal person who holds the permit may not engage in fishing or hunting with the vessel without a permit of their own.
+§ 4 third paragraph and § 7 third paragraph apply correspondingly to special permits.
+@@ 24 § 16
+# Granting of new special permits for certain forms of fishing and hunting
+When the Ministry, on an assessment based on the purpose of the Act, finds that the total number of special permits for a form of fishing or hunting shall be increased, and that the Ministry shall therefore grant new permits, the Ministry shall make a separate decision that such granting shall take place. New permits shall be publicly advertised.
+When special reasons so indicate, a new permit may be granted without public advertisement.
+Granting under the first paragraph shall be carried out after an overall assessment of the applicants based on the purpose of the Act, including rules issued pursuant to § 12 third paragraph.
+@@ 25 § 17
+# Granting of a special permit in replacement of a corresponding special permit
+The Ministry may in the following cases grant a special permit to the owner of a vessel for a specific vessel in replacement of a corresponding special permit that is given up:
+a. The owner of the vessel replaces their old vessel with a used vessel or a newbuild.
+b. The owner of the vessel buys or otherwise takes over the vessel for continued operation.
+c. The owner of the vessel or the owner of another vessel gives up a corresponding special permit.
+The Ministry may give the owner of a vessel a commitment to grant a new special permit under the first paragraph letter a for an unspecified replacement vessel if the vessel has been lost in the course of the last six months, or the vessel is planned to be sold without the owner having acquired a new vessel.
+The King may in regulations issue further provisions on the granting of a special permit under the first paragraph and commitments under the second paragraph, including on limitations on the right to grant a permit under the first paragraph and give a commitment under the second paragraph, and on the duration of commitments under the second paragraph. The King may in individual fisheries allow the granting of a special permit in more cases than those that follow from the first paragraph.
+@@ 26 § 18
+# Lapse and revocation of a special permit
+A special permit lapses if the commercial permit for the vessel lapses or is revoked.
+The provisions in § 10 on lapse of a commercial permit and § 11 on revocation of a commercial permit apply correspondingly to a special permit.
+@@ 27 § 19
+# Revocation and limitation of an entire group of special permits
+The King may revoke all special permits that have been granted for a specific type of fishing or hunting. The King may also limit all special permits for a specific type of fishing or hunting to a narrower geographical area or to a smaller range of types of fishing or hunting than the permits cover.
+@@ 28 § 20
+# Permission to fish in waters outside the Norwegian Economic Zone
+The Ministry may lay down restrictions on participation or other regulatory measures for Norwegian vessels that engage in fishing in waters under the fisheries jurisdiction of other states or in waters outside the fisheries jurisdiction of any state.
+@@ 29 § 21
+# Annual restrictions on the right to participate in certain fisheries
+When consideration for the management of the resources, the conduct of the fishery or the profitability of the fishery makes it necessary, the King may by regulations, with effect for up to one year at a time, lay down provisions on conditions for the right to participate in a specific fishery. This may include a requirement that the owner of the vessel, the master of the vessel or the head fisherman is registered in the register of fishermen, or a requirement of previous participation in the fishery in question. Furthermore, requirements may be set concerning professional and technical qualifications, including vessel and equipment, and concerning the need of the owner and crew to be able to engage in fishing. A maximum number of vessels to be given access to the fishery may also be laid down.
+Provisions laid down under the first paragraph may be limited to specific vessel sizes, specific fishing methods, specific geographical areas or to specific periods. For the catching of red king crab, a distinction may also be made according to where the vessel is registered.
+In regulations under the first paragraph that set a requirement of previous participation in the fishery in question, provisions corresponding to those in § 17 first and second paragraphs may be issued.
+Notwithstanding provisions laid down pursuant to the first paragraph, persons who are resident in Finnmark, the municipalities of Kåfjord, Skjervøy, Nordreisa, Kvænangen, Karlsøy, Lyngen and Storfjord and the areas with a Sea Sami element in the rest of Troms and Nordland that the King determines, have the right to fish for cod, haddock and saithe with conventional gear. The right under the first sentence applies only to a person who is entered in the register of fishermen and owns a vessel under 11 metres registered in the register of fishing vessel marks. The King may by regulations lay down that the provision in the first sentence also applies to other fisheries.
+@@ 30 § 22
+# Registration of vessels
+Vessels for which a commercial permit has been granted under § 4 shall be entered in a register of Norwegian fishing vessels. Registration may not be carried out before a commercial permit exists.
+The Ministry may issue provisions on which registers shall be kept of Norwegian fishing vessels, which information shall be registered about the individual vessel, and provisions on which information shall be given in connection with an application for a commercial permit and a special permit. The Ministry may also lay down provisions on the administration of the registers.
+@@ 31 § 23
+# Registration in the ship register
+A vessel that is to be used for commercial fishing or hunting may not be registered in the ship register, cf. the Act of 24 June 1994 no. 39 on maritime navigation §§ 11 et seq., before a commercial permit under this Act exists.
+@@ 32 § 24
+# Marking of vessels
+A vessel that is to be used for commercial fishing or hunting shall be marked as the Ministry decides.
+@@ 33 § 25
+# Fee
+The Ministry may decide that a fee shall be paid on entry in the register of fishing vessel marks and an annual charge for as long as the vessel is in the register of fishing vessel marks. The fee and the charge are grounds for enforcement of an attachment.
+@@ 34 § 26
+# Deletion from the register of fishing vessel marks
+A vessel shall be deleted from the register of fishing vessel marks on permanent or temporary revocation or lapse of the commercial permit.
+@@ 35 § 27
+# Administrative confiscation of catch
+If a vessel exceeds the quantity of catch per trip laid down in the individual permit, the excess catch or its value falls to the sales organisation to which the first-hand sale is assigned. This applies regardless of whether the matter entails criminal liability.
+The Ministry may by separate regulations permit larger quantities of catch per trip to be landed than the permit allows.
+The sales organisation shall submit statements of excess catch delivered to the Directorate of Fisheries. Confiscation under the first paragraph is decided by the Directorate of Fisheries, which calculates the excess catch and its value.
+@@ 36 § 28
+# Administrative fine
+In the event of intentional or negligent contravention of provisions issued in or pursuant to this Act, an administrative fine may be imposed. In the event of contravention of provisions issued pursuant to this Act, an administrative fine may only be imposed when this is stated in the regulations.
+If someone acting on behalf of an undertaking has contravened a provision issued in or pursuant to this Act, an administrative fine may be imposed on the undertaking. This applies even if no individual person can have an administrative fine imposed on them.
+The administrative fine may be imposed at fixed rates or be assessed in each individual case. When the fine is determined, account may be taken, among other things, of the profit or the potential profit that the person responsible has had from the contravention, how serious the contravention is and extra costs that control measures and the handling of the case have entailed.
+The King may in regulations issue further rules on the determination of administrative fines and provisions on interest and an additional fee if the administrative fine is not paid when due.
+A final decision on an administrative fine is grounds for enforcement of an attachment. An administrative fine may also be collected through the fish sales organisation by set-off in the settlement for the catch. The courts may review the size of the fine.
+@@ 37 § 29
+# Coercive fine
+In order to ensure that the rules issued in or pursuant to this Act, or a duty laid down pursuant to this Act, are complied with, a coercive fine may be imposed.
+The coercive fine is a continuous fine that runs from a specially set time limit for compliance with an order, if this time limit has expired without the order having been complied with. The Ministry may in particular cases reduce or waive a fine that has accrued.
+The King may in regulations issue further rules on the determination, implementation and period for which the coercive fine shall apply, and provisions on interest and an additional fee if the coercive fine is not paid when due.
+A coercive fine may be collected through the fish sales organisation by set-off in the settlement for the catch.
+@@ 38 § 30
+# Implementation
+The King may issue further regulations for the implementation of this Act.
+@@ 39 § 30a
+# Access to information in the National Population Register
+The Directorate of Fisheries shall, notwithstanding any duty of confidentiality, have access to information in the National Population Register that is necessary for the performance of tasks under this Act. The Directorate shall also have access to information in the National Population Register for analysis and the production of statistics.
+@@ 40 § 31
+# Penalties
+Any person who intentionally or negligently contravenes provisions issued in or pursuant to §§ 4, 5 a, 7 third paragraph, 9, 12, 15, 20, 21 and 24 is punished by fines or imprisonment for up to one year.
+A gross contravention of the provisions mentioned in the first paragraph, committed with gross negligence or with intent, may be punished by imprisonment for up to six years. In the assessment of whether the contravention is gross, particular weight shall be given to whether the economic or potential economic value of the contravention is large, whether the contravention has taken place systematically and over time, whether the contravention is of a cross-border nature, and whether the contravention has taken place as part of organised activity.
+When criminal liability under the first paragraph can be invoked against the master of the vessel for an act for which a member of the crew of a vessel is responsible, the subordinate may only be punished if he has contravened the provision with intent. In deciding whether a subordinate shall be punished, particular account shall be taken of the preventive effect of the punishment, how gross the contravention is, and whether the person concerned has had or could have obtained an advantage from the contravention.
+The master of the vessel may accept an optional penalty writ on behalf of the principal. The principal may also be punished in a case brought against the master of the vessel.
+@@ 41 § 31a
+# Confiscation under criminal procedure
+In the event of contravention of provisions mentioned in § 31 first paragraph, the catch may be confiscated. The same applies to gear, objects or vessels that have been used in the contravention of the law. This applies regardless of who is the owner. Instead of the item, its value may be confiscated in whole or in part from the guilty person or the person on whose behalf the act was done, or from the owner.
+It may be determined that a charge and other rights in items that are confiscated shall lapse in whole or in part. The provisions in the Penal Code § 74 apply correspondingly.
+When lawful and unlawful catch has been mixed together, the entire catch may be confiscated.
+@@ 42 § 32
+# Commencement, etc.
+1. This Act enters into force from the time the King decides.
+2. From the same time the following Acts are repealed:
+Act of 16 June 1939 no. 7 on the catching of whales.
+Act of 20 April 1951 on fishing with trawls.
+Act of 14 December 1951 no. 1 on the catching of seals.
+Act of 16 June 1972 no. 57 on the regulation of participation in fishing.
+3. Regulations and decisions laid down pursuant to Acts mentioned in no. 2 apply until otherwise decided pursuant to this Act.
+4. Provisions issued pursuant to the Provisional Act of 29 June 1956 no. 8 on the right of ownership to fishing and hunting vessels shall continue to apply until they are repealed or replaced by provisions issued pursuant to this Act.
+5. The Act of 5 December 1917 no. 1 on the registration and marking of fishing vessels §§ 1 and 2 are repealed. §§ 3 et seq. of the Act apply until they are repealed by the King.
+6. From the time this Act enters into force, the following amendments are made to other Acts: – – –

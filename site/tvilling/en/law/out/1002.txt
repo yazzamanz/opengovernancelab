@@ -1,0 +1,774 @@
+@@ 0
+Non-financial counterparty:
+Immediate reporting of positions in OTC derivative contracts where the positions exceed the clearing threshold (art 10)
+Notification when using the exemption in Article 11 (9) (art. 11)
+Central counterparty:
+Notification of material changes affecting the conditions for authorisation, and when extending the services offered (art 14 and 15)
+Notification of changes in the management (art 31)
+Notification where there is a risk that the clearing members will not meet their future obligations (art 48)
+Unless otherwise stated, the events shall be reported without undue delay (immediately)
+@@ 1
+Authorisation as a central counterparty with the right to clear
+Approved sale or acquisition of a central counterparty with ownership rights
+@@ 2
+Trading venues shall report breaches or attempted breaches of the rules in force.
+Reporting obligations for trading in financial instruments under chapter IV of the Regulation, Transaction reporting (Articles 24 to 27 inclusive). See each Article for its content requirements.
+See further information and guidance on transaction reporting:
+https://www.finanstilsynet.no/rapportering/fellesrapporteringer/mifir-transaksjonsrapportering/
+@@ 3
+The form applies to investment firms, market operators, including trading venues, financial counterparties, non-financial counterparties, central counterparties and legal entities with proprietary rights to benchmarks, and third-country firms that offer investment services or assets.
+@@ 4
+Investment firms that execute transactions in financial instruments shall report complete and accurate details of such transactions to the competent authority as quickly as possible, and no later than the close of the working day (art 26).
+@@ 5
+Trading venues shall immediately report breaches or attempts to circumvent MIFIR
+@@ 6
+Reporting of loans secured on property other than homes covered by the Lending Regulations
+@@ 7
+A sample based on the volume of loans secured on something other than a home
+@@ 8
+Certain accounting information, and the use of income from gambling
+@@ 9
+All pre-approved non-profit organisations and broadcasters as at 31.12 in the year before the reporting deadline of 1 June
+@@ 10
+Statistical and supervisory information
+@@ 11
+Small pension funds
+@@ 12
+All enterprises that wish to import, produce, trade in or supply certain types of
+fertilising products
+@@ 13
+The registration shall be completed before starting activities related to production, import, trade etc.
+@@ 14
+The EU Fertilising Products Regulations
+@@ 15
+Regulations on trade in fertilisers and liming materials
+@@ 16
+Products (goods and services)
+Medicines dispensed by pharmacies on prescription and requisition, including: who issued the prescription, who received the medicine, identification of the medicine, quantity of medicine dispensed, date of the event, reimbursement information, price information.
+@@ 17
+Pharmacies have a duty to report to the Norwegian Prescribed Drug Registry, cf. the LMR Regulations § 2-2
+@@ 18
+Monthly electronic reporting by the 15th of the following month.
+@@ 19
+The LMR Regulations
+@@ 20
+The following information is collected in the form:
+Contact information
+Operating equipment
+Products (goods and services)
+Emissions, noise, safety
+External parties
+Personnel information
+HSE and internal control
+@@ 21
+The application must contain reasons for using e-cigarettes and/or herbal cigarettes in the show/performance, the period of
+the show, a description of the premises and of the ventilation of the premises where the performances are to take place, and a description of which
+preventive measures the enterprise has planned. In addition, the enterprise must submit a statement from the working environment committee and/or
+the safety representative at the workplace.
+@@ 22
+Enterprises that wish to use e-cigarettes or herbal cigarettes during a show/performance at a theatre, on a stage or on a TV/film set.
+@@ 23
+The application must be submitted and have been processed before the start of the performance period, as the Norwegian Labour Inspection Authority does not grant exemptions with retroactive
+effect.
+@@ 24
+Exemption from the Tobacco Control Act
+@@ 25
+Operational specifications of income and costs.
+Specification of ship types
+@@ 26
+The form is sent out in batches, each with a response deadline of 30 days
+@@ 27
+Prices of important payment services in the corporate market
+@@ 28
+RF-1547 Business specification
+@@ 29
+Non-personal taxpayer carrying on business activity
+A NUF (Norwegian-registered foreign undertaking) shall submit this return only if it is considered to be a non-personal taxpayer. The assessment of this depends on which form of organisation the undertaking has abroad.
+@@ 30
+Everyone who carries on business activity must submit a business specification together with the tax return/partnership return (RF-1545, RF-1546 and RF-1548)
+@@ 31
+Undertakings that carry on economic activity for the joint account and risk of two or more participants. The form shall also be used by NOKUS, USDF and silent partnerships.
+A NUF (Norwegian-registered foreign undertaking) shall submit this return only if it is considered to be a company assessed as a partnership. The assessment of this depends on which form of organisation the undertaking has abroad.
+@@ 32
+Ownership and other control of the enterprise (the beneficial owners of the enterprise = natural person who ultimately owns or controls the enterprise).
+@@ 33
+Changes in who is the beneficial owner - ownership and control
+@@ 34
+No later than 14 days after first registration in the Central Coordinating Register for Legal Entities.
+@@ 35
+No rights are obtained, but the enterprise fulfils its duty to report information to the Register of Beneficial Owners.
+@@ 36
+Regulations to the Act on the Register of Beneficial Owners
+@@ 37
+The form asks for details of the site where the event occurred.
+For welfare, it asks for circumstances that have affected welfare, the date of the event, its extent and measures.
+For disease, it asks for the presumed disease, date of suspicion, basis for suspicion, species affected and attachments related to the suspicion.
+@@ 38
+If the notification concerns a listed disease, all relevant information related to the suspicion (for example results from an analysis laboratory) shall be attached to the notification sent to the Norwegian Food Safety Authority.
+@@ 39
+The form for notifying a welfare event occurring at a site shall be used by the fish farming industry (including fish health services, transporters of fish and other vessels in contact with fish).
+For notification of a listed disease or a new infectious disease in farmed fish, this form shall be used by the fish farming industry (including fish health services, slaughterhouses, transporters of fish and other vessels in contact with fish, the Norwegian Veterinary Institute, the Institute of Marine Research and other laboratories) to notify suspicion or detection of a listed disease or a new infectious disease in farmed fish.
+@@ 40
+In the event of circumstances that have had serious welfare consequences for farmed fish, such as disease, a serious mortality episode, injury or failure, the Norwegian Food Safety Authority shall be notified immediately.
+Notification shall be given whenever there is any reason to suspect, or on detection of, a listed disease or a new infectious disease in farmed fish or other aquaculture animals.
+@@ 41
+Regulations on slaughterhouses etc. for aquaculture animals
+@@ 42
+The form is sent only to units where Statistics Norway suspects that the industry code may be wrong.
+@@ 43
+The event that arises is that Statistics Norway uncovers a suspicion of a wrong industry code, but lacks sources for determining a new, correct industry code.
+@@ 44
+Information on the operation, circumstances of loss and other information useful for assessing the loss of domesticated reindeer to predators.
+@@ 45
+Reindeer owners who keep domesticated reindeer
+@@ 46
+Application deadline 31 May
+@@ 47
+Application for compensation for domesticated reindeer lost to protected predators. Compensation is paid out.
+@@ 48
+Regulations on compensation for loss of domesticated reindeer
+@@ 49
+Declaration of standard scenario, and aircraft information.
+@@ 50
+Undertakings that are to make a declaration for operations in accordance with STS.
+@@ 51
+Permit for an operation in accordance with a standard scenario.
+@@ 52
+Regulations on unmanned aircraft (BSL A 7-2)
+@@ 53
+The banks with the largest volume of home mortgage loans
+@@ 54
+All Norwegian airlines engaged in commercial aviation, flying school and training activities shall use the form. The company shall report all flying activity, including any non-commercial flying.
+@@ 55
+The report shall be submitted by the 10th of the following month.
+@@ 56
+Identification of the aircraft covered by the lease-in arrangement.
+@@ 57
+Signed version of the lease-in agreement between all parties.
+@@ 58
+The form shall be used by airlines engaged in commercial air transport when they apply for approval of the lease-in of aircraft (dry lease or wet lease).
+@@ 59
+Approval of the lease-in arrangement by the Civil Aviation Authority of Norway.
+@@ 60
+Regulations on air transport services in the EEA
+@@ 61
+Information on exposure to working environment factors.
+Information on disease that has arisen.
+@@ 62
+Occupational injury sustained during offshore activity in connection with exploration for and extraction of subsea natural deposits
+@@ 63
+Drawings, sketches and photographs of the customs warehouse. Description of routines. Description and example of customs warehouse accounts
+@@ 64
+When goods are taken out of or placed in the business's customs warehouse
+@@ 65
+See the information under "Hva skal jeg legge ved" (What do I need to attach) on the form information page https://info.altinn.no/skjemaoversikt/tolletaten/soknad-om-aeo-autorisasjon-aeo/
+@@ 66
+Undertakings involved in the cross-border movement of goods
+@@ 67
+The Movement of Goods Act – vfl.
+@@ 68
+Import declaration with the associated invoice and any proof of preferential origin for imported input materials.
+Export declaration with the associated invoice for the undertaking's products. Proof of preferential origin for resale.
+@@ 69
+Only those that are registered in the Register of Business Enterprises and are approved exporters.
+@@ 70
+Authorisation to issue declarations of origin as an approved exporter
+@@ 71
+List of persons on the board and in the management
+Description of internal control routines (see help text)
+Routine for customs declaration and routine for receipt and delivery of goods
+Description of the IT systems
+If «yes» is ticked for authorised representative – tasks and routines in an attachment.
+@@ 72
+Independent transport undertaking – The undertaking must be a self-standing or independent transport undertaking responsible for the import and clearance of consignments to private consignees.
+Customs warehouse keeper - The undertaking must have a licence as customs warehouse keeper A.
+TVINN declarant - The undertaking must have a user agreement for electronic transfer of declarations in TVINN.
+Substantial volume - The undertaking must handle a substantial number of consignments. The scheme is intended for large transport undertakings where the number of low-value consignments is so high that ordinary declaration is difficult to follow up within the time limits that apply. The annual number of consignments within the value limits must be at least 10,000. In individual cases Norwegian Customs may accept a lower annual volume after a specific assessment, if there are strong reasons for doing so.
+@@ 73
+Permit for collective declaration of low-value consignments from abroad to private individuals
+@@ 74
+The goods shall be registered as goods with the customs warehouse keeper before crossing the border. (The customs warehouse keeper must be named in the application in advance.)
+The importer must have a customs warehouse licence for timber and wood.
+In the event of a check, it must be possible to present a freight document bearing the goods number.
+@@ 75
+Transporters of goods from Sweden via unstaffed border crossings or outside the opening hours of the border customs office.
+@@ 76
+Permit to cross the border via unstaffed border crossings
+@@ 77
+The Movement of Goods Regulations
+@@ 78
+Documentation of education and practical experience
+Voluntary documentation of liability insurance and occupational injury insurance
+@@ 79
+Documentation of relevant education within the areas of approval applied for.
+Documentation of relevant, completed reference projects for the areas of approval applied for.
+Documentation of the organisation plan.
+Documentation of permanently employed professional management.
+Non-mandatory attachments such as occupational injury insurance and liability insurance.
+@@ 80
+Central approval for the right to assume responsibility, valid for 3 years
+@@ 81
+The Planning and Building Act – pbl
+@@ 82
+Data from ground investigations collected by the business or by subcontractors. Both digital data and data reports / other attachments.
+@@ 83
+The data itself must be reported through reporting solutions (software and API). The geotechnical report and other relevant attachments (e.g. pdf) from the ground investigation shall be reported at the same time, in the same reporting solution.
+@@ 84
+The undertaking that has carried out a ground investigation is responsible for fulfilling the reporting duty.
+@@ 85
+The supplier shall report data and reports electronically as soon as possible and no later than three months after the ground investigation has been completed.
+@@ 86
+Regulations on mandatory reporting of ground investigations and natural hazard assessments
+@@ 87
+Events, observations and the like that may have led to the escape of fish.
+@@ 88
+Producers of goods and services for the aquaculture industry that carry out activities under the Aquaculture Act.
+@@ 89
+Documentation supporting approval is sent together with the application.
+@@ 90
+To sell a plant protection product on the Norwegian market, the plant protection product must first be approved by the Norwegian Food Safety Authority. If the plant protection product is already approved in another EU member state, it is also possible to apply for mutual recognition of the approval.
+@@ 91
+This is a form in which everyone in the industry is asked. This means that all hotels in Norway receive the form.
+@@ 92
+Applies to holiday cabin sites with a capacity of 10 beds or more
+@@ 93
+Everyone in this industry group receives the form. We do not take a sample of those in the industry.
+@@ 94
+Attachments are submitted as needed, e.g. cooperation agreements, cost estimates and the like.
+@@ 95
+Non-profit organisations, for example clubs and associations (non-profit/non-commercial) and foundations (non-profit).
+@@ 96
+Assessed individually based on the project period
+@@ 97
+Regulations on distribution of the profits from betting on horses
+@@ 98
+Agricultural holdings with agricultural operations
+@@ 99
+The deadline will depend on when the form is sent out.
+@@ 100
+The form shall contain information on what has been registered incorrectly and, where applicable, what the correct information on beneficial owners is.
+@@ 101
+The form is aimed at entities with a reporting obligation under the Money Laundering Act § 4 first paragraph letters a, b, c, e, g, h to k, n and o. They may have different forms of organisation and be in different industries, mainly banking and finance.
+@@ 102
+When an enterprise has not reported the correct beneficial owners, entities with a reporting obligation shall report the error.
+@@ 103
+Description of the assignment and geographical area.
+@@ 104
+Drone flying in a restricted area.
+@@ 105
+Reporting of the number of flight hours, pilots, drones and bases.
+@@ 106
+Permission to educate, train and assess drone pilots in the common European standard scenarios (STS-01 and STS-02).
+@@ 107
+Aircraft to be used at the airports applied for.
+@@ 108
+Documentation shall be attached explaining how the requirements listed under each relevant airport are met.
+@@ 109
+Permit to land at the airports applied for.
+@@ 110
+Organisation number and name of the employer of the candidates entered.
+@@ 111
+Documentation of completed practical examination.
+@@ 112
+Certified instructors in relevant enterprises.
+@@ 113
+Certification as security personnel.
+@@ 114
+Regulations on security in aviation etc.
+@@ 115
+Standard Operating Procedures for the type of operation applied for.
+@@ 116
+Foreign operators planning HR SPO in Norwegian airspace.
+@@ 117
+HR SPO in Norwegian airspace
+@@ 118
+Reasons and type of goods.
+@@ 119
+A copy of the transport document for dangerous goods.
+A copy of the safety data sheet (SDS) for substances, mixtures and aerosols that require an exemption.
+A copy of the dangerous goods training record for the consignor and the applicant.
+@@ 120
+Freight suppliers
+@@ 121
+Carriage of dangerous goods that is prohibited under normal circumstances.
+@@ 122
+Regulations on the carriage of goods in aircraft
+@@ 123
+Information on the aircraft and lease period.
+@@ 124
+Copy of the signed lease-in agreement.
+Inspection report on the lessor, not more than 24 months old, ref AIC-N 30/19 16 DES.
+@@ 125
+The form shall be used by commercial airlines that lease in aircraft with crew from another operator for use in their own operations.
+@@ 126
+Information on the aircraft and lease agreement.
+@@ 127
+Copy of the lease-in agreement.
+@@ 128
+Approval of the lease of aircraft.
+@@ 129
+Resource figures at project level related to discoveries and fields.
+Information on the projects
+Time series, forecasts of production, sales volume, income, expenditure and emissions, among other things
+@@ 130
+Operators of production licences with proven discoveries, and operators of transport systems
+@@ 131
+All companies/operators that produce and sell petroleum products; the operators each submit several files/forms, as they shall submit for each producing field on the Norwegian continental shelf.
+@@ 132
+30 days after the reporting month.
+@@ 133
+Notification of buildings, structures and installations that may be an obstacle or constitute a danger to aviation. In addition, requirements for specific properties such as position, heights and ownership.
+@@ 134
+The duty to report arises when the enterprise has planned the erection or purchase of man-made objects that may be an obstacle to aviation in accordance with the rules in force (the Aviation Act) and the Aviation Obstacle Regulations. The duty applies at all times to existing aviation obstacles, and to the reporting of changes to objects and legal ownership.
+@@ 135
+The owner of an aviation obstacle is responsible for ensuring that the information on the aviation obstacle reported to NRL is correct. The obstacle owner shall, no later than 30 calendar days before the establishment, alteration, relocation or removal of an aviation obstacle, report information on the aviation obstacle to the Norwegian Mapping Authority.
+Information on changes in legal ownership shall be reported on an ongoing basis by the owner of the aviation obstacle, before the change takes place.
+@@ 136
+Regulations on provisions to the Aviation Act
+@@ 137
+Regulations on reporting, registration and marking of aviation obstacles
+@@ 138
+Client funds, information on the auditor, estate agency assignments, debt collection activity, anti-money laundering work, organisation and operation, auditor's statement
+@@ 139
+Practising advocates and legal aid providers have a duty to keep accounts and to report to the Supervisory Council, cf. the Advocates Regulations §§ 3a-1, 3a-9 and § 3a-13, cf. also § 3-8, unless they have applied for and been granted an exemption from these obligations, cf. the Advocates Regulations §§ 3a-2 and 3a-14. The latter is on condition that the person is permanently employed and neither receives fees from clients nor manages client funds.
+@@ 140
+Auditor's confirmation of interim results and equity, overview of the activities of any tied agents.
+@@ 141
+The target group includes only Norwegian undertakings that are authorised to provide investment services.
+@@ 142
+The AIF Regulations
+@@ 143
+The target group consists of all Norwegian management companies for securities funds, all Norwegian AIF managers authorised by the Financial Supervisory Authority of Norway, and all foreign undertakings authorised to carry on fund management and/or AIF management activities in Norway through a branch.
+@@ 144
+The return provides information on the funds' compliance with their articles of association and investment limits in the last quarter.
+@@ 145
+Audiologist: Copy of approved examination in audiological education. If you qualified after 2005, you must be educated to master's degree level
+Speech therapist: Copy of approved examination in speech therapy. If you qualified after 2005, you must be educated to master's degree level.
+@@ 146
+Agreement on direct settlement with Helfo
+@@ 147
+Regulations on fees for hazardous substances etc.
+@@ 148
+Specification of the goods covered by the application and, in the case of transfer, also identification of certain market operators connected with the transfer
+@@ 149
+Completed form (pdf/word) that forms the basis for the permit
+@@ 150
+Importers of explosives and pyrotechnic articles
+@@ 151
+Right to import explosive goods (as further specified)
+@@ 152
+Regulations on fireworks and pyrotechnic articles
+@@ 153
+Applies to persons (sole proprietorships) with a blasting certificate, and to businesses that handle explosives
+@@ 154
+Circumstances relevant to the event being reported: type of transport, special driving conditions, packaging, type of accident, type of goods/product involved, extent of damage, any call-out/response, remarks and any attachments.
+@@ 155
+Applies to businesses that handle dangerous goods
+@@ 156
+Accidents in the transport of dangerous goods
+@@ 157
+Regulations on the carriage of dangerous goods by land
+@@ 158
+Electrical accident with personal injury
+@@ 159
+Regulations on electrical low-voltage installations - FEL
+@@ 160
+Regulations on maritime electrical installations
+@@ 161
+Regulations on electrical supply installations
+@@ 162
+Regulations on safety in connection with electrical installations
+@@ 163
+Shipowner/owner of a maritime electrical installation.
+@@ 164
+Applies to everyone who deals with chemicals described in the Chemical Weapons Convention
+@@ 165
+Regulations on the prohibition of chemical weapons
+@@ 166
+Group description: Producer, importer or distributor of products covered by the notification duty. Definition of product in this context: Product means raw materials, auxiliary materials, semi-finished goods and finished goods of any kind.
+@@ 167
+Knowledge that a product the person concerned has made available to users poses an unacceptable risk of injury to health (e.g. through feedback from a consumer about an accident, internal self-checks etc.)
+@@ 168
+The form asks whom the enterprise has appointed as safety adviser, and for that person's name, date of birth and national identity number.
+@@ 169
+Enterprises that deal with the carriage by land of dangerous goods above certain quantities.
+@@ 170
+Documentation related to the rights applied for (manuals etc.), where applicable also a completed Form 4.
+@@ 171
+Approval of rights in connection with aviation activities under common European standards
+@@ 172
+Norwegian certificate of registration, registration of ownership of the aircraft etc.
+@@ 173
+Regulations on registration of aircraft etc.
+@@ 174
+A number of attachments are required. Which attachments are needed in the individual notification is based on the conditions imposed on the aircraft operator in the approval of the airport
+@@ 175
+Right to carry out commercial air transport at a selection of airports
+@@ 176
+Regulations on approval of airports
+@@ 177
+Declaration of confidentiality, in the form of form NF-1048 "Declaration of confidentiality on release of classified documents.
+Documentation related to the rights/approvals applied for.
+@@ 178
+Freight suppliers, transporters and mail suppliers that carry on activities in connection with an airport.
+@@ 179
+Regulations on a safety management system in ground services
+@@ 180
+Aircraft owners/users.
+@@ 181
+Certificate of airworthiness for aircraft/maintenance of continuing airworthiness
+@@ 182
+Approved maintenance organisations. Aircraft owners/users and approved maintenance organisations.
+@@ 183
+Report on the maintenance of aircraft
+@@ 184
+Senior position in aviation enterprises
+@@ 185
+Notes, annual report (not mandatory for small undertakings, see the Accounting Act § 3-1), auditor's report (see the Auditors Act § 2-1 for any exceptions), cash flow statement (not necessary for small undertakings, see the Accounting Act § 1-6) and sustainability report (if this is required).
+If there is an exemption from the requirement that the annual accounts shall be in Norwegian (the Accounting Act § 3-4 third paragraph), the exemption shall be attached to the annual accounts every year. The same applies to an exemption from the duty to prepare separate consolidated accounts when the parent company is domiciled in a state other than an EEA state (the Accounting Act § 3-7 fourth paragraph). Exemptions in both these cases are granted by the Directorate of Taxes.
+@@ 186
+If the annual accounts have an end date in the period 01.01.-30.06., the deadline is no later than 31 January.
+@@ 187
+Event-driven. If an accident or undesired event occurs, this shall be reported to NVE
+@@ 188
+* Map showing the location of the dam/waterway
+* Photographs of sections of the watercourse on the affected stretch that have adjacent buildings, infrastructure and/or terrain that may be damaged by a dam or pipe failure.
+* Assessment/description of the consequences of failure
+@@ 189
+Applies to importers and producers
+@@ 190
+Marketing of cosmetic products
+@@ 191
+Regulations on cosmetics and body care products
+@@ 192
+Maximum dose
+Area of use and conditions of use
+Process and efficiency
+@@ 193
+You must have a mandatory attachment, which is a separate form. There is also a requirement to attach analysis certificates and anything else that may shed light on the application.
+@@ 194
+Anyone can apply, but the most common applicants are companies that sell or produce chemical substances
+@@ 195
+After 10 years' approval, all the water treatment chemicals shall be reassessed and a new application must be submitted.
+@@ 196
+Approved chemicals are placed on the Norwegian Food Safety Authority's list of products approved for sale for use in drinking water treatment at waterworks and in the water supply system
+@@ 197
+Description of the operation, slaughter rate etc.
+@@ 198
+Slaughterhouses with continuous slaughtering.
+@@ 199
+Slaughterhouses (except seasonal slaughterhouses and mobile slaughterhouses) shall by 20 November each year send a plan for the following year's slaughtering activity (annual plan) to the Norwegian Food Safety Authority.
+@@ 200
+Name of beekeeper
+Mobile phone and e-mail of beekeeper
+Location of apiary on map
+@@ 201
+Applies to beekeepers
+@@ 202
+Report the establishment/closure of apiaries and apiary sites
+@@ 203
+Right to certify one's own apiary. This is a prerequisite for moving between apiary sites.
+@@ 204
+The service is relevant for everyone with a reporting obligation under the Money Laundering Act.
+@@ 205
+Suspicion that a transaction is connected with the proceeds of a criminal act
+@@ 206
+Information related to the sale of the company's cargoes of crude oil, calculated back to field/terminal, including all relevant information related to the sale (sales price obtained, buyer, port of delivery, volume, freight obtained, shipper, etc.)
+@@ 207
+Licensees on the Norwegian continental shelf with production of oil.
+@@ 208
+In cases where crude oil is sold by the producer under long-term agreements, the agreement is also reported in its entirety.
+Changes to submitted information are reported on an ongoing basis.
+@@ 209
+Regulations on the setting of norm prices
+@@ 210
+Licensees on the Norwegian continental shelf.
+@@ 211
+Turnover under the Regulations on wholesale trade in medicines no. 1219, 21.12.1993. Chap. 5
+@@ 212
+By the fifth working day after the end of the month. For wholesalers that only supply information annually, the deadline is 15 January of the following year.
+@@ 213
+By the 5th working day after the end of the month.
+@@ 214
+Arrival and departure places and times, crew list, passenger list, information on uncleared cargo, pilot booking.
+@@ 215
+Shipping companies, navigators and ship's agents that are to give information required by law to the Norwegian Coastal Administration, the police, the Norwegian Armed Forces, the Tax Administration, Norwegian Customs, the Norwegian Maritime Authority, Statistics Norway, ports and port facilities.
+@@ 216
+Ship arrival and departure.
+@@ 217
+Application for a pilotage exemption certificate.
+@@ 218
+Regulations on vessels' notification duties under the Harbours and Fairways Act
+@@ 219
+The form must contain patient information, diagnosis and date of treatment given. and contain information from the orthoptist and the orthoptist's signature.
+@@ 220
+You must attach a referral from a specialist in
+eye diseases and original receipts.
+@@ 221
+Orthoptists who do not have an agreement on direct settlement with Helfo submit this form on behalf of the patient.
+@@ 222
+Regulations on benefits for treatment by an orthoptist
+@@ 223
+Certified copy of asylum seeker certificate
+@@ 224
+Asylum reception centres are authorised to apply for a regular GP for asylum seekers, and to deregister them from the regular GP scheme if they move.
+@@ 225
+Regulations on National Insurance coverage for asylum seekers etc.
+@@ 226
+Asylum reception centres submit a departure notification with a departure code when asylum seekers have left the reception centre. Helfo deregisters the persons from the regular GP scheme.
+@@ 227
+Regulations on patients' rights etc., regular GP
+@@ 228
+• CE marking of the product
+• Product data sheet, ingredients/list of ingredients.
+• Receipt from the Norwegian Food Safety Authority showing that the foodstuff has been registered
+• Item number from Farmalogg must be sent later
+• Product samples are sent by post.
+If Helfo needs further documentation, it will be sent later.
+@@ 229
+Suppliers of medical consumables or foodstuffs.
+@@ 230
+Has a new product added to one or more of Helfo's product and price lists
+@@ 231
+The Blue Prescription Regulations
+@@ 232
+If Helfo needs further documentation, it will be sent later, and any product samples are sent by post.
+@@ 233
+The supplier has one or more of Helfo's product and price lists changed.
+@@ 234
+Has one or more products removed from one or more of Helfo's product and price lists.
+@@ 235
+The patient's personal data, diagnosis, extent of the skin disorder, reasons for treatment, product name and approximate quantity per year, the doctor's signature.
+@@ 236
+Specialist in dermatology or paediatrics, or a doctor at the Burns Unit at Haukeland Hospital.
+@@ 237
+By 30 June of the next calendar year.
+@@ 238
+When a user has paid more than the annual amount in user charges in a calendar year, the user may apply to have 90 per cent of the expenses exceeding the user charge covered.
+@@ 239
+Applications for guarantees of origin can be used if a power plant wishes to have guarantees of origin issued for its power production
+@@ 240
+All production of electrical energy in Norway can have guarantees of origin issued. An application for approval of a power plant is sent to NVE. The power plant must be in operation in order to apply. The allocation period is five years, and the approval must then be renewed by submitting a new application.
+@@ 241
+Power plant database and production facilities, NVE
+@@ 242
+Technical specifications relating to the power plant.
+@@ 243
+Owners of hydropower plants
+@@ 244
+Submission of information when a project has been put into operation.
+@@ 245
+All producers that have wind power plants.
+@@ 246
+Submission of a form for wind turbines after they have been put into operation.
+@@ 247
+Applies to local broadcasting activity (local television and local radio)
+@@ 248
+Changes in licence matters, start-up and changes in transmission times
+@@ 249
+Applies to enterprises/private individuals that publish a newspaper in Sami
+@@ 250
+Grant for publishing a newspaper
+@@ 251
+The Constitution (Bokmål) – Grl.
+@@ 252
+Support for local broadcasting
+@@ 253
+Regulations on grants to local audio and visual media
+@@ 254
+Registration and age limit assessment so that the film can be shown publicly
+@@ 255
+The Film and Videogram Act – filml
+@@ 256
+Regulations on film and videograms
+@@ 257
+Right to print the mark of the videogram register directly on the cover
+@@ 258
+Applies to holders of a licence for local broadcasting operations
+@@ 259
+Applies to applicants who wish to have a licence to retransmit broadcasts via over-the-air converters
+@@ 260
+Licence for retransmission via a private converter installation
+@@ 261
+Further description of the project application.
+@@ 262
+If the application is granted, the applicant will receive financial support to carry out a research project / a master's thesis
+@@ 263
+The public hospitals and other specialist health services.
+@@ 264
+All hospitals that report a missed deadline in the portal are obliged to submit this form.
+No purchase of health services for patients will be made unless this form has been received.
+@@ 265
+The Patients' and Users' Rights Act – pbrl
+@@ 266
+Approved enterprises for assisted reproduction, private and public
+@@ 267
+Claims for contributions towards expenses for medicines [beyond the user charge] are sent to Helfo within six months after the individual medicine was paid for.
+@@ 268
+Couples have their expenses beyond the user charge for infertility treatment covered by Helfo for up to three attempts per child.
+@@ 269
+Local radio and local TV licensee
+@@ 270
+change of basic information
+@@ 271
+Accounting figures for gambling
+@@ 272
+Payment overview with receipt from the bank and auditor's confirmation where bingo is offered with an assistant.
+Documentation that prizes have been paid out where a lottery is offered
+@@ 273
+Pre-approved non-profit organisations and broadcasters.
+approved assistants that offer gambling/facilitate gambling for organisations that have a licence (providers of the gambling).
+@@ 274
+For accounts after a large lottery, the date is the 4th month after the lottery was drawn.
+@@ 275
+local radio licensees
+@@ 276
+On change of transmission time
+@@ 277
+Notes, annual report, auditor's report (see the Auditors Act § 2-1 for any exceptions), sustainability report where applicable. If there is an exemption from the requirement that the annual accounts shall be in Norwegian (the Accounting Act § 3-4 third paragraph), the exemption shall be attached to the annual accounts every year. The same applies to an exemption from the duty to prepare separate consolidated accounts when the parent company is domiciled in a state other than an EEA state (the Accounting Act § 3-7 fourth paragraph). Exemptions in both these cases are granted by the Directorate of Taxes.
+@@ 278
+If the annual accounts have a closing date in the period 01.01.-30.06., the deadline is no later than 31 January.
+@@ 279
+Regulations on annual accounts for securities funds
+@@ 280
+Notes, annual report (not mandatory for small undertakings, see the Accounting Act § 3-1), auditor's report (see the Auditors Act § 2-1 for any exceptions) and cash flow statement (not necessary for small undertakings, see the Accounting Act § 1-6), sustainability report where applicable.
+If there is an exemption from the requirement that the annual accounts shall be in Norwegian (the Accounting Act § 3-4 third paragraph), the exemption shall be attached to the annual accounts every year. The same applies to an exemption from the duty to prepare separate consolidated accounts when the parent company is domiciled in a state other than an EEA state (the Accounting Act § 3-7 fourth paragraph). Exemptions in both these cases are granted by the Directorate of Taxes.
+@@ 281
+The form shall be used only by enterprises that draw up their income statement under the Accounting Act § 6-1a.
+@@ 282
+Whether the undertaking has innovation activity, costs of innovation, purpose, sources of information and factors hampering innovation, the undertaking's strategies and other questions related to innovation activity.
+@@ 283
+Sample of undertakings in the specified industries
+@@ 284
+Survey every 2 years. Normally sent out in February, with data collection concluded in May. Carried out in odd-numbered years, i.e. 2015, 2017, 2019, etc.
+@@ 285
+Regulations on implementation of EEA legal acts on European statistics
+@@ 286
+- Overview of the radiation protection organisation
+- Radiation protection instructions and procedures
+@@ 287
+Enterprises that are to use radiation sources in activities requiring approval from the Norwegian Radiation Protection Authority, cf. § 8 of the Radiation Protection Regulations
+@@ 288
+Before the activity begins or before the expiry of an existing approval
+@@ 289
+Approval to carry out activities with radiation sources, cf. § 8 of the Radiation Protection Regulations
+@@ 290
+The Radiation Protection Act – stvl
+@@ 291
+Attachments for niche radio, general radio or 24/7 radio respectively; -Description of planned radio activity -Need for transmission time -Form of distribution -Editorial and radio expertise, experience of radio operation -Articles of association/other governing documents -Investment budget with financing plan. -Market plan -Plan for mobilising voluntary work -Plan for radio stations receiving local broadcasting grants -Audited annual accounts for the last three years -Permit to run bingo from the Norwegian Gaming and Foundation Authority.
+@@ 292
+Licence to operate local radio activity in a geographically limited area
+@@ 293
+Copy of frequency permit issued by the Norwegian Post and Telecommunications Authority
+@@ 294
+Applies to time-limited community radio activity
+@@ 295
+Right to time-limited community radio activity in a geographically limited area
+@@ 296
+The form shall be used monthly by all enterprises that have a state production licence for alcoholic beverages. The licence holder shall for each month, and no later than the 18th of the following month, report the month's turnover subject to fees, broken down by the categories of alcoholic beverages in groups 1, 2 and 3. A report shall be made even if there has been no turnover subject to fees (nil return).
+@@ 297
+Regulations on wholesale etc. of alcohol
+@@ 298
+Third-party suppliers of the service covered by checks of the licence holder
+@@ 299
+Certificate of registration from the Register of Business Enterprises not more than 1 year old. Information on the organisation of the enterprise. Extract from the register of shareholders. Partnership agreement or, where applicable, the memorandum of association. Requirements for production facilities: Technical drawings or floor plans. Documentation from the insurance company. For production and storage of spirits: certificate of completion for an FG-approved Grade B2 alarm system. Confirmation from the Norwegian Food Safety Authority: the enterprise is registered for production and sale of foodstuffs. Internal control system with routines for storage, access control, prevention of wastage, shortages, theft etc. Documentation requirements concerning bottling. Confirmation from an external bottling plant giving the Norwegian Directorate of Health access to carry out checks. Confirmation from the tax authorities of satisfactory security for payment of alcohol duty (bank guarantee). Description of the transport system. Description of the physical security of the goods during transport and any intermediate storage. Tax certificate.
+@@ 300
+Everyone engaged in state-licensed production of alcoholic beverages
+@@ 301
+Engage in production of alcoholic beverages, and import and export
+@@ 302
+Authorisation on abandonment, list of goods to be sold.
+@@ 303
+Applies to a chargee in a bankruptcy estate
+@@ 304
+Permit to sell alcoholic beverages to the holder of a licence
+@@ 305
+Information on the individual's pay and working conditions (working hours), and the content of the work.
+@@ 306
+If relevant, confirmation must be presented from the Norwegian Labour Inspection Authority of approval of working hours provisions.
+@@ 307
+The form collects necessary information from employers so that the immigration authorities can assess whether the conditions for a residence permit for work are met.
+@@ 308
+The form is optional, as information can be given in other ways
+@@ 309
+Change in employee/employer relationship
+@@ 310
+Description of the event and corrective measures
+@@ 311
+Aimed at enterprises where radiation-related accidents or abnormal events occur
+@@ 312
+The enterprise shall immediately notify accidents and abnormal events to the Norwegian Directorate of Health, represented by the Norwegian Radiation Protection Authority. A written report shall be sent from the responsible enterprise to the Norwegian Directorate of Health, represented by the Norwegian Radiation Protection Authority, as soon as possible and no later than within 3 days.
+Accidents and abnormal events mean
+a) events that cause or could have caused unintended exposure of employees, patients or other persons substantially beyond the normal levels
+b) loss or theft of radiation sources
+c) unintended release of radioactive substances to the surroundings
+d) events that result in irradiation of the general public such that an individual may be exposed to more than 0.25 mSv/year
+e) substantial technical failure of the radiation source of significance for radiation protection
+f) substantial deviation from the adequate dose/activity to treated tissue in a patient
+g) serious radioactive contamination of the enterprise's area or equipment
+h) discovery of orphan radiation sources.
+@@ 313
+The Radiation Protection Regulations
+@@ 314
+Delegation to Statistics Norway under the Statistics Act
+@@ 315
+The undertakings are asked to fill in information broken down by the establishments in the relevant industries.
+@@ 316
+Questions about the liability insurance and any embezzlement insurance.
+@@ 317
+Insurance intermediary undertakings: Insurance agent undertakings and ancillary insurance agent undertakings registered in the Financial Supervisory Authority of Norway's register of enterprises. Insurance broker undertakings.
+@@ 318
+The reporting deadline is one month after the renewal of the insurance/confirmation each year.
+@@ 319
+The population is defined by the Register of Establishments and Enterprises and covers all active kind-of-activity units in mining and quarrying (SN05, SN07-08, SN09.9) and manufacturing (SN10-33), see the Standard Industrial Classification 2007 (SN2007). The unit of analysis is the kind-of-activity unit, that is, all establishments within an undertaking that are classified in the same 3-digit industry. The collection unit is mainly the establishment, but may also be the undertaking.
+@@ 320
+The deadline is at the start of the first month after the end of the quarter
+@@ 321
+Change of condition.
+@@ 322
+The Maritime Code – sjøl
+@@ 323
+The NIS Act – NISl
+@@ 324
+Used for installations mentioned in the Maritime Code § 33 first paragraph nos. 1-2.
+@@ 325
+Copy of deed, deed, confirmation from the port authority or another public authority of sinking or the like.
+@@ 326
+Change of ownership, transfer without change of ownership, vessel lost, vessel scrapped
+@@ 327
+Regulations on registration of ships in NIS
+@@ 328
+Regulations on ships' names, call signs etc.
+@@ 329
+Regulations on registration of ships in the Norwegian Ordinary Ship Register
+@@ 330
+Name certificate, tonnage certificate, declaration of nationality, certificate of deletion from previous register, document of title etc.
+@@ 331
+Document of title, certificate from foreign register, declaration of conformity for boat and engine, any other confirmation of the vessel's measurements, confirmation of marking of call sign etc.
+@@ 332
+Certificate of registration or other company documentation for the owning company. Certificates from the Register of Mortgaged Movable Property (shipyard and customer).
+Building contract if building has not begun at the time of registration. If, for example, the hull was built abroad, and registration takes place on delivery of the hull, documentation of title from the foreign shipyard shall be attached, together with a certificate of deletion/certificate that the newbuilding has not been registered in the country concerned.
+@@ 333
+Name certificate, certificate of registration, deed,
+agreement foreign owner/Norwegian representative,
+operating agreement foreign owner/Norwegian party responsible for operation etc.
+@@ 334
+Registration of ships
+@@ 335
+Used for ships mentioned in the Maritime Code § 4 or installations as mentioned in the Maritime Code § 507, 1st paragraph.
+@@ 336
+Shipowners, management companies, private owners, brokers and other parties.
+@@ 337
+Registration in the ship register and the right to use a particular name
+@@ 338
+Used by individuals who have become owners of a vessel/share of a vessel.
+@@ 339
+Reservation of a name to be used for a future vessel purchase.
+@@ 340
+Regulations on wage guarantee etc. on mobile installations in NIS
+@@ 341
+applies only to mobile installations in NIS on new registration and change of ownership
+@@ 342
+Receipts for tax and employer's National Insurance contributions paid, training contracts and other relevant employment contracts.
+@@ 343
+Applies to vessels in NIS/NOR eligible for grants

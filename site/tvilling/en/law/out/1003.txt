@@ -1,0 +1,818 @@
+@@ 0
+Regulations on grants for the employment of seafarers
+@@ 1
+The form applies to ships within given specifications (e.g. length, type, speed etc.), cf. the Maritime Code and the regulations stated. The form also applies to newbuildings and conversion of existing vessels.
+@@ 2
+Reporting every five years
+@@ 3
+Shipowners and management companies
+@@ 4
+Change of basic data
+@@ 5
+Issue of Continuous Synopsis Record - CSR
+@@ 6
+Information and feedback on the activity the undertaking carries out for the Norwegian Maritime Authority
+@@ 7
+Approved inspection undertakings for the inspection and survey of fishing vessels between 10.67 and 15 m in length overall
+@@ 8
+Form for calculating the environmental factor
+@@ 9
+Ships with a net tonnage of more than 1000 tonnes
+@@ 10
+Regulations on environmental declarations for ships etc.
+@@ 11
+Installations and mobile units with a net tonnage of more than 1000 tonnes
+@@ 12
+The patient's personal data, the diagnosis that triggers the right to benefit and the condition the benefit claim concerns, treatment carried out. The signatures of the patient and the dentist.
+@@ 13
+Reimbursement after examination/treatment by a dentist in the event of illness
+@@ 14
+Doctors who have not entered into an agreement on direct settlement with Helfo.
+@@ 15
+Regulations on National Insurance reimbursement for doctors etc.
+@@ 16
+External parties that have a duty to report to the Currency Register
+@@ 17
+Undertakings that carry on foreign exchange activities
+@@ 18
+Monthly reporting
+@@ 19
+Monthly reporting. After the end of the reporting period, transfers shall be reported as soon as possible, and no later than within 5 working days. The same time limits also apply if no reportable transactions have been carried out in the period.
+@@ 20
+For grid companies: overview of grid installations per county and transmission to different end-user groups per municipality
+For power producers: overview of power stations and annual production
+For power traders: overview of sales of power to different end-user groups per county
+@@ 21
+Annual report. Auditor's approval.
+@@ 22
+Holders of a trading licence (ref. the Energy Act § 4-1)
+@@ 23
+Reports shall be submitted to the Norwegian Energy Regulatory Authority in accordance with the provisions on submission to the central register of accounts that are laid down in or pursuant to the Accounting Act. Final deadline 1 August.
+@@ 24
+Curriculum Vitae (CV)
+Diploma with transcript of grades from higher education
+Specified overview in table form of relevant experience, listed separately for each subject area. Use the overview form posted on nve.no for each subject area
+@@ 25
+Approved to be able to design/reassess watercourse structures
+@@ 26
+Certificate of registration, articles of association, any shareholders' agreement, accounts/annual report for the enterprise and budget (does not apply to municipalities that only take out concessionary power). NVE obtains the following information from the Brønnøysund Register Centre: Accounts/annual report, or opening balance sheet for new companies. New companies must submit a budget.
+@@ 27
+Supply/trading of electrical energy
+@@ 28
+The grid company's tariffs for different customer groups and different grid levels.
+@@ 29
+Trading licensees with an installation licence for a distribution or transmission grid.
+@@ 30
+In January each year and when the tariffs are changed during the year.
+@@ 31
+Regulations for trading licensees
+@@ 32
+Collects information on supervision carried out, internal control system and emergency preparedness plan, as well as information on approved personnel.
+@@ 33
+Regulations on electricity certificates
+@@ 34
+All companies that consume power they have produced themselves. All municipalities and municipal companies that receive concessionary power and consume it themselves. All grid companies that supply customers under the supply obligation, cf. § 3-3 of the Energy Act. All companies that supply electrical energy to end users. Municipalities that receive concessionary power and resell it to end users. All companies (the sales link) that trade electrical energy to end users. All companies that buy power for their own consumption on the Nordic power exchange. Everyone who buys power from others than ordinary power suppliers.
+@@ 35
+Notification of electricity certificate obligation shall be sent to NVE upon sale or consumption of power relevant to the calculation - power that is subject to the electricity certificate obligation.
+@@ 36
+Information on interruptions in the power supply as stated in the Quality of Supply Regulations § 2A-6
+@@ 37
+Grid companies with end users and a revenue cap
+@@ 38
+The requirement to submit geographical information (georeferencing) shall accompany notification of new installations
+Picture of the rating plate
+Documentation for the installation
+@@ 39
+Licensees that have installations in or connected to the regional and central grid, as well as companies with production installations over 1 MW.
+@@ 40
+Details of the installation.
+@@ 41
+Regulations on system responsibility in the power system
+@@ 42
+Obtain information on the applicant's qualifications
+@@ 43
+-Application form
+-Diploma with transcript of grades from higher education
+-Copy of completed dam safety course I and, where relevant, II
+-Work experience form
+- Form with a list of the structures for which approval is sought
+@@ 44
+Owners of structures with dams/waterways in consequence class 1, 2, 3 or 4 under the Dam Safety Regulations and which require a VTA (person with technical responsibility for watercourse structures).
+@@ 45
+Is approved as the person with technical responsibility for watercourse structures, cf. 2-4 of the Regulations on the safety of watercourse structures (the Dam Safety Regulations).
+@@ 46
+See the Altinn form - not enough room here for all the attachment requirements with a limit of 1000 characters...
+@@ 47
+Varies between municipalities/county authorities /undertakings -
+@@ 48
+Applies to ships and barges that are to be supervised by the Norwegian Maritime Authority.
+@@ 49
+Continuously when supervision is needed. For certificate inspections, the request shall be submitted as soon as possible before the desired inspection date. For audits, the request shall be submitted no later than 3 months before the desired date of the audit/verification.
+@@ 50
+Regulations on safety management systems for ships etc.
+@@ 51
+Regulations on supervision and certificates for Norwegian ships and mobile offshore units
+@@ 52
+Regulations on the construction etc. of high-speed craft
+@@ 53
+For some enterprises, the report from last year's water monitoring shall be attached.
+@@ 54
+Enterprises with a permit under the Pollution Control Act and a reporting requirement shall use the service.
+@@ 55
+All waste landfills and industrial landfills that have a permit under the Pollution Control Act and a requirement for annual self-monitoring reporting.
+@@ 56
+A verification report is required for the annual reports.
+For the enterprises/installations that have a permit to use a simulated emission factor, documentation of the use of this is required as an attachment to the emissions report. For the enterprises/installations that have a permit to use fall-back, an annual uncertainty calculation shall be attached.
+For an application for a new/amended permit, the attachment requirements vary. This is specified in the form, depending on what is filled in.
+@@ 57
+Operators of enterprises/installations covered by the EU emissions trading system in accordance with the Greenhouse Gas Emission Trading Regulations § 1-3 and §1-3a.
+@@ 58
+The application part is continuous. For significant changes: in good time before the changes are to take effect. For notifications: may be collected and sent by 31 December.
+@@ 59
+-Covering letter
+-Contract with the recipient
+-Directions
+@@ 60
+The reporting duty is imposed on the enterprise as a condition of the consent for export and import of waste.
+@@ 61
+Permit for export of waste.
+@@ 62
+- Production eligible for support
+- Electricity consumption – production eligible for support
+- Electricity consumption – the whole enterprise
+- Other public support
+@@ 63
+Enterprises entitled to CO2 compensation under the "Regulations on CO2 compensation for industry for the period 2021–2030".
+@@ 64
+Enterprises that are entitled to CO2 compensation may receive support on the basis of an application with data for the support year. Annual application.
+@@ 65
+Those who trade in biofuels and bioliquids under § 3-5 shall each year by 31 March report to the Norwegian Environment Agency on fulfilment of the sustainability criteria for the preceding year.
+@@ 66
+The reporting requirement applies to waste water facilities that have a permit for discharges of 50 pe (population equivalents) or more. These are covered by chapter 13 or 14 of the Pollution Regulations. It is thus not a sample, but all of them.
+780 is the number of private and municipal organisations that are to report.
+@@ 67
+For biowaste: Facilities that treat biodegradable waste shall report annually to the pollution control authority.
+For WEEE: The reporting duty applies to treatment operators that have a permit under the Pollution Control Act, and that are the first to treat WEEE as described in the Waste Regulations § 1-22 third to fifth paragraphs or that export WEEE.
+For sludge treatment operators: Facilities that treat sludge from waste water facilities have a duty to report annually to the pollution control authority. The reporting duty applies only to facilities that sanitise and stabilise sewage sludge.
+For hazardous waste: Reporting of hazardous waste in this form applies to facilities with a permit from the pollution control authority to receive and temporarily store hazardous waste.
+@@ 68
+1. Contact information
+2. Metering point data
+3. Uploading of files
+@@ 69
+Information is collected on the patient, medicines the patient uses, adverse reactions the patient has experienced, relevant medical information.
+@@ 70
+Applies to health personnel who prescribe, administer or dispense medicines
+@@ 71
+Serious or new adverse reactions to medicines
+@@ 72
+-Receipt for fee paid
+-Give an account of any differences in appearance between the directly imported product and the parallel imported product in a separate attachment
+-Describe the relabelling process in a separate attachment
+-Describe the repackaging process and the new packaging in a separate attachment
+@@ 73
+Applies to all entities that parallel import medicines for sale
+@@ 74
+Enterprises with a medicines wholesaler permit, which sell to
+retailers and/or end users. The fee is paid to DMP by the wholesalers,
+who in turn invoice the fee to the pharmacies.
+@@ 75
+Pharmacies that buy medicines from a foreign wholesaler.
+@@ 76
+Holder of a marketing authorisation (MA) in Norway.
+Where there is an authorised representative acting on behalf of the MA holder, it shall be clearly
+stated which tasks the representative undertakes.
+The representative shall, in an attachment to the reporting form, specify which
+companies they represent and which turnover and fee are
+reported/paid on behalf of these.
+The MA holder is financially and legally responsible for correct reporting.
+@@ 77
+Information on the medicine to be prescribed and the reasons why a medicine with a Norwegian marketing authorisation cannot be used.
+@@ 78
+Practising veterinarians and authorised fish health biologists (only medicines for fish)
+@@ 79
+Applies to the manufacturer, or its representative in Norway, and the importer of disinfectants
+@@ 80
+Marketing of disinfectants for technical use in health and
+@@ 81
+Regulations on chemical disinfectants
+@@ 82
+Pharmacies, retail sale of medicines.
+@@ 83
+Right to export narcotic drugs etc.
+@@ 84
+Right to import narcotic drugs etc.
+@@ 85
+Only when trading in narcotic and psychotropic preparations/substances
+@@ 86
+By the last working day of February of the following year
+@@ 87
+Only when trading in narcotic preparations
+@@ 88
+within 14 days of the end of the preceding quarter
+@@ 89
+Price of medicines abroad
+@@ 90
+- Reporting of European medicine prices.
+@@ 91
+Applies to manufacturers of approved proprietary medicinal products. Applies to manufacturers that want a price set for proprietary medicinal products.
+@@ 92
+Permit for the marketing, advertising and sale of an approved product
+@@ 93
+Right to market the product with the changes that have been granted
+@@ 94
+Documentation describing the quality, safety and efficacy of the product. Draft summary of product characteristics, package leaflet and label, and documentation that the fee has been paid
+@@ 95
+Right to market the stated pharmaceutical product in Norway
+@@ 96
+Profit and loss and balance sheet figures as at 31.12. in the reporting year, together with any notes to the accounts
+@@ 97
+Sample of fish farmers with grow-out production of salmon and rainbow trout. Requirements: 1) Has sales/slaughter. 2) No other business activity (dominant > 30 % for farming-related activity)
+@@ 98
+All Norwegian vessels that wish to fish in the Russian zone
+@@ 99
+Licence for fishing in the Russian zone in the year in question
+@@ 100
+The Vessel Quota Register
+@@ 101
+Norwegian vessels that wish to fish in the EU zone.
+@@ 102
+Licence for fishing in the EU zone
+@@ 103
+The Economic Zone Act – øksonl
+@@ 104
+Various documentation requirements, depending on the type of application submitted.
+@@ 105
+Right to the fishermen's social schemes, tax matters and various operating grants Allocation of fishing rights - quotas. Given weight upon reg. in the register of marked vessels
+@@ 106
+Regulations on the register of fishermen, sealers and whalers
+@@ 107
+Approval as a registered first-hand buyer of raw fish
+@@ 108
+- Overview of all ownership interests in the company - e.g. lists of shareholders. Capital contributions of the general partner and the limited partners and the like. Photocopy of any registration document for the company in the Register of Business Enterprises.
+- Technical and factual information about the vessel, GA drawings.
+- Confirmation from the mortgagee.
+@@ 109
+Commercial fishing, sealing and whaling
+NB: A change of the web address of the form on our website was the reason why the reporting to the Brønnøysund Register Centre was changed on 6.12.2020.
+@@ 110
+Permit to use a Norwegian fishing vessel for commercial fishing
+@@ 111
+The Licence and Participant Register
+@@ 112
+Regulations on a licensing scheme for distant-water fishing
+@@ 113
+Information on the size of the vessel.
+Information on the owner and co-owners of the vessel at all levels.
+NB! An electronic form will be taken into use during December 2020. So until now in 2020 only a paper form has been used.
+@@ 114
+- An overview of the owners and co-owners of the fishing vessel shall be attached. If the owner or a co-owner is a limited liability company, a copy of the register of shareholders shall be attached.
+- If the vessel is not registered in the Ship Register (NOR), it shall be documented that the new owner has taken over the right of ownership of the vessel.
+- Documentation that the registration fee for the vessel has been paid shall be attached.
+- If the size of the vessel has not previously been documented, such documentation shall be attached when the vessel is registered.
+@@ 115
+A registered vessel may be used for commercial fishing after registration in the register of marked vessels. Before the vessel can be entered in the register of marked vessels, the owner of the vessel must have been given a permit by the Directorate of Fisheries to use the vessel in commercial fishing (commercial fishing permit).
+@@ 116
+Permit to fish in the Faroese zone
+@@ 117
+Incidents, observations and the like that may have led to the escape of fish.
+Circumstances of the incident, species, fish size, recapture/by-catch, possible extent, final extent.
+@@ 118
+Anyone who has or has a duty to have an aquaculture permit under the Aquaculture Act.
+@@ 119
+Notification of escaped fish
+@@ 120
+Fish farmers who have an aquaculture permit for educational purposes
+@@ 121
+Deadline for submitting the form: the end of February
+@@ 122
+Status of the trial; purpose, method and results
+@@ 123
+reports and publications prepared on the basis of the trials
+@@ 124
+All holders of an aquaculture permit for food fish of salmon, trout and rainbow trout for trial and research purposes
+@@ 125
+Landing of fish and shellfish. The electronic form shall be sent immediately after the event.
+@@ 126
+Receipt for fee paid, ownership structure, documentation of legal basis under private law, declaration of consent, documentation of competence, documentation of financing plan, recipient survey, printout of current measurements, copy of original hydrographic chart, depth survey, calculation of assumed natural loads, documentation of the installation, impact assessment, sketch of the installation/map extract.
+@@ 127
+Permit to carry on fish farming with a floating installation
+@@ 128
+The Other Species Regulations
+@@ 129
+Receipt for fee paid, ownership structure, documentation of legal basis under private law, documentation of competence, documentation of financing plan, water flow statistics, water consumption, recipient survey, printout of current measurements, information on regulation and/or interventions, impact assessment, site plan, floor plan.
+@@ 130
+Permit to carry on land-based aquaculture
+@@ 131
+1 Locations of other licences
+2 Sketch maps
+3 Further details of the planned site
+4 Receipt for processing fee paid
+5 Certificate of registration and memorandum of association
+6 Plan for clean-up when the activity ends
+7 Information on the planned operation
+8 Information on the environmental standard at the sites applied for
+9 Information on any installations and equipment
+10 Feeding
+11 Marking of the site
+12 Other information that is relevant to the allocation criteria in § 8 of the Sea Ranching Regulations
+@@ 132
+Permit for sea ranching
+@@ 133
+Applies to food fish/broodstock/R&D licences for salmon and trout
+@@ 134
+Applies to all holders of juvenile fish permits for salmon, rainbow trout and trout
+@@ 135
+Applies to holders of permits for molluscs, crustaceans and echinoderms (shellfish)
+@@ 136
+Applies to companies producing food fish, fish species other than salmon, rainbow trout and trout
+@@ 137
+Applies to juvenile fish permits for other fish species
+@@ 138
+Applies to all commercial fishing boats over 8 m. Reference is otherwise made to the Regulations on the duty to submit returns for fishing, sealing and whaling vessels (1993-07-26-772).
+@@ 139
+If fishing has taken place
+@@ 140
+Information on fishing effort, labour input and fuel consumption
+@@ 141
+Annual accounts specified by account, or business specification with specification of accounts.
+@@ 142
+Varies from year to year
+@@ 143
+Regulations on the duty to provide information on the operation of fishing vessels etc.
+@@ 144
+Profit and loss and balance sheet figures as at 31.12. in the reporting year, together with any notes to the accounts.
+@@ 145
+Sample of fish farmers with smolt production of salmon and rainbow trout. Requirements: 1) Has sales, 2) Accounts for smolt production
+@@ 146
+Payment to landowners (all minerals), area of use and transport data (construction raw materials only).
+@@ 147
+For the extraction sites that have an established agreement on the provision of financial security, documentation of the balance of the fund account as at 1 February must be attached. This will typically be a pdf file of an account statement or the like.
+@@ 148
+Regulations to the Minerals Act
+@@ 149
+Note 2021: A fully digital licence application was launched in version 1.0 early in 2020. The application is filled in and submitted on "Min Side" at www.dirmin.no. We now receive the bulk of the applications through the new solution. This has raised the quality of the applications. Especially for small extraction sites it is a considerable simplification of the process, and the applicant no longer depends on an external consultant to submit a complete application. The use of digital maps in the application (interactive) and the collection reuse/collection of external data (business information, property and consideration for protected areas/cultural heritage) is automated. For small extraction sites it is now possible to submit a simplified "Operating plan" directly in the form (filled in through a guide/wizard).
+@@ 150
+Signed agreement(s) with the landowner(s). Description of the operating organisation for the extraction site. For underground operation and open-cast mining: Documentation of rock engineering competence. Operating plan with closure plan and safety measures after operations cease. Financial security for clean-up and restoration after operations have ended. Operating budget for the extraction site for the first 3 years of operation. Approved annual accounts for the last 2 years are obtained from the Brønnøysund Register Centre, or other financial documentation for the last two years. List of neighbours/affected parties. Processing fee paid.
+@@ 151
+All undertakings that plan a total extraction from mineral deposits of more than 10,000 m3 of material must apply for an operating licence from the Directorate of Mining with the Commissioner of Mines at Svalbard (DMF). An operating licence may only be granted to the party that has the extraction right.
+@@ 152
+The licence gives the right to start extraction of 10,000 m3 of material and natural stone
+@@ 153
+The scheme applies to fishermen, sealers and whalers who have this as their main industry/main occupation.
+This means that everyone listed on sheet B of the register of fishermen is in principle covered by the scheme, and this concerns about 9700 people.
+The scheme is, however, little used.
+33 vessels were paid a guaranteed share in 2020.
+26 vessels were paid a guaranteed share in 2021.
+16 vessels were paid a guaranteed share in 2022.
+@@ 154
+Regulations for the guarantee scheme for fishermen
+@@ 155
+The target group has fishing, sealing and whaling as its main industry/main occupation.
+@@ 156
+Applies to all holders of permits for the farming of algae
+@@ 157
+Income and tax matters
+@@ 158
+NAV assesses in each case what kind of documentation is required
+@@ 159
+Self-employed persons and freelancers
+@@ 160
+Taking out/changing insurance for a supplement to sickness benefit
+@@ 161
+Regulations on sickness benefit insurance, self-empl.
+@@ 162
+Pregnant self-employed women who cannot carry out their usual work tasks because of danger to the foetus.
+@@ 163
+Self-employed persons and freelancers who wish to postpone the parental benefit period or combine work with drawing parental benefit.
+@@ 164
+In the event of collective redundancies, lay-offs without pay and reduction of working hours.
+@@ 165
+The document "First page of the case" signed by the applicant
+@@ 166
+Documentation that the conditions for benefit for orthopaedic aids are met.
+@@ 167
+Specialist in orthopaedic surgery/rheumatology/neurologist/physical med. and rehab./internal medicine/paediatrics/hospital doctor with authorisation.
+@@ 168
+Description of the aid that has been supplied and signature of the orthopaedic engineer and the person who has received the aid.
+@@ 169
+Producers and recipients of hazardous waste and radioactive waste.
+@@ 170
+Persons who meet the conditions under the Early Retirement Pension Regulations.
+@@ 171
+Regulations on grants for the early retirement pension scheme
+@@ 172
+Turnover and number of units from telecommunications services.
+@@ 173
+The respondent has a time limit of 3 weeks to reply, and a time limit of one week to reply after being sent the letter of decision on a coercive fine.
+@@ 174
+Information on any dam
+@@ 175
+Map and information on the project. Hydrology
+@@ 176
+The form is permitted for everyone.
+@@ 177
+They are granted a licence under the Water Resources Act
+@@ 178
+Information on the project and information on the dam.
+@@ 179
+Map, hydrology and description of the project
+@@ 180
+Permitted for everyone
+@@ 181
+Preliminary assessment of the licensing requirement under the Water Resources Act $18
+@@ 182
+Which milk producer(s) the processing undertaking has received milk from.
+@@ 183
+When reporting for the first time, a copy of documentation that the undertaking carries on processing and sale of milk products in line with the rules of the Norwegian Food Safety Authority shall be attached.
+@@ 184
+Undertakings that process and trade in milk and milk products made from milk that has been delivered directly from the milk producer without having passed through TINE AS.
+@@ 185
+Undertakings (in the role of grant recipient) that wish to have price support paid out (less levies) up to four times during the year may also report also by the deadlines 15 April, 15 July and 15 October.
+@@ 186
+Rates, the basis for the levy (litres of milk ) and levies paid in the form shall be in accordance with the dairy's auditor-certified accounts.
+@@ 187
+Dairy companies that collect the marketing levy and overproduction levy from milk producers.
+@@ 188
+Rates, the basis for the levy (kg of eggs) and levies paid in the form shall be in accordance with the egg packing centre's auditor-certified accounts.
+@@ 189
+Egg packing centres that receive eggs from producers.
+@@ 190
+Receipt for expenses for a commercial transport service that does not run on a scheduled route, in connection with the journey.
+@@ 191
+It is veterinarians who apply for grants, but it is livestock producers who are the target group for the grant scheme.
+@@ 192
+90 days after the journey for which a grant is sought has been completed.
+@@ 193
+Regulations on grants for veterinary journeys
+@@ 194
+Annual basis for the levy in line with auditor-certified accounts.
+@@ 195
+Trade links that are first-hand buyers of plant products and honey.
+@@ 196
+Basis for the levy, Norwegian-produced raw materials of plant products and honey, turnover in kroner excluding VAT.
+@@ 197
+Quarterly reporting for enterprises that have a turnover (purchase price) of more than 3.0 million kroner on an annual basis.
+Annual reporting by the deadline of 15 February of the following year, for enterprises with a turnover of less than 3.0 million kroner.
+@@ 198
+The slaughterhouses/wool stations send slaughter data and data on wool/skins via electronic files to the delivery database. Quantity slaughtered and quantity of wool/skins in kg and number per producer.
+@@ 199
+Slaughterhouses that collect the marketing levy and pass on price support to producers, and that shall themselves pay the research levy for the same quantity slaughtered. Also applies to wool stations that pass on price support to producers of sheep and lamb.
+@@ 200
+The deadline is the 15th of each following month after the slaughterhouse has settled the slaughter with the producer.
+@@ 201
+The slaughterhouses send slaughter data via electronic files to the delivery database. Quantity of poultry slaughtered in kg and number per producer.
+@@ 202
+Slaughterhouses that collect the marketing levy from poultry producers and that themselves pay the research levy for the same quantity slaughtered.
+@@ 203
+Grants paid to permanent organisers of labour market measures in sheltered enterprises.
+@@ 204
+An auditor's statement shall accompany the form
+@@ 205
+Information on occupational injury or occupational disease. Industry code and address.
+@@ 206
+Used by all employers for notifiable personal injuries (injuries/ occupational diseases that need medical treatment or lead to incapacity for work) that occur during work on Norwegian or foreign land territory regardless of the injured person's place of residence - and when a person contracts an occupational disease because of such activity. The form is also used for offshore petroleum activities and by all employers for a notifiable personal injury/occupational disease that occurs on a Norwegian ship or during fishing, sealing or whaling.
+@@ 207
+Occupational accident that has occurred. Claimed occupational disease
+@@ 208
+The document "First page of the case" signed by the organiser of the measure
+For payments over 50,000 kr: Certification from an external auditor. or
+Certified payslips
+Printout from the payroll system
+Or other valid documentation that confirms the payment
+@@ 209
+Employers that make use of various types of labour market measures
+@@ 210
+Financial benefit
+@@ 211
+Income, absence, benefit, reimbursement
+@@ 212
+All employers with employees who are to receive sickness benefit, parental benefit, pregnancy benefit or care benefit, attendance allowance and training allowance.
+@@ 213
+Different time limits apply to the different benefits.
+@@ 214
+Right to maternity - and adoption benefit, sickness benefit, pregnancy benefit, attendance allowance, training allowance and care benefit for the employee.
+@@ 215
+Applies to vessels registered in NOR Sample
+@@ 216
+Exemption from empl'r liab. for sickness benefit, empl'ee with long-term/chronic illn.
+@@ 217
+Regulations on sickness benefit insurance, small businesses
+@@ 218
+The document "First page of the case"
+@@ 219
+Employers that receive wage subsidies for special groups of unemployed persons
+@@ 220
+Reimb. of sickness benefit paid to an empl. who is exempt from the prov....
+@@ 221
+Applies to employers with wage costs of less than 40G
+@@ 222
+Right to cov. of sickness benefit costs for absence beyond 3 calendar days
+@@ 223
+Part D of the medical certificate shall be attached.
+@@ 224
+Reimbursement of sickness benefit paid in the employer period.
+@@ 225
+Information on the applicant, what funds are sought for, budget, progress and financing plan for the project
+@@ 226
+Women's networks, leaders or members of siida shares and reindeer herding associations that apply for financial support for measures to promote gender equality and strengthen the position of women in the reindeer husbandry industry
+@@ 227
+Information on the applicant, siida share, relief worker, period of the relief and actual expenses (up to a maximum of 60,000 kroner is covered)
+@@ 228
+A-melding
+Birth certificate
+Receipt for wages paid
+Receipt for tax paid
+@@ 229
+Leaders of siida shares and spouses/cohabitants of leaders of siida shares in reindeer husbandry
+@@ 230
+Place of slaughter, month/year of slaughter, number of reindeer carcasses and live animals transported between different date intervals
+@@ 231
+Confirmation from the carrier of the number of reindeer, transport distance and, where relevant, the place where live reindeer are collected (consignment note)
+Slaughter report from an approved slaughterhouse, cf. the Reporting Regulations
+Confirmation of carcasses received from any further processing plant
+Confirmation from an approved slaughterhouse that the reindeer were slaughtered there
+Receipts, printout from online bank or other confirmation that the applicant has personally paid the transport expenses
+@@ 232
+Slaughterhouses approved for the slaughter of reindeer
+Further processing businesses
+Reindeer owners
+Reindeer grazing districts
+Reindeer herding associations
+@@ 233
+By the 15th of the month after the transport assignment has been carried out
+@@ 234
+Regulations on grants for the transport of reindeer in connection with slaughter
+@@ 235
+Number of slaughtered animals, month/year of sale, conditions for being granted support, reporting requirements
+@@ 236
+Slaughter report with further specified information, which is transferred electronically to the Norwegian Agriculture Agency
+@@ 237
+Slaughterhouses approved for the slaughtering of reindeer
+@@ 238
+By the 15th of the month after the slaughter has been carried out
+@@ 239
+Regulations on reporting of reindeer slaughter and stocks
+@@ 240
+Personal data, whether it concerns a pension for one or two users, whether it concerns an application or an advance application, information on the siida share, income information, the county governor's endorsement etc.
+@@ 241
+Confirmed tax settlement for the five years to be included in the reference period
+Tax deduction card
+Written declaration that the applicant will not resume reindeer husbandry
+Certification from the county governor that reindeer have been transferred
+Documentation that reindeer have been slaughtered
+Income statement for business
+@@ 242
+Applies to leaders of siida shares and any spouses/cohabitants over the age of 57 who wish to hand over their siida share to others and receive an early retirement pension before they transfer to an ordinary retirement pension from the age of 67
+@@ 243
+Regulations on early retirement pensions in reindeer husbandry
+@@ 244
+Information on the applicant, information on fulfilment of the conditions in the Reindeer Husbandry Act § 32 - right to a reindeer earmark, information on the reindeer earmark including illustration/drawing, signatures of the applicant and the leader of the siida share (cf. the Reindeer Husbandry Act § 10)
+@@ 245
+See information on the website of the Norwegian Agriculture Agency
+@@ 246
+Persons of Sami descent who either themselves have reindeer husbandry as their main occupation, or who have parents or grandparents who have or have had reindeer husbandry as their main occupation, and who are or will be part of a siida share and who do not already have a reindeer earmark of their own. See otherwise information on the website of the Norwegian Agriculture Agency.
+@@ 247
+1 January and 1 July
+@@ 248
+Right to a reindeer earmark of one's own, i.e. to own reindeer under one's own earmark
+@@ 249
+Assessment of grazing and operating conditions
+Assessment of occurrence, breeding and population development of protected predators
+@@ 250
+District plan (does not apply to reindeer herding associations)
+Accounts for the preceding year, approved by the auditor and the district's annual meeting
+Budget for the current year, approved at the district's annual meeting
+@@ 251
+Reindeer grazing districts and reindeer herding associations
+@@ 252
+Production grants and grants for relief workers
+@@ 253
+Regulations on production grants and relief worker grants in agriculture
+@@ 254
+Information on the applicant
+Information on the application/location of the herder's cabin
+Occupational need for a herder's cabin
+@@ 255
+Sketch map
+Deed/ground lease contract
+Statement from the siida/district
+Floor plan, section and elevation drawings of the cabin
+@@ 256
+Holders of siida shares, reindeer owners, siidas, reindeer grazing districts and reindeer herding associations that apply for approval of a herder's cabin in reindeer husbandry
+@@ 257
+Permit for a herder's cabin in reindeer husbandry
+@@ 258
+Regulations on herders' cabins in reindeer husbandry
+@@ 259
+Fishermen, sealers and whalers.
+It is the owners of the vessels who apply for a refund of basic tax paid.
+About 3500 vessels apply for a refund each year.
+@@ 260
+28.02. of the year after the bunkering year
+@@ 261
+Refund of CO2 tax and basic tax on mineral oil
+@@ 262
+Daily deliveries shall be reported electronically for each producer from which milk has been collected. The files shall be transferred electronically to the Norwegian Agriculture Agency as soon as the dairy has run the settlement to producers for the previous month. Only deliveries for the completed month shall be reported, and no deliveries for the new delivery month. Information on the file format can be found on the website of the Norwegian Agriculture Agency.
+@@ 263
+Collects annually an auditor's confirmation of the annual statement and control form.
+@@ 264
+Dairy companies that collect milk directly from producers and pass on price support and collect levies on behalf of the Norwegian Agriculture Agency. As of December 2025 this applies to Tine SA and Q-Meieriene AS.
+@@ 265
+By the 10th of each following month after the milk has been delivered to the dairy.
+@@ 266
+Reporting every 2nd month
+Deadlines for submission:
+period 1: 20 March
+period 2: 20 May
+period 3: 20 July
+period 4: 20 September
+period 5: 20 November
+period 6: 20 January
+@@ 267
+Pension scheme for seafarers – sjømptrl
+@@ 268
+Applies to well drillers and other companies/institutions that carry out reportable well drilling and groundwater surveys
+@@ 269
+Well drilling
+@@ 270
+Regulations on the duty to report in connection with well drilling etc.
+@@ 271
+The whole report or the front page with a summary. § 46 of the Act allows the administrative authority to demand the whole report with the necessary appendices, based on the information received through submission of the form.
+@@ 272
+Consultants and research institutions, and any others, that prepare reports on groundwater surveys.
+@@ 273
+Completed report on a groundwater survey
+@@ 274
+If a lawyer uses the form "GA-3024 Statement of work and determination of fees" on paper in connection with an application for free legal aid, the form "GA-6305 Form for free legal aid (Self-declaration)" shall be attached.
+When using the electronic solution you do not need this attachment
+@@ 275
+Lawyers and legal aid providers who are supervised by the Supervisory Council for Legal Practice and who apply for remuneration from the public authorities under the Legal Fees Regulations on a paper form
+@@ 276
+The fee is determined on the basis of the information in the form.
+@@ 277
+The Legal Fees Regulations
+@@ 278
+Information on the client, the lawyer's time spent, type of case, the lawyer's work on the case.
+@@ 279
+Documentation that the conditions for free legal aid are met in the specific case.
+@@ 280
+Lawyers, associate lawyers and legal aid providers who are subject to supervision by the Supervisory Council for Legal Practice, and who apply electronically for the grant of free legal aid and remuneration of fees in cases that fall under the free legal aid scheme.
+@@ 281
+Used by all employers for a notifiable personal injury/occupational disease that arises in connection with exploration for subsea natural deposits on the Norwegian continental shelf (including activity on drill ships).
+Employers with employees on fixed or mobile installations that carry on petroleum activities on the Norwegian continental shelf
+@@ 282
+Information on exposure to working environment factors.
+Information on the injury that has occurred.
+@@ 283
+Where relevant, a copy of medical record notes, labels, data sheets, working environment report, injury notification and the like to describe the course of the illness/ injury
+@@ 284
+A doctor who becomes aware of an employee suffering from an occupational disease or other illness that the doctor assumes is due to the employee's work situation
+@@ 285
+Oil/gas leak, discharge, fires, material damage, deaths, personal injuries, serious near miss, epidemic
+@@ 286
+Operating company/principal employer on installations that carry on petroleum activities on the Norwegian continental shelf
+@@ 287
+Data are collected by Ptil via API.
+@@ 288
+The target group is the operating companies on the Norwegian continental shelf.
+@@ 289
+Manned underwater operations in the petroleum activities
+@@ 290
+Date of the board's decision on the attached report. Name, email address and telephone number of contact persons.
+@@ 291
+An annual report with an own risk and solvency assessment (ORSA) shall be submitted. This is attached to form KRT-1110-O.
+@@ 292
+Two weeks after the board has approved the own assessment
+@@ 293
+Accounting information with statistical specifications
+@@ 294
+Regulations on annual accounts for pension undertakings
+@@ 295
+Accounting, statistical and supervisory information
+@@ 296
+Accounting, supervisory and statistical specifications
+@@ 297
+Reporting deadline 15, 20 days after the month and the quarter month respectively
+@@ 298
+Accounting, statistical and supervisory information
+@@ 299
+Quarterly. 20 days after the end of the quarter
+@@ 300
+Price information is collected from a sample of large and medium-sized housing developers on the membership list of Boligprodusentenes forening (the Norwegian Home Builders' Association). In addition, the sample is supplemented with undertakings that sell homes and belong to the following industries:
+41.101 - Cooperative building associations
+41.109 - Development and sale of own real property
+41.200 - Construction of buildings
+The sample consists of undertakings that fall within different size criteria. The criteria are the number of homes sold, the number of homes for sale or the turnover of the undertaking.
+@@ 301
+See the Regulations on the Petroleum Register § 2-3.
+@@ 302
+Licensees on the Norwegian shelf
+@@ 303
+Registration in the Petroleum Register.
+@@ 304
+Regulations on the Petroleum Register
+@@ 305
+KRT-1041 and 1049
+@@ 306
+Applies to banks that are financial groups, finance companies and credit institutions
+@@ 307
+30 days after the end of the reporting period
+@@ 308
+Applies to the commercial banks and the savings banks
+@@ 309
+45 days after the end of the quarter
+@@ 310
+Reporting every three years
+@@ 311
+Regulations on risk management and internal control
+@@ 312
+Information on debt for recovery; for example categorisation of types of debt and the number of debt collection cases and principal (original amount of debt) linked to these. Information on consumer debt is also requested.
+@@ 313
+Copy of any documents that establish liability for compensation.
+@@ 314
+Undertakings that have been granted a licence by the Financial Supervisory Authority to carry on debt collection activities.
+@@ 315
+Regulations on the reporting duty, debt collection undertakings
+@@ 316
+Applies to Norwegian-registered undertakings on Oslo Børs that issue shares, bonds and/or primary capital certificates.
+@@ 317
+Number of estate agency assignments brokered in the reporting period
+@@ 318
+KRT-1010 The undertaking's handling of client funds with the auditor's statement.
+Copy of any documents that establish liability for compensation.
+@@ 319
+Applies to estate agencies and lawyers carrying on estate agency that are to report to the Financial Supervisory Authority
+@@ 320
+Undertakings with a licence to carry on estate agency, investment firms and management companies and AIF managers, and debt collection undertakings that recover overdue monetary claims for others (third-party debt collection).
+@@ 321
+Regulations on estate agency
+@@ 322
+Transactions investment firms carry out in the securities market
+@@ 323
+Applies to investment firms with a licence from the Financial Supervisory Authority that have carried out transactions in financial instruments
+@@ 324
+5-day week, 250 days a year
+@@ 325
+Number of complaints received in the last year by cause and insurance product.
+@@ 326
+No attachment requirements
+@@ 327
+Complaints insurance undertakings receive within these industries.
+@@ 328
+Investment firms that are not credit institutions, management companies for securities funds, AIF managers with a permit, and their parent companies.
+@@ 329
+Regulations on annual accounts for investment firms etc.
+@@ 330
+Continuous duty to notify without a set form
+@@ 331
+Upon acquisition or disposal of direct or indirect ownership interests that result in the person's share of the share capital or of the votes representing at least 10 per cent, or that otherwise make it possible to exercise significant influence over the management of the company
+@@ 332
+Information is requested on monthly turnover per shop/department belonging to a chain.
+@@ 333
+Primarily head offices of chain operations. G is covered jointly by RA-0187 (selected enterprises) and RA-0735 (chains). The number in the target group stated here is the total number of enterprises in G.
+@@ 334
+If, during the reporting period, a settlement has been entered into, or liability for compensation has been acknowledged or imposed by judgment, in connection with the enterprise, this shall be documented.
+If the undertaking has received numbered letters from the auditor, these shall be attached.
+@@ 335
+Insurance and reinsurance brokerage undertakings and insurance agency undertakings for foreign insurance companies. Delimited by the Act on insurance mediation.
+@@ 336
+Regulations on reporting for insurance mediation undertakings
+@@ 337
+Fulfilment of duties under the Auditors Act and the Anti-Money Laundering Act.
+@@ 338
+All audit undertakings that are supervised by the Financial Supervisory Authority, i.e. that are listed in the Register of Auditors.
+@@ 339
+Railway accidents and serious railway incidents shall be reported in writing as soon as possible and no later than within 72 hours. A railway accident is defined as an accident in connection with railway activities, provided that someone dies or that there is significant injury to a person, or damage to rolling stock, the track, property outside the railway or the environment. A serious railway incident is defined as an incident where there has been a serious danger of a railway accident. Furthermore, railway incidents shall be reported within 8 days. A railway incident is defined as an incident where there has been a danger to railway safety, but which does not fall under railway accident or serious railway incident.
+@@ 340
+The Notification and Reporting Regulations
+@@ 341
+Applies to railway enterprises on the national railway network.
+@@ 342
+BKH collects information on the type of sale for art sales subject to the levy, i.e. whether the sale is a first-hand sale, a resale, or art for the public sector. Information is also collected on what type of enterprise has been responsible for the art sale subject to the levy.
+@@ 343
+Occurs on the sale of works of art above a certain price
+@@ 344
+Regulations to the Act on the sale of visual art
+@@ 345
+Submitted when a tonnage certificate/identity certificate is to be issued after construction or after a conversion/change that may conceivably entail a change in the tonnage certificate/identity certificate.
+@@ 346
+submitted when a tonnage certificate/identity certificate is to be issued after a conversion/change that may conceivably entail a change in the tonnage certificate/identity certificate, or when a tonnage certificate has been lost.
+@@ 347
+Submitted when a tonnage certificate/identity certificate is to be issued upon import.
+@@ 348
+One month after the end of the quarter
+@@ 349
+Reporting deadline 30 days after the end of the quarter
+@@ 350
+Notify that the seal on a measuring instrument has been broken.
+@@ 351
+Holders of sealed measuring instruments, when these are used as the basis for financial settlement.
+@@ 352
+Broken seal on a measuring instrument
+@@ 353
+Regulations on units of measurement and measuring
+@@ 354
+Information on change of tyre size.
+@@ 355
+User of a vehicle with a taximeter.

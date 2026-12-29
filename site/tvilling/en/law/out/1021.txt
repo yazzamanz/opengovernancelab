@@ -1,0 +1,842 @@
+@@ 0
+The Courts of Justice Act § 218 now deals with who may be an advocate before the Supreme Court, and the second paragraph has no no. 1. Rules on who may provide legal assistance are now in the Advocates Act.
+@@ 1
+Anyone who is to appoint an assistant does not find the rule that says who provides legal aid services.
+@@ 2
+The Ministry must decide who should be eligible for appointment under this point, because under the Advocates Act § 66 everyone may, as a starting point, provide legal assistance.
+@@ 3
+Regulations on signatures on enforceable debt instruments.
+@@ 4
+under the Act on financing activity and financial institutions of 10 June 1988 no. 40 § 1-4
+@@ 5
+The regulations define which lenders they apply to by referring to an Act that has been repealed.
+@@ 6
+It becomes unclear which lenders may use the debt instrument as a basis for enforcement without a certified signature.
+@@ 7
+What is meant now is probably undertakings that may carry on financing activity under the Financial Undertakings Act § 2-1, but the Ministry must decide this.
+@@ 8
+under § 3 cf. § 6 of the regulations of 26 April 1995 no. 392 on payment for stays in institutions etc.
+@@ 9
+The regulations refer to the rules on payment for long-term stays in regulations from 1995. Those have been repealed.
+@@ 10
+The municipality does not find the rule that determines who is to be counted as part of the household.
+@@ 11
+What is meant now is probably § 3 and § 6 of the User Charges Regulations from 2011. The Ministry should also consider whether the whole of § 8-4 should be repealed, since § 10 of the User Charges Regulations has the same rule.
+@@ 12
+the regulations of 26 April 1995 no. 392 on payment for stays in institutions etc.
+@@ 13
+regulations of 16 December 2011 no. 1349 on user charges for municipal health and care services
+@@ 14
+Regulations on the taking of freshwater pearl mussels
+@@ 15
+Without a permit from the County Governor, all taking of freshwater pearl mussels (Margaritifera margaritifera) is prohibited.
+@@ 16
+Regulations on the operation of fish cultivation facilities
+@@ 17
+Without a permit from the County Governor it is prohibited to establish or operate a facility, pond or enclosure for hatching, production
+@@ 18
+The rule asks the reader to contact «Fylkesmannen» (the County Governor). The name today is statsforvalteren.
+@@ 19
+Replace «Fylkesmannen» with «Statsforvalteren».
+@@ 20
+under these regulations shall be completed in two copies on the prescribed form, of which one shall be sent to either the County Governor or the county authority, cf. § 1, and one shall be sent to the municipality where the facility is sought to be located.
+@@ 21
+Regulations on fire protection in Svalbard
+@@ 22
+the Ministry of Justice and the Police when the decision has been made by the Norwegian Directorate for Civil Protection.
+@@ 23
+The rule gives the «Ministry of Justice and the Police» as the appeals body. The name today is the Ministry of Justice and Public Security.
+@@ 24
+Replace «Ministry of Justice and the Police» with «Ministry of Justice and Public Security».
+@@ 25
+Ministry of Justice and the Police
+@@ 26
+Regulations on transport grants in forestry
+@@ 27
+contain the expected quantity and what transport costs may be anticipated from these areas. The County Governor shall send the advance applications with recommended proposals to the Ministry of Agriculture by 1 October.
+@@ 28
+The rule uses the name «Fylkesmannen» (the County Governor). The name today is statsforvaltaren.
+@@ 29
+Replace «Fylkesmannen» with «Statsforvaltaren».
+@@ 30
+Regulations on pension calculation, EEA
+@@ 31
+the condition in the National Insurance Act § 10-11 no. 1 first paragraph letter b is met
+@@ 32
+The regulations are from 1993 and probably refer to § 10-11 of the old National Insurance Act. In today's Act § 10-11 has been repealed, and children's pension is in chapter 18.
+@@ 33
+Anyone who is to assess children's pension for persons in the EEA does not find the condition referred to.
+@@ 34
+What is meant now is probably the conditions on prior membership in the National Insurance Act § 18-2, but the Ministry must decide which paragraphs.
+@@ 35
+The same applies when the pensioner does not meet the condition in the National Insurance Act §§ 7-2 or 8-4 of at least 3 years' period of insurance.
+@@ 36
+The sections referred to deal, in today's National Insurance Act, with benefit for funeral expenses and with sickness benefit, not with periods of insurance. The regulations are from 1993 and use section numbers from before today's Act came in 1997.
+@@ 37
+The reader does not find the conditions that determine how large the spouse supplement is to be.
+@@ 38
+The Ministry must decide whether the regulations are still needed, and if so update all the references to the National Insurance Act.
+@@ 39
+as far as these are appropriate. See in particular § 6-9 no. 7.
+@@ 40
+§ 6-9 deals with modification of an approved vehicle and has no no. 7. The rule that the applicant pays the costs is in § 6-11 no. 8.
+@@ 41
+Anyone applying for type approval does not find the rule on costs in the place referred to.
+@@ 42
+«§ 6-9 no. 7» should probably be corrected to «§ 6-11 no. 8», where the rule on costs is now.
+@@ 43
+for which no permit has been given under § 5-5 no. 2 or 3 by the competent authority
+@@ 44
+§ 5-5 has no no. 2 or 3. The section that used to be § 5-5 is now § 5-6, and the rules on modifications are there in nos. 2 and 3.
+@@ 45
+The reader cannot see for certain which exceptions are referred to.
+@@ 46
+«§ 5-5» should probably be corrected to «§ 5-6». The amendment note to § 5-6 says that it was formerly § 5-5.
+@@ 47
+§ 5-5 no. 2 or 3
+@@ 48
+§ 5-6 no. 2 or 3
+@@ 49
+Regulations on the harvesting of seaweed and kelp
+@@ 50
+pursuant to § 53 of the Act of 3 June 1983 no. 40 on saltwater fisheries etc.
+@@ 51
+The penal provision refers to § 53 of the Saltwater Fisheries Act. That Act has been repealed.
+@@ 52
+Anyone who harvests seaweed and kelp does not find the penal provision referred to.
+@@ 53
+The Ministry must decide which penal provision in the Marine Resources Act is to apply.
+@@ 54
+Regulations on a prohibited area around Troll B
+@@ 55
+is punishable under the Act of 22 March 1985 no. 11 on petroleum activities § 66
+@@ 56
+The penal provision refers to the Petroleum Act from 1985. It has been repealed and replaced by the Petroleum Act from 1996.
+@@ 57
+Anyone who breaches the prohibition on fishing and anchoring at Troll B is referred to a penal provision that does not exist.
+@@ 58
+What is meant now is probably § 10-17 of the Petroleum Act from 1996, which contains the penal provision.
+@@ 59
+Act of 22 March 1985 no. 11 on petroleum activities § 66
+@@ 60
+Act of 29 November 1996 no. 72 on petroleum activities § 10-17
+@@ 61
+Regulations on the safety of playground equipment
+@@ 62
+Decisions made by the Norwegian Environment Agency, or by the body authorised by the Norwegian Environment Agency, may be appealed to the Ministry of the Environment.
+@@ 63
+The rule gives the «Ministry of the Environment» as the appeals body. The name today is the Ministry of Climate and Environment.
+@@ 64
+Replace «Ministry of the Environment» with «Ministry of Climate and Environment».
+@@ 65
+or by the body authorised by the Norwegian Directorate for Civil Protection, may be appealed to the Ministry of Justice and the Police.
+@@ 66
+Regulations on pension points for care work
+@@ 67
+forms of housing that are covered by the National Insurance Act § 3-27 and § 10-14
+@@ 68
+The regulations explain what an institution is by referring to two sections of the National Insurance Act. Both have been repealed.
+@@ 69
+It becomes unclear which forms of housing mean that care does not give pension points for care work.
+@@ 70
+The Ministry must decide which forms of housing are to be regarded as an institution, and which rules are now to be referred to.
+@@ 71
+An application for an exploration permit under § 2-1 of the Act shall be sent to the Norwegian Petroleum Directorate and shall contain information on:
+@@ 72
+The rule asks the reader to contact the «Norwegian Petroleum Directorate». The name today is the Norwegian Offshore Directorate.
+@@ 73
+Replace «Norwegian Petroleum Directorate» with «Norwegian Offshore Directorate».
+@@ 74
+For the exploration permit, a fee of NOK 65,000 per calendar year shall be paid in advance to the State through the Norwegian Petroleum Directorate.
+@@ 75
+The rule uses the name «Norwegian Petroleum Directorate». The name today is the Norwegian Offshore Directorate.
+@@ 76
+five weeks before the activity under an exploration permit begins, send information to the Norwegian Petroleum Directorate, the Directorate of Fisheries, the Institute of Marine Research and the Armed Forces on:
+@@ 77
+Regulations on the reimbursement of preliminary costs
+@@ 78
+The Ministry of Agriculture is the appeals body for decisions made by the Norwegian Agriculture Agency.
+@@ 79
+Reduction of the pensionable income under the National Insurance Act § 3-15 fifth paragraph shall be carried out as an amendment case
+@@ 80
+The rule on reducing pensionable income when the tax has not been paid is in the fourth paragraph. The fifth paragraph deals with something else.
+@@ 81
+The reader is sent to the wrong paragraph, but the meaning is nevertheless clear.
+@@ 82
+Replace «fifth paragraph» with «fourth paragraph».
+@@ 83
+Regulations on fishing in stateless areas
+@@ 84
+cf. regulations of 26 July 1993 no. 772 on the duty to submit reports for fishing and catching vessels
+@@ 85
+The regulations refer to the rules on catch logbooks in regulations from 1993. Those have been repealed.
+@@ 86
+Fishers do not find the more detailed rules on how the catch is to be recorded and reported.
+@@ 87
+The Ministry must decide whether the reference should now be to the rules on electronic reporting in regulations of 21 December 2009 no. 1743.
+@@ 88
+Regulations to the Railway Transport Company Act
+@@ 89
+in accordance with the Act of 22 November 1996 no. 66 on the state railway transport company (the Railway Company Act) §§ 9 and 27
+@@ 90
+The regulations give the employees seats on the board under the Act on the state railway transport company. That Act has been repealed.
+@@ 91
+The regulations remain without the Act they are based on, and may confuse anyone looking for the rules.
+@@ 92
+The Ministry must decide whether the regulations are to be repealed.
+@@ 93
+Regulations on a trainee scheme for artists
+@@ 94
+Decisions of Arts Council Norway may be appealed to the Ministry of Culture. The appeal shall be sent to Arts Council Norway. The Ministry of Culture may, according to the Crown Prince Regent's
+@@ 95
+The rule gives the «Ministry of Culture» as the appeals body. The name today is the Ministry of Culture and Equality.
+@@ 96
+Replace «Ministry of Culture» with «Ministry of Culture and Equality».
+@@ 97
+Regulations on the reporting of air fares
+@@ 98
+as defined in regulations of 15 July 1994 no. 691 on the implementation and enforcement of the EEA Agreement in the field of aviation § 1 no. 8
+@@ 99
+The regulations refer to no. 8 and no. 6 in § 1 of other regulations to explain «valid licence» and «basic fare». That section now has only nos. 1 to 5.
+@@ 100
+The airlines do not find the explanation of the two terms in the place referred to.
+@@ 101
+The Ministry must refer to the rules that now explain licence and air fare, both in letter b and in letter c.
+@@ 102
+has granted an exception for under § 8 second paragraph or § 9 second paragraph no. 2
+@@ 103
+§ 8 and § 9 now have only one paragraph each. The exceptions for Inn på Tunet, work assessment allowance and disability benefit are in § 10.
+@@ 104
+Farmers applying for an early retirement pension do not find the exceptions in the place referred to.
+@@ 105
+The reference should probably be corrected to § 10 no. 2. The reference to «§ 9 second paragraph no. 1» further down should be corrected to § 10 no. 1.
+@@ 106
+§ 8 second paragraph or § 9 second paragraph no. 2
+@@ 107
+Regulations on the reduction of petrol vapour emissions
+@@ 108
+The Ministry of Climate and Environment is the appeals body for decisions made by the Norwegian Environment Agency. The Ministry of Justice and the Police is the appeals body for decisions made by the Norwegian Directorate for Civil Protection.
+@@ 109
+Regulations on the method of payment of benefits
+@@ 110
+The provisions of the Maintenance Recovery Act § 34 do not apply to the payment of maintenance to other countries
+@@ 111
+The regulations make an exception from § 34 of the Maintenance Recovery Act. That section has been repealed.
+@@ 112
+The exception for maintenance paid to other countries concerns a rule that no longer exists.
+@@ 113
+The Ministry must decide whether the exception is to be repealed or linked to a rule in the Recovery Act.
+@@ 114
+regulations of 21 January 2008 no. 57 on the simplified application of international accounting standards
+@@ 115
+The regulations let undertakings choose accounting rules under regulations from 2008. Those have been repealed and replaced by new ones on the same subject.
+@@ 116
+The undertaking is sent to old accounting rules instead of those that apply.
+@@ 117
+Refer to the regulations from 2022 on the simplified application of international accounting standards.
+@@ 118
+regulations of 21 January 2008 no. 57
+@@ 119
+regulations of 7 February 2022 no. 182
+@@ 120
+Regulations on advisory services in the potato sector
+@@ 121
+of 10 February 1967 on procedure in cases concerning the public administration (the Public Administration Act), chapter VI. The Ministry of Agriculture is the appeals body for decisions made by the Norwegian Agriculture Agency.
+@@ 122
+The rules in the Tax Act § 19-2 third paragraph e last sentence on a 50 per cent deduction in the cost base
+@@ 123
+The Tax Act § 19-2 now deals with tax on aquaculture and has no third paragraph. The rule on a 50 per cent deduction in the cost base is in § 21-2 third paragraph letter e. The error is also in the heading.
+@@ 124
+Anyone who is to calculate the gain on such shares is sent to the wrong section.
+@@ 125
+«§ 19-2» should be corrected to «§ 21-2», both in the heading and in the text.
+@@ 126
+has been made in the year of deduction under the Tax Payment Act § 5-6 first paragraph letter f
+@@ 127
+The Tax Payment Act § 5-6 first paragraph has only letters a to e. Tax deduction from the return on life insurance is in letter d.
+@@ 128
+The reader is sent to a letter that does not exist. The meaning is nevertheless clear.
+@@ 129
+«Letter f» should probably be corrected to «letter d», which concerns life insurance.
+@@ 130
+§ 6-47-19 (disability pension) and § 6-47-20
+@@ 131
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-19 no longer exists, and § 6-47-20 deals with which agreements the rules apply to.
+@@ 132
+The reader does not find the rules on disability pension and premium exemption in the place referred to.
+@@ 133
+The references should be corrected to § 6-47-38 and § 6-47-39 in both places in the section.
+@@ 134
+§ 6-47-38 (disability pension) and § 6-47-39
+@@ 135
+management of securities funds under the Securities Funds Act § 1-3 fourth paragraph and § 2-2
+@@ 136
+The Securities Funds Act § 1-3 has only one paragraph. The requirement of a permit to manage securities funds is in § 2-1, while § 2-2 deals with the application itself.
+@@ 137
+The reader is sent to a paragraph that does not exist.
+@@ 138
+What is meant is probably § 2-1 first paragraph, which requires a permit from the Financial Supervisory Authority of Norway.
+@@ 139
+banking activity under the Savings Banks Act § 2 first or fourth paragraph
+@@ 140
+The regulations refer to the Savings Banks Act and the Commercial Banks Act. Both have been repealed and replaced by the Financial Undertakings Act.
+@@ 141
+The reader does not find today's requirements for banks in the place referred to.
+@@ 142
+Letters a and b should refer to the rules on permits for banks in the Financial Undertakings Act.
+@@ 143
+§ 6-47-15 (survivor's pension) and § 6-47-17 (heir's pension)
+@@ 144
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-15 now deals with contribution exemption in the event of disability, and § 6-47-17 with supervision.
+@@ 145
+The reader is sent to the wrong rules, but the keywords in brackets show what is meant.
+@@ 146
+The references should be corrected to § 6-47-34 and § 6-47-36.
+@@ 147
+§ 6-47-34 (survivor's pension) and § 6-47-36 (heir's pension)
+@@ 148
+is transferred to another company, cf. § 6-47-25 and regulations of 27 November 1991 no. 757
+@@ 149
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-25 now deals with who is to receive the money on death. The right to move the agreement is in § 6-47-44.
+@@ 150
+The reader is sent to the wrong rule.
+@@ 151
+«§ 6-47-25» should be corrected to «§ 6-47-44».
+@@ 152
+appoint a beneficiary in accordance with the provisions of § 6-47-15 and § 6-47-17
+@@ 153
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-15 now deals with contribution exemption in the event of disability, and § 6-47-17 with supervision. The reference to § 6-47-5 in the second paragraph is also old.
+@@ 154
+Anyone who is to choose who receives the money after their death does not find the rules in the place referred to.
+@@ 155
+The first paragraph should refer to § 6-47-34 and § 6-47-36, and the second paragraph to § 6-47-24.
+@@ 156
+§ 6-47-15 and § 6-47-17
+@@ 157
+§ 6-47-34 and § 6-47-36
+@@ 158
+The provisions of § 6-47-5 do not prevent the agreed pension age and age of cessation from being changed
+@@ 159
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-5 now deals with another type of agreement, individual saving for a pension. The rule that agreed rights are fixed is in § 6-47-24.
+@@ 160
+«§ 6-47-5» should be corrected to «§ 6-47-24».
+@@ 161
+If it has been agreed that the retirement pension is to be reduced from the age of 67, cf. § 6-47-12
+@@ 162
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-12 now deals with withdrawals from another type of agreement. The rule on reducing the pension from the age of 67 is in § 6-47-31.
+@@ 163
+«§ 6-47-12» should be corrected to «§ 6-47-31».
+@@ 164
+Benefits as mentioned in § 6-47-15 if the rights holder has left a spouse, registered partner or cohabitant
+@@ 165
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. Letters a, b and c refer to §§ 6-47-15, 6-47-16 and 6-47-17, which now deal with contribution exemption, tax and supervision.
+@@ 166
+Anyone who is to distribute money after a person who has died does not find the benefits in the places referred to.
+@@ 167
+Letter a should refer to § 6-47-34, letter b to § 6-47-35 and letter c to § 6-47-36.
+@@ 168
+as mentioned in § 6-47-6 second paragraph, § 6-47-12 fifth paragraph and § 6-47-14
+@@ 169
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-6 now deals with moving, § 6-47-12 has only two paragraphs, and § 6-47-14 deals with the customer's death in another type of agreement.
+@@ 170
+The company and the customer do not find which changes to agreements the rule applies to.
+@@ 171
+The references should be corrected to § 6-47-25 second paragraph, § 6-47-31 fifth paragraph and § 6-47-33.
+@@ 172
+§ 6-47-6 second paragraph, § 6-47-12 fifth paragraph and § 6-47-14
+@@ 173
+§ 6-47-25 second paragraph, § 6-47-31 fifth paragraph and § 6-47-33
+@@ 174
+under the pension savings agreement transferred to another company as mentioned in § 6-47-4
+@@ 175
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-4 now deals with the pension capital in another type of agreement. Which companies may offer a pension savings agreement is set out in § 6-47-23.
+@@ 176
+Anyone who wants to move their agreement does not find in this place which companies may receive it.
+@@ 177
+«§ 6-47-4» should be corrected to «§ 6-47-23».
+@@ 178
+A bank and a management company for securities funds as mentioned in § 6-47-4 shall provide the following information
+@@ 179
+The sections on individual pension agreements were renumbered on 1 November 2017, but the reference was not corrected. § 6-47-4 now deals with the pension capital in another type of agreement. The banks and the companies are mentioned in § 6-47-23.
+@@ 180
+The reader does not find in this place who has a duty to provide the information.
+@@ 181
+for ships and mobile units § 6 third paragraph no. 1, if a new environmental declaration is established
+@@ 182
+§ 6 third paragraph of the regulations on environmental declarations has no no. 1 and deals with when the declaration takes effect. The rule on change of shipping company is in § 7 third paragraph letter a.
+@@ 183
+The shipping company does not find the rule on change of shipping company in the place referred to.
+@@ 184
+in connection with environmental differentiation for ships and mobile units, shall be reviewed by the Ministry of the Environment with effect for the assessment of tax.
+@@ 185
+Regulations on grants for fur animal feed
+@@ 186
+time notification of the decision has reached the recipient. Any appeals shall be sent to the Ministry of Agriculture via the Norwegian Agriculture Agency.
+@@ 187
+Regulations on waiting list registration
+@@ 188
+The rule on agreements with others who provide services is in the seventh paragraph. The third paragraph deals with public health and prioritisation.
+@@ 189
+Anyone who is to find out whether a hospital with an agreement is covered comes to a rule on something else.
+@@ 190
+Refer to § 2-1 a seventh paragraph.
+@@ 191
+Regulations on licences for health personnel
+@@ 192
+notwithstanding the duty of confidentiality, cf. the Health Personnel Act § 23 no. 6
+@@ 193
+The Health Personnel Act § 23 has no no. 6. It has letters a to e, and the rule on information that may be given under an Act or regulations is in letter e.
+@@ 194
+The doctor does not find in this place the rule that permits reporting.
+@@ 195
+«No. 6» should probably be corrected to «letter e».
+@@ 196
+Regulations on specialist approval and internship posts
+@@ 197
+the transitional arrangement in the Specialist Regulations § 32 second paragraph letter d
+@@ 198
+The Specialist Regulations § 32 now deals with training taken in another country. The transitional rules are in § 37, and the second paragraph there has only letters a to c.
+@@ 199
+Doctors cannot see in this place whether they are covered by the transitional arrangement.
+@@ 200
+What is meant is probably § 37 second paragraph letter c, but the Ministry must confirm this.
+@@ 201
+Regulations on foreign marine scientific research
+@@ 202
+Act of 17 June 1966 no. 19 on Norway's fishery limit and on the prohibition against foreign nationals fishing etc. within the fishery limit
+@@ 203
+The list of rules that foreign marine researchers must also follow is out of date. At least five Acts and one set of regulations on the list have been repealed.
+@@ 204
+Foreign researchers are given a list in which many of the rules no longer apply.
+@@ 205
+The Ministry must go through the whole list and insert the Acts and regulations that apply today.
+@@ 206
+Regulations on the regulation of exports of minke whale
+@@ 207
+regulations of 10 January 1989 no. 52 implementing the general export regulation § 1a
+@@ 208
+The regulations refer to § 1a of regulations on exports from 1989. That section has been repealed.
+@@ 209
+Anyone who wants to send out samples or personal effects of minke whale does not find the rule that is to apply.
+@@ 210
+What is meant now is probably the rules in the CITES Regulations from 2018, but the Ministry must decide which sections.
+@@ 211
+Regulations on the execution of sentences
+@@ 212
+cf. the National Insurance Act § 3-27 and § 3-28
+@@ 213
+The regulations refer to two sections of the National Insurance Act. Both have been repealed.
+@@ 214
+Convicted persons and staff do not find the rules that are to explain why the daily allowance lapses.
+@@ 215
+The Ministry must decide which rules in the National Insurance Act are now to be referred to, or whether the reference is to be deleted.
+@@ 216
+Regulations on gear etc. in salmon fishing
+@@ 217
+the sea shall each year, no later than one month before the fishing opens, send notification of this to the County Governor. The County Governor may set another date for the registration duty.
+@@ 218
+Fares for routes that are to be announced pursuant to § 28 letter c shall be sent to Ruteboken
+@@ 219
+§ 28 has no letter c. Nor does it say which routes are to be announced, only that the Ministry issues guidelines on this.
+@@ 220
+The operator of the route cannot see from the regulations which fares must be sent in.
+@@ 221
+The Ministry must decide which routes the duty applies to. What is meant is probably § 28 third paragraph.
+@@ 222
+Regulations on measures against monkeypox virus
+@@ 223
+as defined in regulations of 20 February 2004 no. 464 on animal health conditions for the import and export of live animals
+@@ 224
+The exception is based on an explanation in regulations that have been repealed.
+@@ 225
+Anyone who wants to apply for an exception does not find what is regarded as an approved body, institute or centre.
+@@ 226
+The Ministry must refer to the rules that now explain what an approved place is.
+@@ 227
+cf. regulations of 5 January 2001 no. 11 on quality systems in commercial aviation enterprises
+@@ 228
+The regulations refer to regulations on quality systems in aviation. Those have been repealed.
+@@ 229
+The ground handling service does not find the rules for the quality system that the safety management should be part of.
+@@ 230
+The Ministry must decide which rules on quality systems are now to be referred to, or whether the reference is to be deleted.
+@@ 231
+how long the loss of the right to drive applies, cf. the Driving Licence Regulations § 38 and § 44 no. 13
+@@ 232
+In the Driving Licence Regulations, § 38 and § 44 are in the annex on health requirements. § 38 deals with breathing difficulties, and § 44 has no no. 13.
+@@ 233
+The reader does not find rules on loss of the right to drive in the places referred to.
+@@ 234
+The Ministry must refer to the correct sections. The rules on loss of the right to drive are now in chapter 11 of the Driving Licence Regulations.
+@@ 235
+Regulations on the special sanction of preventive detention
+@@ 236
+Convicted persons who have been transferred to the correctional service under the Mental Health Care Act § 5-6
+@@ 237
+The regulations refer to § 5-6 of the Mental Health Care Act on transfer to the correctional service. That section has been repealed.
+@@ 238
+It becomes unclear who has the right to say no to being moved to another prison.
+@@ 239
+The Ministry must decide whether the rule is to be repealed, or which provision it is now to be linked to.
+@@ 240
+Annex 1 to chapter 2a
+@@ 241
+Applies to all product categories and expires on 31 June 2027
+@@ 242
+The exemption for lead in glass and ceramics expires on a day that does not exist. June has 30 days.
+@@ 243
+Anyone who makes or sells electronics is not given a valid last day for the exemption.
+@@ 244
+Correct the date to 30 June 2027, which is the day in the EU's rule.
+@@ 245
+The driving schools must have a professional manager who is approved in accordance with § 6-14
+@@ 246
+The regulations say that the professional manager shall be approved under § 6-14. That section has been repealed.
+@@ 247
+The driving schools do not find the requirements for the professional manager where they are sent.
+@@ 248
+Refer to the Driving Instructor Regulations § 5, which concerns approval of professional managers.
+@@ 249
+in accordance with § 6-14
+@@ 250
+in accordance with the Driving Instructor Regulations § 5
+@@ 251
+Act of 25 June 1999 no. 46 on financial contracts and financial assignments § 30 second paragraph second sentence
+@@ 252
+The regulations refer to the Financial Contracts Act from 1999. It has been repealed and replaced by a new Act.
+@@ 253
+The banks do not find the rule on account statements where they are sent.
+@@ 254
+What is meant now is probably the rules on account information in the Financial Contracts Act § 4-19, but the Ministry must decide this.
+@@ 255
+§ 18 nos. 4 and 6, § 24 nos. 3 and 4 and § 26 no. 2
+@@ 256
+§ 18 deals with leave of absence and § 24 with reduction in credits, and neither of them has numbers. The sections have been renumbered, most recently on 1 January 2026, without the references being corrected.
+@@ 257
+The students do not find which deadlines are concerned in the places referred to.
+@@ 258
+What is meant is probably § 19 nos. 4 and 6, § 26 nos. 3 and 4 and § 28 on examination registration. The university college must confirm this.
+@@ 259
+regulations of 11 December 2001 no. 1451 on excise duties § 5-1 letter a
+@@ 260
+Anyone who has a licence to make alcohol may sell wholesale when the enterprise is registered under a section that will be repealed on 1 January 2027.
+@@ 261
+The right to sell wholesale is linked to registration under a rule that no longer applies.
+@@ 262
+The reference should probably be to the Excise Duties Act of 19 June 2026 no. 41 § 2-3 on the registration of producers.
+@@ 263
+the rules on the right of access in the Act of 14 April 2000 no. 31 on the processing of personal data § 18
+@@ 264
+The regulations refer to the right of access in the Personal Data Act from 2000. That Act has been repealed.
+@@ 265
+Anyone who wants to know what information is stored about them is sent to an Act that does not apply.
+@@ 266
+The reference should probably be to the General Data Protection Regulation Article 15 and the Personal Data Act § 16.
+@@ 267
+pursuant to the Act on universities and university colleges, § 3-2 no. 2
+@@ 268
+The regulations refer to § 3-2 for national curricula. In today's Act § 3-2 deals with accreditation, and national curricula are in § 3-8.
+@@ 269
+Anyone who looks it up in today's Act ends up at the wrong rule.
+@@ 270
+What is meant now is probably § 3-8 second paragraph letter b on national curricula.
+@@ 271
+Regulations on infectious healthcare waste
+@@ 272
+regulations of 11 November 2002 no. 1264 on the transport of dangerous goods by road and rail
+@@ 273
+The regulations refer to requirements for packaging in regulations from 2002. Those have been repealed.
+@@ 274
+Hospitals and veterinarians do not find the requirements for packaging for infectious waste where they are sent.
+@@ 275
+What is meant now is probably the regulations on the transport of dangerous goods by land from 2009.
+@@ 276
+regulations of 1 April 2009 no. 384 on the transport of dangerous goods by land
+@@ 277
+Regulations on admission, studies and examinations at DnE
+@@ 278
+semester fee under the Act of 28 June 1996 no. 54 on student welfare organisations and regulations of 12 February 2001 no. 153 on student welfare organisations
+@@ 279
+The regulations refer to an Act and regulations on student welfare organisations. Both have been repealed and replaced by new ones.
+@@ 280
+The students are sent to old rules on the semester fee. The meaning is nevertheless clear.
+@@ 281
+Refer to today's Act and regulations on student welfare organisations.
+@@ 282
+Act of 28 June 1996 no. 54 on student welfare organisations and regulations of 12 February 2001 no. 153 on student welfare organisations
+@@ 283
+Act of 14 December 2007 no. 116 on student welfare organisations and regulations of 22 July 2008 no. 828 on student welfare organisations
+@@ 284
+the requirement in the Norwegian Nationality Act § 8 second paragraph of a passed citizenship test
+@@ 285
+The requirement of a passed citizenship test is in § 8 first paragraph. The second paragraph lets the King issue regulations.
+@@ 286
+Anyone applying for citizenship is sent to the wrong paragraph.
+@@ 287
+Refer to § 8 first paragraph.
+@@ 288
+first paragraph
+@@ 289
+The Defined Benefit Pensions Act § 6-6 has only one paragraph, and it does not use the term accrual age. The limit there is 67 years.
+@@ 290
+The reader does not find the age limit in the place referred to.
+@@ 291
+The Ministry must decide which age limit is to apply, and refer to the place where it is set out.
+@@ 292
+fifth paragraph applies to the moving of individual contracts, including paid-up policies and pension capital certificates
+@@ 293
+The regulations refer to § 11-2 second and fifth paragraphs on the moving of contracts. § 11-2 has only one paragraph and now deals with information to members who will soon draw a pension.
+@@ 294
+Anyone moving a contract does not find the rule in the place referred to.
+@@ 295
+The Ministry must decide whether letter g is still needed, and if so refer to the rules that apply to moving today.
+@@ 296
+by the Norwegian Directorate for Civil Protection pursuant to the regulations may be appealed to the Ministry of Justice and the Police. The appeal shall be sent to the Norwegian Directorate for Civil Protection.
+@@ 297
+Weighing instruments that are to be used for the purposes mentioned in § 1 second paragraph shall bear the following marking
+@@ 298
+§ 1 has only one paragraph and mentions no purposes. The purposes are listed in the regulations on units of measurement and measurement § 3-1 fifth paragraph.
+@@ 299
+Producers and sellers cannot see in this place which weighing instruments the requirement applies to.
+@@ 300
+What is meant is probably regulations of 20 December 2007 no. 1723 on units of measurement and measurement § 3-1 fifth paragraph, as § 2 refers to.
+@@ 301
+that are used for purposes mentioned in § 1 second paragraph
+@@ 302
+Decisions made by the Norwegian Directorate for Civil Protection, or by the body authorised by the Ministry of Justice and the Police, may be appealed to the Ministry of Justice and the Police.
+@@ 303
+Regulations on the register of voluntary organisations
+@@ 304
+is set in regulations of 16 December 2003 no. 1551 on fees for services from the Brønnøysund Register Centre
+@@ 305
+The regulations refer to fee regulations from 2003. Those have been repealed and replaced by new ones.
+@@ 306
+Anyone ordering information from the Register of Non-Profit Organisations does not find the fee where the reference points.
+@@ 307
+Refer to today's regulations on fees to the Brønnøysund Register Centre.
+@@ 308
+regulations of 16 December 2003 no. 1551 on fees for services from the Brønnøysund Register Centre
+@@ 309
+regulations of 11 December 2015 no. 1668 on fees to the Brønnøysund Register Centre
+@@ 310
+Decisions made by the Norwegian Directorate for Civil Protection may be appealed to the Ministry of Justice and the Police.
+@@ 311
+Regulations on the protection of salmon stocks
+@@ 312
+regulations of 9 July 2008 no. 797 on combating lice in aquaculture facilities § 5, first paragraph
+@@ 313
+The regulations refer to the limits for salmon lice in regulations from 2008. Those have been repealed, and the limits are now in regulations from 2012.
+@@ 314
+Fish farmers do not find the limits that the Norwegian Food Safety Authority may set lower in national salmon fjords.
+@@ 315
+What is meant now is probably § 8 of the Salmon Lice Regulations from 2012, which has the limits for salmon lice.
+@@ 316
+regulations of 5 December 2012 no. 1140 on combating salmon lice in aquaculture facilities § 8
+@@ 317
+Regulations on exceptions from the Working Environment Act, working hours, the police
+@@ 318
+with the exception of officials belonging to the prosecuting authority, cf. the Criminal Procedure Act § 55 first paragraph no. 3
+@@ 319
+The Criminal Procedure Act § 55 now deals with the independence of the prosecuting authority. The list of who belongs to the prosecuting authority has been moved to § 55 a.
+@@ 320
+The reader is led to the wrong place.
+@@ 321
+The reference should be to § 55 a first paragraph no. 3.
+@@ 322
+§ 55 first paragraph no. 3
+@@ 323
+§ 55 a first paragraph no. 3
+@@ 324
+Regulations on the application of the Harbours and Fairways Act to rivers and lakes
+@@ 325
+The Act of 17 April 2009 no. 19 on harbours and fairways applies to rivers and lakes
+@@ 326
+The regulations say when the Harbours and Fairways Act from 2009 applies to rivers and lakes. That Act has been repealed and replaced by a new one.
+@@ 327
+The municipality must itself find out which sections of the new Act apply to speed limits and bathing areas in rivers and lakes.
+@@ 328
+The Ministry must refer to the Act from 2019 and decide which sections correspond to § 13, § 19 and § 20 of the old Act.
+@@ 329
+The requirement to document medical use as mentioned in the first paragraph letter d is considered to be met
+@@ 330
+The first paragraph has no letters. The requirement to document medical use is in the second paragraph letter d.
+@@ 331
+it is not required to submit data as mentioned in § 3-17 first paragraph letters c, d and e
+@@ 332
+§ 3-17 first paragraph has no letters. Letters c, d and e are in the second paragraph.
+@@ 333
+What is meant is probably § 3-17 second paragraph letters c, d and e.
+@@ 334
+Whether the undertaking is approved as a training enterprise, cf. the Education Act ch. 4
+@@ 335
+The regulations refer to chapter 4 of the Education Act for enterprises that take on apprentices. In today's Act chapter 4 deals with, among other things, school transport, and approval of training enterprises is in § 7-5.
+@@ 336
+What is meant now is probably the Education Act § 7-5 on approval of training enterprises.
+@@ 337
+the Education Act ch. 4
+@@ 338
+the Education Act § 7-5
+@@ 339
+Regulations on the master's programmes at AHO
+@@ 340
+is laid down in the Universities Act § 5-2
+@@ 341
+The regulations refer to § 5-2 for appeals concerning examinations. In today's Act § 5-2 deals with delegation, and appeals are in § 11-9 and § 11-10.
+@@ 342
+Students who want to appeal end up at the wrong rule in today's Act.
+@@ 343
+What is meant now is probably § 11-9 on procedural errors and § 11-10 on grades.
+@@ 344
+the Universities and University Colleges Act § 11-9 and § 11-10
+@@ 345
+Regulations on loss of the right to operate a recreational craft
+@@ 346
+when the court convicts a person with the right to drive of a breach of the Penal Code § 314 for having failed to provide necessary help
+@@ 347
+The Penal Code § 314 today deals with sexual activity between closely related persons, not with failing to help at sea. The reference appears to have been written for the old Penal Code.
+@@ 348
+The reader does not find the penal provision that is to be able to lead to loss of the right to operate a boat.
+@@ 349
+The Ministry must decide which provision on the duty to help is to stand here now.
+@@ 350
+breach of the Penal Code § 314 when the omission has resulted in death or considerable harm to body or health
+@@ 351
+The reader does not find the penal provision that is to be able to give a longer loss of the right to operate a boat.
+@@ 352
+Regulations on the training standard for maintenance personnel
+@@ 353
+pursuant to regulations of 24 May 2005 no. 462 on the continuing airworthiness of aircraft
+@@ 354
+The regulations refer to the Maintenance Regulations from 2005. Those have been repealed and replaced by new ones with the same name.
+@@ 355
+Those who are to approve maintenance of aircraft parts are sent to regulations that do not apply.
+@@ 356
+What is meant now is probably the Maintenance Regulations from 2015. The Ministry must check that the reference to Annex III is still correct.
+@@ 357
+The National Police Directorate's decision or lack of a decision may be appealed to the Ministry of Justice and the Police.
+@@ 358
+regulations of 21 December 2007 no. 1730 on requirements for net content etc. in prepackages
+@@ 359
+The regulations refer to the limits for deviations in weight and volume in regulations from 2007. Those have been repealed and replaced by new ones.
+@@ 360
+Shops do not find the limits they are to use when calculating the unit price where they are sent.
+@@ 361
+Refer to today's regulations on net content in prepackages, where the limits are in § 5.
+@@ 362
+regulations of 16 June 2021 no. 2130 on requirements for net content in prepackages
+@@ 363
+Regulations on the safety of school pupils in buses
+@@ 364
+right to transport under the rules in the Education Act chapter 7
+@@ 365
+The regulations refer to chapter 7 of the Education Act for school transport. In today's Act chapter 7 deals with training in an enterprise, and transport is in § 4-1 and § 9-1.
+@@ 366
+The county authority ends up at the wrong chapter when it is to find out who has the right to a seat with a seat belt.
+@@ 367
+What is meant now is probably § 4-1 for primary and lower secondary school and § 9-1 for upper secondary school.
+@@ 368
+the Education Act chapter 7
+@@ 369
+the Education Act § 4-1 and § 9-1
+@@ 370
+Regulations on the hiring of workers from temporary work agencies
+@@ 371
+is punishable by fines, cf. the Penal Code § 339 no. 2
+@@ 372
+The reference is to the old Penal Code. In today's Penal Code § 339 deals with minor money laundering.
+@@ 373
+It is unclear under which penal provision a breach is to be punished.
+@@ 374
+The Ministry must decide which penal provision is to apply.
+@@ 375
+The same two regulations appear twice: 2022/2484 under nos. 8r and 8u, and 2022/317 under nos. 8t and 8v. According to the EEA Agreement Protocol 47, nos. 8t and 8u are correct, while nos. 8r, 8s and 8v have been given the wrong regulation.
+@@ 376
+Regulations 2022/841 and 2022/842 are missing from the list of what applies as Norwegian regulations.
+@@ 377
+According to the EEA Agreement Protocol 47 Appendix 1, no. 8r should be Regulation (EU) 2022/841, no. 8s Regulation (EU) 2022/842 and no. 8v Regulation (EU) 2022/2485.
+@@ 378
+the exceptions from access in the Police Databases Act § 49 third paragraph nos. 1, 4 and 5
+@@ 379
+The exceptions from access are in the Police Databases Act § 49 fourth paragraph. The third paragraph has no numbers.
+@@ 380
+What is meant is probably § 49 fourth paragraph nos. 1, 4 and 5.
+@@ 381
+has failed to submit a self-declaration in accordance with § 8-18
+@@ 382
+The contracting authority shall reject suppliers that have not submitted a self-declaration under § 8-18. That section has been repealed.
+@@ 383
+There is no longer any rule on self-declaration that the supplier can breach, but the ground for rejection remains.
+@@ 384
+The ground for rejection in letter c should probably be deleted, but the Ministry must decide this.
+@@ 385
+Statistics Norway shall establish an archive for the scheme in accordance with the Archives Act chapter II
+@@ 386
+The regulations refer to chapter II of the Archives Act from 1992. It has been repealed and replaced by a new Archives Act.
+@@ 387
+Statistics Norway cannot find the chapter referred to in today's Act.
+@@ 388
+What is meant now is probably the duty to keep archives in the Archives Act § 5, but the Ministry must decide this.
+@@ 389
+(3) Unlawful contributions that are not repaid to the donor within four weeks shall be transferred to the Ministry of Local Government and Modernisation. The transfer shall be marked «The Political Parties Act § 17a».
+@@ 390
+The rule says that unlawful contributions shall be transferred to the «Ministry of Local Government and Modernisation». The name today is the Ministry of Local Government and Regional Development.
+@@ 391
+Replace «Ministry of Local Government and Modernisation» with «Ministry of Local Government and Regional Development».
+@@ 392
+Regulations on interest compensation for churches
+@@ 393
+as these are defined under the Church Act § 17
+@@ 394
+The regulations refer to the Church Act § 17 for what a parish church is. That Act has been repealed.
+@@ 395
+It becomes unclear where to look to see which churches may receive support for interest.
+@@ 396
+What is meant now is probably § 19 of the Church Order, which says what a church is, but the Ministry must decide this.
+@@ 397
+Regulations on compensation from the Norwegian State Housing Bank
+@@ 398
+the provisions of regulations of 1 December 1995 no. 928 on environmental health protection in kindergartens and schools etc.
+@@ 399
+The regulations require schools and swimming facilities to follow regulations on health protection from 1995. Those have been repealed and replaced by new ones.
+@@ 400
+The municipality is sent to requirements that no longer apply when it builds or renovates.
+@@ 401
+Refer to today's regulations on health and environment in kindergartens, schools and out-of-school care schemes.
+@@ 402
+regulations of 1 December 1995 no. 928 on environmental health protection in kindergartens and schools etc.
+@@ 403
+regulations of 28 March 2023 no. 449 on health and environment in kindergartens, schools and out-of-school care schemes
+@@ 404
+Regulations on facilitated interviews
+@@ 405
+may assist and who may be notified, cf. the Criminal Procedure Act § 239b second paragraph, and notify the County Governor if the witness does not have such a guardian and may need one
+@@ 406
+has, after reaching the age of 18, the right to receive information on the sperm donor's identity, cf. the Biotechnology Act § 2-7
+@@ 407
+The regulations say that the child may learn who the sperm donor is from the age of 18. The Act now says from the age of 15 when the sperm was donated on 1 January 2021 or later. For sperm donated before that, 18 years still applies.
+@@ 408
+The regulations show only the old limit. Those born under the new rules are wrongly informed about when the right begins. The first of them will turn 15 in 2036 at the earliest.
+@@ 409
+Write both limits: 15 years when the sperm was donated on 1 January 2021 or later, and 18 years when it was donated before that. The Act now also mentions donated eggs.
+@@ 410
+The Ministry of Local Government and Modernisation is the appeals body for decisions made by the market surveillance authority.
+@@ 411
+The rule gives the «Ministry of Local Government and Modernisation» as the appeals body. The name today is the Ministry of Local Government and Regional Development.
+@@ 412
+Regulations on compensation following public orders
+@@ 413
+cf. regulations of 15 September 2015 no. 1054 on rates for and calculation of compensation and grants for climate-related damage in plant and honey production § 13
+@@ 414
+The regulations refer to the rate for honey in regulations from 2015. Those have been repealed, and the rate is now in regulations from 2018.
+@@ 415
+Beekeepers do not find the rate that determines how large the compensation will be where they are sent.
+@@ 416
+Refer to § 13 of the regulations from 2018, where the rate for honey is set out.
+@@ 417
+regulations of 15 September 2015 no. 1054 on rates for and calculation of compensation and grants for climate-related damage in plant and honey production § 13
+@@ 418
+regulations of 1 August 2018 no. 1215 on rates for and calculation of grants for production failure in plant and honey production § 13
+@@ 419
+Regulations for studies and examinations at LIMPI
+@@ 420
+in cases described in the Universities and University Colleges Act § 4-8

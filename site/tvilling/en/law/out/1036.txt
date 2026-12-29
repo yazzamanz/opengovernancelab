@@ -1,0 +1,830 @@
+@@ 0
+Distance teaching has clear limits: the benefits for the pupils must be greater than the drawbacks, and as a general rule the pupils shall receive it at school.
+@@ 1
+The municipal council has less direct control when several municipalities own the solution together.
+@@ 2
+Look at school catchment areas, school structure and the content of the after-school programme (SFO) together, with figures for pupils in the coming years.
+@@ 3
+Fewer buildings can give larger professional communities and money for more adults. The municipality may take the capacity of the schools into account when it allocates places.
+@@ 4
+A better after-school programme (SFO) can give more children play and activity after school hours.
+@@ 5
+The pupils have the right to attend a school in their local area, and a longer journey to school is a drawback for the children.
+@@ 6
+The local area loses a meeting place, and school transport can eat up some of what the municipality saves. Ask for both parts to be calculated.
+@@ 7
+Kindergartens, premises and extra help for children
+@@ 8
+The municipality may issue regulations on higher staffing than the minimum requirement in the Act.
+@@ 9
+The municipality may issue regulations on pedagogical staffing and other competence beyond what the state requires.
+@@ 10
+The municipality decides where and how kindergartens are developed, and shall adapt this to local needs. All children with a right to a place shall be offered one.
+@@ 11
+Ask to be told what the municipality found the last time it checked whether the kindergartens comply with the Act.
+@@ 12
+Simplify admissions, changes of substitute staff and messages to parents with digital solutions, and spend the time with the children.
+@@ 13
+Staff get more time for the children without an increase in staffing. The staff shall be able to carry out good pedagogical activity.
+@@ 14
+New systems cost money and training before they give time back.
+@@ 15
+Digital solutions do not change the minimum requirement for how many adults shall be present.
+@@ 16
+Cooperate with neighbouring municipalities on special educational assistance, guidance and inspection of the kindergartens.
+@@ 17
+Children with special needs have the right to special educational assistance. A larger professional community is less vulnerable when someone is ill or leaves.
+@@ 18
+The inspection can become more independent when it is not carried out by colleagues in the same municipality.
+@@ 19
+The municipality is still responsible for the children who live there, and must keep an eye on whether the agreement works.
+@@ 20
+Longer travel for the specialists can mean less time with the children.
+@@ 21
+Spend more on additional kindergarten teachers or higher staffing, and say where the money is to be taken from.
+@@ 22
+Children get help earlier. The purpose of early help is to support development and learning, for example of language.
+@@ 23
+The budget shall balance, so something else must get less or revenues must increase.
+@@ 24
+It can be difficult to get applicants even if the money is there, and private kindergartens shall be treated equally with the municipal ones when the grant is calculated.
+@@ 25
+Nursing homes, home care services and activity
+@@ 26
+The municipality shall have regulations with criteria for who gets a long-term stay in a nursing home. They shall also apply to those who are waiting.
+@@ 27
+The municipal council itself adopts the economic plan. It shall show how long-term challenges, such as more elderly people, are to be met.
+@@ 28
+Ask to be told what patients and users say about the services. The municipality shall have systems for gathering their experiences.
+@@ 29
+The municipality shall allocate what is necessary to provide the services it is responsible for.
+@@ 30
+Adopt welfare technology and AI where it saves staff travel and paperwork, for example medicine dispensers, digital monitoring and draft record notes that staff correct.
+@@ 31
+The same staff can help more people, and more people can live safely at home for longer.
+@@ 32
+The municipality shall work systematically to make the services better and safer, and the technology provides figures to steer by.
+@@ 33
+The help must be sound and dignified for each individual, and technology does not suit everyone.
+@@ 34
+It requires staff training and money before the gains come.
+@@ 35
+Create a joint service with neighbouring municipalities for what you are too small for, for example a dementia team, a night service or palliative care.
+@@ 36
+A larger professional community makes it easier to ensure sufficient competence.
+@@ 37
+The municipality may also enter into an agreement with the health trust together with other municipalities.
+@@ 38
+Patients and families may have further to travel.
+@@ 39
+The municipality is still responsible for the services being in accordance with the Act, and must check the agreement.
+@@ 40
+Build more homes with staff present, and invest in rehabilitation training and day services before people need a nursing home.
+@@ 41
+More people can live in their own home and receive help there. Day services can also relieve the family.
+@@ 42
+Early intervention can prevent illness and injury.
+@@ 43
+The municipality must still offer a nursing home place when that is the only thing that gives sound help.
+@@ 44
+Homes cost a lot to build, and the loan must be repaid over many years.
+@@ 45
+General practitioners, child health clinic, physiotherapy and prevention
+@@ 46
+The municipality shall have a written overview of the health of the population and what affects it. Ask to have it presented.
+@@ 47
+The municipality shall set goals and priorities for public health in the work on the municipal master plan.
+@@ 48
+The municipal council shall itself enter into the cooperation agreement with the health trust.
+@@ 49
+The municipality shall have a municipal medical officer. It may cooperate with other municipalities on employing one.
+@@ 50
+Give doctors' surgeries and the child health clinic more time by adopting digital appointments, video consultations and AI that drafts notes.
+@@ 51
+People are spared travel, and the staff get more time for those who must attend in person.
+@@ 52
+It can make it easier to recruit doctors when the paperwork goes down.
+@@ 53
+Some people cannot or will not use digital services. The municipality's responsibility covers all patient groups.
+@@ 54
+The health services shall be sound, so staff must check what AI writes.
+@@ 55
+Share a municipal medical officer, out-of-hours medical service and specialist competence with neighbouring municipalities.
+@@ 56
+Fewer shifts per doctor can make the posts more attractive.
+@@ 57
+The Act expressly allows cooperation on a municipal medical officer.
+@@ 58
+A longer journey to the out-of-hours medical service can matter more in an emergency. The municipality shall have emergency preparedness around the clock.
+@@ 59
+Move money to prevention, for example the school health service, healthy living services and exercise for the elderly.
+@@ 60
+The municipality shall in any case implement necessary measures to meet the public health challenges it has.
+@@ 61
+Early help can prevent problems from growing bigger.
+@@ 62
+The gain often comes only after several years, while the money must be found now.
+@@ 63
+Treatment and care that people need today must still be sound.
+@@ 64
+The child welfare service and measures for children and families
+@@ 65
+The municipal council shall itself adopt a plan to prevent neglect. It shall say who does what, and how the agencies cooperate.
+@@ 66
+The municipal council shall receive a report on the child welfare service at least once a year. Ask for it if you have not received it.
+@@ 67
+The municipality shall have internal control of the child welfare service. Ask which non-conformities it has found.
+@@ 68
+Cut the time spent on documentation, for example with templates and AI that drafts minutes, and use it for conversations with children and families.
+@@ 69
+Investigations can be completed on time when the caseworkers have more time.
+@@ 70
+The information is highly sensitive, and the solution must be secure before it is put into use. The municipality shall have internal control.
+@@ 71
+Professional assessments must be made by people. A decision to close a case shall have a professional justification.
+@@ 72
+Have a joint child welfare service with neighbouring municipalities, or share on-call duty and specialist competence.
+@@ 73
+The service shall be available at all times. That is easier when more people share the on-call duty.
+@@ 74
+A larger professional community is less vulnerable when someone leaves.
+@@ 75
+The distance to schools, kindergartens and the child health clinic can become greater, and the cooperation must be planned.
+@@ 76
+The municipal council must still receive its annual report and keep itself informed.
+@@ 77
+Move money to help that comes before the child welfare service, for example parental guidance, family teams and public health nurses in schools.
+@@ 78
+The municipality shall work preventively, and families can get help before the problems become serious.
+@@ 79
+Children who need the child welfare service today must still get help. The service is responsible for providing help and protection when necessary.
+@@ 80
+It takes time before one can see whether it works.
+@@ 81
+Social assistance, advice and help to find work, and municipal housing
+@@ 82
+The municipality shall have an overview of the need for housing for disadvantaged people. Ask to have it before you consider the planning strategy.
+@@ 83
+The municipality shall set overall goals and strategies for social housing work in the municipal master plan.
+@@ 84
+The municipality may decide how much it invests in advice and prevention, but those who cannot support themselves are entitled to financial support.
+@@ 85
+Make it easy to apply digitally, and use the time that is freed up to follow up those who can get into work.
+@@ 86
+Close follow-up can make more people self-reliant. The qualification programme is designed for those who need it most.
+@@ 87
+The support should aim to make people self-reliant.
+@@ 88
+Some people need face-to-face help to apply. The municipality shall give advice and guidance.
+@@ 89
+Follow-up requires enough staff with the right competence.
+@@ 90
+Bring together the help from NAV, housing, health, school and volunteers around families who receive social assistance over a long period.
+@@ 91
+The municipality shall coordinate its services, and the family is spared having to say the same thing several times.
+@@ 92
+It requires that someone is responsible for the coordination.
+@@ 93
+The duty of confidentiality sets limits on what information can be shared.
+@@ 94
+Move from long tenancies to help with owning, for example start-up loans and agreements under which the tenant can buy the home.
+@@ 95
+Families get a secure home and can stay there.
+@@ 96
+Municipal homes become available for others who need them.
+@@ 97
+Some people cannot cope with the debt, and the municipality can lose money on loans. It shall not take substantial financial risk.
+@@ 98
+It does not help those who need a specially adapted home with follow-up.
+@@ 99
+Settlement of refugees, introduction programme and Norwegian language training
+@@ 100
+The municipal council may decide how many refugees the municipality is to receive. The county authority recommends a number for each municipality.
+@@ 101
+The municipality is responsible for the introduction programme and training in Norwegian and social studies, and the provision shall be sound. Ask what the internal control shows.
+@@ 102
+The municipality may let others perform the tasks, but is itself responsible.
+@@ 103
+The municipality shall cooperate with other services when this is needed to provide a coherent service. Ask who coordinates.
+@@ 104
+Build the programme around a workplace from the first week, with Norwegian on the job. Try AI for practising Norwegian between lessons, with a teacher who keeps an eye on it.
+@@ 105
+The plan shall include work or education chosen to strengthen the individual's path into working life.
+@@ 106
+The mapping of competence shall ensure that the programme suits the individual.
+@@ 107
+It requires employers who have time to follow up.
+@@ 108
+Practice with AI cannot replace the training the municipality shall provide.
+@@ 109
+Share Norwegian language training and courses with neighbouring municipalities, and make standing agreements with employers who are short of people.
+@@ 110
+Small municipalities can offer more levels of Norwegian than they can manage alone.
+@@ 111
+The municipality may let others perform tasks on its behalf.
+@@ 112
+A long journey can make it difficult for parents of small children. The programme shall be full-time.
+@@ 113
+The programme can make the participants ready for work. Agreements with few employers are vulnerable when they stop hiring.
+@@ 114
+Aim for a trade certificate for more people, particularly in occupations where the municipality itself is short of people.
+@@ 115
+The programme can provide formal training at upper secondary level, and can last for several years when the goal is to complete it.
+@@ 116
+It takes longer before the participant has their own wage, and the municipality must follow up for longer.
+@@ 117
+Land-use plans, building applications, maps and surveying
+@@ 118
+The municipal council shall adopt a planning strategy at least once in each electoral term. There you decide which plans must be renewed.
+@@ 119
+The municipal council may itself issue regulations on the fees for planning and building cases.
+@@ 120
+When the administration says no to a private plan proposal that follows the municipal master plan, the proposer may demand that the case be put before the municipal council.
+@@ 121
+Whoever puts forward a plan shall facilitate public participation. Ask how children and young people have been heard.
+@@ 122
+Let a digital tool check whether the application is complete before it is submitted, and let the caseworker spend the time on the difficult cases.
+@@ 123
+The time limit runs from when the application is complete. Fewer omissions give faster answers to those who are going to build.
+@@ 124
+More time for supervision can uncover more errors.
+@@ 125
+A program can be wrong. A person should therefore decide the case and be able to explain the decision. As a general rule, grounds shall be given for decisions.
+@@ 126
+It helps little when the plans are out of date and many people need exemptions.
+@@ 127
+Have a joint building applications office or joint supervision with neighbouring municipalities.
+@@ 128
+The Act expressly says that municipalities may cooperate on supervision.
+@@ 129
+Several caseworkers together cope better with illness and holidays.
+@@ 130
+Elected representatives in the municipality that does the job cannot give instructions in cases where the administration has been given the authority.
+@@ 131
+Those who know the place may be based further away.
+@@ 132
+Update the oldest plans first, so that fewer people have to apply for exemptions.
+@@ 133
+People know in advance what they can build, and the cases go faster.
+@@ 134
+The politicians decide the direction in the plan instead of in individual cases.
+@@ 135
+Planning work costs money and takes time, and more people have to be heard.
+@@ 136
+The municipality must forgo some other planning work in the meantime.
+@@ 137
+Jobs, new businesses, business development and agriculture
+@@ 138
+The municipal master plan can set aside land for business, retail, tourism and raw materials. The municipal council adopts it.
+@@ 139
+The social element of the municipal master plan shall decide on goals and strategies for the whole municipal community, including business and industry.
+@@ 140
+The municipal council decides in the budget whether money is to be spent on business development.
+@@ 141
+Support for a business can be state aid that must be notified before it is granted. Ask for this to be clarified before you adopt anything.
+@@ 142
+The municipality shall make its purchases with competition and equal treatment, and shall have a procurement strategy. Ask how it makes it possible for small businesses to be suppliers.
+@@ 143
+Give businesses one way in: one contact person, digital applications and an AI assistant that finds rules and forms for them, with a link to the source.
+@@ 144
+The business does not have to search through many agencies. The municipality shall actively provide information about what it does.
+@@ 145
+Answers from AI can be wrong, so a person in the municipality should decide the case. The municipality shall have internal control, and it should cover the solution.
+@@ 146
+Faster answers help little if there is a lack of land or electricity.
+@@ 147
+Have joint business development with the neighbouring municipalities, and agree on where large establishments fit best in the region.
+@@ 148
+People commute across the boundaries, and businesses look at the region and not at the municipality. Several municipalities can share specialists.
+@@ 149
+The jobs can end up with the neighbour, even if you take part and pay.
+@@ 150
+It takes time to agree on land across boundaries.
+@@ 151
+Get sites that are already zoned ready, and first use land that has already been developed.
+@@ 152
+The business knows what it can build. The plans shall both facilitate business and protect the soil.
+@@ 153
+The municipality can be left with the costs of roads and water if no one comes.
+@@ 154
+New land can take cultivated land or nature. As a general rule, cultivated land shall not be used for anything other than agriculture.
+@@ 155
+Spend more or less on business development funds and support, and decide in advance what the money is to lead to.
+@@ 156
+Support can trigger an investment that would not otherwise come. The budget shall show which goals it is based on.
+@@ 157
+As a general rule, new state aid must be notified before it is granted.
+@@ 158
+The money can go to something the business would have done anyway. Ask for this to be assessed in the case.
+@@ 159
+Municipal roads and streets, footpaths and cycle paths
+@@ 160
+The municipality pays for the planning, construction, maintenance and operation of municipal roads. The municipal council decides how much in the budget.
+@@ 161
+New roads and footpaths and cycle paths are planned in the municipal master plan and in zoning plans.
+@@ 162
+Ask for an overview of the condition of the roads, so that you can prioritise according to need.
+@@ 163
+Survey the roads with cameras and AI, and repair the worst damage before it grows.
+@@ 164
+The money goes where the need is greatest, and you get a prioritised list on which to base your decisions.
+@@ 165
+The survey costs something every year. Pictures of streets can show people and number plates, and must be processed in accordance with the data protection rules.
+@@ 166
+A good list helps little without money to follow it up.
+@@ 167
+Buy operation and maintenance together with neighbouring municipalities or the county authority.
+@@ 168
+Larger contracts can give more tenders and less driving with empty vehicles.
+@@ 169
+Local firms can lose out when the contracts become large.
+@@ 170
+Long contracts make it harder to change the standard later.
+@@ 171
+Set aside a fixed sum for maintenance every year, and take the surest gains first: school routes, junctions and lighting.
+@@ 172
+Safe and good traffic is an overall goal of the Act.
+@@ 173
+Deferred maintenance often becomes more expensive. The finances shall be managed so that the municipality has room for manoeuvre over time.
+@@ 174
+Maintenance is operating expenditure and must be paid for out of current revenues, so something else must get less.
+@@ 175
+Drinking water, sewerage and waste collection, which are paid for through fees
+@@ 176
+The municipality may issue regulations on water and sewerage fees and how large they are to be. The state sets the framework.
+@@ 177
+The municipality shall set waste fees that cover the full cost. It should have different fees when this gives less waste and more recycling.
+@@ 178
+The municipality is responsible for the operation and maintenance of the sewerage facilities it owns. Ask for a plan for renewal of the pipes.
+@@ 179
+Find leaks with sensors and analysis of consumption at night, and replace the pipes where the leakage is greatest.
+@@ 180
+Less water has to be treated and pumped, and new facilities can perhaps be postponed.
+@@ 181
+Owners can also be told to repair leaks in their own pipes.
+@@ 182
+Sensors and meters must be bought and looked after, and the cost ends up in the fee.
+@@ 183
+Finding the leak is not enough. The pipes must still be replaced.
+@@ 184
+Own facilities or run operations together with neighbouring municipalities.
+@@ 185
+The Act allows several municipalities to own facilities together, and more of them can share expensive specialists.
+@@ 186
+A sewerage facility can also receive water from another municipality when it is designed for it.
+@@ 187
+It can be expensive to lay pipes between the municipalities.
+@@ 188
+The municipalities must agree on fees and investments.
+@@ 189
+Increase the pace of renewal now, and tell the residents what the fee will be.
+@@ 190
+Fewer bursts and less risk of damage that the municipality must pay for.
+@@ 191
+The cost can be covered by the fee, and then it does not take money from schools and care.
+@@ 192
+The fee increases for everyone who pays it, including those with low incomes.
+@@ 193
+The loans increase the municipality's debt and tie future residents.
+@@ 194
+Protection of farmland, nature, outdoor recreation and climate in the plans
+@@ 195
+You adopt the municipal master plan. The plans shall protect the soil resources and take the climate into account, both by cutting emissions and by adapting.
+@@ 196
+The municipality may grant exemptions from the plan, but not if the considerations behind it are substantially set aside.
+@@ 197
+Decisions that affect nature shall be based on knowledge of species and habitat types. The assessment shall be evident from the decision.
+@@ 198
+The municipality may mark paths in uncultivated land and build footbridges and bridges there. It may let outdoor recreation associations do the marking.
+@@ 199
+Make one map that shows cultivated land, nature, floods and landslides together, and use it in all land-use cases. AI can find earlier decisions in the same area.
+@@ 200
+You see the overall impact, and not just one case at a time.
+@@ 201
+The maps have gaps. That something has not been mapped does not mean that it is safe or without value.
+@@ 202
+Someone must keep the map up to date.
+@@ 203
+Share specialists in nature, climate and planning with neighbouring municipalities, and let hiking associations and landowners take part in the work on paths.
+@@ 204
+The municipal council shall ensure that the municipality has access to planning expertise. That can be easier together.
+@@ 205
+Specialists who are shared may not know the place as well.
+@@ 206
+Landowners can be entitled to compensation if measures cause damage.
+@@ 207
+Build more densely where there is already building, and take building areas you no longer need out of the municipal master plan.
+@@ 208
+The soil and nature are left alone, and roads and pipes are used by more people. The plans shall protect the soil resources.
+@@ 209
+Landowners lose an opportunity they have counted on.
+@@ 210
+Denser building can give less light and fewer playgrounds. The plan can set requirements for outdoor areas.
+@@ 211
+Libraries, school of music and performing arts, sport, cinema, museums and youth clubs
+@@ 212
+The municipality shall have a written overview of the cultural field and set goals for it in the planning work. Ask to have it.
+@@ 213
+All municipalities shall have a public library with a professionally qualified head. The municipality lays down the rules for it.
+@@ 214
+The municipality shall have a school of music and performing arts. How extensive the provision is, and what it costs, is a local choice.
+@@ 215
+Let the library and other buildings be open without staff for parts of the day, and make it easy for clubs to borrow premises digitally.
+@@ 216
+People get longer opening hours without wage costs rising by as much.
+@@ 217
+More people can take part when the premises are used more.
+@@ 218
+Some people need help from staff. The library shall actively promote its materials and services.
+@@ 219
+Locks, security and cleaning cost money.
+@@ 220
+Share libraries, teachers at the school of music and performing arts, or sports halls with neighbouring municipalities and volunteers.
+@@ 221
+The library can be run together with another municipality.
+@@ 222
+Children can be offered instruments and subjects that one municipality cannot manage alone.
+@@ 223
+A longer journey makes it harder for children without adults who can drive them.
+@@ 224
+Volunteers need support and a predictable framework.
+@@ 225
+Lower the price or give free places in the school of music and performing arts and in leisure activities to families with low incomes.
+@@ 226
+More children get to take part. The municipality shall make it possible for people to participate.
+@@ 227
+Lower revenues must be covered in the budget.
+@@ 228
+A lower price does not help when there is a lack of places or teachers.
+@@ 229
+Hazards, crises and climate, emergency preparedness plans, fire service and supervision
+@@ 230
+The municipality shall have an overall analysis of what can happen, and update it when the risk situation changes. Ask to see what it says about floods, landslides, storms and power cuts.
+@@ 231
+The municipality shall have an emergency preparedness plan covering crisis management, warning, resources and evacuation. It shall be revised at least once a year and exercised. Ask when it was last exercised.
+@@ 232
+You adopt the municipal master plan. It shall show hazard zones where necessary, and can prohibit or set conditions for building there.
+@@ 233
+The municipality shall carry out necessary protection against natural damage. Ask for a list of what should be protected first.
+@@ 234
+The municipality shall have a risk analysis that shows what the fire service must be capable of. It may have a joint fire service or joint management with others.
+@@ 235
+Use data on buildings, age and earlier call-outs to choose where the fire service is to visit first.
+@@ 236
+Those most at risk get a visit earlier with the same staff.
+@@ 237
+Data can point the wrong way, so professionals must assess the list.
+@@ 238
+The municipality must process information about people and homes in accordance with the data protection rules.
+@@ 239
+Have a joint fire service, joint management or joint supervision with neighbouring municipalities.
+@@ 240
+The municipalities shall cooperate to make the best possible use of the resources.
+@@ 241
+It is easier to have specialists for prevention when several share them.
+@@ 242
+The municipality is still responsible and must have arrangements that ensure this when others do the job.
+@@ 243
+The station can end up further away from some residents.
+@@ 244
+Exercise the emergency preparedness plan with schools, care services and volunteers, and correct what does not work.
+@@ 245
+The municipality shall hold exercises regularly, and exercises show gaps before anything happens.
+@@ 246
+Exercises take time from staff in services that already have a lot to do.
+@@ 247
+An exercise does not remedy shortcomings in equipment or staffing.
+@@ 248
+Maintenance, energy use and operation of the municipality's own buildings
+@@ 249
+The municipal council itself adopts the economic plan and the budget, including what goes to maintenance and what is invested.
+@@ 250
+Maintenance is operating expenditure and is paid for out of current revenues. Loans for investments must have an appropriation in the investment budget.
+@@ 251
+Ask for an overview of the condition of the buildings and what deferred maintenance will cost.
+@@ 252
+Control heating, lighting and ventilation according to when the buildings are in use, and let data show which buildings should get help first.
+@@ 253
+Lower energy use frees up money for services every year.
+@@ 254
+Control systems must be bought, and someone must follow them up.
+@@ 255
+The gain is uncertain when the electricity price fluctuates, and the plans shall be realistic.
+@@ 256
+Use fewer square metres: bring services together, let vacant premises and sell buildings that are not needed.
+@@ 257
+Less floor space gives less to heat and maintain, and more for the buildings that remain.
+@@ 258
+People and clubs can lose a meeting place in the local area. The municipality shall facilitate a broad cultural life.
+@@ 259
+As a general rule, money from sales cannot be used for ordinary operations.
+@@ 260
+Make a plan in which the worst buildings are taken first, with a fixed sum every year.
+@@ 261
+Small repairs now can prevent large costs later and give room for manoeuvre over time.
+@@ 262
+Maintenance must be paid for out of current revenues, so something else gets less.
+@@ 263
+Operating result, savings, debt and interest
+@@ 264
+The municipal council itself adopts the economic plan, budget, accounts and target figures for the finances.
+@@ 265
+The municipal council decides the limits for borrowing. The budget decision shall say how much is to be borrowed.
+@@ 266
+The municipal council decides whether the municipality is to have property tax.
+@@ 267
+The municipal council has the ultimate responsibility for control and may demand to have any case put before it.
+@@ 268
+The control committee draws up a plan for performance audits. An audit can look at whether the services are efficient and achieve the goals.
+@@ 269
+Choose two or three services on which the municipality spends more than similar municipalities, and find work that can be simplified or done digitally.
+@@ 270
+You can keep the services and spend less on paperwork. A performance audit can show where there is most to gain.
+@@ 271
+The gain comes later than the cost, and the budget shall be realistic.
+@@ 272
+High expenditure can have good reasons, such as long distances or greater needs. The study must answer that.
+@@ 273
+Share accounting, payroll, procurement, IT and other support services with other municipalities.
+@@ 274
+Municipalities can perform common tasks together, and more of them can share systems and specialists.
+@@ 275
+It takes time to agree, and it can be expensive to change systems.
+@@ 276
+Jobs can move out of the municipality.
+@@ 277
+Go through tasks the law does not require, and decide which ones the municipality is still to have.
+@@ 278
+The money goes to what the municipal council thinks is most important.
+@@ 279
+Services that are not mandatory can prevent problems that become expensive later.
+@@ 280
+There can be disagreement about what the law requires. Ask for this to be examined.
+@@ 281
+Decide what is to get more and less, or whether revenues are to increase, for example with property tax.
+@@ 282
+A clear choice is easier to explain than small cuts everywhere. The budget shall show what the municipal council prioritises.
+@@ 283
+Balanced finances give room for manoeuvre when something unexpected happens.
+@@ 284
+Property tax also affects those with low incomes who own their house.
+@@ 285
+Services people have a right to cannot be cut. The municipality's self-government applies within national limits.
+@@ 286
+Staff, absence and administration
+@@ 287
+The municipal council appoints the municipal director, who leads the administration within the limits you set.
+@@ 288
+The municipality shall have goals for health, safety and the environment, and work systematically against sickness absence. Ask for the status of each service.
+@@ 289
+As a general rule, staff shall have full-time posts. Ask how many work part-time, and why.
+@@ 290
+Every other year the municipality shall survey pay between the genders and the use of involuntary part-time work. Ask to see the result.
+@@ 291
+The budget you adopt decides how many people the municipality can employ.
+@@ 292
+Find the routines that take most time from those who work with people, and let the staff take part in simplifying them. Try AI for meeting minutes, rotas and draft replies.
+@@ 293
+More of the day goes to the residents, without anyone having to run faster. Staff shall have a say when systems are designed.
+@@ 294
+The staff must receive training, and that takes time at the start.
+@@ 295
+Information about residents must be processed in accordance with the data protection rules, and someone should check what AI writes.
+@@ 296
+Share support services and vacant specialist posts with neighbouring municipalities, for example payroll, IT, lawyer and planner.
+@@ 297
+Small professional communities become less vulnerable when one person is away.
+@@ 298
+Staff may have a longer journey or a new employer. Restructuring requires that they are informed and involved.
+@@ 299
+The municipal council has less direct control.
+@@ 300
+Give more people full-time posts and fixed shifts, and provide help early where absence is high.
+@@ 301
+As a general rule, staff shall have full-time posts, and the residents meet fewer different people.
+@@ 302
+The employer shall prevent sickness absence, and a long time away is expensive for both.
+@@ 303
+Full-time work can require more weekends or longer shifts, and the staff must agree to that.
+@@ 304
+Early help costs money before you see whether absence goes down.
+@@ 305
+Do we have room in kindergartens, schools and housing for those who are coming?
+@@ 306
+New homes, new jobs or settlement of refugees. The municipality has a duty to offer kindergarten places, and the social element of the municipal master plan shall address such long-term challenges.
+@@ 307
+Who are the people moving out, and what would have made them stay?
+@@ 308
+Few jobs, few homes to choose from, or young people who leave to study. In a small municipality, one business or one reception centre can shift the figure. The municipality's plans shall facilitate value creation and sufficient house building.
+@@ 309
+What do fewer children mean for our kindergartens and schools in five and ten years?
+@@ 310
+Few residents of the age when people have children, or young families who live elsewhere. The economic plan shall show how long-term challenges are followed up.
+@@ 311
+Which children does this concern, and do they get to take part in the same things as other children?
+@@ 312
+Parents without work, single parents or families who have recently come to the country. The municipality shall help to even out social inequalities in health, and the measures can concern housing, work and income.
+@@ 313
+Who is outside working life here, and what can we do before they drop out?
+@@ 314
+Many older people of working age, heavy work or few jobs to change to. The municipality shall have a written overview of the health of the population and assess the causes.
+@@ 315
+Who looks in on those who live alone, and how easy is it to meet others?
+@@ 316
+Many people over eighty and young people who have moved away. The measures to meet public health challenges can also concern loneliness and the local environment.
+@@ 317
+How do our schools work with reading, and what do they think explains the result?
+@@ 318
+The way the schools teach, a small group of pupils or one year group that stands out. The municipality shall work to maintain and raise quality.
+@@ 319
+How early do pupils who struggle with reading get intensive teaching, and how many get it?
+@@ 320
+A small group of pupils, many pupils who have been in Norwegian schools for a short time, or help that comes late. In the lowest years, the municipality shall quickly provide intensive teaching to pupils who are at risk of falling behind.
+@@ 321
+What explains the results in numeracy, and which pupils get extra teaching?
+@@ 322
+Few pupils, changes of teachers or measures that have not been followed up. The teachers shall follow the pupils' development and notify the head teacher when there is doubt about how much they benefit.
+@@ 323
+Does this apply to all the schools, and has it lasted for several years?
+@@ 324
+One year group can pull the figure down a lot in a small municipality. Every year the schools shall assess whether the way the teaching is organised and carried out contributes to achieving the goals.
+@@ 325
+Are the groups safe and pedagogically sound at all the schools?
+@@ 326
+Full classes, few teachers or less money for schools. The Act has no figure here: The groups shall not be larger than is safe and pedagogically sound.
+@@ 327
+What do the pupils gain from the small groups, and are they due to many small schools?
+@@ 328
+Long distances and many small schools give small groups. The pupils have the right to attend a school in their local area, and the municipality may also take capacity and traffic into account when it allocates places.
+@@ 329
+Do the pupils get help early enough in the ordinary teaching?
+@@ 330
+Pupils with greater needs, or ordinary teaching that is not adapted well enough. Pupils who need individual adaptation to benefit satisfactorily have a right to it, so the figure cannot simply be reduced.
+@@ 331
+How do we know that everyone who needs adapted teaching gets it?
+@@ 332
+It may be good help in the ordinary teaching, or pupils who have not been identified. A low figure alone does not say which of the two it is.
+@@ 333
+How do the schools follow up pupils who are often away?
+@@ 334
+Illness, school refusal or different ways of recording absence. The municipality shall ensure that pupils with absence are followed up.
+@@ 335
+Why do families opt out of the after-school programme (SFO), and is it the price, the distance or the content?
+@@ 336
+Few parents who need a place, a high price or a long journey. The youngest pupils have a right to some free hours every week, and the municipality itself decides how much of the rest the parents are to pay.
+@@ 337
+What does the extra money go to: more teachers, more schools, transport or buildings?
+@@ 338
+Small schools, long distances and few pupils cost more per child. The economic plan shall show what the municipal council prioritises, and which goals it is based on.
+@@ 339
+Do we achieve the goals for the schools with the money we spend?
+@@ 340
+Large schools and short distances give lower expenditure per pupil. It can also mean fewer adults around the pupils. Look at the figure together with the results and the learning environment.
+@@ 341
+Who are the children who do not attend kindergarten, and do the families know about the service?
+@@ 342
+Parents who are at home, cash-for-care benefit, a long journey or waiting lists. The municipality has a duty to offer places to children below school age who live in the municipality.
+@@ 343
+Do all the kindergartens meet the staffing requirement all year round, even when someone is ill?
+@@ 344
+The figure is an average across the kindergartens, so some may be higher. The Act has minimum requirements for staffing, and it must in any case be sufficient for good pedagogical work.
+@@ 345
+Is the staffing a choice we have made, or is it due to small kindergartens?
+@@ 346
+Small kindergartens and scattered settlement often give fewer children per member of staff. The municipality may also have decided on higher staffing than the Act requires.
+@@ 347
+What are we doing to get more kindergarten teachers, and how many posts are filled under an exemption?
+@@ 348
+Few applicants, long distances or more people leaving. Pedagogical leaders must be trained as kindergarten teachers or have equivalent training.
+@@ 349
+What drives the cost: small kindergartens, higher staffing or grants to private ones?
+@@ 350
+More children in kindergarten cost more per resident of the same age. The municipality shall also give grants to private kindergartens that are entitled to them.
+@@ 351
+Have all children who have a right to a place got one, and is the staffing good enough?
+@@ 352
+Large kindergartens or fewer children with a place give lower expenditure. Look at the figure together with how many attend kindergarten.
+@@ 353
+Do people get help that enables them to manage more by themselves, or does the help grow year by year?
+@@ 354
+Many people who live alone, few places in nursing homes or a deliberate choice of help at home. The municipality shall evaluate the services and correct them when they do not comply with the requirements.
+@@ 355
+Who is refused help at home, and what do they get instead?
+@@ 356
+Healthier elderly people, a lot of help from the family or stricter allocation. The municipality shall offer health services at home and practical help to those who need it.
+@@ 357
+Could some of those who live in an institution have been well off at home or in a home with staff?
+@@ 358
+Few homes with staff present around the clock, or long distances for the home care service. The municipality must nevertheless offer a nursing home place when that is the only thing that gives sound help.
+@@ 359
+How many are waiting for a place, and how do we follow up those who are waiting at home?
+@@ 360
+More people get help at home or in homes with staff. The municipality's regulations shall say how those waiting for a long-term stay are followed up.
+@@ 361
+What are we doing to keep and train skilled staff in the care services?
+@@ 362
+Few applicants, many part-time posts or extensive use of substitute staff without training. The municipality shall ensure sufficient professional competence and provide necessary further training.
+@@ 363
+What costs most: staffing, substitute staff, buildings or empty places?
+@@ 364
+Small nursing homes and many residents with great needs make each day of care more expensive. Consider whether other services can ease the load, without the help becoming unsound.
+@@ 365
+Is the staffing sound at night and at weekends too?
+@@ 366
+Large nursing homes and full occupancy give a lower cost per day of care. It can also mean few staff on duty.
+@@ 367
+Do nursing home residents get the medical help they need, also between the regular visits?
+@@ 368
+A shortage of doctors, or the nursing home sharing a doctor with others. The services shall be sound and coordinated.
+@@ 369
+Are the doctors permanently employed and easy to get an appointment with, or does a lot go to on-call duty and locums?
+@@ 370
+Small municipalities need more doctors per resident to cover the out-of-hours medical service. The municipality shall have both an out-of-hours medical service and a general practitioner scheme.
+@@ 371
+Does everyone who wants one have a general practitioner, and how vulnerable are we if a doctor leaves?
+@@ 372
+Vacant posts, few applicants or residents who have a doctor in the neighbouring municipality. The general practitioner scheme is part of what the municipality shall offer.
+@@ 373
+What do children and young people gain from the extra effort?
+@@ 374
+Scattered schools, or a choice to work preventively at an early stage. The municipality's overview of the health of the population can show whether it works.
+@@ 375
+Do all the schools have a public health nurse present as often as the pupils need?
+@@ 376
+Vacant posts, or cuts to the service. The municipality shall offer both a child health clinic and a school health service.
+@@ 377
+Why do some newborn babies not get a home visit?
+@@ 378
+Few public health nurses, long distances or families who have declined. The municipality shall offer a child health clinic and services in the postnatal period.
+@@ 379
+How long do people wait for physiotherapy, and who has to wait longest?
+@@ 380
+Few agreements with physiotherapists or vacant posts. The municipality shall offer medical rehabilitation, and waiting time can mean that other services have to give more help.
+@@ 381
+How many children have waited too long, and what is the plan for finishing on time?
+@@ 382
+Vacant posts, many reports of concern at once or complicated cases. The Act sets a time limit of three months, and only in special cases may it be longer.
+@@ 383
+Does the service have enough people to go through all the reports of concern within the time limit?
+@@ 384
+More children who are having a hard time, or schools and kindergartens that report concerns more often. The reports shall be reviewed as soon as possible and within one week at the latest.
+@@ 385
+Do schools, kindergartens and the child health clinic report it when they are concerned?
+@@ 386
+Fewer children with problems, or adults who are unsure when to report concerns. The municipality shall coordinate the services for children and families.
+@@ 387
+What could have been prevented earlier, and by which service?
+@@ 388
+Greater needs, or families not getting help elsewhere first. The municipal council shall itself adopt a plan for the preventive work.
+@@ 389
+Do the families get help early, or are cases closed that should have been followed up?
+@@ 390
+Families who get help elsewhere first, or problems that have not been discovered. When a report of concern is closed without an investigation, the reason shall be written down.
+@@ 391
+Does each member of staff have too many children to be able to follow them up?
+@@ 392
+Vacant posts, sickness absence or more cases. The municipality is responsible for ensuring that the service can perform its tasks.
+@@ 393
+How much goes to expensive places outside the home, and how much to help at home?
+@@ 394
+A few children with great needs can give high expenditure in a small municipality. The service is responsible for providing help and care when this is necessary because of the child's care situation.
+@@ 395
+Does the service have what it needs to help the children in time?
+@@ 396
+Few children with great needs, or a service with too few people. Look at the figure together with how many investigations are completed on time.
+@@ 397
+Who are the people who need social assistance here, and how long have they been receiving it?
+@@ 398
+Few jobs, high housing costs or many people who are new to the municipality. The municipality shall know the living conditions and seek to find preventive measures.
+@@ 399
+Do people know about the help they have a right to, and is it easy to apply?
+@@ 400
+Many people in work, or people who do not apply. The municipality shall spread knowledge of its services and give advice.
+@@ 401
+What are we doing so that the children in these families can take part in what other children take part in?
+@@ 402
+Parents without steady work, large families or high rent. The municipality shall look for developments that create social problems, and try to prevent them.
+@@ 403
+Are the homes in use and in good condition, and do they suit those who need them?
+@@ 404
+Homes for the elderly and staff may be included in the figure. The overview of the need should show whether you have too many of some types and too few of others.
+@@ 405
+How many are waiting for a home, and what do they get while they wait?
+@@ 406
+The municipality rents, or helps people to get their own home instead. It shall in any case have an overview of the need for housing for those who struggle in the housing market.
+@@ 407
+Why are so many refused, and what help do they get instead?
+@@ 408
+Too few homes, strict rules or applications from people who can manage with other help. The municipality shall give help that is adapted to the individual.
+@@ 409
+Could more people have bought their own home if the municipality had used start-up loans more?
+@@ 410
+Few applicants, little knowledge of the scheme or caution about risk. The municipality may help people to apply for loans and grants.
+@@ 411
+Do we have enough people, homes and school places for those we have settled?
+@@ 412
+The municipality has said yes to receiving many people. The provision shall be sound regardless of how many take part.
+@@ 413
+What are we doing that gives so many people work or education, and does it last after a few years?
+@@ 414
+Good cooperation with employers, or participants who already had an education. Each participant shall have their own plan with a final goal.

@@ -1,0 +1,372 @@
+@@ 0
+In the Regulations of 28 March 2000 no. 305 on the survey, construction and equipment of passenger ships in domestic trade § 2, where it says «GMDSS: the Global Maritime Distress and Safety System safety system laid down in chapter IV of SOLAS 1974, as subsequently amended.», «safety system safety system» shall be changed to «safety system».
+@@ 1
+Regulations on the construction, equipment and operation of fishing vessels of 15 metres in length or more
+@@ 2
+Regulations on trade areas
+@@ 3
+Fishing and catching in waters on the Norwegian coast where open stretches of sea do not exceed 5 nautical miles
+@@ 4
+§ 1-21 was repealed on 1 January 2021 by Regulations of 24 December 2020 no. 3264.
+@@ 5
+In the Regulations of 13 June 2000 no. 660 on the construction, equipment and operation of fishing vessels of 15 metres in length or more § 3-12, where it says «vessels with a certificate for the trade area Fjord fishing, cf. § 1-21», «cf. § 1-21» shall be changed to «cf. the Regulations of 4 November 1981 no. 3793 on trade areas § 21».
+@@ 6
+In the Regulations of 13 June 2000 no. 660 on the construction, equipment and operation of fishing vessels of 15 metres in length or more § 9-13, where it says «(1) All equipment to which this chapter applies shall be in accordance with provisions issued by the Norwegian Post and Telecommunications Authority.», «the Norwegian Post and Telecommunications Authority» shall be changed to «the Norwegian Communications Authority».
+@@ 7
+In the Regulations of 13 July 2000 no. 772 on grants to fur animal feed cooperatives and other producers of fur animal feed. § 4, where it says «approved feed routes, 80% of actual expenses are covered, with a maximum rate set by the Ministry of Agriculture after consultation with the parties to the agreement. Such expenses are covered only if the feed cannot be supplied from a», «the Ministry of Agriculture» shall be changed to «the Ministry of Agriculture and Food».
+@@ 8
+In the Regulations of 13 July 2000 no. 772 on grants to fur animal feed cooperatives and other producers of fur animal feed. § 9, where it says «The Ministry of Agriculture may in special cases depart from provisions of these Regulations. The exemption must not conflict», «The Ministry of Agriculture» shall be changed to «The Ministry of Agriculture and Food».
+@@ 9
+In the Regulations of 10 November 2000 no. 1134 on the management of the liquidity fund of the Pension Insurance for Fishermen § 2, where it says «Act of 29 June 2007 no. 75 on securities trading. The management is regulated in more detail in an agreement between the Ministry of Labour and Social Affairs and the investment firm concerned.», «the Ministry of Labour and Social Affairs» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 10
+In the Regulations of 10 November 2000 no. 1134 on the management of the liquidity fund of the Pension Insurance for Fishermen § 3, where it says «The audited accounts of the fund shall be submitted each year to the Ministry of Labour and Social Affairs together with the annual report for the other schemes administered by the Guarantee Fund for Fishermen.», «the Ministry of Labour and Social Affairs» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 11
+§ 2a was repealed on 1 June 2024 by Regulations of 23 May 2024 no. 813.
+@@ 12
+In the Regulations of 1 December 2000 no. 1208 on the prioritisation of health services, the right to necessary healthcare from the specialist health service and the right to treatment abroad (the Prioritisation Regulations) § 7, where it says «the assessment made under § 2, § 2a, § 4 or § 4a», «§ 2, § 2a, § 4 or § 4a» shall be changed to «§ 2, § 4 or § 4a».
+@@ 13
+In the Regulations of 22 December 2000 no. 1574 on additional requirements for the manoeuvring, steerability, equipment and operation of high-speed passenger craft under 24 metres in domestic trade. § 2, where it says «individual equipment approved by the Norwegian Maritime Authority, with the exception of radio equipment, which is approved by the Norwegian Post and Telecommunications Authority.», «the Norwegian Post and Telecommunications Authority» shall be changed to «the Norwegian Communications Authority».
+@@ 14
+Regulations on ground leases etc.
+@@ 15
+In cases as mentioned in the Ground Lease Act § 37 third paragraph, the county governor may decide what is to be included in the redemption, if a party so requests. If
+@@ 16
+In the Regulations of 8 June 2001 no. 570 on ground leases etc. § 7, where it says «to demand redemption, is assigned to the county governor (statsforvaltaren). The Ministry of Justice is the appeals body for the county governor's (fylkesmannen's) decisions to grant or refuse reinstatement.», «the county governor's (fylkesmannen's)» shall be changed to «the county governor's (statsforvaltaren's)».
+@@ 17
+In the Regulations of 13 July 2001 no. 833 on freshwater crayfish. § 3, where it says «The county governor (Fylkesmannen) may on application grant an exemption from these Regulations for the catching of crayfish for scientific», «The county governor (Fylkesmannen)» shall be changed to «The county governor (Statsforvalteren)».
+@@ 18
+In the Regulations of 13 July 2001 no. 833 on freshwater crayfish. § 4, where it says «The county governor (Fylkesmannen) may introduce mesh size restrictions, changes to the minimum size and shorten the fishing season in», «The county governor (Fylkesmannen)» shall be changed to «The county governor (Statsforvalteren)».
+@@ 19
+In the Regulations of 2 October 2001 no. 1132 on transitional rules to the rules on remission and compulsory collection of late filing fees in the Act on annual accounts etc. (the Accounting Act). § 5, where it says «Late filing fees are collected by the Norwegian National Collection Agency. The Norwegian National Collection Agency may recover the fees by deductions from pay and other similar benefits», «The Norwegian National Collection Agency» shall be changed to «The Collection Authority».
+@@ 20
+In the Regulations of 4 October 2001 no. 1179 on the return of stolen and unlawfully exported cultural objects § 3, where it says «The Ministry of Culture shall:», «The Ministry of Culture» shall be changed to «The Ministry of Culture and Equality».
+@@ 21
+In the Regulations of 21 December 2001 no. 1483 on the collection and processing of health data in the Medical Birth Registry (the Medical Birth Registry Regulations) § 1-6, where it says «and research, cf. § 1-3, operation and quality assurance of the registry, and making data available [tilgjengeligjøring] to users.», «tilgjengeligjøring» shall be changed to «tilgjengeliggjøring».
+@@ 22
+Current rules now use the name the Ministry of Health and Care Services.
+@@ 23
+In the Regulations of 21 December 2001 no. 1523 on the implementation of the special sanction of compulsory care § 11, where it says «The State shall cover the contracting party's expenses for the implementation of compulsory care. The Ministry of Health may in regulations issue further rules on the coverage of expenses.», «The Ministry of Health» shall be changed to «The Ministry of Health and Care Services».
+@@ 24
+In the Regulations of 21 December 2001 no. 1523 on the implementation of the special sanction of compulsory care § 7, where it says «The Ministry of Health may in regulations lay down requirements for the professional and material standard of institutions and dwellings», «The Ministry of Health» shall be changed to «The Ministry of Health and Care Services».
+@@ 25
+Before the Ministry decides whether approval is to be granted, the application shall be submitted to the Biotechnology Council (Bioteknologirådet).
+@@ 26
+Current rules now use the name the Biotechnology Council (Bioteknologirådet).
+@@ 27
+In the Regulations of 21 December 2001 no. 1600 on the contained use of genetically modified micro-organisms. § 12, where it says «the nature of the activity so requires. The approval authority may submit the application for approval to the Biotechnology Board (Bioteknologinemnda) for assessment and comment before a decision is made. If the approval authority finds», «the Biotechnology Board (Bioteknologinemnda)» shall be changed to «the Biotechnology Council (Bioteknologirådet)».
+@@ 28
+Regulations on notaries public
+@@ 29
+The registrar and the head of administration at the Norwegian Ship Registers have authority to certify as notaries
+@@ 30
+§ 2 has only one paragraph, with nos. 1 to 4.
+@@ 31
+In the Regulations of 3 May 2002 no. 418 on notaries public § 13, where it says «§ 1 second and third paragraphs and § 2 second paragraph nos. 3 and 4 of the Regulations», «§ 2 second paragraph of the Regulations» shall be changed to «§ 2 first paragraph of the Regulations».
+@@ 32
+In the Regulations of 24 June 2002 no. 712 on harvesting in Svalbard § 9, where it says «to an association/team or the like by its chair/leader. In cases where the card is issued [utstett] to an association/team or the like, the card may only be used by the person whom the chair/leader has», «utstett» shall be changed to «utstedt».
+@@ 33
+In the Regulations of 3 July 2002 no. 780 on grants for the cultivation of certified seed potatoes § 6, where it says «The Norwegian Agriculture Agency checks that the Regulations are complied with. The Ministry of Agriculture may issue further guidelines for the checks.», «The Ministry of Agriculture» shall be changed to «The Ministry of Agriculture and Food».
+@@ 34
+§ 26 was repealed on 1 February 2025 by Regulations of 29 January 2025 no. 116.
+@@ 35
+In the Regulations of 4 July 2003 no. 1063 on trade in fertilisers and liming materials etc. § 16, where it says «given in § 19, § 20, § 21, § 25 and § 26», «§ 21, § 25 and § 26» shall be changed to «§ 21 and § 25».
+@@ 36
+In the Regulations of 1 August 2003 no. 988 on transitional rules on the payment of client contributions in cases concerning free legal aid. § 6, where it says «The county governor (Fylkesmannen) may on application consent to the additional contribution being waived in whole or in part. There may not be granted», «The county governor (Fylkesmannen)» shall be changed to «The county governor (Statsforvalteren)».
+@@ 37
+In the Regulations of 1 August 2003 no. 990 on domain names under Norwegian country code top-level domains (the Domain Regulations) § 10, where it says «at the time of winding up there is no undertaking that meets the requirements of the Regulations, the Norwegian Post and Telecommunications Authority shall itself take over the tasks of the registry until a new registry is established.», «the Norwegian Post and Telecommunications Authority» shall be changed to «the Norwegian Communications Authority».
+@@ 38
+In the Regulations of 1 August 2003 no. 990 on domain names under Norwegian country code top-level domains (the Domain Regulations) § 11, where it says «The Norwegian Post and Telecommunications Authority may grant exemptions from provisions of these Regulations when special considerations so indicate.», «The Norwegian Post and Telecommunications Authority» shall be changed to «The Norwegian Communications Authority».
+@@ 39
+In the Regulations of 1 August 2003 no. 990 on domain names under Norwegian country code top-level domains (the Domain Regulations) § 12, where it says «The Norwegian Post and Telecommunications Authority may impose a coercive fine under the Electronic Communications Act § 10-7.», «The Norwegian Post and Telecommunications Authority» shall be changed to «The Norwegian Communications Authority».
+@@ 40
+In the Regulations of 1 August 2003 no. 990 on domain names under Norwegian country code top-level domains (the Domain Regulations) § 3, where it says «views shall be obtained from the users' representatives and the authorities. The Norwegian Post and Telecommunications Authority shall be informed of all changes.», «The Norwegian Post and Telecommunications Authority» shall be changed to «The Norwegian Communications Authority».
+@@ 41
+In the Regulations of 1 August 2003 no. 990 on domain names under Norwegian country code top-level domains (the Domain Regulations) § 7, where it says «from the Norwegian Post and Telecommunications Authority that domain names have been registered in breach of these Regulations.», «the Norwegian Post and Telecommunications Authority» shall be changed to «the Norwegian Communications Authority».
+@@ 42
+In the Regulations of 1 August 2003 no. 990 on domain names under Norwegian country code top-level domains (the Domain Regulations) § 9, where it says «The Norwegian Post and Telecommunications Authority supervises compliance with the provisions of these Regulations, cf. the Electronic Communications Act § 10-1.», «The Norwegian Post and Telecommunications Authority» shall be changed to «The Norwegian Communications Authority».
+@@ 43
+The journal shall be kept by the licence holder for at least 4 years
+@@ 44
+Fallowing as a result of disease
+@@ 45
+§ 20 second paragraph is about storage. Letters a to l are in the third paragraph.
+@@ 46
+In the Regulations of 28 August 2003 no. 1110 on allocation and operation in sea ranching (the Sea Ranching Regulations) § 2, where it says «§ 20 second paragraph letters c, e and h, § 21, § 22», «§ 20 second paragraph» shall be changed to «§ 20 third paragraph».
+@@ 47
+§ 26 was repealed by Regulations of 28 December 2005 no. 1731.
+@@ 48
+In the Regulations of 28 August 2003 no. 1110 on allocation and operation in sea ranching (the Sea Ranching Regulations) § 36, where it says «§ 20 to § 26, § 34 and § 37 second paragraph», «§ 20 to § 26» shall be changed to «§ 20 to § 23».
+@@ 49
+In the Regulations of 14 November 2003 no. 1353 on the collection and processing of health data in the Norwegian surveillance system for resistance in bacteria, fungi and viruses (the Resistance Registry Regulations) § 4-2, where it says «the General Data Protection Regulation, the Personal Data Act and the Health Registry Act, cf. the Health Registry Act [helseregisteloven] § 22. The measures shall be adapted to the nature, activities and size of the enterprise», «helseregisteloven» shall be changed to «helseregisterloven».
+@@ 50
+In the Regulations of 8 December 2003 no. 1480 on case processing etc. in the municipality in cases under the Concession Act, the Land Act, the Allodial Rights Act and the Forestry Act § 2, where it says «The municipality must obtain the statistical information that the Ministry of Agriculture requests. In its work on obtaining and supplying statistics the municipality shall use the», «the Ministry of Agriculture» shall be changed to «the Ministry of Agriculture and Food».
+@@ 51
+Regulations on a common curriculum framework for health and social care education
+@@ 52
+The Ministry of Education and Research shall ensure that national guidelines are laid down for the health and
+@@ 53
+The Ministry of Education and Research (Kunnskapsdepartementet) is listed as the ministry responsible for these Regulations at Lovdata.
+@@ 54
+In the Regulations of 16 December 2003 no. 4680 for the degree of philosophiae doctor (Ph.D.) – with supplementary provisions for the Norwegian School of Sport Sciences. § 10, where it says «independent production of scholarly works of one's own in publication channels approved by the Ministry of Education and Research (Utdannings- og forskningsdepartementet) for this purpose.», «the Ministry of Education and Research (Utdannings- og forskningsdepartementet)» shall be changed to «the Ministry of Education and Research (Kunnskapsdepartementet)».
+@@ 55
+In the Regulations of 16 December 2003 no. 4680 for the degree of philosophiae doctor (Ph.D.) – with supplementary provisions for the Norwegian School of Sport Sciences. § 7, where it says «independent production of scholarly works of one's own in publication channels approved by the Ministry of Education and Research (Utdannings- og forskningsdepartementet) for this purpose.», «the Ministry of Education and Research (Utdannings- og forskningsdepartementet)» shall be changed to «the Ministry of Education and Research (Kunnskapsdepartementet)».
+@@ 56
+In the Regulations of 19 December 2003 no. 1660 on loss of the right to drive a motor vehicle etc. § 2-5, where it says «provisions in points 1 to 15. Other types of breaches of the Road Traffic Act [vegtrafikkoven] § 3 first paragraph may also give grounds for loss of the right to drive.», «vegtrafikkoven» shall be changed to «vegtrafikkloven».
+@@ 57
+Implementation of Regulation (EU) 2019/1021 on persistent organic compounds
+@@ 58
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=x:6eeebea2ec61b9164b0ac6d8f289) and has been checked here against Lovdata's text.
+@@ 59
+In the Regulations of 1 June 2004 no. 922 on restrictions on the use of chemicals and other products hazardous to health and the environment (the Product Regulations) § 4-3, where it says «Regulation (EC) 2019/1021 on persistent organic pollutants (POPs)», «(EC) 2019/1021» shall be changed to «(EU) 2019/1021».
+@@ 60
+In the Regulations of 1 June 2004 no. 930 on the recycling and treatment of waste (the Waste Regulations) § 1-25, where it says «the Directorate of Customs and Excise on the producers' import and export and private households' direct import of EE products», «the Directorate of Customs and Excise» shall be changed to «the Directorate of Customs».
+@@ 61
+In the Regulations of 1 June 2004 no. 930 on the recycling and treatment of waste (the Waste Regulations) § 3-11, where it says «shall be calculated on the basis of domestic production and import and export data from the Directorate of Customs and Excise. A deduction is made in the supply of goods for batteries that have been exported before they are sold to», «the Directorate of Customs and Excise» shall be changed to «the Directorate of Customs».
+@@ 62
+The CLP Regulations
+@@ 63
+From 1 June 2015 the Regulations of 16 July 2002 no. 1139 on the classification, labelling etc. of dangerous chemicals are repealed
+@@ 64
+The Regulations of 16 July 2002 no. 1139 on the classification, labelling etc. of dangerous chemicals were repealed on 1 June 2015 by Regulations of 16 June 2012 no. 622 § 9.
+@@ 65
+In the Regulations of 1 June 2004 no. 930 on the recycling and treatment of waste (the Waste Regulations) § 4-3, where it says «cf. the Regulations on the classification, labelling etc. of dangerous chemicals § 3 a–o or the Regulations of 16 June 2012 no. 622», «the Regulations on the classification, labelling etc. of dangerous chemicals § 3 a–o or the Regulations of 16 June 2012 no. 622» shall be changed to «the Regulations of 16 June 2012 no. 622».
+@@ 66
+is transferred to the State. The Ministry of Energy lays down further provisions on which conditions must be met
+@@ 67
+§ 35-14 has only one paragraph.
+@@ 68
+In the Regulations of 1 June 2004 no. 931 on the limitation of pollution (the Pollution Regulations) § 35-13, where it says «is transferred to the State in accordance with § 35-14 first and second paragraphs», «§ 35-14 first and second paragraphs» shall be changed to «§ 35-14».
+@@ 69
+Regulations on the working environment etc. on ships
+@@ 70
+b. non-coherent optical radiation
+@@ 71
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=7a56055e0f46554ba28dc6834ca2) and has been checked here against Lovdata's text.
+@@ 72
+In the Regulations of 1 January 2005 no. 8 on the working environment, safety and health of persons working on board ships § 16-2, where it says «b. irradiance (E) or power density», «b. irradiance» shall be changed to «c. irradiance».
+@@ 73
+In the Regulations of 19 August 2005 no. 920 «Instructions for the Norwegian Police Security Service» § 18, where it says «be given the opportunity to comment before the chief of police gives a recommendation [innstiling]. The same applies to the selection and replacement of personnel (local», «innstiling» shall be changed to «innstilling».
+@@ 74
+Regulations on admission, studies and examinations, NDH
+@@ 75
+4. If the student discontinues his or her studies because of serious illness/an accident
+@@ 76
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=acc6278978c95042a4a837f24db1) and has been checked here against Lovdata's text.
+@@ 77
+In the Regulations of 24 August 2005 no. 1037 on admission, studies and examinations at Norges Dansehøyskole, NDH (formerly Den norske balletthøyskole, DNBH) § 16, where it says «4. All decisions under this section are made by the board by a simple majority», «4. All» shall be changed to «5. All».
+@@ 78
+In the Regulations of 16 December 2005 no. 1495 on impact assessment under the Gene Technology Act § 11, where it says «The approval authority may submit the impact assessment to the Biotechnology Board (Bioteknologinemnda) for assessment and comment before a decision is made, cf. the Gene Technology Act § 26.», «the Biotechnology Board (Bioteknologinemnda)» shall be changed to «the Biotechnology Council (Bioteknologirådet)».
+@@ 79
+A general reduction of the customs duty rate may also be granted
+@@ 80
+to prevent serious market disturbances
+@@ 81
+§ 9b third paragraph has nos. 1 and 2. The second paragraph has no numbers.
+@@ 82
+In the Regulations of 22 December 2005 no. 1723 on administrative reductions of customs duty rates for agricultural goods § 9 a, where it says «to prevent serious market disturbances, cf. § 9b second paragraph no. 2», «§ 9b second paragraph no. 2» shall be changed to «§ 9b third paragraph no. 2».
+@@ 83
+In the Regulations of 6 July 2006 no. 968 on the design of large aerodromes (BSL E 3-2) § 13-1, where it says «runway with a lighting system forms part of a standard taxi route, the lighting systems shall be designed [uformes] so that the lights indicating the runway cannot be lit at the same time as the lights», «uformes» shall be changed to «utformes».
+@@ 84
+In the Regulations of 6 July 2006 no. 968 on the design of large aerodromes (BSL E 3-2) § 13-35, where it says «if other aerodrome lighting (approach lights and runway lights) does not provide sufficient [tilstrekklige] visual references for an aircraft carrying out a circling approach to», «tilstrekklige» shall be changed to «tilstrekkelige».
+@@ 85
+Regulations of 4 July 2003 no. 897 on separate accounts for undertakings granted special or exclusive rights
+@@ 86
+Regulations of 19 December 2003 no. 1642 on accounting for financial instruments
+@@ 87
+§ 11-1 has nos. 1 to 11. Financial instruments are no. 10, and separate accounts are no. 11.
+@@ 88
+In the Regulations of 7 September 2006 no. 1062 supplementing and implementing etc. the Accounting Act of 17 July 1998 no. 56 § 11-2, where it says «or which perform services of general economic interest (cf. § 11-1 no. 12)», «§ 11-1 no. 12» shall be changed to «§ 11-1 no. 11».
+@@ 89
+In the Regulations of 13 October 2006 no. 1157 on special permits to engage in certain forms of fishing and catching (the Licensing Regulations) § 2-3, where it says «Without a special permit it is is prohibited to carry out on-board production on a vessel for which the owner has been granted», «is is» shall be changed to «is».
+@@ 90
+Current rules now use the name the Ministry of Culture and Equality.
+@@ 91
+In the Regulations of 15 December 2006 no. 1456 to the Public Administration Act (the Public Administration Act Regulations) § 8, where it says «the Ministry of Culture to the National Archivist», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 92
+In the Regulations of 2 February 2007 no. 136 on the closure of an area in Kongsfjorden in Svalbard to fishing activity. § 3, where it says «The Regulations with map are kept at the Ministry of Justice and the Police.», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 93
+In the Regulations of 2 February 2007 no. 136 on the closure of an area in Kongsfjorden in Svalbard to fishing activity. § 6, where it says «These Regulations enter into force immediately. The Ministry of Justice and the Police may amend these Regulations.», «The Ministry of Justice and the Police» shall be changed to «The Ministry of Justice and Public Security».
+@@ 94
+In the Regulations of 29 June 2007 no. 830 on the local electricity inspectorate and experts performing tasks for grid owners § 21, where it says «A fee imposed is a basis for enforcement by attachment. Fees are collected by the Norwegian National Collection Agency.», «the Norwegian National Collection Agency» shall be changed to «the Collection Authority».
+@@ 95
+on whether the information concerns biological material or traditional knowledge
+@@ 96
+Only the first paragraph of § 46 has numbers, from 1 to 12.
+@@ 97
+In the Regulations of 14 December 2007 no. 1417 to the Patents Act (the Patent Regulations) § 46, where it says «the Norwegian Industrial Property Office shall send the information mentioned in the second paragraph no. 12 to the Norwegian Environment Agency», «second paragraph no. 12» shall be changed to «first paragraph no. 12».
+@@ 98
+In the Regulations of 14 December 2007 no. 1417 to the Patents Act (the Patent Regulations) § 53, where it says «or extension of such a certificate, issue of a certificate [sertfikat] or extension and refusal or shelving of such an application shall», «sertfikat» shall be changed to «sertifikat».
+@@ 99
+In the Regulations of 21 December 2007 no. 1732 on requirements for bottles used as measuring containers (measuring container bottles) § 6, where it says «Measuring container bottles shall be characterised by one of the following following capacities, which are always determined at a temperature of 20 °C:», «following following» shall be changed to «following».
+@@ 100
+In the Regulations of 15 February 2008 no. 153 on cemeteries in Longyearbyen and the scattering of ashes in Svalbard § 10, where it says «The Regulations enter into force immediately. The Ministry of Justice and the Police may amend the Regulations.», «The Ministry of Justice and the Police» shall be changed to «The Ministry of Justice and Public Security».
+@@ 101
+In the Regulations of 26 May 2008 no. 507 on the implementation in Norwegian law of the Nordic Convention of 6 February 1931 no. 1 between Norway, Denmark, Finland, Iceland and Sweden containing provisions of private international law on marriage, adoption and guardianship § 3, where it says «The Ministry of Justice and the Police is the ministry concerned under Articles 18 and 20 of the Convention.», «The Ministry of Justice and the Police» shall be changed to «The Ministry of Justice and Public Security».
+@@ 102
+In the Regulations of 30 May 2008 no. 516 on the registration, evaluation, authorisation and restriction of chemicals (the REACH Regulations) § 6, where it says «preparedness or whoever the Ministry of Climate and Environment, the Ministry of Labour and Social Inclusion or the Ministry of Justice and the Police authorises, supervise compliance with these Regulations within their respective», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 103
+§ 35 was repealed by Regulations of 2 February 2024 no. 166.
+@@ 104
+In the Regulations of 17 June 2008 no. 822 on the operation of aquaculture facilities (the Aquaculture Operation Regulations) § 67, where it says «§ 21 second and third paragraphs, § 35 up to and including § 39», «§ 35 up to and including § 39» shall be changed to «§ 36 up to and including § 39».
+@@ 105
+In the Regulations of 20 May 2009 no. 544 on machinery § 17, where it says «The Ministry of Labour and Social Inclusion may in consultation with the Ministry of Justice and the Police and the Ministry of Climate and Environment (as regards noise emissions and environmental requirements for», «the Ministry of Justice and the Police» shall be changed to «the Ministry of Justice and Public Security».
+@@ 106
+Regulations on detention on board Norwegian ships
+@@ 107
+c. The reason why the person was brought in
+@@ 108
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=e69b7a303d370d34dd11022b3c03) and has been checked here against Lovdata's text.
+@@ 109
+Regulations on safety provisions to the Act on organised combat activity that permits knockouts
+@@ 110
+the Health Personnel Act § 48 first paragraph no. 14
+@@ 111
+In the Regulations of 15 October 2009 no. 1286 on the entry of foreign nationals into the realm and their stay here (the Immigration Regulations) § 1-1, where it says «doctor, cf. the Health Personnel Act § 48 first paragraph, letter n)», «letter n)» shall be changed to «no. 14».
+@@ 112
+§ 10-10 was repealed on 18 April 2024 by Regulations of 12 March 2024 no. 425.
+@@ 113
+In the Regulations of 15 October 2009 no. 1286 on the entry of foreign nationals into the realm and their stay here (the Immigration Regulations) § 10-11, where it says «Exceptions may be made from the provisions of § 10-8 to § 10-10 if particularly strong humanitarian considerations so indicate», «§ 10-8 to § 10-10» shall be changed to «§ 10-8 and § 10-9».
+@@ 114
+In the Regulations of 15 October 2009 no. 1286 on the entry of foreign nationals into the realm and their stay here (the Immigration Regulations) § 13-1, where it says «cf. § 40 and § 41 of the Act and § 10-8 to § 10-10 of the Regulations», «§ 10-8 to § 10-10» shall be changed to «§ 10-8 and § 10-9».
+@@ 115
+In the Regulations of 15 October 2009 no. 1286 on the entry of foreign nationals into the realm and their stay here (the Immigration Regulations) § 17-7 h, where it says «revocation of a residence permit [oppholdstilaltelse] under § 63 of the Act,», «oppholdstilaltelse» shall be changed to «oppholdstillatelse».
+@@ 116
+The section becomes § 17-7 i from 1 January 2027 (Regulations of 10 December 2026 no. 2729). The spelling mistake is not corrected then.
+@@ 117
+may issue special guidelines for applicants from regions determined by the Ministry of Labour and Social Inclusion in consultation with the Ministry of Justice and Public Security and the Ministry of Foreign Affairs.
+@@ 118
+The Ministry of Labour and Social Inclusion is listed as the ministry responsible for these Regulations at Lovdata. The new name is used in the same Regulations.
+@@ 119
+In the Regulations of 15 October 2009 no. 1286 on the entry of foreign nationals into the realm and their stay here (the Immigration Regulations) § 6-12, where it says «The Ministry of Labour sets, in consultation with the Ministry of Trade and Industry and the Ministry of Finance, an annual quota», «The Ministry of Labour» shall be changed to «The Ministry of Labour and Social Inclusion».
+@@ 120
+In the Regulations of 15 October 2009 no. 1286 on the entry of foreign nationals into the realm and their stay here (the Immigration Regulations) § 6-4, where it says «The Ministry of Labour may issue further guidelines on the industries and geographical areas for which there may be granted», «The Ministry of Labour» shall be changed to «The Ministry of Labour and Social Inclusion».
+@@ 121
+The Electronic Communications Regulations § 2-11 was repealed by Regulations of 23 June 2026 no. 1250.
+@@ 122
+In the Regulations of 18 December 2009 no. 1644 on service activities and administrative cooperation between authorities (the Services Regulations) § 1, where it says «§ 1-7 to § 1-11, § 2-1 to § 2-11, § 3-1 to § 3-8», «§ 2-1 to § 2-11» shall be changed to «§ 2-1 to § 2-10».
+@@ 123
+In the Regulations of 18 December 2009 no. 1839 on medicinal products for human use (the Medicinal Products Regulations) § 3-22A, where it says «The applicant is obliged to have the documentation on which the registration [registeringen] in another EEA country is based available to the Norwegian Medical Products Agency», «registeringen» shall be changed to «registreringen».
+@@ 124
+the Norwegian Directorate of Health, the Norwegian Ocean Industry Authority, the Norwegian Environment Agency, the Norwegian Board of Health Supervision, the Norwegian Radiation and Nuclear Safety Authority or another Norwegian authority. The training shall take place by further agreement.
+@@ 125
+In the Regulations of 12 February 2010 no. 158 on health, safety and the environment in the petroleum activities and at certain onshore facilities (the Framework Regulations) § 63, where it says «The Norwegian Directorate of Health, the Norwegian Ocean Industry Authority, the Norwegian Environment Agency, the Norwegian Board of Health Supervision, the Norwegian Radiation Protection Authority or another authority designated by the Norwegian Ocean Industry Authority shall have access to facilities and», «the Norwegian Radiation Protection Authority» shall be changed to «the Norwegian Radiation and Nuclear Safety Authority».
+@@ 126
+plan showing the organisational structure of the undertaking
+@@ 127
+In the Regulations of 26 March 2010 no. 488 on building applications (the Building Applications Regulations) § 10-1, where it says «organisation plan, cf. § 1-2 first paragraph letter e», «letter e» shall be changed to «letter f».
+@@ 128
+The Ministry may by regulations or individual decision wholly or partly exempt from the Act railways
+@@ 129
+§ 2 has no letters. It was amended by Act of 16 December 2016 no. 101.
+@@ 130
+In the Regulations of 10 December 2010 no. 1569 on permits to operate traffic and infrastructure for tramways, underground railways, suburban railways and freight railways, and sidings, port tracks etc. (the Permit Regulations) § 1-5, where it says «Pursuant to the Railway Act § 2 letters a and b, the Ministry of Transport may exempt enterprises», «§ 2 letters a and b» shall be changed to «§ 2».
+@@ 131
+h. overview of the enterprise's handling of deviations from internal provisions of the enterprise
+@@ 132
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=0aa4fef7ebe2a816cf312dea95e2) and has been checked here against Lovdata's text.
+@@ 133
+For rescue diving from a helicopter, the crew may be two rescue divers
+@@ 134
+§ 26-27 has six paragraphs.
+@@ 135
+In the Regulations of 6 December 2011 no. 1357 on the performance of work, the psychosocial working environment, the use of work equipment and related technical requirements (the Regulations on the Performance of Work) § 26-32, where it says «When using a helicopter with two rescue divers, cf. § 26-27 seventh paragraph», «seventh paragraph» shall be changed to «sixth paragraph».
+@@ 136
+In the Regulations of 16 December 2011 no. 1250 on the collection and processing of health data in the National Registry of Cardiovascular Diseases (the Cardiovascular Registry Regulations) § 4-4, where it says «of the data is carried out in accordance with the General Data Protection Regulation, the Personal Data Act [personopplysningloven] and the Health Registry Act, cf. the Health Registry Act § 22. Processors that», «personopplysningloven» shall be changed to «personopplysningsloven».
+@@ 137
+(3) For Norwegian securities funds not covered by the first paragraph
+@@ 138
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=0ded79229c0661aadaf68b4b2dbc) and has been checked here against Lovdata's text.
+@@ 139
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=e8abe8f231ef5259c9faf3d3d8be) and has been checked here against Lovdata's text.
+@@ 140
+In the Regulations of 16 June 2012 no. 622 on the classification, labelling and packaging of substances and mixtures (the CLP Regulations) § 5, where it says «and preparedness, the Norwegian Food Safety Authority, the Norwegian Ocean Industry Authority, the Norwegian Environment Agency or whoever, respectively, the Ministry of Labour, the Ministry of Justice and Public Security, the Ministry of Agriculture and Food or the Ministry of Climate and», «the Ministry of Labour» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 141
+In the Regulations of 31 May 2013 no. 563 on the national summary care record (the Summary Care Record Regulations) § 3, where it says «a summary care record may be created for all persons covered by the Patients' and Users' Rights Act [pasient- og brukerettighetsloven] § 1-2 who have a national identity number or a D number.», «brukerettighetsloven» shall be changed to «brukerrettighetsloven».
+@@ 142
+In the Regulations of 28 June 2013 no. 844 on the quality of fish and fishery products § 31, where it says «The labelling shall be be in Norwegian or English. The labelling shall also be in a language that can», «be be» shall be changed to «be».
+@@ 143
+In the Regulations of 20 September 2013 no. 1097 on the processing of data by the police and the prosecuting authority (the Police Databases Regulations) § 9-6, where it says «the Norwegian National Collection Agency for use in its collection activities and in connection with the obtaining and onward transmission of», «the Norwegian National Collection Agency» shall be changed to «the Collection Authority».
+@@ 144
+It has been decided that the name will be corrected from 1 January 2027 (Regulations of 27 November 2026 no. 2508).
+@@ 145
+In the Regulations of 4 October 2013 no. 1185 on defence and security procurement § 10-5, where it says «shall set a tender validity period, which states the time for which the tenders are binding [bindene]. The time limit shall be stated by date and time of day. It should not be set longer», «bindene» shall be changed to «bindende».
+@@ 146
+In the Regulations of 4 October 2013 no. 1185 on defence and security procurement § 8-5, where it says «requirements for documentation that the requirements for the supplier are met, cf. § 8-8 to § 8-18», «§ 8-8 to § 8-18» shall be changed to «§ 8-8 to § 8-17».
+@@ 147
+In the Regulations of 10 October 2013 no. 1217 on the approval and registration of amateur-built vehicles § 12, where it says «no. 10.04. Equipment that emits radio waves shall operate on frequencies approved by the Norwegian Post and Telecommunications Authority.», «the Norwegian Post and Telecommunications Authority» shall be changed to «the Norwegian Communications Authority».
+@@ 148
+In the Regulations of 5 February 2014 no. 107 on certain matters concerning the political parties (the Political Parties Act Regulations) § 2-4, where it says «(1) The Ministry of Local Government and Modernisation and the county governors send Statistics Norway (SSB) an overview of which units with a duty to report have received», «The Ministry of Local Government and Modernisation» shall be changed to «The Ministry of Local Government and Regional Development».
+@@ 149
+In the Regulations of 5 June 2014 no. 805 on the medical examination of employees on Norwegian ships and mobile offshore units § 4, where it says «1523 on qualifications and certificates for seafarers, may alternatively have a medical certificate under the rules of the Petroleum Safety Authority Norway.», «the Petroleum Safety Authority Norway» shall be changed to «the Norwegian Ocean Industry Authority».
+@@ 150
+Individual decisions made by Bufdir may be appealed to the Ministry of Children and Families. The appeal is submitted to Bufdir.
+@@ 151
+The Ministry of Children and Families is listed as the ministry responsible for these Regulations at Lovdata.
+@@ 152
+In the Regulations of 13 June 2014 no. 724 on subsistence rates for attachment of earnings and debt settlement § 6, where it says «The Ministry of Children and Equality may change the rates in § 3 to § 5 in line with the development of the consumer price index from Statistics», «The Ministry of Children and Equality» shall be changed to «The Ministry of Children and Families».
+@@ 153
+In the Regulations of 17 June 2014 no. 768 on special rules for ships that are preserved or protected and carry more than 12 passengers § 22, where it says «(3) Ships with an overall length of 24 m or more which are to operate in in areas where the significant wave height exceeds 1.5 m shall carry a wheel-marked», «in in» shall be changed to «in».
+@@ 154
+In the Regulations of 18 June 2014 no. 837 on the supervision of contractual early retirement pension schemes § 2, where it says «The Ministry of Labour and Social Affairs supervises the schemes.», «The Ministry of Labour and Social Affairs» shall be changed to «The Ministry of Labour and Social Inclusion».
+@@ 155
+In the Regulations of 18 June 2014 no. 837 on the supervision of contractual early retirement pension schemes § 4, where it says «The Ministry of Labour and Social Affairs shall document the supervision in a suitable manner. The Ministry prepares minutes of meetings with», «The Ministry of Labour and Social Affairs» shall be changed to «The Ministry of Labour and Social Inclusion».
+@@ 156
+In the Regulations of 25 November 2014 no. 1530 on grants for anadromous salmonids § 3, where it says «the municipality and a statement and, where relevant, a permit from the Norwegian Water Resources and Energy Directorate or the county governor (fylkesmannen).», «the county governor (fylkesmannen)» shall be changed to «the county governor (statsforvalteren)».
+@@ 157
+Regulations on the storage and transport of CO2 on the continental shelf
+@@ 158
+Proposed plan for corrective measures in the event of significant irregularities
+@@ 159
+In the Regulations of 5 December 2014 no. 1517 on the exploitation of subsea reservoirs on the continental shelf for the storage of CO2 and on the transport of CO2 on the continental shelf § 5-6, where it says «drawn up and approved pursuant to § 4-6 first paragraph letter o)», «first paragraph» shall be changed to «second paragraph».
+@@ 160
+In the Regulations of 19 December 2014 no. 1860 on the tax deduction for disabled persons § 7, where it says «under the Taxation Act § 2-16, the right to spouse taxation is continued for the income year [inntekståret] 2015. This applies only when the conditions for the tax deduction under this», «inntekståret» shall be changed to «inntektsåret».
+@@ 161
+§ 5-28 was repealed by Regulations of 1 November 2024 no. 2611.
+@@ 162
+In the Regulations of 18 December 2015 no. 1775 on annual accounts for non-life insurance undertakings § 5-12, «§ 5-27 second paragraph second sentence, § 5-28 second and third paragraphs and § 5-29 to § 5-35» shall be changed to «§ 5-27 second paragraph second sentence and § 5-29 to § 5-35».
+@@ 163
+In the Regulations of 15 January 2016 no. 35 on the manufacture and sale of recreational craft and personal watercraft etc. § 11, where it says «the importer shall for ten years keep a copy of the declaration mentioned in § 8 and have available [tilhgjengelig] the technical documentation. This documentation shall on request», «tilhgjengelig» shall be changed to «tilgjengelig».
+@@ 164
+Regulations on the sale and documentation of lifts etc.
+@@ 165
+in accordance with Directive 95/16/EC shall be valid
+@@ 166
+The finding was made by Lexifina (https://lexifina.com/errors?country=norway&e=x:7967abe7d1a71f0ca5f117dab91a) and has been checked here against Lovdata's text.
+@@ 167
+In the Regulations of 13 April 2016 no. 373 on the sale and documentation of lifts and safety components for lifts § 39, where it says «Lifts covered by Directive 95/16/EEC», «95/16/EEC» shall be changed to «95/16/EC».
+@@ 168
+In the Regulations of 20 June 2016 no. 735 «Transitional rules to the Act on complaints bodies for consumer cases (implementation of Directive 2013/11/EU and Regulation (EU) no. 524/2013)» § 4, where it says «The Ministry of Children and Equality prepares a list of the complaints bodies to which this applies and publishes it on its», «The Ministry of Children and Equality» shall be changed to «The Ministry of Children and Families».
+@@ 169
+In the Regulations of 12 October 2016 no. 1209 on grants for film dissemination § 11, where it says «priority areas or considerations determined by the Ministry of Culture or the Norwegian Film Institute,», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 170
+In the Regulations of 23 November 2016 no. 1360 to the Tax Administration Act (the Tax Administration Regulations) § 2-8-4, where it says «(1) The members and deputy members [varemedlemmer] of the board shall have education and professional experience that», «varemedlemmer» shall be changed to «varamedlemmer».
+@@ 171
+In the Regulations of 9 December 2016 no. 1502 on financial undertakings and financial groups (the Financial Undertakings Regulations) § 20-2, where it says «the resolution authorities shall use to estimate the requirement referred to in in European Parliament and Council Directive 2013/36/EU and the combined», «in in» shall be changed to «in».
+@@ 172
+In the Regulations of 6 January 2017 no. 13 on admission to higher education § 4-8, where it says «For bachelor's programmes and integrated master's programmes [masterprogam] that as a whole have English as the language of instruction, the educational institutions may», «masterprogam» shall be changed to «masterprogram».
+@@ 173
+In the Regulations of 14 March 2017 no. 324 on admission, studies and examinations at Skrivekunstakademiet i Hordaland § 5-11, where it says «cf. the Act relating to universities and university colleges § 3-9, may be carried out for for one or more one-year programmes together.», «for for» shall be changed to «for».
+@@ 174
+In the Regulations of 18 April 2017 no. 480 on biocides (the Biocides Regulations) § 3-2, where it says «The Norwegian Environment Agency and the Norwegian Labour Inspection Authority or whoever the Ministry of Climate and Environment or the Ministry of Labour and Social Affairs authorises, supervise compliance with these Regulations within their respective», «the Ministry of Labour and Social Affairs» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 175
+In the Regulations of 10 May 2017 no. 596 on admission, studies and examinations at Nortrain fagskole § 5-2, where it says «and the approval of a course if a student has intentionally or with gross negligence [grovt uaksomt] cheated, or has intentionally attempted to cheat, in connection with», «uaksomt» shall be changed to «uaktsomt».
+@@ 176
+In the Regulations of 23 May 2017 no. 638 on place names § 15, where it says «on how Norwegian and Kven place names shall be written. The language rules shall be approved by the Ministry of Culture. The Sámediggi may lay down supplementary language rules on the spelling of Sami place names.», «the Ministry of Culture» shall be changed to «the Ministry of Culture and Equality».
+@@ 177
+In the Regulations of 16 June 2017 no. 779 on compulsory military service and Home Guard service (the Compulsory Military Service Regulations) § 68, where it says «The appeal shall be sent to the Norwegian Armed Forces, with a copy to the coordinating administrative body [forvaltingsorganet]. The time limit for appeal is 3 weeks after the enterprise was notified of the refusal.», «forvaltingsorganet» shall be changed to «forvaltningsorganet».
+@@ 178
+Current rules now use the name the Ministry of Labour and Social Inclusion.
+@@ 179
+In the Regulations of 21 June 2017 no. 838 to the Act on state employees etc. § 6, where it says «the Ministry of Labour and Social Affairs for a position as deputy judge, cf. the National Insurance Court Act § 3 fourth paragraph.», «the Ministry of Labour and Social Affairs» shall be changed to «the Ministry of Labour and Social Inclusion».
+@@ 180
+In the Regulations of 21 June 2017 no. 854 on impact assessments § 16, where it says «guidance for the planning or assessment work. For plans under the Planning and Building Act, the Ministry of Local Government and Modernisation may adopt the planning programme if the responsible authority has not adopted the planning programme within», «the Ministry of Local Government and Modernisation» shall be changed to «the Ministry of Local Government and Regional Development».
+@@ 181
+In the Regulations of 21 June 2017 no. 854 on impact assessments § 31, where it says «disagreement on who is the responsible authority for plans under the Planning and Building Act, the Ministry of Local Government and Modernisation decides the question.», «the Ministry of Local Government and Modernisation» shall be changed to «the Ministry of Local Government and Regional Development».
+@@ 182
+In the Regulations of 21 June 2017 no. 854 on impact assessments § 32, where it says «shall be assessed, the proposer may ask the responsible sectoral ministry to clarify the question with the Ministry of Local Government and Modernisation.», «the Ministry of Local Government and Modernisation» shall be changed to «the Ministry of Local Government and Regional Development».
+@@ 183
+In the Regulations of 27 June 2017 no. 1229 on admission, studies and examinations at NSKI Høyskole § 7-2, where it says «(5) It is not permitted to present oneself [fremstile seg] for an examination/final assessment (including a new examination) in the same subject», «fremstile» shall be changed to «fremstille».
+@@ 184
+Oslo City Court (Oslo byfogdembete) and Oslo District Court became one court in 2021.
+@@ 185
+In the Regulations of 14 July 2017 no. 1201 to the Population Register Act (the Population Register Regulations) § 7-1-1, where it says «The district court/Oslo City Court (Oslo byfogdembete) shall, when a probate certificate is issued», «The district court/Oslo City Court (Oslo byfogdembete)» shall be changed to «The district court».

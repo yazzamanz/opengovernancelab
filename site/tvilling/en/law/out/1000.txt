@@ -1,0 +1,754 @@
+@@ 0
+Other attachment requirement
+@@ 1
+Documentation must be attached for certain information that is reported when a new entity is registered, when information on an already registered entity is changed and when a registered entity is deleted. The documentation requirement varies depending on the type of organisation and on which information is reported.
+@@ 2
+Norwegian Bokmål
+@@ 3
+Changes in organisational matters
+@@ 4
+Changes in relation to registered information
+@@ 5
+Application / registration
+@@ 6
+First-time registration
+@@ 7
+The Register of Authorised Accountants
+@@ 8
+Statistics Norway's Register of Establishments and Enterprises. SSB
+@@ 9
+Control and supervision
+@@ 10
+Regulations on the keeping of the Register of Mortgaged Movable Property and the Register of Company Accounts
+@@ 11
+Applies only to associations carrying on business (FLI) that are to be registered in the Register of Non-Profit Organisations
+@@ 12
+Change in relation to registered information
+@@ 13
+Overview of the group structure showing ownership and ownership shares
+@@ 14
+Entities that are obliged to prepare consolidated accounts
+@@ 15
+Other undertaking pursuant to a separate Act
+@@ 16
+General partnership with shared liability
+@@ 17
+General partnership with joint and several liability
+@@ 18
+European Economic Interest Grouping
+@@ 19
+Company with limited liability
+@@ 20
+Changes in financial matters
+@@ 21
+Changes in the group structure
+@@ 22
+Entities with activities at several addresses
+@@ 23
+Change of registered information
+@@ 24
+External parties
+@@ 25
+Emissions, noise, safety
+@@ 26
+Invoice or bill documenting the cost
+@@ 27
+Application for financial benefits
+@@ 28
+Grants for silviculture - Payment of forest levy held on deposit
+@@ 29
+Regulations on environmental measures etc. in forestry
+@@ 30
+Payment of forest levy held on deposit
+@@ 31
+Regulations on the forest trust fund etc.
+@@ 32
+Invoice or bill documenting the cost. In addition, the location of all measures shall be shown on a map or by reference to a forestry plan.
+@@ 33
+Map marking the felling site and the extraction route.
+@@ 34
+Applies to forest areas in Oslo and nearby municipalities (Marka), the municipalities of Røyken, Lier, Hole, Ringerike, Jevnaker, Lunner, Asker, Bærum, Oslo, Nittedal, Nannestad, Gjerdrum, Skedsmo, Lørenskog, Rælingen, Enebakk, Ski and Oppegård, Akershus, Buskerud and Oppland
+@@ 35
+Permit to start felling
+@@ 36
+Rural development (BU) grant for first thinning
+@@ 37
+Map at a scale of 1:5,000 or 1:10,000, and an overview map at a scale of 1:50,000. The following shall be marked:  Planned road route. Alternatives shall be numbered.  Planned borrow pits  Existing roads of significance for the area served  The area served by the planned road  Buildings and other interests that may be affected by the road  Known environmental assets that may be affected by the construction or use of the road, with reference to information on the application form.
+@@ 38
+Permit to build an agricultural road
+@@ 39
+Regulations on the planning and approval of agricultural roads
+@@ 40
+Grants for the extraction of timber by cableway, horse etc.
+@@ 41
+Applies to timber measurement associations that are not registered in VS90 or in the timber measurement system of Agder and Rogaland
+@@ 42
+Purchase and sale of goods and services
+@@ 43
+The form is used for small sales of timber, wood chips and Christmas trees, and for environmental grants and extra payments into the forest trust fund.
+@@ 44
+Timber database for the timber measurement associations - VS 90
+@@ 45
+The deed of conveyance, purchase contract, lease or other agreement and the valuation shall be attached as originals or certified copies to the extent that such documents exist.
+If the acquisition concerns an agricultural property, a forestry plan shall be attached if such a plan exists.
+@@ 46
+A person acquiring property that is subject to a concession must apply for a concession.
+@@ 47
+Concession for the acquisition of real property
+@@ 48
+Delegation to the Ministry of Agriculture (LD) under the Concession Act
+@@ 49
+Everyone who acquires property without a concession as a result of family relationships or allodial rights, or who acquires property that is exempt from the concession requirement (single plots under 2 decares and other undeveloped land that is zoned for purposes other than agriculture in a zoning plan or designated as a building area in a municipal master plan, and property that is built on that not over 100 decares where no more than 35 decares are cultivated.
+@@ 50
+Right to registration of title to real property
+@@ 51
+In connection with the registration of a deed of conveyance
+@@ 52
+Self-declaration used for the purchase of a developed property, a dwelling under construction or an undeveloped plot for residential purposes in areas where the municipality has introduced regulations on a concession requirement pursuant to the Concession Act § 7 first paragraph.
+@@ 53
+Right to registration of title to developed property
+@@ 54
+Products (goods and services)
+@@ 55
+Map in colour (scale 1:5000) showing the planned area of new cultivation, the access to
+the area of new cultivation, the property and the surrounding area.
+Plan for drainage of the area of new cultivation (with a description of where stones / stumps are to be
+deposited / dumped).
+@@ 56
+Right to cultivate new land on certain conditions
+@@ 57
+Regulations on the cultivation of new land
+@@ 58
+Income statement
+@@ 59
+Applies to approved siida shares and reindeer herding groups (reinlag) (reindeer husbandry units in reindeer husbandry)
+@@ 60
+General conditions (reindeer husbandry report submitted, minimum NOK 50,000 (excl. VAT) in taxable turnover, not on an old-age pension), which grants are being applied for, number of calves documented as slaughtered, total net sales income for the siida share and distribution of net sales income between the members of the siida share
+@@ 61
+For the documentation required as attachments to the application, see the guide to the form
+@@ 62
+Leaders of siida shares and reindeer herding groups (reinlag) in the reindeer husbandry industry
+@@ 63
+Regulations on grants to siida shares and reindeer herding groups
+@@ 64
+Information about the project/measure
+@@ 65
+Relevant attachments: -overview map -detailed map -documentation of protection status -for buildings: cost estimate -written approval/agreement from the landowner -written approval from the landowners concerned -agreement on the implementation of a joint measure -written approval from all the applicants in a joint measure that the organisation number or national identity number of one of the applicants may be used -written approval from affected neighbours before the measure is started -information about own or leased grazing rights. The application is signed by the person who has signatory authority.
+@@ 66
+Owner or tenant of an agricultural property.
+@@ 67
+Joint parish council
+@@ 68
+Regulations on special environmental measures in agriculture
+@@ 69
+In the attachment to the form - Quantity of fruit sold.
+@@ 70
+Overview of fruit volumes sold from the packing house.
+@@ 71
+A fruit storage facility is regarded as eligible to receive grants if it has received at least 100 tonnes on average over the last three years. The fruit storage facility must have received at least 2000 kilos of fruit from at least 8 undertakings.
+@@ 72
+Grants for fruit storage facilities
+@@ 73
+Reason for the need for relief help.
+The income of the relieved farmer in the application period.
+Expenses for relief help.
+@@ 74
+Information on income is obtained directly from the Norwegian Tax Administration. Documentation of income must be attached only when applying for an exemption.
+Documentation is required of the reason for the need for relief help and of the expenses for the relief worker. If the relief worker is your own employee, such documentation is not necessary, as this is obtained directly from the Norwegian Tax Administration.
+@@ 75
+Agricultural undertakings that have had expenses for relief help in connection with the farmer's certified sickness, the illness of the farmer's child, the farmer's death, or the farmer having had a child.
+@@ 76
+One year after the last day of the period for which the grant is applied for.
+@@ 77
+Grants for relief help in the event of illness etc.
+@@ 78
+Regulations on grants for relief help in the event of illness and childbirth etc.
+@@ 79
+Product information, cf. the requirements of the rules (EU/EEA rules implemented in Norway)
+@@ 80
+PDF of the label/packaging, cf. the Regulations on foods for specific groups
+@@ 81
+Those who import and sell foods for specific groups. Applies to the food industry.
+@@ 82
+Before the products are sold on the Norwegian market.
+@@ 83
+The products may be sold on the Norwegian market once they have been notified to the Norwegian Food Safety Authority.
+@@ 84
+Regulations on foods for specific groups
+@@ 85
+A copy of the undertaking's anti-money laundering procedures must be attached to the application. In addition, persons in the management and personal owners are required to submit KRT-1150 and attach a police certificate.
+@@ 86
+It is providers of business services that are subject to authorisation. The definition of such services follows from the Anti-Money Laundering Act § 2 letter j).
+@@ 87
+Application for a permit
+@@ 88
+Right to take on assignments that involve business services under the Anti-Money Laundering Act.
+@@ 89
+Description of work tasks and the need for follow-up from NAV, and calculation of the wage subsidy.
+@@ 90
+A temporary wage subsidy may be given to employers who hire people who have difficulty entering the labour market on ordinary pay and working conditions.
+@@ 91
+Before the measure is started.
+@@ 92
+Wage subsidy from NAV
+@@ 93
+Reasons for the application, description of the need and the mentor's work tasks.
+@@ 94
+Financial support for a mentor
+@@ 95
+Relief worker associations, as a rule organised as an SA (cooperative).
+@@ 96
+Award of grants for agricultural relief worker services.
+@@ 97
+Regulations on grants for the agricultural relief worker scheme
+@@ 98
+Basis for the levy in kilograms of Norwegian-produced plant products and honey,
+@@ 99
+Producers with direct sales of plant products and honey to consumers or retailers who are to pay the research levy.
+@@ 100
+Applications for production and relief grants. The Norwegian Agriculture Agency
+@@ 101
+Calculation of taxes and duties
+@@ 102
+Regulations on a research levy on agricultural products
+@@ 103
+Reporting on the course activities of the study associations in the previous year
+@@ 104
+Regulations on study associations approved by the Ministry of Education and Research
+@@ 105
+HSE and internal control
+@@ 106
+A guide is available here: http://www.xn--miljdirektoratet-oxb.no/no/Tjenester-og-verktoy/Veileder/Veileder-til-soknad-om-tillatelse-til-forurensende-virksomhet/
+@@ 107
+Information about the enterprise (Attachment 1 in the Guide to the application) -Information about any complaints. -Relevant overview plans or zoning plans. -Map showing the location of the plant and the discharge points. -Any impact on protected areas, habitat types, ecosystems or species. -Which water areas may be affected by any discharges to water. -Environmental risk analysis -Emergency preparedness plan If the application concerns discharges to water: -Attachment 2 in the Guide. If the application concerns emissions to air: -Attachment 3 in the Guide.
+@@ 108
+within limit values set by the authorities Right to discharge certain sources of pollution
+@@ 109
+Applies to enterprises that import and produce hazardous chemicals, biocides and explosives precursors that are to be registered pursuant to the respective regulations.
+@@ 110
+The deadline is laid down in regulations
+@@ 111
+Chemical products shall be declared before the import and production of hazardous chemicals, biocides and explosives precursors. The declarations shall be kept up to date.
+@@ 112
+The Working Environment Act – aml
+@@ 113
+The Salmon and Freshwater Fish Act – laksfl
+@@ 114
+Changes in operation or production
+@@ 115
+Activity as a publicly authorised taxidermist
+@@ 116
+Ordinary police certificate for office representatives.
+@@ 117
+The obligation to surrender allowances applies to all
+a) industrial installations (regardless of industry code) with emissions of greenhouse gases as mentioned in the table (list of activities) in § 1-3 of the Greenhouse Gas Emission Trading Regulations. Parties/operators that are covered (and exceptions) are listed in chapter 1 of the Regulations.
+b) aviation to and from airports in the EEA as mentioned in §1-4 of the Regulations
+c) maritime transport as mentioned in §1-5 of the Regulations
+@@ 118
+Gain access to the account in the Emissions Trading Registry of the enterprise subject to the allowance obligation
+@@ 119
+Applies for compensation for livestock killed/injured by predators.
+@@ 120
+Regulations on compensation when livestock are killed or injured by predators
+@@ 121
+Holders of fishing rights (typically fishing associations and associations of river owners)
+@@ 122
+Dealers in weapons, weapon parts and ammunition
+@@ 123
+The Weapons Regulations
+@@ 124
+Purchase, sale and lending of weapons subject to control
+@@ 125
+Information on the leverage ratio
+@@ 126
+Approx. six weeks after the end of the quarter
+@@ 127
+Information about the sickness absence and measures to get the employee back to work.
+@@ 128
+Events affecting the health, environment and safety of employees
+@@ 129
+An updated follow-up plan shall be sent to NAV no later than one week before dialogue meeting 2 or 3, and otherwise when NAV asks for it.
+@@ 130
+Regulations on emergency stockpiling of petroleum products
+@@ 131
+The medical certificate is to meet several needs. It is to ensure that NAV has the information necessary to assess whether the conditions for sickness benefit are met and whether the activity requirement has been fulfilled. It is to contribute to NAV's follow-up and give the person on sick leave, the employer and NAV information on the medical possibility of activity at the workplace and medical guidance on any need for accommodation and adjustments. The medical certificate is also to be a channel of communication in which the certifier gives messages and guidance to the patient's employer.
+@@ 132
+The target group consists of doctors, chiropractors and physiotherapists with the right to certify patients as sick.
+@@ 133
+This form, the medical certificate, is a prerequisite for being able to submit an application for sickness benefit at a later time. The doctor sends the medical certificate, but it is the person on sick leave who must confirm to NAV that the medical certificate is to be used as the basis for submitting an application for sickness benefit.
+@@ 134
+Regulations on electronic communication with the Labour and Welfare Administration
+@@ 135
+The reporting covers pension funds with total assets of more than one billion kroner
+@@ 136
+The 25 largest pension funds, i.e. 80 % of the market.
+@@ 137
+Ten weeks and ten working days after the end of the quarter. First reporting as of the 3rd quarter of 2019
+@@ 138
+The 25 largest pension funds, i.e. 80 % of the market.
+@@ 139
+First reporting 10 July 2020
+@@ 140
+Responsibilities, e.g. person responsible for the exhibition of animals, person responsible for operations.
+@@ 141
+For some types of animal keeping, documentation must be attached. You will be notified of this for the various types.
+@@ 142
+Applies to all persons and types of organisation that have the animal species concerned or have activities involving live animals. Keeping of production animals, exhibition, animal events, pet shops, breeding activities etc.
+@@ 143
+The form contains types of operation with animals that are to be notified to the Norwegian Food Safety Authority or that are to be approved by the Norwegian Food Safety Authority .
+The form is also used to update previously registered animal keeping.
+@@ 144
+Regulations on the sale and temporary keeping of animals
+@@ 145
+Regulations on animal welfare in the exhibition of animals
+@@ 146
+Regulations on horse welfare
+@@ 147
+The Food Hygiene Regulations
+@@ 148
+Regulations on the keeping of chickens and turkeys
+@@ 149
+Measures against diseases and zoonotic agents in animals in Svalbard
+@@ 150
+Regulations on the keeping of cattle
+@@ 151
+Regulations on the welfare of small ruminants
+@@ 152
+Regulations on the keeping of ratites
+@@ 153
+Regulations on the keeping of pigs
+@@ 154
+After registration, the enterprises may establish and carry on activities that are regulated in the Regulations on seeds, e.g. import, production, sale etc.
+@@ 155
+Regulations on seeds
+@@ 156
+Sea temperature, treatment against salmon lice, which methods, active substances and quantity of active substances have been used in treatment against salmon lice, results of sensitivity tests, suspicion of resistance, and the number of salmon lice.
+@@ 157
+Weekly, no later than during Tuesday of the following week.
+@@ 158
+Regulations on combating salmon lice
+@@ 159
+Number of fish, average weight and number of fish that have died naturally and been killed, number of fish moved out of the facility. Information is reported for each production unit in operation with first-feeding fry or older fish.
+@@ 160
+Everyone who has or is obliged to have an aquaculture licence for the production of juvenile fish and who is in operation with first-feeding fry or older fish.
+@@ 161
+By the 7th of the following month.
+@@ 162
+The form applies to waterworks owners of water supply systems that produce at least 10 m3 per day.
+@@ 163
+Information about the export consignment and logistics.
+@@ 164
+Only relevant for enterprises that export seafood. The exporters are registered with the Norwegian Seafood Council and the Norwegian Food Safety Authority.
+@@ 165
+The health certificate must be issued before the goods leave Norway.
+@@ 166
+Approval for import (given by the border control authorities of the importing country).
+@@ 167
+The information requested in the form will vary according to the requirements that apply to different types of enterprises and activities.
+@@ 168
+This form is used to give notice of the following activities: primary production fishing; primary production seaweed, kelp and other algae; ornamental ponds; transport of fish and bivalve molluscs to the first establishment; transport of live aquatic animals; interim storage capture-based aquaculture; feed barges and service equipment. Some of these types require approval, others only registration. For some applications, a fee is charged for processing the application.
+@@ 169
+The information requested in the form will vary according to the requirements that apply to different types of enterprises and activities. Some of these types require approval, others only registration.
+@@ 170
+Value of the sales of flowers and plants.
+Expenses for hired transport and packaging.
+@@ 171
+Entities that have at least 300 m2 of greenhouse area and/or at least 1 decare of nursery area.
+@@ 172
+Entities with active agricultural operations.
+@@ 173
+The form applies to waterworks owners of water supply systems that produce at least 10 m3 of drinking water per day, or that supply one or more vulnerable subscribers.
+@@ 174
+The waterworks owner is allowed to begin the work of following the plans for which approval is sought.
+@@ 175
+The form applies to waterworks owners of water supply systems that produce less than 10 m3 of drinking water per day.
+@@ 176
+The form applies to waterworks owners of water supply systems that produce at least 10 m3 of drinking water per day, and that have applied for and been granted plan approval.
+@@ 177
+The water supply system may be put into operation after the notification has been given.
+@@ 178
+Regulations on the transport of aquaculture animals
+@@ 179
+Recipients of the form are undertakings in the industry Retail trade, except of motor vehicles (47)
+@@ 180
+Deadline approx. 25 days after the quarter being measured.
+@@ 181
+The enterprise must be registered as an importer / dealer / producer BEFORE import, sale or production starts.
+@@ 182
+Permit for the production, import and/or sale of plant protection products.
+@@ 183
+Regulations on plant protection products
+@@ 184
+Information about previous occurrence of wild oats and matters of significance for being able to check the wild oat status of the property (information about the place of the find, use of plant protection products, which species have been grown at the previous place of the find, whether certified seed production is carried on at the property).
+@@ 185
+Map indicating the previous place where wild oats were found, if this is known.
+@@ 186
+The form applies to persons responsible for the operation of an agricultural property.
+@@ 187
+Application for other rights
+@@ 188
+Application for an official inspection with a view to the agricultural property being removed from the public register of agricultural properties with confirmed occurrence of wild oats.
+@@ 189
+Regulations on wild oats
+@@ 190
+Covers everyone who wishes to export plants, plant material and other goods or objects to countries that require the consignment to be accompanied by a phytosanitary certificate.
+@@ 191
+Before the start/export of the first consignment for which a certificate is to be issued
+@@ 192
+Possibility of having phytosanitary certificates issued for export and re-export
+@@ 193
+Regulations on plant health
+@@ 194
+Mandatory attachments:
+• Product declaration or draft product declaration.
+• Recommendations for spreading and use (information available to the user of
+the product).
+• Description of how the product's properties and composition mean that
+the product will meet the requirements of the Fertiliser Products Regulations § 11 letters a to d.
+@@ 195
+Mandatory attachments:
+• Product declaration or draft product declaration.
+• Recommendations for spreading and use (information available to the user of
+the product).
+• Description of how the product's properties and composition mean that
+the product will meet the requirements of the Fertiliser Products Regulations § 11 letters a to d
+Recommended attachments:
+• Results of R&D work documenting the product's storage, spreading and
+use properties
+• Description of the method of sanitisation and stabilisation.
+• Picture of the product and packaging.
+@@ 196
+The form is used by enterprises that wish to further process sanitised and stabilised sewage sludge into organic fertiliser or organo-mineral fertiliser.
+@@ 197
+Use of the product designation "Sewage sludge-based fertiliser with special conditions of use"
+@@ 198
+The Fertiliser Products Regulations
+@@ 199
+- Diploma and transcript from the place of study clearly showing that sufficient education has been completed, and where relevant also proof/certificate of qualifications from a competent public authority (authorisation document).
+- Documentation showing date of birth and personal identity number, any change of name and citizenship.
+- If it is more than 1 year since the applicant completed your education, you must attach a «Certificate of Current Professional Status» from a public authority in the country you come from. This confirmation must not be older than 3 months.
+For education from countries outside the EU/EEA, the following must also be attached:
+- Description of the various subjects and the scope of the subjects in the education (study plan), translated into English or Norwegian.
+- Statement from the Norwegian Directorate for Higher Education and Skills; «General recognition of foreign higher education»
+@@ 200
+Individuals applying for authorisation or a licence as animal health personnel.
+@@ 201
+When authorisation or a licence is granted, the person has the right to work as either a veterinarian, a fish health biologist or a veterinary nurse.
+@@ 202
+Regulations on animal health personnel
+@@ 203
+Regulations on assistant service for veterinary students
+@@ 204
+Regulations on veterinary nurses
+@@ 205
+The form is relevant for petroleum companies that fall under the Regulations on emergency stockpiling of petroleum products because they import or produce more than 10,000m3 per year of the following categories: Petrol, automotive diesel, off-road diesel, light fuel oil, heating kerosene, jet fuel, marine gas oils, heavy distillate, heavy fuel oil.
+@@ 206
+The following attachments shall be used and downloaded from the form's web page at ssb.no
+Lystgass, urea, asfalt og kull.xlsx (9 KB)
+Kukontrollen.xlsx (12 KB)
+@@ 207
+SSB collects information from undertakings that sell nitrous oxide for medical use, undertakings that sell urea for NOx reduction, the industry association that has an overview of the quantity of asphalt produced, undertakings that produce and use coal for their own use, the Norwegian Food Safety Authority (mineral fertiliser) and the undertaking that is responsible for Kukontrollen (the dairy herd recording system).
+@@ 208
+Goods transport:
+• quantity of goods (tonnes)
+• transport performance (tonne-kilometres)
+broken down by
+• type of goods (classified according to NST 2007)
+• country of unloading and country of loading (export, import and domestic goods transport)
+• intermodal transport units (containers/swap bodies and semi-trailers)
+• hazard classes (defined on the basis of RID)
+• regions in Norway (NUTS 2 classification)
+Containers and swap bodies are also stated in twenty-foot equivalent units (TEU).
+Passenger transport:
+• train-kilometres run (excluding positioning runs and other empty runs)
+• number of passengers (number of boardings of the train)
+• passenger-kilometres (total distance travelled)
+• ticket revenue (excl. VAT)
+• seat-kilometres (number of seats multiplied by train-kilometres run in scheduled service)
+Train-kilometres, passengers, passenger-kilometres and seat-kilometres are broken down by Norwegian railway sections and international journeys (from and to Norway).
+@@ 209
+All undertakings that operate on railways in Norway
+@@ 210
+Goods transport
+• quantity of goods (tonnes)
+• transport performance (tonne-kilometres)
+• sales revenue (excl. VAT) from goods transport by rail
+Passenger transport
+• train-kilometres run (excluding positioning runs and other empty runs)
+• number of passengers (number of boardings of the train)
+• passenger-kilometres (total distance travelled)
+• ticket revenue (excl. VAT)
+@@ 211
+A picture of the product should accompany such a withdrawal, but it must be possible to send in the form quickly without an attachment in the first instance. Pictures can be uploaded a little later or sent afterwards by email to the department of the Norwegian Food Safety Authority that supervises the withdrawal.
+@@ 212
+Applies only to adverse events in which a food may constitute a health hazard or possible health hazard. It is the person who at any given time is responsible for the batch concerned, which is out on the market, who shall use this form.
+@@ 213
+In the event of a health hazard or suspicion of a health hazard in a food on the market. In such a situation, the enterprise is obliged both to withdraw the product from the market and to notify consumers. This form contributes to consumer information, through a warning that the Norwegian Food Safety Authority publishes at www.matportalen.no
+@@ 214
+The form is sent to a random sample within manufacturing and service industries. All undertakings with more than 50 employees are included. Undertakings with fewer than 5 employees are not included in the sample.
+@@ 215
+The form was sent out in the years 2019, 2020. and 2021, but was not sent out in 2022 or 2023. Dispatch is set to every third year.
+Also adjusting the number of forms reported annually (sent out to about 900 each round - average 300/year)
+@@ 216
+Collection of prices of goods and services for private individuals
+@@ 217
+Information about the occurrence of wild oats and the place of the find. Information on whether seed is grown on the property.
+@@ 218
+Map marking where the wild oats or suspicious plant was found (place of the find).
+Plant sample to be sent to a laboratory for diagnosis.
+@@ 219
+The person responsible for the operation of an agricultural property has a duty to notify the municipality immediately on becoming aware of or suspecting that there are wild oats on the property.
+@@ 220
+Information about the variety for which approval is sought.
+Information about the scope of the application and when any novelty testing and value testing is wished to start. Particular wishes about where geographically the testing should take place.
+@@ 221
+Description of the variety (technical questionnaire)
+If relevant, authorisation from the owner.
+@@ 222
+Varieties for which value testing is wished to start in the same year as the application is submitted must be submitted by 1 February.
+@@ 223
+Right to have the variety entered on the Norwegian official list of varieties and indirectly the EU's common catalogue of approved plant varieties. Right to sell plant propagating material of the variety-
+@@ 224
+Covers everyone who wishes to import plants, plant material and other goods that require the consignment to be accompanied by a phytosanitary certificate.
+@@ 225
+Before the import starts.
+@@ 226
+Possibility of notifying the Norwegian Food Safety Authority of import consignments that require a phytosanitary certificate
+@@ 227
+The survey covers the crops potatoes, onions, white cabbage, carrots, strawberries, apples, meadow and pasture, barley, oats, spring wheat, winter wheat and oilseed crops.
+@@ 228
+The survey covers the greenhouse crops flowering pot plants, cut flowers, bedding plants and summer flowers, foliage plants, lettuce, cucumbers, tomatoes and herbs
+@@ 229
+Shall register the contents and time of arrival of the consignment, etc.
+@@ 230
+Everyone who is to import consignments that shall be accompanied by a phytosanitary certificate, and who is obliged to notify the Norwegian Food Safety Authority, cf. § 23 of the Regulations on plant health
+@@ 231
+The application must be submitted before the consignment arrives in Norway.
+@@ 232
+Is given a permit to import the consignment.
+@@ 233
+Information about medicinal products dispensed and used for animals.
+@@ 234
+This form shall be used for reporting information about medicinal products dispensed and used for animals.
+@@ 235
+Regulations on the reporting of information about medicinal products dispensed and used for animals
+@@ 236
+The deadline for submitting the form is Thursday at 24.00 in the week before slaughter is to take place (fish farmer).
+The packer is obliged to notify the Norwegian Food Safety Authority as soon as possible before packing.
+@@ 237
+Means of animal transport: Checklist from the Norwegian Public Roads Administration for the most common species.
+Animal transporter: Documentation on means of transport and drivers/attendants. Contingency plan for transporters who are to carry out long journeys.
+@@ 238
+Approval as an animal transporter.
+Approval of means of road transport for animals on long journeys.
+@@ 239
+Regulations on the commercial transport of animals
+@@ 240
+Suspected or confirmed listed disease in terrestrial animals/aquatic animals or pests in the plant field
+@@ 241
+Material damage or fault situation
+@@ 242
+Dispensing of feed containing coccidiostats
+@@ 243
+Start-up or approval of an activity that requires it pursuant to Acts and regulations.
+@@ 244
+Collection of prices of imports and exports
+@@ 245
+As needed and annually
+@@ 246
+Description of the material that the enterprise is applying for an exemption to import. Purpose, country of origin etc.
+@@ 247
+Those who may apply are undertakings and institutions engaged in trials, research, plant breeding etc. that need to import plants, parts of plants, soil etc. that are prohibited from being brought into Norway.
+@@ 248
+The application must be sent no later than four weeks before the import is to take place.
+@@ 249
+A permit is given to import plants etc. that are prohibited from being imported pursuant to the Regulations on plant health.
+@@ 250
+The target group is existing food enterprises that change their activities in such a way that, according to the rules, they are obliged to notify the Norwegian Food Safety Authority of the change.
+@@ 251
+Requirement to keep registered information up to date and to give notice of changes that may affect the right to operate a food enterprise (based on the rules administered by the Norwegian Food Safety Authority).
+This form is used to register changes concerning an already registered enterprise.
+@@ 252
+You select attachments for the registration you are working on. The attachment may be copies of drawings, pictures, other approvals or anything else that you consider important for the registration with the Norwegian Food Safety Authority. The requirements as to which attachments shall accompany this form will vary somewhat according to the activity being notified. Examples are:
+• floor plan of the premises showing the location of essential production equipment, flow of goods and staff, etc.
+• draft internal control system and HACCP documentation
+• other documentation relevant to the application (number of employees, production etc.)
+• documentation of water quality (own water source)
+• documentation of matters regulated in the Regulations on the killing of animals (only slaughterhouses that slaughter terrestrial animals)
+@@ 253
+Right to operate a food enterprise (based on the rules administered by the Norwegian Food Safety Authority).
+This form is used to register a new enterprise, or to apply for approval of a new food enterprise. The form shall also be used if you wish to expand the activity of an already existing enterprise and start a new activity that is not registered.
+@@ 254
+The enterprise must also fill in 12.1.209 Health certificate, eggs and egg products in English
+or a relevant/specific export certificate for the product/third country concerned.
+@@ 255
+Applies only to exporters of egg products, which are a small proportion of the enterprises engaged in the activity "Manufacture of food, beverages and tobacco"
+@@ 256
+3 days before the consignment is to be exported.
+@@ 257
+It is possible to obtain a permit to export the consignment concerned and then also an export certificate (in English)
+@@ 258
+Information is requested on where the refrigerating unit is mounted, on a lorry, trailer, semi-trailer or container. The chassis number and registration number are requested. Documentation is further requested of checks of insulating capacity, including documentation of technical condition and a description and the result of a cooling test. Information is also requested about the refrigeration and heating system, including refrigerating capacity and an overview of temperature loggers.
+@@ 259
+The target group is all enterprises and persons who have means of transport used for the international transport of specially designated perishable foods and who are to apply for renewal of an ATP certificate.
+@@ 260
+A continued right is obtained to use the approved means of transport for the international transport of specially designated perishable foods.
+@@ 261
+Supplement to the ATP Regulations
+@@ 262
+The ATP Regulations
+@@ 263
+Information is requested on where the refrigerating unit is mounted, on a lorry, trailer, semi-trailer or container. The chassis number and registration number are requested, and what the type approval is based on, including the test report number, where the test was carried out and information about size and design. Information is also requested about the refrigeration and heating system, including refrigerating capacity and an overview of temperature loggers.
+@@ 264
+The target group is all enterprises and persons who have means of transport used for the international transport of specially designated perishable foods.
+@@ 265
+A right is obtained to use the approved means of transport for the international transport of specially designated perishable foods
+@@ 266
+The certificate applies only in cases where an animal must be slaughtered as an emergency.
+The person responsible for the operation of a food undertaking shall ensure that meat from domestic ungulates that have
+been subjected to emergency slaughter outside the slaughterhouse can be used for human consumption, provided that it meets all the requirements of the rules.
+@@ 267
+Meat from the animal can become food for humans. A number of requirements apply, but the main rule for making use of emergency slaughter and an emergency slaughter certificate is that an animal that is otherwise healthy shall have suffered an accident which, for the sake of the animal's welfare, prevented the animal from being transported to the slaughterhouse.
+• “ellers er friskt” (otherwise healthy) = with unaffected general condition
+• “ulykke” (accident) = unforeseen event
+@@ 268
+Only relevant for those who export breeding products from terrestrial animals, a few larger enterprises and some smaller undertakings.
+@@ 269
+The health certificate shall be issued before the export consignment leaves the country.
+@@ 270
+Only relevant for those who export milk and dairy products, a few larger enterprises and some smaller undertakings.
+@@ 271
+Only relevant for those who export food supplements, by-products, krill, meat or foods.
+@@ 272
+The form is used by producers in connection with the commercial harvesting and sale of live shellfish.
+@@ 273
+Harvesting permit
+@@ 274
+The application form contains a description of the circumstances that have led to an exemption now being applied for. Pests, unusually bad weather and the like are typical circumstances that may make it necessary to apply for an exemption.
+In the application it must also be shown that alternatives other than an exemption have been considered and/or that other alternatives have been tried.
+If an organisation or association applies on behalf of others, the original request from those on whose behalf the organisation is applying must be attached.
+@@ 275
+The GAP table with information about the use applied for is sent together with the form.
+@@ 276
+In principle there is no restriction on who may apply for an exemption. It is often users of plant protection products, importers and producers who apply for an exemption.
+Organisations and associations may also apply for an exemption on their own initiative or at the wish of their members.
+@@ 277
+It is possible to use a non-approved product or to use an approved product in a non-approved area of use.
+@@ 278
+You use this form to apply for approval or registration of an enterprise under the Regulations on animal by-products not intended for human consumption (the Animal By-Products Regulations), which introduce the main Regulation (EC) 1069/2009 and the implementing Regulation (EU) 142/2011 into Norwegian law.
+The enterprise is assigned an approval number or registration number, and is published on a list on the Norwegian Food Safety Authority's website. All applications for approval require case processing.
+@@ 279
+Whether an enterprise is to be registered or approved depends on the activity of the enterprise.
+All enterprises that have activities connected with feed must buy services (e.g. transport, storage etc.) and obtain and use feed only from registered/approved enterprises.
+It is the person responsible for the operation of the enterprise who is responsible for registration/approval and for compliance with the relevant rules.
+@@ 280
+With few exceptions, all undertakings/enterprises in the feed chain from primary production (agriculture) to commercial producers, sellers, storage facilities and transporters shall be approved or registered. The requirement for registration or, where applicable, approval follows from the Regulations on feed hygiene, which implement Regulation no. 183/2005. They also set requirements for control and management to ensure traceability, safe feed and food that is safe for health.
+@@ 281
+Regulations on feed hygiene
+@@ 282
+Everyone who imports (from countries outside the EU/EEA) and trades in (countries within the EU/EEA) feed shall register as an importer.
+@@ 283
+By registering, importers may import feed.
+@@ 284
+In this form you can register as an importer of animal by-products. Once you have sent in the form, you are registered as an importer with the Norwegian Food Safety Authority. If you are to change the information about the import enterprise, you do so in the form "Change information about import of by-products".
+@@ 285
+In this form you can register as an importer of by-products. Once you have sent in the form, you are registered as an importer with the Norwegian Food Safety Authority.
+@@ 286
+A permit is obtained to trade in animal by-products with the country concerned.
+@@ 287
+Research and educational institutions that are to import animal by-products for use in research and teaching
+@@ 288
+A permit must be in place before import.
+@@ 289
+The importer is given a use and import permit for the import of animal by-products for use for research and teaching purposes.
+@@ 290
+Statement of the necessary information about the consignment, incl. the contents of the consignment (types and quantities of goods), place of origin, importing country, importer, means of transport ),
+@@ 291
+No later than 3 working days before the consignment is to be inspected
+@@ 292
+Issue of a phytosanitary certificate for the consignment
+@@ 293
+Notification of the import of feed.
+@@ 294
+Notification of the import of animal by-products
+@@ 295
+Import of plastic kitchenware from China or Hong Kong
+@@ 296
+The advance notification shall be accompanied by a declaration with a laboratory report stating the value of the migration of primary aromatic amines (PAA) and formaldehyde.
+@@ 297
+The form is relevant for everyone, regardless of industry and type of organisation, who imports products mentioned in the form.
+@@ 298
+Import and export of goods and services
+@@ 299
+When importing melamine and polyamide plastic kitchenware from China or Hong Kong.
+The Norwegian Food Safety Authority shall be notified of the consignments in advance on a separate form no later than two days before arrival, and they shall be presented for inspection at a designated place of inspection (Oslo Airport Gardermoen, the Port of Oslo, the Port of Borg or the Port of Larvik)
+@@ 300
+Regulations on kitchenware from China and Hong Kong
+@@ 301
+Importers of animal by-products that shall have prior approval.
+@@ 302
+Application for prior approval must be made before import.
+@@ 303
+Prior approval for the import of animal by-products.
+@@ 304
+The form shall be used by growers of bivalve molluscs etc. who wish to harvest.
+@@ 305
+The deadline for applying is the week before the harvesting is to take place. Applications for harvesting may be made on a continuous basis.
+@@ 306
+An application for a permit to harvest bivalve molluscs etc. gives the grower a permit to harvest.
+@@ 307
+The notification shall contain:
+Name, address and contact information of the veterinarian who took the sample
+Name, address and contact information of the laboratory that examined the sample
+Is there an isolate yes/no
+Type of resistance
+Identity, name and address and contact information of the animal holding
+Animal species, Type of production
+Number of animals
+Date of detection
+@@ 308
+Laboratories and veterinarians have a duty to notify the Norwegian Food Safety Authority if they detect LA-MRSA (livestock-associated MRSA) in cattle, small ruminants and pigs.
+@@ 309
+Certain forms of resistance shall be reported – deadline 7 days.
+@@ 310
+Regulations on notification and reporting of disease in animals in Svalbard
+@@ 311
+It must be stated in which crop(s) and against which pest(s) the extension of the approval for minor use applies.
+@@ 312
+The application form is sent together with a draft supplementary label and GAP table.
+@@ 313
+The approval holder, agricultural organisations or professional users may apply for minor use approval.
+@@ 314
+A minor use extension means that an already approved plant protection product can be used in other, «minor» areas of use.
+@@ 315
+Information about the product applied for and the use of the product.
+@@ 316
+Documentation to support approval is sent together with the application.
+@@ 317
+The applicant for/holder of an approval of a plant protection product.
+@@ 318
+It is possible to sell a plant protection product on the Norwegian market.
+@@ 319
+It is possible to sell the product with auxiliary substances (adjuvants) on the Norwegian market.
+@@ 320
+Information about foods imported into Norway from a third country; product group according to the Customs Tariff, quantity of goods, information about the importer and first recipient, time of arrival at the first recipient.
+@@ 321
+This form applies only to enterprises that are registered as importers of foods.
+@@ 322
+The notification shall have reached the supervisory authority no later than 24 hours before the arrival of the goods at the first recipient.
+@@ 323
+Enterprises are obliged to give notification of the import of consignments of foods from third countries. The Norwegian Food Safety Authority receives the notification, and carries out checks on consignments following an assessment.
+@@ 324
+Documentation to support approval and a draft Norwegian label are sent together with the application.
+@@ 325
+The applicant for/holder of an approval of a product containing macroorganisms for biological control.
+@@ 326
+It is possible to sell a product containing macroorganisms for biological control on the Norwegian market.
+@@ 327
+Information concerning the import of foods from a third country; product group according to the Customs Tariff, quantity of goods, time of arrival at the first recipient, information about the importer and first recipient.
+@@ 328
+This form applies to registered importers of foods who wish to change information already submitted about the import of a food.
+@@ 329
+Enterprises that are to import foods from a third country are obliged to give notification of the import ahead of arrival at the first recipient. The Norwegian Food Safety Authority receives the notification, and considers inspection for each notification.
+@@ 330
+In principle there is no restriction on who may apply for an exemption for the use of plant protection products in Norway in connection with research and development. It is often research enterprises that have GEP (Good Experimental Practice) approval that apply for an exemption.

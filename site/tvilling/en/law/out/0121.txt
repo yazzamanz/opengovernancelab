@@ -1,0 +1,320 @@
+@@ 0 § 11-22
+# Tax exemption on realisation as part of the rationalisation of an enterprise
+(1) The Ministry may consent to income on the realisation of
+a. real property
+b. an enterprise
+c. shares, or
+d. interests in companies subject to assessment at partner level under § 10-40,
+being exempt from taxation, or being taxed at lower rates than those laid down in the tax resolutions of the Storting and the municipal council, when the realisation is part of a reorganisation or restructuring of an enterprise with a view to making it more rational and efficient.
+(2) Exemption or reduction may only be granted when special reasons so indicate, and the exemption or reduction will clearly facilitate the reorganisation or restructuring.
+(3) Conditions may be attached to the exemption or reduction, including with regard to the use of the consideration or parts of it. The transferring taxpayer's assessed natural resource tax for carry-forward under the Taxation Act § 18-2 fourth paragraph last sentence and negative resource rent income for carry-forward under the Taxation Act § 18-3 fourth paragraph at the time of transfer of a power plant may be permitted to be transferred. The tax positions of a transferring savings bank and mutual life insurance company, including losses that may be carried forward under the Taxation Act § 14-6 and unused imputation tax credits under the Taxation Act § 10-12 fourth paragraph at the time of transfer, may be permitted to be transferred.
+(4) The first to third paragraphs apply correspondingly to taxable grants made to a taxpayer in return for the enterprise being wholly or partly closed down as part of structural rationalisation or the like.
+(5) The first to third paragraphs apply correspondingly on realisation following the withdrawal of assets and liabilities from the Norwegian tax jurisdiction, cf. § 9-14 tenth paragraph.
+@@ 1 § 12-1
+# Scope of application
+This chapter applies to the assessment of personal income. Personal income is the basis for the assessment of bracket tax to the state and national insurance contributions to the National Insurance scheme.
+@@ 2 § 12-2
+# What personal income comprises
+Personal income comprises:
+a. benefit gained through work under § 5-10,
+b. pensions in and outside employment, farm retirement annuities (føderåd), life annuities that are part of a pension scheme in employment, and lump-sum and commutation amounts for such benefits. Nevertheless, children's pension from the National Insurance scheme or children's pension from other schemes, and pay and pension after death under § 5-40 first paragraph, are not regarded as personal income. Nor are payments from a collective life annuity in employment established after the income year 2006, where the premium has been taken to income under § 5-12 sixth paragraph and § 12-2 first paragraph letter a, regarded as personal income.
+c. work assessment allowance under the National Insurance Act chapter 11, youth programme benefit, activity allowance for young people and transitional benefit under the National Insurance Act § 15-5 and chapter 17 A.
+d. lump-sum payment from an individual pension agreement that is in accordance with rules issued by the Ministry, and lump-sum payment from a pension agreement under the Act on Individual Pension Schemes.
+e. lump-sum payment from a pension scheme under the Defined Contribution Pensions Act.
+f. remuneration to a partner for work performed in a company subject to assessment at partner level,
+g. calculated personal income under §§ 12-10 to 12-13.
+h. introduction benefit calculated under the Integration Act chapter 5 and qualification benefit under the Act on social services in the labour and welfare administration.
+i. support under the Act on supplementary benefit for persons with a short period of residence in Norway.
+j. disability benefit under the National Insurance Act chapter 12 and disability benefits from other schemes.
+k. adjustment allowance under the National Insurance Act chapter 17.
+@@ 3 § 12-3
+# Personal income of spouses
+If both spouses have personal income, the personal income shall be assessed separately for each of them.
+@@ 4 § 12-10
+# Conditions for the calculation of personal income
+(1) Personal income shall be calculated for the owner of a sole proprietorship.
+(2) Calculated personal income is assessed only when an undertaking carries on an enterprise. Personal income shall be calculated on income that has been earned in the enterprise, even if the income is allocated to a period after the enterprise has ceased.
+@@ 5 § 12-11
+# Calculation of personal income
+(1) General income from the enterprise before deduction for losses carried forward is the starting point for the calculation of personal income, cf. § 12-2 g. The additions and deductions that follow from this and the subsequent sections are made in the general income.
+(2) The following items are added:
+a. actual capital costs and capital losses. Losses on trade receivables shall nevertheless not be added, nor shall interest on debt as mentioned in § 12-12 second paragraph c, to the extent that the debt does not exceed the shielding basis before deduction under § 12-12 second paragraph c,
+b. special deduction for fishermen, sealers and whalers under § 6-60, special deduction for seafarers under § 6-61, agricultural deduction assessed under § 8-1 fifth paragraph, reindeer husbandry deduction assessed under § 8-1 sixth paragraph and slate deduction assessed under § 8-1 seventh paragraph.
+(3) The following items are deducted:
+a. actual capital income such as the return on shares, bank deposits, bonds, debt instruments, outstanding claims and the like. Income from trade receivables shall nevertheless not be deducted,
+b. gains on the realisation of assets as mentioned under a,
+c. calculated shielding deduction in the enterprise assessed under § 12-12.
+(4) For sole proprietorships, personal income is not calculated on gains on the realisation of an ordinary farm, a milk quota or a forestry holding.
+@@ 6 § 12-12
+# Shielding deduction
+(1) The shielding deduction is equal to the shielding basis under the second paragraph multiplied by the shielding rate under the third paragraph.
+(2) The shielding basis is determined according to the following rules:
+a. The shielding basis comprises the following assets, provided that they have been in use in the enterprise:
+1. durable and significant operating assets, cf. § 14-40 first paragraph,
+2. goods,
+3. trade receivables,
+4. acquired goodwill and other acquired intangible assets. Research and development costs may be added to the shielding basis to the extent that they have not been deducted for tax purposes.
+b. Assets that are used for welfare measures which are for the most part used outside working hours shall not be included in the shielding basis.
+c. In determining the shielding basis, a deduction is made for debt to financial institutions and debt connected with debt instruments issued in series.
+d. In determining the shielding basis, the value of supplier credits and advance payments from customers is deducted.
+e. The shielding basis shall be valued at the mean of the opening and closing values. The value for tax purposes is used as the basis for the valuation, with the following exceptions:
+1. A non-depreciable asset shall be valued at the higher of the historical cost price of the asset and the value in the tax assessment.
+2. An asset may be valued at the book value in accounts drawn up under the rules of the Accounting Act if such a valuation was used as the basis for the asset in determining the basis for return on capital in the income year 1999. The taxpayer may waive continued valuation under this number, in favour of valuation at the value for tax purposes or under no. 1.
+3. Operating assets which by their nature shall be included in the shielding basis, but which have a disproportionately high value, shall be included only at an amount that is regarded as ordinary in the type of enterprise in question.
+f. The valuation method used as the basis for the asset in the first year is binding for later years.
+(3) The Ministry lays down in regulations the maximum shielding rate for the individual income year.
+@@ 7 § 12-13
+# Carry-forward of negative calculated personal income
+(1) Calculated negative personal income may not be deducted from personal income outside the enterprise, but may be claimed carried forward against positive calculated personal income in later years from the same enterprise.
+(2) The right to carry forward negative calculated personal income lapses to the extent that the taxpayer omits to carry it forward in the first year in which the person concerned has the opportunity to do so.
+@@ 8 § 12-20
+# Regulations
+The Ministry may issue further rules to supplement and implement the provisions of this chapter.
+@@ 9 § 13-1
+# Community of interest
+(1) A discretionary assessment may be made if the taxpayer's wealth or income has been reduced because of a direct or indirect community of interest with another person, company or entity.
+(2) If the other person, company or entity mentioned in the first paragraph is resident or domiciled in a state outside the EEA, and there is reason to assume that the wealth or income has been reduced, the reduction shall be regarded as a consequence of the community of interest unless the taxpayer proves that this is not the case. The first sentence applies correspondingly when the other person, company or entity is resident or domiciled in a state within the EEA, if Norway cannot demand information on the wealth and income of the party concerned pursuant to an agreement under international law.
+(3) In the discretionary assessment, wealth or income shall be determined as if the community of interest had not existed.
+(4) When there is a community of interest between undertakings domiciled in Norway and abroad, and their commercial or financial relations are subject to arm's length conditions laid down in a tax treaty between the respective states, account shall be taken, in deciding whether wealth or income has been reduced under the first paragraph and in the discretionary assessment of wealth or income under the third paragraph, of the transfer pricing guidelines for multinational enterprises and tax administrations adopted by the Organisation for Economic Co-operation and Development (OECD). These guidelines should, as far as appropriate, be taken into account correspondingly in cases other than those mentioned above. The foregoing applies only to the extent that Norway has endorsed the guidelines and provided that the Ministry has not decided otherwise.
+@@ 10 § 13-2
+# Tax avoidance
+(1) In the event of tax avoidance, taxation may be carried out under this section.
+(2) Tax avoidance exists when an arrangement or several connected arrangements have been made which
+a. indicate that the main purpose was to obtain a tax advantage, and
+b. following an overall assessment, cannot be used as the basis for taxation, cf. the third paragraph.
+(3) In the overall assessment, weight shall be given to the following, among other things:
+a. the independent business value and other effects of the arrangement than tax advantages in Norway or abroad,
+b. the size of the tax advantage and the degree of tax purpose,
+c. whether the arrangement is an inexpedient way of reaching the financial purpose of the arrangement,
+d. whether the same result could have been achieved in a way that is not caught by this section,
+e. the technical legal design of the tax rules in question, including whether a rule is sharply delimited in time, in quantity or in another way,
+f. whether tax rules have been exploited contrary to their purpose or to fundamental considerations of tax law.
+(4) Taxation under this section shall take place as if the arrangement or arrangements had been carried out in a way that reflects the economic substance.
+(5) If taxation on the basis of the economic substance of the arrangement cannot be carried out, taxation may take place by application by analogy of relevant tax rules that are unfavourable to the taxpayer, or by restrictive interpretation of relevant tax rules that are favourable to the taxpayer.
+(6) Taxation under the fourth and fifth paragraphs is carried out only as far as is necessary to prevent such a tax advantage as is referred to in the second paragraph from being obtained.
+(7) This section also applies to national insurance contributions, employer's national insurance contributions and financial activities tax.
+@@ 11 § 13-3
+# Lapse or settlement of general tax positions in tax-motivated transactions
+This section applies to a company or association as mentioned in § 2-2 first and second paragraphs which has a tax position not connected to an asset or debt item. This includes, among other things, tax positions such as losses, an empty positive balance and the balance on a gain and loss account. When such a company etc. is a party to a reorganisation under chapter 11 or has its ownership changed as a result of such a reorganisation or another transaction, and it is probable that exploitation of the general tax position is the predominant motive for the transaction, the tax position shall
+a. lapse if it represents a tax advantage, or
+b. be entered as income without the right to set-off against losses if it represents a tax liability. Nor may the entry as income form the basis for a group contribution.
+@@ 12 § 14-1
+# Income periods
+(1) Unless otherwise provided, the income period is the calendar year.
+(2) If tax liability depends on residence and the taxpayer is regarded as resident in the realm for only part of the income year, cf. § 2-1 second to sixth paragraphs, the income is assessed at the amount that under the provisions of this chapter shall be taken to income in the period in question.
+(3) For a taxpayer in business with an accounting obligation who under the Accounting Act § 1-7 first paragraph second and third sentences uses an accounting year other than the calendar year (deviating accounting year), the income is assessed at the amount it came to in the last accounting year that expired before 1 January of the year in which the tax is assessed.
+(4) The third paragraph applies correspondingly when the state, the Norwegian Church Endowment (Opplysningsvesenets fond) or a municipality is to be taxed and there are accounts that do not follow the calendar year.
+(5) If the taxpayer changes to using an accounting year other than the previous one, the income in the period between the end of the previous accounting year and the beginning of the new accounting year shall be taxed separately. Deduction is given for depreciation in this period with a proportionate share according to how many months begun the taxpayer has used the new accounting year.
+@@ 13 § 14-2
+# Main rule on allocation to periods
+(1) Unless otherwise provided, a benefit shall be taken to income in the year in which the benefit accrues to the taxpayer. Benefits that are earned by transfer from others are taken to income when the taxpayer obtains an unconditional right to the performance.
+(2) Unless otherwise provided, a cost shall be deducted in the year in which an unconditional obligation arises for the taxpayer to cover or discharge the cost. Obligations to do, refrain from or tolerate something in the future are disregarded.
+(3) Withdrawal or transfer of assets to a changed use under § 5-2 is entered as income at the time of withdrawal or transfer.
+@@ 14 § 14-3
+# Allocation to periods of income from work etc.
+(1) Income from work, pension income, maintenance payments and the like are taken to income in the year in which the amount is paid out or the benefit is provided, or, where applicable, at the earlier time when there is a right to have the amount paid out or the benefit provided. The benefit of an employer's premium for a collective life annuity as mentioned in § 5-12 sixth paragraph is taken to income in the year in which the employer pays the premium.
+(2) The first paragraph applies correspondingly to income from the sale of self-produced works of art as mentioned in the Value Added Tax Act § 3-7 fourth paragraph.
+(3) The cost of acquiring income as mentioned in the first and second paragraphs is deducted in the income year in which the cost is paid or defrayed. The same applies to the cost of maintenance payments and other benefits as mentioned in §§ 5-40 to 5-42 .
+(4) On moving into and out of the realm, the following applies:
+a. An advance on remuneration for work in this country that has been paid to the taxpayer before moving in is taxed as if it had been paid at the time of moving in.
+b. Earned remuneration for work in this country which the taxpayer at the time of moving out has not been paid or received settlement for, but to which the person concerned has acquired an unconditional right before moving out, is taxed as if it had been paid at the time of moving out.
+c. Letters a and b apply correspondingly to income from work covered by § 2-3 first paragraph letter d, h, k, l, m or n and second paragraph, and to income from work that is taxable under the Act on the taxation of subsea petroleum deposits etc. as far as the provisions are appropriate.
+d. The cost of acquiring income as mentioned in a and b is deducted at the time when the taxpayer leaves the Norwegian tax jurisdiction. If such a cost has been defrayed before moving in, it is deducted at the time of moving in.
+(5) The Ministry may issue regulations to supplement and implement this section. The Ministry may also issue regulations on the allocation to periods and calculation of the taxable income of the individual year for
+a. back payment of public or private pension, and of national insurance benefits paid out by the national insurance authorities pursuant to statute,
+b. persons employed for a fixed term in the Armed Forces and pilots who serve under contract in the Air Force beyond compulsory service.
+@@ 15 § 14-4
+# Allocation to periods for those with an accounting obligation
+(1) This section applies to enterprises for which an accounting obligation is laid down in statute or pursuant to statute.
+(2) The rules of the accounting legislation on valuation at the exchange rate at the end of the accounting year are used as the basis for the allocation to periods of gains and losses on current receivables and debt in foreign currency, cf. § 14-5 fifth paragraph.
+@@ 16 § 14-5
+# Further provisions on allocation to periods of cost of goods, writing up and writing down of receivables etc.
+(1) This section applies to enterprises for which a bookkeeping obligation is laid down in statute or pursuant to statute.
+(2) Stock is valued according to the following rules:
+a. The value is set at the acquisition value, or the production value for goods produced by the taxpayer, including goods produced to order. The production value includes the cost price of raw materials, semi-finished products, ancillary materials and production wages.
+b. In the valuation of goods that cannot be individualised, the goods first acquired are regarded as having been realised first.
+c. In the assessment of income, no account shall be taken of the writing up or writing down of the value of holdings of goods and goods contracts.
+d. The Ministry may issue regulations to supplement and implement this paragraph and may in that connection issue provisions that deviate from the rules in c for
+1. the bookselling and publishing trade,
+2. artists who produce works of art without a physical purpose of use,
+3. purchased livestock, including laying hens and chickens.
+(3) A production contract that has not been completed is valued under the rules for production to order, cf. the second paragraph a. The provision in the preceding sentence applies irrespective of the allocation in time of income and deductions on such a production contract in the taxpayer's annual accounts.
+(4) For the writing up or writing down of receivables, the following applies:
+a. In the assessment of income, no account shall be taken – apart from the exceptions in b, c and f – of the writing up or writing down of the value of receivables.
+b. Losses on outstanding trade receivables may be written down with effect for the assessment of income. The write-down is calculated by means of a write-down factor that is set equal to the ratio between
+1. finally established losses on trade receivables less value added tax in the course of the income year to which the write-down applies and in the preceding year, and
+2. the credit sales of the last two years, less value added tax,
+multiplied by a factor figure laid down by the Ministry.
+c. The write-down amount under b is calculated by multiplying the write-down factor by the total trade receivables at the end of the year, including value added tax. Other taxes that the taxpayer will have refunded by the public authorities in the event of losses on trade receivables shall not be included.
+d. Instead of a deduction under b, a new enterprise is given a deduction of two per cent of the total receivables at the end of the year of establishment and the two following income years.
+e. Write-down amounts under b, c and d are taken to income at the end of the following income year, to the extent that the amount does not correspond to losses in the income year. A new provision is made, where applicable, according to the circumstances at this time.
+f. This paragraph does not cover financial institutions which under the Financial Institutions Act have a licence to grant credit and provide guarantees for their own account.
+g. Institutions as mentioned under f may deduct losses on loans and guarantees that have been charged as costs in the annual accounts in accordance with the rules of the accounting legislation. The Ministry may issue regulations on transitional rules and on the supplementing and implementation of the provision in the first sentence upon the application of amended accounting rules on the treatment of loans and guarantees in the annual accounts, including issuing provisions that interest income calculated and recognised in profit or loss under the said accounting rules shall be used as the basis for taxation.
+h. For institutions mentioned under f that may deduct losses on loans and guarantees that have been charged as costs in the annual accounts in accordance with the rules of the accounting legislation in g, which change over to the application of IFRS 9 and where a difference arises in closing loss provisions calculated under IAS 39 or the Lending Regulations, compared with the opening loss provisions calculated under IFRS 9, the following applies:
+1. Increased loss provisions connected to losses on loans and guarantees that are entered directly against equity in connection with the implementation of IFRS 9, cf. the Accounting Act § 4-3 second paragraph and IAS 8, may be deducted in full in the transitional year.
+2. Reduced loss provisions connected to losses on loans and guarantees that are entered directly against equity in connection with the implementation of IFRS 9, cf. the Accounting Act § 4-3 second paragraph and IAS 8, shall be entered as income in full in the transitional year.
+3. Institutions that changed over to IFRS 9 in the accounting year 2018 may deduct increased loss provisions and shall enter reduced loss provisions as income in the income year 2019.
+i. The Ministry may issue regulations to supplement and implement this paragraph and may in that connection decide that d shall not apply in specified cases where experience shows that losses on outstanding trade receivables are insignificant.
+(5)
+a. Receivables and debt in foreign currency that fall due more than one year after the end of the accounting year in which the receivable or debt item was acquired are valued according to the following rules:
+1. The receivable may not be valued at a lower rate than the lower of the rates at the time of the annual closing of accounts and at the time of acquisition.
+2. Debt may not be valued at a higher rate than the higher of the rates at the time of the [annual] closing of accounts and at the time of raising the loan.
+3. Unrealised foreign exchange losses are set off against unrealised foreign exchange gains.
+b. The Ministry may issue regulations to supplement and implement this paragraph.
+(6) The Ministry may issue regulations providing that groups of taxpayers shall, irrespective of the Accounting Act and the Bookkeeping Act, take account of changes in stock, outstanding receivables and debt.
+@@ 17 § 14-6
+# Carry-forward of losses
+(1) Deduction is given for losses covered by § 6-3 first paragraph which the taxpayer has had in a preceding year. Losses in an earlier year shall have been deducted in full before deduction is given for losses in a later year.
+(2) If a taxpayer opens public composition proceedings or obtains a private composition with one or more of their creditors, losses for the income year and earlier years may only be claimed deducted for the part that exceeds the amount of debt remitted.
+(3) If the taxpayer's estate is administered as a bankruptcy estate, losses for the income year and earlier years may only be claimed deducted by up to the amount that the taxpayer repays to the creditors of uncovered debt after the bankruptcy.
+(4) No deduction is given in a later year for losses in an enterprise as mentioned in § 2-39 that arose in the income year 2012. The first sentence nevertheless does not apply to the part of the loss that is due to losses incurred on the realisation of an asset before 15 June 2012.
+(5) The right to deduction for losses lapses for the part for which a group contribution has been received under § 10-4 third paragraph.
+@@ 18 § 14-7
+# Carry-back of losses
+(1) When, on the cessation of an enterprise, there is an uncovered loss that arose in the year in which the enterprise ceases, the tax assessment for the preceding year, and if necessary also for the year before that, shall be amended, in that deduction for the uncovered loss is given in the income for these years. If the loss arose in the year before the year of cessation, the tax assessment for the preceding year shall be amended correspondingly.
+(2) The first paragraph applies correspondingly when a loss remains uncovered on the dissolution of a company or other taxable entity.
+@@ 19 § 14-8
+# Allocation to periods of income in the event of an unexplained increase in wealth
+An unexplained increase in wealth may be regarded as income for the year in which it is established that it exists, if the taxpayer does not prove that the increase has been accumulated from income that is to be taxed in earlier years.
+@@ 20 § 14-20
+# Interest on debt
+(1) This section does not apply to enterprises for which a bookkeeping obligation is laid down in statute or pursuant to statute.
+(2) For accrued interest that has not been paid when due, the following exceptions from § 14-2 apply:
+a. For the creditor:
+1. Interest that has fallen due and has not been paid in the year in which the interest accrued is taxed as income in the year in which payment takes place.
+2. Creditors who have been taxed on accrued interest that falls due in later years are given a deduction in the year it falls due for interest amounts that have not been paid by the end of that year. The amount is taxed in the later year when payment takes place.
+b. For the debtor:
+1. Interest that has fallen due and has not been paid in the year in which the interest accrued is deductible in the year in which payment takes place.
+2. Debtors who have been given a deduction for accrued interest that falls due in later years are given an addition to income in the year it falls due for interest amounts that have not been paid by the end of that year. The amount is deductible in the later year when payment takes place.
+c. This paragraph applies correspondingly to the estates of a deceased creditor and a deceased debtor.
+(3) For interest on debt to the Norwegian State Educational Loan Fund, § 14-3 third paragraph applies correspondingly.
+@@ 21 § 14-21
+# Income from the savings element of life insurance
+The return on the savings element of life insurance (endowment insurance) is taxed in the year after the year in which it was earned.
+@@ 22 § 14-22
+# Income from fur farming
+If the farming of fur animals is carried on by a single owner or by a general partnership, income from the sale of fur animals or pelts is regarded as received in the year in which the sale took place or the pelt was marketed. Animals or pelts are regarded as sold for their estimated value when they are transferred to another municipality.
+@@ 23 § 14-23
+# Interest element in debt instruments issued in series
+(1) The holder of a debt instrument issued in series enters as income or deducts the interest element that lies in the debt instrument being redeemable at a higher or lower price than the price at the time of acquisition, in the year in which the debt instrument is realised.
+(2) The issuer of a debt instrument issued in series enters as income or deducts the interest element as mentioned in the first paragraph in the year in which the debt instrument is redeemed.
+@@ 24 § 14-24
+# Gains and losses on the realisation of securities covered by a loan
+Gains and losses on the realisation of a security covered by a loan (covered short sale) are entered as income or deducted when the security is regarded as realised under § 9-12 first paragraph.
+@@ 25 § 14-25
+# Gains and losses on shares and interests etc. on moving out
+Gains and losses on assets as mentioned in § 10-70 second paragraph are taken to income or deducted on the last day before tax liability to the realm ceases under the provisions of § 2-1 third paragraph or when the taxpayer is to be regarded as resident in another state under a tax treaty.
+@@ 26 § 14-26
+# Gains and losses on assets and liabilities on the moving out of a company
+Gains and losses on assets and liabilities as mentioned in § 10-71 are taken to income or deducted on the last day before tax liability to the realm ceases under § 2-2 first paragraph or when the company is to be regarded as domiciled in another state under a tax treaty.
+@@ 27 § 14-27
+# Gains and losses on assets etc. withdrawn from the Norwegian tax jurisdiction
+Gains and losses on an asset or liability as mentioned in § 9-14 third paragraph are taken to income or deducted on the last day before the asset or liability is withdrawn from the Norwegian tax jurisdiction under the provisions of § 9-14 second paragraph.
+@@ 28 § 14-28
+# Allocation to periods for insurance undertakings and pension undertakings
+(1) The rules of the accounting legislation are used as the basis for the allocation to periods of income and costs, including gains and losses, connected to the investment choice portfolio and the common portfolio in life insurance undertakings and pension undertakings, cf. § 8-5 fourth paragraph.
+(2) Deduction for premiums for non-life insurance shall be allocated to the income year to which the insurance cover applies.
+(3) Premium income in non-life insurance undertakings is entered as income when it falls due.
+@@ 29 § 14-29
+# Grants and compensation in the production of food and feed in agriculture and horticulture
+(1) Grants or compensation connected to the production of food and feed in agriculture and horticulture that are to cover loss of income may be distributed for taxation in equal amounts over the years in which the income is lost.
+(2) If such benefits are to be used to cover costs, taxation may be deferred until the cost is incurred.
+(3) Grants for the restructuring of operations or compensation used for investments may be written down against these investments. Taxation may be deferred until the investments are made and the write-down can be carried out.
+(4) The Ministry may issue regulations to supplement and implement this section.
+@@ 30 § 14-30
+# Time of acquisition of operating assets
+An operating asset that is depreciated under the provisions of this chapter is regarded as acquired on delivery. An operating asset that the taxpayer produces itself is regarded as acquired when it is finished.
+@@ 31 § 14-40
+# Which operating assets may be depreciated by the declining balance method
+(1) The following operating assets are depreciated under §§ 14-41 to 14-48 :
+a. Durable and significant operating assets. An operating asset is regarded as durable when at the time of acquisition it is assumed to have a useful life of at least three years. It is regarded as significant when the cost price is 30,000 kroner or higher, including value added tax if there is no right of deduction.
+b. Acquired goodwill with a cost price of 30,000 kroner or higher.
+(2) An operating asset with a useful life shorter than three years or a cost price lower than 30,000 kroner may be deducted in the year of acquisition or depreciated.
+(3) Improvements to an operating asset that is depreciated shall be entered in the balance even if the improvement is less than 30,000 kroner.
+@@ 32 § 14-41
+# Depreciation groups (balance groups)
+(1) Operating assets that are depreciated under § 14-40 are divided into the following balance groups:
+a. office machines and the like
+b. acquired goodwill
+c. articulated vehicles, lorries, buses, vans, taxis and vehicles for the transport of disabled persons
+d. passenger cars, tractors, machinery, tools, instruments, fixtures and fittings etc.
+e. ships, vessels, rigs etc.
+f. aircraft, helicopters
+g. installations for the transmission and distribution of electric power and electrotechnical equipment in power undertakings, and such operating assets used in other enterprises
+h. buildings and installations, hotels, lodging houses, places serving food and drink etc. Installations include, among other things, technical auxiliary and additional installations in industrial plants etc., including treatment plants, compressed air plants, cooling systems and the like. Fruit and berry fields are also regarded as installations.
+i. commercial buildings.
+j. fixed technical installations in buildings, including heating systems, cooling and freezing systems, electrical systems, sanitary systems, lift systems and the like. The Ministry may issue regulations on the delimitation of fixed technical installations.
+(2) When the individual parts of a building can be assigned to different depreciation groups or are not depreciable (combined buildings), the building is assessed as a whole in relation to the question of depreciation on the basis of the rental value of the different parts. If the building is divided into freehold units, each freehold unit is assessed separately.
+(3) Building work in connection with the installation of production machinery may be depreciated together with that machinery in group d.
+(4) Operating assets included in groups a, b, c and d are depreciated as a whole. The grouping is made for each of the taxpayer's businesses, cf. § 14-42 first paragraph, and for each municipality when the same business is carried on in several municipalities, cf. § 14-45 first paragraph. In groups e, f, g, h and i, each individual operating asset is entered in a separate balance. Operating assets included in group j shall be depreciated as a whole for each building.
+@@ 33 § 14-42
+# Basis for depreciation and for entry of a negative balance as income
+(1) Each balance, cf. § 14-41 , is one basis for depreciation or basis for entry of a negative balance as income.
+(2) The balance consists of the balance after the preceding year's depreciation or entry of a negative balance as income, with
+a. the addition of the sum of the cost price of operating assets etc. acquired in the course of the income year. Contributions to the acquisition of an operating asset from the state, a municipality or a company with public support shall be deducted from the cost price. The same applies to amounts that shall be deducted under a special provision in statute or regulations. Deduction shall nevertheless not be made for the following grants within the geographical area for regionally targeted investment aid:
+1. regionally targeted investment aid under rules under the Ministry of Local Government and Regional Development, and
+2. grants for investments in fixed installations and associated production equipment under the Regulations on funds for investment and business development in agriculture of 19 December 2014 no. 1816,
+b. deduction for write-down under § 14-44 second paragraph,
+c. correction for entries as income and costs under § 14-47.
+(3) In combined buildings, the owner's own residential part is kept outside the balance. On separation, the value is set at the part of the written-down value of the building that corresponds to the ratio between the rental values.
+@@ 34 § 14-43
+# Depreciation rates
+(1) The balance for operating assets etc. as mentioned in § 14-41 first paragraph may be depreciated by up to the following rate:
+a. office machines and the like – 30 per cent
+b. acquired goodwill – 20 per cent
+c. articulated vehicles, lorries, buses, vans, taxis and vehicles for the transport of disabled persons – 24 per cent
+d. passenger cars, tractors, machinery, tools, instruments, fixtures and fittings, etc. – 20 per cent.
+e. ships, vessels, rigs etc. – 14 per cent
+f. aircraft, helicopters – 12 per cent
+g. installations for the transmission and distribution of electric power and electrotechnical equipment in power undertakings, and such operating assets used in other enterprises – 5 per cent
+h. buildings and installations, hotels, lodging houses, places serving food and drink etc. – 4 per cent
+i. commercial buildings – 2 per cent
+j. fixed technical installations in buildings – 10 per cent.
+(2) An increased depreciation rate applies to buildings with such a simple construction that they must be regarded as having a useful life of not more than 20 years from their erection. The balance for such a building may be depreciated by up to 10 per cent. The same applies to installations with a useful life of not more than 20 years from when they are new.
+(3) An increased depreciation rate applies to the balance for livestock buildings in agriculture and forestry. The balance for such a building may be depreciated by up to 6 per cent. When the individual parts of a building can be assigned to different depreciation groups or depreciation rates, or are not depreciable, the building may be depreciated at the increased rate for livestock buildings if 50 per cent or more of the area of the building is used for this purpose. The Ministry may issue regulations on the delimitation of livestock buildings in agriculture and forestry. An increased depreciation rate also applies to fruit and berry fields. Fruit fields may be depreciated by 10 per cent. Berry fields may be depreciated by 20 per cent.
+(4) – – –
+(5) An operating asset as mentioned in balance group d, acquired from and including the time decided by the King and until the end of the income year 2020, may, in addition to depreciation under the first paragraph, be depreciated by up to 10 per cent of the cost price in the income year 2020. The same applies to improvements to an operating asset in balance group d, cf. § 14-40 third paragraph. Depreciation under the first sentence does not apply to the acquisition of operating assets from a related party. A party defined as related under the Taxation Act § 6-41 fifth paragraph is regarded as a related party. The Ministry may in regulations issue rules on the supplementing and implementation of this paragraph.
+(6) The Ministry may in regulations issue further rules, including rules on supplementing, implementation and commencement, on which ships may be entered in a new temporary tax balance for ships in short sea shipping with effect for the income year 2020. A new temporary tax balance for ships in short sea shipping may not apply to ships acquired from a related party. A party defined as related under the Taxation Act § 6-41 fifth paragraph is regarded as a related party.
+@@ 35 § 14-44
+# Gains and losses on the realisation etc. of operating assets depreciated by the declining balance method
+(1) On the realisation of an operating asset depreciated by the declining balance method, the taxpayer may take all or part of the consideration to income in the year of realisation. The following grants within the geographical area for regionally targeted investment aid are regarded as part of the consideration on realisation of the operating asset within five years after it was acquired:
+a. regionally targeted investment aid under rules under the Ministry of Local Government and Regional Development, and
+b. grants for investments in fixed installations and associated production equipment under the Regulations on funds for investment and business development in agriculture of 19 December 2014 no. 1816.
+(2) On the realisation of an operating asset etc. in balance groups a to d, and j, cf. § 14-41 first paragraph, the consideration shall, in so far as it has not been entered as income, be written down against the balance for the operating asset. On the realisation of internally developed goodwill, the consideration is written down against the balance for acquired goodwill in so far as the amount has not been entered as income.
+(3) On the realisation of an operating asset in balance groups e to i, the gain or loss shall be entered in the gain and loss account, cf. § 14-45 . A negative balance in balance group b is also entered in the gain and loss account. In the calculation of the gain or loss, amounts entered as income under the first paragraph are disregarded.
+(4) To gains on an operating asset in balance groups e to i realised through fire or another accident or through expropriation etc., § 14-70 applies as far as appropriate. For operating assets in balance group j, the rules on conditional tax exemption apply as far as appropriate to any negative balance that arises as a result of the writing down of the balance for the operating assets. If the taxpayer does not meet the conditions for replacement, 20 per cent of the gain (or, where applicable, the negative balance in balance group j), or a proportionate share of it, shall be taxed in the income year in which the time limit expires. The remaining gain (or, where applicable, the negative balance in balance group j) shall in the same income year be entered in the gain and loss account, cf. § 14-45 .
+(5) The first paragraph to (4) apply correspondingly on the withdrawal of an operating asset that is depreciated under §§ 14-40 to 14-48 and 18-6 .
+(6) Gains on the realisation of an entire herd on a farm on the cessation of a branch of the operation may be added to the gain and loss account under the rules in § 14-45 .
+@@ 36 § 14-45
+# Gain and loss account
+(1) The taxpayer shall keep a separate gain and loss account for each business and for each municipality to which the taxpayer is liable to tax and to which gains or losses subject to location-based taxation under § 3-3 shall be allocated.
+(2) The basis for the year's entry as income or costs is the balance from the previous year after entry as income or costs, plus gains on the realisation of operating assets in groups e to i in the income year, cf. § 14-44 third paragraph, and the part of the gain that shall not be entered directly as income under § 14-44 (4). Correspondingly, losses on the realisation of operating assets in groups e to i in the year shall be deducted from the balance. If the consideration has been entered directly as income, the remaining balance for the operating asset shall be deducted. The balance shall further be corrected by entries as income and deductions under § 14-47 . Gains in the form of a negative balance from balance group b are also added to the balance, cf. § 14-44 third paragraph second sentence.
+(3) Gains that have not been entered as income shall be added to, and losses deducted from, the balance in respect of operating assets as mentioned in § 14-53 .
+(4) If the balance is positive, at least 20 per cent of the balance shall be entered as income. If the balance is negative, up to 20 per cent shall be deducted.
+@@ 37 § 14-46
+# Entry of a negative balance as income
+For income years in which the balance in group a, c, d and j, determined pursuant to § 14-42 , is negative, a share at least corresponding to the maximum depreciation rate of the group shall be entered as income.
+@@ 38 § 14-47
+# Remaining balance
+(1) A basis for depreciation and a loss balance on a gain and loss account which at the end of the income year, before reduction by the year's deduction, are less than 30,000 kroner may be deducted in full in this year.
+(2) A negative balance in group a, c, d and j and a gain balance on a gain and loss account which at the end of the income year, before the year's entry as income, are less than 30,000 kroner shall be entered as income in full this year.
+@@ 39 § 14-48
+# Settlement on death or on the dissolution (liquidation) of a company
+(1) Before the administration of the estate of a deceased person under public administration is concluded, a negative balance in group a, c, d and j, and a gain balance on a gain and loss account, shall be entered as income. Correspondingly, a loss balance on a gain and loss account and a positive balance in group a, c, d and j where the associated operating asset has been realised shall be deducted. The first and second sentences do not apply in so far as tax positions as mentioned have been taken over by an heir under the rules in § 9-7 .
+(2) The first paragraph applies correspondingly on the complete liquidation of a limited liability company, a public limited liability company and another taxable company or entity, and on the dissolution of a company as mentioned in § 2-2 second paragraph. The first paragraph does not apply to a negative balance in group a, c, d and j or a gain balance on a gain and loss account on the liquidation under Norwegian company law of a company etc. that has previously moved out, cf. the Taxation Act § 10-71 first paragraph.
+(3) The first paragraph also applies correspondingly on the cessation of tax liability under the provisions of §§ 2-1 to 2-4 . If the cessation concerns a partner covered by § 2-2 second paragraph, entry as income and deduction shall be made with such a share as must be allocated to the partner according to the underlying legal relationship. Entry as income and deduction under the preceding sentence do not affect the basis for the assessment of general income under § 10-41 . The Ministry may issue regulations to supplement and implement this paragraph, including on set-off if tax liability arises again.
+(4) The third paragraph does not apply to a negative balance in group a, c, d and j, nor to a gain balance on a gain and loss account, when the taxpayer is or becomes domiciled in another state in the EEA, except for companies etc. that are or become domiciled in a low-tax country within the EEA and which after the move are not genuinely established and carrying on genuine economic activity there, on conditions corresponding to those laid down in § 10-64 letter b. The provisions of §§ 14-45 to 14-47 apply to the entry as income of a negative balance in group a, c, d and j and a gain balance on a gain and loss account after the move out. Security corresponding to the tax liability must be provided, in the form of a bank guarantee, a charge on securities or other adequate security, if at the time of the move or at a later time there is a genuine risk that the tax claim cannot be recovered. The requirement to provide security is laid down by the Directorate of Taxes. The decision on whether there is a genuine risk as mentioned in the third sentence is made with final effect by the Directorate of Taxes. If there is no longer a genuine risk as mentioned in the third sentence, the Directorate of Taxes shall, at the request of the taxpayer, decide that the provision of security is not required. If the requirement of adequate security is no longer met in a later income year, a negative balance in group a, c, d and j and a gain balance on a gain and loss account shall be entered as income in full this year. The third paragraph applies correspondingly to a taxpayer who has previously moved out and who becomes domiciled outside the EEA, and to companies etc. that are or become domiciled in a low-tax country within the EEA and are not genuinely established and carrying on genuine economic activity there, on conditions corresponding to those laid down in § 10-64 letter b.
+(5) The third paragraph does not apply on mergers and demergers as mentioned in § 11-11 first paragraph, except when one or more of the companies participating in the merger or demerger are domiciled outside the EEA, or domiciled in a low-tax country within the EEA and are not genuinely established and carrying on genuine economic activity there, on conditions corresponding to those laid down in § 10-64 letter b. The provisions of the fourth paragraph second to seventh sentences apply correspondingly.
+@@ 40 § 14-50
+# Depreciation of time-limited rights
+A time-limited right is depreciated by equal annual amounts over the lifetime of the operating asset. A higher annual depreciation deduction is given only if the fall in value clearly takes place more quickly.
+@@ 41 § 14-51
+# Depreciation of wind power plants
+Operating assets in wind power plants acquired from and including 19 June 2015 up to and including the income year 2021 are depreciated by equal annual amounts over five years, when work on the project was not begun before 19 June 2015. The same applies to internal grid installations and concrete foundations for wind power plants. The Ministry may issue regulations to supplement and implement the provision, including specifying which operating assets the provision shall apply to.
+@@ 42 § 14-52
+# Operating assets in mining enterprises
+In mining operations, depreciation is given at an appropriate percentage of the capital that has been invested in the enterprise, including what has been paid for the mineral deposit.
+In determining the depreciation percentage, account is taken of how long a period is assumed to pass before the deposit is exhausted.
+@@ 43 § 14-53
+# Gains and losses on the realisation etc. of operating assets that cannot be depreciated by the declining balance method
+Gains on the realisation and withdrawal of operating assets in an enterprise that cannot be depreciated by the declining balance method may be wholly or partly taken to income in the year of realisation. To the extent that the gain has not been entered as income, it is added to the gain and loss account under the rules in § 14-45 , unless otherwise provided by special statute or regulations. Losses on realisation are deducted in the gain and loss account. This paragraph does not cover securities, receivables or other financial assets.

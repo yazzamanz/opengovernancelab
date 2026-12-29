@@ -1,0 +1,734 @@
+@@ 0
+The undertaking/enterprise shall register any change in the information without delay.
+@@ 1
+The undertaking/enterprise is given the right to offer and carry out work connected with electrical installations and the repair of electrical equipment in Norway.
+@@ 2
+Regulations on electrical undertakings etc.
+@@ 3
+Statement of the enterprise's competent persons for the activity
+@@ 4
+Separate permit for storage and place of sale, Description of suitability
+@@ 5
+Permit to distribute (trade in) explosives
+@@ 6
+The form «Pharmacy operation» covers applications for a pharmacy licence and an operating licence, as well as other applications and notifications that are necessary to own and run a pharmacy.
+@@ 7
+Right to run a pharmacy
+@@ 8
+Details of the accident and the hazardous substance involved. Extent of injuries and damage.
+@@ 9
+accidents in enterprises where a hazardous substance is involved in the incident
+@@ 10
+Regulations on the handling of hazardous substances
+@@ 11
+Which hazardous substances are stored, quantity, installation unit, location on a map and contact information.
+@@ 12
+The target group is everyone who handles hazardous substances as defined in the regulations. Handling means any dealing with hazardous substances, such as manufacture, storage, treatment, transfer between containers, transport, loading, unloading, trade, conveyance and use.
+@@ 13
+The notification is only a registration of a storage arrangement.
+@@ 14
+Information about a consumer service that may pose an unacceptable risk of harm to consumers' health. Information about immediate measures that are necessary.
+@@ 15
+Anyone who owns or manages an enterprise that offers consumer services. Applies among others to businesses within Transport by cableways, funicular railways and ski lifts
+Other sports activities
+Tour operator activities
+Teaching in sport and recreation
+Adventure and experience activities
+Sports associations and clubs
+@@ 16
+If the owner or manager of an enterprise that offers a consumer service is, or is made, aware that the consumer service may pose an unacceptable risk of harm to consumers' health, this shall be reported to DSB on the form.
+@@ 17
+Does not apply to passenger vessels in regular scheduled service
+Does not apply to tourist vessels in cruise service
+@@ 18
+Port calls by vessels arriving from a foreign port
+@@ 19
+All ships arriving from abroad with a duty to report to Norwegian Customs
+@@ 20
+Does not apply to passenger vessels in regular scheduled service
+Does not apply to tourist vessels in cruise traffic
+@@ 21
+Port calls by vessels to/from a foreign port
+@@ 22
+Industries: Sea and coastal fishing, extraction of crude oil and natural gas, shipping and coastal traffic with passengers/goods.
+@@ 23
+When a new customer relationship is established.
+@@ 24
+Vessels to and from abroad with a duty to notify Norwegian Customs
+@@ 25
+Exporters and businesses that export goods
+@@ 26
+Import/export of goods
+@@ 27
+The questions concern the undertaking's handling of client funds.
+@@ 28
+Insurance broking undertakings and insurance agency undertakings that are registered in the Financial Supervisory Authority's Register of Enterprises.
+@@ 29
+Expected annual income
+@@ 30
+Self-employed persons and freelancers with a right to special benefits in the event of occupational injury who apply for admission to voluntary insurance.
+@@ 31
+In the event of occupational injury/occupational disease, special provisions of the National Insurance Act apply, which partly depart from conditions that
+are otherwise set for the right to benefits, and partly may give grounds for higher benefits than otherwise.
+@@ 32
+- Owner, or operator of the aircraft where relevant, and invoice recipient where relevant
+- Identification of the aircraft.
+- Emergency contact for use by the Joint Rescue Coordination Centre if the 406 MHz emergency beacon is activated.
+- Contact person for the application
+- Categories of radio equipment installed
+- Information on whether a temporary permit for use is wanted.
+@@ 33
+- certificate of registration from the Civil Aircraft Register if registration does not appear from the website of the Civil Aircraft Register.
+- for aircraft with a mode S transponder: Documentation that the equipment is programmed with the correct ICAO ID.
+- for aircraft with a 406 MHz emergency beacon: Documentation that the equipment is programmed with the correct ICAO ID and the correct protocol.
+@@ 34
+All enterprises that own or operate aircraft with radio equipment.
+@@ 35
+Before radio equipment is taken into use in an aircraft.
+@@ 36
+Permit to use radio equipment in Norwegian-registered aircraft.
+@@ 37
+- Contact information (telephone, mobile, email)
+- Invoice recipient with address
+- User of the emergency beacon with contact information
+- Reference to the applicant
+- Call sign of the emergency beacon on change of ownership
+- Number of emergency beacons the application concerns
+- Supplier of the emergency beacon
+- Type of equipment
+- Email of the programmer
+- Information on where the emergency beacon is to be used
+- Information on up to 3 emergency contacts with contact information
+@@ 38
+All enterprises that want one or more employees to use a personal emergency beacon.
+@@ 39
+Before a personal emergency beacon is taken into use.
+@@ 40
+Permit to use a personal emergency beacon in connection with first-time registration or change of ownership.
+@@ 41
+- Whether the submission of the form concerns termination or not.
+-On termination
+- Call sign
+- Email address for the receipt
+- On change of information (not termination)
+- Contact information (telephone, mobile, email)
+- Reference to the applicant
+- Invoice recipient with address
+- User of the emergency beacon with contact information
+- Call sign of the emergency beacon
+- Supplier of the emergency beacon
+- Type of equipment
+- Serial number
+- Information on where the emergency beacon is to be used and any other remarks
+- Information on up to 3 emergency contacts with contact information
+@@ 42
+Enterprises that have employees with a permit to use a personal emergency beacon, and that need to change information given in the application, including to terminate the permit.
+@@ 43
+When there is a need to change information given earlier in an application for a permit to use a personal emergency beacon.
+@@ 44
+An email is sent with updated information
+@@ 45
+Solvency II balance sheet, SCR and MCR, own funds and own funds coverage, as well as a number of other quantities
+@@ 46
+Life and non-life insurance undertakings
+@@ 47
+- Contact information (telephone number and email)
+- Invoice address
+- Invoice reference
+- General manager
+- Category of registration (supplier or radio dealer)
+- Contact person (name and telephone number)
+- Other information (if relevant)
+@@ 48
+All enterprises that produce or import and sell radio, telecommunications terminal and network equipment.
+@@ 49
+Before the enterprise starts importing radio, telecommunications terminal and network equipment, or selling radio equipment whose use requires an individual frequency permit
+@@ 50
+- For registration of a supplier: Permit to import radio, telecommunications terminal and network equipment even if the equipment does not comply with the rules in force.
+- For registration of a radio dealer: Permit to sell radio equipment whose use requires an individual frequency permit.
+@@ 51
+Regulations on the registration of telecommunications equipment etc.
+@@ 52
+six weeks after the end of the quarter
+@@ 53
+- Contact information (telephone number and email)
+- Invoice address
+- Invoice reference
+- General manager
+- Category of registration (supplier or radio dealer)
+- New contact person (name and telephone number)
+- Other information (if relevant)
+@@ 54
+Registered suppliers and radio dealers that need to change information about the registration.
+@@ 55
+As soon as there is a need to change registered information because it is no longer correct.
+@@ 56
+- Customer number
+- Contact information (Telephone number and email)
+- General manager
+- Registration number
+- Category of termination (supplier or radio dealer)
+- Desired date of termination
+@@ 57
+Registered suppliers and radio dealers that no longer need to be registered because the activity subject to registration has ceased.
+@@ 58
+None. One loses the rights that come with registration as a supplier or radio dealer.
+@@ 59
+Vessels to/from abroad with a duty to notify Norwegian Customs
+@@ 60
+Invoice and freight documents
+@@ 61
+Exporters (owners of goods) or their representatives
+@@ 62
+Export of goods
+@@ 63
+Importers that use declarants for customs clearance. Sole proprietorships that carry out customs clearance electronically themselves.
+@@ 64
+Customs clearance of goods
+@@ 65
+Importers that use declarants for customs clearance.
+@@ 66
+The return shall be submitted by those who wish to transit goods
+@@ 67
+Transit of goods across a border
+@@ 68
+The identity, reference number and status of the means of transport.
+@@ 69
+Used only in connection with the procedure in the event of system failure (emergency procedure) for the transit of goods. Shall be handed in when crossing a border (into a new contracting party) between the contracting parties to the Transit Convention
+@@ 70
+Crossing of a border with transport of goods under the transit system
+@@ 71
+Used as a general guarantee scheme for freight forwarders and transport companies (principals responsible for the procedure). The universal guarantee applies to ongoing transits and is used by principals that need a flexible guarantee scheme. The form is used as an application, and applies until notice of termination has been given.
+@@ 72
+Issue of a guarantee certificate
+@@ 73
+Applies to the provision of a guarantee for a single transit by a guarantor (bank, insurance company or the like). The form is used for single transits by carriers/principals and others who are not authorised to use the Universal Guarantee or Guarantee Waiver.
+@@ 74
+Overview of buildings and installations, plan drawing of livestock housing. Map with agricultural areas divided into fields, map showing outlying areas used for grazing, gathering of wild plants, or foraging areas for bees and the location of beehives, exemption from the Norwegian Food Safety Authority concerning the keeping of animals without access to livestock housing.
+@@ 75
+Enterprises certified by Debio that produce, pack, store, process and/or import organic products, as described in §5 of FOR-2017-03-18-355 Regulations on organic production and labelling of organic agricultural products, aquaculture products, foodstuffs and feed (the Organic Regulations)
+@@ 76
+Right to apply to SLF for production subsidies for organic primary producers Right to sell agricultural products as organic.Labelled Debio-approved
+@@ 77
+The Organic Regulations
+@@ 78
+Submitted in a fixed format described in an annex to the "Regulations on charges for the use of airports operated by Avinor AS".
+Data may also be submitted via the data service Avinor Daily Traffic Survey Service (https://xwiki.avinor.no/display/ADTS/Avinor+Daily+Traffic+Survey+Service).
+@@ 79
+Airlines that use Avinor's Airports shall submit the report, which contains all the company's flights with number of passengers, kg of freight and kg of mail.
+@@ 80
+- Customer number
+- Contact information (telephone number and email)
+- Invoice address
+- Invoice reference
+- General manager
+Choice of the purpose of the form:
+- New electronic communications network authorisation (ENA)
+- Change qualified person (ENA)
+- Conversion of authorisation
+- Exemption
+- New certificate of authorisation
+- Termination of authorisation
+Depending on the purpose of the form, a selection of this information is asked for:
+- Authorisation number
+- Authorisation category (ENA, TIA, KIA or RIA)
+- Does the enterprise have a valid authorisation? (Yes/No)
+- Qualified person (name, telephone number, email)
+- Contact person (name, telephone number, email)
+- Has documentation of education and practice been submitted earlier? (Yes/No)
+- If such documentation has not been submitted earlier: Annex 1, Annex 2, Annex 3
+- Date of termination
+- Other information
+@@ 81
+The qualified person shall document education and practice:
+- Education shall be documented with a copy of the diploma.
+- One year's relevant practice in electronic communications shall be documented with a reference from an employer or a self-declaration describing the relevant electronic communications practice and the approximate length of the practice.
+- Qualifications acquired in another EEA state are assessed in accordance with the provisions of the EEA Agreement on the recognition of professional qualifications, cf. Directive 2005/36/EC. For the assessment of education from other countries, see Nkom's website.
+@@ 82
+Enterprise that is responsible for the installation and maintenance of public and private electronic communications networks built with fibre-optic cable, coaxial or twisted-pair cable, radio or other technology.
+@@ 83
+Authorisation must be in place before an enterprise can install or maintain electronic communications networks.
+@@ 84
+Authorisation for the installation and maintenance of public and private electronic communications networks built with fibre-optic cable, coaxial or twisted-pair cable, radio or other technology.
+@@ 85
+MCR, SCR and other solvency information
+@@ 86
+Eight weeks after the quarter
+@@ 87
+8 weeks after the end of the quarter (in 2018)
+@@ 88
+The form is in two parts (RSR and SFCR) and for undertakings and groups
+@@ 89
+18 weeks in 2018
+@@ 90
+Misc. information on encumbered assets
+@@ 91
+Misc. data on encumbered assets
+@@ 92
+Pledging and maturity of balance sheet items.
+@@ 93
+About six weeks after the end of the quarter
+@@ 94
+Pledging and maturity of balance sheet items
+@@ 95
+Maturity structure, term, pricing, composition of the funding etc.
+@@ 96
+The approx. 30 largest report monthly, while the others report quarterly. Monthly reporting has a reporting deadline of 15 days, while the quarterly reports are submitted six weeks after the end of the quarter.
+@@ 97
+Maturity structure, term, pricing, composition of the funding etc.
+@@ 98
+Ten banks report monthly and 20 report quarterly. Monthly reporting has a deadline of 15 days, while quarterly has about six weeks
+@@ 99
+Liquidity reserve, incoming and outgoing payments.
+@@ 100
+About 15 days after the end of the month
+@@ 101
+About 15 days after the end of the month
+@@ 102
+Reporting of pay and bonuses
+@@ 103
+Everyone in the target group must submit the form, but only undertakings with employees who earn more than one million euros must fill in more than a yes/no question.
+@@ 104
+Pay and bonuses
+@@ 105
+Info on calculations in IRB models
+@@ 106
+exposures and losses on lending secured by immovable property
+@@ 107
+Only NUFs (Norwegian-registered foreign undertakings) of foreign credit institutions. Only those that have exposures and losses on lending secured by immovable property. The four large NUFs have their own reporting.
+@@ 108
+About six weeks after the end of the quarter. Holding companies report annually.
+@@ 109
+Reporting of legal structure for cross-sectoral groups
+@@ 110
+Groups that are cross-sectoral for banking and insurance., above given threshold values
+@@ 111
+Calculation of capital requirements and own funds
+@@ 112
+30 days for pension funds above 2 billion and 45 days for pension funds below 2 billion. Pension funds above 10 billion report quarterly, and the rest half-yearly
+@@ 113
+Financial soundness calculated according to CRD IV and Solvency II
+@@ 114
+Groups with both banking and insurance above a given threshold value
+@@ 115
+Reporting of significant internal transactions and risk concentrations for cross-sectoral financial groups
+@@ 116
+Contact details, name of main artist, email address, budget
+@@ 117
+Budget for the project, CVs of all participating professional performers, project description.
+@@ 118
+The target group is professional performing artists who live and work in Norway. Professional means that one has the performing profession as one's main occupation. Support is given only for freelance activity. Performing artist means musicians, singers, dancers, actors, conductors, stage directors.
+@@ 119
+Recordings that are supported must be released within the stated deadline or no later than 2 years after the date of the award. Project support is conditional on completion and reporting no later than 1 year after the award.
+@@ 120
+The deadlines are published on the fund's website and vary. 5-7 deadlines a year.
+@@ 121
+The applicant receives a deficit guarantee for carrying out the project applied for
+@@ 122
+The target group is those who apply for a tax deduction for research and development
+@@ 123
+Tax deduction for R&D projects
+@@ 124
+Applies only to those who apply for grants for research
+@@ 125
+Fixed deadline - date and time - given in the call for applications
+@@ 126
+Application for support for the costs of carrying out research projects
+@@ 127
+Information on the patient, occupation/employer at the time of exposure, diagnosis, recommendation on follow-up and administrative information on the reporting doctor.
+@@ 128
+Any doctor who through his or her work learns that an employee suffers from an occupational disease that is treated as equal to an occupational injury under the National Insurance Act § 13-4, or another disease that the doctor believes is due to the employee's work situation, shall give written notification of this to the Norwegian Labour Inspection Authority.
+@@ 129
+All diseases that the doctor believes are due to the patient's work situation shall be reported in writing to the Norwegian Labour Inspection Authority. It is the doctor who decides which cases ought to be reported. It is just as relevant to report musculoskeletal disorders and mental disorders as lung disease or cancer.
+The purpose is that doctors shall report on suspicion of a causal connection. The report does not mean that a final position has been taken on the causal connection, and requires no complete prior investigation.
+@@ 130
+Documentation that the approval criteria are met. This includes, among other things, documentation of competence, services and quality assurance.
+@@ 131
+The requirement of approval applies to occupational health service providers that offer services to enterprises which under the rules have a duty to be attached to an approved occupational health service.
+@@ 132
+Publicly approved occupational health services may lawfully offer services to enterprises that are required to be attached to an approved occupational health service.
+@@ 133
+Information on who is injured, the course of events and the place of the accident.
+@@ 134
+If an employee dies or is seriously injured in an occupational accident, the employer shall immediately and by the quickest means notify the Norwegian Labour Inspection Authority and the nearest police authority.
+@@ 135
+Occupational accident with serious personal injury or death.
+The employer has a duty to notify the Norwegian Labour Inspection Authority and the nearest police authority as soon as possible. This is done by telephone. Afterwards a written confirmation (report) shall be sent.
+@@ 136
+Regulations on organisation, management and participation
+@@ 137
+Name, date of birth, contact information, nationality, information on what the application concerns and documentation of training, and where relevant also experience.
+@@ 138
+Documentation of foreign certificate of competence and practice, if any.
+@@ 139
+To use your foreign certificate of competence for the use of forklift trucks, cranes and earth-moving machinery in Norway, you must apply to the Norwegian Labour Inspection Authority for permission.
+@@ 140
+The employee is given permission to use a foreign certificate of competence or certificate in Norway.
+@@ 141
+Regulations on the recognition of professional qualifications
+@@ 142
+Budget figures for the undertaking's turnover of package tours and/or linked travel arrangements in the high season, cf. the Package Travel Regulations § 2 and 3.
+@@ 143
+The form is used the first time when applying for membership of the Travel Guarantee Fund, then annually, cf. the Package Travel Regulations § 6, or because of an event, cf. the Package Travel Regulations § 5.
+@@ 144
+Flight Conditions for a Permit to Fly
+@@ 145
+Gift to an institution that conducts scientific research
+@@ 146
+Applies to entities that have money under management, or that carry on lending or loan brokering as a business.
+@@ 147
+Employers that place free housing (wholly or partly) at the disposal of employees
+@@ 148
+Procures housing for employees
+@@ 149
+Applies to taxable persons registered in the Value Added Tax Register.
+@@ 150
+The deadline for submitting the tax return is one month and ten days after the end of each taxation period or from the time the enterprise ceases. The deadline for the third ordinary taxation period is nevertheless 31 August.
+@@ 151
+Applies to taxable persons registered in the Value Added Tax Register.
+@@ 152
+For taxable persons in the primary industries that have the calendar year as their taxation period, the submission deadline is three months and ten days after the end of the taxation period.
+@@ 153
+Applies to entities liable to pay value added tax that are not registered in the Value Added Tax Register.
+@@ 154
+The deadline for submitting the tax return is one month and ten days after the end of each taxation period or from the time the enterprise ceases.
+@@ 155
+Applies to the organiser, lessor of the venue or artist (in connection with events with foreign artists)
+@@ 156
+3 weeks before a forthcoming event with a foreign artist
+@@ 157
+Payment of a fee to a foreign artist, 7 days after the artist tax has been withheld
+@@ 158
+Accounting, interest rate, maturity, deposits, statistics and supervisory information
+@@ 159
+30 days after the end of the quarter. Some also report monthly data. The deadline here is 15 days.
+@@ 160
+Breakdown by country etc. of balance sheet items
+@@ 161
+Reporting 30 days after the end of the quarter for those that report quarterly. Most entities report only annually. The deadline is the same
+@@ 162
+Grid companies with a trading licence
+@@ 163
+The companies have 6 weeks from the order to report until all data shall have been reported.
+@@ 164
+Applies to management companies for securities funds
+@@ 165
+Applies to all employers where the tax collector has ordered an attachment of earnings
+@@ 166
+Buyers of grain, rural mills and grain silos
+@@ 167
+The form is filled in on the realisation of shares and on taxable dividends
+@@ 168
+Applies to foreign employees Traders and public bodies that have given someone an assignment in the realm or on the Norwegian continental shelf and use foreign employees.
+@@ 169
+The reporting duty arises on the 5th/15th of the month after the work starts
+@@ 170
+Persons are assigned a registration number and tax deduction card. Reg. in the tax register
+@@ 171
+Applies to personal taxpayers who have shares or equity certificates
+@@ 172
+Applies to foreign companies Traders and public bodies that give someone assignments in the realm or on the Norwegian continental shelf.
+@@ 173
+The reporting deadline is the 5th / 15th of the month after an assignment starts
+@@ 174
+Basis for registration in ER
+@@ 175
+Employers, pension companies and others that shall submit employee and income information via a portal
+@@ 176
+Anyone who has rented real property that is not exclusively to serve his or her housing needs
+@@ 177
+Employers and pension companies and others that submit employee information and income information via system solutions
+@@ 178
+Applies to ferry companies with national road ferry operations.
+Submission takes place in the form of Excel files or other suitable formats.
+@@ 179
+Applies to ferry companies with national road ferry operations.
+Submission takes place in the form of Excel files or other suitable formats.
+@@ 180
+Pre-approved institutes shall submit information to the Norwegian Tax Administration on grants for scientific research or vocational training that give the donor a right to a deduction.
+@@ 181
+All clients in business that have bought services from self-employed persons without a fixed place of business in the income year are covered by the duty to provide information and shall report the invoiced amount, excl. VAT.
+@@ 182
+Intermediaries of taxi services shall submit information on licence holders attached to the enterprise.
+@@ 183
+Traders, tax-exempt companies, associations and institutions, public and municipal authorities that pay remuneration or fees to the author of an intellectual work for the use of the copyright itself
+@@ 184
+Life insurance companies, pension funds, banks, management companies for securities funds, investment firms etc. shall annually submit information to the Norwegian Tax Administration concerning individual pension schemes.
+@@ 185
+The banks' compliance with the Lending Regulations
+@@ 186
+23 banks and branches of foreign banks
+@@ 187
+Applies to ferry companies with national road ferry operations
+@@ 188
+Number of transactions and turnover with international payment cards in Norway and across national borders, broken down by types of payment
+@@ 189
+Operators (banks and finance companies) with a direct licence from a foreign international card company as "issuers"
+@@ 190
+20 working days after the end of the statistical period
+@@ 191
+Applies to ferry companies with national road ferry operations.
+Submission takes place in the form of Excel files or other suitable formats.
+@@ 192
+Applies to international transport of goods by road outside the EEA
+@@ 193
+Permit to carry out goods transport to/from/through countries outside the EEA
+@@ 194
+Permit for international goods transport to/from/through ECMT/CEMT
+@@ 195
+Goods transport for payment to/from/through CEMT countries
+@@ 196
+Document; police certificate for the firm and transport manager, professional qualifications, guarantees. Same requirements as for passenger transport
+@@ 197
+Applies to international goods transport by road
+@@ 198
+Right to international transport within the EEA
+@@ 199
+Police certificate for the firm, transport manager, general manager and chair of the board. Documentation from tax authorities, documentation of guarantee and documentation of professional qualifications
+@@ 200
+Applies to international bus transport by road
+@@ 201
+Right to international bus transport in the EEA
+@@ 202
+Enterprises that acquire, use or handle apparatus, machines, equipment etc. containing radiation sources in their activity, cf. § 13 of the Radiation Protection Regulations
+@@ 203
+Before acquisition of the radiation source.
+@@ 204
+Use of notifiable radiation sources in accordance with § 13 of the Radiation Protection Regulations. This registration does not give a right to carry out activities requiring approval in accordance with § 9 of the Radiation Protection Regulations.
+@@ 205
+Applies to firms/individuals that export military equipment
+@@ 206
+Applies to all firms/individuals that export goods subject to licence (according to the Ministry of Foreign Affairs' lists of goods)
+@@ 207
+Permit to export goods subject to licence
+@@ 208
+Classification specification. It shall as a minimum contain information on the classification levels for the following parts of the procurement:
+-Tender documents
+-The contract, contract terms and conclusion of the contract
+-Drawings and requirement specifications
+-Information on individual components, phases, stages in construction and assembly of individual components up to the final product
+-Other relevant data, including any text and performance data and
+the like.-The final result
+@@ 209
+Granting of supplier security clearance (for security-classified information)
+@@ 210
+Information on the financial year, group relationships, accounting rules etc.
+@@ 211
+Annual accounts, annual report (not mandatory for small undertakings, see the Accounting Act § 3-1), profit and loss account, balance sheet, notes, cash flow statement (does not apply to small undertakings, cf. the Accounting Act § 1-6), auditor's report (see the Auditors Act § 2.1 for exceptions) any sustainability report, the group's profit and loss account, the group's balance sheet, the group's notes if any, the group's cash flow statement and the group's auditor's report). If an exemption has been granted from the requirement that the annual accounts shall be in Norwegian (the Accounting Act § 3-4 third paragraph), the exemption shall be attached to the annual accounts every year. The same applies to an exemption from the duty to prepare separate consolidated accounts when the parent company is domiciled in a state other than an EEA state (the Accounting Act § 3-7 fourth paragraph). Exemption for both these matters is granted by the Directorate of Taxes.
+@@ 212
+Those with an accounting obligation have a duty to submit to the Register of Company Accounts. The form "annex to annual accounts" shall be used only by those that do not submit the accounts in Altinn. The duty to use Altinn does not apply to those with an accounting obligation that are undisclosed partnerships, or those with an accounting obligation that prepare their annual accounts in accordance with international accounting standards under the Accounting Act § 3-9, where the profit and loss account and balance sheet differ from the layouts under chapter 6 of the Accounting Act. These entities may submit the annual accounts by email. The accounts are then attached in a pdf format that is not directly editable, to the Register of Company Accounts. Entities that submit by email shall use the covering letter "annex to annual accounts".
+@@ 213
+Notes, annual report (not mandatory for small undertakings, see the Accounting Act § 3-1), auditor's report (see the Auditors Act § 2-1 for any exceptions), cash flow statement (not necessary for small undertakings, see the Accounting Act § 1-6) and any sustainability report.
+If an exemption has been granted from the requirement that the annual accounts shall be in Norwegian (the Accounting Act § 3-4 third paragraph), the exemption shall be attached to the annual accounts every year. The same applies to an exemption from the duty to prepare separate consolidated accounts when the parent company is domiciled in a state other than an EEA state (the Accounting Act § 3-7 fourth paragraph). Exemption for both these matters is granted by the Directorate of Taxes.
+@@ 214
+It is the form of organisation, the size of the enterprise or whether the entity is subject to supervision that decides whether there is an accounting obligation. See the Accounting Act § 1-2 for more information on the accounting obligation for each form of organisation. Where the accounting obligation depends on size limits, the accounting obligation arises when the limit has been exceeded two years in a row. For the accounting obligation to cease again, the entity must come below the limit two years in a row. Regardless of form of organisation, all those subject to supervision by the Financial Supervisory Authority have a full accounting obligation. This applies among others to auditors, accountants and estate agents. Others that by special provision, or pursuant to an Act, have an accounting obligation; this applies among others to student welfare organisations, rural commons, pharmacies, health trusts, private and independent schools.
+@@ 215
+Notes, cash flow statement, annual report, auditor's report and sustainability report.
+If an exemption has been granted from the requirement that the annual accounts shall be in Norwegian (the Accounting Act § 3-4 third paragraph), the exemption shall be attached to the annual accounts every year. The same applies to an exemption from the duty to prepare separate consolidated accounts when the parent company is domiciled in a state other than an EEA state (the Accounting Act § 3-7 fourth paragraph). Exemption for both these matters is granted by the Directorate of Taxes.
+@@ 216
+Regulations on annual accounts for non-life insurance undertakings
+@@ 217
+Notes, cash flow statement, annual report, auditor's report, sustainability report.
+If an exemption has been granted from the requirement that the annual accounts shall be in Norwegian (the Accounting Act § 3-4 third paragraph), the exemption shall be attached to the annual accounts every year. The same applies to an exemption from the duty to prepare separate consolidated accounts when the parent company is domiciled in a state other than an EEA state (the Accounting Act § 3-7 fourth paragraph). Exemption for both these matters is granted by the Directorate of Taxes.
+@@ 218
+Regulations on annual accounts for banks etc.
+@@ 219
+Regulations on annual accounts for life insurance undertakings
+@@ 220
+Notes, annual report, auditor's report (see the Auditors Act §2-1 for any exceptions), cash flow statement and sustainability report.
+If an exemption has been granted from the requirement that the annual accounts shall be in Norwegian (the Accounting Act § 3-4 third paragraph), the exemption shall be attached to the annual accounts every year. The same applies to an exemption from the duty to prepare separate consolidated accounts when the parent company is domiciled in a state other than an EEA state (the Accounting Act § 3-7 fourth paragraph). Exemption for both these matters is granted by the Directorate of Taxes.
+@@ 221
+Memorandum of association, necessary minutes, declarations, articles of association, partnership agreement/shipping partnership agreement.
+Documentation must be attached for certain information that is notified on new registration of an entity, changes of information on an entity already registered and deletion of a registered entity. The documentation requirement varies depending on the form of organisation and the information notified.
+@@ 222
+Applies to entities registered in the Register of Business Enterprises
+Entities that have a duty to register in the Register of Business Enterprises, the NAV Register of Employers and Employees, the Register of Foundations, the Value Added Tax Register, the Tax Register for taxpayers assessed in arrears or Statistics Norway's Register of Establishments and Enterprises
+@@ 223
+Rights that by law depend on registration
+@@ 224
+On deletion from the Central Coordinating Register for Legal Entities, documentation/minutes showing that the entity has ceased/been resolved wound up shall be attached. Applies to all forms of org., except sole proprietorships and individuals. On sale/transfer of the enterprise, a declaration from the buyer shall be attached. Minutes showing the notified information from the general meeting/partnership meeting with adopted approval of audited winding-up accounts, documentation that the creditors have been notified. All attachments shall be in Norwegian.
+@@ 225
+Deletion from the Central Coordinating Register for Legal Entities and all affiliated registers
+@@ 226
+Applies to sole proprietorships that trade in goods purchased for that purpose or that employ more than five permanent employees in their main occupation
+Entities that have a duty to register in the Register of Business Enterprises, the NAV Register of Employers and Employees, the Register of Foundations, the Value Added Tax Register, the Tax Register for taxpayers assessed in arrears or Statistics Norway's Register of Establishments and Enterprises
+@@ 227
+Establishment approval of private kindergartens
+@@ 228
+Concerns the approval of private kindergartens and does not require the municipality to have an open kindergarten.
+@@ 229
+Grants for open kindergartens
+@@ 230
+Concerns grants for private open kindergartens from and including the grant year 2027.
+@@ 231
+Special rules on the appeals body
+@@ 232
+The county governor is the appeals body for decisions made by the municipality or the county authority under
+@@ 233
+Appeal to the county governor
+@@ 234
+The county governor is the appeals body for the municipality's individual decisions on the choice of percentage rates
+@@ 235
+3 weeks from when you were told of the decision.
+@@ 236
+The time limit for appealing is 3 weeks from the time when notice of the decision reached the party concerned.
+@@ 237
+To the one who made the decision, not to the one who is to decide the appeal.
+@@ 238
+(the addressee, form and content of the appeal).
+@@ 239
+be submitted to the administrative body that made the decision
+@@ 240
+The municipality supervises that the kindergartens are run in accordance with this Act with regulations and with the limits set for the approvals, with the exception of the provisions of chapter V with regulations.
+@@ 241
+The county governor supervises the lawfulness of the municipality's and the county authority's fulfilment of the duties they have under §§ 10 , 11 and 53 and chapters IV , VI and VII with regulations, and the duty to have internal control under the Local Government Act § 25-1 .
+@@ 242
+The county governor may in special cases supervise that the kindergartens are run in accordance with this Act with regulations, with the exception of the provisions of chapter V with regulations.
+@@ 243
+The Norwegian Directorate for Education and Training supervises that the private kindergartens are run in accordance with the provisions of § 20 second paragraph second sentence , chapter V with regulations and § 9 on internal control to ensure that these requirements are followed.
+@@ 244
+Health-promoting and preventive work
+@@ 245
+The Health and Care Services Act – hol
+@@ 246
+Says that the service shall work for activity measures, but does not mention daytime exercise or people outside working life.
+@@ 247
+Physical activity is mentioned as a possible measure, but the municipality itself chooses which services it provides.
+@@ 248
+may appeal to the county governor
+@@ 249
+4 weeks from when you learned or should have learned enough to appeal.
+@@ 250
+Time limit for appeals
+@@ 251
+The time limit for an appeal under § 7-2 is four weeks after the person concerned gained or should have gained sufficient knowledge to bring an appeal.
+@@ 252
+To the one who made the decision.
+@@ 253
+The appeal is sent to the one who has made the individual decision or the determination.
+@@ 254
+The county governor decides appeals against decisions made by the municipality or the municipal chief medical officer under this chapter.
+@@ 255
+The county governor shall supervise the lawfulness of the municipality's fulfilment of duties imposed in chapters 3 to 10 and §§ 11-2 , 11-3 and 11-4 .
+@@ 256
+The municipality shall supervise activities and property covered by chapter 3, and in that connection make necessary individual decisions under the same chapter.
+@@ 257
+The county governor shall supervise the lawfulness of the municipality's and the county authority's fulfilment of duties imposed in or pursuant to §§ 4 to 7 d , 20 to 21 a and 29 of this Act and the Local Government Act § 25-1 .
+@@ 258
+The Norwegian Board of Health Supervision has the overall professional supervision of this Act in accordance with § 31, and shall exercise authority in accordance with what is laid down in Acts and regulations.
+@@ 259
+Notification bodies – Who shall be notified
+@@ 260
+Regulations on notification of acute pollution etc.
+@@ 261
+Says whom you shall notify in the event of a discharge on land, not who carries out the response.
+@@ 262
+Concerns the duty to notify, not the response.
+@@ 263
+Concerns the response when the party responsible does not do enough itself.
+@@ 264
+(municipal and state emergency preparedness)
+@@ 265
+Concerns preparedness for smaller incidents; the state is responsible for the larger ones.
+@@ 266
+The municipal council, or an appeals board it has elected. If the decision was made by the municipal council itself, the appeal goes to the county governor.
+@@ 267
+(relationship to the Public Administration Act and the Services Act)
+@@ 268
+For decisions made by the municipality, the Public Administration Act § 28 second paragraph applies
+@@ 269
+The municipal council or a municipal appeals board is the appeals body for individual decisions made by the municipality directly pursuant to the Pollution Control Act , cf. the Public Administration Act § 28 second paragraph first sentence . The county governor is the appeals body for decisions made by the municipal council.
+@@ 270
+The county governor may supervise the lawfulness of the municipality's fulfilment of duties imposed in or pursuant to §§ 9 , 22 , 23 , 24 , 26 , 29 , 30 , 31 , 32 a , 33 , 34 , 35 , 37 , 43 , 44 , 46 , 47 , 48 and 82 and the municipality's internal control under the Local Government Act § 25-1 connected with these duties.
+@@ 271
+Emergency decision on assistance measures if a child is without care
+@@ 272
+Emergency decision on a care order
+@@ 273
+Decision on a temporary prohibition on moving
+@@ 274
+Emergency decision on a stay in a child welfare institution
+@@ 275
+Emergency decision on a stay in an institution when there is a danger of human trafficking
+@@ 276
+Emergency decision on a prohibition on leaving the country
+@@ 277
+The Child Welfare and Health Board.
+@@ 278
+Appeal against emergency decisions and decisions on a temporary prohibition on moving
+@@ 279
+The private parties may appeal against emergency decisions under § 4-2 first and second paragraphs , §§ 4-4 , 4-5 and 4-6 , decisions on a temporary prohibition on moving under § 4-3
+@@ 280
+Directly to the Board.
+@@ 281
+The appeal is submitted directly to the Board.
+@@ 282
+Appeal to the county governor against decisions of the child welfare service and of the Agency for Children, Youth and Family Affairs
+@@ 283
+The decisions of the child welfare service may be appealed against to the county governor.
+@@ 284
+The Child Welfare and Health Board
+@@ 285
+The Ministry shall supervise the adoption placement activity of organisations that are granted a licence.
+@@ 286
+The municipality where the foster home is located is responsible for supervising the child's situation in the foster home.
+@@ 287
+The municipality shall supervise each individual child in the foster home from when the child has moved in until the child reaches the age of 18.
+@@ 288
+The Norwegian Board of Health Supervision has the overall professional supervision of child welfare activities in the individual municipalities and of child welfare institutions, centres for parents and children and care centres for unaccompanied minor asylum seekers, and of other state services and measures under this Act.
+@@ 289
+The Norwegian Board of Health Supervision may supervise the lawfulness of the fulfilment of duties under this Act and regulations under the Act.
+@@ 290
+The county governor shall supervise the lawfulness of the municipality's fulfilment of duties under chapters 1 to 15 of this Act and duties under the Local Government Act § 25-1 .
+@@ 291
+The county governor shall supervise that child welfare institutions, centres for parents and children and care centres for unaccompanied minor asylum seekers are run in accordance with this Act and regulations under the Act.
+@@ 292
+The county governor shall also supervise the lawfulness of other state services and measures under this Act.
+@@ 293
+Children who need augmentative and alternative communication (AAC)
+@@ 294
+The municipal council or the county council, or an appeals board they have elected. If the decision was made by the municipal council or the county council itself, it is the Ministry.
+@@ 295
+(decisions that may be appealed against, appeals body).
+@@ 296
+For individual decisions made by an administrative body established pursuant to the Act on municipalities and county authorities, the appeals body is the municipal council or the county council, or, as these decide, the municipal executive board or the county executive board or one or more special appeals boards appointed by the municipal council or the county council.
+@@ 297
+The Ministry is nevertheless the appeals body when the decision has been made by the municipal council or the county council
+@@ 298
+Augmentative and alternative communication (AAC)
+@@ 299
+The Act says the Ministry, but the Ministry has passed the task on to the Norwegian Directorate for Education and Training. In some cases the Norwegian Directorate for Education and Training has passed it on to the county governor. The letter with the decision shall say who decides your appeal.
+@@ 300
+Appeals body for individual decisions
+@@ 301
+The Ministry is the appeals body for individual decisions under the Education Act.
+@@ 302
+The Norwegian Directorate for Education and Training: Who are the appeals bodies for individual decisions?
+@@ 303
+The Ministry has delegated the responsibility for dealing with appeals to the Norwegian Directorate for Education and Training. Udir has in some cases delegated the responsibility further to the county governor.
+@@ 304
+The municipality shall provide lodging and supervise pupils in lodgings.
+@@ 305
+The municipality shall supervise adult participants in lodgings if needed.
+@@ 306
+The municipality shall supervise that the private primary and lower secondary education in the home meets the requirements in the second paragraph.
+@@ 307
+The Ministry supervises private schools, cf. § 29-2 second paragraph.
+@@ 308
+The county governor may supervise that the municipalities and the county authorities fulfil duties imposed on them in §§ 1-4 to 1-6 , §§ 2-1 to 2-6 , chapters 3 to 4 , § 5-1 , §§ 5-3 to 5-9 , chapter 6 , §§ 7-1 to 7-9 , § 8-2 , chapter 9 , §§ 10-1 to 10-8 , §§ 11-1 to 11-13 , §§ 12-2 to 12-5 , § 12-7 , chapters 13 to 16 , §§ 17-1 to 17-11 , chapters 18-21, § 22-2 , § 22-5 , § 23-2 , chapters 24 to 25 , § 26-1 , ch
+@@ 309
+The Ministry may supervise duties other than those imposed on the municipalities and the county authorities in the Act and in regulations issued pursuant to the Act.
+@@ 310
+Individually adapted education
+@@ 311
+Concerns individually adapted education in general and does not mention education in a place other than the school.
+@@ 312
+Decision on individually adapted education and requirement of an expert assessment
+@@ 313
+Allows the education to be organised differently after an expert assessment and a decision, but does not mention education in a place other than the school.
+@@ 314
+The county governor, who may only assess whether the decision is lawful.
+@@ 315
+Appeals and legal action on the validity of decisions in appeal cases
+@@ 316
+The municipality's individual decisions under § 1-8 and chs. 3 , 4 and 7 may be appealed against to the county governor.

@@ -1,0 +1,858 @@
+@@ 0
+For offshore petroleum activities, however, § 49 no. 2 of these Regulations does not apply, cf. the Facilities Regulations § 75 second paragraph.
+@@ 1
+The rule refers to § 49 no. 2 of «these Regulations». The reference is probably from the earlier regulations on personal protective equipment. The current regulations on personal protective equipment have no § 49. Nor does the Facilities Regulations § 75 have a second paragraph.
+@@ 2
+It is not possible to see which rule is not to apply offshore.
+@@ 3
+The Ministry should consider whether the reference should be to § 2 second paragraph of the current regulations on personal protective equipment (22 June 2018 no. 1019), or whether the sentence should be removed.
+@@ 4
+§ 15-2 second paragraph second sentence of these Regulations applies correspondingly.
+@@ 5
+§ 15-2 has no second paragraph. The section has only one paragraph.
+@@ 6
+Pension undertakings cannot see which rule is also to apply to them.
+@@ 7
+The Ministry must decide which rule is to apply correspondingly.
+@@ 8
+Decision on delegation of authority from the Ministry of Finance to the Financial Supervisory Authority
+@@ 9
+§ 11-13 fourth paragraph: Exception from the duty of confidentiality towards another regulated market
+@@ 10
+The Securities Trading Act § 11-13 has no fourth paragraph. The section has only three paragraphs.
+@@ 11
+It is unclear what authority the Financial Supervisory Authority has been given.
+@@ 12
+The Ministry must decide under which provision the Financial Supervisory Authority is to have authority.
+@@ 13
+Regulations on benefits for residents of asylum reception centres
+@@ 14
+the rate of the benefit for learning materials for a single mother or father under the National Insurance Act § 15-11
+@@ 15
+The benefit for learning materials shall be as large as the rate under the National Insurance Act § 15-11. That section has been repealed.
+@@ 16
+There is no longer any rate in § 15-11 that shows how much the resident can get.
+@@ 17
+The Ministry must decide which rate is now to apply to learning materials.
+@@ 18
+Regulations on production grants for news and current affairs media
+@@ 19
+The Norwegian Media Authority may not grant exemptions from § 1, § 2, § 5 first paragraph letters a to c, § 8 second and third paragraphs
+@@ 20
+§ 8 has no third paragraph. The section has only two paragraphs.
+@@ 21
+It is unclear whether the Norwegian Media Authority can grant exemptions from the limit for the number of subscriptions in § 8 first paragraph.
+@@ 22
+The Ministry must decide which parts of § 8 no exemption can be granted from.
+@@ 23
+an undertaking covered by the Insurance Contracts Act § 1-3 second paragraph letter a
+@@ 24
+The section refers to letter a and, further down, letter c of the Insurance Contracts Act § 1-3 second paragraph. That paragraph no longer has any letters.
+@@ 25
+The Act no longer says clearly which undertakings and insurance policies can freely choose which country's law is to apply.
+@@ 26
+The Ministry must decide which undertakings and risks are meant, for example by referring to the rules on large risks.
+@@ 27
+27, 30 fifth and sixth paragraphs, 31 second paragraph second sentence
+@@ 28
+The rule refers to § 30 fifth and sixth paragraphs. § 30 has only five paragraphs today. The two paragraphs under which the Governor of Svalbard can grant a permit or an exemption are the fourth and fifth paragraphs.
+@@ 29
+It becomes unclear whether a person who breaches the conditions of a permit under § 30 fourth paragraph can be given an administrative fine.
+@@ 30
+Probably § 30 fourth and fifth paragraphs are meant.
+@@ 31
+30 fifth and sixth paragraphs
+@@ 32
+30 fourth and fifth paragraphs
+@@ 33
+may not exceed three months in the course of a period of six months
+@@ 34
+The Act counts the length of stay in months. The Regulations, which refer to the same paragraph, say 90 days in the course of any period of 180 days.
+@@ 35
+Three months can be 92 days. A person who follows the Act may stay too long.
+@@ 36
+Use the same limit in the Act as in the Regulations: 90 days in the course of any period of 180 days.
+@@ 37
+three months in the course of a period of six months
+@@ 38
+90 days in the course of any period of 180 days
+@@ 39
+The degree of disability is calculated under the Company Pensions Act § 6-2.
+@@ 40
+The Company Pensions Act § 6-2 has been repealed.
+@@ 41
+The Act no longer says how the degree of disability is to be calculated.
+@@ 42
+Probably the rules on the degree of disability in the Occupational Pensions Act § 8-4 are now meant. The Ministry must confirm this.
+@@ 43
+Circular H-5/18: Civil protection in planning and the processing of building applications
+@@ 44
+2.13 Exemption from a plan, page 15 of the PDF
+@@ 45
+The municipality «should» not grant an exemption where a «directly affected central government or regional authority» has given a negative opinion on the application for exemption, cf. § 19-2 fourth paragraph.
+@@ 46
+The circular refers to a rule in the Planning and Building Act § 19-2 fourth paragraph on a negative opinion from a central government or regional authority. That rule is no longer in the section. The fourth paragraph now deals with regulations on exemptions and time limits.
+@@ 47
+A municipality that follows the circular gives weight to a rule that has been taken out of the Act.
+@@ 48
+Remove the sentence, or write that national and regional interests under § 19-2 second paragraph cannot be significantly set aside.
+@@ 49
+Circular H-6/18: Acts and guidelines for planning and resource use in coastal sea areas
+@@ 50
+2.2 Measures and land-use plans that affect traffic and navigability at sea, page 19 of the PDF
+@@ 51
+Municipalities are responsible for ensuring safety and navigability in ports and in the municipality's sea areas, with the exception of main and secondary fairways where the State has the administrative responsibility, cf. the Harbours and Waters Act § 7.
+@@ 52
+The circular says that the municipality is responsible for safety and navigability under § 7 of the Harbours and Waters Act. In the current Act, § 7 is about the Ministry regulating traffic. The municipality's responsibility is set out in § 6 and is narrower: icebreaking and removing objects.
+@@ 53
+The municipality may believe that it has a greater responsibility than the Act gives it, and does not find the rule where the circular points.
+@@ 54
+Refer to § 6, and describe the responsibility as the Act does: necessary icebreaking and removal of objects that obstruct maritime transport or are a danger to traffic.
+@@ 55
+cf. the Harbours and Waters Act § 7
+@@ 56
+cf. the Harbours and Waters Act § 6
+@@ 57
+8 The Energy Act and the Offshore Energy Act, page 41 of the PDF
+@@ 58
+The requirement of the Planning and Building Act for a zoning plan for the implementation of major building and construction projects that may have significant effects on the environment and society does not apply to wind power plants or other installations for the production of energy that require a licence under the Energy Act, the Water Resources Act or the Watercourse Regulation Act, cf. the Planning and Building Act § 12-1 third paragraph last sentence.
+@@ 59
+The circular says that wind power plants are exempt from the requirement for a zoning plan. The Act now says that onshore wind power plants that require a licence shall have an area zoning plan.
+@@ 60
+A municipality that follows the circular may believe that an onshore wind power plant does not need a plan.
+@@ 61
+Write that the exception does not apply to onshore wind power plants that require a licence, which shall have an area zoning plan under § 12-1 third paragraph.
+@@ 62
+Key provisions, page 55 of the PDF
+@@ 63
+Section 32 lays down a duty for owners and operators of ports that are open to general traffic to receive vessels.
+@@ 64
+The duty to receive vessels is in § 27 of the current Harbours and Waters Act, not in § 32. § 32 deals with the management of capital in ports owned by the municipality.
+@@ 65
+The reader is sent to the wrong section for a duty that port owners have.
+@@ 66
+Circular M-1/2021: Concession, price control and residence obligation
+@@ 67
+5.2.11 Price control on the acquisition of agricultural property, § 9 a, page 40 of the PDF
+@@ 68
+When deciding an application for a concession for the acquisition of built-up property with more than 35 decares of fully cultivated and surface-cultivated land that is to be used for agricultural purposes, particular weight shall, in addition to the factors mentioned in § 9, be given to whether the agreed price serves ”a socially justifiable price development”, see § 9 a first paragraph first sentence.
+@@ 69
+The point describes only the limit of 35 decares of cultivated land for price control on built-up property. Since 1 July 2025 the Act also has a limit of 500 decares of productive forest. The circular says on the same page that price control has been reintroduced for forest properties and that the changes have not been incorporated, but does not state the limit here.
+@@ 70
+A municipality that follows the circular may overlook price control for forest properties.
+@@ 71
+Include that price control also applies to built-up property with more than 500 decares of productive forest.
+@@ 72
+5.2.11 Price control on the acquisition of agricultural property, § 9 a, page 41 of the PDF
+@@ 73
+On the acquisition of a built-up property where the agricultural area consists solely of enclosed pasture, or where the area of the property consists of forest or other outlying land, price control shall be omitted regardless of the size of the property.
+@@ 74
+The circular says that there is to be no price control on built-up forest property, whatever its size. The Act says the opposite when the property has more than 500 decares of productive forest. The circular says on page 40 that the amendment to the Act from 1 July 2025 has not been incorporated.
+@@ 75
+A municipality that reads only this sentence may fail to carry out a check that the Act requires.
+@@ 76
+Write that price control only falls away when the property has neither more than 35 decares of cultivated land nor more than 500 decares of productive forest.
+@@ 77
+Circular T-1/96: On the Act on motor traffic on uncultivated land and in watercourses of 10 June 1977 no. 82
+@@ 78
+7.3.3 Common rules for permits, § 7
+@@ 79
+The last paragraph of the section lays down that the municipality shall send a statement of the exemption cases to the county governor twice a year, more precisely on 30 June and 31 December.
+@@ 80
+The circular says that the municipality shall send a statement to the county governor twice a year, on 30 June and 31 December. The Regulations do not have those dates and do not mention the county governor as recipient. They say that the Ministry decides how reporting is to be done.
+@@ 81
+The municipality is given deadlines and a recipient that the Regulations no longer lay down.
+@@ 82
+Remove the dates and the recipient, and write how reporting is to be done today.
+@@ 83
+The municipality's final proposal shall state the reasons for it and be sent to the county governor, who may establish the trails.
+@@ 84
+The circular says that the municipality shall send proposals for snowmobile trails to the county governor, who establishes them. Now the municipality establishes the trails itself, in regulations, under § 4 a.
+@@ 85
+The procedure in the circular no longer exists. The whole of chapter 7.6.1 is based on the old system.
+@@ 86
+Rewrite chapter 7.6.1 in line with the Motor Traffic Act § 4 a and the Regulations § 4 a, or withdraw the chapter.
+@@ 87
+Driving in connection with outlying land industries for permanent residents, § 5 first paragraph letter d
+@@ 88
+The term outlying land industry must be interpreted restrictively, so that secondary income, such as trips transporting tourists etc., will not come under the provision.
+@@ 89
+The circular says that transport for tourists does not count as an outlying land industry. The Regulations § 5 a now say that the tourism and travel industry is an outlying land industry, and that the municipality may permit transport of materials and equipment.
+@@ 90
+A municipality that follows the circular may refuse applications that it is now allowed to grant.
+@@ 91
+Rewrite the passage in line with § 5 a: transport of materials and equipment may be permitted, also for tourism businesses registered in the Central Coordinating Register for Legal Entities.
+@@ 92
+Circular T-3/07: On the Act on outdoor recreation of 28 June 1957 no. 16
+@@ 93
+8.3 Measures to make access easier
+@@ 94
+When routes are marked, the landowner or user shall also be notified in good time beforehand, so that any disagreement about how the marking is to be done can be decided by the Directorate, cf. § 35 last paragraph.
+@@ 95
+The circular says that the Directorate decides disagreements about marking. The Act now says that the municipality decides them.
+@@ 96
+Owners and municipalities are told the wrong place to take the matter.
+@@ 97
+Write that the municipality decides the disagreement, and that the Ministry does so when the route affects several municipalities.
+@@ 98
+decided by the Directorate
+@@ 99
+decided by the municipality
+@@ 100
+9.3 Rules on case processing
+@@ 101
+The municipality's decision shall be confirmed by the county governor.
+@@ 102
+The circular says that the municipality's decision shall be confirmed by the county governor. The Act no longer requires this. The municipality announces the decision immediately, and it can be brought before the Ministry.
+@@ 103
+The municipality may wait for an approval it does not need.
+@@ 104
+Remove the requirement for confirmation, and describe the procedure in § 24.
+@@ 105
+Regulations to the Social Services Act
+@@ 106
+not exceed an expenditure ceiling of NOK 165 per month
+@@ 107
+Two sets of regulations each set their own ceiling for what home help can cost when the income is below 2 G. Here it says NOK 165 a month; in the User Charges Regulations from 2011 it says NOK 245.
+@@ 108
+The municipality and the person receiving help can read two different amounts for the same ceiling.
+@@ 109
+It is probably the amount in the User Charges Regulations § 10 that applies. The Ministry must decide whether § 8-4 should be repealed.
+@@ 110
+professional clients as defined in the Securities Regulations § 10-2 and § 10-4, the Securities Trading Act § 9-11 first paragraph no. 7 and § 10-11 fourth paragraph apply
+@@ 111
+All the references are out of date. Who is a professional client is now set out in the Securities Trading Act § 10-6, and the places in § 9-11 and § 10-11 no longer exist.
+@@ 112
+A person who is to sell special funds to ordinary clients cannot find the rules that are to be followed.
+@@ 113
+Probably the Securities Trading Act § 10-6 is meant for professional clients. The Ministry must decide which sales rules are to apply.
+@@ 114
+these Regulations § 2 second paragraph, § 4 and § 5 or individual decisions
+@@ 115
+The sections were given new numbers in 2016, but the references were not corrected. § 2 has no second paragraph, and § 4 and § 5 are no longer the same rules.
+@@ 116
+It is unclear which breaches can lead to a fine.
+@@ 117
+Probably § 3 second paragraph, § 5 and § 6 are meant.
+@@ 118
+§ 2 second paragraph, § 4 and § 5
+@@ 119
+§ 3 second paragraph, § 5 and § 6
+@@ 120
+and in these Regulations § 2 second paragraph, § 4 and § 5 or individual decisions
+@@ 121
+It is unclear which breaches can lead to a coercive fine.
+@@ 122
+For vehicles as mentioned in § 1 second paragraph, the driver and the owner or the hirer-out are jointly and severally liable for the charge.
+@@ 123
+The rule on small electric vehicles has been taken out of § 1 second paragraph and is now in § 2 second paragraph. The reference was not corrected, and the same applies to «§ 2, first paragraph, last sentence» in the next paragraph.
+@@ 124
+It is unclear when both the driver and the hirer-out must pay the charge.
+@@ 125
+Regulations on administrative fines under the Salmon and Freshwater Fish Act
+@@ 126
+cf. Regulations of 25 February 2003 no. 256 on the duty to submit returns and on gear permitted for use in fishing for anadromous salmonids § 11
+@@ 127
+The fine is linked to a prohibition in a section that has been repealed.
+@@ 128
+This may raise doubt about whether there is a legal basis for imposing an administrative fine for breach of the prohibition as it now stands in the Regulations from 2026.
+@@ 129
+The reference should probably be to Regulations of 18 May 2026 no. 859 § 13. It mentions bag nets and salmon seines (lakseverp), not all fixed gear, so the Ministry must look at the wording at the same time.
+@@ 130
+The exceptions in the third paragraph letters d and f do not apply if a seller who is not a consumer provides credit
+@@ 131
+The fourth paragraph refers to letters d and f. After 1 July 2026 the exception for a person who gives credit as a seller is in letter e, while letter d concerns loans to an affiliated company. Letter f is still correct: it concerns financing in individual cases.
+@@ 132
+The restriction on the sale of a home in a housing cooperative applies to the wrong exception.
+@@ 133
+Letter d should probably become letter e. The exception for finance agents and financial advisers has fallen out of the list in the third paragraph by mistake. The Ministry must correct the list at the same time, because the letters may move again.
+@@ 134
+letters d and f
+@@ 135
+letters e and f
+@@ 136
+Coordinated register notification, main form (form ZX in the Register of Reporting Obligations)
+@@ 137
+Act on the Central Coordinating Register for Legal Entities, §4, LOV-1994-06-03-15
+@@ 138
+The form gives the Central Coordinating Register for Legal Entities Act from 1994, § 4, as its legal basis. That Act was repealed on 1 January 2026, and the Central Coordinating Register for Legal Entities Act from 2025 now applies. The new Act has no § 4.
+@@ 139
+A person who wants to know why the information is required is sent to an Act that no longer applies.
+@@ 140
+Change to the Central Coordinating Register for Legal Entities Act from 2025 (LOV-2025-06-20-105) and state the section of the new Act that corresponds to the old § 4. The Brønnøysund Register Centre must find the right section itself.
+@@ 141
+Act on the registration of business enterprises, §§ 2-1 and 4-1, LOV-1985-06-21-78
+@@ 142
+The form gives the Business Enterprises Register Act from 1985 as its legal basis. That Act was repealed on 1 January 2026, and the Business Enterprises Register Act from 2025 now applies.
+@@ 143
+Change to the Business Enterprises Register Act from 2025 (LOV-2025-06-20-106). There the duty to register is in § 2-1 and notification of new registration in § 4-1. The Brønnøysund Register Centre should confirm that these are the sections the form is based on, and correct the name of the Act.
+@@ 144
+Act on population registration, LOV-1970-01-16-1
+@@ 145
+The form gives the Population Register Act from 1970 as its legal basis. That Act has been repealed, and the Population Register Act from 2016 now applies.
+@@ 146
+Change to LOV-2016-12-09-88.
+@@ 147
+Act of 17 July 1998 no. 61 on primary and secondary education and training (the Education Act) § 4-1
+@@ 148
+The Act from 1998 has been repealed. Who is an apprentice and a training candidate is now set out in the Education Act from 2023, § 7-1.
+@@ 149
+A person who runs sales or catering does not find the rule on which young people can take part in the work as part of their training.
+@@ 150
+Refer to the Education Act from 2023, § 7-1.
+@@ 151
+Act of 9 June 2023 no. 30 on primary and lower secondary education and upper secondary education and training (the Education Act) § 7-1
+@@ 152
+Regulations on the duty to provide information, Svalbard
+@@ 153
+Act of 21 June 2021 no. 32 on official statistics and Statistics Norway § 11
+@@ 154
+The year is wrong. The Statistics Act is from 2019, not 2021.
+@@ 155
+A person who looks up the date does not find the Act.
+@@ 156
+Correct the year to 2019.
+@@ 157
+of compulsory school age under Act of 17 July 1998 no. 61 on primary and secondary education and training
+@@ 158
+The Act from 1998 has been repealed. The duty to attend primary and lower secondary education is now in the Education Act from 2023, § 2-2.
+@@ 159
+The employer does not find the rule that decides whether a child is of compulsory school age.
+@@ 160
+Refer to the Education Act from 2023, § 2-2.
+@@ 161
+Act of 17 July 1998 no. 61 on primary and secondary education and training
+@@ 162
+Act of 9 June 2023 no. 30 on primary and lower secondary education and upper secondary education and training § 2-2
+@@ 163
+Regulations on real-time road and traffic information services
+@@ 164
+The point in the EEA Agreement is given as 17kg, but it is 17ki.
+@@ 165
+A person who looks up the point in the EEA Agreement comes to the wrong place.
+@@ 166
+Correct «17kg» to «17ki».
+@@ 167
+Regulations on the recording and other use of information about certain specified seabed conditions
+@@ 168
+Regulations of 9 May 2014 no. 1157 on navigation and navigational aids for ships and mobile offshore units
+@@ 169
+The date is wrong. The Regulations are from 5 September 2014.
+@@ 170
+A person who looks up the date does not find the Regulations.
+@@ 171
+Correct the date to 5 September 2014.
+@@ 172
+Regulations for the degree of philosophiae doctor (PhD) at the Norwegian University of Life Sciences
+@@ 173
+At the same time, Regulations of 1 July 2020 for the degree of philosophiae doctor (PhD) are repealed
+@@ 174
+The date is wrong. The old Regulations are from 30 January 2020 and have number 1471. They began to apply on 1 July 2020.
+@@ 175
+The date of the Regulations to be repealed is wrong. The meaning is probably clear nevertheless.
+@@ 176
+Write «Regulations of 30 January 2020 no. 1471».
+@@ 177
+Regulations of 1 July 2020
+@@ 178
+Regulations of 30 January 2020 no. 1471
+@@ 179
+PhD education under Regulations of 1 July 2020 for the degree of philosophiae doctor (PhD)
+@@ 180
+A student who wants to use rights from the old Regulations does not find them under the date given.
+@@ 181
+Regulations on higher vocational education at Norges grønne fagskole – Vea
+@@ 182
+Norges grønne fagskole Vea of 1 August 2024
+@@ 183
+The date is wrong. The old Regulations are from 12 June 2024 and have number 1347.
+@@ 184
+Write «of 12 June 2024 no. 1347».
+@@ 185
+of 1 August 2024
+@@ 186
+of 12 June 2024 no. 1347
+@@ 187
+the special committee of the Odelsting established by § 75 f of the Constitution
+@@ 188
+The instructions refer to a committee of the Odelsting, but the Odelsting no longer exists.
+@@ 189
+The person who is to send the records is given a recipient that does not exist.
+@@ 190
+Probably the Storting is meant. The Ministry must decide who the records are to be sent to today.
+@@ 191
+shall have a temporary appointment under the Civil Service Act
+@@ 192
+The rule refers to the Civil Service Act (tjenestemannsloven), which has been repealed and replaced by the State Employees Act (statsansatteloven).
+@@ 193
+The reader is sent to an Act that no longer applies.
+@@ 194
+It should probably say «statsansatteloven» (the State Employees Act) instead of «tjenestemannsloven» (the Civil Service Act).
+@@ 195
+the recommendation is made by a recommendation board under the Civil Service Act
+@@ 196
+The person who is to make appointments in the Norwegian Courts Administration is sent to an Act that no longer applies.
+@@ 197
+Act of 4 March 1983 no. 3 on civil servants etc. applies to civil servants at the courts.
+@@ 198
+The rule says that a repealed Act applies to the employees of the courts. The Act has been replaced by the State Employees Act.
+@@ 199
+The reader is given the wrong Act for the rights and duties of the employees.
+@@ 200
+The reference should probably be to Act of 16 June 2017 no. 67 on state employees etc. (the State Employees Act).
+@@ 201
+Act of 4 March 1983 no. 3 on civil servants etc.
+@@ 202
+Act of 16 June 2017 no. 67 on state employees etc.
+@@ 203
+the inspectorate established by the Act on the protection of workers in industrial enterprises
+@@ 204
+The rule refers to an old Act on the protection of workers that has been repealed.
+@@ 205
+From the Act alone, the reader cannot find out who carries out the control, or which rules apply to the control.
+@@ 206
+Probably the Working Environment Act and the supervision under it are meant. The Ministry must decide how it should be worded.
+@@ 207
+does not have the right to carry on insurance activities in this country under the Insurance Act
+@@ 208
+The rule refers to an Insurance Act that has been repealed.
+@@ 209
+Probably the Financial Institutions Act chapter 5 is meant, which now has rules on foreign undertakings in Norway. The Ministry must confirm this.
+@@ 210
+unless it is compatible with the rules in the National Insurance Contracts Act (trygdeavtalelova)
+@@ 211
+The Act that is called «trygdeavtalelova» is named the Insurance Contracts Act (forsikringsavtaleloven).
+@@ 212
+The reader finds no Act with this name.
+@@ 213
+Write «forsikringsavtalelova» (the Insurance Contracts Act), as it says in § 19.
+@@ 214
+The Directorate for Fire and Explosion Prevention, the municipal council and otherwise the authorities the King decides
+@@ 215
+The Directorate for Fire and Explosion Prevention no longer exists. Its tasks now lie with the Norwegian Directorate for Civil Protection.
+@@ 216
+A person who reads the Act is given a supervisory authority that does not exist.
+@@ 217
+Write «the Norwegian Directorate for Civil Protection». The old name is also in several other sections of the Act.
+@@ 218
+The Directorate for Fire and Explosion Prevention
+@@ 219
+The decision in the appeal case also has effect for the owner's wealth tax assessment.
+@@ 220
+The sentence says that a decision on property tax also has effect for the owner's wealth tax. It is based on a common valuation that, according to Lovdata, was never introduced.
+@@ 221
+The owner may believe that an appeal against the property tax also changes the wealth tax.
+@@ 222
+The Ministry must decide whether the sentence should be removed.
+@@ 223
+Regulations of 20 December 2000 no. 1343 on the distribution between municipalities of the basis for property tax for power plants
+@@ 224
+The Regulations have number 1393, not 1343.
+@@ 225
+A person who looks up the number does not find the Regulations.
+@@ 226
+Correct the number from 1343 to 1393.
+@@ 227
+EEA Agreement Annex XIII no. 52 (Council Regulation (EEC) No 954/79)
+@@ 228
+The Act says that point 52 of an annex to the EEA Agreement applies as Norwegian law, but the point has been taken out of the Agreement.
+@@ 229
+The reader may believe that the EU rules still apply in Norway.
+@@ 230
+The Ministry must decide whether the section should be repealed.
+@@ 231
+Royal Resolution of 27 May 1775 concerning the division of land in Finnmark
+@@ 232
+The date is wrong. The Resolution is from 8 June 1775.
+@@ 233
+A person who looks up the date does not find the Resolution.
+@@ 234
+Correct the date to 8 June 1775.
+@@ 235
+though subject to what is laid down in § 12-3
+@@ 236
+The rule on charges refers to § 12-3, but that section now deals with regulations on search and rescue.
+@@ 237
+The reader does not find which claims take priority over the landing site's charge.
+@@ 238
+Probably § 12-5 third paragraph is meant, which gives a person who salvages an aircraft a charge ahead of others.
+@@ 239
+The provisions of the Aviation Act §§ 13-2 and 13-7 are given corresponding application
+@@ 240
+The rule refers to § 13-7, which has been repealed.
+@@ 241
+Part of the reference is empty, and the reader cannot see what should have applied.
+@@ 242
+Probably § 13-7 can be removed. The Ministry must decide whether another rule should be put in instead.
+@@ 243
+§§ 13-2 and 13-7
+@@ 244
+pursuant to Act of 14 December 1951 no. 3 on the sale of raw fish
+@@ 245
+The Act referred to has been repealed and replaced by the Fish Sales Organisations Act.
+@@ 246
+The reader does not find the minimum price in the Act referred to.
+@@ 247
+The reference should probably be to the Fish Sales Organisations Act (Act of 21 June 2013 no. 75), which now has the rules on minimum prices.
+@@ 248
+Act of 14 December 1951 no. 3 on the sale of raw fish
+@@ 249
+Act of 21 June 2013 no. 75 on the first-hand sale of wild living marine resources
+@@ 250
+fails to comply with a request under the Agreement Article 11 or 131 to provide information
+@@ 251
+It says Article 131, but it should probably say Article 13. Later in the same section it says «Article 11 or 13».
+@@ 252
+The rule is a penal provision, and it refers to the wrong article.
+@@ 253
+Correct «131» to «13».
+@@ 254
+Article 11 or 131
+@@ 255
+Article 11 or 13
+@@ 256
+The Ministry may depart from the provisions of § 4-9 second paragraph on the shipment point of the production area
+@@ 257
+The rule refers to § 4-9, but that section now deals with the operation of gas pipelines. The rules on the shipment point are in § 4-10.
+@@ 258
+The reader is sent to the wrong section.
+@@ 259
+With the exception of § 8 and § 8 a, the Act does not apply to diplomatic passports, special passports and service passports
+@@ 260
+The Passport Act has no § 8 a. The section was given number 11 when the Act was amended in 2020.
+@@ 261
+The reader does not find which rule on the disclosure of information also applies to diplomatic passports, special passports and service passports.
+@@ 262
+Refer to § 11 instead of § 8 a.
+@@ 263
+checks the information the applicant has given, cf. the Kindergarten Act § 8
+@@ 264
+The rule refers to the Kindergarten Act § 8, but that section deals with statutes. The register used to check the cash-for-care benefit is in § 10.
+@@ 265
+The reader does not find the register that the municipality is to keep.
+@@ 266
+notwithstanding Act of 24 May 1961 no. 2 on commercial banks § 2 use the word «bank»
+@@ 267
+The Act gives Kommunalbanken an exemption from an Act that has been repealed. The rule on who can use the word «bank» is now in the Financial Institutions Act § 2-19.
+@@ 268
+The exemption does not point to the rule that applies today.
+@@ 269
+The reference should probably be to the Financial Institutions Act § 2-19.
+@@ 270
+Act of 24 May 1961 no. 2 on commercial banks § 2
+@@ 271
+Act of 10 April 2015 no. 17 on financial institutions and financial groups § 2-19
+@@ 272
+when determining the size of the disability pension under § 6-3 first paragraph
+@@ 273
+The rule refers to § 6-3, which has been repealed.
+@@ 274
+The undertaking does not find the rule on how large the disability pension is to be.
+@@ 275
+Probably the rules on disability pension in the Occupational Pensions Act chapter 8 are meant. The Ministry must decide which section the reference should be to.
+@@ 276
+transferred to the pension scheme under the rules in the Insurance Act chapter 11
+@@ 277
+The rule refers to the Insurance Act chapter 11. The Act is now called the Insurance Activity Act, and chapter 11 has been repealed.
+@@ 278
+The reader does not find the rules on the transfer of pension funds where the Act says they are.
+@@ 279
+Write «the Insurance Activity Act chapter 6», which now has the rules on transfer.
+@@ 280
+pension fund under the rules in the Insurance Act chapter 11
+@@ 281
+A member who receives a disability pension under § 6-1 may not draw a retirement pension at the same time
+@@ 282
+The rule refers to § 6-1, which has been repealed.
+@@ 283
+It is not clear which disability pension limits the right to draw a retirement pension.
+@@ 284
+Probably a disability pension under the Occupational Pensions Act chapter 8 is meant. The Ministry must decide what the reference should be to.
+@@ 285
+the surplus under § 8-1 of the Act on insurance activity of 10 June 1988 no. 39
+@@ 286
+The Act referred to has been repealed and replaced by the Insurance Activity Act from 2005.
+@@ 287
+A pension fund does not find which surplus the rule applies to.
+@@ 288
+The Ministry must decide which rule in the Insurance Activity Act (Act of 10 June 2005 no. 44) the reference should be to.
+@@ 289
+disability pension under the rules in the Company Pensions Act § 6-1
+@@ 290
+The rule refers to the Company Pensions Act § 6-1, which has been repealed.
+@@ 291
+The undertaking cannot see which disability pension the contribution fund can be used for.
+@@ 292
+EEA Agreement Annex VI no. 1 (Regulation (EEC) No 1408/71 Title II)
+@@ 293
+The second paragraph refers to an old EU regulation that has been replaced. The first paragraph has been corrected, but not the second paragraph.
+@@ 294
+The two paragraphs refer to different rules on the same matter.
+@@ 295
+Write «Regulation (EC) No 883/2004», as it says in the first paragraph.
+@@ 296
+Regulation (EEC) No 1408/71
+@@ 297
+licence under Act of 29 November 1996 no. 73 on the conveyance of nationwide postal items (the Postal Services Act)
+@@ 298
+The Act referred to has been repealed and replaced by the Postal Services Act from 2015.
+@@ 299
+The exception from the licence requirement is based on a licence under an Act that no longer applies.
+@@ 300
+The Ministry must decide how the exception is to be linked to the new Postal Services Act (Act of 4 September 2015 no. 91).
+@@ 301
+Article 35 no. 4, the rules in the Cooperatives Act § 151 apply correspondingly
+@@ 302
+The rule concerns publication of a plan before the meeting, but refers to the Cooperatives Act § 151. That section deals with notification of the decision after the meeting.
+@@ 303
+The undertaking is not told how the plan is to be made known.
+@@ 304
+The reference should probably be to the Public Limited Liability Companies Act § 13-13, as it said when the Act was passed.
+@@ 305
+In an area covered by the Participation Act § 21 third paragraph
+@@ 306
+The rule on Sami use refers to the third paragraph of the Participation Act § 21. The areas are listed in the fourth paragraph.
+@@ 307
+The reader does not find in which areas particular consideration is to be given to Sami use.
+@@ 308
+Do not correct the reference permanently to the fourth paragraph. It will be right when the amendment to the Participation Act § 21 enters into force. Until then the Ministry should say that the fourth paragraph is meant.
+@@ 309
+the work on equality and non-discrimination under the Accounting Act § 3-3 c
+@@ 310
+The rule refers to the Accounting Act § 3-3 c, which has been repealed.
+@@ 311
+It is unclear which reporting the Ombud is to monitor.
+@@ 312
+Remove the paragraph with the reference. This has been adopted with effect from 1 January 2027.
+@@ 313
+The rule refers to the third paragraph, but that now deals with secret addresses. The rules on witnesses who do not have to testify are in the fourth paragraph.
+@@ 314
+A person who must give information is sent to the wrong rule.
+@@ 315
+the duty to report on equality and non-discrimination under the Accounting Act § 3-3 c
+@@ 316
+It is unclear which reporting the Ombud is to follow up.
+@@ 317
+Remove the reference to the Accounting Act § 3-3 c. This has been adopted with effect from 1 January 2027.
+@@ 318
+the Equality and Anti-Discrimination Act §§ 26 and 26 a and the Accounting Act § 3-3 c
+@@ 319
+The board of a company cannot see which duty under the Accounting Act it is to ensure is complied with.
+@@ 320
+Register of municipal reporting obligations: Personnel and activities in social services in NAV and substance abuse measures (RA-0457)
+@@ 321
+Act on social services in the Labour and Welfare Administration (the Social Services Act), LOV-2021-06-18-97
+@@ 322
+The register gives the Social Services Act, but the code is for the Child Welfare Act. The Social Services Act has the code LOV-2009-12-18-131.
+@@ 323
+The municipality and others who follow the code come to the wrong Act for reporting that all municipalities have to do.
+@@ 324
+Correct the code to LOV-2009-12-18-131.
+@@ 325
+Register of municipal reporting obligations: Registration form for social assistance (RA-0049)
+@@ 326
+Act on social services in NAV, LOV-2021-06-18-97
+@@ 327
+The register gives the Act on social services in Nav, but the code is for the Child Welfare Act. The Social Services Act has the code LOV-2009-12-18-131.
+@@ 328
+National checklists for building applications
+@@ 329
+point 12.14: Does the construction works have satisfactory vehicle access adapted to its function?
+@@ 330
+see TEK §§ 8-4 to 8-6
+@@ 331
+The point refers only to the rules on pedestrian access. The actual requirement for satisfactory vehicle access is in TEK17 § 8-8 third paragraph, and that section is not mentioned.
+@@ 332
+Applicants and case officers are not told which buildings the requirement applies to.
+@@ 333
+Add TEK17 § 8-8 third paragraph to the point. The references to § 8-4 and § 8-6 can remain.
+@@ 334
+footnote 24, page 64 of the PDF
+@@ 335
+The amendment means that the provision in § 13 third paragraph no. 2 is without object for future acquisitions.
+@@ 336
+The footnote says that the time limit rule for a person who does not build on the plot has no content for new purchases. The duty to build in § 4 second paragraph has been put back into the Act from 1 January 2026, so the rule does have content. The footnote also says that § 13 third paragraph no. 3 is to refer to § 4 second and third paragraphs. Today the Act's own reference to the third and fourth paragraphs fits.
+@@ 337
+The reader may believe that failing to build within five years has no consequences.
+@@ 338
+Remove the footnote, or write that it only applies to purchases in the time when the duty to build was repealed.
+@@ 339
+The Ministry's authority to grant an intervention licence was delegated to the Directorate for Nature Management in 1996.
+@@ 340
+The circular places the authority with the Ministry and the Directorate for Nature Management, and says that the municipality must apply. Under § 35 the municipality can now mark routes itself and give organisations the right to do so. The Ministry only gives the right to regional organisations for routes that affect several municipalities.
+@@ 341
+Municipalities and hiking associations may send the application to the wrong place, or apply for something the municipality can do itself.
+@@ 342
+Rewrite chapter 8.3 in line with the current § 35.
+@@ 343
+Regulations on the enforcement of Nordic judgments
+@@ 344
+the provisions of § 40 of the Act on the prison service apply only if the person concerned is found guilty in this country
+@@ 345
+The Regulations refer to § 40 of the Act on the prison service. That Act has been repealed.
+@@ 346
+The person who is to deal with breaches of release on probation does not find the rule referred to.
+@@ 347
+Probably the current rules on breach of conditions on release on probation in the Execution of Sentences Act § 44 are meant, but the Ministry must decide this.
+@@ 348
+is punishable by fines, cf. the Penal Code § 339 no. 2, unless a stricter penal provision applies
+@@ 349
+The Regulations refer to § 339 no. 2 of the old Penal Code, which has been repealed. In the current Penal Code, § 339 deals with minor money laundering, and it has no no. 2.
+@@ 350
+A person who wants to know what penalty a breach of the Regulations can lead to does not find the answer in the place referred to.
+@@ 351
+The Ministry must decide which penal provision is to apply to breaches of the Regulations, and refer to it.
+@@ 352
+made by the Norwegian Medical Products Agency pursuant to these Regulations are decided by the Ministry of Health. Appeals are sent to the Norwegian Medical Products Agency.
+@@ 353
+The rule gives «the Ministry of Health» (Helsedepartementet) as the appeals body. The name today is the Ministry of Health and Care Services.
+@@ 354
+A person who wants to appeal is given a name that is no longer in use, and must find out for themselves where the appeal belongs.
+@@ 355
+Replace «the Ministry of Health» with «the Ministry of Health and Care Services».
+@@ 356
+Regulations on the working environment in Svalbard
+@@ 357
+foodstuffs that come under Act of 19 May 1933 no. 3 on the supervision of foodstuffs etc.
+@@ 358
+The exception for foodstuffs is linked to an Act from 1933 that has been repealed.
+@@ 359
+It becomes unclear which foodstuffs are exempt from the duty to notify and label in Svalbard.
+@@ 360
+The Ministry must decide which Act the exception for foodstuffs is now to be linked to.
+@@ 361
+Regulations on the use of the two forms of Norwegian in the public service
+@@ 362
+In other cases the Ministry may in special circumstances grant exemptions under § 8 fifth paragraph
+@@ 363
+The Regulations are based on § 8 of the Act on the use of the two forms of Norwegian in the public service from 1980. That Act has been repealed and replaced by the Language Act. The Language Act § 8 deals with Scandinavian languages, and § 8 of the Regulations themselves has only three paragraphs.
+@@ 364
+A person who wants to apply for or grant an exemption does not find the legal basis in the place referred to.
+@@ 365
+The Ministry must decide what still applies of § 6, and refer to the right section of the Language Act.
+@@ 366
+Regulations on allocations to funds, environmental protection
+@@ 367
+An application for consent to an environmental protection investment is sent to the county governor for processing. When the county governor has made a decision under §§ 1 and 2, there is sent
+@@ 368
+The rule asks the reader to contact «fylkesmannen» (the old name of the county governor). The name today is statsforvalteren.
+@@ 369
+A person who is to send something in or make contact is given a name that is no longer in use, and must find the right recipient themselves.
+@@ 370
+Replace «fylkesmannen» with «statsforvalteren» (the county governor).
+@@ 371
+Decisions under § 1 may be appealed to the Ministry of Agriculture.
+@@ 372
+The rule gives «the Ministry of Agriculture» as the appeals body. The name today is the Ministry of Agriculture and Food.
+@@ 373
+Replace «the Ministry of Agriculture» with «the Ministry of Agriculture and Food».
+@@ 374
+Regulations on a fishing ban etc. at Statfjord A
+@@ 375
+is punishable by fines, cf. the Penal Code § 339 no. 2, unless a stricter
+@@ 376
+Regulations on a fishing ban etc. at Statfjord B
+@@ 377
+The Prosecution Instructions
+@@ 378
+when an application is made for remission of confiscation or legal costs. The application is submitted to the Norwegian National Collection Agency, which forwards the application, with a status report for the collection attached, to the police. The police shall
+@@ 379
+The rule says that the application is to be sent to «the Norwegian National Collection Agency» (Statens innkrevingssentral). The authority has been transferred to the Collection Authority (Innkrevingsmyndigheten).
+@@ 380
+Replace «the Norwegian National Collection Agency» with «the Collection Authority».
+@@ 381
+in cases as mentioned in the Criminal Procedure Act § 107a fifth paragraph
+@@ 382
+The Criminal Procedure Act § 107 a has only four paragraphs. The rule on a lawyer for the person whom a restraining order is to protect is in the fourth paragraph.
+@@ 383
+The reader is sent to a paragraph that does not exist. The meaning is nevertheless clear.
+@@ 384
+«Fifth paragraph» should be corrected to «fourth paragraph».
+@@ 385
+Regulations on the scope of the Seamen's Act
+@@ 386
+the Seamen's Act of 30 May 1975 no. 18 applies to all who have their work on Norwegian ships
+@@ 387
+The Regulations say who the Seamen's Act applies to. That Act has been repealed and replaced by the Ship Labour Act.
+@@ 388
+The reader may believe that the Seamen's Act still applies on board Norwegian ships.
+@@ 389
+The Ministry must decide whether the Regulations from 1986 should be repealed, since there are newer regulations on the scope of the Ship Labour Act.
+@@ 390
+Regulations on a fishing ban etc. at Gullfaks
+@@ 391
+is punishable by fines, cf. the Penal Code § 339 no. 2, unless a stricter
+@@ 392
+Regulations on war damage etc. in the municipalities
+@@ 393
+damage to small ships, i.e. vessels over 4 and under 100 gross register tons, the notification is sent to the district or city court, which will arrange for inspection and valuation. If the municipality has information to give beyond that which
+@@ 394
+The rule refers to «the district or city court» (herreds- eller byretten). The court is today called tingretten (the district court).
+@@ 395
+Replace «herreds- eller byretten» (the district or city court) with «tingretten» (the district court).
+@@ 396
+the district or city court
+@@ 397
+Regulations on capital requirements, foreign life insurance
+@@ 398
+cf. the Insurance Activity Act §§ 7-2, 7-4 with regulations and Act of 10 June 1988 no. 40 on financing activity and financial institutions § 2-10
+@@ 399
+The Regulations are from 1989 and probably use section numbers from the old Act on insurance activity. In the current Insurance Activity Act, § 7-2 deals with self-insurance, and § 7-4 has been repealed. The Act on financing activity from 1988 has also been repealed.
+@@ 400
+Foreign life insurance companies do not find the rules they are to follow when they manage the capital in this country.
+@@ 401
+The Ministry must decide which rules in the current Acts on insurance and financial institutions are to apply.
+@@ 402
+Regulations on holidays for employees on ships
+@@ 403
+pursuant to Regulations of 3 February 1986 no. 234 on leave in connection with pregnancy, birth, adoption and in the child's first year of life § 8
+@@ 404
+The Regulations refer several times to the rules on leave in regulations from 1986. Those have been repealed.
+@@ 405
+It becomes difficult to see which types of leave prevent the employer from scheduling holiday at the same time.
+@@ 406
+Probably the rules on leave in the Ship Labour Act chapter 7 are now meant, but the Ministry must decide which sections.
+@@ 407
+Documentation that the prototype is approved for testing, cf. the Motor Vehicle Regulations § 5.
+@@ 408
+The Motor Vehicle Regulations have no § 5. The current Motor Vehicle Regulations are from 2022, and there the rules on prototypes are in § 6-4.
+@@ 409
+A person who is to register a prototype does not find the requirements.
+@@ 410
+Refer to the Motor Vehicle Regulations § 6-4.
+@@ 411
+Tempo 100 mark in accordance with the Motor Vehicle Regulations Annex 5, Part B
+@@ 412
+The current Motor Vehicle Regulations say that the mark shall be designed as stated in Annex 3, Part B, not Annex 5.
+@@ 413
+The owner of the trailer does not find what the mark should look like.
+@@ 414
+Refer to the Motor Vehicle Regulations Annex 3, Part B.
+@@ 415
+A trailer registered in Norway must be approved in accordance with the Motor Vehicle Regulations § 5d
+@@ 416
+The Motor Vehicle Regulations have no § 5d. The current Motor Vehicle Regulations are from 2022, and there the Tempo 100 scheme is in § 6-9.
+@@ 417
+A person who wants to drive with a trailer at more than 80 km/h does not find the requirements for approval.
+@@ 418
+Refer to the Motor Vehicle Regulations § 6-9.
+@@ 419
+information as stated in the Motor Vehicle Regulations § 5d fourth paragraph
+@@ 420
+The Motor Vehicle Regulations have no § 5d. What the Tempo 100 certificate is to contain is now set out in § 6-9 fourth paragraph.
+@@ 421
+The driver does not find what the certificate that is to be carried in the car must contain.
+@@ 422
+Refer to the Motor Vehicle Regulations § 6-9 fourth paragraph.
+@@ 423
+Tempo 100 approval certificate in accordance with the Motor Vehicle Regulations § 5d fourth paragraph no. 10
+@@ 424
+The Motor Vehicle Regulations have no § 5d. The minimum kerb weight of the towing car is now in § 6-9 fourth paragraph no. 10.
+@@ 425
+The driver does not find the rule that decides whether the car is heavy enough to tow the trailer at more than 80 km/h.
+@@ 426
+Refer to the Motor Vehicle Regulations § 6-9 fourth paragraph no. 10.
+@@ 427
+Regulations on assistants in debt settlement proceedings
+@@ 428
+carries on legal aid activity pursuant to the Courts of Justice Act § 218 second paragraph no. 1

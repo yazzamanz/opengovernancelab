@@ -1,0 +1,1334 @@
+@@ 0
+What is missing when people finish the programme: Norwegian, a trade certificate or an employer who gives them a chance?
+@@ 1
+Few jobs nearby, participants with little schooling, or a programme that is not adapted well enough. In a small municipality, a few people can shift the figure a lot.
+@@ 2
+What is the money spent on, and has the number of participants gone down while the staff have stayed?
+@@ 3
+Few participants to share the costs between, or longer and closer follow-up. Some participants are entitled to a programme that lasts several years.
+@@ 4
+How many applications go past the deadline, and how much in fees have we had to pay back?
+@@ 5
+Few case officers, incomplete applications or many exemptions from the plan. When the municipality misses the deadline, it shall pay back fees under the rules in the regulations.
+@@ 6
+Do we also have time for supervision when the cases move so fast?
+@@ 7
+Few applications, good routines or plans that are up to date. The municipality shall also carry out enough supervision to be able to uncover breaches of the rules.
+@@ 8
+Why do the simple applications take a long time?
+@@ 9
+The average may be pulled up by a few cases. Applications that follow the plan and have no objections from neighbours shall be decided quickly.
+@@ 10
+Are our plans out of date when so many need exemptions?
+@@ 11
+Old plans, a lot of building in the shoreline zone or a wish to say yes. The advantages of an exemption shall be clearly greater than the disadvantages.
+@@ 12
+Where do the plans get held up: with us, with the developer or with the state?
+@@ 13
+Large and disputed plans, formal objections or few planners. The municipality has a deadline for deciding whether a private proposal shall be sent out for consultation.
+@@ 14
+Does the fee cover only what the work costs, and can we work more cheaply?
+@@ 15
+A lot of work per case or few cases to share the cost between. The municipal council sets the fee, and it shall not be higher than the cost.
+@@ 16
+How much of the building case work do we pay for over the budget?
+@@ 17
+A choice to make it cheap to build, or fees that have not been updated. Then all the inhabitants pay a larger share.
+@@ 18
+Who is out of work here, and what kinds of jobs are missing?
+@@ 19
+Many pensioners, students or disabled people among the inhabitants, or few jobs within reasonable travelling distance. Look at the figure together with the topic population and living conditions.
+@@ 20
+How vulnerable are we if the largest employers make cuts, and how much traffic does commuting into the municipality cause?
+@@ 21
+Many people travel here to work, or a few large businesses dominate. The plans shall address long-term challenges, also for business and industry.
+@@ 22
+Is it a goal for us to get more jobs here, or are we content with many people commuting?
+@@ 23
+The municipality is close to a larger town, or a large employer has gone. The community part of the municipal master plan shall address goals for the whole municipal community.
+@@ 24
+In which industries are we strongest, and what happens if one of them does badly?
+@@ 25
+A large industrial business, aquaculture, tourism or trade. The municipality's plans shall make provision for value creation and business development.
+@@ 26
+Which private businesses can grow here, and what do they need from the municipality?
+@@ 27
+A hospital, a university college or a defence facility provides many public jobs. It may also be that there are few businesses. The municipality may set aside land for business in the municipal master plan.
+@@ 28
+What meets a person who wants to start something here: vacant premises, quick answers and someone to ask?
+@@ 29
+Few inhabitants of working age, or a business sector with a few large businesses. The municipality shall actively provide information about what it does, also to those who want to start up.
+@@ 30
+What drives the cost: snow, poor road surfaces, street lights or expensive contracts?
+@@ 31
+Town streets and a lot of snow cost more per kilometre. The municipality itself pays for the operation and maintenance of the municipal roads.
+@@ 32
+How large is the maintenance backlog on the roads, and what does it cost to wait?
+@@ 33
+Many kilometres of gravel road or little traffic. It may also be maintenance that has been postponed.
+@@ 34
+Which roads need maintenance first, and have we set aside money for it?
+@@ 35
+Snow clearing and gritting take most of it, or maintenance is entered as investment. The aim in the Act is safe and well-functioning traffic.
+@@ 36
+Where do the children lack a safe route to school?
+@@ 37
+Scattered settlement means long distances and few cycle paths. New roads are planned under the planning and building rules.
+@@ 38
+Where are the worst leaks, and when shall the pipes have been replaced?
+@@ 39
+Old pipes, high pressure or uncertain measurements. The municipality has a duty to supply drinking water to those who are connected.
+@@ 40
+How old are our water pipes, and is the pace of replacement sufficient?
+@@ 41
+New pipes, or work that has been postponed. The cost can be covered by the fee within the limits the state sets.
+@@ 42
+What can happen if the sewer pipes are not replaced?
+@@ 43
+Newer pipes or postponed work. The municipality is responsible for the maintenance of its facilities, and may have to pay for damage when it has been too poor.
+@@ 44
+Which treatment plants do not meet the requirements, and when will they be in order?
+@@ 45
+Old plants, stricter requirements or too little capacity. The municipality is responsible for the operation and maintenance of the plants it owns.
+@@ 46
+What do the inhabitants get for the fee, and what will it be in the next few years?
+@@ 47
+New plants, long pipes and few to share the cost between. The limits for the fee follow from regulations issued by the state.
+@@ 48
+Is the fee low because we are putting off replacing pipes?
+@@ 49
+Good water nearby and many to share the cost give a low fee. Look at the figure together with how much leaks, and how much is renewed.
+@@ 50
+How much of the fee goes to new treatment plants, and how much does it increase?
+@@ 51
+New treatment requirements and large investments. The municipality sets the fee in regulations within the state's limits.
+@@ 52
+What costs most: collection, sorting or treatment?
+@@ 53
+Long driving distances and few households. The fee shall cover the whole cost, but no more, for household waste.
+@@ 54
+What does it take for more to be sorted and recycled?
+@@ 55
+Few sorting categories, a long way to the recycling station or little information. The municipality may issue regulations requiring some types of waste to be kept separate.
+@@ 56
+Which cases did it concern, and were other places to build looked for?
+@@ 57
+Roads, housing or business on agricultural land. The Act allows exemptions only in special cases, and it may be required that other solutions be presented.
+@@ 58
+Are we building on plans that are too old to take account of climate and nature as we know them today?
+@@ 59
+Few people working on planning, or plans that still hold good. The municipal council shall consider whether the plans must be revised when it adopts the planning strategy.
+@@ 60
+Why do so many get exemptions in the areas we have decided shall be protected?
+@@ 61
+Few applications make the figure fluctuate, or the plan no longer fits. The advantages of an exemption shall be clearly greater than the disadvantages.
+@@ 62
+How far is it to the nearest place to play and go for a walk for those who live in the built-up area?
+@@ 63
+Dense building, or nature just outside that is not counted. The municipal master plan may set aside green areas, walking routes and parks.
+@@ 64
+What draws people to the library, and can other services be there too?
+@@ 65
+A good offer, a central location or the school using the library. It shall be a meeting place and an arena for conversation.
+@@ 66
+When is the library open, and what will it take for more people to use it?
+@@ 67
+Short opening hours, a long way to go or services that few know about. The library shall be a meeting place and make its services known.
+@@ 68
+Who are the ones who do not attend the school of music and performing arts: is it the price, the distance or what is on offer?
+@@ 69
+High price, few places or strong voluntary activities. The municipality shall have a school of music and performing arts for children and young people.
+@@ 70
+How long must the children wait, and which activities have a waiting list?
+@@ 71
+Few teachers for some instruments or too few places. The Act says that the municipality shall have the service, but not how large it shall be.
+@@ 72
+Which high-risk buildings have not been inspected, and why?
+@@ 73
+Inspections may be spread over several years according to how great the danger is. The municipality shall have a list of buildings where fire can take many lives, and ensure that they are inspected.
+@@ 74
+Where do the fires start, and do we reach those who are most at risk?
+@@ 75
+A few fires have a large effect on the figures in a small municipality. The fire service shall both inform and prevent.
+@@ 76
+Is the fire service large enough for the danger our analysis shows?
+@@ 77
+Many part-time staff or a fire service shared with others. The municipality shall have a risk analysis to which the fire service is adapted.
+@@ 78
+Are we catching up on a backlog, or do we have too many old buildings?
+@@ 79
+A plan to catch up on a backlog, or expensive buildings. Compare with how much floor space the municipality owns per inhabitant.
+@@ 80
+Which buildings are falling into disrepair, and what will it cost in five and ten years?
+@@ 81
+New buildings need little, but low figures over time may mean postponed maintenance. The finances shall be managed so that the municipality has room for manoeuvre over time.
+@@ 82
+Which buildings use the most energy, and what can we do first?
+@@ 83
+Cold climate, old buildings or swimming pools. Some measures are control of heating and lighting, others require investment.
+@@ 84
+Does the cost come from high consumption or from the price we pay?
+@@ 85
+The electricity price varies across the country, and the contract matters. Look at the figure together with how much energy the buildings use.
+@@ 86
+What is the reason for the result, and can we expect the same in the next few years?
+@@ 87
+One-off income, for example from power or aquaculture, or lower expenditure than expected. Current income that is not spent shall be set aside in a fund.
+@@ 88
+What is the reason for the result, and must we cover an overspend?
+@@ 89
+Unexpected expenditure, lower income or services that cost more than budgeted. If there is an overspend, the decision on the accounts shall say how it shall be covered.
+@@ 90
+How much should we have in the bank, and what is the plan for the rest?
+@@ 91
+Power income, one-off money or little investment. The municipal council itself shall adopt target figures for the finances.
+@@ 92
+How much can we withstand before we must cut services in the middle of the year?
+@@ 93
+Several years of low results or investments paid for with savings. The finances shall be managed so that the municipality has room for manoeuvre over time.
+@@ 94
+What happens to the services if interest rates go up?
+@@ 95
+New schools, nursing homes or water facilities. Some of the debt may be paid by fees. The municipality shall not take substantial financial risk.
+@@ 96
+Have we postponed investments that must come?
+@@ 97
+Few new buildings or good income. The financial plan shall show how long-term challenges shall be met.
+@@ 98
+What do we do ourselves that other municipalities buy or share with their neighbour?
+@@ 99
+Small schools and nursing homes, long distances, or the municipality running services itself that others contract out. Ask for the difference to be explained.
+@@ 100
+Do the staff have enough time for what they are to do, and how much do we hire in?
+@@ 101
+The municipality buys services from others, or takes part in many joint arrangements. The working environment shall be fully satisfactory.
+@@ 102
+What kind of work lies behind the figure, and what of it can be simplified?
+@@ 103
+A small municipality must have someone for all the tasks. Municipalities also record staff differently, so ask for a list before you draw a conclusion.
+@@ 104
+Do we have enough people to prepare cases and make sure that the rules are followed?
+@@ 105
+Tasks may be placed out in the services, or in a joint arrangement with others. Cases put before you shall be properly prepared, and the municipality shall have internal control.
+@@ 106
+What do we do that others can learn from, and does it apply to all the services?
+@@ 107
+Good work on absence, or few staff on leave. Ask for the sickness absence for each service to see the difference.
+@@ 108
+Where in the municipality is absence greatest, and what do the staff themselves say?
+@@ 109
+Illness, heavy work or many on parental leave. The figure does not distinguish between them. The employer shall work systematically to prevent and follow up sickness absence.
+@@ 110
+Climate allowance for heavy precipitation
+@@ 111
+This is how much today's figures for heavy rain should be increased when surface water is planned for. The same across the country: 40% for rain lasting less than three hours that is expected every 50 years or more rarely, otherwise 30%. New recommendation from 2 December 2026.
+@@ 112
+Climate allowance for floods
+@@ 113
+This is how much today's calculated flood in rivers and streams should be increased. Which of the figures applies depends on the river; 40% is considered where it reacts quickly to torrential rain. New recommendation from 2 December 2026.
+@@ 114
+Days with heavy precipitation
+@@ 115
+1991–2020 and calculated for 2071–2100. Usually applies to the elevation band around the municipal centre and may be different higher up.
+@@ 116
+days per year
+@@ 117
+Increase in precipitation over the year
+@@ 118
+Calculated for a high emissions scenario. Does not say how much the heaviest downpours increase.
+@@ 119
+Increase in average temperature
+@@ 120
+Calculated for a high emissions scenario. Usually applies to the elevation band around the municipal centre and may be different higher up.
+@@ 121
+Landslides and avalanches in a changed climate
+@@ 122
+An assessment in words of what the climate does to the danger of landslides and avalanches. It does not say where they may occur; that is in NVE's maps.
+@@ 123
+Drought in summer
+@@ 124
+Calculated for a high emissions scenario. Concerns how long the drought lasts, in 2041–2070 or 2071–2100 compared with 1991–2020.
+@@ 125
+Calculated for a high emissions scenario. The months show the difference between lowest and highest in the municipality.
+@@ 126
+Latest comprehensive risk and vulnerability analysis (ROS)
+@@ 127
+The Norwegian Directorate for Civil Protection (DSB)
+@@ 128
+The risk and vulnerability analysis is endorsed by the municipal council
+@@ 129
+Plan for following up the emergency preparedness work
+@@ 130
+The emergency preparedness coordinator takes part when zoning plans are assessed for risk
+@@ 131
+If the plan has never been revised, the answer refers to the year it was made.
+@@ 132
+The emergency preparedness plan builds on the risk and vulnerability analysis
+@@ 133
+The emergency preparedness plan has an evacuation plan
+@@ 134
+The emergency preparedness plan has a plan for crisis communication
+@@ 135
+Latest emergency preparedness exercise
+@@ 136
+Exercises later in 2026 are not included.
+@@ 137
+Emergency preparedness council
+@@ 138
+DSB recommends an emergency preparedness council. The regulations on municipal emergency preparedness duties do not mention it.
+@@ 139
+Plan for reaching the inhabitants when electricity, telephone and internet are down for a long time
+@@ 140
+Fixed information points when electricity, telephone and internet are down
+@@ 141
+The municipality could tick several measures. DSB recommends such points; the regulations do not expressly require them.
+@@ 142
+Has practised reaching the inhabitants without electricity, telephone and internet
+@@ 143
+What it costs to live varies a lot between municipalities. The figure is therefore not a simple measure of welfare.
+@@ 144
+Pupils in Year 7 who are bullied
+@@ 145
+The figure is the pupils' own answers in the Pupil Survey (Elevundersøkelsen). In small municipalities the figure may fluctuate a lot from year to year.
+@@ 146
+The figures are from the Ungdata survey, which the municipalities do not have every year. Look at the year given.
+@@ 147
+Young people who are satisfied with places to meet
+@@ 148
+Young people who have sought help for mental health problems
+@@ 149
+A high figure may mean that more people are struggling, but also that it is easy to get an appointment with the doctor.
+@@ 150
+In small municipalities the figure may fluctuate a lot from year to year.
+@@ 151
+Older people who are vaccinated against influenza
+@@ 152
+Vaccines that have not been reported to the vaccination register are missing from the figure. A low figure may therefore be due to missing registration.
+@@ 153
+Living alone is not the same as being lonely.
+@@ 154
+Storm surge to plan ordinary buildings for
+@@ 155
+Height in centimetres above today's zero level on maps (NN2000), with climate allowance. Waves are not included. The range shows that the level varies along the coast in the municipality.
+@@ 156
+Storm surge to plan buildings that are crucial to emergency preparedness for
+@@ 157
+Calculated for a high emissions scenario. Land uplift has been subtracted. The uncertainty is great; the range is given on the website of the Norwegian Centre for Climate Services.
+@@ 158
+3,000 to 9,999
+@@ 159
+10,000 to 19,999
+@@ 160
+20,000 to 49,999
+@@ 161
+50,000 and more
+@@ 162
+Regulations on the sale of tenanted land belonging to entailed estates
+@@ 163
+Resolution on the King's Title
+@@ 164
+Resolution on the Royal Flag, etc.
+@@ 165
+Resolution on the Royal Coat of Arms
+@@ 166
+Resolution on the establishment of a royal pennant
+@@ 167
+Resolution concerning flags for the Crown Prince and the Crown Princess
+@@ 168
+Regulations on Svalbard tax
+@@ 169
+Regulations on the use of the seal and coat of arms of the realm
+@@ 170
+Resolution on insurance for judges under § 60 of the Courts of Justice Act
+@@ 171
+Regulations on the division of the Supreme Court
+@@ 172
+Regulations on the use of flags [the Flag Regulations]
+@@ 173
+Resolution on Jan Mayen under Norwegian sovereignty
+@@ 174
+Regulations on Bouvet Island
+@@ 175
+Regulations on the admission of alcoholics for treatment
+@@ 176
+Use of telegraph and telephone for service of documents
+@@ 177
+Regulations on foreign flags on municipal buildings
+@@ 178
+Resolution on Norway's national coat of arms
+@@ 179
+Regulations on the assumption of war risk
+@@ 180
+Statutes for the War Cross
+@@ 181
+Regulations on the time of the liberation
+@@ 182
+Regulations on the appointment of civil-military personnel
+@@ 183
+Regulations on pay on 1 and 17 May
+@@ 184
+Instructions on accounts rendered by accounting officers at the county governors, the judicial offices, the courthouses and the police
+@@ 185
+Regulations on Norsk Lysningsblad
+@@ 186
+Regulations on Norsk Lysingsblad
+@@ 187
+Directives for officers, etc. in the event of an attack on Norway
+@@ 188
+Regulations on the boundaries of naval port areas
+@@ 189
+Regulations on the solemnisation of marriages, Evangelical Lutheran Church
+@@ 190
+Regulations on conscripts in civilian service
+@@ 191
+Regulations concerning the protection of cultural property
+@@ 192
+Regulations on the catching of fur seals and elephant seals
+@@ 193
+Regulations on the civil procedure convention
+@@ 194
+Regulations on the Governor of Svalbard
+@@ 195
+Supplementary rules to the Letter Box Act
+@@ 196
+Regulations on remuneration for the police reserve
+@@ 197
+Regulations on remuneration for police service
+@@ 198
+Regulations on disciplinary rules for the police reserve
+@@ 199
+Regulations on medical examination of police
+@@ 200
+Regulations on tax rules for Northern Norway
+@@ 201
+Regulations on insane persons sentenced to preventive measures, etc.
+@@ 202
+Regulations on the air rescue service
+@@ 203
+Regulations on the solemnisation of marriages by seamen's chaplains
+@@ 204
+Regulations on the articles of association of marine insurance associations
+@@ 205
+Articles of association for small-ship insurance under the War Damage Scheme
+@@ 206
+Delegation concerning doctors with foreign examinations, Svalbard
+@@ 207
+Regulations on seniority/command authority
+@@ 208
+Regulations on a sales levy on fish
+@@ 209
+Provisions on the medal for noble deeds
+@@ 210
+Regulations on the implementation of § 7 no. 1 of the Coordination Act in relation to § 5 of the Act on a pension scheme for employees at sea
+@@ 211
+Regulations on epidemic disease, etc. as an occupational injury
+@@ 212
+Rules for the designation of a theatre of war in accordance with § 6 of the Act on special measures in time of war
+@@ 213
+Regulations on diseases, etc. treated as equivalent to occupational injury
+@@ 214
+Regulations on postal and telegram censorship, etc.
+@@ 215
+Delegation concerning the solemnisation of marriages abroad
+@@ 216
+Regulations on a military prohibited area, Andøya
+@@ 217
+Commencement of the Automobile Liability Act. Delegation
+@@ 218
+Regulations on the delegation of authority to the Ministry of Social Affairs
+@@ 219
+Commencement of the Neighbour Fencing Act and the Grazing Act. Delegation
+@@ 220
+Regulations on the method of measurement in § 3 of the Neighbours Act
+@@ 221
+Regulations on foreign nationals' access to Jan Mayen
+@@ 222
+Instructions for the station commander, Jan Mayen
+@@ 223
+Regulations on occupational injury insurance for poisoning
+@@ 224
+Delegation to SFD under the Seaworthiness Act
+@@ 225
+Regulations on privates giving their word of honour to the enemy
+@@ 226
+Regulations on tax-free allocations to funds
+@@ 227
+Regulations on military command matters
+@@ 228
+Resolution on certain submarine areas
+@@ 229
+Regulations on the convention on the recovery of maintenance
+@@ 230
+Regulations on the announcement of the fixed meeting days of the conciliation boards
+@@ 231
+Commencement of the Act on Nordic criminal judgments, etc.
+@@ 232
+Regulations on the enforcement of Nordic criminal judgments
+@@ 233
+Regulations on authorisations to the Ministry of Fisheries
+@@ 234
+Regulations on the Price Directorate
+@@ 235
+Regulations on insurance for occupational therapy treatment
+@@ 236
+Regulations on access roads from public roads
+@@ 237
+Regulations on insurance for women's defence volunteers (lotter) and flight nurses
+@@ 238
+Circular on guidance for convicted persons
+@@ 239
+Regulations on the skinning of fur animals
+@@ 240
+Regulations on the registration of pay from public bodies
+@@ 241
+Regulations on the Svalbard Committee
+@@ 242
+Regulations on dry toilets in air-raid shelters
+@@ 243
+Regulations on the resources of the Norwegian Cultural Fund (Norsk kulturfond)
+@@ 244
+Regulations on the Norwegian Cultural Fund (Norsk kulturfond)
+@@ 245
+Regulations on delegation under the Forestry Act
+@@ 246
+Regulations on terms, the state's land purchase bonds
+@@ 247
+Regulations on authority to adjust the division into rural police districts
+@@ 248
+Regulations on the 1958 Hague Convention on maintenance
+@@ 249
+Delegation to JD concerning personal background investigation and supervision
+@@ 250
+Firearms, Longyearbyen, Pyramiden, Barentsburg and Vannposten
+@@ 251
+Regulations to § 15 fourth paragraph of the Co-ownership Act
+@@ 252
+Commencement of the Act on exemption. Delegation
+@@ 253
+Regulations on the Norwegian Composers' Fund
+@@ 254
+Regulations on the placing of timber by national roads
+@@ 255
+Coordination Regulations 13 and 14
+@@ 256
+Regulations on multiple occupational pensions
+@@ 257
+Regulations for Norges Kommunalbank
+@@ 258
+Resolution on the commencement of the Road Traffic Act. Delegation
+@@ 259
+Regulations on the use of foreign motor vehicles
+@@ 260
+Provisions pursuant to the Maritime Act
+@@ 261
+Transfer of authority to the Directorate of Customs under the Customs Act
+@@ 262
+Regulations on a ban on catching Ross seals
+@@ 263
+Regulations on the issue of birth certificates
+@@ 264
+Resolution on the protection of the golden eagle and the white-tailed eagle all year round
+@@ 265
+Delegation under the Seaworthiness Act, etc.
+@@ 266
+Regulations on the tariff for load line certificates
+@@ 267
+Regulations on the service of foreign documents in Norway
+@@ 268
+Regulations on fences by public roads
+@@ 269
+Regulations on interest on land purchase bonds
+@@ 270
+Resolution on commencement of and delegation under the Male Animals Act
+@@ 271
+Regulations on delegation under the Savings Banks Act
+@@ 272
+Regulations on mining claim boundaries on Svalbard
+@@ 273
+Regulations on contributions to the fishermen's pension
+@@ 274
+Regulations on encroachments on nature, Jan Mayen/Svalbard
+@@ 275
+Delegation to FIN under the Credit Act
+@@ 276
+Regulations on a licence for TONO and NCB
+@@ 277
+Regulations on foreign fishermen's fishing for scientific purposes
+@@ 278
+Regulations on the remit of the Svalbard Committee
+@@ 279
+Regulations on tariff preferences for goods from developing countries
+@@ 280
+Commencement of the Act on signing on and off ships. Delegation of authority
+@@ 281
+Regulations on overloading charges
+@@ 282
+Regulations on the Bouvet Island nature reserve
+@@ 283
+Regulations on allocations to funds, 1968
+@@ 284
+Resolution on the establishment of the Ministry of Consumer Affairs
+@@ 285
+Resolution on the commencement of the Inheritance Act. Delegation
+@@ 286
+Regulations on deductions for devaluation losses
+@@ 287
+Regulations on payments to war sailors
+@@ 288
+Regulations on the determination of previous earned income
+@@ 289
+Delegation under the Maritime Act
+@@ 290
+Delegation to JD under the Land Registration Act, etc.
+@@ 291
+Delegation to SFD under the Maritime Act
+@@ 292
+Regulations on «foreign trade» with regard to seamen's tax
+@@ 293
+Delegation of authority to the Petroleum Directorate, scientific surveys
+@@ 294
+Regulations on the employee inventions board
+@@ 295
+Regulations on deductions in occupational pensions
+@@ 296
+Regulations on the establishment of a national park, Svalbard
+@@ 297
+Commencement of the Safekeeping Act (forvarelova). Delegation.
+@@ 298
+Regulations on directly enforceable instruments of debt
+@@ 299
+Regulations on aviation on Svalbard
+@@ 300
+Regulations on aviation on Jan Mayen
+@@ 301
+Regulations on the right of the student chaplain to solemnise marriages
+@@ 302
+Regulations on motor insurance
+@@ 303
+Regulations on state grants for shooting ranges
+@@ 304
+Delegation under the Act on price rules for iron and steel
+@@ 305
+Regulations on the term oil, etc.
+@@ 306
+Delegation under the Water and Sewerage Charges Act
+@@ 307
+Regulations on exemptions from the Act on share issues
+@@ 308
+Commencement of the Criminal Records Act. Delegation.
+@@ 309
+Regulations on price rules for iron and steel
+@@ 310
+Rules for commissions of inquiry
+@@ 311
+Regulations on authorisation
+@@ 312
+Regulations for Norsk Lysingsblad
+@@ 313
+Commencement of Act 1975:48, amendment to the Road Traffic Act. Delegation
+@@ 314
+Regulations on attachment by deduction from pay
+@@ 315
+Regulations on deductions for retirement pension
+@@ 316
+Delegation of authority under the Seamen's Act
+@@ 317
+Commencement of the Mountain Act. Delegation of authority
+@@ 318
+The Rules of the Road at Sea
+@@ 319
+Regulations on stamp duty
+@@ 320
+Delegation of authority under the Allodial Rights Act
+@@ 321
+Regulations on allocations to funds, 1975
+@@ 322
+Regulations on the supply of medicinal products, etc.
+@@ 323
+Regulations on the degree examination in medicine, UiT
+@@ 324
+Regulations on a mining code, Jan Mayen
+@@ 325
+Regulations on allocation to funds, working environment
+@@ 326
+Regulations on air-raid shelters at businesses, etc.
+@@ 327
+Regulations on aviation with helicopters (BSL D 2-2)
+@@ 328
+Regulations on the protection of mistletoe. Delegation
+@@ 329
+Regulations on the testing of brakes
+@@ 330
+Regulations on delegation under the Animal Protection Act
+@@ 331
+Regulations on removing horns from animals
+@@ 332
+Regulations on allocations to funds, 1976
+@@ 333
+Regulations on Norway's economic zone
+@@ 334
+Regulations on the use of norm prices in tax assessment
+@@ 335
+Regulations on accounts for those liable to petroleum tax
+@@ 336
+Regulations on delegation concerning engineering/art colleges
+@@ 337
+Regulations on passenger ships in special trades
+@@ 338
+Commencement of the Act on explosive goods.
+@@ 339
+Regulations on the deadline for the use of premium funds
+@@ 340
+Regulations on the implementation of the Transport Act
+@@ 341
+Delegation to Sdir under the Act on working hours on ships
+@@ 342
+Regulations on delegation under the County Authorities Act
+@@ 343
+Regulations to the Product Control Act
+@@ 344
+Resolution on delegation, employees under the age of 18
+@@ 345
+Regulations on delegation under the Working Environment Act
+@@ 346
+Regulations on seamen's trade union dues
+@@ 347
+Regulations on allocations to funds, environmental measures, 1977
+@@ 348
+Regulations on interest on the state's land purchase bonds
+@@ 349
+Resolution on the establishment of OED
+@@ 350
+Regulations on loading and unloading gear on ships
+@@ 351
+Regulations on exemptions from the Flammable Goods Act
+@@ 352
+Instructions for the disposal of state property
+@@ 353
+Regulations on production and auxiliary systems, oil extraction
+@@ 354
+Regulations on a fishing ban, etc. at Ekofisk
+@@ 355
+Regulations on the Food Act, Svalbard
+@@ 356
+Regulations to the 1978 Hague Convention on maintenance
+@@ 357
+Regulations on allocations to funds, energy efficiency (ENØK) measures
+@@ 358
+Regulations on the reduction of a widow's or widower's pension from a public occupational pension scheme on account of retirement or disability pension and earned income
+@@ 359
+Regulations on allocations to funds, 1978
+@@ 360
+Regulations on worker protection for Jan Mayen
+@@ 361
+Exemption from and delegation under the Gender Equality Act
+@@ 362
+Delegation to FIN under the Customs Act
+@@ 363
+Regulations on tax rules
+@@ 364
+Regulations on the coordination of public and private occupational pensions
+@@ 365
+Regulations on the coordination of retirement and disability pensions
+@@ 366
+Delegation to KMD under the Seaworthiness Act
+@@ 367
+Delegation under the Working Environment Act
+@@ 368
+Regulations on allocations to funds, 1979
+@@ 369
+Regulations on interest on cash loans to the Treasury
+@@ 370
+Regulations on delegation under the Firearms Act
+@@ 371
+Regulations on the adjustment of occupational injury insurance
+@@ 372
+Regulations on the borrowing back of archived files
+@@ 373
+Regulations on exemptions from the Working Environment Act, state employees
+@@ 374
+Regulations on the working environment in social/health institutions
+@@ 375
+Basic rules for schools training learning disability nurses (basic rules in learning disability nursing)
+@@ 376
+Regulations on moving the register of marriage settlements
+@@ 377
+Regulations on the assessment, etc. of tax payable by instalments
+@@ 378
+Regulations on wartime evacuation
+@@ 379
+Regulations on war pensions in health institutions
+@@ 380
+Regulations on television receivers
+@@ 381
+Regulations on the administration of Jan Mayen
+@@ 382
+Regulations on delegation under various Acts
+@@ 383
+Delegation to the Directorate of Public Roads under the Road Traffic Act
+@@ 384
+Regulations on allocations to funds, 1980
+@@ 385
+Regulations on foreign semi-trailers
+@@ 386
+Regulations on the wage guarantee scheme
+@@ 387
+Regulations on the establishment of Tønsberg City Court
+@@ 388
+Regulations on the establishment of Moss City Court
+@@ 389
+Regulations on medical care on Svalbard
+@@ 390
+Regulations on interest on land purchase bonds, etc.
+@@ 391
+Protocol on a Norwegian/Swedish industrial fund
+@@ 392
+Regulations on the delegation of authority
+@@ 393
+Regulations on the collection of export duty
+@@ 394
+Regulations on delegation under the Unit Trusts Act
+@@ 395
+Regulations on the textbook standard for Bokmål, etc.
+@@ 396
+Instructions for the Ombudsperson for Children
+@@ 397
+Regulations on compulsory acquisition of property under the Roads Act
+@@ 398
+Regulations on the protection of the Siberian aster
+@@ 399
+Regulations for the implementation of the GATT Agreement
+@@ 400
+Regulations on Nordic paternity decisions
+@@ 401
+Regulations on the index adjustment of maintenance
+@@ 402
+Delegation under the Act on the sale of agricultural products
+@@ 403
+Commencement of and delegation under the Certification Act
+@@ 404
+Regulations on allocation to funds, environmental protection, 1981
+@@ 405
+Delegation to SFD under the Certification Act
+@@ 406
+Instructions for the Council of the Nutrition Institute
+@@ 407
+Regulations on delegation
+@@ 408
+Delegation to SKD under the Taxation Act, the Tax Payment Act and the Tax Assessment Act
+@@ 409
+Regulations on changes in spelling, etc.
+@@ 410
+Regulations on the handling of access road cases for national roads
+@@ 411
+Regulations on the delegation of authority
+@@ 412
+Regulations on seamen's tax in 1983
+@@ 413
+Regulations on prices, etc. for the export of stockfish
+@@ 414
+Regulations on delegation concerning the fee instructions
+@@ 415
+Regulations on depreciation of operating assets
+@@ 416
+Regulations on coordination deductions
+@@ 417
+Regulations on the transfer of birth registration
+@@ 418
+Regulations on the right to solemnise marriages at Solgården in Spain
+@@ 419
+Regulations on deductions in seamen's tax on AMS
+@@ 420
+Delegation to NFD under the Containers Act
+@@ 421
+Regulations on the construction of fishing/catching vessels
+@@ 422
+Regulations on the delegation of powers
+@@ 423
+Regulations on prices for the export of stockfish
+@@ 424
+Regulations on the right of seamen's chaplains to solemnise marriages
+@@ 425
+Commencement of the Court Fees Act
+@@ 426
+The Meat Products Regulations
+@@ 427
+Regulations on the protection of the Masi milk-vetch (Masimjelt), etc.
+@@ 428
+Regulations on the sale of medicinal products for non-medical use
+@@ 429
+Regulations on the interest rate, allocations to funds
+@@ 430
+Regulations on exemptions from the Working Environment Act, nautical experts
+@@ 431
+Regulations on reserve funds for foreign branches
+@@ 432
+Regulations on protection for Moffen nature reserve
+@@ 433
+Regulations on notification of mountain board decisions
+@@ 434
+Commencement of the Pollution Control Act. Delegation.
+@@ 435
+General regulations for foodstuffs
+@@ 436
+Regulations on the management of nature conservation areas
+@@ 437
+Delegation to FIN under the Currency Act
+@@ 438
+Regulations on motor gliders (BSL D 4-6)
+@@ 439
+Regulations on seamen's tax in 1984
+@@ 440
+Regulations on the Public Service Disputes Act at colleges of health sciences
+@@ 441
+Delegation to SHD under the Foodstuffs Act
+@@ 442
+Delegation to SFD under the Containers Act
+@@ 443
+Regulations on statutory nursing services
+@@ 444
+Resolution on the Ministry of Development Cooperation
+@@ 445
+Commencement of amendments to the Concession Act
+@@ 446
+Regulations on a ban on flammable textiles
+@@ 447
+Circular on the establishment of branches and mergers
+@@ 448
+Regulations on the pension basis in the Norwegian Public Service Pension Fund for temporary service in a higher-paid post and for a divided pension basis
+@@ 449
+Delegation of powers, the Housing Associations Act
+@@ 450
+Regulations on passenger transport on Svalbard
+@@ 451
+Regulations on payment for medical assistance, etc.
+@@ 452
+Regulations on exemptions from the right of appeal
+@@ 453
+Regulations on the testing, etc. of containers
+@@ 454
+Regulations on payment for dental health services
+@@ 455
+Delegation to NHD under the Seaworthiness Act
+@@ 456
+Delegation to SFD under the Seaworthiness Act
+@@ 457
+Regulations on summer farms and additional land, etc.
+@@ 458
+Regulations on the commencement of the Saltwater Fisheries Act
+@@ 459
+Delegation to SD under AETR
+@@ 460
+Regulations on transitional provisions under the Harbour Act
+@@ 461
+Regulations on seamen's tax in 1985
+@@ 462
+Delegation of authority under the Forestry Act
+@@ 463
+Regulations on delegation to the Ministry of Agriculture
+@@ 464
+Regulations on the delegation of authority under the Outdoor Recreation Act
+@@ 465
+Regulations on annual payments under the Neighbours Act
+@@ 466
+Circular on forms for notifications of death
+@@ 467
+Regulations on the establishment of a fire directorate, etc.
+@@ 468
+Regulations on the raffling of live animals
+@@ 469
+Regulations for the State Council for Children and Youth
+@@ 470
+Regulations on working hours at theatres/operas
+@@ 471
+Regulations to the Act on financing activity
+@@ 472
+Regulations on jurisdiction on Svalbard
+@@ 473
+Regulations on delegation under the Children Act
+@@ 474
+Regulations on the place of registration for oil platforms
+@@ 475
+Commencement of the Bankruptcy Act and the Satisfaction of Claims Act, etc.
+@@ 476
+Amendment to delegation under the Maritime Act
+@@ 477
+Delegation under the Bills of Exchange Act and the Cheques Act
+@@ 478
+Regulations on delegation under the Securities Trading Act
+@@ 479
+Delegation under the Wage Guarantee Act
+@@ 480
+Regulations on the provision of security by the trustee in bankruptcy
+@@ 481
+Regulations on the registration of the opening of bankruptcy proceedings
+@@ 482
+Regulations on seamen's tax in 1986
+@@ 483
+Regulations on photography, etc. during criminal cases
+@@ 484
+Regulations on exemptions from the Nuclear Energy Act
+@@ 485
+Reorganisation of the Mining Authority
+@@ 486
+Regulations to the Act on liner conferences, etc.
+@@ 487
+Commencement of the Partnerships Act. Delegation
+@@ 488
+Regulations on delegation, the Criminal Procedure Act
+@@ 489
+Regulations on delegation, barrier fences for reindeer
+@@ 490
+Delegation to JD under the Outlying Land Commission Act
+@@ 491
+Delegation to NHD under the Seaworthiness Act
+@@ 492
+Regulations on delegation under the Seamen's Act
+@@ 493
+Regulations on compensation for lost belongings
+@@ 494
+Regulations on safety representatives/working environment, aviation
+@@ 495
+Regulations on the working environment, etc. for aviation
+@@ 496
+Delegation to the Directorate of Public Roads under the Road Traffic Act
+@@ 497
+Regulations on occupational pensions and sickness benefit
+@@ 498
+Delegation of authority under the Pollution Control Act and the Product Control Act to the Ministry of Climate and Environment
+@@ 499
+Delegation to LD under the Raw Material Price Equalisation Act
+@@ 500
+Regulations on delegation under the Planning and Building Act
+@@ 501
+Nordic agreement on driving licences, etc.
+@@ 502
+Regulations on the annual tax on motor vehicles
+@@ 503
+Regulations on a fishing ban, etc. at Statfjord C
+@@ 504
+Decision on the transfer of shipping matters
+@@ 505
+Rules on personal background investigation in criminal cases
+@@ 506
+Regulations on delegation under the Ground Lease Act
+@@ 507
+Regulations on transitional provisions, the Master Craftsman's Certificate Act
+@@ 508
+Regulations to the Master Craftsman's Certificate Act
+@@ 509
+Regulations on interest compensation, seamen's tax
+@@ 510
+Regulations on accommodation platforms, etc.
+@@ 511
+Regulations on library statistics
+@@ 512
+Delegation of authority to the Ministry of Agriculture
+@@ 513
+Repeal of regulations on area subsidies
+@@ 514
+Regulations on committees of elected representatives, etc.
+@@ 515
+Delegation under the Act on freshwater fish, etc.
+@@ 516
+Delegation to HD under the NIS Act
+@@ 517
+Regulations on a parachuting ban in Trolltindene
+@@ 518
+Regulations on the right of seamen's chaplains to solemnise marriages.
+@@ 519
+Regulations on a special trading area, NIS
+@@ 520
+Regulations on the form of Norwegian used in examination papers
+@@ 521
+Regulations on delegation under the Fish Diseases Act
+@@ 522
+Regulations on responsibility for the travel allowance scale
+@@ 523
+Regulations on mobile installations
+@@ 524
+Regulations on the working environment, mobile installations
+@@ 525
+Regulations on explosives on Svalbard
+@@ 526
+Authorisation of workshops
+@@ 527
+Regulations on appeals against decisions of the Arts Council Norway, etc.
+@@ 528
+Regulations on rates for overloading charges
+@@ 529
+Delegation of authority under the Export Control Act to the Ministry of Foreign Affairs
+@@ 530
+Merger of the Ministry of Foreign Affairs and the Ministry of Trade
+@@ 531
+Establishment of the Ministry of Business and dissolution of the Ministry of Industry
+@@ 532
+Establishment of the Directorate of Immigration, etc.
+@@ 533
+Regulations on interest on late payment of property tax
+@@ 534
+Rules for compensation for injuries to patients
+@@ 535
+Delegation under § 28 of the Saltwater Fisheries Act to the Directorate of Fisheries
+@@ 536
+Authority for the King to remit compensation claims, etc.
+@@ 537
+Regulations on a ban on heliskiing, etc.
+@@ 538
+Regulations on special deductions for expenses due to illness
+@@ 539
+Transfer of powers under the Limited Liability Companies Act
+@@ 540
+Regulations on anchoring and fishing, Gullfaks
+@@ 541
+Regulations on the Act on fish farming in Norway's economic zone
+@@ 542
+Delegation of authority to the Ministry of Fisheries
+@@ 543
+Delegation of authority under the Ground Lease Act
+@@ 544
+Regulations on the agricultural vocational schools in the school system
+@@ 545
+Regulations on an import ban to Svalbard
+@@ 546
+Delegation under the Stock Exchange Act
+@@ 547
+Regulations on downgrading, etc.
+@@ 548
+Delegation to DN under the Nature Conservation Act
+@@ 549
+Delegation to SKD under the Tax Payment Act
+@@ 550
+Regulations on the guarantee supplement in the pension
+@@ 551
+Commencement of Act of 5 Dec. 1986 no. 61
+@@ 552
+Regulations for nursing homes, etc.
+@@ 553
+Transfer of authority to NHD under the Act on signing on and off ships
+@@ 554
+Regulations on the tax treatment of participants in the unitisation and redistribution of shares in petroleum deposits.
+@@ 555
+Regulations on the coordination of personal injury insurance with waiting supplement
+@@ 556
+Delegation to LD under the Public Administration Act.
+@@ 557
+Transfer of authority under the Seamen's Act
+@@ 558
+Delegation to the Norwegian Maritime Authority under the Seamen's Act
+@@ 559
+Regulations on the coordination of pension and National Insurance benefits with contractual early retirement pension (AFP)
+@@ 560
+Regulations on the catching of Iceland scallops, Svalbard
+@@ 561
+Commencement of amendments to the Act on the monetary system, etc.
+@@ 562
+Regulations on delegation, § 6-6 of the Tax Assessment Act
+@@ 563
+Regulations on the delegation of authority under the Tax Assessment Act
+@@ 564
+Regulations on safety training for fishermen
+@@ 565
+Commencement of the Child Abduction Act, delegation
+@@ 566
+Commencement of the transfer of authority to SNT
+@@ 567
+Regulations on exemptions from the Harbours and Fairways Act
+@@ 568
+Delegation to FIN under the Securities Trading Act
+@@ 569
+Regulations on delegation under the Stock Exchange Act
+@@ 570
+Regulations on delegation under the Securities Trading Act
+@@ 571
+Delegation to FIN under the Estate Agency Act
+@@ 572
+Regulations on advance payment of maintenance (residence and stay)
+@@ 573
+Regulations on a ban on anchoring around Snorre
+@@ 574
+Regulations on the delegation of authority to SNT
+@@ 575
+Commencement of the Debt Collection Act. Delegation
+@@ 576
+Delegation to the county governor, the Pollution Control Act
+@@ 577
+Regulations on delegation, the Act on insurance activity, etc.
+@@ 578
+Regulations on the allocation of authority, the Alcohol Act, etc.
+@@ 579
+Regulations on NRK during emergency preparedness and in war
+@@ 580
+Regulations on the catching of shellfish at Jan Mayen
+@@ 581
+Regulations to the Occupational Injury Insurance Act
+@@ 582
+Regulations on product patents for medicinal products, etc.
+@@ 583
+Regulations on the management and use of resources in premium funds and contribution funds
+@@ 584
+Regulations on capital requirements, foreign non-life insurance
+@@ 585
+Delegation under the Insurance Contracts Act and the Natural Perils Insurance Act
+@@ 586
+Regulations on the coordination of widow's or widower's pensions from occupational pensions
+@@ 587
+Regulations on the reorganisation of the ministries
+@@ 588
+Regulations on deductions in the basis for surtax
+@@ 589
+Delegation to the Banking, Insurance and Securities Commission (Kredittilsynet) under the Estate Agency Act
+@@ 590
+Delegation of authority, the Cable Transmission Act
+@@ 591
+Regulations on municipal budgets and accounts
+@@ 592
+Regulations on the supervision of debt collection activity
+@@ 593
+Delegation of authority under § 19-4 of the Building Act
+@@ 594
+Delegation of authority to the Ministry of Labour and Administration
+@@ 595
+Delegation to SNT under the Foodstuffs Act
+@@ 596
+Delegation of authority under § 79 of the Penal Code
+@@ 597
+Delegation of authority under the Cultural Heritage Act
+@@ 598
+Regulations on a ban on variable roadside advertising
+@@ 599
+Delegation under Act of 9 June 1989 no. 32
+@@ 600
+Instructions to the Legal Deposit Act
+@@ 601
+Regulations for the use of the coat of arms of the Church of Norway
+@@ 602
+Delegation of authority under the Road Traffic Act
+@@ 603
+Commencement of Act 1990:17. Delegation of authority
+@@ 604
+Instructions on delegation from the enforcement court
+@@ 605
+Regulations on a fishing ban, etc. at Draugen
+@@ 606
+Commencement of the Fish Diseases Act 1990:44
+@@ 607
+Regulations on the MIK project
+@@ 608
+Transfer of authority under the Building Act
+@@ 609
+Regulations on sanctions against Iraq
+@@ 610
+Delegation to the Directorate of Public Roads under the Road Traffic Act
+@@ 611
+Regulations on a ban on hunting vulnerable birds
+@@ 612
+Approval of coats of arms and flags
+@@ 613
+Regulations on requirements for marking equipment for fishing
+@@ 614
+Commencement of the Act amending the Probate Act
+@@ 615
+Delegation of authority under the Aviation Act, etc.
+@@ 616
+Delegation of authority under the Customs Act
+@@ 617
+Delegation of authority, the Guardianship Act
+@@ 618
+Transfer of electrical safety to KRD
+@@ 619
+Regulations on losses and deductions in the basis for surtax
+@@ 620
+Delegation of authority, etc. to JD
+@@ 621
+Regulations on changes in the structure of the ministries
+@@ 622
+Regulations on standardised compensation under the Occupational Injury Insurance Act
+@@ 623
+Regulations on admission to the National Academy of Fine Arts
+@@ 624
+Delegation of authority under the Working Environment Act
+@@ 625
+Regulations on the export of fish, fish products and marine products
+@@ 626
+Regulations on historic motor vehicles
+@@ 627
+Regulations on passenger transport in Longyearbyen
+@@ 628
+Regulations on environmental requirements for civil aircraft
+@@ 629
+Delegation to FID under the Fish Farming Act
+@@ 630
+Regulations on hygiene in petroleum activities
+@@ 631
+Regulations on foreign-registered motor vehicles
+@@ 632
+Regulations on a ban on the import of animals and infectious objects
+@@ 633
+Delegation of powers under the Act on place names, etc.
+@@ 634
+Delegation of authority under the Broadcasting Act
+@@ 635
+Delegation of authority under Act of 14.12.1956 no. 4
+@@ 636
+Delegation to OD under the Petroleum Act
+@@ 637
+Regulations on emergency standby vessels
+@@ 638
+Delegation of authority under the Fighting Dogs Act
+@@ 639
+Regulations on work rules in the hotel industry
+@@ 640
+Delegation to LD/quality control of agricultural products
+@@ 641
+Regulations for the Government Bank Insurance Fund
+@@ 642
+Delegation to KMD under the State Enterprises Act
+@@ 643
+Regulations on the calculation of the final points score
+@@ 644
+Delegation concerning Folketrygdfondet's fund management
+@@ 645
+Regulations on the general price regulation fund
+@@ 646
+Regulations on sanctions in light of the situation in Somalia
+@@ 647
+Regulations on the reindeer husbandry fund
+@@ 648
+Right of Norwegian priests in Spain to solemnise marriages
+@@ 649
+Regulations on responsibility for Norsk Lovtidend
+@@ 650
+Delegation of authority to the county governors
+@@ 651
+Regulations on the right to tuition in Sami
+@@ 652
+Merger into Asker and Bærum District Court
+@@ 653
+Delegation of authority under the Act on NIS
+@@ 654
+Regulations on imitation foodstuffs
+@@ 655
+Delegation of authority under Act of 20 March 1987 no. 15
+@@ 656
+Decision on customs relief pursuant to free trade agreements
+@@ 657
+Delegation of authority under Act of 3 July 1992 no. 97
+@@ 658
+Delegation of authority under the Concession Act
+@@ 659
+Delegation to NFD under the Maritime Act
+@@ 660
+Commencement of the Act on mediation by conflict councils
+@@ 661
+Regulations on the coordination of widow's or widower's pensions
+@@ 662
+Regulations on the keeping of logbooks on ships, etc.
+@@ 663
+Regulations on operating arrangements on Norwegian ships
+@@ 664
+Delegation to BLD under the Social Services Act
+@@ 665
+Regulations on remission
+@@ 666
+Transfer of authority in connection with Gardermoen

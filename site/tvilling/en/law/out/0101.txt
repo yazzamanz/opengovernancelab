@@ -1,0 +1,349 @@
+@@ 0 § 376
+# Defects in the ship
+If on delivery there is a defect in the ship or its equipment, the time charterer may claim a reduction in the freight or, if the breach of contract is material, cancel the charter agreement. This does not apply if the defect is remedied by the time carrier without such delay as under § 375 would give the time charterer the right to cancel the agreement.
+@@ 1 § 377
+# Liability for compensation
+The time charterer may claim compensation for loss resulting from delay or defect on delivery unless the delay or defect is not due to fault or neglect on the part of the time carrier or someone for whom the time carrier is responsible. The time charterer may also claim compensation for loss resulting from the ship, at the time of the agreement, lacking characteristics or equipment that must be considered warranted.
+@@ 2 § 378
+# The time charterer's right of disposal
+During the charter period the time carrier shall perform the voyages that the time charterer requires in accordance with the charter agreement. § 372 second paragraph applies correspondingly.
+The time carrier is nevertheless not obliged to perform a voyage that exposes the ship, persons on board or the cargo to danger as a result of war, warlike conditions, ice or other danger or material inconvenience which the time carrier could not reasonably have foreseen at the time of the agreement.
+The time carrier is not obliged to carry readily ignitable, flammable, corrosive or other dangerous goods unless the goods are delivered in such condition that they can be carried and delivered in accordance with the requirements and recommendations laid down by the authorities in the country where the ship is registered, in the country where the shipowner has its principal place of business, and in the ports included in the voyage. Nor is the time carrier obliged to carry live animals.
+@@ 3 § 379
+# Duty to notify
+The time carrier shall keep the time charterer informed of all matters concerning the ship and the voyages that are of importance to the time charterer. The time charterer shall notify the time carrier of planned voyages.
+@@ 4 § 380
+# Fuel
+The time charterer shall provide fuel and water for the ship's engines. The time charterer is responsible for ensuring that fuel supplied conforms to the agreed specifications.
+@@ 5 § 381
+# Loading and discharging, etc.
+The time charterer shall arrange for the receipt, loading, stowage, trimming, securing, discharging and delivery of the cargo. The stowage shall be carried out in such a way that the ship is safely stabilised and the cargo secured. The time charterer shall follow instructions from the time carrier on the distribution of the cargo to the extent that regard for the safety and stability of the ship so requires.
+The time charterer may require such assistance from the master and crew as is customary in the trade concerned. Remuneration for overtime work and other special expenses in connection with such assistance are paid by the time charterer.
+If the time carrier is obliged to compensate loss resulting from the loading, stowage, trimming, securing, discharging or delivery of the cargo, the time charterer shall indemnify the time carrier unless the loss is due to the assistance of the master or crew or to other circumstances for which the time carrier is responsible.
+@@ 6 § 382
+# Bills of lading
+The time carrier is obliged to issue bills of lading for goods loaded for the voyage that the ship is to perform, with the terms that are customary in the trade concerned. If the time carrier thereby incurs liability to the holder of the bill of lading that goes beyond the liability under the charter agreement, the time charterer shall indemnify the time carrier.
+The time carrier is not obliged to comply with a demand from the time charterer to deliver the goods to a receiver who has not proved title, or otherwise contrary to the bill of lading, if this would be contrary to honesty and good faith. The time carrier may in all cases demand security for the liability that such delivery may entail.
+@@ 7 § 383
+# Damage to cargo. Delayed delivery
+The time carrier is liable to the time charterer under the rules in §§ 274 to 285 and 287 to 289 for loss resulting from goods being lost, damaged or delayed while they are in the custody of the time carrier. The provisions for domestic trade in Norway in § 276 third paragraph and § 280 second paragraph do not apply. The rules in § 286 apply correspondingly.
+A receiver who is not the time charterer may also claim compensation under the first paragraph. If the receiver holds a bill of lading issued by the time carrier, the receiver may also invoke the rules in § 325.
+@@ 8 § 384
+# Delay and other breach of contract on the part of the time carrier
+If the ship is not kept in a seaworthy condition and otherwise in the condition required by the contract, or if the voyages are performed too late, or if there is another breach of contract on the part of the time carrier, the time charterer may cancel the charter agreement if the breach of contract means that the purpose of the agreement is substantially frustrated. If the time charterer wishes to cancel the agreement, the time charterer must give notice of this without undue delay after having become aware, or after it must be assumed that the time charterer became aware, of the breach of contract. If the time charterer does not do so, the right to cancel is lost.
+The time charterer may claim compensation for loss due to the ship being lost or becoming beyond repair or not being kept in a seaworthy condition and otherwise in the condition required by the contract, when this is due to fault or neglect on the part of the time carrier or someone for whom the time carrier is responsible. The same applies to loss due to fault or neglect in connection with assistance as mentioned in § 381 second paragraph, in the execution of the time charterer's orders or in connection with other breach of contract.
+@@ 9 § 385
+# Damage to the ship
+The time carrier may claim compensation for damage to the ship due to fault or neglect on the part of the time charterer or someone for whom the time charterer is responsible.
+If the damage is due to the time charterer having ordered the ship to an unsafe port, the time charterer is liable unless the damage is not due to fault or neglect on the part of the time charterer personally or someone for whom the time charterer is responsible.
+@@ 10 § 386
+# General average. Salvage
+The contribution of the freight in general average is borne by the time charterer. The same applies to contributions assessed on bunkers and other equipment that the time charterer has on board. If compensation is paid in general average for expenses or damage that the time charterer has suffered, the compensation accrues to the time charterer.
+The time carrier may save persons without the consent of the time charterer. The time carrier may also salve ships or other property when this will not have an unreasonable effect on the time charterer. Of the time carrier's share of the net salvage reward or net special compensation, cf. § 451 second paragraph, one third accrues to the time charterer.
+@@ 11 § 387
+# Voyage expenses
+The time charterer shall bear all expenses of performing the voyages that are not to be borne by the time carrier under the rules in this chapter.
+@@ 12 § 388
+# Redelivery. Inspection
+The time charterer shall redeliver the ship to the time carrier at the place and at the time agreed.
+On redelivery of the ship, the provisions in § 372 third paragraph, § 373 and § 374 first paragraph and second paragraph first sentence apply correspondingly. This also applies when the charter agreement has been cancelled or has lapsed before the expiry of the charter period.
+@@ 13 § 389
+# Overrunning the charter period
+Unless a period of time for redelivery has been agreed, the time carrier is obliged to let the ship begin a new voyage even if this will entail overrunning the agreed time for redelivery. This does not apply when the overrun will exceed what must be considered reasonable.
+For an overrun that is permitted under the first paragraph, the time charterer shall pay the agreed time freight. For any other overrun, the time charterer shall pay the current time freight, but not less than the agreed time freight, together with compensation under the ordinary rules of contract law for other loss that the delay causes the time carrier.
+@@ 14 § 390
+# Payment of time freight
+The time freight shall be paid in advance for 30 days at a time.
+If the time charterer claims a set-off with a disputed claim, the time charterer is nevertheless obliged to pay time freight if the time carrier provides security for the claim. The time charterer may nevertheless not demand security for a larger amount than the time freight the time charterer pays.
+@@ 15 § 391
+# Delayed payment of time freight
+If the time freight is not paid when due, the time charterer shall pay interest on overdue payment from the due date together with the next time freight.
+If the time freight is not paid in time, the time carrier shall notify the time charterer of this. When the notification has been sent, the time carrier may suspend performance of the charter agreement, including refusing to load goods or issue bills of lading. If the payment has not been received within 72 hours after the notification was sent, the time carrier may cancel the agreement.
+If the time carrier has suspended performance of the agreement or cancelled it, the time carrier may claim compensation unless the time charterer proves that the delay in payment is due to a stoppage in communications or payment services or another impediment that is beyond the time charterer's control, and which the time charterer could not reasonably have been expected to take into account at the time of the agreement or to avoid or overcome the consequences of.
+If the time charterer does not pay time freight that has fallen due, the time carrier may require the time charterer to assign to the time carrier claims for freight that the time charterer has in connection with sub-chartering of the ship.
+@@ 16 § 392
+# Lapse of time freight
+Time freight is not paid for the time that is lost to the time charterer in connection with salvage, maintenance of the ship or repair of damage for which the time charterer is not liable, or otherwise because of circumstances relating to the time carrier.
+The same applies to the time charterer's duty to cover expenses concerning the operation of the ship.
+@@ 17 § 393
+# Loss of the ship, etc.
+If the ship is lost or becomes beyond repair, the charter agreement lapses even if the time carrier under the agreement may substitute a ship other than the one agreed. The same applies in the event of requisition or similar intervention when this will have material significance for the performance of the agreement.
+If the ship disappears and it cannot be established when the accident occurred, time freight shall be paid for 24 hours after the last information about the ship.
+@@ 18 § 394
+# War, etc.
+If the ship is in a port or other area where war, warlike conditions or a material increase in the danger of war arises, the time carrier may immediately take the ship out of the area and to safety.
+In addition to the time freight, the time charterer shall pay any increase in the premium for the ship's war risk insurance resulting from the voyages that the time charterer requires to be performed. The same applies to war risk bonuses to the crew.
+If war, warlike conditions or a material increase in the danger of war arises during the charter period and this is of material significance for the performance of the charter agreement, both the time carrier and the time charterer may cancel the agreement without any duty to pay compensation.
+A party wishing to cancel the agreement shall give notice of this without undue delay. If this is not done, that party is obliged to compensate the damage resulting from this.
+@@ 19 § 401
+# Definitions
+In this chapter, carrier means the person who by agreement, commercially or for remuneration, undertakes carriage by ship of passengers or of passengers and luggage. The carrier may be a shipowner, a charterer (sub-carrier) or another person.
+Passenger means a person who is to be carried or is carried by ship under a contract of carriage, and a person who, with the consent of the carrier, accompanies a vehicle or live animals covered by a contract for the carriage of goods.
+Luggage means an article, including a vehicle, that is carried in connection with a contract for the carriage of passengers. The rules on luggage do not apply if the goods are carried under a charterparty, bill of lading or other document that is usually used in the carriage of goods. Cabin luggage comprises luggage that the passenger has in his or her cabin, in his or her custody or in or on his or her vehicle.
+@@ 20 § 402
+# Right to derogate
+With the exception of § 408 and what follows from §§ 430 to 432, the provisions in this chapter apply only in so far as nothing else follows from § 418, has been agreed or follows from custom.
+@@ 21 § 403
+# Carriage by other means of transport
+The provisions in this chapter do not apply to the extent that the carriage is subject to an international convention on carriage by other means of transport.
+@@ 22 § 404
+# Liability to others travelling with a ship
+If someone who travels with a ship without being a passenger or belonging to the crew is killed or suffers loss as mentioned in § 418, the rules on the carrier's defences and limitation of liability apply correspondingly for the benefit of anyone on the shipowner's side against whom liability for compensation is asserted.
+@@ 23 § 405
+# Duties of the carrier
+The carrier shall ensure that the ship, both at the beginning of the voyage and at all times during it, is in a seaworthy condition, including that it is sufficiently equipped, manned and provisioned. The carrier shall also in all other respects ensure the safe carriage of passengers and luggage and otherwise look after the interests of the passengers in a proper manner.
+Luggage may not be carried on deck without authority in agreement or custom.
+The voyage shall be performed with due dispatch. Deviation may be made only to save human life or salve a ship or goods or for another reasonable cause.
+@@ 24 § 406
+# Performance with a ship other than the one agreed
+If the contract of carriage concerns a specific ship, the carrier may not perform the contract with another ship.
+@@ 25 § 407
+# Transfer of the passenger's rights
+If a specific person is named as passenger in the contract, that person may not transfer his or her rights under the contract to another. After the voyage has begun, the passenger may not in any case transfer his or her rights.
+The first paragraph does not prevent the passenger from transferring his or her rights under the rules in the Package Travel Act.
+@@ 26 § 408
+# Duties of the passenger, etc.
+The passenger is obliged to comply with regulations on order and safety on board.
+The use of force is governed by the rules in the Act on ship safety and security (the Ship Safety and Security Act) § 40 second and third paragraphs. As regards the taking of statements, the Ship Labour Act § 9-3 first paragraph applies correspondingly to passengers.
+@@ 27 § 409
+# Luggage. The passenger's duty to provide information
+The passenger may bring luggage to a reasonable extent.
+If the passenger knows that the luggage has such characteristics that it may entail danger or material inconvenience to people, ships or other goods, the passenger shall inform the carrier of this before the voyage begins. The same applies if luggage that is not cabin luggage must be handled with special care. Goods as mentioned in this paragraph shall as far as possible be specially marked before the voyage begins.
+@@ 28 § 410
+# Dangerous luggage
+The carrier may refuse to allow the passenger to bring luggage that may entail danger or material inconvenience to people, ships or other goods.
+If such luggage has been taken on board without the carrier knowing its characteristics, the carrier may, according to the circumstances, discharge it, render it harmless or destroy it without any duty to compensate the loss thereby caused. The same applies even if the carrier knew the characteristics of the luggage, if such danger or inconvenience to people, ships or other goods later arises that it is not justifiable to keep it on board.
+@@ 29 § 411
+# Damage caused by luggage
+If luggage has caused damage to the carrier, the passenger is liable if the damage is due to fault or neglect on the part of the passenger or someone for whom the passenger is responsible.
+@@ 30 § 412
+# The carrier's security in luggage
+The carrier is not obliged to deliver luggage that is not cabin luggage until the passenger has paid for the carriage and for board and outlays during the voyage. If the passenger does not pay, the goods may be stored in safe custody at the passenger's expense, and the carrier may in a proper manner sell as much as is needed to cover the carrier's claim with costs.
+@@ 31 § 413
+# Impediments on the part of the ship before departure
+If the contract concerns a specific ship and this is lost or becomes beyond repair before the voyage has begun, the carrier is not obliged to perform the carriage.
+If the ship's departure from the place where the voyage begins is materially delayed, the passenger may cancel the contract.
+@@ 32 § 414
+# Interruption during the voyage
+If during the voyage there is such an interruption that the passenger cannot reasonably be required to wait, or if the ship is lost or becomes beyond repair after part of the voyage has been performed, the carrier is obliged to ensure that the passenger and the passenger's luggage are carried to the destination in a suitable manner, and to bear the expenses that this entails. If the carrier does not fulfil its duties within a reasonable time, the passenger may cancel the contract.
+If the passenger must stay ashore in an intermediate port because of an average or other impediments on the part of the ship, the carrier shall provide suitable board and lodging and bear the expenses that this entails.
+@@ 33 § 415
+# Withdrawal by the passenger
+If the passenger does not commence the voyage, or if the passenger breaks it off, the carrier is entitled to the agreed remuneration, unless the passenger has died or is prevented by illness or another reasonable cause and the carrier is notified without undue delay. A deduction is made for savings that the carrier has made or should have made.
+@@ 34 § 416
+# Danger of war, etc.
+If it appears after the contract of carriage was concluded that the voyage will entail danger to the passenger or the ship as a result of war, blockade, insurrection, civil disturbances or piracy or other armed violence, or that such a danger has materially increased, both the carrier and the passenger may cancel the contract without any duty to pay compensation, even if the voyage has begun. A party wishing to cancel the contract shall give notice without undue delay. If this is not done, that party is obliged to compensate the damage resulting from this.
+@@ 35 § 417
+# Distance freight
+If the passenger breaks off the voyage because of circumstances for which the passenger cannot be blamed, or if the contract of carriage is cancelled pursuant to § 414 or, after the voyage has begun, pursuant to § 416, the carrier is entitled to a proportionate part of the agreed remuneration, the rules in § 341 second and third paragraphs on the calculation of distance freight applying correspondingly.
+If the carrier has received payment in excess of what is due to the carrier under this section, the carrier shall repay the excess.
+@@ 36 § 418
+# Implementation of the 2002 Athens Convention and the Athens Regulation in Norwegian law
+The EEA Agreement Annex XIII no. 56x (Regulation (EC) no. 392/2009 of the European Parliament and of the Council of 23 April 2009 on the liability of carriers of passengers by sea in the event of accidents) applies as law with the adaptations that follow from Annex XIII, Protocol 1 to the Agreement and the Agreement otherwise.
+The Regulation mentioned in the first paragraph applies correspondingly to all passenger transport in Norway by ships that are not covered by Class A and Class B in Directive 2009/45/EC Article 4, but nevertheless so that the liability does not include joint liability for terrorist incidents, cf. the 2002 Athens Convention Article 3 no. 1 letter b, and that the duty to insure under the 2002 Athens Convention Article 4bis does not apply. For ships that are not covered by Class A and Class B in Directive 2009/45/EC Article 4, the carrier shall have liability insurance if the ship is certified to carry more than 12 passengers.
+The Athens Convention relating to the Carriage of Passengers and their Luggage by Sea, 1974, as amended by the Protocol of 1 November 2002, applies as law to passenger transport that is covered by the Convention but falls outside the scope of the Regulation mentioned in the first paragraph.
+The Ministry may in regulations lay down rules on insurance and the provision of security, including on the conditions that the insurance or security must meet in order to be approved, and on insurance certificates and requirements for these, on certificates and their form, content, issue and validity, including that an institution or organisation may issue certificates and on fees for issuing the certificate, and on the use and registration of electronic certificates.
+The rules in § 199 apply correspondingly when a ship does not have compulsory insurance or other security or a compulsory certificate under the rules in or pursuant to the first to fourth paragraphs.
+@@ 37 § 418a
+# Passenger rights
+The EEA Agreement Annex XIII no. 56y (Regulation (EU) no. 1177/2010 of the European Parliament and of the Council of 24 November 2010 concerning the rights of passengers when travelling by sea and inland waterway and amending Regulation (EC) no. 2006/2004) applies as law with the adaptations that follow from Annex XIII, Protocol 1 to the Agreement and the Agreement otherwise. The Ministry may issue regulations on the implementation and supplementing of the Regulation.
+The Ministry may issue regulations on the establishment and financing of an appeals body for the resolution of disputes between passengers and those who for remuneration carry passengers by boat, or others who in connection with such transport have obligations towards the passengers. The Aviation Act §§ 10-44 to 10-47, including rules on the Ministry's power to lay down rules in regulations, apply correspondingly.
+@@ 38 § 418b
+# Orders for rectification or cessation, written confirmation and coercive fines for breach of passenger rights
+The supervisory authority may issue orders for the rectification or cessation of matters that are contrary to provisions or decisions laid down in or pursuant to § 418 a, and may set conditions that must be met for the activity to be in accordance with requirements under these provisions.
+Orders for rectification may also be issued with temporary effect if there are reasonable grounds to assume that there is a breach of the provisions laid down in or pursuant to § 418 a, and there is a risk of serious harm to the collective interests of passengers. The decision shall apply for a specific period that may not exceed three weeks from the time it takes effect. The decision may be renewed if the conditions under the first sentence are met.
+The supervisory authority may obtain written confirmation as mentioned in the Marketing Control Act § 36 second paragraph.
+To ensure that orders under the first and second paragraphs are complied with, the supervisory authority may impose a continuous coercive fine that runs until the matter has been rectified. A coercive fine may be imposed on the person responsible to ensure compliance with written confirmations obtained under the provision in the third paragraph.
+The Ministry may issue regulations on the imposition and assessment of coercive fines, on how long the coercive fine may run, and on the power to waive coercive fines.
+@@ 39 § 418c
+# Administrative fine for failure to comply with passenger rights and to assist in on-site inspections
+The supervisory authority may impose an administrative fine on an enterprise for contravention of the provisions laid down in or pursuant to § 418 a, or breach of the duty to assist in on-site inspections under § 418 d first paragraph first sentence.
+An administrative fine may be imposed on an undertaking when the contravention has been committed by someone who has acted on behalf of the enterprise. An administrative fine may be imposed on natural persons for intentional or negligent contraventions.
+In deciding whether an administrative fine is to be imposed and in assessing the fine, particular weight shall be given to the gravity and duration of the contravention, the degree of fault and the financial capacity of the enterprise.
+The administrative fine falls due for payment two months after the decision was made. The supervisory authority may in special cases waive an administrative fine that has been imposed. A final decision on an administrative fine is a basis for enforcement by execution. If the enterprise brings an action against the State to have the decision reviewed, its enforceability is suspended.
+The power to impose an administrative fine becomes time-barred five years after the contravention has ceased. The time limit is interrupted when the supervisory authority notifies an enterprise that the enterprise is suspected of a contravention as mentioned in the first paragraph.
+The Ministry may issue regulations on the assessment of administrative fines.
+@@ 40 § 418d
+# Supervision
+In supervising compliance with the rules on passenger rights under § 418 a, the supervisory authority has corresponding powers to those mentioned in the Marketing Control Act § 34. The supervisory authority may submit a petition for the removal of digital online content under the Marketing Control Act § 43.
+The Ministry may issue regulations on who is to supervise compliance with the rules on passenger rights, the powers of the supervisory authority and the manner in which the supervision is to be carried out.
+To ensure that duties that follow from the provisions laid down in the first paragraph first sentence, or orders issued pursuant to these provisions, are complied with, the supervisory authority may impose on the person responsible a coercive fine that runs until the matter has been rectified. The power to issue regulations under § 418 b fifth paragraph applies correspondingly.
+@@ 41 § 418e
+# Liability for delay of a passenger
+The carrier is obliged to compensate loss caused by a passenger being delayed because of an event during the carriage that is due to fault or neglect on the part of the carrier personally or someone for whom the carrier is responsible.
+@@ 42 § 419
+# Liability for delay of luggage
+The carrier is obliged to compensate loss caused by delay in the carriage or delivery of luggage that is due to fault or neglect on the part of the carrier personally or someone for whom the carrier is responsible.
+@@ 43 § 420
+# Contributory fault of the injured party
+If the passenger, through his or her own fault, has caused or contributed to loss as mentioned in § 418 d and § 419, the carrier's liability may be reduced under the ordinary rules on compensation.
+@@ 44 § 421
+# Burden of proof
+The person claiming compensation has the burden of proving the extent of the loss and that it has arisen as a result of delay in the carriage.
+The carrier has the burden of proving that the loss is not due to fault or neglect for which the carrier is responsible.
+@@ 45 § 422
+# Limitation of the carrier's liability
+The carrier's liability for delay in the carriage of a passenger shall not exceed 4,694 SDR per passenger.
+The carrier's liability for delay in the carriage of luggage shall not exceed the limits of liability in the 2002 Athens Convention Article 8, cf. § 418 third paragraph.
+By written agreement between the passenger and the carrier, higher limits of liability may be set than those laid down in this section.
+@@ 46 § 423
+# The passenger's deductible in compensation for delay
+The carrier is entitled to make a deduction from the loss incurred in accordance with the 2002 Athens Convention Article 8 no. 4, cf. § 418 third paragraph. The deduction may be made before limitation of liability under § 422 takes place.
+@@ 47 § 424
+# Loss of the right to limitation, etc.
+The carrier is not entitled to limit its liability under § 422 or make a deduction under § 423 if it is proved that the carrier personally caused the loss with intent or by gross negligence and with the understanding that such loss would probably arise.
+@@ 48 § 425
+# Claims not based on the contract of carriage
+The rules on the carrier's defences and on the limits of the carrier's liability apply even if the claim against the carrier is not based on the contract of carriage.
+@@ 49 § 426
+# Carriage performed by someone other than the carrier
+If carriage is wholly or partly performed by someone other than the carrier, the carrier remains liable under the rules in this chapter, as far as they are appropriate, as if the carrier had itself performed the entire carriage.
+In the case of carriage performed by ship, the person performing it is liable for that person's part of the carriage under the same rules as the carrier. An agreement by which the carrier assumes liability beyond what is laid down in this chapter is not binding on the person performing the carriage, unless that person has given written consent.
+The carrier and the person who is liable under the second paragraph are jointly and severally liable.
+@@ 50 § 427
+# Claims for compensation against someone for whom the carrier is responsible, etc.
+The rules on the carrier's defences and on the limits of the carrier's liability apply correspondingly to those for whom the carrier is responsible under § 426 or § 151.
+The total liability that may be imposed on the carrier and those for whom the carrier is responsible shall not exceed the limit of liability that follows from § 422. Each of them is liable only up to the limit that applies to that person.
+The rules in this section may not be invoked by a person who has caused the loss with intent or by gross negligence and with the understanding that such loss would probably arise.
+@@ 51 § 428
+# Who may claim compensation
+A claim for compensation for a passenger having been delayed may be made only by the passenger personally or by someone who has succeeded to the passenger's right.
+@@ 52 § 429
+# Venue, etc.
+With the exception of claims covered by § 418, legal proceedings in connection with the carriage may be brought only before a court
+a. at the place where the defendant has his or her residence or the principal seat of the business,
+b. at the place of departure or the destination under the contract of carriage,
+c. in the state where the claimant is resident, if the defendant has a place of business in that state and may be sued there, or
+d. in the state where the contract of carriage was concluded, if the defendant has a place of business in that state and may be sued there.
+After a dispute has arisen in cases as mentioned in the first paragraph, the parties may agree that it is to be heard by another court or by arbitration.
+For claims under § 418, the rules on venue in the 2002 Athens Convention Article 17 apply. For claims under § 418 first and second paragraphs, the rules on the recognition and enforcement of judgments in the 2007 Lugano Convention apply. For claims under § 418 third paragraph, the 2002 Athens Convention Article 17bis applies.
+@@ 53 § 430
+# Scope and mandatory nature
+The rules in §§ 411 to 417, § 418 d, §§ 419 to 429 and § 501 first paragraph nos. 4 to 6 may not be derogated from by prior agreement to the detriment of the passenger.
+a. in domestic trade in Norway, Denmark, Finland or Sweden or in carriage to or from any of these states, regardless of whether the carriage is otherwise subject to foreign law;
+b. in other carriage if ordinary Norwegian choice-of-law rules mean that the carriage is subject to Norwegian law.
+@@ 54 § 431
+# Exceptions from the mandatory nature
+Notwithstanding § 430, the carrier may, in the carriage of a passenger, disclaim liability for delay under this chapter for the time before the passenger goes on board and after the passenger has come ashore, but nevertheless not for sea transport between the ship and land that is included in the ticket price or is performed by a means of transport made available by the carrier.
+For cabin luggage that is not in or on an accompanying vehicle, the carrier may likewise disclaim liability for delay under this chapter for the time before the goods are brought on board and after they have been brought ashore, but not for sea transport between the ship and land as mentioned in the first paragraph, nor for the time the carrier has charge of the goods while the passenger is on a quay or at a terminal or station or another facility in port.
+The carrier may in all cases reserve exemption from liability for live animals that are sent as luggage.
+@@ 55 § 432
+# Liability insurance
+The King may decide that for ships that are not covered by Class A and Class B in Directive 2009/45/EC, which carry 12 passengers or fewer and which are used for the carriage of passengers in Norwegian domestic trade, insurance shall be taken out or security provided to cover the liability for personal injury that the carrier may incur under § 418, cf. § 171, § 172 and § 175 no. 1. The King may in regulations lay down rules on which ships this is to apply to, and may lay down rules on the insurance or the provision of security, including on the conditions that the insurance or provision of security must meet in order to be approved, on the effect of their not being kept in force, and on insurance certificates.
+The King may make the rules in this section applicable to ships with a Norwegian passenger certificate that are used for the carriage of passengers in trade other than that mentioned in the first sentence.
+@@ 56 § 441
+# Definitions
+In this chapter:
+a. salvage means any act the purpose of which is to render assistance to a ship or other object that has been wrecked or is in danger in any waters whatsoever;
+b. ship means any ship and vessel, and any other structure capable of navigation;
+c. object means any object that is not permanently attached to the coastline;
+d. environmental damage means substantial physical damage to human health, or to life or resources in watercourses or coastal waters with adjacent areas, or in the Norwegian economic zone, that is a consequence of pollution, fire, explosions or similar serious incidents.
+@@ 57 § 442
+# Scope
+The provisions in this chapter shall be applied when a case concerning salvage is brought before a Norwegian court or arbitral tribunal.
+The provisions in this chapter apply even if the salved ship and the ship that performed the salvage belong to the same owner. The provisions also apply when the ship that performed the salvage is a State ship.
+The provisions in this chapter do not restrict rules otherwise in force on salvage operations carried out by or under the control of public authorities. Salvors who have taken part in such salvage operations are entitled to a salvage reward or special compensation under the provisions in this chapter.
+The provisions in this chapter do not apply to fixed installations and pipelines for petroleum activities, or to ships or objects that are covered by the Act of 9 June 1978 no. 50 on cultural heritage § 14.
+@@ 58 § 443
+# Right to derogate, the master's authority, modification of agreements, etc.
+The provisions in this chapter do not apply in so far as otherwise follows from agreement. Restrictions on the duty to prevent or limit environmental damage may not be agreed.
+The master has authority to conclude agreements on salvage on behalf of the owner of the ship. The owner of the ship, the shipowner operating it and the master each have authority to conclude agreements on salvage on behalf of the owners of the objects that are or have been on board the ship.
+A salvage agreement may be wholly or partly set aside or amended if the agreement was entered into under undue influence or under the influence of danger, and it would be unreasonable to enforce it. An agreement on the amount of the salvage reward or the special compensation may be set aside or amended if the claim is not in reasonable proportion to the salvage work performed.
+@@ 59 § 444
+# Duties of the salvor, the owner and the master, etc.
+Towards the owner and the operating shipowner of the ship, and the owners of other objects to which the salvage relates, the salvor has a duty to:
+a. perform the salvage work with due care;
+b. exercise due care during the salvage work to prevent or limit environmental damage;
+c. seek assistance from other salvors when this is reasonable in the circumstances; and
+d. accept that other salvors also render assistance when this is reasonably required by the operating shipowner, the master or the owner of other objects in danger; the amount of the salvage reward shall nevertheless not be reduced if the requirement was unreasonable.
+The owner of the ship, the operating shipowner and the master, and the owners of other objects to which the salvage relates, have a duty towards the salvor to:
+a. cooperate fully with the salvor;
+b. exercise due care during the salvage work to prevent or limit environmental damage; and
+c. accept redelivery when this is reasonably required by the salvor after what has been salved has been brought to safety.
+@@ 60 § 445
+# Conditions for a salvage reward
+The salvor is entitled to a salvage reward only if the salvage has led to a useful result. A salvage reward, excluding interest and legal costs, may never be set higher than the value of what has been salved.
+The saving of human life does not in itself give a right to a salvage reward. A person who has saved human life during salvage is entitled to a reasonable share of the salvage reward or special compensation.
+The provision in the first paragraph does not prevent special compensation from being claimed under § 449.
+@@ 61 § 446
+# Assessment of the salvage reward
+The salvage reward shall be fixed with a view to encouraging salvage. In the assessment, weight shall be given to the following factors:
+a. the value of what has been salved;
+b. the skill and efforts of the salvors in salving the ship, other objects and human life;
+c. the skill and efforts of the salvors in preventing or limiting environmental damage;
+d. the degree to which the salvor has succeeded;
+e. the nature and degree of the danger;
+f. the time the salvors have spent, and the expenses and losses they have incurred;
+g. how quickly the assistance was rendered;
+h. the risk of the salvors incurring liability for compensation, and other risk to which the salvors or their equipment were exposed;
+i. that ships and other equipment have been used or kept available during the salvage;
+j. the degree of readiness and efficiency of the salvors' equipment, and the value of the equipment.
+@@ 62 § 447
+# Liability for the salvage reward
+The salvage reward is payable by the owner of the ship and the owner of other objects in proportion to the salved values for each of them.
+@@ 63 § 448
+# Several salvors
+In the apportionment of a salvage reward between several salvors, account shall be taken of the factors mentioned in § 446.
+@@ 64 § 449
+# Special compensation
+If the salvor has performed salvage work for a ship that alone or together with its cargo entailed a risk of environmental damage, the salvor may require the owner of the ship and the operating shipowner to pay special compensation corresponding to the salvor's costs of the work. Such special compensation may be claimed only in so far as it exceeds the salvage reward fixed under § 446.
+If the salvor has prevented or limited environmental damage, the special compensation may be increased by up to 30 per cent of the salvor's costs. When found reasonable, the compensation may nevertheless be increased by up to 100 per cent of the salvor's costs, account being taken of factors as mentioned in § 446.
+The salvor's costs here mean the expenses that the salvor has reasonably incurred during the salvage work, with the addition of reasonable remuneration for equipment and crew used during the work. In fixing such remuneration, weight shall be given to the factors mentioned in § 446 letters g, i and j.
+If the salvor, because of negligence, has failed to prevent or limit environmental damage, the special compensation may be reduced or lapse.
+@@ 65 § 450
+# Special exceptions
+A person who performs work under an agreement entered into before the danger arose is not entitled to a salvage reward or special compensation, unless the work goes beyond what must be regarded as normal performance of the agreement.
+A person who performs salvage work despite an express and justified prohibition by the owner of the ship, the operating shipowner or the master is not entitled to a salvage reward or special compensation. The same applies in the event of a prohibition by the owner of other objects in danger that neither are nor have been on board a ship.
+A salvage reward or special compensation may be reduced or lapse if the salvage has become necessary or more difficult as a result of the salvor's fault or neglect, or if the salvor has been guilty of fraud or other dishonest conduct.
+@@ 66 § 451
+# Apportionment of the salvage reward between the ship's operating owner and crew
+If a ship registered in Norway has salved something on the voyage, there shall first be paid out of the salvage reward compensation for the damage that may have been caused by the salvage to the ship, cargo or other property on board, and outlays for fuel and for wages and board for the master and crew incurred in connection with the salvage.
+The remainder, the net salvage reward, is apportioned according to the following rules:
+1. 3/5 accrues to the shipping company. The remainder is apportioned with 1/3 to the master and 2/3 to the ship's crew proper. The crew's share is apportioned in proportion to the wages of each individual. The master's share shall nevertheless always amount to at least double the share of the highest-paid seaman. A pilot on board the salving ship takes part in the apportionment of the crew's share, even if the pilot is not employed in the service of the shipping company, and is in that case given a share corresponding to the wages of the highest mate.
+2. If the salvage has been performed by a fishing or catching vessel in use as such, 4/15 is apportioned equally between the members of the crew, including a pilot on board, cf. no. 1 fifth sentence. Of the remaining part, the master seiner is entitled to one further single crew share, and the master to a total of two single crew shares, nevertheless at least 2/15 of the net salvage reward. The remainder accrues to the shipping company. The rules in this number do not apply to ships used in pelagic whaling.
+3. If the salvage has been performed by a Norwegian State ship used for purposes of a public law nature, the State is entitled to 3/5. The remainder is apportioned between those on board according to rules laid down by the King. The State may, without liability to those on board, refrain from making a claim for a salvage reward.
+4. When very special reasons indicate a different apportionment, exceptions may be made from the apportionment rules in nos. 1, 2 and 3.
+The master or a member of the crew may not waive his or her rights under this section, unless they are engaged on a ship that is to carry on salvage activity and is specially equipped for this, or the waiver has been made in connection with the engagement and concerns a specific salvage operation. For the cases mentioned under the second paragraph no. 2, different provisions on the apportionment may be made by collective agreement.
+As soon as the salvage reward has been fixed by agreement or final judgment, the operating shipowner sends to everyone entitled to a share a notification of the amount of the salvage reward with a plan for the apportionment. Claims under the second paragraph no. 4 or other objections to the apportionment must have reached the operating shipowner within three months after the notification was sent.
+If the ship is not registered in Norway, the legislation of the state where the ship is registered applies.
+@@ 67 § 452
+# Provision of security
+When the salvor so requires, the person liable for the claim for a salvage reward or special compensation shall provide security for the payment. The security shall also cover interest and costs relating to the claim. When such security has been provided, the salvor may not enforce a maritime lien for the salvage reward claim.
+The owner and the operating shipowner of the salved ship shall do what they can to ensure that cargo owners provide security for their liability to salvors before the cargo is released.
+Until security has been provided under the first paragraph, the salved ship or the salved objects may not, without the consent of the salvor, be moved from the place to which what was salved was taken after the salvage was completed.
+@@ 68 § 453
+# Advance on salvage reward or special compensation
+A court or arbitral tribunal that is to decide the salvor's claim may by interim decision determine that a reasonable advance on the salvage reward or special compensation is to be paid. If the circumstances of the case so require, such an advance shall be made conditional on the salvor providing security or the like.
+@@ 69 § 454
+# Procedural rules
+Legal proceedings concerning the fixing or apportionment of a salvage reward or special compensation may be brought at the place where the salvage was performed or where what was salved has been brought ashore. Legal proceedings concerning apportionment under § 451 must be brought in the judicial district where the salving ship has its home port, or where legal proceedings concerning the fixing of a salvage reward or special compensation or concerning apportionment under § 448 have, as the case may be, been brought.
+A person who brings a case concerning the apportionment of a salvage reward or special compensation must sue jointly all those against whom the claim is directed. If such a case has been brought, other cases concerning the apportionment must be brought at the venue where the first proceedings were brought. The court shall join the cases for joint hearing and decision to the extent that this is permitted, cf. the Dispute Act § 15-6 first sentence.
+@@ 70 § 455
+# State property. Cargo for humanitarian purposes
+The provisions in this chapter do not provide a basis for arrest or other interim measures against State-owned cargo that is not of a commercial nature. This does not apply if such arrest or other interim measure is in accordance with international law.
+Arrest or other interim measures against State ships are governed by the provisions in the Enforcement Act § 1-6.
+The provisions in this chapter do not provide a basis for arrest or other interim measures against cargo intended for humanitarian purposes, if the state that has donated the cargo undertakes to pay the salvage reward or special compensation for such cargo.
+@@ 71 § 461
+# The York-Antwerp Rules
+Unless otherwise agreed, the York-Antwerp Rules apply to the question of which damage, losses and costs are to be allowed in general average, and to the apportionment of the average. The King determines which version of the York-Antwerp Rules is to apply under the first sentence, and promulgates the rules in their English text and in Norwegian translation.
+@@ 72 § 462
+# Place of adjustment of general average. Average adjuster and average adjustment
+Unless otherwise agreed, the general average adjustment is carried out in the shipowner's home country.
+In Norway, an average adjuster shall decide whether the conditions for general average are met, and if so draw up a general average statement. Such a decision and statement are called an average adjustment (dispasje).
+Average adjusters are appointed by the person designated by the King.
+@@ 73 § 463
+# Petition for average adjustment
+Average adjustment is petitioned for by the shipowner. If the shipowner has not submitted a petition within 2 weeks after receiving a request for this from someone who has a legal interest in the general average, any such interested party may itself submit a petition for average adjustment.
+@@ 74 § 464
+# Duty to provide information, etc.
+Anyone who has a legal interest in a general average is obliged, without undue delay, to give all information and produce all documents that the person concerned possesses and that the average adjuster finds necessary.
+@@ 75 § 465
+# Liability for average contributions
+For average contributions from cargo or other goods, the owner is liable with the goods, but not personally.
+After a general average, the shipowner shall refuse to deliver the cargo unless the cargo owner assumes personal liability for any general average contribution and provides adequate security.
+@@ 76 § 466
+# Legal proceedings
+Legal proceedings concerning the correctness of an average adjustment may be brought in the judicial district where the average adjuster has his or her permanent place of business.
+In the case of general cargo transport, the case may be brought by a writ of summons against all cargo owners jointly. The court shall have the writ of summons, with a notice to attend, published in Norsk lysingsblad with at least two months' notice. The court may also publish it in one or more other papers. In the notice to attend, the court shall draw attention to the fact that a final and enforceable judgment in the case has binding effect for all participants in the general average regardless of whether they have entered an appearance in the case.
+Legal proceedings for the recovery of general average contributions may be brought in the judicial district where the average adjuster has his or her permanent place of business. If such proceedings concerning the correctness of an average adjustment have been brought in another judicial district, any of the parties may, if they wish the question of the correctness of the average adjustment to be decided with binding effect for all participants in the general average, demand that the case be transferred to the court in the judicial district mentioned in the first paragraph.
+If the average adjustment is rejected by judgment, the average adjuster is obliged to alter it in accordance with the judgment.

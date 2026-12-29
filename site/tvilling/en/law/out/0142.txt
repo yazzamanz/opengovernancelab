@@ -1,0 +1,202 @@
+@@ 0 § 61c
+# Commission on Expert Reports in Children's Cases
+The Commission on Expert Reports in Children's Cases shall assess the quality of reports from experts appointed by the court pursuant to § 61 first paragraph no. 3 and reports from experts engaged by a party.
+An expert appointed by the court pursuant to § 61 first paragraph no. 3 shall send the report to the commission with a copy to the court. If the expert is engaged by a party, the party shall submit the report in the same way. The commission shall send its assessment to the court and the expert.
+The court may only rely on an expert report that has been assessed by the commission pursuant to this section.
+The Ministry appoints the members of the commission and may issue regulations on how the commission shall be organised, what tasks it shall have, and how it shall deal with the cases.
+@@ 1 § 61d
+# The Commission on Expert Reports in Children's Cases may process personal data
+The Personal Data Act applies to the Commission on Expert Reports in Children's Cases. The commission may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, when it is necessary in order to perform tasks pursuant to § 61 c or regulations issued pursuant to § 61 c fourth paragraph.
+The Ministry may issue regulations on the processing of personal data, including on the purpose of the processing, responsibility for the processing, which personal data may be processed, whom personal data may be processed about, measures to protect the person whom the data concern, the opportunity for further processing, disclosure, entry in registers and access to registers.
+@@ 2 § 62
+# Appeal against decisions during the preparation of the case
+The court's choice of measures pursuant to § 61 first paragraph may not be appealed. Exceptions apply to a decision to refuse to appoint an expert pursuant to § 61 first paragraph no. 3 and a decision to refuse to obtain statements as mentioned in § 61 first paragraph no. 6.
+@@ 3 § 63
+# Amendment of an agreement or decision on parental responsibility, etc.
+The parents may alter an agreement or decision on parental responsibility, on moving out of the country with the child, on whom the child shall live with permanently and on the right of contact.
+If the parents do not agree, each of them may bring a case before the court, cf. § 56. A judgment, in-court settlement and enforceable agreement may nevertheless only be amended when special reasons so indicate. An interim decision pursuant to § 60 may be amended on the same conditions by the court that has the main case. If one of the parents has moved with the child without the parents being in agreement, the other parent may bring a new case before the court.
+If it is obvious that no such special reasons as mentioned in the second paragraph exist, the court may decide the case without a main hearing.
+@@ 4 § 64
+# Dealing with cases on parental responsibility, etc. after a death
+If the surviving parent who obtains parental responsibility pursuant to § 38 first paragraph did not live together with the child at the time of the death, others may bring a case claiming parental responsibility. The time limit for bringing a case is six months after the death. The court may make an interim decision pursuant to § 60.
+If the surviving parent is charged with, indicted for or convicted of having intentionally caused the death of the other parent, others may bring a case claiming parental responsibility. The time limit for bringing a case is six months after the charge or indictment has been dropped or the judgment in the criminal case is final and enforceable. The surviving parent may also bring such a case.
+The court shall attach importance to whether the surviving parent wishes to have parental responsibility. The court should also attach importance to the wishes of the deceased, especially when they are expressed in writing. If the surviving parent is charged with, indicted for or convicted of having intentionally caused the death of the other parent, the surviving parent may only obtain or continue to have parental responsibility if this is clearly in the best interests of the child.
+The court shall decide the question of parental responsibility by judgment. The court should obtain statements from the municipal child welfare service where this is needed. The court should give the child's closest relatives or those with whom the child lives an opportunity to express their views, unless this is inadvisable.
+The court may let one person have parental responsibility alone or let a married or cohabiting couple have it jointly. The court may let a parent obtain or continue to have parental responsibility even if others obtain parental responsibility. The court may set as a condition for the decision that the child shall not, for a certain time, have to move from the home where he or she lives, if the move may be unfortunate for the child and there is no reasonable ground for moving.
+When several persons obtain parental responsibility, the court shall also decide with whom the child shall live permanently. The court may always make a decision on contact for the surviving parent. For the person or persons who obtain parental responsibility, the rules in chapters 5 and 6 apply.
+The court shall notify the municipal child welfare service and the county governor if no one has applied to the court pursuant to § 64 a, or if the judgment has the result that no one has parental responsibility for the child. The child welfare service shall place and follow up the child in accordance with the rules in the Child Welfare Act.
+@@ 5 § 64a
+# Dealing with the case where no one has parental responsibility after a death
+The court shall, of its own motion and without undue delay, deal with a case on parental responsibility when it receives notification pursuant to the Inheritance Act § 89 second paragraph second sentence that a death has the result that no one any longer has parental responsibility for a child.
+A person who wishes to have parental responsibility may apply to the court where the child lives about this.
+The rules in § 64 apply as far as appropriate.
+@@ 6 § 64b
+# Interim decision on parental responsibility when a parent is charged with or indicted for having caused the death of the other parent
+The court shall, of its own motion and without undue delay, make an interim decision on parental responsibility when it receives notification that the surviving parent is charged with or indicted for having intentionally caused the death of the other parent, and the surviving parent has or claims parental responsibility.
+The court makes the decision by order. An oral hearing beforehand is not necessary.
+As long as an interim decision to remove parental responsibility applies, the surviving parent shall not have contact with or live permanently together with the child.
+The rules in § 64 apply as far as appropriate.
+@@ 7 § 64c
+# Decision on parental responsibility when an interim decision has been made and no one has brought a case
+The court shall, of its own motion and without undue delay, make a decision on parental responsibility when an interim decision has been made and no one has brought an action pursuant to § 64. This does not apply if the court has decided pursuant to § 64 b that no one shall have parental responsibility, and has notified the municipal child welfare service and the county governor.
+The rules in §§ 64 and 64 b third paragraph apply as far as appropriate.
+@@ 8 § 64d
+# Amendment of a decision on parental responsibility, etc. after a death
+The surviving parent may bring a case before the court claiming amendment of a decision pursuant to §§ 64, 64 a and 64 c. A decision shall only be amended if special reasons so indicate. The surviving parent and others may on the same conditions bring a case on amendment of an interim decision pursuant to § 64 b. A case on amendment pursuant to the third sentence shall be brought before the court that made the interim decision.
+If it is obvious that no special reasons exist, the court may decide the case without a main hearing.
+@@ 9 § 65
+# Enforcement
+For enforcement of a decision on, and other special basis for enforcement of, parental responsibility, where the child shall live permanently, and the right of contact, the Enforcement Act chapter 13 applies, nevertheless so that § 13-8 fifth paragraph does not apply. A decision by the county governor on enforceability of agreements pursuant to § 55 is a special basis for enforcement. An interim decision pursuant to § 60 is enforceable even if the decision is not final.
+An enforceable decision or agreement on parental responsibility and where the child shall live permanently may be enforced by collecting the child or by a coercive fine. An enforceable decision or agreement on the right of contact may only be enforced by a coercive fine. The district court may set a standing coercive fine that for a certain time shall apply for each time the right of contact is not respected. A petition for enforcement shall be submitted to the district court in the district where the defendant has his or her ordinary legal venue. The rules in § 15 second paragraph apply correspondingly.
+A coercive fine shall not be set if fulfilment of the right of contact is impossible, for example where there is a risk that the child will be subjected to violence or otherwise treated in such a way that his or her physical or mental health is exposed to harm or danger. The same applies in the enforcement of parental responsibility and where the child shall live permanently.
+The child shall be given an opportunity to state his or her opinion before a decision is made. The child's opinion shall be given weight according to age and maturity. Enforcement shall not take place against the child's will, unless the court finds that it is necessary out of consideration for the child.
+In order to facilitate the carrying out of contact that has been determined, the court may make practical changes to the decision where this is expedient, for example changing the time for collection and delivery.
+The Collection Authority collects the coercive fine. Collection shall only take place when the person who has the right requests it. The fine accrues to the Treasury. The fine shall not be collected for more than eight weeks at a time. If the person who has the right pursuant to the Act lets a longer time pass before recovery, no further fine accrues until the fine that has already fallen due for payment has been paid or an execution lien has been levied for it.
+@@ 10 § 65a
+# Use of an expert, approved mediator or another employee of the family counselling service in enforcement cases
+Before the court makes a decision on enforcement, it may appoint an expert, approved mediator or another employee of the family counselling service to mediate between or have talks with the parents. The purpose of the mediation or the talks is to get the parents to fulfil their duties voluntarily. The court may set terms of reference for the performance of the assignment.
+The court shall set a time limit for the performance of the assignment, normally not longer than two weeks after the appointment. The time limit may be extended if the court considers that a voluntary solution between the parents is possible if the mediation or the talks continue.
+The person who has been given an assignment pursuant to the first paragraph shall within the time limit submit a report with information on which measures have been implemented, etc. Information on other circumstances material to the case shall be stated in the report.
+In enforcement cases, § 61 first paragraph no. 3 applies correspondingly.
+@@ 11 § 66
+# The parents' duty to maintain the child.
+The parents shall bear the expenses of the child's support and education according to the child's abilities and aptitudes and according to the parents' financial circumstances, when the child does not have the means for this himself or herself. As between themselves, both parents have a duty to contribute to what is needed according to their ability.
+The rules on the parents' duty of maintenance pursuant to this chapter apply correspondingly to others who have obtained parental responsibility after both parents have died.
+@@ 12 § 67
+# Child maintenance.
+Where one or both parents do not live together with the child, the person concerned shall pay fixed monetary contributions towards support and education. Parents who live together with the child may also be ordered to pay monetary contributions when they neglect their duty of maintenance pursuant to § 66. No one may waive the right the child has pursuant to this paragraph.
+For special expenses as long as the duty of maintenance lasts, the parents may be ordered to pay a special contribution. It is a condition that the expenses are reasonable and necessary and do not come under the expenses that the current child maintenance is to cover. A claim for a special contribution must be submitted within one year after the special expenses arose. The Ministry may by regulations issue supplementary rules on special contributions.
+It is the child who has the right to the maintenance. When nothing else is determined, it shall be paid in advance for each month to the person with whom the child lives permanently. The maintenance shall be paid from and including the calendar month in which the claim arises and until the end of the calendar month in which the conditions for maintenance cease to be met.
+@@ 13 § 68
+# How long the duty of maintenance lasts.
+The parents' duty pursuant to §§ 66 and 67 lasts until the child is 18 years old when nothing else is agreed or determined pursuant to this section.
+If the child, after reaching the age of 18, wishes to continue with such schooling as must be regarded as usual, he or she is entitled to monetary contributions for the time the schooling continues. A time limit shall be set for the entitlement to maintenance pursuant to this rule.
+The parents may also be ordered to pay contributions towards other further education if this is reasonable in view of the child's interests and aptitudes, the opportunity to obtain means for the further education in another way and the circumstances otherwise. A time limit shall be set for the entitlement to such contributions.
+@@ 14 § 69
+# The relationship between the rules on the duty of maintenance pursuant to the Children Act and the Child Welfare Act
+Child maintenance determined pursuant to this Act ceases from the time when contributions may be determined pursuant to the Child Welfare Act § 15-12 first paragraph.
+@@ 15 § 70
+# How child maintenance is determined.
+The parents may make an agreement on maintenance for the child.
+If they do not agree, each of them may demand that the maintenance enforcement officer make a decision on the maintenance. They may do this even if they have originally made an agreement on the maintenance, but so that current maintenance shall only be amended if the rules in the Act would entail a change of more than 12 per cent. The Ministry may issue regulations on a fee where the maintenance enforcement officer makes a decision on the determination and amendment of child maintenance.
+The question shall nevertheless be decided by the courts
+a. when either of the parents requests that this be done in connection with a matrimonial case or a court case on parental responsibility, on whom the child shall live with or on the right of contact,
+b. when the maintenance enforcement officer refers the parties to the courts because this is more appropriate in view of the nature of the case.
+With regard to maintenance pursuant to § 68 second and third paragraphs for children who have reached the age of 18, it is the child himself or herself who makes the agreement or is a party to the case.
+If the parents do not live together when the child is born, and they have not made an agreement on the maintenance, the maintenance enforcement officer shall of his or her own motion determine maintenance for the child.
+If the person liable for maintenance receives a dependant's supplement from the Armed Forces in connection with the performance of initial military service or civilian national service, or is entitled to another public benefit where a child supplement is part of the benefit, the maintenance enforcement officer may of his or her own motion determine maintenance for the child for the time such a supplement is paid.
+The parents have a duty to inform the body that is to deal with the determination of the maintenance of what work, education, income and wealth they have, and otherwise of everything else that may be of significance for the determination of the child maintenance. In order to determine the maintenance, the body may, regardless of the duty of confidentiality, demand the information that is needed from employers, tax assessment authorities, the Labour and Welfare Administration and insurance companies, banks and others that hold or manage assets. In order to determine maintenance after the child has reached the age of 18, the body may, regardless of the duty of confidentiality, demand information from educational institutions on whether the schooling is in progress, is continuing or has ended and on academic progress.
+@@ 16 § 71
+# Public assessment of child maintenance
+The maintenance enforcement officer shall determine the maintenance so that the set expenses for support of the child according to the child's age (the maintenance costs) are divided between the parents according to the size of their income. The maintenance shall nevertheless not be set at a higher amount than leaves the person liable for maintenance with set means for his or her own support, etc. (the assessment of ability to pay maintenance). The maintenance shall as a general rule be reduced for contact agreed orally or in writing or determined by a public authority. If the parents have agreed on shared residence pursuant to § 36 of the Act, special rules apply.
+The maintenance enforcement officer shall of his or her own motion adjust the child maintenance when the child moves into a new age group, unless otherwise determined in regulations pursuant to the third paragraph.
+The Ministry may by regulations issue supplementary rules on the assessment of child maintenance pursuant to this Act.
+@@ 17 § 72
+# Determination of maintenance for past periods.
+Child maintenance may also be determined for past periods, but nevertheless not for a longer time than three years before the claim was submitted to the decision-making body. If maintenance is to be determined for more than one year back, it is a condition that the party has had a special reason for the delay in submitting the claim.
+@@ 18 § 73
+# Index adjustment of child maintenance.
+All fixed maintenance for children shall be index-adjusted pursuant to the rules in this section unless otherwise determined in the decision or the agreement.
+The index adjustment also applies to the amount determined pursuant to the Advance Payment of Child Support Act § 5 first paragraph, unless the Storting decides otherwise.
+The adjustment is linked to the changes in the consumer price index from Statistics Norway. The maintenance shall be adjusted each year on the basis of the change in the consumer price index for the month of January in relation to the index at the previous adjustment. Each adjustment applies only to maintenance instalments that fall due in June or later.
+The maintenance shall be adjusted by the percentage rate by which the consumer price index has changed, calculated to the nearest tenth. The maintenance amount is rounded to the nearest whole ten kroner.
+The maintenance enforcement officer recalculates maintenance that is to be collected pursuant to the Act on the collection of child maintenance.
+The Ministry may issue regulations on the implementation and supplementing of the rules in this section.
+@@ 19 § 74
+# Special amendment of determined maintenance.
+Maintenance determined by an administrative body or court may be demanded amended if special reasons so indicate. The Ministry may in regulations issue supplementary rules on such amendment.
+Maintenance that has been paid or should have been paid when the claim for amendment was submitted may also be reduced, increased or remitted if strong reasons so indicate. The Ministry may in regulations issue supplementary rules on remission of such debt. The rules in § 72 second sentence apply correspondingly.
+If a decision is made to reduce maintenance that should already have been paid, private and public claims to the maintenance for the period to which the amendment applies shall be determined anew with regard to the new maintenance rate.
+The rules in § 70 second and third paragraphs apply correspondingly as to who is competent to make a decision on special amendment.
+The rules in § 70 sixth paragraph that the maintenance enforcement officer may determine child maintenance of his or her own motion apply correspondingly to the amendment of maintenance.
+@@ 20 § 75
+# The relationship between the decision-making body and the claims of the parties.
+In appeal cases and in cases on amendment of maintenance pursuant to § 74, the decision-making body may go beyond what the parties claim. The decision-making body may also amend other maintenance pursuant to the Children Act and maintenance for a spouse even if neither of the parties demands it.
+Where a person liable for maintenance with several children does not have full ability to pay maintenance, or the total maintenance liability is higher than a certain percentage of the income, or a contribution towards upbringing has been determined pursuant to the Act of 17 July 1992 no. 100 § 9-2, the decision-making body may of its own motion make a combined proportionate determination of the maintenance for the children. This applies in all types of cases where at least one claim for first-time determination, appeal or amendment is made or where the maintenance enforcement officer may of his or her own motion take up a claim. The rule applies regardless of whether the person liable for maintenance has children with the same maintenance recipient or several maintenance recipients. §§ 70 second paragraph and 74 first paragraph of the Act apply correspondingly. The Ministry may by regulations issue supplementary rules on combined proportionate determination of maintenance.
+@@ 21 § 76
+# Interim decision in maintenance cases.
+The maintenance enforcement officer may without delay set an interim maintenance amount. If the matter is urgent, such a decision may be made without the opposite party being allowed to state his or her opinion.
+The maintenance enforcement officer may on demand make an interim decision to reduce maintenance without the opposite party being allowed to state his or her opinion. This applies if the maintenance enforcement officer finds it clear that the conditions for this are met.
+An interim decision pursuant to the first and second paragraphs applies from and including the month in which the claim for determination or amendment was submitted. Such a decision may be enforced immediately unless otherwise determined, and applies only until there is a final decision in the case.
+When the maintenance case is to be decided by the court, this section applies in a corresponding manner. Interim maintenance shall be determined by the court by order.
+@@ 22 § 77
+# Appeal
+A decision on maintenance for children determined by the maintenance enforcement officer may be appealed to the immediately superior body or the body that the Directorate of Labour and Welfare decides. The right of appeal does not apply to a decision that only concerns adjustment on transition to a new age group pursuant to § 71 second paragraph.
+@@ 23 § 78
+# Implementation of decisions on maintenance and fees. Basis for enforcement.
+Child maintenance is collected by the Collection Authority.
+A decision in a maintenance case is a basis for enforcement by execution lien. The decision has legal effects and may be enforced before it is final, unless otherwise determined. The time limit for performance is three days, unless another time limit is set.
+A written agreement on maintenance is a basis for enforcement by execution lien when maintenance pursuant to the agreement is collected pursuant to the rules in the Debt Collection by the State Act. The same applies to a decision on a fee as mentioned in § 70 second paragraph.
+If maintenance that has been settled is reduced pursuant to § 70 second paragraph, § 74 or § 76 or following an appeal, the person liable for maintenance may demand that the Collection Authority make deductions from the child maintenance in the manner and for the instalments that the Collection Authority finds reasonable. A decision on deductions from child maintenance may be appealed pursuant to the rules in the Public Administration Act chapter VI.
+@@ 24 § 79
+# Advance payment of maintenance.
+The payment of advances on maintenance is governed by the rules in the Act of 17 February 1989 no. 2 on advance payment of child maintenance (the Advance Payment of Child Support Act).
+@@ 25 § 80
+# Recovery of child maintenance when paternity is changed
+If a person who has paid ordered or agreed maintenance for a child is later released from paternity of the child, he may claim repayment of the amount paid from the National Insurance scheme. The amount shall be index-adjusted in accordance with the consumer price index from Statistics Norway from when the maintenance was paid and until it is repaid. An index adjustment shall nevertheless only be made after account has been taken of the deductions the released father has previously received in his tax assessment for maintenance paid. The benefit of the previous deduction in the tax assessment shall be set at 20 per cent. The claim may be reduced or lapse if it is clear that he did not have reasonable grounds for acknowledging or declaring paternity, or that he should have brought a case for amendment earlier.
+A man on whom a duty of maintenance, but not paternity, has been imposed may claim repayment of the money paid from the National Insurance scheme if a DNA analysis shows that he cannot be the father of the child. The first paragraph applies correspondingly as far as appropriate.
+A person who is released from paternity may not claim the money back from the child himself or herself, from the mother or from the real father of the child.
+The Ministry may by regulations issue supplementary rules on recovery of child maintenance pursuant to this Act.
+@@ 26 § 81
+# When paternity or co-maternity may be determined in Norway
+Paternity and co-maternity may be determined in Norway pursuant to § 4, § 7 and chapters 3 and 4
+a. if the mother was habitually resident in Norway when the child was born,
+b. if the child has later become habitually resident in Norway, or
+c. if the alleged father or co-mother is habitually resident in Norway.
+Paternity shall not be determined in Norway if the parties have a close connection to another state where they may demand determination of paternity, and the case will be better elucidated and dealt with in that state.
+A case for amendment pursuant to § 6 may be brought before Norwegian courts if any of those who may bring an action is habitually resident in Norway, or paternity has been determined pursuant to Norwegian rules.
+@@ 27 § 81a
+# When a case on maternity may be dealt with in Norway
+A case on maternity may be dealt with pursuant to chapter 4A and § 5 third paragraph
+a. if the child is habitually resident in Norway,
+b. if the mother was habitually resident in Norway when the child was born, or
+c. if the mother has later become habitually resident in Norway.
+@@ 28 § 82
+# When a case on parental responsibility, moving out of the country with the child, with whom the child shall live permanently, or contact may be dealt with in Norway
+A case on parental responsibility, moving out of the country with the child, with whom the child shall live permanently or contact may be brought before a Norwegian court if the child is habitually resident in Norway. The same applies in a case that the county governor is to deal with pursuant to § 55.
+A case on an interim decision may be dealt with by a Norwegian court in all instances where the child is staying in Norway.
+The first and second paragraphs do not apply if otherwise provided by an agreement with another state.
+@@ 29 § 83
+# When a case on child maintenance may be dealt with in Norway
+The question of child maintenance may be dealt with by the maintenance enforcement officer or a Norwegian court
+a. when it is raised in a case on paternity, co-maternity, parental responsibility, moving out of the country with the child or contact before a competent Norwegian body
+b. if one of the parties or the child is habitually resident in Norway.
+@@ 30 § 83a
+# Obtaining and disclosing information pursuant to an agreement with a foreign state
+When agreements with a foreign state made pursuant to § 85 second paragraph of this Act or the Maintenance Collection Act § 2 have rules on the exchange of information, the Labour and Welfare Administration may, notwithstanding any duty of confidentiality, give other member states information on the identity, address or income and wealth of the parties to a maintenance case, where relevant after the information has been obtained pursuant to § 70 seventh paragraph of this Act or pursuant to the Maintenance Collection Act chapter 3.
+@@ 31 § 83b
+# Approval of private agreements for collection abroad
+When a party, pursuant to an agreement with a foreign state, requests collection under an agreement on maintenance pursuant to § 70 first paragraph, the agreement shall be sent to the Labour and Welfare Administration for approval. The Labour and Welfare Administration shall check that the conditions for collection under the agreement pursuant to Norwegian rules are met. If the conditions are met, the Collection Authority shall give a written statement that the agreement is approved and enforceable in Norway.
+@@ 32 § 84
+# Choice of law.
+Cases that come under Norwegian jurisdiction pursuant to §§ 81 to 83 shall be decided pursuant to Norwegian law, unless otherwise provided by an agreement with another state.
+@@ 33 § 84a
+# Choice of law for parental responsibility by operation of law, etc.
+The rules in §§ 34, 35 and 38 apply to children who are habitually resident in Norway. The same applies to § 39 on agreements.
+Parental responsibility or a corresponding relationship of authority by operation of law in a state where the child was previously habitually resident shall be recognised in Norway when this follows from the Convention of 19 October 1996 on Jurisdiction, Applicable Law, Recognition, Enforcement and Co-operation in respect of Parental Responsibility and Measures for the Protection of Children Article 16 no. 3. This nevertheless does not apply if there is a foreign decision that is to be recognised pursuant to § 84 b.
+When a child becomes habitually resident in Norway, and was previously habitually resident in another state, a parent who does not have parental responsibility pursuant to the second paragraph may only be granted parental responsibility for the child by virtue of the Children Act if the parent is habitually resident in Norway.
+@@ 34 § 84b
+# Recognition of a foreign decision on parental responsibility, etc.
+A decision on parental responsibility or a corresponding relationship of authority, moving out of the country with the child, with whom the child shall live permanently or contact shall only be recognised in Norway directly by virtue of the Act when this follows from an agreement with another state.
+@@ 35 § 85
+# Recognition of paternity or co-maternity determined abroad
+If the paternity or co-maternity of a child follows directly from foreign law that is to be applied pursuant to the legal rules of the country concerned, this shall be recognised in Norway, as long as nothing else is determined pursuant to §§ 6 and 7.
+The King may in regulations or in the individual case decide that paternity or co-maternity that is determined in another way pursuant to foreign law shall be recognised in Norway. The same may be determined in an agreement with a foreign state.
+@@ 36 § 85a
+# Obtaining information from the National Population Register
+The National Population Register authority shall, notwithstanding any duty of confidentiality, provide the information that is necessary for the performance of tasks pursuant to this Act.
+@@ 37 § 86
+# Implementing regulations.
+The King may issue the regulations that are needed for the implementation of the Act.
+@@ 38 § 87
+# Commencement.
+This Act enters into force from the time the King determines.
+@@ 39 § 88
+# The significance of the Act for children born before the Act enters into force.
+The Act also applies to children born before the Act enters into force. The following exceptions are made from this:
+a. Paternity that follows from or is determined pursuant to earlier legislation shall continue to be recognised until something else is determined pursuant to this Act.
+b. An agreement or decision on parental responsibility, right of contact or duty of maintenance from the time before the Act enters into force remains in force until it is, where applicable, amended pursuant to this Act. The right of contact directly pursuant to § 42 second paragraph first sentence does not apply when the parents separated before the Act enters into force.
+– – –
+@@ 40 § 89
+# Amendments to other Acts.
+From the time the Act enters into force, the following amendments are made to other Acts: – – –

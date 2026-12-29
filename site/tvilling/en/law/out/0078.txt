@@ -1,0 +1,177 @@
+@@ 0 heading
+Without chapter
+@@ 1 § 1
+# Purpose of the Act
+The purpose of this Act is to:
+a. prevent products and consumer services from causing damage to health, including ensuring that consumer products and consumer services are safe,
+b. prevent products from causing environmental disturbance, inter alia in the form of disturbance of ecosystems, pollution, waste, noise and the like,
+c. prevent environmental disturbance by promoting the efficient use of energy in products.
+@@ 2 § 2
+# Material scope of the Act
+This Act applies to the production, including testing, import, marketing, use and other handling of products and consumer services.
+The King may by regulations or individual decision determine that a product or consumer service shall be wholly or partly exempt from the scope of the Act.
+@@ 3 § 2a
+# Definitions
+Product means a raw material, auxiliary material, semi-finished product and finished product of any kind.
+Consumer means a natural person who is not acting mainly in the course of business activity.
+Consumer product means any product that is intended for consumers or that can reasonably be expected to be used by consumers.
+Safe consumer product means a consumer product which, on the basis of normal conditions of use or conditions of use that can reasonably be expected, does not entail an unacceptable risk of damage to health that is not consistent with a high level of protection for human health and safety.
+Consumer services means services that are offered to natural persons mainly outside business activity.
+Safe consumer service means a service which, on the basis of normal conditions of performance or conditions of performance that can reasonably be expected, does not entail an unacceptable risk of damage to health that is not consistent with a high level of protection for human health and safety.
+Harmonised standard means a European standard which has been drawn up in accordance with a mandate from the European Commission and EFTA, and which has been published in the Official Journal of the European Communities and in the EEA Supplement thereto.
+@@ 4 § 3
+# Duty of care, etc.
+Any person who produces, imports, markets, uses or in any other way handles a product that may have an effect as mentioned in § 1 shall exercise care and take reasonable measures to prevent and limit such an effect.
+Any person who owns or manages an enterprise that offers consumer services, or who performs work in such an enterprise, shall exercise care and take reasonable measures to prevent the consumer service from causing damage to health. The recipient of a consumer service shall exercise care when using the service.
+Any person who produces or imports a product has a duty to obtain such knowledge as is necessary to assess whether it may have an effect as mentioned in § 1.
+Any person who owns or manages an enterprise that offers consumer services has a duty to obtain such knowledge as is necessary to be able to assess the danger of damage to health.
+Persons as mentioned in the third and fourth paragraphs have a duty to give the user of a consumer product and the recipient of a consumer service sufficient and relevant information to enable them to assess the safety of these and, where applicable, to protect themselves against danger, unless this is clearly evident without such information. The information shall be clear, easily accessible and adapted to the needs of the user and the recipient. Such information does not entail exemption from the other requirements of the Act.
+This section does not apply to the energy efficiency of a product.
+@@ 5 § 3a
+# Duty of substitution
+An enterprise that uses a product containing a chemical substance that may have an effect as mentioned in § 1 shall assess whether there is an alternative that entails a lower risk of such an effect. The enterprise shall in that case choose this alternative, if this can be done without unreasonable cost or inconvenience.
+@@ 6 § 3b
+# Criteria for assessing the safety of consumer products and consumer services
+Unless otherwise provided by the fourth paragraph, consumer products shall be deemed to be safe, cf. § 2 a fourth paragraph, when they conform to a national standard that meets the requirements of a harmonised standard.
+If there is no harmonised standard as mentioned in the first paragraph, or where it does not adequately cover the product in question, the safety of the product shall be assessed by having particular regard to:
+a. National standards that are not mentioned in the first paragraph.
+b. Commission recommendations setting out guidelines for the product safety assessment.
+c. Rules of good practice for product safety that apply in the area in question.
+d. The current state of technical development.
+e. The level of safety that can reasonably be expected by the user.
+The first and second paragraphs apply correspondingly when assessing whether consumer services are deemed to be safe, cf. § 2 a sixth paragraph.
+The provisions of this section do not prevent decisions from being made under §§ 4, 6 and 6 a in cases where it proves that the consumer product or consumer service, despite conformity with the criteria set out in the first and second paragraphs, is not safe.
+@@ 7 § 4
+# Powers of the King.
+When it is found necessary in order to prevent a product from having an effect as mentioned in § 1, the King may make decisions on:
+a. the production, import, marketing, labelling, use and other handling of a product,
+b. return and deposit schemes, recovery and waste treatment, etc. of a product,
+c. how a product shall be designed or composed, and maximum limits for noise and emissions of polluting substances from a product,
+d. that a product may not be produced, imported or marketed without approval,
+e. prohibition of the production, import, marketing and use of a product.
+When it is found necessary in order to prevent a consumer service from causing damage to health, the King may make decisions on:
+a. publication of warnings or safety information
+b. requirements for the qualifications of the person performing work connected with the consumer service
+c. requirements for the operation
+d. that a consumer service may not be offered without approval
+e. prohibition of offering the consumer service
+Decisions pursuant to the first and second paragraphs shall as a general rule be made by regulations and apply to products or consumer services of a certain type. It may be laid down that they shall apply only to certain geographical areas.
+@@ 8 § 4a
+# Energy efficiency requirements
+In order to promote energy-efficient products, the King may make decisions on:
+a. maximum limits for the energy use of a product, including the method for calculating the maximum permitted energy use, who shall carry out the calculation and procedures for testing;
+b. the production and marketing of a product;
+c. labelling of a product, including the design of the labelling and that a product marketed in contravention of a decision on labelling shall be withdrawn from the market;
+d. technical documentation, including who shall prepare it and how long the documentation shall be available for any supervision. The technical documentation shall, in so far as is necessary for the assessment of the energy efficiency of the product, cover the design, manufacture and operation of the product;
+e. a written declaration of conformity between labelling and actual energy use, including the retention of such a declaration.
+Decisions pursuant to the first paragraph shall as a general rule be made by regulations and apply to products of a certain type.
+@@ 9 § 4b
+# Powers of the supervisory authority
+The supervisory authority may make individual decisions that are necessary for the implementation of provisions laid down in or pursuant to §§ 3, 3 a, 3 b, 4, 5, 6 a, 6 b, 8 and 12 a.
+@@ 10 § 5
+# Duty to provide information.
+Every person has a duty, when so ordered by the King, to provide the information that is necessary for the performance of tasks under the Act. Public authorities have a duty to provide information notwithstanding any duty of confidentiality. The King may determine the form in which the information shall be provided.
+The King may require that any person who produces, imports or markets a product submit a representative sample of the product free of charge, or carry out or pay for investigations that are found necessary to assess the properties and effects of a product.
+The King may determine that the costs of submitting a representative sample or of investigations as mentioned in the second paragraph shall be divided among several producers, importers or marketers, or that they shall be wholly or partly covered by the public authorities. The costs and reimbursement of the costs constitute grounds for enforcement by attachment.
+@@ 11 § 5a
+# Retention of documents for tracing consumer products
+Any person who distributes consumer products shall have available the information necessary to be able to specify and trace the origin of the products. The information shall be kept available for inspection for 5 years from the end of the year in which it is received.
+@@ 12 § 6
+# Temporary prohibition.
+The King may, when there are special grounds, impose a temporary prohibition on the production, import, marketing, use or other handling of a product, or on offering a consumer service, until sufficient information has been submitted in accordance with § 5. The same applies if there is reasonable cause to doubt the information submitted.
+When it is found necessary in order to assess the properties of the product, or the health risk of the consumer service, and in order to lay down further provisions pursuant to § 4, a prohibition as mentioned in the first paragraph may be imposed for up to 6 months from the time when sufficient information is available. When special grounds so indicate, such a prohibition may be extended for a further 6 months.
+@@ 13 § 6a
+# Recall, etc. of products and consumer services.
+The King may make decisions under this section if there is an unacceptable risk that a product will cause damage to health or environmental disturbance as mentioned in § 1 first paragraph, or that a consumer service entails an unacceptable risk of damage to health.
+A decision may consist in ordering any person who produces, imports, processes, markets, uses or in any other way handles a product to take measures, alone or in cooperation, to reduce the risk associated with the product, including:
+a. Publishing warning information or the like to distributors or users of the product.
+b. Recalling the product from users or distributors.
+c. Rendering the product harmless.
+For consumer services, a decision may provide that the person responsible for the enterprise that has provided the service shall
+a. Publish warning information to users
+b. Rectify the circumstance that causes the risk of damage
+Decisions may further be made prohibiting the export of products and consumer services that constitute an unacceptable risk as mentioned in the first paragraph. The authority concerned may itself implement measures under the second and third paragraphs. Reimbursement of the costs of this may be claimed from the person who could have been ordered to take such a measure.
+@@ 14 § 6b
+# Duty to notify
+A producer, importer or distributor who knows or ought to know that a product which the person concerned has made available to users constitutes an unacceptable risk of an effect as mentioned in § 1 shall immediately inform the supervisory authorities of this.
+When notifying consumer products that are not safe, the information to the supervisory authorities shall also contain information on the measures that have been implemented to prevent the product from entailing an unacceptable risk to consumers.
+The King may issue further rules on requirements for the duty to notify and on when exemptions from it may be made.
+The duty to notify under the first and second paragraphs applies correspondingly to any person who owns or manages an enterprise that offers consumer services and who knows or ought to know that the service constitutes an unacceptable risk of damage to health.
+@@ 15 § 7
+# Approval of products.
+The Ministry may issue regulations on case processing rules supplementing the rules in the Services Act for applications for approval of products, including on the time limit for case processing and the legal effects of exceeding the time limit. Exemptions from the Services Act § 11 second paragraph may only be made when justified by overriding reasons in the public interest, including consideration for the legitimate interests of private individuals.
+@@ 16 § 8
+# Supervision.
+The King determines who shall supervise the implementation of this Act.
+The supervisory authority shall have free access to buildings, means of transport, warehouses, installations, areas, etc. where a product that may have an effect as mentioned in § 1 is located, or where a consumer service that may cause damage to health is offered.
+The supervisory authority may also carry out necessary sampling and inspection of such products or of equipment, etc. used for such consumer services.
+Unless weighty considerations indicate otherwise, the supervisory authority shall issue a written report on the result of the inspection.
+The King may issue regulations on internal control and internal control systems to ensure compliance with requirements laid down in or pursuant to this Act.
+@@ 17 § 8a
+# Fees.
+The King may issue regulations on fees for the processing of applications for permits and the like under this Act or regulations laid down pursuant to the Act, and for control measures carried out to ensure that the Act or decisions made pursuant to the Act are complied with. The fees shall be set so that in total they do not exceed the costs of the product control authorities for the case processing or the control scheme.
+The fee constitutes grounds for enforcement by attachment.
+@@ 18 § 9
+# Right to information on products held by a public body
+Every person has the right to obtain information from a public body on products that have or may have an effect as mentioned in § 1, provided that the information is held by the body concerned and no exemption has been made from the right to information under this Act. Public body means a body as defined in the Environmental Information Act § 5 first paragraph.
+A request for information may be rejected if it is formulated too generally or does not provide a sufficient basis for identifying what the request concerns. Before a request is rejected, the person seeking information shall to a reasonable extent be given guidance on formulating the request in such a way that it can be processed.
+A request for information may be refused if there is a genuine and objective need to do so in the individual case and the information, or the document in which the information is found, may be exempted from public access pursuant to the Freedom of Information Act chapter 3. When assessing whether there is a genuine and objective need, the environmental and social interests served by disclosing the information shall be weighed against the interests served by a refusal. If the environmental and social interests carry the most weight, the information shall be disclosed.
+A request for information that is subject to a statutory duty of confidentiality shall be refused unless otherwise provided by § 11 second paragraph.
+A refusal of a request for information may be appealed. Otherwise, the rules in the Environmental Information Act §§ 6, 10 second and fourth paragraphs, 11 third paragraph, 13 and 15 on payment, case processing and appeals, etc., and regulations issued pursuant to § 7, apply correspondingly as far as appropriate.
+@@ 19 § 10
+# Right to information on products from the producer, importer, processor, marketer or user of a product
+Every person has the right to obtain information on
+a. whether the product contains components or has properties that may have an effect as mentioned in § 1,
+b. which components or properties these are,
+c. how the product must be handled to avoid an effect as mentioned in § 1,
+d. significant damage to health or environmental disturbance caused by the production and distribution of the product, and
+e. who is the producer or importer of the product.
+Information under the first paragraph may be requested from the producer, importer, processor, marketer or user of the product.
+The right to information pursuant to the first paragraph letter d also applies to information on effects on the environment resulting from the production or distribution of a product outside Norway's borders, to the extent that such information is available. The enterprise shall direct an enquiry to the preceding link in the sales chain if this is necessary to respond to the request.
+A request for information may be rejected if it is formulated too generally or does not provide a sufficient basis for identifying what the request concerns.
+A request for information may be refused if
+a. the request is manifestly unreasonable, or
+b. the information requested concerns technical devices and procedures, or operational or business matters which it would be of competitive importance to keep secret in the interests of the person whom the information concerns.
+A refusal of a request for information may be appealed. Otherwise, the rules in the Environmental Information Act §§ 6, 17 third paragraph, 18 and 19 on payment, case processing and appeals, and regulations issued pursuant to § 7, apply correspondingly as far as appropriate.
+The producer, importer, processor and marketer of products shall provide information covered by this section to subsequent links in the sales chain.
+@@ 20 § 11
+# Duty of confidentiality.
+Subject to the limitations that follow from the tasks of the person concerned under the Act, every person shall maintain confidentiality regarding what he or she, in the performance of service or work under the Act, learns about the product's composition, properties, production methods, research results, plans, forecasts, business analyses and calculations and other trade secrets that other undertakings would be able to exploit in their own operations to the detriment of the undertaking that has provided the information. Nor may the information be exploited in the person's own activity.
+The duty of confidentiality does not prevent the provision of information on the effect of a product as mentioned in § 1 and, if necessary, an explanation of the cause of it, or of information on precautions to prevent or reduce effects as mentioned in § 1.
+Nor shall the duty of confidentiality prevent the exchange of information (coordination) as provided for in the Act on the Register of Reporting Obligations of Enterprises.
+In the same way and with corresponding limitations, a duty of confidentiality applies to what any person, in the performance of tasks under the Act, learns about consumer services and service-providing enterprises.
+A public body as defined in the Environmental Information Act § 5 first paragraph may require that the person who provides information to the body, or who is affected by a request for information, identify which part of the information it would be of competitive importance to keep secret, and give reasons for this.
+Before information subject to a statutory duty of confidentiality is disclosed pursuant to § 11 second paragraph, the person whom the information concerns shall be given an opportunity to comment within a suitable time limit for reply.
+If the body intends to disclose information that is subject to a statutory duty of confidentiality, the person whom the information concerns shall be notified of this. The decision on disclosure may be appealed under the rules in the Environmental Information Act § 15. The appeal has suspensive effect.
+@@ 21 § 12
+# Criminal liability.
+Any person who intentionally or negligently contravenes provisions laid down in or pursuant to this Act, or who breaches conditions laid down under the authority of § 7, shall be punished by fines, imprisonment for up to 1 year or both, provided that no more severe penal provision applies.
+If the contravention has caused danger to human life or health, or major damage or inconvenience to the environment, or if there are otherwise especially aggravating circumstances, imprisonment for up to 3 years may be imposed, provided that no more severe penal provision applies.
+The first and second paragraphs do not apply to contravention of §§ 9, 10 and 11 fifth paragraph. Contravention of § 3 is punishable only if it is committed intentionally or through gross negligence.
+@@ 22 § 12a
+# Administrative fine.
+The King may issue regulations on the imposition of an administrative fine on any person who:
+a. contravenes the duty of care and the duty to take measures in § 3 first paragraph
+b. contravenes the duty of care and the duty to take measures in § 3 second paragraph first sentence
+c. contravenes the duty to provide information in § 3 fifth paragraph
+d. contravenes the duty of substitution in § 3 a
+e. contravenes regulations or individual decisions under § 4 or § 4a
+f. contravenes the duty in § 5 a
+g. contravenes a prohibition under § 6
+h. contravenes a decision under § 6 a
+i. contravenes the duty to notify in or under § 6 b.
+Natural persons may only have an administrative fine imposed on them for intentional or negligent contraventions.
+The King may issue regulations on the determination of the amount of administrative fines.
+The right to impose an administrative fine becomes time-barred 2 years after the contravention has ceased. The time limit is interrupted by the giving of advance notice of, or the making of a decision on, an administrative fine.
+@@ 23 § 13
+# Coercive fine.
+In the event of contravention of conditions, orders or prohibitions issued under the authority of this Act, the King may impose a coercive fine. An order to pay a coercive fine constitutes grounds for enforcement by attachment.
+@@ 24 § 14
+# Territorial scope of the Act.
+This Act applies in the realm, including Svalbard and Jan Mayen, on board Norwegian ships or aircraft in areas that are not subject to the sovereignty of any state, and on installations and facilities on the Norwegian continental shelf. The King may by individual decision or regulations make exemptions from the first sentence and issue supplementary provisions on the reach of the Act.
+@@ 25 § 15
+# Provisions for the implementation of the Act.
+The King may issue further provisions for the implementation of this Act, including on cooperation between different authorities.
+@@ 26 § 16
+# Commencement – repeal of and amendments to other Acts.
+This Act enters into force from the time the King determines. From the same date, – – – is repealed.

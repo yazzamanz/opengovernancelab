@@ -1,0 +1,362 @@
+@@ 0
+In the Act of 8 June 2018 no. 28 on higher vocational education (the Vocational Education Act) § 33, where it says «shall be audited by a state-authorised or registered auditor, cf. the Auditors Act § 3-1», «state-authorised or registered auditor» shall be changed to «state-authorised auditor».
+@@ 1
+In the Act of 18 June 2021 no. 97 on child welfare (the Child Welfare Act) § 5-2, where it says «for the Convention of 19 October 1996 on jurisdiction, applicable law, recognition («annerkjennelse»), enforcement and co-operation in respect of parental responsibility and measures for», «annerkjennelse» shall be changed to «anerkjennelse».
+@@ 2
+In the Act of 13 December 2024 no. 76 on electronic communications (the Electronic Communications Act) § 10-6, where it says «information, may harm national security or under the Freedom of Information Act («offenleglova») shall be exempt from public access.», «offenleglova» shall be changed to «offentleglova».
+@@ 3
+In «National checklists for building applications», item 1.12: Is there an application for exemption?, where it says «pbl. § 6-4 first paragraph letter h», «pbl. § 6-4» shall be changed to «SAK10 § 6-4».
+@@ 4
+A single detached building that is not to be used for habitation
+@@ 5
+In «National checklists for building applications», item 1.20: Does the application concern a single extension where neither the total usable floor area (BRA) nor the built-up area (BYA) is more than 50 m2, «SAK10 § 3-1, B» shall be removed.
+@@ 6
+In «National checklists for building applications», item 1.22: Change of use from ancillary part to main part or vice versa within a unit of use., «SAK10 § 3-1, B» shall be removed.
+@@ 7
+In «National checklists for building applications», item 1.23: Does the application concern a minor sign or advertising installation?, «SAK10 § 3-1, B» shall be removed.
+@@ 8
+The following are regarded as minor projects under the Planning and Building Act § 20-4 first paragraph letter a
+@@ 9
+In «National checklists for building applications», item 1.25: Can the project be dealt with as ordinary farm buildings in agriculture?, «SAK10 § 3-1» shall be removed.
+@@ 10
+Extension to a farm building if the total area of the building
+@@ 11
+In «National checklists for building applications», item 1.26: Does the application concern a detached farm building of up to 1,000 m2?, «SAK10 § 3-2, B» shall be removed.
+@@ 12
+In «National checklists for building applications», item 1.82: Is the application for exemption complete?, where it says «cf. pbl. § 6-4 first paragraph letter h», «pbl. § 6-4» shall be changed to «SAK10 § 6-4».
+@@ 13
+it may decide that the creation and alteration of property or projects under § 1-6 and other measures
+@@ 14
+In «National checklists for building applications», item 1.89: Can the municipality, despite a temporary prohibition on building and subdivision, consider consenting to projects?, «pbl. § 13-1 first paragraph» shall be changed to «pbl. § 13-1 third paragraph».
+@@ 15
+In «National checklists for building applications», item 10.1: Is there sufficient safety against danger or substantial inconvenience as a result of natural or environmental conditions?, where it says «pbl. § 6-4 first paragraph letter e», «pbl. § 6-4» shall be changed to «SAK10 § 6-4».
+@@ 16
+When construction works are planned, it shall be investigated whether there is contaminated ground.
+@@ 17
+In «National checklists for building applications», item 10.3: Has the pollution control authority approved the action plan?, «TEK17 § 9-3 second sentence» shall be removed.
+@@ 18
+The first to third paragraphs apply correspondingly to storm surges.
+@@ 19
+In «National checklists for building applications», item 11.7: Is any danger of damage as a result of erosion sufficiently addressed in the assessment?, «TEK17 § 7-2, fourth paragraph» shall be changed to «TEK17 § 7-2 fifth paragraph».
+@@ 20
+property and existing buildings affected by the project
+@@ 21
+In «National checklists for building applications», item 11.8: Is there sufficient safety against landslides and avalanches?, «SAK10 § 5-4 third paragraph letter b» shall be changed to «SAK10 § 5-4 third paragraph letter g».
+@@ 22
+A public road shall be constructed and approved as far as it is shown in the plan
+@@ 23
+In «National checklists for building applications», item 12.12: Shall a condition be set on a cadastral survey?, «pbl. § 18-1» shall be removed.
+@@ 24
+The municipality shall immediately give written notification of the decision to the applicant and to those who have made comments.
+@@ 25
+In «National checklists for building applications», item 12.12: Shall a condition be set on a cadastral survey?, «pbl. § 21-4 fifth paragraph first sentence» shall be changed to «pbl. § 21-4 sixth paragraph letter a».
+@@ 26
+In «National checklists for building applications», item 12.13: Shall a condition be set on the merging of properties, «pbl. § 21-4 fifth paragraph second sentence letter b» shall be changed to «pbl. § 21-4 sixth paragraph letter b».
+@@ 27
+an advance conference may be held between the developer, the municipality and other specialist authorities affected
+@@ 28
+In «National checklists for building applications», item 13.3: Does the project entail a deterioration of the distribution of the habitat type and the ecological condition of the locality?, «pbl. § 21-1» shall be removed.
+@@ 29
+construction works shall have a distance from the neighbouring boundary as stated in regulations
+@@ 30
+In «National checklists for building applications», item 14.9: Does the project concern either a detached garage or outbuilding of up to 50 sq. m, or a similar minor project?, where it says «TEK17 § 6-4, pbl. § 29-4 second paragraph», «§ 29-4 second paragraph» shall be changed to «§ 29-4 third paragraph letter b».
+@@ 31
+In «National checklists for building applications», item 15.2: Does the construction works have the necessary parking and standing space adapted to its function?, where it says «cf. pbl. § 6-4 first paragraph letter d», «pbl. § 6-4» shall be changed to «SAK10 § 6-4».
+@@ 32
+The municipality may postpone the processing of an application for a permit for up to 12 weeks if the owner has received advance notice of expropriation
+@@ 33
+In «National checklists for building applications», item 17.10: Do the declarations of responsibility correspond with the implementation plan?, «pbl. § 21-4 second paragraph» shall be changed to «pbl. § 21-4 third paragraph».
+@@ 34
+declarations of the right to accept responsibility.
+@@ 35
+In «National checklists for building applications», item 17.11: Is the implementation plan sufficiently completed?, «SAK10 § 5-4 third paragraph letter q» shall be changed to «SAK10 § 5-4 third paragraph letter p».
+@@ 36
+In «National checklists for building applications», item 17.34: Is a declaration of responsibility enclosed with the application?, where it says «pbl. § 21-4 second paragraph cf. pbl. § 23-1 fourth paragraph and SAK10 § 5-4 letter q», «§ 21-4 second paragraph» shall be changed to «§ 21-4 third paragraph».
+@@ 37
+In «National checklists for building applications», item 17.35: Is an implementation plan enclosed with the application?, «SAK10 § 5-4 third paragraph letter q» shall be changed to «SAK10 § 5-4 third paragraph letter p».
+@@ 38
+In «National checklists for building applications», item 17.6: Is there a requirement for mandatory independent inspection?, «pbl. § 21-4 second paragraph» shall be changed to «pbl. § 21-4 third paragraph».
+@@ 39
+In «National checklists for building applications», item 17.8: Shall independent inspection of more areas be required?, «pbl. § 21-4 second paragraph.» shall be changed to «pbl. § 21-4 third paragraph».
+@@ 40
+In «National checklists for building applications», item 17.9: Are the correct project classes proposed?, «pbl. § 21-4 second paragraph» shall be changed to «pbl. § 21-4 third paragraph».
+@@ 41
+Sign and advertising installations where a permit has been granted for a specific period.
+@@ 42
+In «National checklists for building applications», item 18.19: Does the project have a sufficient level of safety to be taken into use?, «SAK10 § 8-1 letter c» shall be changed to «SAK10 § 8-1 third paragraph».
+@@ 43
+In «National checklists for building applications», item 18.5: Shall a condition be set on payment of the building application fee?, «pbl. § 21-4 fifth paragraph first sentence» shall be changed to «pbl. § 21-4 sixth paragraph first sentence».
+@@ 44
+In «National checklists for building applications», item 18.6: Condition on notifying the municipality on the expiry of temporary projects, «pbl. § 21-4, fifth paragraph, second sentence, letter c)» shall be changed to «pbl. § 21-4 sixth paragraph letter c».
+@@ 45
+When a neighbouring property or a property opposite is a leased site (a leasehold unit registered in the cadastre), both the owner and the lessee shall be notified.
+@@ 46
+In «National checklists for building applications», item 2.2: Is there a receipt for the notification of neighbours?, «SAK10 § 5-2 first paragraph» shall be changed to «SAK10 § 5-2 second paragraph».
+@@ 47
+Notification under the first paragraph may be omitted when the work does not affect, or affects only to a small degree, the interests of neighbours and owners of property opposite.
+@@ 48
+In «National checklists for building applications», item 2.3: Is there information on what the neighbours were notified of?, «pbl. § 21-3 second paragraph» shall be changed to «pbl. § 21-3 first paragraph».
+@@ 49
+In cases as mentioned, the municipality shall submit the case to the authorities that follow from regulations
+@@ 50
+In «National checklists for building applications», item 5.11: Have conditions set in the outline permit, pending another authority, been met?, «pbl. § 21-5, first paragraph third sentence» shall be changed to «pbl. § 21-5 first paragraph second sentence».
+@@ 51
+In «National checklists for building applications», item 5.4: Can an outline permit be granted on conditions pending another authority?, «pbl. § 21-5 first paragraph third sentence» shall be changed to «pbl. § 21-5 first paragraph second sentence».
+@@ 52
+The municipality may also grant an outline permit within its area of authority, with the reservation that a start-up permit will not be granted
+@@ 53
+In «National checklists for building applications», item 5.5: Must further processing be postponed until a statement from the sector authority is available?, «pbl. § 21-5 first paragraph second sentence» shall be changed to «pbl. § 21-5 first paragraph first sentence».
+@@ 54
+In «National checklists for building applications», item 6.3: Has a road been constructed up to the property in accordance with the plan?, where it says «cf. pbl. § 6-4 first paragraph letter g», «pbl. § 6-4» shall be changed to «SAK10 § 6-4».
+@@ 55
+In exceptional cases the municipality may, on written application, grant a permit for driving beyond
+@@ 56
+the owner (or the user) may demand that the question of compensation be decided by judicial valuation
+@@ 57
+In «Circular T-3/07: On the Outdoor Recreation Act of 28 June 1957 no. 16», 8.3 Measures to facilitate passage, where it says «The provision in the second paragraph on judicial valuation gives a general reference to the rules in chapter 2 of the Judicial Valuation Procedure Act and a special provision on the costs of the valuation.», «second paragraph» shall be changed to «fifth paragraph».
+@@ 58
+In the Regulations of 5 February 1954 no. 2 on the sale etc. of bait. § 1, where it says «S/L Fiskernes Agnforsyning. The articles of association of S/L Fiskernes Agnforsyning shall be approved by the Ministry of Fisheries.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 59
+In the Regulations of 5 February 1954 no. 2 on the sale etc. of bait. § 5, where it says «The Ministry of Fisheries may lay down further conditions for the exercise by S/L Fiskernes Agnforsyning of the exclusive right to», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 60
+In the Regulations of 5 February 1954 no. 2 on the sale etc. of bait. § 6, where it says «The Ministry of Fisheries or the party authorised by the Ministry may grant exemptions from these provisions.», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 61
+In the Regulations of 1 July 1959 no. 1 «Regulations on first-aid equipment on ships in domestic trade and on ships in foreign trade under 100 tons.» § 1, where it says «When special considerations so indicate, the Ministry of Social Affairs may decide that the regulations shall apply to vessels other than those mentioned in this section.», «the Ministry of Social Affairs» shall be changed to «the Ministry of Health and Care Services».
+@@ 62
+In the Regulations of 1 July 1959 no. 1 «Regulations on first-aid equipment on ships in domestic trade and on ships in foreign trade under 100 tons.» § 6, where it says «The Ministry of Social Affairs may in special cases make exceptions from the regulations for individual vessels or for certain», «The Ministry of Social Affairs» shall be changed to «The Ministry of Health and Care Services».
+@@ 63
+in the war (war participant) under the provisions of the Defence Act or as a volunteer. The Directorate of Labour and Welfare may decide that a Norwegian national who takes part in the war in the service of an allied country, wholly
+@@ 64
+Current rules today use the name the Directorate of Labour and Welfare.
+@@ 65
+In the Regulations of 19 December 1969 no. 8955 «Regulations on a mutual right of inspection for the member states of the North-East Atlantic Fisheries Commission» § 7, where it says «The Ministry of Fisheries lays down instructions for the Norwegian inspectors who are to carry out inspection outside the fishery limit», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 66
+In the Regulations of 23 February 1976 no. 8724 on the statutes of the Fund for Fish Searching and Trials. § 3, where it says «The Fund is headed by a board of 6 members, who are appointed by the Ministry of Fisheries.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 67
+In the Regulations of 23 February 1976 no. 8724 on the statutes of the Fund for Fish Searching and Trials. § 5, where it says «The decisions may not be put into effect before they have been approved by the Ministry of Fisheries, unless otherwise decided by the Ministry of Fisheries pursuant to § 6.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 68
+None of the ministries that Lovdata lists as responsible for Acts and regulations today has this name.
+@@ 69
+In the Regulations of 23 February 1976 no. 8724 on the statutes of the Fund for Fish Searching and Trials. § 6, where it says «Further rules on the activities of the Fund may be laid down by the Ministry of Fisheries.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 70
+Regulations on fishing by foreign nationals in the Economic Zone of Norway
+@@ 71
+the forms to the flag state. The Directorate of Fisheries decides whether the confirmation is accepted. The Ministry of Trade, Industry and Fisheries is the appeals body.
+@@ 72
+The Ministry of Trade, Industry and Fisheries is listed by Lovdata as the ministry responsible for these regulations. The new name is used in the same regulations.
+@@ 73
+In the Regulations of 13 May 1977 no. 2 on fishing and hunting etc. by foreign nationals in the Economic Zone of Norway and landings at or other use of Norwegian ports § 14, where it says «The authority of the King under § 4 of the Act of 17 December 1976 on the Economic Zone of Norway is delegated to the Ministry of Fisheries, which may also amend these regulations. The Director General of Fisheries may by regulations issue supplementary», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 74
+In the Regulations of 3 June 1977 no. 6 on a fishery protection zone around Svalbard. § 3, where it says «The Ministry of Fisheries is given authority to lay down:», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 75
+In the Regulations of 28 April 1978 no. 20 on the regulation of fishing and hunting etc. in the territorial waters and internal waters of Svalbard § 1, where it says «The Ministry of Fisheries is given authority to lay down:», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 76
+In the Regulations of 11 August 1978 no. 3765 on the management of game and freshwater fish on Svalbard and Jan Mayen § 20, where it says «by the Ministry of Climate and Environment with the exception of the provisions on marine mammals, which are administered by the Ministry of Fisheries.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 77
+It has been decided that the exception that mentions sheriff's offices will be removed from 1 April 2027 (Regulations of 14 December 2026 no. 2796).
+@@ 78
+In the Regulations of 28 June 1985 no. 1679 on the organisation of the prosecuting authority (the Prosecution Instructions) § 2-7, where it says «7-4 third paragraph and § 7-5 second paragraph first sentence and in chapters 10 and 17 to 22 do not apply to the sheriffs and the heads of police stations. § 18A-1, § 18A-2 and § 18A-4 nevertheless apply correspondingly to the sheriffs and», «the sheriffs and the heads of police stations» shall be changed to «the heads of police stations».
+@@ 79
+In the Regulations of 25 January 1988 no. 111 on advance compensation for damage to fishing gear caused by foreign trawlers or naval vessels from NATO countries. § 1, where it says «The Ministry of Fisheries may on application pay advance compensation for damage to fishing gear, caused by», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 80
+In the Regulations of 25 January 1988 no. 111 on advance compensation for damage to fishing gear caused by foreign trawlers or naval vessels from NATO countries. § 4, where it says «If the Ministry of Fisheries finds that the conditions for advance compensation are met, it is to be paid by the Director General of Fisheries.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 81
+In the Regulations of 25 January 1988 no. 111 on advance compensation for damage to fishing gear caused by foreign trawlers or naval vessels from NATO countries. § 6, where it says «The Ministry of Fisheries may waive a claim for repayment under § 5, when compensation is not obtained from the party that caused the damage.», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 82
+In the Regulations of 26 January 1990 no. 68 for the guarantee scheme for fishermen § 4, where it says «3.All fisheries are subject to the guarantee scheme. The board may, with approval from the Ministry of Fisheries, lay down different guarantee periods for specific fisheries or specific vessels if», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 83
+In the Regulations of 22 June 1990 no. 3963 «General service instructions for the police (the Police Instructions)» § 1-3, where it says «Police: The police service, the sheriff service, the Governor of Svalbard and the Coast Guard.», «The police service, the sheriff service,» shall be changed to «The police service,».
+@@ 84
+The Ministry of Transport is listed by Lovdata as the ministry responsible for these regulations.
+@@ 85
+Current rules today use the name the Ministry of Digitalisation and Public Governance.
+@@ 86
+In the Regulations of 13 July 1995 no. 642 on the harvesting of seaweed and kelp § 15, where it says «The Ministry of Fisheries and Coastal Affairs may amend these regulations and lay down further provisions that are necessary to achieve a», «The Ministry of Fisheries and Coastal Affairs» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 87
+In the Regulations of 3 November 1995 no. 875 on registration of title § 3, «sheriff, head of police station or police officer» shall be changed to «head of police station or police officer».
+@@ 88
+The tax authorities shall, notwithstanding the duty of confidentiality
+@@ 89
+In the Regulations of 20 January 1997 no. 79 on the determination of opening values for tax purposes as at 1 January 1997 for special operating assets in power undertakings. § 2-7, where it says «the owners of the operating assets concerned. A copy of the final determination is sent to the assessment authority concerned, cf. the Tax Assessment Act § 8-6.», «assessment authority» shall be changed to «tax authority».
+@@ 90
+In the Regulations of 20 January 1997 no. 79 on the determination of opening values for tax purposes as at 1 January 1997 for special operating assets in power undertakings. § 2-9, where it says «apply correspondingly. In the event of such reversal, NVE shall notify the owners of the operating asset and the assessment authorities concerned. If the incorrectly determined replacement value has been used as a basis for the tax assessment, may», «assessment authorities» shall be changed to «tax authorities».
+@@ 91
+In the Regulations of 20 February 1997 no. 192 on the disinfection of intake water to and waste water from aquaculture-related activity § 12, where it says «otherwise be carried out in accordance with the instructions in force at any time drawn up by the Ministry of Fisheries.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 92
+In the Regulations of 20 February 1997 no. 192 on the disinfection of intake water to and waste water from aquaculture-related activity § 15, where it says «When there are special reasons, the Ministry of Fisheries or the party authorised by the Ministry may grant full or partial exemption from fees under this section.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 93
+In the Regulations of 10 October 1997 no. 1090 to the Act on the Register of Reporting Obligations § 10, where it says «The Register of Reporting Obligations shall obtain a statement from the user group and inform the Ministry of Trade and Industry of the work on action plans and the user group's assessment of this work by the end of», «the Ministry of Trade and Industry» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 94
+In the Regulations of 10 October 1997 no. 1090 to the Act on the Register of Reporting Obligations § 11, where it says «which ensures that proposals for necessary amendments to Acts are put forward. By further agreement with the Ministry of Trade and Industry, it may be left to this Ministry to prepare and present a bill.», «the Ministry of Trade and Industry» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 95
+In the Regulations of 10 October 1997 no. 1090 to the Act on the Register of Reporting Obligations § 18, where it says «The Register of Reporting Obligations shall notify the Ministry of Trade and Industry when an exception from the prohibition on implementation has been reported.», «the Ministry of Trade and Industry» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 96
+In the Regulations of 10 October 1997 no. 1090 to the Act on the Register of Reporting Obligations § 19, where it says «The case shall be sent to the Ministry of Trade and Industry no later than five days after the Register of Reporting Obligations receives notice that the body collecting the information disagrees with», «the Ministry of Trade and Industry» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 97
+In the Regulations of 10 October 1997 no. 1090 to the Act on the Register of Reporting Obligations § 2, where it says «Amendments to the regulations may be made by the Ministry of Trade and Industry.», «the Ministry of Trade and Industry» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 98
+In the Regulations of 10 October 1997 no. 1090 to the Act on the Register of Reporting Obligations § 20, where it says «The Ministry of Trade and Industry shall submit the case to the coordination council as soon as possible after the case has been received in the Ministry of Trade», «The Ministry of Trade and Industry» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 99
+In the Regulations of 10 October 1997 no. 1090 to the Act on the Register of Reporting Obligations § 5, where it says «The coordination council shall be an advisory body for the Ministry of Trade and Industry in individual cases, cf. §§ 19 and 20. The coordination council shall have the following composition: the Ministry of Trade», «the Ministry of Trade and Industry» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 100
+In the Regulations of 10 October 1997 no. 1090 to the Act on the Register of Reporting Obligations § 6, where it says «The Ministry of Trade and Industry shall set up a user group with representatives from the business sector. The user group shall have a», «The Ministry of Trade and Industry» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 101
+In the Regulations of 13 March 1998 no. 195 on the regulation of fishing by Norwegian vessels in the Antarctic (the CCAMLR area). § 2, where it says «The Ministry of Fisheries may by regulations issue further provisions on the conditions for such a permit.», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 102
+In the Regulations of 11 December 1998 no. 1390 on the calculation and payment of the product levy § 1, where it says «10 per cent of the gross sales amount when a vessel itself processes the catch. The Ministry of Fisheries and Coastal Affairs determines what is defined as processed catch.», «The Ministry of Fisheries and Coastal Affairs» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 103
+In the Regulations of 11 December 1998 no. 1390 on the calculation and payment of the product levy § 7, where it says «The Ministry of Fisheries and Coastal Affairs is given an annual report on the inspection activities.», «The Ministry of Fisheries and Coastal Affairs» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 104
+In the Regulations of 17 September 1999 no. 1012 on military requisitions. § 13, where it says «(THL), or its regional and local bodies. Claims for ship repairs are addressed to the Ministry of Trade and Industry (NHD), or the party authorised by the Ministry.», «the Ministry of Trade and Industry» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 105
+which is intended for passenger transport and/or goods transport and which is managed by Bane NOR SF as infrastructure manager,
+@@ 106
+Current rules today use the name Bane NOR.
+@@ 107
+Current rules today use the name the Ministry of Local Government and Regional Development.
+@@ 108
+In the Regulations of 22 December 1999 no. 1379 on trade in used or discarded things etc. § 17, where it says «The Ministry of Trade and Industry may issue further rules on trade that is to take place in special forms of sale and for trade in», «The Ministry of Trade and Industry» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 109
+In the Regulations of 18 January 2000 no. 46 on the establishment test for the general manager of a place serving food and drink § 1, where it says «is also considered met for a person who has passed the examination in a specific course of education that is approved by the Ministry of Trade and Industry as conferring the necessary competence.», «the Ministry of Trade and Industry» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 110
+In the Regulations of 13 June 2000 no. 660 on the construction, equipment and operation of fishing vessels of 15 metres in length or more § 11-4, where it says «regularly by competent personnel. The necessary equipment shall be available for such checks. The Ministry of Health and Social Affairs may issue supplementary regulations on requirements for, and checks of, drinking water and drinking water systems that», «The Ministry of Health and Social Affairs» shall be changed to «The Ministry of Health and Care Services».
+@@ 111
+The provision in § 5-10 applies correspondingly
+@@ 112
+It shall not be possible to close such ventilators
+@@ 113
+§ 5-30 has only one paragraph.
+@@ 114
+In the Regulations of 13 June 2000 no. 660 on the construction, equipment and operation of fishing vessels of 15 metres in length or more § 5-29, where it says «With exceptions as laid down in § 5-30 second paragraph, there shall be means of stopping fans», «§ 5-30 second paragraph» shall be changed to «§ 5-30, cf. § 5-10 second paragraph».
+@@ 115
+In the Regulations of 19 March 2001 no. 268 on the one-off registration tax on motor vehicles § 6-2, where it says «It must be certified by the police/sheriff or an insurance company when the damage occurred, what the damage consists of and its extent.», «the police/sheriff» shall be changed to «the police».
+@@ 116
+In the Regulations of 29 June 2001 no. 799 on the regulation of exports of minke whale. § 1, where it says «The Ministry of Fisheries decides in cases of doubt whether an item is subject to the duty to obtain an export permit», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 117
+In the Regulations of 29 June 2001 no. 799 on the regulation of exports of minke whale. § 4, where it says «of goods etc. cf. § 1 first paragraph, between Norwegian scientific institutions approved by the Directorate for Nature Management and scientific institutions that are registered in a corresponding way abroad.», «the Directorate for Nature Management» shall be changed to «the Norwegian Environment Agency».
+@@ 118
+In the Regulations of 29 June 2001 no. 799 on the regulation of exports of minke whale. § 6, where it says «three years from the day on which the period of validity of the export permit expires. The copy shall be sent to the Ministry of Fisheries for checking if this is ordered.», «the Ministry of Fisheries» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 119
+In the Regulations of 29 June 2001 no. 799 on the regulation of exports of minke whale. § 7, where it says «The Ministry of Fisheries may in special cases grant exemptions from the provisions of the regulations. In the exemption it may», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 120
+In the Regulations of 11 December 2001 no. 1451 on excise duties § 3-9-5, where it says «(4) The scheme is carried out by sending an application for a grant through the sheriff or police at the place of residence to the tax office. An application is made once a year and shall be sent to the sheriff or police», «the sheriff or police at the place of residence» shall be changed to «the police at the place of residence».
+@@ 121
+In the Regulations of 3 May 2002 no. 418 on notaries public § 2, where it says «Sheriffs, the enforcement officers and heads of police stations with civil judicial duties may as notary public certify signatures on documents,», «Sheriffs, the enforcement officers and heads of police stations» shall be changed to «The enforcement officers and heads of police stations».
+@@ 122
+In the Regulations of 3 May 2002 no. 418 on notaries public § 3, where it says «A sheriff, enforcement officer and head of police station with civil judicial duties may delegate notarial authority to an official at», «A sheriff, enforcement officer and head of police station» shall be changed to «An enforcement officer and head of police station».
+@@ 123
+In the Regulations of 24 June 2002 no. 712 on harvesting on Svalbard § 4, where it says «on Svalbard. As regards marine mammals, the management authority under these regulations is the Ministry of Fisheries and Coastal Affairs, the Directorate of Fisheries and the Governor of Svalbard.», «the Ministry of Fisheries and Coastal Affairs» shall be changed to «the Ministry of Trade, Industry and Fisheries».
+@@ 124
+In the Regulations of 7 January 2003 no. 13 to the language rules of the Sámi Act § 3, where it says «The rules in the Sámi Act § 3-2, § 3-3 second paragraph, § 3-7 and § 3-11 also apply to the Directorate for Nature Management and to the University of Tromsø.», «the Directorate for Nature Management» shall be changed to «the Norwegian Environment Agency».
+@@ 125
+each of them may demand that the maintenance enforcement officer make a decision on the maintenance
+@@ 126
+In the Regulations of 28 August 2003 no. 1110 on allocation and operation in sea ranching (the Sea Ranching Regulations) § 36, where it says «The Ministry of Fisheries and Coastal Affairs enforces the provision in § 5. The Directorate of Fisheries enforces the provisions in § 1, § 2, § 4 to § 20,», «The Ministry of Fisheries and Coastal Affairs» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 127
+In the Regulations of 28 August 2003 no. 1110 on allocation and operation in sea ranching (the Sea Ranching Regulations) § 5, where it says «The Ministry of Fisheries may limit the number of licences allocated nationally, regionally and locally, to ensure that», «The Ministry of Fisheries» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 128
+For the processing of other applications under these regulations, the applicant shall pay a fee
+@@ 129
+In the Regulations of 28 August 2003 no. 1110 on allocation and operation in sea ranching (the Sea Ranching Regulations) § 6, where it says «Receipt for paid processing fee, cf. § 34.», «§ 34» shall be changed to «§ 35».
+@@ 130
+In the Regulations of 22 October 2003 no. 1256 on grants for minority-language publications § 6, where it says «The Support Committee for Minority-Language Publications is appointed by the Ministry of Culture and Church Affairs for four years at a time. The committee has five members. Three of the members are appointed on the proposal», «the Ministry of Culture and Church Affairs» shall be changed to «the Ministry of Culture and Equality».
+@@ 131
+In the Regulations of 22 October 2003 no. 1256 on grants for minority-language publications § 9, where it says «the right to initiate checks that the grant funds are used as intended. The Ministry of Culture and Church Affairs also has such a right to carry out checks.», «The Ministry of Culture and Church Affairs» shall be changed to «The Ministry of Culture and Equality».
+@@ 132
+in a collectively or individually financed take-back company that is approved by the Norwegian Environment Agency cf. § 1-13. Membership is regarded as the producer entering into an agreement on the purchase of services
+@@ 133
+In the Regulations of 1 June 2004 no. 930 on the recycling and treatment of waste (the Waste Regulations) § 3-13, where it says «The Climate and Pollution Agency may lay down further requirements for the content of the reporting.», «The Climate and Pollution Agency» shall be changed to «The Norwegian Environment Agency».
+@@ 134
+In the Regulations of 18 February 2005 no. 145 on a guarantee for benefit rights for employees on Norwegian ships § 6, where it says «shall be provided by an insurance company that has a licence to carry on such activity in Norway. The Ministry of Trade and Industry may on application permit a guarantee to be provided wholly or partly by others.», «The Ministry of Trade and Industry» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 135
+In the Regulations of 18 February 2005 no. 145 on a guarantee for benefit rights for employees on Norwegian ships § 7, where it says «The Ministry of Trade and Industry or the party it authorises may require documentation to be presented that the necessary guarantee», «The Ministry of Trade and Industry» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 136
+In the Regulations of 18 February 2005 no. 146 on a guarantee for remuneration for work and the journey home for employees on mobile offshore units registered in the Norwegian International Ship Register § 10, where it says «The Ministry of Trade and Industry or the party it authorises may require documentation to be presented that the necessary guarantee», «The Ministry of Trade and Industry» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 137
+In the Regulations of 18 February 2005 no. 146 on a guarantee for remuneration for work and the journey home for employees on mobile offshore units registered in the Norwegian International Ship Register § 5, where it says «shall be provided by an insurance company that has a licence to carry on such activity in Norway. The Ministry of Trade and Industry may on application permit a guarantee to be provided wholly or partly by others.», «The Ministry of Trade and Industry» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 138
+to give the information and provide the declarations and certificates that are necessary for the Labour and Welfare Administration to be able to decide whether the person concerned is entitled to cash-for-care benefit. The Labour and
+@@ 139
+Current rules today use the name the Labour and Welfare Administration.
+@@ 140
+In the Regulations of 16 December 2005 no. 1510 on the keeping of registers for use in connection with checks of the calculation and payment of cash-for-care benefit. § 1, where it says «The municipality has a duty to establish and keep a register for use by the national insurance offices in connection with checks of the calculation and payment of cash-for-care benefit under», «the national insurance offices» shall be changed to «the Labour and Welfare Administration».
+@@ 141
+Regulations on the studies at the Norwegian Academy of Music
+@@ 142
+Students who want a new examination under § 26, third paragraph, must themselves register for such an examination
+@@ 143
+In the Regulations of 16 December 2005 no. 1559 on the studies at the Norwegian Academy of Music § 26, where it says «must register for the next ordinary examination in the course, cf. the provisions in § 22 no. 7», «§ 22 no. 7» shall be changed to «§ 22 no. 6».
+@@ 144
+In the Regulations of 23 June 2006 no. 723 on the determination and alteration of contributions towards the cost of upbringing under the Act on child welfare (the Child Welfare Act). § 7, where it says «the maintenance enforcement officer may, regardless of the duty of confidentiality, demand necessary information from employers, assessment authorities and the Labour and Welfare Administration, and from insurance companies, banks and others who keep or», «assessment authorities» shall be changed to «tax authorities».
+@@ 145
+The Directorate for Higher Education and Skills shall at the request of the police, the Directorate of Immigration or the Immigration Appeals Board give
+@@ 146
+Current rules today use the name the Directorate for Higher Education and Skills.
+@@ 147
+In the Regulations of 30 June 2006 no. 756 on the acquisition and loss of Norwegian nationality (the Nationality Regulations) § 14-8, where it says «Skills Norway shall at the request of the police, the Directorate of Immigration or the Immigration Appeals Board give», «Skills Norway» shall be changed to «The Directorate for Higher Education and Skills».
+@@ 148
+In the Regulations of 3 July 2006 no. 881 on the forest fund etc. § 10, where it says «SLF is the controller of the database.», «SLF» shall be changed to «The Norwegian Agriculture Agency».
+@@ 149
+In the Regulations of 27 June 2008 no. 744 on the duty to notify and report marine accidents and other incidents at sea § 11, where it says «(1) The Ministry of Trade and Industry may lay down amendments to the following provisions:», «The Ministry of Trade and Industry» shall be changed to «The Ministry of Trade, Industry and Fisheries».
+@@ 150
+In the Regulations of 18 August 2008 no. 942 on the Register of Employers and Employees § 3, where it says «all cases the person who himself or herself or through an agent pays remuneration that is to be reported to the assessment authorities. This also applies to work carried out on Svalbard, Jan Mayen, in the Norwegian dependencies and abroad», «the assessment authorities» shall be changed to «the tax authorities».
+@@ 151
+In the Regulations of 15 October 2008 no. 1214 to the Act on the register of non-profit organisations § 7, where it says «The Ministry of Culture and Church Affairs establishes an independent appeals board, which is the appeals body for decisions made by», «The Ministry of Culture and Church Affairs» shall be changed to «The Ministry of Culture and Equality».
+@@ 152
+In the Regulations of 30 October 2009 no. 1321 on clinical trials of medicinal products for human use § 1-13, where it says «Act of 2 April 1993 no. 38 on the production and use of genetically modified mechanisms etc.», «mechanisms» shall be changed to «organisms».
+@@ 153
+The county governor is the local guardianship authority. On Svalbard, the Governor of Svalbard is the local guardianship authority. The body that the King designates,
+@@ 154
+In situations of danger and accident as mentioned in the first paragraph, the Ministry of Energy may decide that others within its area of authority or private parties shall make available
+@@ 155
+The register of undertakings with central approval for the right to accept responsibility shall contain
+@@ 156
+In the Regulations of 26 March 2010 no. 488 on building applications (the Building Application Regulations) § 13-1, where it says «including the register of undertakings with central approval, cf. § 13-7», «§ 13-7» shall be changed to «§ 13-8».
+@@ 157
+In the Regulations of 19 November 2010 no. 1456 on the protection of Jan Mayen nature reserve § 2, where it says «The protection regulations with a map shall be kept at the County Governor of Nordland, in the Directorate for Nature Management, at the Directorate for Cultural Heritage and in the Ministry of Climate and Environment.», «the Directorate for Nature Management» shall be changed to «the Norwegian Environment Agency».
+@@ 158
+In the Regulations of 19 November 2010 no. 1456 on the protection of Jan Mayen nature reserve § 7, where it says «guidelines for the implementation of such measures. The management plan shall be approved by the Directorate for Nature Management after consultation with the Directorate for Cultural Heritage.», «the Directorate for Nature Management» shall be changed to «the Norwegian Environment Agency».
+@@ 159
+Regulations on competitive driving with motor vehicles
+@@ 160
+An application for competitive driving is sent to the Norwegian Public Roads Administration.
+@@ 161
+In the Regulations of 7 April 2011 no. 395 on competitive driving with motor vehicles on roads open to general traffic § 4, where it says «An application and copy as mentioned in § 4 shall be submitted no later than five weeks before the competition is held.», «mentioned in § 4» shall be changed to «mentioned in § 3».
+@@ 162
+In the Regulations of 12 August 2011 no. 835 on remote hearings and remote examination in criminal cases § 1, where it says «is held as a remote hearing, participation shall preferably take place from a court, police station, sheriff's office or from a prison. Participation may also take place from a hospital, nursing home, care home or», «police station, sheriff's office» shall be changed to «police station».
+@@ 163
+In the Regulations of 12 August 2011 no. 835 on remote hearings and remote examination in criminal cases § 2, where it says «is carried out as a remote examination, the examination should preferably take place from a court, police station, sheriff's office or from a prison. Examination may also take place from a hospital, nursing home, care home or old people's home», «police station, sheriff's office» shall be changed to «police station».
+@@ 164
+In the Regulations of 22 June 2012 no. 652 on predator-proof fences § 3, where it says «The Directorate for Nature Management lays down requirements for predator-proof fences as a standard. The standard is given as an annex», «The Directorate for Nature Management» shall be changed to «The Norwegian Environment Agency».
+@@ 165
+In the Regulations of 8 August 2012 no. 797 on infrastructure for geographic information (the Spatial Data Regulations) § 11, where it says «The Ministry of the Environment may lay down conditions for use and re-use, the annual payments and the repayment between», «The Ministry of the Environment» shall be changed to «The Ministry of Local Government and Regional Development».
+@@ 166
+In the Regulations of 8 August 2012 no. 797 on infrastructure for geographic information (the Spatial Data Regulations) § 13, where it says «the geographic infrastructure with assistance from a coordination group. The group is appointed by the Ministry of the Environment on the proposal of participating enterprises.», «the Ministry of the Environment» shall be changed to «the Ministry of Local Government and Regional Development».
+@@ 167
+Any person who infringes a trade secret, cf. §§ 3 and 4, shall be punished by fines or imprisonment for up to one year
+@@ 168
+The Penal Code § 208 was repealed on 1 January 2021 by the Act of 27 March 2020 no. 15 (the Trade Secrets Act).
+@@ 169
+(Regulation (EU) No 1321/2014) of 26 November 2014 on the continuing airworthiness of aircraft
+@@ 170
+In the Regulations of 21 June 2013 no. 732 on the universal design of information and communication technology (ICT) solutions § 9, where it says «Legal action on the validity of decisions made by the Ministry of Local Government and Modernisation shall be brought within three months after notification of the decision has been received.», «the Ministry of Local Government and Modernisation» shall be changed to «the Ministry of Digitalisation and Public Governance».
+@@ 171
+In the Regulations of 25 June 2013 no. 761 on the mandatory organisation and operation of river systems with anadromous salmonids § 11, where it says «The joint management shall be established within two years after the regulations have entered into force. The Directorate for Nature Management may in special cases extend the time limit(s).», «The Directorate for Nature Management» shall be changed to «The Norwegian Environment Agency».
+@@ 172
+In the Regulations of 25 June 2013 no. 761 on the mandatory organisation and operation of river systems with anadromous salmonids § 2, where it says «with anadromous salmonids that have a set spawning stock target of more than 100 kg of female fish. The Directorate for Nature Management may in special cases grant exemption from the requirement of mandatory organisation in small river systems», «The Directorate for Nature Management» shall be changed to «The Norwegian Environment Agency».
+@@ 173
+the Regulations of 5 July 2012 no. 817 on the approval of cars and trailers for cars (the Car Regulations) are repealed
+@@ 174
+The Norwegian Public Roads Administration Vehicles is the approval authority for cars and trailers for cars
+@@ 175
+In the Regulations of 10 October 2013 no. 1217 on the approval and registration of amateur-built vehicles § 4, where it says «The approval authority is the Norwegian Public Roads Administration, cf. the Regulations of 5 July 2012 no. 817 on the approval of cars and trailers for cars § 9 first paragraph.», «the Regulations of 5 July 2012 no. 817 on the approval of cars and trailers for cars § 9 first paragraph» shall be changed to «the Regulations of 28 June 2022 no. 1233 on the approval of cars and trailers for cars § 2-1 first paragraph».
+@@ 176
+Corrective measures shall be implemented in accordance with the plan for corrective measures
+@@ 177
+§ 5-6 has no letters.
+@@ 178
+In the Regulations of 5 December 2014 no. 1517 on the use of subsea reservoirs on the continental shelf for storage of CO2 and on the transport of CO2 on the continental shelf § 4-6, where it says «Proposed plan for corrective measures in the event of significant irregularities, cf. § 5-6 first paragraph b)», «§ 5-6 first paragraph b)» shall be changed to «§ 5-6 second paragraph».
+@@ 179
+Regulation (EU) No 376/2014 of the European Parliament and of the Council
+@@ 180
+In the Regulations of 1 July 2016 no. 868 on the duty to report and notify aviation accidents and aviation incidents etc. § 1, where it says «Regulation (EU) No 376/2004 of the European Parliament and of the Council», «376/2004» shall be changed to «376/2014».

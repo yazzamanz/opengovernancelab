@@ -1,0 +1,350 @@
+@@ 0 heading
+General provisions
+@@ 1 heading
+Organisation of the immigration authorities
+@@ 2 heading
+Chapter 10 a. (Repealed)
+@@ 3 heading
+Rules on case processing
+@@ 4 heading
+I. General rules on case processing, the processing of personal data, etc.
+@@ 5 heading
+II. Special rules for applications for protection (asylum cases)
+@@ 6 heading
+Chapter 11 A. Representative for unaccompanied minors, etc.
+@@ 7 heading
+Processing of fingerprints, etc., coercive measures and penalties
+@@ 8 heading
+Special rules for foreign nationals covered by the Agreement on the European Economic Area (the EEA Agreement) and the Convention establishing the European Free Trade Association (the EFTA Convention)
+@@ 9 heading
+Special rules for cases concerning fundamental national interests or foreign policy considerations
+@@ 10 heading
+I. Substantive rules and case processing in the public administration
+@@ 11 heading
+II. Procedure in the courts
+@@ 12 heading
+Agreement between Denmark, Finland, Norway and Sweden on the abolition of passport control at the intra-Nordic borders of 12 July 1957, as amended by the agreement of 27 July 1979.
+@@ 13 heading
+Additional protocol to the agreement between Denmark, Finland, Norway and Sweden on the abolition of passport control at the intra-Nordic borders of 12 July 1957.
+@@ 14 heading
+Visas, control and rejection, etc.
+@@ 15 heading
+Chapter 3 Residence in connection with work and studies, etc.
+@@ 16 heading
+Protection
+@@ 17 heading
+Right to residence on account of strong humanitarian considerations or a particular connection with the realm
+@@ 18 heading
+Family immigration
+@@ 19 heading
+General rules on residence permits, etc.
+@@ 20 heading
+Expulsion
+@@ 21 heading
+Absolute protection against removal (non-refoulement)
+@@ 22 § 1
+# Purpose of the Act
+The Act shall provide the basis for regulating and controlling the residence of foreign nationals in the realm, in accordance with Norwegian immigration policy and international obligations.
+The Act shall facilitate lawful movement across national borders, and safeguard the legal protection of foreign nationals who enter or leave the realm, who are staying here, or who apply for a permit under the Act.
+The Act shall provide the basis for protection for foreign nationals who are entitled to protection under general international law or international agreements by which Norway is bound.
+@@ 23 § 2
+# Substantive scope of the Act
+The Act applies to the entry of foreign nationals into the realm and their residence here. Norwegian nationals and legal persons may also be made subject to duties under the Act.
+@@ 24 § 3
+# Relationship of the Act to international rules
+The Act shall be applied in accordance with international rules by which Norway is bound when these are intended to strengthen the position of the individual.
+@@ 25 § 4
+# Legal status of foreign nationals
+Unless otherwise provided by the legal rules in force, foreign nationals have, during their lawful residence in the realm, the same rights and duties as Norwegian nationals.
+@@ 26 § 5
+# Further provisions on whom the Act applies to
+In this Act, foreign national means any person who is not a Norwegian national.
+Nordic nationals are exempt from the requirement of a residence permit in order to take up residence or work in the realm, cf. § 55. The King may also lay down exemptions in regulations for other foreign nationals.
+For foreign nationals attached to diplomatic or salaried consular missions in the realm, their spouses or cohabitants and dependent children, the King decides which of the rules of the Act shall apply. The King may issue special regulations for this group. The same applies to employees of intergovernmental organisations, contractors for intergovernmental organisations or convention bodies, and persons personally employed by foreign representatives.
+For foreign nationals who are to stay in the realm in connection with the implementation of an agreement on intergovernmental cooperation by which Norway is bound, the provisions on travel documents, visas and residence permits apply with the exceptions that follow from the agreement.
+@@ 27 § 5a
+# The relationship between the Immigration Act and the Border Act during screening under Regulation (EU) 2024/1356
+A case under this Act may be commenced during screening under Regulation (EU) 2024/1356, cf. the Border Act § 8 first paragraph no. 6. The King may issue regulations with further rules on procedure, etc.
+@@ 28 § 6
+# Territorial scope of the Act
+The Act applies to the realm, including to installations and facilities used on or connected to the Norwegian part of the continental shelf.
+The King may in regulations depart from the rules of the Act for installations and facilities as mentioned in the first paragraph, and issue regulations on control in connection with travel between these and Norwegian land territory.
+The Act also applies to Jan Mayen. The King may issue regulations on the access of foreign nationals to Jan Mayen that depart from the rules of the Act.
+The Act does not apply to Svalbard. The King may in regulations lay down further rules on the control of foreign and Norwegian travellers arriving from or travelling to Svalbard.
+The Act does not apply to Norwegian ships in foreign trade. The King may in regulations lay down further rules on when the Act or rules issued pursuant to the Act shall apply to Norwegian ships in foreign trade that call at a Norwegian port.
+@@ 29 § 8
+# Travel documents
+Unless otherwise decided, a foreign national who comes to the realm shall have a passport or other identity document that is approved as a travel document.
+The Ministry lays down the requirements for accepting a passport or other identity document as valid for entry into and residence in the realm.
+The Directorate of Immigration may in special cases exempt a foreign national from the passport requirement or accept a document other than that which follows from the general rules.
+@@ 30 § 9
+# Visa requirement and visa exemption
+Foreign nationals must have a visa for Norway in order to be able to enter the realm, unless the King has in regulations made exceptions from this requirement. A foreign national who is at the Norwegian border and who applies for protection (asylum) under the rules in chapter 4, or otherwise provides information indicating that the protection against removal under § 73 will apply, nevertheless has the right to enter without a visa, unless
+a. there is a crisis situation with an extraordinarily high number of arrivals, and the King in Council has on that basis decided that, following individual assessments, decisions may be made at the border crossing point to refuse to examine asylum applications on their merits, or
+b. the foreign national arrives at the border with a neighbouring Nordic state and the King in Council has made decisions as mentioned in § 32 fifth paragraph to refuse to examine on their merits asylum applications submitted at the border with the neighbouring Nordic state in question.
+Foreign nationals who have a residence permit issued by a country participating in the Schengen cooperation (Schengen country), as defined in regulations, and who hold a valid travel document, are exempt from the visa requirement.
+A visa issued by a Schengen country gives the right to enter and stay in the realm during the period for which the visa is valid, when this right is stated in the visa.
+The total period of stay in the Schengen territory for a foreign national who is exempt from the visa requirement pursuant to the first or second paragraph, or who is entitled to enter and stay under the third paragraph, may not exceed three months in the course of a period of six months.
+The King may lay down further rules in regulations, including on who is exempt from the visa requirement under the second paragraph and on the calculation of time in the fourth paragraph.
+Decisions made by the King in Council pursuant to the first paragraph letter a shall preferably apply for two weeks and for a maximum of six weeks. There is no duty to give advance notice under the Public Administration Act § 37. The decisions may be renewed only once, but one further time if the need arises when the Storting is not in session.
+A determination on permission to enter under the first paragraph letters a and b may be made by the police and is not regarded as an individual decision.
+@@ 31 § 9a
+# Travel authorisation
+Regulation (EU) 2018/1240 establishing the European Travel Information and Authorisation System (the ETIAS Regulation) applies as law. The Regulation applies with the amendments that follow from
+- Regulation (EU) 2019/817
+- Regulation (EU) 2021/1134
+- Regulation (EU) 2021/1152
+- Regulation (EU) 2024/1356
+- Regulation (EU) 2024/1358
+The King may issue regulations on the implementation of the Regulation, among other things on the processing of applications for travel authorisation and on who is the appeals body.
+@@ 32 § 10
+# Schengen visa
+An applicant has the right to a visa for visits of up to three months in the course of a period of six months when the following conditions are met:
+a. the foreign national is in possession of a valid travel document or documents that permit the crossing of borders,
+b. the foreign national can show that the planned purpose of the stay is probable and has sufficient means of subsistence, both during the stay and for the return journey to his or her country of origin or for transit to a third country where the foreign national is assured of the right of entry, or can acquire such means lawfully,
+c. the foreign national is not registered in the Schengen Information System (SIS) for the purpose of refusal of entry,
+d. the foreign national is not regarded as a threat to the public order, internal security or public health of Norway or other Schengen countries or to their international relations, in particular if there is no alert in the national databases of the member states for the purpose of refusal of entry on the same grounds.
+Otherwise, issuing a visa must be in accordance with the criteria for the issue of visas that follow from the Schengen cooperation. The King may issue supplementary provisions in regulations, including on requirements for travel and health insurance that follow from the Schengen cooperation.
+Exceptions may be made from the right to a visa under the first paragraph if immigration control considerations weigh against granting a visa, or if there are circumstances that would have given grounds for refusing the foreign national entry into or residence in the realm pursuant to other provisions of the Act.
+In the balancing of considerations under the second paragraph, particular weight shall be attached to children's need for contact with their parents.
+A visa may be refused if it is probable that the applicant or his or her children from another relationship will be ill-treated or grossly exploited.
+A visa may be granted for one or more entries. The provision in § 9 fourth paragraph applies correspondingly.
+The King may in regulations lay down supplementary rules on the conditions for granting a visa under the first paragraph and on the duration and content of such a visa. The King may also lay down rules in regulations on transit visas and airport transit visas, and on visas for family members of foreign nationals who are covered by the EEA Agreement or the EFTA Convention.
+@@ 33 § 11
+# Visas on humanitarian grounds, etc.
+When it is necessary on humanitarian grounds, for reasons of national interest or because of international obligations, a visa may be issued for up to three months even if the conditions in § 10 are not met. The provision in § 9 fourth paragraph applies correspondingly.
+Visas issued in accordance with this section are valid only for entry into and stay in Norway during the specified period.
+The King may lay down further rules in regulations.
+@@ 34 § 12
+# Entry visa
+A foreign national who is granted a residence permit or who intends to stay in the realm until a residence permit has been granted, may be granted a visa for entry under further rules laid down by the King in regulations.
+@@ 35 § 13
+# Decision-making authority and issue of visas
+Applications for visas are decided by the Directorate of Immigration. Authority to decide applications for visas in accordance with §§ 10 and 12 may also be assigned to the foreign service and to the Governor of Svalbard. Authority to decide applications for visas in accordance with § 10 may in addition be assigned to a foreign service belonging to another Schengen country. The King may lay down further rules in regulations.
+The King lays down in regulations further rules on re-entry and extension of the period of validity of the visa and on decision-making authority in such cases.
+The King may in regulations lay down further rules on the issue of visas, including on the issue of visas at the border (emergency visas), the application procedure and the processing of applications.
+@@ 36 § 16
+# Access to the realm for seafarers who leave their position, etc.
+Seafarers or stowaways on board ships that are to undergo entry control under the Border Act § 17 may not leave the vessel before it has been determined where and when the entry control shall be carried out.
+The King may issue regulations on the conditions for the access of seafarers and stowaways to the realm, among other things on shore leave for seafarers, and on case processing and the right of appeal in such cases.
+@@ 37 § 17
+# Rejection
+A foreign national may be rejected:
+a. when the foreign national does not present a valid passport or other approved travel document when this is necessary,
+b. when the foreign national does not present a visa or travel authorisation when this is necessary,
+c. when the foreign national is registered in the Schengen Information System (SIS) for the purpose of refusing entry,
+d. when the foreign national lacks a necessary permit under the Act,
+e. when the foreign national cannot show that the stated purpose of the stay is probable,
+f. when the foreign national cannot show it to be probable that he or she has or is assured of sufficient means for the stay in the realm or in another Schengen country and for the journey home,
+g. when the foreign national has been sentenced to a penalty or special sanction as mentioned in § 66 first paragraph letter b, has less than two years ago served or been sentenced to a penalty or special sanction for an act as mentioned in § 66 first paragraph letter c, or when other circumstances give reason to fear that the foreign national has committed or will commit, here in the realm or in another Schengen country, a criminal act that may lead to a sentence of imprisonment. The same applies when there is reason to fear that the foreign national has committed or will commit, here in the realm or in another Schengen country, criminal acts as mentioned in the Penal Code § 323 (minor theft), § 326 (minor embezzlement), § 334 (minor receiving of proceeds of crime), § 339 (minor money laundering), § 362 (minor document forgery) or § 373 (minor fraud),
+h. when the foreign national has abroad been sentenced to a penalty or special sanction for an act that under Norwegian law may lead to a sentence of imprisonment for five years or more,
+i. when an authority in a Schengen country has made a final decision on the rejection or expulsion of the foreign national because there is particular reason to believe that the person concerned has committed serious criminal acts, or because there are real indications that the person concerned is planning to commit such acts in the territory of a Schengen country,
+j. when competent health personnel find that the foreign national is obviously suffering from a serious mental disorder,
+k. when the foreign national has not covered expenses incurred by the public authorities in connection with the foreign national having previously been removed from the realm, or has an unpaid fine,
+l. when it is necessary for reasons of the internal security, public health or public order of Norway or another Schengen country, or
+m. when the foreign national's application for protection has been rejected, cf. § 28 of the Act, or the foreign national has been refused an examination on the merits, cf. § 32 of the Act, and has not been granted a residence permit under § 38 of the Act either.
+n. when the foreign national refuses to provide biometric data when this is required under the Schengen Borders Code Article 6 no. 1 letter f, cf. the Border Act § 8 first paragraph no. 1.
+A foreign national who was born in the realm, and who has subsequently been permanently resident here without interruption, may not be rejected. The same applies to foreign nationals who hold a temporary or permanent residence permit, and to Nordic nationals who are resident in the realm.
+The King may in regulations lay down rules on exceptions from the provisions in the first paragraph for holders of a visa or residence permit issued by a Schengen country.
+@@ 38 § 18
+# Decision-making authority in cases concerning rejection
+Decisions on rejection on entry or within seven days after entry are made by the chief of police or the person authorised by the chief of police, unless otherwise provided by the second paragraph. The seven-day time limit is regarded as having been complied with if a case concerning rejection has been initiated within seven days. Decisions on rejection at border control under § 17 first paragraph letters a to c may be made by a police officer.
+Decisions on rejection are made by the Directorate of Immigration if
+a. the foreign national claims to be a refugee, cf. § 28, or otherwise provides information indicating that the foreign national is protected against removal under § 73,
+b. the decision is made later than seven days after entry,
+c. the decision concerns rejection under § 17 first paragraph letters h and l, or
+d. the Directorate of Immigration decides that the case shall be determined by the Directorate.
+The King may in regulations authorise the chief of police or the person authorised by the chief of police to make decisions on rejection also later than seven days after entry. The King may also authorise the police or another authority to make decisions on rejection for reasons of public health under the Immigration Act § 17 first paragraph letter l.
+@@ 39 § 19
+# The foreign national's duty to notify the authorities
+Foreign nationals who have been granted a residence permit before entry shall report to the police at the place of residence no later than one week after entry.
+Foreign nationals who change their place of residence while a case concerning a residence permit is being processed shall notify the police of this. When a foreign national's application for a residence permit has been rejected, the same applies until the foreign national has left the realm.
+The King may in regulations lay down rules to the effect that a foreign national who does not need a residence permit or who has a permanent residence permit shall notify the police of his or her place of residence in the realm and notify the relevant authority of his or her work or business.
+@@ 40 § 20
+# Duty in other cases to notify the authorities
+The King may in regulations issue provisions to the effect that:
+a. any person who runs a hotel, guest house, lodging house, campsite or the like shall keep a register of all persons staying overnight and notify the police of them, and that others may also be ordered to notify the police when a foreign national stays overnight with them if security or emergency preparedness considerations so indicate,
+b. any person who takes a foreign national into his or her service or gives a foreign national paid work shall notify the police of this before the work begins,
+c. any person who runs an employment agency shall notify the police of the foreign nationals who seek or obtain work,
+d. the population register shall notify the police of foreign nationals who are registered as moving in and out,
+e. educational institutions shall on request provide the police with a list of foreign pupils or students.
+The King may in regulations lay down further rules on what information the registers and lists shall contain and how the information shall be communicated.
+The person about whom notification is to be given has a duty to provide the information necessary for the duty of notification to be fulfilled.
+Rules on the duty of carriers operating aircraft and ships to give advance notification of passengers and crew follow from the Border Act § 16.
+@@ 41 § 21
+# General immigration control
+In connection with enforcement of the provisions on the entry and residence of foreign nationals in the realm, the police may stop a person and demand proof of identity when there is reason to believe that the person concerned is a foreign national, and the time, place and situation give reason for such control. In the event of such control, the foreign national must show proof of identity and if necessary provide information to clarify his or her identity and the lawfulness of the residence in the realm. The King may in regulations lay down further rules on the conduct of the control, including on the right to make copies of documents.
+In the case of planned operations, the decision to carry out control pursuant to the first paragraph is made by the chief of police or the person authorised by the chief of police. Otherwise, the decision is made by a police officer.
+@@ 42 § 21a
+# Holding and bringing in
+The police may hold a foreign national or bring the person concerned in to a police station or other premises used in the course of police duty when
+a. the foreign national does not provide information to clarify his or her identity and the lawfulness of the residence in the realm in connection with a general immigration control when the police demand it, or during such control provides information whose correctness there is reason to doubt, or
+b. the foreign national is stopped in an entry or exit control and there are, or it is being investigated whether there are, grounds for rejection or expulsion.
+No one may be held longer than necessary under this section and not for more than 4 hours. The time is included in the calculation of time limits under §§ 106 a to 106 c and the Police Act § 8.
+@@ 43 § 22
+# Right to carry out immigration control
+The King may issue regulations on the right of Norwegian Customs and other authorities to carry out immigration control.
+@@ 44 § 23
+# Residence permit for employees who are to work for an employer in the realm
+Under further rules laid down by the King in regulations, a residence permit may be granted to perform work for an employer in the realm when the following conditions are met:
+a. The applicant has reached the age of 18.
+b. Pay and working conditions are not inferior to those under the current collective agreement or pay scale for the industry. If there is no such collective agreement or pay scale, pay and working conditions shall not be inferior to what is normal for the place and occupation concerned.
+c. The applicant falls within a quota set by the Ministry, or the position cannot be filled by domestic labour or labour from the EEA or EFTA area. An exception applies if the foreign national, pursuant to international agreements by which Norway is bound, is entitled to a residence permit to perform work. An exception also applies to foreign seafarers who work on board a foreign-registered ship.
+d. There is a specific offer of employment. The offer of employment shall as a general rule be for full-time work for one employer, but exceptions may be made following a specific assessment of the nature of the position.
+The King may lay down in regulations that it shall be possible to give advance assurance of a residence permit to perform work in certain industries that need extra staffing during limited periods.
+The King may lay down in regulations that an employer in the realm may apply for permission to employ a specific number of foreign employees for work of limited duration (group permit). Foreign nationals covered by such a permit are granted individual residence permits after arrival in the realm.
+The King may lay down in regulations that an employer may be allowed to let an employee work while the application for a residence permit is being processed (scheme for early commencement of work), including setting conditions for an employer to be covered by the scheme, imposing duties on the employer for using the scheme and issuing further provisions on the implementation of the scheme for early commencement of work.
+The King may issue supplementary provisions in regulations, including on the content of the residence permit, the right to a permanent residence permit, the situation in the event of unemployment and revocation of the residence permit.
+@@ 45 § 24
+# Residence permit to provide services as a posted worker or self-employed contractor
+Under further rules laid down by the King in regulations, a residence permit may be granted to provide services when the following conditions are met:
+a. The applicant has reached the age of 18.
+b. Pay and working conditions are not inferior to those under the current collective agreement or pay scale for the industry. If there is no such collective agreement or pay scale, pay and working conditions shall not be inferior to what is normal for the place and occupation concerned.
+c. Domestic labour or labour from the EEA or EFTA area cannot be obtained for the assignment. An exception applies if the foreign national, pursuant to international agreements by which Norway is bound, is entitled to a residence permit to perform work. The King may in regulations lay down that foreign nationals who are vocationally trained or have special qualifications shall be able to obtain a residence permit without an individual assessment of whether domestic labour or labour from the EEA or EFTA area can be obtained.
+d. There is a specific offer of an assignment. The offer shall as a general rule be for one principal, unless special reasons indicate otherwise.
+The King may lay down in regulations that a principal may apply for permission to engage a specific number of foreign service providers for work of limited duration (group permit). Foreign nationals covered by such a permit are granted individual residence permits after arrival in the realm.
+The King may issue supplementary provisions in regulations, including on the content of the residence permit and revocation of the residence permit.
+The permit does not form the basis for a permanent residence permit.
+@@ 46 § 25
+# Residence permit to run a self-employed business
+A foreign national who has reached the age of 18, and who is to run a lasting self-employed business in Norway, may be granted a residence permit if it is substantiated that there is a financial basis for the operation.
+The King may issue supplementary provisions in regulations, including on the conditions for a residence permit under the first paragraph, the content of the residence permit, the right to a permanent residence permit and revocation of the residence permit.
+@@ 47 § 26
+# Residence permit for studies and for scientific, religious or cultural purposes, etc.
+The King may in regulations lay down rules on when a residence permit may be granted on grounds other than those that follow from the various provisions of the Act, in so far as this does not affect main principles of immigration control. The King may, among other things, lay down rules on
+a. residence permits for the promotion of scientific, religious or cultural cooperation and development in cases which by their nature fall outside the rules in §§ 23, 24 and 25, and
+b. residence permits for the purpose of education and the like.
+The King may issue supplementary provisions in regulations, including on the content of the residence permit, the right to a permanent residence permit and revocation of the residence permit.
+@@ 48 § 27
+# Supervision of compliance with the conditions for permits and measures in the event of breach of the conditions
+The Labour Inspection Authority supervises that enterprises comply with the conditions for residence permits as regards pay and working conditions and the extent of the position. The Labour Inspection Authority also supervises that the conditions for residence permits for employees as mentioned in chapter 13 are complied with.
+The Labour Inspection Authority issues the orders and otherwise makes the decisions that are necessary for the conduct of supervision under the first paragraph. The Working Environment Act § 18-4, § 18-5, § 18-6 first, second, sixth, seventh and eighth paragraphs and §§ 18-7, 18-8, 18-10, 18-10 a, 18-12 and 18-13 apply correspondingly to supervision under this Act. Any principal shall also be made aware of orders and other individual decisions.
+In the event of suspicion of contravention of the conditions or that the foreign national does not have the necessary residence permit, the Labour Inspection Authority shall notify the immigration authorities.
+The Norwegian Ocean Industry Authority has, within its area of authority, corresponding supervisory responsibility and authority as mentioned in the first, second and third paragraphs.
+If an employer, in relation to its foreign employees, grossly or repeatedly breaches rules laid down in or pursuant to this Act that are intended to protect the pay or working conditions of employees, the Directorate of Immigration may decide that no residence permit shall be granted to perform work for the employer concerned. A decision under this provision shall apply for two years. The King may lay down further rules in regulations, including laying down that a decision under the provision shall apply for less than two years.
+A decision under the fifth paragraph does not affect the right to a residence permit under chapter 13.
+@@ 49 § 27a
+# Misuse of the scheme for early commencement of work
+The King may issue regulations on sanctions against employers who misuse the scheme for early commencement of work.
+@@ 50 § 27b
+# Exclusion of host families from the au pair scheme
+If a host family breaches conditions laid down in or pursuant to this Act on residence permits for au pairs, the Directorate of Immigration may decide that no residence permit shall be granted to an au pair with the host family concerned. The decision shall apply for up to ten years or permanently, depending on the nature, extent and duration of the matter.
+The same applies if a person in the host family has been sentenced to a penalty or special sanction for an act that may lead to a sentence of imprisonment and the act was committed against the person who at the time of the act was an au pair with the person concerned. When a charge has been brought or an indictment issued in such a case, the Directorate of Immigration may decide that no residence permit shall be granted to an au pair with the host family concerned until the criminal case has been decided with final and binding effect.
+A decision under the first or second paragraph does not affect the right to residence under chapter 13.
+@@ 51 § 28
+# Residence permit for foreign nationals in need of protection (asylum)
+A foreign national who is in the realm or at the Norwegian border shall, on application, be recognised as a refugee if the foreign national
+a. has a well-founded fear of persecution on account of ethnicity, descent, skin colour, religion, nationality, membership of a particular social group or on account of political opinion, and is unable, or on account of such fear is unwilling, to avail himself or herself of the protection of his or her country of origin, cf. the Refugee Convention of 28 July 1951 Article 1 A and the Protocol of 31 January 1967, or
+b. without falling within letter a nevertheless faces a real risk of being subjected to the death penalty, torture or other inhuman or degrading treatment or punishment on return to the country of origin.
+A foreign national who is recognised as a refugee under the first paragraph is entitled to a residence permit (asylum).
+In the assessment under the first paragraph, account shall be taken of whether the applicant is a child.
+The applicant shall as a general rule be recognised as a refugee under the first paragraph also when the need for protection has arisen after the applicant left the country of origin and is due to the applicant's own acts. In the assessment of whether an exception shall be made from the general rule, particular weight shall be attached to whether the need for protection is due to acts that are punishable under Norwegian law, or whether it appears most probable that the main purpose of the acts has been to obtain a residence permit.
+The right to recognition as a refugee under the first paragraph does not apply if the foreign national can obtain effective protection in other parts of the country of origin than the area from which the applicant has fled.
+With the exceptions laid down by the King in regulations, the spouse or cohabitant of a foreign national who is granted a residence permit as a refugee under the second paragraph, and the refugee's children under 18 years of age without a spouse or cohabitant, are also entitled to a residence permit as refugees.
+When a foreign national's application for a residence permit under this provision has been rejected, the decision-making authority shall on its own initiative assess whether the provisions in § 38 shall be applied.
+The King may in regulations lay down further rules on the application of this section and §§ 29 and 30.
+@@ 52 § 29
+# Further provisions on persecution under § 28 first paragraph letter a
+For acts to be regarded as constituting persecution within the meaning of § 28 first paragraph letter a, they must either
+a. individually or by reason of repetition constitute a serious violation of fundamental human rights, in particular such rights as may not be derogated from pursuant to Article 15 no. 2 of the European Convention on Human Rights of 4 November 1950, or
+b. constitute several different measures, including violations of human rights, which together are so serious that they affect a person in a manner comparable to the situation described in letter a.
+Persecution may, among other things, take the form of
+a. physical or mental violence, including sexualised violence,
+b. legislation and administrative, police and judicial measures, whether they are discriminatory in themselves or are practised in a discriminatory manner,
+c. prosecution and execution of penalties that are disproportionate or discriminatory,
+d. absence of the possibility of judicial review when this leads to penalties that are disproportionate or discriminatory,
+e. prosecution for refusing military service in a conflict where such service would include crimes or acts as mentioned in § 31 first paragraph, or
+f. acts directed specifically against gender or against children.
+Persecutors may be
+a. the state,
+b. organisations or groups that control the state apparatus or such a large part of the territory of the state that the foreign national cannot be referred to seeking protection in other parts of the country, cf. § 28 fifth paragraph, or
+c. non-state actors if the actors mentioned in letters a and b, including international organisations, are unable or unwilling to take reasonable measures to prevent the persecution, among other things through an effective system for detecting, prosecuting and punishing acts that constitute persecution.
+@@ 53 § 30
+# Further provisions on the grounds for persecution under § 28 first paragraph letter a
+In the application of § 28 first paragraph letter a, the following shall be taken as a basis in the assessment of the grounds for the persecution:
+a. Religion shall in particular be regarded as including
+- religious and other types of belief,
+- participation in or deliberate absence from formal worship, whether in private or in public, alone or together with others,
+- other acts or expressions of opinion connected with the religion or belief of the person concerned,
+- individual or collective forms of conduct dictated by religious conviction or conviction of belief,
+- freedom to change religion or other belief.
+b. Nationality shall, in addition to citizenship or lack of citizenship, also include membership of a group that is defined by its cultural, ethnic or linguistic identity, geographical or political origin or connection with the population of another state.
+c. A particular social group shall in particular be regarded as including a group of people who have a common characteristic beyond the risk of being persecuted, and who are perceived as a group by society. The common characteristic may be innate or for other reasons unchangeable, or otherwise consist of a way of being or a conviction that is so fundamental to identity, conscience or the exercise of human rights that a person cannot be expected to renounce it. Former victims of human trafficking shall be regarded as members of a particular social group.
+d. Political opinion shall in particular be regarded as including opinions about the persecutors in question or their policies or methods, regardless of whether the applicant has acted in accordance with this opinion.
+In the assessment of whether there is a well-founded fear of persecution, it is of no significance whether the applicant has the characteristics or the opinion that leads to the persecution, cf. § 28 first paragraph letter a, provided that the persecutor believes that the applicant has the characteristic or the opinion.
+@@ 54 § 31
+# Exclusion from the right to recognition as a refugee under § 28
+The right to recognition as a refugee under § 28 first paragraph does not exist if the foreign national falls within the Refugee Convention of 28 July 1951 Article 1D or E, or if there are serious grounds for believing that the foreign national
+a. has committed a crime against peace, a war crime or a crime against humanity, as these crimes are defined in international agreements that aim to lay down provisions on such crimes,
+b. has committed a serious non-political crime outside the borders of Norway, before he was admitted to Norway as a refugee, or
+c. has been guilty of acts that are contrary to the purposes and principles of the UN.
+Nor does the right to recognition as a refugee under § 28 first paragraph letter b exist if the foreign national has been convicted by a final judgment of a particularly serious crime and for that reason constitutes a danger to Norwegian society. If there are grounds for expulsion of a foreign national for reasons of fundamental national interests under § 126 second paragraph, § 126 fifth paragraph applies.
+Nor does the right to recognition as a refugee under § 28 first paragraph letter b exist if the foreign national left the country of origin solely to avoid penal sanctions for one or more criminal acts that could have been punished by imprisonment if the acts had been committed in Norway.
+If a foreign national who falls within the first paragraph letter a or c or the second paragraph has already been granted a residence permit as a refugee under § 28, the residence permit may be revoked.
+For foreign nationals who fall within the first to fourth paragraphs, but who under § 73 second paragraph are nevertheless protected against removal, § 74 applies.
+@@ 55 § 32
+# International cooperation, etc. on the processing of applications for residence on grounds of protection
+An application for a residence permit under § 28 may be refused examination on its merits if the applicant
+a. has been granted asylum or another form of protection in another country,
+b. may be required to be received by another country in accordance with Regulation (EU) 2024/1351 on asylum and migration management, cf. the fourth paragraph,
+c. may be required to be received by another Nordic state under the rules in the Nordic Passport Control Agreement,
+d. has travelled to the realm after having stayed in a state or an area where the foreign national was not persecuted.
+In cases as mentioned in the first paragraph letters b, c and d, the application for a residence permit under § 28 shall nevertheless be examined on its merits if the foreign national has a connection with the realm that makes Norway the closest to examining it on its merits. The King may lay down further rules in regulations on when an application that falls within the first paragraph shall be examined on its merits.
+The right to refuse examination on the merits under the first paragraph nevertheless does not apply if § 73 precludes it.
+Regulation (EU) 2024/1351 on asylum and migration management Parts III, V and VII and Regulation (EU) 2024/1359 addressing situations of crisis and force majeure in the field of migration and asylum Articles 12 and 13, and Articles 1 to 6 to the extent that they apply to Articles 12 and 13, apply as law. The King may in regulations lay down rules on definitions and the implementation of the provision.
+In a crisis situation with an extraordinarily high number of arrivals of asylum seekers, the King in Council may decide that it shall be possible to refuse to examine on their merits applications for protection, cf. § 28, if the applicant arrives directly from a Nordic state. The King in Council may decide that authority to refuse examination on the merits, and authority to reject pursuant to § 17 first paragraph, shall in such cases be assigned to a police officer. The King in Council may decide that refusal of examination on the merits, and rejection pursuant to § 17 first paragraph, shall in such cases not be regarded as individual decisions. The provisions in the first to third sentences apply regardless of what would otherwise have followed from the fourth paragraph. There is no duty to give advance notice under the Public Administration Act § 37 before the King in Council makes decisions as mentioned in the first to third sentences.
+Decisions made by the King in Council pursuant to the fifth paragraph shall preferably apply for two weeks and for a maximum of six weeks. The said decisions may be renewed once. The decision may be renewed one further time if the need arises when the Storting is not in session.
+@@ 56 § 33
+# Right to suspend case processing where there is a prospect of improvement of the situation in an area
+When there are specific circumstances that may justify an expectation of imminent improvement in the situation in the area from which applicants for a residence permit under § 28 come, the Ministry may decide that the processing of the applications from persons from this area shall be suspended for up to six months. On the same conditions, the period for which case processing is suspended may be extended by a further six months.
+@@ 57 § 34
+# Collective protection in a situation of mass flight
+If there is a situation of mass flight, the King in Council may decide that collective protection may be granted under this section. The King in Council also decides when the right to grant collective protection shall cease.
+A foreign national who is covered by the situation of mass flight as mentioned in the first paragraph, and who comes to the realm or is here when this section becomes applicable, may on application be granted a temporary residence permit on the basis of a group assessment (collective protection). The permit does not form the basis for a permanent residence permit. The permit is valid for one year and may be renewed or extended for up to five years from the date on which the foreign national was first granted a residence permit. Thereafter, a temporary permit that may form the basis for a permanent residence permit may be granted. After three years with such a permit, a permanent residence permit shall be granted provided that the conditions for holding the permit are still present and the conditions are otherwise met, cf. § 62.
+An application for protection under § 28 from a foreign national as mentioned in the second paragraph may be suspended for up to five years from the date on which the foreign national was first granted a permit. When the right to grant collective protection has ceased, or five years have passed since the foreign national was first granted a permit, the foreign national shall be informed that the application will be processed only if the foreign national expressly states a wish for this within a set time limit.
+Decisions under the second and third paragraphs are made by the Directorate of Immigration. The Directorate may authorise the police to grant residence permits and suspend applications as mentioned.
+The Public Administration Act §§ 28 to 34 on appeals does not apply to permits under the second paragraph first to fourth sentences.
+The King may lay down further rules in regulations.
+@@ 58 § 35
+# Transfer of foreign nationals at the request of international organisations, etc. (resettlement refugees)
+At the request of the UN High Commissioner for Refugees, other international organisations or other bodies laid down by the King in regulations, the Directorate of Immigration may, within the limits and in accordance with the guidelines laid down by a superior authority, decide that a foreign national shall be granted an entry permit. The King may in regulations assign the decision-making authority to another body.
+The Ministry may, irrespective of the limitation in § 76 second paragraph, issue instructions in cases concerning entry permits under this provision.
+A foreign national who has been granted an entry permit under the first paragraph is granted a residence permit under this section until the Directorate of Immigration has decided whether the foreign national shall be granted a residence permit as a refugee under § 28 or a residence permit under § 38. In the assessment of a case under §§ 28 and 38 after entry, due weight shall be attached to whether the foreign national had reason to expect to be regarded as a refugee under § 28.
+The Public Administration Act chapters IV and V on case preparation and decisions apply only to decisions made after entry. The Public Administration Act chapter VI on appeals and reversal applies where a decision has been made on a residence permit under §§ 28 or 38.
+The King may lay down further rules in regulations on the application of this section.
+@@ 59 § 36
+# Effect of determination of refugee status in another state
+A foreign national who has been granted asylum or a travel document for refugees by a foreign state shall be regarded as a refugee permanently resident in that state. If such a refugee applies for asylum or a travel document in Norway, the previous determination of refugee status shall not be set aside unless it is obviously incorrect or there are other special reasons for doing so.
+@@ 60 § 37
+# Cessation and revocation of residence permits under §§ 28 or 34
+In addition to revocation under § 63, refugee status and residence permits under §§ 28 and 34 may also be revoked if the foreign national:
+a. has voluntarily sought anew the protection of the country of which the foreign national is a citizen,
+b. after having lost his or her citizenship, has voluntarily reacquired it,
+c. has acquired a new citizenship and enjoys the protection of the country of which the foreign national has become a citizen,
+d. has voluntarily settled anew in the country which the foreign national left or remained outside of on account of fear of persecution,
+e. can no longer refuse to avail himself or herself of the protection of the country of which the foreign national is a citizen, because the circumstances that led to the foreign national being recognised as a refugee under § 28 or being granted protection under § 34 are no longer present, or
+f. is not a citizen of any country, and because the circumstances that led to the foreign national being recognised as a refugee under § 28 or being granted protection under § 34 are no longer present, is able to return to the country where the foreign national previously had his or her place of residence.
+A residence permit shall not be revoked under the first paragraph letter e or f if the foreign national can invoke compelling reasons in connection with previous persecution for declining the protection of the country in which the foreign national has citizenship rights, or for refusing to return to the country where the foreign national previously had his or her habitual residence.
+@@ 61 § 38
+# Residence permit on account of strong humanitarian considerations or a particular connection with the realm
+A residence permit may be granted even if the other conditions of the Act are not met if there are strong humanitarian considerations or the foreign national has a particular connection with the realm.
+In order to determine whether there are strong humanitarian considerations, an overall assessment of the case shall be made. Weight may, among other things, be attached to whether
+a. the foreign national is an unaccompanied minor without proper care on return,
+b. there are compelling health circumstances that mean that the foreign national needs to stay in the realm,
+c. there are social or humanitarian circumstances relating to the return situation that give grounds for granting a residence permit, or
+d. the foreign national has been a victim of human trafficking.
+In cases concerning children, the best interests of the child shall be a fundamental consideration. Children may be granted a residence permit under the first paragraph even if the situation is not so serious that a residence permit would have been granted to an adult.
+In the assessment of whether a permit shall be granted, weight may be attached to immigration control considerations, including
+a. possible consequences for the number of applications on similar grounds,
+b. the consequences for society,
+c. the need for control, and
+d. the need for respect for the other rules of the Act.
+When there is doubt about the identity of the foreign national, when the need is temporary, or when other special reasons so indicate, it may be laid down that
+a. the permit shall not be capable of forming the basis for a permanent residence permit,
+b. the permit shall not be capable of forming the basis for a residence permit under chapter 6 of the Act for the foreign national's family members,
+c. the permit shall not be renewable, or
+d. that the duration of the permit shall be shorter than one year.
+The King may lay down further rules in regulations.
+@@ 62 § 39
+# Sponsor
+In this Act, sponsor means the person with whom the applicant wishes to be reunited or to establish family life.

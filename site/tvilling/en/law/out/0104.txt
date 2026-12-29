@@ -1,0 +1,132 @@
+@@ 0 § sjøl2-a8
+Article 9 of the Convention is replaced by the following text:
+Art 9. Unit of account and conversion
+1 The unit of account mentioned in this Convention is the Special Drawing Right (SDR) as defined by the International Monetary Fund. The amounts mentioned in Article 3 § 1, Article 4bis § 1, Article 7 § 1, and Article 8 shall be converted into the national currency of the State of the court on the basis of the value of that currency in relation to the Special Drawing Right on the day the judgment is delivered, or another day agreed upon by the parties. For a Contracting State which is a member of the International Monetary Fund, the value of its national currency in relation to the Special Drawing Right shall be calculated in accordance with the method of valuation applied by the International Monetary Fund for its operations and transactions on the day in question. For a Contracting State which is not a member of the International Monetary Fund, the value of its national currency in relation to the Special Drawing Right shall be calculated in a manner determined by that State.
+2 Nevertheless, a State which is not a member of the International Monetary Fund and whose law does not permit the application of the provisions of § 1 may, upon ratification, acceptance, approval or accession to this Convention, or at any time thereafter, declare that the unit of account mentioned in § 1 shall be equal to 15 gold francs. The gold franc referred to in this paragraph is equal to 65.5 milligrams of gold of fineness 99/1000. The conversion of the gold franc into national currency shall be made in accordance with the law of the State concerned.
+3 The calculation mentioned in the last sentence of § 1 and the conversion mentioned in § 2 shall be made in such a manner as to express in the national currency of the Contracting States, as far as possible, the same real value for the amounts mentioned in Article 3 § 1, Article 4bis § 1, Article 7 § 1, and Article 8 as would result from the application of the first three sentences of § 1. The Contracting States shall notify the Secretary-General of the method of calculation under § 1, or of the result of conversion under § 2, as the case may be, by the deposit of an instrument upon ratification, acceptance, approval or accession and whenever there is a change in either of these.
+@@ 1 § sjøl2-a9
+Article 16, paragraph 3 of the Convention is replaced by the following text:
+3 The law of the State of the court shall determine the conditions for suspension and interruption of the limitation period, but in no case shall it be possible to bring an action under this Convention after the expiry of any of the following periods of time:
+a. A period of five years counted from the day the passenger disembarked, or from the day the disembarkation should have taken place if that is later; or, if this is earlier
+b. a period of three years from the day when the claimant obtained or ought to have obtained knowledge of the injury or loss caused by the incident.
+@@ 2 § sjøl2-a10
+Article 17 of the Convention is replaced by the following text:
+Art 17. Competent court
+1 An action under Articles 3 and 4 of this Convention shall, at the option of the claimant, be brought before one of the courts listed below, provided that the court is located in a Contracting State, and in accordance with the law of each State governing proper venue within States with multiple possible venues.
+a. the court of the State where the defendant has his residence or the principal office of his business, or
+b. the court of the State where the place of departure or the place of destination according to the contract of carriage is situated, or
+c. a court of the State where the claimant has his domicile or residence, if the defendant has a place of business and is subject to jurisdiction in the said State, or
+d. a court of the State where the contract of carriage was made, if the defendant has a place of business and is subject to jurisdiction in the said State.
+2 An action under Article 4bis of this Convention shall, at the option of the claimant, be brought before one of the courts where an action could have been brought against the carrier or the performing carrier under § 1.
+3 After the incident which has caused the damage, the parties may agree that the claim for compensation shall be submitted to any court or to arbitration.
+@@ 3 § sjøl2-a11
+The following text is added as Article 17bis of the Convention:
+Art 17bis. Recognition and enforcement
+1 A judgment delivered by a court which is competent under Article 17, which is enforceable in the State of origin and is no longer subject to review by ordinary legal remedies there, shall be recognised in all Contracting States, unless:
+a. the judgment was obtained by fraud; or
+b. the defendant was not given reasonable notice and a reasonable opportunity to present the case.
+2 A judgment recognised in accordance with § 1 is enforceable in every Contracting State as soon as the formalities required by the State concerned have been fulfilled. These formalities may not permit the merits of the case to be reviewed anew.
+3 A Contracting State may apply other rules for recognition and enforcement, provided that the rules ensure that judgments are recognised and enforced to at least the same extent as under § 1 and 2.
+@@ 4 § sjøl2-a12
+Article 18 of the Convention is replaced by the following text:
+Art 18. Invalidity of contractual provisions
+Any contractual provision agreed before the occurrence of the incident which has caused the death of or personal injury to a passenger or the loss of or damage to the passenger's luggage, and which purports to relieve a person liable under this Convention of liability towards the passenger or to set a lower limit of liability than laid down in this Convention, except as stated in Article 8, § 4, or to reverse the burden of proof resting on the carrier or the performing carrier, or which restricts the right of option under Article 17 paragraphs 1 and 2, shall be invalid, but the invalidity of such a provision shall not render invalid the contract of carriage, which shall remain subject to the provisions of this Convention.
+@@ 5 § sjøl2-a13
+Article 20 of the Convention is replaced by the following text:
+Art 20. Nuclear damage
+This Convention does not entail liability for damage caused by a nuclear incident:
+a. if the operator (holder) of a nuclear installation is liable for such damage either under the Paris Convention of 29 July 1960 on Third Party Liability in the Field of Nuclear Energy as amended by the Additional Protocol of 28 January 1964, or under the Vienna Convention of 21 May 1963 on Civil Liability for Nuclear Damage, or under other amendments or protocols to these Conventions which are in force, or
+b. if the operator (holder) of a nuclear installation is liable for such damage by virtue of a national law governing the liability for such damage, provided that this law is in all respects as favourable to persons who suffer damage as the Paris or Vienna Convention, or under other amendments or protocols to these Conventions which are in force.
+@@ 6 § sjøl2-a14
+# Model certificate
+1 The model certificate as described in the annex to this Protocol shall be incorporated as an annex to the Convention.
+2 The following text is added as Article 1bis of the Convention:
+«Article 1bis. Annex
+The annex to this Convention constitutes an integral part of the Convention.»
+@@ 7 § sjøl2-a15
+# Interpretation and application
+1 The Convention and this Protocol shall, as between the Contracting States to this Protocol, be read and interpreted together as one single instrument.
+2 The Convention as amended by this Protocol shall apply only to claims arising out of incidents which occur after the Protocol has entered into force in the individual State.
+3 Articles 1 to 22 of the Convention, as revised by this Protocol, shall – together with Articles 17 to 25 of this Protocol and the annex thereto – constitute and be called the Athens Convention relating to the Carriage of Passengers and their Luggage by Sea, 2002.
+@@ 8 § sjøl2-a16
+The following text is added as Article 22bis of the Convention:
+Art 22bis. Final clauses of the Convention
+The final clauses of the Convention shall be Articles 17 to 25 of the Protocol of 2002 to the Athens Convention relating to the Carriage of Passengers and their Luggage by Sea, 1974. References in this Convention to Contracting States shall mean references to Contracting States to the Protocol.
+@@ 9 § sjøl2-a17
+# Signature, ratification, accession, acceptance and approval
+1 This Convention shall be open for signature at the headquarters of the Organization from 1 May 2003 to 30 April 2004, and shall thereafter be open for accession.
+2 States may express their consent to be bound by this Convention by:
+a. signature without reservation as to ratification, acceptance or approval; or
+b. signature subject to ratification, acceptance or approval which is followed by ratification, acceptance or approval; or
+c. accession.
+3 Ratification, acceptance, approval or accession takes place by depositing an instrument to that effect with the Secretary-General.
+4 Any instrument of ratification, acceptance, approval or accession which is deposited after the entry into force of an amendment to this Protocol that applies to all existing Contracting States, or after all the measures necessary to bring the amendments into force for those States have been completed, shall be deemed to apply to the Protocol as it stands after those amendments.
+5 A State shall not express its consent to be bound by this Protocol unless it denounces:
+a. the Athens Convention relating to the Carriage of Passengers and their Luggage by Sea, adopted in Athens on 13 December 1974;
+b. the Protocol to the Athens Convention relating to the Carriage of Passengers and their Luggage by Sea, adopted in London on 19 November 1976;
+c. the Protocol to the Athens Convention relating to the Carriage of Passengers and their Luggage by Sea, adopted in London on 29 March 1990;
+with effect from the time this Protocol enters into force for that State in accordance with Article 20.
+@@ 10 § sjøl2-a18
+# States with more than one system of law
+1 If a State has two or more territorial units in which several different systems of law are applicable in relation to matters covered by this Protocol, it may at the time of signature, ratification, acceptance, approval or accession declare that this Protocol shall apply to all territorial units, or only to one or more of them. Such a declaration may be amended at any time by the making of a new declaration.
+2 Such a declaration shall be notified to the Secretary-General and shall state specifically to which territorial units this Protocol shall apply.
+3 In relation to States which have made such a declaration:
+a. the reference to the register of ships of a State and to the State which issues and certifies insurance certificates shall mean the territorial unit where, respectively, the ship is registered and the certificate is issued or certified;
+b. a reference to the provisions of national law, national limits of liability and national currency shall mean a reference to the provisions of the law, the limits of liability and the currency that apply to the territorial unit concerned; and
+c. a reference to courts, and to judgments which shall be recognised in the Contracting States, shall mean a reference, respectively, to courts of, and judgments which shall be recognised in, the territorial unit concerned.
+@@ 11 § sjøl2-a19
+# Regional economic integration organisations
+1 A regional economic integration organisation consisting of sovereign States which have transferred competence over certain matters covered by this Protocol to that organisation may sign, ratify, accede to, accept or approve this Protocol. A regional economic integration organisation which is a party to this Protocol shall have the same rights and obligations as a Contracting State, in so far as the organisation has competence over matters covered by this Protocol.
+2 When a regional economic integration organisation exercises its right to vote in matters over which it has competence, it has a number of votes equal to the number of Contracting States to the Protocol which have transferred their competence to the organisation over the matter concerned. A regional economic integration organisation may not exercise its right to vote if its Member States exercise their right to vote, and vice versa.
+3 Where the number of Contracting States is relevant to this Protocol – including but not limited to Articles 20 and 23 – the regional economic integration organisation shall not be counted as a Contracting State in addition to those of its Member States which are Contracting States.
+4 At the time of ratification, accession, acceptance or approval, the regional economic integration organisation shall declare to the Secretary-General over which matters covered by this Protocol competence has been transferred to it by its Member States which are signatories or Contracting States to this Protocol, and any limitations there may be on that competence. The regional economic integration organisation shall promptly inform the Secretary-General of any changes in its competence, including new transfers of competence, stated in the declaration under this paragraph. Such declarations shall be available from the Secretary-General pursuant to Article 24 of this Protocol.
+5 Contracting States which are members of a regional economic integration organisation which is a party to this Protocol shall be presumed to have competence over all matters covered by this Protocol, in so far as the matter concerned is not expressly covered by a declaration of transfer of competence to the organisation under § 4.
+@@ 12 § sjøl2-a20
+# Entry into force
+1 This Protocol enters into force 12 months after the date on which 10 States have either signed without reservation as to ratification, acceptance or approval, or have deposited an instrument of ratification, acceptance, approval or accession with the Secretary-General.
+2 For any State which ratifies, accepts, approves or accedes to the Protocol after the conditions in § 1 have been met, this Convention enters into force three months after the State has deposited the instrument in question, but not before this Protocol has entered into force under § 1.
+@@ 13 § sjøl2-a21
+# Denunciation
+1 This Protocol may be denounced by any Contracting State at any time after the day on which the Protocol entered into force for the State concerned.
+2 Denunciation shall be effected by the deposit of an instrument of denunciation with the Secretary-General.
+3 The denunciation takes effect 12 months after the instrument of denunciation was deposited with the Secretary-General, or at the later time stated in the instrument.
+4 As between the Contracting States to this Protocol, denunciation of the Convention under Article 25 of the Convention shall not entail denunciation of the Convention as amended by this Protocol.
+@@ 14 § sjøl2-a22
+# Revisions and amendments
+1 The Organization may convene a conference for the purpose of revising or amending this Protocol.
+2 The Organization shall convene a conference of the Contracting States to revise or amend this Protocol at the request of at least one third of the Contracting States.
+@@ 15 § sjøl2-a23
+# Amendments of limitation amounts
+1 Subject to the provisions of Article 22, the special procedures under this Article shall apply only to amendments of the limitation amounts in Article 3 § 1, Article 4bis § 1, Article 7 § 1 and Article 8 of the Convention as amended by this Protocol.
+2 At the request of at least half, but not fewer than six, of the Contracting States to this Protocol, the Secretary-General shall have any proposal for amendments of the limitation amounts, including the deductibles, laid down in Article 3 § 1, Article 4bis § 1, Article 7 § 1 and Article 8 of the Convention as amended by this Protocol, circulated to all Members of the Organization and to all Contracting States.
+3 Any amendment proposed and circulated as mentioned above shall be submitted to the Legal Committee of the Organization (hereinafter called the «Legal Committee») for consideration at the earliest six months after the date of circulation.
+4 All Contracting States to the Convention as amended by this Protocol shall – irrespective of whether they are Members of the Organization or not – have the right to take part in the proceedings of the Legal Committee for the consideration and adoption of amendments.
+5 Amendments shall be adopted by a two-thirds majority of the Contracting States to the Convention as amended by this Protocol which are present and voting in the Legal Committee, expanded as provided for in § 4, on condition that at least half of the Contracting States to the Convention as amended by this Protocol are present at the time of voting.
+6 When dealing with a proposal for an amendment of the limitation amounts, the Committee shall consider experience with regard to accidents, in particular the extent of the damage these have resulted in, changes in monetary values, and the effect of the proposed amendment on the cost of insurance.
+7 (a) No amendment of the limitation amounts under this Article may be considered until at the earliest five years from the day this Protocol is opened for signature, and at the earliest five years after the day a previous amendment under this Article entered into force.
+b. No limitation amount may be increased so as to exceed an amount corresponding to the limitation laid down in the Convention as amended by this Protocol, with a 6 per cent increase per year calculated on a cumulative basis from the day this Convention is opened for signature.
+c. No limitation amount may be increased so as to exceed an amount corresponding to the limitation laid down in the Convention as amended by this Protocol, multiplied by three.
+8 The Organization shall notify all Contracting States of any amendment adopted in accordance with § 5. The amendment shall be deemed to have been accepted after a period of eighteen months counted from the day the notification was given, unless at least one quarter of the States which were Contracting States at the time when the amendment was adopted by the Committee have notified the Secretary-General within this period that they do not accept the amendment, in which case the amendment is rejected and shall have no effect.
+9 An amendment deemed to have been accepted in accordance with § 8 enters into force eighteen months after its acceptance.
+10 All Contracting States shall be bound by the amendment unless they denounce this Protocol in accordance with Article 21 paragraphs 1 and 2, at least six months before the amendment enters into force. Such a denunciation applies from the time the amendment enters into force.
+11 When an amendment has been adopted but the eighteen-month period for its acceptance has not yet expired, a State which becomes a Contracting State during this period shall be bound by the amendment if it enters into force. A State which becomes a Contracting State after this period has expired shall be bound by an amendment which has been accepted under § 8. In the cases mentioned in this paragraph, a State becomes bound by an amendment when the amendment enters into force, or when this Protocol enters into force for the State concerned, if this occurs at a later time.
+@@ 16 § sjøl2-a24
+# Depositary
+1 This Protocol and any amendment adopted under Article 23 shall be deposited with the Secretary-General.
+2 The Secretary-General shall:
+a. notify all States which have signed or acceded to this Protocol of:
+i. every new signature or deposit of an instrument of ratification, acceptance, approval or accession, and the date thereof;
+ii. every declaration and notification in accordance with Article 9 § 2 and 3, Article 18 § 1 and Article 19 § 4 of the Convention as amended by this Protocol;
+iii. the date of entry into force of the Protocol;
+iv. any proposal to amend the limits of the amounts which has been made in accordance with Article 23 § 2 of this Protocol;
+v. any amendment adopted in accordance with Article 23 § 5;
+vi. any amendment deemed to have been accepted under Article 23 § 8 of this Protocol, and the date of entry into force of that amendment pursuant to paragraphs 9 and 10 of that Article;
+vii. the deposit of any instrument of denunciation of this Protocol, and the date the instrument was received and the date the denunciation takes effect; and
+viii. any notification required under any Article of this Protocol; and
+b. transmit certified copies of this Protocol to all the States which have signed or acceded to the Protocol.
+3 As soon as this Protocol enters into force, the Secretary-General shall send a certified copy of it to the Secretariat of the United Nations for registration and publication in accordance with Article 102 of the Charter of the United Nations.
+@@ 17 § sjøl2-a25
+# Languages
+This Protocol is drawn up in a single original with Arabic, Chinese, English, French, Russian and Spanish texts, all of which are equally authentic.
+Done at London on 1 November 2002.
+In witness whereof the undersigned plenipotentiaries, being duly authorised thereto, have signed this Convention.

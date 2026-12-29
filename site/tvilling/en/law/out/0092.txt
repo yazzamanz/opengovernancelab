@@ -1,0 +1,342 @@
+@@ 0 heading
+Chapter I. Purpose and scope etc.
+@@ 1 heading
+Chapter X. Final provisions
+@@ 2 heading
+Chapter II. General provisions on sustainable use
+@@ 3 heading
+Chapter III. Species management etc.
+@@ 4 heading
+Chapter IV. Alien organisms
+@@ 5 heading
+Chapter V. Protected areas
+@@ 6 heading
+Chapter VI. Selected habitat types
+@@ 7 heading
+Chapter VII. Access to genetic material and traditional knowledge associated with genetic material
+@@ 8 heading
+Chapter VIII. Authority under the Act, supervision etc.
+@@ 9 heading
+Chapter IX. Enforcement and sanctions
+@@ 10 § 1
+# (purpose of the Act)
+The purpose of the Act is that nature, with its biological, landscape and geological diversity and ecological processes, is taken care of through sustainable use and protection, also so that it provides a basis for human activity, culture, health and well-being, now and in the future, also as a basis for Sami culture.
+@@ 11 § 2
+# (geographical scope)
+The Act applies on Norwegian land territory, including lakes and river systems, and in Norway's territorial waters.
+For Svalbard and Jan Mayen, chapter VII of the Act applies. The King may decide that other provisions shall also apply to Svalbard and Jan Mayen. Otherwise, the Act of 15 June 2001 no. 79 on environmental protection in Svalbard and the Act of 27 February 1930 no. 2 on Jan Mayen apply instead of this Act.
+On the continental shelf and in areas of jurisdiction established pursuant to the Act of 17 December 1976 no. 91 on the economic zone of Norway (Economic Zone Act), §§ 1, 3 to 5, 7 to 10, 14 to 16, 57 and 58 apply as far as appropriate.
+@@ 12 § 3
+# (definitions)
+In this Act, the following terms mean:
+a. species: groups of living organisms determined according to biological criteria;
+b. population: a group of individuals of the same species living within a delimited area at the same time;
+c. biological diversity: the diversity of ecosystems, species and genetic variations within the species, and the ecological relationships between these components;
+d. animals: mammals, birds, reptiles, amphibians, fish and invertebrates;
+e. alien organism: an organism that does not belong to any species or population that occurs naturally in the place;
+f. genetic material: genes and other hereditary material in any biological material, which can be transferred to other organisms with or without the help of technology, but not genetic material from humans;
+g. harvesting: hunting, trapping, fishing and the gathering of plants or parts of plants (including berries and fruits) and fungi, for outdoor recreation and commercial purposes;
+h. import: crossing of the border on land with a neighbouring state or bringing ashore from areas outside the scope of the Act;
+i. diversity of nature: biological diversity, landscape diversity and geological diversity, which is not for all essential purposes a result of human influence;
+j. habitat type: a homogeneous type of nature that comprises all living organisms and the environmental factors that operate there, or special types of natural features such as ponds, islets of uncultivated land in fields or the like, as well as special types of geological features;
+k. organism: an individual specimen of plants, animals, fungi and micro-organisms, including all parts that are capable of reproducing or transferring genetic material;
+l. plants: vascular plants, mosses and algae;
+m. fungi: fungi and lichens;
+n. release: release, deliberate discharge or disposal as waste of organisms in the environment, or in a contained system where escape is not ruled out;
+o. removal: any form of killing or removal of the whole or parts of organisms from nature, regardless of purpose;
+p. wildlife: naturally wild land mammals, birds, reptiles and amphibians;
+q. invertebrates: animals without a backbone;
+r. ecological functional area: an area – with a delimitation that may change over time – that fulfils an ecological function for a species, such as a spawning area, nursery area, larval drift area, migration and movement routes, grazing area, denning area, moulting area for feathers or hair, roosting area, display or mating area, migration path, breeding area, wintering area and living area;
+s. ecological condition: the status and development of functions, structure and productivity in the localities of a habitat type, seen in the light of relevant influencing factors;
+t. ecosystem: a more or less well-delimited and homogeneous natural system in which communities of plants, animals, fungi and micro-organisms function in interaction with each other and with the non-living environment.
+@@ 13 § 4
+# (management objectives for habitat types and ecosystems)
+The objective is that the diversity of habitat types is safeguarded within their natural range and with the species diversity and the ecological processes that characterise the individual habitat type. The objective is also that the functions, structure and productivity of ecosystems are safeguarded as far as this is considered reasonable.
+@@ 14 § 5
+# (management objectives for species)
+The objective is that the species and their genetic diversity are safeguarded in the long term and that the species occur in viable populations in their natural ranges. As far as is necessary to achieve this objective, the ecological functional areas of the species and the other ecological conditions on which they depend are also safeguarded.
+The management objective under the first paragraph does not apply to alien organisms.
+The genetic diversity within domesticated species shall be managed in such a way that it helps to secure the resource base for the future.
+@@ 15 § 6
+# (general duty of care)
+Everyone shall act with care and do what is reasonable to avoid damage to the diversity of nature contrary to the objectives in §§ 4 and 5. If an activity is carried out in accordance with a permit from a public authority, the duty of care is considered fulfilled if the conditions on which the permit was based are still present.
+@@ 16 § 7
+# (principles for public decision-making in §§ 8 to 12)
+The principles in §§ 8 to 12 shall be applied as guidelines in the exercise of public authority, including when an administrative body allocates grants, and in the management of real property. The assessment under the first sentence shall be stated in the decision.
+@@ 17 § 8
+# (the knowledge base)
+Public decisions that affect the diversity of nature shall, as far as is reasonable, be based on scientific knowledge of the population status of species, the range and ecological condition of habitat types, and the effect of influences. The requirement as to the knowledge base shall be in reasonable proportion to the nature of the case and the risk of damage to the diversity of nature.
+The authorities shall furthermore attach importance to knowledge that is based on the experience of generations through the use of and interaction with nature, including such Sami use, and that can contribute to sustainable use and protection of the diversity of nature.
+@@ 18 § 9
+# (the precautionary principle)
+When a decision is made without sufficient knowledge being available of the effects it may have on the natural environment, the aim shall be to avoid possible significant damage to the diversity of nature. If there is a risk of serious or irreversible damage to the diversity of nature, lack of knowledge shall not be used as a reason for postponing or failing to take management measures.
+@@ 19 § 10
+# (ecosystem approach and cumulative burden)
+An influence on an ecosystem shall be assessed on the basis of the cumulative burden to which the ecosystem is or will be exposed.
+@@ 20 § 11
+# (the costs of environmental degradation shall be borne by the project owner)
+The project owner shall cover the costs of preventing or limiting damage to the diversity of nature caused by the project, if this is not unreasonable in view of the nature of the project and of the damage.
+@@ 21 § 12
+# (environmentally sound techniques and methods of operation)
+In order to avoid or limit damage to the diversity of nature, the starting point shall be such methods of operation and such techniques and siting as, on the basis of an overall assessment of past, present and future use of the diversity and economic factors, give the best results for society.
+@@ 22 § 13
+# (quality norms for the diversity of nature)
+The King may lay down guiding quality norms for the diversity of nature, inter alia on the occurrence of a species or the range or ecological condition of a habitat type.
+Limit values for pollution or quality objectives for river systems are laid down under the rules in the Act of 13 March 1981 no. 6 on protection against pollution and on waste (Pollution Control Act) or the Act of 24 November 2000 no. 82 on river systems and groundwater (Water Resources Act).
+If a quality laid down in a norm under this Act is not achieved, or if there is a danger of this, the authority under this Act should, in consultation with other authorities concerned, draw up a plan for how the quality can nevertheless be achieved. The plan may inter alia provide that more detailed regulations are to be laid down under the authority of this or other Acts.
+@@ 23 § 14
+# (weight given to other important public interests and Sami interests)
+Measures under this Act shall be weighed against other important public interests.
+In decisions pursuant to this Act that directly affect Sami interests, due weight shall, within the framework that applies to the individual provision, be given to the consideration of the natural basis for Sami culture.
+@@ 24 § 15
+# (management principle)
+Harvesting and other removal of naturally wild animals shall follow from an Act or a decision authorised by an Act. In any activity, unnecessary harm and suffering to wild animals and their nests, lairs or dens shall be avoided. Likewise, unnecessary chasing of wild animals shall be avoided.
+Harvesting and other removal of wild plants and fungi is permitted as far as it does not threaten the survival of the population concerned or is not limited by an Act or a decision authorised by an Act.
+The provisions in the first and second paragraphs do not prevent lawful passage, agricultural activity or other activity that takes place in accordance with the duty of care in § 6.
+What is laid down in this Act on salmonids and freshwater fish also applies to freshwater crayfish.
+Harvesting and other exploitation of marine organisms is regulated by the Act of 6 June 2008 no. 37 on the management of wild living marine resources.
+@@ 25 § 16
+# (harvesting of wildlife and of salmonids and freshwater fish)
+Decisions to permit the harvesting of wildlife are made under the authority of the Act of 20 June 2025 no. 102 on hunting, trapping and culling of wildlife etc. (Wildlife Resources Act).
+Decisions to permit the harvesting of salmonids and freshwater fish are made under the authority of the Act of 15 May 1992 no. 47 on salmonids and freshwater fish etc. (Salmon and Freshwater Fish Act).
+Harvesting may be permitted only when the best available documentation indicates that the species produces a harvestable surplus.
+In the decision on whether to permit harvesting and on the method of harvesting, weight shall furthermore be given to the function of the species in the ecosystem and the effect the harvesting may have on biological diversity otherwise. Weight shall also be given to the importance of the species for commercial activity or recreation, to the harvesting tradition in the area concerned and to damage done by the species.
+The third and fourth paragraphs do not apply to decisions on the harvesting of alien organisms.
+@@ 26 § 17
+# (general rules on other removal of wildlife and of salmonids and freshwater fish)
+Small rodents, reptiles and salmonids and freshwater fish may be killed if this is necessary to prevent injury to persons or damage to property.
+Wildlife may be killed when this must be considered required in order to remove a present and considerable danger of injury to persons. The owner, or a person acting on behalf of the owner, may kill wildlife when this must be considered required because of an ongoing or immediately impending attack on livestock, domesticated reindeer, pigs, dogs and poultry. Correspondingly, the owner, or a person acting on behalf of the owner, may kill large predators when this must be considered required because of an ongoing attack on domesticated reindeer, livestock, pigs and poultry, or because it is highly probable that such an attack is imminent.
+If the population of wolverine, lynx and bear has over time been clearly above the population target, the King shall issue regulations on the right of the owner, or a person acting on behalf of the owner, to kill wolverine, lynx and bear when killing must be considered required in order to remove an immediate and considerable danger of injury to livestock, domesticated reindeer and pigs. If the population of wolverine, lynx and bear has over time been clearly below the population target, or extraordinary circumstances relating to the population so indicate, the King shall revoke the right to kill.
+Killing and attempted killing under the second and third paragraphs shall be reported to the police immediately. The King may in regulations depart from the provision in the second paragraph second sentence for especially threatened species or especially threatened populations of particular species.
+Killing to prevent an animal from suffering unnecessarily is permitted in accordance with the Act of 19 June 2009 no. 97 on animal welfare (Animal Welfare Act). The same applies to killing to combat infectious disease that may have significant consequences for society, in accordance with the Act of 19 December 2003 no. 124 on food production and food safety etc. (Food Act).
+@@ 27 § 17a
+# (predator-proof enclosure)
+The owner, or a person acting on behalf of the owner, may kill predators that are inside a predator-proof enclosure when killing must be considered required in order to remove a present and considerable danger of injury to production animals or dogs. The enclosure must satisfy the requirements for predator-proof enclosures laid down by the authority under the Act.
+Killing and attempted killing shall be reported to the police immediately. The King may in regulations depart from the provision in the first paragraph first sentence for especially threatened species or especially threatened populations of particular species.
+The owner, or a person acting on behalf of the owner, shall, where there is reason to suspect that predators are inside a predator-proof enclosure, immediately notify the authority under the Act.
+@@ 28 § 18
+# (other removal of wildlife and of salmonids and freshwater fish following assessment by the authorities)
+The King may by regulations or individual decision permit the removal of wildlife and of salmonids and freshwater fish
+a. to protect naturally occurring plants, animals and ecosystems,
+b. to avert damage to crops, domestic animals, domesticated reindeer, forest, fish, water or other property,
+c. to safeguard general health and safety considerations or other public interests of significant importance,
+d. for capture for the rebuilding of populations,
+e. for capture for lawful farming or breeding activity,
+f. for research, teaching or taxonomic activity, or
+g. that are alien organisms.
+Decisions under the first paragraph letters a to f may be made only if the removal does not threaten the survival of the population and the purpose cannot be achieved in another satisfactory manner. In the assessment of removal of large predators under the first paragraph letter c, weight shall be given to whether population targets adopted by the Storting have been reached.
+The authority under the Act may on its own initiative carry out removal for purposes as mentioned in the first paragraph letters a to d and g, cf. the second paragraph. The removal is not regarded as an individual decision, and may take place on the property of others. The King may issue further regulations on such removal.
+The municipality may grant a permit for the removal of cervids and beaver to avert damage under § 18 first paragraph letter b, and for the removal of a beaver lodge or dam to prevent significant damage from flooding. The municipality's decision may be appealed to the county governor.
+@@ 29 § 19
+# (compensation for losses and consequential costs when domestic animals and domesticated reindeer are killed or injured by large predators)
+When domestic animals and domesticated reindeer are killed or injured by large predators, the state shall pay full compensation for the loss and the consequential costs in accordance with regulations issued by the King. The King may also issue regulations on the recovery of amounts wrongly paid.
+@@ 30 § 20
+# (removal of invertebrates)
+Unless otherwise decided, it is permitted to
+a. kill invertebrates that are a nuisance or cause damage,
+b. kill alien invertebrates,
+c. remove invertebrates when this does not threaten the population in the area.
+When the authority under the Act takes measures under the first paragraph letter a or b, this may if necessary take place on the real property of others.
+The King may issue regulations or make individual decisions on harvesting and other removal of terrestrial invertebrates. Regulations or individual decisions on harvesting and other removal of freshwater invertebrates are made under the Act of 15 May 1992 no. 47 on salmonids and freshwater fish etc.
+Harvesting and other exploitation of wild marine invertebrates is regulated by the Marine Resources Act.
+@@ 31 § 21
+# (removal of plants and fungi)
+§ 15 second paragraph does not prevent plants and fungi from being removed to avert damage to human or animal health, to crops, forest or other property, to remove alien organisms, or to safeguard important public interests.
+The authority under the Act may, on the property of others, carry out measures to avert damage as mentioned in the first paragraph, and removal to protect naturally occurring species and ecosystems.
+The King may issue regulations or make individual decisions on harvesting and other removal of plants and fungi that is not regulated by rules in or authorised by another Act.
+Harvesting and other exploitation of wild marine species of plants and fungi is regulated by the Marine Resources Act.
+@@ 32 § 22
+# (regulation of passage in uncultivated areas)
+To prevent damage or nuisance to plants or animals, the King may issue regulations on the holding of large events in uncultivated areas and on nature studies, photography etc. and on forms of passage that may be particularly harmful.
+@@ 33 § 23
+# (priority species)
+The King in Council may by regulations designate specified species as priority species. In the decision, significant weight is given to whether
+a. the species has a population status or population development that is contrary to the objective in § 5 first paragraph,
+b. the species has a significant proportion of its natural range or genetic characteristics in Norway, or
+c. there are international obligations relating to the species.
+At sea, the provision in the first paragraph letter b is applied only in special cases.
+When there is documentation that a species, according to scientific criteria, is assumed to have a status or development that is significantly contrary to the objective in § 5 first paragraph, the authorities under the Act shall – on their own initiative or at the request of an organisation or others with a legal interest – assess whether a decision under the first paragraph should be made.
+The Ministry may by regulations decide that a priority designation under the first paragraph letter a shall lapse when the population target in § 5 first paragraph has been reached.
+@@ 34 § 24
+# (content of the protection)
+Regulations on priority species under § 23 first paragraph may
+a. lay down a prohibition against any form of removal of, damage to or destruction of a priority species or particular populations of it, and that the rules in §§ 15 to 22 apply only as far as follows from the regulations,
+b. give rules on the protection of certain types of ecological functional areas of limited extent. The considerations imposed must not entail a significant impediment to existing use. If the sum of the considerations, after the decision, gives restrictions that entail a significant impediment and a significant loss, the landowner may demand that the area be protected under chapter V or that an exception be made from the priority designation for the areas concerned under the fifth paragraph. The provision does not apply at sea,
+c. set requirements to clarify the consequences for the species of planned encroachments in its functional areas, including clarification of alternative functional areas that can help to ensure conservation of the species in accordance with § 5 first paragraph.
+The regulations may give rules on active management measures in accordance with § 47 when this is necessary to ensure conservation of the species. Public grant schemes shall as far as possible help to ensure conservation of a priority species.
+If rules are given on the protection of certain types of ecological functional areas for priority species under the first paragraph letter b, where active management or other types of measures are a precondition for safeguarding the functional area, the state shall present an action plan to secure such areas. The public authorities may enter into a more detailed agreement with a landowner or rights holder on the active management of an ecological functional area for priority species.
+At the same time as regulations under § 23 first paragraph, the authority shall assess whether it is necessary, in order to conserve the species and its genetic diversity, to make further decisions on ecological functional areas under this or other Acts.
+The authority under the Act may make exceptions from regulations under § 23 if this does not impair the population status or population development of the species, or if significant public interests make it necessary.
+@@ 35 § 25
+# (conservation of particular populations)
+The King may lay down special management and protection measures, including total protection, for a population of a species when the population is assumed to have genetic characteristics.
+@@ 36 § 26
+# (trade etc.)
+In order to implement the Convention of 3 March 1973 on International Trade in Endangered Species of Wild Fauna and Flora (CITES) or other international obligations, or otherwise in order to conserve naturally wild species, the King may issue regulations on import and export, transport, trade and storage or possession of living or dead specimens or parts of such specimens.
+@@ 37 § 26a
+# (implementation of the Water Framework Directive in Norwegian law)
+The King may lay down the regulations that are necessary to implement in Norwegian law Directive 2000/60/EC of the European Parliament and of the Council of 23 October 2000 establishing a framework for Community action in the field of water policy (the Water Framework Directive).
+@@ 38 § 27
+# (conservation measures outside the living area and for domesticated species)
+If a species is in direct danger of becoming extinct, the authority under this Act shall assess whether, in addition to a decision under § 23, conservation measures shall be carried out outside the living area, if this can help to promote the survival of the species in nature.
+The King may issue regulations on special conservation measures for domesticated species in order to contribute to the objective in § 5 third paragraph.
+@@ 39 § 28
+# (requirement of care)
+A person who is responsible for the release of living or viable organisms into the environment shall act with care, and as far as possible seek to prevent the release from having adverse consequences for biological diversity. If a release is carried out in accordance with a permit from a public authority, the duty of care is considered fulfilled if the conditions on which the permit was based are still present.
+A person who starts activities or measures that may entail the spread or discharge of living or viable organisms to places where they do not occur naturally shall, to a reasonable extent, take measures to prevent this.
+If damage to biological diversity or a danger of serious damage to biological diversity arises as a result of the release or unintentional discharge of alien organisms, the person responsible shall immediately notify the authority under this Act, and take measures in accordance with §§ 69 and 70, unless such a duty to report and to take measures follows from another Act.
+The King may issue regulations on activities or measures that may entail a danger of the spread or unintentional discharge of organisms that do not occur naturally in the place, and on the duty to notify under the third paragraph.
+@@ 40 § 29
+# (import)
+Living or viable organisms may be imported into Norway only with a permit from the authority under this Act.
+If the import is aimed at release into the environment, the application for a permit shall clarify the effects that the release may have on biological diversity.
+A permit may not be granted if there is reason to assume that the import will entail significant adverse consequences for biological diversity.
+The King may issue regulations on import under the first paragraph, including on requirements for the application on conditions for the permit. The King may also issue regulations providing that particular organisms or groups of organisms may be imported without a permit under this section, and may then set a requirement of notification. The King may also issue regulations prohibiting the import of particular organisms if this is considered necessary to avoid significant adverse consequences for biological diversity.
+Unless otherwise laid down in regulations issued by the King, a permit under this Act is not required for the import of terrestrial plants and specified domestic animals. Nor is a permit required for the import of biological plant protection products for which an import permit has been granted in or pursuant to other legislation.
+@@ 41 § 30
+# (release and trade)
+No one may, without authority in § 31 or a permit from the authority under this Act, release
+a. organisms of species and subspecies that are not found naturally in Norway, including foreign tree species,
+b. wildlife of species, subspecies or populations that are not already found naturally in the district,
+c. organisms, except for local stock, in the sea or river systems, including artificial ponds, unless there is a permit under the Act of 17 June 2005 no. 79 on aquaculture (Aquaculture Act). Release of local stock for stock enhancement purposes requires a permit under the Salmon and Freshwater Fish Act.
+The King may issue regulations on a requirement of a permit for the release of organisms that are not already found naturally in the place, with an exception for the release of plants in private gardens. The King may also issue regulations prohibiting the release of and trade in particular organisms if this is considered necessary to avoid significant adverse consequences for biological diversity.
+An application for a release permit under the first paragraph and under regulations issued under the authority of the second paragraph first sentence shall clarify the effects that the release may have on biological diversity. A permit may not be granted if there is reason to assume that the release will entail significant adverse consequences for biological diversity. The King may issue regulations on requirements for the application.
+@@ 42 § 31
+# (release without a special permit)
+Release without a special permit may take place, if the duty of care under § 28 is complied with, of
+a. organisms that have been imported with a permit under § 29 first paragraph, cf. second paragraph, with a view to release,
+b. Norwegian tree species,
+c. plants in private gardens,
+d. plants in parks and other cultivated areas, if the plants can be expected to spread outside the area only to a small extent and the spread cannot be expected to entail a danger of adverse consequences for biological diversity, and
+e. biological plant protection products for which a release permit has been granted in or pursuant to other legislation.
+The King may issue regulations providing that specified organisms or groups of organisms may be released without a special permit if the release cannot be expected to entail a danger of adverse consequences for biological diversity. A requirement of notification may then be set, and the right to release without a permit may be limited to specified areas.
+Release under the first paragraph may not take place contrary to regulations under § 30 second paragraph. This does not apply to Norwegian tree species.
+@@ 43 § 32
+# (relationship to other Acts)
+A requirement of a permit under this Act does not give exemption from a permit for import or release under other legislation. If an import or release needs a permit under several Acts, the authorities under this and other Acts shall ensure coordinated case processing. The King may issue regulations on such coordination.
+The rules in §§ 28 to 31 do not apply to genetically modified organisms that come under the Act of 2 April 1993 no. 38 on the production and use of genetically modified organisms (Gene Technology Act).
+Assessments under this chapter shall not include considerations of the life and health of plants, animals and humans that are safeguarded by the Act of 5 August 1994 no. 55 on protection against infectious diseases (Infection Control Act) and the Food Act.
+@@ 44 § 33
+# (objectives for protected areas)
+Protected areas on land, in river systems and at sea under this chapter shall contribute to the conservation of
+a. the range of variation of habitat types and landscapes,
+b. species and genetic diversity,
+c. threatened nature and ecological functional areas for priority species,
+d. large intact ecosystems, also so that they can be available for simple outdoor recreation,
+e. areas with special natural history values,
+f. nature marked by human use through the ages (cultural landscapes) or which also has cultural history values, and facilitation of use that helps to maintain the natural values,
+g. ecological and landscape connections nationally and internationally, or
+h. reference areas for following developments in nature.
+When a decision is made under another Act to protect nature in an area, weight should be given to the objectives in the first paragraph. If such decisions under another Act form part of a plan that comprises areas protected by decision under this Act, the King may give rules to ensure that the protection under the different Acts is coordinated in relation to the objective of the plan.
+@@ 45 § 34
+# (regulations on protected areas)
+The King in Council establishes the individual protected area, cf. §§ 35 to 39, by regulations. In relation to landowners and rights holders who are affected by the regulations, the rules of the Public Administration Act on individual decisions also apply.
+The regulations state the purpose of the protected area, including which natural and cultural values the protection shall safeguard and the condition that it is desired to achieve by the protection, the boundaries of the protected area, the properties affected and provisions on the use of the area. Regulations on protected areas at sea shall state whether the purpose of protection applies to the seabed, the water column, the water surface or a combination of these.
+The geographical extent of the protected area shall correspond to the purpose of protection. In the delimitation of the protected area, weight shall be given to safeguarding ecological functions of importance for the purpose of protection and the resilience of the ecosystem to external influences.
+Within the framework that applies to the individual protection category, the King may in the regulations prohibit or regulate activity or passage that in itself or together with other use may counteract the purpose of the protection. Provisions may also be given that certain measures must not be carried out unless an application has been sent to the management authority in advance and that authority has thereafter granted a permit. Special rules may be laid down for different parts of the area when this is compatible with the function of the sub-area for the purpose of protection.
+The protection regulations shall not prevent the continuation of sustainable use that supports the purpose of protection in an area.
+For established protected areas, the King may delegate the power to make the following minor amendments to the protection regulations:
+1. change the name of the protected area
+2. correct errors and inaccuracies in the description of the protected area
+3. make boundary changes that comprise small areas and that will not have appreciable significance for private interests.
+4. lay down a provision on the management authority and other authority under the Act, cf. § 62.
+@@ 46 § 35
+# (national parks)
+Large natural areas that contain distinctive or representative ecosystems or landscapes and that are without major encroachments on nature may be protected as a national park.
+In national parks, no lasting influence on the natural environment or cultural monuments shall take place, unless such influence is a precondition for safeguarding the purpose of protection. The regulations shall protect the landscape with its plants, animals, geological features and cultural monuments against development, construction, pollution and other activity that may harm the purpose of the protection, and ensure an undisturbed experience of nature. Passage on foot in accordance with the rules of the Outdoor Recreation Act is permitted. Such passage may be restricted or prohibited only in delimited areas in a national park, and only if this is necessary to conserve plants or animals, cultural monuments or geological features.
+A draft management plan shall be presented at the same time as the protection decision. Where a plan for active management is also relevant, it shall form part of the management plan.
+@@ 47 § 36
+# (protected landscapes)
+A natural or cultural landscape of ecological or cultural value or value for experience, or which creates identity, may be protected as a protected landscape. Cultural monuments that contribute to the distinctive character of the landscape are also regarded as part of the landscape.
+In a protected landscape, no measures must be started that alone or together with other measures may significantly change the distinctive nature or character of the protected landscape. Ongoing activity may continue and be developed within the framework of the first sentence. New measures shall be adapted to the landscape. Weight shall be given to the overall effect of the measures in the area. The regulations may contain provisions on what may, alone or together with other measures, significantly change the distinctive nature or character of the landscape, on requirements of adaptation to the landscape, and on passage that does not take place on foot.
+For those parts of the protected landscape where use is a significant precondition for safeguarding the purpose of protection, a draft plan for active management to secure the purpose of protection shall be presented at the latest at the same time as a decision on protection under the first paragraph. The plan may comprise an agreement on the use of land, individual elements and forms of operation. The plan or the agreement may contain provisions on financial remuneration to private parties who contribute to the active management of the area.
+A draft management plan shall be presented at the same time as the protection decision. Where a plan for active management is also relevant, it shall form part of the management plan.
+@@ 48 § 37
+# (nature reserves)
+Areas may be protected as a nature reserve if they
+a. contain threatened, rare or vulnerable nature,
+b. represent a particular type of nature,
+c. are in another way of particular importance for biological diversity,
+d. constitute a special geological feature, or
+e. have special scientific value.
+An area that is suited, through free development or active restoration measures, to acquire protection values as mentioned in the first paragraph may also be protected as a nature reserve.
+In a nature reserve, no one must do anything that impairs the protection values stated in the purpose of protection. A nature reserve may be totally protected against all activity, measures and passage. The regulations may contain provisions on the protection of cultural monuments in the reserve.
+If a decision is made on a reserve that requires active restoration measures, or a decision on a reserve where use is a precondition for safeguarding the purpose of protection, a draft plan for active management to secure the purpose of protection shall be presented at the same time as the protection decision. The plan may comprise an agreement on the use of land, individual elements and forms of operation. The plan or the agreement may contain provisions on financial remuneration to private parties who contribute to the active management of the area.
+@@ 49 § 38
+# (habitat protection areas)
+An area that has or may acquire special importance as an ecological functional area for one or more specified species may be protected as a habitat protection area. A prohibition may be laid down against activity and passage that may influence or disturb the species or its living conditions. § 37 fourth paragraph applies correspondingly.
+@@ 50 § 39
+# (marine protected areas)
+Protected areas may be established at sea to protect marine protection values, including natural values that are ecological conditions for terrestrial species.
+Areas may be protected as marine protected areas if they
+a. contain distinctive or representative ecosystems and are without major encroachments on nature,
+b. contain threatened, rare or vulnerable nature,
+c. represent a particular type of nature,
+d. are in another way of particular importance for biological diversity,
+e. constitute a special geological feature,
+f. have special scientific value, or
+g. have special importance as an ecological functional area for one or more specified species.
+Protected areas at sea may be established to fulfil one or more of the objectives in § 33 first paragraph.
+The protected area at sea must state whether the purpose of protection and restrictions apply to the bottom, water column, surface or a combination of these. Otherwise, §§ 33, 34 and §§ 40 to 51 apply correspondingly as far as appropriate.
+In a protected area at sea, no one must do anything that impairs the protection values stated in the purpose of protection. A protected area at sea may be protected against all activity, pollution, measures and use, with the limitations that follow from international law. Restrictions on activity shall be proportionate to the purpose of protection.
+Harvesting and other exploitation of wild living marine resources is regulated under the Marine Resources Act within the framework of the protection regulations.
+Marine areas where the protection consists only of specified rules on the conduct of fishing are established under the Marine Resources Act.
+@@ 51 § 40
+# (international status for protected areas)
+The King may by regulations give a protected area a special status under an international convention on the protection of the natural or cultural environment. The effect that the convention concerned attributes to such a status also applies as Norwegian law.
+@@ 52 § 41
+# (case processing)
+When work on protection under this chapter begins, arrangements shall be made, within the framework of the second to third paragraphs and §§ 42 and 43, for case processing with the best possible cooperation with landowners, rights holders, affected commercial interests and representatives of the local population, including practitioners of Sami culture and practitioners of Sami industries, the municipality and the county authority, the Sámediggi and other authorities concerned. The same applies when a landowner or rights holder itself offers areas for protection. The case processing shall provide for the greatest possible clarity about the purpose of protection and protection values, local use and knowledge of protection values, delimitation of the area and consequences of the protection. As part of the case processing, knowledge shall also be obtained of other possible values in the area.
+The relationship to the question of simultaneous commencement of municipal and regional planning work under the Act of 27 June 2008 no. 71 on planning and the processing of building applications (Planning and Building Act) (the planning part) shall be clarified with the municipality and the county authority. The King may issue regulations on coordinated processing of plans under the Planning and Building Act and protection under this Act.
+@@ 53 § 42
+# (public announcement of an intended protection proposal)
+The protection authority shall announce the protection proposal, with the most important consequences it is assumed to have, in at least one newspaper that is commonly read in the place. Proposals for protected areas at sea shall be announced in a manner that is appropriate for making affected interests aware of the proposal. Landowners and rights holders shall as far as possible be notified by letter and given a reasonable time limit for submitting comments before the proposal is drawn up.
+At an early stage in the preparation of the case, and in good time before the announcement, cooperation shall be sought with public authorities, organisations etc. that have a particular interest in the measure. The drafting of regulations shall take place in cooperation with the central authorities concerned.
+@@ 54 § 43
+# (consultation on proposals for protection regulations)
+The proposal for regulations shall be sent for consultation under the rules in the Act of 10 February 1967 on procedure in cases concerning the public administration (Public Administration Act) § 37. The rules in the Public Administration Act § 16 apply to the notification of landowners and rights holders. The proposal is made available for public inspection in at least one easily accessible place and announced in the Norwegian Gazette and in at least one newspaper that is commonly read in the place.
+The consultation proposal shall describe the area that the proposal comprises, including the purpose of protection and protection values, delimitation of the area and values other than natural values, as well as the consequences the proposal is assumed to have, and give a time limit of at least two months for comments.
+The proposal is submitted for comment to the municipality, the county authority and the state specialist bodies concerned, and to the Sámediggi if the protection proposal affects Sami interests.
+@@ 55 § 44
+# (measures when case processing has started)
+When an announcement under § 42 has been made, an administrative body may without further ado refuse an application for a permit etc. for a measure in an area that is included in the protection proposal. A permit may be granted only if the measure is without appreciable significance for the proposal. When significant public interests make it necessary, the King may nevertheless grant a permit for the measure.
+At the same time as, or after, an announcement as mentioned in § 42, the Ministry may, for the whole or parts of the proposed protected area, lay down a duty to notify for measures that do not need a permit under another Act. The duty to notify is announced in the same manner as the protection proposal. Consultation under the Public Administration Act § 37 first paragraph is carried out after the duty to notify has been decided, in order to determine whether the duty to notify should be maintained and whether more detailed rules for the duty to notify should be laid down.
+When an announcement under § 42 has been made, a public authority may not give grants for measures in an area that is included in the protection proposal. The protection authority may make exceptions from this if the measure is without appreciable significance or is positive for the proposal.
+The King may decide that the rules in the first to third paragraphs shall wholly or partly be applied also before a protection proposal has been announced, if central public authorities have started overall planning for protection.
+The effects of the first to fourth paragraphs are limited to four years after the proposal was announced. The Ministry may extend the effects by up to two years.
+@@ 56 § 45
+# (temporary protection)
+To prevent damage to protection values, the Ministry may issue regulations on temporary protection of specifically stated areas. In relation to private landowners and rights holders who are affected by the decision, the rules of the Public Administration Act on individual decisions apply.
+When a particular habitat type is in danger of disappearing, the King may by regulations lay down restrictions on and prohibitions against activity and passage that may further threaten the continued existence of the habitat type.
+§§ 41 to 43 do not apply to decisions on temporary protection under the first and second paragraphs. When a decision on temporary protection is made, the case processing shall continue without undue delay. The effect of a decision on temporary protection is limited to four years after the decision was announced. The Ministry may extend the effect of the temporary protection decision by up to two years.
+@@ 57 § 46
+# (reasons for and announcement of protection decisions)
+In decisions under § 34, the statement of reasons shall give an account of which diversity of nature and other values are protected by the protection decision, and how it contributes to fulfilling national objectives and international obligations.
+Decisions under §§ 34 and 45 shall be announced under the rules in the Public Administration Act § 38 and in at least one newspaper that is commonly read in the place. Decisions on protected areas at sea should be announced in a manner that is appropriate for making affected interests aware of the decision. The decision shall be communicated to landowners, rights holders and municipalities in the protected area under the rules in the Public Administration Act § 27. The announcement and the communication shall draw attention to the right to compensation under § 50 and the time limit under § 51 first paragraph.
+The protection decision shall be registered in the land register.
+Protection decisions shall be publicly available in electronic form with accompanying maps.
+@@ 58 § 47
+# (active management of protected areas)
+In protected areas under this chapter, the management authority may carry out active management and boundary marking of the protected area. The management authority shall, if possible, enter into an agreement with the landowner that the landowner carries out specified active management measures. The management authority may also enter into an agreement with interested organisations or others that they carry out such active management measures.
+As active management, measures may be carried out to maintain or achieve the natural or cultural condition that is the purpose of the protection, including measures to channel passage, removal of vegetation or alien tree species and restoration after encroachments on nature. Active management measures that involve harvesting of natural resources or a significant change in the natural condition as it was when the protection work began, cf. § 42 or § 45 first paragraph, may not take place under this section.
+If active management measures affect private property or rights in the protected area, the owner or rights holder shall as far as possible be notified in advance.
+Financial benefits from the implementation of active management measures accrue to the landowner or rights holder.
+Decisions to carry out active management measures under the first and second paragraphs are not individual decisions
+A draft plan for active management of the protected area shall if possible be presented at the same time as the protection regulations are laid down.
+@@ 59 § 48
+# (exemption from protection decisions)
+The management authority may make exceptions from a protection decision if this is not contrary to the purpose of the protection decision and cannot appreciably affect the protection values, or if safety considerations or the consideration of significant public interests make it necessary.
+In the weighing of other significant public interests against the consideration of the protected area, particular weight shall be given to the importance of the protected area for the overall network of protected areas and to whether an equivalent protected area can be established or developed elsewhere. The project owner may be ordered to bear reasonable costs of the safeguarding, establishment or development of such an equivalent area.
+If a measure needs a permit both under the protection regulations and under other legislation, the project owner may choose to apply for permits in parallel. In such cases, a decision shall first be made under the protection regulations, unless otherwise follows from the protection regulations or the consent of the management authority.
+An application for exemption under the first paragraph shall contain the necessary documentation on the effect of the measure on the protection values. In an exemption under the first paragraph, the reasons for the decision shall show how the management authority has assessed the effects that the exemption may have on the protection values, and what weight has been given to this.
+@@ 60 § 49
+# (outside activity that may cause damage within a protected area)
+If activity that needs a permit under another Act may affect the protection values in a protected area, weight shall be given to the consideration of these protection values in the decision on whether a permit should be granted, and in the setting of conditions. For other activity, the duty of care under § 6 applies.
+@@ 61 § 50
+# (compensation to owners and rights holders in protected areas)
+An owner or rights holder in property that is wholly or partly protected as a national park, protected landscape, nature reserve, habitat protection area or marine protected area has a right to compensation from the state for financial loss when protection entails an impediment to existing use. For use that needs a permit from a public authority, the right to compensation applies only if the permit was granted before an announcement under § 42 was made.
+When the conditions under the first paragraph are met, the compensation for loss in existing use is determined in accordance with the rules on assessment in the Act of 6 April 1984 no. 17 on compensation for the expropriation of real property (Expropriation Compensation Act). In the application of § 10 of the said Act, it is the date of the protection decision that shall be used as the basis.
+The King lays down by regulations what is regarded as existing use for activity in accordance with
+a. a production licence under the Act of 29 November 1996 no. 72 on petroleum activities (Petroleum Act),
+b. a mining claim under the Act of 30 June 1972 no. 70 on mining (Mining Act),
+c. the Minerals Act.

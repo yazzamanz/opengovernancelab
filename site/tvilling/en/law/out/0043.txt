@@ -1,0 +1,310 @@
+@@ 0 § 98e
+# The duty to hear the minor
+Children who have reached the age of 7, and younger children who are capable of forming their own views, shall be informed and given the opportunity to express their views before the representative makes a decision in a case concerning the child. The child's opinion shall be given weight in accordance with the child's age and maturity.
+@@ 1 § 98f
+# Remuneration for the assignment as representative and coverage of expenses
+The representative is entitled to remuneration for the work as representative and has the right to have necessary expenses in connection with the assignment as representative covered. Remuneration and expenses are covered by the county governor in the guardianship district where the minor is permanently resident.
+The King may in regulations issue further rules on remuneration and coverage of expenses under the first paragraph, including setting an upper limit for the number of hours covered.
+@@ 2 § 98g
+# Cessation of the assignment as representative
+The representative's assignment ceases when
+a. the minor reaches the age of 18 or is deemed to be over 18 years of age in a decision by the Directorate of Immigration,
+b. the minor is granted a residence permit that forms the basis for a permanent residence permit, and a guardian has been appointed under the provisions of the Guardianship Act,
+c. the minor permanently leaves the country,
+d. the minor's parents or others with parental responsibility come to Norway, or in some other way become able to exercise parental responsibility,
+e. screening of the minor under Regulation (EU) 2024/1356, cf. § 8 first paragraph no. 6 of the Border Act, has been concluded, or
+f. the conditions for the appointment are otherwise no longer met.
+An appointed representative may, with reasonable notice to the county governor, demand to be released from the assignment as representative. The county governor may remove an appointed representative from the assignment if the best interests of the minor so indicate. The representative's assignment does not cease until a new representative has been appointed.
+@@ 3 § 99
+# General provisions on the use of coercive measures
+A coercive measure may be used only when there is sufficient reason to do so. The coercive measure may not be used when, in view of the nature of the case and the circumstances otherwise, it would be a disproportionate intervention.
+Coercive measures may be used to ensure the implementation of a decision that imposes a duty to leave the realm, cf. § 90. The same applies during the processing of a case that may lead to such a decision, unless otherwise provided by the individual provisions of the Act or in regulations issued under the Act.
+The Public Administration Act does not apply to the use of coercive measures under this Act, unless otherwise specifically laid down or provided by regulations under the Act.
+@@ 4 § 99a
+# Appeal against court orders and decisions on coercive measures
+In the case of an appeal against a court order or decision on coercive measures under this Act, the provisions of chapter 26 of the Criminal Procedure Act apply correspondingly as far as appropriate.
+@@ 5 § 100
+# Biometric data in the form of a facial image and fingerprints
+For the identification and verification of identity, biometric data in the form of a facial image and fingerprints may be taken and processed of a foreign national who
+a. cannot document their identity, whom there is reason to suspect of giving a false identity, or who does not cooperate in clarifying their identity, cf. §§ 21 and 83,
+b. applies for a residence permit under the Act,
+c. applies for a Schengen visa, cf. § 10, a visa on humanitarian grounds, cf. § 11, or a national visa, cf. § 12,
+d. applies for a border resident permit under the agreement between Norway and Russia,
+e. has been granted or refused a residence permit under the Act on application, or
+f. has been rejected or expelled, or who is presumed to be staying unlawfully in the realm.
+Data in the register may be disclosed to the police in connection with the investigation of one or more acts which together may carry a penalty more severe than imprisonment for 6 months. A facial image may in addition be disclosed to the police if it is necessary for
+a. the tasks of the police under this Act or chapter 3 of the Border Act,
+b. finding a missing person,
+c. identifying a dead person or a person whom it is among the tasks of the police to help,
+d. identifying a person who may be brought in or who shall be arrested or placed in police custody,
+e. the prevention of breaches of the Immigration Act or other offences that may carry a penalty more severe than imprisonment for six months,
+f. quality control of the police's registers, or
+g. the tasks of the police under the Passport Act or the ID Card Act.
+Disclosure may take place in the form of direct searches.
+For the processing of fingerprints pursuant to the Dublin cooperation, cf. § 32 fourth paragraph, the rules in § 101 apply.
+Biometric data taken under the first paragraph may be reused in connection with the registration of return decisions and entry bans in SIS under §§ 7 and 8 of the SIS Act and the regulations mentioned in § 1 no. 2 and no. 3 of the SIS Act, as well as Article 22 of the regulation on police cooperation mentioned in § 1 no. 1 of the SIS Act. Biometric data taken under the first paragraph may also be used for processing under Regulation (EU) 2017/2226 Articles 26, 27 and 35 and Regulation (EU) 2024/1356, cf. § 8 first paragraph nos. 2 and 6 of the Border Act.
+The chief of police, or the person authorised by the chief of police, may decide that fingerprints and a facial image shall be taken by force. The foreign national may demand that the question of the lawfulness of such a coercive intervention be brought before the court. The police shall ensure that the foreign national is made aware of this right.
+The King may in regulations issue further rules on whom biometric data shall be taken from and on the processing of the data.
+@@ 6 § 100a
+# Collection and storage of biometric data in standardised residence cards
+For the issue of a standardised residence card, cf. § 64 a, biometric data in the form of a facial image and fingerprints shall be collected from all foreign nationals over 6 years of age and stored in the residence card, unless such biometric data have already been taken and stored, cf. § 100. The foreign national has a duty to cooperate in the taking of such biometric data. The information is stored electronically or in another manner in the residence card so that the authenticity, integrity and confidentiality of the information are safeguarded.
+The King may issue further rules in regulations providing that biometric data in the form of a facial image and fingerprints may be collected and stored also in cards that document other types of permits or rights than a residence permit, for example a border resident permit issued to residents of the Russian border area.
+A decision that biometric data as mentioned in the first and second paragraphs shall be collected and stored is made by the Directorate of Immigration, the Immigration Appeals Board, the Ministry of Foreign Affairs, the police or a foreign service mission.
+The person to whom the residence card has been issued has a right of access to personal data entered in the residence card, including the biometric data, and may demand that incorrect information be corrected or erased. The same applies to a person who has been issued a card with registered biometric data under the second paragraph.
+The King may in regulations issue further rules, including on the time when fingerprints and a facial image shall be taken and rules on the erasure of biometric personal information.
+@@ 7 § 100b
+# Collection of biometric data for checks against the immigration register and against standardised residence cards, etc.
+In connection with checks under § 21 or § 15 of the Border Act, or in connection with the processing of a case under the Immigration Act, the police, the Directorate of Immigration, the Immigration Appeals Board, the Ministry of Foreign Affairs, a foreign service mission or others with authority to carry out checks under § 22 or the Border Act may collect biometric data in the form of a facial image and fingerprints for checks against the immigration register or against a residence card presented or another card with registered biometric data under § 100 a first and second paragraphs. The foreign national has a duty to cooperate in the taking of such biometric data.
+The provision in § 100 sixth paragraph on the taking of fingerprints and a facial image by force applies correspondingly.
+Biometric data collected pursuant to the first paragraph shall be erased as soon as possible after the foreign national's identity has been verified against the immigration register, the residence card or a card with registered biometric data under § 100 a second paragraph.
+The provisions on disposal and correction laid down in and under § 6 letter b and § 13 of the Archives Act do not prevent erasure under the third paragraph.
+The King may issue further rules in regulations.
+@@ 8 § 101
+# The Eurodac system
+Regulation (EU) 2024/1358 (the Eurodac Regulation) applies as law, with the exception of Articles 8 to 11 and Chapters VII and VIII, and applies with the limitations that follow from Norway's association agreement to the Dublin cooperation.
+The King may issue regulations on the processing of data in Eurodac, including on responsibility as controller, the right of appeal and the procedure for processing appeals.
+The provision in § 100 sixth paragraph on the taking of fingerprints and a facial image by force applies correspondingly.
+@@ 9 § 102
+# The Visa Information System (VIS)
+Within the Schengen cooperation of which Norway is a part, a system is established for the exchange of visa data, the Visa Information System VIS, cf. Regulation no. 767/2008. VIS consists of a central unit for visa data, Central-VIS, national units for each country participating in the Schengen cooperation, NORVIS in Norway's case, and a communication structure between these.
+The Personal Data Act applies to the processing of data in VIS unless otherwise provided by Act or regulations.
+@@ 10 § 102a
+# The purpose of VIS
+The purpose of VIS is to improve the implementation of the Schengen countries' common visa policy, consular cooperation and consultations between central consular authorities by facilitating the exchange of data on visa applications and the decisions on them between the member states. This is done in order to:
+a. simplify the visa application procedures,
+b. avoid circumvention of the criteria on which the determination of which member state is responsible for processing the application is based,
+c. facilitate the fight against forgery,
+d. facilitate checks at the external borders of the member states and within the territory of the member states,
+e. facilitate the identification of persons who do not meet the conditions for entry to or stay in the territory of the member states,
+f. facilitate the application of Regulation (EU) 2024/1351 on asylum and migration management, cf. § 32 fourth paragraph, and
+g. contribute to averting threats to the internal security of the individual member state.
+@@ 11 § 102b
+# Data to be registered in VIS
+The following data shall be registered in VIS:
+a. alphanumeric data on the applicant and on visas applied for, granted, refused, annulled, revoked or extended,
+b. a photograph,
+c. fingerprints,
+d. a reference to previous applications, and to others with whom the applicant is travelling in a group.
+Messages sent through the VIS infrastructure to provide information in connection with consultation, or concerning an applicant's acquisition of the nationality of a Schengen country or proposals for the amendment of registered data, shall not be registered in VIS.
+@@ 12 § 102c
+# Registration in NORVIS, access to and processing of data in VIS
+Data necessary for processing an application for a visa, including biometric data in the form of a facial image and fingerprints, as well as data on the decision, annulment, revocation and extension, shall be registered in NORVIS and transferred to the central unit, cf. § 98.
+Authorities responsible for processing applications for visas may register, amend and erase data in VIS. Authorities responsible for border control, immigration control and the processing of asylum applications have read access to data in VIS.
+Data registered under the first paragraph shall not be kept for longer than five years. If a visa applicant registered in VIS becomes a national of a member country before the five-year period has expired, data on the person concerned shall be erased from VIS. Only the member state responsible may make changes to data entered.
+@@ 13 § 102d
+# Responsibility as controller for NORVIS
+The Directorate of Immigration is the controller for NORVIS. The Norwegian Data Protection Authority is the national supervisory authority.
+@@ 14 § 102e
+# Access to VIS for police authorities responsible for preventing, investigating or clearing up terrorist acts and other serious crime
+Police authorities responsible for preventing, investigating or clearing up terrorist acts and other serious criminal offences may be given access to information on whether a person is registered in VIS when such information is necessary in a specific case in that there are reasonable grounds to assume that the information will substantially contribute to preventing, clearing up or investigating terrorist acts or other serious criminal offences.
+Searches in VIS shall in these cases be limited to searches on one or more of the following data:
+a. name, sex, place of birth and date of birth,
+b. nationality,
+c. travel document with date of issue and expiry and issuing authority,
+d. main destination, duration and purpose of the journey,
+e. date of arrival and departure,
+f. planned place of arrival or transit route,
+g. place of stay,
+h. fingerprints,
+i. type of visa and number of the visa sticker, and
+j. identity of a person who has issued an invitation and/or who guarantees for the visa applicant's stay.
+If the search confirms that the person is registered in VIS, access may be given to all data specified in the second paragraph and to:
+a. the photograph and other data in the visa application, and
+b. remarks recorded in connection with visas that have been granted, refused, annulled or revoked.
+@@ 15 § 102f
+# Regulations on VIS
+The King may in regulations issue further rules on:
+a. processing of data in VIS, including registration, transfer of data to the central unit, storage, searches, use, security, access, amendment, correction and erasure,
+b. exceptions from the requirement for the taking of biometric data, and
+c. access to specific data for specific purposes.
+@@ 16 § 103
+# Search of the foreign national's person, home or the like
+A search may be made of the foreign national's person, home, room or other place of storage if there are specific grounds for assuming that the foreign national
+a. is not cooperating in clarifying their identity pursuant to § 21 or § 83 of the Act, gives a false identity, or conceals or withholds information of material importance to a case concerning a residence permit,
+b. has money or other assets that may be used to cover expenses in connection with the departure which the foreign national has a duty to cover, and there are specific grounds for assuming that the foreign national will not cover the expenses voluntarily, or
+c. has a travel document, tickets or other material that may ensure the implementation of the decision, and there are specific grounds for assuming that the foreign national will evade the implementation, cf. § 106 d. The same applies during the processing of a case that may lead to such a decision.
+A search of the foreign national's home under the first paragraph letters b and c is not permitted, unless the foreign national is staying unlawfully in a manner covered by the penal provision in § 108 or it concerns a search under letter c, and the foreign national has failed to comply with an order under § 21 or § 83 to present travel documents.
+Without the foreign national's written consent, searches as mentioned in the first paragraph may be made only by decision of the court. If delay entails a risk, the decision may be made by the chief of police or the person authorised by the chief of police. Without a decision as mentioned in the first and second sentences, a police officer may search buildings or rooms which by their nature are accessible to everyone, or which are the place of an activity that requires a permit from the police. A police officer who, by decision of the chief of police or the person authorised by the chief of police, is to arrest a foreign national, may for this purpose search the foreign national's home or room, and make a search in a place where there is particular reason to assume that the foreign national is staying. The same applies to a police officer who has the authority to decide on arrest under § 106 a first paragraph second sentence, because delay entails a risk.
+A decision to search shall as far as possible be in writing and state what the case concerns, the purpose of the search and what the search covers. An oral decision shall be written down as soon as possible. Before the search is made, the decision shall as far as possible be read out or shown to the foreign national. If there is no written decision, information shall as far as possible be given orally on what the case concerns and the purpose of the search.
+When searches under this section are carried out, the rules in the Criminal Procedure Act §§ 199 (witness to a search), 199 a (order to give the police access to a computer system during a search), 200 second paragraph (summoning a member of the household or a neighbour during a search, and on opening access by force, etc.) and 201 (considerate search) apply correspondingly.
+@@ 17 § 103b
+# Search of the person and examination in connection with the registration of an application for protection
+@@ 18 § 103c
+# Secondary use by the police of data from the examination of electronic devices
+@@ 19 § 104
+# Seizure
+If there is doubt about the foreign national's identity, or there are specific grounds for assuming that the foreign national is concealing or withholding information about their identity, travel documents, tickets, electronic storage devices and stored data in the foreign national's possession, or other material that may contribute to clarifying or documenting the identity, may be seized. The same applies in the event of doubt about previous place of stay, when this is of importance to the right to stay in the realm.
+When there are specific grounds for assuming that the foreign national will evade the implementation of a decision, travel documents and other material that may document the foreign national's identity may be seized. This also applies during the processing of a case that may lead to a decision that imposes a duty to leave the realm, cf. § 90. Correspondingly, tickets and money or other assets may be seized to cover costs which the foreign national has a duty to cover in connection with the departure. The King may in regulations issue further rules on the size of the amount that may be seized.
+Travel documents may be seized from foreign nationals whose sole basis for staying in the realm is the protection against removal under § 73.
+The decision on seizure is made by the chief of police or the person authorised by the chief of police. The decision shall as far as possible be in writing and state what the case concerns, the purpose of the seizure and what it shall cover. An oral decision shall be written down as soon as possible. Before the seizure is carried out, the decision shall as far as possible be read out or shown to the foreign national. If there is no written decision, information shall as far as possible be given orally on what the case concerns and the purpose of the seizure.
+When the foreign national arrives in the realm, during a search under § 103 and in situations where delay entails a risk, a seizure may be made by a police officer. The seizure shall be reported immediately to the person who otherwise makes decisions on seizure, cf. the fourth paragraph. If the seizure is upheld, a decision under the fourth paragraph is written down.
+Anyone affected by the seizure may demand that the question of whether it shall be upheld be brought before the court. The police shall ensure that the person affected by the seizure is made aware of this right. The court's decision is made by order.
+The seizure lapses when the conditions in the first to third paragraphs are no longer met or when the foreign national leaves the realm if the decision entails a duty to do so. If at an earlier time it proves that there is no longer a need for the seizure, it shall be lifted by the police or the court.
+The police may decide on the confiscation of an object seized under this Act if neither the owner nor the possessor is known and it is found reasonable out of consideration for the owner. The decision shall be in writing and state the reasons. A person who claims to be the owner or possessor may demand that the case be brought before the court within 6 months after the decision on confiscation has been made. A person who claims to be the owner or possessor may also demand that the case be brought before the court after the expiry of the time limit, if the police still have the object in their keeping and the failure to meet the time limit should not be held against the person concerned, or when special circumstances otherwise so indicate.
+The rules in the Criminal Procedure Act §§ 204 (prohibition of seizure), 207 (carrying out of seizure) and 214 (return of seized objects) apply as far as appropriate.
+@@ 20 § 104a
+# Seizure in respect of asylum seekers
+@@ 21 § 105
+# Duty to report and designated place of residence
+A foreign national may be ordered to report or to stay at a designated place of residence when
+a. the foreign national is not cooperating in clarifying their identity pursuant to § 21 or § 83 of the Act, or there are specific grounds for assuming that the foreign national is giving a false identity,
+b. there are specific grounds for assuming that the foreign national will evade the implementation of a decision that imposes a duty to leave the realm, cf. § 90. The same applies during the processing of a case that may lead to such a decision,
+c. the foreign national is an asylum seeker or is staying unlawfully and has been sentenced to a penalty for a criminal offence or is caught in the act of committing a criminal offence, which may lead to a penalty more severe than imprisonment for six months,
+d. the sole basis for staying in the realm is the protection against removal under § 73,
+e. the foreign national's application for protection has been or most likely will be refused examination on its merits under § 32 first paragraph letter a or d or fifth paragraph,
+f. the foreign national's application for protection is presumed to be manifestly unfounded and shall be processed within 48 hours, or
+g. the foreign national has been stopped in connection with entry and has been or most likely will be rejected or expelled. This does not apply if the foreign national has applied for protection.
+An order on a duty to report and a designated place of residence is decided on by the chief of police or the person authorised by the chief of police. The decision shall be in writing and state the reason for the order. The foreign national may demand that the question of whether the conditions for a duty to report and a designated place of residence are met, and whether there is reason to uphold the order, be brought before the court. The police shall ensure that the person affected by the order on a duty to report and a designated place of residence is made aware of this right. The court decides the case by order, as far as possible before the end of the court hearing.
+If the conditions in the first paragraph are no longer met, the order shall cease.
+The King may issue further rules in regulations on orders on a duty to report or a designated place of residence under the first paragraph.
+@@ 22 § 106
+# Conditions for arrest and detention
+A foreign national may be arrested and detained when
+a. the foreign national is not cooperating in clarifying their identity pursuant to § 21 or § 83 of the Act, or there are specific grounds for assuming that the foreign national is giving a false identity,
+b. there are specific grounds for assuming that the foreign national will evade the implementation of a decision that imposes a duty to leave the realm, cf. § 90. Arrest and detention may also take place during the processing of a case that may lead to a decision as mentioned in the first sentence,
+c. there are specific grounds for assuming that the foreign national will evade a transfer procedure pursuant to Regulation (EU) 2024/1351 on asylum and migration management, cf. § 32 fourth paragraph, or it is necessary out of consideration for national security or public order to ensure the implementation of such a procedure. Arrest and detention may also take place in situations as mentioned in the first sentence during the processing of a case that may lead to a decision entailing such a transfer procedure,
+d. the foreign national does not comply with a duty to report or an order on a designated place of residence under § 105 first paragraph letter c, and the foreign national has a case under consideration that has not been finally decided or the time of the deadline for departure has not yet arrived,
+e. a decision on expulsion has been made and the decision is final or implementation has not been deferred in connection with an appeal, cf. § 90 c. It is a condition that the foreign national has been expelled because of a penalty imposed and that, on the basis of the foreign national's personal circumstances, there is a risk that the foreign national will commit new criminal offences,
+f. the foreign national does not do what is necessary to fulfil the duty to obtain a valid travel document, and the purpose is to present the foreign national at the foreign service mission of the country in question in order to have a travel document issued. Arrest and detention under the first sentence may also take place during the processing of a case,
+g. the foreign national is in transit in a Norwegian airport, with a view to removal,
+h. the foreign national's application for protection most likely will be refused examination on its merits under § 32 first paragraph letter a or d or fifth paragraph. This does not apply if the foreign national is a minor or has minor children who have also applied for protection,
+i. the foreign national's application for protection is presumed to be manifestly unfounded and shall be processed within 48 hours. This does not apply if the foreign national is a minor or has minor children who have also applied for protection, or
+j. the foreign national has been or most likely will be refused entry and rejected or expelled. This does not apply if the foreign national has applied for protection, is a minor or is accompanied by minor children who do not meet the conditions for entry.
+Arrest or detention shall not be decided on if a duty to report or an order on a designated place of residence would be sufficient, cf. § 105.
+Arrest and detention under the first paragraph letter a may be decided on only when measures are being taken with a view to clarifying identity. Arrest and detention under the first paragraph letters b, c, d and e may be decided on only when measures are being taken with a view to removal.
+@@ 23 § 106a
+# Arrest and appearance before the court
+Arrest is decided on by the chief of police or the person authorised by the chief of police. When delay entails a risk, a police officer may make an arrest. A decision on arrest shall be in writing and contain a designation of the arrested person and a brief description of the reason for the arrest. If delay entails a risk, the decision may be given orally, but shall then be written down as soon as possible.
+When someone has been arrested without a decision by the chief of police or the person authorised by the chief of police, the question of upholding the arrest shall as soon as possible be submitted to the chief of police or the person authorised by the chief of police. If the arrest is upheld, a written decision shall be drawn up.
+Arrest is made as considerately as the circumstances permit. Objects that the arrested person may use for violence or to escape shall be taken from the arrested person. For this purpose the foreign national's person may be searched.
+A person who is arrested shall be given information on the reason for the arrest in a language the foreign national understands. If there is a written decision on arrest, the foreign national shall be given a copy of the decision if the person concerned asks for it.
+The arrested person shall as soon as possible be given the opportunity to make a statement to the police. The Criminal Procedure Act § 230 fifth and sixth paragraphs apply correspondingly. The right to make a statement nevertheless does not apply when
+a. a foreign national who has been expelled, and has not been given a deadline for departure under § 90 a, is arrested on release from serving a sentence,
+b. the arrest is made because of a risk of evasion and the foreign national has already failed to meet a set deadline for departure, or
+c. the arrest is made after the foreign national has made a statement to the police in an ordinary immigration check or in an entry or exit check.
+When an arrest has been made, the police shall ensure that the arrested person's household or another person designated by the person concerned is notified. Notification may, however, be omitted if the arrested person does not want such notification, the persons mentioned are abroad, or special reasons so indicate. When notification is omitted against the foreign national's will, and this is not because the persons in question are abroad, the question shall be submitted to the court the first time the foreign national is brought before it.
+If the police wish to keep the arrested person, the person concerned must as soon as possible and no later than the third day after the arrest be brought before the district court at the place where this can most appropriately be done, with a petition for detention. If the foreign national was first arrested under the Criminal Procedure Act, this time shall also be included, unless the basis for arrest under the Immigration Act first arose subsequently as a result of a penalty imposed. The Courts of Justice Act § 149 first paragraph does not apply to the calculation of the time limit for bringing the person before the court. If the person has not been brought before the court by the second day after the arrest, the reason for this shall be stated in the court record.
+@@ 24 § 106b
+# Detention
+The district court before which the arrested person is brought decides by order whether the foreign national shall be detained. The police have a duty to take part in the court hearing. The decision is made as far as possible before the close of the court hearing. The Criminal Procedure Act § 184 a applies correspondingly. The order shall state the statutory authority and give an account of the reason for the detention. It shall also appear from the order that detention is not a disproportionate intervention.
+If the court decides on detention of the person brought before it, it shall at the same time set a specific time limit for the detention. The time limit shall be as short as possible and must not exceed four weeks. It may be extended by order by up to four weeks at a time. If special circumstances indicate that a new review after four weeks would be without significance, the court may set a longer time limit for detention under § 106 first paragraph letter a.
+The total period of detention may not exceed 12 weeks, unless there are special reasons. Detention to prepare or carry out a removal may exceed 12 weeks only if the foreign national is not cooperating in the implementation of the removal or there are delays in obtaining necessary documents from the authorities of another country. Detention may not exceed 18 months unless the foreign national has been expelled as a result of a penalty or special sanction imposed. Arrest and detention under § 106 first paragraph letter h may not exceed 7 days. Arrest and detention under § 106 first paragraph letter i may not exceed 72 hours. Arrest and detention under § 106 first paragraph letter j may not exceed 24 hours.
+When a foreign national is detained under § 106 first paragraph letter c, special time limits apply to detention and the implementation of the procedures pursuant to Regulation (EU) 2024/1351 on asylum and migration management Article 45, cf. § 32 fourth paragraph.
+In the case of a petition for extended detention, the Criminal Procedure Act § 185 third to fifth paragraphs apply correspondingly to the handling of the case by the police and the court.
+An order for detention or release may be reversed at any time. Release shall take place as soon as the court or the police find that the ground for detention has ceased to exist, or when the time limit for detention has expired.
+@@ 25 § 106c
+# Special rules on arrest and detention of minors
+A minor foreign national may be arrested only if it is particularly necessary, and may be detained under § 106 first paragraph letter a only in extraordinary situations where the measure is absolutely necessary as a last resort to ensure an identity check, or under § 106 first paragraph letter b or c if it is absolutely decisive as a last resort for carrying out the removal. Otherwise a minor foreign national may be detained only if it is absolutely decisive as a last resort for achieving the purpose of the provision that provides the basis for the detention.
+The best interests of the child shall always be assessed as a fundamental consideration in cases concerning arrest and detention, including in the assessment of whether alternative measures may be implemented instead, cf. § 105. In decisions that involve children, the child is a party, and it shall appear from an order for detention how the best interests of the child and the possibility of alternative measures have been assessed.
+A minor foreign national who is arrested shall as a general rule not be held for longer than until the day after the arrest. If the police wish to keep the minor, the minor must be brought before the court as soon as possible and no later than the day after the arrest. In the assessment of whether there are grounds for holding the minor, it is also of significance whether the best interests of the child speak in favour of spending longer on the preparation of the transport out of the country.
+The police shall notify the child welfare service of the arrest of a child as soon as possible after it becomes likely that the police will petition for detention. Notice shall in any event be given as soon as possible if other special reasons so indicate. The child welfare service shall as far as possible give a written statement in the case, unless the court or the child welfare service finds it obviously unnecessary. The child welfare service shall take part in a hearing on detention if the court or the child welfare service finds participation necessary. The rules in the Criminal Procedure Act § 118 apply correspondingly.
+Children who are capable of forming their own views shall be informed and given the opportunity to be heard before the court makes its decision on detention. The child may be heard in person or through parents, a representative or others who may speak on behalf of the child. The manner in which the child shall be heard must be assessed by the court on the basis of the circumstances of the individual case. The child's views shall be given weight in accordance with the child's age and maturity.
+A minor foreign national may be detained for up to 3 days (72 hours) at a time. The total period of detention shall not exceed 3 days, unless there are special and strong reasons. Special reason refers primarily to the family or the child itself bearing a substantial part of the responsibility for the fact that it has not been possible to carry out transport out of the country within 3 days after the order for detention, or to a time for transport out of the country having been settled that is close at hand. In cases where there are exceptionally grounds for detention beyond 3 days, the total period of detention shall not exceed 9 days.
+@@ 26 § 106d
+# Risk of evasion
+The risk of evasion shall be assessed specifically in each individual case. To determine whether there is a risk of evasion, an overall assessment shall be made in which weight may be given, among other things, to whether
+a. the foreign national has evaded the implementation of a decision that imposes a duty to leave the realm, cf. § 90, including failing to comply with a deadline for departure,
+b. the foreign national has expressly opposed a duty to leave the realm, cf. § 90,
+c. the foreign national has been expelled from the realm,
+d. the foreign national has had a penalty or special sanction imposed in the realm,
+e. the foreign national has shown a lack of cooperation where there is doubt about identity,
+f. the foreign national avoids or impedes the preparation of a removal,
+g. the foreign national has given incorrect information to Norwegian authorities when applying for a permit,
+h. the foreign national has failed to give notice of a change of residence, cf. § 19 second paragraph,
+i. the foreign national is responsible for serious disturbances of order at accommodation for asylum seekers, etc., cf. § 95 first and second paragraphs,
+j. the foreign national has been found to constitute a threat to fundamental national interests,
+k. the foreign national's application for protection has been refused examination on its merits under § 32 first paragraph letter a or d or fifth paragraph,
+l. the foreign national's application for a residence permit has been refused as manifestly unfounded, cf. § 90 a first paragraph letter b, or
+m. the foreign national has not complied with the duty to be available to the screening authority, cf. § 24 b of the Border Act.
+In the assessment of the risk of evasion under the first paragraph, weight may also be given to general experience of evasion.
+@@ 27 § 107
+# Immigration detention centre
+A foreign national who is arrested and detained under § 106 first paragraph shall as a general rule be placed in an immigration detention centre or in other specially adapted accommodation. In specially adapted accommodation as mentioned in the first sentence, the rules in the third to seventh paragraphs apply as far as appropriate.
+The immigration detention centre is not subordinate to the correctional service, but is administered by the police.
+The foreign national has the right, among other things, to receive visits, to make telephone calls, to receive and send postal items, and to health services, association with others, time outdoors, physical activity, privacy, religious practice and the practice of a life stance, provided that nothing else follows from this Act.
+When it is necessary in order to maintain peace, order or security, or to ensure the implementation of a decision that imposes a duty to leave the realm, cf. § 90, the police may
+a. search the foreign national's person, room and belongings, as well as other objects, rooms and areas on the premises of the centre,
+b. temporarily deprive the foreign national of money and other objects and keep them in custody,
+c. control and restrict the foreign national's visits, telephone calls and postal items,
+d. control and restrict the foreign national's physical activity, time outdoors, religious practice and practice of a life stance, or
+e. search visitors and others who are on the premises of the centre.
+Measures under letters a, b and c may also be implemented in respect of a foreign national when there is reason to believe that the person concerned is concealing or withholding information about their own or another foreign national's identity or place of stay. Telephone monitoring under letter c may not be carried out unless the parties to the call have been notified in advance. Measures under letter e may also be implemented to examine whether the person concerned is concealing information about a foreign national's identity. Measures under this paragraph may not be implemented in respect of the foreign national's counsel or representatives of a public authority.
+When it is strictly necessary in order to maintain peace, order or security, or to ensure the implementation of a decision that imposes a duty to leave the realm, cf. § 90, and other, less intrusive measures have been tried in vain or would obviously be insufficient, the police may
+a. use force and approved instruments of force, cf. the Police Act § 6 fourth paragraph,
+b. place the foreign national in a particularly secure section or a security cell, or
+c. exclude the foreign national wholly or partly from association with others at the centre.
+A statement from a doctor shall as far as possible be obtained and taken into consideration in the assessment of the implementation and upholding of measures under this paragraph letters b and c.
+Measures under the fourth and fifth paragraphs may not be used when it would be a disproportionate intervention. Such measures shall be used with caution. The police shall continuously assess whether there are grounds for upholding the measure.
+To ensure the purpose of the stay at the centre and the rights of the foreign nationals, the police may keep a register with information on decisions made, arrivals, control measures carried out, use of force and instruments of force, incidents, internal moves, departures, times of supervision and treatment by health personnel.
+The King may issue supplementary provisions in regulations.
+@@ 28 § 107a
+# The supervisory board for forced returns and the immigration detention centre
+An independent supervisory board supervises forced returns, the operation of the immigration detention centre and specially adapted accommodation and the treatment of the foreign nationals staying there.
+Anyone who performs services or work for the supervisory board has a duty of confidentiality under the Public Administration Act. The duty of confidentiality also covers matters of importance to security at the immigration detention centre and at specially adapted accommodation, information relating to forthcoming forced returns and information that needs to be kept secret out of consideration for the operational activities of the police or work on forced returns.
+The King may issue supplementary provisions in regulations.
+@@ 29 § 107b
+# Temporary deprivation of objects
+@@ 30 § 107c
+# Other control measures by the correctional service
+@@ 31 § 107d
+# Association with others and exclusion from association with others
+@@ 32 § 107e
+# General conditions for the correctional service's use of force and instruments of force
+@@ 33 § 107f
+# The correctional service's authority to use instruments of force
+@@ 34 § 107g
+# Transfer to a security cell
+@@ 35 § 107h
+# Rules of procedure for the correctional service. Duty of confidentiality
+@@ 36 § 107i
+# Control measures by the police
+@@ 37 § 108
+# Penalties
+A person who intentionally or negligently fails to fulfil the duty under § 117 first paragraph or § 118 first paragraph is punishable by a fine.
+A fine or imprisonment for up to six months or both shall be imposed on a person who:
+a. Intentionally or negligently contravenes the provisions specified below, or prohibitions, orders or conditions issued under these provisions:
+§ 8 first paragraph
+§ 9 first and fourth paragraphs
+§ 16 first paragraph
+§ 19 first and second paragraphs
+§ 20 third paragraph
+§ 21 first paragraph
+§ 27 first paragraph, cf. fourth paragraph
+§ 55 first and second paragraphs, unless the contravention is covered by the third paragraph letter f
+§ 83 first and second paragraphs
+§ 90 a
+§ 93 first paragraph second sentence
+§ 100 b first paragraph second sentence
+§ 105 first paragraph
+§ 126 first paragraph
+§ 130 first paragraph, cf. § 105
+b. intentionally or negligently contravenes regulations issued under this Act, or prohibitions, orders or conditions issued under such regulations, when the King has laid down in the regulations that the matter shall be punishable under this provision,
+c. intentionally or with gross negligence gives materially incorrect or obviously misleading information in a case under the Act.
+A fine or imprisonment for up to two years shall be imposed on a person who:
+a. intentionally or with gross negligence makes use of a foreign national's labour when the foreign national does not have the necessary permit under the Act,
+b. – – –
+c. by false pretences or similar improper conduct induces a foreign national to enter the realm with a view to settling here,
+d. transfers to another person a passport, refugee travel document, other travel document or similar document that may be used as a travel document, a standardised residence card or a similar card, when the person concerned knows or ought to understand that it may be used by a foreign national to enter the realm or another state,
+e. intentionally or negligently enters Norway in breach of an entry ban under § 71 second paragraph or § 124 first paragraph. The contravention is nevertheless punishable only by a fine, unless the person concerned has been expelled because of a penalty imposed under provisions other than the second paragraph, departure from the Schengen and EU area has taken place or return procedures have been applied without departure from the Schengen and EU area having taken place,
+f. has been expelled as a result of a sentence of imprisonment, preventive detention or special sanction imposed under provisions other than the second paragraph, and intentionally or negligently contravenes the requirement for a residence permit in the Immigration Act § 55 second paragraph by not leaving the realm.
+A fine or imprisonment for up to three years shall be imposed on a person who
+a. helps a foreign national to stay unlawfully in the realm or in another country participating in the Schengen cooperation, or
+b. helps a foreign national to enter the realm or another country unlawfully. This nevertheless does not apply if the intention is to help a foreign national covered by § 28 of the Act to enter the first safe country.
+A fine or imprisonment for up to six years shall be imposed on a person who
+a. for the purpose of gain carries on organised unlawful activity with a view to helping foreign nationals to enter the realm or another state, or
+b. for the purpose of gain helps a foreign national to enter the realm or another state unlawfully if the act results in the life of the person affected by the act being put in danger.
+A person who provides humanitarian assistance to a foreign national staying unlawfully in the realm shall not be punishable for complicity in unlawful stay unless
+a. the person concerned intended to help the foreign national to evade the duty to leave the realm, and
+b. the help has impeded the authorities' ability to effect a removal.
+When public interests so require, the Directorate of Immigration shall report the matter to the police when there is reason to believe that a contravention of the second paragraph letter a or third paragraph letter a has taken place in that use has been made of the labour of a foreign national who does not have the necessary permit under the Act.
+@@ 38 § 108a
+# Penalties for improper exploitation of foreign nationals
+A fine or imprisonment for up to 3 years shall be imposed on a person who intentionally or with gross negligence uses the labour of, places a dwelling at the disposal of, or procures work or a dwelling for a foreign national, when the matter involves improper exploitation of the foreign national's vulnerable situation, and the foreign national
+a. has a temporary residence permit and is dependent on the work or the dwelling for the residence permit,
+b. is an asylum seeker,
+c. does not have a residence permit or the necessary permit to work under the Act, or
+d. is covered by chapter 13 of the Act and does not have a permanent right of residence under §§ 115 or 116.
+The same penalty shall be imposed on a person who intentionally or with gross negligence
+a. uses a foreign national for begging or begging-like activity or procures such activity for a foreign national who does not have a residence permit, or who is covered by chapter 13 of the Act and does not have a permanent right of residence under §§ 115 or 116, when the matter involves improper exploitation of the foreign national's vulnerable situation, or
+b. issues or procures declarations, undertakings or documents for use in a case under the Act, when the matter involves improper exploitation of the foreign national's vulnerable situation.
+A gross contravention of the first or second paragraph is punishable by imprisonment for up to 6 years. In deciding whether the contravention is gross, particular weight shall be given to whether the exploitation has a systematic or organised character, whether it has given a large financial advantage and whether it has gone on for a long time. Weight shall also be given to whether the exploitation appears particularly degrading for the individual and whether the person who has been exploited is under 18 years of age.

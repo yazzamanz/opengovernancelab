@@ -1,0 +1,186 @@
+@@ 0 § 48a
+# Conditions for authorisation under § 48
+A right to authorisation on application is held by any person who
+a. has passed an examination in the subject concerned at a Norwegian university, university college or upper secondary education,
+b. has passed a foreign examination that is recognised under an agreement on mutual recognition under § 52,
+c. has completed education and passed a foreign examination that is recognised as equivalent to the corresponding Norwegian education and examination, or
+d. has proved that he or she has the necessary proficiency by having passed an examination in health education, and by additional education or professional experience.
+The applicant must in addition
+a. be under 80 years of age,
+b. not be unfit for the profession, and
+c. have completed practical training or satisfy additional requirements if this is laid down in regulations under the third paragraph.
+The Ministry may in regulations lay down requirements for practical training and additional requirements for authorisation for the individual group of health personnel and for the implementation of such requirements. The Ministry may also decide that the requirements shall apply to those who already have authorisation or public approval when the regulations enter into force.
+@@ 1 § 49
+# Licence
+Health personnel who do not have a right to authorisation under § 48 a may be granted a licence on application. A licence may only be granted to health personnel who are suitable in view of the nature and scope of the licence.
+A licence may also be granted to health personnel with a foreign examination that is recognised under an agreement on mutual recognition under § 52.
+The licence may be limited in time, to a particular position, to certain types of health care or in another manner.
+The Ministry may issue further regulations on the prerequisites for obtaining a licence and the conditions that may be attached to it, including that the requirements shall apply to those who already have a licence on the commencement of the regulations.
+@@ 2 § 50
+# Border licence
+Publicly employed and authorised health personnel in Sweden and Finland working along the border with Norway may practise in adjacent Norwegian municipalities without Norwegian authorisation or licence under §§ 48 and 49.
+@@ 3 § 51
+# Specialist education and continuing education for specialists
+The Ministry may issue regulations on specialist education for health personnel and on continuing education for specialists. Provisions may be issued on, among other things,
+a. the content and length of the education
+b. the educational institutions, including approval of educational institutions
+c. the organisation of training positions
+d. approval of education
+e. fees for decisions on approval
+f. that the conditions shall apply to those who already have specialist approval on the commencement of the regulations.
+@@ 4 § 52
+# International agreements
+On the basis of rules of international law by which Norway is bound, authorisation, licence, specialist approval and the right to practise a profession as health personnel temporarily in Norway without Norwegian authorisation, licence or specialist approval may be granted to a Norwegian or foreign national.
+The Ministry may in regulations issue further provisions supplementing the first paragraph, and may in that connection lay down special conditions for approval that are necessary to fulfil international agreements.
+@@ 5 § 53
+# Granting of authorisation, licence and specialist approval
+The Norwegian Directorate of Health or the body it authorises grants authorisation, licence and specialist approval against a fee as further laid down. The Norwegian Directorate of Health or the body it authorises also grants the right to practise a profession as health personnel temporarily in Norway without Norwegian authorisation, licence or specialist approval, cf. § 52 first paragraph. The Ministry may in regulations order the individual educational institution and others with responsibility for education to grant authorisation for educations where practical training is not required, cf. § 48 a second paragraph letter c and 48 a third paragraph.
+The Norwegian Directorate of Health or the body it authorises may refuse an applicant authorisation, licence, specialist approval or the right to practise a profession as health personnel temporarily in Norway without Norwegian authorisation, licence or specialist approval, if there are circumstances that would have given grounds for revocation under § 57.
+Decisions under the first and second paragraphs of this provision are individual decisions under the Public Administration Act.
+If there is reason to believe that a ground for revocation exists, the Norwegian Directorate of Health or the body it authorises may order health personnel to undergo examinations as referred to in § 60.
+@@ 6 § 54
+# Lapse of authorisation, licence and specialist approval
+Authorisation, licence or specialist approval lapses when the person concerned reaches the age of 80. The professional title may nevertheless be used.
+Persons over 80 years of age may nevertheless be granted a licence and specialist approval on certain conditions, cf. § 49 fourth paragraph and § 51.
+@@ 7 § 56
+# Professional order to health personnel
+The supervisory authorities may issue an order to health personnel to carry out measures to raise their competence. The order may be issued when health personnel intentionally or negligently contravene duties under this Act or provisions issued pursuant to it, if the breach of duty is liable to endanger safety in the health and care services, to inflict a considerable burden on patients or users, or to weaken to a substantial degree confidence in health personnel or the health and care services.
+The order must be necessary to prevent the health personnel from committing new contraventions.
+A professional order is an individual decision under the Public Administration Act.
+@@ 8 § 57
+# Revocation of authorisation, licence or specialist approval
+The Norwegian Board of Health Supervision may revoke authorisation, licence or specialist approval if the holder is unfit to practise his or her profession in a sound manner owing to serious mental disorder, mental or physical impairment, long absence from the profession, use of alcohol, narcotics or substances with a similar effect, substantial lack of professional insight, unsound practice, substantial breaches of duty under this Act or provisions issued pursuant to it, or owing to conduct that is considered incompatible with the practice of the profession.
+Authorisation, licence or specialist approval may be revoked permanently if
+a. the conditions for revocation under the first paragraph are met, and
+b. the holder may in the future constitute a serious danger to patient safety or seriously weaken confidence in health personnel or the health and care services.
+Authorisation, licence or specialist approval may be revoked if the holder, despite a professional order under § 56, fails to comply with statutory requirements, or in the event of breach of the conditions for a limited authorisation under § 59.
+Authorisation, licence or specialist approval may also be revoked if conditions laid down in regulations under §§ 48 a, 49 or 51 are not met.
+Authorisation, licence or specialist approval granted on the basis of a corresponding approval in another country may be revoked if the approval in that country loses its validity.
+Revocation is an individual decision under the Public Administration Act.
+@@ 9 § 57a
+# Prohibition against providing health care for formerly authorised health personnel, etc.
+If health personnel who no longer have authorisation or a licence are a serious danger to patient safety or seriously weaken confidence in the health and care services, the Norwegian Board of Health Supervision may issue a prohibition against providing health care. The prohibition shall appear in the Health Personnel Register.
+If health personnel do not comply with a prohibition under the first paragraph, the Norwegian Board of Health Supervision may impose a coercive fine in accordance with § 9 of the Health Supervision Act.
+The prohibition is lifted if the Norwegian Board of Health Supervision grants an application for new authorisation or a new licence under § 62.
+A prohibition is an individual decision under the Public Administration Act.
+The Ministry may issue regulations on the imposition and calculation of coercive fines.
+@@ 10 § 58
+# Limited suspension and full suspension of authorisation, licence or specialist approval
+The Norwegian Board of Health Supervision may prohibit health personnel from carrying on a particular activity until a final decision has been made in the case (limited suspension), if this is necessary to stop activity that may be a danger to safety in and confidence in the health and care services.
+If there is reason to believe that the conditions for revocation under § 57 are present and the health personnel are considered to be a danger to safety in the health and care services, the Norwegian Board of Health Supervision may temporarily revoke an authorisation, licence or specialist approval (full suspension) until a final decision has been made in the case.
+Suspension under the first and second paragraphs may be made effective for six months, and may be extended once by a further six months.
+Suspension is an individual decision under the Public Administration Act.
+@@ 11 § 58a
+# Suspension of authorisation, licence or specialist approval for breach of the duty to provide information
+The Norwegian Board of Health Supervision may suspend authorisation, licence or specialist approval if the holder does not comply with an order to provide information to the supervisory authorities under § 30, cf. § 7 of the Health Supervision Act, within the time limit for complying with the order. The decision on suspension shall be lifted when the information has been handed over to the supervisory authority.
+Suspension is an individual decision under the Public Administration Act.
+@@ 12 § 59
+# Limitation of authorisation
+The Norwegian Board of Health Supervision may limit the authorisation to apply to the carrying on of a particular activity on particular conditions.
+Such a limitation may be laid down in cases where it is necessary in order to intervene in professional practice that may be a danger to safety in and confidence in the health and care services and a professional order under § 56 does not appear sufficient.
+The Norwegian Board of Health Supervision may on application lift limitations under the first paragraph if the health personnel prove that there are no longer grounds for such limitations or that the conditions that were set have been met.
+Decisions on limitation of authorisation and refusal of an application to lift limitations laid down are individual decisions under the Public Administration Act.
+@@ 13 § 60
+# Order for expert examination
+In cases where revocation of authorisation, licence or specialist approval is to be considered, the Norwegian Board of Health Supervision may order health personnel to undergo a medical or psychological examination by experts.
+The Norwegian Board of Health Supervision may suspend authorisation, licence or specialist approval for as long as an order under the first paragraph is not complied with.
+@@ 14 § 61
+# Voluntary renunciation of authorisation, licence or specialist approval
+Health personnel may themselves renounce authorisation, licence or specialist approval by a written declaration to the county governor. The authorisation, licence or specialist approval document shall as far as possible be handed in at the same time.
+@@ 15 § 62
+# New authorisation or licence
+The Norwegian Board of Health Supervision may grant health personnel who have lost authorisation, licence or specialist approval through revocation or voluntary renunciation new authorisation, a new licence or new specialist approval if the person concerned proves that he/she is suitable. New authorisation may be limited under § 59.
+An application for new authorisation, a new licence or new specialist approval may be submitted no earlier than two years after the decision on revocation. The same applies in the case of voluntary renunciation given during an ongoing supervisory case. The Norwegian Board of Health Supervision may make exceptions from the waiting period of two years when special reasons so indicate.
+If authorisation, licence or specialist approval has been revoked under § 57 second paragraph, a new application may be submitted no earlier than ten years after the decision on revocation.
+Refusal of an application for new authorisation, a new licence or new specialist approval is an individual decision under the Public Administration Act.
+@@ 16 § 62a
+# Order to hand in patient records archives
+The Norwegian Board of Health Supervision may, on revocation and suspension of authorisation, licence or specialist approval, order health personnel to hand in their patient records archive to the National Archives.
+If, on a decision to revoke authorisation, licence or specialist approval permanently under § 57 second paragraph, it is not relevant to transfer the patient records archive to particular health personnel or to a particular enterprise, the health personnel shall immediately hand in their patient records archive to the National Archives.
+The Ministry may in regulations issue further provisions on conditions for issuing orders to hand in archives, on access to and use of the archives and on the repository status of the archives.
+@@ 17 § 63
+# Loss of the right to prescribe medicinal products in groups A and B
+If the prescribing by physicians or dentists of medicinal products in groups A and B is considered unsound, the Norwegian Board of Health Supervision may wholly or partly revoke the right to prescribe such medicinal products for a particular period or permanently. The same applies to other health personnel who in regulations laid down pursuant to § 11 have been given a limited right to prescribe medicinal products.
+A right to prescribe medicinal products in groups A and B granted on the basis of a corresponding approval in another country may be revoked by the Norwegian Board of Health Supervision if the approval in the other country loses its validity.
+Health personnel may themselves renounce the right to prescribe medicinal products as referred to in the first paragraph by a written declaration to the county governor. A renunciation is binding for the period for which it is given.
+If the conditions for the revocation are still met on the expiry of the time limit under the first paragraph, the Norwegian Board of Health Supervision may make a new decision under the first paragraph.
+When physicians or dentists do not themselves have the right to prescribe medicinal products in groups A and B, the municipal medical officer, the senior consultant in charge of the department or the chief county dental officer shall prescribe medicinal products that are necessary in the practice of the person concerned. These may also accept that other health personnel do the prescribing.
+A decision on revocation of the right to prescribe is an individual decision under the Public Administration Act.
+@@ 18 § 64
+# Suspension of the right to prescribe
+If there is reason to believe that the conditions for revoking the right to prescribe are met and health personnel are considered to be a danger to safety in the health and care services, the Norwegian Board of Health Supervision may suspend the right to prescribe medicinal products as referred to in § 63 until the case has been decided, but not beyond six months. If the health personnel delay the case, the suspension may be extended once by a further six months.
+A decision on suspension of the right to prescribe is an individual decision under the Public Administration Act.
+@@ 19 § 65
+# Shortening of the time limit for loss of the right to prescribe
+If it is found to be justifiable, the Norwegian Board of Health Supervision may on application give the health personnel back the right to prescribe medicinal products in groups A and B before the expiry of the time limit that has been laid down.
+Refusal of such an application is an individual decision under the Public Administration Act.
+@@ 20 § 65a
+# Sanctions against temporary practitioners
+The supervisory authorities may impose the following sanctions on health personnel who practise the profession temporarily in Norway without Norwegian authorisation, licence or specialist approval, cf. § 52 first paragraph:
+a. professional order
+b. revocation of the right to practise the profession temporarily
+c. suspension of the right to practise the profession temporarily
+d. limitation of the right to practise the profession temporarily
+e. full or partial revocation of the right to prescribe medicinal products in groups A and B.
+f. suspension of the right to prescribe medicinal products in groups A and B.
+The sanctions are imposed on the same conditions and under the same rules as the imposition of corresponding sanctions in §§ 56 - 59 a and §§ 63 - 64.
+@@ 21 § 66
+# Information to employers and to other countries
+The supervisory authorities shall notify the employer in the event of a professional order, revocation, voluntary renunciation or suspension of authorisation, licence, specialist approval or the right to prescribe, limitation of authorisation or a prohibition against providing health care. Employer also means a public authority that has an operating agreement with the health personnel.
+If the health personnel run an independent practice with an operating agreement, the Norwegian Board of Health Supervision shall give the proper public authority advance notice when there is a justified suspicion that the conditions for the said decisions are present, and the decision will affect the possibility of fulfilling the operating agreement.
+In the event of revocation, voluntary renunciation or suspension of authorisation, licence, specialist approval or the right to prescribe, limitation of authorisation, a professional order issued to health personnel and a prohibition against providing health care, the Norwegian Board of Health Supervision shall, notwithstanding the duty of confidentiality, notify the countries that Norway is obliged under international law to inform.
+@@ 22 § 67
+# Penalties
+Any person who intentionally or with gross negligence contravenes provisions in the Act or issued pursuant to it shall be punished by fines or imprisonment for up to three months.
+Contravention of § 21 on the duty of confidentiality is punished under § 209 of the Penal Code, nevertheless such that complicity is also punished.
+Any person who intentionally or with gross negligence contravenes the prohibition in § 21 second paragraph letter c against unlawful acquisition of confidential information shall be punished by fines or imprisonment for up to one year.
+Gross unlawful acquisition of confidential information is punished by imprisonment for up to three years. In deciding whether the unlawful acquisition is gross, particular weight shall be given to
+a. the danger of great harm or inconvenience to the patient or user
+b. whether there is an intended gain from the contravention
+c. the duration and extent of the contravention
+d. the degree of guilt shown
+e. whether the act was committed by someone on whom a criminal sanction has previously been imposed for similar acts.
+@@ 23 § 68
+# The Norwegian Appeals Board for Health Personnel and the Pharmacy Appeals Board
+A Norwegian Appeals Board for Health Personnel (HPN) is established. In cases under the Pharmacy Act the board shall call itself the Pharmacy Appeals Board (AKN).
+The Norwegian Appeals Board for Health Personnel is the appeals body for decisions under §§ 53, 56 - 59 a and 62 - 65 a. The Pharmacy Appeals Board is the appeals body for decisions as laid down pursuant to § 9-1 first paragraph of the Pharmacy Act.
+@@ 24 § 69
+# Organisation of the Norwegian Appeals Board for Health Personnel
+The Norwegian Appeals Board for Health Personnel shall be an independent body with a high level of expertise in health and law, appointed by the Ministry for three years at a time.
+The Norwegian Appeals Board for Health Personnel shall consist of three lawyers, one of whom is the chair of the board, and three persons with a professional background in health and one lay representative.
+The chair of the board may decide that the secretariat may make decisions on behalf of the board.
+The Norwegian Appeals Board for Health Personnel may appoint two experts to assist in the individual case.
+The Ministry may in regulations issue further rules on the organisation of the Norwegian Appeals Board for Health Personnel.
+@@ 25 § 70
+# The activities of the Norwegian Appeals Board for Health Personnel
+The Ministry may in regulations issue further rules on case processing in the Norwegian Appeals Board for Health Personnel.
+@@ 26 § 71
+# Judicial review
+Decisions of the Norwegian Appeals Board for Health Personnel under §§ 53, 56 to 59 a and 62 to 65 a may be brought before the courts, which may review all aspects of the case. Legal action is brought against the State represented by the Norwegian Appeals Board for Health Personnel. In such cases the State has its general venue in Bergen. The Ministry may in individual cases take over the exercise of the State's position as a party.
+Legal action under the first paragraph must be brought within six months from the time when the decision of the Norwegian Appeals Board for Health Personnel reached the person who appealed to the board. Legal action may nevertheless in all cases be brought when six months have passed since the appeal was first submitted, and it is not due to neglect on the part of the appellant that the decision of the board is not available.
+The court may by order decide that decisions under the provisions in the first paragraph shall not have effect before a final decision has been made in the case or before a final judgment is available.
+When the time limits under the second paragraph have expired without legal action having been brought, the decision has the same effect as a final and enforceable judgment.
+The provision does not prevent decisions from being brought before the Parliamentary Ombud.
+@@ 27 § 73
+# Compensation for loss on suspension and revocation
+If a decision on suspension or revocation proves to be invalid or is reversed for another reason, compensation may be claimed for loss suffered under the ordinary rules of the law of compensation.
+@@ 28 § 74
+# Use of a protected title
+Only a person who has Norwegian authorisation, licence or specialist approval under § 53 has the right to use such a professional designation as characterises the group of health personnel concerned. This also applies to a person who had authorisation, licence or specialist approval until it lapsed owing to age, cf. § 54 first paragraph.
+Personnel who have the right to practise a profession as health personnel temporarily in Norway without Norwegian authorisation, licence or specialist approval may use the professional designation they use in the country in which they are established, in such a way that the title is not confused with a corresponding Norwegian title. Personnel who have the right to practise a profession as a physician, specialist physician, dentist, specialist dentist, nurse, midwife or pharmacist with a master's degree (provisorfarmasøyt) temporarily in Norway without Norwegian authorisation, licence or specialist approval may use the Norwegian professional designation.
+The right to use a Norwegian title is also held by other personnel who have the right to practise a profession as health personnel temporarily in Norway without Norwegian authorisation, licence or specialist approval, if the Norwegian authorisation authority has checked the professional qualifications of the person concerned.
+No person may incorrectly use titles or advertise activities in such a way that the impression may be given that the person concerned has authorisation, licence or specialist approval.
+The Ministry may in regulations issue further provisions on which titles are protected under this section.
+@@ 29 § 75
+# Commencement
+The Act enters into force from the date decided by the King. The King may decide that the individual provisions of the Act shall enter into force at different times.
+@@ 30 § 76
+# Transitional arrangements
+Regulations and the like issued under the authority of Acts that are repealed or amended when this Act enters into force apply to the extent that they do not conflict with this Act or regulations laid down under the authority of the Act.
+Any person who on the commencement of the Act has authorisation, public approval as health personnel, a licence or specialist approval keeps his or her authorisation, approval, licence or specialist approval under this Act.
+Persons between 75 and 80 years of age who had authorisation, licence or specialist approval that lapsed when they reached the age of 75 may give notice to the Norwegian Directorate of Health or the body it authorises of reacquisition until they reach the age of 80. The Norwegian Directorate of Health or the body it authorises shall grant such authorisation, licence or specialist approval without a fee. The provisions in § 53 second, third and fourth paragraphs and § 68 second paragraph first sentence apply correspondingly.
+The Ministry may lay down regulations for the implementation of the Act, including transitional provisions.
+@@ 31 § 77
+# Repeal of and amendments to other Acts
+From the time the Act enters into force, the following Acts are repealed: – – –
+From the same time, the following amendments are made to other Acts: – – –

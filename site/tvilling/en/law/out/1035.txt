@@ -1,0 +1,2338 @@
+@@ 0
+Strategic research priorities, may be carried forward
+@@ 1
+Long-term basic research, may be carried forward
+@@ 2
+Provision for uncertain progress
+@@ 3
+Basic funding for social science research institutes
+@@ 4
+Grants for the construction of student housing
+@@ 5
+Grants for welfare work, etc.
+@@ 6
+Grants for folk high schools
+@@ 7
+Grant to the Norwegian Folk High School Council
+@@ 8
+Grant to Nordiska folkhögskolan
+@@ 9
+Infrastructure for high-performance computing, may be carried forward
+@@ 10
+Grants for internationalisation measures, may be carried forward
+@@ 11
+Grants for higher education measures, may be carried forward
+@@ 12
+Grant to the University Centre in Svalbard
+@@ 13
+Norway price for electricity, estimated appropriation
+@@ 14
+Electricity support scheme, estimated appropriation
+@@ 15
+Norway price for district heating, estimated appropriation
+@@ 16
+Electricity support for district heating, estimated appropriation
+@@ 17
+Housing allowance, estimated appropriation
+@@ 18
+Special supplement, pension supplement, etc., estimated appropriation
+@@ 19
+Final settlement
+@@ 20
+Adjustment allowance, etc., estimated appropriation
+@@ 21
+Childcare benefit for surviving spouses in work, estimated appropriation
+@@ 22
+Supplementary benefits and benefit for school fees, estimated appropriation
+@@ 23
+Grants to persons over 67 with a short period of residence, estimated appropriation
+@@ 24
+Provision for education grants, estimated appropriation
+@@ 25
+Interest support, estimated appropriation
+@@ 26
+Losses on loans
+@@ 27
+Measures for jobseekers, may be carried forward
+@@ 28
+Permanent adapted work, may be carried forward
+@@ 29
+Permanent wage subsidy, may be carried forward
+@@ 30
+Trial of youth programme benefit, may be carried forward
+@@ 31
+Functional assistance in working life, may be carried forward
+@@ 32
+Grants for travel to work and education
+@@ 33
+State guarantee for wage claims in bankruptcy, etc., estimated appropriation
+@@ 34
+Disability benefit, estimated appropriation
+@@ 35
+Compensation for permanent injury in the case of occupational injury, estimated appropriation
+@@ 36
+Sickness benefit for employees, etc., estimated appropriation
+@@ 37
+Care, training and attendance allowance, etc., estimated appropriation
+@@ 38
+Holiday pay on sickness benefit, estimated appropriation
+@@ 39
+Sickness benefit for the self-employed, estimated appropriation
+@@ 40
+Grants for expert assistance, may be carried forward
+@@ 41
+Medical certificates
+@@ 42
+Supplementary benefit, estimated appropriation
+@@ 43
+Improvement of functional ability, assistive devices
+@@ 44
+Attendance benefit, estimated appropriation
+@@ 45
+Basic benefit, estimated appropriation
+@@ 46
+Grants for cars
+@@ 47
+Hearing aids
+@@ 48
+Improvement of functional ability, assistive devices as services
+@@ 49
+Assistive devices, etc. during work and education
+@@ 50
+Assistive devices for activities for persons over 26
+@@ 51
+Benefit for assistance dogs, may be carried forward
+@@ 52
+Grants to disabled refugees with a short period of residence, estimated appropriation
+@@ 53
+Funeral benefit, estimated appropriation
+@@ 54
+Basic funding, Helse Sør-Øst RHF
+@@ 55
+Compensation for value added tax, estimated appropriation
+@@ 56
+Special grants, may be carried forward, may be used under items 72, 73, 74 and 75
+@@ 57
+Investment loans, may be carried forward
+@@ 58
+Laboratory and radiological examinations, estimated appropriation
+@@ 59
+Construction loan interest, estimated appropriation
+@@ 60
+Parental benefit on birth, estimated appropriation
+@@ 61
+Holiday pay on parental benefit, estimated appropriation
+@@ 62
+Lump-sum benefit on birth and adoption, estimated appropriation
+@@ 63
+Parental benefit on adoption, estimated appropriation
+@@ 64
+Transitional benefit, estimated appropriation
+@@ 65
+Childcare benefit for single mothers or fathers in work, estimated appropriation
+@@ 66
+Advances for payment, estimated appropriation
+@@ 67
+Direct grants, may be carried forward
+@@ 68
+Grant to the Agricultural Development Fund
+@@ 69
+Welfare schemes, may be carried forward
+@@ 70
+Development measures, may be carried forward
+@@ 71
+Market measures, may be carried forward
+@@ 72
+Grants for production failure, estimated appropriation
+@@ 73
+Compensation for losses – cadmium in onions, estimated appropriation
+@@ 74
+CO2 compensation scheme for industry, may be used under item 54
+@@ 75
+Grants for measures to protect nature, may be carried forward
+@@ 76
+Scrap deposit and grants for the handing in and treatment of discarded recreational boats and vehicles, estimated appropriation
+@@ 77
+Grants for outdoor recreation purposes, may be carried forward
+@@ 78
+Refund on the handing in of substances harmful to the climate and the environment, estimated appropriation
+@@ 79
+Compensation for grazing animals taken by predators, estimated appropriation
+@@ 80
+Grants for nature visitor centres, may be carried forward
+@@ 81
+Grants to voluntary climate and environmental organisations and climate and environmental foundations
+@@ 82
+Grants for predator measures, may be carried forward
+@@ 83
+Grants for nature and outdoor recreation in areas affected by onshore wind power plants, may be carried forward
+@@ 84
+Grants to specialised environmental organisations
+@@ 85
+Grants for international climate and environmental cooperation
+@@ 86
+Grants for value creation based on natural heritage, may be carried forward
+@@ 87
+Grants for measures against marine litter, may be carried forward
+@@ 88
+Clean-up measures, may be carried forward, may be used under items 39 and 69
+@@ 89
+Longship – capture and storage of CO2, may be carried forward
+@@ 90
+Grants for the employment of seafarers, estimated appropriation
+@@ 91
+Grants for industry-oriented research, may be carried forward
+@@ 92
+Basic funding for technical-industrial institutes
+@@ 93
+Grants for marine and maritime research, may be carried forward
+@@ 94
+Basic funding for primary industry institutes
+@@ 95
+Subscription to the European Space Agency (ESA)
+@@ 96
+National infrastructure and technical activities, may be carried forward
+@@ 97
+National accompanying funds, may be carried forward
+@@ 98
+Grant scheme linked to the national centre for earth observation in Tromsø
+@@ 99
+Purchase of postal services, may be carried forward
+@@ 100
+Business Norway, may be carried forward
+@@ 101
+Green Platform, may be carried forward, may be used under items 50, 71 and 76
+@@ 102
+Environmental technology, may be carried forward
+@@ 103
+Tourism, may be carried forward
+@@ 104
+Innovative business environments, may be carried forward
+@@ 105
+Basic funding for the environmental institutes under the Research Council of Norway
+@@ 106
+National tasks at the environmental institutes
+@@ 107
+Grants for compensation for the CO2 tax
+@@ 108
+Grants for business measures in the fisheries, may be carried forward
+@@ 109
+Grants for fisheries research, may be carried forward
+@@ 110
+Grants for welfare stations
+@@ 111
+Compensation payments, may be carried forward
+@@ 112
+Grants to the coastal shrimp fleet
+@@ 113
+Industry-oriented food research, etc.
+@@ 114
+Basic funding for research institutes – Research Council of Norway
+@@ 115
+Research activity – Research Council of Norway, may be carried forward
+@@ 116
+Innovation activity, etc., may be carried forward
+@@ 117
+Grants for protected cultural environments in private ownership, may be carried forward
+@@ 118
+Grants for World Heritage, may be carried forward
+@@ 119
+Grants for vessel preservation, may be carried forward
+@@ 120
+Grants for technical and industrial cultural monuments, may be carried forward
+@@ 121
+Grants for buildings and structures from the Middle Ages and fire protection, may be carried forward
+@@ 122
+Grants for automatically protected and other archaeological cultural monuments, may be carried forward
+@@ 123
+Grants for World Heritage visitor centres, may be carried forward
+@@ 124
+Grants for value creation and competence measures in the field of cultural environments, may be carried forward
+@@ 125
+Grants for selected cultural landscapes in agriculture and cultural landscapes in World Heritage areas, may be carried forward
+@@ 126
+Grants to the vessel preservation centres, may be carried forward
+@@ 127
+Grants for the operation of nuclear facilities, may be used under chapter 907, item 1
+@@ 128
+Grants for the securing of nuclear facilities
+@@ 129
+Loans for the relocation of laboratories and infrastructure
+@@ 130
+Grants for administration
+@@ 131
+Support for the agricultural and greenhouse industries for extraordinary electricity expenses, estimated appropriation
+@@ 132
+Grants for compensation, etc. following public orders in plant and livestock production, estimated appropriation
+@@ 133
+Measures for coexistence between reindeer husbandry and agriculture
+@@ 134
+Grants for compensation on the winding up of fur farming, may be carried forward
+@@ 135
+Grants for the mentor scheme for veterinarians
+@@ 136
+Measures for sustainable reindeer husbandry, may be carried forward
+@@ 137
+Grants to the reindeer husbandry industry for a share of value creation from wind power
+@@ 138
+Grants for mountain lodges
+@@ 139
+Compensation for expropriation and lease of reindeer grazing rights, estimated appropriation
+@@ 140
+Compensation to animal owners who are subject to a grazing ban
+@@ 141
+Grants to food businesses in Troms and Finnmark
+@@ 142
+Grants for energy measures
+@@ 143
+Grants for monitoring programmes
+@@ 144
+Grants for clean-up after coal mining
+@@ 145
+Knowledge development, dissemination and preparedness
+@@ 146
+Grants for test facilities
+@@ 147
+Cost-reducing and direct grants, may be carried forward
+@@ 148
+Grant to the Reindeer Husbandry Development Fund
+@@ 149
+Grants for organisational work
+@@ 150
+Support for national and international environmental measures, may be carried forward
+@@ 151
+Grant to AMAP, may be carried forward
+@@ 152
+Grant to Standards Norway
+@@ 153
+Grants for activities promoting entrepreneurship among young people
+@@ 154
+Grants for special projects, may be carried forward
+@@ 155
+Environmental measures, Raufoss
+@@ 156
+Grant to the National Programme for Supplier Development
+@@ 157
+Grant scheme – centre of expertise for offshore wind
+@@ 158
+Grants for shipping preparedness
+@@ 159
+Grant to Visit Svalbard AS
+@@ 160
+Grants for measures to increase seafood consumption, may be carried forward
+@@ 161
+Bionova – grants for the bioeconomy and climate measures in agriculture, may be carried forward
+@@ 162
+Grants to food businesses in Troms and Finnmark, may be carried forward
+@@ 163
+Grants for forestry and climate measures, may be carried forward
+@@ 164
+Grants for value creation measures in forestry, may be carried forward
+@@ 165
+Development of knowledge of and experience with uneven-aged forestry
+@@ 166
+Grants for efficient and environmentally friendly ports, may be carried forward
+@@ 167
+Grant to Nofima AS
+@@ 168
+Grants for cooperation projects
+@@ 169
+Support for organisations
+@@ 170
+The foundation Norwegian Centre for Organic Agriculture
+@@ 171
+National Centre for Mountain Agriculture
+@@ 172
+International forest policy cooperation – organisations and processes, may be carried forward
+@@ 173
+Grants for business promotion, may be used under chapter 940, item 21
+@@ 174
+Grants to international organisations, etc.
+@@ 175
+Grants for energy purposes, may be carried forward, may be used under item 21
+@@ 176
+Grants to organisations
+@@ 177
+Grants for wildlife purposes, may be carried forward
+@@ 178
+Grants to private parties, may be used under item 21
+@@ 179
+Supervision in state commons
+@@ 180
+Grants for Statskog SF's public authority tasks and sector policy tasks
+@@ 181
+Grants to private recipients, may be carried forward, may be used under item 50
+@@ 182
+Grants to strengthen knowledge and communication of natural diversity, may be carried forward, may be used under item 21
+@@ 183
+Grants for genetic resource management and environmental measures, may be carried forward
+@@ 184
+Grants for the conservation and sustainable use of livestock, plant and forest tree genetic resources
+@@ 185
+Environmental surveys in forests
+@@ 186
+Grants for fishing purposes, may be carried forward
+@@ 187
+Grants for measures for wild reindeer in areas affected by hydropower regulation, may be used under item 30
+@@ 188
+Grants for museum and cultural monument measures, may be carried forward
+@@ 189
+Electricity support for local heating
+@@ 190
+Organisations – harvestable wildlife resources
+@@ 191
+Administrative costs for special assignments
+@@ 192
+Grants for compensation, estimated appropriation
+@@ 193
+Grants for research in the field of competition, may be carried forward
+@@ 194
+Major equipment purchases and maintenance – administrative bodies with special authorisations
+@@ 195
+Operation and maintenance of national roads, may be carried forward, may be used under items 29, 30 and 32
+@@ 196
+National road investments, may be carried forward, may be used under items 22, 29 and 32 and chapter 1332, item 66
+@@ 197
+PPP projects, may be carried forward, may be used under items 22 and 30
+@@ 198
+Grants for national road ferry operations, may be carried forward
+@@ 199
+Supervision of road users and vehicles, may be carried forward
+@@ 200
+The joint project Voss Line/E16 Arna–Stanghelle, may be carried forward
+@@ 201
+Grants for reduced toll rates outside the urban areas
+@@ 202
+Purchase of infrastructure services – investments, may be used under item 74 and chapter 1320, item 32
+@@ 203
+Purchase of infrastructure services – operation and maintenance, may be used under item 70
+@@ 204
+Purchase of infrastructure services – renewal and minor investments
+@@ 205
+Purchase of passenger transport by train, may be carried forward, may be used under item 71
+@@ 206
+Grants for the transfer of freight from road to rail
+@@ 207
+Grants for rolling stock, etc., may be carried forward
+@@ 208
+Special operating expenses – studies, may be carried forward
+@@ 209
+Grants for cultural monuments in the railway sector
+@@ 210
+Grant to Nye Veier AS
+@@ 211
+Purchase of domestic air services, may be carried forward
+@@ 212
+Grants for mandatory tasks, may be carried forward
+@@ 213
+Grants for zero- and low-emission aviation, may be carried forward
+@@ 214
+Purchase of sea transport services on the Bergen–Kirkenes route
+@@ 215
+Journey planner and electronic ticketing, may be carried forward
+@@ 216
+Closer cooperation on data
+@@ 217
+Purchase of services from Entur AS
+@@ 218
+Pilot project for the coordination of publicly funded transport
+@@ 219
+Loans, may be carried forward
+@@ 220
+Transfers to others, may be carried forward
+@@ 221
+Major equipment purchases and maintenance, may be carried forward, may be used under chapter 1710, item 47
+@@ 222
+Operating expenses, may be used under chapter 1760, item 45
+@@ 223
+Jointly funded investments, jointly funded share, may be carried forward
+@@ 224
+Jointly funded investments, nationally funded share, may be carried forward
+@@ 225
+Jointly funded investments, Norway's contribution to the NATO Security Investment Programme, may be carried forward, may be used under chapter 1760, item 44
+@@ 226
+New buildings and new facilities, may be carried forward, may be used under chapter 1760, item 45
+@@ 227
+Norway's contribution to NATO's operating budgets and international operating budgets, may be carried forward
+@@ 228
+Research and development, may be carried forward
+@@ 229
+Transfers to state administrative bodies
+@@ 230
+At the disposal of the Ministry of Defence
+@@ 231
+Operating expenses, may be carried forward, may be used under chapter 1740, item 45
+@@ 232
+Grant to the Norwegian Defence Research Establishment
+@@ 233
+Special operating expenses – gifts and donations, may be carried forward
+@@ 234
+Physiotherapy, may be used under item 62
+@@ 235
+Speech therapy and orthoptic treatment
+@@ 236
+Private laboratories and X-ray institutes
+@@ 237
+Health services abroad, etc.
+@@ 238
+Health services for persons resident abroad, etc.
+@@ 239
+Health services in another EEA country
+@@ 240
+Shares under the management of the Ministry of Trade, Industry and Fisheries
+@@ 241
+Transfer from Norges Bank
+@@ 242
+Transfer
+@@ 243
+Interest from the Norwegian State Educational Loan Fund
+@@ 244
+Interest on investment loans
+@@ 245
+Repayments on investment loans from 2008 onwards
+@@ 246
+Repayments on grants to Helseplattformen
+@@ 247
+Transfer from the Government Pension Fund Norway
+@@ 248
+Interest on the Treasury's cash holdings and other receivables
+@@ 249
+On the Treasury's current account with Norges Bank
+@@ 250
+On operating credit to state enterprises
+@@ 251
+On securities and bank deposits in foreign currency
+@@ 252
+Sale of property
+@@ 253
+Major equipment purchases and maintenance, revenue
+@@ 254
+Interest from the housing loan scheme of the Norwegian Public Service Pension Fund
+@@ 255
+Interest on the state's capital in the state's administrative enterprises
+@@ 256
+Interest on the state's fixed capital
+@@ 257
+Fines, confiscations, etc.
+@@ 258
+Received on loans written off, etc.
+@@ 259
+Fee for attachment proceedings
+@@ 260
+Refunded attachment and registration fees
+@@ 261
+Administrative fines and coercive fines
+@@ 262
+Fee for binding advance rulings
+@@ 263
+Fee on credit declarations
+@@ 264
+Sale of emission allowances
+@@ 265
+Depreciation on the state's capital in the state's administrative enterprises
+@@ 266
+Fee – passports and ID cards
+@@ 267
+Fee – civil matters
+@@ 268
+Refunds from the EU's border and visa funding schemes
+@@ 269
+Fee – firearms administration
+@@ 270
+Fee – security companies and follow-up checks of deactivated firearms
+@@ 271
+Recovery of incorrect payments
+@@ 272
+Refund for occupational injury
+@@ 273
+Return and reintegration of migrants and international migration cooperation, ODA-approved expenses
+@@ 274
+Travel expenses and measures for refugees outside Norway, ODA-approved expenses
+@@ 275
+Interpreting and translation, ODA-approved expenses
+@@ 276
+Protection for refugees outside Norway, etc., ODA-approved expenses
+@@ 277
+International migration work and reintegration in the home country, ODA-approved expenses
+@@ 278
+Ticket revenue from national road ferry operations
+@@ 279
+Refunds from insurance companies
+@@ 280
+Fund and matching investments in Northern Norway
+@@ 281
+Reversal of loss provision for loans to Norwegian Air Shuttle ASA
+@@ 282
+Interest from the export credit scheme
+@@ 283
+Subscription revenue and refunds, Nødnett
+@@ 284
+Refunds, major equipment purchases and maintenance, Nødnett
+@@ 285
+Refunds from the EU in connection with variable expenses linked to the EU's civil protection scheme
+@@ 286
+Refunds, operating expenses, Nødnett
+@@ 287
+Sales and subscriptions, etc.
+@@ 288
+Commission revenue, research vessels
+@@ 289
+Interest and dividends from Innovation Norway
+@@ 290
+Interest on loans from the Treasury
+@@ 291
+Dividends, the low-risk loan scheme
+@@ 292
+Interest margin, the innovation loan scheme
+@@ 293
+Loan scheme for package tour operators - interest
+@@ 294
+Return of unused appropriation for the electricity support scheme for businesses
+@@ 295
+Refunds, commission revenue and other revenue
+@@ 296
+Revenue from discontinued temporary schemes
+@@ 297
+Return from discontinued guarantee schemes
+@@ 298
+Return from Green Platform
+@@ 299
+Loan commissions
+@@ 300
+Reversal of loss provision for the loan scheme for low- and zero-emission ships
+@@ 301
+Return of unused funds for measures
+@@ 302
+Reversal of loss provision for Green Industry Financing
+@@ 303
+Revenue from completed frequency auctions
+@@ 304
+Interest from Norske tog AS
+@@ 305
+Fees for ships and mobile offshore units in NOR
+@@ 306
+Fees for ships in NIS
+@@ 307
+Fees for immigration cases at the diplomatic and consular missions
+@@ 308
+Miscellaneous fees at the diplomatic and consular missions
+@@ 309
+Third-party revenue, national common solutions
+@@ 310
+User-generated revenue, Altinn
+@@ 311
+Financial services and other operating revenue
+@@ 312
+State guarantee for wage claims in bankruptcy
+@@ 313
+Fees, the pollution field at the Norwegian Environment Agency
+@@ 314
+Fees, the pollution field at the county governors' offices
+@@ 315
+Commissions and other miscellaneous revenue
+@@ 316
+Transfers from others
+@@ 317
+Sale of property and redemption of leasehold plots in outdoor recreation areas secured by the state
+@@ 318
+Transfers from other state accounts
+@@ 319
+Case and fee revenue, the land consolidation courts
+@@ 320
+Operating revenue and refunds, etc.
+@@ 321
+Fees and coercive fines, etc.
+@@ 322
+Refund of ODA-approved expenses
+@@ 323
+Refund of ODA-approved expenses from the Ministry of Foreign Affairs
+@@ 324
+Dividends on the state's capital in the Nordic Investment Bank
+@@ 325
+Refund from persons liable to pay maintenance
+@@ 326
+Revenue from research infrastructure
+@@ 327
+Revenue linked to NPI
+@@ 328
+Revenue from information services
+@@ 329
+Revenue from refunds, etc.
+@@ 330
+Revenue from commissions
+@@ 331
+Winding up of the Research Council's property fund
+@@ 332
+Refund of expenses for regional safety representatives
+@@ 333
+Lending fees, etc.
+@@ 334
+Sale of flats
+@@ 335
+Commission and cooperation revenue
+@@ 336
+Revenue from commissions
+@@ 337
+Contributions from lawyers and administrator scheme
+@@ 338
+Flood and landslide prevention
+@@ 339
+Provision for investment purposes
+@@ 340
+Shares in AS Vinmonopolet
+@@ 341
+Commission revenue and other revenue
+@@ 342
+Fee revenue and other revenue
+@@ 343
+Norwegian language training in reception centres, ODA-approved expenses
+@@ 344
+Revenue from the sale of services
+@@ 345
+Refund from Avinor AS
+@@ 346
+Coercive fines and administrative fines
+@@ 347
+Special payment for customs services
+@@ 348
+Refund of unemployment benefit
+@@ 349
+Refund of unemployment benefit, state guarantee in bankruptcy
+@@ 350
+Recovery of advance payments of unemployment benefit
+@@ 351
+Refund of unemployment benefit for cross-border workers, etc. resident in Norway
+@@ 352
+Fee revenue, loans
+@@ 353
+Interest from Store Norske Spitsbergen Kulkompani AS
+@@ 354
+Refund from the Ministry of Foreign Affairs
+@@ 355
+Premiums from private parties
+@@ 356
+Rental revenue for a plot in Halden
+@@ 357
+Revenue from the receipt of radioactive waste
+@@ 358
+Gifts and donations, revenue
+@@ 359
+Fee revenue for the determination of maintenance
+@@ 360
+Revenue from gaming, lotteries and foundations
+@@ 361
+Ticket and sales revenue, etc.
+@@ 362
+Transfer from the State Wild Reindeer Fund
+@@ 363
+Compensation for expenses in court cases
+@@ 364
+Transferred from the Church Preservation Fund
+@@ 365
+Statskog SF – interest and dividends
+@@ 366
+Surrender of gains and administrative fines, etc.
+@@ 367
+Grants for integration projects in asylum reception centres run by voluntary organisations, ODA-approved expenses
+@@ 368
+Revenue from the management of landed property in Svalbard
+@@ 369
+Sundry revenue and refunds linked to ordinary operating expenses
+@@ 370
+Interest from Siva SF
+@@ 371
+Refunds and other revenue
+@@ 372
+Guardianship/representative scheme, ODA-approved expenses
+@@ 373
+Interest on loans to the Institute for Energy Technology
+@@ 374
+Loan and guarantee commissions
+@@ 375
+Lease of mining rights and properties
+@@ 376
+Grants from the European Commission
+@@ 377
+Refunds and miscellaneous revenue
+@@ 378
+Hunting proficiency test, fees, etc.
+@@ 379
+Revenue from subletting
+@@ 380
+The guarantee scheme for renewable energy in developing countries
+@@ 381
+Return of grants
+@@ 382
+Dividends on shares in various companies, etc.
+@@ 383
+Dividends from Folketrygdfondet
+@@ 384
+The market scheme for grain
+@@ 385
+Military fines
+@@ 386
+Revenue from public undertakings
+@@ 387
+Norges grønne fagskole - Vea
+@@ 388
+Refund from county authorities
+@@ 389
+Taxes on wealth and income
+@@ 390
+General tax, etc. from personal taxpayers
+@@ 391
+Bracket tax and wealth tax, etc.
+@@ 392
+Company taxes, etc. from non-personal taxpayers outside petroleum
+@@ 393
+Withholding tax on dividends
+@@ 394
+Withholding tax on interest payments
+@@ 395
+Withholding tax on lease payments for certain physical assets
+@@ 396
+Withholding tax on royalty payments
+@@ 397
+Tax on profits
+@@ 398
+Tax on wages
+@@ 399
+Environmental tax on mineral products, etc.
+@@ 400
+Tax on motor vehicles, etc.
+@@ 401
+Tax on motor insurance
+@@ 402
+Annual weight-based tax
+@@ 403
+Tax on alcohol
+@@ 404
+Road use tax on fuel
+@@ 405
+Road use tax on petrol
+@@ 406
+Road use tax on auto diesel
+@@ 407
+Road use tax on natural gas and LPG
+@@ 408
+Tax on tobacco products, etc.
+@@ 409
+Tax on electric power
+@@ 410
+Auction revenue from tariff quotas
+@@ 411
+Tax on beverage packaging
+@@ 412
+Basic tax on disposable packaging
+@@ 413
+Environmental tax on cardboard
+@@ 414
+Environmental tax on plastic
+@@ 415
+Environmental tax on metal
+@@ 416
+Environmental tax on glass
+@@ 417
+Sector levies under the Ministry of Trade, Industry and Fisheries
+@@ 418
+Control levy, the fishing fleet
+@@ 419
+Control and supervision levy, aquaculture
+@@ 420
+Annual fee, the brand register
+@@ 421
+Tax on farmed fish
+@@ 422
+Surcharge on the grid tariff for the Climate and Energy Fund
+@@ 423
+Licence fees from hydropower development
+@@ 424
+Sector levies under the Norwegian Water Resources and Energy Directorate
+@@ 425
+Contributions to the protection of cultural monuments in regulated watercourses
+@@ 426
+Environmental tax on certain greenhouse gases
+@@ 427
+Tax on hydrofluorocarbons (HFCs) and perfluorocarbons (PFCs)
+@@ 428
+Tax on SF6
+@@ 429
+The Financial Supervisory Authority of Norway, contributions from the supervised entities
+@@ 430
+Tax on waste incineration
+@@ 431
+Special charges, etc. in the use of frequencies
+@@ 432
+Frequency and numbering charge
+@@ 433
+Sector levies under the Ministry of Health and Care Services
+@@ 434
+Pharmaceutical supplier levy
+@@ 435
+Tax on wind power
+@@ 436
+Sector levies under the Ministry of Agriculture and Food
+@@ 437
+Research levy on agricultural products
+@@ 438
+Hunting and felling fees
+@@ 439
+Sector levies under the Ministry of Digitalisation and Public Governance
+@@ 440
+Tax on sugar, etc.
+@@ 441
+Tax on wild marine resources
+@@ 442
+Tax on mineral oil, etc.
+@@ 443
+Tax on lubricating oil, etc.
+@@ 444
+Sector levies under the Ministry of Culture and Equality
+@@ 445
+Refund - Norsk Rikstoto and Norsk Tipping AS
+@@ 446
+Annual fee - foundations
+@@ 447
+Environmental tax on plant protection products
+@@ 448
+Tax on NOX
+@@ 449
+Sector levies under the Ministry of Climate and Environment
+@@ 450
+Sector levies under the Svalbard Environmental Protection Fund
+@@ 451
+Charges linked to mineral activities
+@@ 452
+Payments linked to minerals
+@@ 453
+Charge on the undersea exploitation, etc. of limestone
+@@ 454
+Transfer from the fund
+@@ 455
+Lillestrøm
+@@ 456
+Tromsø
+@@ 457
+Tønsberg
+@@ 458
+Sørkedalen
+@@ 459
+Gjøvik
+@@ 460
+Stjørdal
+@@ 461
+Åsgårdstrand
+@@ 462
+Tysvær
+@@ 463
+Åkrehamn
+@@ 464
+Vikevåg
+@@ 465
+Kragerø
+@@ 466
+Bærums verk
+@@ 467
+Hønefoss
+@@ 468
+Mjøndalen
+@@ 469
+Nærsnes
+@@ 470
+Røyken
+@@ 471
+Kløfta
+@@ 472
+Lørenfallet
+@@ 473
+Sørumsand
+@@ 474
+Rånåsfoss
+@@ 475
+Mo i Rana
+@@ 476
+Hommersåk
+@@ 477
+Kvaløysletta
+@@ 478
+Sommarøya
+@@ 479
+Sørbotn
+@@ 480
+Jøvika
+@@ 481
+Kvaløyvågen
+@@ 482
+Oppegård
+@@ 483
+Åfjord
+@@ 484
+Barkåker
+@@ 485
+Sjøholt
+@@ 486
+Drøbak
+@@ 487
+Valebø
+@@ 488
+Høyanger
+@@ 489
+Festvåg
+@@ 490
+Løding
+@@ 491
+Godøynes
+@@ 492
+Tårnvika
+@@ 493
+Misvær
+@@ 494
+Bliksvær
+@@ 495
+Strømmen
+@@ 496
+Sørreisa
+@@ 497
+Tjøllingvollen
+@@ 498
+Jørpeland
+@@ 499
+Skjønhaug
+@@ 500
+Mosjøen
+@@ 501
+Saltrød
+@@ 502
+Veavågen
+@@ 503
+Glesvær
+@@ 504
+Ågotnes
+@@ 505
+Telavåg
+@@ 506
+Skjervøy
+@@ 507
+Brøttum
+@@ 508
+Åsmarka
+@@ 509
+Stavsjø
+@@ 510
+Rørvik
+@@ 511
+Svolvær
+@@ 512
+Meråker
+@@ 513
+Ålesund
+@@ 514
+Eidsvåg
+@@ 515
+Røvika
+@@ 516
+Kornsjø
+@@ 517
+Strømsoddbygda
+@@ 518
+Fosnavåg
+@@ 519
+Biri Øverbygd
+@@ 520
+Karlsøy
+@@ 521
+Kleppestø
+@@ 522
+Tveitevåg
+@@ 523
+Lindås
+@@ 524
+Bøvågen
+@@ 525
+Sævrås
+@@ 526
+Snåase
+@@ 527
+Jørstadmoen
+@@ 528
+Båtsfjord
+@@ 529
+Råholt
+@@ 530
+Årøysund
+@@ 531
+Lødingen
+@@ 532
+Brønnøysund
+@@ 533
+Osøyro
+@@ 534
+Søre Øyane
+@@ 535
+Sævareid
+@@ 536
+Sandnessjøen
+@@ 537
+Røssvoll
+@@ 538
+Sørvika
+@@ 539
+Meløyvær
+@@ 540
+Grøtavær
+@@ 541
+Åndalsnes
+@@ 542
+Kvalvåg
+@@ 543
+Øyslebø
+@@ 544
+Kåfjord
+@@ 545
+Sørskogbygda
+@@ 546
+Ådalsbruk
+@@ 547
+Håkvik
+@@ 548
+Kjøpsvik
+@@ 549
+Bjørkåsen
+@@ 550
+Sirevåg
+@@ 551
+Sagvåg
+@@ 552
+Storås
+@@ 553
+Løkken Verk
+@@ 554
+Krokstadøra
+@@ 555
+Bjørkelangen
+@@ 556
+Lundersæter
+@@ 557
+Øyermoen
+@@ 558
+Rognaldsvåg
+@@ 559
+Høylandet
+@@ 560
+Bolstadøyri
+@@ 561
+Djønno
+@@ 562
+Hægeland
+@@ 563
+Øvrebø
+@@ 564
+Sjøåsen
+@@ 565
+Tøttdalen
+@@ 566
+Fjordgård
+@@ 567
+Mefjordvær
+@@ 568
+Flakstadvåg
+@@ 569
+Kårvikhamn
+@@ 570
+Rødsand
+@@ 571
+Bjørheimsbygda
+@@ 572
+Bøverbru
+@@ 573
+Elnesvågen
+@@ 574
+Kårvåg
+@@ 575
+Sæbøvik
+@@ 576
+Løfallsstranda
+@@ 577
+Herøysund
+@@ 578
+Ålgård
+@@ 579
+Sogndalsfjøra
+@@ 580
+Fjærland
+@@ 581
+Langevåg
+@@ 582
+Finnås
+@@ 583
+Berlevåg
+@@ 584
+Brekkestø
+@@ 585
+Kårhamn
+@@ 586
+Hønsebybotn
+@@ 587
+Forsøl
+@@ 588
+Ringøy
+@@ 589
+Røldal
+@@ 590
+Lysøysundet
+@@ 591
+Honningsvåg
+@@ 592
+Råkvåg
+@@ 593
+Bjørnevatn
+@@ 594
+Bugøynes
+@@ 595
+Bugøyfjord
+@@ 596
+Abelvær
+@@ 597
+Ottersøya
+@@ 598
+Måneset
+@@ 599
+Varøya
+@@ 600
+Kabelvåg
+@@ 601
+Henningsvær
+@@ 602
+Ørsvåg
+@@ 603
+Ulvågen
+@@ 604
+Solavågen
+@@ 605
+Stårheim
+@@ 606
+Brattvåg
+@@ 607
+Rasvåg
+@@ 608
+Ølensvåg
+@@ 609
+Øystese
+@@ 610
+Tørvikbygd
+@@ 611
+Lonevåg
+@@ 612
+Disenå
+@@ 613
+Hommelstø
+@@ 614
+Tjøtta
+@@ 615
+Austbø
+@@ 616
+Lønset
+@@ 617
+Sollihøgda
+@@ 618
+Åfarnes
+@@ 619
+Måndalen
+@@ 620
+Sunndalsøra
+@@ 621
+Øksendal
+@@ 622
+Ålvund
+@@ 623
+Øverbygd
+@@ 624
+Målsnes
+@@ 625
+Søndeled
+@@ 626
+Tørberget
+@@ 627
+Sjøenden
+@@ 628
+Lyngør
+@@ 629
+Skrautvål
+@@ 630
+Støren
+@@ 631
+Singsås
+@@ 632
+Vinjeøra
+@@ 633
+Kyrksæterøra
+@@ 634
+Valsøybotn
+@@ 635
+Liabøen
+@@ 636
+Todalsøra
+@@ 637
+Ekkerøya
+@@ 638
+Valevåg
+@@ 639
+Steinsøysundet
+@@ 640
+Kjerringvåg
+@@ 641
+Marifjøra
+@@ 642
+Søre Herefoss
+@@ 643
+Årdalstangen
+@@ 644
+Øvre Årdal
+@@ 645
+Sørkjosen
+@@ 646
+Røkland
+@@ 647
+Alsvåg
+@@ 648
+Strengelvåg
+@@ 649
+Saudasjøen
+@@ 650
+Haugastøl
+@@ 651
+Risøyhamn
+@@ 652
+Fåvang
+@@ 653
+Kirkenær
+@@ 654
+Skånevik
+@@ 655
+Smørfjord
+@@ 656
+Børselv
+@@ 657
+Hålandsosen
+@@ 658
+Kyrkjebø
+@@ 659
+Søreide
+@@ 660
+Dåsnes
+@@ 661
+Øyfjell
+@@ 662
+Møsstrond
+@@ 663
+Røssøyvågen
+@@ 664
+Vågåmo
+@@ 665
+Skøelva
+@@ 666
+Kalvåg
+@@ 667
+Ålfoten
+@@ 668
+Åkvika
+@@ 669
+Tømmervåg
+@@ 670
+Beitostølen
+@@ 671
+Åna-Sira
+@@ 672
+Torjulvågen
+@@ 673
+Storebø
+@@ 674
+Sørbrandal
+@@ 675
+Åmotsdal
+@@ 676
+Gjesvær
+@@ 677
+Kamøyvær
+@@ 678
+Nordvågen
+@@ 679
+Skarsvåg
+@@ 680
+Repvåg
+@@ 681
+Vikeså
+@@ 682
+Årviksand
+@@ 683
+Kaldvågen
+@@ 684
+Tranøya
+@@ 685
+Arnøyhamn
+@@ 686
+Ulvsvåg
+@@ 687
+Batnfjordsøra
+@@ 688
+Lenangsøyra
+@@ 689
+Sør-Lenangen
+@@ 690
+Ålstad
+@@ 691
+Jøsenfjorden
+@@ 692
+Nykvåg
+@@ 693
+Dombås
+@@ 694
+Berkåk
+@@ 695
+Kopperå
+@@ 696
+Rødberg
+@@ 697
+Vråliosen
+@@ 698
+Krøderen
+@@ 699
+Øvre Byrte
+@@ 700
+Høydalsmo
+@@ 701
+Lårdal
+@@ 702
+Vannvåg
+@@ 703
+Dåfjord
+@@ 704
+Lærdalsøyri
+@@ 705
+Sjøvegan
+@@ 706
+Sør-Arnøy
+@@ 707
+Komagvær
+@@ 708
+Rinøya
+@@ 709
+Løkvollen
+@@ 710
+Tjørhom
+@@ 711
+Herøyholmen
+@@ 712
+Åkrestrømmen
+@@ 713
+Øvre Rendal
+@@ 714
+Røsvika
+@@ 715
+Dølemo
+@@ 716
+Øversjødalen
+@@ 717
+Solfjellsjøen
+@@ 718
+Terråk
+@@ 719
+Strømsfoss
+@@ 720
+Tunnsjøen
+@@ 721
+Åmdals verk
+@@ 722
+Drevsjø
+@@ 723
+Sørrollnes
+@@ 724
+Kjøllefjord
+@@ 725
+Skjøtningberg
+@@ 726
+Åraksbø
+@@ 727
+Vågaholmen
+@@ 728
+Øresvika
+@@ 729
+Sørfjorden
+@@ 730
+Sørstraumen
+@@ 731
+Jøssund
+@@ 732
+Havøysund
+@@ 733
+Brøstadbotn
+@@ 734
+Årstein
+@@ 735
+Skjånes
+@@ 736
+Øvre Eidfjord
+@@ 737
+Sørvågen
+@@ 738
+Føresvik
+@@ 739
+Øksfjord
+@@ 740
+Øksfjordbotn
+@@ 741
+Sør-Tverrfjord
+@@ 742
+Smalåsen
+@@ 743
+Sørland
+@@ 744
+Sør-Gutvika
+@@ 745
+Røyrvik
+@@ 746
+Tunnsjørørvika
+@@ 747
+Vikøyri
+@@ 748
+Sørvær
+@@ 749
+Fåberg
+@@ 750
+Glåmos
+@@ 751
+Nuvsvåg
+@@ 752
+Fjærlandsfjorden
+@@ 753
+Stuggusjøen
+@@ 754
+Mindværfjorden
+@@ 755
+Sognesjøen
+@@ 756
+Gråsjøen
+@@ 757
+Sandsjøen
+@@ 758
+Øvre Fiplingvatnet
+@@ 759
+Kvæfjorden
+@@ 760
+Kåfjorden
+@@ 761
+Åfjorden
+@@ 762
+Atnsjøen
+@@ 763
+Storsjøen
+@@ 764
+Åraksfjorden
+@@ 765
+Røgden
+@@ 766
+Røldalsvatnet
+@@ 767
+Øvre Tysdalsvatnet
+@@ 768
+Tinnsjå
+@@ 769
+Samsjøen
+@@ 770
+Gangåsvatnet
+@@ 771
+Hurdalssjøen
+@@ 772
+Årdalsfjorden
+@@ 773
+Bjørnafjorden
+@@ 774
+Førdefjorden
+@@ 775
+Øksfjorden
+@@ 776
+Nesjøen
+@@ 777
+Børsvatnet
+@@ 778
+Bugøyfjorden
+@@ 779
+Måsøyfjorden
+@@ 780
+Fugløysveet
+@@ 781
+Øyfjorden
+@@ 782
+Nordmannslågen
+@@ 783
+Vesterålsfjorden
+@@ 784
+Selbjørnsfjorden
+@@ 785
+Risøysundet
+@@ 786
+Helgøysundet
+@@ 787
+Hamlagrøvatnet
+@@ 788
+Harøyfjorden
+@@ 789
+Øymarksjøen
+@@ 790
+Laksjøen
+@@ 791
+Åkrafjorden
+@@ 792
+Øyangsvatnet
+@@ 793
+The North Sea
+@@ 794
+Risværfjorden
+@@ 795
+Båvrojávrre
+@@ 796
+Ørsdalsvatnet
+@@ 797
+Sølensjøen
+@@ 798
+Hundålvatnet
+@@ 799
+Nordre Bjøllåvatnet
+@@ 800
+Blåsjø
+@@ 801
+Selbusjøen
+@@ 802
+Sørungen
+@@ 803
+Frøyfjorden
+@@ 804
+Femsjøen
+@@ 805
+Ørtsjøen
+@@ 806
+Kråkvågfjorden
+@@ 807
+Kvesjøen
+@@ 808
+Søndeledfjorden
+@@ 809
+Pålsbufjorden
+@@ 810
+Kvennsjøen
+@@ 811
+Vågåvatnet
+@@ 812
+Osensjøen
+@@ 813
+Dokkfløy
+@@ 814
+Bømlafjorden
+@@ 815
+Høgsfjorden
+@@ 816
+Follsjå
+@@ 817
+Flåvatn
+@@ 818
+Vråvatn
+@@ 819
+Langesjøen
+@@ 820
+Kamøyfjorden
+@@ 821
+Gøystavatnet
+@@ 822
+Båtsfjorden
+@@ 823
+Øvre Toke
+@@ 824
+Murusjøen
+@@ 825
+Øyvatnet
+@@ 826
+Møkeren
+@@ 827
+Varaldsjøen
+@@ 828
+Kjæsvannet
+@@ 829
+Høydalsfjorden
+@@ 830
+Isesjøen
+@@ 831
+Øyeren
+@@ 832
+Rømsjøen
+@@ 833
+Sørøysundet
+@@ 834
+Fugløyfjorden
+@@ 835
+Møsvatn
+@@ 836
+Rødenessjøen
+@@ 837
+Ålfjorden
+@@ 838
+Skånevikfjorden
+@@ 839
+Jøkelfjorden
+@@ 840
+Sørfolda
+@@ 841
+Norsjø
+@@ 842
+Vansjø
+@@ 843
+Ørsjøen
+@@ 844
+Rødungen
+@@ 845
+Langesjå
+@@ 846
+Langsjøen
+@@ 847
+Edøyfjorden
+@@ 848
+Øvervatnet
+@@ 849
+Store Måsvannet
+@@ 850
+Foldsjøen
+@@ 851
+Kvænangen
+@@ 852
+Kaldvågfjorden
+@@ 853
+Øgderen
+@@ 854
+Øyungen
+@@ 855
+Skjækervatnet
+@@ 856
+Ytter-Bangsjøen
+@@ 857
+Snåsavatnet
+@@ 858
+Tønsbergfjorden
+@@ 859
+Vangsmjøse
+@@ 860
+Hjørundfjorden
+@@ 861
+Vågsfjorden
+@@ 862
+Ramsøyfjorden
+@@ 863
+Frøyhavet
+@@ 864
+Korssjøen
+@@ 865
+Aursjøen
+@@ 866
+Frøysjøen
+@@ 867
+Sandøyfjorden
+@@ 868
+Esandsjøen
+@@ 869
+Rolvsøysundet
+@@ 870
+Jølstravatnet
+@@ 871
+Trænfjorden
+@@ 872
+Grøningen
+@@ 873
+Røssvatnet
+@@ 874
+Kjøfjorden
+@@ 875
+Hestkjølen
+@@ 876
+Østerdalen
+@@ 877
+Ørlandet
+@@ 878
+Røldalsfjellet
+@@ 879
+Spørteggbreen
+@@ 880
+Børgefjell
+@@ 881
+Høgtuvbreen
+@@ 882
+Skipskjølen
+@@ 883
+Øksfjordjøkelen
+@@ 884
+Børselvfjellet
+@@ 885
+Øvstabødalen
+@@ 886
+Bøverdalen
+@@ 887
+Målselv
+@@ 888
+Lærdalen
+@@ 889
+Kjølifjellet
+@@ 890
+Ådalen
+@@ 891
+Stølsheimen
+@@ 892
+Blåskavlen
+@@ 893
+Sørfold
+@@ 894
+Vesterålen
+@@ 895
+Hardangerjøkulen
+@@ 896
+Seilandsjøkelen
+@@ 897
+Børvasstindan
+@@ 898
+Skjækerfjella
+@@ 899
+Jølster
+@@ 900
+Flåmsdalen
+@@ 901
+Sunnmøre
+@@ 902
+Ålfotbreen
+@@ 903
+Høgste Breakulen
+@@ 904
+Nordmøre
+@@ 905
+Blåmannsisen
+@@ 906
+Glåmdalen
+@@ 907
+Sørbølfjellet
+@@ 908
+Blåfjellet
+@@ 909
+Sør-Varanger
+@@ 910
+Ljørdalen
+@@ 911
+Stjørdalen
+@@ 912
+Flemsøya
+@@ 913
+Fjørtofta
+@@ 914
+Rødøya
+@@ 915
+Stokkøya
+@@ 916
+Hisarøyna
+@@ 917
+Reinøya
+@@ 918
+Flakstadøya
+@@ 919
+Gurskøya
+@@ 920
+Tussøya
+@@ 921
+Steinavær
+@@ 922
+Værlandet
+@@ 923
+Skuløya
+@@ 924
+Valderøya
+@@ 925
+Haramsøya
+@@ 926
+Andøya
+@@ 927
+Flosterøya
+@@ 928
+Hinnøya
+@@ 929
+Raudøya
+@@ 930
+Ingøya
+@@ 931
+Vannøya
+@@ 932
+Laukøya
+@@ 933
+Burøya
+@@ 934
+Grøtøya
+@@ 935
+Nordkvaløya
+@@ 936
+Vorterøya
+@@ 937
+Lauvøyvær
+@@ 938
+Vesterøy
+@@ 939
+Sandhornøya
+@@ 940
+Skardsøya
+@@ 941
+Gimsøya
+@@ 942
+Bispøyan
+@@ 943
+Gapøya
+@@ 944
+Dyrøya
+@@ 945
+Helgøya
+@@ 946
+Magerøya
+@@ 947
+Sørøya
+@@ 948
+Rebbenesøya
+@@ 949
+Ringvassøya
+@@ 950
+Hulløya
+@@ 951
+Kveøya
+@@ 952
+Grytøya
+@@ 953
+Kamøya
+@@ 954
+Bjarkøya
+@@ 955
+Sessøya
+@@ 956
+Hadseløya
+@@ 957
+Mårøya
+@@ 958
+Tamsøya
+@@ 959
+Rolvsøya
+@@ 960
+Godøya
+@@ 961
+Skjernøya
+@@ 962
+Ytterøya
+@@ 963
+Horsvær
+@@ 964
+Lepsøya
+@@ 965
+Tjeldøya
+@@ 966
+Skogsøya
+@@ 967
+Vågsøy
+@@ 968
+Byrknesøyna
+@@ 969
+Jeløya
+@@ 970
+Rangsundøya
+@@ 971
+Justøya
+@@ 972
+Stjernøya
+@@ 973
+Fjellværsøya
+@@ 974
+Halmøya
+@@ 975
+Skogerøya
+@@ 976
+Bjørøya
+@@ 977
+Otterøya
+@@ 978
+Andørja
+@@ 979
+Sandøya
+@@ 980
+Otrøya
+@@ 981
+Sandværet
+@@ 982
+Kvaløya
+@@ 983
+Hjelmsøya
+@@ 984
+Harøya
+@@ 985
+Kalvøya
+@@ 986
+Nordfugløya
+@@ 987
+Osterøy
+@@ 988
+Holsnøy
+@@ 989
+Fosnøyna
+@@ 990
+Tysnesøya
+@@ 991
+Arnøya
+@@ 992
+Øygarden
+@@ 993
+Muddværet
+@@ 994
+Hysværet
+@@ 995
+Grisvågøya
+@@ 996
+Gjæsingen
+@@ 997
+Lyngøyan
+@@ 998
+Handnesøya
+@@ 999
+Rennesøy
+@@ 1000
+Sandøyna
+@@ 1001
+Finnøy
+@@ 1002
+Tromøya
+@@ 1003
+Kirkøy
+@@ 1004
+Helligvær
+@@ 1005
+Hjartøya
+@@ 1006
+Barøya
+@@ 1007
+Kråkerøy
+@@ 1008
+Fugløya
+@@ 1009
+Langøya
+@@ 1010
+Strøno
+@@ 1011
+Bolgværet
+@@ 1012
+Hamarøya
+@@ 1013
+Nøtterøy
+@@ 1014
+Svanøya
+@@ 1015
+Selbjørn
+@@ 1016
+Mesøya
+@@ 1017
+Halsnøya
+@@ 1018
+Gisøya
+@@ 1019
+Karmøy
+@@ 1020
+Huftarøy
+@@ 1021
+Åsværet
+@@ 1022
+Karlsøya
+@@ 1023
+Flekkerøya
+@@ 1024
+Ertvågsøya
+@@ 1025
+Haukøya
+@@ 1026
+Lurøya
+@@ 1027
+Fugløyværet
+@@ 1028
+Lyngvær
+@@ 1029
+Gjerdøya
+@@ 1030
+Karlsøyvær
+@@ 1031
+Straumøya
+@@ 1032
+Vestvågøya
+@@ 1033
+Atløyna
+@@ 1034
+Averøya
+@@ 1035
+Gåsvær
+@@ 1036
+Husvær
+@@ 1037
+Måløya
+@@ 1038
+Fleinvær
+@@ 1039
+Engeløya
+@@ 1040
+Lundøya
+@@ 1041
+Austvågøya
+@@ 1042
+Linesøya
+@@ 1043
+Stavøya
+@@ 1044
+Vedøya
+@@ 1045
+Værøya
+@@ 1046
+Nesøya
+@@ 1047
+Moskenesøya
+@@ 1048
+Solvær
+@@ 1049
+Vengsøya
+@@ 1050
+Sogndal Airport, Haukåsen
+@@ 1051
+Molde Airport, Årø
+@@ 1052
+Førde Airport, Bringeland
+@@ 1053
+Vadsø Airport
+@@ 1054
+Berlevåg Airport
+@@ 1055
+Vardø Airport, Svartnes
+@@ 1056
+Haugesund Airport, Karmøy
+@@ 1057
+Båtsfjord Airport
+@@ 1058
+Honningsvåg Airport, Valan
+@@ 1059
+Ørsta/Volda Airport, Hovden
+@@ 1060
+Ålesund Airport, Vigra
+@@ 1061
+Trondheim Airport, Værnes
+@@ 1062
+Stord Airport, Sørstokken
+@@ 1063
+Andøya Airport, Andenes
+@@ 1064
+16-69 years
+@@ 1065
+16-19 years
+@@ 1066
+20-24 years
+@@ 1067
+25-29 years
+@@ 1068
+30-34 years
+@@ 1069
+35-39 years
+@@ 1070
+40-44 years
+@@ 1071
+45-49 years
+@@ 1072
+50-54 years
+@@ 1073
+55-59 years
+@@ 1074
+60-66 years
+@@ 1075
+Couples with young children (youngest child 0-5 years)
+@@ 1076
+Couples with older children (youngest child 6-17 years)
+@@ 1077
+Mother/Father with young children (youngest child 0-5 years)
+@@ 1078
+Mother/Father with older children (youngest child 6-17 years)
+@@ 1079
+One-family households with adult children (youngest child 18 years and over)
+@@ 1080
+Multi-family household without children 0-17 years
+@@ 1081
+Multi-family household with young children (youngest child 0-5 years)
+@@ 1082
+Multi-family household with older children (youngest child 6-17 years)
+@@ 1083
+2020 and 2021
+@@ 1084
+Gas and condensate
+@@ 1085
+Sleipner Øst
+@@ 1086
+Vår Energi ASA
+@@ 1087
+Nordøst Frigg
+@@ 1088
+Øst Frigg
+@@ 1089
+Oseberg Øst
+@@ 1090
+Oseberg Sør
+@@ 1091
+Statfjord Øst
+@@ 1092
+Gullfaks Sør
+@@ 1093
+Åsgard
+@@ 1094
+Kvitebjørn
+@@ 1095
+Snøhvit
+@@ 1096
+Ringhorne Øst
+@@ 1097
+Tambar Øst
+@@ 1098
+Visund Sør
+@@ 1099
+Ærfugl Nord
+@@ 1100
+Oil and condensate
+@@ 1101
+Halten Øst
+@@ 1102
+Åsgard Transport
+@@ 1103
+Ula Oil Pipeline
+@@ 1104
+Troll Gas Pipeline P10
+@@ 1105
+Troll Gas Pipeline P11
+@@ 1106
+Troll Oil Pipeline I
+@@ 1107
+Troll Oil Pipeline II
+@@ 1108
+Sleipner Condensate Pipeline
+@@ 1109
+Grane Gas Pipeline
+@@ 1110
+Huldra Condensate Pipeline
+@@ 1111
+Grane Oil Pipeline
+@@ 1112
+Kvitebjørn Gas Pipeline
+@@ 1113
+Kvitebjørn Oil Pipeline
+@@ 1114
+Snøhvit Gas Pipeline
+@@ 1115
+SNØHVIT
+@@ 1116
+Alvheim Rich Gas Pipeline
+@@ 1117
+Skarv Gas Pipeline
+@@ 1118
+Gjøa Gas Pipeline
+@@ 1119
+Gjøa Oil Pipeline
+@@ 1120
+Troll Gas Pipeline P12
+@@ 1121
+Gudrun Oil Pipeline
+@@ 1122
+Gudrun Gas Pipeline
+@@ 1123
+Varg Gas Pipeline
+@@ 1124
+Valemon Condensate Pipeline
+@@ 1125
+Martin Linge Gas Pipeline
+@@ 1126
+Edvard Grieg Oil Pipeline
+@@ 1127
+Utsira High Gas Pipeline
+@@ 1128
+Johan Sverdrup Oil Pipeline
+@@ 1129
+Johan Sverdrup Gas Pipeline
+@@ 1130
+Åsgard A
+@@ 1131
+Åsgard B
+@@ 1132
+Åsgard C
+@@ 1133
+Valhall Flank South
+@@ 1134
+Kårstø
+@@ 1135
+Kalstø
+@@ 1136
+Melkøya
+@@ 1137
+Kollsnes Business Park
+@@ 1138
+Moving, births, income and who lives alone
+@@ 1139
+The municipal council adopts a planning strategy in each electoral term. There you can decide how the municipality is to meet the changes in the population.
+@@ 1140
+The municipality shall have a written overview of the health of the population and what affects it. Ask to have it before the budget.
+@@ 1141
+The municipal master plan shall have goals and priorities for meeting the public health challenges.
+@@ 1142
+The financial plan shall show how the long-term challenges are followed up with money.
+@@ 1143
+Proposal from AI (Claude Opus 5.6, 26.12.2026). Not validated.
+@@ 1144
+Put the population figures up to the next decade beside each budget chapter, and let AI make a draft of what they mean for each service. Professionals correct it before it comes to you.
+@@ 1145
+You see early which services will have more users, and which will have fewer. The financial plan shall show long-term challenges.
+@@ 1146
+Projections are uncertain, most of all in small municipalities. The matter shall be properly examined, so you must be told how uncertain it is.
+@@ 1147
+Create measures with volunteers, sports clubs, businesses and neighbouring municipalities for children in families with little money and for older people who live alone.
+@@ 1148
+The municipality shall facilitate cooperation with the voluntary sector, and the measures can address income, housing and loneliness alike.
+@@ 1149
+Volunteers cannot take over duties the municipality has, and the service becomes vulnerable if few people carry it.
+@@ 1150
+It can be difficult to see the effect. Decide in advance what you want to monitor.
+@@ 1151
+Build more types of homes, for example smaller, central flats that suit both older and young people.
+@@ 1152
+Older people can live at home longer close to shops and services, and their houses become available for families. The plans shall facilitate sufficient housebuilding.
+@@ 1153
+The municipality can plan for homes, but it is often private parties that build. That happens only when they think someone will buy.
+@@ 1154
+New homes require roads, water and sewerage, which the municipality may have to decide on in the plan.
+@@ 1155
+Primary and lower secondary school, school premises, school transport and SFO (before- and after-school care)
+@@ 1156
+Ask for this year's information on the learning environment, the results and completion. The municipal council shall receive it at least once a year.
+@@ 1157
+The municipality may issue regulations on school catchment areas, and shall then attach particular weight to which school is nearest to the home.
+@@ 1158
+The municipality issues regulations on SFO (before- and after-school care) and may require the parents to cover the costs, but not for the free hours to which the youngest are entitled.
+@@ 1159
+The municipal council itself adopts the annual budget, and thus how much the school receives.
+@@ 1160
+Let teachers and staff spend less time on plans, reports and messages. Try AI, for example, to make drafts that the teacher corrects, and spend the time on pupils who need intensive teaching.
+@@ 1161
+Pupils who are at risk of falling behind in the lowest years shall quickly receive help. More teacher time makes this easier.
+@@ 1162
+The measure can be tried at one school first, and the schools in any case assess every year whether the way they work is effective.
+@@ 1163
+Training and introduction cost time before they save time, and the tools must process pupils' data safely. The municipality shall have internal control that ensures that the rules are followed.
+@@ 1164
+A tool cannot take over the teacher's responsibility for following the pupil's development.
+@@ 1165
+Proposal from AI (Claude Opus 5.6, 27.12.2026). Not validated.
+@@ 1166
+Share professionals with neighbouring municipalities, for example for quality work, early help in reading and arithmetic, or remote teaching in subjects for which you lack teachers.
+@@ 1167
+Small municipalities can gain access to expertise they are not able to have alone. The municipality shall have expertise in school matters in its administration.
+@@ 1168
+Parts of the teaching may be given as remote teaching when there are good reasons and it is safe and sound.

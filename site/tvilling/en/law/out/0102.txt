@@ -1,0 +1,314 @@
+@@ 0 § 467
+# Average adjusters
+Only a person who has passed an examination documenting the necessary knowledge of Norwegian and foreign law and of foreign languages may be appointed as an average adjuster. The person concerned should as a rule also have a professional law degree (cand.jur.).
+The King may issue regulations on the knowledge required under the first paragraph and on which examinations are considered to satisfy the conditions. The King may also issue regulations providing that, in addition to such an examination, practical experience may be required of an average adjuster.
+Without the consent of the ministry concerned, an average adjuster may not hold any permanent salaried public position or practise as an advocate or, for his or her own account or as an intermediary, carry on activity in the shipping or marine insurance industry, or be a board member of or hold a permanent position in such an enterprise. The rules in chapter 6 of the Courts of Justice Act apply correspondingly to average adjusters.
+The average adjuster shall make an affirmation under the rules in § 141 of the Courts of Justice Act that he or she will adjust averages in accordance with law and justice, and in every respect conscientiously fulfil his or her duties as an average adjuster.
+The King may issue further provisions on the activities of average adjusters.
+@@ 1 § 471
+# Duty to remove wrecks and present evidence of insurance
+If another Convention State has, in accordance with the rules of the Wreck Removal Convention, determined that a wreck of a Norwegian ship located in the Convention area of that State constitutes a hazard, the registered owner shall remove the wreck. The registered owner or another interested party shall in addition present evidence of insurance or other financial security under § 210 d to the competent authority in that State.
+§ 210 h third paragraph first sentence and fourth paragraph apply correspondingly, cf. also § 210.
+@@ 2 § 472
+# Scope
+The provisions in section II apply, unless otherwise provided by the individual provision, to marine accidents involving:
+a. Norwegian ships, including fishing vessels and recreational craft,
+b. foreign ships when the accident occurs within the realm, or outside the realm when the flag State consents or Norwegian jurisdiction may be exercised under international law.
+For marine accidents involving ro-ro ferries and high-speed passenger craft operating in scheduled service to or from a port in an EEA State, section II applies when the accident occurs outside Norwegian maritime territory if Norway was the last EEA State the ship visited before the accident.
+The provisions in section II do not apply to marine accidents involving only military vessels.
+@@ 3 § 472a
+# Definitions
+In this Act, serious accident means an accident involving fire, explosion, collision or the like, extreme weather or ice conditions, cracks or defects in the hull, etc., which leads to:
+1. engine stoppage, considerable damage to the accommodation, considerable structural damage, including penetration of water into the hull, so that the ship is not capable of continuing the voyage, or
+2. pollution, or
+3. a breakdown which makes it necessary to tow the ship or obtain assistance from shore.
+In this Act, high-speed passenger craft means a high-speed craft as defined in regulation X/1 of the SOLAS Convention of 1974 as subsequently amended, and which can carry more than twelve passengers.
+In this Act, ro-ro ferry means a seagoing passenger ship which is equipped with arrangements making it possible to drive road or rail vehicles on to and off the ship, and which can carry more than twelve passengers.
+In this Act, marine accident means that, in the operation of ships, an event occurs in which:
+1. someone dies or considerable injury to a person is caused,
+2. the ship has been lost or must be presumed to have been lost, or the ship has been abandoned,
+3. considerable damage to the ship occurs,
+4. the ship has run aground or been involved in a collision or event which results in the ship no longer being operational, or
+5. considerable damage to the environment, or danger to the environment, occurs as a result of damage to the ship.
+In this Act, very serious marine accident means a marine accident which entails that the ship has been lost, someone has died or considerable damage has been caused to the environment, or that there has been an immediate danger of any of this involving a passenger ship.
+Damage to ships, persons or the environment which has been caused intentionally shall not be regarded as a marine accident or a very serious marine accident.
+@@ 4 § 473
+# The investigating authority
+Investigation of marine accidents shall be carried out by the authority the King decides.
+The investigating authority shall clarify the course of events and causal factors, examine matters of significance for preventing marine accidents and improving safety at sea, and issue and publish a report with its recommendations, if any, when the investigation has been concluded. The investigating authority shall not assess blame and liability under civil law or criminal law.
+– – –
+The King may decide that investigations of purely occupational accidents on board ships which have caused death or considerable injury to a person shall be assigned to a different body as investigating authority than the body which is otherwise the investigating authority pursuant to the first paragraph.
+@@ 5 § 474
+# Right of substantially interested States to participate in the investigations
+The investigating authority shall give substantially interested foreign States the right to participate in the investigations.
+Substantially interested State means a State:
+a. in which the ship is registered,
+b. within whose maritime territory the accident occurred,
+c. in which the environment or property has been seriously damaged or exposed to danger of serious damage,
+d. which has nationals who have died or been considerably injured as a result of the marine accident,
+e. which has information that may be of central significance for the investigation, or
+f. which in some other way has a substantial interest in the investigation.
+@@ 6 § 475
+# Duty to notify
+The master, the person responsible for operation or the shipping company shall immediately notify the authority the King decides of a marine accident.
+The duty to notify under the first paragraph also applies to any person who witnesses a marine accident or who becomes aware of wreckage or other circumstances giving reason to fear that a marine accident has occurred, unless in the circumstances the person concerned has reason to assume that such notification is unnecessary.
+If a Norwegian ship has been involved in an event which has caused a wreck in the Convention area of another State that is party to the Wreck Removal Convention, the master or the person responsible for the operation of the ship shall in addition immediately notify that State of the event. § 210 h third paragraph first sentence and fourth paragraph apply correspondingly, cf. also § 210.
+@@ 7 § 475a
+# Duty to secure evidence
+Any person involved in a marine accident shall, as soon as circumstances permit, collect and preserve all evidence that may be necessary for the safety investigation, including:
+a. preserving all information from nautical charts, ship's logbooks, electronic and magnetic recordings and video tapes, including information from voyage data recorders (VDR) and other electronic devices, in the period before, during and after the accident,
+b. ensuring that such information is not overwritten or altered in any other way,
+c. preventing interference from other equipment which may be of significance for the safety investigation or the accident.
+The duty to collect and preserve evidence under the first paragraph ceases when the safety investigation has been concluded.
+@@ 8 § 476
+# Initiation of an investigation
+When the investigating authority has received notification of a marine accident, it shall immediately decide whether it is to carry out investigations of the accident, and shall in that case initiate the investigations as soon as possible and no later than two months after the accident took place. The investigation shall be brought to a conclusion without undue delay. The investigating authority itself decides the scope of the investigation and how it is to be carried out.
+Investigations shall be initiated after very serious marine accidents in the following cases:
+a. when a Norwegian ship is involved, regardless of where the accident occurs,
+b. when it is a foreign ship that has suffered the accident, and the accident occurs within the realm,
+c. when the accident affects substantial Norwegian interests, irrespective of the flag of the ship and where the accident took place.
+A very serious marine accident involving a fishing vessel of less than 15 metres where the ship has been lost, but without anyone having died, is not covered by letters a to c.
+The investigating authority shall make a preliminary assessment in order to decide whether an investigation is to be initiated in the case of serious accidents.
+Marine accidents involving recreational craft are not covered by the second and third paragraphs.
+For marine accidents other than those covered by the second paragraph, the investigating authority itself decides whether it will carry out investigations. In making the decision, weight shall be given to the need to clarify the circumstances concerning the marine accident, how serious the accident is, what type of vessel and cargo is involved, what contribution the investigations can make to the work on safety at sea, the expected use of resources in an investigation, whether necessary investigations can be carried out in another way, and whether a substantially interested State considers that investigations should take place. Substantially interested States should if possible be given the opportunity to comment on whether the accident should be investigated. Weight shall also be given to the consideration that the number of investigations should generally be of such an extent that it can provide satisfactory basic material for the general work on safety at sea.
+The investigating authority may, irrespective of any previous decision, decide to investigate circumstances concerning one or more marine accidents.
+The decisions of the investigating authority under this section may not be appealed.
+The investigations shall follow the guidelines laid down pursuant to Regulation 1406/2002/EC Article 2 letter e. The investigating authority may depart from the guidelines when this is necessary to fulfil the purpose of the investigation.
+@@ 9 § 477
+# Duty to provide information, etc.
+Every person is obliged, on request and notwithstanding any duty of confidentiality, to give the investigating authority the information that person possesses on matters which may be of significance for the investigation of a marine accident, and to hand over documents and other items which may contribute to clarifying the facts. Any person who gives a statement to the investigating authority has the right to be assisted by an advocate or other representative.
+The master or the shipping company shall present a transcript of what the ship's books contain about the marine accident, and provide information on the ship's crew, who is assumed to be able to provide information on the marine accident and which persons and undertakings are affected by it, and shall on request give a comprehensive written account of the marine accident.
+Statements as mentioned in the first and second paragraphs may not be made available for purposes other than the safety investigation. This also applies to information which reveals the identity of persons who have given statements, and information of a particularly sensitive or private nature about persons who have been involved in the accident. Information that has emerged during the statements may not be used as evidence against the person who gave the statement in a subsequent criminal case against that person.
+@@ 10 § 478
+# Prohibition on removing wreckage, etc.
+Ships that have been wrecked, wreckage, and other items from the ship may not be removed or touched without the consent of the investigating authority or the police, unless this is necessary to avert danger to persons, property or the environment or to prevent something that may be of significance for the investigation from being destroyed or disappearing.
+@@ 11 § 479
+# Measures to obtain information
+The investigating authority has the right to use private land and may demand to examine and take possession of ships that have been wrecked, wreckage, documents and other things to the extent it needs to do so in order to perform its task. It may order a medical examination under the rules in § 145. If necessary, the authority may demand assistance from the police.
+Witness statements and other information are obtained to such extent and in such manner as the investigating authority itself finds appropriate.
+@@ 12 § 480
+# Duty of confidentiality
+Any person who performs services or work for the investigating authority has a duty of confidentiality under the Public Administration Act concerning what they learn in the performance of their work. When confidential information is received from someone who under Norwegian law has a stricter duty of confidentiality than that which follows from the Public Administration Act, a correspondingly strict duty of confidentiality shall apply to persons mentioned in the first sentence, unless weighty public interests indicate that it should be possible to pass on the information or the information is necessary to explain the causes of the accident.
+@@ 13 § 481
+# Securing of evidence
+The investigating authority may demand the securing of evidence outside legal proceedings under the rules in § 28-3 third paragraph and § 28-4 of the Dispute Act. A request for the securing of evidence is submitted to the district court where those who are to be examined live or are staying or where the ship is to be examined. A request may also be submitted to the district court for a port at which the ship arrives, or the district court for a port where the crew is staying.
+In the case of marine accidents involving ships whose home is in Denmark, Finland or Sweden, the authorities of the country concerned may demand the taking of evidence under the rules in the first paragraph. If an accident as mentioned in the first sentence has occurred abroad, evidence may be taken before a Norwegian consular court under the rules in § 50 of the Courts of Justice Act.
+For the master, the shipowner, injured parties and others affected, the general conditions of the Dispute Act for securing evidence outside legal proceedings apply. The taking of evidence abroad may be carried out before a Norwegian consular court under the rules in § 50 of the Courts of Justice Act.
+In Denmark, Finland and Sweden, a maritime inquiry for a Norwegian ship is held before the court that is competent under the legislation there.
+@@ 14 § 482
+# International investigations
+When the investigating authority has received notification of a marine accident involving a substantially interested State, it shall as quickly as possible notify the authorities of the State concerned.
+If the investigating authority is to investigate a marine accident that has occurred outside the realm, parts of the investigation may be carried out in cooperation with a Norwegian foreign service mission. The investigating authority may also request assistance from a foreign investigating authority.
+In investigations involving a substantially interested State, the investigating authority shall cooperate with the State concerned. The investigating authority shall as quickly as possible agree with the investigating authority of the substantially interested State on who is to have the main responsibility for the investigation, and how the investigation is to be carried out. The investigating authority may leave investigations, including investigations covered by § 476 second paragraph, to the substantially interested State. The investigating authority may participate in investigations of marine accidents outside the realm which are carried out by a foreign investigating authority. In investigations within the territory of a foreign State, the provisions in section II apply only as far as the competence of Norwegian authorities extends under international law, and as far as the legislation of the coastal State does not prevent it.
+When a ro-ro ferry or a high-speed passenger craft is involved in a marine accident, the investigation shall be opened by the EEA State within whose maritime territory or internal waters the accident or event occurs. If the accident occurs in waters other than the maritime territory or internal waters, the investigation shall be opened by the Member State the ship last visited. That State shall have the main responsibility for the safety investigation and the coordination with other substantially interested Member States until there is a joint agreement on which State is to have the main responsibility for the investigation.
+The investigating authority of a substantially interested State within the EEA shall be given access to the same evidence and statements under § 477 as the investigating authority itself. The investigating authority shall take account of the views of such a State in the investigation.
+@@ 15 § 483
+# Expert assistance, etc.
+The investigating authority may use expert assistance in carrying out the investigation, and may also request assistance from the police and other authorities.
+@@ 16 § 484
+# Rights of those whom the case concerns
+When the investigating authority decides to initiate an investigation, it shall as far as possible notify the owner of the ship, the shipping company, the master, users and insurers of the ship and others whom the case concerns of this. Such notification shall be given as soon as possible, and shall provide information on the rights under the second paragraph of this section and under § 485 second paragraph.
+Before the investigation is concluded, those mentioned in the first paragraph shall be given the opportunity to present information and views on the marine accident and its causal factors. They should also be given the opportunity to be present during the investigations and have the right to acquaint themselves with the documents, to the extent the investigating authority finds that this can take place without hindrance to the investigation. The second sentence applies subject to the limitations that follow from the duty of confidentiality, cf. § 480.
+@@ 17 § 485
+# Investigation report
+The investigating authority shall prepare a report which gives an account of the course of events and contains the investigating authority's statement on the causes. The report shall also contain the investigating authority's recommendations, if any, on measures that should be taken or considered with a view to preventing similar marine accidents in the future.
+Before the investigating authority finalises the report, a draft report shall on request be submitted to those mentioned in § 484 first paragraph, and to substantially interested States, with a reasonable time limit for the party concerned to make a statement, unless special circumstances indicate that this should not be done. The right under the first sentence applies only to those parts of the draft report on which the party concerned, because of its connection with the case or the investigations, is particularly qualified to comment.
+The investigating authority's draft report is not public.
+The investigating authority may prepare a simplified report for marine accidents other than those mentioned in § 476 second paragraph, if the result of the investigation will not be able to contribute to preventing future accidents and events.
+The report shall be made available within 12 months after the accident occurred. If this is not possible, the investigating authority shall publish a preliminary report within 12 months.
+The investigating authority shall send the report to the EFTA Surveillance Authority (ESA) and report accidents and events at sea to the European database for marine accidents.
+The decisions of the investigating authority under this section may not be appealed.
+@@ 18 § 486
+# Treatment of seafarers who have been involved in a marine accident
+In the investigation of marine accidents, account shall be taken of guidelines laid down by the UN's maritime organisation (IMO) on the treatment of seafarers who have been involved in a marine accident.
+@@ 19 § 486a
+# Regulations
+The King may issue supplementary regulations to chapter 18 section II.
+@@ 20 § 487
+# Purpose, etc.
+A maritime appraisal shall be held when requested by the shipowner or a charterer, cargo owner, insurer or other interested party. The court shall, to the extent requested,
+1. issue a statement on the condition of the ship and the cargo and on the nature, extent and causes of any damage;
+2. carry out a valuation of the ship and cargo;
+3. issue a statement on whether the ship can be repaired where it is located, or at a place to which it can be moved;
+4. make an assessment of the foreseeable costs of moving and repairing the ship, and of the presumed value of the ship in repaired condition.
+The appraisal may be relied on as evidence in legal proceedings, but is not binding.
+@@ 21 § 488
+# Composition of the court, etc.
+The number of appraisal members is two. If the presiding judge finds it desirable, the number shall be four.
+The appraisal members are as far as possible given one day's notice.
+In special cases, the presiding judge may refrain from taking part in the appraisal and leave it to the appraisal members to hold it alone, with subsequent confirmation in a court sitting.
+@@ 22 § 489
+# Scheduling and notification
+The appraisal is held as soon as possible after the petition has been received. The appraisal court notifies the applicant and the master and as far as possible the shipowner, as well as charterers, cargo owners, insurers and other interested parties, of the scheduling. If there are reasonable grounds for suspicion that the rules on seaworthiness or safety at sea have been contravened, the chief of police concerned shall also be notified. The appraisal may be held even if someone who has been or should have been notified does not appear.
+@@ 23 § 490
+# Examination, documentation, inspection
+The appraisal members have the right to put questions to the persons who are examined.
+Statements given during the appraisal shall be documented in so far as a party or other interested person in attendance demands it, or the court assumes that the statements are of significance for the assessment of the cause or extent of damage or of the question of liability, or the court otherwise finds reason to do so. The documentation is carried out under the rules in § 13-9 first paragraph of the Dispute Act.
+To the extent that it is justifiable and not incompatible with the presiding judge's participation in the appraisal decision, the presiding judge may leave the detailed inspection to the appraisal members alone, if it would require a disproportionately long time for the presiding judge to participate fully in the entire inspection work.
+@@ 24 § 491
+# Legal remedies
+There is no right to a reappraisal, appeal or reopening.
+If, after an appraisal has been held, new information emerges which is assumed to be of substantial significance, a new appraisal may be held at the request of someone mentioned in § 487.
+@@ 25 § 492
+# Reference to the Appraisal Act
+The appraisal is otherwise held under the rules in the Appraisal Act, in so far as nothing else follows from the provisions given here.
+@@ 26 § 493
+# Supplementary regulations
+The King may issue further regulations to supplement and implement the rules in this chapter.
+@@ 27 § 501
+# Limitation periods
+The limitation period for the following claims is:
+1. for a claim for a salvage reward and special compensation, two years from the day the salvage operation was concluded;
+2. for a claim for a share of a salvage reward or special compensation under § 451 second paragraph, one year from the day notification was sent under § 451 fourth paragraph;
+3. for a claim for compensation for damage caused by collision, two years from the day the damage was caused;
+4. for a claim for compensation because a passenger has died or been injured, two years from the day the passenger should have gone ashore or went ashore; if the death took place after disembarkation, the period is two years from the day of death, but not more than three years from the disembarkation;
+5. for a claim for compensation for loss of or damage to luggage, two years from the disembarkation, or from the day the disembarkation should have taken place if that is later;
+6. for a claim for compensation for delay in the carriage of a passenger or luggage or in the delivery of luggage, two years from the day the passenger went ashore or the luggage was brought ashore or delivered;
+7. for a claim for compensation for loss of or damage to or in connection with goods or for incorrect or incomplete information in a bill of lading, one year from the day the goods should have been delivered or were delivered;
+8. for a claim for compensation for loss because cargo has been delivered without presentation of a bill of lading or to the wrong person, one year from the day the goods should have been delivered, or from the day they were delivered if this takes place at a later time;
+9. for a claim for cover of damage, loss or costs in general average, one year from the day the ship came to port after the casualty, or from the day the casualty took place if the ship has been lost;
+10. for a claim for contribution in general average, one year from the date of the average statement;
+11. for a claim against a person who has become personally liable under § 53 second paragraph or § 63 second paragraph or under § 11-16 second paragraph of the Enforcement Act, the same period as applies to the maritime lien.
+For recourse claims arising from a claim as mentioned in the first paragraph nos. 7 and 8, the limitation period is one year calculated from the day the claim was paid or legal action concerning it was brought. The same period applies to recourse claims arising from a claim as mentioned in the first paragraph no. 3, provided nevertheless that in the case of recourse arising from a personal injury claim, the period for the recourse claim is always calculated from the day the claim for compensation was paid.
+@@ 28 § 502
+# Reference to general limitation rules, etc.
+Otherwise, the general rules on limitation of claims, cf. Act of 18 May 1979 no. 18 on the limitation of claims, apply.
+Legal action concerning a claim as mentioned in § 501 first paragraph no. 4, 5 or 6 may nevertheless not be brought later than three years from the disembarkation, or from the day the disembarkation should have taken place if that is later.
+If general average is to be settled in Norway, the limitation period for a claim as mentioned in § 501 first paragraph no. 9 may be interrupted by notification of the claim to the average adjuster carrying out the settlement. If an average adjustment has not yet been requested, notification may be made to one of the Norwegian average adjusters.
+@@ 29 § 503
+# Limitation under chapter 10
+Claims for compensation for pollution damage as mentioned in §§ 183, 191, 207 or 208, or for compensation from the International Oil Pollution Compensation Fund (1992), lapse unless legal action has been brought within 3 years from the day the damage, loss or expenses arose. Claims may in no case be brought when 6 years have passed since the event giving rise to liability. If the damage, loss or expenses arose through a series of events with the same origin, the 6-year period is calculated from the first event.
+Limitation of claims against the International Oil Pollution Compensation Fund (1992) may, besides by legal action, also be interrupted by third-party notice to the Fund in accordance with § 204 fourth paragraph.
+Claims against the International Supplementary Fund (2003) lapse when claims for compensation from the International Oil Pollution Compensation Fund (1992) lapse under the first paragraph. Claims made against the International Oil Pollution Compensation Fund (1992) are also regarded as having been made against the International Supplementary Fund (2003).
+@@ 30 § 503a
+# Limitation under chapter 10 a
+Claims for cover of costs of locating, marking and removing wrecks under the rules in chapter 10 a lapse unless legal action has been brought within three years from the day the competent authority, in accordance with the rules of the Wreck Removal Convention, determined that the wreck constituted a hazard.
+Claims may in no case be brought later than six years from the day of the marine accident that caused the wreck. If the marine accident consisted of a series of events, the period shall run from the day of the first event.
+@@ 31 § 503b
+# Limitation under chapter 11
+@@ 32 § 504
+# Choice of law
+Questions of limitation are decided under Norwegian law in all cases where legal action concerning a claim as mentioned in § 501 is brought in this realm.
+@@ 33 § 505
+# Definition of SDR
+In this Act, SDR means the special drawing right as determined by the International Monetary Fund. It shall be converted into Norwegian currency according to the value of the krone expressed in SDR on the day payment takes place or a limitation fund is established under chapter 9 or 10.
+@@ 34 § 506
+# Penalties
+A penalty of fines or imprisonment for up to 6 months applies to any person who intentionally or through gross negligence, in a material way,
+a. contravenes § 9 on call signs and marking or regulations issued pursuant to the provision
+b. contravenes provisions in chapter 2 on registration or regulations issued pursuant to the chapter.
+c. without authorisation flies a Norwegian flag or in any other way passes the ship off as Norwegian, or in Norwegian waters without authorisation flies any flag or in any other way passes the ship off as having a nationality other than its real one.
+A penalty of fines or imprisonment for up to 1 year applies to a master or officer of the watch who contravenes the duty in § 135 first or second paragraph to initiate all necessary measures in the event of distress at sea or other danger and not without special reason to leave or abandon the ship as long as there are reasonable prospects of saving it, unless there is considerable danger to that person's own life.
+A penalty of fines or imprisonment for up to 6 months applies to others who have their work on board if, without special reason and without the permission of the master, they leave the ship in distress at sea or other danger as long as the master is on board.
+A penalty of fines or imprisonment for up to 3 years applies to a master or officer of the watch who intentionally or through gross negligence contravenes the duty in § 164 first sentence to give necessary help when this can be done without particular danger to their own ship or persons on board it, but up to 6 years if the omission has resulted in death or considerable harm to body or health.
+A penalty of fines or imprisonment for up to 6 months applies to any person who intentionally or through gross negligence contravenes the duty in §§ 186, 197 or 210 d, or regulations issued pursuant to the provisions, to have insurance or other security as well as valid certificates.
+A penalty of fines or imprisonment for up to 3 months applies to any person who fails to fulfil the duty to notify in § 475 first paragraph or regulations issued pursuant to the provision. The same penalty applies to any person who in a material way fails to present documentation in accordance with § 477 second paragraph, or to comply with demands from the investigating authority under § 479 first paragraph, or who removes objects contrary to § 478.
+In assessing whether a contravention of the first paragraph is material, particular weight shall be given to the extent and effects of the contravention and the degree of culpability shown.
+@@ 35 § 507
+# Drilling platforms and similar mobile units
+Drilling platforms and similar mobile units which are not to be regarded as ships and which are to be used for exploration for or exploitation, storage or transport of subsea natural resources or to assist such activity are regarded as Norwegian when they are owned by someone mentioned in § 4 first paragraph, and they have not been entered in the register of another country. The owner shall report the ship for entry in the ship register in accordance with the rules in § 12, which apply as far as appropriate. The rules in § 5, § 7, § 8 and § 9 also apply correspondingly as far as appropriate to these units. The Ministry may in special cases make exceptions from the duty to register.
+The units are regarded as ships and their operation as shipping activity in relation to the rules in chapters 2, 3, 4, 5, 6, 7, 8, 9, 16, 18, 19 and 20, with the following special provisions and exceptions:
+1. What is provided concerning the master and the chief officer applies correspondingly to the person who has the highest authority on board the unit, and to that person's permanent deputy.
+2. Regardless of the size of the unit, the limit of liability under § 175 no. 2 shall be 36 million SDR and the limits of liability under § 175 no. 3 and § 175a 60 million SDR.
+3. A maritime lien under § 51 does not attach to claims for compensation for pollution damage arising in connection with activity as mentioned in this section.
+4. The rules in § 45 do not apply.
+5. Investigations may be carried out under the rules in chapter 18 section II if no other provision on investigations has been made in or pursuant to an Act.
+Mobile platforms which are regarded as Norwegian under the first paragraph are nevertheless not regarded as Norwegian as long as they are bareboat registered in another State under § 40 b.
+Mobile platforms which have been entered in the ship register of another country are nevertheless regarded as Norwegian if they are bareboat registered in a Norwegian ship register under § 40.
+@@ 36 § 511
+# Commencement. Repeal of the Maritime Act of 1893
+The Act enters into force from the time the King decides. The individual parts of the Act may be brought into force at different times.
+From the time the Act enters into force, Act of 20 July 1893 no. 1 on maritime matters is repealed.
+@@ 37 § 512
+# Transitional provisions
+Regulations issued pursuant to Act of 20 July 1893 no. 1 on maritime matters also apply after this Act has entered into force.
+– – –
+@@ 38 § sjøl1-a1
+# Purpose
+1. This Regulation lays down the Community regime relating to liability and insurance for the carriage of passengers by sea as set out in the relevant provisions of:
+a. the Athens Convention of 1974 relating to the Carriage of Passengers and their Luggage by Sea, as amended by the Protocol of 2002 (the "Athens Convention") and set out in Annex I; and
+b. the IMO Reservation and Guidelines for Implementation of the Athens Convention, adopted by the Legal Committee of the IMO on 19 October 2006 (the IMO Guidelines), as set out in Annex II.
+2. This Regulation furthermore extends the application of those provisions to include also the carriage of passengers by sea within a single Member State on board ships of Classes A and B under Article 4 of Directive 98/18/EC, and lays down certain supplementary requirements.
+3. No later than 30 June 2013, the Commission shall, if necessary, present a legislative proposal in order, among other things, to extend the scope of this Regulation to include ships of Classes C and D under Article 4 of Directive 98/18/EC.
+@@ 39 § sjøl1-a2
+# Scope
+This Regulation applies to international carriage as defined in no. 9 of Article 1 of the Athens Convention, and to carriage by sea within a single Member State on board ships of Classes A and B under Article 4 of Directive 98/18/EC, if:
+a. the ship is flying the flag of a Member State or is registered in a Member State,
+b. the contract of carriage has been made in a Member State, or
+c. the place of departure or destination, according to the contract of carriage, is in a Member State.
+The Member States may apply this Regulation to all forms of carriage by sea within a single Member State.
+@@ 40 § sjøl1-a3
+# Liability and insurance
+1. The liability regime in respect of passengers, their luggage and vehicles and the rules on insurance or other financial security shall be governed by this Regulation and by Articles 1 and 1a, Article 2 no. 2, Articles 3-16 and Articles 18, 20 and 21 of the Athens Convention as set out in Annex I and the provisions of the IMO Guidelines as set out in Annex II.
+2. The IMO Guidelines set out in Annex II are binding.
+@@ 41 § sjøl1-a4
+# Compensation in respect of mobility equipment or other specific equipment
+In the event of loss of or damage to mobility equipment or other specific equipment used by persons with reduced mobility, the liability of the carrier shall be governed by the provisions of Article 3 no. 3 of the Athens Convention. The compensation shall correspond to the replacement value of the equipment concerned or, where applicable, to the costs of repair.
+@@ 42 § sjøl1-a5
+# Global limitation of liability
+1. This Regulation does not alter the rights or obligations of the carrier or performing carrier under national legislation implementing the International Convention of 1976 on Limitation of Liability for Maritime Claims, as amended by the Protocol of 1996, including any future amendment to that Convention.
+If such national legislation does not apply, the liability of the carrier or performing carrier is governed solely by the provisions of Article 3 of this Regulation.
+2. In respect of claims in connection with the death of or personal injury to a passenger caused by one of the risks mentioned in no. 2.2 of the IMO Guidelines, the liability of the carrier and the performing carrier may be limited in accordance with the provisions mentioned in no. 1 of this Article.
+@@ 43 § sjøl1-a6
+# Advance payment
+1. If the death of or personal injury to a passenger is caused by a marine accident, the carrier who actually performed the whole or a part of the carriage when the marine accident took place shall make an advance payment to cover the immediate economic needs, proportionate to the extent of the damage caused, within 15 days after the person entitled to compensation has been identified. In the event of death, this advance payment shall be at least 21,000 euros.
+This provision also applies if the carrier is established in the Community.
+2. An advance payment does not constitute recognition of liability and may be offset against any subsequent amount of compensation paid on the basis of this Regulation. The advance payment shall not be repaid except in the cases covered by Article 3 no. 1 or Article 6 of the Athens Convention or Appendix A to the IMO Guidelines, or if the person who has received the advance payment is not the person entitled to compensation.
+@@ 44 § sjøl1-a7
+# Information to passengers
+Without prejudice to the obligations of tour operators under Council Directive 90/314/EEC of 13 June 1990 on package travel, package holidays and package tours, the carrier and/or performing carrier shall ensure that passengers are given adequate and comprehensible information regarding their rights under this Regulation.
+When the contract of carriage has been made in a Member State, that information shall be provided at all points of sale, including in the case of sale by telephone and the Internet. If the place of departure is in a Member State, that information shall be provided before departure. In all other cases, the information shall be provided on departure. To the extent that the information required under this Article has been provided by either the carrier or the performing carrier, the other shall not be obliged to provide it. The information shall be provided in the most appropriate manner.
+For the purpose of fulfilling the information requirement under this Article, the carrier or performing carrier shall give passengers at least the information contained in the summary of the provisions of this Regulation which has been prepared by the Commission and made public.
+@@ 45 § sjøl1-a8
+# Reporting
+No later than three years after this Regulation enters into force, the Commission shall prepare a report on the application of this Regulation, which shall, among other things, take account of economic developments and developments in international forums.
+The report may be accompanied by a proposal for amendment of this Regulation or by a proposal which the Community may submit in relevant international forums.
+@@ 46 § sjøl1-a9
+# Amendments
+1. Measures which are designed to amend non-essential provisions of this Regulation, and which concern the incorporation of amendments to the limits set out in Article 3 no. 1, Article 4a no. 1, Article 7 no. 1 and Article 8 of the Athens Convention, in order to take account of decisions made under Article 23 of that Convention, as well as corresponding updates of Annex I to this Regulation, shall be adopted in accordance with the regulatory procedure with scrutiny mentioned in Article 10 no. 2 of this Regulation.
+Taking into account the consequences for fares and the ability of the market to obtain insurance cover at affordable prices at the level required, and against the background of the political wish to strengthen passengers' rights as well as certain seasonal transport services by sea, the Commission shall, on the basis of a suitable impact assessment, no later than 31 December 2016 adopt measures relating to the limits set out in Annex I for ships of Class B under Article 4 of Directive 98/18/EC. These measures, which are to amend non-essential provisions of this Regulation, shall be adopted in accordance with the regulatory procedure with scrutiny mentioned in Article 10 no. 2 of this Regulation.
+2. Measures which are designed to amend non-essential provisions of this Regulation, and which concern the incorporation of amendments to the provisions of the IMO Guidelines as set out in Annex II, shall be adopted in accordance with the regulatory procedure with scrutiny mentioned in Article 10 no. 2.
+@@ 47 § sjøl1-a10
+# Committee procedure
+1. The Commission shall be assisted by the Committee on Safe Seas and the Prevention of Pollution from Ships (COSS), established by Article 3 of Regulation (EC) No 2099/2002 of the European Parliament and of the Council.
+2. Where reference is made to this number, Article 5a nos. 1-4 and Article 7 of Decision 1999/468/EC apply, having regard to the provisions of Article 8 of the Decision.
+@@ 48 § sjøl1-a11
+# Transitional provisions
+1. In respect of carriage by sea within a single Member State on board ships of Class A under Article 4 of Directive 98/18/EC, the Member States may choose to defer the implementation of this Regulation until four years after the day on which it becomes applicable.
+2. In respect of carriage by sea within a single Member State on board ships of Class C under Article 4 of Directive 98/18/EC, the Member States may choose to defer the implementation of this Regulation until 31 December 2018.
+@@ 49 § sjøl1-a12
+# Commencement
+This Regulation enters into force on the day after it has been published in the Official Journal of the European Union.
+It applies from the day the Athens Convention enters into force for the Community, and under no circumstances later than 31 December 2012.
+This Regulation is binding in its entirety and directly applicable in all Member States.
+Done at Strasbourg, 23 April 2009.
+@@ 50 § sjøl1-a1
+# Definitions
+In this Convention:
+1. a. "carrier" means a person who concludes a contract of carriage, or on whose behalf such a contract has been concluded, whether the carriage is actually performed by that person or by a performing carrier,
+b. "performing carrier" means a person other than the carrier, who owns, charters or operates a ship, and who actually performs the whole or a part of the carriage, and
+c. "carrier who actually performs the whole or a part of the carriage" means the performing carrier or the carrier itself if the latter actually performs the carriage,
+2. "contract of carriage" means a contract for the carriage by sea of a passenger or of a passenger and his or her luggage which is concluded by or on behalf of a carrier,
+3. "ship" means only seagoing vessels, but not air-cushion vehicles,
+4. "passenger" means any person who is carried by a ship:
+a. on the basis of a contract of carriage, or
+b. in order, with the consent of the carrier, to accompany a vehicle or live animals covered by a contract for the carriage of goods which is not affected by this Convention,
+5. "luggage" means any article or any vehicle carried by the carrier on the basis of a contract of carriage, except for:
+a. articles and vehicles carried on the basis of a charter party, a bill of lading or another contract primarily concerned with the carriage of goods, and
+b. live animals,
+6. "cabin luggage" means luggage which the passenger has in his or her cabin or otherwise in his or her possession, custody or control. Except for the application of no. 8 of this Article and Article 8, cabin luggage also includes luggage which the passenger has in or on his or her vehicle,
+7. "loss of or damage to luggage" includes pecuniary loss resulting from the luggage not having been delivered to the passenger within a reasonable time after the arrival of the ship on which the luggage has been or should have been carried, but does not include delays resulting from labour disputes,
+8. "carriage" covers the following periods:
+a. With regard to the passenger and his or her cabin luggage, the period during which the passenger and/or his or her cabin luggage is on board the ship, or in the course of embarkation or disembarkation, and the period during which the passenger and his or her cabin luggage are carried by sea from land to the ship or vice versa, if this carriage is included in the fare, or if the vessel used for this carriage has been put at the disposal of the passenger by the carrier. With regard to the passenger, the carriage does not include the period during which the passenger is in a marine terminal or station or on a quay or in or on any other port installation,
+b. with regard to cabin luggage, also the period during which the passenger is in a marine terminal or station or on a quay or in or on any other port installation, if the luggage has been taken over by the carrier or one of its servants or agents and has not been delivered to the passenger,
+c. with regard to other luggage which is not cabin luggage, the period from the time it is taken over by the carrier or one of its servants or agents on shore or on board, until it is delivered by the carrier or one of its servants or agents,
+9. "international carriage" means any carriage if, according to the contract of carriage, the place of departure and the place of destination are situated in two different States, or in the same State if, according to the contract of carriage or the scheduled itinerary, there is an intermediate port of call in another State,
+10. "Organization" means the International Maritime Organization,
+11. "Secretary-General" means the Secretary-General of the Organization.
+@@ 51 § sjøl1-a1a
+# Annex
+The annex to this Convention shall constitute an integral part of the Convention.
+@@ 52 § sjøl1-a2
+# Scope
+1. [...]
+2. Notwithstanding no. 1 of this Article, this Convention does not apply if the carriage concerned, under another international convention concerning other forms of carriage of passengers and their luggage, is subject to a liability regime under the provisions of the convention concerned, provided that those provisions are mandatory for carriage by sea.

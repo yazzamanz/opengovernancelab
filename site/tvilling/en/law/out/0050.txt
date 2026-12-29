@@ -1,0 +1,392 @@
+@@ 0 heading
+Part One: General part
+@@ 1 heading
+Common provisions
+@@ 2 heading
+Requirements for base maps, geospatial information, etc.
+@@ 3 heading
+Part Two: Planning part
+@@ 4 heading
+I. Introductory provisions
+@@ 5 heading
+Tasks and authority in planning
+@@ 6 heading
+General assessment requirements
+@@ 7 heading
+Participation in planning
+@@ 8 heading
+II. National planning tasks
+@@ 9 heading
+Central government planning guidelines and planning decisions
+@@ 10 heading
+III. Regional planning
+@@ 11 heading
+Regional planning strategy
+@@ 12 heading
+Regional plan and planning provision
+@@ 13 heading
+Intermunicipal planning cooperation
+@@ 14 heading
+IV. Municipal planning
+@@ 15 heading
+Municipal planning strategy
+@@ 16 heading
+Municipal master plan
+@@ 17 heading
+Zoning plan
+@@ 18 heading
+Chapter 12 A. Requirements for landowner financing of infrastructure, etc.
+@@ 19 heading
+Temporary prohibition of projects
+@@ 20 heading
+V. Impact assessments for projects and plans under other legislation
+@@ 21 heading
+Impact assessments for projects and plans under other legislation
+@@ 22 heading
+Part Three: Implementation
+@@ 23 heading
+Compulsory purchase at the owner's demand and compensation
+@@ 24 heading
+Expropriation
+@@ 25 heading
+Development agreements
+@@ 26 heading
+Duty to construct, and reimbursement of expenses for, roads, water supply and sewerage, etc.
+@@ 27 heading
+Exemption
+@@ 28 heading
+Part Four: Building applications part
+@@ 29 heading
+Duty to apply
+@@ 30 heading
+Requirements for the project
+@@ 31 heading
+Requirements for special projects
+@@ 32 heading
+Requirements for existing construction works and built-up properties
+@@ 33 heading
+Requirements for the content and processing of applications
+@@ 34 heading
+Central approval of undertakings
+@@ 35 heading
+Responsibility in building matters
+@@ 36 heading
+Quality assurance and control of the design and execution of projects
+@@ 37 heading
+Creation and alteration of property
+@@ 38 heading
+Connection to infrastructure
+@@ 39 heading
+Requirements for the building site and undeveloped land
+@@ 40 heading
+Part Five: Rules on enforcement and fees
+@@ 41 heading
+Follow-up of illegalities
+@@ 42 heading
+Fees and inspection of real property
+@@ 43 heading
+Part Six: Final provisions
+@@ 44 heading
+Commencement and transitional provisions
+@@ 45 heading
+Amendments to other legislation
+@@ 46 § 1-1
+# Purpose of the Act
+The Act shall promote sustainable development in the best interests of the individual, society and future generations.
+Planning under the Act shall help to coordinate central government, regional and municipal tasks and provide a basis for decisions on the use and protection of resources.
+The processing of building applications under the Act shall ensure that projects are in accordance with statutes, regulations and planning decisions. Each project shall be carried out in a proper manner.
+Planning and decisions shall ensure transparency, predictability and participation for all affected interests and authorities. Emphasis shall be placed on long-term solutions, and consequences for the environment and society shall be described.
+The principle of universal design shall be safeguarded in the planning and in the requirements for each building project. The same applies to consideration for the conditions in which children and young people grow up and the aesthetic design of the surroundings. For dwellings, the principle of universal design shall be safeguarded through requirements for accessibility.
+@@ 47 § 1-2
+# Scope of the Act
+Unless otherwise provided, the Act applies to the whole country, including watercourses.
+In sea areas, the Act applies out to one nautical mile outside the baselines.
+The King may decide that chapter 14 shall apply to specified projects outside one nautical mile outside the baselines.
+The King may decide that the Act shall apply in whole or in part to Svalbard.
+@@ 48 § 1-3
+# Projects exempted from the Act
+Pipelines at sea for the transport of petroleum are not covered by the Act.
+For installations for the transmission or transformation of electrical energy as mentioned in the Energy Act § 3-1 third paragraph, only chapters 2 and 14 and § 12 A-13 apply.
+@@ 49 § 1-4
+# Tasks of the planning and building authorities and duties of other authorities towards the planning and building authorities
+The planning and building authorities shall perform the tasks they have under this Act and associated regulations, including ensuring that the planning and building legislation is complied with in the municipality.
+The planning and building authorities shall cooperate with other public authorities that have an interest in matters under the Planning and Building Act and obtain opinions on questions that fall within the area of responsibility of the authority concerned.
+If anyone carrying out a public inspection finds circumstances that are contrary to provisions laid down in or pursuant to this Act, the person concerned shall report the matter to the planning and building authorities as soon as possible.
+@@ 50 § 1-5
+# Effects of plans
+The effect of an adopted plan under this Act on further planning, administration and decisions on activity, development and protection follows from the provisions for the individual types of plan, cf. §§ 6-3, 8-2, 8-5, 11-3, 11-6 and 12-4, with the limitation that follows from § 21-7 fifth paragraph.
+In the event of conflict, a new plan or a central government or regional planning provision takes precedence over an older plan or planning provision for the same area unless otherwise laid down in the new plan or the central government or regional planning provision.
+@@ 51 § 1-6
+# Projects
+Projects under the Act means the erection, demolition, alteration, including façade alterations, changed use and other works connected with buildings, structures and installations, as well as terrain interventions and the creation and alteration of property, cf. § 20-1 first paragraph letters a to n. Other activity and change of land use that will be contrary to land-use objectives, planning provisions and consideration zones are also regarded as projects.
+Projects covered by this Act may only be commenced if they are not contrary to the provisions of the Act and associated regulations, the land-use element of the municipal master plan and the zoning plan, cf. chapter 20 on the duty to apply and permits. This also applies if the project is exempt from the duty to apply under §§ 20-5 and 20-6.
+The second paragraph does not apply to projects covered by §§ 20-7 and 20-8 on objects requiring protection pursuant to the Security Act.
+@@ 52 § 1-7
+# Joint processing of planning and building matters
+An application for a general permit may accompany the zoning plan proposal and be processed together with the plan proposal, cf. §§ 12-15 and 21-4.
+@@ 53 § 1-8
+# Prohibition of projects, etc. along the sea and watercourses
+In the 100-metre belt along the sea and along watercourses, particular consideration shall be given to the natural and cultural environment, outdoor recreation, landscape and other public interests.
+Projects under § 1-6 first paragraph other than façade alterations may not be commenced closer to the sea than 100 metres from the shoreline measured in the horizontal plane at ordinary high water. This is nevertheless not an obstacle to the subdivision of land upon redemption of a built-up leased site under the Ground Lease Act.
+The prohibition under the second paragraph applies in so far as no other building limit has been laid down in the land-use element of the municipal master plan or the zoning plan, cf. §§ 11-9 no. 5 and 12-7 no. 2.
+The prohibition under the second paragraph does not apply where the municipality, in the land-use element of the municipal master plan, has permitted the erection of necessary buildings, minor installations and storage facilities that are to serve agriculture, reindeer husbandry, fishing, aquaculture or traffic at sea, cf. § 11-11 no. 4.
+For areas along watercourses that are of importance to nature, cultural environment and outdoor recreation interests, or to the capacity of the watercourse, the municipality shall, in the land-use element of the municipal master plan under § 11-11 no. 5, consider laying down a limit of up to 100 metres where certain specified projects, etc. shall not be permitted.
+@@ 54 § 1-9
+# Relationship to the Public Administration Act and appeals
+The Public Administration Act applies with the special provisions laid down in this Act.
+In the building matter, no appeal may be made concerning matters that have been decided in a binding zoning plan, by exemption or in earlier decisions in the building matter, and where the time limit for appeal against these decisions has expired. If it is found appropriate, the appeal may be considered on its merits instead of being dismissed.
+An affected central government body, including the Sámediggi (Sami Parliament), a regional body and a municipality may appeal against individual decisions under the Act if the decision directly affects the area of responsibility of the authority concerned. This nevertheless does not apply in planning matters where the authority concerned has been given the opportunity to raise an objection.
+Everyone has a right of access to documents under the Freedom of Information Act and the Environmental Information Act and is entitled, at the authority concerned, to acquaint themselves with alternative drafts of plans under this Act, including documents on which the draft plans are based, with the exceptions that follow from § 13 or §§ 20 to 26 of the Freedom of Information Act.
+The Ministry is the appeals body for individual decisions under this Act.
+@@ 55 § 2-1
+# Maps and geospatial information
+The municipality shall ensure that an updated public base map is available for the purposes dealt with in the Act. The State shall make national map data available for all municipalities. Central government, regional and municipal bodies shall arrange geospatial information so that the information is easily accessible for use in the processing of planning and building matters. It shall also be possible to use the base map for other public and private purposes.
+The municipality may require that a person who submits a plan proposal or an application for a project prepare maps when this is necessary in order to decide on the proposal or application. The municipality may incorporate such maps into the public base map. The municipality may require that plan proposals, applications and maps be delivered in digital form.
+The King may decide that nationwide or local projects shall be initiated to collect, check, revise or supplement planning and building information and the public base map. The King may order public bodies to provide the information that is necessary to carry out the project.
+The Ministry may issue regulations on maps and geospatial information.
+@@ 56 § 2-2
+# Municipal planning register
+The municipalities shall have a planning register that provides information on land-use plans in force and other provisions that determine how the land is to be used.
+The Ministry may issue regulations on the municipal planning register, including the use of an electronic planning register.
+@@ 57 § 2-3
+# Information on infrastructure in the ground, etc.
+The owner of infrastructure in the ground, sea and watercourses shall document information on the location and characteristics of the infrastructure, so that it can be located in an efficient and safe manner.
+The owner shall, on request, hand over information on the location and characteristics of the infrastructure to a person who has an objective need for the information. The duty to provide information applies regardless of any duty of confidentiality, but does not cover information that is security classified under the Security Act, or information on objects that are classified under the Security Act. A person who receives information under the first sentence may only pass the information on if there is an objective need for this. If the owner believes that a particular piece of work cannot be carried out without a risk of damage to the infrastructure, the owner shall point out where the infrastructure is located.
+A person who in the course of work uncovers existing infrastructure in the ground, sea or watercourses shall document information on the location and characteristics of the infrastructure and report the information to affected known owners.
+Payment may not be demanded for handing over information, pointing out locations and documentation, unless it follows from regulations under the fifth paragraph that there is a right to demand payment.
+The Ministry may issue regulations on which installations are covered by this section, on documentation of and processing of information on such installations and on time limits for this, including rules on handing over information and pointing out locations under the second paragraph, reporting under the third paragraph and payment under the fourth paragraph.
+@@ 58 § 2-4
+# Duty to submit data and reports on ground investigations and natural hazard assessments
+A person who has carried out a ground investigation or natural hazard assessment shall within three months submit data and reports from the investigation or assessment electronically to the authority that keeps a register of such data and reports, with the exception of information subject to a duty of confidentiality and information that, under rules laid down pursuant to the Freedom of Information Act § 10 third paragraph, shall not be made available on the internet. The Ministry may issue regulations on the scope of the duty to submit, what the submission shall contain, who shall submit, the calculation of the time limit for submission, who is the register authority, the right to reuse submitted data and reports and on technical requirements for the submission service.
+The register authority shall make submitted data and reports available on the internet, with the exception of information that under the first paragraph first sentence is not covered by the duty to submit. It shall be possible for anyone to use data and reports made available free of charge.
+If the duty to submit under the first paragraph is not complied with, or submitted data or reports do not meet the requirements laid down in or pursuant to the first paragraph, the register authority may make a decision on rectification and a decision on a coercive fine under the Public Administration Act § 51. The coercive fine begins to run when the time limit set for rectifying the matter is exceeded.
+The register authority may impose an administrative fine under the Public Administration Act §§ 44 et seq. on a person who intentionally or negligently fails to comply with the requirements under the first paragraph, duties laid down in regulations issued pursuant to the first paragraph if it is laid down in the regulations that contravention may result in an administrative fine, or a decision on rectification under the third paragraph. An undertaking may be subjected to an administrative fine under the first sentence if the contravention is committed by someone acting on behalf of the undertaking. A final decision on an administrative fine is a basis for enforcement by execution against assets. The Ministry may issue regulations on the imposition and determination of administrative fines and on interest.
+@@ 59 § 3-1
+# Tasks and considerations in planning under the Act
+Within the framework of § 1-1, plans under this Act shall:
+a. set goals for the physical, environmental, economic, social and cultural development of municipalities and regions, clarify the needs and tasks of society, and indicate how the tasks can be performed
+b. safeguard land resources, landscape qualities and the protection of valuable landscapes and cultural environments
+c. safeguard the natural basis for Sami culture, economic activity and social life
+d. facilitate value creation, business development and sufficient housing construction
+e. facilitate good design of the built environment, good living environments and good conditions for growing up and living in all parts of the country
+f. promote the health of the population and counteract social inequalities in health, and help to prevent crime
+g. take climate into consideration through reduction of greenhouse gas emissions and adaptation to expected climate change, including through solutions for energy supply, land use and transport
+h. promote public safety by preventing risk of loss of life, harm to health, the environment and important infrastructure, material assets, etc.
+i. facilitate integrated management of the water cycle, with necessary infrastructure.
+Planning shall promote a comprehensive approach by viewing sectors, tasks and interests in an area in context through coordination and cooperation on the performance of tasks between sector authorities and between central government, regional and municipal bodies, private organisations and institutions, and the general public.
+Planning shall be based on financial and other resource-related conditions for implementation and shall not be more extensive than necessary.
+Plans shall contribute to the implementation of international conventions and agreements within the scope of the Act.
+Adopted plans shall be a common basis for municipal, regional, central government and private activity in the planning area.
+@@ 60 § 3-2
+# Responsibility and assistance in planning
+Responsibility for planning under the Act rests with the municipal councils, regional planning authorities and the King, cf. §§ 3-3 to 3-7.
+Public bodies and private parties have the right to submit plan proposals under the rules in §§ 3-7 and 12-3, cf. § 12-11.
+All public bodies have a right and a duty to take part in the planning when it affects their field of responsibility or their own plans and decisions, and shall give the planning authorities information that may be of importance to the planning. This also applies to the Sámediggi (Sami Parliament).
+The county governor shall ensure that the municipalities fulfil the duty to plan under the Act. The regional planning authority shall guide and assist the municipalities in their planning tasks.
+@@ 61 § 3-3
+# The municipality's planning tasks and planning authority
+The purpose of municipal planning is to facilitate development and the coordinated performance of tasks in the municipality through management of the land and natural resources in the municipality, and by providing a basis for the implementation of municipal, regional, central government and private activity.
+The municipal council itself is in charge of municipal planning and shall ensure that the planning and building legislation is complied with in the municipality. The municipal council shall adopt a municipal planning strategy, municipal master plan and zoning plan. The municipality organises the work on municipal planning under chapters 10 to 12 and establishes the committees and takes the measures found necessary for carrying out the planning.
+The municipal council shall ensure that a special arrangement is established to safeguard the interests of children and young people in the planning.
+The municipal council shall ensure that the municipality has access to the necessary professional planning expertise.
+@@ 62 § 3-4
+# The region's planning tasks and planning authority
+The purpose of regional planning is to stimulate the physical, environmental, health-related, economic, social and cultural development of a region.
+The regional planning authority is responsible for and in charge of the work on the regional planning strategy, regional plans and regional planning provision under the rules in chapters 7 and 8. The regional planning authority's competence to adopt a regional plan may not be transferred or delegated to another body.
+The regional planning authority shall ensure that it has access to the necessary professional planning expertise for the preparation and processing of plans and professional planning guidance under the Act.
+The county council is the regional planning authority.
+@@ 63 § 3-5
+# Central government planning tasks and planning authority
+The purpose of central government planning guidelines and planning decisions is to safeguard national or regional interests in planning. This covers national expectations for regional and municipal planning, central government planning guidelines, central government planning provisions and the central government land-use plan.
+The King is responsible for and in charge of planning activity at national level.
+The Ministry has the main administrative responsibility for the State's planning tasks under the Act and shall work to ensure that the decisions made at national level are followed up in regional and municipal planning.
+The Ministry shall supervise compliance with the duty of regional planning pursuant to this Act.
+@@ 64 § 3-6
+# Joint planning tasks
+Central government and regional authorities may start work on plans under this Act in areas where the State, the regional planning authority and the municipalities together are responsible for performing planning tasks of regional or national importance, including coordinated land-use and transport planning, planning of larger continuous natural and outdoor recreation areas around towns and urban settlements, coordinated water planning and coastal zone planning.
+The King may by regulations specify which tasks, areas and authorities this applies to, including that joint planning provisions on the conduct of business activity and on access and passage may be laid down for plans for larger continuous natural and outdoor recreation areas around towns and urban settlements.
+@@ 65 § 3-7
+# Transfer of plan preparation to a central government or regional authority
+By further agreement between the parties, a central government or regional authority may wholly or partly take over the tasks that the planning administration in the municipality and the regional planning authority have in organising the planning work and preparing plan proposals.
+If agreement is not reached between the authority concerned and the municipality or regional planning authority on the organisation of the planning work, the Ministry makes the decision.
+Authorities responsible for major transport installations and technical infrastructure may, after consulting the planning authority, prepare and submit proposals for land-use plans for such projects and decide to make such plans available for public inspection under the provisions for the type of plan concerned. Correspondingly, the Ministry may in regulations assign such authority to a state-owned development company for roads. Municipal or regional planning strategies in force shall be considered in connection with the planning work.
+With the consent of the municipality, the licensing authority under the Energy Act may send a proposal for an area zoning plan for wind power installations for consultation and make the proposal available for public inspection under the provisions in § 12-10 for zoning plans.
+Otherwise, the ordinary rules on processing and legal effect of the type of plan concerned apply to the planning.
+@@ 66 § 4-1
+# Planning programme
+For all regional plans and municipal master plans, and for zoning plans that may have significant effects on the environment and society, a planning programme shall be prepared as a basis for the planning work, as part of the notification of commencement of planning. The King may by regulations make exceptions from the requirement for a planning programme for zoning plans.
+The planning programme shall give an account of the purpose of the planning work, the planning process with time limits and participants, the arrangements for participation, especially in relation to groups that are assumed to be particularly affected, which alternatives will be considered and the need for assessments. The proposed planning programme is sent for consultation and made available for public inspection, normally at the same time as notification of commencement of planning. The planning programme is ordinarily adopted by the planning authority.
+If affected regional and central government authorities, on the basis of the proposed planning programme, consider that the plan may come into conflict with national or important regional considerations, this shall be stated in the opinion on the proposed planning programme.
+If the plan may have significant environmental effects in another state, the planning authority shall send the proposed programme for the planning work to affected authorities in that state for their opinion.
+@@ 67 § 4-2
+# Plan description and impact assessment
+When made available for public inspection, all proposals for plans under the Act shall have a plan description that describes the purpose, main content and effects of the plan, as well as the plan's relationship to the frameworks and guidelines that apply to the area, cf. also § 11-8 a fifth paragraph.
+For regional plans and municipal master plans with guidelines or frameworks for future development and for zoning plans that may have significant effects on the environment and society, the plan description shall give a separate assessment and description – impact assessment – of the plan's effects on the environment and society.
+The King may issue regulations on planning programmes, plan descriptions and impact assessments, including on the processing of plans with transboundary effects.
+@@ 68 § 4-3
+# Public safety and risk and vulnerability analysis
+When preparing plans for development, the planning authority shall ensure that a risk and vulnerability analysis is carried out for the planning area, or itself carry out such an analysis. The analysis shall show all risk and vulnerability factors that are of importance to whether the land is suitable for development purposes, and any changes in such factors as a result of the planned development. An area with danger, risk or vulnerability is marked in the plan as a consideration zone, cf. §§ 11-8 and 12-6. In land-use plans, the planning authority shall adopt such provisions on the development in the zone, including prohibitions, as are necessary to avert damage and loss.
+The King may issue regulations on risk and vulnerability analyses.
+@@ 69 § 5-1
+# Participation
+Anyone who submits a plan proposal shall facilitate participation. The municipality shall ensure that this is fulfilled in planning processes carried out by other public bodies or private parties.
+The municipality has a special responsibility for ensuring active participation by groups that require special facilitation, including children and young people. Groups and interests that are not able to take part directly shall be ensured good opportunities for participation in another way.
+@@ 70 § 5-2
+# Consultation and public inspection
+When this Act provides that a plan proposal shall be sent for consultation, the proposal shall be sent to all central government, regional and municipal authorities and other public bodies, private organisations and institutions that are affected by the proposal, for their opinion within a set time limit.
+When this Act provides that a proposal shall be made available for public inspection, at least one copy of the proposal shall be easily accessible to all, so that anyone can become acquainted with it. When a draft plan is announced, attention shall be drawn to whether there are alternative drafts of the plan that have not been or will not be announced. If so, it shall also be stated that they are available at the office of the planning authority.
+Electronic presentation and dialogue shall be facilitated in all phases of the planning process.
+Further requirements for consultation and public inspection follow from the provisions for the individual type of plan.
+@@ 71 § 5-3
+# Regional planning forum
+In each region there shall be a regional planning forum. In the planning forum, central government, regional and municipal interests shall be clarified and efforts made to coordinate them in connection with the work on regional and municipal plans.
+The regional planning authority establishes the regional planning forum. Central government and regional bodies and municipalities that are affected by the matter in question shall take part. Other representatives of affected interests may be invited to take part in the meetings of the planning forum.
+The regional planning authority is responsible for the leadership and secretariat of the planning forum.
+@@ 72 § 5-4
+# Authority to raise objections to plan proposals
+An affected central government or regional body may raise an objection to a proposal for the land-use element of the municipal master plan and a zoning plan on questions that are of national or significant regional importance, or that for other reasons are of significant importance to the area of responsibility of the body concerned.
+Other municipalities may raise an objection to proposals for such plans on questions that are of significant importance to the inhabitants of the municipality, to business and industry or the natural or cultural environment in the municipality, or to the municipality's own activity or planning.
+The Sámediggi (Sami Parliament) may raise an objection to such plans on questions that are of significant importance to Sami culture or economic activity.
+If the plan proposal is contrary to provisions in the Act, regulations, a central government planning guideline, a central government or regional planning provision, or a superior plan, an objection may be raised.
+An objection shall be raised as early as possible and at the latest within the time limit set for the consultation on the plan proposal. Reasons shall be given for an objection. An objection from a central government or regional body shall be based on adopted national or regional goals, frameworks and guidelines.
+@@ 73 § 5-5
+# Limitation of the right to raise objections
+A new objection may not be raised to matters laid down in objectives and provisions to which an objection has previously been raised, and which have been decided in the course of the ten preceding years. Nor may an objection be raised to matters in a planning case to which an objection could have been raised in connection with an earlier plan on the same matter adopted in the course of the ten preceding years. If the municipality and the objecting body disagree on whether the right to raise an objection under this provision is precluded, the Ministry decides the question when the objection case has been sent to the Ministry.
+In cases as mentioned in the first paragraph third sentence, the municipality's planning decision only takes effect when the Ministry has decided that the right to object is precluded. If the Ministry finds that the right to object is intact, the case is processed further in the ordinary way.
+The right to raise an objection lapses if the requirement for participation in the planning process under § 3-2 third paragraph is not met, provided that the planning authority has fulfilled its duty to notify and the requirements for notification for the type of plan concerned.
+@@ 74 § 5-6
+# Mediation and decision by the Ministry
+If the municipality finds that it cannot take the objection into account, mediation shall ordinarily be carried out between the parties. If agreement is not reached, the municipality makes a planning decision and sends the plan and the objection, with the mediator's recommendation, to the Ministry. The Ministry decides whether the objection shall be upheld and the plan amended.
+The municipality shall send the case to the county governor within two weeks after the municipal council's decision. The county governor should send the objections to the Ministry within four weeks after the case has been received from the municipality. The time limit for the county governor may be extended by a further six weeks if this is necessary in large and complicated cases, and where there is a need for further clarification, etc.
+The King decides who shall be the mediator.
+@@ 75 § 5-7
+# Legal action concerning the validity of an objection and the Ministry's decision
+A municipality may bring legal action concerning the validity of an objection under § 5-4 and the Ministry's decision under § 5-6. The legal action must be brought within six months after the objection was raised or the decision made. Legal action concerning the validity of an objection may not be brought after mediation has been carried out under § 5-6. The administration's processing of the objection is suspended while the legal action is before the courts.
+@@ 76 § 6-1
+# National expectations for regional and municipal planning
+To promote sustainable development, the King shall every four years prepare a document with national expectations for regional and municipal planning. This shall be followed up in planning under this Act and form the basis for the State's participation.
+@@ 77 § 6-2
+# Central government planning guidelines
+The King may issue central government planning guidelines for the country as a whole or for a geographically delimited area.
+Central government planning guidelines shall form the basis for:
+a. central government, regional and municipal planning under this Act,
+b. individual decisions that central government, regional and municipal bodies make under this Act or other legislation.
+Proposals for central government planning guidelines shall be sent for consultation with a time limit of six weeks for opinions before they are adopted.
+The Ministry shall make central government planning guidelines known to all affected public bodies, interested organisations and institutions, and the general public.
+@@ 78 § 6-3
+# Central government planning provisions
+When it is necessary to safeguard national or regional interests, the King may, after consulting the affected municipalities and regional planning authorities, for a period of up to ten years prohibit specified building or construction projects from being commenced within further delimited geographical areas, or in the whole country, without the consent of the Ministry, or decide that such projects may, without such consent, only be commenced in accordance with a binding land-use element of a municipal master plan or zoning plan under this Act. The King may extend the prohibition by five years at a time.
+Before a decision is made, the proposed provision shall be sent for consultation and made available for public inspection in the affected municipalities with a time limit of six weeks for opinions, and made available through at least one newspaper that is commonly read in the locality, and on the internet.
+After adoption, central government planning provisions shall be announced in the Norwegian Law Gazette (Norsk Lovtidend) and made known to all affected public bodies, interested organisations and institutions, and the general public.
+@@ 79 § 6-4
+# Central government land-use plan
+When the implementation of important central government or regional development, construction or protection projects makes it necessary, or when other considerations of society so indicate, the Ministry may request the municipality concerned to prepare a land-use element of the municipal master plan or a zoning plan under chapters 11 and 12 of the Act.
+On the same conditions, the Ministry may itself prepare and adopt such a plan. The Ministry then assumes the authority of the municipal council. The municipality concerned is obliged to give the Ministry the necessary assistance in the work.
+The Ministry may in the individual case decide that a final licence for power production installations under the Energy Act, the Water Resources Act or the Watercourse Regulation Act shall without further steps have effect as a central government land-use plan. This does not apply to a licence for wind power and solar power installations on land under the Energy Act § 3-1.
+The Ministry's decision on a central government land-use plan may not be appealed.
+@@ 80 § 7-1
+# Regional planning strategy
+The regional planning authority shall at least once in each electoral term, and no later than within one year after its constitution, prepare a regional planning strategy in cooperation with municipalities, central government bodies, organisations and institutions that are affected by the planning work.
+The planning strategy shall give an account of important regional development trends and challenges, assess long-term development opportunities and decide on long-term development goals and which questions shall be taken up through further regional planning.
+The regional planning strategy shall contain an overview of how the prioritised planning tasks shall be followed up and the arrangements for participation in the planning work.
+The King may issue regulations on the content of and arrangements for the individual parts of regional planning.
+@@ 81 § 7-2
+# Processing and effect of the regional planning strategy
+The proposed regional planning strategy is sent for consultation and made available for public inspection. The time limit for submitting opinions shall be at least six weeks. The planning strategy is adopted by the regional planning authority.
+Central government and regional bodies and the municipalities shall use the regional planning strategy as a basis for the further planning work in the region.
+@@ 82 § 8-1
+# Regional plan
+The regional planning authority shall prepare regional plans for the questions laid down in the regional planning strategy.
+The King may issue orders to prepare a regional plan for particular fields of activity, topics or geographical areas and through regulations lay down further provisions on content, organisation and on whether the plan shall be approved by the King.
+The Ministry may issue regulations on technical quality requirements for regional plans and on the division of land-use zones.
+As part of a regional plan, an action programme for implementation of the plan shall be prepared at the same time.
+The action programme shall be adopted by the regional planning authority. The need for rolling revision shall be assessed annually.
+@@ 83 § 8-2
+# Effect of a regional plan
+A regional plan shall form the basis for the activity of regional bodies and for municipal and central government planning and activity in the region.
+@@ 84 § 8-3
+# Preparation of a regional plan
+When preparing a regional plan, the regional planning authority shall cooperate with affected public authorities and organisations. Central government bodies and municipalities have a right and a duty to take part in the planning when it affects their sphere of activity or their own plans and decisions.
+The regional planning authority prepares a proposed planning programme in cooperation with affected municipalities and central government authorities, cf. § 4-1. The proposed planning programme is sent for consultation and made available for public inspection with a time limit of at least six weeks. The planning programme is adopted by the regional planning authority.
+The proposed regional plan is sent for consultation and made available for public inspection with a time limit of at least six weeks. Regional plans with guidelines or frameworks for future development shall contain a separate assessment and description of the plan's effects on the environment and society, cf. § 4-2 second paragraph.
+@@ 85 § 8-4
+# Adoption of a regional plan
+A regional plan is adopted with final effect by the regional planning authority if the matter is not brought before the Ministry under the provision in the second paragraph, or otherwise follows from regulations under § 8-1 second paragraph. The municipalities, the county governor and affected central government bodies shall be notified of the decision. A copy of the plan is sent to the ministries for information.
+If a central government body, out of regard for national or central government interests within its area of responsibility, or a municipality that is directly affected by the plan, has significant objections to the plan's goals or guidelines, they may demand that the matter be brought before the Ministry, which may make the changes found necessary. The same applies correspondingly to the adoption of a regional planning provision under § 8-5. After the plan has been adopted, the county authority is responsible for clarifying whether objections are maintained and, if so, sending the plan on to the Ministry.
+Even if the matter is not brought before the Ministry under the preceding paragraph, the Ministry may, after the regional planning authority has been given an opportunity to express its opinion, make changes to the plan on the basis of national interests. The regional planning authority must have been notified that the plan will be changed within three months after the Ministry has received it.
+@@ 86 § 8-5
+# Regional planning provision
+The regional planning authority may lay down a regional planning provision linked to guidelines for land use in a regional plan that is to safeguard national or regional considerations and interests. The provision may lay down that, for a period of up to ten years, specified building or construction projects are prohibited from being commenced without consent within further delimited geographical areas, or decide that such projects may, without such consent, only be commenced in accordance with an approved land-use plan under this Act.
+A proposal for a regional planning provision shall be prepared and processed in accordance with the rules in §§ 8-3 and 8-4, and may be submitted in connection with the preparation of a regional plan.
+The regional planning authority may, after consulting the county governor and affected municipalities, extend the prohibition by five years at a time.
+Consent to commence projects covered by a regional planning provision may be given by the regional planning authority after consulting the county governor and affected municipalities.
+A regional planning provision shall be announced in the Norwegian Law Gazette (Norsk Lovtidend) and made available on the internet. A copy of the planning provision shall be sent to the Ministry, the county governor and affected municipalities and central government authorities.
+@@ 87 § 9-1
+# Intermunicipal planning cooperation
+Two or more municipalities should cooperate on planning under this Act when it is appropriate to coordinate planning across municipal boundaries. The cooperation may cover all municipal types of plan.
+Intermunicipal planning cooperation may be initiated as implementation of a regional planning strategy. The regional planning authority or central government authorities may request the municipalities to enter into such cooperation when it is considered necessary to safeguard considerations and perform tasks that extend beyond the individual municipality.
+When it is considered necessary to safeguard and perform national and important regional considerations and tasks, the Ministry may order municipalities to enter into such planning cooperation. This includes that it may decide on the organisation of the planning cooperation, on which tasks the cooperation shall concern and on which geographical area it shall cover. Before such provisions are issued, the municipalities concerned shall have had an opportunity to express their opinion.
+@@ 88 § 9-2
+# Organisation
+The planning work is led by a board with the same number of representatives from each municipality, unless the municipalities agree otherwise. Unless otherwise decided by the municipalities, the board itself lays down rules for its work and organises the planning work as it finds appropriate.
+The King may in regulations issue provisions on the organisation of intermunicipal planning cooperation.
+@@ 89 § 9-3
+# Planning process and plan content
+For the planning process and the content of the plans, the rules for the type of plan concerned apply, cf. chapters 11 and 12. Each municipality is responsible for ensuring that the procedural rules are followed within its area.
+The participating municipalities may transfer to the board the authority to make decisions on the planning process that under the Act is assigned to the municipality.
+Each municipal council makes the final planning decision for its area.
+@@ 90 § 9-4
+# Transfer to a regional plan
+A majority of the municipalities may at any time request the regional planning authority to take over the planning work as a regional plan, on the basis of the planning work that has been carried out.
+The regional planning authority and a central government authority may request of the municipalities that the work be continued as a regional plan when it is considered necessary to safeguard considerations and perform tasks that extend beyond the individual municipality. A majority of the municipalities may consent to this.
+The Ministry may decide that the planning work shall be continued as a regional plan. Before such a decision is made, the municipalities shall have been given an opportunity to express their opinion.
+@@ 91 § 9-5
+# Disagreement
+If the municipalities disagree on the content of a combined plan proposal, the board or the individual municipality may request the county governor or the regional planning authority to mediate.
+A municipality may withdraw from the planning cooperation on three months' written notice. The other municipalities may continue the planning cooperation for the area they cover.
+The Ministry may order the individual municipality to continue to take part in the cooperation.
+@@ 92 § 9-6
+# Implementation and amendment
+The parties to intermunicipal planning cooperation should enter into an agreement on the implementation of plans adopted on the basis of such cooperation, when there is a need for coordination of the use of instruments for implementation.
+If a municipality or regional planning authority unilaterally wishes to amend a plan under this chapter, the other participating and affected parties shall receive written notice of this before the planning work starts.
+@@ 93 § 9-7
+# Planning cooperation between regions and municipalities
+The rules in this chapter apply correspondingly to planning cooperation between one or more regions and one or more municipalities.
+The Ministry may order such planning cooperation when it is necessary in order to perform planning tasks for larger areas as a whole. This includes that the Ministry may issue provisions on the purpose of the cooperation, which tasks the cooperation shall concern, which geographical area it shall cover, the organisation of necessary cooperation bodies, and the State's participation. Before such provisions are issued, the regions and municipalities concerned shall have had an opportunity to express their opinion.
+@@ 94 § 10-1
+# Municipal planning strategy
+The municipal council shall at least once in each electoral term, and no later than within one year after its constitution, prepare and adopt a municipal planning strategy. The planning strategy should include a discussion of the municipality's strategic choices related to community development, including long-term land use, environmental challenges, the activity of the sectors and an assessment of the municipality's planning needs in the electoral term.
+In the work on the municipal planning strategy, the municipality shall obtain views from central government and regional bodies and neighbouring municipalities. The municipality should also arrange for broad participation and general debate as a basis for the consideration. The proposed decision in the municipal council shall be made public at least 30 days before consideration by the municipal council.
+In its consideration, the municipal council shall decide whether the municipal master plan in force or parts of it shall be revised, or whether the plan shall be continued without changes. This includes that the municipal council may decide whether there is a need to initiate work on new land-use plans in the electoral term, or whether plans in force should be revised or repealed.
+The preparation and consideration of the municipal planning strategy may be combined with and be part of the commencement of work on the municipal master plan, cf. chapter 11.
+@@ 95 § 11-1
+# Municipal master plan
+The municipality shall have a comprehensive municipal master plan that comprises a social element with an action element, and a land-use element.
+The municipal master plan shall safeguard municipal, regional and national goals, interests and tasks, and should cover all important goals and tasks in the municipality. It shall take the municipal planning strategy as its starting point and be based on guidelines and orders from central government and regional authorities.
+Municipal sub-plans may be prepared for particular areas, topics or fields of activity.
+The municipal master plan shall have an action element that states how the plan shall be followed up in the four subsequent years or more, and be revised annually. The financial plan under the Local Government Act § 14-2 letter a may be included in or constitute the action element.
+The King may issue regulations on:
+a. the content of general provisions to the land-use element of the municipal master plan, cf. § 11-9
+b. sub-objectives of land-use objectives, cf. §§ 11-7 and 12-5
+c. processing of the municipal master plan, cf. §§ 11-12 to 11-17
+d. coordinated implementation of the social element of the municipal master plan and the financial plan under the Local Government Act, cf. §§ 11-2 to 11-12.
+@@ 96 § 11-2
+# The social element of the municipal master plan
+The social element of the municipal master plan shall decide on long-term challenges, goals and strategies for the municipal community as a whole and the municipality as an organisation. It should contain a description and assessment of alternative strategies for development in the municipality.
+The social element of the municipal master plan shall be a basis for the plans and activity of the sectors in the municipality. It shall provide guidelines for how the municipality's own goals and strategies shall be implemented in municipal activity and through participation by other public bodies and private parties.
+Municipal sub-plans for topics or fields of activity shall have an action element that states how the plan shall be followed up in the four subsequent years or more. The action element shall be revised annually.
+For the preparation and adoption of the social element of the municipal master plan, §§ 11-12 to 11-15 apply.
+@@ 97 § 11-3
+# Effect of the social element of the municipal master plan
+The social element of the municipal master plan shall form the basis for the municipality's own activity and for the activity of the State and regional authorities in the municipality.
+The action element of the municipal master plan provides a basis for the municipality's prioritisation of resources, planning and cooperation tasks and specifies the measures within the municipality's financial limits.
+@@ 98 § 11-4
+# Revision of the social element of the municipal master plan and municipal sub-plan and rolling revision of the action element
+When revising the social element of the municipal master plan and municipal sub-plans, the provisions on the municipal planning strategy, cf. § 10-1, and on the processing of the municipal master plan, cf. §§ 11-12 to 11-15, apply.
+For the annual rolling revision of the action element of the municipal master plan, cf. § 11-1, the municipality shall obtain views from affected central government and regional bodies and others who are responsible for implementing measures in the action element. The proposed decision in the municipal council shall be made public at least 14 days before consideration by the municipal council.
+@@ 99 § 11-5
+# The land-use element of the municipal master plan
+The municipality shall have a land-use plan for the whole municipality (the land-use element of the municipal master plan) that shows the connection between future community development and land use. Land-use plans may be prepared for parts of the municipality's area.
+The land-use element of the municipal master plan shall state the main features of the allocation of land and the frameworks and conditions for which new projects and new land use may be put into effect, as well as which important considerations must be safeguarded in the allocation of land. The land-use element of the municipal master plan shall comprise a plan map, provisions and a plan description stating how national goals and guidelines, and superior plans for land use, have been safeguarded.
+The plan map shall to the extent necessary show main objectives and consideration zones for the use and protection of land.
+The municipality may, according to its assessment of its own needs, elaborate the land-use element of the municipal master plan in detail for the whole or parts of the municipality's area with further specified sub-objectives for land use, consideration zones and provisions, cf. §§ 11-7 to 11-11.

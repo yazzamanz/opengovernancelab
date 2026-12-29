@@ -1,0 +1,303 @@
+@@ 0 heading
+Division of responsibility and general tasks
+@@ 1 heading
+Approval of health institutions and health services. Distribution of doctors
+@@ 2 heading
+Duty of confidentiality, duty to provide information and duty to provide guidance
+@@ 3 heading
+Commencement, transitional provisions, amendments to other Acts, etc.
+@@ 4 § 1-1
+# Purpose of the Act
+The purpose of the Act is in particular to:
+1. promote public health and to counteract disease, injury, suffering and disability,
+2. contribute to ensuring the quality of the services provided,
+3. contribute to equity in the services provided,
+4. contribute to the best possible use of resources,
+5. contribute to the services provided being adapted to the needs of patients, and
+6. contribute to the services provided being accessible to patients.
+@@ 5 § 1-2
+# Scope of the Act
+The Act applies to specialist health services that are offered or provided in the realm by the State and private parties, unless otherwise provided by the individual provisions of the Act.
+The Ministry may by regulations or in the individual case decide what constitutes a specialist health service.
+The King issues regulations on the application of the Act to Svalbard and Jan Mayen, and may lay down special rules having regard to local conditions. The King may decide whether and to what extent provisions laid down in this Act shall apply on Norwegian ships in foreign trade, in Norwegian civil aircraft in international traffic, and on installations and vessels at work on the Norwegian continental shelf.
+@@ 6 § 2-1
+# The State's responsibility for specialist health services
+The State has the overall responsibility for the population being given necessary specialist health services.
+@@ 7 § 2-1a
+# The responsibility of the regional health authorities for specialist health services
+The regional health authority shall ensure that persons with a permanent residence or place of stay within the health region are offered specialist health services in and outside institutions, including
+1. hospital services,
+2. medical laboratory services and radiological services,
+3. emergency medical preparedness,
+4. emergency medical call services, air ambulance services and ambulance services by car and, where relevant, by boat,
+5. interdisciplinary specialised treatment for substance dependence, including places in institutions that can receive persons with substance dependence pursuant to the Health and Care Services Act §§ 10-2 to 10-4,
+6. transport to examination or treatment in the health and care services and
+7. transport of treatment personnel.
+The regional health authority shall organise the services it provides in line with the following priority-setting criteria:
+a. the benefit of measures in patient treatment,
+b. the resources that measures require and
+c. the severity of the conditions to be treated.
+The regional health authority shall ensure that health institutions which it owns, or which receive grants from the regional health authorities for their activities, contribute to promoting public health and preventing disease and injury, and organise the services they provide in accordance with the conditions in the second paragraph.
+The responsibility of the regional health authorities under the first paragraph entails a duty to plan, carry out, evaluate and correct the activities so that the scope and content of the services are in accordance with requirements laid down in Acts or regulations. The King may issue regulations with further provisions on the content of the duty.
+The regional health authorities shall designate institutions in the individual health trust that can receive persons with substance dependence pursuant to the Health and Care Services Act §§ 10-2 to 10-4 .
+The regional health authority has a duty to provide assistance in the event of accidents and other emergencies in the health region.
+Services as mentioned in the first paragraph may be provided by the regional health authorities themselves, or by their entering into agreements with other service providers.
+The Ministry may by regulations lay down further provisions on requirements for services covered by this Act.
+@@ 8 § 2-1b
+# Emergency preparedness plan
+The regional health authority shall draw up an emergency preparedness plan under the Act of 23 June 2000 no. 56 on health and social preparedness for institutions and services that the regional health authority shall ensure, cf. § 2-1a of this Act. The emergency preparedness plan shall be coordinated with the emergency preparedness plans of the municipalities, the county authorities and the other regional health authorities.
+@@ 9 § 2-1c
+# Assistance in the event of accidents and other emergencies
+If circumstances so indicate, the health service of the regional health authority shall provide assistance to other regional health authorities in the event of accidents and other emergencies. A request for assistance is made by the regional health authority that needs the assistance.
+The regional health authority that receives assistance under the first paragraph shall provide compensation for expenses incurred to the regional health authority that contributes help, unless otherwise agreed.
+@@ 10 § 2-1d
+# The regional health authority's power to deploy health personnel in certain emergencies
+In the event of accidents and other emergencies that cause an extraordinary influx of patients, the regional health authority may order health personnel serving in the regional health authority and in institutions that the regional health authority owns to perform specifically assigned work.
+The Ministry may order a doctor to take part in a local rescue centre.
+@@ 11 § 2-1e
+# Cooperation
+The regional health authority shall ensure that enterprises that provide specialist health services as mentioned in § 2-1 a cooperate with other service providers if cooperation is necessary to give the patient comprehensive and coordinated services, and cooperate with the child coordinator if one has been appointed under the Health and Care Services Act § 7-2 a .
+The regional health authority shall, in addition to following up individual patients, ensure necessary cooperation between different health trusts within the regional health authority, with other regional health authorities and other service providers, so that the health trust and the other service providers can perform their tasks under Acts and regulations.
+Service providers under the first and second paragraphs means municipal, county and state service providers, private service providers that provide services on behalf of such service providers, kindergartens that receive grants under the Kindergarten Act § 19 and schools that receive state grants under the Private Schools Act § 6-1 .
+The regional health authorities shall ensure that cooperation agreements as mentioned in the Health and Care Services Act § 6-1 are entered into. The regional health authority may decide that one or more of the health trusts it owns shall enter into and be a party to such agreements.
+@@ 12 § 2-1f
+# The responsibility of the regional health authorities for preventing, uncovering and averting violence and sexual abuse
+The regional health authorities shall pay particular attention to the fact that patients may be exposed to, or may be at risk of being exposed to, violence or sexual abuse. The regional health authorities shall facilitate the specialist health service being able to prevent, uncover and avert violence and sexual abuse.
+@@ 13 § 2-2
+# Duty of sound practice
+Health services that are offered or provided pursuant to this Act shall be sound. The specialist health service shall organise its services so that personnel who perform the services are able to comply with their statutory duties, and so that the individual patient or user is given comprehensive and coordinated services.
+@@ 14 § 2-3
+# The Ministry's provisions on national services in the specialist health service and marketing of specialist health services
+The Ministry may by regulations or in the individual case lay down provisions on:
+1. national services in the specialist health service and
+2. marketing of services covered by this Act, including a prohibition of certain forms of marketing.
+@@ 15 § 2-4
+# Registration on waiting lists
+The Ministry may issue regulations on
+1. the keeping of waiting lists of patients who seek and need health care covered by this Act,
+2. responsibility for obtaining health care at a public institution for registered patients within certain prioritised patient groups, and patients' right to obtain such health care themselves, and
+3. a duty for regional health authorities to report activity figures for the enterprises they own and the private health services with which they have agreements.
+@@ 16 § 2-4a
+# Clinical ethics committee
+The health trust shall establish a clinical ethics committee. Other enterprises covered by this Act may establish a clinical ethics committee.
+The clinical ethics committee shall contribute to increasing the competence of health personnel in identifying, analysing and clarifying ethical questions of values in connection with patient treatment and in the prioritisation of resources. At the request of health personnel or patients, the clinical ethics committee shall assist with advice on how specific ethical challenges in the treatment of the individual patient can be resolved. The patient's next of kin may also ask for assistance from the clinical ethics committee if this is assumed to be in accordance with the patient's wishes.
+The clinical ethics committee shall have an interdisciplinary composition and have medical and health professional competence. The clinical ethics committee shall also have a user representative. The committee shall as far as possible have competence in medical ethics and health law.
+The clinical ethics committee shall perform its tasks independently and autonomously.
+@@ 17 § 2-5
+# Individual plan
+The health trust shall draw up an individual plan for patients who need long-term and coordinated services. The health trust shall cooperate with other service providers on the plan in order to contribute to comprehensive services for the patients.
+If a patient needs services both under this Act and under the Health and Care Services Act, the municipality shall ensure that work on the plan is started and coordinated. The health trust shall notify the municipality as soon as possible when it sees that there is a need for an individual plan that covers services from both the specialist health service and the municipality, and shall in such cases participate in the municipality's work on the individual plan.
+The King in Council may in regulations lay down further provisions on which patient groups the duty under the first paragraph covers, and on the content of individual plans.
+@@ 18 § 2-5a
+# Coordinator
+For patients who need complex or long-term and coordinated services under this Act, a coordinator shall be appointed. The coordinator shall ensure necessary follow-up of the individual patient, ensure coordination of the services provided in connection with a stay in an institution and in relation to other service providers, and ensure progress in the work on the individual plan.
+The coordinator shall cooperate with the child coordinator if one has been appointed under the Health and Care Services Act § 7-2 a .
+The coordinator shall be a member of the health personnel.
+The Ministry may in regulations lay down further provisions on which tasks the coordinator shall have.
+@@ 19 § 2-5b
+# Coordinating unit
+The health trust shall have a coordinating unit which shall have a general overview of habilitation and rehabilitation measures in the health region. The unit shall have an overview of, and necessary contact with, the habilitation and rehabilitation activities in the municipality. In addition, the unit shall have overall responsibility for the work on individual plans and for the appointment, training and guidance of coordinators, cf. §§ 2-5 and 2-5 a .
+The Ministry may issue regulations with further provisions on what responsibility the coordinating unit shall have.
+@@ 20 § 2-5c
+# Contact doctor
+A health institution covered by this Act shall appoint a contact doctor for patients who have a serious disease, injury or condition, and who need treatment or follow-up by the specialist health service of a certain duration. The contact doctor shall be involved in the treatment or follow-up of the patient.
+A health institution covered by this Act shall designate a contact doctor for the patient as soon as possible after it has been assessed that the patient has a right to a contact doctor, at the latest on the first working day after admission or outpatient examination. The patient shall be told as soon as possible who his or her contact doctor is, and shall be informed of what responsibility and what tasks the contact doctor has.
+The contact doctor shall be the patient's regular medical contact. To ensure continuity in the patient pathway, a health institution covered by this Act shall assess whether the contact doctor shall also be the person responsible for information under the Health Personnel Act § 10 and the person responsible for the patient records under the Health Personnel Act § 39 .
+For services in mental health care, a contact psychologist may be appointed instead of a contact doctor if that is most appropriate in view of the treatment or follow-up to be given. The same applies to interdisciplinary specialised treatment for substance dependence, cf. § 2-1 a first paragraph no. 5.
+The Ministry may in regulations lay down further provisions on which patient groups are covered and which tasks and what responsibility the contact doctor or contact psychologist shall have.
+@@ 21 § 2-5d
+# Temporary exceptions from duties
+When, as a result of a high number of arrivals in Norway of persons displaced from Ukraine, it is necessary to make adjustments or set priorities in order to contribute to ensuring that the capacity of the specialist health service is not exceeded, the Ministry may issue regulations on full or partial exceptions from the following provisions:
+a. § 2-5 on individual plans
+b. § 2-5 a on coordinators
+c. § 2-5 c on contact doctors.
+@@ 22 § 2-6
+# Patients ready for discharge
+A regional health authority shall enter into a cooperation agreement with the municipalities on patients ready for discharge, cf. § 2-1 e second paragraph.
+The Ministry may in regulations lay down further provisions on the scope and content of the scheme and criteria for when a patient is ready for discharge, including criteria for cooperation between the municipality and the specialist health service on patients ready for discharge, and payment rates under the first paragraph.
+@@ 23 § 3-1
+# Emergency care
+Hospitals and maternity units shall immediately receive patients who need somatic health care when, according to the information available, it must be assumed that the care the institution or department can give is urgently necessary. The institution or department shall receive the patients for examination and, if necessary, treatment.
+Regional health authorities shall designate the necessary number of health institutions or departments in such institutions within the health region with a corresponding duty towards patients who need psychiatric health care, and patients who need interdisciplinary specialised treatment for substance abuse.
+The duty to provide emergency care under this provision does not arise if the institution or department knows that necessary care will be provided by others who, in the circumstances, are in a better position to provide it in time.
+The employer may order health personnel employed in institutions mentioned in the first and second paragraphs to go out to a person who needs emergency care.
+The Ministry may issue regulations on the further content of the duty to provide emergency care.
+@@ 24 § 3-2a
+# Duty to preserve, dispose of and transfer patient archives
+Enterprises in the specialist health service that are covered by the provisions on preservation, disposal and transfer in the Archives Act chapter 2 shall transfer their archive of patient records to the Norwegian Health Archives, cf. the Archives Act § 4 first paragraph .
+Private enterprises in the specialist health service have a duty to preserve their archive of patient records and transfer it to the Norwegian Health Archives after disposal in accordance with the regulations has been carried out.
+The duty of confidentiality does not prevent transfer under the first and second paragraphs.
+Preservation, disposal and transfer under the first and second paragraphs shall take place in accordance with provisions laid down in or pursuant to the Archives Act §§ 12 to 15 and the Health Registry Act § 12 .
+@@ 25 § 3-4
+# Quality and patient safety committees
+A health institution covered by this Act shall establish quality and patient safety committees as part of the systematic work the institution shall perform pursuant to § 2-1 a third paragraph and § 3-4 a .
+The committees may, notwithstanding the duty of confidentiality, demand information that is necessary for the performance of their work.
+The Ministry may by regulations lay down further provisions on the work of the committees, including on information to patients and on the impartiality of the members of the committee.
+@@ 26 § 3-4a
+# Quality improvement and patient safety
+Anyone who provides health services under this Act shall ensure that the enterprise works systematically for quality improvement and patient safety.
+The Ministry may in regulations lay down further provisions on the duty under the first paragraph.
+@@ 27 § 3-5
+# On participation in teaching and training
+The regional health authorities shall ensure that the need for teaching and training of pupils in health subjects, apprentices, students, candidates in practical training (turnus) and specialists is met within the health region.
+The Ministry may issue regulations on the duty to take part in teaching and training, including on the duty of private health institutions.
+@@ 28 § 3-6
+# Special duties in connection with children's stays in institutions
+The Ministry may issue regulations on the special duties of health institutions in relation to children who are staying in the institution, including provisions on the coverage of the expenses of next of kin for food, travel and overnight accommodation when, out of consideration for the child, they stay in the institution for large parts of the day and night.
+@@ 29 § 3-7a
+# On personnel with responsibility for children, etc.
+Health institutions covered by this Act shall to the extent necessary have personnel with responsibility for children. Personnel with responsibility for children shall have responsibility for promoting and coordinating health personnel's follow-up of minors who are the children or siblings, as next of kin, of patients who are mentally ill, dependent on substances or seriously somatically ill or injured, or who are the surviving children or siblings of such patients.
+The Ministry may lay down further provisions on personnel with responsibility for children in regulations.
+@@ 30 § 3-8
+# Tasks of hospitals
+Hospitals shall in particular perform the following tasks:
+1. patient treatment,
+2. education of health personnel,
+3. research, and
+4. training of patients and next of kin.
+@@ 31 § 3-8a
+# Protection of the designation hospital
+The Ministry may in regulations set conditions for the use of the designation hospital.
+The Ministry may lay down rules on an administrative fine for a person who intentionally or negligently uses the designation hospital in breach of conditions laid down in regulations under the first paragraph.
+@@ 32 § 3-9
+# Management in hospitals
+Hospitals shall be organised so that there is one responsible manager at all levels. The Ministry may in regulations require the manager to have particular qualifications.
+If the requirement of sound practice makes it necessary, medical advisers shall be designated.
+@@ 33 § 3-10
+# Training, continuing education and further education
+Enterprises that provide health services covered by this Act shall ensure that employed health personnel are given such training, continuing education and further education as is required for the individual to be able to perform his or her work soundly.
+@@ 34 § 3-11
+# On information
+Health institutions covered by this Act have a duty to pass on the information that is necessary for the general public to be able to safeguard their rights, cf. the Patients' and Users' Rights Act § 2-2 , § 2-2 a , § 2-3 , § 2-4 , § 2-4 a second paragraph letter a and § 2-5 .
+Health institutions covered by this Act have a duty to ensure that such information is given as the patient has a right to receive under the Patients' and Users' Rights Act § 3-2 . The same applies to information to the patient's next of kin under the Patients' and Users' Rights Act § 3-3 third paragraph.
+Enterprises covered by this Act have a duty to answer enquiries about quality and patient safety from patients or the person acting on behalf of the patient. The provision also applies to enquiries about quality and patient safety from the next of kin of a deceased patient or from the next of kin of a patient over the age of 18 who lacks decision-making capacity under the Patients' and Users' Rights Act § 4-3 second paragraph .
+Enquiries about quality and patient safety shall be answered in a suitable manner and, among other things, meet the requirements for information in the Patients' and Users' Rights Act chapter 3 .
+The Ministry may issue regulations on the further content of the duty to provide information under the first to fourth paragraphs.
+@@ 35 § 3-11a
+# On participation
+Health institutions covered by this Act shall ensure that the patient or user is allowed to participate in the implementation of health and care services under the Patients' and Users' Rights Act § 3-1 .
+@@ 36 § 3-12
+# Referral from the municipal health and care service and the social service
+A health institution covered by this Act shall assess a referral from the municipal health and care service and the social service for treatment as mentioned in § 2-1 a first paragraph no. 5.
+The King may lay down further regulations on the right of the municipal health and care service and the social service to refer to treatment as mentioned in § 2-1 a first paragraph no. 5.
+@@ 37 § 3-13
+# Notification to the supervisory authority
+A health institution covered by this Act shall without undue delay notify the county governor of an admission pursuant to the Health and Care Services Act §§ 10-2 and 10-3 . Notification shall also be given of an admission pursuant to the Health and Care Services Act § 10-4 if the consent was given on direct transition from a stay pursuant to the Health and Care Services Act §§ 10-2 and 10-3 .
+@@ 38 § 3-14
+# Right to return a person who absconds from treatment for substance dependence, etc.
+If a person has been placed in an institution pursuant to the Health and Care Services Act §§ 10-2 , 10-3 or 10-4 , the institution may restrict the right to leave the institution to the extent necessary in view of the purpose of the decision.
+The King may issue regulations on the implementation of stays at institutions that offer treatment for substance dependence. Such regulations may include rules on the laying down of house rules, substance testing of the patient's biological material, management of the patient's funds, the patient's rights and duties, case processing and appeals, and protection of the patient's personal integrity. Rules may also be issued on the following coercive measures:
+a. inspection of the patient's post
+b. prohibition of intoxicating substances, medicinal products, harmful substances and dangerous objects in the institution
+c. seizure and destruction of intoxicating substances, medicinal products, harmful substances and dangerous objects
+d. body searches, examination of the oral cavity and examination of the patient's room and belongings when this is necessary to achieve the purpose of the stay, including routine checks on admission or after a stay outside the institution
+e. power to refuse visits
+f. power to refuse leave and other absence
+g. seizure of the patient's own electronic means of communication if a camera or sound recording function makes seizure necessary out of consideration for the privacy of other patients or employees
+h. power to demand biological material from a patient admitted pursuant to the Health and Care Services Act §§ 10-2 and 10-3 when substance testing is necessary to achieve the purpose of the stay
+i. use of force in emergency situations in line with general considerations of necessity and self-defence.
+@@ 39 § 3-15
+# Notification to the municipality on discharge
+When discharge from a service as mentioned in § 2-1 a first paragraph no. 5 ought to lead to measures by the municipal health and care service, and the patient so wishes, the municipality shall be notified of the discharge in good time beforehand. Discharge shall be planned and prepared in cooperation between the parties concerned. On discharge after admission pursuant to the Health and Care Services Act §§ 10-2 and 10-3 , the municipality shall always be notified.
+@@ 40 § 3-16
+# Medication-assisted rehabilitation of persons with substance dependence
+The King may issue regulations with further rules on medication-assisted rehabilitation of persons with substance dependence and may, among other things, lay down rules on:
+a. the purpose of medication-assisted rehabilitation
+b. criteria for admission and discharge
+c. a requirement that an individual plan shall be drawn up for all patients in medication-assisted rehabilitation
+d. when an individual plan shall be drawn up and the consequences for the treatment if there is no individual plan
+e. responsibility groups
+f. who decides on admission to and discharge from medication-assisted rehabilitation
+g. power to demand urine samples and blood samples for control purposes.
+Rules under the first paragraph letters b and d may make exceptions from the rules in the Patients' and Users' Rights Act § 2-2 second and third paragraphs, § 2-2 a second and third paragraphs and 2-2 b first paragraph first sentence.
+@@ 41 § 3-17
+# Police certificate of conduct
+Health institutions covered by this Act shall obtain a police certificate of conduct from health personnel in accordance with the Health Personnel Act § 20 a .
+@@ 42 § 4-1
+# Approval of enterprises and health services
+The Ministry may issue regulations on requirements for approval of enterprises and health services covered by this Act when considerations of the quality of the services provided, patient safety, public security or emergency preparedness so indicate. Use of the designation university hospital shall be approved by the Ministry.
+The Ministry may issue regulations on requirements for approval of private enterprises and health services covered by this Act, in order to ensure necessary health personnel resources for sound public provision of specialist health services or municipal health and care services.
+The Ministry may issue regulations with further provisions on conditions for the granting of approval required pursuant to the first and second paragraphs.
+The Ministry may revoke an approval when the enterprise that has been granted the approval does not meet the requirements set in regulations.
+A party that has been granted approval has a duty to give the Ministry the information that the Ministry requires in order to be able to perform its tasks. The Ministry may carry out an investigation in the form of an on-site examination (inspection).
+@@ 43 § 4-2
+# Distribution of doctors
+The Ministry may each year determine:
+1. the number of new specialist doctor posts within each medical specialty that may be established at health institutions and health services that receive grants for operation and maintenance from a regional health authority or from the State,
+2. the number of new authorisations for agreements on the operation of private specialist practices that may be established by each individual regional health authority and
+3. the number of new specialist doctor posts within each medical specialty that may be established at state health institutions and health services.
+The number of new posts and agreement authorisations as mentioned in the first paragraph is stated as a total limit for each individual health region, distributed among the various medical specialties.
+The regional health authorities distribute the posts as mentioned in the first paragraph. The Ministry may set conditions for the distribution.
+The Ministry may by regulations lay down further rules to supplement and implement this provision. The Ministry may issue regulations with further provisions on the allocation of agreement authorisations to specialist doctors and specialist psychologists.
+@@ 44 § 4-4
+# Joint system for deciding which methods may be offered in the specialist health service
+The regional health authorities shall ensure a joint system for deciding which methods may be offered in the specialist health service.
+The Ministry may in regulations lay down further provisions on the organisation of and the case processing in the system.
+The determinations as mentioned in the first paragraph are not regarded as decisions, cf. the Public Administration Act § 2 first paragraph letter a.
+@@ 45 § 5-1
+# The patient's region of residence
+The health region where the patient has his or her permanent residence shall be regarded as the region of residence. If the patient does not have a permanent residence, the health region where the person concerned has his or her permanent place of stay shall be regarded as the region of residence.
+For a patient who is staying in an institution or a private place of care where the costs of the stay are wholly or partly covered by the public authorities under this Act, the circumstances at the time when the person concerned was received in the institution or place of care shall be taken as the basis.
+Until a child reaches the age of 16, the child has the same region of residence as the parents or as the parent with whom the child lives or most recently lived. For children who reach the age of 16 during a stay in an institution or place of care as mentioned in the second paragraph, the same region of residence as before the child reached the age of 16 shall be taken as the basis if the stay continues.
+In cases of doubt, the Ministry decides where a patient has his or her region of residence.
+@@ 46 § 5-2
+# Claims for reimbursement against the regional health authority in the patient's region of residence
+The regional health authority's expenses for treatment and care and travel expenses for treatment shall be covered by the regional health authority in the patient's region of residence, cf. § 5-1 . The same applies to expenses for treatment, care and travel provided by other service providers under an agreement with the regional health authority in the patient's region of residence, cf. § 2-1a . For the implementation of mental health care, other expenses are also covered by the regional health authority in the patient's region of residence.
+The regional health authority in the patient's region of residence shall cover expenses for treatment and care when, pursuant to an international agreement, there is a right to travel abroad to receive necessary treatment. This also applies when other Norwegian authorities have advanced the amount to a foreign service provider.
+The regional health authority in the patient's region of residence shall cover expenses for treatment, care, travel and accommodation, and travel and accommodation for a necessary companion, when a patient has a right to necessary health care under the Patients' and Users' Rights Act § 2-2 b first paragraph or § 2-4 a second paragraph letter a, and another Norwegian authority has advanced the amount to Norwegian or foreign service providers.
+The regional health authority in the patient's region of residence shall cover expenses for specialist health services received in another EEA country to the extent that the health care gives a right to benefit under rules laid down in regulations pursuant to the National Insurance Act § 5-24 a . The Ministry may in regulations lay down further provisions on the coverage of expenses.
+The Ministry may issue regulations on the calculation of expenses as mentioned in the first and second paragraphs, and may set the same reimbursement rates for one or more groups of institutions.
+Expenses for laboratory and X-ray services are covered by the regional health authority in the patient's region of residence, cf. § 5-1 , only if this follows from an agreement between the regional health authority in the region of residence and the party providing such services. The regional health authorities shall make known which medical laboratories and X-ray institutes they have agreements with. The Ministry may in regulations lay down further provisions on the financing of laboratory and X-ray services, including transitional arrangements.
+@@ 47 § 5-3
+# Coverage of expenses for a patient who is not resident in the realm
+A patient who is not resident in the realm shall cover the expenses for treatment and care himself or herself. Before a planned specialist health service is provided, the health institution or service provider may demand documentation that the patient can cover the expenses for treatment and care. The health institution or service provider shall ensure that the patient receives an itemised bill showing which services the patient has received, and what price has been charged for the services. If the patient cannot cover the expenses himself or herself, they shall be covered by the health institution or service provider concerned.
+The National Insurance scheme shall cover expenses for treatment and care for a patient who is not resident in the realm if the person concerned is insured under the National Insurance Act or is entitled to benefits pursuant to a reciprocal agreement with another state.
+Expenses for the implementation of compulsory mental health care shall be covered by the State.
+The Ministry may issue regulations on the calculation of expenses for treatment and care as mentioned in the first paragraph.
+@@ 48 § 5-4
+# Coverage of expenses for the activities of the supervisory commissions
+The State covers the expenses for the activities of the supervisory commissions, cf. the Act on the establishment and implementation of mental health care § 6-1 .
+The Ministry may issue regulations on which expenses are covered by the first paragraph.
+@@ 49 § 5-5
+# Patients' own payment
+The Ministry may issue regulations on:
+1. patients' payment for outpatient health care in the specialist health service,
+2. patients' payment for a reserved appointment that is not used and that concerns outpatient health care in the specialist health service,
+3. power to decide that patients staying in long-term institutions shall wholly or partly cover 25 per cent of the expenses for care when this is found reasonable in view of the patient's financial circumstances. Reimbursement may not be taken from cash benefits that the patient receives under the National Insurance Act, nor from funds that derive from such benefits,
+4. patients' payment for travel to examination and treatment, including exemption from payment for certain patient groups,
+5. patients' payment for stays in rehabilitation training institutions and other private rehabilitation institutions that have an operating agreement with a regional health authority, including on exemption from payment for certain patient groups.
+For procedures covered by the Act on Ritual Circumcision of Boys, own payment shall be charged. Own payment shall be charged regardless of whether the procedure takes place in connection with admission to hospital or by outpatient treatment at an institution. Own payment shall be charged regardless of whether the procedure is performed by the health trust or by a specialist who has an agreement with the regional health authority to perform the procedure on behalf of the health trust.
+The Ministry may by regulations lay down further provisions on the content under the second paragraph, including setting the amount of the own payment.
+@@ 50 § 5-6
+# Obtaining operating information
+The Ministry may demand that budgets, accounts and other information on the operation of publicly financed specialist health services be submitted to it.
+@@ 51 § 6-1
+# Duty of confidentiality
+Anyone who performs services or work for a health institution covered by this Act has a duty of confidentiality under the Public Administration Act §§ 13 to 13 e and 13 g .
+The duty of confidentiality also applies to the patient's place of birth, date of birth, personal identity number, citizenship, marital status, occupation, residence and place of work. Information on a patient's whereabouts may nevertheless be given when it is clear that it will not harm confidence in the health institution. Information on a patient's name, transport needs and whether the patient shall pay a user fee and, if so, the amount may be given to a transport provider in connection with transport under § 2-1a first paragraph no. 6.
+@@ 52 § 6-2
+# Duty to provide information to the Norwegian Board of Health Supervision and the county governor
+The provisions of the Health Supervision Act § 7 on the duty to give the supervisory authority information and access to the enterprise on request, and the right to give the supervisory authority information on one's own initiative notwithstanding the duty of confidentiality, apply to anyone who performs services or work relating to health services covered by this Act.
+@@ 53 § 6-3
+# Duty to provide guidance to the municipal health and care service
+Health personnel who are employed in state health institutions covered by this Act, or who receive grants from regional health authorities for their activities, shall give the municipal health and care service such advice, guidance and information on health matters as is required for the municipal health and care service to be able to perform its tasks under Acts and regulations.
+@@ 54 § 6-4
+# Assistance from the police
+Health personnel may, notwithstanding the duty of confidentiality, disclose confidential information when this is necessary to obtain assistance from the police for the enforcement of coercive decisions concerning persons with substance dependence under the Health and Care Services Act §§ 10-2 and 10-3 or conditions under the Health and Care Services Act § 10-4 . The police have a duty to provide such assistance.
+@@ 55 § 7-1
+# Orders and coercive fines
+The supervisory authorities may issue orders for rectification. The Norwegian Board of Health Supervision may issue orders for closure and impose coercive fines under the rules in the Health Supervision Act §§ 8 and 9 . If the county governor considers that a coercive fine should be imposed under § 9 , the case shall be sent to the Norwegian Board of Health Supervision.
+@@ 56 § 7-3
+# National professional guidelines, guides and quality indicators
+The Norwegian Directorate of Health shall develop, communicate and maintain national professional guidelines and guides that support the goals set for the health and care services. The Ministry may decide in which areas the Directorate shall draw up such guidelines and guides. Guidelines and guides shall be based on knowledge of good practice and shall contribute to continuous improvement of activities and services.
+The Norwegian Directorate of Health shall develop, communicate and maintain national quality indicators as an aid to management and quality improvement in the specialist health service, and as a basis for patients to be able to safeguard their rights. The quality indicators shall be made publicly available.
+@@ 57 § 8-1
+# Fulfilment of international agreements
+The King may issue regulations to the extent necessary to fulfil international agreements.
+@@ 58 § 8-2
+# Commencement
+The Act enters into force from the time the King decides. The King may decide that the individual provisions of the Act shall enter into force at different times.
+From the time of commencement, the following Acts are repealed: Act of 19 June 1969 no. 57 on hospitals, etc., Act of 28 April 1961 no. 2 on mental health care chapters I, V and §§ 21 a , 21 b and 22 .
+@@ 59 § 8-4
+# Amendments to other Acts
+– – –

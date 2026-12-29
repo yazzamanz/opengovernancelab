@@ -1,0 +1,804 @@
+@@ 0
+Transitional provisions to the Act on amendments to the Working Environment Act etc. (hiring from and hiring out by temporary work agencies)
+@@ 1
+Regulations to the Act on disclosure of sustainability information in the financial sector and a framework for sustainable investments
+@@ 2
+Regulations on temporary grants for fuel for the coastal shrimp fleet in 2023
+@@ 3
+Regulations on children's rights in child welfare institutions
+@@ 4
+Regulations on police certificates under the Child Welfare Act
+@@ 5
+Regulations on grants to police associations
+@@ 6
+Regulations on emission requirements for vehicles in public procurement for road transport
+@@ 7
+Regulations on grants for further education in child welfare
+@@ 8
+Regulations on grants to reindeer grazing districts and reinlag (reindeer herding associations)
+@@ 9
+The Quality and Approval Regulations
+@@ 10
+Delegation of authority under the Child Welfare Act to the Directorate for Children, Youth and Family Affairs
+@@ 11
+Delegation of authority under the Child Welfare Act to the Norwegian Board of Health Supervision
+@@ 12
+Delegation of authority under the Child Welfare Act to the Central Unit for the Child Welfare and Health Board
+@@ 13
+Regulations on amendment to the Regulations on housing allowance
+@@ 14
+Regulations on centres for parents and children
+@@ 15
+Delegation of authority under the Child Welfare Act and the Regulations on the application of the Child Welfare Act to Svalbard to the Longyearbyen Community Council
+@@ 16
+Regulations on grants for energy measures in municipally owned rental housing, care homes and nursing homes
+@@ 17
+Regulations on grants to organisations of persons with disabilities
+@@ 18
+Regulations on exemptions from the duty to notify state aid
+@@ 19
+Mandate for the management of government debt
+@@ 20
+Regulations on EEA procedural rules for state aid
+@@ 21
+Regulations on registration of state aid
+@@ 22
+Regulations on admission, disciplinary sanctions, appeal provisions and examinations at Fagskolen GET Academy AS
+@@ 23
+Regulations on a national solution for making health data available
+@@ 24
+Delegation of the Ministry's authority to issue regulations under the Act of 14 June 2002 no. 20 on protection against fire, explosion and accidents involving hazardous substances and on the rescue duties of the fire service § 18d to the board of the Fire and Rescue School
+@@ 25
+Regulations on payment of tolls on public roads
+@@ 26
+The Fire and Rescue School Regulations
+@@ 27
+Decision on the setting of interest rates for the taxation of power undertakings for the income year 2022
+@@ 28
+Delegation of the Directorate of Taxes' authority under the Value Added Tax Act § 7-8 to the tax offices
+@@ 29
+Regulations on state aid through tax and duty schemes
+@@ 30
+Regulations on fees for processing applications for authorisation, licence, specialist approval and approval of continuing education for specialists
+@@ 31
+Regulations on amendment to the Regulations on threshold values for a decision to dispense with auditing under the Limited Liability Companies Act § 7-6
+@@ 32
+Regulations on the setting of the amount of coercive fines and administrative fines
+@@ 33
+Regulations on admission, studies and assessment at the Norwegian Defence University College
+@@ 34
+Transitional provisions for the divided commencement on 1 March 2023 of the Act of 12 June 2020 no. 67 on amendments to the Trade Marks Act and the Customs Act etc. (implementation of the new Trade Marks Directive etc.)
+@@ 35
+Regulations on the Ministry of Local Government and Regional Development's grants to the R&D programme in marine biotechnology in Northern Norway (Mabit)
+@@ 36
+Regulations on waste management and waste and sewerage fees in the Longyearbyen planning area
+@@ 37
+Delegation of authority to the Ministry of Agriculture and Food under the Act on responsible dog ownership (the Dog Act)
+@@ 38
+Regulations on studies at NMBU
+@@ 39
+Transfer of responsibility for the processing of appeals under the Finnmark Act § 27 seventh paragraph from the Ministry of Local Government and Regional Development to the Ministry of Agriculture and Food
+@@ 40
+Delegation of authority to the Norwegian Civil Affairs Authority under the Public Administration Act § 13d
+@@ 41
+Delegation of authority to the Directorate of the Norwegian Correctional Service under the Public Administration Act § 13d
+@@ 42
+Delegation of authority to the Directorate for Civil Protection under the Public Administration Act § 13d first paragraph
+@@ 43
+Regulations on sanctions in view of the situation in Haiti
+@@ 44
+Delegation of authority under the Salmon and Freshwater Fish Act § 7 second and third paragraphs to the Norwegian Environment Agency
+@@ 45
+The Measurement Regulations
+@@ 46
+Regulations for the implementation of Council Regulation (EU) 2020/699 of 25 May 2020 on temporary measures concerning the general meetings of European public limited liability companies (SEs) and of European Cooperative Societies (SCEs)
+@@ 47
+Delegation of the King's authority under the Act of 29 May 1953 no. 3 on lost property § 3 sixth paragraph to the National Police Directorate
+@@ 48
+Transitional provisions to the Act of 11 May 2023 no. 13 on amendments to the Dispute Act etc. (judicial mediation, refusal to hear appeals etc.)
+@@ 49
+Delegation of the King's authority under the Financial Contracts Act § 3-55 fourth paragraph second sentence to the Ministry of Children and Families
+@@ 50
+Delegation of the King's authority under the Insurance Activity Act § 3-19 second paragraph third sentence to the Ministry of Finance
+@@ 51
+Regulations on follow-up measures run by the Labour and Welfare Administration itself
+@@ 52
+Regulations on the Norwegian Digitalisation Agency's access to confidential information in the National Population Register
+@@ 53
+Regulations on restrictive measures in view of actions destabilising the Republic of Moldova
+@@ 54
+Transfer of responsibility for the Petroleum Safety Authority from the Ministry of Labour and Social Inclusion to the Ministry of Energy
+@@ 55
+Regulations on amendment to the Regulations on state speed limits at sea
+@@ 56
+Regulations on a prohibition against transhipment and landing in Norwegian ports of pelagic beaked redfish (Sebastes mentella) from the Irminger Sea and adjacent areas
+@@ 57
+Regulations on amendment to the Regulations on the contents, labelling and design of tobacco products etc.
+@@ 58
+Regulations on a payment solution for payment when charging electrically powered vehicles
+@@ 59
+Temporary regulations on temporary approval of ordinary kindergartens and temporary grants for simpler settlement of displaced persons from Ukraine and refugees
+@@ 60
+The Loan Brokering Regulations
+@@ 61
+Regulations to the Act on the protection of supplementary pension rights for employees and self-employed persons moving within the EEA
+@@ 62
+Transitional provisions to the Act of 20 June 2023 no. 80 on amendments to the Competition Act (right of action for the Competition Authority)
+@@ 63
+Regulations on the straining off of water and sampling etc. of industrial catches on landing
+@@ 64
+Regulations on funds for investment in sustainable food production and value creation in the north
+@@ 65
+The Budget and Accounting Regulations for IKS (inter-municipal companies)
+@@ 66
+Regulations on the processing of personal data in the social housing field
+@@ 67
+Regulations on admission etc. at Norsk Fjellfagskole AS
+@@ 68
+Delegation of the King's authority under the Act of 17 June 2022 no. 57 on compensation from the State to victims of violence (the Violence Compensation Act) § 11 third paragraph to the Ministry of Justice and Public Security
+@@ 69
+Regulations on grants for nitrogen removal at waste water treatment plants
+@@ 70
+Delegation of the Ministry of Finance's status as a party in court cases under the Population Register Act
+@@ 71
+Regulations on admission, completion of studies, final assessment, appeal rules and suitability assessment for Fagskolen Essens
+@@ 72
+Regulations on the allocation of new permits for aquaculture with food fish in the sea of salmon, trout and rainbow trout in 2023 – auction of residual capacity
+@@ 73
+Delegation of the King's authority under the Act of 11 June 1976 no. 79 on the control of products and consumer services (the Product Control Act) § 12a to the Ministry of Climate and Environment
+@@ 74
+Regulations on a sector charge to cover the costs of the supervision and control work of the Norwegian Water Resources and Energy Directorate (NVE)
+@@ 75
+Regulations on remuneration from the public authorities to special advocates in cases under the Intelligence Service Act
+@@ 76
+Regulations on administrative fines for infringements of provisions in the REACH Regulations, the CLP Regulations and the Biocides Regulations within the Norwegian Environment Agency's area of authority
+@@ 77
+Regulations on fees for services provided by the Norwegian Public Roads Administration in the area of road users and vehicles
+@@ 78
+Delegation of authority under the Public Administration Act § 13d first paragraph to the Secretariat for the Mediation Services
+@@ 79
+Regulations on grants to producers and slaughterhouses that carry out measures for increased slaughter of calves of cattle
+@@ 80
+Regulations on children's participation in child welfare
+@@ 81
+Regulations on the implementation in Norwegian law of Regulation (EU) 2020/1668 specifying the details and functionalities of the information and communication system to be used for the purposes of Regulation (EU) 2019/515 of the European Parliament and of the Council on the mutual recognition of goods lawfully marketed in another Member State
+@@ 82
+Changes in the composition of the Government, the ministers' areas of responsibility and changes in the structure of the ministries and the names of ministries. Changes among the state secretaries
+@@ 83
+Regulations on amendment to the Regulations on studies at Queen Maud University College of Early Childhood Education
+@@ 84
+Regulations on recruitment and transfer in the Foreign Service
+@@ 85
+Road lists for timber transport
+@@ 86
+Delegation of authority under the Police Act § 20 third paragraph
+@@ 87
+Regulations on the distribution of assets to voluntary activities for the benefit of children and young people when the deceased has no heirs
+@@ 88
+The King's authority under the Act of 1 April 2005 no. 15 on universities and university colleges (the Universities and University Colleges Act) § 4-10 first paragraph is delegated to the Ministry of Education and Research
+@@ 89
+Regulations on Brukerplan
+@@ 90
+Temporary regulations on benefits to customers of local heating suppliers
+@@ 91
+Regulations on the Ministry of Defence's grants for security and defence policy research
+@@ 92
+Assignment of authority under the Act of 24 June 1994 no. 39 on shipping § 462 third paragraph to the Ministry of Justice and Public Security
+@@ 93
+Delegation of the King's authority under the Act of 24 June 1994 no. 39 on shipping § 467 second and fifth paragraphs to the Ministry of Justice and Public Security
+@@ 94
+Delegation of authority to amend the Regulations of 1 September 2023 no. 1388 on grants for nitrogen removal at waste water treatment plants
+@@ 95
+Delegation of the King's authority under the Act of 17 July 1925 no. 11 on Svalbard § 5 first paragraph as regards the appointment of an acting Governor of Svalbard in individual cases to the Ministry of Justice and Public Security
+@@ 96
+Regulations for OSM Aviation Academy
+@@ 97
+Regulations on grants for outdoor recreation activities
+@@ 98
+Regulations on grants to visitor centres for world heritage
+@@ 99
+Regulations on grants to visitor centres for nature
+@@ 100
+Regulations on grants to National Hiking Trails
+@@ 101
+Regulations on grants for measures in outdoor recreation areas secured by the State and areas protected as outdoor recreation areas under the Marka Act
+@@ 102
+Regulations on grants to strengthen knowledge of and communication about biodiversity
+@@ 103
+Delegation of the King's authority under the Act of 13 August 1915 no. 5 on the courts of justice § 163a sixth paragraph and § 197a to the Ministry of Justice and Public Security
+@@ 104
+Regulations on grants for international migration work
+@@ 105
+Amendment to the Movement of Goods Regulations
+@@ 106
+Regulations on the approval of health personnel with professional qualifications from the United Kingdom
+@@ 107
+The administration of Jan Mayen – the division of responsibility between the ministries
+@@ 108
+Regulations for the research programme in medicine at the Norwegian University of Science and Technology (NTNU)
+@@ 109
+Regulations on the application of the Act of 15 December 1950 no. 7 on special measures during war, threat of war and similar circumstances to Svalbard
+@@ 110
+Regulations on higher vocational education at Fagskolen Innlandet
+@@ 111
+Regulations on a prohibition against negative easements that restrict the establishment of grocery businesses
+@@ 112
+Delegation of authority under the Criminal Procedure Act § 118 and the Dispute Act § 22-3 to give consent to information covered by a statutory duty of confidentiality in cases concerning terrestrial animals under the Animal Welfare Act being presented as evidence
+@@ 113
+Regulations on admission to the University of South-Eastern Norway
+@@ 114
+Storting decision on the setting of the financial tax on wages for 2024
+@@ 115
+Storting decision on customs duty for 2024
+@@ 116
+Delegation of the King's authority under the Greenhouse Gas Emission Trading Act § 3, § 3a, § 4, § 5, § 7, § 8, § 10, § 11, § 14, § 15, § 16c, § 20 and § 21a
+@@ 117
+Storting decision on wealth and income tax to Svalbard for the income year 2024
+@@ 118
+Regulations on basic grants to organisations in the area of primary and secondary education
+@@ 119
+Regulations on the reindeer husbandry report
+@@ 120
+Regulations on a transitional arrangement for requirements for gender composition on the boards of undertakings
+@@ 121
+Transfer of administrative responsibility for the Act of 8 July 1988 no. 72 on recognition and enforcement of foreign decisions on parental responsibility etc. and on the return of children (the Child Abduction Act), the 1980 Hague Convention on International Child Abduction and the 1980 Council of Europe Convention with effect from 1 January 2024 from the Ministry of Justice and Public Security to the Ministry of Children and Families
+@@ 122
+Delegation of authority to the Directorate of Taxes to make decisions under the Tax Administration Act and draw up notices
+@@ 123
+Regulations on a coordination guarantee on the introduction of the survivors' reform in the National Insurance scheme from 1 January 2024
+@@ 124
+Storting decision on revenue from the allocation of permits
+@@ 125
+Regulations on transitional provisions in connection with the commencement of the amendment to the National Insurance Act § 4-9 from 1 January 2024
+@@ 126
+Regulations on temporary grants for fuel for the coastal shrimp fleet in 2024
+@@ 127
+Regulations on official controls – supplementary provisions on requirements for import – Regulation (EU) 2022/2292
+@@ 128
+Regulations on airline pilot vocational college education at European Helicopter Center
+@@ 129
+Regulations on temporary measures for professional driver certificates issued by Ukraine
+@@ 130
+Regulations on energy studies
+@@ 131
+Delegation of the King's authority under the Act of 13 August 1915 no. 5 on the courts of justice (the Courts of Justice Act) § 27 fifth paragraph first sentence to the Ministry of Justice and Public Security
+@@ 132
+Regulations on transitional provisions in connection with amendments to the National Insurance Act § 15-6 and § 15-8 from 1 February 2024
+@@ 133
+Decision on the setting of interest rates for the taxation of power undertakings for the income year 2023
+@@ 134
+Delegation of the King's authority under the Act of 4 September 2015 no. 91 on postal services (the Postal Services Act) to the Ministry of Transport, the Norwegian Communications Authority, the Ministry of Local Government and Regional Development and the Ministry of Digitalisation and Public Governance
+@@ 135
+Regulations on fees for certain infringements of the commercial transport rules
+@@ 136
+Regulations on average adjusters
+@@ 137
+Delegation of authority to the Directorate of Public Roads under the Road Traffic Act § 19 second and third paragraphs
+@@ 138
+Regulations on administrative fines under the Svalbard Environmental Protection Act § 96a
+@@ 139
+Regulations on a grant scheme managed by Barentssekretariatet IKS
+@@ 140
+Decision on the setting of interest rates for the taxation of aquaculture activities for the income year 2023
+@@ 141
+Establishment of the Directorate for Export Control and Sanctions
+@@ 142
+Decision on delegation of authority to the Norwegian Medical Products Agency under the Medicines Act
+@@ 143
+Amendment to the Immigration Regulations
+@@ 144
+Regulations on the maximum administrative fine under the Aviation Act § 13a-5
+@@ 145
+Regulations on administrative fines under the Motor Traffic Act
+@@ 146
+Designation of the supervisory authority under the Civil Defence Act § 21, cf. § 29
+@@ 147
+Regulations on the allocation of slots at airports
+@@ 148
+Regulations on the degree of doctor philosophiae (dr.philos.) at the Norwegian School of Economics
+@@ 149
+Regulations on grants to piglet producers that carry out an extended break in production
+@@ 150
+Regulations on the protection of Småmat as a designation of traditional speciality
+@@ 151
+Regulations on the protection of Fjellam frå Ryfylke/Fjellam fra Ryfylke as a geographical designation
+@@ 152
+Delegation of the Ministry of Labour and Social Inclusion's authority to decide requests for exemption from the provisions on applicable legislation in Norway's bilateral social security agreements
+@@ 153
+Regulations on admission, studies and examinations at Oslo Nye Fagskole
+@@ 154
+Regulations on recreational flying (BSL D 4-8)
+@@ 155
+Regulations on capacity adjustments for permits for aquaculture with food fish in the sea of salmon, trout and rainbow trout in 2024
+@@ 156
+Regulations supplementing and implementing etc. the Top-up Tax Act of 12 January 2024 no. 1
+@@ 157
+Delegation of the Ministry of Finance's authority to lay down regulations under the Bookkeeping Act § 2, § 3, § 5, § 7, § 8, § 10, § 10a, § 11, § 12, § 13, § 13b, § 14 and § 16 to the Directorate of Taxes
+@@ 158
+Regulations on the application of the Working Environment Act to diving operations from ships etc.
+@@ 159
+Regulations on grants for activities promoting entrepreneurship for young people
+@@ 160
+Regulations for Fagskolen i Agder
+@@ 161
+Transfer of parts of the administrative responsibility, after the closure of the Office of the Judge Advocate General from 1 July 2024, from the Ministry of Justice and Public Security to the Ministry of Defence, cf. Act of 12 August 2016 no. 77 on conscription and service in the Armed Forces etc. with effect from 1 July 2024
+@@ 162
+The Governor of Svalbard's guidelines for firearms and means of protection against and scaring off polar bears
+@@ 163
+Regulations on amendment to the Regulations on fishing for anadromous salmonids in the sea
+@@ 164
+Regulations on amendments to the Regulations on fishing for anadromous salmonids in river systems
+@@ 165
+Delegation of the Ministry's authority to the Directorate for Civil Protection under the Act on flammable goods and liquids and gases under pressure
+@@ 166
+Delegation of the Ministry's authority to the Directorate for Civil Protection under the Act on explosive goods
+@@ 167
+Delegation of the Ministry of Finance's authority to lay down regulations under the Bookkeeping Act § 3a to the Directorate of Taxes
+@@ 168
+Delegation of the King's authority under the Act of 18 May 2001 no. 21 on the execution of sentences etc. (the Execution of Sentences Act) § 1 second paragraph and the Act of 20 May 2005 no. 28 on punishment (the Penal Code) § 52c fifth paragraph
+@@ 169
+Transfer of administrative responsibility for the Act of 27 March 2020 no. 14 on a state guarantee scheme for loans to small and medium-sized enterprises and the Regulations of 27 March 2020 no. 490 to the Act on a state guarantee scheme for loans to small and medium-sized enterprises from the Ministry of Finance to the Ministry of Trade, Industry and Fisheries
+@@ 170
+The Disciplinary Regulations
+@@ 171
+Regulations on official controls – animal welfare during the transport of live animals in livestock vessels Regulation (EU) 2023/372 and Regulation (EU) 2023/842
+@@ 172
+Regulations on a prohibition against discharge of sewage from recreational craft in the Oslofjord
+@@ 173
+Delegation of supervisory authority for activities connected with the launching of objects from Norwegian territory into outer space
+@@ 174
+Delegation of police authority under the Police Act § 20 second paragraph
+@@ 175
+Regulations on studies at NLA University College
+@@ 176
+Regulations on Digital funeral notification
+@@ 177
+Regulations on the degree of philosophiae doctor (ph.d.) in artistic research at the Norwegian Academy of Music
+@@ 178
+Regulations on the degree of philosophiae doctor (ph.d.) at the Norwegian Academy of Music
+@@ 179
+Regulations on the studies at Oslo National Academy of the Arts
+@@ 180
+Regulations on the processing of personal data in the programme Sammen på vei
+@@ 181
+Regulations on official controls – animal health, Regulation (EU) 2022/160 and Regulation (EU) 2022/671
+@@ 182
+Regulations on compensation for interest expenses for investment in learning arenas, equipment and furnishings in schools from the Norwegian State Housing Bank
+@@ 183
+Regulations on benefits to cover expenses for physiotherapy etc.
+@@ 184
+Regulations on the studies in continuing and further education at the Norwegian School of Economics – NHH Executive (NHHE)
+@@ 185
+Regulations on the full-time studies at the Norwegian School of Economics, NHH
+@@ 186
+Regulations on transitional provisions to the Act of 12 April 2024 no. 17 on amendments to the legislation on undertakings etc. (disclosure of national identity numbers and D numbers, registration of sole proprietorships, requirements for business names, guidelines for remuneration etc.)
+@@ 187
+Regulations on admission, studies and examinations at the University of Inland Norway
+@@ 188
+Delegation of authority under the Dispute Act § 22-3 and the Criminal Procedure Act §§ 118 and 230 from the Ministry of Labour and Social Inclusion to the county governor and the Directorate of Integration and Diversity
+@@ 189
+Regulations on studies and examinations at Nord University
+@@ 190
+Regulations on grants for district plans
+@@ 191
+Delegation of authority to lay down provisions in regulations under the Planning and Building Act § 2-4 first paragraph second sentence
+@@ 192
+Regulations on primary and lower secondary education and upper secondary education in Longyearbyen
+@@ 193
+Regulations on grants for church buildings of cultural-historical value
+@@ 194
+Regulations on prohibited areas at sea
+@@ 195
+Regulations on admission to Western Norway University of Applied Sciences
+@@ 196
+Regulations on the degree of philosophiae doctor (ph.d.) at Western Norway University of Applied Sciences
+@@ 197
+Regulations on a transitional arrangement with special conditions for the right to authorisation as a paramedic for ambulance workers and nurses
+@@ 198
+Transitional provision on the Integration Act § 20 fourth paragraph
+@@ 199
+Delegation of the King's authority under the Act of 25 June 2024 no. 53 on amendments to the Child Benefit Act and temporary amendments to legislation as a result of the arrival of displaced persons from Ukraine (continuation etc.) Part XIII no. 4
+@@ 200
+Delegation of the King's authority under the Act of 25 June 2024 no. 58 on the conversion of Opplysningsvesenets fond (the Norwegian Church Endowment) into a limited liability company § 2 second paragraph to the Ministry of Children and Families
+@@ 201
+Regulations on transitional provisions to amendments to the Act of 8 March 2002 no. 4 on child benefit (the Child Benefit Act) § 4 fifth paragraph and § 11
+@@ 202
+The EASA Regulations
+@@ 203
+Delegation of the Ministry of Labour and Social Inclusion's authority to decide requests for exemption from the provisions on applicable legislation in the Convention on Social Security Coordination between Iceland, the Principality of Liechtenstein, the Kingdom of Norway and the United Kingdom of Great Britain and Northern Ireland
+@@ 204
+Amendment to the delegation of the Ministry of Labour and Social Inclusion's authority to decide requests for exemption from the provisions on applicable legislation in Norway's bilateral social security agreements
+@@ 205
+Regulations on cargo ships that are to carry industrial personnel
+@@ 206
+Regulations on a pilot project with follow-up of participants in permanently adapted work in ordinary enterprises
+@@ 207
+Delegation of authority to the Directorate of Public Roads under the Road Traffic Act § 23 third paragraph
+@@ 208
+Approval of new regulations on suitability assessment, expulsion, temporary exclusion and debarment of students at the Norwegian Police University College (the Suitability Regulations) and delegation of authority under the Police Act §§ 24a and 24c for the adoption of the regulations
+@@ 209
+Regulations on benefits to cover expenses for orthopaedic aids for persons who have been medically evacuated to Norway through the EU Civil Protection Mechanism (UCPM)
+@@ 210
+Regulations on grants for doctoral projects in veteran-related research
+@@ 211
+Mandate for the management of the Government Fund in Tromsø (Statens fond i Tromsø)
+@@ 212
+Regulations on explosives precursors
+@@ 213
+Regulations on requirements for the approval of equipment for use in air navigation services, and requirements for developers and manufacturers of such equipment
+@@ 214
+Regulations on requirements for and use of equipment in aircraft in the Single European Sky
+@@ 215
+Regulations on the degree of philosophiae doctor (ph.d.) at Volda University College
+@@ 216
+Regulations on reserved areas for the flexible use of airspace
+@@ 217
+Instructions on reporting offences to the prosecuting authority for the tax authorities, the collection authorities and the population register authorities
+@@ 218
+Regulations on the imposition and setting of the amount of administrative fines under the Alcohol Act
+@@ 219
+Delegation of the Ministry of Labour and Social Inclusion's authority to decide requests for exemption from the provisions on applicable legislation in Regulation 883/2004 on the coordination of social security systems, the Nordic Convention on Social Security, the EFTA Convention, the Separation Agreement with the United Kingdom and the EEA Agreement Annex VI Chapter III
+@@ 220
+The PRIIPs Regulations
+@@ 221
+Regulations on examinations, right to study and degrees at Østfold University College
+@@ 222
+Regulations on the degree of philosophiae doctor (ph.d.) at OsloMet – Oslo Metropolitan University
+@@ 223
+Regulations for the degree of philosophiae doctor (ph.d.) at Østfold University College
+@@ 224
+Admission regulations for Fagskolen Rogaland
+@@ 225
+Education regulations for Fagskolen Rogaland
+@@ 226
+Delegation of authority under the Transfer of Sentenced Persons Act § 13 on the transfer of convicted persons for the serving of sentences where there are special grounds
+@@ 227
+Regulations on cost-benefit analysis of the possibilities of utilising surplus heat
+@@ 228
+Guidelines for the location of central government workplaces and central government service production
+@@ 229
+Regulations on the preparedness of ports for and support to the Armed Forces during war, threat of war and similar circumstances (the Port Preparedness Regulations)
+@@ 230
+Regulations on minimum instalments on loans for municipalities, county authorities, municipal and county authority undertakings, inter-municipal cooperation and inter-municipal companies
+@@ 231
+Regulations on measures to limit the spread of bluetongue in ruminants
+@@ 232
+Delegation of authority under the Act on animal welfare § 23 and § 24
+@@ 233
+Regulations on grants for measures to safeguard nature
+@@ 234
+Regulations on the application of the Advocates Act to Svalbard
+@@ 235
+The power to issue regulations under the Act of 18 December 2020 no. 146 on financial contracts § 7-2 third paragraph is transferred from the Ministry of Justice and Public Security to the Ministry of Children and Families
+@@ 236
+Delegation of the King's authority under the Advocates Act § 43 and § 53, the Act of 17 June 2005 no. 90 on mediation and procedure in civil disputes § 3-3 and the Act of 22 May 1981 no. 25 on procedure in criminal cases § 95 to the Ministry of Justice and Public Security
+@@ 237
+Transitional provisions to the Act of 21 June 2024 no. 42 on amendments to the Accounting Act etc. (sustainability reporting)
+@@ 238
+Regulations on admission, studies, degrees and examinations at Noroff University College AS
+@@ 239
+Transfer of administrative responsibility for the State's ownership in Allstad AS, the Act of 18 June 2021 no. 98 on Opplysningsvesenets fond (the Norwegian Church Endowment) and the Act of 25 June 2024 no. 58 on the conversion of Opplysningsvesenets fond into a limited liability company, from the Ministry of Children and Families to the Ministry of Trade, Industry and Fisheries
+@@ 240
+Delegation of authority under the Public Administration Act § 13d first paragraph to the Norwegian Energy Regulatory Authority
+@@ 241
+Regulations on partial general application of the collective agreement for cleaning companies
+@@ 242
+Regulations on U-space and requirements for an integrated digital aeronautical publication for users of airspace
+@@ 243
+Regulations on grants to producers and slaughterhouses that carry out measures for increased slaughter of calves of cattle in 2025
+@@ 244
+Regulations on admission, disciplinary sanctions, appeal provisions and examinations at Lukas høyere yrkesfagskole AS
+@@ 245
+Regulations on the use of waste water for irrigation in agriculture
+@@ 246
+Regulations on the volume model for milk
+@@ 247
+Transfer of the authority under the Act of 14 June 2019 no. 21 on inheritance and the administration of estates § 88a from the Ministry of Justice and Public Security to the Ministry of Digitalisation and Public Governance
+@@ 248
+The Port Call Regulations
+@@ 249
+Delegation of authority to the Norwegian Directorate of Elections under the Election Act, the Election Regulations and the Regulations on elections to the Sámediggi
+@@ 250
+Regulations for the degree of doctor philosophiae (dr.philos.) at the Norwegian University of Life Sciences
+@@ 251
+Regulations on requirements for zero emissions of greenhouse gases in public procurement of maritime transport
+@@ 252
+Regulations on the implementation of bilateral social security agreements
+@@ 253
+Delegation of the King's authority under the Act of 10 February 1967 (the Public Administration Act) § 13g
+@@ 254
+Regulations on access to the register of shareholders, the Shareholder Register and nominee-registered shares
+@@ 255
+Regulations on an incentive scheme for new drama
+@@ 256
+Amendment to the Product Regulations
+@@ 257
+Delegation of authority under the Criminal Procedure Act § 118
+@@ 258
+Delegation of authority to the Directorate for Export Control and Sanctions (DEKSA) under the Act on control of the export of strategic goods, services and technology etc. § 1 first and second paragraphs, § 2, § 3, § 4 and § 7 first to third paragraphs
+@@ 259
+Regulations on interest on administrative fines for infringement of the Competition Act
+@@ 260
+Regulations on admission, studies and examinations at FIH
+@@ 261
+Regulations on studies and examinations at LDH
+@@ 262
+Regulations on the regulation of the harvesting of Calanus finmarchicus
+@@ 263
+Regulations on the supervisory council for the Correctional Service
+@@ 264
+Regulations on amendment to the Regulations on sanctions in view of the situation in Somalia
+@@ 265
+Regulations on amendment to the Regulations on transfer of authority to the municipality, the county governor, the Norwegian Agriculture Agency and the Directorate of Mining under the Concession Act, the Land Act and the Allodial Rights Act
+@@ 266
+Regulations on a prohibition against carrying out cross-border fishing operations etc.
+@@ 267
+Regulations on admission, studies and examinations at Ansgar University College
+@@ 268
+The FKT Regulations
+@@ 269
+Regulations on admission, studies, degrees and examinations at Kristiania University College
+@@ 270
+Delegation of the King's authority under the Electronic Communications Act § 1-2 second paragraph and § 1-3 second and third paragraphs to the Ministry of Digitalisation and Public Governance
+@@ 271
+Regulations on the territorial scope of the Act on electronic communications concerning Svalbard, Jan Mayen, Bouvet Island and Antarctica
+@@ 272
+Regulations on contractual early retirement pension for members of the Norwegian Public Service Pension Fund born in 1963 or later (new scheme)
+@@ 273
+Storting decision on the setting of the financial tax on wages for 2025
+@@ 274
+Regulations on rates for grants for the freight of animals for slaughter
+@@ 275
+Amendment to the Activities Regulations
+@@ 276
+Regulations on the establishment of a harmonised European reporting system for shipping
+@@ 277
+Storting decision on wealth and income tax to Svalbard for the income year 2025
+@@ 278
+Regulations on a prohibition against fishing for shrimp in the NAFO area
+@@ 279
+Regulations on Digitalt dødsbo (digital estate of a deceased person)
+@@ 280
+Regulations on temporary grants for longline baiting in 2025
+@@ 281
+Regulations on CO2 compensation for industry for the period 2021–2030
+@@ 282
+Regulations on the processing of petitions for recognition of marriages under the Marriage Act §§ 18b and 18c
+@@ 283
+Delegation of the King's authority under the Act of 13 March 1981 no. 6 on protection against pollution and on waste (the Pollution Control Act) § 82 first, second and third paragraphs
+@@ 284
+Delegation of the King's authority under the Public Administration Act § 13g to the Ministry of Children and Families
+@@ 285
+Regulations on standards for sustainability reporting
+@@ 286
+Adoption of principles for Petoro AS's management of the State's ownership in central gas infrastructure etc.
+@@ 287
+Central government planning guidelines for climate and energy
+@@ 288
+Regulations on temporary grants for fuel for the coastal shrimp fleet in 2025
+@@ 289
+Transfer of administrative responsibility for the Energy Act § 4-4, with the exception of the second paragraph, and the Regulations on payment of a surcharge on the grid tariff to the Energy Fund (the Energy Fund Regulations) from the Ministry of Climate and Environment to the Ministry of Energy with effect from 1 January 2025
+@@ 290
+Delegation of the King's authority under the Act of 25 June 2024 no. 69 on sustainable products and value chains (the Sustainable Products Act) to the Ministry of Climate and Environment and the Ministry of Energy
+@@ 291
+Recognition of certain types of identity documents for travel to Svalbard, cf. the Regulations on control of persons travelling to and from Svalbard § 4 second paragraph
+@@ 292
+Regulations on admission, programmes of education and examinations at Fagskolen Diakonova
+@@ 293
+The Map and Plan Regulations
+@@ 294
+Decision on the setting of the interest rate for the taxation of aquaculture activities for the income year 2024
+@@ 295
+Decision on the setting of interest rates for the taxation of hydropower plants for the income year 2024
+@@ 296
+Central government planning guidelines for land use and mobility
+@@ 297
+Regulations on the protection of Kvitsøylam as a geographical indication
+@@ 298
+Regulations for the degree of philosophiae doctor (ph.d.) at the Norwegian School of Economics
+@@ 299
+Delegation of authority to the Longyearbyen Community Council under the Svalbard Environmental Protection Act
+@@ 300
+Regulations on grants for sector programmes governed by the social partners
+@@ 301
+Regulations for the degree of philosophiae doctor (ph.d.) at the University of Bergen
+@@ 302
+Regulations for the degree of philosophiae doctor (ph.d.) in artistic research at the University of Bergen
+@@ 303
+Regulations for the degree of doctor philosophiae (dr.philos.) at the University of Bergen
+@@ 304
+Transfer of authority under the Pollution Control Act § 85 from the Norwegian Environment Agency to the Norwegian Agriculture Agency as regards the processing of appeals against the county governor's decisions under the Regulations on storage and use of fertiliser etc.
+@@ 305
+Delegation of authority under the Nature Diversity Act to the Ministry of Climate and Environment
+@@ 306
+Delegation of authority under the Nature Diversity Act from the Ministry of Climate and Environment to the Norwegian Environment Agency
+@@ 307
+Delegation of the King's authority under the Act of 4 December 1992 no. 127 on broadcasting and audiovisual on-demand services (the Broadcasting Act) to the Ministry of Culture and Equality
+@@ 308
+The Road Data and Traffic Information Regulations
+@@ 309
+Regulations on the statutes of the Norwegian Meteorological Institute
+@@ 310
+Delegation of authority under the Public Administration Act § 13d first paragraph to the Directorate of Integration and Diversity
+@@ 311
+Regulations on admission to studies at the Norwegian University of Science and Technology (NTNU)
+@@ 312
+Regulations on studies at the Norwegian University of Science and Technology (NTNU)
+@@ 313
+Regulations on admission, completion of studies, examinations and appeal rules at Fagskolen Oslo
+@@ 314
+Regulations on studies at Fagskulen Vestland
+@@ 315
+Delegation of authority under the Nature Diversity Act to the county governors and national park and protected area boards
+@@ 316
+Transfer of administrative responsibility for Regulation (EU) 2023/956 (the CBAM Regulation) from the Ministry of Finance to the Ministry of Climate and Environment
+@@ 317
+The TSI CCS Regulations
+@@ 318
+Sanctions Regulations Russia (the situation in the country)
+@@ 319
+Regulations on case processing fees for the Norwegian Railway Authority
+@@ 320
+Regulations on national guidelines for interdisciplinary further education in psychosocial work with children and young people
+@@ 321
+Delegation of the King's authority under the Act § 2-2 second paragraph second and fourth sentences to the Ministry of Finance
+@@ 322
+Delegation of authority to lay down regulations on a trial scheme for field-based grants for Northern Norway
+@@ 323
+Regulations on official controls – import controls for antimicrobial medicinal products – Regulation (EU) 2023/905
+@@ 324
+Regulations on the Ministry of Local Government and Regional Development's grants for skills and labour in the districts
+@@ 325
+Regulations on limiting emissions from building and construction sites
+@@ 326
+Transfer of administrative responsibility for the Regulations of 28 December 2022 no. 2525 on grants for energy measures in municipally owned rental housing, care homes and nursing homes from the Ministry of Local Government and Regional Development to the Ministry of Energy
+@@ 327
+Transfer of responsibility for exercising the State's procedural capacity in cases under the Act of 4 July 2003 no. 74 on responsible dog ownership (the Dog Act) and transfer of the power of instruction, the power to reverse decisions and competence as appeals body under the Act of 10 February 1967 on procedure in cases concerning the public administration (the Public Administration Act) in cases under the Act of 4 July 2003 no. 74 on responsible dog ownership (the Dog Act) from the Ministry of Justice and Public Security to the Ministry of Agriculture and Food
+@@ 328
+Regulations on trainee officers in the Correctional Service
+@@ 329
+Regulations on grants for competence measures in maps, planning and geodata
+@@ 330
+Change of administrative responsibility for harvestable, alien game species and cessation of the Ministry of Agriculture and Food's responsibility for agency governance of the Norwegian Environment Agency
+@@ 331
+Regulations on the solemnisation of marriages by posted Foreign Service employees
+@@ 332
+Regulations on admission, disciplinary sanctions, appeal provisions and examinations at the vocational college Pilot Flight Academy (PFA)
+@@ 333
+Regulations on a prohibition against marketing of certain foodstuffs particularly aimed at children
+@@ 334
+Regulations on grants for establishment and adaptation in district municipalities
+@@ 335
+Delegation of authority from the Norwegian Food Safety Authority head office to the Norwegian Food Safety Authority supervision
+@@ 336
+Regulations for the degree of doctor philosophiae (dr.philos.) at Nord University
+@@ 337
+Fee regulations in the area of gliders and balloons
+@@ 338
+Regulations on selection districts for lay judges at Nordmøre and Romsdal District Court
+@@ 339
+Regulations on selection districts for lay judges at Sunnmøre District Court
+@@ 340
+Regulations on selection districts for lay judges at Gudbrandsdal District Court
+@@ 341
+Regulations on selection districts for lay judges at Vestoppland and Valdres District Court
+@@ 342
+Regulations on selection districts for lay judges at Ringerike and Hallingdal District Court
+@@ 343
+Regulations on selection districts for lay judges at Øvre Telemark District Court
+@@ 344
+Delegation of the King's authority under the Criminal Procedure Act § 184b third paragraph to the Ministry of Justice and Public Security as regards the adoption of regulations on the Correctional Service's implementation of remand with electronic monitoring
+@@ 345
+Delegation of the King's authority under the Public Administration Act § 13g to the Ministry of Justice and Public Security as regards the adoption of regulations on the Correctional Service's right to obtain information from the child welfare service and the social services when assessing and implementing remand with electronic monitoring under the Criminal Procedure Act § 184b
+@@ 346
+Regulations on repeal of the Abortion Regulations and amendments to the Medical Birth Registry Regulations and the Abortion Registry Regulations etc.
+@@ 347
+Regulations on accommodation preparedness
+@@ 348
+Delegation of the King's authority under the Debt Collection by the State Act § 40 second and third paragraphs to the Ministry of Finance
+@@ 349
+Regulations on regional cultural funds
+@@ 350
+Delegation of authority to the Directorate of Taxes under the Act on collection of government claims etc. (the Debt Collection by the State Act)
+@@ 351
+Regulations on studies and examinations at the University of Stavanger
+@@ 352
+Regulations for the degree of philosophiae doctor (ph.d.) at the University of Stavanger
+@@ 353
+Regulations for the degree of philosophiae doctor (ph.d.) in artistic research at the University of Stavanger
+@@ 354
+Regulations on studies and examinations at Western Norway University of Applied Sciences
+@@ 355
+Regulations on grants for nature and outdoor recreation measures in areas affected by onshore wind power plants
+@@ 356
+Regulations on amendment to the Regulations on reduction of pensionable income, pension accrual and contributions when assessed tax and contributions have not been paid in whole or in part
+@@ 357
+Regulations on admission, studies and examinations at Norsk Gestaltinstitutt Høyskole
+@@ 358
+Delegation of authority under the Act on Interest on Overdue Payments § 3 first paragraph first and second sentences and § 3a second paragraph from the Ministry of Finance to the Financial Supervisory Authority
+@@ 359
+The Storting's rules on access to documents
+@@ 360
+Delegation of authority under the Enforcement Act and the Creditors' Security Act as a result of amendments by the Debt Collection by the State Act
+@@ 361
+Delegation of the King's authority under the Act of 17 December 2004 no. 99 on the duty to surrender allowances and trading in allowances for greenhouse gas emissions §§ 3, 11 and 14 to the Ministry of Climate and Environment
+@@ 362
+Regulations on a grant scheme connected with the national centre for earth observation in Tromsø
+@@ 363
+Regulations on school rules for the Sámi Upper Secondary School, Karasjok and the Sámi Upper Secondary School and Reindeer Husbandry School, Kautokeino
+@@ 364
+Regulations on trials of a youth programme and youth programme benefit
+@@ 365
+Adjustment of the public prosecutors' offices as a result of organisational changes in the Higher Prosecuting Authority
+@@ 366
+Instructions on energy-efficient purchasing of goods and services in the central government administration and the Armed Forces
+@@ 367
+Delegation of authority under the Marka Act
+@@ 368
+Regulations on eForms
+@@ 369
+Regulations on a trial scheme with online doctors in the general practitioner service (municipal online doctor)
+@@ 370
+Delegation of authority to the Directorate of Taxes to issue regulations on transitional provisions to the Act on amendments to the Tax Administration Act
+@@ 371
+Delegation of authority to the Directorate of Taxes under the Act of 26 June 1992 no. 86 on enforcement § 2-15 fourth paragraph
+@@ 372
+Regulations on the processing of information for the Total Accounts for the reindeer husbandry industry
+@@ 373
+The DORA Regulations
+@@ 374
+Regulations on the inspection of ro-ro passenger ships and high-speed passenger craft in regular service
+@@ 375
+Regulations on higher vocational education at Fagskolen i Nord
+@@ 376
+Regulations on higher vocational education at Trøndelag høyere yrkesfagskole
+@@ 377
+Regulations on vocational college education at AOF Østlandet
+@@ 378
+Delegation of authority under the Energy Act to the Norwegian Water Resources and Energy Directorate
+@@ 379
+Decision on delegation and amendment to the decision on delegation of authority from the Ministry of Health and Care Services to the Norwegian Directorate of Health
+@@ 380
+Regulations on continuing airworthiness for certified unmanned aircraft systems
+@@ 381
+Regulations on hiring relief workers from relief worker associations
+@@ 382
+Regulations on non-cooperative jurisdictions for tax purposes
+@@ 383
+Regulations on fees when the municipalities exercise enforcement powers under the Enforcement Act chapter 2 section II
+@@ 384
+Regulations on the framework plan for primary and lower secondary teacher education for years 1–7
+@@ 385
+Regulations on the framework plan for Sámi primary and lower secondary teacher education for years 1–7
+@@ 386
+Regulations on the framework plan for primary and lower secondary teacher education for years 5–10
+@@ 387
+Regulations on the framework plan for Sámi primary and lower secondary teacher education for years 5–10
+@@ 388
+Regulations on the framework plan for lektor teacher education (integrated master's level) for years 8–13
+@@ 389
+Regulations on the framework plan for kindergarten teacher education
+@@ 390
+Regulations on the framework plan for Sámi kindergarten teacher education
+@@ 391
+Regulations on the framework plan for practical-pedagogical education
+@@ 392
+Regulations on the framework plan for practical-pedagogical education for vocational subjects for years 8–13
+@@ 393
+Regulations on the framework plan for teacher education in practical and aesthetic subjects for years 1–13
+@@ 394
+Regulations on the framework plan for vocational teacher education for years 8–13
+@@ 395
+Regulations on national guidelines for master's education in advanced clinical general nursing
+@@ 396
+Regulations on national guidelines for master's education in child welfare work
+@@ 397
+Regulations on national guidelines for master's education in child welfare
+@@ 398
+Regulations on national guidelines for interdisciplinary further education in mental health, substance use and addiction work
+@@ 399
+Regulations on national guidelines for public health nurse education
+@@ 400
+Regulations on national guidelines for social worker education
+@@ 401
+Regulations on national guidelines for dental hygienist education

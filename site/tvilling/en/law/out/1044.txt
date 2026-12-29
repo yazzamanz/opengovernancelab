@@ -1,0 +1,1094 @@
+@@ 0
+Storting decision on tax on waste incineration for 2027
+@@ 1
+Storting decision on air passenger tax for 2027
+@@ 2
+Storting decision on tax on NOx for 2027
+@@ 3
+Storting decision on tax on electric power for 2027
+@@ 4
+Storting decision on tax on wind power for 2027
+@@ 5
+Storting decision on tax on farmed fish for 2027
+@@ 6
+Storting decision on tax on wild living marine resources for 2027
+@@ 7
+Storting decision on document duty for 2027
+@@ 8
+Storting decision on one-off registration tax on motor vehicles etc. for 2027
+@@ 9
+Storting decision on re-registration tax for 2027
+@@ 10
+Storting decision on tax on heavy vehicles for 2027
+@@ 11
+Storting decision on tax on motor insurance for 2027
+@@ 12
+Storting decision on environmental tax on plant protection products for 2027
+@@ 13
+Storting decision on payments relating to minerals for 2027
+@@ 14
+Storting decision on tax on subsea exploitation etc. of limestone for 2027
+@@ 15
+Storting decision on frequency and number tax for 2027
+@@ 16
+Storting decision on customs duty for 2027
+@@ 17
+Regulations on sustainability and emission reduction criteria
+@@ 18
+Regulations on sales and sustainability requirements
+@@ 19
+Regulations on amendment to regulations on fees and charges in connection with aquaculture activities
+@@ 20
+Regulations on regulation of fishing by vessels flying the flag of member states of the European Union (EU) in Norway's economic zone and in the fishery zone around Jan Mayen in 2027
+@@ 21
+Amendment to regulations for holders of trading licences
+@@ 22
+Regulations on prohibition of fishing for bluefin tuna in 2027
+@@ 23
+Regulations on amendment to temporary regulations on support as a result of extraordinary expenses for electric power for agricultural undertakings, greenhouses and irrigation associations
+@@ 24
+Regulations on regulation of fishing for greater argentine and lesser argentine in 2027
+@@ 25
+Regulations on prohibition of fishing for capelin in the Barents Sea in 2027
+@@ 26
+Regulations on amendment to regulations on HSE cards in enterprises that transport other people's goods by motor vehicle
+@@ 27
+Regulations on amendment to regulations on the full-time programmes at the Norwegian School of Economics, NHH
+@@ 28
+Regulations on amendment to regulations on Norgespris (Norway price)
+@@ 29
+Regulations on accounting for pensions in health trusts and regional health trusts
+@@ 30
+Amendment to the Outpatient Clinic Regulations
+@@ 31
+Regulations on amendment to regulations on benefits to cover expenses for examination and treatment in private medical laboratory and X-ray enterprises
+@@ 32
+Regulations on amendment to regulations on loans from Husbanken (the Norwegian State Housing Bank)
+@@ 33
+Amendment to the Building Application Regulations (SAK 10)
+@@ 34
+Amendment to the Regulations on Technical Requirements for Construction Works (TEK17)
+@@ 35
+Regulations on amendment to regulations on Norgespris (Norway price) and electricity support for households that use district heating
+@@ 36
+Regulations on amendment to regulations on electricity support
+@@ 37
+Regulations on amendment to regulations on user charges for municipal health and care services
+@@ 38
+Amendment to regulations on pilotage dues
+@@ 39
+Regulations on regulation of fishing for plaice in the North Sea and Skagerrak in 2027
+@@ 40
+Regulations on regulation of fishing by vessels flying the British flag in Norway's economic zone in 2027
+@@ 41
+Amendment to the CBAM Regulations
+@@ 42
+Regulations on amendment to regulations on approval for educational support in Norway
+@@ 43
+Amendment to road lists for normal transport
+@@ 44
+Amendment to road lists for timber transport
+@@ 45
+Amendment to road lists for modular vehicle combinations
+@@ 46
+Amendment to road lists for special transport
+@@ 47
+Amendment to road lists 12/100 special transport
+@@ 48
+Amendment to road lists 12/65 mobile cranes etc.
+@@ 49
+Amendment to the Parking Regulations
+@@ 50
+Regulations on amendment of rates
+@@ 51
+Regulations on regulation of fishing by vessels flying the Russian flag in Norway's economic zone and the fishery zone around Jan Mayen in 2027
+@@ 52
+Regulations on amendment to regulations on standards and national e-health solutions
+@@ 53
+Regulations on amendment to regulations on sales levy on agricultural products, and on overproduction levy on milk
+@@ 54
+Regulations on amendment to regulations on grants for audiovisual production
+@@ 55
+Regulations on amendment to regulations on fees for services carried out at the Norwegian Public Roads Administration in the area of road users and vehicles
+@@ 56
+Regulations on admission, studies, assessment and examinations at Goxtad Akademiet AS
+@@ 57
+Regulations on regulation of fishing for beaked redfish (S. mentella) north of 62° N in 2027
+@@ 58
+Regulations on amendment to regulations on wholesale trade in medicinal products (the Wholesaler Regulations)
+@@ 59
+Regulations on determination of the contribution basis and contribution rates in the National Insurance scheme for certain groups of members for the year 2027
+@@ 60
+Amendment to the Management Regulations
+@@ 61
+Amendment to the Facilities Regulations
+@@ 62
+Amendment to the Technical and Operational Regulations
+@@ 63
+Regulations on amendment to regulations on admission to higher education
+@@ 64
+The Pet Regulations
+@@ 65
+The Economic Crime Information Regulations
+@@ 66
+Regulations on visitor contribution for Longyearbyen
+@@ 67
+Regulations on amendment to regulations of 1 March 2002 no. 213 on employees' right to representation on the board and corporate assembly of AS Vinmonopolet
+@@ 68
+Regulations on amendment to regulations under the Act on a state guarantee scheme for loans to small and medium-sized enterprises
+@@ 69
+Storting decision on wealth and income tax to Svalbard for the income year 2027
+@@ 70
+Storting decision on tax on coal exported from Svalbard, for the budget period 2027
+@@ 71
+Transfer of authority under the Pollution Control Act limited to implementation and enforcement of regulations on removal of wrecks under the rules of the Nairobi Convention from the Ministry of Climate and Environment to the Ministry of Trade, Industry and Fisheries
+@@ 72
+Regulations on amendment to regulations on the supervisory board for forced returns and the immigration detention centre
+@@ 73
+Regulations on the state's immigration detention centre
+@@ 74
+Regulations on transitional provisions to the Act of 18 December 2026 no. 79 on amendments to the Accounting Act etc. (simplification)
+@@ 75
+Regulations on amendment to regulations under the Bookkeeping Act
+@@ 76
+Regulations on amendment to regulations on supplementing and implementing etc. the Accounting Act of 17 July 1998 no. 56
+@@ 77
+Regulations on amendment to regulations under the Tax Administration Act
+@@ 78
+Regulations on amendment to regulations on financial undertakings and financial groups and regulations on capital requirements and implementation of the CRR/CRD rules etc.
+@@ 79
+Regulations on studies and examinations at the University of Oslo
+@@ 80
+Regulations for the degree of doctor philosophiae (dr.philos.) at the University of Oslo
+@@ 81
+Regulations on amendment to regulations on requirements for electricity meters
+@@ 82
+Regulations on local admissions to the University of Oslo
+@@ 83
+Regulations on regulation of fishing for saithe in the North Sea and Skagerrak in 2027
+@@ 84
+Regulations for the degree of philosophiae doctor (ph.d.) at the University of Oslo
+@@ 85
+Amendment to the Passport and ID Card Regulations
+@@ 86
+Regulations on regulation of Norwegian vessels' fishing in the British zone in 2027
+@@ 87
+Regulations on amendment to regulations on resource management in the petroleum activities
+@@ 88
+Storting decision on revenue from the award of permits for 2027
+@@ 89
+Regulations on quotas for hunting of coastal seals in 2027
+@@ 90
+Amendment to the Temporary Regulations
+@@ 91
+Regulations on amendment to regulations on land transport of dangerous goods
+@@ 92
+Regulations on regulation of fishing for mackerel in 2027
+@@ 93
+Regulations on regulation of fishing for tusk and ling north of 62° N in 2027
+@@ 94
+Regulations on regulation of fishing for cod in the North Sea and Skagerrak in 2027
+@@ 95
+Regulations on prohibition of fishing in spawning areas for cod in Norway's economic zone south of 62° in 2027
+@@ 96
+Regulations on regulation of fishing for haddock south of 62 degrees north in the North Sea and Skagerrak in 2027
+@@ 97
+Circular A-1/2026 Central government guidelines for financial support for 2027
+@@ 98
+Guide to financial support under the Social Services Act
+@@ 99
+Circular to the Act on social services in the labour and welfare administration
+@@ 100
+Guide for the Nav office on assessing lawful residence for EEA nationals
+@@ 101
+24-hour assessment in centres for parents and children of children who have siblings over 6 years – request for interpretation of rules
+@@ 102
+Reply to question on the appeals body for appeals against individual decisions on moving on grounds of necessity
+@@ 103
+Clarification of the municipality's responsibility for establishment expenses under circular Q-06/2007 on payment arrangements in child welfare
+@@ 104
+Transfer of a child welfare case to another municipality because of disqualification
+@@ 105
+Substance testing of the child's carer with consent in an investigation case
+@@ 106
+Appeals body for the county governor's decisions
+@@ 107
+Question of whether a manager is disqualified where there is a report of concern against an employee of the service
+@@ 108
+Access to documentation after a stay in an institution
+@@ 109
+Interim decision under the Child Welfare Act § 4-6 second paragraph on termination of a voluntary placement
+@@ 110
+The relationship between the Personal Data Act and the duty of confidentiality under the Child Welfare Act – complaint to the Norwegian Data Protection Authority
+@@ 111
+Interpretation of the law – Requirement for proper services cf. the Child Welfare Act § 1-4 – Practice of employees taking home children who are placed in a child welfare institution
+@@ 112
+Stay in an institution as an aftercare measure
+@@ 113
+Storage/archiving and deletion of film in the child welfare service
+@@ 114
+Conversation with children, the Child Welfare Act § 4-3
+@@ 115
+Archiving of supervision cases in the child welfare service
+@@ 116
+Assessment in a centre for parents and children when the child aged 0-6 years is accompanied by older siblings – the Child Welfare Act § 16-3 fourth paragraph letter a
+@@ 117
+On whether child welfare institutions may use parental control applications in exercising the responsibility for care, cf. the Child Welfare Act § 10-3 first paragraph and § 13-1
+@@ 118
+Financial responsibility when a substitute municipality is appointed because of disqualification in child welfare cases
+@@ 119
+Information on a report of concern that is dropped without an investigation
+@@ 120
+The child welfare service's coverage of legal expenses in connection with cases under the Children Act, the Child Welfare Act § 3-1
+@@ 121
+The responsibility of the municipality of stay for following up an emergency decision when the child has an active child welfare case in the municipality of residence - the Child Welfare Act § 15-4 and § 15-5
+@@ 122
+Consent from parents when foster parents wish to move abroad
+@@ 123
+Interpretation of the Child Welfare Act § 4-3 fourth paragraph
+@@ 124
+Information to parents on the opening of an investigation
+@@ 125
+The Child Welfare Act §§ 4-2 and 4-2 a, receipt of reports concerning an unborn child
+@@ 126
+Requirements for staffing and employees' competence in child welfare institutions – the Quality Regulations § 5
+@@ 127
+On whether foster children may settle temporarily in other countries
+@@ 128
+On conditional and final decisions on approval of child welfare institutions – right of appeal
+@@ 129
+Contact under the Child Welfare Act during the coronavirus pandemic
+@@ 130
+Visits to child welfare institutions during the coronavirus pandemic
+@@ 131
+The child welfare service's duty of confidentiality when the party wishes to bring a person as support in a conversation with the child welfare service
+@@ 132
+The Child Welfare Act § 6-8 – Assistance from the police
+@@ 133
+Who may decide on a search of rooms and belongings under the Rights Regulations § 16
+@@ 134
+Use of means during body searches and searches, the Rights Regulations §§ 15 and 16
+@@ 135
+The responsibility of the municipality of stay in child welfare cases
+@@ 136
+The use of experience consultants
+@@ 137
+Right of access for parents after the child's death
+@@ 138
+Request for interpretation of regulations on rights and use of coercion during stays in a child welfare institution § 8 second paragraph
+@@ 139
+The child welfare service's use of audio recording in conversations with children
+@@ 140
+Human rights limits on the use of coercion, including the use of single-resident measures
+@@ 141
+Whether necessity may be used as the legal basis for moving children, and the significance of Bufetat's duty to assist
+@@ 142
+Duty of confidentiality in connection with inquiries
+@@ 143
+The content of the duty to assist and the responsibility of central government and municipality
+@@ 144
+The content of the duty to assist, the Child Welfare Act § 2-3 second paragraph letter a
+@@ 145
+Coverage of legal expenses – the Child Welfare Act § 4-4
+@@ 146
+Parents' right of access after the child has turned 18
+@@ 147
+Interpretative statement – § 4-3 fourth paragraph, consent to expert assessment
+@@ 148
+Financial responsibility for foster children in after-school programmes
+@@ 149
+Private children's home as a measure under the Health and Care Services Act – question of approval under the Child Welfare Act § 5-8
+@@ 150
+Child welfare institutions' right to limit children's personal integrity by virtue of the responsibility for care
+@@ 151
+The Child Welfare Act § 4-4 second paragraph – The child's consent to assistance measures for parents
+@@ 152
+Filming of children during contact
+@@ 153
+Information to a public reporter when a case is dropped with concern
+@@ 154
+Interpretation of the Act on child welfare services – obtaining police certificates
+@@ 155
+On whether child welfare institutions have a duty to make individual decisions and keep records of decisions under the Child Welfare Act § 10-14 when young people are over 18 years
+@@ 156
+Use of involuntary trips as a therapeutic tool in the treatment at child welfare institutions
+@@ 157
+Clarification of whether it is required by law to make a decision at every change in the assistance measure
+@@ 158
+On whether employees in an institution may delete video on the residents' phones on the basis of the Rights Regulations § 11
+@@ 159
+Access to child welfare documents under the Freedom of Information Act
+@@ 160
+Whether rapid tests may be used for substance testing of children in a child welfare institution, cf. the Child Welfare Act § 10-10
+@@ 161
+Whether the residents' internet access may be limited, the Rights Regulations § 11
+@@ 162
+Legal basis for measures on support and guidance in foster homes
+@@ 163
+Repeated restrictions on children's rights at a child welfare institution
+@@ 164
+Duty of confidentiality and access for parties
+@@ 165
+Requirements for the employment relationship of child welfare managers and case officers in the child welfare service
+@@ 166
+The child welfare service's handling of a report of concern relating to children who are not named
+@@ 167
+The child welfare service's responsibility for children staying in the municipality, including unaccompanied minor asylum seekers
+@@ 168
+Return of children who have run away – the Rights Regulations § 20 and § 26
+@@ 169
+Use of employees across child welfare services
+@@ 170
+Obtaining and assessing information from the police for use in approval and subsequent control of institutions – the Child Welfare Act § 5-8, cf. regulations on approval of institutions § 5
+@@ 171
+The child welfare service's conversations with children in an investigation without the parents being informed
+@@ 172
+The county governor's competence as supervisory authority for Bufetat's duty to assist
+@@ 173
+Notification of records of coercion and access to institution documents for parents – the Rights Regulations § 27 and the Public Administration Act § 27 and §§ 18-19
+@@ 174
+Use of a child welfare institution as an alternative to remand in custody
+@@ 175
+Dropping of an investigation under the Child Welfare Act § 4-3
+@@ 176
+Question on the child welfare service's use of text messages and e-mail in individual cases
+@@ 177
+Use of private providers for supervision during contact after a care order
+@@ 178
+Requirement for a defined target group in child welfare institutions
+@@ 179
+The Child Welfare Act § 6-7 third paragraph – exceptions from the child welfare service's duty of confidentiality
+@@ 180
+Assessment of whether an individual decision shall be made as part of the follow-up after a care order etc.
+@@ 181
+Deferred implementation of the termination of coercive measures in child welfare cases
+@@ 182
+Implementation of placement under the Child Welfare Act § 4-24 after turning 18
+@@ 183
+Children's status as parties and requirements for consent in MST treatment
+@@ 184
+Close geographical concentration of institutions as a factor in the assessment of whether services are proper – the Quality and Approval Regulations § 3 third paragraph
+@@ 185
+Bufetat's duty to assist when the municipality requests an institutional measure in emergency situations where young people show serious behavioural difficulties, the Child Welfare Act §§ 16-3 second paragraph letter a, cf. 4-4
+@@ 186
+On the understanding of the time by which the child welfare service must send emergency decisions for approval by the Child Welfare and Health Board, cf. the Child Welfare Act § 14-22
+@@ 187
+Unaccompanied minor asylum seekers who move privately before formal settlement – in particular on the child welfare service's responsibility
+@@ 188
+Moving in an emergency of children placed in a child welfare institution without consent – the Child Welfare Act § 6-2 fourth paragraph
+@@ 189
+The right of the child welfare institution and its employees to report young people to the police
+@@ 190
+Use of an interpreter in connection with the child welfare service's contact sessions where the child lives at a protected address
+@@ 191
+Financial responsibility for journeys home on leave from stays in centres for parents and children – the Child Welfare Act § 16-5 first and third paragraphs
+@@ 192
+Reply to request for clarification of the division of responsibility between health and child welfare
+@@ 193
+Bufetat's services in cases on orders for 24-hour assessment or assistance measures in a centre for parents and children – the Child Welfare Act § 2-3 second paragraph, § 3-4 second paragraph and § 16-3 fourth paragraph letters a and b
+@@ 194
+The child welfare service's possibility of giving notice on an institution place for young people in care who are held in prison
+@@ 195
+Circular 2020-08: Case processing of applications for domestic and intercountry adoption
+@@ 196
+The activity duty and the duty to issue a statement (ARP) for public authorities
+@@ 197
+Evidence-based guideline for emergency work in the municipal child welfare service
+@@ 198
+Annual subsequent control of approved private and municipal child welfare institutions - guidelines
+@@ 199
+Annual follow-up of state child welfare institutions - guidelines for the state regional child welfare authority
+@@ 200
+Children with disabilities - guide for child welfare and health and care services
+@@ 201
+Principles and advice: Participation by children and young people at system level
+@@ 202
+Child marriage: Handling of child marriage cases in the child welfare service
+@@ 203
+Guide to assessments and compensatory measures when children are moved in child welfare
+@@ 204
+Professional advice for Bufetat's assessment of offers of interdisciplinary health assessment
+@@ 205
+Professional recommendations on financial terms for foster homes
+@@ 206
+How to handle concern that employees have subjected children to violence or sexual abuse - guide to drawing up a plan
+@@ 207
+Institution: Situations of conflict in child welfare institutions — professional recommendations for prevention and handling
+@@ 208
+Guide to handling medicines in child welfare institutions
+@@ 209
+Offences: Guidelines for the child welfare service's responsibility for children who commit offences
+@@ 210
+Media contact – Good advice on media contact
+@@ 211
+Minor victims of human trafficking - guide for the child welfare service
+@@ 212
+Negative social control, forced marriage and honour-based violence - a guide for the child welfare service
+@@ 213
+Care-changing assistance measures for families with children 0-6 years – evidence-based guideline
+@@ 214
+Guide to the child welfare service's follow-up of children in foster homes
+@@ 215
+Police and child welfare - national guidelines for collaboration
+@@ 216
+National professional advice for interdisciplinary consultation teams in cases where there is concern about neglect, violence or abuse of children and young people
+@@ 217
+The councils for persons with disabilities - guide
+@@ 218
+Reporting requirements for the child welfare register
+@@ 219
+Guideline for when an opinion shall be obtained from the expert advisory committee for adoption cases, when a matching proposal from abroad has been received
+@@ 220
+Circular 10/2021: Mediation under the Marriage Act and the Children Act
+@@ 221
+Circular on responsibility and decision-making authority for children living in foster homes or in institutions
+@@ 222
+Contact: carrying out contact after a care order – evidence-based guideline
+@@ 223
+Contact: Assessment of contact arrangements on a care order – evidence-based guideline
+@@ 224
+Professional recommendations for content and quality for the centres against incest and sexual abuse/ the NOK. centres
+@@ 225
+SMISO/Nok. centres - professional guidelines for work with children
+@@ 226
+Status reporting for municipal child welfare services
+@@ 227
+Advice to child welfare and foster homes on handling and following up threats, hate and harassment
+@@ 228
+Youth councils - a guide
+@@ 229
+Evidence-based guideline for assessment of the care situation of children aged 0-6 years
+@@ 230
+Guide to the child welfare service's measures and follow-up of children with a special need for protection
+@@ 231
+Poverty - guide to work for children living in poor families
+@@ 232
+Conversations with children - guide
+@@ 233
+Guide to gender diversity in public services
+@@ 234
+Internal control for the municipality's child welfare service - a guide
+@@ 235
+On preventive home visits in the municipalities
+@@ 236
+Right to 24-hour health and care services
+@@ 237
+On the application of the health and care services legislation to low-threshold services – in particular on requirements for documentation and diagnosis
+@@ 238
+On services resembling home relief within the municipal health and care services, including for relatives of children with extensive care needs
+@@ 239
+On assessing the potential for rehabilitation
+@@ 240
+Emergency preparedness in schools and kindergartens
+@@ 241
+Child welfare and health and care services – cooperation in the best interests of the child
+@@ 242
+The Abortion Act with comments
+@@ 243
+The Alcohol Regulations with comments
+@@ 244
+The Health and Care Services Act with comments
+@@ 245
+The Health Personnel Act with comments
+@@ 246
+The Patient and User Rights Act with comments
+@@ 247
+Persons without permanent residence in the realm – right to health and care services and coverage of expenses
+@@ 248
+The Mental Health Care Act with comments
+@@ 249
+The environmental administration's practice on objections
+@@ 250
+Guidelines for objections in planning cases under the Planning and Building Act
+@@ 251
+Establishment of charging points and charging stations for electrically powered vehicles (electric cars) and vessels with battery-electric propulsion – the relationship to the Planning and Building Act etc.
+@@ 252
+Public safety in planning and building application processing
+@@ 253
+Circular to the Planning and Building Act § 29-4. The siting, height and distance of construction works from the neighbouring boundary
+@@ 254
+Duty to farm, conversion of use and division
+@@ 255
+On the Act on outdoor recreation of 28 June 1957 no. 16
+@@ 256
+The Nav offices' responsibility for the service of financial counselling for persons in a difficult financial situation
+@@ 257
+The processing of cases on school closures and catchment area boundaries
+@@ 258
+Processing of appeals against final assessment grades in subjects
+@@ 259
+The municipality's role as kindergarten authority
+@@ 260
+Police certificates in kindergartens
+@@ 261
+Circular on the right to physical activity
+@@ 262
+Guide to adaptation for pupils with high learning potential
+@@ 263
+Circular on admission to private schools
+@@ 264
+Circular on trials under the Education Act
+@@ 265
+Circular on the absence limit
+@@ 266
+Circular on approval of previously passed upper secondary education in Norway and abroad
+@@ 267
+Circular on private primary and lower secondary education at home
+@@ 268
+Circular on the after-school programme (SFO)
+@@ 269
+Circular on the school environment
+@@ 270
+Circular on school rules
+@@ 271
+Circular on school transport
+@@ 272
+Allocation of grants to non-municipal kindergartens Udir-7-2014
+@@ 273
+Guide to school church services
+@@ 274
+Guide to sufficient staffing in kindergartens
+@@ 275
+Guide to adapted education and individual adaptation
+@@ 276
+Guide to internal control for the kindergarten and education sector
+@@ 277
+Guide to the principle of free education in primary and lower secondary school and upper secondary education
+@@ 278
+Guide to the experience-based trade certification scheme
+@@ 279
+Guide to assessment of prior learning in primary and secondary education
+@@ 280
+Guide to the ban on advertising in schools
+@@ 281
+Guide to open APIs in the health and care sector
+@@ 282
+Universal design of roads and streets : guidance [Handbook 278]
+@@ 283
+Toll projects : [Handbook V718]
+@@ 284
+What information should the foster home receive when a child is to move into a foster home?
+@@ 285
+Measures for handling child marriage among asylum seekers.
+@@ 286
+Guide to supervision of preventive security work
+@@ 287
+Norwegian index for medical emergency assistance
+@@ 288
+Growing guide for organic cucumber and tomato in soil in greenhouses
+@@ 289
+Risk assessments of road tunnels
+@@ 290
+Guidelines for processing access road cases : [Handbook R701]
+@@ 291
+Guide to the Production Area Regulations § 12
+@@ 292
+Learning outcomes in the construction industry - Energy saving in existing buildings
+@@ 293
+Guidance on the choice of contract strategy [Handbook V771]
+@@ 294
+Committee work in central government
+@@ 295
+FOLLOW-UP OF SCHOOL AND EDUCATION FOR CHILDREN AND YOUNG PEOPLE LIVING IN FOSTER HOMES, INSTITUTIONS AND CARE CENTRES
+@@ 296
+Tunnel guidance [Handbook V520]
+@@ 297
+N-V220 Geotechnics in road construction
+@@ 298
+Guidance for employers and occupational groups with critical functions in society on advice to stay indoors because of a radioactive release to air
+@@ 299
+Guide to valuation of information
+@@ 300
+Roadworks signing: Guidelines [Handbook 051]
+@@ 301
+Management of road projects: guideline [Handbook R760]
+@@ 302
+Deep stabilisation with binders
+@@ 303
+Guide to implementation
+@@ 304
+Alone and queer
+@@ 305
+Guide on finds of human remains : National committee for the evaluation of research on human remains
+@@ 306
+R761 The Process Code, Valid from 2025-02-19 : R761 The Process Code Standard specification texts for roads, tunnels, bridges and quays
+@@ 307
+Curriculum for driving licence category B, B code 96 and BE : guidance [Handbook V851]
+@@ 308
+Ferry statistics 2016 : guidance [Handbook V620]
+@@ 309
+Technical planning of road and tunnel lighting, Handbook V124 of 2021
+@@ 310
+National guide for the rescue service on searches for missing persons on land
+@@ 311
+Professional recommendations on competence requirements and education for municipal child welfare
+@@ 312
+Bridge design: Eurocode edition : guidance [Handbook V499]
+@@ 313
+Use of assessment tools and treatment methods at parent-child centres in Norway. A recommendation from the National Competence Network for Infant and Young Child Mental Health
+@@ 314
+National guide to plans and cooperation in the rescue service - annex plan templates
+@@ 315
+Simple and precise – necessary knowledge about the development of the construction and property industry
+@@ 316
+RNSARBOOK (2022), Nordic Handbook for Search and Rescue in a Maritime Radiological / Nuclear Environment
+@@ 317
+National advice on the police's references to gender
+@@ 318
+Catalogue of effects of road safety measures
+@@ 319
+Guidelines and tools for responsible international knowledge cooperation
+@@ 320
+Interim guide to the use of drones in rescue operations
+@@ 321
+Ferry quay : Electro-hydraulic control systems [Handbook V432]
+@@ 322
+Terms of use loss status
+@@ 323
+RNSAR cards (Nordic action cards for maritime RNSAR)
+@@ 324
+The Public Transport Handbook [Handbook V123]
+@@ 325
+Clarification of principles on cooperation with private parties on campaigns
+@@ 326
+Water and frost protection in tunnels : guideline [Handbook R510]
+@@ 327
+Guide to the ministries' identification of fundamental national functions
+@@ 328
+Guide to handling surface water in land-use plans : how to take account of water volumes?
+@@ 329
+Planning of service facilities : Route by route, overall planning of service facilities along the road network : [Handbook 124]
+@@ 330
+Medical and health research in low- and middle-income countries : research ethics guide
+@@ 331
+Ferry quay : Standard ferry quay bridge drawings [Handbook V433]
+@@ 332
+Road standard N100 Road and street design :
+@@ 333
+Practical guidance on individual accommodation because of disability in working life
+@@ 334
+Electrical guide – Emergency power supply in road tunnels [Handbook V630]
+@@ 335
+National guideline for applications for the police's information for research
+@@ 336
+Ferry statistics 2012 : guidance [Handbook 157]
+@@ 337
+Premises for the geometric design of roads [Handbook V120]
+@@ 338
+Shade gives less UV in kindergartens and schools
+@@ 339
+Curriculum for security stewards in in-house guarding
+@@ 340
+Mapping instructions : mapping of terrestrial Nature types according to NiN2
+@@ 341
+Quality assurance : A. General part : [Handbook 144]
+@@ 342
+Road safety equipment - Technical requirements [Handbook R310]
+@@ 343
+Good buildings and areas – for health, the environment and the wallet
+@@ 344
+Standard ferry quay bridges 1 : Bridge drawings : standards [Handbook 175]
+@@ 345
+Guide to procurement under the Security Act
+@@ 346
+Guide for concerns about radicalisation and violent extremism
+@@ 347
+Water and frost protection in tunnels : Shielding structures. Functional requirements and design rules : guidelines [Handbook 163]
+@@ 348
+Curriculum for driving licence categories C1 and C1E : guidance [Handbook V854]
+@@ 349
+Ferry statistics 2007 : guidance [Handbook 157]
+@@ 350
+Recommendation on the use of the patient's measurement data
+@@ 351
+Responsibilities: Nuclear preparedness and rescue operations Collaboration between the Crisis Committee for Nuclear Preparedness and the Norwegian rescue service
+@@ 352
+What are good health and care services for me? Persons with intellectual disabilities give input to the national guide
+@@ 353
+Guidelines for the management of companies in which the state has ownership interests as a result of default and recovery cases in export financing
+@@ 354
+Seismic measurement methods
+@@ 355
+International standards for medicinal product information
+@@ 356
+Guide to landscaping in the construction of watercourse and energy installations
+@@ 357
+Bridge inspection [Handbook V441]
+@@ 358
+Development of the Norwegian language examination: New frameworks and assessment methods
+@@ 359
+Guide to access in security clearance cases
+@@ 360
+National route data - framework and information elements : standard [Handbook N801]
+@@ 361
+AI assistants in working life
+@@ 362
+Bridge design [Handbook N400]
+@@ 363
+Documentation and control of asphalt
+@@ 364
+Guide - Wells with salt contamination
+@@ 365
+Model: Accessible homes for older people (2022)
+@@ 366
+Computer program : Water : guidance [Handbook 094]
+@@ 367
+National guideline for the police's encounters with children
+@@ 368
+Design of precast concrete vaults for T10.5: The agency programme Durable structures 2012-2015
+@@ 369
+Guide to the concept phase - Concept study (KVU) and assessment in the defence sector
+@@ 370
+Traffic signs : Part 3 Prohibitory signs, mandatory signs, information signs : standards [Handbook 050]
+@@ 371
+Guidelines for investments in the defence sector
+@@ 372
+Guide to sending infectious biological material : Version 2 – February 2022
+@@ 373
+Guide to reuse of asphalt
+@@ 374
+N200 Road construction, ROAD STANDARD N200 Valid from 2024-07-05
+@@ 375
+Curriculum for driving licence categories C and CE : guidance [Handbook V856]
+@@ 376
+Water management [Handbook V240]
+@@ 377
+Guide to approval of information systems
+@@ 378
+Handbook on housing for persons with substance use and mental health problems – with emphasis on reinforced housing (2026)
+@@ 379
+Construction manager instructions : Instructions for the construction manager on contract works : [Handbook 130]
+@@ 380
+Guided tour aid : for guided tours in English
+@@ 381
+Guidance on processing information about persons with a protected address
+@@ 382
+Bridge handbook - 1 : Structures in embankments : Culverts cast in place : standards [Handbook 100]
+@@ 383
+Curriculum for driving licence category : AM 147 : guidance : [handbook V861]
+@@ 384
+NMT-based milieu therapy. Description of content and structure for the milieu therapy work at child welfare institutions in Bufetat's eastern region.
+@@ 385
+National guideline for political visits to the police
+@@ 386
+National guideline for processing cases under the Passport Act, the ID Card Act and the Passport and ID Card Regulations
+@@ 387
+Guidance on participation in workplace reality series
+@@ 388
+Policy for the development and use of AI in the Norwegian Tax Administration
+@@ 389
+Ethical guidelines for the use of animals in research
+@@ 390
+Bridge parapets: guidance [Handbook V161]
+@@ 391
+Assessment of leachate from landfills in Norway : factual basis
+@@ 392
+Road safety barriers and other road safety measures : guidance [Handbook V160]
+@@ 393
+Safety requirements for electrical installations in and along public roads [Handbook N601]
+@@ 394
+Establishing cooperation
+@@ 395
+Guidelines Research Council of Norway 2019 (DFD)
+@@ 396
+Ethical guidelines for the state civil service
+@@ 397
+Design for earthquake loads
+@@ 398
+Sampling book in HSE : guidance [Handbook 207]
+@@ 399
+Bridge handbook : design : part 2 [Handbook 001]
+@@ 400
+Emergency bridges - Assembly description, Type Mabey Universal : guidance [Handbook V460]
+@@ 401
+Waste management [Handbook R765]
+@@ 402
+Inspection guide Norwegian passports issued from 19 October 2020
+@@ 403
+Waste management : guideline [Handbook R765]
+@@ 404
+Ethical guidelines for the use of animals in research
+@@ 405
+Guidelines Research Council of Norway 2018 (DFD)
+@@ 406
+Road markings – Technical provisions and guidelines for use and design [Handbook N302]
+@@ 407
+Road safety audits and inspections : guidance [Handbook V720]
+@@ 408
+Land acquisition for road purposes : Assessment of compensation for cultivated land : guidance [Handbook 291]
+@@ 409
+Analysis of accident sites : guidance [Handbook 115]
+@@ 410
+Study plan for training of hunting test instructors M-2492
+@@ 411
+Impact assessments: guidance [Handbook V712]
+@@ 412
+Design handbook : the agency's visual identity : guidelines [Handbook 170]
+@@ 413
+Calculation guidance for post-tensioned concrete bridges
+@@ 414
+Method for assessing the site quality of nature types in fresh water : M-2958
+@@ 415
+Trunk road design : guidelines [Handbook 235]
+@@ 416
+Revised guidelines for shielding of patients in X-ray diagnostics
+@@ 417
+Framework for handling ICT security incidents
+@@ 418
+Regulations on financial management in central government - Provisions on financial management in central government
+@@ 419
+Ethical guidelines for the police
+@@ 420
+Good solutions for water and frost protection in tunnels: The agency programme Durable structures 2012-2015
+@@ 421
+User guide Nord2000 Road : Norwegian translation and implementation in NorStøy : guidance [Handbook V717]
+@@ 422
+Establishment of housing cooperatives for persons with intellectual disabilities as an integrated part of larger housing projects (2025)
+@@ 423
+Road tunnels : standards [Handbook 021]
+@@ 424
+Assessment, treatment and follow-up of persons with psychotic disorders
+@@ 425
+National guide to supervision of employees in the child welfare services and child welfare institutions
+@@ 426
+Guide to the Water Resources Act and NVE's processing of watercourse and groundwater projects
+@@ 427
+Floods and debris flows [Handbook V139]
+@@ 428
+The Post Road. Guide to maintenance, restoration and protection : guidance
+@@ 429
+Road design in towns and built-up areas : Structure of the road and street system [Handbook 019]
+@@ 430
+Terms of use masterlist ID
+@@ 431
+Ferry statistics 2014 : guidance [Handbook V620]
+@@ 432
+Action plan to improve trust between ethnic minority communities and child welfare 2016-2021.
+@@ 433
+Smart mobility – Guidance and measures
+@@ 434
+Guidelines for the grant scheme for private universities and university colleges 2024
+@@ 435
+Guide to cooperation between municipalities and the police
+@@ 436
+Manual for supervision in Bufetat.
+@@ 437
+N300 Traffic signs Handbook
+@@ 438
+Prefabricated bridge beams : Standardised T-beams - NTB Edge T-beams - KTB [Handbook V426]
+@@ 439
+Project report The police's guidelines for participation in media productions
+@@ 440
+Pedestrian crossing criteria: guidance [Handbook V127]
+@@ 441
+Road and street design [Handbook N100]
+@@ 442
+APPOINTMENTS FROM A TO Z – a guide based on the Parliamentary Ombud's handling of cases on appointments in the public sector
+@@ 443
+Guidance on unclassified sensitive information and information systems
+@@ 444
+The framework in brief : a guide for language teachers
+@@ 445
+Vegetation along traffic routes : guidance [Handbook V271]
+@@ 446
+Road safety barriers and other road safety measures [Handbook V160]
+@@ 447
+Guide for persons exposed to threats in business and industry
+@@ 448
+Geotechnics in road construction : guidance [Handbook V220]
+@@ 449
+Management of road projects : [Handbook R760]
+@@ 450
+Guide to expert assessment work in cases under the Child Welfare Act
+@@ 451
+Guidance on risk assessment of IT and OT. Guide no. 2/2024
+@@ 452
+The right to live independently and to be part of the community : easy-to-read report
+@@ 453
+Methodology for instrumentation, documentation and verification of structures : guidance [Handbook 212]
+@@ 454
+Planning and installation of traffic signs [Handbook V320]
+@@ 455
+Manual for rewilding of urban sea areas
+@@ 456
+Guidance booklet hate crime against national minorities and indigenous peoples
+@@ 457
+Requirements for duty centres - communications equipment
+@@ 458
+Guide to standardised pathway for assessment at a centre for parents and children
+@@ 459
+Stone paving - Paving blocks, flags, setts and slabs [Handbook V262]
+@@ 460
+Guide to shipping infectious biological material : Version 2 – February 2022
+@@ 461
+Guide to preparedness analysis for the fire and rescue service and emergency call centres including templates
+@@ 462
+Geometric design [Handbook 802]
+@@ 463
+Cooperation between school and child welfare.
+@@ 464
+Roads and drifting snow [Handbook V137]
+@@ 465
+Guide: Identification of possible victims of human trafficking
+@@ 466
+Guide to collecting measurement data for surface water purposes
+@@ 467
+Field investigations: [Handbook R211]
+@@ 468
+Basis for drawings [Handbook R700]
+@@ 469
+The suggestion scheme : guidelines [Handbook 043]
+@@ 470
+Bridge handbook - 4 : Slab bridges built in place : standards [Handbook 100]
+@@ 471
+National road reference system [Handbook V830]
+@@ 472
+Criteria for approval of storage units
+@@ 473
+Follow-up of requirements for sustainable timber in the construction projects
+@@ 474
+Cleaning and dust suppression of roads, streets and tunnels
+@@ 475
+Advice against acts of terrorism
+@@ 476
+The Common European Framework of Reference for Languages
+@@ 477
+Bridge classification [Handbook R412]
+@@ 478
+Quality assurance of cost estimates : The Anslag method : [Handbook 217]
+@@ 479
+Guide to approval and implementation of cryptographic systems
+@@ 480
+Road construction [Handbook N200]
+@@ 481
+Standard ferry quay bridges 2 : Electro-hydraulic control systems : standards [Handbook 175]
+@@ 482
+Bridge handbook - 3 : Precast bridges : standards [Handbook 100]
+@@ 483
+Technical planning of road and tunnel lighting, Handbook V124 of 2014
+@@ 484
+Road tunnels : standard [Handbook N500]
+@@ 485
+Safety management of road tunnels : Part 1 : [Handbook R511]
+@@ 486
+Outside the box - within the law : guide to good information flow
+@@ 487
+A good start – best practice for planning and building processes
+@@ 488
+Inspection guide emergency passports issued from and including 01 January 2022
+@@ 489
+Guide to traffic data : guidance : [Handbook 281]
+@@ 490
+Traffic management systems on roads [Handbook R311]
+@@ 491
+Ferry statistics 2006 : guidance [Handbook 157]
+@@ 492
+Street standards : Traffic facilities in towns and built-up areas [Handbook 019]
+@@ 493
+Report on quality assurance: Use of artificial intelligence in the health and care service
+@@ 494
+Guidelines for the grant scheme for private universities and university colleges 2023
+@@ 495
+Traffic signal installations : technical provisions and guidelines for use and design (signal standard) [Handbook 048]
+@@ 496
+Roads and nature : guidance [Handbook V131]
+@@ 497
+Traffic signal installations [Handbook N303]
+@@ 498
+PA 0701-1 Systematic completion build contract/partnering contract
+@@ 499
+Use of objections in land-use planning [Handbook V744]
+@@ 500
+Textbook on road markings: Recommendations and advice on carrying out road marking
+@@ 501
+Geotechnical field handbook - advice and method descriptions : guidance [Handbook V222]
+@@ 502
+Handbook for the rescue service System description – principles – values
+@@ 503
+Curriculum for driving licence categories C and CE
+@@ 504
+Rest areas : planning and design : guidance [Handbook 204]
+@@ 505
+WUI guideline for Norway
+@@ 506
+Incorporation of the CRPD : The Equality and Anti-Discrimination Ombud's recommendations on Norwegian law and practice
+@@ 507
+Common communications rules for Nødnett with annexes
+@@ 508
+Climate stations : Guidelines : [Handbook R613]
+@@ 509
+The Ministry of Transport's EEA strategy and handbook for the Ministry's EEA work
+@@ 510
+Bridge handbook - 5 : Footbridges : standards [Handbook 100]
+@@ 511
+Guide to developing data sharing interfaces
+@@ 512
+Greenhouse gas accounts for municipalities and counties : M-2912 Documentation of method – version 9
+@@ 513
+Management of road projects: guidelines [Handbook 151]
+@@ 514
+Guide EPD: Environmental follow-up plan
+@@ 515
+Ferry statistics 2009 : guidance [Handbook 157]
+@@ 516
+Guidelines and standards for roads
+@@ 517
+On the relationship between the political leadership and the civil service
+@@ 518
+National guideline - The police's encounters with children
+@@ 519
+Receipt of criminal case documents from the police in Altinn for enterprises
+@@ 520
+Guidelines for processing access road cases : [Handbook 262]
+@@ 521
+Guidelines for the use of consultancy services in central government
+@@ 522
+Quality handbook for the Norwegian Public Roads Administration : quality all roads [Handbook 144]
+@@ 523
+Diffkas : Differential diagnostic assessment of speech sound disorders
+@@ 524
+Research ethics guidelines for the social sciences and the humanities
+@@ 525
+Guide to socio-economic analyses
+@@ 526
+Guidelines for maintenance of road verges and slopes
+@@ 527
+Road construction : standard [Handbook N200]
+@@ 528
+Guide to handling and protection of classified information
+@@ 529
+Refusal of contact.
+@@ 530
+Guidelines for the research_and_analysis activities
+@@ 531
+Mapping of hazards from surface water
+@@ 532
+Basis for good leadership in central government
+@@ 533
+Guide to physical security
+@@ 534
+Waste plans in ports - Guide M-2598
+@@ 535
+The Government's relationship to the Storting
+@@ 536
+The state's guidelines for executive pay in companies with a state ownership interest
+@@ 537
+Guide to status report on surrender, lapse or expiry of an exploration or exploitation permit
+@@ 538
+Diffraction model for shelters over firing points at shooting ranges - Handling of absorbent surfaces
+@@ 539
+Safety barriers and roadside areas [Handbook N101]
+@@ 540
+Guide to security management
+@@ 541
+The RPH handbook : recommendations based on national guidelines and ten years' experience with prompt mental health care
+@@ 542
+National road reference system : Updating and placing of reference posts : guidance [Handbook V622]
+@@ 543
+Collaboration in construction projects
+@@ 544
+Inspection guide Norwegian ID cards issued from 30 November 2020
+@@ 545
+Curriculum for driving licence category A2 [Handbook V850A2]
+@@ 546
+The municipalities' duty to provide emergency 24-hour stays

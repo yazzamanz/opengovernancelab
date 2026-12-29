@@ -1,0 +1,818 @@
+@@ 0
+To prevent conflict between fisheries and seismic data collection, the petroleum regulations require a person with fisheries expertise to be on board vessels carrying out seismic surveys when this is necessary out of consideration for the fishing activity in the area. The fisheries expert shall record / log daily activity and, among other things, submit a logbook based on the form so that any circumstances / incidents are reported to the authorities.
+@@ 1
+Geoscientific information for exploration wells and production wells
+@@ 2
+Used as a basis for issuing the certificate fee.
+@@ 3
+Processing of applications for grants for field kindergartens from the Reindeer Husbandry Development Fund (RUF)
+@@ 4
+An annual status report for fields in production (ÅSR) shall be sent to the Norwegian Offshore Directorate (Sodir) by 15 October each year. See Regulations to the Act relating to petroleum activities § 47 and the Resource Regulations § 35. The ÅSR also forms a basis for evaluating the production permit. See the Petroleum Act § 4.4, and Regulations to the Act relating to petroleum activities § 23, Determination of production schedule etc., and supports reporting to the Revised National Budget (RNB), and much other work in the Norwegian Offshore Directorate.
+@@ 5
+On 20 December 2005 the Ministry of Petroleum and Energy (OED) laid down regulations on the use of facilities by others. The purpose of the regulations is to achieve efficient use of existing facilities and pipelines in order to ensure more exploration for and production of petroleum on the Norwegian continental shelf. This is especially important in mature areas. Under section 14 of the regulations, the parties shall, within 30 days after the Ministry has approved an agreement on the use of a facility by others pursuant to section 4-8 of the Petroleum Act, report elements from the negotiation process and the most important terms of the agreement to the Norwegian Petroleum Directorate for publication.
+@@ 6
+Used as a basis for issuing an MLC certificate.
+@@ 7
+Checking of the enterprises' self-assessed domestic excise duties, including reconciliation against duty paid. The data are used for producing statistics, among other things in connection with studies of the rules, political decisions and for private business.
+@@ 8
+Statutory quarterly reporting on goods subject to licensing
+@@ 9
+To collect data from the administrative computer systems of public ports. To see the extent and development of goods and passenger transport by sea along the Norwegian coast, and to compare goods and passenger transport with other modes of transport. The statistics will be used, among other things, in national transport plans and transport models. The statistics will make it possible to compare maritime transport with other European countries. The statistics shall meet the requirements of the EU Council Directive 2009/42/EC of 6 May 2009 on statistical returns in respect of carriage of goods and passengers by sea
+@@ 10
+To shed light on the development in self-certified sickness absence in total and by sex, industry and county.
+@@ 11
+Statistics on costs and investments related to environmental protection in manufacturing.
+@@ 12
+To collect information on prices of legal services in order to develop a price index for legal services.
+@@ 13
+To obtain information on the area and yields of important horticultural crops. In this context it covers vegetables grown outdoors and in greenhouses, berries grown outdoors, and fruit. The information is used by, among others, the Budget Committee for Agriculture
+@@ 14
+To obtain information on Norwegian undertakings' claims on and debts to other countries, as well as certain financial items in relation to other countries. The reporting obtains information for quarterly and annual statistics on the foreign investments of non-financial undertakings, and correspondingly for certain other financial undertakings.
+@@ 15
+Used as a basis for starting preparation of an audit of the service station.
+@@ 16
+Vessel certification
+@@ 17
+Used as a basis for starting preparation of an audit.
+@@ 18
+To measure the price change in the market for the rental of passenger cars
+@@ 19
+To collect data on prices for calculating a price index. The price index is to be used to deflate the national accounts.
+@@ 20
+To collect data on prices and volume for calculating price developments in industry 51.10 Passenger air transport. The price index is to be used to deflate the national accounts and is also a requirement under the extension of EU Council Regulation 1165/98 concerning short-term statistics to cover price indices for the service industries.
+@@ 21
+To collect data on prices for calculating price developments in storage. The price index is to be used to deflate the national accounts.
+@@ 22
+Collection of data from banks on currency trading by type with settlement in NOK and foreign currency.
+@@ 23
+Statistics on Norwegian non-financial undertakings' trade in services with other countries.
+@@ 24
+To obtain data on balance sheets, income statements and particularly useful data concerning the insurance companies' operations and earnings, liabilities and income. The data are used for statistics at Statistics Norway.
+@@ 25
+Prices of cross-border payments - statistics for Norges Bank
+@@ 26
+The statistics shall provide information on investments in and operating expenditure on environmental protection measures in Norwegian manufacturing, mining and quarrying (incl. oil and gas extraction) and energy and water supply. Public bodies, businesses, researchers and politicians use the statistics to understand the challenge in the industries and plan for the future. The statistics form part of the European framework for environmental economic statistics, Environmental Protection Expenditure Accounts.
+@@ 27
+Reporting of pay and employment details to the Norwegian Tax Administration, NAV and Statistics Norway (SSB)
+@@ 28
+To obtain prices of business consultancy.
+@@ 29
+Collection of data from banks, financing undertakings, oil companies and data/settlement centres that carry out payment services and settlement in Norway and in relation to other countries
+@@ 30
+Collection of data on Norwegian undertakings' direct investments abroad, as well as data on employment, turnover, labour costs and gross investments for directly and indirectly owned companies abroad
+@@ 31
+To obtain prices of relevant services for entry in the national accounts.
+@@ 32
+Information basis for the balance of payments accounts
+@@ 33
+To obtain prices of relevant services for entry in the national accounts.
+@@ 34
+To obtain prices of advertising services.
+@@ 35
+To obtain prices of the products/services of media buying agencies
+@@ 36
+To produce statistics on waste quantities from service industries by type of material and industry. Also to assess the collected data as a basis for waste statistics for other industries. The statistics are also used in the Waste Accounts for Norway.
+@@ 37
+The purpose is to survey the use of ICT and electronic commerce in business. The statistics produced are used, among other things, as an indicator by the EU
+@@ 38
+To form a basis for statistics on residents' issues and holdings of bonds and short-term paper issued abroad
+@@ 39
+To obtain prices and turnover for postal and distribution services for business customers.
+@@ 40
+To obtain prices and turnover for postal and distribution services for business customers
+@@ 41
+Annual survey concerning enterprises in Svalbard.
+@@ 42
+Used for the approval of systems.
+@@ 43
+Used as a basis for case processing where a permit is to be given to vessels that are to carry cargo between Norwegian ports on certain conditions.
+@@ 44
+Used as a basis for case processing. The form is part of the assessment of whether a vessel is allowed to operate in Norway.
+@@ 45
+Used as a basis for registering that the building process for a vessel has begun.
+@@ 46
+The form shall be part of the information basis for identifying the causes of accidents and assessing whether a further investigation of the accident is to be carried out.
+@@ 47
+Self-check form that the shipping company shall send to the Norwegian Maritime Authority ahead of an inspection for an oil pollution prevention certificate. Used as a basis for starting preparation of the inspection.
+@@ 48
+Self-check form that the shipping company shall complete for vessels operating under FOR-2009-11-24-1400 Regulations on the operation of vessels carrying 12 or fewer passengers etc. Used for checks on board during unannounced inspections.
+@@ 49
+Obtains prices for loading and unloading services.
+@@ 50
+To assess an enterprise's competence and right to acquire explosives.
+@@ 51
+Daily reporting of all drilling activity to the Norwegian Offshore Directorate and the Norwegian Ocean Industry Authority. All operators for drilling on the Norwegian continental shelf are required to report data from the drilling activity daily,
+@@ 52
+Collection of prices of skilled labour in welding, plate and pipe work in the last repair and maintenance contract entered into in the last quarter. The return is described as the agreed or contractual hourly price for repair and maintenance of ships.
+@@ 53
+To assess an enterprise's competence and right to store explosives.
+@@ 54
+To assess an enterprise's competence and right to manufacture explosives.
+@@ 55
+To document practical experience in connection with the issue of a rock blaster certificate.
+@@ 56
+Statistics Norway collects air transport statistics from Avinor and private commercial airports, which are used for calculations of passengers, goods and aircraft movements at Norwegian airports.
+@@ 57
+To produce and disseminate statistics on job vacancies on ssb.no and to Eurostat in line with the following EU regulations: Council Regulation no. 453/2008, Commission Regulation no. 1062/2008 and Commission Regulation no. 19/2009.
+@@ 58
+To measure the development in production and turnover in oil and gas extraction, mining and quarrying, manufacturing and power supply from month to month. This return asks about hours worked and turnover in the period.
+@@ 59
+To measure the development in production and turnover in oil and gas extraction, mining and quarrying, manufacturing and power supply from month to month. This return asks about the quantity produced of various products and turnover in the period.
+@@ 60
+To measure the development in production and turnover in oil and gas extraction, mining and quarrying, manufacturing and power supply. Concerns information from the whole year and is used in connection with the inclusion of new enterprises in the survey. This return asks about hours worked and turnover in the period.
+@@ 61
+To measure the development in production and turnover in oil and gas extraction, mining and quarrying, manufacturing and power supply. Concerns information from the whole year and is used in connection with the inclusion of new enterprises in the survey. This return asks about the quantity produced of various products and turnover in the period.
+@@ 62
+To provide a better social knowledge base on small goods vehicles for use in public planning, in other statistics for SSB and as a basis for developing environmental and energy statistics
+@@ 63
+Asbestos can lead to several serious diseases, for example cancer. The risk of being exposed to asbestos is greatest in connection with maintenance or construction work on older buildings. All enterprises that are to work with asbestos or materials containing asbestos must have a permit from the Norwegian Labour Inspection Authority. It is illegal for enterprises to do asbestos work without such a permit.
+@@ 64
+The purpose of the advance notice is to collect information on temporary or changing workplaces. This information is used to gain an overview of building and construction work, so that the Norwegian Labour Inspection Authority can carry out supervision under the Working Environment Act. The advance notice shall be sent to the Norwegian Labour Inspection Authority at the latest one week before the work starts. The client shall ensure that the latest version of the advance notice is posted in a visible place at the building or construction site. This advance notice shall be updated when new enterprises are engaged in the project.
+@@ 65
+Consent processing under the Working Environment Act § 18-9 Anyone who wishes to erect a building or carry out building work that is subject to notification or application under the Planning and Building Act and that is to be used or is likely to be used by an enterprise covered by this Act has a duty to obtain the consent of the Norwegian Labour Inspection Authority in advance.
+@@ 66
+The notification is to be used to build up and maintain the Norwegian Labour Inspection Authority's public register of staffing undertakings registered to hire out labour in Norway.
+@@ 67
+The reporting is used to calculate the size of the payment of the surcharge on the grid tariff to the Energy Fund.
+@@ 68
+To ensure the proper handling of explosives in enterprises, required competence.
+@@ 69
+As a basis for processing an application for an undertaking's licence for estate agency, third-party debt collection or purchased debt collection.
+@@ 70
+This form shall be used by persons who are to undergo a suitability assessment as a board member, general manager or the like in financial undertakings, estate agency undertakings, debt collection undertakings and undertakings offering business services.
+@@ 71
+Changes to the articles of association of financial undertakings and financial foundations
+@@ 72
+The form is used by financial undertakings to submit notification of outsourcing, cf. the Financial Supervision Act § 4c.
+@@ 73
+The information forms the basis for calculating the fee imposed on the obliged entities after supervision has been carried out.
+@@ 74
+Through the registration, the Norwegian Directorate for Civil Protection will gain an overview of relevant enterprises operating in the Norwegian market. The enterprises have a duty to register in order to be able to design, carry out and maintain electrical installations, and to be able to repair electrical equipment. The registration will provide the necessary basis for DSB's supervisory activities.
+@@ 75
+To give the Directorate a basis for processing an application for a permit to distribute explosives.
+@@ 76
+The agency uses the information for accident statistics and to gain an overview of the risk situation in the various industries
+@@ 77
+DSB receives electronic notifications from enterprises that store more than certain quantities of hazardous substances. The purpose is for DSB, fire services, 110 emergency centres, municipalities, county authorities and the county governor to gain an overview of the risk situation in connection with the handling of hazardous substances. The overview shall, among other things, form the basis for risk-based supervision, information and development in various industries and in connection with land-use planning.
+@@ 78
+Notification under the duty to notify - dangerous consumer services (enterprises)
+@@ 79
+The purpose of the duty to notify is to give the supervisory authorities a better overview of dangerous consumer services on the market. At the same time, the supervisory authorities have the opportunity to assess whether the measures that have been implemented, or are being considered, by the enterprises are sufficient to prevent damage to health.
+@@ 80
+To check what quantities of dutiable goods (beyond quota limits) the individual crew member has in total locked in a cabinet under the master's responsibility. The document is used only when SafeSeaNet (SSN) is out of operation.
+@@ 81
+Control activities directed at cargo and ships arriving from foreign ports. The document is used only when SafeSeaNet (SSN) is out of operation.
+@@ 82
+To show an overview of provisions on board vessels with a duty to notify Norwegian Customs. Used only when SafeSeaNet (SSN) is out of operation.
+@@ 83
+When new customer relationships are to be registered.
+@@ 84
+To gain an overview of arrival/departure times and unloading/loading times. The document is used only when SafeSeaNet (SSN) is out of operation.
+@@ 85
+To gain an overview of the cargo of means of transport that are to unload/load, description of goods, consignor, consignee, etc.
+@@ 86
+Control and supervision of the handling of client funds.
+@@ 87
+You use this form if you are self-employed or a freelancer and wish to take out voluntary insurance to obtain occupational injury cover.
+@@ 88
+To give a permit to use radio equipment in Norwegian-registered aircraft. For aircraft with a 406 MHz emergency beacon, an emergency contact is registered, which is used by the Joint Rescue Coordination Centre if the emergency beacon is activated.
+@@ 89
+To give a permit to use a personal emergency beacon. The emergency beacon may be new, so that a call sign must be assigned by the Norwegian Communications Authority, or the emergency beacon may be used and previously programmed with a valid Norwegian call sign assigned by the Norwegian Communications Authority. A used emergency beacon that has not previously been programmed with a valid Norwegian call sign must follow the application procedure for a new emergency beacon.
+@@ 90
+This form is used by the holder of the permit to notify changes in information on user, equipment, area of use and emergency contacts, and in the event of termination.
+@@ 91
+In the supervision of insurance undertakings
+@@ 92
+Supervision of insurance undertakings
+@@ 93
+For the registration of enterprises that manufacture or import and sell radio, telecommunications terminal and network equipment.
+@@ 94
+To obtain information on the consumption of biogas in Norway. The figures are included in the energy accounts and the energy balance
+@@ 95
+The purpose of the statistics is to obtain information on domestic consumption of natural gas. The figures are included in the energy accounts and the energy balance and are used for international reporting.
+@@ 96
+To change registered information for suppliers and radio dealers.
+@@ 97
+The information is used when terminating a registration as a supplier of radio, telecommunications terminal and network equipment, or as a radio dealer.
+@@ 98
+To gain an overview of the cargo of vessels that are to unload/load, who the consignor is, etc.
+@@ 99
+Statistics and determination of charges.
+@@ 100
+Determination of customs duties and taxes. Import of goods. Businesses use TVINN when declaring goods.
+@@ 101
+Determination of customs duties and taxes. Import of goods
+@@ 102
+Transit of goods under the control of Norwegian Customs. Used only when Norwegian Customs' electronic transit system (NCTS) is out of operation.
+@@ 103
+Transit of goods under the control of Norwegian Customs
+@@ 104
+Transit of goods under the control of Norwegian Customs.
+@@ 105
+The approval scheme and Debio's certification shall ensure that agricultural products, aquaculture products and foodstuffs marketed as organic comply with the production requirements set in the Organic Regulations
+@@ 106
+Invoicing of airport charges and statistics Governed by the Regulations on charges for the use of airports operated by Avinor AS
+@@ 107
+When processing an application for authorisation for an enterprise responsible for the installation and maintenance of public and private electronic communications networks built with fibre-optic cable, coaxial or twisted-pair cable, radio or other technology.
+@@ 108
+Supervision of insurance groups
+@@ 109
+Supervision of the liquidity of the banks and credit undertakings
+@@ 110
+Supervision of the liquidity of banks and credit undertakings
+@@ 111
+Supervision of the liquidity of banks and credit undertakings.
+@@ 112
+Supervision and analysis International reporting
+@@ 113
+Control of high pay and bonuses. Data are sent to the EBA
+@@ 114
+Control of pay and bonuses
+@@ 115
+Comparison of the use of IRB models
+@@ 116
+To be able to assess whether the applicant can receive support from the Fund for Performing Artists
+@@ 117
+To process applications to SkatteFUNN. The form can be opened only after logging in with ID-porten (username and password for users without a D number)
+@@ 118
+To process applications and research funds. Use of the form requires login. Submitting an application requires that there is a call for proposals
+@@ 119
+The Norwegian Labour Inspection Authority uses the information for prevention, supervision and statistics. § 5-3. Doctors' duty to notify (1) Any doctor who through their work learns that an employee is suffering from an occupational disease that is treated as equivalent to an occupational injury under the National Insurance Act § 13-4, or another disease that the doctor assumes is due to the employee's work situation, shall give written notification of this to the Norwegian Labour Inspection Authority. (2) If the employee gives consent, the employer shall be informed of the disease. (3) The Ministry may in regulations issue further provisions on the scope and implementation of the duty to notify, including that it shall cover specified diseases that may be assumed to be due to the nature of the work or the conditions at the workplace.
+@@ 120
+Providers offering occupational health services (BHT) shall be approved by the Norwegian Labour Inspection Authority. The Norwegian Labour Inspection Authority sets requirements for the quality of the occupational health services. These requirements must be met in order to provide services to enterprises with a duty to be affiliated with an approved occupational health service (BHT).
+@@ 121
+The employer has a duty to notify the Norwegian Labour Inspection Authority and the nearest police authority as soon as possible of serious personal injury or death occurring in connection with work. The information is used for control, supervision and statistics.
+@@ 122
+The information is used to give permission to use foreign certificates of competence in Norway.
+@@ 123
+As a basis for determining the size of the guarantee, cf. the Package Travel Act § 42, cf. the Package Travel Regulations §§ 2, 3 and 5.
+@@ 124
+To maintain a register of Norwegian civil aircraft and encumbrances on the aircraft.
+@@ 125
+Application for the certification of ATCO training organisation
+@@ 126
+Used as a basis for the allocation of rights.
+@@ 127
+Application for AeMC Organisation approval
+@@ 128
+Application for use of FSTD (Flight Simulation Training Device) in Part FCL training
+@@ 129
+Application for approval of Flight Conditions for a Permit to Fly (EASA Form 37 18B)
+@@ 130
+Application for Part 21 Permit to Fly (EASA Form 21)
+@@ 131
+Application for the Certification af an Air Navigation Service Provider (ANSP)
+@@ 132
+The information is used to pre-fill the tax return.
+@@ 133
+Used to pre-fill the tax return.
+@@ 134
+Used to pre-fill tax returns.
+@@ 135
+Obtained for use in the tax return.
+@@ 136
+Determination of the basis for tax withholding
+@@ 137
+The tax return is used to submit information to the tax authorities on total turnover, withdrawals and imports, calculated output tax, deductible input tax and the settlement between output tax and input tax.
+@@ 138
+The tax return is used to submit information to the tax authorities on total turnover and calculated output tax payable.
+@@ 139
+Pre-filling of tax returns. Used to determine the deduction amount for BSU (home savings for young people).
+@@ 140
+Control of the calculation and settlement of tax on fees to foreign artists etc.
+@@ 141
+Control of the calculation and settlement of tax on fees to foreign artists etc. Sent to those with a duty to report who have submitted RF-1091
+@@ 142
+To obtain data on balance sheets, income statements and particularly useful data concerning the financial industry's operations and earnings, liabilities and income. The data are used for statistics, supervision, studies and analysis at the Financial Supervisory Authority of Norway, Norges Bank, Statistics Norway and the Norwegian Banks' Guarantee Fund
+@@ 143
+To obtain data on balance sheets, income statements and particularly useful data concerning the financial industry's operations and earnings, liabilities and income. Including the breakdown of data by country. The data are used for statistics, supervision, studies and analysis at the Financial Supervisory Authority of Norway, Norges Bank, Statistics Norway, the Norwegian Banks' Guarantee Fund
+@@ 144
+Pre-filling of tax returns
+@@ 145
+The data are used to set the grid companies' revenue cap
+@@ 146
+Tax assessment of taxpayers who are sent a pre-filled tax return, and control of other taxpayers
+@@ 147
+To obtain a specification of completed attachments of earnings from an employer to the tax collector
+@@ 148
+Simplification of the calculation of gains on the realisation of shares and of taxable dividends, and control of this, for shareholders and the tax authorities. Pre-filling of the tax return with share amounts
+@@ 149
+Simplification of the calculation of gains on the realisation of shares and of taxable dividends, and control of this, for shareholders and the tax authorities. Pre-filling of the tax return with share amounts
+@@ 150
+Reporting of foreign employees to the Norwegian Tax Administration.
+@@ 151
+RF-1088 gives an overview of shares in Norwegian limited liability companies and foreign shares registered on the Oslo Stock Exchange, as well as equity certificates in savings banks. The form is pre-filled and is sent to everyone who during the income year has owned shares and/or equity certificates in - a Norwegian limited liability company or public limited liability company, - a foreign company registered on the Oslo Stock Exchange and - a Norwegian savings bank. The information in RF-1088 is based, among other things, on the information the companies have sent to the Norwegian Tax Administration. The statement specifies what a personal owner of shares/equity certificates enters in the tax return. Taxpayers have a duty to submit the statement if changes are made to it. Companies that own shares/equity certificates shall not submit RF-1088.
+@@ 152
+Reporting of assignments given to foreign contractors to the Norwegian Tax Administration.
+@@ 153
+Control and assessment in the tax return
+@@ 154
+Collection of accounting figures for the previous financial year from national road ferry companies entitled to grants
+@@ 155
+Obtained for use in the tax return
+@@ 156
+Used in the tax return and for control
+@@ 157
+Used to pre-fill the tax return
+@@ 158
+For pre-filling the tax return
+@@ 159
+For control of the tax return and assessment
+@@ 160
+For use in the tax return and for control.
+@@ 161
+Obtained for use in the tax return
+@@ 162
+Control of banks' compliance with the Lending Regulations for loans secured by a mortgage on a home.
+@@ 163
+Statistics commissioned by Norges Bank
+@@ 164
+Allocation of transport permits, as well as statistical information on transport operations carried out in order to establish any need to increase Norway's quota of permits in the individual country
+@@ 165
+To obtain the information needed for allocating the right permit and for utilisation of the permits
+@@ 166
+Allocation of Community licences for national and international carriage of goods by road in the EEA
+@@ 167
+Allocation of Community licences for international coach and bus transport by road in the EEA
+@@ 168
+Annual reporting of discharges of radioactive substances to air, water and ground from the petroleum activities on the continental shelf is used to check that requirements are complied with and to supervise the development in inputs of radioactive substances to the marine environment. The reporting takes place electronically from https://www.environmenthub.no/login.html#/
+@@ 169
+To ensure the proper use of radiation, prevent harmful effects of radiation on human health and contribute to the protection of the environment
+@@ 170
+To prepare annual statistics on the export of military equipment
+@@ 171
+To keep an overview of export licences issued
+@@ 172
+Basic document for being able to initiate supplier clearance
+@@ 173
+Disability benefit etc.
+@@ 174
+Settlement of refugees and measures for immigrants
+@@ 175
+Basic benefit and attendance benefit, assistive devices etc.
+@@ 176
+Grants to the Norwegian Public Service Pension Fund
+@@ 177
+Training in Norwegian and social studies for adult immigrants
+@@ 178
+Benefits for single mothers or fathers
+@@ 179
+State guarantee for wage claims in bankruptcy etc.
+@@ 180
+Supplementary benefit
+@@ 181
+Development measures in the labour and welfare administration
+@@ 182
+Compensation scheme for the oil pioneers
+@@ 183
+Grants for social services and social inclusion
+@@ 184
+Funeral benefit
+@@ 185
+The Directorate of Integration and Diversity
+@@ 186
+A simpler Nav – trial of activity allowance for young people
+@@ 187
+The National Institute of Occupational Health
+@@ 188
+Pensions from the Treasury
+@@ 189
+The pension scheme for seafarers
+@@ 190
+Employer's contributions to the National Insurance scheme
+@@ 191
+The goal of reducing withdrawal from working life has not been reached.
+@@ 192
+The health services have not done enough to adapt the health services offered to people with concurrent substance use and mental disorders (ROP).
+@@ 193
+The number of young people receiving work assessment allowance and disability benefit is increasing considerably, and the proportion of young people receiving such benefits is higher in Norway than in the other OECD countries.
+@@ 194
+State administration of the child welfare service
+@@ 195
+Measures for families and childhood
+@@ 196
+Grants to religious communities etc.
+@@ 197
+Family counselling and mediation
+@@ 198
+The Norwegian Directorate for Children, Youth and Family Affairs
+@@ 199
+Measures in child and youth welfare
+@@ 200
+The child welfare service's care centre for unaccompanied asylum-seeking minors
+@@ 201
+Measures against violence and abuse
+@@ 202
+The Child Welfare and Health Boards
+@@ 203
+The Norwegian Consumer Council
+@@ 204
+Church buildings and burial grounds
+@@ 205
+Relationships and conflict resolution
+@@ 206
+The Foundation Ecolabelling Norway
+@@ 207
+Adoption support
+@@ 208
+There is a lack of continuity and flexibility in the crime prevention measures.
+@@ 209
+Scarcity of resources is a challenge for many municipal child welfare services.
+@@ 210
+The Norwegian Government Security and Service Organisation
+@@ 211
+H.M. The King and H.M. The Queen
+@@ 212
+Digitalisation and electronic communications policy
+@@ 213
+Replacement premises for the ministries
+@@ 214
+Properties for royal purposes
+@@ 215
+The home loan scheme of the Norwegian Public Service Pension Fund
+@@ 216
+H.R.H. The Crown Prince and H.R.H. The Crown Princess
+@@ 217
+Several important matters relating to security have not been adequately dealt with.
+@@ 218
+The basis for decisions going into the budget process has potential for improvement. The absence of clear guidelines early in the process can make comprehensive and long-term priorities difficult.
+@@ 219
+Call-offs have been made for NOK 187 million beyond the maximum value of the agreement.
+@@ 220
+The work on life events has only to a small extent led to users getting coherent digital services.
+@@ 221
+The systems and routines do not sufficiently ensure that impartiality can be verified.
+@@ 222
+Use of artificial intelligence in central government
+@@ 223
+Government bodies make use of the opportunities of artificial intelligence to varying degrees, and artificial intelligence is still little used.
+@@ 224
+Climate, industry and technology
+@@ 225
+Energy efficiency and conversion
+@@ 226
+There is no new material information about the authorities' responsibility for the fact that the accident could happen.
+@@ 227
+There is not enough capacity in the power grid.
+@@ 228
+Much work remains in developing policy instruments to reach the climate targets.
+@@ 229
+Compensation for value added tax
+@@ 230
+The Council of State
+@@ 231
+The Storting's Ombud for Scrutiny of the Public Administration
+@@ 232
+The Storting's Oversight Committee on Intelligence, Surveillance and Security Services
+@@ 233
+The Norwegian National Human Rights Institution
+@@ 234
+Commission of inquiry to examine matters that have come to the fore through the publication of the Epstein documents
+@@ 235
+The Storting's Ombudsman Committee for the Armed Forces
+@@ 236
+Advance payment of compensation claims
+@@ 237
+The current rules do not set a clear framework for which operating expenses can be covered through future rent.
+@@ 238
+A large number of taxpayers fail to report foreign wealth and income in the tax return.
+@@ 239
+Military support for Ukraine
+@@ 240
+Defence equipment and major procurements and maintenance
+@@ 241
+Defence buildings and new buildings and new installations
+@@ 242
+The need to give the support quickly has guided the Norwegian military support.
+@@ 243
+The Ministry of Defence has not completed a system for control and follow-up of the grants in the Nansen Programme that takes account of the special features of the programme.
+@@ 244
+Total defence actors at regional and local level need clearer descriptions of needs and priorities from the Armed Forces.
+@@ 245
+Follow-up of Document 3:3 (2022-2023) The Office of the Auditor General's investigation of the Armed Forces' information systems for communication and exchange of information in operations
+@@ 246
+The interaction between the Armed Forces' information systems has improved.
+@@ 247
+The Office of the Auditor General's investigation of the implementation of equipment investments in the defence sector
+@@ 248
+It takes too long from the time an operational need arises until the Armed Forces receive and benefit from the equipment.
+@@ 249
+The Office of the Auditor General's investigation of the Ministry of Defence's compliance with requirements for life-cycle costs for the F-35, and Follow-up of Document 3:11 (2018-2019) The Office of the Auditor General's investigation of infrastructure and support functions for the operational capability of the combat aircraft force
+@@ 250
+A persistent shortage of personnel and expertise means that the Royal Norwegian Air Force is not fully able to meet the requirements for full operational capability for the F-35 in 2025.
+@@ 251
+Health services in the municipalities etc.
+@@ 252
+Reimbursement of user charges
+@@ 253
+Municipal health and care services
+@@ 254
+Mental health, substance use and violence
+@@ 255
+Special grants for mental health and substance use measures
+@@ 256
+Digitalisation in the health and care services
+@@ 257
+Trials and development etc.
+@@ 258
+Patient and user ombud
+@@ 259
+The Norwegian Healthcare Investigation Board
+@@ 260
+The municipal health and care services are only to a small extent dimensioned to meet the increase in the number of older people.
+@@ 261
+The specialist health service today in many cases treats patients who should instead have received help in the health and care services in the municipalities.
+@@ 262
+There are too great differences in the services that children and young people with mental health problems and disorders receive in the municipalities.
+@@ 263
+It is possible to increase the use of various types of digital home follow-up in the specialist health service and to cooperate more with municipalities on this.
+@@ 264
+There are no signs that it will be possible to achieve significant emission reductions from agriculture by 2030.
+@@ 265
+The Office of the Auditor General's investigation of Helseplattformen in Central Norway
+@@ 266
+The implementation of Helseplattformen at St. Olavs hospital HF and in Trondheim municipality has threatened patient safety and reduces the efficiency of patient treatment.
+@@ 267
+Risk management in the regional health authorities and the health trusts
+@@ 268
+The Office of the Auditor General's investigation of rehabilitation in the health and care services
+@@ 269
+Many patients do not receive the rehabilitation services they need from the municipal health service and the specialist health service.
+@@ 270
+Utilisation of IT systems in hospitals
+@@ 271
+Healthcare personnel experience benefits from the electronic patient chart systems, but several factors make it labour-intensive to comply with statutory tasks. This applies to the recording of health information, the prescribing of medicines and access to necessary information at the right time.
+@@ 272
+Special criminal case expenses etc.
+@@ 273
+The prosecuting authority in the police
+@@ 274
+The Norwegian Police University College
+@@ 275
+Conciliation boards and other court expenses
+@@ 276
+The higher prosecuting authority
+@@ 277
+The State's liability for compensation and the Storting's ex gratia compensation scheme
+@@ 278
+The University College of the Norwegian Correctional Service
+@@ 279
+The Supreme Court
+@@ 280
+The Norwegian Bureau for the Investigation of Police Affairs
+@@ 281
+The Norwegian Criminal Cases Review Commission
+@@ 282
+Central crisis management
+@@ 283
+The Norwegian Border Commissioner
+@@ 284
+Although PST has received somewhat increased resources in the period, this is not in proportion to a significantly worsened threat situation and radically increased tasks.
+@@ 285
+The police have only to a small extent made their use of resources more efficient and established user-friendly services through digitalisation.
+@@ 286
+Much of the food is imported, but the public administration does not know the potential for changing either production or our consumption in a crisis situation.
+@@ 287
+International climate and development measures
+@@ 288
+Knowledge about climate and environment
+@@ 289
+Meteorology purposes
+@@ 290
+Fram – High North Research Centre for Climate and the Environment
+@@ 291
+Radioactive pollution in the external environment
+@@ 292
+Environmentally friendly shipping
+@@ 293
+The Svalbard Environmental Protection Fund
+@@ 294
+Norway is building on valuable nature, but there are weaknesses in the knowledge base.
+@@ 295
+Enova's influence on the transition of road transport is limited.
+@@ 296
+General grants to municipalities
+@@ 297
+General grants to county authorities
+@@ 298
+Housing and living environment measures
+@@ 299
+Regional and rural development
+@@ 300
+Husbanken – the Norwegian Directorate for Housing and Building
+@@ 301
+Sami purposes
+@@ 302
+Support for political parties
+@@ 303
+Planning and urban development
+@@ 304
+Centre of Competence on Rural Development
+@@ 305
+The public sector has a lot of data that are not shared and reused.
+@@ 306
+Media purposes
+@@ 307
+Voluntary sector purposes
+@@ 308
+Music and performing arts
+@@ 309
+The Norwegian Directorate for Culture and Arts Council Norway etc.
+@@ 310
+Film and computer game purposes
+@@ 311
+Language and library purposes
+@@ 312
+Buildings and public spaces
+@@ 313
+Archive purposes
+@@ 314
+General cultural purposes
+@@ 315
+Compensation and remuneration schemes
+@@ 316
+Gambling, lotteries and foundations
+@@ 317
+The Equality and Anti-Discrimination Ombud
+@@ 318
+The Secretariat of the Anti-Discrimination Tribunal
+@@ 319
+Universities and university colleges
+@@ 320
+Grants to private schools etc.
+@@ 321
+The Research Council of Norway
+@@ 322
+Quality development in primary and secondary education
+@@ 323
+Measures in primary and secondary education
+@@ 324
+Folk high schools
+@@ 325
+The Norwegian Agency for Shared Services in Education and Research – Sikt
+@@ 326
+Analysis and knowledge base
+@@ 327
+Measures for internationalisation and higher education
+@@ 328
+Grants to special schools
+@@ 329
+Grants to peace and human rights centres
+@@ 330
+The University Centre in Svalbard
+@@ 331
+State schools and distance learning services
+@@ 332
+The Norwegian Agency for Quality Assurance in Education
+@@ 333
+Measures for higher education and research
+@@ 334
+Measures for lifelong learning
+@@ 335
+Norway's green vocational college – Vea
+@@ 336
+Measures for higher vocational education
+@@ 337
+The National Parents' Committees for Primary and Secondary Education and for Kindergartens
+@@ 338
+A worryingly large number of pupils have weak basic skills in reading, writing and arithmetic.
+@@ 339
+Pupils and teachers lack teaching materials in school. The shortages are greatest in primary and lower secondary school.
+@@ 340
+Research data in the research institutions under the Ministry of Education and Research are not sufficiently protected against cyberattacks.
+@@ 341
+For the implementation of the Agricultural Agreement etc.
+@@ 342
+Research and innovation
+@@ 343
+The Norwegian Institute of Bioeconomy Research
+@@ 344
+For the implementation of the Reindeer Husbandry Agreement
+@@ 345
+Value creation and development measures in agriculture
+@@ 346
+The Norwegian Veterinary Institute
+@@ 347
+Harvestable game resources – management and grants for game purposes (the Game Fund) etc.
+@@ 348
+Support for organisations etc.
+@@ 349
+Tasks of public authority and sector policy tasks on state land
+@@ 350
+Genetic resources, environmental and resource surveys
+@@ 351
+Harvestable game resources – hunting proficiency test, grants to organisations etc.
+@@ 352
+The State's Direct Financial Interest in petroleum activities
+@@ 353
+Measures for the employment of seafarers
+@@ 354
+Miscellaneous fisheries purposes
+@@ 355
+Norwegian Nuclear Decommissioning
+@@ 356
+The Institute for Energy Technology
+@@ 357
+The Geological Survey of Norway
+@@ 358
+Other marine research and development
+@@ 359
+The Directorate of Mining with the Commissioner of Mines at Svalbard
+@@ 360
+Unemployment benefit for fishermen, sealers and whalers
+@@ 361
+Seabed and coastal mapping
+@@ 362
+Management of state ownership
+@@ 363
+Design and Architecture Norway
+@@ 364
+The Norwegian Board of Appeal for Industrial Property Rights
+@@ 365
+The Norwegian Better Regulation Council
+@@ 366
+The authorities have only to a certain extent an overview of which port facilities are important to civil protection.
+@@ 367
+Persistent problems with diseases and high mortality lead to large financial losses for the industry.
+@@ 368
+Transport in urban areas etc.
+@@ 369
+Special transport measures
+@@ 370
+Grants to Avinor AS
+@@ 371
+Research and development etc.
+@@ 372
+Grants for restructuring
+@@ 373
+The Ministry of Transport has only to a small extent followed up that the Bane NOR group's commercial property activities are in accordance with the objective of the State's ownership.
+@@ 374
+The extent of delays and cancellations has increased.
+@@ 375
+By collecting travel data and making them available to the public transport operators, Entur is an important contribution towards the goal of seamless public transport journeys.
+@@ 376
+The costs of operation and maintenance have increased considerably since 2015, without this having resulted in more passable, more environmentally friendly or safer national and county roads.
+@@ 377
+Humanitarian aid
+@@ 378
+The EEA financing schemes
+@@ 379
+Multilateral financial institutions and debt relief
+@@ 380
+Refugee measures in Norway
+@@ 381
+Business development, food systems and renewable energy
+@@ 382
+Climate, environment and oceans
+@@ 383
+Education, research and public institutions
+@@ 384
+Peace, security and global cooperation
+@@ 385
+The Norwegian Agency for Development Cooperation (Norad)
+@@ 386
+The Norwegian Agency for Exchange Cooperation (Norec)
+@@ 387
+The Norwegian Directorate for Export Control and Sanctions
+@@ 388
+Business promotion, culture and information
+@@ 389
+The Royal Family's official visits abroad
+@@ 390
+The Norwegian aid administration has facilitated the civilian support through the Nansen Programme being in line with needs.
+@@ 391
+Norad has established extra measures to cover the risk of financial irregularities and corruption in the disbursement and follow-up of grants in the Nansen Programme
+@@ 392
+The Ministry of Foreign Affairs and Norad have not ensured correct information about the size of the climate adaptation aid.
+@@ 393
+The overall governance in the Ministry of Foreign Affairs and Norad does not sufficiently ensure the handling of the risk of financial irregularities.
+@@ 394
+No figures from before and after have been found for Norway. Schleswig-Holstein reports lower licence costs, while Oslo's IT agency says that having its own platform will be more expensive to run. In one of five futures it therefore costs more than it gives.
+@@ 395
+Work after the age of 55
+@@ 396
+SSB has one share for ages 55 to 66 and one for 67 to 74. How work falls within the groups is calculated from SSB's figures for each age. The level is adjusted so that the groups match.
+@@ 397
+This is how it goes if nobody chooses anything else. The pace of power, industry, emissions and food follows the estimates of NVE, the Government and Ruralis. The rest goes on as before.
+@@ 398
+Some of a fall in the catch is made up for by higher prices. The sources do not agree on what a warmer sea does to cod and herring, so it is drawn at random.
+@@ 399
+How far each choice can go
+@@ 400
+The limits are the rules of the game. They are there to prevent choices the model is not made for, and they do not say what the Storting can adopt.
+@@ 401
+Event: an energy breakthrough
+@@ 402
+We do not assume one particular technology. It could be nuclear power, fusion, heat from deep underground or something else. A lower electricity price is good for those who use electricity, and a loss for those who own the hydropower.
+@@ 403
+Event: case processing with AI under supervision
+@@ 404
+The figure applies when the solutions are in use everywhere. How much of the money disappears from the budget follows the assumption about office work further up.
+@@ 405
+The figures apply when the medicines are in use everywhere. People need less help, and they live longer. There will therefore also be more pensioners.
+@@ 406
+Event: prices and interest rates rise sharply
+@@ 407
+The event lasts as many years as you choose, and then it is over. Public borrowing and saving and the value of the oil fund are not included here.
+@@ 408
+Major events: how well prepared we are

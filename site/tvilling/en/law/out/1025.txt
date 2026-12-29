@@ -1,0 +1,988 @@
+@@ 0
+The County Governor may, upon application, consent to the additional share being waived in whole or in part. It may not be given
+@@ 1
+if, at the time of winding up, there is no undertaking that meets the requirements of the Regulations, the Norwegian Post and Telecommunications Authority shall itself take over the tasks of the registry until a new registry is established.
+@@ 2
+The Norwegian Post and Telecommunications Authority may grant exemptions from provisions in these Regulations when special considerations so indicate.
+@@ 3
+The Norwegian Post and Telecommunications Authority may impose a coercive fine under the Electronic Communications Act § 10-7.
+@@ 4
+views shall be obtained from the users' representatives and the authorities. The Norwegian Post and Telecommunications Authority shall be informed of all changes.
+@@ 5
+from the Norwegian Post and Telecommunications Authority that domain names have been registered in breach of these Regulations.
+@@ 6
+The Norwegian Post and Telecommunications Authority supervises compliance with the provisions of these Regulations, cf. the Electronic Communications Act § 10-1.
+@@ 7
+§ 20 second paragraph letters c, e and h, § 21, § 22
+@@ 8
+§ 20 second paragraph has no letters. The list with the letters c, e and h is in the third paragraph.
+@@ 9
+Anyone who works with sea urchins and other echinoderms is sent to the wrong paragraph to see which requirements they are exempt from.
+@@ 10
+«§ 20 second paragraph» should be corrected to «§ 20 third paragraph».
+@@ 11
+§ 20 to § 26, § 34 and § 37 second paragraph
+@@ 12
+The Norwegian Food Safety Authority is given the task of enforcing § 20 to § 26. But § 24, § 25 and § 26 have been repealed.
+@@ 13
+It is only untidy. The Norwegian Food Safety Authority still enforces the sections that remain.
+@@ 14
+Correct «§ 20 to § 26» to «§ 20 to § 23».
+@@ 15
+§ 20 to § 26
+@@ 16
+§ 20 to § 23
+@@ 17
+the General Data Protection Regulation, the Personal Data Act and the Health Registries Act, cf. the Health Registries Act § 22. The measures shall be adapted to the nature, activities and size of the enterprise
+@@ 18
+The word «helseregisteloven» (the Health Registries Act) is misspelt. The correct spelling is «helseregisterloven».
+@@ 19
+Correct «helseregisteloven» to «helseregisterloven».
+@@ 20
+Regulations on case processing etc. in the municipality
+@@ 21
+The municipality must collect the statistical information the Ministry of Agriculture asks for. In the work of collecting and delivering statistics, the municipality shall use the
+@@ 22
+independent own production of scholarly works in publication channels approved by the Ministry of Education and Research (Utdannings- og forskningsdepartementet) for this purpose.
+@@ 23
+The rule uses the name «Utdannings- og forskningsdepartementet» (an old name of the Ministry of Education and Research). The name today is Kunnskapsdepartementet.
+@@ 24
+Replace «Utdannings- og forskningsdepartementet» with «Kunnskapsdepartementet».
+@@ 25
+Utdannings- og forskningsdepartementet
+@@ 26
+provisions in items 1 to 15. Other types of contraventions of the Road Traffic Act § 3 first paragraph may also give grounds for loss of the right to drive.
+@@ 27
+The word «vegtrafikkoven» (the Road Traffic Act) is misspelt. The correct spelling is «vegtrafikkloven».
+@@ 28
+Correct «vegtrafikkoven» to «vegtrafikkloven».
+@@ 29
+Regulation (EC) 2019/1021 on persistent organic pollutants (POPs)
+@@ 30
+The Regulation is from the EU and not the EC. In § 4-1 it says «(EU) 2019/1021».
+@@ 31
+The section says what one can be given a fine for, and should refer to the Regulation by its correct name. The number is correct, so the meaning is clear.
+@@ 32
+Correct «(EC)» to «(EU)».
+@@ 33
+the Directorate of Customs and Excise on the producers' import and export and private households' direct import of EE products
+@@ 34
+The rule uses the name «Directorate of Customs and Excise». The name today is the Directorate of Customs.
+@@ 35
+Replace «Directorate of Customs and Excise» with «Directorate of Customs».
+@@ 36
+shall be calculated on the basis of domestic production and import and export data from the Directorate of Customs and Excise. A deduction in the supply of goods is made for batteries that have been exported before they are sold to
+@@ 37
+cf. the Regulations on classification, labelling etc. of dangerous chemicals § 3 a–o or Regulations of 16 June 2012 no. 622
+@@ 38
+The Regulations refer to two sets of rules on dangerous chemicals. The older of them has been repealed.
+@@ 39
+It is only untidy, because the new set of rules is also mentioned.
+@@ 40
+Delete the reference to the old Regulations, and also the words «depending on which set of rules applies».
+@@ 41
+the Regulations on classification, labelling etc. of dangerous chemicals § 3 a–o or Regulations of 16 June 2012 no. 622
+@@ 42
+Regulations of 16 June 2012 no. 622
+@@ 43
+is transferred to the state in accordance with § 35-14 first and second paragraphs
+@@ 44
+«§ 35-14 first and second paragraphs» should be corrected to «§ 35-14».
+@@ 45
+§ 35-14 first and second paragraphs
+@@ 46
+b. irradiance (E) or radiant flux density
+@@ 47
+Two items in a row have the same number or letter: letter b.
+@@ 48
+A reference to letter b in § 16-2 can mean two different rules.
+@@ 49
+Let «irradiance» become letter c. The next item is already d, so c is missing today.
+@@ 50
+Instructions for the Norwegian Police Security Service
+@@ 51
+be given the opportunity to comment before the chief of police submits a recommendation. The same applies to the selection and replacement of personnel (local
+@@ 52
+The word «innstiling» (recommendation) is misspelt. The correct spelling is «innstilling».
+@@ 53
+Correct «innstiling» to «innstilling».
+@@ 54
+4. All decisions under this section are made by the board by simple majority
+@@ 55
+Two items in a row have the same number or letter: number 4.
+@@ 56
+A reference to number 4 in § 16 can mean two different rules.
+@@ 57
+Let the last item become number 5.
+@@ 58
+Regulations on impact assessment under the Gene Technology Act
+@@ 59
+The approval authority may submit the impact assessment to the Norwegian Biotechnology Advisory Board for assessment and comment before a decision is made, cf. the Gene Technology Act § 26.
+@@ 60
+to prevent serious market disturbances, cf. § 9b second paragraph no. 2
+@@ 61
+§ 9b second paragraph is about dairy products and has no no. 2. The rule on market disturbances is in the third paragraph no. 2.
+@@ 62
+«Second paragraph» should be corrected to «third paragraph».
+@@ 63
+Regulations on the design of large airports (BSL E 3-2)
+@@ 64
+runway with lighting systems is part of a standard taxi route, the lighting systems shall be designed so that the lights indicating the runway cannot be lit at the same time as the lights
+@@ 65
+The word «uformes» (be designed) is misspelt. The correct spelling is «utformes».
+@@ 66
+Correct «uformes» to «utformes».
+@@ 67
+if other aerodrome lighting (approach lights and runway lights) does not give sufficient visual references for an aircraft carrying out a circling to
+@@ 68
+The word «tilstrekklige» (sufficient) is misspelt. The correct spelling is «tilstrekkelige».
+@@ 69
+Correct «tilstrekklige» to «tilstrekkelige».
+@@ 70
+or that performs services of general economic interest (cf. § 11-1 no. 12)
+@@ 71
+§ 11-1 ends with no. 11, and that is where the regulations on separate accounts are found. The reference to no. 11 in the second paragraph is also one number too high.
+@@ 72
+The reader is sent to a number that does not exist. The meaning is nevertheless clear.
+@@ 73
+«No. 12» should be corrected to «no. 11», and «no. 11» in the second paragraph should be corrected to «no. 10».
+@@ 74
+Without special permission it is is prohibited to carry out on-board production on vessels for which the owner has been allocated
+@@ 75
+The word «er» (is) appears twice in a row.
+@@ 76
+Delete one «er».
+@@ 77
+The Ministry of Culture to the National Archivist
+@@ 78
+Regulations on fishing activity in Kongsfjorden
+@@ 79
+The Regulations with map are kept at the Ministry of Justice and the Police.
+@@ 80
+These Regulations enter into force immediately. The Ministry of Justice and the Police may make amendments to these Regulations.
+@@ 81
+Regulations on the local electrical safety inspectorate
+@@ 82
+A fee imposed is a basis for enforcement by execution. Fees are collected by the Norwegian National Collection Agency.
+@@ 83
+the Norwegian Industrial Property Office shall forward the information mentioned in the second paragraph no. 12 to the Norwegian Environment Agency
+@@ 84
+The second paragraph has no numbers. The information in no. 12 is in the first paragraph.
+@@ 85
+«Second paragraph no. 12» should be corrected to «first paragraph no. 12».
+@@ 86
+first paragraph no. 12
+@@ 87
+or extension of such a certificate, issue of a certificate or extension and refusal or dismissal of such an application shall
+@@ 88
+Regulations on requirements for measuring container bottles
+@@ 89
+Measuring container bottles shall be characterised by one of the following following capacities, which are always determined at a temperature of 20 °C:
+@@ 90
+The word «følgende» (following) appears twice in a row.
+@@ 91
+Delete one «følgende».
+@@ 92
+following following
+@@ 93
+following
+@@ 94
+The Regulations enter into force immediately. The Ministry of Justice and the Police may make amendments to the Regulations.
+@@ 95
+Regulations on the Nordic convention on family law
+@@ 96
+The Ministry of Justice and the Police is the competent ministry under Articles 18 and 20 of the convention.
+@@ 97
+preparedness or whoever the Ministry of Climate and Environment, the Ministry of Labour and Social Inclusion or the Ministry of Justice and the Police authorises, supervises compliance with these Regulations within their respective
+@@ 98
+§ 21 second and third paragraphs, § 35 up to and including § 39
+@@ 99
+The list of rules that the Directorate of Fisheries supervises includes § 35 of the same Regulations. That section has been repealed.
+@@ 100
+It is only untidy. § 36 to § 39 still apply.
+@@ 101
+Correct «§ 35 up to and including § 39» to «§ 36 up to and including § 39».
+@@ 102
+§ 35 up to and including § 39
+@@ 103
+§ 36 up to and including § 39
+@@ 104
+The Ministry of Labour and Social Inclusion may, in consultation with the Ministry of Justice and the Police and the Ministry of Climate and Environment (as regards noise emission and environmental requirements for
+@@ 105
+c. Registration of confiscated objects
+@@ 106
+Two items in a row have the same number or letter: letter c.
+@@ 107
+A reference to letter c in § 4 can mean two different rules.
+@@ 108
+Let «Registration of confiscated objects» become letter d, and the next item letter e.
+@@ 109
+doctor, cf. the Health Personnel Act § 48 first paragraph, letter n)
+@@ 110
+The list in the Health Personnel Act § 48 first paragraph now has numbers, not letters. Doctor is number 14.
+@@ 111
+The meaning is nevertheless clear.
+@@ 112
+The reference should be to § 48 first paragraph no. 14.
+@@ 113
+Exceptions may be made from the provisions in § 10-8 to § 10-10 if particularly strong humanitarian considerations so indicate
+@@ 114
+The rule on exceptions refers several times to § 10-10 of the same Regulations. That section has been repealed.
+@@ 115
+It is only untidy. The exception still applies to § 10-8 and § 10-9.
+@@ 116
+Correct «§ 10-8 to § 10-10» to «§ 10-8 and § 10-9» in all the places in the section.
+@@ 117
+§ 10-8 to § 10-10
+@@ 118
+§ 10-8 and § 10-9
+@@ 119
+cf. § 40 and § 41 of the Act and § 10-8 to § 10-10 of the Regulations
+@@ 120
+The income requirement refers to § 10-10 of the same Regulations. That section has been repealed.
+@@ 121
+It is only untidy. The requirements in § 10-8 and § 10-9 still apply.
+@@ 122
+Correct «§ 10-8 to § 10-10» to «§ 10-8 and § 10-9».
+@@ 123
+revocation of a residence permit under § 63 of the Act,
+@@ 124
+The word «oppholdstilaltelse» (residence permit) is misspelt. The correct spelling is «oppholdstillatelse».
+@@ 125
+Correct «oppholdstilaltelse» to «oppholdstillatelse».
+@@ 126
+The Ministry of Labour shall, in consultation with the Ministry of Trade and Industry and the Ministry of Finance, set an annual quota
+@@ 127
+The rule uses the name «Ministry of Labour». The name today is the Ministry of Labour and Social Inclusion.
+@@ 128
+Replace «Ministry of Labour» with «Ministry of Labour and Social Inclusion».
+@@ 129
+The Ministry of Labour may issue further guidelines on the industries and geographical areas for which there may be given
+@@ 130
+§ 1-7 to § 1-11, § 2-1 to § 2-11, § 3-1 to § 3-8
+@@ 131
+The list of exceptions includes § 2-11 of the Electronic Communications Regulations. That section has been repealed.
+@@ 132
+It is only untidy. The other sections in the list are not affected.
+@@ 133
+Correct «§ 2-1 to § 2-11» to «§ 2-1 to § 2-10».
+@@ 134
+§ 2-1 to § 2-11
+@@ 135
+§ 2-1 to § 2-10
+@@ 136
+The applicant is obliged to keep the documentation on which the registration in another EEA country is based available to the Norwegian Medical Products Agency
+@@ 137
+The word «registeringen» (the registration) is misspelt. The correct spelling is «registreringen».
+@@ 138
+Correct «registeringen» to «registreringen».
+@@ 139
+The Norwegian Directorate of Health, the Norwegian Ocean Industry Authority, the Norwegian Environment Agency, the Norwegian Board of Health Supervision, the Norwegian Radiation Protection Authority or another authority decided by the Norwegian Ocean Industry Authority shall have access to installations and
+@@ 140
+The rule uses the name «Norwegian Radiation Protection Authority». The name today is the Norwegian Radiation and Nuclear Safety Authority.
+@@ 141
+Replace «Norwegian Radiation Protection Authority» with «Norwegian Radiation and Nuclear Safety Authority».
+@@ 142
+Norwegian Radiation Protection Authority
+@@ 143
+organisation plan, cf. § 1-2 first paragraph letter e
+@@ 144
+Organisation plan is explained in § 1-2 letter f. Letter e explains another term, professional management.
+@@ 145
+The reader is led to the wrong explanation. The meaning is nevertheless clear.
+@@ 146
+The reference should be to § 1-2 first paragraph letter f.
+@@ 147
+Pursuant to the Railway Act § 2 letters a and b, the Ministry of Transport may exempt enterprises
+@@ 148
+The Railway Act § 2 no longer has letters a and b.
+@@ 149
+§ 2 letters a and b
+@@ 150
+Two items in a row have the same number or letter: letter h.
+@@ 151
+A reference to letter h in § 3-6b can mean two different rules.
+@@ 152
+Let «hazard log» become letter i, and move the next two items to j and k.
+@@ 153
+When using a helicopter with two rescue divers, cf. § 26-27 seventh paragraph
+@@ 154
+§ 26-27 has only six paragraphs. The rule on two rescue divers from a helicopter is in the sixth paragraph.
+@@ 155
+The reference should be to § 26-27 sixth paragraph.
+@@ 156
+The Cardiovascular Disease Registry Regulations
+@@ 157
+of the data is carried out in accordance with the General Data Protection Regulation, the Personal Data Act and the Health Registries Act, cf. the Health Registries Act § 22. Processors who
+@@ 158
+The word «personopplysningloven» (the Personal Data Act) is misspelt. The correct spelling is «personopplysningsloven».
+@@ 159
+Correct «personopplysningloven» to «personopplysningsloven».
+@@ 160
+(3) In the case of notification of the marketing of a foreign UCITS in Norway
+@@ 161
+Two items in a row have the same number or letter: third paragraph.
+@@ 162
+A reference to the third paragraph of § 14-2 can mean two different rules.
+@@ 163
+Let the second paragraph numbered 3 become number 4, and the next one number 5. The transitional provisions are from 2012 and can also be taken out.
+@@ 164
+Regulations on AIS for foreign fishing vessels
+@@ 165
+24 metres but less than 45 metres from 31 November 2012
+@@ 166
+The requirement applies from a day that does not exist. November has 30 days.
+@@ 167
+It is not stated on which day the AIS requirement began to apply to these vessels. The day has passed, so it means little today.
+@@ 168
+The Ministry must decide which day was meant, for example 30 November 2012, or take out the transitional provision because it has served its purpose.
+@@ 169
+and preparedness, the Norwegian Food Safety Authority, the Norwegian Ocean Industry Authority, the Norwegian Environment Agency or whoever, respectively, the Ministry of Labour, the Ministry of Justice and Public Security, the Ministry of Agriculture and Food or the Ministry of Climate and
+@@ 170
+a summary care record may be created for all persons who are covered by the Patient and User Rights Act § 1-2 and who have a national identity number or D number.
+@@ 171
+The word «brukerettighetsloven» (part of the name of the Patient and User Rights Act) is misspelt. The correct spelling is «brukerrettighetsloven».
+@@ 172
+Correct «brukerettighetsloven» to «brukerrettighetsloven».
+@@ 173
+Regulations on the quality of fish and fish products
+@@ 174
+The labelling shall be be in Norwegian or English. The labelling shall also be in a language that can
+@@ 175
+The word «være» (be) appears twice in a row.
+@@ 176
+Delete one «være».
+@@ 177
+be be
+@@ 178
+the Norwegian National Collection Agency for use in the collection activities and in connection with the collection and passing on of
+@@ 179
+The rule names the «Norwegian National Collection Agency» as recipient of information. The authority has been transferred to the Collection Authority (Innkrevingsmyndigheten).
+@@ 180
+shall set a period of validity, which states the time for which the tenders are binding. The time limit shall be stated with date and time of day. It should not be set longer
+@@ 181
+The word «bindene» (binding) is misspelt. The correct spelling is «bindende».
+@@ 182
+Correct «bindene» to «bindende».
+@@ 183
+requirements for documentation that the requirements for the supplier are met, cf. § 8-8 to § 8-18
+@@ 184
+The Regulations refer to § 8-8 to § 8-18. The last of them, § 8-18, has been repealed.
+@@ 185
+It is only untidy. The other sections still apply.
+@@ 186
+Correct «§ 8-8 to § 8-18» to «§ 8-8 to § 8-17».
+@@ 187
+§ 8-8 to § 8-18
+@@ 188
+§ 8-8 to § 8-17
+@@ 189
+Regulations on amateur-built vehicles
+@@ 190
+no. 10.04. Equipment that emits radio waves shall operate on frequencies approved by the Norwegian Post and Telecommunications Authority.
+@@ 191
+(1) The Ministry of Local Government and Modernisation and the county governors shall send Statistics Norway an overview of which entities subject to reporting have received
+@@ 192
+The rule uses the name «Ministry of Local Government and Modernisation». The name today is the Ministry of Local Government and Regional Development.
+@@ 193
+Regulations on medical examination on ships
+@@ 194
+1523 on qualifications and certificates for seafarers, may alternatively have a health certificate under the rules of the Petroleum Safety Authority Norway.
+@@ 195
+The rule refers to «the rules of the Petroleum Safety Authority Norway». The authority is today called the Norwegian Ocean Industry Authority.
+@@ 196
+Replace «Petroleum Safety Authority Norway» with «Norwegian Ocean Industry Authority».
+@@ 197
+Regulations on subsistence rates
+@@ 198
+The Ministry of Children and Equality may change the rates in § 3 to § 5 in line with the development in the consumer price index from Statistics
+@@ 199
+The rule uses the name «Ministry of Children and Equality». The name today is the Ministry of Children and Families.
+@@ 200
+Replace «Ministry of Children and Equality» with «Ministry of Children and Families».
+@@ 201
+Ministry of Children and Equality
+@@ 202
+Regulations on special rules for protected ships etc.
+@@ 203
+(3) Ships with a greatest length of 24 m or more and which are to operate in in areas where the significant wave height exceeds 1.5 m shall carry wheel-marked
+@@ 204
+Regulations on supervision of AFP schemes
+@@ 205
+The Ministry of Labour and Social Affairs supervises the schemes.
+@@ 206
+The Ministry of Labour and Social Affairs shall document the supervision in a suitable manner. The Ministry prepares minutes of meetings with
+@@ 207
+Regulations on grants for anadromous salmonids
+@@ 208
+the municipality and a statement and, where relevant, a permit from the Norwegian Water Resources and Energy Directorate or the County Governor.
+@@ 209
+designed and approved pursuant to § 4-6 first paragraph letter o)
+@@ 210
+The plan for remedial measures is in § 4-6 second paragraph letter o, not in the first paragraph.
+@@ 211
+Regulations on tax deduction for disabled persons
+@@ 212
+under the Taxation Act § 2-16, the right to spousal taxation is continued for the income year 2015. This applies only when the conditions for a tax deduction under this
+@@ 213
+The word «inntekståret» (the income year) is misspelt. The correct spelling is «inntektsåret».
+@@ 214
+Correct «inntekståret» to «inntektsåret».
+@@ 215
+inntekståret
+@@ 216
+inntektsåret
+@@ 217
+§ 5-27 second paragraph second sentence, § 5-28 second and third paragraphs and § 5-29 to § 5-35
+@@ 218
+Small insurance undertakings shall provide information under § 5-28 of the same Regulations. That section has been repealed.
+@@ 219
+Take § 5-28 out of the list.
+@@ 220
+§ 5-27 second paragraph second sentence and § 5-29 to § 5-35
+@@ 221
+Regulations on the production etc. of recreational craft etc.
+@@ 222
+the importer shall for ten years keep a copy of the declaration mentioned in § 8 and have the technical documentation available. This documentation shall on request
+@@ 223
+The word «tilhgjengelig» (available) is misspelt. The correct spelling is «tilgjengelig».
+@@ 224
+Correct «tilhgjengelig» to «tilgjengelig».
+@@ 225
+Lifts covered by Directive 95/16/EEC
+@@ 226
+The Directive is called 95/16/EC. It is written correctly later in the same section.
+@@ 227
+The same Directive has two names in one section. The number is correct, so the meaning is clear.
+@@ 228
+Correct «95/16/EEC» to «95/16/EC» in both places in the section.
+@@ 229
+95/16/EEC
+@@ 230
+Transitional provisions to the Act on complaints bodies for consumer cases
+@@ 231
+The Ministry of Children and Equality prepares a list of the complaints bodies to which this applies and publishes it on its
+@@ 232
+Regulations on grants for film dissemination
+@@ 233
+priority focus areas or considerations laid down by the Ministry of Culture or the Norwegian Film Institute,
+@@ 234
+(1) The board's members and deputy members shall have education and professional experience that
+@@ 235
+The word «varemedlemmer» (deputy members) is misspelt. The correct spelling is «varamedlemmer».
+@@ 236
+Correct «varemedlemmer» to «varamedlemmer».
+@@ 237
+the crisis management authorities shall use to estimate the requirement referred to in in Directive 2013/36/EU of the European Parliament and of the Council and the combined
+@@ 238
+For bachelor's programmes and integrated master's programmes that in their entirety have English as the language of instruction, the educational institutions may
+@@ 239
+The word «masterprogam» (master's programme) is misspelt. The correct spelling is «masterprogram».
+@@ 240
+Correct «masterprogam» to «masterprogram».
+@@ 241
+Regulations on admission, studies and examinations at Skrivekunstakademiet i Hordaland
+@@ 242
+cf. the Act on universities and university colleges § 3-9, may be conducted for for one or more years of study together.
+@@ 243
+The word «for» appears twice in a row.
+@@ 244
+Delete one «for».
+@@ 245
+for for
+@@ 246
+The Norwegian Environment Agency and the Norwegian Labour Inspection Authority or whoever the Ministry of Climate and Environment or the Ministry of Labour and Social Affairs authorises, supervises compliance with these Regulations within their respective
+@@ 247
+Regulations on admission, studies and examinations at Nortrain fagskole
+@@ 248
+and the approval of a course if a student has intentionally or with gross negligence cheated, or has intentionally attempted to cheat, in connection with
+@@ 249
+The word «uaksomt» (negligently) is misspelt. The correct spelling is «uaktsomt».
+@@ 250
+Correct «uaksomt» to «uaktsomt».
+@@ 251
+Regulations on place names
+@@ 252
+on how Norwegian and Kven place names shall be written. The language rules shall be approved by the Ministry of Culture. The Sámediggi may lay down supplementary language rules on the spelling of Sami place names.
+@@ 253
+The appeal shall be sent to the Norwegian Armed Forces, with a copy to the coordinating administrative body. The time limit for appeals is 3 weeks after the enterprise was notified of the refusal.
+@@ 254
+The word «forvaltingsorganet» (the administrative body) is misspelt. The correct spelling is «forvaltningsorganet».
+@@ 255
+Correct «forvaltingsorganet» to «forvaltningsorganet».
+@@ 256
+Regulations to the Act on state employees etc.
+@@ 257
+the Ministry of Labour and Social Affairs for a position as deputy judge, cf. the National Insurance Court Act § 3 fourth paragraph.
+@@ 258
+Regulations on impact assessments
+@@ 259
+guidelines for the planning or assessment work. For plans under the Planning and Building Act, the Ministry of Local Government and Modernisation may adopt the planning programme if the responsible authority has not adopted the planning programme within
+@@ 260
+disagreement about who is the responsible authority for plans under the Planning and Building Act, the Ministry of Local Government and Modernisation shall decide the question.
+@@ 261
+shall be assessed, the proposer may ask that the responsible sector ministry clarify the question with the Ministry of Local Government and Modernisation.
+@@ 262
+Regulations on admission, studies and examinations at NSKI Høyskole
+@@ 263
+(5) It is not permitted to present oneself for an examination/final assessment (including a new examination) in the same subject
+@@ 264
+The word «fremstile» (present) is misspelt. The correct spelling is «fremstille».
+@@ 265
+Correct «fremstile» to «fremstille».
+@@ 266
+The district court/Oslo Probate and Enforcement Court shall, when a probate certificate is issued
+@@ 267
+Oslo Probate and Enforcement Court has been merged with Oslo District Court and is no longer a separate court.
+@@ 268
+The reader may think that Oslo has a separate court for probate certificates.
+@@ 269
+Regulations on pressure equipment
+@@ 270
+staff have a duty of confidentiality about all information they become aware of when they they perform their tasks under § 25 except towards the competent authorities in
+@@ 271
+The word «de» (they) appears twice in a row.
+@@ 272
+Delete one «de».
+@@ 273
+Regulations on admission etc. for Lofoten reiselivfagskole
+@@ 274
+(5) If practical training is not passed, there there is an opportunity to take the practical training period once more, unless otherwise provided in
+@@ 275
+The Norwegian Labour Inspection Authority, the Petroleum Safety Authority Norway and the Norwegian Directorate for Civil Protection, or whoever they authorise, supervise
+@@ 276
+The rule uses the name «Petroleum Safety Authority Norway». The name today is the Norwegian Ocean Industry Authority.
+@@ 277
+Regulations on the municipality's authority in minor hydropower cases
+@@ 278
+in the guidelines for small hydropower plants in force at any time that are laid down by the Ministry of Petroleum and Energy.
+@@ 279
+Regulations for district and regional policy instruments
+@@ 280
+The county authorities are responsible to the Ministry of Local Government and Modernisation for the funds that are delegated to other administrators and for the administration being carried out in accordance with
+@@ 281
+The opportunity to apply for grant funds shall be announced through the Ministry of Local Government and Modernisation's electronic administration portal, regionalforvaltning.no. If this is not sufficient
+@@ 282
+Regulations on alcohol interlocks, alcohol interlock workshops etc.
+@@ 283
+Description of procedures for and records of the handling of non-conformities.
+@@ 284
+The word «registeringer» (records) is misspelt. The correct spelling is «registreringer».
+@@ 285
+Correct «registeringer» to «registreringer».
+@@ 286
+Regulations on generally available documents
+@@ 287
+The board shall have three members with personal deputy members. The Ministry of Culture appoints the members. The chair shall be a lawyer.
+@@ 288
+Regulations on tachograph workshops
+@@ 289
+to carry out checks in accordance with § 7 no. 2
+@@ 290
+The list in § 7 has letters, not numbers. The check is in letter b.
+@@ 291
+The reference should be to § 7 letter b.
+@@ 292
+Regulations on admission, studies, examinations and handling of appeals at Campus BLÅ Fagskole AS
+@@ 293
+(2) If the student falls ill during the examination, may may/she leave the examination room. A medical certificate must be delivered within 1 (one) week after
+@@ 294
+It says «kan kan/hun» (may may/she). The first word before the slash is wrong.
+@@ 295
+Probably «kan han/hun» (may he/she) is meant.
+@@ 296
+kan kan/hun
+@@ 297
+kan han/hun
+@@ 298
+security authority, the Norwegian Directorate for Civil Protection with the Norwegian Civil Defence, the county governors and other authorities with responsibility for critical infrastructure and civil protection may be
+@@ 299
+Regulations on expenses for midwife assistance
+@@ 300
+Benefit benefit is paid to cover expenses for midwife assistance at antenatal check-ups,
+@@ 301
+The word «stønad» (benefit) appears twice in a row.
+@@ 302
+Delete one «stønad».
+@@ 303
+benefit benefit
+@@ 304
+benefit
+@@ 305
+Regulations on admission, studies and examinations at Agder Kunstfagskole
+@@ 306
+individual decision on expulsion for up to one year if the student, in spite of of a written warning, repeatedly behaves in a way that has a grossly
+@@ 307
+not be given the possibility of admission for up to one year. During the exclusion period the applicant may not not apply for admission again with other and valid documentation. The matter will be
+@@ 308
+The word «ikke» (not) appears twice in a row.
+@@ 309
+Delete one «ikke».
+@@ 310
+not not
+@@ 311
+a separate agreement is entered into on how questions relating to, for example, working conditions, financing, rights and results shall be resolved.
+@@ 312
+The word «arbeidssforhold» (working conditions) is misspelt. The correct spelling is «arbeidsforhold».
+@@ 313
+Correct «arbeidssforhold» to «arbeidsforhold».
+@@ 314
+Regulations on the Ministry of Local Government and Regional Development's grant funds for Arktis 2030
+@@ 315
+Regulations on capacity adjustments for permits for aquaculture with food fish in the sea in 2020
+@@ 316
+up to 94 per cent of the nominal value of the permit from and including 6 months after the commencement of these Regulations, cf. Regulations of 17 June 2008 no. 822 on the operation of
+@@ 317
+The word «ikraftredelsen» (the commencement) is misspelt. The correct spelling is «ikrafttredelsen».
+@@ 318
+Correct «ikraftredelsen» to «ikrafttredelsen».
+@@ 319
+Regulations on the board for handling appeals concerning compensation from the Labour and Welfare Service
+@@ 320
+The members are appointed by the Ministry of Labour and Social Affairs for one year at a time.
+@@ 321
+The members are remunerated per hour worked at rates set by the Ministry of Labour and Social Affairs.
+@@ 322
+Regulations on price reduction of milk sold to schools and kindergartens
+@@ 323
+and skimmed milk, specified by package size. In addition, the applicant shall give information on prices obtained for milk within the scheme.
+@@ 324
+The word «infomere» (inform) is misspelt. The correct spelling is «informere».
+@@ 325
+Correct «infomere» to «informere».
+@@ 326
+Regulations on forensic psychiatric examinations and experts
+@@ 327
+shall be a doctor or psychologist and have authorisation under the Health Personnel Act § 48 letter n or t
+@@ 328
+The list in the Health Personnel Act § 48 now has numbers, not letters. Doctor is number 14, and psychologist is number 25.
+@@ 329
+The reference should be to § 48 first paragraph no. 14 or 25.
+@@ 330
+§ 48 letter n or t
+@@ 331
+§ 48 first paragraph no. 14 or 25
+@@ 332
+Regulations on higher vocational education at Fagskolen i Møre og Romsdal
+@@ 333
+Decision that a student is not suitable for the education and decision on on exclusion from the education, cf. § 3-3 and § 3-4
+@@ 334
+The word «om» (on) appears twice in a row.
+@@ 335
+Delete one «om».
+@@ 336
+Regulations on study associations approved by the Ministry of Culture and Equality
+@@ 337
+The Regulations shall apply to study associations approved by the Ministry of Culture.
+@@ 338
+Regulation (EC) no. 3037/90 on the statistical classification of economic activities
+@@ 339
+The Regulation is from 1990 and is called (EEC) no. 3037/90.
+@@ 340
+Anyone who searches for the full designation will not find it. The number is correct, so the meaning is clear.
+@@ 341
+Correct «(EC)» to «(EEC)».
+@@ 342
+(EEC) no. 3037/90
+@@ 343
+taxpayer and estate of a deceased person in Troms og Finnmark county, with the exception of taxpayers and estates of deceased persons in the municipalities of Balsfjord, Bardu, Dyrøy, Gratangen, Harstad,
+@@ 344
+The word «skatteplitig» (taxpayer) is misspelt. The correct spelling is «skattepliktig».
+@@ 345
+Correct «skatteplitig» to «skattepliktig».
+@@ 346
+Evaluation is decided by the Directorate of Labour and Welfare after consultation with the Ministry of Labour and Social Affairs. The Ministry may also decide that an evaluation shall be carried out.
+@@ 347
+Regulations on admission, studies and examinations at Norsk Fotofagskole
+@@ 348
+applicants. The interview is a support process for the applicant to give reasons for their choice of of works in the portfolio, give reasons for diss and contribute supplementary information.
+@@ 349
+Regulations on admission, studies and examinations at International Stunt Academy
+@@ 350
+Regulations on grants for the development, launch and dissemination of video games
+@@ 351
+priority focus areas or considerations laid down by the Ministry of Culture or the grant administrator.
+@@ 352
+In the assessment, weight may be given to priority focus areas or considerations laid down by the Ministry of Culture or the grant administrator.
+@@ 353
+priority focus areas or considerations laid down by the Ministry of Culture or the grant administrator
+@@ 354
+If the applicant wishes to extend the area of use for a vehicle that has already been granted a permit, the documentation shall be supplemented with the
+@@ 355
+The word «kjørety» (vehicle) is misspelt. The correct spelling is «kjøretøy».
+@@ 356
+Correct «kjørety» to «kjøretøy».
+@@ 357
+kjørety
+@@ 358
+Regulations on admission to studies and courses at the University of Agder
+@@ 359
+(4) There is no requirement for Norwegian language skills for applicants to English-language study programmes and courses and students taking part in international exchange programmes.
+@@ 360
+The word «studieprogam» (study programme) is misspelt. The correct spelling is «studieprogram».
+@@ 361
+Correct «studieprogam» to «studieprogram».
+@@ 362
+audit report from a state-authorised public accountant, see § 8-3 fourth paragraph
+@@ 363
+§ 8-3 has only two paragraphs. The rule on the audit report is in the second paragraph.
+@@ 364
+Regulations on the Ministry of Local Government and Regional Development's grants for Forskningsbasert innovasjon i regionene FORREGION administered by the county authorities
+@@ 365
+at the time of application has received or applied for other public support that that current year.
+@@ 366
+§ 7-5 second paragraph: Exception from the requirement that at least half of the founders of a financial undertaking
+@@ 367
+The Financial Undertakings Act § 7-5 no longer has a second paragraph. The requirement from which exceptions could be made is not there now.
+@@ 368
+The item gives the Financial Supervisory Authority of Norway the authority to make exceptions from a requirement that is gone.
+@@ 369
+The Ministry should consider taking out the item.
+@@ 370
+Decide that the section shall apply to owner undertakings as mentioned in § 17-6 first paragraph letter c
+@@ 371
+This type of owner undertaking is in the Financial Undertakings Act § 17-6 second paragraph letter c, not in the first paragraph.
+@@ 372
+The reader is led to the wrong place. The meaning is nevertheless clear.
+@@ 373
+The reference should be to § 17-6 second paragraph letter c.
+@@ 374
+the Norwegian National Collection Agency, the Collection Agency for Maintenance and Repayment Claims and other collection authorities
+@@ 375
+The rule lets the «Norwegian National Collection Agency» share information. The authority has been transferred to the Collection Authority (Innkrevingsmyndigheten).
+@@ 376
+The letter can probably mention only the Collection Authority. The Ministry must decide that.
+@@ 377
+meets the conditions in Regulation (EC) 2018/858 Articles 45 and 46
+@@ 378
+The Regulation is from the EU and not the EC. Elsewhere in the Regulations it says «(EU) 2018/858».
+@@ 379
+The rates for the period 1 December 2023 to 30 February 2024 are as follows
+@@ 380
+The period ends on a day that does not exist. February 2024 had 29 days.
+@@ 381
+The last day for the rates is given wrongly. The period is over, and the next period begins on 1 March, so the meaning is clear.
+@@ 382
+Correct the date to 29 February 2024.
+@@ 383
+who has a permit under § 43 shall also pay a fee of 300 kroner per per draw the Norwegian Gambling Authority carries out, cf. § 47.
+@@ 384
+The word «per» appears twice in a row.
+@@ 385
+Delete one «per».
+@@ 386
+the self-financing entered in the budget, cf. § 5 fifth paragraph letter h
+@@ 387
+Self-financing is in § 5 third paragraph letter h, not in the fifth paragraph.
+@@ 388
+Regulations on the distribution of Norsk Tipping's profits to sports purposes
+@@ 389
+profits to sports purposes, cf. the Gambling Act § 12 fifth paragraph no. 5
+@@ 390
+The Gambling Act § 12 has only four paragraphs. The share for sports is in the first paragraph no. 5.
+@@ 391
+Probably § 12 first paragraph no. 5 is meant.
+@@ 392
+first paragraph no. 5
+@@ 393
+Regulations on exploration for and extraction of shell sand, sand and gravel in coastal areas
+@@ 394
+the application to the Directorate of Fisheries, the Norwegian Environment Agency, the Norwegian Water Resources and Energy Directorate, the Norwegian Petroleum Directorate, the Directorate of Mining, the Institute of Marine Research, the Norwegian Coastal Administration, National
+@@ 395
+shall make the final decision on an application for approval of a plan for extraction and publish the decision in line with the Regulations on impact assessment § 29 and § 30.
+@@ 396
+The word «offenliggjøre» (publish) is misspelt. The correct spelling is «offentliggjøre».
+@@ 397
+Correct «offenliggjøre» to «offentliggjøre».
+@@ 398
+offenliggjøre
+@@ 399
+offentliggjøre
+@@ 400
+power density of 18 dBm / 5 MHz EIRP for the base stations. Medium power means a maximum permitted spectral power density of 36 dBm / 5 MHz EIRP for
+@@ 401
+The word «inneberer» (means) is misspelt. The correct spelling is «inneber».
+@@ 402
+Correct «inneberer» to «inneber».
+@@ 403
+If the school does not make a new decision, the school shall, together with the appeal, send a a statement of reasons from the subject teacher for how the mark was set, and a
+@@ 404
+The word «ei» (a) appears twice in a row.
+@@ 405
+Delete one «ei».
+@@ 406
+Regulations on degrees, admission, studies and examinations at VID vitenskapelige høgskole
+@@ 407
+bachelor's theses or similar independent work at undergraduate level
+@@ 408
+into force on 1 January 2025. From the same time, Regulations of 23 May 2018 no. 748 on on grants from the Merkur programme (the Merkur Regulations) are repealed.
+@@ 409
+Regulations on data centres
+@@ 410
+protective measures or remedial measures that the customer can implement. If it it is appropriate, the data centre operator shall also inform about the
+@@ 411
+(Commission Implementing Regulation (EU) no. 1203/2012), no. 5cub (Commissions' Implementing Regulation (EU) 2021/2228) and no. 5cuc (Commission
+@@ 412
+It says «kommisjonenes» (the Commissions', plural). It should say «kommisjonens» (the Commission's), as it does elsewhere in the same sentence.
+@@ 413
+Correct «kommisjonenes» to «kommisjonens».
+@@ 414
+water-soluble chloride in the product shall be declared in per cent by mass if it exceeds exceeds 0.3 per cent by weight
+@@ 415
+The word «overskrider» (exceeds) appears twice in a row.
+@@ 416
+Delete one «overskrider».
+@@ 417
+Regulations on studies at Dronning Mauds Minne Høgskole for barnehagelærerutdanning
+@@ 418
+(5) If quotas are used, it it shall be made known to the applicants what the criteria are for belonging to the quotas and
+@@ 419
+Regulations on higher vocational education at Fagskolen Vestfold og Telemark
+@@ 420
+(11) If practical training is not passed, there there is an opportunity to take the practical training period one more time, unless otherwise provided in
+@@ 421
+Regulations on national guidelines for audiologist education
+@@ 422
+and responsibly in various situations and show an ability for reflection and critical thinking
+@@ 423
+The word «tekning» is misspelt. The correct spelling is «tenkning» (thinking).
+@@ 424
+Correct «tekning» to «tenkning».
+@@ 425
+Regulations on national guidelines for the education of social educators
+@@ 426
+and systematically to offer services characterised by critical and innovative thinking.
+@@ 427
+Regulations on higher vocational education at Nordland fagskole
+@@ 428
+(3) If practical training is not passed, there there is an opportunity to take the practical training period once more, unless otherwise provided in
+@@ 429
+Regulations on the regulation of fishing with vessels flying the Russian flag in Norway's economic zone and the fishery zone around Jan Mayen in 2026
+@@ 430
+that follow from Regulations of 1 July 2011 no. 755 on the regulation of fishing fishing to protect vulnerable marine ecosystems, fishing with bottom trawl for redfish is
+@@ 431
+The word «fiske» (fishing) appears twice in a row.
+@@ 432
+Delete one «fiske».
+@@ 433
+Regulations on government grants for artists
+@@ 434
+than 12 months beyond the period for which the grant recipient is entitled to benefit under the National Insurance Act chapter 14.
+@@ 435
+The word «folketrygdeloven» (the National Insurance Act) is misspelt. The correct spelling is «folketrygdloven».
+@@ 436
+Correct «folketrygdeloven» to «folketrygdloven».
+@@ 437
+Regulations on studies and examinations at the Sámi University of Applied Sciences
+@@ 438
+(2) The students are obliged to to familiarise themselves with their study plans and course descriptions.
+@@ 439
+The word «å» (to) appears twice in a row.
+@@ 440
+Delete one «å».
+@@ 441
+Regulations on extraordinary measures in the fishing for anadromous salmonids in river systems and sea areas in 2026
+@@ 442
+Namsfjorden inside a line from Utvorda to Bjørvika), Flatanger (inside inside a line from Utvorda to Bjørvika) 15 July–28 July: Mon. at 15–Wed. at
+@@ 443
+The word «innenfor» (inside) appears twice in a row.
+@@ 444
+Delete one «innenfor».
+@@ 445
+Regulations for the degree of philosophiae doctor (PhD) at Høyskolen Kristiania
+@@ 446
+Admission shall be refused if if one or more of the following conditions are met:
+@@ 447
+The word «dersom» (if) appears twice in a row.
+@@ 448
+Delete one «dersom».
+@@ 449
+The Regulations were last revised in the autumn of.
+@@ 450
+The sentence is not complete. A year is missing after «the autumn of».
+@@ 451
+The reader is not told when the Regulations were last amended. This matters little for the rules.
+@@ 452
+The vocational college must insert the correct year or take out the sentence.
+@@ 453
+except in the cases mentioned in §§ 47, 49, 69 and 86
+@@ 454
+The section refers to § 86, which has been repealed.
+@@ 455
+§§ 47, 49, 69 and 86
+@@ 456
+§§ 47, 49 and 69
+@@ 457
+contractual early retirement pension covered by the Coordination Act § 1 no. 1 first paragraph letter d
+@@ 458
+The reference mentions «no. 1» in the Coordination Act § 1, but the section is not divided into numbers.
+@@ 459
+Letter d is easy to find, so the meaning is nevertheless clear.
+@@ 460
+Take out «no. 1». The Ministry should at the same time consider whether letter a should also be mentioned, because it now covers time-limited contractual early retirement pension between 65 and 67 years.
+@@ 461
+§ 1 no. 1 first paragraph letter d
+@@ 462
+§ 1 first paragraph letter d
+@@ 463
+The Act on enemy property etc. of 22 March 1946 shall still apply to property that comes under the Act
+@@ 464
+The rule says that the Act of 1946 shall still apply to property that comes under it. That Act has been repealed.
+@@ 465
+The reader is told that a repealed Act applies.
+@@ 466
+The sentence can probably be taken out. The Ministry must decide that.
+@@ 467
+is calculated on the basis of full period of service. If the pension is calculated on the basis of a reduced period of service, a proportionate reduction shall be made. The child supplement is paid from the
+@@ 468
+It says «tjenstetid» (period of service) here, but «tjenestetid» in the sentence just before.
+@@ 469
+The same word is written in two ways in the same paragraph. The meaning is nevertheless clear.
+@@ 470
+Correct «tjenstetid» to «tjenestetid».
+@@ 471
+The provisions in § 8 apply correspondingly.
+@@ 472
+The sentence refers to § 8, which has been repealed.
+@@ 473
+The sentence no longer has any content.
+@@ 474
+The sentence can probably be deleted. The Ministry must confirm that.
+@@ 475
+may be liable to duty under §§ 3 and 4
+@@ 476
+The section refers to § 4, which has been repealed.
+@@ 477
+§§ 3 and 4
+@@ 478
+contractual early retirement pension covered by the Coordination Act's § 1 no. 1 first paragraph letter d
+@@ 479
+full contractual early retirement pension as mentioned in the Coordination Act § 1 no. 1 first paragraph letter d
+@@ 480
+contractual early retirement pension covered by the Act's § 1 no. 1 first paragraph letter d
+@@ 481
+under a single ministry. A nationwide organisation that organises employees from one occupation (occupational organisation) shall present its demands in a registered
+@@ 482
+The word «arbeidsstakere» (employees) is misspelt. The correct spelling is «arbeidstakere».
+@@ 483
+Correct «arbeidsstakere» to «arbeidstakere».
+@@ 484
+Act of 8 June 1962 no. 4 on measures against animal diseases (the Domestic Animals Act)
+@@ 485
+The list mentions the Domestic Animals Act, which has been repealed by the Food Act.
+@@ 486
+The reader is not told whether the Expropriation Act applies to interventions under the Food Act.
+@@ 487
+The Food Act shall stand here instead when the new § 30 enters into force.
+@@ 488
+Act of 19 December 2003 no. 124 on food production and food safety etc. (the Food Act)
+@@ 489
+Act of 2 December 1955 no. 2 on health preparedness
+@@ 490
+The list mentions the old Act on health preparedness, which has been repealed by the Health Preparedness Act. The Health Preparedness Act has its own rule on requiring the surrender of real property, but is not on the list.
+@@ 491
+The Health Preparedness Act shall stand here instead when the new § 30 enters into force.
+@@ 492
+Act of 23 June 2000 no. 56 on health and social preparedness (the Health Preparedness Act)
+@@ 493
+Act of 14 December 1956 no. 7 on supply and preparedness measures

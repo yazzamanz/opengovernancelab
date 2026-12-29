@@ -1,0 +1,247 @@
+@@ 0 heading
+Chapter I. Introductory provisions
+@@ 1 heading
+Chapter IA. Drivers and other railway personnel, etc.
+@@ 2 heading
+Chapter II. Approval schemes, permits, etc.
+@@ 3 heading
+Chapter IIA. Competition for contracts for passenger transport by rail
+@@ 4 heading
+Chapter III. Duties of the general public, etc.
+@@ 5 heading
+Chapter IV. Administrative provisions
+@@ 6 heading
+Chapter VI. Final provisions
+@@ 7 § 1
+# (Scope of the Act)
+The Act applies to the construction and operation of railways, including tramways, metros, suburban railways and similar rail-bound means of transport. The Act also applies to fixed and movable installations and all activity connected with railways.
+@@ 8 § 2
+# (Exemption for certain railways)
+The Ministry may, by regulations or individual decision, wholly or partly exempt from the Act railways which mainly have a purpose other than transport, or which will not constitute a significant traffic safety risk.
+@@ 9 § 3
+# (Definitions)
+In this Act, the following definitions apply:
+a. railway infrastructure: track installations with associated ground and fixtures, signalling and safety installations, power supply installations and communications installations;
+b. traffic control: train dispatching and other functions that coordinate and safeguard the safety of train movements;
+c. train operations: passenger and goods transport on the railway infrastructure;
+d. railway activities: operation of railway infrastructure, traffic control and train operations.
+The Ministry may issue supplementary provisions on what is meant by railway infrastructure, traffic control and train operations.
+@@ 10 § 3a
+# (Influence of alcohol or drugs, etc.)
+No one may drive or attempt to drive rolling stock, or perform or attempt to perform tasks connected with railway safety
+1. with an alcohol concentration in the blood greater than 0.2 per mille, or a quantity of alcohol in the body that may lead to such a high alcohol concentration in the blood,
+2. with an alcohol concentration in exhaled breath greater than 0.1 milligrams per litre of air,
+3. under the influence of an intoxicating or narcotic substance other than alcohol, or
+4. when illness, medicinal products, fatigue or a similar cause makes him or her unfit to perform the service in a safe manner.
+If the concentration in the blood of another intoxicating or narcotic substance exceeds limits laid down in regulations issued pursuant to § 22 sixth paragraph of the Road Traffic Act, or if there is a quantity of such substance in the body that may lead to such a high concentration of such substance in the blood, the person concerned shall in all cases be regarded as being under the influence under the first paragraph no. 3.
+Use of a medicinal product in accordance with health requirements and medical requirements laid down in or pursuant to the Act shall not result in a person being regarded as under the influence.
+Mistake as to the level of the alcohol concentration does not exempt from punishment. The same applies to mistake as to the level of the concentration of another intoxicating or narcotic substance.
+A person to whom the prohibition in the first paragraph applies must not consume alcohol or take any other intoxicating or narcotic substance during the first six hours after the service has ended, when the person concerned understands or must understand that there may be a police investigation because of the performance of the service. This prohibition nevertheless does not apply after a blood sample or breath sample has been taken, or the police have decided that such a sample shall not be taken.
+The Ministry may issue further regulations on who is covered by the first paragraph.
+@@ 11 § 3b
+# (Compulsory abstinence, etc.)
+A person who drives rolling stock must not consume alcohol or any other intoxicating or narcotic substance during the period of service. The period of service covers the time from when the person concerned, in accordance with his or her service duties, begins to perform such work as the position requires and until the work ends. The prohibition applies correspondingly to a person who performs or attempts to perform tasks connected with railway safety.
+The prohibition also applies during a period of 8 hours before the service begins.
+The Ministry may issue further regulations on who is covered by this provision.
+@@ 12 § 3c
+# (Testing for the influence of alcohol or drugs)
+The police may carry out an alcohol test (preliminary breath test) and a preliminary test of whether a person is under the influence of another intoxicating or narcotic substance when
+1. there is reason to believe that the person has contravened the provisions of § 3 a or § 3 b,
+2. the person, whether or not at fault, is involved in a railway accident or railway incident, or
+3. it is required as part of a control of railway operations.
+If the test result or other circumstances give reason to believe that the provisions of § 3 a or § 3 b have been contravened, the police may carry out a special examination of whether there are signs or symptoms of the influence of alcohol or drugs, and present the person for a breath sample, blood sample, saliva sample and clinical medical examination in order to seek to establish the influence. Such presentation shall as a rule take place when the person refuses to cooperate in an alcohol test or a preliminary test of whether the person is under the influence of another intoxicating or narcotic substance.
+Breath samples are taken by the police. Blood samples and saliva samples may be taken by a doctor, nurse, medical secretary or biomedical laboratory scientist. A clinical medical examination is carried out when there is suspicion of the influence of substances other than alcohol or other special reasons so indicate.
+The Ministry may issue further regulations on examinations as mentioned in this section.
+@@ 13 § 3d
+# (Requirements for personnel with tasks connected with railway safety, and processing of information, etc.)
+Drivers of rolling stock and other personnel who are to perform tasks connected with railway safety must satisfy the conditions laid down by the supervisory authority concerning qualifications, age, health, physical and mental fitness, good conduct, sobriety, education, training and practice, etc. The supervisory authority may require that personnel mentioned in the first sentence shall have certification showing that they satisfy the conditions. The certification may consist of a public approval and an internal approval given by the party carrying on railway activities.
+The supervisory authority may process information on matters mentioned in the first paragraph and issue further regulations on the processing of personal data in connection with the certification of personnel.
+The supervisory authority may issue further regulations on which groups of personnel shall be covered by the first paragraph, and on the issue, renewal and withdrawal, etc. of internal approval given by the party carrying on railway activities.
+@@ 14 § 3e
+# (Requirements for doctors and psychologists, etc.)
+The supervisory authority may by regulations issue further provisions on the approval of doctors and psychologists who are to assess whether personnel mentioned in § 3 d first paragraph satisfy the requirements for health and physical and mental fitness laid down pursuant to § 3 d.
+Persons with approval under the first paragraph have a duty, irrespective of any other statutory duty of confidentiality, to report to the supervisory authority on matters that are of significance for obtaining or holding approval under § 3 d. Any person who performs service or work for the supervisory authority and who in such cases receives or processes information that is subject to a stricter duty of confidentiality than that which follows from the Public Administration Act, is subject to a correspondingly strict duty of confidentiality.
+@@ 15 § 3f
+# (Training, etc.)
+The supervisory authority may by regulations lay down further requirements for persons and enterprises that carry out training, examination and evaluation, etc. of personnel covered by § 3 d.
+@@ 16 § 3g
+# (Withdrawal of public approval, etc.)
+The supervisory authority may withdraw the public approval under § 3 d first paragraph for a fixed period, until further notice or for the rest of the period of validity, if the holder, on or off duty, is guilty of misconduct of significance for the service or if he otherwise does not satisfy the conditions for the public approval.
+The public approval shall be withdrawn for at least one year if a penalty is imposed on the holder for contravention of the prohibition in §§ 3 a or 3 b. If a penalty has been imposed on the holder in the last 5 years for one of the said contraventions, the public approval shall be withdrawn permanently.
+When the supervisory authority finds reason to assume that there is a circumstance that may justify withdrawal, it may immediately suspend the public approval until the question of withdrawal has been decided. If a police investigation has been opened against the holder, the police have a corresponding power to suspend the public approval, but not for longer than 3 weeks without the consent of the supervisory authority.
+The supervisory authority may lay down further provisions on withdrawal of the public approval under this section, and may in an individual decision reduce the period of withdrawal below the minimum period laid down in the second paragraph, when there are particularly mitigating circumstances and withdrawal for as long as laid down would have an unreasonably harsh effect.
+When the public approval has been withdrawn or suspended, the document shall be handed in to the supervisory authority.
+@@ 17 § 4
+# (Construction and approval of railway infrastructure)
+The Ministry may lay down regulations on the technical design of the railway infrastructure in order to safeguard the interest of safe and appropriate traffic flow.
+Planning and construction of railway infrastructure shall otherwise take place in accordance with the Planning and Building Act.
+The railway infrastructure shall be approved by the Ministry before it is put into operation. The Ministry may by regulations issue further rules on approval under the first sentence.
+@@ 18 § 4a
+# (Requirements for the party operating railway infrastructure)
+A party operating railway infrastructure on the national railway network may not in addition carry on train operations. The Ministry may by regulations issue rules on the organisation of the operation of railway infrastructure, including provisions on the independence of the railway activities and a duty to act neutrally and openly towards undertakings carrying on train operations.
+@@ 19 § 5
+# (Approval of rolling stock, etc.)
+Rolling stock shall be approved before it is taken into use on the railway infrastructure. The Ministry may by regulations issue further rules on approval under the first sentence.
+@@ 20 § 5a
+# (Service facilities)
+A party operating service facilities shall give all railway undertakings access to them, and provide services in them, on non-discriminatory terms. The Ministry may issue further provisions in regulations under this section, including on which service facilities are covered by the first and third paragraphs and on a duty to provide information on access to service facilities and on the services in them.
+If the party operating a service facility is under the direct or indirect control of a body or an undertaking that has a dominant position in the national markets for railway transport services for which the facility is used, there shall be organisational and accounting separation between them. Accounting separation includes separate balance sheets and profit and loss accounts.
+If a service facility has not been in use for a period of at least two consecutive years, and a railway undertaking has expressed interest to the party operating the service facility on the basis of an actual need, the owner shall make it publicly known that the operation of the service facility is available for use by others and shall, on market terms, enter into an agreement on the rental or leasing of the facility as a railway service facility. This does not apply if the party operating the service facility can show that all railway undertakings are prevented from using the facility because of an ongoing conversion process.
+@@ 21 § 5b
+# (Maintenance of rolling stock)
+The Ministry may issue regulations on certification schemes for entities responsible for the maintenance of rolling stock, maintenance workshops and other activity connected with the maintenance of rolling stock.
+@@ 22 § 5c
+# (The European Union Agency for Railways)
+The Ministry may by regulations issue further rules implementing and supplementing rules incorporated into the EEA Agreement on the European Union Agency for Railways.
+@@ 23 § 6
+# (Permit to carry on railway activities, etc.)
+A party wishing to carry on railway activities must have a permit. The Ministry may by regulations issue rules on permits, the permit authority, applications and case processing, including access to premises, installations and equipment. Responsibility for traffic control lies with the operation of the railway infrastructure, unless the Ministry consents to the responsibility being transferred to others.
+A party carrying on railway activities under the first paragraph shall ensure that the activities are carried on safely, and that the conditions laid down for the activities in or pursuant to the Act are satisfied. This applies even if parts of the operation are performed by one or more suppliers.
+A party carrying on railway activities shall stop operations if safety considerations so indicate.
+The Ministry may, by regulations or individual decision, lay down further provisions to safeguard the interest of safe and appropriate traffic flow and the environment, including requirements for:
+a. necessary professional, personal and financial qualifications of the applicant,
+b. competence, etc. of the operating personnel,
+c. a guarantee or insurance for liability in damages that may arise because of the activities,
+d. accounts, auditing of accounts, statistics, etc., and for access to such documents,
+e. safety management systems,
+f. noise screening and fencing,
+g. keeping of registers
+The Ministry may by regulations lay down that an ordinary police certificate of conduct shall be required from the applicant or the general manager of the enterprise and from personnel with responsibility for safety.
+@@ 24 § 6a
+# (Protection against intentional unwanted acts)
+The Ministry may lay down regulations on protection against intentional unwanted acts, including provisions on crisis management, on the duty of confidentiality and on which enterprises shall be covered by the regulations.
+@@ 25 § 6b
+# (National preparedness)
+To ensure necessary public security and preparedness in extraordinary situations, crises and war, the Ministry may order a party carrying on activity connected with railways to perform tasks in the form of
+a. emergency preparedness planning,
+b. reporting or exchange of information,
+c. physical and logical protection of important installations and systems,
+d. transport services in all links of the transport chain,
+e. cooperation with other national or international actors, and
+f. the conduct of or participation in exercises and military operations.
+If an order entails significant costs for the party to whom it is directed, and these are not offset by corresponding advantages, the Ministry shall determine reasonable remuneration for this.
+The Ministry may by regulations issue further rules on orders under the first paragraph and remuneration under the second paragraph, including which enterprises shall be covered, coordination of tasks between enterprises, rules on the calculation of remuneration, and the relationship to emergency preparedness planning under other legislation.
+@@ 26 § 7
+# (Special requirements for train operations)
+The Ministry may, by regulations or individual decision, lay down requirements concerning conditions of carriage and concerning a surcharge in the absence of a valid ticket for railway transport.
+When the county authority or the municipality provides grants for a local railway within a county or a municipality, the county authority or the municipality lays down the conditions of carriage. Decisions of the county authority or the municipality in cases concerning approval of timetables, fares and grants may not be appealed to the Ministry.
+@@ 27 § 7a
+# (Right of detention)
+Passengers using a means of transport regulated under this Act who, when checked, cannot present a valid ticket, and who do not pay on the spot such surcharge as the Ministry has approved pursuant to § 7 first paragraph, may be detained by the transport company's ticket inspectors for as long as the passenger does not give sufficient information on name, address and date of birth. The right of detention also applies while the information given is being verified.
+The right to detain persons under the first paragraph applies only when such a right has been approved by the Ministry as part of the company's conditions of carriage.
+Detention may not be carried out if in the circumstances it would constitute a disproportionate intervention.
+Persons under the age of 15 should not be detained.
+@@ 28 § 7b
+# (Travel information and sale of tickets)
+The Ministry may by regulations issue rules on a duty for railway undertakings or administration companies to provide travel information and to use particular ticketing solutions. The regulations may also contain rules on payment of a fee for connection to and use of electronic support systems for ticketing. The fee shall not exceed the costs of developing and operating electronic support systems for ticketing.
+The regulations under the first paragraph may contain rules on formats and procedures for the provision of travel information, the sale of tickets, payment for tickets and the setting and collection of the fee mentioned in the first paragraph. The regulations may make exceptions from the rules in § 2-1 of the Financial Contracts Act.
+@@ 29 § 7c
+# (Passenger rights)
+The Ministry may issue regulations on the implementation and supplementing of rules incorporated into the EEA Agreement on rail passenger rights.
+The Ministry may issue regulations on the establishment of an appeals body for the resolution of disputes between passengers and railway enterprises and decide that a party operating railway infrastructure, and a party carrying on train operations in, to or from Norway, shall be covered by the scheme. The Ministry may also issue regulations providing that other service providers that have obligations towards passengers in connection with transport shall be subject to the scheme. The decisions of the appeals body shall not be legally binding.
+The Ministry may issue regulations providing that the complaints scheme shall be wholly or partly financed through fees from the railway enterprises, any other service providers subject to the scheme, and the complainants, and on the collection of fees from those covered by the scheme.
+The Ministry may lay down regulations on the appointment, remit, composition, organisation, case processing and financing of the appeals body, and on the relationship to arbitration clauses, in accordance with § 10-44 second paragraph nos. 1 to 3 and nos. 5 and 6 of the Aviation Act.
+The rules in § 10-45, § 10-46 and § 10-47 of the Aviation Act apply correspondingly.
+@@ 30 § 7d
+# (Public passenger transport by rail)
+The Ministry may issue regulations on the implementation and supplementing of the EEA Agreement Annex XIII point 4a (Regulation (EC) No 1370/2007 on public passenger transport services by rail and by road and repealing Council Regulations (EEC) Nos 1191/69 and 1107/70, with later amendments).
+@@ 31 § 8
+# (Right to operate on the national railway network, etc.)
+Railway undertakings that have a permit to carry on train operations under § 6 have the right to operate on railway infrastructure that is part of the national railway network. The Ministry may by regulations issue rules on the conditions for carrying on train operations, including charging principles and track access, etc. The Ministry may by regulations also issue rules on conditions for access, including track access, to service facilities connected to the railway network and services in them.
+The right to carry on passenger transport under the first paragraph may be restricted if the train operations could jeopardise the economic equilibrium of contracts entered into on public purchase of passenger transport by rail. The Ministry may by regulations issue rules on the examination of economic equilibrium.
+@@ 32 § 8a
+# (Provisions on competition)
+The Ministry issues regulations on the preparation and conduct of competition for contracts for passenger transport by rail, including supplementing the provisions of §§ 8 b to 8 d.
+@@ 33 § 8b
+# (Competition on equal and non-discriminatory terms)
+Competition for contracts for passenger transport by rail shall be conducted on equal and non-discriminatory terms. In the preparation and conduct of competition, the Ministry shall ensure that the interests of predictability, transparency and verifiability are safeguarded.
+The Ministry may order that the tenderer function of an enterprise taking part in competition for contracts for passenger transport by rail shall be a separate economic entity.
+@@ 34 § 8c
+# (Provision of information)
+The Ministry may order any enterprise carrying on passenger transport by rail to provide such information as is considered necessary for the preparation and conduct of competitions for passenger transport and for the planning and management of the railway sector.
+@@ 35 § 8d
+# (Employees' rights in competition for a contract for passenger transport by rail, including tramway, metro and suburban railway)
+The rules in §§ 16-2 to 16-7 of the Working Environment Act on employees' rights in the event of transfer of undertakings apply correspondingly in competition for a contract for passenger transport by rail, if the enterprise after the competition is operated with the same type of means of transport as before.
+The contracting authority shall inform those wishing to take part in the competition of how many employees in the enterprise operating the transport to which the contract relates will be affected by the competition, and of their seniority, age and pay and working conditions.
+The county authority may, in connection with such competition, require the information mentioned in the second paragraph to be provided by any enterprise carrying on passenger transport by rail.
+The contracting authority shall in its contracts require that employees of suppliers and any subcontractors who directly contribute to the performance of the contract have pay and working conditions in accordance with the Public Procurement Act and its regulations.
+@@ 36 § 9
+# (Duties of the general public and owners of private level crossings)
+Everyone who is on the railway's premises has a duty to follow the safety instructions that apply to the place.
+Members of the public are forbidden:
+a. to board and alight from trains that are in motion;
+b. to be on parts of the railway's premises that are not intended for the public;
+c. to use a level crossing when a train may be expected.
+The owner of a private gate or other closing device is responsible for keeping it closed when no crossing is taking place.
+@@ 37 § 10
+# (Building limits, etc. under, over and along the railway)
+It is forbidden without a permit from the owner of the railway infrastructure to erect a building, structure or other installation, or to carry out excavation or filling, etc. within 30 metres measured from the centre line of the nearest track. This also applies if there is a zoning plan with a different building limit or if, on the basis of another Act, a right has been granted to establish a structure or installation within 30 metres measured from the centre line of the nearest track. In cases mentioned in the second sentence, a permit shall always be granted unless there are special grounds for refusal. A permit is not necessary when the track installation is part of a public or private road. Decisions under the first sentence may be appealed to the Ministry.
+The owner of the railway infrastructure may lay down conditions for the permit under the first paragraph. The conditions shall in particular safeguard the interests of railway safety, the undisturbed operation of the railway and the need for maintenance and any possible later extension of the railway infrastructure.
+The owner of the railway infrastructure may order the owner of a neighbouring property, or a holder of rights in such property, to remove trees and other vegetation within the 30-metre limit as mentioned in the first paragraph when the interest of train movements or the safety of the surroundings so indicates. If the order is not complied with, the owner of the railway infrastructure may itself arrange for the vegetation to be removed.
+The owner or holder of rights is entitled to remuneration, determined by judicial assessment, for damage and inconvenience resulting from measures as mentioned in the third paragraph and for any expenses connected with this. If written notice has been given in good time that planting within the 30-metre limit shall not take place, the owner or holder of rights is not entitled to remuneration.
+The Ministry may lay down regulations on the sharing of expenses and case processing in connection with permits under this section.
+@@ 38 § 11
+# (Supervision, etc.)
+The Ministry, or the authority decided by the Ministry, supervises compliance with provisions laid down in or pursuant to the Act. The authority decided by the King carries out supervision under § 11 a.
+Everyone shall, when ordered by the supervisory authority, provide the information it requires in order to perform its tasks. The supervisory authority may decide in what form the information shall be provided.
+The supervisory authority shall at all times have unimpeded access to any place covered by the Act. A representative of the enterprise has the right, and may be ordered, to be present during the inspection. The supervisory authority may nevertheless decide that representatives of the enterprise shall not be present at interviews of employees. The same applies if the presence cannot take place without significant inconvenience, or if the purpose of the inspection may be jeopardised.
+All persons who perform service or work for the supervisory authority have a duty of confidentiality concerning the content of documents containing reports, tip-offs or the like about breaches of the law, and concerning information about such documents, when such information may help to identify the sender. The duty of confidentiality also applies towards the person whom the information concerns. Such duty of confidentiality does not prevent the information from being passed on if special reasons so indicate.
+The supervisory authority may issue orders on corrective measures.
+The supervisory authority may order operations to be stopped wholly or partly when safety considerations so require. If necessary, it may require the assistance of the police to carry out the order.
+The Ministry, or the authority decided by the Ministry, may withdraw a permit granted pursuant to the Act in the event of breach of conditions or requirements laid down for the enterprise.
+Notwithstanding a statutory duty of confidentiality, the supervisory authority and the police, the Norwegian National Security Authority, the Norwegian Directorate for Civil Protection or corresponding authorities may mutually and on request exchange the information that is necessary to protect the railway against intentional unwanted acts.
+@@ 39 § 11a
+# (The supervisory authority as market surveillance body)
+The supervisory authority as market surveillance body, cf. § 11, monitors and supervises provisions laid down in or pursuant to this Act on competition in the markets for railway transport and deals with complaints within the remit of the market surveillance body. The Ministry may by regulations issue further provisions on the organisation and tasks of the market surveillance body.
+The supervisory authority as market surveillance body may not be instructed, either generally or in the individual case.
+Individual decisions made by the supervisory authority as market surveillance body may not be appealed to or reversed by a superior authority. Decisions on orders to provide information may not be appealed under § 14 second sentence of the Public Administration Act. The court may review all aspects of the case.
+The Ministry may by regulations issue provisions on a cooling-off period for persons responsible for the decisions of the market surveillance body.
+Notwithstanding a statutory duty of confidentiality, the supervisory authority as market surveillance body and the competition authorities may mutually and on request exchange the information that is necessary to promote the enforcement of Norwegian regulation of the railway market. Notwithstanding a statutory duty of confidentiality, the supervisory authority as market surveillance body may give market surveillance bodies in other EEA States, and organisations consisting of such market surveillance bodies in the EEA, information that is necessary under Directive 2012/34/EU with later amendments.
+When providing information under the fifth paragraph second sentence, the authority shall set as a condition that the information may be passed on only with the consent of the authority and only for the purpose covered by the consent.
+@@ 40 § 11c
+# (Supervision of passenger rights)
+In supervising compliance with the rules on passenger rights, the supervisory authority has the power:
+a. to require information, carry out on-site inspection and seizure or make test purchases under § 34 of the Marketing Control Act,
+b. to issue orders on the rectification or cessation of circumstances contrary to the provisions of § 7 c first paragraph. The supervisory authority may make decisions with temporary effect under the rules in § 39 of the Marketing Control Act,
+c. to obtain written confirmation that an unlawful circumstance shall cease and to obtain written confirmation from a trader that the trader shall offer remedial measures to affected passengers,
+d. to impose a coercive fine as mentioned in § 13. A coercive fine may be used to ensure compliance with all decisions and confirmations as mentioned in letters a to c,
+e. to petition for the removal of digital online content under the rules in §§ 43 to 43 c of the Marketing Control Act.
+@@ 41 § 12
+# (Supervision of the placing on the market of subsystems and interoperability constituents, etc.)
+The supervisory authority may order a party placing an interoperability constituent on the market to restrict its area of use, prohibit its use or recall the interoperability constituent from the market if there is a risk that the interoperability constituent does not satisfy the essential requirements. Everyone has a duty to give the supervisory authority the information it requires in order to have its tasks performed, and for the same purpose to give the supervisory authority access to premises and equipment connected with an interoperability constituent.
+The Ministry may issue further regulations on supervision of the placing on the market of interoperability constituents.
+@@ 42 § 13
+# (Coercive fine)
+In orders from the supervisory authority, a running coercive fine may be set for each day that passes after the expiry of the time limit set for compliance with the order, and until the order has been complied with. The supervisory authority may waive a coercive fine that has accrued.
+The amount of the coercive fine is set with regard to how important it is that the order is carried out and what costs it is assumed to entail.
+A coercive fine is a basis for enforcement by execution.
+The Ministry may issue further regulations on the setting and calculation of coercive fines and on the waiver of fines imposed.
+@@ 43 § 13a
+# (Administrative fine)
+The supervisory authority may impose an administrative fine on an enterprise that contravenes provisions of this Act or decisions made pursuant to this Act.
+The Ministry may by regulations issue further provisions on the calculation of administrative fines.
+@@ 44 § 14
+# (Fees and charges)
+The Ministry may require fees for processing applications under this Act or regulations laid down pursuant to the Act and for supervision carried out to ensure that the Act or decisions pursuant to the Act are complied with.
+The rates for fees under the first paragraph are set by the Ministry in regulations. The fees shall not in total exceed the costs of the processing of applications and the supervision. The Ministry may by regulations also issue supplementary rules on what triggers a duty to pay a fee, and on collection and control.
+The fees accrue to the Treasury.
+The fee is a basis for enforcement by execution.
+The Ministry may set a general charge to cover the supervision costs of the supervisory authority if it is not considered appropriate to impose a fee directly on the individual enterprise. The second to fifth paragraphs apply correspondingly to this charge.
+@@ 45 § 15
+# (Delegation of authority)
+The Ministry may delegate its authority under the Act to a public or private institution.
+@@ 46 § 16
+# (EEA rules)
+The King may issue regulations on the supplementing and implementation of the EEA Agreement in the field of railways.
+Norwegian authorities and Norwegian railway undertakings may, notwithstanding a duty of confidentiality, give the EFTA Surveillance Authority and the Standing Committee of the EFTA States all information that is necessary for the implementation of the EEA Agreement. Railway undertakings that carry on international goods transport may, notwithstanding a duty of confidentiality, be ordered to give information to other railway undertakings taking part in the same traffic, to the extent that follows from the EEA Agreement.
+@@ 47 § 22
+# (Penalties)
+Any person who negligently or intentionally contravenes a provision or condition laid down in or pursuant to the Act shall be punished by fines unless the matter falls under a stricter penal provision.
+Any person who negligently or intentionally contravenes the prohibition in §§ 3 a or 3 b shall be punished by fines or imprisonment for up to one year.
+@@ 48 § 23
+# (Commencement, etc.)
+1. The Act enters into force from the time the King decides.
+2. From the same time, the following Acts and provisions are repealed: – – –
+@@ 49 § 24
+# (Transitional arrangements)
+The Ministry may lay down transitional arrangements for licences granted previously.
