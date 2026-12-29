@@ -648,3 +648,7 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - What we learned: NVE's vannkraftdatabase page has moved and answers 404. Check: the outside-link check on /tvilling/ must include the links built for each plant (kart-lag.js), not only the fixed source links.
 - What we learned: Altinn app URLs answer 400 to programs, so only a browser can check them. List them as "not verified", not as broken.
 - What we learned: a batch can merge one PR alone (#1237) once the gate built exactly main + that head. A running stacked batch then stops at "main moved, no merge". Stop it and restart it on the new main.
+
+## 29 Dec 2026: a PR title with "[skip netlify]" stopped a publish
+- What happened: P29m's publishing merge d09d75e (#1254) had a clean commit title, but GitHub puts the PR title in the merge commit's body. #1254's title ended in "[skip netlify]", so Netlify built nothing, and the eight page changes did not go live. The operator found it: there was no Netlify status on the commit.
+- Check: merge_batch.sh now always gives the commit body itself, as the PR title with the mark taken out. For a direct publishing merge, pass `-f commit_message=` with no mark. After a publish, confirm live by a file name that changes, for example a `parts/<name>-<hash>.js` from `ogl_publish.portal.served(Path("site/portal"))`. build.json does not change for a page-side publish.
