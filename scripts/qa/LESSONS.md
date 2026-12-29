@@ -611,3 +611,9 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - **Check:** merge_batch.sh now refuses any PR whose base is not main.
 - **For stacks:** merge one part, have its builder point the next part at main, then merge that.
 - **To recover:** a PR from the top parent branch into main, whose merge tree equals the tested tree.
+
+## 29 Dec: the release-gate build passed on old packs while portal-data failed on new ones
+- QA's real build of 3448fa4 passed: 654 checks, 64 pages. It read the packs in the scratchpad, which were 19 Dec laws and a 20 Oct forskrift pack.
+- portal-data on acbc0fb read Lovdata's newest forskrift pack (be4db981…) and failed "is the graph sound". FOR-2022-04-07-636 Art. 58 nr. 1 has an empty `<li data-name="e.">`, and `_source_signs` counts its label as a missing word.
+- No PR caused it: the old file gave 0 on all three commits, and the new file gave 1.
+- **Check:** before a release-gate real build, fetch Lovdata's current open packs (api.lovdata.no) and note their sha256 in the build log. A gate build on old packs proves the code, not the release. portal-data green on main stays the last gate.
