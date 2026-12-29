@@ -6,11 +6,11 @@ When assessing whether work capacity is reduced, weight shall be given to, among
 # Supplementary benefits for employment-oriented measures
 A member who is carrying out an employment-oriented measure may be granted a supplementary benefit at a fixed rate to cover documented expenses for learning materials.
 A member who is carrying out an employment-oriented measure, and who neither has ordinary pay through participation in the measure nor receives sickness benefit under chapter 8, may be granted a supplementary benefit to cover
-a. expenses for daily travel in connection with assessment for or completion of an employment-oriented measure,
-b. expenses for journeys home during the completion of an employment-oriented measure,
+a. expenses for daily travel in connection with assessment for or participation in an employment-oriented measure,
+b. expenses for journeys home during participation in an employment-oriented measure,
 c. necessary expenses for moving from the home district in connection with an employment-oriented measure or in connection with work after the measure has been completed,
-d. necessary expenses for child minding in connection with assessment for or completion of an employment-oriented measure,
-e. necessary additional expenses for housing in connection with assessment for or completion of an employment-oriented measure.
+d. necessary expenses for child minding in connection with assessment for or participation in an employment-oriented measure,
+e. necessary additional expenses for housing in connection with assessment for or participation in an employment-oriented measure.
 A member who, because of illness or injury, is temporarily unable to travel in the usual way to and from the place of work or teaching may, instead of work assessment allowance under chapter 11, be granted a supplementary benefit to cover necessary additional transport expenses for daily travel. The benefit is limited to the amount that the member would have been paid in work assessment allowance for the same period.
 The Ministry may in regulations lay down further rules on the conditions for and the calculation of the supplementary benefits.
 @@ 2 § 11A-5
@@ -107,7 +107,7 @@ If the degree of disability under § 12-10 is lower than 100 per cent, the disab
 When the degree of disability is determined under § 12-10, a basic deduction per calendar year shall be determined, which shall correspond to income after disability (see § 12-9 third paragraph) plus an exempt amount. The exempt amount is 40 per cent of the basic amount if it is less than 24 months since the effective date of the disability benefit or the effective date of an increase in the degree of disability. Thereafter the exempt amount is 100 per cent of the basic amount.
 Disability benefit shall be reduced by a share of income that exceeds the basic deduction. The share (the reduction percentage) shall correspond to the recipient's disability benefit at a degree of disability of 100 per cent divided by the recipient's income before disability (see § 12-9 first and second paragraphs). The reduction percentage shall nevertheless not exceed 70 per cent. Pensionable income and income of the same kind from abroad are regarded as income.
 Disability benefit is not paid when the pensionable income amounts to more than 80 per cent of income before disability.
-The recipient of disability benefit shall provide information on expected pensionable income and on changes in the income. If too little or too much has been paid, a subsequent settlement shall be made. If too little has been paid, the difference shall be paid retrospectively as a lump sum. Overpaid disability benefit may be recovered regardless of fault and may be set off against future benefits covered by § 22-16 third paragraph and contractual early retirement pension (AFP) in the public sector. Claims for repayment of overpaid disability benefit are basis for enforcement by execution lien. The claim may be collected by the Collection Authority.
+The recipient of disability benefit shall provide information on expected pensionable income and on changes in the income. If too little or too much has been paid, a subsequent settlement shall be made. If too little has been paid, the difference shall be paid retrospectively as a lump sum. Overpaid disability benefit may be recovered regardless of fault and may be set off against future benefits covered by § 22-16 third paragraph and contractual early retirement pension (AFP) in the public sector. Claims for repayment of overpaid disability benefit are a basis for enforcement by execution lien. The claim may be collected by the Collection Authority.
 When a recipient of disability benefit receives financial benefits that are not pensionable income, and the benefits were agreed upon leaving employment or upon a reduction of working hours, the disability benefit for the same period shall be reduced by an amount corresponding to these benefits. The person concerned shall give notification upon receipt of such benefits.
 The Ministry may in regulations issue further rules on the calculation of the basic deduction, on the reduction of disability benefit because of income and on subsequent settlement.
 @@ 18 § 12-15
@@ -250,7 +250,7 @@ Members as mentioned in the first paragraph letter d are covered for occupationa
 @@ 35 § 13-10
 # Pupils, students, etc.
 The following groups of members are covered for occupational injury:
-a. pupils at public schools or courses,
+a. pupils at publicly run schools or courses,
 b. pupils at private schools with the right to hold examinations or with State operating grants,
 c. students at universities or public university colleges,
 d. pupils at schools or courses that are not covered by letters a to c, provided that voluntary occupational injury insurance has been taken out for the pupils,

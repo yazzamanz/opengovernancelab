@@ -87,7 +87,7 @@ Administrative bodies may impose administrative loss of rights when this is laid
 Administrative loss of rights may be imposed only as far as it appears proportionate in view of the nature and seriousness of the contravention and the circumstances otherwise. The decision shall apply for a specified time.
 @@ 14 § 46
 # (administrative sanction against undertakings)
-When it is laid down by an Act that an administrative sanction may be imposed on an undertaking, the requirement of guilt is negligence unless otherwise provided. Undertaking means a company, cooperative, association or other body of persons, sole proprietorship, foundation, estate or public enterprise.
+When it is laid down by an Act that an administrative sanction may be imposed on an undertaking, the requirement of guilt is negligence unless otherwise provided. Undertaking means a company, cooperative, association or other body of persons, sole proprietorship, foundation, estate or public body.
 In deciding whether an administrative sanction shall be imposed on an undertaking and in the individual assessment of the sanction, account may be taken of, among other things,
 a. the preventive effect of the sanction
 b. the gravity of the contravention, and whether anyone acting on behalf of the undertaking has shown guilt

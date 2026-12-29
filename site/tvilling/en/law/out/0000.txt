@@ -37,7 +37,7 @@ If no Storting is in session at that time, the oath shall be deposited in writin
 @@ 15 § 10
 (Repealed by constitutional decision of 14 March 1908.)
 @@ 16 § 11
-The King shall reside within the realm, and he may not, without the consent of the Storting, stay outside the realm for longer than six months at a time, unless he is to have forfeited, for his own person, the right to the Crown.
+The King shall reside within the realm, and he may not, without the consent of the Storting, stay outside the realm for longer than six months at a time; if he does so, he shall have forfeited, for his own person, the right to the Crown.
 The King may not accept any other crown or government without the consent of the Storting, for which two thirds of the votes are required.
 @@ 17 § 12
 The King himself chooses a Council of Norwegian citizens who are entitled to vote. This Council shall consist of a Prime Minister and at least seven other members.
@@ -130,7 +130,7 @@ As soon as the guardians' conduct of the government ceases, they shall render an
 @@ 50 § 46
 If those concerned fail to summon the Storting immediately in accordance with § 39, it is incumbent on the Supreme Court, as an unconditional duty, to arrange for the Storting to be summoned as soon as four weeks have elapsed.
 @@ 51 § 47
-The supervision of the education of the King who is under age should, if both parents are dead and neither of them has left any written provision on the matter, be determined by the Storting.
+The supervision of the upbringing of the King who is under age should, if both parents are dead and neither of them has left any written provision on the matter, be determined by the Storting.
 @@ 52 § 48
 If the royal line has died out and no successor to the throne has been chosen, a new King or Queen shall be elected by the Storting. In the meantime the executive power is dealt with pursuant to § 40.
 @@ 53 § 49
@@ -166,11 +166,11 @@ Further provisions on how the seats shall be distributed among the constituencie
 @@ 62 § 58
 The election is held separately for each municipality.
 @@ 63 § 59
-In each constituency one representative shall be allotted a seat at large on the basis of the number of votes in the whole realm. The other representatives in the constituency are allotted direct seats on the basis of the number of votes in the constituency.
+In each constituency one representative shall be allotted a compensatory seat on the basis of the number of votes in the whole realm. The other representatives in the constituency are allotted direct seats on the basis of the number of votes in the constituency.
 The directly elected representatives are elected from each constituency by proportional representation according to the Sainte-Laguë method with 1.4 as the first divisor. The party which according to the foregoing obtains the largest quotient is allotted the first seat, while the next seat falls to the party which has the second largest quotient, and so on until all seats have been distributed.
-The seats at large are distributed among the registered political parties which have put forward a list in all the constituencies and have received at least four per cent of the approved votes in the whole realm.
-The seats at large are distributed on the basis of the parties' total number of votes in the whole realm. Votes and seats for lists which do not satisfy the requirements in the third paragraph are disregarded. A calculation is made by means of the Sainte-Laguë method with 1.4 as the first divisor. The seats at large go to the parties which have received fewer directly elected seats than follows from this calculation.
-Further provisions on the constituencies in which the parties shall receive the seats at large are laid down by law.
+The compensatory seats are distributed among the registered political parties which have put forward a list in all the constituencies and have received at least four per cent of the approved votes in the whole realm.
+The compensatory seats are distributed on the basis of the parties' total number of votes in the whole realm. Votes and seats for lists which do not satisfy the requirements in the third paragraph are disregarded. A calculation is made by means of the Sainte-Laguë method with 1.4 as the first divisor. The compensatory seats go to the parties which have received fewer directly elected seats than follows from this calculation.
+Further provisions on the constituencies in which the parties shall receive the compensatory seats are laid down by law.
 Electoral pacts between lists are not permitted.
 @@ 64 § 61
 No one may be elected as a representative without having the right to vote.

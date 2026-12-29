@@ -149,7 +149,7 @@ Dead animals or articles carrying infection may, when it is necessary to avoid i
 @@ 31 § 25
 # Closure and suspension of activities
 When circumstances have arisen or may arise that may entail a danger of foodstuffs harmful to health, a danger to the health of animals or plants or a danger of environmental harm, the enterprise may be ordered to close one or more activities. The same applies if the enterprise operates without the necessary approval.
-An enterprise that fails to comply with significant orders or grossly contravenes provisions laid down in or pursuant to this Act may be ordered to close one or more activities for a specified limited period of up to 6 months. The person responsible in an enterprise as mentioned in the first sentence may be refused permission to start up or carry out one or more activities for a correspondingly limited period as mentioned in the first sentence.
+An enterprise that fails to comply with significant orders or grossly contravenes provisions laid down in or pursuant to this Act may be ordered to close one or more activities for a specified limited period of up to 6 months. The person responsible in an enterprise as mentioned in the first sentence may be prohibited from starting up or carrying out one or more activities for a correspondingly limited period as mentioned in the first sentence.
 If an order of closure is not complied with, it is not known who is responsible, or it is necessary to have measures carried out quickly, the supervisory authority may itself carry out the closure. Closure may be carried out at the expense of the person responsible. Amounts owed constitute basis for enforcement by execution lien.
 @@ 32 § 26
 # Coercive fine
@@ -168,7 +168,7 @@ The King may issue regulations on information to the general public.
 # Tasks of the Norwegian Food Safety Authority relating to circumstances that may cause disease in humans
 The Norwegian Food Safety Authority shall direct its attention to circumstances within the scope of the Act that may cause disease in humans.
 The work of the Norwegian Food Safety Authority on clarifying and dealing with the cause of cases of disease in humans shall take place in cooperation with the health authorities.
-When the Norwegian Food Safety Authority assists the health authorities in clarifying cases of disease in humans where there is suspicion that they are caused by circumstances within the scope of the Food Act, the Norwegian Food Safety Authority may, with the consent of any person, obtain access to relevant sample material and to results of analyses or other information that may contribute to the clarification.
+When the Norwegian Food Safety Authority assists the health authorities in clarifying cases of disease in humans where there is suspicion that they are caused by circumstances within the scope of the Food Act, the Norwegian Food Safety Authority may, with consent, obtain from any person access to relevant sample material and to results of analyses or other information that may contribute to the clarification.
 @@ 36 § 28
 # Penalties
 Intentional or negligent contravention of provisions laid down in or pursuant to this Act or of decisions made pursuant to the Act is punishable by fines or imprisonment for up to 1 year or both, provided that the matter is not covered by a more severe penal provision. In particularly aggravating circumstances, imprisonment for up to 2 years may be imposed.

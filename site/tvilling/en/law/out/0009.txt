@@ -20,7 +20,7 @@ To be entitled to benefits, the member must have been in work for at least four 
 A member who has lost pensionable income (§ 3-15) through absence from work owing to the illness of a child, a childminder or a close relative or other closely connected person is entitled to benefits in accordance with the provisions of this chapter. Benefits shall not be paid to a member who has reached the age of 70.
 The income basis for sickness benefit (the sickness benefit basis, see § 8-10) must amount to at least 50 per cent of the National Insurance basic amount. This income limit does not apply to care benefit from the employer, see § 9-8.
 @@ 5 § 9-4
-# Residence requirement
+# Requirement as to stay
 It is a condition for entitlement to benefits under this chapter that the member is staying in Norway, in another EEA country or in a country or territory where the Social Security Regulation has been made applicable to the person concerned by a bilateral or multilateral social security agreement as mentioned in § 1-3 b. For a member who is not an EEA national, a stay in Norway is required, unless otherwise provided by the Social Security Regulation, see § 1-3 a, or a bilateral or multilateral social security agreement as mentioned in § 1-3 b.
 Benefits under this chapter shall be granted, notwithstanding the first paragraph, during stays outside Norway to
 a. a person who is a member under § 2-5, § 2-6 or § 2-8,
@@ -171,10 +171,10 @@ The condition of five years' prior membership in the first paragraph nevertheles
 a. he or she was a member of the National Insurance scheme when the capacity for work was reduced by at least half, see § 11-5, and after reaching the age of 16 has periods of membership at least equal to periods without membership, or
 b. he or she after reaching the age of 16 has been a member of the National Insurance scheme with the exception of a maximum of five years.
 @@ 31 § 11-3
-# Residence requirement
+# Requirement as to stay
 It is a condition for entitlement to work assessment allowance that the member is staying in Norway, in another EEA country or in a country or territory where the Social Security Regulation has been made applicable to the person concerned by a bilateral or multilateral social security agreement as mentioned in § 1-3 b. For a member who is not an EEA national, a stay in Norway is required, unless otherwise provided by the Social Security Regulation, see § 1-3 a, or a bilateral or multilateral social security agreement as mentioned in § 1-3 b.
 Work assessment allowance shall be paid, notwithstanding the first paragraph, to a member who is receiving medical treatment or taking part in a work-oriented measure outside Norway, in accordance with the activity plan, see the Labour and Welfare Administration Act § 14 a.
-A member may also otherwise receive work assessment allowance, notwithstanding the first paragraph, during stays outside Norway for up to four weeks per calendar year. It is a prerequisite that the stay is compatible with the completion of the prescribed activity and does not hinder the Labour and Welfare Service's follow-up and control. The member must apply to the Labour and Welfare Service in advance for approval of the stay.
+A member may also otherwise receive work assessment allowance, notwithstanding the first paragraph, during stays outside Norway for up to four weeks per calendar year. It is a prerequisite that the stay is compatible with the carrying out of the prescribed activity and does not hinder the Labour and Welfare Service's follow-up and control. The member must apply to the Labour and Welfare Service in advance for approval of the stay.
 The Ministry may in regulations lay down further rules on the right to receive work assessment allowance under the second and third paragraphs.
 @@ 32 § 11-4
 # Age
@@ -224,7 +224,7 @@ At the time for follow-up, the Labour and Welfare Service shall together with th
 The Ministry may in regulations lay down further rules on the follow-up.
 @@ 40 § 11-12
 # Duration
-Work assessment allowance shall be granted for as long as is necessary for the member to be able to complete prescribed activity with a view to entering work, see § 11-7, but nevertheless for no longer than three years.
+Work assessment allowance shall be granted for as long as is necessary for the member to be able to carry out prescribed activity with a view to entering work, see § 11-7, but nevertheless for no longer than three years.
 The benefit period may be extended by up to two years if the member is already in work and is considered to be close to being able to increase his or her capacity for work, or is considered to be close to being enabled to obtain or return to work. It is a condition that the member has or can attain a capacity for work of more than 50 per cent.
 The benefit period may also be extended by up to two years if the member is taking part in a training measure.
 The calculation of the maximum benefit period shall include the time during which the member has a decision on work assessment allowance under §§ 11-5, 11-14 and 11-15. Other periods in which the member has a decision on work assessment allowance shall not be included in the calculation of the maximum benefit period.
@@ -277,7 +277,7 @@ The Ministry may issue regulations on the amount of the child supplement, the ri
 # Work assessment allowance in the event of occupational injury
 To a member who has a reduced capacity for work owing to an injury or illness under chapter 13, work assessment allowance shall be granted, but with the following special provisions:
 a. The condition in § 11-2 concerning prior membership does not apply.
-b. Work assessment allowance shall be granted for a reduction of the capacity for work down to 30 per cent.
+b. Work assessment allowance shall be granted for a reduction of the capacity for work of as little as 30 per cent.
 When calculating the part of the reduction of the capacity for work that is due to the occupational injury or the occupational disease, the basis for the work assessment allowance, see § 11-19, shall not be set lower than the assumed annual income from work at the time of the injury, adjusted in accordance with changes in the National Insurance basic amount up to the time of application.
 If the part of the reduction of the capacity for work that is not due to the occupational injury or the occupational disease is less than 30 per cent, the entire benefit shall be calculated under the second paragraph.
 @@ 50 § 11-23
@@ -341,7 +341,7 @@ The work assessment allowance shall not be regarded as having been stopped in pe
 The Ministry may in regulations lay down further rules on when the member is entitled to be granted a new benefit period, when the member shall continue in the same benefit period, and when a new claim shall be submitted.
 @@ 59 § 11A-1
 # Purpose
-The purpose of supplementary benefits is to compensate for certain expenses that a member has in connection with the completion of a work-oriented measure.
+The purpose of supplementary benefits is to compensate for certain expenses that a member has in connection with the carrying out of a work-oriented measure.
 @@ 60 § 11A-1a
 # Relationship to provisions on international social security coordination
 Supplementary benefits under this chapter are sickness benefits under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary in view of relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.

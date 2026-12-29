@@ -93,9 +93,9 @@ A supplementary pension based on the provisions of § 12-13 third paragraph, § 
 In the event of a change in membership that affects the pension, the pension shall be recalculated. The Ministry issues regulations with further rules on recalculation.
 @@ 14 § 19-3a
 # Continued membership on determination of a pension under § 19-16
-If the surviving spouse is not a member of the National Insurance scheme, a retirement pension is nevertheless paid if the surviving spouse or the deceased has at least 20 years' total period of residence, see § 3-5 eighth paragraph.
-If both the deceased and the surviving spouse have less than 20 years' period of residence, a pension is paid under § 19-3 second paragraph letters a and b.
-A pension under the exception provisions in § 19-2 a second and third paragraphs is retained only for as long as the surviving spouse is a member of the National Insurance scheme. The provisions of § 19-3 third and fourth paragraphs apply as far as they are appropriate.
+If the survivor is not a member of the National Insurance scheme, a retirement pension is nevertheless paid if the survivor or the deceased has at least 20 years' total period of residence, see § 3-5 eighth paragraph.
+If both the deceased and the survivor have less than 20 years' period of residence, a pension is paid under § 19-3 second paragraph letters a and b.
+A pension under the exception provisions in § 19-2 a second and third paragraphs is retained only for as long as the survivor is a member of the National Insurance scheme. The provisions of § 19-3 third and fourth paragraphs apply as far as they are appropriate.
 @@ 15 § 19-4
 # Age
 A person may draw a retirement pension at the earliest from reaching the age of 62. When a retirement pension is drawn before reaching the age of 67, certain conditions must be met, see § 19-11 on conditions for drawing before the age of 67. A retirement pension is not granted to a person who receives disability benefit according to a degree of disability of 100 per cent.
@@ -202,9 +202,9 @@ a. the marriage lasted at least 25 years or
 b. the marriage lasted at least 15 years and the spouses had children together.
 If the divorced person was wholly or partly supported by maintenance from the deceased, an exception may be made from the condition that less than five years have passed between the divorce and the death. In the decision, weight shall be given to the duration of the marriage, and the age of the surviving divorced person.
 If the pensioner remarries, a retirement pension is paid on the basis of the person's own accrual.
-The basic pension under § 19-5 is calculated on the basis of the deceased's insurance period if it is longer than the surviving spouse's insurance period, see §§ 3-2 and 3-7.
+The basic pension under § 19-5 is calculated on the basis of the deceased's insurance period if it is longer than the survivor's insurance period, see §§ 3-2 and 3-7.
 The supplementary pension under § 19-5 is calculated under the provisions of § 3-23.
-If the surviving spouse received a retirement pension at the time of death, the basic pension and supplementary pension shall be recalculated.
+If the survivor received a retirement pension at the time of death, the basic pension and supplementary pension shall be recalculated.
 For persons born from and including 1944 onwards, the survivor's advantages constitute the difference between the retirement pension under this section including rights as a surviving spouse, and the retirement pension under chapter 19 without rights as a surviving spouse. Persons born in 1944 and later do not have the survivor's advantage adjusted under § 19-14.
 The Ministry may issue regulations on the calculation of pensions under this section. Provisions may, among other things, be issued on the calculation of the minimum pension level under § 19-14 fifth paragraph and the recalculation of a pension on changes in the degree of pension.
 @@ 29 § 19-17

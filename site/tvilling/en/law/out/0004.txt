@@ -52,7 +52,7 @@ The Act does not apply to the Storting, the Office of the Auditor General, the P
 @@ 15 § 5
 # (power of the King to issue certain provisions on the scope of the Act).
 The King may in cases of doubt decide how the definitions in § 2 first paragraph shall be applied within a particular subject area. He may in cases of doubt also determine what shall be regarded as an administrative agency in the application of the Act, and what shall be regarded as a court. He may determine that the rules of the Act on individual decisions or regulations shall wholly or partly apply to determinations that are not decisions under § 2.
-When the realm is at war or war threatens or the independence or security of the realm is in danger, the King may determine that this Act or other provisions on case processing shall wholly or partly not apply. Act of 15 December 1950 no. 7 §§ 3 and 4 applies correspondingly.
+When the realm is at war or war threatens or the independence or security of the realm is in danger, the King may determine that this Act or other provisions on case processing shall wholly or partly not apply. Act of 15 December 1950 no. 7 §§ 3 and 4 apply correspondingly.
 @@ 16 § 6
 # (requirements of impartiality).
 A public official is disqualified from preparing the basis for a determination or from making a determination in an administrative case
@@ -155,8 +155,8 @@ The King may issue further regulations on decisions under this section.
 Any person who performs services or work in connection with a research task which an administrative agency has supported, approved or given information subject to a duty of confidentiality to, has a duty to prevent others from gaining access to or knowledge of:
 1. information subject to a duty of confidentiality which the researcher receives from an administrative agency,
 2. information which in connection with the research work has been received from private persons under a promise of confidentiality, and
-3. information concerning persons who are in a relationship of dependence to the body (school, hospital, institution, business, public authority etc.) that has arranged their contact with the researcher.
-The information may be used only as is necessary for the research work and in accordance with such conditions as may have been laid down under § 13 d second paragraph. If results of the research work are to be published or used in another way, § 13 a nos. 1 and 2 applies correspondingly.
+3. information concerning persons who are in a relationship of dependence on the body (school, hospital, institution, business, public authority etc.) that has arranged their contact with the researcher.
+The information may be used only as is necessary for the research work and in accordance with such conditions as may have been laid down under § 13 d second paragraph. If results of the research work are to be published or used in another way, § 13 a nos. 1 and 2 apply correspondingly.
 Breach of the duty of confidentiality or of conditions under § 13 d second paragraph is punished under § 209 of the Penal Code. The Ministry or the administrative agency concerned shall make the researcher and his co-workers acquainted with the duty of confidentiality and the penal provision, cf. also § 13 c first paragraph.
 @@ 33 § 13f
 # (provisions on the duty of confidentiality and the duty to provide information etc. in other Acts).
@@ -288,7 +288,7 @@ a. when the subordinate instance also made a decision to dismiss the appeal,
 b. when the subordinate instance has examined the question of dismissal and concluded that the conditions for consideration on the merits are met,
 c. when the King would be the appeals body,
 d. when the appeal has been dismissed by an independent appeals board.
-If there is a right of appeal against a decision to dismiss an appeal made by a municipal or county authority body as appeals body, the appeal goes to the county governor.
+If there is a right of appeal against a decision, made by a municipal or county authority body as appeals body, to dismiss an appeal, the appeal against that decision goes to the county governor.
 For particular subject areas the King may lay down rules on appeal that supplement or deviate from the rules in this chapter. Regulations that limit the right of appeal or that otherwise substantially change the rules to the detriment of the interests of parties may be issued only when weighty reasons call for it.
 @@ 55 § 29
 # (time limit for appeal).

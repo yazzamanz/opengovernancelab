@@ -15,305 +15,305 @@ Chapter VI. Annual accounts and consolidated accounts
 @@ 7 heading
 Chapter VII. Dissolution, winding-up, insolvency and suspension of payments
 @@ 8 heading
-Chapter VIII. Additional provisions and transitional provisions
+Chapter VIII. Supplementary provisions and transitional provisions
 @@ 9 heading
 Chapter IX. Final provisions
 @@ 10 § 1
 # The SCE Regulation
-EEA Agreement Annex XXII no. 10c (Council Regulation (EC) No 1435/2003 of 22 July 2003 on the Statute for a European Cooperative Society (SCE)) (the SCE Regulation) applies as law with the adaptation that follows from Annex XXII, Protocol 1 to the Agreement and the Agreement otherwise.
+EEA Agreement Annex XXII no. 10c (Council Regulation (EC) No 1435/2003 of 22 July 2003 on the Statute for a European Cooperative Society (SCE)) (the SCE Regulation) applies as law with the adaptations that follow from Annex XXII, Protocol 1 to the Agreement and the Agreement otherwise.
 @@ 11 § 2
 # Relationship to other Norwegian legislation
-For a European cooperative society with its registered office in Norway, rules laid down in or pursuant to statute that apply to cooperative societies in general, or that apply to the activity which the undertaking carries on, apply correspondingly as far as appropriate, and provided that nothing else follows from the SCE Regulation, statutes adopted pursuant to the SCE Regulation or this Act. A requirement in legislation for organisation as a cooperative society does not prevent organisation as a European cooperative society.
-In case of doubt about the relationship between the SCE Regulation, this Act and other legislation, the King may issue regulations that clarify this. The King may in addition issue regulations on necessary adaptations for European cooperative societies to rules as mentioned in the first paragraph first sentence.
+For a European cooperative society with its registered office in Norway, rules laid down in or pursuant to statute that apply to cooperative societies in general, or that apply to the activity the undertaking carries on, apply correspondingly as far as appropriate, and provided that nothing else follows from the SCE Regulation, articles of association adopted pursuant to the SCE Regulation or this Act. A requirement in legislation for organisation as a cooperative society does not prevent organisation as a European cooperative society.
+In case of doubt about the relationship between the SCE Regulation, this Act and other legislation, the King may issue regulations clarifying this. The King may in addition issue regulations on necessary adaptations for European cooperative societies to rules as mentioned in the first paragraph first sentence.
 @@ 12 § 3
 # Employee involvement
-The King shall lay down in regulations further rules on employee involvement in a European cooperative society, cf. the SCE Regulation Article 1 no. 6, including on the settlement of disputes. The rules in the regulations apply instead of corresponding rules in other legislation on the right of employees to representation in governing bodies.
+The King shall by regulations issue further rules on employee involvement in a European cooperative society, cf. the SCE Regulation Article 1 no. 6, including on the settlement of disputes. The rules in the regulations apply instead of corresponding rules in other legislation on the right of employees to representation in governing bodies.
 @@ 13 § 4
-# Undertakings outside the EEA that may participate in the formation of a European cooperative society
-An undertaking that does not have its head office in an EEA State may participate in the formation of a European cooperative society under the rules that follow from the SCE Regulation Article 2 no. 2.
+# Undertakings outside the EEA that may take part in the formation of a European cooperative society
+An undertaking that does not have its head office in an EEA State may take part in the formation of a European cooperative society under the rules that follow from the SCE Regulation Article 2 no. 2.
 @@ 14 § 5
 # Formation by merger
-On the formation of a European cooperative society by merger under the SCE Regulation Article 2 no. 1, cf. Articles 19 to 34, the rules on merger between cooperative societies apply correspondingly as far as appropriate to Norwegian undertakings participating in the merger, cf. the SCE Regulation Article 20. If the undertaking participating in the merger carries on activity covered by the Acts mentioned in letters a and b, the following rules on merger shall instead, as far as appropriate, supplement the SCE Regulation Article 20:
+On the formation of a European cooperative society by merger under the SCE Regulation Article 2 no. 1, cf. Articles 19 to 34, the rules on mergers between cooperative societies apply correspondingly as far as appropriate to Norwegian undertakings taking part in the merger, cf. the SCE Regulation Article 20. If the undertaking taking part in the merger carries on activity covered by the Acts mentioned in letters a and b, the following rules on mergers shall instead, as far as appropriate, supplement the SCE Regulation Article 20:
 a. the Housing Associations Act chapter 9,
 b. the Housing Cooperatives Act §§ 10-1 to 10-5.
 The Register of Business Enterprises is the competent authority for issuing the certificate mentioned in the SCE Regulation Article 29 no. 2, and for scrutinising the legality of the merger under the SCE Regulation Article 30.
 @@ 15 § 6
 # Formation by conversion
-On publication of the conversion plan under the SCE Regulation Article 35 no. 4, the rules in the Cooperative Societies Act § 151 apply correspondingly as far as appropriate.
+On publication of the draft terms of conversion under the SCE Regulation Article 35 no. 4, the rules in the Cooperative Societies Act § 151 apply correspondingly as far as appropriate.
 Confirmation as mentioned in the SCE Regulation Article 35 no. 5 shall be given by a state-authorised or registered auditor.
 @@ 16 § 7
 # Transfer of a European cooperative society
-When a transfer has been decided on under the SCE Regulation Article 7, a European cooperative society shall add the words «under flytting» ("in the process of transfer") to its business name on letters, notices and other documents.
-On the transfer of a European cooperative society, the rules in the Cooperative Societies Act §§ 113 to 116 on the implementation of a merger apply correspondingly as far as appropriate. On the transfer of a European cooperative society that carries on activity covered by the Acts mentioned in letters a and b, the following rules on the implementation of a merger shall instead apply as far as appropriate:
+When a transfer has been decided under the SCE Regulation Article 7, a European cooperative society shall add the words "under flytting" (in the process of transfer) to its business name on letters, announcements and other documents.
+On the transfer of a European cooperative society, the rules in the Cooperative Societies Act §§ 113 to 116 on the implementation of mergers apply correspondingly as far as appropriate. On the transfer of a European cooperative society that carries on activity covered by the Acts mentioned in letters a and b, the following rules on the implementation of mergers shall instead apply as far as appropriate:
 a. the Housing Associations Act §§ 9-8 to 9-11,
 b. the Housing Cooperatives Act §§ 10-3 to 10-5.
 The King may prohibit a European cooperative society from transferring if this is contrary to public interests, cf. the SCE Regulation Article 7 no. 14.
 The Register of Business Enterprises is the competent authority for issuing the certificate mentioned in the SCE Regulation Article 7 no. 8.
 @@ 17 § 8
 # Organisation of a European cooperative society under the two-tier system
-For a European cooperative society that is organised under the two-tier system under the SE Regulation Articles 37 to 41, the rules in the Cooperative Societies Act chapter 6 and other rules in the Cooperative Societies Act on the management of the undertaking apply as far as appropriate, and provided that nothing else follows from the SCE Regulation. The rules of the Cooperative Societies Act on the board apply correspondingly to the management organ as far as appropriate, and the rules of the Cooperative Societies Act on the supervisory committee apply correspondingly to the supervisory organ as far as appropriate. The undertaking shall have a general manager unless the statutes provide otherwise. The rules of the Cooperative Societies Act on the general manager apply correspondingly to the general manager as far as appropriate.
+For a European cooperative society organised under the two-tier system under the SE Regulation Articles 37 to 41, the rules in the Cooperative Societies Act chapter 6 and other rules in the Cooperative Societies Act on the management of the undertaking apply as far as appropriate, and provided that nothing else follows from the SCE Regulation. For the management organ, the rules of the Cooperative Societies Act on the board apply correspondingly as far as appropriate, and for the supervisory organ, the rules of the Cooperative Societies Act on the supervisory committee apply correspondingly as far as appropriate. The undertaking shall have a general manager unless the articles of association provide otherwise. For the general manager, the rules of the Cooperative Societies Act on the general manager apply correspondingly as far as appropriate.
 The management organ shall have at least three members.
-It may be laid down in the statutes that members of the management organ shall be appointed and removed by the general meeting, cf. the SCE Regulation Article 37 no. 2 second paragraph.
-A member of the supervisory organ who performs the office of a member of the management organ under the SCE Regulation Article 37 no. 3 may do so for a period that may not be longer than two months.
+It may be laid down in the articles of association that members of the management organ shall be appointed and removed by the general meeting, cf. the SCE Regulation Article 37 no. 2 second paragraph.
+A member of the supervisory organ who performs the office of a member of the management organ under the SCE Regulation Article 37 no. 3 may do so for a period that must not be longer than two months.
 @@ 18 § 9
 # Organisation of a European cooperative society under the one-tier system
-For a European cooperative society that is organised under the one-tier system under the SE Regulation Articles 42 to 44, the rules in the Cooperative Societies Act chapter 6 and other rules in the Cooperative Societies Act on the management of the undertaking apply as far as appropriate, and provided that nothing else follows from the SCE Regulation. The rules of the Cooperative Societies Act on the board apply correspondingly to the administrative organ as far as appropriate.
-The undertaking shall have a general manager unless the statutes provide otherwise. The rules of the Cooperative Societies Act on the general manager apply correspondingly to the general manager as far as appropriate.
+For a European cooperative society organised under the one-tier system under the SE Regulation Articles 42 to 44, the rules in the Cooperative Societies Act chapter 6 and other rules in the Cooperative Societies Act on the management of the undertaking apply as far as appropriate, and provided that nothing else follows from the SCE Regulation. For the administrative organ, the rules of the Cooperative Societies Act on the board apply correspondingly as far as appropriate.
+The undertaking shall have a general manager unless the articles of association provide otherwise. For the general manager, the rules of the Cooperative Societies Act on the general manager apply correspondingly as far as appropriate.
 The administrative organ shall have at least three members.
 @@ 19 § 10
-# Right of representation, etc.
-A European cooperative society may lay down in its statutes who may represent the undertaking externally under the rules that follow from the SCE Regulation Article 47 no. 4.
+# Right of representation etc.
+A European cooperative society may lay down in its articles of association who may represent the undertaking externally under the rules that follow from the SCE Regulation Article 47 no. 4.
 The SCE is not bound in cases as mentioned in the SCE Regulation Article 47 no. 2 second paragraph.
 @@ 20 § 11
-# Calling of the general meeting
-The district court is the competent authority for calling the general meeting under the SCE Regulation Article 54 no. 2.
+# Convening of the general meeting
+The district court is the competent authority for convening the general meeting under the SCE Regulation Article 54 no. 2.
 @@ 21 § 11a
-# Regulations on the implementation of EEA obligations on procedure
-The Ministry may issue regulations to implement obligations that follow from the EEA Agreement on procedure in the organs of European cooperative societies. The regulations may make exceptions from the SCE Regulation.
+# Regulations on the implementation of EEA obligations concerning procedure
+The Ministry may issue regulations to implement obligations that follow from the EEA Agreement concerning procedure in the organs of European cooperative societies. The regulations may make exceptions from the SCE Regulation.
 @@ 22 § 12
 # Compulsory winding-up
 The Register of Business Enterprises may require that a European cooperative society be wound up in accordance with the SCE Regulation Article 73 no. 1.
-On the compulsory winding-up of an SCE under the SCE Regulation Article 73, the provisions in the Cooperative Societies Act §§ 141 to 144 apply correspondingly as far as appropriate.
-An interlocutory appeal against an order for dissolution when a European cooperative society no longer fulfils the requirements in the SCE Regulation Article 6 has suspensive effect.
+On the compulsory winding-up of an SCE under the SCE Regulation Article 73, the provisions of the Cooperative Societies Act §§ 141 to 144 apply correspondingly as far as appropriate.
+An interlocutory appeal against an order for dissolution when a European cooperative society no longer meets the requirements of the SCE Regulation Article 6 has suspensive effect.
 The Register of Business Enterprises shall give such notifications as are mentioned in the SCE Regulation Article 73 no. 5.
 @@ 23 § v22c-a1
 # Form of the SCE
 1. Cooperative societies may be formed within the territory of the Community [EEA] in the form of European cooperative societies (SCEs) on the conditions and in the manner laid down in this Regulation.
-2. The subscribed capital of the SCE shall be divided into shares. The number of members and the amount of the capital of an SCE shall be variable. Unless otherwise laid down in the statutes of the SCE when it is formed, each member shall be liable only for the amount he/she has subscribed. If the members of the SCE have limited liability, the business name of the SCE shall end with the words «med begrenset ansvar» ("with limited liability").
-3. An SCE shall have as its principal object the satisfaction of its members' needs and/or the development of their economic and social activities, in particular through the conclusion of agreements with them to supply goods or services or to execute work of the kind that the SCE carries out or commissions. An SCE may also have as its object the satisfaction of its members' needs by promoting, in the manner set out above, their participation in economic activities in one or more SCEs and/or national cooperatives. An SCE may conduct its activities through a subsidiary.
-4. An SCE may not allow persons other than members to benefit from its activities or allow others to participate in them, except where otherwise laid down in the statutes.
-5. An SCE shall be a separate legal person.
+2. The subscribed capital of the SCE shall be divided into shares. The number of members and the amount of the capital of an SCE shall be variable. Unless otherwise laid down in the articles of association of the SCE when it is formed, each member shall be liable only for the amount he/she has subscribed. If the members of the SCE have limited liability, the name of the SCE shall end with the words "med begrenset ansvar" (limited).
+3. An SCE shall have as its principal object to satisfy the needs of its members and/or to develop their economic and social activities, in particular through the conclusion of agreements with them to supply goods or services or to carry out work of the kind that the SCE carries out or has carried out. An SCE may also have as its object to satisfy the needs of its members by promoting their participation in economic activities, in the manner mentioned above, in one or more SCEs and/or national cooperatives. An SCE may carry on its activities through a subsidiary.
+4. An SCE may not allow others than members to benefit from its activities or allow others to take part in them, except where otherwise laid down in the articles of association.
+5. An SCE shall be a legal person in its own right.
 6. Employee involvement in an SCE shall be governed by the provisions of Directive 2003/72/EC.
 @@ 24 § v22c-a2
 # Formation
 1. An SCE may be formed in the following ways:
 - by five or more natural persons resident in at least two Member States [EEA States],
-- by five or more natural persons and companies and firms within the meaning of the second paragraph of Article 58 of the Treaty and other legal bodies governed by public or private law which have been formed under the law of a Member State [EEA State], resident in, or governed by the law of, at least two Member States [EEA States],
-- by companies and firms within the meaning of the second paragraph of Article 58 of the Treaty and other legal bodies governed by public or private law which have been formed under the law of a Member State [EEA State], governed by the law of at least two different Member States [EEA States],
-- by a merger between cooperatives formed under the law of a Member State [EEA State], with their registered offices and head offices in the Community [EEA], provided that at least two of them are governed by the law of different Member States [EEA States],
-- by conversion of a cooperative formed under the law of a Member State [EEA State] which has its registered office and head office in the Community [EEA], if for at least two years it has had an establishment or subsidiary governed by the law of another Member State [EEA State].
-2. A Member State [EEA State] may provide that a legal body whose head office is not in the Community [EEA] may participate in the formation of an SCE if the legal body is formed under the law of a Member State [EEA State], has its registered office in that Member State [EEA State] and has a real and continuous link with the economy of a Member State [EEA State].
+- by five or more natural persons and companies and firms within the meaning of Article 58 second paragraph of the Treaty and other legal persons governed by public or private law, formed under the legislation of a Member State [EEA State], resident in or governed by the legislation of at least two Member States [EEA States],
+- by companies and firms within the meaning of Article 58 second paragraph of the Treaty and other legal persons governed by public or private law, formed under the legislation of a Member State [EEA State], governed by the legislation of at least two different Member States [EEA States],
+- by a merger between cooperatives formed under the legislation of a Member State [EEA State], with their registered offices and head offices in the Community [EEA], provided that at least two of them are governed by the legislation of different Member States [EEA States],
+- by conversion of a cooperative formed under the legislation of a Member State [EEA State] and which has its registered office and head office in the Community [EEA], if for at least two years it has had an establishment or subsidiary governed by the legislation of another Member State [EEA State].
+2. A Member State [EEA State] may lay down that a legal person with a head office that is not situated in the Community [EEA] may take part in the formation of an SCE if the legal person is formed under the legislation of a Member State [EEA State], has its registered office in that Member State [EEA State] and has a real and continuous link with the economy of a Member State [EEA State].
 @@ 25 § v22c-a3
 # Minimum capital
-1. The capital of an SCE shall be expressed in the national currency. An SCE with its registered office outside the euro area may also express its capital in euros.
-2. The subscribed capital shall be at least 30,000 euros.
-3. The law of a Member State [EEA State] requiring a greater subscribed capital for legal bodies carrying on certain types of activity shall apply to SCEs with their registered office in that Member State [EEA State].
-4. The statutes shall lay down a minimum amount below which the subscribed capital is not allowed to fall as a result of repayment of shares to members who end their membership of the SCE. This amount shall not be less than the amount laid down in no. 2. The time limit for exercising the right to repayment for members who end their membership of the SCE, which is laid down in Article 16, shall be suspended if repayment would cause the subscribed capital to fall below the limit laid down.
-5. The capital may be increased by later payments from the members or the admission of new members, and it may be reduced by the full or partial repayment of amounts due, subject to no. 4. Changes in the amount of the capital shall not require amendment of the statutes or publication.
+1. The capital of an SCE shall be expressed in national currency. An SCE with its registered office outside the euro area may also express its capital in euro.
+2. Subscribed capital shall be at least EUR 30,000.
+3. The legislation of a Member State [EEA State] that requires a larger subscribed capital for legal persons carrying on certain types of activity shall apply to SCEs with their registered office in that Member State [EEA State].
+4. The articles of association shall lay down a minimum amount below which the subscribed capital is not permitted to fall as a result of repayment of shares to members who end their membership of the SCE. This amount shall not be less than the amount laid down in no. 2. The time limit for exercising the right to repayment for members who end their membership of the SCE, which is laid down in Article 16, shall be suspended if repayment will cause the subscribed capital to fall below the limit laid down.
+5. The capital may be increased through later contributions by the members or the admission of new members, and it may be reduced through full or partial repayment of amounts due, subject to no. 4. Changes in the amount of the capital do not require amendment of the articles of association or publication.
 @@ 26 § v22c-a4
 # Capital of the SCE
-1. The subscribed capital of an SCE shall consist of the members' shares expressed in the national currency. An SCE with its registered office outside the euro area may also express its capital in euros. More than one class of shares may be issued. The statutes may lay down that different classes of shares shall carry different rights with regard to the distribution of profits. Shares carrying the same rights shall belong to the same class.
-2. The capital may consist only of assets capable of economic assessment. Members' shares may not be issued against undertakings to perform work or supply services.
-3. The shares shall be issued to a named person. Shares in the same class shall have the same nominal value. It shall be laid down in the statutes. Shares may not be issued at a value lower than their nominal value.
-4. Shares issued against cash payment shall, on the date they are subscribed, be paid up to at least 25% of the nominal value. The balance shall be paid within five years, unless a shorter period is laid down in the statutes.
-5. Shares issued against something other than cash payment shall be paid in full when they are subscribed.
-6. The law on the appointment of experts and the valuation of contributions other than cash which applies to public limited liability companies in the Member State [EEA State] where the SCE's registered office is situated shall apply correspondingly to the SCE.
-7. The statutes shall lay down the minimum number of shares that must be subscribed in order to obtain membership. If the statutes lay down that the majority at general meetings shall consist of members who are natural persons, and if they lay down a subscription requirement for members wishing to take part in the activities of the SCE, they may not make membership conditional on more than one share being subscribed.
-8. When the annual general meeting considers the annual accounts, it shall by resolution establish the amount of the capital at the end of the financial year and the difference in relation to the preceding financial year. On a proposal from the administrative or management organ, the subscribed capital may be increased by the capitalisation of all or part of the reserves available for distribution, following a resolution of the general meeting, in accordance with the quorum and majority requirements that apply to amendment of the statutes. New shares shall be allotted to members in proportion to the shares in the capital that they have held hitherto.
-9. The nominal value of the shares may be increased by conversion of the shares issued. If such an increase requires a supplementary payment from the members under the provisions of the statutes, a resolution on this shall be passed by the general meeting in accordance with the quorum and majority requirements that apply to amendment of the statutes.
-10. The nominal value of the shares may be reduced by subdivision of the shares issued.
-11. In accordance with the statutes, and with the consent of either the general meeting or the management or administrative organ, shares may be transferred or sold to a member or to a person who is admitted as a member.
-12. An SCE may not subscribe, purchase or accept as security its own shares, either directly or through a person acting in his or her own name but on behalf of the SCE. The shares of an SCE may nevertheless be accepted as security in the ordinary transactions of SCEs that are credit institutions.
+1. The subscribed capital of an SCE shall be made up of the members' shares expressed in the national currency. An SCE with its registered office outside the euro area may also express its capital in euro. More than one class of shares may be issued. It may be laid down in the articles of association that different classes of shares shall carry different rights with regard to the distribution of profits. Shares carrying the same rights shall belong to the same class.
+2. The capital may consist only of assets that can be given an economic valuation. Members' shares may not be issued against undertakings to carry out work or supply services.
+3. The shares shall be registered in the holder's name. Shares in the same class shall have the same nominal value. It shall be laid down in the articles of association. Shares may not be issued at a value that is lower than their nominal value.
+4. Shares issued against cash payment shall, on the date they are subscribed, be paid up by at least 25 % of the nominal value. The balance shall be paid within five years, unless a shorter period is laid down in the articles of association.
+5. Shares issued against anything other than cash payment shall be paid in full when they are subscribed.
+6. The legislation on the appointment of experts and the valuation of consideration other than cash that applies to public limited liability companies in the Member State [EEA State] where the registered office of the SCE is situated shall apply correspondingly to the SCE.
+7. The articles of association shall lay down the minimum number of shares that must be subscribed in order to obtain membership. If it is laid down in the articles of association that the majority at general meetings shall be made up of members who are natural persons, and if they lay down a subscription requirement for members who wish to take part in the activities of the SCE, they may not make membership conditional on the subscription of more than one share.
+8. When the annual general meeting considers the annual accounts, it shall by resolution establish the amount of the capital at the end of the financial year and the difference in relation to the preceding financial year. On a proposal from the administrative or management organ, the subscribed capital may be increased through capitalisation of all or part of the reserves available for distribution, following a resolution of the general meeting, in accordance with the quorum and majority requirements that apply to amendment of the articles of association. New shares shall be allotted to members in proportion to the shares in the capital they have held until then.
+9. The nominal value of the shares may be increased through conversion of the shares issued. If such an increase requires an additional payment from the members under the provisions of the articles of association, a resolution on this shall be made by the general meeting in accordance with the quorum and majority requirements that apply to amendment of the articles of association.
+10. The nominal value of the shares may be reduced through division of the shares issued.
+11. In accordance with the articles of association and with the consent of either the general meeting or the management or administrative organ, shares may be transferred or sold to a member or to a person who is admitted as a member.
+12. An SCE may not subscribe for, purchase or accept as security its own shares, either directly or through a person acting in his own name but on behalf of the SCE. The shares of an SCE may nevertheless be accepted as security in ordinary transactions in SCEs that are credit institutions.
 @@ 27 § v22c-a5
-# Statutes
-1. Under this Regulation, "the statutes of the SCE" shall mean both the instrument of incorporation and, if they are laid down in a separate document, the statutes of the SCE.
-2. The founders shall draw up the statutes of the SCE in accordance with the provisions for the formation of cooperatives laid down in the law of the Member State [EEA State] where the SCE has its registered office. The statutes shall be in writing and be signed by the founders.
-3. The law on precautionary supervision that applies to the formation of public limited liability companies in the Member State [EEA State] where the SCE has its registered office shall apply correspondingly to supervision of the formation of the SCE.
-4. The statutes of the SCE shall as a minimum requirement include:
-- the business name of the SCE, with the abbreviation "SCE" before or after it, and where appropriate the words «med begrenset ansvar» ("with limited liability"),
-- a statement of the objects of the undertaking,
-- the names of the natural persons and the business names of the companies that are founders of the SCE, with a statement of their objects and, in the latter case, their registered offices,
-- the address of the SCE's registered office,
+# Articles of association
+1. For the purposes of this Regulation, "the articles of association of the SCE" shall mean both the instrument of incorporation and, if they are laid down in a separate document, the articles of association of the SCE.
+2. The founders shall lay down the articles of association of the SCE in accordance with the provisions on the formation of cooperatives laid down in the legislation of the Member State [EEA State] where the SCE has its registered office. The articles of association shall be in writing and signed by the founders.
+3. The legislation on preventive supervision that applies to the formation of public limited liability companies in the Member State [EEA State] where the SCE has its registered office shall apply correspondingly to supervision of the formation of the SCE.
+4. The articles of association of the SCE shall as a minimum include:
+- the name of the SCE, preceded or followed by the abbreviation "SCE", and where appropriate the words "med begrenset ansvar" (limited),
+- a statement of the object of the undertaking,
+- the names of the natural persons and the names of the companies that are founders of the SCE, with a statement of their objects and, in the latter case, their registered offices,
+- the address of the registered office of the SCE,
 - the conditions and procedures for membership, expulsion and resignation,
-- the rights and obligations of members, where appropriate the different categories of members, and the rights and obligations of the members in each category,
-- the nominal value of the subscribed shares, the amount of the subscribed capital, and a statement that the capital is variable,
-- specific rules on the part of the surplus that is, where appropriate, to be transferred to the reserve fund,
+- the rights and obligations of members, where appropriate the different categories of members and the rights and obligations of members in each category,
+- the nominal value of the subscribed shares, the amount of the subscribed capital, and a statement that the capital may vary,
+- special rules on the part of the profits that is, where appropriate, to be transferred to the legal reserve,
 - the powers and competence of the members of each governing organ,
-- provisions governing the appointment and removal of the members of the governing organs,
+- provisions governing the appointment and removal of members of the governing organs,
 - the rules on majorities and quorum,
 - the duration of the undertaking, if it is limited.
 @@ 28 § v22c-a6
 # Registered office
-The registered office of the SCE shall be situated in the Community [EEA], in the same Member State [EEA State] as the head office. A Member State [EEA State] may in addition impose on SCEs registered in its territory a duty to have the head office and the registered office in the same place.
+The registered office of the SCE shall be situated in the Community [EEA], in the same Member State [EEA State] as the head office. A Member State [EEA State] may in addition impose on SCEs registered in its territory a duty to have their head office and registered office in the same place.
 @@ 29 § v22c-a7
 # Transfer of registered office
-1. The registered office of an SCE may be transferred to another Member State [EEA State] in accordance with nos. 2-16. Such a transfer shall not result in the dissolution of the SCE or in the creation of a new legal person.
-2. The management or administrative organ shall draw up a transfer proposal and publish it in accordance with Article 12, without prejudice to any additional forms of publication laid down by the Member State [EEA State] where the registered office is situated. The proposal shall state the current business name, registered office and registration number of the SCE and shall include:
+1. The registered office of an SCE may be transferred to another Member State [EEA State] in accordance with nos. 2-16. Such a transfer shall not lead to the dissolution of the SCE or to the creation of a new legal person.
+2. The management or administrative organ shall draw up a transfer proposal and publish it in accordance with Article 12, without prejudice to any additional forms of publication laid down by the Member State [EEA State] where the registered office is situated. The proposal shall state the current name, registered office and registration number of the SCE and shall include:
 a. the proposed registered office of the SCE,
-b. the proposed statutes of the SCE, including, where appropriate, the new business name,
+b. the proposed articles of association of the SCE, where appropriate with the new name,
 c. the proposed timetable for the transfer,
 d. the consequences the transfer may have for employee involvement,
 e. any rights laid down for the protection of members, creditors and holders of other rights.
 3. The management or administrative organ shall draw up a report that explains and justifies the legal and economic aspects of the transfer and its consequences for employment, and that explains the consequences of the transfer for the members, the creditors, the employees and holders of other rights.
-4. The SCE's members, creditors and holders of other rights, and any other bodies which under national law may exercise such a right, shall, at least one month before the general meeting that is to decide on the transfer, be entitled to examine the transfer proposal and the report drawn up under no. 3, and on request to obtain copies of these documents free of charge, at the SCE's registered office.
-5. A member who opposed the decision on transfer at the general meeting or at a sectorial or section meeting may give notice of resignation within two months of the decision of the general meeting. Membership shall terminate at the end of the financial year in which the resignation was notified, and the transfer shall not apply in respect of that member. Resignation shall entitle the member to repayment of shares on the conditions laid down in Article 4 no. 4 and Article 16.
-6. No decision to transfer may be taken until two months have passed after the publication of the proposal. Such a decision shall be taken as laid down in Article 62 no. 4.
-7. Before the competent authority issues the certificate mentioned in no. 8, the SCE shall prove that, with regard to claims arising before the publication of the transfer proposal, and the interests of creditors and holders of other rights in respect of the SCE (including the rights of public bodies), it provides adequate protection in accordance with the requirements laid down by the Member State [EEA State] where the SCE has its registered office before the transfer. A Member State [EEA State] may extend the application of the first paragraph to claims that arise, or may arise, before the transfer. The first and second paragraphs are without prejudice to the application to SCEs of the national law of Member States [EEA States] on the satisfaction or securing of payments to public bodies.
-8. In the Member State [EEA State] where the SCE has its registered office, a court, notary or other competent authority shall issue a certificate attesting to the completion of all work on documents and formalities before the transfer.
-9. The new registration may not be effected until the certificate mentioned in no. 8 has been submitted and evidence has been submitted that the formalities required for registration in the State of the new registered office have been completed.
-10. The transfer of the registered office of an SCE and the consequent amendments to the statutes shall take effect on the date on which the SCE is registered, in accordance with Article 11 no. 1, in the register for the new registered office.
-11. When the new registration of the SCE has been effected, the register for the new registration shall notify the register for the old registration. The old registration shall be deleted when this notification is received, but not before.
+4. The members and creditors of the SCE and holders of other rights, and any other bodies that under national legislation may exercise such a right, shall, at least one month before the general meeting that is to consider the transfer, have the right to examine the transfer proposal and the report drawn up under no. 3, and on request to obtain copies of these documents free of charge, at the registered office of the SCE.
+5. A member who opposed the decision to transfer at the general meeting or at a sectorial or section meeting may give notice of resignation within two months of the decision at the general meeting. Membership shall end at the close of the financial year in which the resignation was notified, and the transfer shall not apply in respect of that member. The resignation shall entitle the member to repayment of shares on the conditions laid down in Article 4 no. 4 and Article 16.
+6. No decision to transfer may be made until two months have passed after publication of the proposal. Such a decision shall be made as laid down in Article 62 no. 4.
+7. Before the competent authority issues the certificate mentioned in no. 8, the SCE shall prove that, with regard to claims arising before the publication of the transfer proposal, and the interests of creditors and holders of other rights in respect of the SCE (including the rights of public bodies), it provides adequate protection in accordance with the requirements laid down by the Member State [EEA State] where the SCE has its registered office before the transfer. A Member State [EEA State] may extend the application of the first paragraph to claims that arise, or that may arise, before the transfer. The first and second paragraphs do not affect the application to SCEs of the national legislation of Member States [EEA States] on the satisfaction or securing of payments to public bodies.
+8. In the Member State [EEA State] where the SCE has its registered office, a court, a notary public or another competent authority shall issue a certificate confirming the completion of all work on documents and formalities before the transfer.
+9. The new registration may not be made until the certificate mentioned in no. 8 has been presented and evidence has been presented that the formalities required for registration in the State of the new registered office have been completed.
+10. The transfer of the registered office of an SCE and the consequent amendments to the articles of association shall enter into force on the date when the SCE is registered, in accordance with Article 11 no. 1, in the register for the new registered office.
+11. When the new registration of the SCE has been completed, the register for the new registration shall notify the register for the old registration. The old registration shall be deleted when that notification is received, but not before.
 12. The new registration and the deletion of the old registration shall be published in the Member States [EEA States] concerned in accordance with Article 12.
-13. After the new registration of an SCE has been published, the new registered office may be relied on as against third parties. As long as the deletion of the SCE's registration from the register for the previous registered office has not been published, third parties may nevertheless continue to rely on the previous registered office, unless the SCE proves that such third parties were aware of the new registered office.
-14. The law of a Member State [EEA State] may provide that, with regard to SCEs registered in that Member State [EEA State], the transfer of a registered office that would result in a change of the law applicable shall not take effect if the competent authority in that Member State [EEA State] opposes the transfer within the two-month period mentioned in no. 6. Such opposition may be based only on grounds of public interest. Where an SCE is subject to supervision by a national financial supervisory authority in accordance with Community directives, the right to oppose the transfer of the registered office applies to this authority as well. It shall be possible to bring opposition before a judicial authority for review.
-15. An SCE may not transfer its registered office if proceedings for winding-up, including voluntary winding-up, dissolution, insolvency or suspension of payments or other similar proceedings have been brought against it.
-16. An SCE that has transferred its registered office to another Member State [EEA State] shall, with regard to any dispute arising before the transfer as laid down in no. 10, be considered as having its registered office in the Member State [EEA State] where the SCE was registered before the transfer, even if the SCE is sued after the transfer.
+13. After the new registration of an SCE has been published, the new registered office may be relied on against third parties. As long as the deletion of the registration of the SCE from the register for the previous registered office has not been published, third parties may nevertheless continue to rely on the previous registered office, unless the SCE proves that such third parties were aware of the new registered office.
+14. The legislation of a Member State [EEA State] may lay down that, with regard to SCEs registered in that Member State [EEA State], a transfer of a registered office that would lead to a change in the applicable legislation shall not take effect if the competent authority in that Member State [EEA State] opposes the transfer within the two-month period mentioned in no. 6. Such opposition may be based only on grounds of public interest. When an SCE is subject to supervision by a national financial supervisory authority in accordance with Community directives, the right to oppose the transfer of the registered office also applies to that authority. It shall be possible to bring opposition before a judicial authority.
+15. An SCE may not transfer its registered office if proceedings for winding-up, including voluntary winding-up, dissolution, insolvency or suspension of payments or other similar proceedings have been opened against it.
+16. An SCE that has transferred its registered office to another Member State [EEA State] shall, with regard to any dispute arising before the transfer as laid down in no. 10, be regarded as having its registered office in the Member State [EEA State] where the SCE was registered before the transfer, even if the SCE is sued after the transfer.
 @@ 30 § v22c-a8
-# Law applicable
+# Applicable legislation
 1. An SCE shall be governed:
 a. by this Regulation,
-b. where expressly authorised by this Regulation, by the provisions of the statutes of the undertaking,
-c. in the case of matters not regulated by this Regulation, or where a matter is partly regulated by it, for the aspects not covered by it, by:
-i. the statutory provisions adopted by the Member States [EEA States] in implementation of Community measures relating specifically to SCEs,
-ii. the provisions of the law of the Member States [EEA States] that would apply to a cooperative formed in accordance with the law of the Member State [EEA State] where the SCE has its registered office,
-iii. the provisions of its statutes, in the same way as for a cooperative formed in accordance with the law of the Member State [EEA State] where the SCE has its registered office.
-2. If national law contains specific rules and/or restrictions related to the type of activity an SCE carries on, or forms of control carried out by a supervisory authority, that law shall apply in full to the SCE.
+b. where expressly permitted under this Regulation, by the provisions of the articles of association of the undertaking,
+c. in the case of matters not governed by this Regulation, or where a matter is partly governed by it, for the aspects not covered by it, by:
+i. the statutory provisions adopted by the Member States [EEA States] in implementation of Community measures specifically concerning SCEs,
+ii. the provisions of the legislation of the Member States [EEA States] that would apply to a cooperative formed in accordance with the legislation of the Member State [EEA State] where the SCE has its registered office,
+iii. the provisions of its articles of association, in the same way as for a cooperative formed in accordance with the legislation of the Member State [EEA State] where the SCE has its registered office.
+2. If national legislation contains special rules and/or restrictions connected with the type of activity an SCE carries on, or a form of control carried out by a supervisory authority, that legislation shall apply in full to the SCE.
 @@ 31 § v22c-a9
 # Principle of equal treatment
-Subject to this Regulation, an SCE shall be treated in every Member State [EEA State] as a cooperative formed under the law of the Member State [EEA State] where it has its registered office.
+Subject to this Regulation, an SCE shall in each Member State [EEA State] be treated as a cooperative formed under the legislation of the Member State [EEA State] where it has its registered office.
 @@ 32 § v22c-a10
 # Particulars to be stated in the documents
-1. The law applicable to public limited liability companies in the Member State [EEA State] where the SCE has its registered office, and which regulates the content of letters and documents sent to third parties, shall apply correspondingly to the SCE concerned. The business name of the SCE shall have the abbreviation "SCE" before or after it, and where appropriate the words «med begrenset ansvar» ("with limited liability").
-2. Only SCEs may have the abbreviation "SCE" before or after their business name in order to establish their legal form.
-3. Companies and other legal bodies that are registered in a Member State [EEA State] before the date of the entry into force of this Regulation, and that have business names in which the abbreviation "SCE" appears, shall nevertheless not be required to change their business names.
+1. The legislation in force for public limited liability companies in the Member State [EEA State] where the SCE has its registered office, and which governs the content of letters and documents sent to third parties, shall apply correspondingly to the SCE concerned. The name of the SCE shall be preceded or followed by the abbreviation "SCE", and where appropriate the words "med begrenset ansvar" (limited).
+2. Only SCEs may have the abbreviation "SCE" before or after their name in order to establish their legal form.
+3. Companies and other legal persons that are registered in a Member State [EEA State] before the date of commencement of this Regulation, and that have names in which the abbreviation "SCE" appears, shall nevertheless not be required to change their name.
 @@ 33 § v22c-a11
-# Duty of registration and disclosure
-1. Every SCE shall be registered in the Member State [EEA State] where it has its registered office, in a register designated by the law of that Member State [EEA State] in accordance with the law applicable to public limited liability companies.
-2. An SCE may be registered only if an agreement has been concluded on arrangements for employee involvement under Article 4 of Directive 2003/72/EC, or a decision has been taken under Article 3 no. 6 of the Directive, or the period for negotiations under Article 5 of the Directive has expired without an agreement having been concluded.
-3. In order for an SCE to be registered in a Member State [EEA State] that has made use of the option mentioned in Article 7 no. 3 of Directive 2003/72/EC, either an agreement under Article 4 of the Directive must have been concluded on arrangements for employee involvement, including participation, or none of the participating cooperatives must have been governed by participation rules before the registration of the SCE.
-4. The statutes of the SCE must not conflict at any time with the arrangements laid down for employee involvement. If new such arrangements laid down under Directive 2003/72/EC conflict with existing statutes, the statutes shall be amended to the extent necessary. In this case a Member State [EEA State] may provide that the management or administrative organ of the SCE shall be entitled to make the amendments to the statutes without any further decision from the general meeting.
-5. The law applicable to public limited liability companies in the Member State [EEA State] where the SCE has its registered office, with regard to disclosure requirements for documents and other particulars, shall apply correspondingly to the SCE concerned.
+# Registration and disclosure requirements
+1. Every SCE shall be registered in the Member State [EEA State] where it has its registered office, in a register specified in the legislation of that Member State [EEA State] in accordance with the legislation on public limited liability companies.
+2. An SCE may be registered only if an agreement on arrangements for employee involvement has been concluded under Article 4 of Directive 2003/72/EC, or a decision has been made under Article 3 no. 6 of the Directive, or the period for negotiations under Article 5 of the Directive has expired without an agreement having been concluded.
+3. For an SCE to be able to be registered in a Member State [EEA State] that has made use of the option mentioned in Article 7 no. 3 of Directive 2003/72/EC, either an agreement must have been concluded under Article 4 of the Directive on arrangements for employee involvement, including participation, or none of the participating cooperatives must have been governed by participation rules before the registration of the SCE.
+4. The articles of association of the SCE must not at any time conflict with the arrangements laid down for employee involvement. If new such arrangements laid down under Directive 2003/72/EC conflict with existing articles of association, the articles of association shall be amended to the extent necessary. In that case a Member State [EEA State] may lay down that the management or administrative organ of the SCE shall have the right to make the amendments to the articles of association without any further decision by the general meeting.
+5. The legislation in force on public limited liability companies in the Member State [EEA State] where the SCE has its registered office, as regards disclosure requirements for documents and other particulars, shall apply correspondingly to the SCE concerned.
 @@ 34 § v22c-a12
 # Publication of documents in the Member States [EEA States]
-1. Publication of the documents and particulars concerning an SCE that shall be published under this Regulation shall be effected in the manner laid down in the law on public limited liability companies of the Member State [EEA State] where the SCE has its registered office.
-2. The national provisions adopted under Directive 89/666/EEC shall apply to branches of an SCE established in a Member State [EEA State] other than that in which the registered office is situated. The Member States [EEA States] may nevertheless lay down exceptions from the national provisions implementing the said Directive in order to take account of the specific character of cooperatives.
+1. Publication of the documents and particulars concerning an SCE that are to be published under this Regulation shall take place in the manner laid down in the legislation on public limited liability companies in the Member State [EEA State] where the SCE has its registered office.
+2. The national provisions adopted under Directive 89/666/EEC apply to branches of an SCE that are established in a Member State [EEA State] other than the one where the registered office is situated. The Member States [EEA States] may nevertheless lay down exceptions from the national provisions implementing that Directive to take account of the special nature of cooperatives.
 @@ 35 § v22c-a13
 # Publication in the Official Journal of the European Union
-1. Notice of the registration of an SCE and of the deletion of such registration shall be published for information purposes in the Official Journal of the European Union after publication in accordance with Article 12. This notice shall contain the SCE's business name, number and date and place of registration, the date and place of publication and the title of the publication, the SCE's registered office and its sector of activity.
-2. If the registered office of an SCE is transferred in accordance with Article 7, a notice shall be published with the particulars laid down in no. 1, together with the particulars relating to the new registration.
+1. Notice of the registration of an SCE and of the deletion of such registration shall be published for information in the Official Journal of the European Union after publication in accordance with Article 12. That notice shall contain the name, number and date and place of registration of the SCE, the date and place of publication and the title of the publication, the registered office of the SCE and its sector of activity.
+2. If the registered office of an SCE is transferred in accordance with Article 7, a notice shall be published with the particulars laid down in no. 1, together with the particulars concerning the new registration.
 3. The particulars mentioned in no. 1 shall be forwarded to the Office for Official Publications of the European Communities within one month of the publication mentioned in Article 12 no. 1.
 @@ 36 § v22c-a14
 # Acquisition of membership
-1. Without prejudice to Article 33 no. 1 letter b), the acquisition of membership of an SCE shall be approved by the management or administrative organ. Candidates who are refused membership may appeal to the general meeting held after the application for membership was made. If it is permitted by the law of the Member State [EEA State] where the SCE has its registered office, the statutes may lay down that persons who do not intend to use or produce the SCE's goods and services may be admitted as investor members (non-users). The acquisition of this type of membership is subject to approval by the general meeting or another organ to which the general meeting delegates authority to give approval, or under the statutes. Members that are legal bodies shall be regarded as users by virtue of the fact that they represent their own members, provided that those of their members who are natural persons are users. Unless otherwise laid down in the statutes, membership of an SCE may be acquired by natural persons or legal bodies.
-2. The statutes may make admission subject to other conditions, in particular:
+1. Without prejudice to Article 33 no. 1 letter b), the acquisition of membership of an SCE shall be approved by the management or administrative organ. Candidates who are refused membership may appeal to the general meeting held after the application for membership was made. If this is permitted by the legislation of the Member State [EEA State] where the SCE has its registered office, it may be laid down in the articles of association that persons who do not intend to use or produce the goods and services of the SCE may be admitted as investor members (non-users). The acquisition of this kind of membership is conditional on approval by the general meeting or another organ to which the general meeting delegates authority to give approval, or under the articles of association. Members who are legal persons shall be regarded as users by virtue of the fact that they represent their own members, provided that those of their members who are natural persons are users. Unless otherwise laid down in the articles of association, membership of an SCE may be acquired by natural persons or legal persons.
+2. The articles of association may make admission subject to other conditions, in particular:
 - subscription of a certain minimum capital,
-- conditions related to the objects of the SCE.
-3. Where laid down in the statutes, the members may be requested to make further capital contributions.
-4. An alphabetical register of all members shall be kept at the SCE's registered office, with the members' addresses, the number of shares they hold and, where appropriate, the class of shares. Any party with a direct legitimate interest may on request be given access to the register, and may obtain a copy of the whole register or parts of it at a price that does not exceed the related administrative costs.
+- conditions connected with the object of the SCE.
+3. Where laid down in the articles of association, the members may be asked for further capital contributions.
+4. An alphabetical register of all members shall be kept at the registered office of the SCE, with the members' addresses, the number of shares they hold and, where appropriate, the class of shares. Any party with a direct legitimate interest may on request have access to the register, and may obtain a copy of the whole register or parts of it at a price that does not exceed the associated administrative costs.
 5. All transactions that affect the manner in which the capital is subscribed or allotted, or increased or reduced, shall be entered in the register of members mentioned in no. 4 no later than one month after the change.
-6. The transactions mentioned in no. 5 shall not take effect with respect to the SCE or third parties with a direct legitimate interest until they have been entered in the register mentioned in no. 4.
+6. The transactions mentioned in no. 5 shall not take effect for the SCE or third parties with a direct legitimate interest until they have been entered in the register mentioned in no. 4.
 7. Members shall on request be given a written statement confirming that the change has been registered.
 @@ 37 § v22c-a15
-# Termination of membership
-1. Membership shall terminate:
+# Loss of membership
+1. Membership shall end:
 - on resignation,
-- on expulsion, if the member commits a serious breach of his/her obligations or acts contrary to the interests of the SCE,
-- if the statutes permit it, on the transfer of all shares held by a member or a natural person or a legal body that has become a member,
+- on expulsion, if the member is guilty of a serious breach of his/her obligations or acts contrary to the interests of the SCE,
+- if permitted by the articles of association, on transfer of all shares held by a member or a natural person or legal person who has become a member,
 - on dissolution, if the member is not a natural person,
 - on bankruptcy,
 - on death,
-- where appropriate, in other situations laid down in the statutes or in the law on cooperatives of the Member State [EEA State] where the SCE has its registered office.
-2. A minority member who opposed an amendment to the statutes at the general meeting at which:
-i. new obligations with regard to payment or other services were introduced, or
+- where appropriate, in other situations laid down in the articles of association or the legislation on cooperatives in the Member State [EEA State] where the SCE has its registered office.
+2. A minority member who opposed an amendment of the articles of association at the general meeting by which:
+i. new obligations were introduced with regard to payment or other services, or
 ii. existing obligations for the members were substantially extended, or
-iii. the period of notice for resignation from the SCE was extended to more than five years,
-may give notice of resignation within two months of the decision of the general meeting. Membership shall terminate at the end of the current financial year in the cases mentioned in the first paragraph nos. i) and ii), and at the end of the period of notice that applied before the statutes were amended, in the case mentioned in no. iii). The amendment to the statutes shall not apply in respect of that member. Resignation shall entitle the member to repayment of shares on the conditions laid down in Article 3 no. 4 and Article 16.
-3. The decision to expel a member shall be taken by the administrative or management organ, after the member has been given an opportunity to be heard. The member may appeal against such a decision to the general meeting.
+iii. the period for notice of resignation from the SCE was extended to more than five years,
+may give notice of resignation within two months of the decision at the general meeting. Membership shall end at the close of the current financial year in the cases mentioned in the first paragraph nos. i) and ii), and at the expiry of the period of notice that applied before the articles of association were amended, in the case mentioned in no. iii). The amendment of the articles of association shall not apply to that member. The resignation shall entitle the member to repayment of shares on the conditions laid down in Article 3 no. 4 and Article 16.
+3. The decision to expel a member shall be made by the administrative or management organ, after the member has been given an opportunity to be heard. The member may appeal against such a decision to the general meeting.
 @@ 38 § v22c-a16
-# Financial entitlements of members in the event of resignation or expulsion
-1. Except where shares are transferred, and subject to Article 3, termination of membership shall entitle the member to repayment of his/her part of the subscribed capital, reduced in proportion to any losses charged against the SCE's capital.
-2. The amounts deducted under no. 1 shall be calculated by reference to the balance sheet for the financial year in which the entitlement to repayment arose.
-3. The statutes shall lay down procedures and conditions for exercising the right to resign and lay down the time limit for repayment, which may not exceed three years. In no case shall the SCE be obliged to make the repayment less than six months after approval of the balance sheet drawn up after termination of membership.
-4. Nos. 1, 2 and 3 shall also apply where only part of a member's shares is to be repaid.
+# Financial rights of members on resignation or expulsion
+1. Except where shares are transferred, and subject to Article 3, the ending of membership shall entitle the member to repayment of his/her share of the subscribed capital, reduced in proportion to any losses charged against the capital of the SCE.
+2. The amounts deducted under no. 1 shall be calculated on the basis of the balance sheet for the financial year in which the right to repayment arose.
+3. The articles of association shall lay down procedures and conditions for exercising the right to resign and lay down the time limit for repayment, which may not exceed three years. In no case shall the SCE be obliged to make the repayment less than six months after approval of the balance sheet drawn up after the ending of membership.
+4. Nos. 1, 2 and 3 also apply where only part of a member's shares is to be repaid.
 @@ 39 § v22c-a17
-# Law applicable to formation
-1. Subject to the provisions of this Regulation, the formation of an SCE shall be governed by the law applicable to cooperatives in the Member State [EEA State] where the SCE establishes its registered office.
+# Legislation applicable on formation
+1. Subject to the provisions of this Regulation, the formation of an SCE shall be governed by the legislation that applies to cooperatives in the Member State [EEA State] where the SCE establishes its registered office.
 2. The registration of an SCE shall be published in accordance with Article 12.
 @@ 40 § v22c-a18
 # Acquisition of legal personality
-1. An SCE shall acquire legal personality on the day it is registered in the Member State [EEA State] where it has its registered office, in the register designated by the State concerned in accordance with Article 11 no. 1.
-2. If acts have been performed in the name of an SCE before registration in accordance with Article 11 and the SCE does not, after registration, assume the obligations arising from such acts, the natural persons, companies or other legal bodies that performed the acts shall be jointly and severally liable for them, without limitation, unless there is an agreement to the contrary.
+1. An SCE shall acquire legal personality on the day it is registered in the Member State [EEA State] where it has its registered office, in the register designated by that State in accordance with Article 11 no. 1.
+2. If acts have been performed in the name of an SCE before registration in accordance with Article 11 and the SCE does not after registration assume the obligations arising from such acts, the natural persons, companies or other legal persons that performed the acts shall be jointly and severally liable for them, without limit, unless otherwise agreed.
 @@ 41 § v22c-a19
 # Procedures for formation by merger
-An SCE may be formed by means of a merger carried out in accordance with:
+An SCE may be formed through a merger carried out in accordance with:
 - the procedure for merger by acquisition,
 - the procedure for merger by the formation of a new legal person.
-In the case of a merger by acquisition, the acquiring cooperative shall take the form of an SCE simultaneously with the merger. In the case of a merger by the formation of a new legal body, the latter shall take the form of an SCE.
+In the case of a merger by acquisition, the acquiring cooperative shall take the form of an SCE at the same time as the merger. In the case of a merger by the formation of a new legal person, the latter shall take the form of an SCE.
 @@ 42 § v22c-a20
-# Law applicable to merger
-For matters not covered by this Section or, where a matter is partly covered by it, for the aspects not covered, each cooperative participating in the formation of an SCE by merger shall be governed by the provisions of internal law of the Member State [EEA State] to which it is subject that apply to mergers of cooperatives and, failing such provisions, the provisions applicable to internal mergers of public limited liability companies in accordance with the law of that State.
+# Legislation applicable to mergers
+For matters not covered by this section or, if a matter is partly covered by it, for the aspects not covered, each cooperative taking part in the formation of an SCE by merger shall be governed by the provisions of national law, in the Member State [EEA State] to which it is subject, that apply to mergers of cooperatives and, in the absence of such provisions, the provisions on internal mergers of public limited liability companies in accordance with the legislation of that State.
 @@ 43 § v22c-a21
 # Grounds for opposition to a merger
-The law of a Member State [EEA State] may provide that a cooperative governed by the law of that Member State [EEA State] may not participate in the formation of an SCE by merger if the competent authority in that Member State [EEA State] opposes it before the issue of the certificate mentioned in Article 29 no. 2.
-Such opposition may be based only on grounds of public interest. It shall be possible to bring opposition before a judicial authority for review.
+The legislation of a Member State [EEA State] may lay down that a cooperative governed by the legislation of that Member State [EEA State] may not take part in the formation of an SCE by merger if the competent authority in that Member State [EEA State] opposes it before the issue of the certificate mentioned in Article 29 no. 2.
+Such opposition may be based only on grounds of public interest. It shall be possible to bring opposition before a judicial authority.
 @@ 44 § v22c-a22
 # Conditions for merger
 1. The management or administrative organ of merging cooperatives shall draw up draft terms of merger. The draft terms of merger shall contain the following particulars:
-a. the business name and registered office of each of the merging cooperatives, and the business name and registered office proposed for the SCE,
-b. the share-exchange ratio of the subscribed capital and the amount of any cash payment. If there are no shares, a precise division of the assets and their equivalent value in shares,
-c. detailed rules for the allotment of shares in the SCE,
-d. the date from which the shares in the SCE entitle the holder to share in profits, and all special conditions attached to that entitlement,
-e. the date from which the transactions of the merging cooperatives shall be treated for accounting purposes as being carried out on behalf of the SCE,
-f. the special conditions or advantages attached to debentures or securities other than shares which under Article 66 do not confer a right to membership,
-g. the rights the SCE confers on holders of shares with special rights and on holders of securities other than shares, or the measures proposed concerning them,
+a. the name and registered office of each of the merging cooperatives, and the name and registered office proposed for the SCE,
+b. the exchange ratio for the shares of the subscribed capital and the amount of any cash payment. If there are no shares, a precise division of the assets and the corresponding value in shares,
+c. the detailed rules for the allotment of shares in the SCE,
+d. the date from which the shares in the SCE entitle the holder to share in the profits, and all special conditions connected with that right,
+e. the date from which the transactions of the merging cooperatives shall for accounting purposes be regarded as carried out for the account of the SCE,
+f. the special conditions or advantages attached to bonds or other securities than shares which under Article 66 do not confer a right to membership,
+g. the rights that the SCE confers on holders of shares with special rights and holders of securities other than shares, or the measures proposed in respect of them,
 h. the forms of protection of the rights of creditors of the merging cooperatives,
-i. any special advantage granted to the experts who examine the draft terms of merger or to the members of the administrative, management, supervisory or controlling organs of the merging cooperatives,
-j. the statutes of the SCE,
+i. any special advantage granted to the experts who examine the draft terms of merger or to members of the administrative, management, supervisory or controlling organs of the merging cooperatives,
+j. the articles of association of the SCE,
 k. information on the procedures used when arrangements for employee involvement are determined under Directive 2003/72/EC.
 2. The merging cooperatives may add further items to the draft terms of merger.
-3. The law applicable to the draft terms of merger of public limited liability companies shall apply correspondingly to the cross-border merger of cooperatives for the purpose of creating an SCE.
+3. The legislation that applies to the draft terms of merger of public limited liability companies applies correspondingly to cross-border mergers of cooperatives for the purpose of creating an SCE.
 @@ 45 § v22c-a23
-# Explanation of and justification for the draft terms of merger
-The administrative or management organs of each merging cooperative shall draw up a detailed written report that explains and justifies the draft terms of merger from a legal and economic point of view, in particular the share-exchange ratio. The report shall also indicate any special valuation difficulties.
+# Explanation of and grounds for the draft terms of merger
+The administrative or management organs of each merging cooperative shall draw up a detailed written report that explains and justifies the draft terms of merger from a legal and economic point of view, in particular the exchange ratio of the shares. The report shall also state any special difficulties in the valuation.
 @@ 46 § v22c-a24
-# Publication
-1. The law applicable to public limited liability companies on disclosure requirements for draft terms of merger shall apply correspondingly to each merging cooperative, subject to further requirements laid down by the Member State [EEA State] to which the cooperative in question is subject.
-2. Publication of the draft terms of merger in the national gazette shall nevertheless include the following particulars for each of the merging cooperatives:
-a. the form, business name and registered office of each merging cooperative,
-b. the address of the place or register in which the statutes and all other documents and particulars are filed for each merging cooperative, and the registration number in the register,
-c. an indication of the detailed rules for the exercise of the rights of the creditors of the cooperative in question, laid down in accordance with Article 28, and the address at which complete information on these rules may be obtained free of charge,
-d. an indication of the detailed rules for the exercise of the rights of the members of the cooperative in question, laid down in accordance with Article 28, and the address at which complete information on these rules may be obtained free of charge,
+# Publicity
+1. The legislation that applies to public limited liability companies on disclosure requirements for draft terms of merger applies correspondingly to each merging cooperative, subject to further requirements laid down by the Member State [EEA State] to which the cooperative concerned is subject.
+2. Publication of the draft terms of merger in the national gazette shall nevertheless contain the following particulars for each of the merging cooperatives:
+a. the form, name and registered office of each merging cooperative,
+b. the address of the place or register where the articles of association and all other documents and particulars are deposited for each merging cooperative, and the registration number in the register,
+c. a statement of the detailed rules for the exercise of the rights of the creditors of the cooperative concerned, laid down in accordance with Article 28, and the address where full information on these rules may be obtained free of charge,
+d. a statement of the detailed rules for the exercise of the rights of the members of the cooperative concerned, laid down in accordance with Article 28, and the address where full information on these rules may be obtained free of charge,
 e. the proposed name and registered office of the SCE,
 f. the conditions for determining the date on which the merger takes effect under Article 31.
 @@ 47 § v22c-a25
 # Disclosure requirements
-1. Every member shall be entitled, at least one month before the general meeting that is to decide on the merger, to inspect the following documents at the registered office:
+1. Every member shall have the right, at least one month before the general meeting that is to consider the merger, to examine the following documents at the registered office:
 a. the draft terms of merger mentioned in Article 22,
 b. the annual accounts and annual reports of the merging cooperatives for the three preceding financial years,
-c. an accounting statement drawn up in accordance with the provisions applicable to internal mergers of public limited liability companies, to the extent that such a statement is required by those provisions,
-d. the experts' report on the value of shares to be distributed in exchange for the assets of the merging cooperatives, or the share-exchange ratio as laid down in Article 26,
+c. an accounting statement drawn up in accordance with the provisions on internal mergers of public limited liability companies, to the extent that such a statement is required by those provisions,
+d. the experts' report on the value of shares to be distributed in exchange for the assets of the merging cooperatives, or the exchange ratio of the shares as laid down in Article 26,
 e. the report from the administrative or management organs as laid down in Article 23.
 2. Any member may on request and free of charge obtain a full copy or, if he/she so wishes, an extract of the documents mentioned in no. 1.
 @@ 48 § v22c-a26
-# Report of independent experts
-1. For each merging cooperative, one or more independent experts appointed by that cooperative in accordance with the provisions of Article 4 no. 6 shall examine the draft terms of merger and draw up a written report for the members.
-2. A single report for all merging cooperatives may be drawn up where this is permitted under the law of the Member States [EEA States] to which the cooperatives are subject.
-3. With regard to the rights and obligations of the experts, the law applicable to mergers of public limited liability companies shall apply correspondingly to the merger of cooperatives.
+# Report by independent experts
+1. For each merging cooperative, one or more independent experts appointed by that cooperative in accordance with the provisions of Article 4 no. 6 shall examine the draft terms of merger and draw up a written report to the members.
+2. A single report for all merging cooperatives may be drawn up where this is permitted under the legislation of the Member States [EEA States] to which the cooperatives are subject.
+3. As regards the rights and obligations of experts, the legislation that applies to mergers of public limited liability companies applies correspondingly to mergers of cooperatives.
 @@ 49 § v22c-a27
 # Approval of the draft terms of merger
 1. The general meeting of each of the merging cooperatives shall approve the draft terms of merger.
-2. Employee involvement in the SCE shall be determined under Directive 2003/72/EC. The general meeting of each of the merging cooperatives may make registration of the SCE conditional on the general meeting expressly approving the arrangements so determined.
+2. Employee involvement in the SCE shall be determined under Directive 2003/72/EC. The general meeting of each of the merging cooperatives may make registration of the SCE conditional on the general meeting expressly approving the arrangements determined in this way.
 @@ 50 § v22c-a28
-# Law applicable to formation by merger
-1. The law of the Member State [EEA State] governing each merging cooperative shall apply as in the case of a merger of public limited liability companies, taking into account the cross-border nature of the merger, with regard to the protection of the interests of:
+# Legislation applicable on formation by merger
+1. The legislation of the Member State [EEA State] governing each merging cooperative applies as in the case of a merger of public limited liability companies, taking into account the cross-border nature of the merger, as regards protection of the interests of:
 - the creditors of the merging cooperatives,
-- holders of bonds in the merging cooperatives.
-2. A Member State [EEA State] may, with regard to the merging cooperatives governed by its law, adopt provisions designed to ensure appropriate protection for members who have opposed the merger.
+- bondholders of the merging cooperatives.
+2. A Member State [EEA State] may, with regard to the merging cooperatives governed by its legislation, adopt provisions with a view to ensuring appropriate protection for members who have opposed the merger.
 @@ 51 § v22c-a29
 # Scrutiny of the merger procedure
-1. The legality of a merger shall, as regards the part of the procedure concerning each merging cooperative, be scrutinised in accordance with the law on mergers of cooperatives of the Member State [EEA State] to which the merging cooperative is subject and, failing such law, the provisions applicable to internal mergers of public limited liability companies under the law of that State.
-2. In each Member State [EEA State] concerned, a court, notary or other competent authority shall issue a certificate attesting that the documents and formalities that precede the merger have been completed.
-3. If the law of a Member State [EEA State] to which a merging cooperative is subject lays down a procedure to analyse and amend the share-exchange ratio, or a procedure to compensate minority members, without preventing the registration of the merger, such procedures shall apply only if the other merging cooperatives situated in Member States [EEA States] that do not lay down such a procedure, when approving the draft terms of merger in accordance with Article 27 no. 1, expressly accept the possibility for the members of that merging cooperative to have recourse to such a procedure. In such cases, a court, notary or other competent authority may issue the certificate mentioned in no. 2 even if such a procedure has been commenced. The certificate must nevertheless state that the procedure has not been concluded. The decision taken at the conclusion of the procedure shall be binding on the acquiring cooperative and all its members.
+1. The legality of a merger shall, as regards the part of the procedure concerning each merging cooperative, be scrutinised in accordance with the legislation on mergers of cooperatives of the Member State [EEA State] to which the merging cooperative is subject and, in the absence of such legislation, the provisions on internal mergers of public limited liability companies under the legislation of that State.
+2. In each Member State [EEA State] concerned, a court, a notary public or another competent authority shall issue a certificate confirming that the documents and formalities preceding the merger have been completed.
+3. If the legislation of a Member State [EEA State] to which a merging cooperative is subject lays down a procedure for analysing and altering the exchange ratio of the shares, or a procedure for compensating minority members, without preventing registration of the merger, such procedures shall be used only if the other merging cooperatives situated in Member States [EEA States] that do not lay down such a procedure, when they approve the draft terms of merger in accordance with Article 27 no. 1, expressly accept the possibility that the members of that merging cooperative have recourse to such a procedure. In such cases a court, a notary public or another competent authority may issue the certificate mentioned in no. 2 even if such a procedure has been commenced. The certificate must nevertheless state that the procedure has not been concluded. The decision made at the conclusion of the procedure shall be binding on the acquiring cooperative and all its members.
 @@ 52 § v22c-a30
 # Scrutiny of the legality of the merger
-1. The legality of a merger shall, as regards the part of the procedure concerning the completion of the merger and the formation of the SCE, be scrutinised by a court, notary or other competent authority in the Member State [EEA State] of the SCE's future registered office that may scrutinise this aspect of the legality of mergers of cooperatives and, failing such provisions, of public limited liability companies.
-2. For this purpose, each merging cooperative shall forward to the competent authority the certificate mentioned in Article 29 no. 2 within six months of its issue, together with a copy of the draft terms of merger approved by that cooperative.
+1. The legality of a merger shall, as regards the part of the procedure concerning the completion of the merger and the formation of the SCE, be scrutinised by a court, a notary public or another competent authority in the Member State [EEA State] of the future registered office of the SCE that may scrutinise this aspect of the legality of mergers of cooperatives and, in the absence of such provisions, of public limited liability companies.
+2. For this purpose each merging cooperative shall forward the certificate mentioned in Article 29 no. 2 to the competent authority within six months of its issue, together with a copy of the draft terms of merger approved by that cooperative.
 3. The authority mentioned in no. 1 shall in particular ensure that the merging cooperatives have approved the draft terms of merger on the same terms and that arrangements for employee involvement have been determined under Directive 2003/72/EC.
-4. This authority shall also satisfy itself that the SCE has been formed in accordance with the requirements of the law of the Member State [EEA State] where it has its registered office.
+4. That authority shall also satisfy itself that the SCE has been formed in accordance with the requirements of the legislation of the Member State [EEA State] where it has its registered office.
 @@ 53 § v22c-a31
 # Registration of merger
-1. A merger and the simultaneous formation of an SCE shall take effect on the date on which the SCE is registered in accordance with Article 11 no. 1.
+1. A merger and the simultaneous formation of an SCE take effect on the date when the SCE is registered in accordance with Article 11 no. 1.
 2. The SCE may not be registered until all the formalities laid down in Articles 29 and 30 have been completed.
 @@ 54 § v22c-a32
 # Publication
-For each of the merging cooperatives, the completion of the merger shall be published as laid down in the law of the Member State [EEA State] concerned in accordance with the law applicable to mergers of public limited liability companies.
+For each of the merging cooperatives, the completion of the merger shall be published as laid down in the legislation of the Member State [EEA State] concerned in accordance with the legislation on mergers of public limited liability companies.

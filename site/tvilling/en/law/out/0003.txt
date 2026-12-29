@@ -149,7 +149,7 @@ If the original marking decision was determined on the basis of both a written a
 # Diplomas and other documentation of results
 Universities and university colleges shall issue diplomas for degrees obtained and other completed education.
 An institution may issue a diploma only if at least 60 of the credits that are to form part of the basis for the diploma have been taken at the institution. The Ministry may issue regulations on exceptions from the requirement of at least 60 credits.
-It shall be stated in the diploma if the education has been provided in cooperation with other institutions, cf. § 3-8 second paragraph.
+It shall be stated in the diploma whether the education has been provided in cooperation with other institutions, cf. § 3-8 second paragraph.
 The institutions shall, together with the diploma, issue a diploma supplement that describes the individual's qualifications in more detail for use in the recognition of the qualifications abroad.
 The institutions shall on request provide documentation of results to students who have not completed the education.
 For persons who have not been admitted as students to the relevant programme of study, the institution shall state on the diploma or in other documentation of the result whether the knowledge and skills have been tested in a different manner than for students who have been admitted to the programme of study.
@@ -188,10 +188,10 @@ If an examination or a compulsory activity is annulled, the student shall return
 If the diploma may form the basis for authorisation for professional practice, the institution shall notify the proper authority of the annulment.
 @@ 35 § 12-5
 # Disruptive conduct
-Universities and university colleges may with immediate effect expel a student who disrupts the teaching or the work of fellow students.
-If a student acts in a manner that is grossly disruptive to the work of fellow students or to the activities at the institution otherwise, and continues such conduct despite a written warning from the institution, the student may be expelled from specified areas at the institution for up to one year.
-If the student, after a written warning from the board, does not respect a decision on expulsion, the student may be excluded from the programme of study and deprived of the right to sit examinations at all universities and university colleges for up to one year.
-Decisions on expulsion under the second paragraph and exclusion under the third paragraph shall be made by a two-thirds majority by the board itself or the institution's board for student matters, cf. § 14-1.
+Universities and university colleges may with immediate effect suspend a student who disrupts the teaching or the work of fellow students.
+If a student acts in a manner that is grossly disruptive to the work of fellow students or to the activities at the institution otherwise, and continues such conduct despite a written warning from the institution, the student may be suspended from specified areas at the institution for up to one year.
+If the student, after a written warning from the board, does not respect a decision on suspension, the student may be excluded from the programme of study and deprived of the right to sit examinations at all universities and university colleges for up to one year.
+Decisions on suspension under the second paragraph and exclusion under the third paragraph shall be made by a two-thirds majority by the board itself or the institution's board for student matters, cf. § 14-1.
 @@ 36 § 12-6
 # Grossly reprehensible conduct
 A student who has acted in a grossly reprehensible manner towards patients, users, children in kindergartens, pupils or others with whom the student has dealings as part of clinical teaching or practical training may be excluded and deprived of the right to sit examinations for up to three years in programmes of study with clinical teaching or practical training. Grossly reprehensible conduct means that the student has
@@ -207,16 +207,16 @@ Students who have been guilty of gross breaches of the duty of confidentiality m
 @@ 38 § 12-8
 # Use of garments that wholly or partly cover the face
 Students and employees shall not, in connection with teaching and the like, use garments that wholly or partly cover the face. The prohibition does not apply if the use of such garments is justified by climatic, pedagogical or learning, health or safety conditions.
-A student who despite a written warning has used garments that wholly or partly cover the face in contravention of the first paragraph may be expelled for up to one year. If a student despite a written warning does not comply with a decision on expulsion, the student may be excluded from the programme of study for up to one year.
-Decisions on expulsion shall be made by the rector or the person the rector designates. Decisions on exclusion are made by the board itself or the institution's board for student matters, cf. § 14-1.
+A student who despite a written warning has used garments that wholly or partly cover the face in contravention of the first paragraph may be suspended for up to one year. If a student despite a written warning does not comply with a decision on suspension, the student may be excluded from the programme of study for up to one year.
+Decisions on suspension shall be made by the rector or the person the rector designates. Decisions on exclusion are made by the board itself or the institution's board for student matters, cf. § 14-1.
 @@ 39 § 12-9
 # Right to have expenses for a lawyer covered
-Students have the right to have reasonable and necessary expenses covered for assistance from a lawyer or other representative in cases concerning exclusion under §§ 12-1 to 12-8, debarment under § 12-2, unsuitability under § 12-3 and expulsion under §§ 12-5 and 12-8. The Ministry may issue regulations on the amount of expenses students have the right to have covered.
+Students have the right to have reasonable and necessary expenses covered for assistance from a lawyer or other representative in cases concerning exclusion under §§ 12-1 to 12-8, debarment under § 12-2, unsuitability under § 12-3 and suspension under §§ 12-5 and 12-8. The Ministry may issue regulations on the amount of expenses students have the right to have covered.
 The right to coverage of expenses applies from the time at which it is decided to pursue the case.
 The expenses for a lawyer or other representative are covered by the individual university or university college. The Fee Regulations apply with the exception of the rules in § 4 on who determines the fee, and the rules in § 13 on complaints and appeals. It is the individual institution that determines the fee, and decisions on the determination of the fee may be appealed to the Ministry or a national appeals board appointed by the Ministry, cf. § 14-2.
 @@ 40 § 12-10
-# Judicial review of decisions on exclusion, debarment, unsuitability and expulsion
-Students may bring decisions on exclusion under §§ 12-1 to 12-8, debarment under § 12-2, unsuitability under § 12-3 and expulsion under §§ 12-5 and 12-8 for review before the district court in the judicial district where the administration of the university or university college has its main seat. Such legal action must be brought within three months after the final decision reached the student. The duty in the Dispute Act § 6-2 to use the conciliation board does not apply.
+# Judicial review of decisions on exclusion, debarment, unsuitability and suspension
+Students may bring decisions on exclusion under §§ 12-1 to 12-8, debarment under § 12-2, unsuitability under § 12-3 and suspension under §§ 12-5 and 12-8 for review before the district court in the judicial district where the administration of the university or university college has its main seat. Such legal action must be brought within three months after the final decision reached the student. The duty in the Dispute Act § 6-2 to use the conciliation board does not apply.
 The court may review all aspects of the decision.
 The institution shall cover all costs of the legal action before the district court and before the court of appeal if the State appeals, including the fee of the plaintiff's lawyer, cf. § 12-9. Students shall submit claims for coverage of legal costs to the institution, and the claim shall be processed under the rules in § 12-9.
 @@ 41 § 12-11
@@ -227,7 +227,7 @@ The Ministry may issue regulations on the register and on the processing of pers
 @@ 42 § 13-1
 # On doctoral education
 When examinations or compulsory activities are carried out as part of a doctoral education, the rights and duties under chapters 11 and 12 of this Act also apply to the doctoral candidates.
-Doctoral candidates who are employed at a university or university college are exempt from the rules on expulsion and exclusion in chapter 12, coverage of expenses for a lawyer under § 12-9 and coverage of costs of legal action under § 12-10 third paragraph.
+Doctoral candidates who are employed at a university or university college are exempt from the rules on suspension and exclusion in chapter 12, coverage of expenses for a lawyer under § 12-9 and coverage of costs of legal action under § 12-10 third paragraph.
 Appeals concerning a doctoral thesis that has not been approved shall be processed by the institution's board for student matters, cf. § 14-1.
 Universities and university colleges may issue regulations on doctoral education.
 @@ 43 § 13-2
@@ -239,7 +239,7 @@ The institutions may also decide on compulsory termination of a doctoral educati
 Universities and university colleges shall establish at least one board for student matters. Several institutions may establish a joint board.
 The board for student matters is the appeals body for appeals against individual decisions made by the institution, except where it is laid down in or pursuant to this Act that there is another appeals body. The board for student matters may process cases as the first instance under §§ 12-1 to 12-9 following delegation from the board of the institution.
 The board for student matters may not be instructed in its processing of appeals.
-The board for student matters shall have five members with personal deputy members. The chair and the deputy for the chair shall be jurists, cf. the Lawyers Act § 67. The chair and the deputy for the chair may not be employed at the institution. Two of the members shall be students. Representatives of the institution's owner or members of the institution's board may not be members of the board for student matters.
+The board for student matters shall have five members with personal deputy members. The chair and the deputy for the chair shall be law graduates, cf. the Lawyers Act § 67. The chair and the deputy for the chair may not be employed at the institution. Two of the members shall be students. Representatives of the institution's owner or members of the institution's board may not be members of the board for student matters.
 The board for student matters forms a quorum when the chair or the deputy for the chair and two other members are present.
 @@ 45 § 14-2
 # National appeals boards
@@ -289,7 +289,7 @@ Members of the board may not hold leading positions or offices at universities, 
 The board shall appoint the general manager of NOKUT for a fixed term. The fixed term shall be six years.
 @@ 54 § 17-1
 # Trials
-The Ministry may make time-limited exceptions from this Act with regulations in connection with pedagogical or organisational trials.
+The Ministry may make time-limited exceptions from this Act by regulations in connection with pedagogical or organisational trials.
 @@ 55 § 17-2
 # Commencement and repeal
 The Act enters into force from the time the King decides. At the same time, the Act of 1 April 2005 no. 15 on universities and university colleges is repealed. The King may bring the various rules into force at different times.

@@ -195,7 +195,7 @@ The board itself determines the institution's internal organisation at all level
 The chair of the board and the board members shall receive reasonable remuneration for the office. The Ministry determines the remuneration.
 @@ 40 § 4-2
 # Delegation
-The board may delegate decision-making authority to others at the institution if it is not laid down in the Act that the board itself shall make the decision, or there are other special restrictions on the right to delegate.
+The board may delegate decision-making authority to others at the institution unless it is laid down in the Act that the board itself shall make the decision, or there are other special restrictions on the right to delegate.
 @@ 41 § 4-3
 # Composition of the board
 The board shall have eleven members. Four of the members shall be elected from among employees in academic positions, one from among the technical and administrative employees, two from among the students, while four shall be external members. The Ministry designates one of the external board members to be the chair of the board. If the institution has an elected rector, cf. § 4-6, the rector joins the board in place of one member elected from among employees in academic positions.
@@ -267,7 +267,7 @@ Private universities and university colleges shall use state grants and tuition 
 Private universities and university colleges that receive state grants shall let the grant and tuition fees benefit the students. The institutions may not make distributions.
 Private universities and university colleges that receive state grants shall charge tuition fees to students who are nationals of countries outside the EEA or Switzerland. For students who are covered by § 2-6 second paragraph, the institution itself decides whether it will charge tuition fees.
 Private universities and university colleges that do not receive state grants may not make distributions that lead to the equity becoming lower than 20 per cent of the value of the assets.
-The Ministry may issue regulations on the use of state grants and tuition fees, including on the winding up of accredited activities.
+The Ministry may issue regulations on the use of state grants and tuition fees, including in the event of the winding up of accredited activities.
 @@ 55 § 6-3
 # Agreements with related parties
 Private universities and university colleges may not, in relation to related parties, enter into agreements or transfer funds on terms that deviate from what would have been laid down between independent parties. The institutions must be able to document that they do not have agreements on such terms.
@@ -310,7 +310,7 @@ Universities and university colleges shall work actively, purposefully and syste
 If one sex is clearly under-represented within a category of teaching and research positions, those who are of that sex shall be specifically encouraged to apply. If applicants are equally or approximately equally qualified, weight shall be given to achieving equality between the sexes.
 @@ 64 § 7-2
 # Appointment to teaching and research positions
-Teaching and research positions shall be advertised with qualification requirements unless otherwise laid down in this Act with regulations or a collective agreement.
+Teaching and research positions shall be advertised with qualification requirements unless otherwise laid down in this Act with its regulations or in a collective agreement.
 Appointments to teaching and research positions shall be made on the basis of a recommendation. The recommendation shall be based on the qualification requirements in the advertisement and an assessment by an expert committee. Both sexes shall be represented on the expert committee. For positions where competence in education is required, it shall be assessed separately whether the applicants meet the requirements. The board itself decides who shall make the recommendation, and lays down more detailed rules on recommendations.
 The appointing body may in special cases depart from the requirement of an expert assessment for teaching and research positions that are not associate professor-level positions (førstestillinger) or professorships.
 The board may establish one or more appointment committees that shall appoint persons to teaching and research positions. The board itself shall determine the composition of the appointment committees. The students shall be represented on the appointment committee unless the board unanimously decides otherwise.

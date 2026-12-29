@@ -184,7 +184,7 @@ The provisions of this chapter shall be departed from to the extent necessary in
 @@ 70 § 2-2
 # Employees in Norway and on the continental shelf
 A person who is not a member of the National Insurance scheme under § 2-1 is nevertheless a compulsory member of the scheme if he or she is an employee (§ 1-8) in Norway or on the Norwegian part of the continental shelf in connection with exploration for or extraction of oil, gas or other natural resources. This applies only if nothing else is provided in or pursuant to this Act.
-It is a condition that the person concerned has lawful access to take paid work in Norway or on the Norwegian continental shelf.
+It is a condition that the person concerned is lawfully entitled to take paid work in Norway or on the Norwegian continental shelf.
 @@ 71 § 2-3
 # Membership on Svalbard, on Jan Mayen and in Norwegian dependencies
 A member of the National Insurance scheme who settles or takes up residence on Svalbard, on Jan Mayen or in a Norwegian dependency retains the membership.
@@ -199,7 +199,7 @@ a. a Norwegian national and an employee in the service of the Norwegian State,
 b. a Norwegian national and an employee of a person as mentioned in letter a,
 c. in the service of the Norwegian Armed Forces abroad, including military employees who take part in international operations,
 d. sent out by the Norwegian State as a peace corps participant or as an expert for service in a developing country,
-e. in service as a person assigned in advance by the Norwegian State to NATO's civil wartime agencies,
+e. in service as a person called up in advance by the Norwegian State for NATO's civil wartime agencies,
 f. a Norwegian national and an employee on a ship registered in Norway, see nevertheless § 2-12,
 g. a Norwegian national and an employee of a Norwegian civil aviation company, or
 h. a Norwegian national and studying abroad with a loan or grant from the Norwegian State Educational Loan Fund.
@@ -306,7 +306,7 @@ c. who has an annual income, including capital income, that is greater than two 
 In addition to the persons who are equated with spouses under § 1-5, the provisions of the fourth paragraph shall also apply to cohabiting couples who have lived together for 12 of the last 18 months. A full basic pension amounts to 90 per cent of the National Insurance basic amount also when the pensioner's cohabitant receives adjustment allowance under chapter 17, pension or transitional benefit under chapter 17 A or transitional benefit under §§ 16-7 and 17-6 as the provisions read before 1 January 2024.
 @@ 88 § 3-3
 # Special supplement
-A special supplement is paid to pensioners who are not entitled to a supplementary pension or who have a supplementary pension that is smaller than the special supplement. The special supplement ceases to the extent that a supplementary pension is paid. No special supplement is paid to a retirement pension granted with effect after 2010 for persons born in or after 1943, see §§ 19-8 and 19-9.
+A special supplement is paid to pensioners who are not entitled to a supplementary pension or who have a supplementary pension that is smaller than the special supplement. The special supplement ceases to the extent that a supplementary pension is paid. No special supplement is paid in addition to a retirement pension granted with effect after 2010 for persons born in or after 1943, see §§ 19-8 and 19-9.
 It is a condition for the right to a special supplement that the person concerned is entitled to a basic pension.
 A full special supplement is paid to a person who has an insurance period of at least 40 years. If the insurance period is shorter, the special supplement is correspondingly smaller.
 The Storting sets the size of the special supplement as a percentage of the National Insurance basic amount. An ordinary rate and a minimum rate may be set.
