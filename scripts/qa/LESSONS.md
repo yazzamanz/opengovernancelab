@@ -663,3 +663,17 @@ The `build: "b…"` strings in index.html are not the build's id. A finder repla
 
 A build from before #1286 refuses a pack that holds losninger.json, because the pack then holds something the page does not read, and the export stops.
 **Check:** before rolling code back past a pack change, roll the pack back too, or take the pack release made before it. A gate names the pack release it used. A pack run that adds a file starts only after the code that reads that file is on main.
+
+## 29 Dec 2026: a fix can be undone by code that moved on main (#1284 and #1262)
+
+#1284 changed the download's choice of rows to `tabRows()` in pyramide.js. Meanwhile #1262 had moved the download code to a new file,
+nedlasting.js, on main, still with `vis`. Git merged the two without a conflict, and the merged page said «8 676 rader» while the
+table showed 800. Only the gate's browser pass saw it.
+
+**Check:** when a PR changes a pattern, grep the merged tree (not the branch) for the old pattern in every file, above all in files
+that main added after the branch left it. A test that runs the page's own function, as #1284's new one does, holds it from then on.
+
+## 29 Dec 2026: a page-side publish keeps the same build id
+
+A page-side tree has the same release key, so /data/build.json keeps its build id (bb7d18f84aed9b6cd for #1283 and #1284 alike).
+For such a publish, live is shown by a string that only the merge has, found in the served page or its parts, not by the build id.
