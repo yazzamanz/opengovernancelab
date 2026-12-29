@@ -617,3 +617,8 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - portal-data on acbc0fb read Lovdata's newest forskrift pack (be4db981…) and failed "is the graph sound". FOR-2022-04-07-636 Art. 58 nr. 1 has an empty `<li data-name="e.">`, and `_source_signs` counts its label as a missing word.
 - No PR caused it: the old file gave 0 on all three commits, and the new file gave 1.
 - **Check:** before a release-gate real build, fetch Lovdata's current open packs (api.lovdata.no) and note their sha256 in the build log. A gate build on old packs proves the code, not the release. portal-data green on main stays the last gate.
+
+## 29 Dec: notes from the release-gate pages build on 9ad4720
+- A tester who runs netlify_build.sh needs a venv of their own: its install step runs `pip install -e`, which points a shared venv at the tester's worktree.
+- /tvilling/ is exported only once `site/tvilling/src/page.html` is on main. A tvilling-pack release alone is not enough, and the route answers 404 until then.
+- A gate build of the pages takes the data with OGL_TAKE_DATA=1 under CONTEXT=production. `--no-newer-law` takes it when the data's start time is after Lovdata's newest pack.
