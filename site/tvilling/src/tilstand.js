@@ -410,7 +410,7 @@ function open(id, clean) {
       : b.removeAttribute("aria-current"),
   );
   navMark();
-  $("top").scrollLeft = ($("top").querySelector("[aria-current]")?.offsetLeft || 0) - 14; // on a phone the menu is wider than the screen
+  if (innerWidth < 761) $("top").scrollLeft = ($("top").querySelector("[aria-current]")?.offsetLeft || 0) - 14; // on a phone the menu is wider than the screen
   !navKeep && $("navp").matches(":popover-open") && $("navp").hidePopover();
   if (popN) {
     popN = 0;
