@@ -46,7 +46,7 @@ const WT2 = {
         }
         H.push(parBox(L, s, w));
       }
-      box.replaceChildren(...[enBy(L.s.find((s) => s.no)), ...H].filter(Boolean));
+      box.replaceChildren(...H.filter(Boolean));
       n.textContent = w
         ? nf(m) + " av " + nf(L.s.length) + " paragrafer"
         : nf(L.s.length) + (L.s.length === 1 ? " paragraf" : " paragrafer");

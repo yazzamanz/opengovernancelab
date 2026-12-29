@@ -607,7 +607,7 @@ async function tell(id, lev) {
         f,
         lawChain(n, dn, F),
         usesOf(n).length ? kib(HOWF) : G2.post.has(n) ? kib("KI har koblet loven til posten på budsjettet.") : null,
-        aim ? el("blockquote", {}, start3(aim[2]), el("small", {}, parN(aim[0]) + (aim[1] ? " " + aim[1] : "")), enBy(aim)) : null,
+        aim ? el("blockquote", {}, start3(aim[2]), el("small", {}, parN(aim[0]) + (aim[1] ? " " + aim[1] : ""))) : null,
         el("p", { class: "rl" }, depName(d[2]), r.changed != null ? ". Sist endret " + say(r.changed) + "." : "."),
         r.hits.length ? el("div", {}, el("small", {}, "Endringer per år"), r_cols2(years10(r.hits))) : null,
         F?.k.length
@@ -630,7 +630,7 @@ async function tell(id, lev) {
         ),
       ];
     if (lev === 3) return [tiles(n, F)];
-    return [enBy(F.s.find((s) => s.no)), ...lawText(n, F)];
+    return lawText(n, F);
   }
   if (t === "par") {
     const [i, j] = parOf(id),
@@ -651,12 +651,11 @@ async function tell(id, lev) {
       ]),
       L2 = el("p", { class: "rl" }, rgo("d" + i, lawN2(DATA.docs[i][0])), s[4] != null && F.c[s[4]] ? ", " + F.c[s[4]][1] : "");
     if (lev === 1) return [L2, f];
-    if (lev === 2) return [L2, f, el("blockquote", {}, start3(s[2]), enBy(s))];
-    if (lev === 3) return [L2, el("div", { class: "rtx" }, prose(s[2])), enBy(s)];
+    if (lev === 2) return [L2, f, el("blockquote", {}, start3(s[2]))];
+    if (lev === 3) return [L2, el("div", { class: "rtx" }, prose(s[2]))];
     return [
       L2,
       el("div", { class: "rtx" }, prose(s[2])),
-      enBy(s),
       s.no ? el("div", { lang: "nb" }, el("h4", { lang: "en" }, "The Norwegian text, the one that applies"), prose(s.no[1])) : null,
       s[6]?.length
         ? el(

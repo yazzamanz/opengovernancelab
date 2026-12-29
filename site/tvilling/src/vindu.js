@@ -45,10 +45,6 @@ async function inEnglish(L, k, n) {
     }
   for (const [j, w] of Object.entries(T.c || {})) if (L.c[j]) L.c[j][1] = w;
 }
-const enBy = (s) =>
-  s?.no
-    ? el("small", { class: "enby" }, "Translated by AI (Claude Opus 5.6, December 2026). Not validated. The Norwegian text applies.")
-    : null;
 const ldUrl = (L, n) => "https://lovdata.no/dokument/" + L.d + (n && /^\d/.test(n) ? "/%C2%A7" + encodeURIComponent(String(n)) : ""),
   parN = (n) =>
     n == null
