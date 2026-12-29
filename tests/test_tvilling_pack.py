@@ -6,11 +6,16 @@ import io
 import json
 import os
 import re
+import struct
 import subprocess
 import tarfile
+import time
 import zipfile
 from datetime import UTC, date, datetime
+from functools import partial
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Event, Thread
 from typing import Any
 from urllib.error import HTTPError
 
@@ -23,7 +28,8 @@ from ogl_publish.tvilling.common import Files, Source
 from ogl_publish.tvilling.pack import FILES, PARTS, Pack
 from tvilling_pack import __main__ as program
 from tvilling_pack import energy, ks, nature, places, shape, statistics
-from tvilling_pack.web import SourceError, Web, blocks
+from tvilling_pack import web as web_module
+from tvilling_pack.web import Patience, SourceError, Web, blocks
 
 TODAY = date(2026, 12, 28)
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +42,7 @@ class Answers(Web):
         super().__init__(None)
         self.answers = answers
 
-    def bytes(self, address: str, timeout: float = 120.0, headers: dict[str, str] | None = None) -> bytes:
+    def bytes(self, address: str, timeout: float = 120.0, headers: dict[str, str] | None = None, check: Any = None, patience: Patience | None = None) -> bytes:
         found = next((answer for part, answer in self.answers.items() if part in address), None)
         if found is None:
             raise SourceError(f"no answer for {address}")
@@ -186,7 +192,7 @@ def test_an_address_keeps_the_street_and_not_who_is_there(text: str, said: str):
 @pytest.mark.parametrize(("name", "layer", "stopped"), [
     ("lag-bhg.json", [["Solstua barnehage Kari Hansen", 1, 1, "0301", 4, 1, "Barnehage", "Privat"]], True), ("lag-bhg.json", [["Ole Brumm barnehage AS", 1, 1, "0301", 4, 1, "Barnehage", "Privat"]], False),
     ("lag-tilf.json", [["Kari Hansen/ Solveien 92", 1, 1, 50]], True), ("lag-tilf.json", [["Kari Hansen 12", 1, 1, 50]], True), ("lag-tilf.json", [["Ole Bulls plass 1", 1, 1, 50]], False), ("lag-skole.json", [["Solvika skole", 1, 1, "Kari Hansen"]], True),
-    ("lag-farm.json", [["Solvika", 1, 1, "Kari Hansen"]], True), ("lag-kabel.json", {"links": [{"note": "saksbehandler Kari Hansen"}]}, True), ("lag-skole.json", [["Ole Vig videregående skole", 1, 1]], False)])
+    ("lag-farm.json", [["Solvika", 1, 1, "Kari Hansen"]], True), ("lag-kabel.json", {"links": [{"note": "saksbehandler Kari Hansen"}]}, True), ("lag-skole.json", [["Ole Vig videregående skole", 1, 1]], False), ("lag-dep.json", [["Kari Hansens grube", 1, 1]], False), ("lag-dep.json", [["Solgruva", 1, 1, 0, 1, "Kari Hansen"]], True)])
 def test_a_layer_that_names_somebody_is_stopped_before_it_is_published(tmp_path: Path, name: str, layer: Any, stopped: bool):
     path = tmp_path / name
     path.write_text(json.dumps(layer), "utf-8")
@@ -199,10 +205,142 @@ def test_the_species_are_read_however_the_field_is_spelled():
     assert nature._species(row) == [("Brisling", "AUG", "DES"), ("Torsk", "JAN", None)]
 
 
-def test_a_fact_sheet_without_a_place_is_left_out_and_tonnes_are_read():
-    about = {"name": "Kolsvik", "raastoffbetydning": "ikkeVurdert", "websub_ntext": "Gull", "okey": "2182"}
-    page = "<p>Grader øst 12.6</p><p>Grader nord 65.1</p><p>Kommune Bindal (1811)</p><p>Aktivitet Prøvedrift</p><p>Gjenværende ressurs 850 kilotonn</p>"
-    assert nature._sheet(page, about, 0)[3:] == [0, 0, "Gull", "Bindal", "Prøvedrift", 850, None, 2182] and nature._sheet("<p>Kommune Bindal (1811)</p>", about, 0) is None
+# --- a server that does not behave
+
+class Fake:
+    """A web server on this machine. ``answers`` has, by path, what it says each time it is asked; the last is said for ever. A number is a status, ``None`` cuts the line, ``...`` says nothing."""
+
+    def __init__(self, answers: dict[str, list[Any]]) -> None:
+        self.asked: list[str] = []
+        self.answers = answers
+        fake = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:
+                path = self.path.partition("?")[0]
+                fake.asked.append(self.path)
+                said = fake.answers.get(path, [404])
+                answer = said.pop(0) if len(said) > 1 else said[0]
+                if answer is None:
+                    return self.connection.shutdown(2)
+                if answer is ...:
+                    return fake.quiet.wait(5) and None
+                self.send_response(answer if isinstance(answer, int) else 200)
+                self.end_headers()
+                if not isinstance(answer, int):
+                    self.wfile.write(answer if isinstance(answer, bytes) else json.dumps(answer).encode())
+
+            def log_message(self, *_: Any) -> None:
+                pass
+        self.quiet = Event()
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.address = f"http://127.0.0.1:{self.server.server_port}"
+        Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def __enter__(self) -> "Fake":
+        return self
+
+    def __exit__(self, *_: Any) -> None:
+        self.quiet.set()
+        self.server.shutdown()
+        self.server.server_close()
+
+
+@pytest.fixture
+def slept(monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    """Nobody waits in a test. The waits are written down; the ones of nothing are left out."""
+    waits: list[float] = []
+    monkeypatch.setattr(web_module.time, "sleep", lambda seconds: waits.append(seconds) if seconds else None)
+    monkeypatch.setattr(web_module.asked, "fetch", partial(web_module.asked.fetch, sleep=lambda seconds: None))  # its own short waits between four tries
+    return waits
+
+
+def patient(seconds: float = 3600, timeout: float = 5) -> Patience:
+    return Patience(until=time.monotonic() + seconds, timeout=timeout)
+
+
+def test_a_source_that_is_away_is_asked_again_with_growing_waits(slept: list[float]):
+    with Fake({"/a": [503, None, ..., b"not json", {"n": 1}]}) as fake:
+        assert Web().json(f"{fake.address}/a", patience=patient(timeout=0.3)) == {"n": 1}
+    assert slept == [30, 60, 120, 300] and len(fake.asked) == 5
+
+
+def test_a_source_that_stays_away_is_given_up_when_the_time_is_out(slept: list[float]):
+    with Fake({"/a": [503]}) as fake, pytest.raises(SourceError, match="503"):
+        Web().json(f"{fake.address}/a", patience=patient(100))
+    assert slept == [30, 60]  # the next wait would end after the time is out
+
+
+@pytest.mark.parametrize("status", [403, 404])
+def test_a_refusal_is_not_asked_for_again(slept: list[float], status: int):
+    with Fake({"/a": [status]}) as fake:
+        for patience in (None, patient()):
+            with pytest.raises(SourceError, match=str(status)):
+                Web().bytes(f"{fake.address}/a", patience=patience)
+    assert len(fake.asked) == 2 and slept == []
+
+
+def test_energy_charts_is_waited_for(slept: list[float], monkeypatch: pytest.MonkeyPatch):
+    start = int(datetime(2026, 1, 1, tzinfo=UTC).timestamp())
+    seconds = [start + 900 * i for i in range(2 * energy.QUARTERS_A_WEEK)]
+    whole = {"unix_seconds": seconds, "countries": [{"name": link["api"], "data": [-1.0] * len(seconds)} for link in energy.LINKS]}
+    monkeypatch.setattr(energy, "FIRST_YEAR", 2026)
+    with Fake({"/cbpf": [None, 504, whole]}) as fake:
+        monkeypatch.setattr(energy, "FLOWS", f"{fake.address}/cbpf")
+        assert len(energy.cables(Web(), date(2026, 1, 14))["links"]) == len(energy.LINKS)
+    assert slept == [30, 60]
+
+
+def test_an_error_in_the_form_of_an_answer_is_asked_again_and_not_kept(slept: list[float], tmp_path: Path):
+    """Fiskeridirektoratet, 29 December 2026: status 200, and "400 Failed to execute query" inside. The same question was answered before and after."""
+    failed = {"error": {"code": 400, "message": "Failed to execute query.", "details": []}}
+    with Fake({"/3/query": [{"features": [1, 2], "exceededTransferLimit": True}, failed, {"features": [3]}], "/4/query": [failed]}) as fake:
+        web = Web(tmp_path)
+        assert web.features(f"{fake.address}/3") == [1, 2, 3] and slept == [60]
+        with pytest.raises(SourceError, match="Failed to execute"):
+            web.features(f"{fake.address}/4")
+        assert len(list(tmp_path.iterdir())) == 2 and slept == [60, 60, 300]
+
+
+def shapefile(rows: list[dict[str, str]], places: list[tuple[float, float]]) -> tuple[bytes, bytes]:
+    fields = [(name, max(len(row[name].encode("cp1252")) for row in rows) + 1) for name in rows[0]]
+    head = b"".join(name.encode().ljust(11, b"\0") + b"C" + bytes(4) + bytes([size]) + bytes(15) for name, size in fields) + b"\r"
+    body = b"".join(b" " + b"".join(row[name].encode("cp1252").ljust(size) for name, size in fields) for row in rows)
+    dbf = b"\x03" + bytes(3) + struct.pack("<IHH", len(rows), 32 + len(head), 1 + sum(size for _, size in fields)) + bytes(20) + head + body
+    return dbf, bytes(100) + b"".join(struct.pack(">ii", i + 1, 10) + struct.pack("<i2d", 1, *place) for i, place in enumerate(places))
+
+
+def ngu(monkeypatch: pytest.MonkeyPatch, robots: Any, importance: str = "Nasjonal betydning", area: str = "Landsdekkende") -> Fake:
+    row = {"LOKALID": "7", "FOREKNAVN": "Gråøya", "RESSUNTYPE": "Kobber", "RASTOFFBE_": importance, "VIRKSOMHE_": "Gruvedrift", "GEOBESK": "Funnet av Kari Hansen"}
+    dbf, shp = shapefile([row] * 70, [(1000.4, 7000000.0)] * 70)
+    packed = io.BytesIO()
+    with zipfile.ZipFile(packed, "w") as archive:
+        for name, _ in nature.SHEETS:
+            archive.writestr(f"Mineralressurser/{name}_20260330.dbf", dbf)
+            archive.writestr(f"Mineralressurser/{name}_20260330.shp", shp)
+    fake = Fake({"/robots.txt": [robots], "/api/fileproxy/x": [packed.getvalue()]})
+    entry = lambda kind, at: f'<entry><title>Mineral-{area}-{kind}</title><link rel="alternate" href="{fake.address}/api/fileproxy/{at}"/><category term="Format:{kind}"/><category term="EPSG:25833"/></entry>'  # noqa: E731
+    fake.answers["/api/atom/5"] = [f'<feed xmlns="http://www.w3.org/2005/Atom">{entry("SOSI", "y")}{entry("SHAPE", "x")}</feed>'.encode()]
+    monkeypatch.setattr(nature, "DOWNLOAD", fake.address)
+    monkeypatch.setattr(nature, "DATASET", f"{fake.address}/api/atom/5")
+    return fake
+
+
+def test_ngus_deposits_come_from_the_file_for_the_whole_country(monkeypatch: pytest.MonkeyPatch, slept: list[float]):
+    """Its download service has no robots.txt (404), which closes nothing."""
+    with ngu(monkeypatch, 404) as fake:
+        rows = nature.deposits(Web())
+    assert rows[0] == ["Gråøya", 1000, 7000000, 0, 3, "Kobber", None, "Gruvedrift", None, None, 7] and [row[3] for row in rows[::70]] == [0, 1, 2]
+    assert fake.asked == ["/robots.txt", "/api/atom/5", "/api/fileproxy/x"] and slept == [] and "Hansen" not in str(rows)
+
+
+@pytest.mark.parametrize(("robots", "more", "asked"), [
+    (503, {}, 3), (b"User-agent: *\nDisallow: /api/", {}, 1),  # nothing else is asked
+    (404, {"area": "Finnmark"}, 2), (404, {"importance": "Kosmisk betydning"}, 3)])
+def test_ngus_deposits_are_not_read_when_the_site_is_closed_or_the_file_is_another(monkeypatch: pytest.MonkeyPatch, slept: list[float], robots: Any, more: dict[str, str], asked: int):
+    with ngu(monkeypatch, robots, **more) as fake, pytest.raises(SourceError):
+        nature.deposits(Web())
+    assert len(fake.asked) == asked if robots != 503 else set(fake.asked) == {"/robots.txt"}
 
 
 def test_ngu_is_not_asked_when_its_robots_txt_cannot_be_read_or_says_no():

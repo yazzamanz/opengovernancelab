@@ -17,8 +17,8 @@ A_STREET = re.compile(rf"\s+(?:{_STREET}|gt|vn)\b", re.I)
 # Two words with a capital can be a name that ``without_people`` does not know, unless one of them is, or ends in, a word for a street.
 TWO_WORDS = re.compile(rf"\b(?!\w*{_STREET}\b)[A-ZÆØÅ][a-zæøå-]+ (?!\w*(?i:{_STREET})\b)[A-ZÆØÅ][a-zæøå-]+\b(?! (?i:{_STREET}|gt|vn)\b)(?=[ ,/]*(?:\d|$|/))")
 SHELTER = "Tilfluktsrom"
-# The layers whose first column is the official name of a school, a power station or a fishing place. Some are called after a person of history, and the lists say nothing of anybody else.
-OFFICIAL_NAMES = ("tvilling/lag-skole.json", "tvilling/lag-hydro.json", "tvilling/lag-fish.json", "tvilling/lag-spawn.json")
+# The layers whose first column is the official name of a school, a power station, a fishing place or a deposit of minerals. Some are called after a person of history, and the lists say nothing of anybody else.
+OFFICIAL_NAMES = ("tvilling/lag-skole.json", "tvilling/lag-hydro.json", "tvilling/lag-fish.json", "tvilling/lag-spawn.json", "tvilling/lag-dep.json")
 
 
 def names_an_owner(name: str) -> bool:

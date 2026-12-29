@@ -70,7 +70,7 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
     "gear": [_source("Fiskeridirektoratet og BarentsWatch", "Faststående redskap", "https://portal.fiskeridir.no/portal/apps/sites/#/yggdrasil", "NLOD")],
     "rights": [_source("Direktoratet for mineralforvaltning", "Bergrettigheter", GEONORGE + "Geologi/Bergrettigheter/", "NLOD")],
     "critical": [_source("NGU", "Kritiske mineraler", "https://geo.ngu.no/kart/mineralressurser_mobil/", "NLOD")],
-    "deposits": [_source("NGU", "Mineralressurser, faktaark", "https://geo.ngu.no/kart/mineralressurser_mobil/", "NLOD")],
+    "deposits": [_source("NGU", "Mineralressurser; industrimineral, naturstein og metaller", nature.DATASET, "NLOD")],
     "oil": [_source("Sokkeldirektoratet", "Faktasider og faktakart", "https://factpages.sodir.no/", "NLOD")],
     "cables": [_source("Fraunhofer ISE", "Energy-Charts, målt flyt over grensene", "https://www.energy-charts.info/", "CC BY 4.0"), *[_source(s[0].split(",")[0], s[0], s[1]) for s in (energy.NVE_2025, energy.NVE_2021, energy.SNL)]],
     "ks": [_source("KS Digital", "Tjenestene, og oversikt over avtaler og påkobling", ks.START)],

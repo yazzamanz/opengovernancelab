@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
+import io
 import json
 import re
+import zipfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import quote
+from xml.etree import ElementTree
 
 from ogl_publish.tvilling.maps import utm33
 
-from .shape import line, rings
+from .shape import line, points, rings, table
 from .web import SourceError, Web
 
 NVE = "https://kart.nve.no/enterprise/rest/services"
@@ -90,11 +93,8 @@ def gear(web: Web) -> dict[str, Any]:
     """How many reports of gear standing in the sea there are in each square of 50 km, by gear and by month. First larger blocks are asked if they hold anything."""
     def ask(corner: tuple[int, int], side: int, **more: Any) -> Any:
         x, y = corner
-        answer = web.json(f"{GEAR}/query", where="1=1", geometry=f"{x},{y},{x + side},{y + side}", geometryType="esriGeometryEnvelope", inSR=25833, spatialRel="esriSpatialRelIntersects",
+        return web.arcgis(GEAR, where="1=1", geometry=f"{x},{y},{x + side},{y + side}", geometryType="esriGeometryEnvelope", inSR=25833, spatialRel="esriSpatialRelIntersects",
                           returnGeometry="false", f="json", **more)
-        if "error" in answer:
-            raise SourceError(f"{GEAR}: {answer['error']}")
-        return answer
     counted = json.dumps([{"statisticType": "count", "onStatisticField": "objectid", "outStatisticFieldName": "n"}])
     corners = [(x, y) for x in range(SEA[0], SEA[2], BLOCK) for y in range(SEA[1], SEA[3], BLOCK)]
     with ThreadPoolExecutor(4) as pool:
@@ -109,7 +109,7 @@ def gear(web: Web) -> dict[str, Any]:
             by_month[row["attributes"]["month"]] += row["attributes"]["n"]
         if by_gear:
             cells.append([x + SQUARE // 2, y + SQUARE // 2, [[name, n] for name, n in by_gear.most_common()], [by_month[m] for m in range(1, 13)]])
-    return {"s": SQUARE, "total": web.json(f"{GEAR}/query", where="1=1", returnCountOnly="true", f="json")["count"], "c": cells}
+    return {"s": SQUARE, "total": web.arcgis(GEAR, where="1=1", returnCountOnly="true", f="json")["count"], "c": cells}
 
 
 def mineral_rights(web: Web) -> list[list[Any]]:
@@ -123,12 +123,15 @@ CRITICAL = ("Flusspat", "Barytt", "Apatitt", "Kvarts_kvartsitt_til_silisiummetal
             "Wolfram", "Nikkel", "Molybden", "Krom", "Kobolt", "Mangan", "Jern-Titan", "Titan", "Jern", "PGM", "Soelv", "Gull")
 NAMES = {"Kvarts_kvartsitt_til_silisiummetall": "Kvarts til silisium", "REE": "Sjeldne jordarter", "Jern-Titan": "Jern og titan", "PGM": "Platinametaller", "Soelv": "Sølv"}
 NORWAY = "-100000,6440000,1130000,7950000"
-SHEETS = (("MetallerWMS2", 0), ("IndustrimineralerWMS3", 1), ("NatursteinWMS3", 2))
-WEIGHT = {"internasjonalBetydning": 4, "nasjonalBetydning": 3, "regionalBetydning": 2, "lokalBetydning": 1, "litenLokalBetydning": 1, "ikkeVurdert": 0}
+DOWNLOAD = "https://nedlasting.ngu.no"  # NGU's own service for whole datasets. It has no robots.txt, and answers when geo.ngu.no does not
+DATASET = f"{DOWNLOAD}/api/atom/5a887d78-07ef-44c6-8941-cb8017c6328c"  # Mineralressurser; industrimineral, naturstein og metaller
+SHEETS = (("MalmForekomst", 0), ("IndustrimineralForekomst", 1), ("NatursteinForekomst", 2))
+WEIGHT = {"internasjonal": 4, "nasjonal": 3, "regional": 2, "lokal": 1, "liten": 1, "ikke": 0, "ikkevurdert": 0}  # by the first word of what NGU says
+ATOM = "{http://www.w3.org/2005/Atom}"
 
 
 def _allowed(web: Web) -> None:
-    web.robots(NGU, "/mapserver/MetallerWMS2", "/api/faktaark/mineralressurser2/visImiNasOreOmr.php")
+    web.robots(NGU, "/mapserver/KritiskeMineralerWMS")
 
 
 def _map(service: str, **question: Any) -> str:
@@ -150,34 +153,34 @@ def critical_minerals(web: Web) -> list[list[Any]]:
     return [[", ".join(names), *utm33(*place)] for place, names in found.items()]
 
 
-def _sheet(page: str, about: dict[str, str], group: int) -> list[Any] | None:
-    from html import unescape
-    text = unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", "", page)))).replace("\xad", "")
-    find = lambda pattern: (re.search(pattern, text) or [None, None])[1]  # noqa: E731
-    east, north = find(r"Grader øst ([\d.]+)"), find(r"Grader nord ([\d.]+)")
-    if not east or not north:
-        return None
-    tonnes = lambda name: int(n) if (n := find(name + r" (\d+) kilotonn")) else None  # noqa: E731
-    return [about["name"], *utm33(float(east), float(north)), group, WEIGHT.get(about.get("raastoffbetydning", ""), 0), about.get("websub_ntext") or about.get("webcom_ntext") or "", find(r"Kommune (.+?) \(\d{4}\)") or "",
-            find(r"Aktivitet (Prospektering|Gruvedrift|Steinbrudd|Prøvedrift|Røsking)") or "", tonnes("Gjenværende ressurs"), tonnes("Historisk produksjon"), int(about["okey"])]
+def _whole_country(web: Web) -> dict[str, bytes]:
+    """The files of the dataset for the whole country, in EPSG:25833 and as shapefiles, by name without the day."""
+    web.robots(DOWNLOAD, "/api/atom/", "/api/fileproxy/")
+    for entry in ElementTree.fromstring(web.bytes(DATASET)).iter(f"{ATOM}entry"):
+        about = {category.get("term") for category in entry.iter(f"{ATOM}category")}
+        address = next((link.get("href") or "" for link in entry.iter(f"{ATOM}link") if link.get("rel") == "alternate"), "")
+        if {"Format:SHAPE", "EPSG:25833"} <= about and "landsdekkende" in (entry.findtext(f"{ATOM}title") or "").lower() and address.startswith(f"{DOWNLOAD}/"):
+            with zipfile.ZipFile(io.BytesIO(web.bytes(address, timeout=600))) as archive:
+                return {re.sub(r"_\d{8}(?=\.)", "", name.rpartition("/")[2]): archive.read(name) for name in archive.namelist() if name.endswith((".dbf", ".shp"))}
+    raise SourceError("NGU's download service has no file of the mineral resources for the whole country")
 
 
 def deposits(web: Web) -> list[list[Any]]:
-    """The deposits NGU has a fact sheet for: where, what, how important NGU says it is, what is left and what has been taken out, in thousand tonnes."""
-    _allowed(web)
-    out = []
-    for service, group in SHEETS:
-        known: dict[str, dict[str, str]] = {}
-        for x in (3, 10, 17):
-            for y in (3, 9, 15, 21):
-                answer = web.text(_map(service, request="GetFeatureInfo", layers="Mineralregistreringstyper", query_layers="Mineralregistreringstyper", width=20, height=25, x=x, y=y,
-                                       info_format="application/vnd.ogc.gml", feature_count=800))
-                for feature in re.findall(r"<Forekomster_zoom_feature>.*?</Forekomster_zoom_feature>", answer, re.S):
-                    about = dict(re.findall(r"<(\w+)>([^<]*)</\1>", feature))
-                    known[about["okey"]] = about
-        for about in known.values():
-            if about["faktaarkUrl"].startswith(NGU) and (row := _sheet(web.text(about["faktaarkUrl"]), about, group)):
-                out.append(row)
+    """The deposits NGU has judged: name, place, group, how important NGU says it is, what, kommune, activity, tonnes left, tonnes taken out, NGU's number. The kommune and the tonnes are
+    None: they are on NGU's fact sheet for each deposit and not in the file. The file's description is not used, since it can speak of people."""
+    files, out = _whole_country(web), []
+    for name, group in SHEETS:
+        if any(f"{name}.{kind}" not in files for kind in ("dbf", "shp")):
+            raise SourceError(f"NGU's file of the mineral resources has no {name}")
+        rows, places = table(files[f"{name}.dbf"]), points(files[f"{name}.shp"])
+        if len(rows) != len(places) or any(field not in rows[0] for field in ("FOREKNAVN", "RASTOFFBE_", "RESSUNTYPE", "VIRKSOMHE_", "LOKALID")):
+            raise SourceError(f"{name} in NGU's file is not what it was")
+        for row, place in zip(rows, places):
+            weight = WEIGHT.get((row["RASTOFFBE_"].lower().split() or ["ikke"])[0])
+            if weight is None:
+                raise SourceError(f"NGU says of a deposit that it is «{row['RASTOFFBE_']}», which this program does not know")
+            if place:
+                out.append([row["FOREKNAVN"], round(place[0]), round(place[1]), group, weight, row["RESSUNTYPE"], None, row["VIRKSOMHE_"], None, None, int(row["LOKALID"])])
     if len(out) < 200:
-        raise SourceError(f"NGU gave {len(out)} fact sheets")
+        raise SourceError(f"NGU gave {len(out)} deposits")
     return out

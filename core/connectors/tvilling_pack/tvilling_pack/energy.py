@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import re
+import time
 import zipfile
 from collections import defaultdict
 from datetime import date, datetime
@@ -14,7 +15,7 @@ from zoneinfo import ZoneInfo
 from ogl_publish.tvilling.maps import utm33
 
 from .shape import line, rings
-from .web import SourceError, Web
+from .web import Patience, SourceError, Web
 
 TABLE = "https://factpages.sodir.no/public?/Factpages/external/tableview/{name}&rs:Command=Render&rc:Toolbar=false&rc:Parameters=f&IpAddress=not_used&CultureCode=nb-no&rs:Format=CSV&Top100=false"
 SHAPES = "https://factmaps.sodir.no/api/rest/services/DataService/Data/MapServer/{layer}/query?where=1%3D1&outFields=*&outSR=25833&f=geojson&geometryPrecision=0&maxAllowableOffset=150"
@@ -99,6 +100,8 @@ LINKS: list[dict[str, Any]] = [
 ]
 SHOWN = ("id", "land", "name", "what", "from", "to", "yr", "cap", "av", "av_y", "src", "note")
 FIRST_YEAR = 2015
+FLOWS = "https://api.energy-charts.info/cbpf"
+ENERGY_CHARTS_SECONDS = 3600  # on 29 December 2026 the whole site was away for hours; the run waits an hour for it, and then goes on without
 QUARTERS_A_WEEK, QUARTERS_A_YEAR = 4 * 24 * 7, 4 * 24 * 365
 STILL = 0.0005  # GW: less than this is no flow
 OSLO = ZoneInfo("Europe/Oslo")
@@ -121,10 +124,11 @@ def _link(about: dict[str, Any], flow: list[float | None], when: list[datetime],
 
 
 def cables(web: Web, today: date) -> dict[str, Any]:
+    patience = Patience(until=time.monotonic() + ENERGY_CHARTS_SECONDS)
     seconds: list[int] = []
     flows: dict[str, list[float | None]] = {about["id"]: [] for about in LINKS}
     for year in range(FIRST_YEAR, today.year + 1):
-        answer = web.json("https://api.energy-charts.info/cbpf", country="no", start=f"{year}-01-01", end=min(today, date(year, 12, 31)).isoformat())
+        answer = web.json(FLOWS, patience=patience, country="no", start=f"{year}-01-01", end=min(today, date(year, 12, 31)).isoformat())
         by_country = {c["name"]: c["data"] for c in answer["countries"]}
         seconds += answer["unix_seconds"]
         for about in LINKS:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import struct
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
 from html import unescape
@@ -135,4 +136,38 @@ def thin_together(areas: list[list[Line]], tolerance: float) -> list[list[Line]]
             if len(path) >= 3:
                 thinned.append(path)
         out.append(thinned)
+    return out
+
+
+# --- a shapefile, read without a library for it
+
+def table(dbf: bytes) -> list[dict[str, str]]:
+    """The rows of a dBASE file as text. The files here say nothing of their letters, and are in Windows' (cp1252)."""
+    count, start, width = struct.unpack("<IHH", dbf[4:12])
+    fields, at = [], 32
+    while dbf[at] != 0x0D:
+        fields.append((dbf[at:at + 11].split(b"\0")[0].decode("ascii"), dbf[at + 16]))
+        at += 32
+    out = []
+    for i in range(count):
+        at = start + i * width + 1  # the first byte says whether the row is deleted
+        row = {}
+        for name, size in fields:
+            row[name] = dbf[at:at + size].decode("cp1252", "replace").strip("\0 ")
+            at += size
+        if dbf[start + i * width:start + i * width + 1] != b"*":
+            out.append(row)
+    return out
+
+
+def points(shp: bytes) -> list[tuple[float, float] | None]:
+    """The points of a shapefile, one for each row. None for a row that has no place."""
+    out: list[tuple[float, float] | None] = []
+    at = 100
+    while at < len(shp):
+        size, kind = struct.unpack(">i", shp[at + 4:at + 8])[0] * 2, struct.unpack("<i", shp[at + 8:at + 12])[0]
+        if kind not in (0, 1, 11, 21):
+            raise ValueError(f"the shapefile holds shapes of kind {kind}, and not points")
+        out.append(struct.unpack("<2d", shp[at + 12:at + 28]) if kind else None)
+        at += 8 + size
     return out
