@@ -499,14 +499,38 @@ function livTies(id, add) {
     const a = PERS[n][1],
       k = near(a);
     add("g" + k, "livsfasen", 1);
-    order.forEach((i) =>
+    // The most common first. Nobody knows what will happen to this one, so it only says that it may come
+    order.forEach((i) => {
+      const d = LIV[i].a - a;
       add(
         "h" + i,
-        LIV[i].a < a ? "ligger bak" : LIV[i].a - a < 12 ? "snart" : "lenger fram",
-        LIV[i].a >= a ? 200 - (LIV[i].a - a) : 60 - (a - LIV[i].a),
+        d < 0 ? "tidligere i livet" : d < 12 ? "kan komme de neste årene" : "kan komme senere",
+        (d < 0 ? 0 : d < 12 ? 200 : 100) + Math.min(90, (evN(LIV[i]) || 0) / 2e3),
         1,
-      ),
-    );
+      );
+    });
+    // What surrounds the one who stands here: the services of the events in this part of life and of those that come soon, the laws under them, and who one meets
+    const soon = order.filter((i) => near(LIV[i].a) === k || (LIV[i].a >= a && LIV[i].a - a < 12)),
+      svc = new Map(),
+      law = new Map(),
+      org = new Map(),
+      more = (m, x, v) => (m.has(x) ? m.get(x).add(v) : m.set(x, new Set([v])));
+    for (const i of soon) {
+      const f = evFlow(i);
+      for (const s of f.K) {
+        more(svc, s, i);
+        for (const d of new Set(surf("tjenester").rows[s].base)) more(law, d, s);
+      }
+      for (const [w, K] of bodiesOf(f)) for (const s of K) more(org, w, s);
+    }
+    for (const [s, E] of svc)
+      add("s" + s, E.size > 1 ? "for " + E.size + " av hendelsene her" : "når det skjer: " + low(LIV[[...E][0]].w), 20 * E.size, 1);
+    for (const [d, K] of law)
+      if (DATA.docs[d][1] < 3) add("d" + d, times(K.size, "tjeneste her bygger på den", "tjenester her bygger på den"), K.size, 1);
+    for (const [w, K] of org) {
+      const j = ORG.o.findIndex((o) => o[0] === w);
+      if (j >= 0) add("n" + j, times(K.size, "tjeneste her", "tjenester her"), K.size, 1);
+    }
     FOLK.s.forEach(
       (v, j) =>
         atAge(v.rate, a) > 0.02 &&

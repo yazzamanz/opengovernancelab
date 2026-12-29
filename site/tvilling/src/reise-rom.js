@@ -498,7 +498,8 @@ function place() {
     rh = 68;
   RV.nw = nW;
   RV.doors = [];
-  $("rper").hidden = RV.style !== "liv" || !!RV.id;
+  $("rper").hidden = !!RV.id || !hasLife() || !(RV.style === "liv" || (RV.style === "rom" && hasFolk()));
+  $("rin").hidden = !!RV.id || RV.style !== "rom" || CONST() < 0;
   if (!RV.id && RV.style === "liv") return placeLiv(top, bot);
   if (!RV.id) return r_placeOut(top, bot, nW);
   if (small() && RV.walk) return []; // on a phone the one who is followed has the room of the cards
@@ -612,7 +613,9 @@ function r_placeOut(top, bot, nW) {
 }
 const groupT = (L) => {
   const m = new Map();
-  for (const t of RTK) m.set(t, []);
+  // Round a person: first what happens to them, then what they can get and the laws under it
+  if (RV.id?.[0] === "q") for (const t of ["evt", "svc", "law", "use", "org"]) m.set(t, []);
+  for (const t of RTK) m.has(t) || m.set(t, []);
   for (const x of L) m.get(nodeT(x.id)).push(x);
   return [...m].filter(([, v]) => v.length);
 };
@@ -1429,6 +1432,18 @@ function rbuild() {
     el("canvas", { id: "rtl", "aria-hidden": "true" }),
     el("div", { id: "rpo", role: "group", "aria-label": "Slag av koblinger" }),
     el("div", { id: "rpp", role: "group", "aria-label": "Menneskene", hidden: true }),
+    el(
+      "button",
+      {
+        type: "button",
+        id: "rin",
+        hidden: true,
+        "aria-label": "Gå inn i Stortinget. Grunnloven åpnes",
+        title: "Gå inn i Stortinget. Grunnloven åpnes",
+        onclick: () => ride("d" + CONST()),
+      },
+      el("span", {}, "Gå inn"),
+    ),
     el("div", { id: "rper", role: "group", "aria-label": "Sju tenkte mennesker", hidden: true }),
     el("section", {
       id: "rpro",

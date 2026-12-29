@@ -314,7 +314,7 @@ function drawLiv(now, dt) {
   }
   faces();
 }
-/* The seven people, standing in the river where they are in life */
+/* The seven people: standing in the river where they are in life, and in front of the house with those of the same age. There the whole group is the button. */
 function faces() {
   const B = $("rper");
   if (B.childElementCount !== PERS.length)
@@ -327,14 +327,28 @@ function faces() {
             class: "rfb",
             style: "--c:" + SEG[SEG.findIndex((s) => a >= s[2] && a <= s[3])][4],
             onclick: () => ride("q" + k),
-            title: "Et tenkt menneske: " + n + ", " + a + " år",
+            title: "Et tenkt menneske: " + n + ", " + a + " år. Gå inn her",
           },
-          el("b", { class: "rfa" }, n[0]),
-          el("span", {}, n + ", " + a),
+          el("span", { class: "rfc" }, el("b", { class: "rfa" }, n[0]), el("span", {}, n + ", " + a)),
         ),
       ),
     );
+  const rom = RV.style === "rom";
+  B.classList.toggle("front", rom);
   PERS.forEach(([, a], k) => {
+    const s = B.children[k].style;
+    if (rom) {
+      // One for each part of life, and they stand in the same order
+      const [x, y, w, h] = RV.grp[k] || [0, 0, 0, 0],
+        thin = w < 92,
+        lift = thin ? Math.max(12, 44 - h) : 16; // the numbers stand free under them, and there is room for a finger
+      s.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - lift).toFixed(1) + "px)";
+      s.width = w.toFixed(1) + "px";
+      s.height = (h + lift).toFixed(1) + "px";
+      B.children[k].classList.toggle("thin", thin);
+      return;
+    }
+    s.width = s.height = "";
     const y = riverY(a, 0.5 + (k % 2 ? 0.2 : -0.2)) - RV.ly * 5;
     B.children[k].style.transform = "translate(" + (lifeX(a) - RV.lx * 12).toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%)";
   });
