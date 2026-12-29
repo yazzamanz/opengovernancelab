@@ -642,3 +642,9 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - What happened: P29k (#1233, #1228, #1247, #1154, #1248) sat in queue.sh's `green()` for 15 minutes. The two fork PRs, #1228 and #1154, had no pytest run, because their runs were `action_required`.
 - Check: before starting a batch, list `actions/runs?status=action_required` and approve the runs of every fork PR in it (owner's standing yes, after reading the diff).
 - Also: a pipe through `grep -v warn` drops pytest's summary line, because it contains "warnings". Use `tail -1` instead.
+
+## 29 Dec 2026: the first live check of /tvilling/
+- What we learned: when Playwright caches with route.fulfill, the key must be the method plus the URL, because the portal sends a HEAD of build.json before its GET. A shared entry broke two open_every_page runs.
+- What we learned: NVE's vannkraftdatabase page has moved and answers 404. Check: the outside-link check on /tvilling/ must include the links built for each plant (kart-lag.js), not only the fixed source links.
+- What we learned: Altinn app URLs answer 400 to programs, so only a browser can check them. List them as "not verified", not as broken.
+- What we learned: a batch can merge one PR alone (#1237) once the gate built exactly main + that head. A running stacked batch then stops at "main moved, no merge". Stop it and restart it on the new main.
