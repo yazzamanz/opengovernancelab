@@ -264,7 +264,7 @@ def test_there_are_two_ways_into_the_house():
     assert 'title: "Et tenkt menneske: " + n + ", " + a + " år. Gå inn her"' in river and 'onclick: () => ride("q" + k)' in river
     # one person for each part of life, in the same order as the groups they stand in front of
     ages = [int(a) for a in re.findall(r'^    \["[A-Z][a-z]+", (\d+), "', life[life.index("const PERS = ["):], re.M)]
-    segs = re.search(r"SEG = \[(.*?)\n  ?\]", "".join((SRC / f).read_text("utf-8") for f in ("reise-folk.js", "senere.js", "folk.js", "reise.js")), re.S)[1]
+    segs = re.search(r"SEG = \[(.*?)\n  ?\]", "".join((SRC / f).read_text("utf-8") for f in ("reise-folk.js",)), re.S)[1]
     parts = [(int(a), int(b)) for a, b in re.findall(r'", (\d+), (\d+), ', segs)]
     assert len(ages) == len(parts) == 7 and all(lo <= age <= hi for age, (lo, hi) in zip(ages, parts))
 

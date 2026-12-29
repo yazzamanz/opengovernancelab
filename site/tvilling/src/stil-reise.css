@@ -798,7 +798,7 @@
 .front .rfa {
   width: 22px;
   height: 22px;
-  font-size: 12px;
+  font-size: var(--t1);
 }
 .front .thin .rfc {
   padding: 1px;
@@ -829,7 +829,7 @@
   padding: 3px 14px;
   border: 1.5px solid #ffe2a6;
   border-radius: 99px;
-  font-size: 13px;
+  font-size: var(--t2);
   font-weight: 650;
   color: #fff;
   background: rgb(10 23 48 / 0.88);
