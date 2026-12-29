@@ -571,9 +571,16 @@ def test_the_mark_beside_a_picture_is_there_on_a_small_screen():
     style = re.sub(r"\s+", " ", (SRC / "stil-flater.css").read_text("utf-8"))
     small = style[style.rindex("@media (max-width: 1100px) { #say:has(.saym),"):]
     assert small.startswith("@media (max-width: 1100px) { #say:has(.saym), .folk #say:has(.saym) { display: block;")
-    for rule in re.findall(r"([^{}]*(?:\.saym|\.kiw|\.kig)[^{}]*)\{([^{}]*)\}", style):
-        if "display: none" in rule[1]:   # what is left out: the longer words on a phone, the headings beside the mark, and in a table and on the page about the marks, where the words stand below
-            assert rule[0].strip().split("*/")[-1].strip() in {".saym .how", "#say:has(.saym) > :not(.saym)", "td .kiw, .omk .kiw"}, rule[0]
+    # Every way a rule could take a mark out of sight. What is left out: the longer words on a phone, the headings beside the mark (and the size of the text between
+    # them, which .kiw has its own of), and the words in a table and on the page about the marks, where they stand below.
+    hides = re.compile(r"display: ?none|visibility: ?(?:hidden|collapse)|content-visibility|opacity: ?(?:0?\.[0-6]|0(?![\d.]))|font-size: ?\d(?:\.\d+)?(?:px)?(?![\d.]|em|rem)|clip|filter|"
+                       r"(?:left|right|top|bottom|text-indent|inset): ?-\d{2,}|transform|(?:^|[ ;])(?:max-)?(?:width|height): ?[01](?:px)?(?![\d.])|color: ?(?:transparent|var\(--(?:bg|panel|stage|ai)\))")
+    found = set()
+    for sheet in sorted(SRC.glob("stil-*.css")):
+        for names, rule in re.findall(r"([^{}]*)\{([^{}]*)\}", re.sub(r"/\*.*?\*/|\s+", " ", sheet.read_text("utf-8"), flags=re.S)):
+            if re.search(r"\.(?:kib|kig|kiw|saym|kim)\b|#kip\b", names) and hides.search(rule):
+                found.add(re.sub(r"\s+", " ", names).strip())
+    assert found == {".saym .how", "#say:has(.saym) > :not(.saym)", "td .kiw, .omk .kiw", "#say:has(.saym), .folk #say:has(.saym)"}
     assert "#lead, .omd footer { flex-wrap: wrap;" in style, "the summary over a ministry stands beside its sign, with the words under both"
 
 
