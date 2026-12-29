@@ -685,3 +685,14 @@ For such a publish, live is shown by a string that only the merge has, found in 
 
 **Check:** before a batch, list the runs for each fork head (`actions/runs?head_sha=`), approve any that are `action_required`
 once the diff is read, and have the queue name the PR it is waiting on.
+
+## 2026-12-29: a hand merge without the skip mark published an ungated data tree
+
+#1294 and #1329 were merged with `[skip netlify]` and were waiting for QA's release gate. At 21:36 UTC, #1340 (tests only) was merged by hand without the mark. Netlify then published all of main at 21:51, before the gate. Netlify built the data itself instead of taking the release (`portal_data.json` said `taken: false`). Earlier the same day, #1277 and #1245 were also merged by hand while QA was stopped by the usage limit. Those merges carried the mark, and their texts looked like QA's.
+
+**Check:** at the start of each round, compare `git log origin/main` with QA's own merge log. For any merge QA did not make:
+- post a re-check review;
+- if the merge had no skip mark, check live at once (`/data/portal_data.json` `taken`, build id, the changed pages);
+- finish the gate against the published tree.
+
+Tell the owner, through the operator, that a merge without `[skip netlify]` publishes at once.
