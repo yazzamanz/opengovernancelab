@@ -73,7 +73,7 @@ def test_every_question_gets_the_answer_ssb_gives_it_alone():
         assert list(ask(url)["dimension"]) == list(alone(url)["dimension"])
     assert len(set(ssb.asked)) == len(ssb.asked), "nothing is asked for twice"
     alike = {(table, frozenset(selection)) for table, selection in together.wanted()}
-    assert len(alike) <= len(ssb.asked) <= len(alike) + 3 and len(ssb.asked) < 0.6 * len(addresses), "one question for a table, but for the few that would be too large"
+    assert len(alike) <= len(ssb.asked) <= len(alike) + 4 and len(ssb.asked) < 0.6 * len(addresses), "one question for a table, but for the few that would be too large"
     assert all(len(url) <= together.LONGEST_ADDRESS for url in ssb.asked)
 
 

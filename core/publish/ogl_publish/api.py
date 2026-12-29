@@ -33,7 +33,7 @@ from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, m
 
 from . import VERSION, citedin, country, countrybrief, ssbexact
 from . import ministry as ministry_figures
-from . import ministrybrief, ministryissue, ministrywork, referenceseries, serviceuse, simulator, statebudget
+from . import mapfigures, ministrybrief, ministryissue, ministrywork, referenceseries, serviceuse, simulator, statebudget
 from .rulefaults import STATES as RULE_FAULT_STATES, stands_in
 from .rulepower import passes_on
 from .steps import lawstack, stategrants
@@ -2480,7 +2480,8 @@ SIMULATOR_STATEMENTS = {"link_class": "asserted", "review_status": "unreviewed",
 
 
 SIMULATOR_MAP_IS = ("The challenges, what may happen and what can be done are written by a language model for a game, and nobody has validated them. They are no forecast. What is said to be known has a link to its source and the words that stand there. "
-                    "Every effect in shape is the model's guess, with no source. A happening or a measure that has no sources behind it has an empty list of what is known.")
+                    "Every effect in shape is the model's guess, with no source. A happening or a measure that has no sources behind it has an empty list of what is known. "
+                    "figures and trade are not the model's: they are the sources' own, or this project's arithmetic on them, and each says which.")
 
 
 def simulator_map(request: Request) -> Answer:
@@ -2488,7 +2489,7 @@ def simulator_map(request: Request) -> Answer:
     found = simulator.map_of(ministry_figures.rows_of(request.db))
     if found is None:
         raise ApiError(404, "this build has no game on the map")
-    return Answer(found, (simulator.MAP,), statements=SIMULATOR_STATEMENTS, caveats=(SIMULATOR_MAP_IS,))
+    return Answer(found, (simulator.MAP, mapfigures.FIGURE, mapfigures.TRADE), statements=SIMULATOR_STATEMENTS, caveats=(SIMULATOR_MAP_IS,))
 
 
 def simulated(request: Request) -> Answer:
@@ -5409,7 +5410,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/reference-series", "Oil and gas, electricity, fish and minerals, year by year: what was measured and what the publisher itself expects, with the source of each series and what was not found", reference_series, (), REFERENCE_TABLES),
     Route("/v1/service-use", "The users of eleven public services by age, what one user costs, and the hours worked since 1970 by what the work is for", service_use, (), SERVICE_USE_TABLES),
     Route("/v1/simulator", "What SIM Norge starts from: figures with their sources, residents by age, fish, weather, the state budget by what drives it, and every assumption an AI wrote", simulated, (), SIMULATOR_TABLES),
-    Route("/v1/simulator-map", "The game SIM Norge on the map: the challenges the country cannot get around and what may happen, written by an AI with the sources of what is known", simulator_map, (), (simulator.MAP,)),
+    Route("/v1/simulator-map", "The game SIM Norge on the map: the challenges the country cannot get around and what may happen, written by an AI with the sources of what is known, and the measured figures it starts from", simulator_map, (), (simulator.MAP, mapfigures.FIGURE, mapfigures.TRADE)),
     Route("/v1/state-budget", "The state budget by chapter and post, spending and income, for this year and the next, with the sums per ministry and per source of income", state_budget, (), (statebudget.TABLE,)),
     Route("/v1/documents/{id}", "One law or regulation", document,
           (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),

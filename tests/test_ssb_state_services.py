@@ -10,13 +10,13 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 from public_services.http import SourceError
-from ssb_pxweb import country_figures, reference, service_use, simulation, state_services
+from ssb_pxweb import country_figures, map_game, reference, service_use, simulation, state_services
 from ssb_pxweb.__main__ import MINISTRIES, STATE_FILE, run_state_services
 
 UNITS = {"0": "Staten i alt", **{f"{n:02}.01.00": f"Prøve{n}departementet med underliggende enheter" for n in range(1, MINISTRIES + 1)}, "01.01.01": "En etat", "17.02.00": "Noe annet"}
 AGES = [f"{n:03}" for n in range(105)] + ["105+"]
-EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"], "Tid": ["2026", "2027"]}
-YEARS = {"top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], **{f"from({y})": ["2025", "2026"] for y in (1970, 1991, 1995, 2010)}, "top(41)": [f"2025K{q}" for q in range(1, 5)]}
+EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"], "Tid": ["2026", "2027"], "SITC": ["-", "0", "03", "33"], "Region": ["0", "31"]}
+YEARS = {"top(1)": ["2025"], "top(9)": ["2024", "2025"], "top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], **{f"from({y})": ["2025", "2026"] for y in (1970, 1991, 1995, 2010)}, "top(41)": [f"2025K{q}" for q in range(1, 5)]}
 
 
 def ssb(url: str, missing: str | None = None) -> dict:
@@ -143,3 +143,21 @@ def test_electricity_year_by_year_is_in_the_same_file_and_takes_nothing_else_wit
         return answer
     manifest = run_state_services(tmp_path, "2026-12-28T12:00:00Z", other_unit)
     assert manifest["ok"] and manifest["reference_lines"] == 0 and "not GWh" in manifest["reference_failed"] and manifest["service_use"]
+
+
+def test_what_the_map_game_starts_from_is_in_the_same_file_and_takes_nothing_else_with_it(tmp_path: Path):
+    manifest = run_state_services(tmp_path, "2026-12-29T12:00:00Z", ssb)
+    records = {r["id"]: r for r in map(json.loads, (tmp_path / STATE_FILE).read_text("utf-8").splitlines())}
+    assert manifest["map_failed"] is None and manifest["map_records"] == len(map_game.LINES) + 2 * len(map_game.PLACES) + 2
+    assert records["ssb:map:school_cost"]["years"] == {"2024": 100 + 102 + 104, "2025": 101 + 103 + 105} and records["ssb:map:school_cost"]["added_over"] == "KOKfunksjon0000"
+    sold = records["ssb:map-trade:sold:SE"]
+    assert set(sold["goods"]) == {"-", "03", "33"} and sold["year"] == "2025" and sold["provenance"]["source_url"].startswith("https://data.ssb.no/"), "the groups with two digits, and SSB's total"
+    assert len({r["goods"]["33"] for r in records.values() if r["type"] == map_game.TRADE}) == 2 * len(map_game.PLACES), "each country and way has its own cells"
+    assert records["ssb:map-made:31"]["goods"]["03"] == 106 and records["ssb:map-made:31"]["goods_names"]["03"] == "navn 03"
+
+    def changed(url: str) -> dict:
+        if "/10482/" in url:
+            raise SourceError("SSB table 10482: gone")
+        return ssb(url)
+    manifest = run_state_services(tmp_path, "2026-12-29T12:00:00Z", changed)
+    assert manifest["ok"] and manifest["map_failed"] == "SSB table 10482: gone" and manifest["map_records"] == 0 and manifest["simulation_figures"] == len(simulation.FIGURES)

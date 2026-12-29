@@ -26,7 +26,7 @@ from typing import Any
 
 from public_services.http import Refused, SourceError
 
-from . import accounts, breakdown, counts, country_figures, indicators, life_events, production, pxweb, reference, service_use, simulation, state_services, topics, users
+from . import accounts, breakdown, counts, country_figures, indicators, life_events, map_game, production, pxweb, reference, service_use, simulation, state_services, topics, users
 
 A_MINUTE, QUESTIONS_A_MINUTE = 61.0, 30   # what SSB's guide states, and a second more
 LONGEST_SHARED = 3600.0
@@ -39,7 +39,7 @@ Question = tuple[str, Mapping[str, Codes]]
 
 def wanted() -> list[Question]:
     """What the six commands of the build ask SSB for, but for ``population``: its questions are as large as SSB allows already."""
-    return [question for module in (users, accounts, topics, production, counts, life_events, breakdown, state_services, country_figures, simulation, service_use, reference) for question in module.questions()] + users.questions(indicators.TABLES)
+    return [question for module in (users, accounts, topics, production, counts, life_events, breakdown, state_services, country_figures, simulation, service_use, reference, map_game) for question in module.questions()] + users.questions(indicators.TABLES)
 
 
 class Pace:
