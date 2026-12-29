@@ -677,3 +677,11 @@ that main added after the branch left it. A test that runs the page's own functi
 
 A page-side tree has the same release key, so /data/build.json keeps its build id (bb7d18f84aed9b6cd for #1283 and #1284 alike).
 For such a publish, live is shown by a string that only the merge has, found in the served page or its parts, not by the build id.
+
+## 29 Dec 2026: a fork's new head waits for approval, and the queue waits with it in silence
+
+#1154 and #1281 come from forks. When they merged main, GitHub held their new runs as `action_required`. The queue's
+`green()` waits up to an hour for a `pytest` check that never starts, and it prints nothing while it waits. That cost 50 minutes.
+
+**Check:** before a batch, list the runs for each fork head (`actions/runs?head_sha=`), approve any that are `action_required`
+once the diff is read, and have the queue name the PR it is waiting on.
