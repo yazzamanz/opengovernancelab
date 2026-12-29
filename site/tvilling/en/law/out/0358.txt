@@ -1,0 +1,297 @@
+@@ 0 § 9-9
+# Engagement documentation
+(1) The auditor shall document each engagement for a statutory audit and for assurance of mandatory sustainability reporting in a manner that is sufficient to support the auditor's report and the assurance report on sustainability reporting and to show that the audit and the assurance engagement have been performed in accordance with §§ 9-2 to 9-8. Circumstances indicating that there may be fraud and error shall be documented separately, stating what the auditor has done in that connection.
+(2) The auditor shall document the assessments and measures to ensure independence as mentioned in § 8-5.
+(3) If an audit firm accepts a statutory audit or assurance of mandatory sustainability reporting contrary to the advice of the previous auditor, the reasons for this shall be documented.
+(4) In the audit of public-interest entities, the engagement documentation shall include the matters that shall be documented under Articles 6 to 8 of the Audit Regulation.
+(5) When performing advisory or other services for the audited entity, the auditor shall document the nature and scope of the engagement and any recommendations.
+(6) The engagement documentation shall be assembled and closed to changes no later than 60 days after the auditor's report or the assurance report on the sustainability reporting has been issued.
+(7) The engagement documentation shall be retained for at least five years after the auditor's report or the assurance report on the sustainability reporting has been issued.
+(8) The Ministry may in regulations lay down requirements for the retention of documentation.
+@@ 1 § 9-10
+# The auditor's duties in connection with auditor's confirmations
+(1) Engagements for auditor's confirmations shall be performed and documented in accordance with good auditing practice. The engagement shall be performed with professional scepticism. Engagement documentation shall be retained for five years after the auditor's confirmation has been issued. The requirement of good auditing practice entails, among other things, that the auditor shall communicate with the board in accordance with § 9-5 first paragraph. When the basis for the confirmation is not an Act or regulations, the auditor shall ensure a clear understanding of the engagement.
+(2) The requirements for independence in § 8-1 first and second paragraphs and § 8-5 first paragraph apply correspondingly to engagements for auditor's confirmations.
+@@ 2 § 10-1
+# The auditor's duty of confidentiality
+(1) An audit firm has a duty to prevent unauthorised persons from gaining access to or knowledge of information received in connection with the firm's activities, unless the auditor has, in or pursuant to an Act, been given a duty or a right to disclose confidential information.
+(2) Notwithstanding the duty of confidentiality, the auditor may
+a. provide information and access to documentation with the consent of the person to whom the information relates
+b. provide information and access to documentation to another auditor who is carrying out a review of the auditor's engagements
+c. notify the police of circumstances that give reason to suspect a criminal act
+d. give a statement and hand over documentation to the police when an investigation has been opened in a criminal case.
+(3) The duty of confidentiality under the first paragraph and the exceptions in the second paragraph letters a and d apply correspondingly to elected officers, partners and employees, and to others who take part in the performance or review of the audit firm's engagements.
+(4) Confidential information may not be exploited in one's own business or in service or work for others.
+(5) The duties under this section also apply after the engagement has ended.
+(6) The Ministry may in regulations lay down provisions on exceptions from the auditor's duty of confidentiality towards supervisory authorities in other countries.
+@@ 3 § 10-2
+# The auditor's duty to provide information
+(1) If a shareholder at a general meeting, a participant in a partnership meeting, a person attending with voting rights in the body that elects the auditor, a member of the corporate assembly or the board, or the general manager so requires, the auditor responsible for the engagement shall provide information about matters concerning the audited entity of which the auditor has become aware in connection with the audit or the assurance of mandatory sustainability reporting. The duty to provide information does not apply if it would be disproportionately harmful to the audited entity. If a member of the corporate assembly or the board asks the auditor outside a meeting to provide information, the auditor may require that the answer be given in a meeting of the body concerned.
+(2) After an audit firm has been elected as auditor, the previous auditor shall provide the new auditor with information and documentation concerning its audit engagement or engagement for assurance of mandatory sustainability reporting when the new auditor asks for it and this may be of significance for the future audit.
+(3) If the audited entity does not fulfil a duty to hand over specific documents to public authorities, the auditor shall, on request from the authority concerned, hand over copies of such documents as the auditor has in its possession.
+@@ 4 § 11-1
+# Liability for compensation
+(1) An auditor responsible for the engagement has a duty to pay compensation for damage that he or she has caused, with intent or through negligence, in the performance of his or her engagement. An audit company is jointly and severally liable with an auditor responsible for the engagement who has performed the engagement on its behalf.
+(2) Liability for compensation under the first paragraph may be reduced when the court, having regard to the extent of the damage, the financial capacity of the liable party, existing insurance and insurance possibilities, questions of fault, the division of responsibility between the auditor and the bodies of the audited entity and the circumstances otherwise, finds that the liability has an unreasonably burdensome effect on the liable party. The same applies when, in special cases, it is reasonable that the injured party should bear the damage in whole or in part.
+@@ 5 § 12-1
+# Implementation of the Audit Regulation
+(1) Annex XXII to the EEA Agreement (Regulation (EU) No 537/2014 on specific requirements regarding statutory audit of public-interest entities and repealing Commission Decision 2005/909/EC, with adaptations to the EEA Agreement) (the Audit Regulation) applies as law with the amendments and additions that follow from Protocol 1 to the Agreement and from the Agreement otherwise.
+(2) Where this Act refers to the Audit Regulation, this means the Regulation as implemented and amended at any given time under the first or third paragraph.
+(3) The Ministry may lay down supplementary regulations to this provision and may in regulations make amendments to, including laying down exceptions from, the provisions implemented in the first paragraph in order to implement Norway's obligations under the EEA Agreement.
+@@ 6 § 12-2
+# National supervisory authority
+The Financial Supervisory Authority is the national supervisory authority under Article 20 of the Audit Regulation.
+@@ 7 § 12-3
+# Audit fees
+The Financial Supervisory Authority may by individual decision exempt an audit firm from the requirement in Article 4 no. 2 of the Audit Regulation concerning fees from services other than auditing for up to two years if there are special grounds.
+@@ 8 § 12-4
+# Right to provide certain services
+A state-authorised public accountant or an audit company may, notwithstanding Article 5 no. 1 second paragraph of the Audit Regulation, perform tax services mentioned in Article 5 no. 1 second paragraph letter a point i and points iv to vi, on the conditions laid down in Article 5 no. 3.
+@@ 9 § 12-4a
+# Prohibition on providing certain services to the entity whose sustainability reporting is assured
+(1) An auditor that provides assurance of the sustainability reporting of a public-interest entity, or of an undertaking in the same network as the auditor, shall not, either directly or indirectly, provide services as mentioned in Article 5 no. 1 second paragraph letters b, c and e to k of the Audit Regulation to the undertaking whose sustainability reporting the auditor assures. The first sentence applies correspondingly to services to the parent undertaking of this undertaking or its controlled undertakings in the EEA. The first and second sentences nevertheless apply only in the following periods:
+a. the period between the start of the period to which the assured sustainability reporting relates and the issuing of the assurance report, and
+b. the financial year immediately preceding the period mentioned in letter a as regards the services mentioned in Article 5 no. 1 second paragraph letter e of the Audit Regulation.
+(2) An auditor that provides assurance of the sustainability reporting of a public-interest entity, and members of the auditor's network, may provide services other than auditing, which are not prohibited services as mentioned in the first paragraph, to the undertaking whose sustainability reporting the auditor assures, its parent undertaking or its controlled undertakings. In order for such services to be provided, the audit committee must have approved this after having made a proper assessment of the independence and of the measures to ensure independence that the auditor has implemented under § 8-5 first paragraph.
+(3) When an undertaking in the network of the auditor that provides assurance of the sustainability reporting of a public-interest entity provides services as mentioned in the first paragraph to an undertaking registered in a country outside the EEA that is controlled by the undertaking whose sustainability reporting the auditor assures, the auditor shall assess its independence in accordance with § 8-5 first paragraph and, if necessary, withdraw from the engagement.
+@@ 10 § 12-4b
+# Irregularities
+(1) If an auditor that provides assurance of the sustainability reporting of a public-interest entity suspects, or has reasonable grounds to suspect, that irregularities, including fraud relating to the sustainability reporting, may occur or have occurred, the auditor shall notify the undertaking and call on it to investigate the matter and take appropriate measures to deal with such irregularities and prevent them from arising again.
+(2) If the undertaking does not investigate the matter, the Financial Supervisory Authority shall be notified. If the auditor in good faith passes on information about possible irregularities to the Financial Supervisory Authority, this shall not be regarded as a breach of a duty of confidentiality.
+@@ 11 § 12-5
+# Cooling-off period for the right to take up a senior position with the audited entity
+In the audit of public-interest entities, the period under § 8-8 first paragraph is two years.
+@@ 12 § 12-6
+# Audit firms from countries outside the EEA that audit undertakings listed on a regulated market in Norway
+(1) Audit firms domiciled in a country outside the EEA that audit the annual accounts or provide assurance of the sustainability reporting of an undertaking which is established outside the EEA and which has issued transferable securities that have been admitted to trading on a regulated market in Norway, shall be registered in the register of the Financial Supervisory Authority. The register shall state whether the registration covers auditing of annual accounts, assurance of mandatory sustainability reporting or both. The duty to register does not apply if the audited entity has issued only debt instruments and these instruments have a nominal value per unit on the date of issue of at least 100,000 euros or an equivalent monetary value in another currency.
+(2) The Financial Supervisory Authority shall register audit firms as mentioned in the first paragraph under provisions in regulations laid down by the Ministry. The registration is not an approval as a state-authorised public accountant under § 3-1 or an audit company under § 4-1.
+(3) The Financial Supervisory Authority shall deregister the audit firm if the conditions for registration are no longer met.
+(4) The Ministry may in regulations impose a duty to notify and lay down requirements for notification for audit firms that are domiciled in a country outside the EEA, and that audit the annual accounts or provide assurance of the sustainability reporting of an undertaking listed on a regulated market in Norway, and that are not subject to a duty to register. An auditor's report issued by an audit firm that has a duty to register under this provision has no legal effect if the audit firm is not registered in the register of the Financial Supervisory Authority.
+(5) Registered audit firms are subject to quality assurance review under § 13-1. The Financial Supervisory Authority may make exceptions from this if, in the course of the last three years, a quality assurance review of the audit firm has been carried out in another EEA country or in a third country with equivalent quality assurance review.
+(6) The provisions on administrative measures and sanctions in §§ 14-3 to 14-8 apply to the audit firm and the auditor responsible for the engagement.
+(7) The Ministry may lay down regulations on registration and supervision of registered audit firms.
+@@ 13 § 13-1
+# Quality assurance review
+(1) State-authorised public accountants and audit companies are subject to quality assurance review by the Financial Supervisory Authority or whomever the Authority designates. Quality assurance review is carried out on the basis of a risk assessment. Quality assurance review of audit firms and of auditors responsible for engagements who perform statutory audits or assurance of mandatory sustainability reporting is carried out at least every six years.
+(2) The quality assurance review shall include an assessment of independence, use of resources, fees for statutory audits and for assurance of mandatory sustainability reporting, and the performance of engagements for statutory audits and assurance of mandatory sustainability reporting. For audit companies, the quality assurance review shall in addition include an assessment of the company's quality management. The results of the quality assurance review shall be described in a written report.
+(3) Remarks following the quality assurance review shall be followed up without undue delay.
+(4) The quality assurance review shall take account of the scope and complexity of the audit firm's activities.
+(5) Reviewers shall have the education and experience necessary to be able to perform a quality assurance review. A reviewer may not, in the course of the last three years before a review, have been associated with the party under review as an elected officer, partner, employee or in any other way. The Financial Supervisory Authority shall publish an annual report on the results of the quality assurance review.
+(6) The Financial Supervisory Authority approves the arrangements for quality assurance review performed by others than the Authority, and the Authority may issue instructions on how the reviews are to be carried out.
+@@ 14 § 13-2
+# Supervision of standard-setting
+The Financial Supervisory Authority has overall responsibility for supervision of the setting of standards on auditing, assurance of mandatory sustainability reporting, quality management and professional ethics.
+@@ 15 § 14-1
+# Withdrawal and suspension of the approval of a state-authorised public accountant
+(1) The Financial Supervisory Authority may withdraw the approval if a state-authorised public accountant must be regarded as unfit because the person concerned
+a. has contravened the auditor's duties under applicable statutory requirements and the contravention is gross or several contraventions taken together are gross, or
+b. no longer meets the conditions in § 3-4.
+(2) The Financial Supervisory Authority may suspend the approval if a state-authorised public accountant has been charged with a matter that may lead to withdrawal, until the criminal case has been concluded.
+@@ 16 § 14-2
+# Withdrawal and suspension of the approval of an audit company
+(1) The Financial Supervisory Authority may withdraw the approval if an audit company
+a. no longer meets the conditions in § 4-1 or
+b. must be regarded as unfit because the audit company has contravened its duties under applicable statutory requirements and the contravention is gross or several contraventions taken together are gross.
+(2) The Financial Supervisory Authority may suspend the approval if an audit company has been charged with a matter that may lead to withdrawal, until the criminal case has been concluded.
+@@ 17 § 14-3
+# Prohibition on holding a management function
+(1) If a state-authorised public accountant has contravened provisions laid down in or pursuant to this Act, and the contravention means that the person concerned must be regarded as unfit to hold a management function in an audit company or a public-interest entity, the Financial Supervisory Authority may make a decision that the person concerned may not hold such a management function.
+(2) A decision under the first paragraph means that the person may not be a member of the board or general manager of a public-interest entity or of an audit company.
+(3) A decision under the first paragraph may be made for a period of up to three years.
+(4) The Ministry may lay down supplementary regulations to this provision.
+@@ 18 § 14-4
+# Prohibition on signing auditor's reports
+(1) If a state-authorised public accountant has contravened provisions laid down in or pursuant to this Act, and the contravention means that the person concerned must be regarded as unfit to sign an auditor's report or an assurance report on sustainability reporting, the Financial Supervisory Authority may make a decision that the person concerned may not do so.
+(2) A decision under the first paragraph may be made for a period of up to three years.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 19 § 14-5
+# Administrative fine
+(1) The Financial Supervisory Authority may impose an administrative fine for contravention of
+a. § 7-1
+b. §§ 8-1 to 8-7
+c. §§ 9-2 to 9-10
+d. §§ 8-8 or 12-5
+e. Article 4 of the Audit Regulation, cf. § 12-3, on audit fees
+f. Article 5, cf. § 12-4, on the prohibition on providing certain services
+g. § 12-4 a
+h. Article 8 on review of the audit engagement by an auditor who has not taken part in the audit
+i. decisions made on the basis of § 14-3 or § 14-4.
+(2) Natural persons may be subject to an administrative fine only for contraventions committed with intent or through negligence. Undertakings may be subject to an administrative fine when the undertaking or someone who has acted on behalf of the undertaking has contravened the provisions mentioned in the first paragraph.
+(3) For legal persons, an administrative fine may be set of up to 10 million kroner, or up to 2 per cent of the total annual turnover according to the last approved annual accounts. For a parent company or a subsidiary of a parent company that is required to prepare consolidated accounts under Directive 2013/34/EU, the relevant total turnover shall be the total annual turnover, or corresponding income under relevant accounting directives, according to the last approved consolidated accounts.
+(4) For natural persons, an administrative fine may be set of up to 5 million kroner.
+(5) The Ministry may in regulations issue further provisions on a qualified requirement of fault for imposing an administrative fine.
+@@ 20 § 14-6
+# Factors in decisions on administrative fines
+In deciding whether an administrative fine shall be imposed and in setting the amount of an administrative fine, account may be taken of, among other things,
+a. the gravity and duration of the contravention
+b. the offender's degree of fault
+c. the offender's financial capacity
+d. the size of the gain obtained or the loss avoided through the contravention
+e. loss caused to third parties as a result of the contravention
+f. the extent to which the offender has cooperated with the Financial Supervisory Authority
+g. previous contraventions.
+@@ 21 § 14-8
+# Penalties
+(1) Any person who, without being a state-authorised public accountant, with intent or through negligence gives the impression of having personally confirmed accounts or other information under the rules in this Act, shall be punished by fines or imprisonment for up to one year.
+(2) Any person who with intent or through negligence contravenes §§ 8-1 to 8-7, § 8-8 or § 12-5, § 9-4 first, second, fourth or fifth paragraph, § 9-4 a first, third or fourth paragraph, § 9-10 or 10-2, shall be punished by fines or imprisonment for up to one year. The same applies to any person who acts contrary to a decision made on the basis of § 14-3 or § 14-4.
+(3) Gross or repeated breaches of good auditing practice, cf. § 9-4 third paragraph and § 9-4 a second paragraph, shall be punished by fines or imprisonment for up to one year.
+(4) The limitation period for the right to bring a criminal case is five years.
+@@ 22 § 15-1
+# Appeals board
+(1) The Ministry may in regulations provide that an appeals board shall decide appeals against decisions made by the Financial Supervisory Authority under this Act.
+(2) The Public Administration Act applies to the activities of the appeals board. The Ministry may in regulations lay down rules on time limits, the content of appeals, replies and oral hearings, and on the composition and activities of the appeals board.
+(3) The appeals board's expenses for the processing of appeals under the first paragraph are covered by the Financial Supervisory Authority. The Ministry determines the remuneration of the members.
+(4) A fee may be charged for the processing of an appeal as stated in the first paragraph. The Ministry may in regulations lay down further rules on when a fee shall be charged, on the size of the fees and on their collection.
+@@ 23 § 16-1
+# Commencement
+(1) The Act enters into force from the date decided by the King. The individual provisions may be brought into force at different times.
+(2) Act of 15 January 1999 no. 2 on auditing and auditors is repealed from the date on which this Act enters into force.
+@@ 24 § 16-2
+# Transitional provisions
+(1) A person who, on the commencement of the Act, is approved as a registered auditor, cf. Act of 15 January 1999 no. 2 on auditing and auditors chapter 3, is from that date a state-authorised public accountant.
+(2) A person who, on the commencement of the Act, is an approved auditor but not a responsible auditor, cf. Act of 15 January 1999 no. 2 on auditing and auditors § 3-7, must meet the requirements for continuing education in § 5-1 from and including the third turn of the year after the commencement of the Act. The person concerned may be designated as an auditor responsible for the engagement or accept engagements for statutory audits or auditor's confirmations only if the requirements in § 5-1 first and second paragraphs are met, and the person concerned has documented this to the Financial Supervisory Authority under the rules in § 5-1 fourth and fifth paragraphs. Persons who have not documented completed continuing education by the time limit in this section are not approved as state-authorised public accountants after the expiry of the time limit. They may apply for approval in accordance with the rules in § 3-8.
+(3) The Ministry may issue transitional provisions.
+@@ 25 § 16-3
+# Amendments to other Acts
+The following amendments are made to other Acts:
+1. In Act of 7 December 1956 no. 1 on the supervision of financial undertakings etc., the following amendments are made: – – –
+2. In Act of 21 June 1985 no. 78 on the registration of undertakings, § 3-1 first paragraph no. 8 first sentence shall read: – – –
+3. In Act of 21 June 1985 no. 83 on general partnerships and limited partnerships, § 2-13 new sixth paragraph shall read: – – –
+4. In Act of 30 August 1991 no. 71 on state enterprises, § 43 new second paragraph shall read: – – –
+5. In Act of 13 June 1997 no. 44 on limited liability companies, the following amendments are made: – – –
+6. In Act of 13 June 1997 no. 45 on public limited liability companies, the following amendments are made: – – –
+7. In Act of 17 July 1998 no. 56 on annual accounts etc., § 3-3a eleventh paragraph shall read: – – –
+8. In Act of 15 June 2001 no. 59 on foundations, new § 44 a in chapter 5 shall read: – – –
+9. In Act of 19 November 2004 no. 73 on bookkeeping, § 13 first paragraph no. 4 shall read: – – –
+10. In Act of 29 June 2007 no. 75 on securities trading, the following amendments are made: – – –
+11. In Act of 29 June 2007 no. 81 on cooperative undertakings, new § 101 a in chapter 7 shall read: – – –
+12. In Act of 10 April 2015 no. 17 on financial undertakings and financial groups, the following amendments are made: – – –
+13. In Act of 21 June 2019 no. 31 on Norges Bank and the monetary system etc., the following amendments are made: – – –
+@@ 26 § 1
+# Purpose
+The purpose of the Act is to implement Norway's obligations under international law in connection with the withdrawal of the United Kingdom of Great Britain and Northern Ireland (the United Kingdom) from the European Union (EU), and to provide a basis for laying down national rules.
+@@ 27 § 2
+# Implementation of obligations under international law
+The following provisions of the Agreement of 28 January 2020 on arrangements between Iceland, the Principality of Liechtenstein, the Kingdom of Norway and the United Kingdom of Great Britain and Northern Ireland following the withdrawal of the United Kingdom from the European Union, the EEA Agreement and other agreements applicable between the United Kingdom and the EEA EFTA States by virtue of the United Kingdom's membership of the European Union, apply as law:
+a. Article 22 (requirement of equal treatment)
+b. Articles 23 and 24 (rights of employees and self-employed persons).
+@@ 28 § 3
+# Authority to issue regulations
+The King may issue regulations in order to:
+a. implement the Agreement of 28 January 2020 on arrangements between Iceland, the Principality of Liechtenstein, the Kingdom of Norway and the United Kingdom of Great Britain and Northern Ireland following the withdrawal of the United Kingdom from the European Union, the EEA Agreement and other agreements applicable between the United Kingdom and the EEA EFTA States by virtue of the United Kingdom's membership of the European Union
+b. implement temporary agreements between Norway and the United Kingdom
+c. implement contingency measures from the EU that are or will become binding on Norway through the EEA Agreement or the Schengen Agreement
+d. lay down transitional provisions on matters that have arisen before the expiry of the transition period as laid down in Act of 29 March 2019 no. 8 on a transition period on the United Kingdom's withdrawal from the EU § 2, and that have effect after that date, or that have arisen after the expiry of the transition period as a direct consequence of the United Kingdom's withdrawal from the EU.
+The regulations may depart from provisions in other legislation.
+@@ 29 § 4
+# Commencement
+The Act applies from the date decided by the King. The different provisions may be brought into force at different times.
+@@ 30 § 1
+# Purpose
+The purpose of the Act is to strengthen the Norwegian language, so that it is secured as a language that sustains society and that shall be capable of being used in all areas of society and in all parts of public life in Norway. The Act shall promote equality between Bokmål and Nynorsk and ensure protection and status for the languages for which the state has responsibility.
+The purpose of the Act is also to ensure that
+a. public bodies take responsibility for using, developing and strengthening Bokmål and Nynorsk
+b. public bodies take responsibility for using, developing and strengthening Sami languages, cf. the rules in the Sami Act chapter 3
+c. public bodies take responsibility for protecting and promoting Kven, Romani, Romanes and Norwegian Sign Language.
+The responsibility under the second paragraph letter a includes a particular responsibility for promoting Nynorsk as the less used Norwegian written language.
+@@ 31 § 2
+# Definitions
+In this Act, the following terms mean
+a. document: a logically delimited quantity of information that is stored on a medium for later reading, presentation, transmission or the like
+b. generally available documents: documents that are issued and sent out by a body covered by this Act, and that are not addressed to individual addressees
+c. state body: all bodies of the state and independent legal entities in which the state has an ownership interest as mentioned in § 3 first paragraph first sentence letter c, or a role as mentioned in § 3 first paragraph first sentence letter d, and that are not covered by § 3 first paragraph second sentence
+d. public body: state bodies under letter c, all bodies of a municipality and county authority and independent legal entities in which municipalities and county authorities have an ownership interest as mentioned in § 3 first paragraph first sentence letter c, or a role as mentioned in § 3 first paragraph first sentence letter d, and that are not covered by § 3 first paragraph second sentence
+e. central state bodies: state bodies with the whole country as their area of service
+f. regional state bodies: state bodies with less than the whole country as their area of service.
+@@ 32 § 3
+# Scope
+Unless otherwise provided, the Act applies to
+a. the state, the county authorities and the municipalities
+b. other legal entities in cases where they make individual decisions or issue regulations
+c. independent legal entities in which the state, county authorities or municipalities directly or indirectly have an ownership share that gives more than half of the votes in the highest body of the legal entity
+d. independent legal entities in which the state, county authorities or municipalities directly or indirectly have the right to elect more than half of the members with voting rights in the highest body of the legal entity.
+The first sentence letters c and d do not include legal entities that mainly carry on business in direct competition with, and on the same terms as, private parties.
+The rules in §§ 12 to 18 do not apply to
+a. the municipalities
+b. independent legal entities in which municipalities and county authorities have such an ownership share or right to elect members to the highest body of the legal entity as mentioned in the first paragraph first sentence letters c and d
+c. inter-municipal cooperation under the Local Government Act chapters 18 and 19 that is not a separate legal entity, and that has one or more county authorities as participants
+d. the Storting, the Office of the Auditor General, the Parliamentary Ombud and other bodies of the Storting
+e. internal case processing.
+The rules in §§ 12 to 18 apply only to the administrative part of the activities of the universities, the state university colleges and other state schools, upper secondary schools, the courts, the conciliation boards and the prosecuting authority.
+The Ministry may issue regulations providing that §§ 12 to 18 shall also not apply, in whole or in part, to bodies and independent legal entities to which the Act otherwise applies, and on the choice of written language in connection with examinations at the universities, the state university colleges and other state schools.
+@@ 33 § 4
+# Norwegian language
+Norwegian is the national main language in Norway.
+Bokmål and Nynorsk are languages of equal worth that shall be capable of being used in all parts of society. In public bodies, Bokmål and Nynorsk are written languages of equal status.
+@@ 34 § 5
+# Sami languages
+Sami languages are indigenous languages in Norway.
+Sami languages and Norwegian are languages of equal worth. They are languages of equal status under the Sami Act chapter 3.
+@@ 35 § 6
+# National minority languages
+Kven, Romani and Romanes are national minority languages in Norway.
+As linguistic and cultural expressions, Kven, Romani and Romanes are of equal worth to Norwegian.
+@@ 36 § 7
+# Norwegian Sign Language
+Norwegian Sign Language is the national sign language in Norway.
+As a linguistic and cultural expression, Norwegian Sign Language is of equal worth to Norwegian.
+@@ 37 § 8
+# Scandinavian languages
+Everyone has the right to use Swedish or Danish in contact with public bodies. Public bodies may reply in Norwegian.
+@@ 38 § 9
+# Plain language
+Public bodies shall communicate in clear and correct language that is adapted to the target group.
+@@ 39 § 10
+# Official orthography for Bokmål and Nynorsk
+Public bodies shall follow the official orthography for Bokmål and Nynorsk.
+State bodies shall have names in Norwegian, both Bokmål and Nynorsk. The names shall follow official orthography.
+@@ 40 § 11
+# Municipal and county language decisions
+A municipality or a county authority may itself decide to require that state bodies shall use only Bokmål or Nynorsk in all written communication with the municipality or the county authority, or that the municipality or the county authority shall be linguistically neutral. A municipality or a county authority shall be regarded as linguistically neutral as long as no such decision has been made.
+Municipalities and county authorities shall notify the Language Council of Norway of language decisions under the first paragraph.
+@@ 41 § 12
+# Majority language
+The majority language in an area of service is the Norwegian written language, either Bokmål or Nynorsk, for which more than half of the municipalities in an area of service make a language decision under § 11. A regional state body shall use the majority language in the area of service. If there is no majority language in an area of service, a regional state body shall be regarded as linguistically neutral.
+@@ 42 § 13
+# Alternation between Bokmål and Nynorsk in generally available documents
+Central state bodies shall over time use at least 25 per cent of both Bokmål and Nynorsk in generally available documents. Regional state bodies that have either Bokmål or Nynorsk as the majority language in the area of service shall use the majority language in generally available documents.
+A linguistically neutral regional state body that in its area of service has municipalities with a language decision for Bokmål or Nynorsk under § 11, shall alternate between the written languages so that there is a reasonable balance between them in generally available documents. If at least one quarter of the municipalities in an area of service have made a decision to require the same written language, a linguistically neutral regional state body shall alternate between the written languages so that over time there is at least 25 per cent of that written language in generally available documents. If at least one municipality, but less than one quarter of the municipalities in an area of service, have made a decision to require Nynorsk, the regional state body shall alternate between the written languages so that over time there is at least 10 per cent Nynorsk in generally available documents.
+If municipalities in a geographically delimited area have a majority language, state bodies shall use that language in documents directed at those municipalities. The same applies when documents have a particular connection to such a geographically delimited area. If a document has a particular connection to only one municipality, state bodies shall follow the language decision that municipality has made.
+Central state bodies shall, in documents directed at a regional state body, use the majority language in the area of service of the regional state body.
+County authorities that are linguistically neutral under § 11 of this Act shall alternate between the written languages so that there is a reasonable balance between them in generally available documents.
+@@ 43 § 14
+# Parallel use of Bokmål and Nynorsk by state bodies
+State bodies shall make forms and other self-service solutions available in Bokmål and Nynorsk at the same time.
+If a private legal entity requires that licences and standard forms that directly concern the legal entity shall be in either Bokmål or Nynorsk, state bodies shall comply with the requirement.
+State bodies shall publish documents that are intended for use in schools in both Bokmål and Nynorsk at the same time.
+@@ 44 § 15
+# Use of Bokmål and Nynorsk towards private legal entities and individual municipalities
+In documents directed at a private legal entity, state bodies and county authorities shall use the Norwegian written language that the private legal entity itself has used in its communication with the body, or that the private legal entity has in another way stated that it wishes.
+In documents directed at a municipality or a county authority that has made a language decision under § 11, state bodies and county authorities shall use the written language decided on.
+@@ 45 § 16
+# Requirements for writing skills
+State bodies and county authorities shall ensure that they have the writing skills necessary to be able to use Bokmål and Nynorsk under this Act.
+State bodies shall require that employees shall write both Bokmål and Nynorsk in their work. County authorities may require the same. This nevertheless does not apply to employees who have not completed instruction in the second form of Norwegian in primary and secondary education.
+The Ministry may issue regulations on other special exceptions from the second paragraph first sentence.
+@@ 46 § 17
+# Right of appeal
+If the wrong written language has been used in a document as mentioned in § 14 second paragraph, the recipient, or organisations on behalf of the recipient, may appeal and require that the document be issued again. The Public Administration Act §§ 28 to 35 apply to cases under the first sentence.
+@@ 47 § 18
+# Pointing out incorrect use of written language by state bodies
+Language organisations may point out to a state body that they consider that the body is in breach of the provisions mentioned in §§ 14 and 15, even if the matter does not concern the organisations themselves.
+@@ 48 § 19
+# The Language Council of Norway
+The Language Council of Norway is the state's administrative body in language matters and administers the official written standards for Bokmål and Nynorsk.
+The Language Council of Norway shall give state bodies advice on spelling and naming practice before a decision is made on the names of state bodies.
+The Language Council of Norway supervises how state bodies comply with the rules in § 10 second paragraph and §§ 12 to 17.
+The Language Council of Norway shall give guidance to public bodies on the rules in this Act.
+@@ 49 § 20
+# Duty to provide information to the Language Council of Norway
+State bodies shall give the Language Council of Norway the reports and the information that the Language Council of Norway asks for as part of its supervision of the rules in § 10 second paragraph and §§ 12 to 17.
+@@ 50 § 21
+# Commencement and transitional provisions
+The Act applies from the date determined by the King. From the same date, Act of 11 April 1980 no. 5 on language use in the public service is repealed.
+Regulations issued pursuant to Act of 11 April 1980 no. 5 on language use in the public service continue to apply in so far as they do not conflict with this Act.
+@@ 51 § 22
+# Amendments to other Acts
+From the date on which the Act begins to apply, the following amendments shall be made to other Acts: – – –

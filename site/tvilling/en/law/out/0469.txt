@@ -1,0 +1,422 @@
+@@ 0 heading
+National and international cooperation and exchange of information
+@@ 1 heading
+Organisation, governance and oversight
+@@ 2 heading
+Tasks
+@@ 3 heading
+Prohibition of collection in Norway and other special prohibitions
+@@ 4 heading
+Basic conditions for collection and disclosure of information
+@@ 5 heading
+Methods for collection of information that may entail interference with the individual
+@@ 6 heading
+Facilitated collection of cross-border electronic communications
+@@ 7 heading
+Judicial control
+@@ 8 heading
+Processing of personal data after collection
+@@ 9 § 1-1
+# Purpose
+The Act shall
+a. contribute to safeguarding Norway's sovereignty, territorial integrity, democratic system of government and other national security interests, including preventing, detecting and countering foreign threats to Norway and Norwegian interests
+b. contribute to safeguarding confidence in, and securing the basis for oversight of, the activities of the Intelligence Service
+c. ensure that the activities of the Intelligence Service are carried out in accordance with human rights and other fundamental values in a democratic society.
+@@ 10 § 1-2
+# Scope
+The Act applies to the Intelligence Service and to other units and persons subject to the command or authority to issue instructions of the Chief of the Intelligence Service.
+The Act does not apply to collection and other processing of information carried out exclusively by the Intelligence Service as part of an international operation with a mandate under international law.
+@@ 11 § 1-3
+# Definitions
+In this Act, the following definitions apply:
+a. personal data: any information about an identified or identifiable natural person
+b. processing of personal data: any operation or set of operations performed on personal data, whether automated or not
+c. intelligence purposes: purposes of attending to one or more of the tasks of the Intelligence Service under chapter 3
+d. intelligence target: an object, person, enterprise or other thing at which the collection of information is directed
+e. target discovery: systematic work to identify new intelligence targets
+f. targeted collection: systematic work to find information linked to identified intelligence targets
+g. surplus information: information that is of no interest for intelligence purposes
+h. raw data: unprocessed or automatically processed information in any form whose intelligence value has not been assessed
+i. bulk: collections of information and datasets of which a substantial proportion of the information is assumed to be irrelevant for intelligence purposes
+j. disclosure: any communication of information, both in writing and orally, to recipients outside the Intelligence Service who do not perform service or assignments for the Service.
+@@ 12 § 2-1
+# National service
+The Intelligence Service is Norway's national foreign intelligence service. The Service is part of the Armed Forces and subject to the command of the Chief of Defence.
+The Intelligence Service shall be under national control. National control shall be ensured over which information is made known to foreign cooperation partners.
+@@ 13 § 2-2
+# Tasking
+The Ministry coordinates and prioritises the intelligence needs of the authorities, and shall annually lay down a prioritisation document for national intelligence needs.
+The Ministry decides procedures for prioritising civilian intelligence needs that are not covered by the prioritisation document. The Chief of Defence decides procedures for prioritising intelligence needs in the Armed Forces that are not covered by the prioritisation document.
+@@ 14 § 2-3
+# Governance and control by the Ministry
+The Ministry attends to governance and control of the Intelligence Service through the Chief of Defence unless otherwise provided in this Act. Financial and operational governance is attended to through the Coordination Committee for the Intelligence Service.
+The Ministry may lay down other special arrangements and reporting routines for attending to governance and control.
+@@ 15 § 2-4
+# Warning and reporting
+The Intelligence Service shall, within the framework of the tasks under chapter 3
+a. warn Norwegian authorities of threats and other matters of which the Intelligence Service becomes aware and which require immediate action or for other reasons are of a time-critical nature, and
+b. report to Norwegian authorities on foreign matters of significance to Norway and Norwegian interests.
+The Intelligence Service shall warn and report to military authorities in accordance with the provisions of the Chief of Defence and to civilian authorities in accordance with the provisions of the Ministry.
+In accordance with the provisions of the Ministry, the Intelligence Service may warn and advise persons and enterprises about threats within the framework of the tasks under chapter 3. Disclosure of classified information may take place without regard to the requirements for authorisation and security clearance in § 8-1 of the Security Act when this is strictly necessary and justifiable in terms of security.
+@@ 16 § 2-5
+# Matters to be submitted to the Ministry for decision
+The Intelligence Service shall submit the following matters to the Ministry for decision:
+a. establishment of cooperation and agreements with foreign services or international organisations
+b. initiation of special intelligence operations that may raise political issues
+c. other particularly important matters.
+@@ 17 § 2-6
+# Oversight by the EOS Committee and the Office of the Auditor General
+The Intelligence Service is subject to oversight under the Act on Oversight of the Intelligence and Security Services. In accordance with § 7-11, the EOS Committee conducts continuous oversight of the Service's compliance with the provisions in chapter 7.
+The Intelligence Service is subject to audit and control by the Office of the Auditor General under the Auditor General Act. The Office of the Auditor General shall designate specific officials to attend to audit and control of the Service. Designated officials shall be Norwegian nationals and have security clearance for TOP SECRET. The Office of the Auditor General shall be represented in the Coordination Committee for the Intelligence Service.
+@@ 18 § 2-7
+# Other provisions on supervision and control
+The provisions in chapters 6 and 7 of the Personal Data Act and chapters VI to VIII of the General Data Protection Regulation on supervision, complaints and sanctions, etc. do not apply in relation to the Intelligence Service.
+The provisions in chapter 15 of the Electronic Communications Act do not apply to the extent that they would give the authority access to the activities of the Intelligence Service. The first sentence does not prevent the authority from supervising how providers covered by § 7-2 carry out the duty to facilitate.
+The courts exercise control of facilitated collection of cross-border electronic communications in accordance with chapter 8.
+@@ 19 § 3-1
+# Collection of information on foreign threats
+The Intelligence Service shall collect and analyse information on foreign matters that may contribute to detecting and countering
+a. threats to Norway's independence and security, territorial integrity and political and economic freedom of action
+b. serious threats to public security in Norway
+c. serious threats to Norwegian interests abroad
+d. foreign intelligence activities
+e. foreign sabotage and influence operations
+f. cross-border terrorism
+g. proliferation of weapons of mass destruction and of equipment and material for the production of such weapons
+h. international arms trade that may constitute a serious security threat
+i. export of sanctioned, listed or sensitive goods and services.
+@@ 20 § 3-2
+# Collection of information on other foreign matters
+The Intelligence Service shall collect and analyse information on foreign matters that may contribute to
+a. safeguarding prioritised foreign, defence or security policy interests linked to conditions and developments in other states and regions
+b. national contingency planning
+c. incident and crisis management
+d. planning and carrying out national or international military operations.
+@@ 21 § 3-3
+# Occupation preparedness
+The Intelligence Service shall maintain a national capability to collect and communicate information to Norwegian authorities if Norway is wholly or partly occupied.
+The Ministry shall be kept generally informed of the organisation and planning of the occupation preparedness.
+@@ 22 § 3-4
+# International intelligence cooperation
+When it is in Norway's interest, the Intelligence Service may collect and analyse information on foreign threats and other matters as mentioned in this chapter that are assumed to be of substantial significance in bilateral or multilateral intelligence cooperation in which the Intelligence Service participates.
+@@ 23 § 3-5
+# Collection of capability information
+The Intelligence Service may collect and analyse information on matters that constitute necessary prerequisites for being able to carry out collection under this chapter, in order to be able to
+a. ensure that collection does not take place to a greater extent than necessary
+b. attend to the security of the Intelligence Service's personnel and operations
+c. carry out testing of technical equipment and other training and exercise activities
+d. maintain and further develop the Intelligence Service's access to information and its methodological, technological and other capability to perform assigned tasks.
+@@ 24 § 4-1
+# Prohibition of collection in Norway
+The Intelligence Service shall not use collection methods under chapter 6 in relation to persons in Norway.
+If there is doubt as to whether a person is in Norway or abroad, the Intelligence Service shall seek to clarify the matter. For this purpose, only information from Norwegian authorities, foreign cooperation partners, open sources or its own collection abroad shall be used.
+@@ 25 § 4-2
+# Foreign state activity in Norway
+Notwithstanding § 4-1, the Intelligence Service may use collection methods under chapter 6 in relation to foreign and stateless persons in Norway who act on behalf of a foreign state or state-like actor.
+If there is doubt as to whether a person is acting on behalf of a foreign state or state-like actor, the Intelligence Service shall seek to clarify the matter. For this purpose, only information from Norwegian authorities, foreign cooperation partners, open sources or its own collection abroad shall be used.
+When the realm is at war, war is threatening or the independence or security of the realm is in danger, the King may decide that the Intelligence Service, notwithstanding § 4-1, may collect any information that is of significance to the ability of the Armed Forces to deal with hostile military activity.
+@@ 26 § 4-3
+# Coordination with the Police Security Service
+The Intelligence Service shall ask the Police Security Service for consent to collection under § 4-2 first paragraph concerning matters that also fall within the description of the tasks of the Police Security Service in § 17 b first paragraph of the Police Act. In the case of other collection under § 4-2 first paragraph, the Police Security Service shall be informed.
+@@ 27 § 4-4
+# Open sources concerning persons in Norway
+Notwithstanding § 4-1, the Intelligence Service may collect information on foreign matters from open sources under § 6-2 even if the information has been published by or in another way concerns persons in Norway.
+@@ 28 § 4-5
+# Source recruitment and source verification in Norway
+Notwithstanding § 4-1, the Intelligence Service may collect information about persons in Norway in order to find, recruit and verify sources.
+The information shall be collected from open sources or by disclosure from Norwegian authorities. If there are weighty security grounds, methods as mentioned in §§ 6-3 and 6-4 may be used.
+No more information shall be collected than is strictly necessary. The information shall be used exclusively to find, recruit and verify sources.
+@@ 29 § 4-6
+# Training, exercises and testing of equipment in Norway
+Notwithstanding § 4-1, the Intelligence Service may collect information about persons in Norway when it is strictly necessary in order to train, exercise or test equipment.
+The information shall be used exclusively to train, exercise and test equipment, and shall not be processed together with other information. Unless the person to whom the information relates consents to its further processing, the information shall be erased as soon as possible, and at the latest when the training, exercise or testing is concluded. The Archives Act does not apply to information under this section.
+@@ 30 § 4-7
+# Incidental information about persons in Norway
+The Intelligence Service may use collection methods under chapter 6 in relation to persons abroad even if information about persons in Norway may be included.
+The Intelligence Service may collect raw data in bulk even if information about persons in Norway may be included.
+@@ 31 § 4-8
+# Prohibition of collecting information for police purposes
+The Intelligence Service shall not collect or assist in collecting information in order to perform tasks that rest with the police or other law enforcement authorities.
+The first paragraph does not prevent the exchange of information under chapter 10 or assistance to the police pursuant to § 10-7, cf. § 27 a of the Police Act.
+@@ 32 § 4-9
+# Prohibition of industrial espionage
+The Intelligence Service shall not collect or assist in collecting, process or disclose information in order to give companies or other commercial enterprises or sectors competitive advantages.
+@@ 33 § 5-1
+# Basic conditions for target discovery
+The Intelligence Service may initiate target discovery when there are objective grounds for investigating whether collection may produce information that is relevant for intelligence purposes.
+@@ 34 § 5-2
+# Basic conditions for targeted collection
+The Intelligence Service may initiate targeted collection when specific indications give grounds for investigating whether collection may produce information that is relevant for intelligence purposes.
+Targeted collection against journalists covered by § 9-6 first paragraph, or targeted collection where there is a high probability that the collection will produce source-identifying information covered by § 9-6 first paragraph, may only be initiated if it is strictly necessary that the considerations underlying the protection of sources yield to national security interests.
+Permission to initiate targeted collection under the second paragraph is granted by the court by order under the rules in chapter 8.
+@@ 35 § 5-3
+# Basic conditions for collection of and searches in raw data in bulk
+The Intelligence Service may collect raw data in bulk when it is necessary in order to gain access to a relevant and sufficient information basis.
+Searches in raw data in bulk shall satisfy the basic conditions for target discovery or targeted collection and be logged for control purposes. The search shall not be carried out if it would be a disproportionate interference with the individual.
+Searches in raw data based on a search term linked to a person who is staying in Norway may only be carried out if it is strictly necessary in order to attend to a task as mentioned in § 3-1. The first sentence does not apply if the person is a foreign or stateless person who acts on behalf of a foreign state or state-like actor.
+@@ 36 § 5-4
+# Proportionality
+Collection and disclosure of information shall not be carried out if it would be a disproportionate interference with the individual. In the assessment, regard shall be had to whether less intrusive measures can sufficiently serve the purpose, the effect of the interference on the person affected, the significance of the matter and the circumstances otherwise.
+@@ 37 § 6-1
+# General conditions
+The Intelligence Service may for intelligence purposes use methods for collection of information in accordance with the provisions in this chapter when the basic conditions under chapter 5 are met, and the collection is not contrary to the Act otherwise.
+The methods may be used covertly in relation to persons who are the subject of or in another way affected by them.
+The use shall be terminated if the conditions of the Act are no longer present.
+@@ 38 § 6-2
+# Open sources
+The Intelligence Service may collect openly available information. Information is not openly available if access requires active covert conduct or the forcing of passwords or similar protection mechanisms.
+@@ 39 § 6-3
+# Human-based collection
+The Intelligence Service may collect information through systematic interaction with people in the physical or digital domain. The Service may find, verify, cultivate, recruit, train and run sources with the intention of collecting information that is not openly available or facilitating such collection.
+@@ 40 § 6-4
+# Systematic observation
+The Intelligence Service may carry out systematic observation in a public place where it is probable that intelligence targets will be present. The same applies in relation to a private enclosed place if the person observing is outside it. Aids for observation as well as recording and other documentation may be used.
+Systematic observation means planned visual observations in the physical domain of a person or group of persons, property, enterprise, area or other intelligence targets.
+@@ 41 § 6-5
+# Technical tracking
+The Intelligence Service may place technical tracking equipment in the physical domain on or near an intelligence target in order to map the target's position and movements.
+@@ 42 § 6-6
+# Searches of premises, etc.
+The Intelligence Service may search a dwelling, room or other place of storage in order to find information or objects. The Service may appropriate objects relevant to intelligence that are found during the search. A search of a place which by its nature is not accessible to everyone may only be carried out if it is strictly necessary.
+The Intelligence Service may appropriate objects relevant to intelligence from persons.
+@@ 43 § 6-7
+# Audio and video surveillance
+The Intelligence Service may collect sound and images from a camera or microphone placed at or in the vicinity of a place where it is reasonable to assume that an intelligence target will be staying. The collection may not be carried out in a place which by its nature is not accessible to everyone, unless it is strictly necessary.
+@@ 44 § 6-8
+# Other technical collection
+The Intelligence Service may collect information by the use of technical sensors or other technical methods that are not regulated by §§ 6-5, 6-7, 6-9 or 6-10, among other things image surveillance of individuals from space-based or airborne sensors.
+The collection may not be carried out in a place which by its nature is not accessible to everyone, unless it is strictly necessary.
+@@ 45 § 6-9
+# Midpoint collection
+The Intelligence Service may collect electronic communications in transit and map communications infrastructure. Provisions on facilitated collection of electronic communications transported across the Norwegian border are laid down in chapters 7 and 8.
+@@ 46 § 6-10
+# Endpoint collection
+The Intelligence Service may observe and collect electronic information that is not openly available in computer systems or similar systems or services which intelligence targets possess or are assumed to be going to use.
+If there is reason to believe that the collection will include information that is not intended for communication, it shall not be carried out unless it is strictly necessary.
+@@ 47 § 6-11
+# Preparatory measures
+The Intelligence Service may take preparatory measures that are necessary in order to use methods under this chapter, among other things force or circumvent physical and technical obstacles, install, search or appropriate technical devices and software, and take control of, modify or deploy electronic or other technical equipment.
+@@ 48 § 6-12
+# Decision on the use of a collection method
+The Chief of the Intelligence Service may make a decision on the use of methods under this chapter, unless the decision lies with the Ministry under § 2-5.
+The decision shall not be given for a longer period than necessary, and not for more than one year at a time. If the basis for the decision changes substantially, it shall be reassessed as soon as possible.
+@@ 49 § 6-13
+# Requirements for the decision
+The decision under § 6-12 shall be in writing and state
+a. the assignment to which the collection relates
+b. what or whom the collection concerns
+c. the factual and legal basis for the collection
+d. the duration of the decision.
+In urgent cases, the decision may be made orally. It shall in that case be written down as soon as possible.
+@@ 50 § 7-1
+# General conditions and scope
+The Intelligence Service may for intelligence purposes collect electronic communications transported across the Norwegian border when the basic conditions under chapter 5 are met, the provisions in chapters 7 and 8 are complied with, and collection is not contrary to the Act otherwise.
+The provisions in chapters 7 and 8 apply only where it is necessary that providers as mentioned in § 7-2 facilitate the collection.
+@@ 51 § 7-2
+# Duty to facilitate for providers of electronic communications
+Following an order issued pursuant to § 7-3, providers covered by § 1-5 of the Electronic Communications Act and providers of internet-based communications or messaging services that are available to the public shall mirror and make available to the Intelligence Service selected communications streams and in another way facilitate selection, filtering, testing, collection, storage and searches as described in this chapter, among other things by
+a. providing information on the signal environment, data formats, technical devices and procedures
+b. allowing the Service to install equipment and establish a presence in order to operate equipment at places controlled by the provider
+c. assisting in the technical operation and maintenance of established solutions
+d. contributing to enabling the Service to carry out test collection and test analyses of traffic in networks and services
+e. ensuring access to communications without hindrance from link encryption or corresponding encryption controlled by the provider
+f. assisting in solutions that are justifiable in terms of security.
+The facilitation shall not impair electronic communications services for the users. Additional expenses for the provider as a result of the facilitation shall be covered by the State.
+The Ministry may issue regulations on the duty to facilitate under the first paragraph and principles for the calculation of additional expenses under the second paragraph.
+@@ 52 § 7-3
+# Conditions and decision-making authority in matters concerning facilitation
+Electronic communications transported across the Norwegian border may be mirrored as a basis for searches in stored metadata under § 7-8 and targeted collection and storage of content data under § 7-9, when it is necessary in order to establish an information basis for intelligence purposes. Permission to issue an order for such mirroring is granted by the court by order under the rules in chapter 8. The order for mirroring is issued by the Chief of the Intelligence Service.
+Electronic communications transported across the Norwegian border may also be mirrored in order to carry out technical analyses for the purpose of clarifying whether there are grounds for submitting a petition for the court's permission for mirroring under the first paragraph. The mirrored communications may be used exclusively for this purpose. A decision to order such mirroring is made by the Chief of the Intelligence Service. The decision applies for 21 days from the commencement of the mirroring, but ceases to apply if the court makes an order under the first paragraph. For technical analyses under the first sentence, the rules in § 7-5 second, fourth and fifth paragraphs apply correspondingly. The mirrored communications shall be kept separate from other data stored under the rules in chapter 7.
+The Chief of the Intelligence Service makes decisions to impose a duty to facilitate other than those covered by the first and second paragraphs. The decision may apply for up to two years at a time.
+The provider shall as far as possible be given an opportunity to comment before a decision under the second and third paragraphs is made. The provider may appeal against the decision to the Ministry. The time limit for appealing is three weeks from when the provider was notified of the decision. The Ministry may, at the request of the provider, decide that the decision shall not be implemented until the appeal has been decided.
+The EOS Committee and the Norwegian Communications Authority shall be notified of decisions under the second and third paragraphs. The Norwegian Communications Authority has, on request, a right to information from the Intelligence Service on technical and operational solutions that serve to fulfil the duty to facilitate.
+The Ministry may issue regulations on decisions on facilitation under the second and third paragraphs and the processing of appeals under the fourth paragraph.
+@@ 53 § 7-4
+# Duty of confidentiality
+A person who is subject to a duty to facilitate under § 7-2 is obliged to maintain confidentiality about the Intelligence Service's access, technical and operational solutions and other matters relating to the facilitation. The duty of confidentiality applies correspondingly to any person who performs work or service for a person subject to a duty to facilitate, or who in another way assists in facilitation. The duty of confidentiality also applies after the person concerned has ended the work or service.
+The duty of confidentiality does not prevent information from being given to the EOS Committee or the Norwegian Communications Authority.
+@@ 54 § 7-5
+# Test collection and test analyses
+The Intelligence Service may carry out test collection and test analyses of traffic and networks covered by this chapter. Test collection and test analyses shall be used exclusively to enable selection, filtering, storage, searches, reprocessing, understanding of the signal environment and recognition of services and data formats, as well as other technical support.
+Test collection is carried out by extracting unfiltered communications from one or more communications streams. One extract shall not exceed 30 seconds. No more than one extract may be made every hour.
+The extracts shall be stored in a short-term store that shall be kept separate from data stored under §§ 7-7 and 7-9.
+The extracts shall not be retained longer than necessary, and they shall be erased after 14 days at the latest. Technical parameters and processed analyses of test data that cannot be linked to individuals may be retained for as long as is necessary for the purposes stated in the first paragraph second sentence.
+Test collection, test analyses and other technical support shall only be carried out by technical specialists who have special training and who do not have intelligence analysis as a task. Two specialists shall always be present when extracts under the second paragraph are set up and analysed.
+@@ 55 § 7-6
+# Selection and filtering
+The Intelligence Service shall through selection and filtering seek to prevent storage under § 7-7 of metadata on communications between a sender and a recipient who are both in Norway, unless one of them is covered by § 4-2 first paragraph.
+@@ 56 § 7-7
+# Collection and storage of metadata in bulk
+Following selection and filtering in accordance with § 7-6, the Intelligence Service may collect and store metadata in bulk on electronic communications transported across the Norwegian border. Metadata means data that describe other data or that contain additional information linked to data, among other things data that describe the format of the content, who the sender and recipient are, or the size, position, time or duration of the communication.
+In order to prevent storage of content data, the Intelligence Service shall establish and maintain a list of which types of metadata may be stored. The list shall be available to the EOS Committee and the Norwegian Communications Authority.
+Stored metadata shall be erased after 18 months at the latest.
+For technical analysis, troubleshooting and updating of stored metadata with the intention of enabling searches, § 7-5 fifth paragraph first sentence applies correspondingly.
+@@ 57 § 7-8
+# Searches in stored metadata
+The Intelligence Service may, within the framework of the court's order under chapter 8, carry out searches in metadata stored in accordance with § 7-7. The searches shall be based on search terms.
+Searches in stored metadata may only be carried out by personnel in the Intelligence Service who have been assessed as suitable for it and who are designated by the Chief of the Service. The personnel must have undergone special training. The individual shall only be able to carry out searches in accordance with search privileges that are adapted to the assignment portfolio of the person concerned.
+@@ 58 § 7-9
+# Targeted collection and storage of content data
+The Intelligence Service may, within the framework of the court's order under chapter 8, carry out targeted collection and storage of content data with associated metadata from electronic communications transported across the Norwegian border. Content data are data that are not metadata.
+@@ 59 § 7-10
+# Internal control and activity logs
+The Intelligence Service shall implement systematic measures to ensure that activities under this chapter are carried out in accordance with the Act.
+It shall be possible to check all searches afterwards through activity logs. The logs shall be retained for 10 years, and shall be available for the EOS Committee's oversight at all times.
+@@ 60 § 7-11
+# Continuous oversight
+The EOS Committee shall conduct continuous oversight of the Intelligence Service's compliance with the provisions in this chapter, among other things that searches are only carried out in line with the court's orders and that the short-term store and test data are used exclusively for technical support.
+The EOS Committee shall have unimpeded access to all information, internal guidelines and procedures, premises, equipment, software, filter updates, activity logs and other things used in activities under this chapter.
+The Intelligence Service shall facilitate the oversight through technical solutions.
+@@ 61 § 7-12
+# Petition for cessation and erasure
+If the EOS Committee considers that activities under this chapter are being carried out contrary to the Act, the Committee may submit a petition to Oslo District Court demanding that unlawful activities cease, and that unlawfully collected information be erased. Before the petition is submitted, the Intelligence Service shall be made aware of the Committee's view and be given an opportunity to comply with it.
+The rules in chapter 8 apply correspondingly as far as appropriate.
+@@ 62 § 7-13
+# Prohibition of disclosure of surplus information
+The Intelligence Service shall not disclose surplus information from collection under this chapter. Such information does not trigger duties to avert offences or duties to provide information under other Acts.
+Surplus information as mentioned in the first paragraph may nevertheless be disclosed to the extent necessary to prevent serious danger to someone's life, health or freedom or to prevent someone from being wrongly indicted or convicted for a criminal act. The EOS Committee shall be notified of the disclosure.
+Information that is not surplus information may be disclosed if the conditions in chapter 10 are met.
+@@ 63 § 7-14
+# Prohibition of use as evidence in criminal cases
+Information obtained through collection under this chapter may not be used as a basis for imposing a penalty or other criminal sanctions. The first sentence does not apply in cases concerning violation of § 131 of the Penal Code.
+@@ 64 § 7-15
+# Information security
+The Intelligence Service is obliged to prevent unauthorised persons from gaining access to information stored and processed under the provisions in this chapter. The Service shall implement security measures under §§ 9-9 and 11-5 to ensure that the information is only available to those who have lawful access to it.
+@@ 65 § 8-1
+# Order granting permission for facilitated collection, etc.
+The court may by order grant the Intelligence Service permission to
+a. issue orders to mirror electronic communications transported across the Norwegian border under § 7-3 first paragraph
+b. initiate searches in stored metadata under § 7-8
+c. initiate targeted collection and storage of content data under § 7-9
+d. initiate targeted collection under § 5-2 second paragraph
+e. process information covered by § 9-6 first paragraph.
+Conditions may be laid down in the order. Reasons shall be given for the order. The court may reverse the order.
+The court's decision shall be made as quickly as possible. The person against whom the decision is directed or whom it otherwise affects shall not be given an opportunity to comment and is not notified of the order.
+The Intelligence Service shall be notified of the order. The Service shall make the order and the petition available to the EOS Committee.
+@@ 66 § 8-2
+# Requirements for the petition
+A petition for permission under § 8-1 is submitted to Oslo District Court by the Chief of the Intelligence Service or the person whom the Chief authorises. The petition shall be in writing and state the factual and legal basis for the measure and how long the permission should last, cf. § 8-6.
+A petition for permission to mirror electronic communications transported across the Norwegian border under § 7-3 first paragraph shall state which communications streams and providers are covered. The petition shall also state the result of any technical analyses under § 7-3 second paragraph and other relevant information that may substantiate that the communications streams contain communications transported across the Norwegian border.
+A petition for permission for targeted collection under § 5-2 second paragraph, searches in stored metadata under § 7-8 and targeted collection and storage of content data under § 7-9 shall state the assignment to which the measure relates. A petition for permission for targeted collection under § 5-2 second paragraph and searches in stored metadata under § 7-8 shall state which search terms or categories of search terms are to be used. A petition for permission for targeted collection and storage of content data under § 7-9 shall state at what or whom the collection is directed.
+@@ 67 § 8-3
+# Oral hearings
+The court may decide to hold oral hearings. The Intelligence Service is represented by the Chief of the Service or the person whom the Chief authorises. The Service may also appear with officials or others who can shed light on the case.
+The court sittings are held in camera.
+@@ 68 § 8-4
+# What the court shall review
+The court shall review whether the conditions under this Act are met. This includes, among other things
+a. whether the measure lies within the tasks of the Intelligence Service under chapter 3
+b. whether any of the prohibitions in §§ 4-1, 4-8, 4-9 or 9-4 prevent the measure
+c. whether the basic conditions under chapter 5 are met.
+@@ 69 § 8-5
+# Special advocate
+After receiving a petition as mentioned in § 8-2, the court shall appoint an advocate who shall safeguard the rights of the individual and the interests of society in the case. Appointment may be omitted if the court finds this unobjectionable. The advocate is appointed from a special group of security-cleared advocates, and may not be represented by or appear through another advocate or an authorised representative. The advocate shall be remunerated by the State.
+The advocate shall be made acquainted with the petition and other information presented to the court, but otherwise has no right of access. The advocate must not make contact with persons affected by the case.
+The advocate has the right to comment before the court makes a decision. The advocate shall be notified of court sittings in the case and has the right to participate in them.
+The Ministry may issue regulations on the appointment of an advocate under the first paragraph.
+@@ 70 § 8-6
+# Duration
+The court's permission under § 8-1 shall not be granted for a longer period than necessary. If the permission concerns target discovery under § 7-8, it may not exceed one year. If the permission concerns targeted collection under § 5-2 second paragraph, § 7-8 or § 7-9, it may not exceed six months. If the permission concerns mirroring under § 7-3 first paragraph, it may not exceed two years.
+The Intelligence Service shall terminate ongoing measures if the conditions of the Act are no longer present.
+@@ 71 § 8-7
+# Information security
+The court's order shall be given a security classification under the rules laid down in and pursuant to the Security Act.
+The court shall ensure that information and documents with the highest security classification can be processed at the court in accordance with the rules laid down in and pursuant to the Security Act as part of written or oral proceedings. The court shall make arrangements so that special advocates appointed under § 8-5 can be made acquainted with classified information on the court's premises.
+The Ministry may issue regulations on the access of the court and specially appointed advocates to case law in cases under this chapter.
+@@ 72 § 8-8
+# Duty of confidentiality
+Judges and others who perform service or work for the courts have a duty of confidentiality about petitions, court sittings, orders and other matters of which they become aware in cases under this chapter. The duty of confidentiality also applies after the work or service has ended.
+The duty of confidentiality does not prevent information from being given to the EOS Committee.
+@@ 73 § 8-9
+# Appeal
+The Intelligence Service and the special advocate may appeal against the court's order.
+The rules in chapter 26 of the Criminal Procedure Act apply correspondingly as far as appropriate. § 8-7 applies correspondingly to the appellate court.
+@@ 74 § 8-10
+# Authority in urgent cases
+If delay entails a great risk that information of substantial significance to the performance of the tasks of the Intelligence Service under chapter 3 may be lost, an order from the Chief of the Service may take the place of the court's order. The Service shall immediately, and within 24 hours after the collection was commenced at the latest, submit the case to the court.
+The court decides by order whether the measure can be permitted, cf. § 8-1. If the court concludes that the measure was unlawful, the court shall notify the EOS Committee of this. The court may order the Intelligence Service to erase collected information.
+@@ 75 § 9-1
+# Relationship to the Personal Data Act
+This chapter applies to the Intelligence Service's processing of personal data for intelligence purposes when personal data are processed wholly or partly by automated means or are processed by non-automated means and form part of or are to form part of a filing system.
+For processing of personal data for purposes other than intelligence purposes, the provisions in the Personal Data Act apply, with the exceptions that follow from § 2-7 first paragraph and any adapted shielding rules pursuant to § 11-4 third paragraph.
+@@ 76 § 9-2
+# Basis for processing
+The Intelligence Service may process personal data when it is necessary for intelligence purposes.
+@@ 77 § 9-3
+# Exception for collection of personal data
+With the exception of § 9-4, the provisions in this chapter do not apply to processing in the form of collection. Processing in the form of collection is regulated in chapter 3 to chapter 8.
+@@ 78 § 9-4
+# Prohibition of discrimination
+The Intelligence Service shall not process personal data exclusively on the basis of what is known about a person's ethnicity or national background, political, religious or philosophical beliefs, language, political activity, trade union membership or health or sexual matters.
+@@ 79 § 9-5
+# Processing of confidential communications with special professionals
+The Intelligence Service shall not process confidential communications with special professionals as mentioned in § 119 of the Criminal Procedure Act and § 22-5 of the Dispute Act when the professional or the person confiding is resident in Norway or a Norwegian national.
+If it is strictly necessary that the considerations underlying the protection of the confidential communications yield to national security interests, such confidential communications may nevertheless be processed.
+A decision to process confidential communications under the second paragraph shall be made by the Chief of the Intelligence Service. The decision shall be in writing and give an account of the factual and legal basis for the processing. The EOS Committee shall be notified of the decision.
+@@ 80 § 9-6
+# Processing of information that may identify a source
+The Intelligence Service shall not process information that has been confided to someone in their journalistic work and that may reveal who the source of the information is, if the person confiding or the person to whom the information has been confided is resident in Norway, a Norwegian national or works on assignment for an enterprise in Norway covered by § 2 of the Media Liability Act. The prohibition also applies if the person concerned no longer lives in Norway or works for the enterprise, but did so when the information was given.
+If it is strictly necessary that the considerations underlying the protection of sources yield to national security interests, information as mentioned in the first paragraph may nevertheless be processed.
+A decision to process information under the second paragraph shall be made by the court under the rules in chapter 8.
+@@ 81 § 9-7
+# Accurate and up-to-date personal data
+The Intelligence Service shall, as far as possible, ensure that personal data that are processed and that are not raw data in bulk are accurate and up to date. Inaccurate personal data shall be rectified or erased without undue delay. The Service shall, as far as possible, ensure that the error has no consequences for the person to whom the personal data relate.
+If unverified personal data are disclosed under chapter 10, the recipient shall be made aware of this.
+@@ 82 § 9-8
+# Erasure
+Personal data, and source-identifying information that permission has been granted to process under § 9-6 third paragraph and that is not personal data, shall be erased when they are no longer necessary for the purpose of the processing.
+Raw data in bulk shall be erased no later than 15 years from the time of storage, unless substantial considerations indicate that erasure should be postponed. A decision on postponed erasure is made by the Chief of the Intelligence Service for no more than five years at a time. Metadata collected and stored in bulk in accordance with § 7-7 shall nevertheless be erased after 18 months at the latest, cf. § 7-7 third paragraph.
+Erasure of personal data in operational systems and registers that are available for intelligence production does not prevent storage of the information under other Acts.
+@@ 83 § 9-9
+# Information security
+The Intelligence Service shall through systematic measures ensure confidentiality, integrity and availability in the processing of personal data. The measures shall be designed in accordance with the provisions in the Security Act.
+Personal data shall not be made available to more persons than is necessary for the purpose of the processing.
+@@ 84 § 9-10
+# Data protection officer
+The Intelligence Service shall have at least one data protection officer.
+The data protection officer shall contribute to compliance with this Act through training, advice, guidance and internal control. The data protection officer shall be able to receive reports from employees of the Intelligence Service about breaches and non-conformities relating to the processing of personal data.
+@@ 85 § 10-1
+# National and international cooperation
+The Intelligence Service shall cooperate with other Norwegian authorities on cross-border threats, defence against and handling of serious incidents in the digital domain as well as other prioritised subject areas.
+The Intelligence Service shall establish and maintain intelligence cooperation with other countries, defence alliances in which Norway participates, and other international organisations. The Ministry's decision shall be obtained in matters as mentioned in § 2-5.
+@@ 86 § 10-2
+# Disclosure of intelligence information as part of national cooperation
+The Intelligence Service may disclose intelligence information to other Norwegian authorities if
+a. the disclosure takes place for intelligence purposes or is necessary in order to promote the recipient's tasks or prevent activities from being carried out in an unjustifiable manner
+b. disclosure of information that the Intelligence Service has received from a third party takes place with that party's consent
+c. disclosure of personal data is in accordance with chapter 9
+d. the disclosure is proportionate under § 5-4
+e. the disclosure is justifiable in light of the quality of the information, who the recipient of the information is, and how the recipient is assumed to use it
+f. disclosed information is expected to be processed in a manner that is justifiable in terms of security.
+Disclosure with a view to collection or other measures by the recipient on behalf of the Intelligence Service may only take place if the Service itself would have been entitled to carry out the collection or the measure.
+Disclosure shall take place in a documented and verifiable manner.
+This section does not apply to disclosure of information to the EOS Committee and other supervisory and control bodies.
+@@ 87 § 10-3
+# Disclosure of intelligence information as part of international cooperation
+The Intelligence Service may disclose intelligence information to the authorities of other states or international organisations if
+a. the conditions under § 10-2 are met
+b. the disclosure is under national control and in Norway's interest
+c. it is made a condition that the information may not be used as a basis for collection directed at persons in Norway, with the exception of persons who are covered by § 4-2 first paragraph and about whom it is in Norway's interest that the recipient collects information.
+The Intelligence Service shall not disclose intelligence information if there is a real risk that the information may contribute to someone being subjected to torture or other inhuman or degrading treatment or punishment.
+@@ 88 § 10-4
+# Disclosure of surplus information
+The Intelligence Service may disclose surplus information to other Norwegian authorities when the conditions under § 10-2 are met.
+Surplus information originating from collection under chapter 7 is regulated by § 7-13.
+Surplus information that is confidential communications under § 9-5 or source information under § 9-6 may not be disclosed.
+@@ 89 § 10-5
+# Disclosure of information to the Intelligence Service from Norwegian authorities
+Norwegian authorities may, notwithstanding a statutory duty of confidentiality, disclose information to the Intelligence Service if it is necessary for preventive and security purposes within the framework of the tasks of the Intelligence Service under chapter 3. The first sentence does not apply to a duty of confidentiality as mentioned in § 119 of the Criminal Procedure Act and § 22-5 of the Dispute Act or a duty of confidentiality under § 216 i of the Criminal Procedure Act.
+@@ 90 § 10-6
+# Communication of information on behalf of Norwegian authorities
+The Intelligence Service may on behalf of other Norwegian authorities communicate information to and from the authorities of other states if
+a. the Norwegian authority has requested the Intelligence Service to communicate the information
+b. the recipient is informed that the communication takes place on behalf of the Norwegian authority
+c. the Intelligence Service does not alter the information, add information of its own or ask the recipient to act in a particular way in light of the information.
+The recipient shall be informed that onward communication to third parties requires consent from the Norwegian authority, and, where applicable, that such consent has already been given.
+The communication shall take place in a documented and verifiable manner.
+@@ 91 § 10-7
+# Assistance to the police
+The Intelligence Service may assist the police in accordance with § 27 a of the Police Act. Assistance in the form of searches or collection under chapter 7 may not take place.
+@@ 92 § 11-1
+# Relationship to the Public Administration Act
+With the exception of §§ 13 to 13 g of the Public Administration Act on the duty of confidentiality, the Public Administration Act does not apply to case processing relating to the performance of the tasks of the Intelligence Service under this Act.

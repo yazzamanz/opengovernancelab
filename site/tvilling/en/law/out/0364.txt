@@ -1,0 +1,347 @@
+@@ 0 heading
+Introductory provisions and general duties
+@@ 1 heading
+Part Two. Pre-contractual duties in insurance distribution. Right of withdrawal
+@@ 2 heading
+General duties
+@@ 3 heading
+Right of withdrawal
+@@ 4 heading
+Part Three. Contracts of non-life insurance
+@@ 5 heading
+Introductory provisions.
+@@ 6 heading
+The insurance contract, etc.
+@@ 7 heading
+General conditions for the liability of the insurance undertaking under the insurance contract
+@@ 8 heading
+The premium.
+@@ 9 heading
+General rules on the liability of the insurance undertaking under the insurance contract
+@@ 10 heading
+Rights of third parties under the insurance contract.
+@@ 11 heading
+Settlement of claims, limitation, etc.
+@@ 12 heading
+Special rules on group insurance.
+@@ 13 heading
+Part Four. Contracts of insurance of persons
+@@ 14 heading
+Insurance certificate, etc.
+@@ 15 heading
+Dispositions over the insurance and the right to the benefits of the insurance undertaking
+@@ 16 heading
+Relationship to the creditors.
+@@ 17 heading
+Registration of life insurance.
+@@ 18 heading
+Part Five. Compensation for breach of duty, handling of complaints, supervision and sanctions, etc.
+@@ 19 heading
+Burden of proof and compensation for breach of duty
+@@ 20 heading
+Handling of complaints and supervision
+@@ 21 heading
+Part Six. Commencement and transitional provisions. Amendments to other Acts
+@@ 22 § 1-1
+# (general scope of the Act)
+The Act applies to contracts of insurance and to insurance distribution, unless otherwise provided by §§ 1A-1, 2-1 and 10-1 or other provisions laid down in or pursuant to this Act.
+The Act does not apply to contracts of reinsurance.
+The King may by regulations issue further rules on the scope of the Act, including rules that wholly or partly exempt certain contracts from the rules of the Act.
+@@ 23 § 1-2
+# (general definitions)
+In this Act, the following terms mean:
+a. consumer: a natural person where the contract has a purpose that is mainly outside the person's business or professional activity
+b. insurance distribution: activity as defined in the Insurance Distribution Act § 1-3 second and third paragraphs
+c. insurance distributor: an undertaking that carries on insurance distribution
+d. insurance undertaking: an undertaking licensed under the Financial Institutions Act § 2-12
+e. insurance intermediary: an undertaking that may carry on insurance mediation under the Insurance Distribution Act, cf. the Insurance Distribution Act § 3-1
+f. insurance broker: an undertaking that carries on insurance broking as defined in the Insurance Distribution Act § 2-1
+g. insurance agent: an undertaking that carries on insurance agency activity as defined in the Insurance Distribution Act § 2-3
+h. ancillary insurance agent: an undertaking that carries on ancillary insurance agency activity as defined in the Insurance Distribution Act § 2-4 first paragraph
+i. customer: a policyholder, cf. §§ 2-2 and 10-2, or another person who derives a right against the insurance undertaking from an insurance contract.
+@@ 24 § 1-3
+# (power to derogate from Part One of the Act)
+Unless otherwise stated, the provisions of Part One of the Act may not be derogated from by agreement.
+§ 1-6 may be derogated from by agreement concerning large risks. The King shall by regulations issue further rules on what is to be regarded as large risks.
+§ 1-6 second and third paragraphs may be derogated from by agreement with persons other than consumers.
+@@ 25 § 1-4
+# (application of Part One of the Act to insurance intermediaries and others)
+With the exception of § 1-7 first paragraph, Part One of the Act applies correspondingly to insurance intermediaries.
+Part One of the Act also applies, as far as appropriate, to persons other than insurance undertakings who by contract undertake to provide insurance.
+@@ 26 § 1-5
+# (general duties)
+In order to safeguard the interests of customers and the integrity of the market in the best manner, the insurance undertaking shall in a reasonable manner identify any conflicts of interest of its own and act honestly, fairly and professionally. The undertaking shall act in a professionally sound manner on the basis of the duties that apply to the service and what has otherwise been agreed.
+The undertaking shall use the agreed form of communication and Norwegian or another language agreed by the parties. All information shall be clear, and it shall not be misleading. Price information shall be given in Norwegian kroner, unless another currency has been agreed.
+The King may by regulations lay down further rules on the duties of the undertaking under this section, including requirements as to professional qualifications for the enterprise and employees of the enterprise, requirements for documentation of the qualifications and rules on supervision of these requirements.
+@@ 27 § 1-6
+# (communication)
+Notices, etc. under this Act may be sent or made available to the recipient by electronic communication if this is done in a secure manner. The insurance undertaking shall, on conclusion of the contract or when electronic communication is used for the first time, inform the recipient that he or she may opt out of this form of communication and of the legal effects of the choice, cf. third paragraph.
+If the content of the electronic notice is such that it is essential that the recipient gains knowledge of it, the undertaking shall ensure that the recipient has gained knowledge that the notice has been received.
+Where, under the rules of contract law, legal effects are attached to a notice under this Act having arrived, an electronic notice to the undertaking is deemed to have arrived from the time when the notice was sent or made available to the undertaking in a secure manner. An electronic notice from the undertaking is deemed to have arrived only when the recipient has gained knowledge that the notice has been received. If the recipient has consented to electronic communication, the notice is nevertheless deemed to have arrived when it has reached the recipient in the agreed manner.
+If this Act requires that someone be notified, the notification or a message about the notification shall be sent directly to the recipient.
+If this Act requires the use of a written document, paper or another durable medium shall be used which enables the recipient to store the information the document contains, and which allows unchanged reproduction of the stored information for use for a period of time that is sufficient for the purpose. Written means that written characters have been used.
+The King may by regulations issue further provisions on what may be regarded as a secure manner under this section.
+@@ 28 § 1-7
+# (information in general terms and conditions and marketing)
+Information on the general terms and conditions of the insurance undertaking shall be easily available on the undertaking's website and in sales premises. A consumer shall on request be given the terms and conditions on paper. The terms and conditions shall be consistent in their form, clear in language and easily readable in Norwegian. Price information to consumers shall be given in Norwegian kroner.
+Marketing of insurance shall be designed and presented so that it clearly appears as marketing. Marketing of insurance shall otherwise be carried out in accordance with the rules of the Marketing Control Act.
+The King may by regulations issue further rules on requirements for information and other content in the general terms and conditions of the insurance undertaking. The King may by regulations also issue rules on marketing of insurance, including on marketing that is to be regarded as an unfair commercial practice under the Marketing Control Act § 6.
+@@ 29 § 1-8
+# (calculation of time limits)
+In calculating time limits under this Act that are reckoned in days, the day on which the time limit begins to run is not included. However, the day on which the act to which the time limit relates may at the earliest be performed, or must at the latest be performed, is included.
+Time limits under this Act that are reckoned in weeks, months or years end on the day of the last week or the last month which by its name or number corresponds to the day on which the time limit begins to run. If the month does not have this number, the time limit ends on the last day of the month.
+All calendar days are included in a time limit. If a time limit for performing an act ends on a Saturday, a public holiday or a day which by legislation is treated as equivalent to a public holiday, the time limit is extended to the nearest working day.
+@@ 30 § 1A-1
+# (scope of Part Two of the Act)
+Part Two of the Act applies to insurance distribution, unless otherwise provided by this Act or by regulations issued pursuant to it.
+§ 1C-1 second paragraph, § 1C-2 second paragraph, §§ 1C-10 and 1C-11 and §§ 1D-1 to 1D-4 apply to the sale of any form of insurance services. §§ 1B-1 to 1B-3 and chapter 1C do not apply to ancillary insurance agents who are exempt from the duty to register under the Insurance Distribution Act § 2-4 second paragraph, cf. § 1A-3. § 1B-3 does not apply in connection with the taking out of insurance for large risks, cf. § 1-3 second paragraph.
+@@ 31 § 1A-2
+# (power to derogate from Part Two of the Act)
+Unless otherwise stated, the provisions of Part Two of the Act may not be derogated from by agreement.
+With the exception of §§ 1A-3 and 1B-4, the Act may be derogated from by agreement concerning large risks, cf. § 1-3 second paragraph.
+§ 1C-3 may be derogated from by agreement with persons other than consumers.
+@@ 32 § 1A-3
+# (duties of the insurance undertaking and the principal in insurance distribution through others)
+If the insurance distributor is a person other than the insurance undertaking that is by the contract to undertake to provide insurance, Part Two of the Act applies, as far as appropriate, to the insurance undertaking's own conduct and its own information and terms and conditions.
+In insurance distribution through an ancillary insurance agent who is exempt from the duty to register under the Insurance Distribution Act § 2-4 second paragraph, the principal shall ensure that the customer is given information as specified in § 1C-5 second paragraph letters a and b and §§ 1C-6 and 1C-7, and that § 1B-1 first paragraph and third paragraph first and second sentences and § 1C-3 are applied correspondingly.
+The King may by regulations issue further rules on the duties of the principal under the second paragraph. The regulations may contain provisions that derogate from these rules.
+@@ 33 § 1B-1
+# (general pre-contractual duties)
+Before a contract is concluded, the insurance distributor shall identify the customer's demands and needs on the basis of information obtained from the customer, including information on the customer's financial situation to the extent that this is relevant. Offers and recommendations shall be consistent with the customer's demands and needs.
+When offering non-life insurance covered by Part Three of the Act, the distributor shall to the extent necessary make arrangements so that the customer can assess the insurance offer, including giving information and guidance on alternative forms of cover and on relevant additional covers. When offering insurance of persons covered by Part Four of the Act, the distributor shall as far as possible ensure that the customer receives advice on covering existing insurance needs, including giving information on important aspects of the different types of insurance that may cover the need. When the distributor gives the customer a personal recommendation, the distributor shall give the customer a written document explaining in what way the recommended product best meets the customer's wishes and needs.
+The extent of information and assistance under the first and second paragraphs shall be adapted to the complexity of the insurance products and the type of customer. In all cases the customer shall, in a written document, receive the information that is necessary to be able to understand, consider and compare available offers. The terms of the offer must not entail unjustified differential treatment of the customer compared with terms the distributor offers to corresponding customers. The distributor shall moreover in a reasonable manner make sure that the customer understands the most important information and any warning of risk associated with the contract.
+The distributor may not demand separate remuneration for the fulfilment of duties to provide information or notification under this Act or regulations issued pursuant to it. To the extent that this has been agreed, reasonable fees corresponding to the distributor's actual costs may nevertheless be demanded for additional or more frequent information or notifications, etc., or for information being made available in a manner other than that required by Act or regulations.
+For information to be given in a written document under the second and third paragraphs, § 1C-2 first paragraph second sentence applies correspondingly.
+The King may by regulations lay down further rules on the duties of the distributor under this section, including on duties for particular insurance products. The regulations may also contain rules on the time for fulfilment of the duties, determination of the customer's insurance needs, requirements for a personal recommendation, and documentation and reporting to the customer on services performed.
+@@ 34 § 1B-2
+# (personal recommendation on insurance-based investment products)
+When the insurance distributor gives the customer a personal recommendation on insurance-based investment products, the distributor shall obtain necessary information on the customer's knowledge and experience in the investment field in question and on the customer's financial situation and investment objectives, including the customer's risk tolerance and ability to bear losses. The enquiries shall enable the distributor to recommend an insurance-based investment product that is suitable for the customer and that, in particular, is in accordance with the customer's risk tolerance and ability to bear losses. The recommendation shall cover matters that are relevant to later changes in the composition of the investment portfolio which the customer may make.
+Offers of insurance-based investment products shall always be based on a personal recommendation to the customer.
+If the recommendation concerns an insurance-based investment product that forms part of a package of services or products, and investment advice is also provided, the overall package shall be suitable for the customer, cf. § 1C-7.
+Insurance-based investment product means an insurance product which has a maturity or surrender value that is wholly or partly subject to market fluctuations, and which does not have pension as its main purpose.
+The King may by regulations lay down further rules on the duties of the insurance distributor under this section. The regulations may also contain rules on the time for fulfilment of the duties and on documentation and reporting to the customer on services performed.
+@@ 35 § 1B-3
+# (refusal of insurance)
+The insurance undertaking may not without just cause refuse anyone, on ordinary terms, an insurance that the undertaking otherwise offers to the general public.
+Circumstances that entail a special risk shall be regarded as just cause, provided that there is a reasonable connection between the special risk and the refusal. Other special circumstances constitute just cause when they mean that the refusal cannot be regarded as unreasonable towards the individual.
+Circumstances which, under provisions laid down in or pursuant to an Act, it is prohibited to take into account in risk assessments in insurance may not constitute just cause. The same applies to information which the insurance undertaking, under provisions laid down in or pursuant to an Act, is precluded from requiring from the policyholder or the insured.
+The applicant for insurance shall without undue delay be notified in a written document of the refusal and of the reasons for it. This also applies to oral enquiries to the insurance undertaking. The reasons shall state which circumstances form the basis for the refusal, including any individual risk assessments that have been made. An account shall also be given of any practice in the undertaking, industry standards, Act or regulations that mean that the applicant, after a certain time or after changed circumstances, will be able to apply for the insurance in question without receiving a corresponding refusal.
+The notification of refusal shall contain information on the rules for the handling of complaints, for bringing disputes concerning the insurance contract before out-of-court complaints bodies, for complaints to the supervisory authority and on the time limit in the sixth paragraph.
+An applicant for insurance who wishes to claim that there has been an unlawful refusal of insurance must give the insurance undertaking written notice of this or bring the case before an out-of-court complaints body as mentioned in the fifth paragraph within six months after the applicant received notification of the refusal in a written document.
+@@ 36 § 1B-4
+# (prohibition of tying)
+When an insurance is offered as an addition to a good or service, it may not be made a condition for the purchase of the good or service that the customer takes out insurance. Such contract terms are not binding on a consumer.
+The first paragraph does not apply where insurance is offered as an addition to an investment service, payment account or residential mortgage agreement in accordance with the Securities Trading Act § 10-10 ninth paragraph, the Financial Contracts Act § 4-1 second paragraph or the Financial Contracts Act § 5-8.
+The King may by regulations issue rules that limit the possibility of giving a customer favourable terms on condition that an insurance is bought together with another good or service.
+@@ 37 § 1C-1
+# (duty to provide information before conclusion of the contract)
+Unless otherwise specifically provided, the insurance distributor shall, in good time before an insurance contract is concluded, give the customer the information set out in §§ 1C-3 to 1C-10.
+If the contract is concluded at the request of a customer by means of distance communication, so that it is not possible to give the customer all the information before conclusion of the contract, the information shall be given to the customer immediately after the contract has been concluded. The first sentence entails no limitation of the rules that apply to the conclusion of the contract.
+The King may by regulations issue further rules on the duty to provide information under the first paragraph. The regulations may contain provisions that derogate from these rules.
+@@ 38 § 1C-2
+# (how the information shall be given)
+Unless otherwise specifically provided, the information under §§ 1C-3 to 1C-10 shall be given in a written document. If the information is given using a durable medium other than paper or by means of a website, the customer shall on request be given the information on paper. The information may be set out in a draft contract.
+Customers who are consumers may at any time during the contractual relationship ask to receive the contract terms on paper. When information is given under § 1C-10, particular regard shall be had to the need to protect persons without legal capacity, such as minors. Information under § 1C-10 that is given in distance selling shall be given in a form adapted to the method of communication used. The consumer has the right to change to another method of distance communication, unless this is contrary to the contract or the type of insurance service provided.
+The King may by regulations issue further rules on how the insurance distributor shall fulfil the duties to provide information under §§ 1C-4 to 1C-10. The regulations may contain rules that derogate from this provision.
+@@ 39 § 1C-3
+# (standardised information document)
+For contracts of insurance other than life insurance, the following information shall be given in a standardised information document:
+a. information on the type of insurance
+b. a summary of the insurance cover, including the main risks insured, the sum insured, geographical scope and a summary of the risks that are not covered
+c. terms for payment of premiums, including the period over which the payments are to be made
+d. the main exclusions in the insurance
+e. obligations at the start of the contract
+f. obligations during the term of the contract
+g. obligations when a claim is made
+h. the duration of the contract, including the time of its start and end
+i. terms for termination of the contract.
+The standardised information document shall be drawn up by the manufacturer of the non-life insurance product in question.
+The Ministry may by regulations issue further rules on the standardised information document, including on what a standardised information document shall contain and how it shall be designed. The regulations may make exceptions from the first paragraph.
+@@ 40 § 1C-4
+# (information on the insurance undertaking)
+The customer shall be given the following information on the insurance undertaking:
+a. the undertaking's primary activity, business name and the address of its head office
+b. corresponding information for any branch, agent or other representative established in Norway
+c. other relevant contact information for being able to communicate with the undertaking, including e-mail address
+d. public registers in which the enterprise is registered, and the registration number or corresponding identification information.
+@@ 41 § 1C-5
+# (information on the distribution relationship)
+If the insurance distributor is an insurance undertaking, the customer shall be given the following information on the distribution relationship, unless otherwise provided by the third paragraph:
+a. that the undertaking is an insurance undertaking
+b. whether the undertaking gives a personal recommendation on the insurance sold
+c. any conflicts of interest between the undertaking and the customers and between customers, and measures taken to reduce the risk of such conflicts
+d. what form of remuneration the undertaking's employees receive in connection with the contract, including any payments after conclusion of the contract in addition to ongoing premiums and scheduled payments.
+If the insurance distributor is an insurance intermediary, the customer shall be given the following information on the distribution relationship, unless otherwise provided by the fourth paragraph:
+a. the insurance intermediary's business name, geographical address and that the insurance intermediary is an insurance intermediary
+b. corresponding information for any branch, agent or other representative established in Norway
+c. whether the insurance intermediary gives a personal recommendation on the insurance sold
+d. public registers in which the insurance intermediary is registered, the registration number or corresponding identification information and how it can be verified that the undertaking is registered
+e. any conflicts of interest between the undertaking and the customers and between customers, and measures taken in that case to reduce the risk of such conflicts
+f. whether the insurance intermediary represents the customer or acts for or on behalf of the insurance undertaking and, if the customer is a consumer, what this means for the liability of the insurance undertaking, cf. § 21-3
+g. whether the insurance intermediary directly or indirectly holds ten per cent or more of the voting rights or the capital in a particular insurance undertaking
+h. whether a particular insurance undertaking, or the parent undertaking of a particular insurance undertaking, directly or indirectly holds ten per cent or more of the voting rights or the capital in the insurance intermediary
+i. whether the insurance intermediary gives a personal recommendation on the basis of an objective analysis. In that case the insurance intermediary shall give the personal recommendation on the basis of an analysis of such a large number of insurances available on the market that the undertaking, in accordance with professional criteria, is able to give a personal recommendation on which insurance suits the customer's needs. The customer shall be given information on what it means that a personal recommendation is given on the basis of an objective analysis
+j. whether the insurance intermediary is contractually obliged to use exclusively one or more insurance undertakings in its insurance mediation activity, and in that case the name of this or these
+k. if the insurance intermediary is not contractually obliged as mentioned in letter j, and does not provide advice on the basis of an objective analysis as mentioned in letter i either, the names of the insurance undertakings which the insurance intermediary may use and actually uses
+l. what form of remuneration is received in connection with the mediation
+m. on the structure of the remuneration that the insurance intermediary and the employee concerned receive in connection with the mediation, including whether the remuneration is commission-based, and whether the customer is to pay the remuneration directly or whether it is included in the insurance premium or is to be paid in another manner in connection with the insurance contract
+n. if the customer is to pay the remuneration directly, the amount of the remuneration where this can be stated and alternatively the method for calculating the remuneration
+o. the amount of remuneration that the insurance intermediary receives from the insurer in connection with the mediation
+p. information as mentioned in letters l and m on each individual payment after conclusion of the contract in addition to ongoing premiums and scheduled payments, if the customer is obliged under the insurance contract to make such payments.
+For persons other than insurance undertakings who by contract undertake to provide insurance, the first paragraph applies as far as appropriate. The first paragraph does not apply to insurance undertakings that provide insurance mediation under the Financial Institutions Act § 16-16. For such undertakings the second paragraph applies correspondingly. In addition, the undertaking shall state that the insurance undertaking is acting as an intermediary and which insurance undertaking assumes the insurance risk.
+For ancillary insurance agents only the second paragraph letters a, b, d and l apply.
+@@ 42 § 1C-6
+# (information on dispute resolution and complaints bodies)
+The customer shall be given information on the possibility of having complaints handled and disputes dealt with by complaints bodies under §§ 22-1 and 22-2, cf. also § 20-2. In addition, the customer shall be given information on which country's legislation and which legal venue are to apply to the contract. If the parties may choose this, it shall be stated that this is optional, and what the insurance undertaking proposes should apply.
+@@ 43 § 1C-7
+# (information on product packages)
+When an insurance is offered together with another service or another product as part of a package or as a condition for the same contract or package, the customer shall be informed whether the various elements are also offered separately.
+The customer shall be given necessary information on each element of the contract, including separate information on costs and fees connected with the individual element. If risk or cover in a product package differs from the risk or cover associated with the individual elements, the insurance distributor shall explain how the combination of the individual elements affects the overall risk or cover.
+An offer or a personal recommendation concerning a package of services or products as mentioned in the first paragraph shall contain an assessment of whether it is in the customer's interest to buy the whole package.
+@@ 44 § 1C-8
+# (information on contracts of non-life insurance)
+For contracts covered by Part Three of the Act, the customer shall in addition be given the following information:
+a. any material limitations in the cover in relation to what the customer may reasonably expect to be covered under the insurance concerned
+b. whether a guarantee scheme applies to the insurance activity and, if so, what guarantee for the insurance obligations the scheme provides
+c. premium rates, including the premium for each of the insurances, if several insurances are taken out
+d. which circumstances form the basis for any particularly high premium, and any individual risk assessments that have been made
+e. any practice in the undertaking, industry standards, Act or regulations that mean that the customer, after a certain time or after changed circumstances, will be able to apply for the insurance in question at a lower premium
+f. the levy the policyholder is obliged to pay to the Norwegian Natural Perils Pool (Norsk Naturskadepool) under the Act of 16 June 1989 no. 70 on natural perils insurance § 4 a if fire insurance on things in Norway is mediated to an insurance undertaking that is not a member of the Pool.
+@@ 45 § 1C-9
+# (information on contracts of insurance of persons)
+For contracts covered by Part Four of the Act, the customer shall in addition be given the following information:
+a. the term of the insurance contract
+b. the terms and conditions of the insurance contract
+c. premium rates, including the premium for each of the insurances, if several insurances are taken out
+d. guaranteed bonuses and payment of these
+e. surrender value
+f. any material limitations in the cover in relation to what the customer may reasonably expect to be covered under the insurance concerned
+g. which circumstances form the basis for any particularly high premium, and any individual risk assessments that have been made
+h. any practice in the undertaking, industry standards, Act or regulations that mean that the customer, after a certain time or after changed circumstances, will be able to apply for the insurance in question at a lower premium.
+@@ 46 § 1C-10
+# (information for contracts with consumers)
+Customers who are consumers shall in addition be given the contract terms and the following information:
+a. any authorisation schemes and contact details of the relevant supervisory authority
+b. which language information and contract terms are available in, in accordance with § 1-5 second paragraph
+c. the minimum duration of the contract
+d. any right or limitation in the parties' power to end the contractual relationship early or unilaterally and costs that under the contract are to be paid in this connection, cf. §§ 3-6, 3-7, 3-9, 12-3, 12-4 and 12-5
+e. conditions and procedure for exercising any right of withdrawal under §§ 1D-1 to 1D-4, including what amount the consumer may be charged on exercising the right of withdrawal
+f. in distance selling, which country's legislation forms the basis for the insurance distributor's contact with the customer before conclusion of the contract
+g. the main characteristics of the insurance service
+h. special risk connected with the contract
+i. arrangements for performance of the contract
+j. guarantee funds or compensation schemes
+k. that the insurance undertaking's complete insurance terms and conditions for the various products offered are available on the insurance undertaking's website without requiring login
+l. the total amount of all costs and fees, etc. that the customer is to pay, and a specification of any individual elements, or the basis of calculation if the exact cost of the services cannot be stated
+m. any costs that depend on fluctuations in the financial markets, and in that case information that historical performance and return cannot be used as an indicator of future performance and return
+n. any special costs that the customer is to pay for the use of means of distance communication
+o. that there may be other costs that are not paid through or imposed through the insurance distributor
+p. which payment arrangements are available.
+At the same time as information is given under the first paragraph, information shall be given on any limits on how long the information is valid. As long as the contractual relationship exists, a customer who is a consumer may demand to receive the contract terms and the information set out in the first paragraph.
+If the contract concerns several separate services on identical terms that are supplied within a period of one year, the duty to provide information under the first paragraph applies on the first supply even if no initial agreement on supply of the services has been concluded. If more than one year has passed since the service was last supplied, information shall be given in accordance with the first paragraph.
+@@ 47 § 1C-11
+# (information and special duties when making offers to a consumer in a telephone call)
+If a consumer is offered an insurance service in a telephone call, the insurance distributor shall state the sales purpose as soon as the call has begun. Even if the consumer gives express consent to the distributor limiting its otherwise applicable duty to provide information, the distributor shall nevertheless state the name of the person contacting the consumer, the relationship to the distributor and information as mentioned in § 1C-4 letters a and b or § 1C-5 second paragraph letters a and b, and give the consumer information on
+a. the right of withdrawal under § 1C-10 letter e
+b. the main characteristics of the insurance service and any special risk as mentioned in § 1C-10 letters g and h
+c. the total amount and any costs that depend on fluctuations in the financial markets as mentioned in § 1C-10 letters l and m
+d. costs apart from payments to, or imposed through, the insurance distributor as mentioned in § 1C-10 letter o.
+Offers made in a telephone call without the consumer himself or herself having requested the undertaking to make the offer must be accepted in writing by the consumer in order for a binding contract to be concluded. This information shall be given to the consumer in writing before a contract is concluded.
+In addition to information as mentioned in the first and second paragraphs, it shall be stated that other information will be made available if the consumer asks for it, and what type of information this concerns. This section entails no limitation of the undertaking's duty under § 1C-1 second paragraph.
+@@ 48 § 1D-1
+# (right of withdrawal)
+A consumer has a right of withdrawal on conclusion of any contract for insurance services when the contract is concluded by distance selling. Distance selling means in this Act contracts concluded under an organised scheme for sale or provision of services without the insurance distributor and the customer being physically present at the same time, and where conclusion of the contract takes place exclusively by the use of means of distance communication. The first sentence nevertheless does not apply to
+a. services where the price depends on fluctuations in the financial market over which the service provider has no influence and which may occur before expiry of the withdrawal period
+b. contracts of travel and baggage insurance or other insurance contracts with a duration shorter than one month
+c. contracts that have been fully performed by the parties because the consumer has expressly requested performance without exercising the right of withdrawal before the performance.
+A consumer also has a right of withdrawal on conclusion of any contract for insurance services when the contract is concluded away from the insurance distributor's fixed business premises as specified in the Right of Withdrawal Act § 5 letter d, cf. letter c.
+On exercise of the right of withdrawal under the first and second paragraphs, the parties' duty to perform the contract lapses. If any of the parties has performed all or part of the contract, restitution shall take place under the rules in §§ 1D-2 to 1D-4.
+The King may by regulations lay down further rules on the right of withdrawal, including on the use of a withdrawal form and that certain services shall be exempt from the right of withdrawal in the first and second paragraphs. Regulations may also lay down further rules on implementation of the right of withdrawal which may wholly or partly derogate from the rules in §§ 1D-2 to 1D-4.
+@@ 49 § 1D-2
+# (the procedure for exercising the right of withdrawal)
+If the consumer wishes to exercise the right of withdrawal to withdraw from the contract, the consumer must give notice to the distributor within 14 calendar days. For contracts of life insurance and individual pension agreements the time limit is 30 days.
+The time limit runs from the day the contract is concluded or, for life insurance, from when the consumer has received notice that the contract has been concluded. If the contract was concluded before the consumer receives contract terms and information in accordance with § 1C-10, the time limit nevertheless runs only from the time when the duty to provide information has been fulfilled.
+If the consumer sends notice that the right of withdrawal is being exercised, the time limit is deemed to have been met if the notice was sent before expiry of the time limit.
+@@ 50 § 1D-3
+# (implementation of the right of withdrawal in distance selling)
+If the right of withdrawal is exercised to withdraw from a contract concluded by distance selling, the consumer may only be required to pay for the service actually supplied. The amount shall be in reasonable proportion to the extent of the service already supplied, compared with full performance of the contract.
+The right to payment is conditional on performance of the contract having begun at the consumer's request, and on the consumer having been informed of the amount to be paid under the rules in § 1C-10 letter e, cf. § 1C-1.
+The insurance distributor shall as soon as possible, and no later than within 30 days, repay any amount received from the consumer in connection with the contract, with the exception of any amounts under the first paragraph. The time limit runs from the day the insurance distributor receives notice of exercise of the right of withdrawal.
+The consumer shall as soon as possible, and no later than within 30 days, return any amount or other asset that the consumer has received. The time limit runs from the day the consumer sends notice of exercise of the right of withdrawal.
+If another distance contract for services to be supplied by the insurance distributor is connected with an insurance service, the other contract is cancelled without any remuneration being payable for the cancellation if the consumer exercises the right of withdrawal under § 1D-1.
+The fifth paragraph applies correspondingly when the connected service is provided by a third party on the basis of an agreement with the person providing the insurance service. The person providing the insurance service shall in that case give notice to the third party immediately after notice of exercise of the right of withdrawal has been received.
+@@ 51 § 1D-4
+# (implementation of the right of withdrawal for contracts concluded away from the undertaking's fixed business premises)
+If the right of withdrawal is exercised to withdraw from a contract concluded away from the service provider's fixed business premises, the insurance distributor shall repay what the consumer has paid, and where applicable an amount to cover return costs, no later than 14 days from the day notice of exercise of the right of withdrawal was received.
+If the consumer has received goods in connection with the service contract, the following applies:
+a. Return costs are borne by the seller.
+b. The consumer may retain the goods until he or she has received repayment and, where applicable, an amount corresponding to return costs from the seller.
+c. When the consumer has received what the seller is to pay, the consumer shall send or deliver the goods to the seller within a reasonable time.
+d. If the goods were sent to the consumer by post or another independent carrier, they shall be sent back in a corresponding manner. If the seller has not arranged suitable return packaging, the provision in letter e applies.
+e. If the goods were delivered to the consumer in another manner, they shall be placed at the seller's disposal for collection at the place where the goods were received. If in these cases the goods were delivered at a place other than the consumer's home, it may be agreed that the goods shall be sent or delivered in another manner that does not cause unreasonable inconvenience to the consumer.
+f. The consumer is not obliged to receive or pay to collect goods before they are returned to the seller, but may instead ask the person delivering the goods to return the goods to the seller.
+g. If the consumer has given notice to the seller that the goods may be collected under the rules in letter e, and this does not take place within three months from receipt of the notice, the goods pass to the consumer free of charge.
+If the consumer exercises his or her right of withdrawal, all connected contracts lapse without cost to the consumer. After receiving notice of exercise of the right of withdrawal, the service provider shall immediately inform a third party that has concluded a connected contract with the consumer.
+@@ 52 § 2-1
+# (scope of Part Three of the Act)
+Part Three of the Act applies to contracts of non-life insurance.
+Non-life insurance means insurance against damage to or loss of things, rights or other benefits, insurance against liability in damages or costs, and other insurance that is not insurance of persons.
+In cases of doubt, the King decides whether an insurance is non-life insurance.
+The provisions of Part Three of the Act do not apply to contracts of credit and suretyship insurance.
+@@ 53 § 2-2
+# (definitions)
+In Part Three of the Act, the following terms mean:
+a. the policyholder: the person who concludes an individual or group insurance contract with an insurance undertaking or another person who by contract undertakes to provide insurance,
+b. the insured: the person who under the insurance contract will be entitled to compensation or the sum insured. In liability insurance, the insured is the person whose liability in damages is covered,
+c. group insurance: Insurance where rights and obligations of the members of a group are laid down through a contract that the policyholder concludes on behalf of or for the benefit of the members. In cases of doubt, the King decides whether an insurance is group insurance,
+d. safety regulation: a requirement in the insurance contract:
+1. that the insured shall provide for particular arrangements or take particular measures that are suited to preventing or limiting damage,
+2. that the insured or others, in the use, storage or maintenance of the object insured, shall have particular qualifications or certificates,
+3. that the insured or others, in the use, storage or maintenance of the object insured, shall proceed in particular specified ways.
+@@ 54 § 2-3
+# (power to derogate from Part Three of the Act)
+Unless otherwise stated, the provisions of Part Three may not be derogated from to the detriment of the person who derives a right against the insurance undertaking from the insurance contract.
+With the exception of liability insurance under § 7-8, the provisions may nevertheless be derogated from by agreement concerning large risks, cf. § 1-3 second paragraph, or for insurance connected with business activity when the activity mainly takes place abroad.
+@@ 55 § 2-4
+# (application of Part Three of the Act to insurance intermediaries and others)
+The insurance undertaking's duty to provide information under Part Three of the Act applies correspondingly to insurance intermediaries. The same applies to § 3-3 first paragraph first sentence.
+The duties of the insurance undertaking under Part Three of the Act apply, as far as appropriate, to persons other than insurance undertakings who by contract undertake to provide non-life insurance.
+@@ 56 § 2-5
+# (regulations)
+When necessary as a result of an agreement with a foreign state, the King may issue supplementary provisions to Part Three of the Act.
+@@ 57 § 3-1
+# (insurance certificate)
+As soon as the contract has been concluded and it has been determined which terms and conditions are to apply to the insurance, the insurance undertaking shall in a written document give the policyholder an insurance certificate which establishes that a contract has been concluded and which refers to the terms and conditions. Together with the certificate, the undertaking shall give the policyholder these terms and conditions.
+In the insurance certificate the undertaking shall highlight:
+a. whether it has made the reservation that liability shall begin to run only when the first premium has been paid, cf. § 3-1 first paragraph,
+b. what reservations it has made on limitation of liability in connection with alteration of the risk, cf. §§ 4-6 and 4-7,
+c. what safety regulations it has laid down. The undertaking may refer to a safety regulation issued by others if it is reasonable to require that the policyholder knows its content. The insurance certificate shall state that the undertaking will on request give the policyholder a copy of the regulation referred to,
+d. the time limit for giving notice of the insured event, cf. § 8-5 first paragraph,
+e. the possibility of dispute resolution by a complaints body, cf. § 22-2, or other similar arrangements established to resolve disputes.
+If the insurance undertaking has neglected its duty to give information in accordance with the second paragraph letters a to d, it may only invoke the provision concerned if the policyholder or the insured was nevertheless aware of the term.
+@@ 58 § 3-1a
+# (the period of liability)
+Unless otherwise provided by law or agreed, the liability of the insurance undertaking begins to run when the policyholder or the undertaking has accepted the terms set by the other party.
+If the insurance undertaking has sent acceptance in a written document to the policyholder, the undertaking's liability runs from 0000 hours on the day the acceptance was sent, if the request for insurance had reached the undertaking no later than the day before.
+If the policyholder has sent a request in a written document for a particular insurance, and it is clear that the request would without further ado have been granted by the insurance undertaking, the undertaking is liable already for insured events that occur after it has received the request.
+If the liability of the insurance undertaking is to begin to run on a particular day without the time being specified, the liability begins at 0000 hours. If an insurance applies until a particular day without the time being specified, the liability ceases at 2400 hours.
+@@ 59 § 3-2
+# (automatic renewal)
+If the insurance applies for a fixed period of one year or more, the insurance is renewed automatically for one year on expiry of the insurance period, unless the policyholder or the insurance undertaking gives notice under the rules in §§ 3-4 and 3-5 that the insurance is not to be renewed.
+If it has been expressly agreed that the insurance shall cease on expiry of the insurance period, the first paragraph on automatic renewal does not apply.
+@@ 60 § 3-3
+# (information on renewal of insurance, etc.)
+On renewal of the insurance, the insurance undertaking shall to the extent necessary give information as mentioned in § 1C-1 to the policyholder no later than one month before expiry of the insurance period. The undertaking shall also give a reminder of any special restrictions on use or safety regulations that it has introduced after the insurance was taken out or last renewed. § 1B-1 applies to the extent necessary. The undertaking shall in a clear manner inform the policyholder in a written document of when the time limit expires for giving notice as mentioned in § 3-4.
+If the insurance undertaking wishes to amend the insurance contract in connection with renewal, it shall, together with the premium notice for the new insurance period, give the policyholder the new terms and conditions with an account of the amendments made. The undertaking may not invoke an amendment of which no account has been given in this manner.
+@@ 61 § 3-4
+# (notice from the policyholder that the insurance is not to be renewed)
+If the policyholder does not wish the insurance to be renewed automatically, he or she must notify the insurance undertaking before expiry of the insurance period.
+@@ 62 § 3-5
+# (notice from the insurance undertaking that the insurance is not to be renewed)
+If the insurance undertaking does not wish the insurance to be renewed automatically, it must notify the policyholder of this no later than two months before expiry of the insurance period. The notice shall be given in a written document and state the reasons. Otherwise the insurance relationship is renewed for one year.
+The insurance undertaking may only refrain from renewing an insurance under the first paragraph when there are special grounds that make it reasonable to discontinue the insurance relationship. The undertaking shall in the notice give information on the possibility of using out-of-court dispute resolution schemes and, where applicable, on other possibilities of having it reviewed whether the undertaking is entitled to refrain from renewal.
+@@ 63 § 3-6
+# (the policyholder's right to discontinue the insurance relationship)
+The policyholder may during the insurance period terminate a current insurance if the need for insurance ceases or there are other special grounds, or in order to move the insurance to another undertaking.
+The policyholder shall notify the insurance undertaking with at least one month's notice. In the event of a move, the notice shall state which undertaking the insurance is being moved to and the time of the move.
+For group insurance, the provision in the first paragraph may be derogated from in the insurance contract.

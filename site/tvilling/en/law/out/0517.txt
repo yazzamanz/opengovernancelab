@@ -1,0 +1,675 @@
+@@ 0 heading
+Chapter 10 Duty on HFCs and PFCs
+@@ 1 heading
+Chapter 11 Duty on SF6
+@@ 2 heading
+Chapter 12 CO2 duty on mineral products
+@@ 3 heading
+Chapter 13 CO2 duty in petroleum activities
+@@ 4 heading
+Chapter 14 Duty on waste incineration
+@@ 5 heading
+Chapter 15 Air passenger duty
+@@ 6 heading
+Chapter 16 Duty on NOX
+@@ 7 heading
+Chapter 17 Duty on electric power
+@@ 8 heading
+Chapter 18 Duty on wind power
+@@ 9 heading
+Chapter 19 Duty on farmed fish
+@@ 10 heading
+Chapter 2 Common provisions on excise duties on goods
+@@ 11 heading
+Chapter 20 Duty on wild living marine resources
+@@ 12 heading
+Chapter 21 Document duty
+@@ 13 heading
+Chapter 22 One-off registration duty on motor vehicles, etc.
+@@ 14 heading
+Chapter 23 Re-registration duty
+@@ 15 heading
+Chapter 24 Duty on heavy vehicles
+@@ 16 heading
+Chapter 25 Duty on motor insurance policies
+@@ 17 heading
+Chapter 26 Final provisions
+@@ 18 heading
+Chapter 3 Duty on tobacco, etc.
+@@ 19 heading
+Chapter 4 Duty on alcohol
+@@ 20 heading
+Chapter 5 Duties on beverage packaging
+@@ 21 heading
+Chapter 6 Duty on sugar, etc.
+@@ 22 heading
+Chapter 7 Road use duty on fuel
+@@ 23 heading
+Chapter 8 Sulphur duty
+@@ 24 heading
+Chapter 9 Duty on lubricating oil
+@@ 25 § 1-1
+# Material scope
+This Act applies to excise duties.
+The Storting adopts excise duties to the state and the rates that shall apply, cf. the Constitution § 75 letter a.
+@@ 26 § 1-2
+# Geographical scope
+The Act applies in the excise duty territory unless otherwise provided by the Act.
+The excise duty territory means the Norwegian mainland and all areas within the territorial limit, but not Svalbard, Jan Mayen and the Norwegian dependencies.
+@@ 27 § 1-3
+# Rates and rules for the calculation of duty
+The rates and rules that apply at the time when the duty under this Act shall be calculated form the basis for the calculation of duty.
+For goods that are imported into the excise duty territory and are not placed on premises registered under § 2-5, the duty shall be calculated according to the rates and rules that apply at the time that follows from the Customs Duty Act § 2-2.
+@@ 28 § 1-4
+# Exemption
+The Ministry may make individual decisions to grant relief from or reduce the duty if special reasons so indicate.
+@@ 29 § 1-5
+# Exemption from duty following from an agreement under international law
+The Ministry may issue regulations on exemption from duty following from an agreement under international law.
+@@ 30 § 1-6
+# Authority to issue regulations
+The Ministry may issue regulations on
+a. the extent of the liability to duty
+b. the basis for and calculation of duty
+c. when the duty shall be calculated and reported
+d. who shall calculate and pay the duty
+e. implementation of and conditions for reduced rates of duty and exemptions from duty
+f. exemption for reasons relating to the technical administration of duties
+g. the duty to register, and conditions for registration, in the Excise Duty Register
+h. the duty to register, and conditions for registration of, premises
+i. the duty to implement measures that are necessary for control
+j. registration and documentation.
+@@ 31 § 2-1
+# Scope of the chapter
+This chapter applies to the excise duties in chapters 3 to 12.
+@@ 32 § 2-2
+# Liability to duty
+Duty shall be calculated on goods that are produced in, and goods that are imported into, the excise duty territory.
+For goods that are produced and placed on premises registered under § 2-5, the duty shall be calculated when the goods are removed from the premises.
+For goods that are imported, the duty shall be calculated when the goods are released for free circulation, cf. the Customs Duty Act § 2-1 first paragraph first sentence. If the person liable to duty is registered in the Excise Duty Register and the goods are placed on premises registered under § 2-5, the duty shall be calculated when the goods are removed from the premises.
+Duty shall be calculated if conditions for exemption from duty or a reduced rate are not fulfilled. Duty shall also be calculated in the event of breach of conditions or duties mentioned in the Customs Duty Act § 2-1 second and third paragraphs.
+@@ 33 § 2-3
+# Registration in the Excise Duty Register
+Producers of dutiable goods shall be registered in the Excise Duty Register for each individual duty.
+Importers of dutiable goods may be registered unless otherwise provided by the Act.
+@@ 34 § 2-4
+# Person liable to duty
+The duty shall be calculated by the person that is or shall be registered in the Excise Duty Register.
+For goods that are imported into the excise duty territory by persons other than those registered, the duty shall be calculated by the person that under the Movement of Goods Act is obliged to make a declaration when the goods are declared for release for free circulation.
+The Customs Duty Act § 2-3 second and third paragraphs and §§ 2-4 to 2-6 on breach of conditions and liability for duty apply correspondingly to excise duty on goods that are imported.
+Users of duty-free goods or goods with a reduced rate shall calculate duty if the conditions for the exemption from duty or the reduced rate are not fulfilled.
+@@ 35 § 2-5
+# Registration of premises
+A person that is registered in the Excise Duty Register shall register premises with the tax authorities if they are used for the production or storage of dutiable goods.
+@@ 36 § 2-6
+# Exemption from duty on export
+Goods that are exported from the excise duty territory to foreign countries, Svalbard, Jan Mayen and the Norwegian dependencies are exempt from duty. The exemption also applies to goods that are placed in a customs warehouse and are to be exported.
+@@ 37 § 2-7
+# Exemption from duty in the case of exception from declaration
+Goods that pursuant to the Movement of Goods Act § 4-1 third paragraph are excepted from the duty to make a declaration on import into the excise duty territory are exempt from duty.
+@@ 38 § 2-8
+# Exemption from duty on destruction
+Goods that are destroyed are exempt from duty.
+@@ 39 § 3-1
+# Liability to duty
+Duty shall be calculated on cigars, cigarettes, smoking tobacco and raw tobacco, chewing tobacco, snus, cigarette papers and tubes, tobacco for heating, and e-liquid and other goods containing nicotine.
+The Ministry may issue regulations providing that duty shall be calculated on goods that are for use as tobacco goods, etc.
+@@ 40 § 3-2
+# Exemption from duty for provisions
+Tobacco, etc. that is imported into the excise duty territory or supplied for sale or use as provisions in vessels or aircraft that are to leave the excise duty territory is exempt from duty.
+@@ 41 § 3-3
+# Exemption from duty for sales outlets at airports
+Tobacco, etc. for customs duty-free sales outlets at airports is exempt from duty.
+@@ 42 § 4-1
+# Liability to duty
+Duty shall be calculated on alcoholic beverages and ethanol for technical use containing more than 0.7 per cent alcohol by volume.
+Duty shall not be calculated on alcoholic beverages that are produced privately for personal use.
+The Ministry may issue regulations on the production, storage, transport, denaturing and sale of ethanol for technical use.
+@@ 43 § 4-2
+# Registration in the Excise Duty Register
+Importers of alcoholic beverages and ethanol for technical use with an alcoholic strength exceeding 2.5 per cent by volume shall be registered in the Excise Duty Register, unless the importer has a permit to import under the Alcohol Act § 2-1.
+@@ 44 § 4-3
+# Exemption from duty for raw materials
+Ethanol that is used in the production of goods is exempt from duty.
+@@ 45 § 4-4
+# Exemption from duty for provisions
+Alcoholic beverages that are imported into the excise duty territory or supplied for sale or use as provisions in vessels or aircraft that are to leave the excise duty territory are exempt from duty.
+@@ 46 § 4-5
+# Exemption from duty for sales outlets at airports
+Alcoholic beverages for customs duty-free sales outlets at airports are exempt from duty.
+@@ 47 § 4-6
+# Exemption from duty for denatured ethanol
+Ethanol that is denatured is exempt from duty.
+@@ 48 § 4-7
+# Exemption from duty for technical use
+Ethanol for specified technical use is exempt from duty.
+@@ 49 § 5-1
+# Liability to duty
+Environmental duty shall be calculated on packaging that contains beverages.
+For packaging that cannot be reused in its original form, a basic duty shall be calculated in addition.
+Duty shall not be calculated on packaging that holds four litres or more.
+@@ 50 § 5-2
+# Exemption from duty for return packaging
+Packaging that is part of a return system is exempt from environmental duty according to the proportion returned.
+@@ 51 § 5-3
+# Exemption from duty for milk products, etc.
+Packaging that contains milk and milk products and products made from cereals and soya as a substitute for such products is exempt from basic duty.
+@@ 52 § 5-4
+# Exemption from duty for cocoa products, etc.
+Packaging that contains beverages made from cocoa and chocolate is exempt from basic duty.
+@@ 53 § 5-5
+# Exemption from duty for provisions
+Packaging with beverages that is imported into the excise duty territory or supplied for sale or use as provisions in vessels or aircraft that are to leave the excise duty territory is exempt from environmental duty and basic duty.
+@@ 54 § 5-6
+# Exemption from duty for sales outlets at airports
+Packaging with beverages for customs duty-free sales outlets at airports is exempt from environmental duty and basic duty.
+@@ 55 § 5-7
+# Exemption from duty for distribution on a charitable basis
+Packaging with beverages that is supplied free of charge to a recipient for distribution on a charitable basis is exempt from environmental duty and basic duty.
+@@ 56 § 6-1
+# Liability to duty
+Duty shall be calculated on sugar, etc.
+@@ 57 § 6-2
+# Exemption from duty for raw materials
+Sugar that is used in the production of goods is exempt from duty.
+Grants are given for duty on sugar that is used in the production of honey.
+@@ 58 § 6-3
+# Exemption from duty for animal feed
+Sugar that is not suitable for human consumption and is used as animal feed is exempt from duty.
+@@ 59 § 6-4
+# Exemption from duty for provisions
+Sugar that is imported into the excise duty territory or supplied for sale or use as provisions in vessels or aircraft that are to leave the excise duty territory is exempt from duty.
+@@ 60 § 6-5
+# Exemption from duty for distribution on a charitable basis
+Sugar that is supplied free of charge to a recipient for distribution on a charitable basis is exempt from duty.
+@@ 61 § 7-1
+# Liability to duty
+Duty shall be calculated on mineral oil, biodiesel, petrol and bioethanol.
+Duty shall be paid if marked mineral oil and marked biodiesel are used for purposes that are not exempt from duty under § 7-4 first and second paragraphs.
+Duty shall be calculated on natural gas and LPG that are supplied to autogas facilities. The duty shall be calculated when the products are supplied to the facility.
+The Ministry may issue regulations on the calculation and payment of duty under the second paragraph.
+@@ 62 § 7-2
+# Registration in the Excise Duty Register
+Importers of mineral oil, petrol, bioethanol and biodiesel shall be registered in the Excise Duty Register.
+Suppliers of natural gas and LPG to autogas facilities shall be registered in the Excise Duty Register.
+@@ 63 § 7-3
+# Person liable to duty
+The person that is registered as owner in the Register of Vehicles shall pay the duty if marked mineral oil or marked biodiesel is used for purposes that are not exempt from duty under § 7-4 first or second paragraph. The person that has the right of disposal over the vehicle shall pay the duty if the person concerned has benefited from the use.
+@@ 64 § 7-4
+# Exemption from duty for mineral oil and biodiesel
+Mineral oil and biodiesel that are used for purposes other than as fuel for vehicles are exempt from duty.
+Mineral oil and biodiesel for tractors, construction vehicles and motorised implements are exempt from duty.
+Exemption from duty is implemented by the use of marked products. The Ministry may issue regulations on marking substances, the duty to mark mineral oil and that exemption from duty is to be implemented in a manner other than by the use of marked products.
+@@ 65 § 7-5
+# Exemption from duty for petrol
+Petrol for aircraft, except the aircraft of the Norwegian Armed Forces, is exempt from duty.
+Recovered petrol and petrol with specified health-related and environmental properties are exempt from duty.
+Grants are given for duty on petrol for boats and snowmobiles for use in areas without roads.
+@@ 66 § 7-6
+# Exemption from duty for bioethanol
+Bioethanol that is used for purposes other than as fuel for vehicles is exempt from duty.
+Bioethanol for tractors, construction vehicles and motorised implements is exempt from duty.
+@@ 67 § 7-7
+# Exemption from duty for natural gas and LPG
+Biocomponents in natural gas and LPG are exempt from duty.
+The proportion of hydrogen in natural gas and LPG is exempt from duty.
+Natural gas and LPG that are supplied from autogas facilities and that are used for purposes other than as fuel for vehicles are exempt from duty.
+Natural gas and LPG that are supplied from autogas facilities to tractors, construction vehicles and motorised implements are exempt from duty.
+@@ 68 § 8-1
+# Liability to duty
+Duty shall be calculated on mineral oil that contains more than 0.05 per cent sulphur by weight.
+@@ 69 § 8-2
+# Reduced duty in the case of cleaning
+The duty is reduced proportionally if the sulphur emissions are reduced as a result of cleaning.
+@@ 70 § 8-3
+# Exemption from duty for biocomponents
+Biocomponents in mineral oil are exempt from duty.
+@@ 71 § 8-4
+# Exemption from duty for ships in international traffic
+Mineral oil for ships in international traffic is exempt from duty.
+@@ 72 § 8-5
+# Exemption from duty for aircraft in international traffic
+Mineral oil for aircraft in international traffic is exempt from duty.
+@@ 73 § 8-6
+# Exemption from duty for fishing, sealing and whaling
+Mineral oil for vessels engaged in fishing, sealing and whaling beyond 250 nautical miles from the baseline is exempt from duty.
+@@ 74 § 9-1
+# Liability to duty
+Duty shall be calculated on mineral oil-based lubricating oils and corresponding oils of other origin.
+Duty shall not be calculated on process, transformer and circuit breaker oils.
+@@ 75 § 9-2
+# Exemption from duty for ships in international traffic
+Lubricating oil for ships in international traffic is exempt from duty.
+@@ 76 § 9-3
+# Exemption from duty for aircraft
+Lubricating oil for aircraft, except the aircraft of the Norwegian Armed Forces, is exempt from duty.
+@@ 77 § 9-4
+# Exemption from duty for fishing, sealing and whaling
+Lubricating oil for vessels engaged in fishing, sealing and whaling beyond 250 nautical miles from the baseline is exempt from duty.
+@@ 78 § 9-5
+# Exemption from duty for petroleum activities
+Lubricating oil for petroleum activities on the continental shelf and supply ships in such activities is exempt from duty.
+@@ 79 § 9-6
+# Exemption from duty for raw materials
+Lubricating oil that is used in the production of goods is exempt from duty.
+@@ 80 § 10-1
+# Liability to duty
+Duty shall be calculated on hydrofluorocarbons (HFCs) and perfluorocarbons (PFCs), including HFCs and PFCs in products.
+@@ 81 § 11-1
+# Liability to duty
+Duty shall be calculated on sulphur hexafluoride (SF6), including SF6 in products.
+Duty shall not be calculated on SF6 that is drained from SF6-insulated installations and reused.
+@@ 82 § 11-2
+# Exemption from duty for high-voltage installations
+SF6 that is filled for the first time in new high-voltage installations is exempt from duty.
+@@ 83 § 11-3
+# Exemption from duty in the case of cleaning
+SF6 that is cleaned is exempt from duty.
+@@ 84 § 12-1
+# Liability to duty
+Duty shall be calculated on mineral oil, petrol, natural gas and LPG.
+@@ 85 § 12-2
+# Exemption from duty for biocomponents
+Biocomponents in mineral products are exempt from duty.
+@@ 86 § 12-3
+# Exemption from duty for emissions subject to emissions trading
+Mineral products for uses that result in emissions subject to emissions trading that are not covered by the Effort Sharing Regulation are exempt from duty.
+@@ 87 § 12-4
+# Exemption from duty for ships in international traffic
+Mineral products for ships in international traffic are exempt from duty.
+@@ 88 § 12-5
+# Exemption from duty for aircraft in international traffic
+Mineral products for aircraft in international traffic are exempt from duty.
+@@ 89 § 12-6
+# Exemption from duty for carbon capture and storage
+Mineral products are exempt from duty if the CO2 emissions from the products are captured and permanently stored.
+@@ 90 § 12-7
+# Exemption from duty for raw materials
+Mineral products that are used in the production of goods are exempt from duty if no emissions of carbon arise in connection with the production.
+@@ 91 § 12-8
+# Exemption from duty for petrol
+Recovered petrol is exempt from duty.
+Petrol with specified health-related and environmental properties is exempt from duty.
+@@ 92 § 12-9
+# Exemption from duty for natural gas and LPG
+The proportion of hydrogen in natural gas and LPG is exempt from duty.
+Natural gas and LPG that are liable to duty under § 13-1 are exempt from duty.
+@@ 93 § 12-10
+# Exemption from duty for fishing, sealing and whaling
+@@ 94 § 13-1
+# Liability to duty
+@@ 95 § 13-2
+# Registration in the Excise Duty Register
+@@ 96 § 13-3
+# Person liable to duty
+@@ 97 § 14-1
+# Liability to duty
+Duty shall be calculated on the incineration of waste that contains fossil material.
+The duty shall be calculated when the waste is delivered to the incineration plant.
+@@ 98 § 14-2
+# Registration in the Excise Duty Register
+Plants that incinerate dutiable waste shall be registered in the Excise Duty Register.
+@@ 99 § 14-3
+# Person liable to duty
+The duty shall be calculated by the person that is or shall be registered in the Excise Duty Register.
+@@ 100 § 14-4
+# Exemption from duty for emissions subject to emissions trading
+Incineration of waste that results in emissions subject to emissions trading is exempt from duty.
+@@ 101 § 14-5
+# Exemption from duty for hazardous waste
+Incineration of hazardous waste is exempt from duty.
+@@ 102 § 14-6
+# Exemption from duty for capture and storage
+Emissions of CO2 from the incineration of waste that are captured and stored are exempt from duty.
+@@ 103 § 15-1
+# Liability to duty
+Duty shall be calculated on passengers on commercial flights.
+The duty shall be calculated when the aircraft takes off.
+@@ 104 § 15-2
+# Registration in the Excise Duty Register
+Airlines that operate dutiable flights shall be registered in the Excise Duty Register.
+Airlines that do not have a place of business or domicile in the excise duty territory shall be registered through a representative.
+@@ 105 § 15-3
+# Person liable to duty
+The duty shall be calculated by the person that is or shall be registered in the Excise Duty Register. Airlines that do not have a place of business or domicile in the excise duty territory, and their representatives, are jointly and severally liable for the duty.
+@@ 106 § 15-4
+# Exemption from duty for transit and transfer
+Passengers travelling in transit or transfer are exempt from duty.
+@@ 107 § 15-5
+# Exemption from duty for employees
+The airline's employees travelling on duty are exempt from duty.
+@@ 108 § 15-6
+# Exemption from duty for children
+Children under two years of age are exempt from duty.
+@@ 109 § 16-1
+# Liability to duty
+Duty shall be calculated on emissions of NOX from energy production in the following sources:
+a. propulsion machinery with an output exceeding 750 kW
+b. engines, boilers and turbines with an output exceeding 10 MW
+c. flare stacks.
+Duty shall be calculated on emissions of NOX in the excise duty territory.
+For vessels, duty shall also be calculated on emissions from voyages between ports in the excise duty territory, and between ports in the excise duty territory and Svalbard, Jan Mayen, the dependencies and installations on the continental shelf. For Norwegian-registered vessels, duty shall also be calculated on emissions from voyages within 250 nautical miles from the baseline.
+For aircraft, duty shall also be calculated on emissions from flights between landing sites in the excise duty territory and landing sites on Svalbard, Jan Mayen, the dependencies and installations on the continental shelf. For aeroplanes, duty shall be calculated only on emissions at take-off and landing.
+For installations that carry on activities on the continental shelf, duty shall be calculated on emissions on the continental shelf.
+The duty shall be calculated when the emission takes place.
+@@ 110 § 16-2
+# Registration in the Excise Duty Register
+Owners of dutiable units shall be registered in the Excise Duty Register. This does not apply to units that only have duty-free emissions, unless they are covered by an environmental agreement with the state on the reduction of NOX emissions.
+Operators of dutiable units on the continental shelf shall be registered in the Excise Duty Register.
+Owners and operators that do not have a place of business or domicile in the excise duty territory shall be registered through a representative.
+@@ 111 § 16-3
+# Person liable to duty
+The duty shall be calculated by the person that is or shall be registered in the Excise Duty Register. Owners and operators that do not have a place of business or domicile in the excise duty territory, and their representatives, are jointly and severally liable for the duty.
+@@ 112 § 16-4
+# Exemption from duty in the case of an environmental agreement
+Emissions from units that are covered by an environmental agreement with the state on the reduction of NOX emissions are exempt from duty.
+@@ 113 § 16-5
+# Exemption from duty for international traffic
+Emissions from vessels and aircraft in international traffic are exempt from duty for the entire voyage or flight.
+@@ 114 § 16-6
+# Exemption from duty for fishing, sealing and whaling
+Emissions from vessels engaged in fishing, sealing or whaling are exempt from duty for emissions beyond 250 nautical miles from the baseline.
+@@ 115 § 17-1
+# Liability to duty
+Duty shall be calculated on electric power.
+The duty shall be calculated when the power is supplied to the consumer.
+@@ 116 § 17-2
+# Registration in the Excise Duty Register
+Grid companies shall be registered in the Excise Duty Register. Grid companies means transporters of electric power.
+Producers of electric power that supply or withdraw dutiable electric power shall be registered in the Excise Duty Register.
+@@ 117 § 17-3
+# Person liable to duty
+The duty shall be calculated by the person that is or shall be registered in the Excise Duty Register.
+Users and producers of duty-free electric power or electric power with a reduced rate shall calculate duty if the conditions for the exemption from duty or the reduced rate are not fulfilled.
+@@ 118 § 17-4
+# Exemption from duty for the Action Zone
+Electric power for households and public administration in the Action Zone is exempt from duty.
+@@ 119 § 17-5
+# Exemption from duty for certain production plants
+Electric power that is produced in energy recovery plants, micro power plants, emergency generators and back-pressure plants is exempt from duty.
+@@ 120 § 17-6
+# Exemption from duty for certain areas of use
+Electric power for the production of electric power is exempt from duty.
+Electric power for chemical reduction and in electrolytic, metallurgical and mineralogical processes is exempt from duty.
+Electric power for the greenhouse industry is exempt from duty.
+Electric power for rail-borne means of transport and trolleybuses is exempt from duty.
+@@ 121 § 17-7
+# Exemption from duty for renewable power
+Electric power that is produced in solar cells is exempt from duty.
+Electric power that is produced from renewable energy sources, and that is used on, respectively, the property or the business area where it is produced, is exempt from duty.
+@@ 122 § 18-1
+# Liability to duty
+Duty shall be calculated on electric power that is produced in onshore wind power plants subject to a licence requirement.
+The duty shall be calculated when the power is produced.
+@@ 123 § 18-2
+# Registration in the Excise Duty Register
+Producers of dutiable wind power shall be registered in the Excise Duty Register.
+@@ 124 § 19-1
+# Liability to duty
+Duty shall be calculated on salmon, trout and rainbow trout that are produced in the territorial waters.
+The duty shall be calculated when the fish is slaughtered.
+@@ 125 § 19-2
+# Registration in the Excise Duty Register
+Producers of dutiable fish shall be registered in the Excise Duty Register.
+@@ 126 § 19-4
+# Exemption from duty for distribution on a charitable basis
+Fish that is supplied free of charge to a recipient for distribution on a charitable basis is exempt from duty.
+@@ 127 § 20-1
+# Liability to duty
+Duty shall be calculated on wild living marine resources that are harvested by Norwegian-registered vessels.
+The duty shall be calculated when the resources are sold at first hand in accordance with the Fish Sales Organisations Act.
+@@ 128 § 20-2
+# Registration in the Excise Duty Register
+Fish sales organisations that sell marine resources at first hand and are approved under the Fish Sales Organisations Act shall be registered in the Excise Duty Register.
+@@ 129 § 20-4
+# Exemption from duty for distribution on a charitable basis
+Wild living marine resources that are supplied free of charge to a recipient for distribution on a charitable basis are exempt from duty.
+@@ 130 § 21-1
+# Liability to duty
+Duty shall be calculated on documents that on registration transfer title as owner to real property. Duty shall also be calculated on the transfer of title to buildings, etc. on leased land.
+The duty shall be calculated when the document is registered in the Land Register.
+@@ 131 § 21-2
+# Person liable to duty
+The duty shall be paid by the person to whom the property is transferred. The person to whom the property is transferred, and estate agents and others that request registration on behalf of that person, are jointly and severally liable for the duty.
+@@ 132 § 21-3
+# Exemption from duty for spouses, etc.
+Transfer of title to real property to a spouse is exempt from duty.
+Transfer of title to a shared home to a cohabitant on the breakdown of the cohabitation is exempt from duty.
+@@ 133 § 21-4
+# Exemption from duty in the case of inheritance
+Transfer of an undivided share of the inheritance under the Inheritance Act in the individual property on the division of an inheritance or from an undivided estate is exempt from duty. The exemption does not apply to the transfer of property as an advance on inheritance.
+Transfer of property to a testamentary heir is exempt from duty if the property is transferred on to a new owner on the same day.
+@@ 134 § 21-5
+# Exemption from duty on the dissolution of co-ownership
+Transfer of one's own co-ownership share on the dissolution of co-ownership is exempt from duty.
+@@ 135 § 21-6
+# Exemption from duty for the King and others
+Transfer of title to real property between the King, the Queen, the person closest in line to the throne in each succeeding generation and their spouses, and their joint children under 20 years of age, is exempt from duty.
+@@ 136 § 21-7
+# Exemption from duty for gifts to the public authorities, etc.
+Transfer of title to real property as a gift to the public authorities and specified organisations, etc. is exempt from duty.
+@@ 137 § 21-8
+# Exemption from duty on reorganisation, etc.
+Transfer of title to real property on a reorganisation that may be carried out with tax continuity under the Taxation Act § 11-2 to § 11-5, § 11-11 and § 11-20 is exempt from duty.
+Transfer of title to real property on a conversion under the Health Authorities and Health Trusts Act § 50 is exempt from duty.
+@@ 138 § 21-9
+# Exemption from duty under the Finnmark Act and the Roads Act
+Transfer of title to real property under the Finnmark Act § 45 second paragraph is exempt from duty.
+Transfer of title to real property in connection with the transfer of road authority under the Roads Act is exempt from duty.
+@@ 139 § 21-10
+# Exemption from duty for municipal foundations
+Transfer of title to real property from a municipal foundation to the municipality that established the foundation is exempt from duty.
+@@ 140 § 21-11
+# Exemption from duty on forced sale
+Transfer of title to real property to the previous holder of title or that person's spouse under the Enforcement Act is exempt from duty.
+@@ 141 § 21-12
+# Exemption from duty in the case of an invalid agreement
+Transfer of title to real property on the basis of an agreement that was invalid at the time of the agreement is exempt from duty. Transfer of property back to the original owner is also exempt from duty.
+@@ 142 § 21-13
+# Relationship to the Public Administration Act
+The Public Administration Act applies to the document duty.
+The Ministry may issue regulations that supplement and derogate from the rules in the Public Administration Act, including on the duty of confidentiality, the duty to provide information, control, amendment of duty assessed and the appeals body.
+@@ 143 § 21-14
+# Payment of duty
+The Ministry may issue regulations on the payment of document duty, including on interest and on the duty of banks to reject payment orders with insufficient information.
+@@ 144 § 21-15
+# Additional duty
+A person liable to duty that intentionally or with gross negligence gives incorrect or incomplete information to the tax authorities may be ordered to pay additional duty when the incorrect or incomplete information may lead to duty advantages.
+The additional duty is calculated at up to twice, and in the case of repetition up to four times, the duty evaded.
+@@ 145 § 21-16
+# Basis for enforcement
+Claims for duty and additional duty are a basis for enforcement by execution lien.
+@@ 146 § 21-17
+# Penalties
+Any person who fails to assist in a control shall be punished by a fine or imprisonment for up to two years.
+@@ 147 § 22-1
+# Liability to duty
+Duty shall be calculated on motor vehicles that are registered in the Register of Vehicles for the first time. The duty shall be calculated when the motor vehicle is registered.
+Duty shall also be calculated on motor vehicles that are required to be registered, but are nevertheless used without being registered.
+If a motor vehicle is altered after registration in a way that affects the basis for the calculation of duty, one-off registration duty shall be calculated for the alteration.
+Duty shall be calculated if conditions for exemption from duty are not fulfilled.
+@@ 148 § 22-2
+# Person liable to duty
+The duty shall be paid by the person that submits the motor vehicle for registration in the Register of Vehicles. If duty shall be calculated before or after registration, the duty shall be paid by the person that owns the motor vehicle.
+The Ministry may issue regulations providing that the user of the motor vehicle shall pay the duty.
+@@ 149 § 22-3
+# Repayment of duty on export
+The scrap deposit duty and a proportion of the one-off registration duty are repaid if the motor vehicle is exported from the excise duty territory.
+The Ministry may issue regulations on the calculation of and conditions for repayment of duty on export.
+@@ 150 § 22-4
+# Exemption from duty for special vehicles, etc.
+Ambulances, fire engines, lightly armoured motor vehicles for public use, hearses, amateur-built motor vehicles and motor vehicles registered as a licensed rally car, trials motorcycle or enduro motorcycle are exempt from one-off registration duty.
+@@ 151 § 22-5
+# Exemption from duty for motor vehicles for certain uses
+Minibuses of classes 1 and 2 for the transport of persons with disabilities, snowmobiles in ambulance service, motorcycles and snowmobiles for use in the reindeer husbandry industry and taxis adapted for the transport of wheelchair users are exempt from one-off registration duty.
+@@ 152 § 22-6
+# Exemption from duty for temporary use
+Motor vehicles that are imported into the excise duty territory for temporary use are exempt from duty.
+@@ 153 § 22-7
+# Exemption from duty in the case of inheritance
+Inherited motor vehicles that are imported into the excise duty territory are exempt from one-off registration duty.
+@@ 154 § 23-1
+# Liability to duty
+Duty shall be calculated on vehicles that are re-registered to a new owner in the Register of Vehicles.
+The duty shall be calculated when the motor vehicle is re-registered.
+@@ 155 § 23-2
+# Person liable to duty
+The duty shall be paid by the person that submits the motor vehicle for re-registration in the Register of Vehicles.
+@@ 156 § 23-3
+# Exemption from duty for spouses
+Re-registration of a vehicle to a spouse is exempt from duty. The exemption also applies to re-registration of a vehicle to a spouse on separation, divorce and death.
+@@ 157 § 23-4
+# Exemption from duty in the case of inheritance
+Re-registration of a vehicle between parents and children by inheritance is exempt from duty. The exemption does not apply to re-registration of a vehicle as an advance on inheritance.
+@@ 158 § 23-5
+# Exemption from duty on reorganisation, etc.
+Re-registration of a vehicle on a reorganisation that is carried out with statutory continuity under company law, or may be carried out with tax continuity under the Taxation Act §§ 11-2 to 11-5, § 11-11 and § 11-20, is exempt from duty.
+Re-registration of a vehicle on a conversion under the Health Authorities and Health Trusts Act § 50 is exempt from duty.
+@@ 159 § 23-6
+# Exemption from duty in the case of short-term registration
+Re-registration of a vehicle to a new owner within two months is exempt from duty.
+@@ 160 § 23-7
+# Exemption from duty on rescission, etc.
+Re-registration of a vehicle in connection with rescission or replacement delivery is exempt from duty.
+@@ 161 § 23-8
+# Exemption from duty for older vehicles
+Re-registration of vehicles that are 30 years old or older is exempt from duty.
+@@ 162 § 24-1
+# Liability to duty
+A weight-graduated annual duty shall be calculated on motor vehicles and combinations of vehicles (vehicle trains) with a permitted total weight of at least 7,500 kg that are registered in the Register of Vehicles. For vehicles with a diesel engine, an environmentally differentiated annual duty shall be calculated in addition.
+@@ 163 § 24-2
+# Person liable to duty
+The duty shall be paid by the person that is registered as owner in the Register of Vehicles.
+@@ 164 § 24-3
+# Exemption from duty for tractors, etc.
+Tractors, construction vehicles and motorised implements are exempt from duty.
+@@ 165 § 24-4
+# Exemption from duty for older vehicles
+Vehicles that are 30 years old or older are exempt from duty.
+@@ 166 § 25-1
+# Liability to duty
+Duty shall be calculated on motor insurance policies for motor vehicles that are registered in the Register of Vehicles, cf. the Automobile Liability Act § 15, and on fees for uninsured motor vehicles that have been received by the Norwegian Motor Insurers' Bureau, cf. the Automobile Liability Act § 17a.
+Duty shall not be calculated on motor insurance policies and fees relating to motor vehicles that are liable to duty under § 24-1.
+For motor insurance policies, the duty shall be calculated when the insurance company's liability begins to run. For fees, the duty shall be calculated when the Norwegian Motor Insurers' Bureau has received the fee.
+@@ 167 § 25-2
+# Registration in the Excise Duty Register
+The Norwegian Motor Insurers' Bureau and insurance companies that are required to be members of the Norwegian Motor Insurers' Bureau shall be registered in the Excise Duty Register. Insurance companies that do not have a place of business or domicile in the excise duty territory shall be registered through a representative.
+@@ 168 § 25-3
+# Person liable to duty
+The duty shall be calculated by the person that is or shall be registered in the Excise Duty Register. Insurance companies that do not have a place of business or domicile in the excise duty territory, and their representatives, are jointly and severally liable for the duty.
+@@ 169 § 25-4
+# Exemption from duty for Svalbard
+Motor insurance policies and fees relating to a motor vehicle that is registered for use on Svalbard are exempt from duty.
+@@ 170 § 25-5
+# Exemption from duty for a stolen motor vehicle
+Motor insurance policies and fees relating to a motor vehicle that has been stolen are exempt from duty.
+@@ 171 § 25-6
+# Exemption from duty for lost claims
+Motor insurance policies are exempt from duty if the claim for the insurance premium is finally lost.
+@@ 172 § 26-1
+# Commencement
+The Act enters into force from the date decided by the King. From the same date, the following are repealed:
+a. Act of 19 May 1933 no. 11 on excise duties
+b. Act of 19 June 1959 no. 2 on duties relating to motor vehicles and boats
+c. Act of 12 December 1975 no. 59 on document duty.
+@@ 173 § 26-2
+# Amendments to other Acts
+From the date the Act enters into force, the following amendments are made to other Acts:
+1. In the Act of 1 July 1927 no. 1 on the registration of electric power lines [the Power Line Register Act], the following amendments are made:
+§ 14 is repealed.
+2. In the Act of 21 June 1963 no. 23 on roads (the Roads Act), the following amendments are made:
+§ 52 second paragraph second sentence shall read:
+No court fee under the Land Registration Act § 12 b shall be paid on the transfer.
+3. In the Act of 15 June 2001 no. 93 on health authorities and health trusts, etc. (the Health Authorities and Health Trusts Act), the following amendments are made:
+§ 50 third paragraph shall read:
+No court fee under the Land Registration Act § 12 b shall be paid in connection with conversions pursuant to this provision.
+§ 52 no. 8 is repealed.
+4. In the Act of 17 June 2005 no. 85 on legal relations and management of land and natural resources in Finnmark (the Finnmark Act), the following amendments are made:
+§ 45 second paragraph shall read:
+For rights that have been established in a final and enforceable judgment of the Uncultivated Land Tribunal or in a declaration or agreement in accordance with the conclusions of the Finnmark Commission, restrictions under public law on the right to create or transfer such rights do not prevent the right from being registered. No fee is paid for the registration.
+5. In the Act of 17 June 2005 no. 67 on the payment and collection of tax and duty claims (the Tax Payment Act), the following amendments are made:
+§ 1-1 second paragraph letter h shall read:
+h. excise duties under the Excise Duties Act, except document duty
+§ 1-1 second paragraph letter i is repealed.
+§ 3-3 first paragraph shall read:
+(1) The Public Administration Act §§ 16, 24, 25 and 42 do not apply to decisions made during the settlement.
+§ 3-3 third paragraph is repealed.
+§ 3-3 current fourth paragraph becomes the new third paragraph.
+Current §§ 10-31 and 10-32 become new §§ 10-40 and 10-41.
+The heading to §§ 10-30, 10-31 and 10-32 shall read:
+Value added tax, excise duties and customs duty
+§§ 10-30 to 10-32 shall read:
+§ 10-30. Value added tax
+(1) Value added tax falls due for payment on the same day as a tax return shall be submitted under the Tax Administration Act § 8-3 first and second paragraphs.
+(2) Value added tax on goods that are imported falls due for payment at the same time as the tax shall be calculated in accordance with the Customs Duty Act § 2-1. Tax that is charged to the credit on import, cf. § 14-20 first paragraph, or to the monthly settlement scheme in a calendar month, cf. § 14-20 second paragraph, falls due for payment on the 18th of the following month. Tax that is charged to the daily settlement scheme falls due for payment on the first working day after release for the procedure of release for free circulation. The tax office may set a more specific time limit for when on the due date payment of the daily settlement must have been made.
+(3) Amounts that are incorrectly stated as value added tax, cf. the Value Added Tax Act § 11-4 second paragraph, fall due for payment on the same day as a return shall be submitted under the Value Added Tax Act § 15-11 second paragraph.
+(4) The Ministry may in regulations lay down rules on different due dates for certain situations.
+§ 10-31. Excise duties
+(1) Excise duties fall due for payment on the same day as a tax return shall be submitted under the Tax Administration Act § 8-4 first or fourth paragraph.
+(2) Excise duties on goods that are imported fall due for payment under the rules in § 10-30 second paragraph unless the person liable to duty is registered in the Excise Duty Register.
+(3) Road use duty on fuel on the use of marked mineral oil and marked biodiesel for purposes that are not exempt from duty, cf. the Excise Duties Act § 7-1 second paragraph, falls due for payment three weeks after the claim for duty has been sent.
+(4) One-off registration duty on motor vehicles, etc. falls due for payment when the vehicle is registered for the first time in the Register of Vehicles. If credit is used, cf. § 14-21, the duty falls due for payment on the 18th of the month after the registration. One-off registration duty that shall be paid before or after the first registration falls due for payment on the same day as a tax return shall be submitted under the Tax Administration Act § 8-4 sixth paragraph.
+(5) Re-registration duty falls due for payment when the vehicle is re-registered in the Register of Vehicles.
+(6) Duty on heavy vehicles that are registered in the Register of Vehicles on 1 January falls due for payment on 20 February. Duty on heavy vehicles that are registered in the Register of Vehicles on 1 July falls due for payment on 20 August.
+(7) The Ministry may in regulations lay down rules on the due dates and different due dates in certain situations.
+§ 10-32. Customs duty
+Customs duty falls due for payment under the rules in § 10-30 second paragraph.
+The heading to §§ 10-40 and 10-41 shall read:
+Inheritance tax
+§ 11-2 seventh paragraph shall read:
+(7) If inheritance tax pursuant to § 10-40 fourth paragraph is paid later than the due date that follows from § 10-40 first and second paragraphs, interest shall be paid on the amount of tax for the period from the ordinary due date until the final tax assessment is made.
+§ 14-11 first and second paragraphs shall read:
+(1) If claims for duty on heavy vehicles, one-off registration duty on motor vehicles, etc. or re-registration duty are not paid on time, the tax office may decide that the use of the vehicle to which the claims relate shall be stopped until the duties have been paid. The same applies if marked mineral oil and marked biodiesel are used for purposes that are not exempt from duty under the Excise Duties Act § 7-4 first and second paragraphs.
+(2) If claims as mentioned in the first paragraph are not paid on time, the registration authority may refuse registration or re-registration in the Register of Vehicles.
+§ 14-11 fourth paragraph second sentence shall read:
+This nevertheless does not apply in relation to persons who are liable for the duty under § 16-40 and the Excise Duties Act § 7-3.
+The heading to § 14-20 shall read:
+§ 14-20. Credit for duty on import
+§ 14-20 first paragraph shall read:
+(1) The tax office may grant credit for value added tax, excise duties and customs duty that arise on import.
+§ 14-20 fourth paragraph first sentence shall read:
+For the use of credit under the first paragraph, a special fee shall be paid to the Treasury.
+§ 14-21 shall read:
+§ 14-21. Credit for one-off registration duty
+(1) The tax office may grant credit for one-off registration duty. It is a condition for credit that the enterprise provides security for duty owed. The detailed requirements for the security, including the extent of the security, are set by the tax office and may later be amended.
+(2) The Ministry may in regulations set conditions for credit, including requirements for the provision of security, and lay down rules on the termination of credit.
+New § 14-22 shall read:
+§ 14-22. Provision of security for excise duties
+(1) The tax office may require that enterprises that are registered in the Excise Duty Register provide security for future duty owed. A requirement for the provision of security may be made at the time of registration or later. The detailed requirements for security, including the extent of the security, are set by the tax office in the individual case.
+(2) The Ministry may in regulations set detailed conditions for the provision of security and specify which factors shall be given weight in the assessment of whether security shall be required.
+§ 16-40 shall read:
+§ 16-40. Liability of the acquirer of a motor vehicle
+On the transfer of a motor vehicle and a trailer for a motor vehicle, the acquirer is liable for the last instalment of duty on heavy vehicles and for such duty as has accrued after the expiry of the last instalment period up to the time of transfer.
+§§ 16-41 and 16-42 are repealed.
+6. In the Act of 29 June 2007 no. 73 on estate agency (the Estate Agency Act), the following amendments are made:
+§ 6-10 second paragraph shall read:
+(2) Agents that assist with tasks as mentioned in the first paragraph no. 1, 2 or 4 are, under the Excise Duties Act chapter 21, the Act of 6 June 2003 no. 39 on housing cooperatives and the Act of 7 June 1935 no. 2 on land registration, liable for ensuring that duties, fees and interest connected with the registration of deeds of conveyance and other documents related to the sale are paid.
+7. In the Act of 19 June 2009 no. 58 on value added tax (the Value Added Tax Act), the following amendments are made:
+§ 6-7 first paragraph second sentence shall read:
+The exemption also covers lorries, tractor units, vans, combined vehicles, motor caravans, tracked vehicles and buses that have a permitted total weight of 7,500 kg or more.
+8. In the Act of 27 May 2016 no. 14 on tax administration (the Tax Administration Act), the following amendments are made:
+§ 1-1 letter h shall read:
+h. excise duties under the Excise Duties Act, except document duty (excise duties)
+§ 1-1 letter i is repealed.
+§ 2-6 is repealed.
+§ 8-4 first paragraph shall read:
+(1) The person that is or shall be registered in the Excise Duty Register shall submit a tax return with information on removals of dutiable goods from the enterprise's registered premises, removals of goods that are exempt from duty, imported goods that have not been placed on registered premises, and other information that is of significance for the assessment of excise duties.
+§ 8-4 second paragraph letter b shall read:
+b. registered importers of dutiable goods that are to be used as raw materials, or are for duty-free use under the provisions of the Excise Duties Act.
+§ 8-4 fourth paragraph new second sentence shall read:
+The duty to submit a tax return also applies to a person that uses marked mineral oil and marked biodiesel for purposes that are not exempt from duty under the Excise Duties Act § 7-5 first and second paragraphs.
+§ 8-4 fifth paragraph shall read:
+(5) A taxable person that is not registered in the Excise Duty Register shall submit a tax return with information that is of significance for the assessment of excise duty that arises on import.
+§ 8-4 sixth paragraph shall read:
+(6) The person that is liable for one-off registration duty on motor vehicles, etc., duty on heavy vehicles and re-registration duty shall submit a tax return with information on the use or alteration of the motor vehicle and other information that is of significance for the assessment of the duty. This nevertheless does not apply when the taxable person has given correct and complete information to the road authorities.
+Current § 8-4 sixth paragraph becomes the new seventh paragraph.
+§ 8-5 is repealed.
+§ 9-1 first and second paragraphs shall read:
+(1) Taxable persons assess the basis for wealth tax and income tax, petroleum tax, value added tax, employer's national insurance contributions, financial activities tax on wages, Svalbard tax under the Svalbard Tax Act § 3-2, value added tax compensation, top-up tax and excise duties except document duty and the duties mentioned in the second paragraph by submitting a tax return as mentioned in chapter 8.
+(2) The tax authorities assess the basis for one-off registration duty on motor vehicles, etc., duty on heavy vehicles and re-registration duty.
+§ 9-2 first paragraph shall read:
+(1) Taxable persons calculate value added tax, employer's national insurance contributions, financial activities tax on wages, value added tax compensation, top-up tax and excise duties except document duty, one-off registration duty on motor vehicles, etc., duty on heavy vehicles and re-registration duty on the basis assessed under § 9-1 first paragraph.
+§ 9-4 first paragraph first sentence shall read:
+Taxable persons may amend information in previously submitted tax returns for wealth tax and income tax, Svalbard tax, petroleum tax, value added tax, employer's national insurance contributions, financial activities tax on wages and excise duties except document duty, one-off registration duty on motor vehicles, etc., duty on heavy vehicles and re-registration duty by submitting an amendment return.
+§ 10-8 first paragraph shall read:
+(1) The tax authorities, the customs authorities, the Norwegian Public Roads Administration and the police may at any time without notice inspect motor vehicles to ensure that the provisions on duty on heavy vehicles and one-off registration duty on motor vehicles, etc. and the use of marked biodiesel and marked mineral oil are complied with.

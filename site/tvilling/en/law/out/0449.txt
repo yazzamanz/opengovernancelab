@@ -1,0 +1,335 @@
+@@ 0 heading
+Permits and transfers
+@@ 1 heading
+Registration of space objects
+@@ 2 heading
+Duties of the operator
+@@ 3 heading
+Compensation and insurance
+@@ 4 heading
+Supervision and investigation
+@@ 5 § 1
+# Purpose
+The purpose of the Act is to facilitate that space activities contribute to business development, innovation and peaceful exploration of outer space. In the conduct of space activities, regard shall be had to the environment and sustainability. The activities shall be carried out in a responsible and safe manner in line with Norway's national security interests.
+@@ 6 § 2
+# Substantive scope
+The Act applies to space activity. Space activity means:
+a. operation of spaceports
+b. launching of space objects into outer space
+c. influencing or operation of space objects in outer space
+d. other activity with a substantial connection to activities as mentioned in letters a to c.
+The King may issue regulations or make individual decisions on what shall be regarded as space activity.
+The Ministry may issue regulations providing that military space activity shall be wholly or partly exempted from the Act, and may in special cases make individual decisions that military space activity shall be wholly or partly exempted from the Act.
+@@ 7 § 3
+# Geographical scope
+The Act applies in Norway, including Svalbard and Jan Mayen, on Bouvet Island and in the Norwegian dependencies in Antarctica.
+If it is necessary in order to fulfil Norway's obligations under the Treaty of 27 January 1967 on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies, the Ministry shall issue regulations providing that the Act applies to space activity outside Norwegian territory that is carried out:
+a. on Norwegian vessels or installations
+b. by a Norwegian national or a legal person established in Norway.
+The Ministry may issue regulations providing that the Act shall apply wholly or partly on foreign vessels or on installations outside Norwegian territory.
+@@ 8 § 4
+# Definitions
+In this Act the following definitions apply:
+a. military space activity: space activity that is carried out by the Ministry of Defence with its subordinate agencies, by allied forces or by other enterprises for or on behalf of the Ministry of Defence with its subordinate agencies or allied forces, except the use of weapons that pass through outer space on the way to the target
+b. space object: any object or component that is launched into outer space
+c. operator: anyone who conducts space activity.
+@@ 9 § 5
+# Requirement for a permit
+Space activity may not be carried out without a permit from the supervisory authority. The Ministry may issue regulations on requirements for applications for such a permit.
+The Ministry may issue regulations and make individual decisions on exceptions from the requirement for a permit.
+@@ 10 § 6
+# Conditions for a permit
+The supervisory authority may, upon application, grant a permit for space activity if the following requirements are met:
+a. The operator has the necessary competence and sufficient financial resources to conduct the space activity in a responsible manner, the activity is insured in line with § 18, and documentation of ownership is presented.
+b. The space activity can be carried out in a responsible manner in accordance with the operator's duties under chapter 4 and without disproportionate consequences for people and the environment on Earth or in outer space. In order to document that the requirements are met, the operator shall present:
+1. an assessment of the risk associated with the space activity
+2. a plan for systematic management of the risk of the space activity
+3. an environmental impact assessment
+4. a plan for termination of the space activity.
+c. The operator has clarified any licensing obligation under the export control rules and complies with documentation requirements under the International Telecommunication Union's (ITU) rules for satellite filing.
+d. The space activity is not contrary to Norway's foreign policy or security policy interests. As a basis for this assessment, the supervisory authority shall obtain a statement from the ministries responsible.
+A permit may not be granted if the space activity involves a not insignificant risk that national security interests will be threatened. The ministries responsible shall be consulted in the assessment of whether there is such a risk.
+The Ministry may issue regulations on the requirements that shall be met in order to be able to obtain a permit for space activity.
+@@ 11 § 7
+# Transfers
+The following acts require consent from the Ministry:
+a. transfers of permits for space activity
+b. other direct or indirect transfers of interests that may give controlling influence over an operator that has been granted a permit for space activity
+c. transfers of the right of ownership to space objects.
+The Ministry may set as a condition for consenting to a transfer abroad that an agreement is entered into between Norway and the other state on Norway's liability for compensation under international law.
+The Ministry may issue regulations on the transfer of permits for space activity and of the right of ownership to space objects.
+@@ 12 § 8
+# Application fee
+The supervisory authority's costs of processing the case may be required to be covered by the operator through a fee. Such fees are a basis for enforcement by execution lien.
+The Ministry may issue regulations on the calculation of fees under the first paragraph and the collection of these.
+@@ 13 § 9
+# Duty to register and registration of information
+The supervisory authority shall keep a national register of space objects for which Norway is a launching state under the Convention of 12 November 1974 on Registration of Objects Launched into Outer Space (the Registration Convention) Article I and Article II paragraph 1. If Norway is a launching state together with other states, the states shall jointly determine which state shall register the object under the Registration Convention Article II paragraph 2.
+The operator shall, as soon as possible after a launch, give the supervisory authority the following information about space objects that are launched into orbit around the Earth or further out:
+a. which state or states are the launching state or states
+b. a suitable designator of the space object, such as a registration number
+c. the date and place of the launch
+d. basic orbital parameters stated as:
+1. the orbital period (nodal period)
+2. the tilt of the orbital plane (inclination)
+3. the highest point of the orbit (apogee)
+4. the lowest point of the orbit (perigee)
+e. information about the general functions of the space object.
+The information shall be entered in the national register.
+The register shall not contain information that is security classified pursuant to the Security Act § 5-3.
+The Ministry may issue regulations on the national register of space objects.
+@@ 14 § 10
+# Responsible and safe operation
+Space activity shall take place in a responsible and safe and secure manner in accordance with a system for the management of risk.
+The operator shall implement necessary safety and security measures in order to be able to handle both intentional and unintentional incidents.
+@@ 15 § 11
+# Environmental requirements, space debris and the relationship to other activity
+Space activity shall:
+a. not lead to disproportionate harm to the environment
+b. as far as possible not lead to space debris, including fragments, waste and discarded or lost objects from human activity in outer space
+c. not to an unnecessary or unreasonable degree impede or prevent other lawful activity.
+@@ 16 § 12
+# Duty to provide information
+The operator shall inform the supervisory authority of:
+a. new or changed circumstances of significance for a permit for space activity
+b. material deviations from normal operation or from the time of termination of the space activity.
+@@ 17 § 13
+# Emergency preparedness
+In order to ensure necessary national emergency preparedness in war, in a crisis and in other extraordinary situations, the Ministry may order operators that conduct space activity to provide assistance in the form of:
+a. emergency preparedness planning
+b. carrying out or participating in exercises and military space activity
+c. physical protection of important installations
+d. cooperation with national, foreign or international operators
+e. reporting or exchange of information.
+The Ministry shall determine reasonable remuneration if an order entails substantial costs for the party to whom it is directed, and the costs are not offset by corresponding advantages.
+The Ministry may issue regulations on who in cases of doubt shall be regarded as an operator under this section, the calculation of remuneration under the second paragraph and the relationship to the emergency preparedness legislation.
+@@ 18 § 14
+# Regulations on the content of the requirements in the chapter and on exceptions from requirements, etc.
+The Ministry may issue regulations on the requirements in §§ 10 to 12, on further requirements or exceptions from requirements.
+@@ 19 § 15
+# Strict liability
+An operator is liable to pay compensation, regardless of fault, for damage caused by space objects to persons or property on Earth and aircraft in flight.
+The strict liability nevertheless does not apply if:
+a. the injured party has acted with intent or gross negligence
+b. the injured party was injured while participating in a joint space activity.
+@@ 20 § 16
+# Recourse
+If Norway has, pursuant to an international agreement, paid compensation for damage caused by a space object, the state may claim recourse from the operator of the space object. The Insurance Contracts Act § 7-6 then applies correspondingly.
+@@ 21 § 17
+# Limitation of liability
+The authorities shall set a limitation of liability in permits under § 5. The limitation of liability does not apply if there has been intent or gross negligence.
+The Ministry may issue regulations on limitation of liability under the first paragraph and the operator's liability under §§ 15 and 16.
+@@ 22 § 18
+# Duty to have insurance
+The operator shall have insurance or other security that covers liability for compensation for space activity under §§ 15 and 16. This does not apply to operators that are covered by the state's self-insurance scheme.
+The Ministry may issue regulations on the operator's duty to have insurance.
+@@ 23 § 19
+# Duty to conduct supervision
+Supervision shall be conducted to ensure that space activity is conducted in line with the provisions laid down in or pursuant to this Act.
+The Ministry may issue regulations on who shall conduct supervision of space activity under the Act.
+@@ 24 § 20
+# Access for inspections
+The operator shall give the supervisory authority unimpeded access to inspect facilities, areas and installations when it is necessary in order to carry out proper supervision.
+@@ 25 § 21
+# Disclosure of information
+The supervisory authority may order the operator to hand over information, documents and other material that is necessary for the implementation of provisions laid down in or pursuant to this Act, decisions made pursuant to the Act or Norway's international obligations.
+When special reasons so indicate, the supervisory authority may also demand such information from others than the operator.
+@@ 26 § 22
+# Coverage of costs of supervision
+The supervisory authority's costs of carrying out supervision and other administrative tasks under this Act may be required to be covered by the operator through a fee and a sector levy. The fee and the sector levy are a basis for enforcement by execution lien.
+The Ministry may issue regulations on the calculation and collection of the fee and the sector levy.
+@@ 27 § 23
+# Investigation authority
+The Norwegian Safety Investigation Authority is the investigation authority responsible in the event of accidents and other serious incidents in connection with civil and military space activity.
+The rules in the Aviation Act §§ 12-6 to 12-9 apply correspondingly in connection with space activity.
+The rules in the Defence Investigations Act §§ 4 to 6, §§ 8 to 13 and §§ 15 to 26 apply correspondingly in connection with military space activity.
+The Ministry may issue regulations on the work of the investigation authority, including provisions that supplement and clarify the provisions of the Act in the second and third paragraphs. The Ministry may issue regulations that lay down a duty to notify of accidents in connection with space activity.
+@@ 28 § 24
+# Orders for rectification or cessation
+The supervisory authority may order the operator to rectify or cease a circumstance that is contrary to provisions laid down in or pursuant to this Act. The order shall set a time limit for compliance.
+The supervisory authority may order temporary cessation of space activity:
+a. in the event of serious, repeated or persistent contravention of provisions laid down in or pursuant to this Act
+b. if it is necessary in order to avert an imminent danger.
+@@ 29 § 25
+# Amendment and withdrawal
+The supervisory authority may revoke, withdraw, amend the conditions of or set new conditions for a permit granted under provisions laid down in or pursuant to this Act if:
+a. the operator seriously, repeatedly or persistently contravenes provisions laid down in or pursuant to the Act
+b. the operator has given incorrect or incomplete information and the information has been of material significance for the permit
+c. material preconditions for the permit have changed
+d. the operator changes owner, or the ownership structure is changed
+e. the space activity is contrary to national security interests
+f. it follows from otherwise applicable rules on reversal of decisions.
+Amendments to and withdrawal of a permit under the first paragraph may be limited in time. The limitation may be made conditional on certain circumstances being remedied or changed.
+In decisions under this section, regard shall be had to the financial loss and the disadvantages that it must be expected that an amendment or a withdrawal will cause the operator, and the advantages and disadvantages that the amendment or the withdrawal will otherwise entail.
+The Ministry may issue regulations on the amendment and withdrawal of permits under this section.
+@@ 30 § 26
+# Coercive fine
+In the event of contravention of provisions laid down in or pursuant to the Act, the supervisory authority may set a coercive fine. The coercive fine begins to run if the operator exceeds the time limit that the supervisory authority has set for rectification.
+If the contravention has taken place on behalf of an undertaking, the coercive fine may be imposed on the undertaking. If a coercive fine has been imposed on a company that is part of a group, the accrued coercive fine may also be recovered from the parent company.
+The supervisory authority may in special cases reduce or waive an accrued coercive fine.
+The Ministry may issue regulations on the setting, calculation, recovery, remission and duration of coercive fines.
+@@ 31 § 27
+# Administrative fine
+The supervisory authority may impose an administrative fine on an operator that intentionally or negligently contravenes provisions laid down in or pursuant to §§ 10, 11, 14 or 18.
+The Ministry may issue regulations on the calculation of administrative fines.
+@@ 32 § 28
+# Commencement and transitional provisions
+The Act enters into force from the time the King determines.
+Anyone who conducts space activity at the commencement of the Act must apply for a permit within 12 months from the commencement of the Act in order to be able to continue the activity. The Ministry may in individual decisions lay down exceptions from the duty to apply.
+@@ 33 § 29
+# Amendments to other Acts
+From the time this Act enters into force, the following amendments are made to other Acts:
+1. Act of 13 June 1969 no. 38 on launching objects from Norwegian territory etc. into outer space is repealed.
+– – –
+@@ 34 heading
+Chapter 1 Implementation of the Crowdfunding Regulation and supplementary provisions
+@@ 35 heading
+Chapter 2 Supervision
+@@ 36 heading
+Chapter 3 Administrative sanctions and penalties
+@@ 37 heading
+Chapter 4 Commencement and transitional provisions. Amendments to other Acts
+@@ 38 § 1-1
+# Implementation of the Crowdfunding Regulation
+(1) Regulation (EU) 2020/1503 on European crowdfunding service providers for business, and amending Regulation (EU) 2017/1129 and Directive (EU) 2019/1937 (the Crowdfunding Regulation), as incorporated in the EEA Agreement Annex IX no. 31bl, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) Where this Act refers to the Crowdfunding Regulation, this means the Regulation as implemented in the first paragraph.
+(3) The Ministry may lay down supplementary regulations to this provision. The Ministry may by regulations make amendments to, including lay down exceptions from, the provisions implemented in the first paragraph for the implementation of Norway's obligations under the EEA Agreement.
+(4) The Ministry may by regulations lay down further rules on non-cooperative jurisdictions as mentioned in the Crowdfunding Regulation Article 5.
+@@ 39 § 1-2
+# Scope
+The Act applies to activity in Norway, unless otherwise provided. The King decides to what extent the Act shall be made applicable to Norway's economic zone and to Svalbard, Jan Mayen and the dependencies.
+@@ 40 § 1-3
+# Language requirements
+The Ministry may by regulations lay down rules on language requirements, including for the key investment information sheet.
+@@ 41 § 1-4
+# Responsibility for the key investment information sheet
+(1) When a project owner makes an offer through a crowdfunding platform for investment in shares or other equity instruments that the project owner has issued, the project owner's board or equivalent governing body is responsible for the content of the key investment information sheet.
+(2) In cases other than those under the first paragraph, the project owner is responsible for the content of the key investment information sheet.
+(3) Crowdfunding undertakings that have prepared a key investment information sheet at platform level in connection with portfolio management of loans are responsible for the content of the key investment information sheet.
+(4) The Ministry may by regulations lay down supplementary rules on responsibility for the key investment information sheet.
+@@ 42 § 1-5
+# Requirement of independence
+The crowdfunding undertaking may not be an authorised representative, agent or trustee for an investor that provides a loan, or a project owner that receives a loan, prior to the conclusion of the loan or during the term of the loan.
+@@ 43 § 2-1
+# Supervision of crowdfunding
+Supervision of the activities of crowdfunding undertakings and compliance with the provisions laid down in or pursuant to this Act shall be conducted by the Financial Supervisory Authority of Norway.
+@@ 44 § 2-2
+# Control activities and duty to provide information
+(1) Crowdfunding undertakings and others that have taken on tasks in connection with the provision of crowdfunding services on behalf of the undertaking have a duty to give the Financial Supervisory Authority of Norway the information that the Financial Supervisory Authority of Norway requires about matters concerning the activities of the crowdfunding undertaking. The same applies to undertakings in the same group. Undertakings mentioned in the first and second sentences have a duty to present, and when the Financial Supervisory Authority of Norway so requires, hand over for control, all physical and electronic documentation concerning the activities.
+(2) The duty of an undertaking under the first paragraph applies correspondingly to the undertaking's employees, board members and other officers and to others who regularly perform management functions for the undertaking.
+(3) If the Financial Supervisory Authority of Norway suspects contravention of provisions laid down in or pursuant to this Act, the Financial Supervisory Authority of Norway may order anyone to provide information. The Securities Trading Act § 19-3 third paragraph applies correspondingly.
+(4) If circumstances occur that entail a risk that a crowdfunding undertaking will not be able to meet the capital requirements laid down, or other circumstances arise that may involve a high risk associated with the operation of the undertaking, the undertaking shall immediately notify the Financial Supervisory Authority of Norway of this.
+(5) The police and the prosecuting authority shall, at the request of the Financial Supervisory Authority of Norway and notwithstanding a statutory duty of confidentiality, give the Financial Supervisory Authority of Norway the information that is necessary in order to fulfil Norway's obligations on exchange of information and supervisory cooperation under the EEA Agreement.
+(6) The Ministry may by regulations lay down further rules on the content of the duty to provide information, including provisions on exceptions from the duty of confidentiality, on the format in which the information shall be given, and on the Financial Supervisory Authority of Norway's processing of the information that is obtained.
+@@ 45 § 2-3
+# Securing of evidence
+If there are reasonable grounds to assume that provisions laid down in or pursuant to this Act have been contravened, the Securities Trading Act § 19-5 on securing of evidence applies correspondingly.
+@@ 46 § 2-4
+# Orders
+(1) If the Financial Supervisory Authority of Norway has reason to assume that someone is acting contrary to provisions laid down in or pursuant to this Act, including decisions made under the authority of the Act, the Financial Supervisory Authority of Norway may order the person concerned to rectify the matter. The same applies if the Financial Supervisory Authority of Norway is informed by the supervisory authority in another EEA state that a Norwegian crowdfunding undertaking has contravened rules that apply to the undertaking's activities in the state concerned. The order for rectification may cover any measure that is necessary in order to bring the contravention to an end, including ceasing activity or correcting false or misleading information.
+(2) An order for rectification may also be issued if crowdfunding undertakings act contrary to internal guidelines and instructions as stated in the Crowdfunding Regulation Chapter II or act contrary to their own rules and terms of business. The same applies if the undertaking's management or board does not meet the requirements that are stated in the Crowdfunding Regulation Article 12 no. 3.
+(3) The Financial Supervisory Authority of Norway may by order prohibit crowdfunding undertakings from carrying on activity as stated in the Crowdfunding Regulation Article 12 no. 13 when the activity may expose the undertaking or its clients to an unjustifiably high risk. The Financial Supervisory Authority of Norway may also order that such activity may take place only on certain conditions.
+(4) If an owner with a holding that represents more than 20 per cent of the share capital or the voting rights in a crowdfunding undertaking does not meet the requirements that are stated in the Crowdfunding Regulation Article 12 no. 3 letter a, the Financial Supervisory Authority of Norway may order that the voting rights shall not be exercised, or that the shares shall be disposed of under the procedure in the Securities Trading Act § 13-4.
+(5) The Financial Supervisory Authority of Norway may issue an order to fulfil the duty to provide information under § 2-2.
+(6) The Ministry may by regulations lay down further rules on orders.
+@@ 47 § 2-5
+# Temporary prohibitions
+(1) If there is reason to believe that provisions that are laid down in or pursuant to this Act have been contravened, the Financial Supervisory Authority of Norway may impose a prohibition on a crowdfunding offer, on the marketing of a crowdfunding offer and on providing crowdfunding services for up to ten consecutive working days.
+(2) If the Financial Supervisory Authority of Norway finds that a crowdfunding undertaking is in a situation that means that the provision of crowdfunding services could harm the interests of the investors, the Financial Supervisory Authority of Norway may impose a temporary prohibition on a crowdfunding undertaking providing crowdfunding services, until the situation has ceased.
+(3) The Ministry may by regulations lay down further rules on temporary prohibitions.
+@@ 48 § 2-6
+# Publication of information
+(1) In order to ensure investor protection or a well-functioning market, the Financial Supervisory Authority of Norway may publish, or order the crowdfunding undertaking or others that have taken on tasks on behalf of the crowdfunding undertaking to publish, all material information that may affect the assessment of a crowdfunding offer.
+(2) The Ministry may by regulations lay down further rules on publication of information.
+@@ 49 § 2-7
+# Transfer of contracts
+(1) If a crowdfunding undertaking has its permit to provide crowdfunding services withdrawn under the Crowdfunding Regulation Article 17 no. 1 letter c, the Financial Supervisory Authority of Norway may order the undertaking to transfer existing contracts to another crowdfunding undertaking with a licence from the Financial Supervisory Authority of Norway, provided that the clients and the receiving crowdfunding undertaking consent to the transfer.
+(2) The Ministry may by regulations lay down further rules on the transfer of contracts.
+@@ 50 § 2-8
+# Prohibition on holding a management function
+(1) If board members, other officers, contractors or employees of a crowdfunding undertaking or of an undertaking that performs tasks for the crowdfunding undertaking have contravened or contributed to contravention of provisions laid down in or pursuant to this Act, the Financial Supervisory Authority of Norway may make a decision that the person concerned may not hold a management function in a provider of crowdfunding services, if the contravention or the contribution to it means that the person concerned must be regarded as unfit to hold such a management function.
+(2) The Ministry may by regulations lay down further rules on prohibition on holding a management function.
+@@ 51 § 2-9
+# Coercive fine
+(1) In the case of orders under this Act, the Financial Supervisory Authority of Norway may set a coercive fine that runs for each day that passes after the expiry of the time limit that has been set for compliance with the order, and until the order has been complied with.
+(2) The Ministry may by regulations lay down further rules on coercive fines, including on the size and duration of the fine, waiver of an accrued coercive fine, on whether it shall be a basis for enforcement by execution lien, and other rules on recovery.
+@@ 52 § 2-10
+# Administrative confiscation
+(1) The Financial Supervisory Authority of Norway may wholly or partly confiscate gains that have been obtained through contravention of the Crowdfunding Regulation Article 3 no. 1 to no. 3, Article 8, Articles 19 to 27 and regulations issued to supplement these provisions.
+(2) The Securities Trading Act § 19-11 second to tenth paragraphs apply correspondingly.
+(3) The Ministry may by regulations lay down further rules on administrative confiscation.
+@@ 53 § 3-1
+# Administrative fine
+(1) The Financial Supervisory Authority of Norway may impose an administrative fine in the event of contravention of rules as stated in the Crowdfunding Regulation Article 39 no. 1 letter a and regulations issued to supplement these provisions. An administrative fine may also be imposed on anyone who does not comply with the Financial Supervisory Authority of Norway's orders under §§ 2-4 and 2-5.
+(2) For natural persons, an administrative fine of up to 6 million kroner may be set.
+(3) For undertakings, an administrative fine may be set of up to 6 million kroner, or up to 5 per cent of the total annual turnover according to the most recently approved annual accounts. For a parent company or a subsidiary of a parent company that is required to prepare consolidated accounts under Directive 2013/34/EU, the total turnover shall be the total annual turnover, or corresponding income under relevant accounting directives, according to the most recent available consolidated annual accounts approved by the management of the ultimate parent undertaking.
+(4) The administrative fine may be set at up to twice the profit obtained or the loss avoided as a result of the contravention, if this gives a higher fine than the calculation under the second and third paragraphs.
+(5) Contribution to contravention of the provisions mentioned in the first paragraph may be sanctioned in the same way.
+(6) The Ministry may by regulations lay down supplementary rules to this provision.
+@@ 54 § 3-2
+# Conditions for imposing an administrative fine
+(1) An administrative fine under § 3-1 may be imposed on natural persons only for intentional or negligent contraventions.
+(2) The Public Administration Act § 46 first paragraph applies to undertakings.
+(3) The Ministry may by regulations lay down rules on a stricter requirement of fault as a condition for imposing an administrative fine.
+@@ 55 § 3-3
+# Limitation period, etc.
+(1) The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The period is interrupted by the Financial Supervisory Authority of Norway giving advance notice of or making a decision on an administrative fine.
+(2) The Ministry may by regulations lay down rules on interest in the event of late payment of an administrative fine and further rules on limitation periods.
+@@ 56 § 3-4
+# Penalties
+(1) Anyone who intentionally or negligently contravenes rules as stated in the Crowdfunding Regulation Article 3 no. 1 to no. 3 shall be punished by fines or imprisonment for up to three years.
+(2) Anyone who intentionally or negligently contravenes rules as stated in the Crowdfunding Regulation Article 4 no. 4 letter g, Article 6 no. 3, Article 10 no. 2, 3 and 5, and anyone who does not comply with the Financial Supervisory Authority of Norway's orders under §§ 2-4 and 2-5, shall be punished by fines or imprisonment for up to one year.
+(3) The first and second paragraphs apply correspondingly to supplementary regulations to the individual provisions.
+@@ 57 § 4-2
+# Transitional provisions
+The Ministry may lay down further transitional provisions.
+@@ 58 heading
+III
+@@ 59 § kapI
+# I
+In the Act of 24 March 2000 no. 16 on company pensions the following amendments are made: – – –
+@@ 60 § kapII
+# II
+In the Act of 10 June 2005 no. 44 on insurance activity the following amendments are made:
+§ 3-19 fourth paragraph shall read:
+For contracts under § 3-16, the remaining buffer fund shall, on the death of the holder of the rights, when there are no surviving relatives entitled to a survivor's pension linked to the contract, be distributed to buffer funds allocated to the other contracts under § 3-16. The amount is distributed in accordance with the basis of calculation as a result of the undertaking's obligation towards insured persons who have died during the year having lapsed, cf. § 3-9 third paragraph.
+The present fourth paragraph becomes the new fifth paragraph.
+§ 6-7 fourth paragraph first sentence shall read:
+The market value of the funds at the expiry of the period of notice shall be used as the basis for the valuation.
+@@ 61 § kapIII
+# III
+1. The Act applies from the time the King determines. The King may bring the individual provisions into force at different times.
+2. The Ministry may lay down further transitional provisions.
+@@ 62 § 1
+# Purpose
+The purpose of the Act is to prevent and hinder persons from being subjected to negative social control and honour-based violence, and to ensure that persons subjected to it receive necessary assistance.
+The Act shall also ensure the quality of the special efforts against negative social control and honour-based violence mentioned in this Act and safeguard the protection of personal data.
+@@ 63 § 2
+# Definitions
+Negative social control means in this Act the use of pressure, surveillance, threats, coercion or other means that systematically restricts someone in living their life freely or repeatedly prevents persons from making independent choices about their own life and their own future.
+Honour-based violence means in this Act violence in close relationships, deprivation of liberty, threats, psychological violence or abuse and homicide carried out with a view to preventing loss of honour or restoring honour in a family or group, as well as forced marriage and female genital mutilation.
+@@ 64 § 3
+# Special efforts against negative social control and honour-based violence
+The following groups may make special efforts to prevent and hinder negative social control and honour-based violence and give assistance to persons subjected to it:
+a. a national interagency expert team that
+1. gives guidance to employees in the public services, voluntary organisations and other actors
+2. gives guidance and other assistance to persons who are, or are at risk of being, subjected to negative social control or honour-based violence
+3. administers and coordinates grant schemes and support services for persons as mentioned in no. 2.
+b. advisers who have special expertise on negative social control and honour-based violence, and who are placed at schools or other training centres and who give advice, guidance and assistance to persons who are, or are at risk of being, subjected to negative social control or honour-based violence.
+c. special envoys for integration matters at selected Norwegian diplomatic and consular missions who give advice, guidance and assistance in cases concerning negative social control or honour-based violence.
+The Ministry may issue regulations on the tasks as mentioned in the first paragraph and which public bodies perform the tasks, and on grant schemes, support services and other assistance for persons in the target group for the special efforts.
+@@ 65 § 4
+# Processing of personal data
+Public bodies that perform tasks under § 3 first or second paragraph may process personal data, including personal data mentioned in the General Data Protection Regulation Articles 9 and 10, when it is necessary in order to perform the tasks.
+Personal data shall as far as possible be obtained in cooperation with the person who asks for assistance, or in such a way that the person is aware of the data being obtained.
+Personal data collected may be used for the preparation of analyses for insight and development when it is necessary and the purpose cannot be achieved by using anonymised data.
+The Ministry may issue regulations on the processing of personal data under this Act, including on requirements for the processing, which public bodies may process personal data under the first paragraph, which personal data may be processed, and on the use of personal data for analyses and statistics.
+@@ 66 § 5
+# Sharing of confidential information
+Public bodies that perform tasks under § 3 first or second paragraph may, notwithstanding a statutory duty of confidentiality, share information with each other, and with public bodies that do not have tasks under this Act, when it is necessary in order to perform the tasks.
+Private parties that perform tasks for the state, a county authority or a municipality, and private schools approved under the Private Schools Act or the Education Act § 22-1, shall be regarded as public bodies under the first paragraph.
+If it is sufficient to achieve the purpose, individually identifying characteristics shall be omitted when personal data are shared.
+The Ministry may issue regulations on the sharing of personal data under this Act, including on further conditions for the sharing of information under the first paragraph and which public bodies information may be shared with.
+@@ 67 § 6
+# Commencement
+The Act enters into force from the time the King determines.

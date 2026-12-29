@@ -1,0 +1,127 @@
+@@ 0 § 5-7
+# Execution liens in securities, financial instruments registered in a central securities depository, redemption papers, shares, membership in cooperative undertakings or ordinary claims
+(1) An execution lien in a security obtains legal protection under the rules on possessory pledges in § 3-2 second and third paragraphs.
+(2) An execution lien in redemption papers that are not securities obtains legal protection under the rules on possessory pledges in § 3-2 second and third paragraphs, when notice has in addition been given to the person liable under the paper in accordance with the rules in § 4-5.
+(3) An execution lien in shares that are not registered in a central securities depository with Norway as its home state obtains legal protection under the rules in § 4-2 a second paragraph.
+(4) An execution lien in membership in a cooperative undertaking obtains legal protection under § 4-2 b.
+(5) An execution lien in ordinary claims obtains legal protection under the rules in § 4-5 first paragraph. The Act of 17 February 1939 on debt instruments §§ 25 to 28 applies correspondingly.
+(6) In the cases mentioned in the preceding paragraphs, the execution lien also obtains legal protection against the defendant's creditors by the execution lien being registered on the defendant's page in the Register of Mortgaged Movable Property.
+(7) An execution lien in financial instruments registered in a central securities depository with Norway as its home state obtains legal protection by registration in the central securities depository, cf. the Central Securities Depository Act.
+@@ 1 § 5-8
+# Execution liens in a document of title to a tenancy right or a right of residence in premises
+When an execution lien is taken in a document of title to a tenancy right or a right of residence in premises, § 4-3 and § 5-7 sixth paragraph apply correspondingly.
+@@ 2 § 5-8a
+# Execution liens in a housing cooperative share that is registered in the land register
+(1) An execution lien in a housing cooperative share that is registered in the land register obtains legal protection by registration in the land register.
+(2) The rules in § 2-2 first paragraph letter c apply correspondingly.
+@@ 3 § 5-9
+# Execution liens in intellectual property rights.
+When an execution lien may be taken in a patent, trade mark, design, copyright or similar right, the charge obtains legal protection by registration in any separate register that may exist for the right in question. If there is no separate register, the execution lien obtains legal protection by registration on the defendant's page in the Register of Mortgaged Movable Property.
+@@ 4 § 5-10
+# Execution liens in other assets.
+When an execution lien may be taken in assets other than those mentioned in §§ 5-2 to 5-9, the execution lien obtains legal protection by registration on the defendant's page in the Register of Mortgaged Movable Property.
+@@ 5 § 5-11
+# Notice to a third party.
+Where the legal protection of an execution lien is conditional on notice being given to a third party, such notice may be given by the chargee or the owner of the charged asset. In the case of an execution lien levied by the enforcement authority, notice may in addition be given by the enforcement authority, and in the case of an execution lien levied in the administration of an estate, by the district court.
+@@ 6 § 5-12
+# Right of the owner of an asset subject to an execution lien that is not registered in a title register to demand that the asset be sold.
+In the case of an execution lien levied by the enforcement authority in an asset that is not registered in a title register, the owner may petition for a forced sale of the asset subject to the lien under the Enforcement Act chapter 8, cf. chapter 10, if there are sufficient grounds.
+@@ 7 § 5-13
+# Limitation of execution liens levied by the enforcement authority in assets that are not registered in a title register.
+(1) An execution lien levied by the enforcement authority that is not registered in a title register lapses if no petition for enforced satisfaction has been made within three years after the charge was created. If there has been no lawful right to petition for enforced satisfaction, the execution lien nevertheless does not lapse if the petition is submitted within one month after the obstacle ceased to exist.
+(2) The rule in the first paragraph does not apply to execution liens levied by the enforcement authority for claims for tax and public duties. The same applies to execution liens levied by the enforcement authority for maintenance under the Debt Collection by the State Act § 23.
+@@ 8 § 5-14
+# Duty of a public authority to ensure the deletion of certain execution liens levied by the enforcement authority.
+If a public authority is the creditor of a claim for which an execution lien has been taken under a separate statutory provision, and the execution lien is registered in a register as mentioned in this chapter, the authority has a duty, within one month after the claim has ceased to exist, to ensure that the execution lien is deleted.
+@@ 9 § 6-1
+# Statutory charge on real property.
+(1) For tax claims under the Act of 6 June 1975 no. 29 on property tax to the municipalities, the municipality concerned has a charge ranking before all other encumbrances on the property to which the tax claim relates.
+(2) A municipality and municipal agencies have the same charge for the following special property charges:
+a. waste fees under the Act of 13 March 1981 no. 6 on protection against pollution and on waste,
+b. chimney sweeping charges under the Fire and Explosion Prevention Act § 28 second paragraph
+c. annual fees for water and sewerage under the Act on municipal water and sewerage installations
+(3) In owner-occupied units in a condominium, the unit owners have a charge ranking after charges as mentioned in the first and second paragraphs, but before all other encumbrances, for claims for the satisfaction of their obligations towards the condominium, in accordance with the Condominium Act § 31 first paragraph.
+(4) Charges under the first to third paragraphs have legal protection without registration and may not be registered. The provision in § 1-4 does not apply. For other statutory charges on real property, the same rules on legal protection and registration apply as for the creation of rights in real property otherwise.
+@@ 10 § 6-2
+# Statutory charge on movable property.
+A statutory charge on movable property has legal protection without any separate act of perfection, in so far as nothing else follows from the statutory provision that lays down the charge. The provision in § 1-4 does not apply.
+@@ 11 § 6-3
+# Limitation.
+(1) A statutory charge lapses if a petition to the enforcement authority for enforced satisfaction is not received at the latest two years after the secured claim should have been paid, or if the satisfaction is not carried out without undue delay. A registered statutory charge lapses if enforced satisfaction has not been petitioned for within three years after the secured claim should have been paid, or if the satisfaction is not carried out without undue delay. § 5-13 first paragraph second sentence applies correspondingly.
+(2) If the secured claim is to be paid in two or more instalments a year, the time limit under the first paragraph is calculated from the time when the last instalment should have been paid.
+(3) If a debt settlement has been established under the Debt Settlement Act, the charge nevertheless lapses at the earliest one month after the end of the debt settlement.
+@@ 12 § 6-4
+# Statutory charge for the costs of administering the estate
+(1) The bankruptcy estate has a statutory charge on any asset encumbered with a charge that belongs to the debtor at the time of the opening of bankruptcy and that may be the object of an execution lien or seizure in bankruptcy. The charge amounts to five per cent of the calculated value of the asset or of what a sale of the asset brings in, but a maximum of 700 times the court fee in each charged asset registered in a title register. The charge ranks before other statutory charges and all other encumbrances on the asset. The charge may only be used to cover necessary costs of administering the estate.
+(2) Any chargee or other interested party may redeem the estate's charge. If several wish to redeem, the chargee with the best priority has a preferential right to redemption.
+(3) The estate or the person who wishes to redeem the estate's charge may demand that the value of the asset be determined by the district court. In the calculation of the value of the asset, the circumstances at the time of valuation shall be used as the basis. As a basis for the valuation, the district court may obtain an appraisal, which is paid for by the estate. In special cases the district court may decide that the valuation shall take place by probate valuation, cf. the Inheritance Act § 106. In that case the court may also set a remuneration for the members of the valuation panel that departs from the rates that otherwise apply to probate valuations. A probate valuation under this provision may not be reviewed by a reappraisal.
+(4) The person who redeems the estate's charge takes over the estate's priority for a corresponding amount. The redeemer's charge follows the rules for contractual charges on the asset in question and shall be regarded as created at the time of payment. The administrator of the estate shall as soon as possible, and in all cases before the asset is abandoned or transferred to a chargee, ensure that the charge obtains legal protection under the general rules.
+(5) If the secured amount is not paid voluntarily to the estate within the time limit that has been agreed or that the district court has set, the estate may demand that the asset be sold under the rules in the Creditors' Recovery Act § 8-15.
+(6) If an asset subject to a charge that belonged to the debtor has been sold later than three months before the reference date (cf. the Creditors' Recovery Act § 1-2), the district court may by order decide that the chargee or chargees who have obtained satisfaction, but who would not have obtained equally great satisfaction if the estate had received five per cent of the sale price, shall pay up to five per cent of the sale price to the estate in so far as it is needed to cover necessary costs of administering the estate. This nevertheless does not apply if the sale was made as part of ordinary and sound operations.
+(7) The district court decides how much of the values covered by the statutory charge it is necessary to use during the administration of the estate. If the estate's charge has been redeemed and there are, at the closing of the estate, funds to cover the costs of administering the estate wholly or partly without using the statutory charge, the excess amount is repaid to the redeemer. If the asset has been realised, the excess amount shall go to the person or persons who would have obtained satisfaction if the statutory charge had not been used. If several assets have been realised, the amount is distributed on the basis of the proceeds of realisation.
+(8) The rules in this section apply correspondingly to the public administration of an insolvent estate of a deceased person and otherwise with the limitations that follow from an agreement with a foreign state.
+(9) The bankruptcy estate does not have a statutory charge under the first paragraph on assets that form part of a financial collateral arrangement under the Act of 26 March 2004 no. 17 on financial collateral arrangements.
+@@ 13 § 6-5
+# Statutory charge for loans during reconstruction negotiations
+(1) A person who provides a loan for financing during reconstruction negotiations under § 19 of the temporary Act on reconstruction to remedy financial problems resulting from the outbreak of covid-19 has a statutory charge on any asset encumbered with a charge that belongs to the debtor at the time when the reconstruction negotiations were opened, and that may be the object of an execution lien or seizure in bankruptcy. The charge amounts to five per cent of the calculated value of the asset or of what a sale of the asset brings in, but a maximum of 700 times the court fee in each charged asset registered in a title register. The charge ranks before other statutory charges and all other encumbrances on the asset. The charge may only be used to cover loans as mentioned in the first sentence. If the charge under this section is used, the estate's charge under § 6-4 is reduced correspondingly.
+(2) The rules in this section apply with the limitations that follow from an agreement with a foreign state. § 6-4 second to seventh paragraphs and ninth paragraph apply correspondingly.
+@@ 14 § 7-1
+# Commencement.
+(1) This Act enters into force from the time the King decides.
+(2) The King may decide that parts of the Act shall enter into force from a later time than the rest of the Act. This also applies to the provisions in § 7-3.
+@@ 15 § 7-2
+# Transitional provisions.
+(1) The rules in chapters 1 to 5 shall apply to charges that are created after the Act (or the relevant part of the Act) has entered into force.
+(2) The enforcement of older charges shall follow the rules that apply at any given time. Older valid retentions of title and reservations with corresponding effect shall in that connection be regarded in the same way as a seller's charge; the rules in the new § 215 a of the Enforcement Act nevertheless do not apply to older reservations.
+(3) The rules in chapter 6 shall apply to claims that accrue in the time after the Act has entered into force. A statutory charge under provisions that are repealed by this Act may only be asserted for claims that accrue in the time before the Act enters into force.
+@@ 16 § 7-3
+# Repeal of and amendments to other Acts.
+From the time the Act enters into force, the following provisions in other Acts shall be amended as follows: – – –
+@@ 17 heading
+Chapter I. The purpose and activities of the public libraries.
+@@ 18 heading
+Chapter II. Municipal public libraries.
+@@ 19 heading
+Chapter III. The library tasks of the county authority.
+@@ 20 heading
+Chapter IV. Central government tasks.
+@@ 21 heading
+Chapter V. Commencement of the Act. Amendments to other Acts.
+@@ 22 § 1
+# Objective
+The public libraries shall have the task of promoting the spread of knowledge, education and other cultural activities, through active dissemination and by making books and other media available free of charge to everyone who lives in the country.
+The public libraries shall be an independent meeting place and arena for public conversation and debate.
+The individual library shall, in what it offers to children and adults, attach importance to quality, diversity and topicality.
+The content and services of the libraries shall be made known.
+The public libraries are part of a national library system.
+@@ 23 § 2
+# Scope of the Act
+The Act applies to public library activities in the public sector, including the local public libraries for which the municipality is responsible (chapter II of the Act), the library tasks of the county authority (chapter III of the Act), and special library purposes for which the state is responsible (chapter IV of the Act).
+Public library activities include library services for everyone who has special difficulties in using the library.
+@@ 24 § 3
+# Loan cooperation, cataloguing etc.
+The libraries shall follow common rules on loan cooperation and cataloguing, and for the submission of statistics. The Ministry may issue further regulations.
+@@ 25 § 4
+# General
+For the purposes mentioned in chapter I, all municipalities shall have a public library.
+The public library may be run by the municipality alone, or in full or partial joint operation with another municipality, the county authority or a state institution.
+The municipality lays down rules for the public library.
+@@ 26 § 5
+# Qualifications
+All municipalities shall have a professionally qualified chief librarian.
+The Ministry may grant exemptions from the provision in special cases and issues further regulations on qualification requirements.
+@@ 27 § 6
+# General
+The county authority shall attend to regional library tasks and regional library development, including giving advice to local authorities, providing professional library guidance and assistance, and arranging meetings and courses on library matters.
+The county authority may enter into agreements on joint library operation and loan cooperation with one or more municipalities.
+@@ 28 § 7
+# Qualifications
+The county authority shall have professional library expertise at management level to carry out the library tasks of the county authority. The Ministry issues further regulations on qualification requirements.
+@@ 29 § 8
+# Central government library tasks
+The Ministry, or the body the Ministry designates, attends to central government library tasks under this Act.
+@@ 30 § 9
+# Special library purposes
+Central government tasks include library purposes that do not naturally fall within the area of responsibility of the individual municipality, or that are of particular importance for maintaining a national library system.
+@@ 31 § 10
+This Act enters into force from the time the King decides. From the same day the following Acts are amended as follows: – – –

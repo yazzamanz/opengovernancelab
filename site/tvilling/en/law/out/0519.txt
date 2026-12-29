@@ -1,0 +1,243 @@
+@@ 0 heading
+Chapter 1. General provisions.
+@@ 1 heading
+Chapter 2. On commission.
+@@ 2 heading
+Introductory provisions.
+@@ 3 heading
+On the duties of the commission agent.
+@@ 4 heading
+On the rights of the commission agent.
+@@ 5 heading
+On the commission agent entering into the transaction himself.
+@@ 6 heading
+On the termination of the commission relationship.
+@@ 7 heading
+On the relationship to third parties.
+@@ 8 § 1
+The provisions of this Act apply only in so far as nothing else follows from agreement or from trade usage or other custom, unless it is specifically laid down in the Act that a provision shall be mandatory.
+@@ 9 § 3
+When a person who under this Act shall "give notice" has handed in the notice for conveyance by telegraph or post or has dispatched it in another proper manner, it is not to his detriment if the notice is delayed or does not arrive.
+@@ 10 § 4
+In this Act, commission agent means a person who has been instructed to sell or buy goods or other movable property for the account of another, but in his own name. The person for whose account the sale or purchase is to take place is called the principal (the party giving the instruction).
+If the commission agent is a trader, and the commission concerns a sale or purchase that falls within his trade, he is called a commercial commission agent and the relationship commercial commission.
+@@ 11 § 5
+If a person who carries on business as a commercial commission agent by way of trade receives a request from someone with whom he has a business connection to effect a sale or purchase that falls within this business of his, he shall give notice without undue delay if he does not wish to undertake the commission. Otherwise he is deemed to have undertaken it.
+@@ 12 § 6
+If a person who has been sent goods in order to sell them on commission does not wish to carry out the commission, but nevertheless takes charge of the goods, he has a statutory charge on them under the rules in §§ 31, 33 and 34 for what he is entitled to claim in that connection.
+@@ 13 § 7
+The commission agent shall safeguard the interests of the principal. He shall follow the principal's instructions as far as possible, inform him of matters of importance to the commission, in particular of agreements that he has concluded, and render him an account. The commercial commission agent is, however, not obliged to state to the principal with whom he has concluded an agreement, unless otherwise follows from §§ 57 and 58.
+@@ 14 § 8
+If circumstances require the commission agent to depart from the principal's instructions, he shall without delay inform the principal of this and ask for his decision. If he cannot wait for this, he shall act as circumstances require.
+This also applies if the principal has directed that the commission agent may not sell more cheaply or buy more dearly than at a stated price (price limit, limitum). The statement of a price for the goods in the principal's invoice to the selling commission agent is not deemed to be the setting of a price limit.
+@@ 15 § 9
+If a price limit has been set, the commission agent must nevertheless seek to obtain a more advantageous price if circumstances at the time the agreement is concluded make this possible.
+@@ 16 § 10
+The commission agent is obliged to take care of goods that the principal sends him for sale, or that he buys for the principal's account. Unless otherwise follows from the circumstances, he shall keep the goods separate from other goods.
+The commercial commission agent is obliged to keep the goods insured against fire, unless owing to the nature of the goods or to the circumstances otherwise it is unnecessary to insure them.
+@@ 17 § 11
+If goods have been sent to a commercial commission agent for sale, he is obliged to examine them to the extent required by proper business practice in commercial commission.
+@@ 18 § 12
+If, on receipt or later, defects appear in goods that have been sent to a commission agent for sale, he shall inform the principal of this. If he does not do so without undue delay after he has discovered or ought to have discovered the defect, he is obliged to compensate the damage thereby caused, under the rule in § 17.
+@@ 19 § 13
+The commission agent shall credit the principal with everything he has obtained by the agreement with the third party.
+@@ 20 § 14
+If, under an agreement, trade usage or other custom, the commission agent stands del credere, he is liable to the principal as if for his own debt for the performance of agreements that he enters into with third parties for the principal's account.
+Even if the commercial commission agent does not stand del credere, the principal may demand that he perform the agreement when, in his report to the principal on the execution of the commission, he has not stated with whom he has concluded the agreement.
+@@ 21 § 15
+If the commission agent has concluded an agreement for the principal's account, and on its conclusion or later he has neglected his duties, the principal may reject the agreement if his interests have been materially disregarded or the commission agent has acted fraudulently. If the principal, when he thus rejects the agreement, cannot because of the provision in § 54 recover goods that the commission agent has sold, the latter shall instead pay their value.
+@@ 22 § 16
+If the commission agent has neglected his duties by buying above or selling below a set price limit or otherwise at a price that is less advantageous than circumstances ought to have brought about, he may prevent the agreement from being rejected on that ground by paying, or providing adequate security for, the price difference without undue delay. This does not apply, however, if the principal has through the commission agent's conduct suffered material damage or inconvenience that is not covered by the price difference, or if the commission agent has acted fraudulently.
+@@ 23 § 17
+If the commission agent neglects his duties to the principal, he shall compensate the damage thereby caused to the latter.
+@@ 24 § 18
+If the commission agent has neglected his duties by selling below or buying above a set price limit, and the agreement is not rejected, the compensation shall amount to the difference between the agreed price and the set price limit, unless greater damage has been proved. If circumstances required the commission agent to depart from the price limit, but the departure has through his neglect been greater than required, the compensation shall amount to at least the difference between the price he has obtained and that which he ought to have obtained.
+@@ 25 § 19
+If the selling commission agent has neglected his duties by granting, without entitlement, credit or other deferment of payment of the purchase price, and the agreement is not rejected, he is obliged to pay the purchase price at the time when the principal could have demanded it if the deferment had not been granted.
+If the commission agent proves that the goods would have been sold at a lower price if he had not granted credit or other deferment, he is not obliged to pay more than this price.
+@@ 26 § 20
+If the principal finds that the commission agent has neglected his duties, and he wishes to base any right on this under § 15, § 17 or § 19, he shall give the commission agent notice that he intends to invoke the neglect. He shall give the notice without undue delay after he has been informed by the commission agent of how the latter has acted. If he does not do so, he may not invoke the neglect. If the notice does not state that the principal intends to reject an agreement that has been concluded for his account, he may not do so later.
+@@ 27 § 21
+In commercial commission the principal, if he is a trader and the purchase has been made in connection with his trade, has the same duty of examination as the buyer under § 31 of the Sale of Goods Act.
+@@ 28 § 22
+If it appears that goods that have been bought for the principal's account suffer from a defect, and the principal wishes to invoke this, he shall without undue delay give the commission agent notice of it.
+If he does not do so, although he has discovered or ought to have discovered the defect, he may later assert it against the commission agent only to the extent that the latter can obtain reimbursement for it from the seller, the carrier or others.
+@@ 29 § 23
+If goods that have been bought for the principal's account have been delivered too late, and the principal wishes to invoke this, he shall give the commission agent notice of it without undue delay after the goods have reached him, or it has appeared from information from the commission agent or the seller that delivery has taken place too late. If he does not do so, § 22, second paragraph, applies correspondingly.
+@@ 30 § 24
+The rules in §§ 20, 22 and 23 do not apply if the commission agent has acted fraudulently, or if he has been guilty of gross negligence and this causes great damage to the principal.
+@@ 31 § 25
+If the principal has not, within one year after he received goods that have been bought for his account, given the commission agent notice that he intends to invoke a defect, he may not later assert it to a greater extent than stated in § 22, second paragraph. This does not apply, however, if the commission agent has undertaken to answer for the goods for a longer time or has acted fraudulently.
+@@ 32 § 26
+If the principal rejects goods that the commission agent has bought for his account, the provisions that §§ 73 to 78 of the Sale of Goods Act lay down on the duties and rights of the buyer apply correspondingly to the principal.
+@@ 33 § 27
+The commercial commission agent is entitled to commission on the agreements that he concludes for the principal's account during the period of the commission.
+If the commission agent has a continuing commission and an agreement is entered into after the commission relationship ended, the commission agent is in addition entitled to commission (subsequent commission) if the agreement can be deemed to have come about as a result of the commission agent's activity during the time the relationship existed.
+In the absence of proof of the amount of the subsequent commission, this shall, if the commission relationship has existed for longer than one year, amount to three months' commission calculated as the average of the monthly commissions in the last year before the commission relationship ended. This rule does not apply if the commission has ended by termination with at least six months' notice.
+The commission agent's right to subsequent commission may not be waived with binding effect before the commission relationship has ended or notice of its termination has finally been given.
+@@ 34 § 28
+If the third party's obligation under the agreement is not performed, the commission agent is entitled to commission only if the non-performance is due to the principal or to an event that the latter could not have invoked against the third party as exempting him from liability in damages if he had himself concluded the agreement.
+If the third party's obligation under the agreement is only partly performed, the commission agent is entitled to commission only on the part that has been performed, unless otherwise follows from the provision in the first paragraph.
+@@ 35 § 29
+The commission agent is entitled to separate reimbursement for outlays on postage, telegrams, telephone calls, insurance premiums and for other justified expenses, when they are not to be covered by commission or in another way. He may charge remuneration for storage space or another place of storage and for transport and work of a similar kind, even if he has not had any separate expense for it.
+If the commission agent stands del credere (cf. § 14), he is entitled to separate remuneration for this.
+@@ 36 § 30
+If the commission agent has himself had to perform the agreement towards the third party, he may claim to be covered by the principal.
+Advances that the buying commission agent has paid to the seller without the principal's permission the principal is obliged to cover only to the extent that the third party's obligation under the agreement is performed.
+@@ 37 § 31
+A selling commission agent who has given the principal an advance on the purchase price, or who otherwise has any claim on the principal in connection with the commission, has a statutory charge for his claim on the goods that have been sent to him for sale, when he himself or someone on his behalf is in possession of the goods or of a bill of lading or consignment note of such a kind that the sender cannot dispose of the goods without producing it.
+@@ 38 § 32
+In commercial commission the selling commission agent has a statutory charge under § 31 also for claims arising from another commission from the principal, when the latter is a merchant and the commission falls within his business.
+@@ 39 § 33
+By virtue of his statutory charge under §§ 31 and 32 the selling commission agent may, in so far as his security would otherwise be exposed to danger, retain the goods when the principal demands their surrender, and otherwise refrain from following his instructions. However, the commission agent may not sell the goods against the principal's will, except in the cases mentioned in the next section.
+@@ 40 § 34
+When the claim for which the goods are liable has fallen due, the commission agent may sell them to cover the claim. If the goods are exposed to rapid deterioration, or if it would entail disproportionately great costs to preserve them, the commission agent may sell them even if the claim has not fallen due, in so far as his security would otherwise be exposed to danger. The commission agent has the same right to commission on the sale as he would otherwise have had. The sale shall take place in a proper manner.
+Before a sale takes place, the commission agent shall as far as possible give the principal timely warning.
+@@ 41 § 35
+If the selling commission agent has sold the goods in accordance with the commission, he may by sale or in another manner dispose of the claim against the buyer, as far as is necessary to cover claims on the principal that have fallen due and for which he would have had a statutory charge on the goods if they had remained with him. Before the commission agent disposes of the claim, he shall as far as possible give the principal timely warning.
+@@ 42 § 36
+What is laid down in §§ 31-35 on the selling commission agent applies correspondingly to the buying commission agent in relation to goods bought and claims acquired against the seller by the purchase. However, a buying commission agent is not entitled to commission if he sells the goods under § 34.
+@@ 43 § 37
+If the buying commission agent has sent the goods to the principal, the commission agent may prevent the goods from being handed over to the principal or the latter's estate, or demand them back, under the rules in §§ 7-2 and 7-9 of the Creditors' Recovery Act and § 307 of the Maritime Code. If the commission agent has made use of this right, he may assert his statutory charge on the goods under §§ 33 and 34.
+These rules apply correspondingly to the selling commission agent when he has sent back goods that he has had for sale for the principal.
+@@ 44 § 38
+If it is due to delay on the part of the principal that goods that have been bought for his account have not been handed over into his possession, the commission agent has the right to sell them for the principal's account if he cannot without material cost or inconvenience continue to look after them, or the principal does not dispose of them within a reasonable time after he has been called upon to do so. Before a sale takes place, the commission agent shall as far as possible give the principal timely warning. The sale shall take place in a proper manner. The commission agent may not charge commission on the sale.
+If a sale cannot take place, or if it is obvious that the costs associated with a sale will not be able to be covered by the proceeds of sale, the commission agent is entitled to remove the goods.
+These rules apply correspondingly to the selling commission agent when he is no longer obliged to keep goods that he has for sale. If he sells the goods, however, he has the same right to commission as he would otherwise have had.
+@@ 45 § 39
+If the commission agent has, under the commission, received samples, patterns or other things that belong to the principal and are not intended for sale, he may, in so far as his security would otherwise be exposed to danger, retain them until the principal pays what the commission agent is entitled to claim in connection with the commission, or provides other adequate security for the claim.
+@@ 46 § 40
+The commission agent may carry out the commission by entering into it as buyer or seller for his own account only when an agreement, trade usage or other custom gives him the right to do so.
+@@ 47 § 41
+The commission agent enters into the transaction himself by expressly declaring, in his report to the principal that the commission has been carried out, that he is himself the buyer or seller.
+If the principal wishes to assert that the commission agent did not have the right under § 40 to enter into the transaction himself, he shall give the commission agent notice of this without undue delay after he has received a declaration from the commission agent that the latter is himself entering into it. Otherwise he may not on the said ground reject the commission agent's entry into the transaction.
+@@ 48 § 42
+If the commission agent himself enters into the transaction, he shall safeguard the principal's interests with the same care as if he had carried out the commission through an agreement with a third party.
+As regards the price, it applies in particular that it may not in any case be less advantageous to the principal than that which was current at the time when the commission agent made the declaration that he was himself entering into the transaction. If the selling commission agent has at an earlier time disposed of the goods for his own account, settlement may not be made at a lower price than that which was then current. If the buying commission agent, after he received a request to undertake the commission but before he made the declaration that he was himself entering into the transaction, has bought such goods as the commission concerns, the principal may demand settlement at the price the commission agent has paid for the goods; this does not apply, however, if the commission agent proves that the goods were not bought in connection with the commission. If the commission agent neglects the duties that are thus incumbent on him with regard to the calculation of the price, the provisions in §§ 15-17, 20 and 24 apply correspondingly.
+@@ 49 § 43
+When the commission agent has himself entered into the transaction, the selling commission agent has the rights and duties of a buyer, and the buying commission agent those of a seller, towards the principal.
+If the commission agent himself enters into the transaction, he has the same right to commission as he would have had if he had carried out the commission by concluding an agreement with a third party. In addition, he may claim reimbursement under § 29 for his expenses as commission agent.
+@@ 50 § 44
+If the commission agent has, contrary to the true facts and against his better knowledge, stated to the principal that the commission has been carried out, the latter may regard his statement as a declaration that he is himself entering into the transaction and demand settlement under the rules in § 42.
+@@ 51 § 45
+The provisions in §§ 41, 42 and 44 may not be departed from to the detriment of the principal through agreement, trade usage or other custom. In cases other than those mentioned in § 44, the provisions in § 42 may, however, be departed from if the principal is a merchant and the commission concerns a sale or purchase for his business.
+@@ 52 § 46
+The principal may at any time revoke the commission he has given the commission agent; likewise the commission agent may at any time renounce the commission. Cf., however, what is laid down in §§ 50 and 51 on liability to pay compensation.
+@@ 53 § 47
+If the principal or the commission agent becomes bankrupt, the commission lapses. The same applies when a prohibition on disposal has been imposed on the principal under § 75 of the Act on debt negotiation and bankruptcy.
+When the principal goes bankrupt, the rules in § 100 second and fourth paragraphs of the Act on debt negotiation and bankruptcy nevertheless apply correspondingly to the commission agent's power to conclude agreements for the principal's account.
+@@ 54 § 48
+If the commission has ended in accordance with §§ 46 and 47, the commission agent is nevertheless obliged, in so far as it can be done without material cost or inconvenience to him, to do what is necessary to protect the principal against loss until the latter can himself safeguard his interests.
+@@ 55 § 49
+If the commission has ended, the commission agent may nevertheless assert the rights that he has under §§ 31-39.
+@@ 56 § 50
+When a period of notice has been or must be deemed to have been agreed, or the commission applies for a specified period or to a specified transaction that the commission agent must be deemed to be entitled to bring to completion, the principal is obliged to pay compensation to the commission agent if he revokes the commission prematurely. If the commission agent has a continuing commission, he is entitled to compensation if the principal revokes the commission with shorter notice than three months expiring at the end of a calendar month, even if no period of notice has been agreed or the agreed period of notice is shorter than that mentioned. If the commission has existed for less than one year, the said period shall be one month.
+The commission agent is nevertheless not entitled to compensation if the principal had valid grounds for revoking the commission because the commission agent had to a material degree failed to perform his obligations, or there otherwise existed circumstances of such a kind that it would be unreasonable for the commission to continue to exist.
+The commission agent is also entitled to compensation in the cases dealt with in the first paragraph if he renounces the commission prematurely and the principal has by material breach of duty given him valid grounds for doing so.
+The commission agent may not waive with binding effect the right to compensation under the provisions of this section before the commission has ended.
+@@ 57 § 51
+When a period of notice has been or must be deemed to have been agreed, or the commission agent has or must be deemed to have undertaken the commission for a specified period or undertaken to bring a specified transaction to completion, he is obliged to pay compensation to the principal if he renounces the commission prematurely. If the commission agent has a continuing commission, he is obliged to pay compensation if he renounces the commission with shorter notice than three months expiring at the end of a calendar month, even if no period of notice has been agreed. If the commission has existed for less than one year, the said period shall be one month.
+The principal is nevertheless not entitled to compensation if the commission agent had valid grounds for renouncing the commission because the principal had to a material degree failed to perform his obligations, or there otherwise existed circumstances of such a kind that it would be unreasonable for the commission to continue to exist.
+The principal is also entitled to compensation in the cases dealt with in the first paragraph if he revokes the commission prematurely and the commission agent has by material breach of duty given him valid grounds for doing so.
+@@ 58 § 52
+If the commission agent has a continuing commission, he is entitled to reasonable reimbursement for loss he suffers because, as a result of the ending of the commission, he does not recover the cost of special investments in buildings, stocks, machinery, means of transport or the like that he has made for the commission by prior agreement or understanding with the principal.
+The commission agent is nevertheless not entitled to such reimbursement if the principal had valid grounds for revoking the commission because the commission agent has to a material degree neglected to perform his obligations. Nor may the commission agent claim reimbursement if he renounces the commission prematurely, unless he had valid grounds for doing so because the principal had to a material degree failed to perform his obligations, or there otherwise existed circumstances of such a kind that it would be unreasonable for the commission to continue to exist. The same applies if the commission lapses through the opening of bankruptcy proceedings in respect of the commission agent's estate.
+If the commission ends on grounds mentioned in the second paragraph, the commission agent also loses his right under § 29 first paragraph to reimbursement of expenses, in so far as these become useless to the principal as a result of the ending of the commission. This applies even if the commission agent does not have a continuing commission.
+The commission agent may not waive with binding effect the right to reimbursement for investments under the first paragraph before the commission has ended, unless this is done in connection with the making of the investments.
+@@ 59 § 53
+Goods that have been handed over to the commission agent for sale continue to be the principal's property until the right of ownership has passed to a third party, or to the commission agent if the latter himself enters into the transaction as buyer.
+Goods that the buying commission agent acquires for the principal's account are the latter's property.
+@@ 60 § 54
+If the selling commission agent has obtained possession of the goods, and he neglects his duties by selling them at a lower price than circumstances ought to have brought about, or otherwise contrary to the principal's interests, the buyer nevertheless acquires a right to the goods if, when the agreement was concluded, he neither knew nor ought to have known that the commission agent was by it materially disregarding the principal's interests or acting fraudulently towards the latter.
+If the selling commission agent, while he has the goods in his possession, disposes of them without entitlement in a manner other than by sale, the disposition is nevertheless binding in relation to a third party if the latter was in good faith at the time of the acquisition. The same applies if the buying commission agent disposes without entitlement of goods that he has bought for the principal's account and has in his possession.
+@@ 61 § 55
+If the commission agent has the goods in his possession, and he disposes of them without entitlement by sale or in another manner after his commission has ended, the disposition is nevertheless binding in relation to a third party if the latter, at the time of the acquisition, neither knew nor ought to have known that the commission had ended and that the disposition was as a result without entitlement. If the commission has ended because of the principal's bankruptcy, the commission agent's disposition is nevertheless not binding on the estate to a greater extent than if it had been made by the principal. If the commission has ended because of the commission agent's bankruptcy, the third party may not invoke the fact that he did not know of the bankruptcy to a greater extent than if the goods had belonged to the commission agent.
+@@ 62 § 56
+By an agreement that the commission agent concludes for the principal's account but in his own name, the third party acquires a claim only on the commission agent and not on the principal. Statutory rules on claims against earlier links in the chain of sale nevertheless apply correspondingly to claims against a principal.
+The third party may not base any right against the commission agent on the fact that the latter is entitled to receive or has received goods or money from the principal for performance of the agreement. This also applies if bankruptcy or debt negotiation proceedings are opened in respect of the commission agent's estate.
+@@ 63 § 57
+Outside commercial commission the principal has, on the conditions mentioned in § 58, the right at any time to assert the claim on the third party that has been acquired by the agreement.
+In commercial commission the principal has, on the same conditions, the right to assert the claim when the third party's obligation under the agreement is not performed in due time, or when the commission agent has not performed his duty to render an account or has acted fraudulently towards him, or when bankruptcy proceedings have been opened in respect of the commission agent's estate.
+@@ 64 § 58
+If the principal wishes to assert the claim against the third party, he must declare this to the commission agent or, where applicable, his bankruptcy estate. He must also cover or provide adequate security for the commission agent's claims on him, if they are of such a kind that the commission agent, when they have fallen due, may dispose of the claim on the third party under § 35 or § 36.
+If the commission agent or his estate performs the third party's obligation, the principal may not assert the claim.
+@@ 65 § 59
+When the principal has the right under §§ 57 and 58 to assert the claim, he may demand a written acknowledgement of this from the commission agent or the latter's bankruptcy estate.
+If the principal asserts the claim without having such an acknowledgement, he is obliged at the third party's request to provide adequate security for what the latter may come to have to pay to the commission agent under § 63.
+@@ 66 § 60
+When the principal does not have the right under §§ 57 and 58 to assert the claim, the commission agent has this right. This also applies after the commission has ended, but in such a way that in the event of the commission agent's bankruptcy the estate takes his place.
+If payment is made to the bankruptcy estate, the latter is obliged to surrender what it has received to the principal.
+@@ 67 § 61
+An execution lien may not be taken on the claim on the third party for the commission agent's debt, unless the latter has performed the third party's obligation towards the principal or may dispose of the claim under § 35 or § 36.
+@@ 68 § 62
+If the third party has performed the agreement towards the commission agent, he is nevertheless obliged to perform it towards the principal if at the time of performance he knew or ought to have known that it was the principal who had the right to assert the claim against him.
+@@ 69 § 63
+If the third party has performed the agreement towards the principal although it was not the latter who had the right to assert the claim against him, he is released from performing the agreement towards the commission agent only to the extent that he can prove that the commission agent has not suffered damage through performance having been made to the principal instead of to him.
+@@ 70 § 64
+When the selling commission agent makes use of his right to assert the claim for payment for goods sold against the third party, the latter may also set off those claims on the commission agent that he has acquired at a time when he knew that the commission agent had sold for the account of another. Claims that the third party has on the principal he may set off only to the extent that he can prove that the commission agent does not thereby suffer any damage.
+If the principal asserts the claim, the third party may also set off claims on the commission agent that he acquired before he knew or ought to have known that it was the principal who had the right to assert the claim against him.
+@@ 71 § 1
+When the realm is at war or war threatens or the independence or security of the realm is in danger, the King may, to the extent that he finds that the interests of the realm so require, requisition for use ships (with appurtenances) that are registered in Norway or that are owned by
+1. Norwegian nationals,
+2. persons who are resident in Norway or carry on ship-owning business from an office in Norway,
+3. shipowning partnerships, limited liability companies, public limited liability companies or other companies that are registered or have their seat in Norway, or that carry on ship-owning business from an office in Norway.
+If the King finds that the relationship with foreign countries with which Norway is allied, or other special reasons, make it necessary, requisition of ownership may also take place.
+@@ 72 § 2
+In circumstances mentioned in § 1, first paragraph, the King may requisition
+a. ships under construction in Norway, regardless of for whose account the ship is being built,
+b. contracts for the building of ships in or outside Norway for the account of persons or companies mentioned in § 1, first paragraph nos. 1-3.
+@@ 73 § 3
+In circumstances mentioned in § 1, first paragraph, the King may requisition charterparties concerning foreign ships that Norwegian charterers have entered into.
+@@ 74 § 4
+Requisition entails that any power of disposal that would otherwise have belonged to the owner (the holder of the right) may be exercised by the King. As long as the requisition remains in force, the owner may not without the consent of the King dispose of the requisitioned objects by use, transfer, encumbrance or in any other way.
+The King may, with binding effect for the owner (the holder of the right), collect claims and cover debts connected with what has been requisitioned or with the shipping business otherwise, provided that he finds it necessary in view of the purpose of the requisition or because the person whose right has been requisitioned is not himself in a position to safeguard his interests.
+@@ 75 § 5
+Rules on the payment of compensation for requisition under this Act are laid down by separate Act.
+The King may make provision for the payment of advances on compensation for requisitioned ships etc. within the limits of the income that the requisitioned ships and contracts bring in. A report shall be given to the Storting every quarter on what is paid out.
+@@ 76 § 6
+Requisition under this Act may take place notwithstanding other statutory provisions on compulsory surrender.
+@@ 77 § 7
+Any person who unlawfully fails to comply with a requisition under this Act or opposes or seeks to prevent such a requisition from being carried out shall be punished by fines or imprisonment for up to 3 years, unless the matter is covered by a more severe penal provision. Any person who otherwise intentionally or negligently contravenes any provision issued pursuant to this Act shall be punished by fines or imprisonment for up to 3 months, unless the matter is covered by a more severe penal provision.
+A ship, a ship under construction or a contract for the building of a ship that has been the object of a contravention of this Act may be confiscated by judgment from the guilty person or the person on whose behalf he has acted, without it being necessary that criminal proceedings have been brought or can be brought against anyone. Instead of a thing or right as mentioned, their value may be confiscated in whole or in part. Confiscation under this section is not to be regarded as a penalty.
+@@ 78 § 8
+Authority that in this Act is assigned to the King he may delegate to others to the extent that he finds appropriate.
+@@ 79 § 9
+The King issues further rules for the implementation of this Act, including the necessary regulations concerning the taking over of requisitioned ships, ships under construction or shipbuilding contracts, on the operation of the ships, on the performance of shipbuilding contracts taken over and on the transfer to others of authority under this Act.
+@@ 80 § 1
+# Scope
+This Act applies to the calculation and settlement of tax on gross income of a foreign artist or undertaking in connection with activity carried out by the artist in the realm or on a Norwegian-registered vessel or on the Norwegian continental shelf.
+Tax liability under this Act ceases, and is replaced by tax liability under the Taxation Act, from and including the income year preceding the income year in which the conditions in § 2-1 second paragraph of the Taxation Act for being deemed resident are met. In income years when an artist resident in another EEA state is not deemed resident in the realm for tax purposes, the artist may, after the end of the income year, nevertheless demand to be assessed under the rules of the Taxation Act for persons with limited tax liability. Tax withheld under § 7 of this Act is, in cases mentioned in the first and second sentences, converted into advance payment of tax under the Tax Payment Act.
+@@ 81 § 2
+# Definitions
+In this Act, foreign artist means a person who is resident abroad and who carries out economic activity as an artist, including activity as a sportsperson or by appearances with religious, political, social or charitable content.
+@@ 82 § 3
+# Taxation of income
+Tax is payable to the state on gross income mentioned in § 1. No deductions are given.
+Tax shall nevertheless not be paid on gross income in so far as this covers documented expenses for transport, board and lodging in connection with the event. Furthermore, gross income is reduced by agent's commission paid by the artist.
+Tax shall not be paid on remuneration to a foreign artist for participation in film, television or sound recordings where the person who covers the remuneration has no tax or business connection to Norway.
+@@ 83 § 4
+# The tax rate
+The Storting sets the tax rate for the individual income year.
+@@ 84 § 5
+# Tax exemption for certain types of events
+Tax shall not be paid on remuneration to foreign artists for performances that are part of a publicly supported cultural exchange with another state.
+Publicly supported cultural exchange with another state means cultural activity that is connected to such a state and that is mainly financed by state, county or municipal funds or by funds from the authorities of another state.
+@@ 85 § 7
+# Withholding of tax
+The person who pays out gross income mentioned in § 1 shall on his own initiative ensure that tax is withheld and paid in.
+In cases where there is no Norwegian organiser responsible for the event, the person who makes premises available to a foreign organiser or foreign artist is responsible for tax being withheld and paid in. This nevertheless applies only if the person who makes premises available has had access to the income from the event through ticket sales or in another way.
+The rules on withholding apply correspondingly to the artist himself if there is no person obliged to withhold tax under the first or second paragraph. If the person obliged to withhold tax under the first or second paragraph has not withheld the correct amount, the artist is himself liable for the missing amount.
+When benefits in kind are included in the tax base and the cash payment does not cover the total amount to be withheld, the difference shall be paid by the taxpayer to the person obliged to withhold tax.
+Any person who neglects the duty to ensure that tax is withheld is liable for payment of the amount that should have been withheld, with the addition of any interest and costs.
+@@ 86 § 8
+# Certificate of tax paid
+The collection authority shall, on application by the taxpayer, send a certificate of tax paid, after the tax has been finally assessed and paid.
+@@ 87 § 9
+# Enforced collection of tax etc.
+The tax and any interest have the same priority in the insolvency proceedings of estates as wealth and income tax to the state under the Taxation Act.
+@@ 88 § 10
+# Authority to issue regulations
+The Ministry may in regulations lay down further provisions on taxation under this Act, including on the determination of expenses for transport, board and lodging, the use of tickets, withholding of tax and collection.
+@@ 89 § 12
+# Relationship to other tax legislation
+Other tax legislation, including the Tax Administration Act and the Tax Payment Act, applies in so far as nothing else follows from this Act with regulations. A duty to withhold tax under this Act, and neglect of such a duty, have the same effect as the corresponding duty and neglect under the said Acts.

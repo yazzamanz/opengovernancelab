@@ -1,0 +1,341 @@
+@@ 0 heading
+Retirement pension accrued under the former Act on a pension scheme for Members of the Storting
+@@ 1 heading
+Retirement pension accrued under the former Act on a pension scheme for ministers
+@@ 2 heading
+Survivor's pension
+@@ 3 heading
+Indexation
+@@ 4 § 1-1
+# Purpose
+The purpose of the pension scheme for Members of the Storting and members of the Government is to secure pension benefits for the members in the event of old age and disability. The scheme shall also secure pension benefits for surviving relatives.
+@@ 5 § 1-2
+# Membership
+Members of the Storting and members of the Government are members of the pension scheme.
+Deputy Members of the Storting are members for the time they attend the Storting.
+Members of the Government on whom a quarantine period is imposed before transition to a new position retain membership of the scheme until the quarantine period expires.
+@@ 6 § 1-3
+# Coordination
+Retirement pension under chapter 2 is a benefit calculated on a net basis and shall not be coordinated under the provisions of the Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits. The same applies to temporary disability pension and disability pension under chapter 5, except where the temporary disability pension and the disability pension are calculated under the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund § 28 second paragraph (gross pension).
+Retirement pension under chapters 3 and 4 is coordinated under the provisions of the Pension Coordination Act. Retirement pension under chapters 3 and 4 shall be regarded as two different schemes when the provisions of the Pension Coordination Act are applied.
+Survivor's pension under chapter 6 shall be coordinated under the provisions of the Pension Coordination Act when the pension is calculated as a gross benefit. When the pension is calculated as a net benefit, the provision in the Pension Coordination Act § 3 third paragraph applies.
+@@ 7 § 2-1
+# Scope
+This chapter applies to retirement pension for Members of the Storting and members of the Government.
+@@ 8 § 2-2
+# Accrual of retirement pension – pension capital
+The pension capital forms the basis for calculating the retirement pension, and it is built up by adding together all pension accrual in the scheme.
+The accrual basis is the fixed remuneration given to the individual Member of the Storting or member of the Government. Supplements given to a Member of the Storting who is a member of the Presidium of the Storting or is chair of one of the standing committees of the Storting shall be included. The accrual basis is limited to twelve times the National Insurance basic amount.
+Pension accrual is given to a person who receives temporary disability pension or disability pension under § 5-3 first paragraph. The accrual basis shall be the pension basis from which the disability benefit is calculated.
+The King may issue regulations on pension accrual during leave without remuneration or with reduced remuneration.
+The pension accrual amounts to 6.03 per cent of the accrual basis up to 7.1 times the National Insurance basic amount and 24.13 per cent of the accrual basis between 7.1 and 12 times the basic amount. The accrual is carried out on a monthly basis. In the case of accrual for parts of a month, a proportionate calculation of the pension accrual shall be made.
+The pension accrual is added to the pension capital on a continuous basis.
+The pension capital is indexed annually in accordance with wage growth, see § 7-2 first paragraph.
+@@ 9 § 2-3
+# Requirement as to membership period for the right to retirement pension
+At least one year's total membership is required in order to have the right to retirement pension under this chapter.
+@@ 10 § 2-4
+# Age for drawing retirement pension
+Retirement pension may be drawn at the earliest from the age of 62. If the pension has not been drawn by the time the person concerned reaches the age of 75, the pension shall in any event be paid from and including the month after the person reaches the age of 75.
+@@ 11 § 2-5
+# Life expectancy adjustment and neutral drawing
+The retirement pension shall be adjusted for life expectancy, that is to say that the individual's pension is adjusted at the time of drawing for changes in the life expectancy of the population.
+The retirement pension shall be neutral in relation to the age of drawing, that is to say that the expected present value of the individual's total pension payments is independent of the age of drawing.
+Life expectancy adjustment and neutral drawing are carried out by means of divisors. For year cohorts from and including the 1963 cohort, divisors are used as in the National Insurance scheme, see the National Insurance Act §§ 20-12 and 20-13. For the year cohorts 1943 up to and including 1962, separate divisors are used which ensure that the life expectancy adjustment between year cohorts shall be the same as in the National Insurance scheme. The separate divisors are determined by the Norwegian Public Service Pension Fund. The Ministry may issue regulations on the determination of separate divisors.
+@@ 12 § 2-6
+# Calculation of retirement pension
+The pension is calculated on the basis of the pension capital at the time of drawing. The pension capital is converted into an annual pension by dividing it by the divisor of the person concerned at the beginning of the month from which the pension is drawn.
+@@ 13 § 2-7
+# Time of drawing and cessation of retirement pension
+The retirement pension is given at the earliest from and including the month after the month in which notification of drawing of the pension was given, but at the earliest from and including the month after the person reaches the age of 62.
+The retirement pension ceases at the end of the month after the pensioner's death. If the deceased leaves a spouse, the pension is paid for one further month.
+@@ 14 § 2-8
+# Recalculation of retirement pension in the event of accrual after drawing of the pension
+Pension accrual that is added to the pension capital after drawing is converted into an annual pension by means of the divisor at the time of recalculation and is added to the pension already drawn. For pension accrual after the age of 75, the divisor at the age of 75 is used.
+The recalculation is made with effect from 1 January of the year after the accrual took place.
+@@ 15 § 2-9
+# Retirement pension for a person who also has accrual under chapters 3 and 4
+For a person who has accrual under this chapter, and who has accrued rights under chapter 3 or 4 or both chapters, the total pension shall not exceed a calculated maximum pension.
+The calculated maximum pension shall correspond to a pension calculated under chapters 3 and 4 for the whole accrual period that the individual has as a Member of the Storting and member of the Government. If the person concerned has been both a Member of the Storting and a member of the Government, the rules in the Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits (the Pension Coordination Act) chapter II shall also be applied. Any other pensions covered by the Pension Coordination Act shall be disregarded in the calculation of the maximum pension.
+In calculations under the first and second paragraphs, the divisor at the age of 65 shall be used.
+If the total pension is higher than the calculated maximum pension, the pension accrued under this chapter shall be reduced by the excess amount. The remaining amount is multiplied by the divisor at the age of 65 and divided by the divisor at the time of drawing.
+@@ 16 § 3-1
+# Scope
+This chapter applies to retirement pension accrued under the former Act of 12 June 1981 no. 61 on a pension scheme for Members of the Storting.
+@@ 17 § 3-2
+# Accrual period
+The accrual period under this chapter is calculated under the provisions on pensionable time in the former Act of 12 June 1981 no. 61 on a pension scheme for Members of the Storting.
+The time during which a person who was elected as a Member of the Storting has been a member of the Government is included as accrual period under this chapter as long as it is not at the same time used as accrual period under chapter 4.
+@@ 18 § 3-3
+# Requirement as to accrual period for the right to retirement pension
+An accrual period of at least three years is required in order to have the right to retirement pension under this chapter, cf. nevertheless the rules in the Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits § 6. Retirement pension may be given for a shorter accrual period when the sum of the accrual period under this chapter and the membership period under chapter 2 is at least three years.
+@@ 19 § 3-4
+# Drawing of retirement pension
+The retirement pension may be drawn from the age of 65.
+The retirement pension may be drawn before the age of 65 when the sum of age and accrual period is at least 75 years. This nevertheless does not apply when the person concerned has or receives pensionable income under the National Insurance Act § 3-15, or income from work of the same kind abroad, that exceeds an income limit. The income limit shall be set at a full pension calculated under § 3-6 first paragraph first sentence of this Act on the basis of the pension basis determined at the commencement of the Act and indexed upwards under § 7-2 second paragraph. Holiday pay deriving from employment relationships that have ended shall not be included. Nor may the pension be drawn at the same time as temporary disability pension or disability pension under this Act.
+The pension to which a person has a right in the period from the age of 65 to 67 may be drawn at the earliest from the age of 62, calculated under the provision in § 3-6 third paragraph. Retirement pension may not be drawn under the second and third paragraphs of this section at the same time. A person who draws a pension under the first sentence of this paragraph loses the right to draw a pension under the second paragraph.
+A pension under the third paragraph is not given for periods in which a contractual early retirement pension as mentioned in the Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits § 1 no. 1 first paragraph letter d, work assessment allowance or disability pension from the National Insurance scheme or disability pension under this Act is provided.
+Retirement pension is not given to a person who holds office as a Member of the Storting or a position as a member of the Government. The same applies to a person who is employed in state or municipal service in at least an 80 per cent position, or has at least an 80 per cent position as a holder of municipal office.
+@@ 20 § 3-5
+# Pension basis
+For a person who is a Member of the Storting at the commencement of the Act, the pension basis is the annual gross remuneration determined for Members of the Storting at that time.
+For a Member of the Storting who has left office before the commencement of the Act, the pension basis that follows from the rules in the former Act of 12 June 1981 no. 61 on a pension scheme for Members of the Storting is used.
+Before the pension is drawn, the pension basis is indexed annually in accordance with wage growth, see § 7-2 second paragraph.
+@@ 21 § 3-6
+# Calculation of pension
+A full retirement pension is given after an accrual period of 12 years, and it amounts to 66 per cent of the pension basis. In the case of a shorter accrual period, the pension is reduced proportionately.
+The rules on life expectancy adjustment and guaranteed pension level in the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund §§ 24, 24 a, 24 b and 24 c apply correspondingly from the age of 67. When the rules on guaranteed pension level are applied, the requirement of a full period of service shall be determined under the first paragraph.
+A pension drawn under § 3-4 third paragraph is calculated as follows:
+a. The starting point is the sum of annual retirement pension under § 3-6 first paragraph in the period from the age of 65 to 67, calculated on the basis of the pension basis at the time of drawing, see § 3-5.
+b. The sum of retirement pension for the period from the age of 65 to 67 calculated under letter a is distributed over the period from the drawing of the pension to the age of 67.
+c. The pension is paid until the age of 67 and is then replaced by retirement pension calculated under the first and second paragraphs of this section.
+If a right has been accrued to an occupational pension that is covered by the Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits and that may be drawn at the age of 65, this shall be included as part of the calculation under the third paragraph letter a by coordination being carried out as if it had been drawn from the age of 65.
+@@ 22 § 3-7
+# Child supplement
+If the pensioner supports children under the age of 18, a child supplement of 10 per cent of the retirement pension after life expectancy adjustment shall be given for each child. The retirement pension with child supplement must nevertheless not exceed 90 per cent of the pension basis after life expectancy adjustment when the pension is calculated on the basis of a full accrual period. If the pension is calculated on the basis of a reduced accrual period, the limit is reduced correspondingly. When the retirement pension is drawn under § 3-4 third paragraph, child supplement is given from the age of 65. The supplement is calculated as if the retirement pension had been drawn at the age of 65.
+Child supplement is paid up to and including the month in which the child reaches the age of 18. If the child dies before reaching the age of 18, the supplement is paid up to and including the month after the child died.
+@@ 23 § 3-8
+# Time of drawing and cessation of retirement pension
+The retirement pension is given from and including the month after the month in which the person concerned fulfils the conditions for the right to retirement pension. Retirement pension under § 3-4 third paragraph is given at the earliest from and including the month after the month in which notification of drawing of the pension was given.
+The retirement pension ceases at the end of the month after the pensioner's death. If the deceased leaves a spouse, the pension is paid for one further month.
+@@ 24 § 4-1
+# Scope
+This chapter applies to retirement pension accrued under the former Act of 14 December 1951 no. 11 on a pension scheme for ministers.
+@@ 25 § 4-2
+# Accrual period
+The accrual period under this chapter is calculated under the provisions on pensionable time in the former Act of 14 December 1951 no. 11 on a pension scheme for ministers.
+@@ 26 § 4-4
+# Drawing of retirement pension
+The retirement pension may be drawn from the age of 65.
+The pension to which a person has a right in the period from the age of 65 to 67 may nevertheless be drawn at the earliest from the age of 62, calculated under the provision in § 4-6 third paragraph. If the person concerned also has the right to draw a pension under § 3-4 second paragraph before the age of 65, the pension under the first sentence of this paragraph may not be drawn at the same time. A person who draws a pension under the first sentence loses the right to draw a pension under § 3-4 second paragraph.
+A pension under the second paragraph of this section is not given for periods in which a contractual early retirement pension as mentioned in the Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits § 1 no. 1 first paragraph letter d, work assessment allowance or temporary disability pension or disability pension from the National Insurance scheme or disability pension under this Act is given.
+Retirement pension is not given to a person who holds office as a Member of the Storting or a position as a member of the Government. The same applies to a person who is employed in state or municipal service in at least an 80 per cent position, or who has at least an 80 per cent position as a holder of municipal office.
+@@ 27 § 4-5
+# Pension basis
+The pension basis for a person who is a member of the Government at the commencement of the Act is the annual gross remuneration determined for members of the Government at that time.
+For a member of the Government who has left office before the commencement of the Act, the pension basis that follows from the rules in the former Act of 14 December 1951 no. 11 on a pension scheme for ministers is used.
+Before the pension is drawn, the pension basis is indexed annually in accordance with wage growth, see § 7-2 second paragraph.
+@@ 28 § 4-6
+# Calculation of pension
+A full retirement pension is given after an accrual period of 6 years, and it amounts to 57 per cent of the pension basis. In the case of a shorter accrual period, the pension percentage is reduced by 5 percentage points for each accrual year, so that the annual retirement pension for those with an accrual period of 3 years amounts to 42 per cent of the pension basis.
+The rules on life expectancy adjustment and guaranteed pension level in the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund §§ 24, 24 a, 24 b and 24 c apply correspondingly from the age of 67. When the rules on guaranteed pension level are applied, the requirement of a full accrual period and the pension percentage shall be determined under the first paragraph.
+A pension drawn under § 4-4 second paragraph is calculated as follows:
+a. The starting point is the sum of annual retirement pension under § 4-6 first paragraph in the period from the age of 65 to 67, calculated on the basis of the pension basis at the time of drawing, see § 4-4.
+b. The sum of annual retirement pension calculated under letter a is distributed over the period from the drawing of the pension to the age of 67.
+c. The pension is paid until the age of 67 and is then replaced by retirement pension calculated under the first and second paragraphs of this section.
+If a right has been accrued to an occupational pension that is covered by the Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits and that may be drawn at the age of 65, this shall be included as part of the calculation under the third paragraph letter a by coordination being carried out as if it had been drawn from the age of 65.
+@@ 29 § 4-7
+# Child supplement
+If the pensioner supports children under the age of 18, a child supplement of 10 per cent of the retirement pension after life expectancy adjustment shall be given for each child. The retirement pension with child supplement must nevertheless not exceed 90 per cent of the pension basis after life expectancy adjustment when the pension is calculated on the basis of a full accrual period. If the pension is calculated on the basis of a reduced accrual period, the limit is reduced correspondingly. When the retirement pension is drawn under § 4-4 second paragraph, child supplement is given from the age of 65. The supplement is calculated as if the retirement pension had been drawn at the age of 65.
+Child supplement is paid up to and including the month in which the child reaches the age of 18. If the child dies before reaching the age of 18, the supplement is paid up to and including the month after the child died.
+@@ 30 § 4-8
+# Time of drawing and cessation of retirement pension
+The retirement pension is given from and including the month after the month in which the person concerned fulfils the conditions for the right to retirement pension. Retirement pension under § 4-4 second paragraph is given at the earliest from and including the month after the month in which notification of drawing of the pension was given.
+The retirement pension ceases at the end of the month after the pensioner's death. If the deceased leaves a spouse, the pension is paid for one further month.
+@@ 31 § 5-1
+# Scope
+This chapter applies to temporary disability pension and disability pension for a person who is or has been a Member of the Storting or a member of the Government.
+@@ 32 § 5-2
+# Relationship to the Act on the Norwegian Public Service Pension Fund
+The rules on temporary disability pension and disability pension in the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund chapter 6 apply in so far as nothing else follows from this Act.
+@@ 33 § 5-3
+# Right to temporary disability pension and disability pension
+Temporary disability pension and disability pension are given when a member must leave office as a Member of the Storting or a position as a member of the Government because of illness, injury or impairment, and the person concerned is under the age of 65.
+A person who becomes disabled after having left office as a Member of the Storting or a position as a member of the Government has the right to disability pension according to the same degree of disability as in the National Insurance scheme when the person concerned
+a. has the right to disability benefit under the National Insurance Act,
+b. has a total membership period in the scheme of at least three years, where the accrual period under the former Acts on pension schemes for Members of the Storting and ministers is also included, and
+c. is under the age of 65.
+@@ 34 § 5-4
+# Pension basis
+The pension basis for a person covered by § 5-3 first paragraph is the accrual basis that the Member of the Storting or member of the Government has at the time from which the temporary disability pension or the disability pension is given effect, see § 2-2 second paragraph.
+The pension basis for a person covered by § 5-3 second paragraph is the accrual basis at the time of leaving office. If the person concerned has left office at the commencement of the Act, the pension basis is determined under § 3-5 second paragraph or § 4-5 second paragraph. The pension basis is indexed up to the time from which the pension takes effect in accordance with wage growth, see § 7-4 on indexation factors.
+The pension basis is limited to twelve times the National Insurance basic amount.
+@@ 35 § 5-5
+# Pensionable accrual period
+The time during which the Member of the Storting or member of the Government has been a member of the pension scheme is regarded as accrual period. For a person covered by § 5-3 first paragraph, the time until the age of 65 shall be included in the accrual period.
+Accrual period under the former Acts on pension schemes for Members of the Storting and ministers shall be included as accrual period in the calculation of a pension under this chapter. The accrual period shall be converted by
+a. multiplying an accrual period of up to 12 years from the pension scheme for Members of the Storting by 2.5, and
+b. multiplying an accrual period of up to 6 years from the pension scheme for ministers by 5.
+The Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund § 19 first paragraph on rounding of the accrual period applies correspondingly.
+@@ 36 § 5-6
+# Full accrual period
+When temporary disability pension and disability pension are given under § 5-3 first paragraph, the full accrual period is 30 years. The same applies to a person who is covered by § 5-3 second paragraph and who has an accrual period under the former Acts on pension schemes for Members of the Storting and ministers.
+When the disability pension is given under § 5-3 second paragraph and the pensioner did not have an accrual period under the former Acts on pension schemes for Members of the Storting and ministers, the full accrual period is regarded as the period from when the person concerned became a member until the age of 65, but not more than 40 years and not less than 30 years.
+The calculation of temporary disability pension and disability pension is otherwise made in accordance with the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund, but with the separate calculation factors that appear from this chapter.
+@@ 37 § 5-7
+# Cessation of temporary disability pension and disability pension
+Temporary disability pension and disability pension cease at the end of the month in which the pensioner reaches the age of 65.
+If the pensioner dies before reaching the age of 65, temporary disability pension and disability pension cease at the end of the month after the death. If the deceased leaves a spouse, the pension is paid for one further month.
+@@ 38 § 6-1
+# Scope
+This chapter applies to survivor's pension for the surviving spouse and children under the age of 20 of Members of the Storting and members of the Government.
+@@ 39 § 6-2
+# Relationship to the Act on the Norwegian Public Service Pension Fund
+The rules on survivor's pension in the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund chapter 7 apply in so far as nothing else follows from this Act.
+@@ 40 § 6-3
+# Right to survivor's pension
+Survivor's pension is given when a Member of the Storting or a member of the Government dies.
+Survivor's pension may also be provided to a surviving relative of a former Member of the Storting or member of the Government when the total membership period in the pension scheme is at least three years. Accrual period under the former Acts on pension schemes for Members of the Storting and ministers is also regarded as membership period.
+@@ 41 § 6-4
+# Pension basis
+The pension basis for surviving relatives covered by § 6-3 first paragraph is the accrual basis that the deceased had at the time of the death, see § 2-2 second paragraph.
+For surviving relatives covered by § 6-3 second paragraph, the pension basis is the accrual basis that the deceased had on leaving office. If the deceased left office before the commencement of the Act, the pension basis is determined under § 3-5 second paragraph or § 4-5 second paragraph. The pension basis is indexed up to the time from which the pension takes effect in accordance with wage growth. When the deceased was over the age of 67 at the time of death, the pension basis for the time from the age of 67 shall be indexed by an average of wage and price growth. For indexation, the indexation factors determined annually are used, cf. § 7-4.
+The pension basis is limited to twelve times the National Insurance basic amount.
+@@ 42 § 6-5
+# Pensionable accrual period
+In the calculation of survivor's pension, the time during which the Member of the Storting or member of the Government has been a member of the pension scheme is regarded as accrual period. For cases where the right to survivor's pension follows from § 6-3 first paragraph, the time that the deceased would have had by continuing in the office or position until the age of 65 is included in the accrual period.
+Accrual period under the former Acts on pension schemes for Members of the Storting and ministers shall be included as accrual period in the calculation of a pension under this chapter. The accrual period shall be converted by
+a. multiplying an accrual period of up to 12 years from the pension scheme for Members of the Storting by 2.5, and
+b. multiplying an accrual period of up to 6 years from the pension scheme for ministers by 5.
+The Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund § 19 first paragraph on rounding of the accrual period applies correspondingly.
+@@ 43 § 6-6
+# Calculation of pension
+A full survivor's pension is given for an accrual period of 30 years when the survivor's pension is given under § 6-3 first paragraph. The same applies when the survivor's pension is given under § 6-3 second paragraph and the deceased had an accrual period under the former Acts on pension schemes for Members of the Storting and ministers.
+When survivor's pension is given under § 6-3 second paragraph and the deceased did not have an accrual period under the former Acts on pension schemes for Members of the Storting and ministers, the full accrual period is regarded as the period from when the person concerned became a member until the age of 65, but not more than 40 years and not less than 30 years.
+In the case of an accrual period shorter than the full accrual period, the pension shall be calculated on the basis of the ratio between the accrual period and the full accrual period.
+The calculation of survivor's pension is otherwise made in accordance with the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund, but with the separate calculation factors that appear from this chapter.
+@@ 44 § 6-7
+# Cessation of survivor's pension
+The survivor's pension ceases in accordance with the provisions of the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund chapter 7.
+@@ 45 § 7-1
+# Indexation of retirement pension
+Retirement pension under chapter 2 in payment is indexed annually with effect from 1 May in accordance with an average of wage and price growth. At the first time of indexation after drawing of the pension in the months June to April, the deduction is reduced proportionately on the basis of when in the period the pension was drawn.
+Indexation of retirement pension under chapters 3 and 4 in payment is carried out by indexing the pension basis annually with effect from 1 May in accordance with an average of wage and price growth. At the first time of indexation after drawing of the pension, the first paragraph second sentence applies correspondingly.
+Retirement pension under chapters 3 and 4 that has been drawn before the age of 67 shall be recalculated from the month after the person reaches the age of 67 by indexing the pension basis upwards by wage growth from the time of drawing until the time of recalculation. The provision in the first paragraph second sentence applies correspondingly at the first indexation after the pension basis has been recalculated.
+@@ 46 § 7-2
+# Indexation of accrued rights before drawing of retirement pension
+The pension capital under § 2-2 is indexed annually with effect from 1 May in accordance with wage growth.
+The pension basis under §§ 3-5 and 4-5 is indexed by wage growth until the time when retirement pension is drawn under this Act.
+@@ 47 § 7-3
+# Indexation of temporary disability pension, disability pension and survivor's pension
+Indexation of temporary disability pension, disability pension and survivor's pension for a surviving spouse in payment is carried out by indexing the pension basis annually with effect from 1 May in accordance with wage growth.
+From the month after the person reaches the age of 67, the survivor's pension is indexed in accordance with an average of wage and price growth. At the first time of indexation after the age of 67 in the months June to April, the deduction is reduced proportionately on the basis of when in the period the pension was drawn.
+@@ 48 § 7-4
+# Indexation factors
+For indexation, the indexation factors determined by the King under the National Insurance Act § 19-14 eighth paragraph and § 20-18 eighth paragraph are used.
+@@ 49 § 8-1
+# Administration
+The pension scheme is administered by the Norwegian Public Service Pension Fund.
+The Pension Fund shall, no later than six months after the end of the financial year, prepare a report on its activities in the last financial year. The report is prepared for the Ministry and is submitted to the Storting.
+@@ 50 § 8-2
+# Notification of drawing of flexible retirement pension
+In order to receive retirement pension under chapter 2, § 3-4 third paragraph and § 4-4 second paragraph, the person who has the right to the benefit must give notification of drawing of the pension.
+@@ 51 § 8-3
+# Duty to provide information
+A person who is to be paid a pension under this Act has a duty to provide the information and submit the documents that are necessary for the Norwegian Public Service Pension Fund to be able to assess whether the person concerned has the right to the benefit. A person who receives a benefit has a duty to notify the Norwegian Public Service Pension Fund of circumstances that under this Act may lead to the benefit having to be changed or lapsing.
+@@ 52 § 8-4
+# Obtaining information
+The Norwegian Public Service Pension Fund has the right to obtain the information that is necessary to check whether the conditions for a pension under this Act are fulfilled or have been fulfilled in past periods. Information may be obtained from present and former employers, other occupational pension schemes, the bodies of the National Insurance scheme and the Tax Administration.
+A person who is ordered to provide information has a duty to do so without remuneration and notwithstanding any duty of confidentiality.
+@@ 53 § 8-5
+# Payment of pension
+Payment is made to the person who has the right to the pension. When special reasons so indicate, the pension may be paid to someone other than the person who has the pension right. Residual pension when a retirement pensioner dies, or when a pensioner with temporary disability pension or disability pension dies, is paid to the spouse, or to the estate if the deceased does not leave a spouse. Residual pension on the death of a recipient of survivor's pension is paid to the estate.
+Pension is paid in arrears each month. Instalments are rounded to the nearest whole krone.
+Pension paid in error may be claimed back under the provisions of the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund § 44 sixth to ninth paragraphs.
+Interest on late payment of pension is given under the provisions of the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund § 44 a.
+It is a condition for the right to benefits under chapters 3 to 6 that the pension applicant submits a claim for corresponding benefits under the National Insurance Act. The Ministry may issue regulations on the submission of such a claim.
+@@ 54 § 8-6
+# Financing
+Expenses for pensions and administration under this Act are covered by the State.
+@@ 55 § 9-1
+# Commencement
+The Act enters into force on 1 January 2012.
+From the same time, the Act of 14 December 1951 no. 11 on a pension scheme for ministers and the Act of 12 June 1981 no. 61 on a pension scheme for Members of the Storting are repealed.
+@@ 56 § 9-2
+# Transitional provisions
+Accrual under the provisions of chapter 2 is credited in the period 1 October 2009 to 31 December 2011 to those who in this period are or have been
+a. Members of the Storting and who had not earned a right to a pension under the Act of 12 June 1981 no. 61 on a pension scheme for Members of the Storting before 1 October 2009,
+b. members of the Government and who have not earned a right to a pension under the Act of 14 December 1951 no. 11 on a pension scheme for ministers before 1 January 2012.
+In the assessment of whether a right to a pension has been earned under the first paragraph, the provision in the Act of 6 July 1957 no. 26 on the coordination of pension and national insurance benefits § 6 on the aggregation of periods of service applies.
+Members of the Storting and members of the Government who receive accrual in chapter 2 under the first paragraph shall not have accrual under chapters 3 and 4 for the same period.
+Pension accrual under the first paragraph shall be used as the basis for determining a pension capital on 1 January 2012. The accrual is calculated under § 2-2. The accrual on 1 May 2010 is indexed in accordance with the increase in the National Insurance basic amount at that time. The accrual on 1 May 2011 is indexed in accordance with the National Insurance basic amount at that time.
+Those who before 1 January 2012 receive disability pension or survivor's pension under the Act of 12 June 1981 no. 61 on a pension scheme for Members of the Storting or under the Act of 14 December 1951 no. 11 on a pension scheme for ministers shall continue to have the pension calculated under those rules. Otherwise this Act applies. On transition from disability pension to retirement pension at the age of 65, the retirement pension shall be calculated under the provisions of chapters 3 and 4.
+@@ 57 § 1
+# Purpose
+The purpose of this Act is to promote the prompt return of children who have been abducted abroad and to prevent such abduction.
+@@ 58 § 2
+# What the Act applies to
+The Act applies to cases concerning the abduction of children abroad.
+A child shall be regarded as abducted if the child is habitually resident in Norway, but has been taken to, or is being retained in, another country in breach of the rules in the Children Act on parental responsibility. It is also a condition that
+a. the Norwegian Directorate for Children, Youth and Family Affairs is handling the case as an abduction case under the rules in the Hague Convention of 1980 on the Civil Aspects of International Child Abduction or the Council of Europe Convention of 1980 on Recognition and Enforcement of Decisions concerning Custody of Children and on Restoration of Custody of Children (hereinafter called «the Conventions»),
+b. the police have registered a child as missing, or
+c. a criminal case concerning child abduction has been opened.
+Persons who have not reached the age of 16 shall be regarded as children.
+@@ 59 § 3
+# Definitions
+In this Act, public benefits means
+a. benefits under the National Insurance Act, the Child Benefit Act, the Cash-for-Care Act, the Advance Payment of Child Support Act and other Acts administered by the Labour and Welfare Administration,
+b. benefit under the Act of 18 December 2009 no. 131 on social services in the labour and welfare administration, and
+c. housing allowance under the Housing Allowance Act.
+In this Act, child support means child support that is collected by the Collection Authority, with the exception of contributions to the cost of care determined under the Child Welfare Act § 15-12.
+@@ 60 § 4
+# Notification of child abductions abroad
+If the Norwegian Directorate for Children, Youth and Family Affairs is handling a case as an abduction case under the Conventions, it shall send notification of this to the labour and welfare administration and the Norwegian State Housing Bank. In other abduction cases, the local police district shall send notification when it has registered a child as missing or a criminal case concerning child abduction has been opened.
+Notification to the Norwegian State Housing Bank and the municipal part of the labour and welfare administration shall not give information on anything other than that a child has been abducted, the persons whom the case concerns and the change of place of residence.
+Notifications under this section may be sent notwithstanding any duty of confidentiality.
+@@ 61 § 5
+# Stopping of benefits that shall not be paid abroad
+When a child has been abducted, the labour and welfare administration and the Norwegian State Housing Bank shall stop benefits for which there is no basis for payment abroad. Case handling and appeals follow the ordinary rules for the individual benefits.
+@@ 62 § 6
+# Collection of child support
+Child support shall be collected under the ordinary rules for as long as the child is abducted, whether it is the abductor or the left-behind parent who is liable to pay support. A change in the support under the Children Act § 74 first paragraph may not be claimed for as long as the abduction lasts.
+@@ 63 § 7
+# Decision to withhold benefits and child support from the abductor
+When a child has been abducted abroad, the Directorate of Labour and Welfare or a specially designated body in the Labour and Welfare Administration shall withhold public benefits and child support that are paid to the abductor personally or to the abductor on behalf of the child. This does not apply if the measure must be regarded as a disproportionate interference in view of the specific situation. In the assessment, weight shall be given, among other things, to what this means for the possibility of the child being returned, and to the risk of harm being caused to the child and the abductor.
+@@ 64 § 8
+# Obtaining information in cases concerning the withholding of benefits and child support
+When handling cases under § 7, the body that is to make the decision may require information from the bodies and persons mentioned in the National Insurance Act § 21-4 first paragraph. It is a condition that the information is necessary for the decision.
+Normally, information may be obtained only on
+a. name, address, date of birth, family relationship and marital status,
+b. the place where the child and the abductor are staying and the conditions in which they live,
+c. the physical and mental health of the child and the abductor and special needs and expenses connected with their state of health,
+d. the abductor's income and finances while the abduction lasts, and
+e. the relationship between the parents and the child.
+The information mentioned in the second paragraph letters b, c and e may be obtained only if the information cannot be procured in another way.
+Bodies that take part in the handling of a child abduction case shall provide information under this section on their own initiative.
+Those who are to provide information under this section shall do so notwithstanding any duty of confidentiality and without remuneration.
+@@ 65 § 9
+# Expert assessment
+If the information in the case gives reason to do so, the body that is to make the decision under § 7 may ask for an expert to assess whether it is justifiable to withhold benefits and child support. The expert shall have access to the documents in the case and may obtain information under § 8. Experts are entitled to remuneration for their work and shall have their expenses in connection with the case covered.
+@@ 66 § 10
+# New assessment
+If new information or changes in the individual case so indicate, the making of a new decision under § 7 shall be considered. The case shall in any event be assessed anew when two years have passed since the abduction and the child has still not been returned. A new assessment may be made notwithstanding the limitations in the Public Administration Act § 35.
+@@ 67 § 11
+# Blocked account
+Money that is withheld shall be kept in a blocked interest-bearing account.
+Public benefits in a blocked account shall be paid to the person who has the right to the money or the right to receive the money on behalf of the child, when
+a. the child has been returned,
+b. it has been decided by a court or agreed between the parties that the child shall not be returned,
+c. the decision has been altered under § 10, or
+d. the abducted child has reached the age of 16.
+Child support for periods after the conditions in the second paragraph letters a to c have been fulfilled is paid under the ordinary rules on this. In other cases the support shall be placed in a blocked account, also after the child has reached the age of 16. Child support in a blocked account shall be paid to the child when the child reaches the age of 18.
+@@ 68 § 12
+# Benefits and child support for the left-behind parent
+Benefits that the left-behind parent is paid as representative of an abducted child or because of the care of the child are paid for up to six months after the child was abducted, but for up to twelve months if the left-behind parent still has expenses for the care of the child or if other special reasons make it reasonable.
+If child support is still being collected from the abductor after payment has been stopped under the first paragraph, the support shall be placed in a blocked interest-bearing account. The rules in § 11 third paragraph apply correspondingly.
+The payment of benefits under the first paragraph and the collection of child support from the abductor shall be stopped as soon as it has been decided by a court or agreed between the parties that the child shall not be returned.
+Case handling and appeals in the case of decisions on benefits for the left-behind parent under this section follow the ordinary rules for the individual benefits.
+@@ 69 § 13
+# Cases where the child welfare service has care of the child
+The Act also applies to cases where one or both of the parents abduct abroad a child whose care the child welfare service has taken over. The child welfare service shall be notified and given the opportunity to express its views under the rules in the Public Administration Act § 16. The rules in § 12 of this Act apply correspondingly.
+If the parents are acting together in the abduction, measures under the Act may be used against both.
+@@ 70 § 14
+# Handling of cases concerning the withholding of benefits and child support
+In the handling of cases under §§ 7 to 11, the rules in the Public Administration Act apply, with these special rules and clarifications:
+a. both the abductor and the left-behind parent shall be regarded as parties to the case in decisions under § 7,
+b. a decision not to withhold benefits and child support shall be regarded as an individual decision,
+c. the Labour and Welfare Administration and experts under § 9 have a duty of confidentiality under the rules in the Labour and Welfare Administration Act § 7, and
+d. decisions under § 7 may not be appealed administratively, but may be appealed to the National Insurance Court under the rules in the Act of 16 December 1966 no. 9 on appeals to the National Insurance Court.
+@@ 71 § 15
+# Regulations
+The Ministry may issue regulations supplementing and implementing the Act, including regulations relating to
+a. § 4 on notifications when children have been abducted,
+b. § 7 on withholding benefits and child support,
+c. § 9 on the appointment of and payment to experts,
+d. § 11 on blocked accounts, and
+e. § 12 on benefits and support for the left-behind parent.
+@@ 72 § 16
+# Commencement and transitional rules
+The Act applies from the time determined by the King.
+The Act also applies where the child was abducted before the Act began to apply.
+Benefits or child support for periods before the Act began to apply may not be withheld on the basis of the Act.

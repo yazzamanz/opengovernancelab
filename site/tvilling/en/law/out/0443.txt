@@ -1,0 +1,188 @@
+@@ 0 heading
+Purpose and definitions
+@@ 1 heading
+Contractual pension – new scheme
+@@ 2 heading
+Compensation supplement to pension under chapter 2
+@@ 3 heading
+(Repealed by Act of 21 June 2019 no. 25.)
+@@ 4 heading
+Administration and case processing
+@@ 5 § 1
+# Purpose
+This Act sets out the conditions for state grants to employees who draw a contractual pension in the private sector under an agreement between nationwide organisations of employers and employees or between businesses and nationwide organisations of employees.
+Agreements as mentioned must cover all employees in the individual business to which the agreement applies, with the exception of employees who by statute or collective agreement have a lower age limit than 62 years. Articles of association under § 19 may give a more detailed definition of "business" and provide that specified groups of employees shall be excluded from, or included in, the scope of the contractual pension.
+@@ 6 § 2
+# Definitions
+"Employee" means any person who works in the service of another for pay or other remuneration.
+"The basic amount" means the National Insurance basic amount, see the National Insurance Act § 1-4.
+"Income" means pensionable income under the National Insurance Act § 3-15.
+@@ 7 § 3
+# To whom the chapter applies
+The rules in this chapter apply to state grants to employees born in 1944 or later who are granted a contractual pension with effect from 1 January 2011 at the earliest.
+@@ 8 § 4
+# Conditions for entitlement to state grants
+Employees may be given state grants for a contractual pension only if they
+a. at the time of drawing the pension have an income which, converted to annual income, exceeds the current basic amount, and had an income above the average basic amount in the preceding year,
+b. at the time of drawing the pension are genuine employees in a business that is covered by an agreement as mentioned in § 1, and
+c. on reaching the age of 62 had been employees for at least 7 of the last 9 years in one or more businesses that were covered by an agreement as mentioned in § 1.
+When the provision in the first paragraph letter c is applied, the figure "7" shall be replaced by the figure "3" and the figure "9" shall be replaced by the figure "5" for employees born in the years 1944 to 1951. For employees born in the years 1952 to 1954, both figures are increased by one year for each year they were born after 1951.
+Articles of association under § 19 may supplement and specify the requirements in the first and second paragraphs of being an employee in a business that is covered by an agreement as mentioned in § 1, and additions to or relaxations of these requirements may be included.
+@@ 9 § 5
+# Requirements for the design of the contractual pension
+State grants for a contractual pension may be provided when the following conditions are met:
+a. It must be possible to draw the contractual pension at the earliest on reaching the age of 62.
+b. If drawn before the age of 70 is reached, the contractual pension must be drawn together with a retirement pension from the National Insurance scheme.
+c. The pension must be given as an ungraded, lifelong benefit without being means-tested against income from work.
+d. The pension must be calculated in accordance with the provisions in §§ 6 and 7.
+@@ 10 § 6
+# The basis for calculating the contractual pension
+The basis for the contractual pension shall be the sum of the person's income in the individual years with registered pensionable income in the National Insurance scheme, including amounts on which accrual is calculated under the National Insurance Act §§ 20-6, 20-7, 20-7 a and 20-8. For years before 2010 for which pension points have been credited for care work under the National Insurance Act § 3-16, the credited pension points are converted to income and included in the basis. For years before 2010 for which pension points have been credited on account of disability, the sum of earned and credited pension points under the National Insurance Act §§ 3-14 and 3-19 shall be converted to income and included in the basis.
+For employees who were born in 1948 or later and who in years before 1992 performed care work as mentioned in the National Insurance Act § 3-16 first paragraph letter a, the income counted for such years shall not be lower than four times the average basic amount for the year in question.
+The income in each individual year before 2010 shall be adjusted upwards in accordance with the ratio between the basic amount as at 1 January 2010 and the average basic amount in the year of accrual. Upward adjustment in 2010 takes place in accordance with the change in the basic amount. For upward adjustment in 2011 and later, the rules in the fourth paragraph apply.
+The income in 2010 and later years shall be adjusted upwards by the wage growth from the year of accrual up to and including the time when the last adjustment of National Insurance pensions took place. The adjustment factor under the National Insurance Act § 20-18 first paragraph is to be used.
+When the basis under the first paragraph is determined, the income counted for each individual year is not to be higher than 7.1 times the average basic amount in the year of accrual. The last year included in the basis shall be the calendar year in which he or she reached the age of 61.
+@@ 11 § 7
+# Calculation of the pension
+The annual contractual pension shall amount to 0.314 per cent of the basis under § 6. The pension amount is adjusted by means of a life expectancy ratio for each birth cohort on the basis of the age at which the contractual pension is drawn. The ratios determined pursuant to the National Insurance Act § 19-7 are to be used. For employees born in 1963 or later, the Directorate of Labour and Welfare determines ratios on the basis of the principles that follow from the National Insurance Act § 19-7. If the pension is drawn after the age of 70 is reached, the ratio at the age of 70 is to be used.
+For employees born in the years 1944 to 1947, the annual contractual pension shall amount to 10, 20, 40 and 60 per cent respectively of the pension amount under the first paragraph.
+If the contractual pension is drawn before the age of 67 is reached, a fixed supplement in kroner shall be given for each month up to and including the calendar month in which the employee reaches the age of 67. The lifelong part of the contractual pension shall be reduced when the pension is drawn, so that the total present value of the pension is not affected by the supplement in kroner. If the pension amount under the first and second paragraphs is not sufficient for this reduction to be made, the supplement in kroner is not granted.
+Adjustment of contractual pensions in payment takes place annually with effect from 1 May. The pension, except the fixed supplement under the third paragraph, is adjusted in accordance with the wage growth that applies to the National Insurance scheme, cf. the National Insurance Act § 20-18 first paragraph, and 0.75 per cent is then deducted. At the first time of adjustment after a pension is drawn in the months June to April, the deduction is reduced proportionately on the basis of when in this period the pension was drawn.
+@@ 12 § 8
+# Relationship to other benefits
+Pension under this chapter is not provided to persons who after reaching the age of 62 have received disability benefit from the National Insurance scheme. For persons born in the years 1944 to 1948, receipt of disability pension before 1 January 2011 is disregarded in this connection.
+Periods in which disability benefit has not been paid out, but the person has been entitled to have the disability benefit restored under the rules in the National Insurance Act § 12-10 third paragraph, are not regarded as periods of receipt of disability benefit as mentioned in the first paragraph. Payment of disability benefit after reaching the age of 62 as a result of a final settlement for periods before reaching the age of 62 is not regarded as receipt of disability benefit as mentioned in the first paragraph.
+Persons who are entitled to, but have not received, disability benefit after reaching the age of 62 are entitled to a pension under this chapter if, at the latest when the pension is drawn, they renounce the disability benefit with effect from reaching the age of 62.
+The provision in the first paragraph first sentence applies correspondingly to persons who have received a state or municipal contractual pension or a pension from corresponding contractual or statutory schemes as specified in the articles of association under § 19.
+@@ 13 § 9
+# Compensation supplement
+A compensation supplement to the contractual pension under chapter 2 is provided to employees born in the years 1944 to 1962. The compensation supplement must be drawn together with the pension.
+@@ 14 § 10
+# Reference amount
+The compensation supplement is determined on the basis of a reference amount for 2010. The reference amount shall be set at 10,000 kroner for employees born in 1948, but is increased by 400 kroner for each birth cohort born in the years 1949 to 1953. For employees born in the years 1954 to 1962, the reference amount is reduced for each birth cohort by 10 per cent of the reference amount for the 1953 cohort.
+The reference amounts for 2010 for employees born in the years 1944 to 1947 shall be 840, 1,760, 3,680 and 5,760 kroner respectively.
+The reference amounts are adjusted on 1 May each year, for the first time on 1 May 2011, in accordance with the wage growth from the preceding year. The adjustment factor under the National Insurance Act § 20-18 first paragraph is to be used.
+@@ 15 § 11
+# Determination of the compensation supplement
+The compensation supplement to the individual employee shall correspond to the reference amount under § 10, divided by special ratios. If the pension is drawn after the age of 70 is reached, the ratio at the age of 70 is to be used. The compensation supplement may not exceed half of the lifelong part of the pension amount under § 7 at the time of drawing the pension.
+If the contractual pension is drawn in the months June to April, the compensation supplement is provided on the basis of the reference amount at the last adjustment. At the first time of adjustment after the pension is drawn, the compensation supplement is increased by a proportionate share of the wage growth from the previous time of adjustment on the basis of when in the said period the pension was drawn. Otherwise the compensation supplement is not subject to adjustment.
+The ratios under the first paragraph are determined in the year in which a birth cohort reaches the age of 61 and shall be the same for women and men. The ratios are determined for each birth cohort on the basis of the time at which the contractual pension is drawn and life expectancy and with regard to the principles in the National Insurance Act § 19-7, but in such a way that the ratios are normalised to 1 at the age of 62 for each individual birth cohort.
+@@ 16 § 17
+# Authority to decide, etc.
+The question of whether an employee meets the conditions in § 4 and § 8 fourth paragraph, with any supplements in the articles of association under § 19, is decided by an administrative body established by the parties to the agreement under § 18. The body's decisions may be appealed to the body's board or to such body as the board decides. The articles of association under § 19 give rules on the time limit for appeals, etc.
+The Labour and Welfare Administration decides questions concerning the right to a pension and compensation supplement other than those mentioned in the first paragraph, including the calculation of the benefits. The decisions may be appealed to a superior body within the Administration under the rules in the National Insurance Act § 21-12, and then appealed to the National Insurance Court under the rules in the Act of 16 December 1966 no. 9 on appeals to the National Insurance Court.
+The Labour and Welfare Administration carries out payment of pensions and compensation supplements and the preparation of statistics, etc. The Administration shall also pay any agreed supplements to the contractual pension, provided that a supplement to a pension under chapter 2 is given at the same percentage rate to all pensioners.
+The decisions under the first and second paragraphs may not be brought before the courts until the possibilities of complaint and appeal have been fully exhausted.
+The costs of the work of the Labour and Welfare Administration are borne by the state. The same applies to the costs of the National Insurance Court's work on the appeal cases.
+@@ 17 § 18
+# Administration – contractual questions and management of funds
+The parties to the various agreements on contractual pensions under chapter 2 shall establish a joint body with a joint board to deal with questions of whether an employee meets the conditions in § 4 and § 8 fourth paragraph, with any supplements in the articles of association under § 19. The body shall further collect premiums from the employers and manage funds paid in, including building up a fund in accordance with the rules in chapter 6. The joint body is a separate legal person and is liable only for its own obligations.
+The joint body shall have a registered or state-authorised auditor and an actuary. The auditor and the actuary shall have access to all information that is necessary for the performance of their work.
+The provisions in §§ 17 and 18 do not prevent the joint body from leaving tasks to others in accordance with provisions in the articles of association.
+The joint body has a duty to provide information that makes it possible to assess whether the conditions in the Act on contractual pensions for members of the Norwegian Public Service Pension Fund § 7 second paragraph, § 8 first paragraph letter a or § 9 fourth paragraph, or a corresponding scheme, are met.
+The joint body has a duty to provide information that makes it possible to assess whether the conditions for a contractual pension for members of a municipal pension scheme born in 1963 or later are met.
+@@ 18 § 19
+# Articles of association
+The parties to the various agreements on contractual pensions under chapter 2 shall establish articles of association that are common to all agreements on contractual pensions. Amendments to the articles of association are decided by the board of the administrative body mentioned in § 18 first paragraph. The articles of association and amendments to the articles of association must be approved by the Ministry. If the articles of association or amendments to the articles of association are in accordance with this Act, approval may not be refused.
+@@ 19 § 20
+# Premium from employers
+Employers who are covered by an agreement as mentioned in § 1 shall pay a premium to cover the part of the costs of contractual pensions under chapter 2 that is not covered by the state's grant under § 23.
+@@ 20 § 21
+# Premium to cover pension costs under chapter 2
+Agreements on pensions under chapter 2 shall have joint financing. The employers shall pay a premium for employees in the business at a premium rate that is common to such agreements and that is set by the board of the administrative body mentioned in § 18 as a percentage of the wage payments. A premium shall be paid only on the part of an employee's annual pay that lies between 1 and 7.1 times the average basic amount in the year in question. No premium shall be paid on wage payments to employees after the calendar year in which they reached the age of 61. Articles of association may provide that other remuneration shall be treated as equivalent to pay in the calculation of the premium.
+The premium must be set so that it is sufficient to cover current costs and also to provide a basis for building up a pension fund. The pension fund shall, together with the employers' acknowledged duty to continue paying premiums after any termination of the agreements, provide sufficient security for covering the employers' expected future obligations. Expected future obligations are pension payments under the rules in this Act to employees who have been granted, or who meet the conditions for, a contractual pension.
+The board for contractual pensions decides how the assets of the fund are to be invested.
+@@ 21 § 23
+# State grants
+The state's grant for pensions under the rules in chapter 2 shall amount to 1/3 of the pension.
+Compensation supplements under chapter 3 are covered in full by the state and are paid to the recipients of contractual pensions together with the state grant under the first paragraph.
+@@ 22 § 24
+# Supervision
+The Ministry issues regulations on supervision of the joint body mentioned in § 18 and of the performance of the tasks under this Act, including the management of funds paid in under §§ 20 to 22 and the building up of funds, etc. under the provisions in the said sections.
+@@ 23 § 25
+# Effective date of the contractual pension
+The contractual pension and compensation supplement are provided at the earliest from and including the month after the month in which the claim for the benefits was made.
+@@ 24 § 26
+# Payment of contractual pensions abroad
+Pensions under chapter 2 and compensation supplements under chapter 3 are paid abroad without restrictions.
+@@ 25 § 27
+# Recovery of incorrect payments, etc.
+In the recovery of incorrectly paid contractual pension or compensation supplement under this Act, the rules in the National Insurance Act § 22-15 apply correspondingly. When the said section is applied, an employer who provides information of significance for the right to a contractual pension shall be regarded as acting on behalf of the employee.
+In recovery under the first paragraph, the amount overpaid may be covered by deductions from current contractual pension and from current retirement pension from the National Insurance scheme.
+@@ 26 § 28
+# Basis for enforcement by execution lien
+Decisions on payment of premiums under §§ 20 to 22 are a basis for enforcement by execution lien.
+@@ 27 § 29
+# Duty of confidentiality
+Any person who performs services or work for a body as mentioned in § 18 has a duty of confidentiality under the Labour and Welfare Administration Act § 7 first paragraph.
+The duty of confidentiality under the first paragraph and the duty of confidentiality of the Labour and Welfare Administration under the Labour and Welfare Administration Act § 7 do not prevent the exchange of information between the Labour and Welfare Administration and a body as mentioned in § 18 to the extent that this is necessary to further tasks under this Act. Such a body may, among other things, be given access to information from the Register of Employers and Employees.
+@@ 28 § 30
+# Regulations
+The Ministry issues regulations to supplement the Act, including regulations on
+a. determination of the basis for the contractual pension under § 6, including rules on the time from which income in the year in which the employee reaches the age of 61 shall be included in the basis and on the inclusion of income for years before 1992 with care of small children
+b. determination of the supplement in kroner and the adjustment amount under § 7 when the contractual pension is drawn before the age of 67 is reached
+c. determination of ratios under § 11.
+@@ 29 § 31
+# Commencement and transitional provisions
+The Act enters into force immediately.
+Ratios as specified in § 7 first paragraph and § 11 first paragraph for the birth cohorts 1944 to 1949 are determined in 2010 with regard to the provisions in the National Insurance Act § 19-7 as it will read from 1 January 2011.
+The Act of 23 December 1988 no. 110 on state grants to contractual pension schemes is repealed on 1 January 2011.
+The amendments to the Act of 5 June 2009 no. 32 on amendments to the National Insurance Act enter into force immediately.
+The amendments to the Taxation Act §§ 5-15 and 17-1 enter into force immediately with effect from and including the income year 2010.
+The amendments to the National Insurance Act § 3-19 and the Taxation Act § 2-30 enter into force on 1 January 2011.
+@@ 30 § 1
+# Purpose
+The Act shall contribute to good and efficient access to public geographic information (spatial data) for public and private purposes.
+@@ 31 § 2
+# Scope
+The Act applies to enterprises in the realm, including Jan Mayen. The King may issue regulations on the application of the Act to enterprises in Svalbard and in the Norwegian dependencies.
+The Act applies to specified spatial data in electronic form and associated spatial data services that concern Norwegian land territory, including Svalbard and Jan Mayen, the Norwegian dependencies, Norwegian territorial waters, the Norwegian continental shelf and sea areas established under the Act of 17 December 1976 no. 91 on the Economic Zone of Norway §§ 1 and 5. The Ministry may by regulations give further provisions on which spatial data and spatial data services are covered, including on the material and geographic delimitation of the data.
+@@ 32 § 3
+# National spatial data coordinator
+A national spatial data coordinator shall coordinate the work on the country's infrastructure for geographic information, including the sharing of specified spatial data between participating enterprises. The Ministry may by regulations give further provisions on the tasks and organisation of the national spatial data coordinator.
+@@ 33 § 4
+# Participating enterprises
+The following enterprises shall, in so far as they produce, use or manage specified spatial data, participate in the infrastructure for geographic information under this Act:
+a. state, municipal and county authority bodies
+b. other administrative bodies and public advisory bodies
+c. other legal persons that perform public administrative tasks in accordance with statute.
+The Ministry may by regulations give further rules on participating enterprises, including deciding that other enterprises that perform administrative tasks, or have spatial data or spatial data services that can improve society's access to geographic information, shall be covered by the provisions in this Act.
+@@ 34 § 5
+# Public spatial data services
+Participating enterprises shall, for specified spatial data, establish and operate a common network of public discovery services, view services, download services, transformation services and invocation services.
+Participating enterprises may by agreement leave it to others to establish and operate the services on their behalf.
+The discovery services shall be available to the public free of charge.
+Access to spatial data from public spatial data services applies subject to the limitations that follow from provisions laid down in or pursuant to statute.
+The Ministry may by regulations give further provisions on public spatial data services, including on access to the services and payment for use of the services.
+@@ 35 § 6
+# Sharing of spatial data
+Participating enterprises shall carry out necessary measures to share specified spatial data through a common infrastructure for geographic information. The measures shall make it possible for participating enterprises to gain access to, exchange and use spatial data sets and spatial data services.
+The Ministry may by regulations give further provisions on the sharing of specified spatial data, and the organisation and regulation of the cooperation on the sharing of spatial data, including on payment between participating enterprises, monitoring of the geographic infrastructure and reporting on the implementation of the Act.
+@@ 36 § 7
+# International data sharing
+The national spatial data coordinator may enter into agreements with public authorities from other EEA states and EU and EEA institutions on the sharing of specified spatial data and associated services. Corresponding agreements may be entered into with bodies established by international agreements to which Norway is a party.
+The Ministry may by regulations give further provisions on the sharing of spatial data with international institutions and enterprises in other countries.
+@@ 37 § 8
+# Harmonisation, interoperability and documentation of data and services (metadata)
+Participating enterprises shall make specified spatial data and associated public spatial data services available in harmonised form so that data and services can interoperate.
+Participating enterprises shall produce associated documentation (metadata) and keep this up to date.
+The Ministry may by regulations give further rules on harmonisation, interoperability and documentation of data and services (metadata).
+@@ 38 § 9
+# Relationship to the Public Administration Act
+The Public Administration Act applies as far as appropriate to activities under this Act.
+The Ministry may by regulations give further rules on case processing and appeals, including on decisions that may be appealed even if they are not regarded as individual decisions.
+@@ 39 § 10
+# Commencement and transitional provisions
+The Act enters into force from the time the King decides.
+The Ministry may give further transitional provisions.
+@@ 40 § 11
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts: – – –
+@@ 41 § kapII
+# II
+The Act enters into force from the time the King decides.
+New § 19-9 a is given effect for persons who draw a retirement pension from 1 January 2011 at the earliest.
+Disability pension from the National Insurance scheme is converted to disability benefit under the new rules with effect from the date the Act enters into force. This also applies where disability pension is granted at a later time, but with an effective date before the Act enters into force.
+The Ministry issues regulations on
+a. conversion of disability pension to disability benefit and
+b. determination of pension points and pension accrual for the income year before the Act enters into force.

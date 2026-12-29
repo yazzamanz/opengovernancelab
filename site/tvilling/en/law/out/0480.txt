@@ -1,0 +1,309 @@
+@@ 0 heading
+I. Introduction.
+@@ 1 heading
+II. Service of judicial and extrajudicial documents.
+@@ 2 heading
+III. Taking of evidence.
+@@ 3 heading
+IV. Legal aid for persons without means, imprisonment for debt and security for costs.
+@@ 4 § art-1
+# Art 1
+(a) This Convention applies only to civil and commercial matters, including non-contentious matters.
+(b) In this Convention the words "the territory of one (or of the other) High Contracting Party" shall be interpreted as including the territory which at any time belongs to such High Contracting Party as the Convention then applies to.
+@@ 5 § art-2
+# Art 2
+When judicial or extrajudicial documents drawn up in the territory of one of the High Contracting Parties are requested to be served on persons, firms, companies, associations or other corporations in the territory of the other High Contracting Party, such documents may be served on the recipient, regardless of his nationality, in the manner dealt with in Article 3.
+@@ 6 § art-3
+# Art 3
+(a) A diplomatic or consular officer of the High Contracting Party from whose territory the documents to be served emanate shall address a written request for service to the competent authority of the country where the documents are to be served, requesting that authority to cause the documents to be served. The request shall be sent by the said diplomatic or consular officer to the authority concerned.
+(b) The request for service shall be drawn up in the language of the country where service is to be effected. The request for service shall describe the parties and state their full names, describe the recipient and state his full name and address and the nature of the document to be served, and shall have enclosed, in duplicate, the documents to be served.
+(c) The document to be served shall either be drawn up in the language of the country where it is to be served, or be accompanied by a translation into that language. The correctness of the translation shall be certified by a diplomatic or consular officer of the High Contracting Party from whose territory the documents emanate or by a sworn translator in one of the two countries concerned.
+(d) The request for service shall be addressed and sent: In Norway to the district or city court in the jurisdiction where service is to be effected. In England to "the Senior Master of the Supreme Court of Judicature". If the authority to which a request for service has been sent is not competent to effect the service, that authority shall of its own motion forward the document to the competent authority in the same state.
+(e) Service shall be effected by the competent authority of the country where the document is to be served. The document is served in the manner prescribed in that country for the service of similar documents, unless the request for service expresses the wish for a special manner of service. In that case this manner of service shall be followed in so far as it is not incompatible with the law of the country.
+(f) When a request for service has been made in accordance with the foregoing provisions of this Article, it shall not be possible to refuse execution unless (1) the authenticity of the request for service has not been established or (2) the High Contracting Party in whose territory it is to be effected considers that effecting the service would infringe its sovereignty or security.
+(g) The authority which effects the service shall issue a certificate of the service or of the reason which has prevented it. The certificate shall give information on the manner in which and the day on which the service or the attempted service took place, and shall be sent to the diplomatic or consular officer who made the request for service. The certificate of service or attempted service shall be entered on one of the copies or attached to it.
+@@ 7 § art-4
+# Art 4
+(a) The provisions of Articles 2 and 3 shall not prevent judicial or extrajudicial documents issued in the territory of one High Contracting Party from being served in the territory of the other High Contracting Party, without application to or intervention by the authorities of that country, in one of the following ways:
+1. Service by a diplomatic or consular representative of the High Contracting Party from whose territory the document emanates,
+2. Service by a representative appointed for that purpose either by the judicial authority requesting service of the document, or by the party at whose request the document was issued;
+3. Through the post;
+4. Any other manner of service which at the time of service is recognised by the law of the country from which the document emanates.
+(b) It is understood that the validity and effect of such service shall be determined by the courts of the High Contracting Parties in accordance with the law of their own country.
+(c) The High Contracting Parties agree that it is in principle desirable that documents served in one of these ways are either drawn up in the language of the country where service is to be effected, or accompanied by a translation into that language – unless the recipient is a subject of the High Contracting Party from whose territory the document to be served emanates. As the respective laws of their countries contain no provisions prescribing translations in such cases, the High Contracting Parties nevertheless do not undertake any obligation in this respect.
+@@ 8 § art-5
+# Art 5
+(a) When documents have been served in accordance with the provisions of Art. 3, the High Contracting Party whose diplomatic or consular officer made the request for service shall reimburse the other High Contracting Party for the fees and expenses which, under the law of the country where service is effected, are to be paid to the persons employed to effect service, and the fees and expenses incurred because service was effected in a special manner. These fees and expenses shall not be higher than those usually applicable in that country.
+(b) Reimbursement of these fees and expenses shall be claimed by the competent authority which effected the service from the diplomatic or consular officer who made the request, when it sends the certificate dealt with in Article 3 (g).
+(c) Except as provided above, one High Contracting Party shall not pay the other any charge whatsoever in connection with the service of documents.
+@@ 9 § art-6
+# Art 6
+When a judicial authority in the territory of one of the High Contracting Parties requests that evidence be taken in the territory of the other High Contracting Party, such evidence may be taken in the manner described in Article 7. The taking of evidence includes the production, identification and examination of documents.
+@@ 10 § art-7
+# Art 7
+(a) The judicial authority which wishes the evidence to be taken may, in accordance with the provisions of its own law, apply by letter of request to the competent authority of the country where the evidence is to be taken, and request that authority to take the evidence.
+(b) The letter of request shall be drawn up in the language of the country where the evidence is to be taken or be accompanied by a translation into that language. The correctness of the translation shall be certified by a diplomatic or consular officer of the High Contracting Party whose judicial authority makes the request, or by a sworn translator in one of the two countries concerned. The letter of request shall state the nature of the case in which the evidence is wanted, the full names of the parties and a description of the witnesses together with their full names and addresses. It shall likewise either be accompanied by a list of the questions to be put to the witness or witnesses, and a translation whose correctness is certified in the manner stated above, or contain precise instructions or information concerning the matters on which evidence is requested, or instead contain a request to the competent authority to allow the questions which the parties or their representatives wish to put to be asked orally.
+(c) Letters of request shall be transmitted: In Norway, by a British diplomatic or consular officer, to the district or city court in the jurisdiction where the evidence is to be taken. In England by a Norwegian diplomatic or consular officer to "the Senior Master of the Supreme Court of Judicature". In the event that the authority to which the letter of request has been transmitted is not competent to execute it, that authority shall, without any further request, forward the letter of request to the competent authority of its own country.
+(d) The competent authority to which the letter of request has been transmitted or forwarded shall give effect to it and take the evidence requested, using the same means of compulsion and the same procedure as are used in the execution of a request emanating from the authorities of its own country. If a wish has been expressed in the letter of request that a special procedure be followed, that procedure shall nevertheless in that case be used in so far as it may be compatible with the law of the country where the evidence is to be taken.
+(e) The diplomatic or consular officer through whom the letter of request has been transmitted shall – if he so wishes – be informed of the day and place of the proceedings, so that he can inform the interested party or parties, who shall have the right to be present in person or to be represented if they so wish.
+(f) Execution of the letter of request may be refused only:
+1. If the authenticity of the letter of request has not been established.
+2. If the execution of the letter of request concerned does not fall within the powers of the judiciary in the country where the evidence is to be taken.
+3. If the High Contracting Party in whose territory the evidence is to be taken considers that it would infringe its sovereignty or security.
+(g) In every case where the letter of request is not executed by the authority to which it is addressed, that authority shall immediately inform the diplomatic or consular officer through whom it was transmitted, stating the grounds on which execution of the letter of request has been refused or naming the judicial authority to which it has been forwarded.
+@@ 11 § art-8
+# Art 8
+(a) The provisions of Articles 6 or 7 do not prevent evidence wanted by a judicial authority in the territory of one High Contracting Party from being taken in the territory of the other, without application to or intervention by the authorities of the country where the testimony is taken, by a person who is qualified to do so under the law of the country whose court has requested the evidence. The said person may be a diplomatic or consular officer of the High Contracting Party whose court wants the testimony, or any other suitable person appointed directly for the occasion.
+(b) It is understood that where the form of taking evidence dealt with in the preceding paragraph is used, it must take place entirely voluntarily and no compulsory measures of any kind may be used, and that it shall likewise be for the respective courts of the High Contracting Parties, in accordance with the law of their own country, to decide whether evidence taken in this way may be admitted.
+@@ 12 § art-9
+# Art 9
+The fact that an attempt to take evidence in the manner dealt with in Article 8 has failed because a witness has refused to appear, give testimony or produce documents does not prevent a request from subsequently being made in accordance with Article 7.
+@@ 13 § art-10
+# Art 10
+(a) When evidence is taken in the manner dealt with in Article 7, the High Contracting Party whose judicial authority made the letter of request shall reimburse the other High Contracting Party for the expenses which the latter's competent authority has incurred in executing the request for fees and expenses of witnesses, experts, interpreters or translators, costs of bringing before the court witnesses who have not appeared voluntarily, and fees and expenses of persons who have been appointed by the authority concerned to act in cases where the law of their own country allows this to be done, as well as fees and expenses incurred because a special procedure has been requested and followed. The expenses shall be the same as are usual for similar cases in the country where the evidence was taken.
+(b) A claim for reimbursement of these expenses shall be made by the competent authority which has executed the letter of request, when the documents in the case are returned, to the diplomatic or consular officer who transmitted the documents.
+(c) Except as provided above, one High Contracting Party shall not pay the other any charge whatsoever in connection with the taking of evidence.
+@@ 14 § art-11
+# Art 11
+The subjects of one High Contracting Party shall in the territory of the other High Contracting Party enjoy completely the same treatment as the latter Party's own subjects as regards free legal aid for the poor and imprisonment for debt; and provided that they reside within one of these territories, they shall not be obliged to give security for legal costs in any case where the other High Contracting Party's own subjects would not be obliged to do so.
+@@ 15 heading
+I. Marriage.
+@@ 16 heading
+II. Adoption.
+@@ 17 heading
+III. Guardianship.
+@@ 18 heading
+IV. General provisions.
+@@ 19 § art-1
+# Art 1
+If a national of a contracting state applies to the authorities of one of the other states for verification of compliance with the conditions for marriage or for publication of banns, his right to contract a marriage shall be examined under the law of that state, provided that one of the parties to the intended marriage is resident there, and otherwise under the law of the state of which he is a national. The latter law shall nevertheless always be applied if the applicant concerned so requires. If the right to contract a marriage is to be examined under the law of the country of nationality, the authority concerned may require that the right be proved by a marriage certificate issued by the authorities of the country of nationality.
+If, on verification of compliance with the conditions for marriage in a contracting state, consent to the marriage from parents or a guardian is not required under the law of that state, account shall be taken, for a person who is resident in another contracting state, of requirements for such consent under the law of the country of residence.
+The verification and the publication of banns are otherwise governed by the law of the state to which the authority concerned belongs.
+@@ 20 § art-2
+# Art 2
+If verification of compliance with the conditions for marriage or publication of banns has taken place before an authority of a contracting state, the marriage may, as long as the verification or the publication of banns is valid, be solemnised by an authority of another contracting state without new verification or publication of banns. This applies regardless of whether the parties to the intended marriage are nationals of a contracting state.
+The solemnisation of the marriage is otherwise governed by the law of the state to which the solemnising authority belongs.
+@@ 21 § art-3
+# Art 3
+The property relations between spouses who are, and when they contracted the marriage were, nationals of a contracting state shall be determined under the law of the one of the states where the spouses settled when they contracted the marriage.
+If both spouses have later settled in another contracting state and have been resident there for at least two years, the law of that state shall apply instead. If both spouses have previously been resident there during the marriage, or if both spouses are nationals of that state, the law of that state shall apply as soon as they have taken up residence there.
+@@ 22 § art-3a
+# Art 3a
+Spouses dealt with in Article 3 may agree that the law of a contracting state where one of them is resident or is a national when the agreement is entered into shall be applied to their property relations. Such an agreement on choice of law may also be entered into before the marriage.
+If one or both of the spouses have during the marriage taken up residence in another contracting state, the spouses may also agree that the law of the contracting state where they were both last resident at the same time shall be applied.
+@@ 23 § art-3b
+# Art 3b
+A spouse's right to dispose of real property, of what is equated with real property, or of a dwelling shall always be determined under the law of the contracting state where it is situated.
+@@ 24 § art-3c
+# Art 3c
+A change of the law applied to the spouses' property relations has no bearing on the legal effects of legal transactions made before the change.
+The validity of the provisions of a marriage settlement is nevertheless determined under the law of the contracting state which is to be applied to the spouses' property relations when the question arises.
+@@ 25 § art-4
+# Art 4
+An agreement on choice of law or a marriage settlement between spouses as dealt with in Articles 3 and 3 a shall be regarded as valid as to form in each of the contracting states if, when it was entered into, it met the requirements as to form of
+1. the law which under Article 3 or 3 a applied to the spouses' property relations or
+2. the law of a contracting state of which the spouses or one of them were nationals.
+If the law has no requirements as to form for agreements on choice of law, the validity of such an agreement is determined under the requirements as to form for marriage settlements.
+Each of the states may make the validity of an agreement on choice of law or a marriage settlement in relation to a third party conditional on its being registered under the rules of that state.
+@@ 26 § art-4a
+# Art 4a
+If spouses as dealt with in Article 3 have later taken up residence in a state which is not a contracting state, the provisions of the Convention on the spouses' property relations do not apply.
+@@ 27 § art-5
+# Art 5
+Claims for dissolution of the community of property between spouses as mentioned in Article 4 are decided in the state where both spouses are resident. If they live in different states, the decision is made in the state where the person against whom the claim is directed is resident, or, if he is resident in Finland, in the state whose law under Article 3 governs the spouses' property relations.
+@@ 28 § art-6
+# Art 6
+Articles 3-5 do not concern marriages whose legal effects under the law of any of the states concerned are to be determined under the older marriage legislation.
+@@ 29 § art-7
+# Art 7
+Claims for separation or divorce between spouses who are nationals of and resident in a contracting state are decided in the state where
+1. the spouses are resident,
+2. the spouses were last resident at the same time and one of them is still resident,
+3. the spouses are nationals,
+4. the defendant is resident,
+5. where one of the spouses, in the case of a joint claim, is resident,
+6. the claimant is resident and where he has been resident for at least one year immediately before the claim was filed, or
+7. the claimant is a national and is resident, provided that the claimant has been resident there for at least six months immediately before the claim was filed.
+Claims for divorce on the ground of separation may also be decided in the state where the separation was granted.
+@@ 30 § art-8
+# Art 8
+In connection with a claim for separation or divorce, the same or another authority may also make a decision on temporary discontinuation of cohabitation and division of the property. Questions of parental responsibility, where the child shall live permanently and contact may also be decided provided
+1. that the child is the spouses' joint child, and
+2. that the child is resident in the state where the claim for separation or divorce is dealt with.
+If the child is not resident in the state where the claim for separation or divorce is dealt with, questions of parental responsibility, where the child shall live permanently and contact may be dealt with there only if
+1. the child is resident in a contracting state,
+2. the child is the spouses' joint child and at least one of the spouses has parental responsibility for the child,
+3. the spouses have accepted that the question is dealt with in the state where the claim for separation or divorce is brought, and
+4. it is in the best interests of the child that the question is dealt with in that state.
+In cases concerning parental responsibility, where the child shall live permanently and contact, the jurisdiction under the first and second paragraphs shall be exercised in accordance with the Hague Convention of 25 October 1980 on the Civil Aspects of International Child Abduction. Particular account shall be taken of Articles 3 and 16 of that Convention.
+@@ 31 § art-8a
+# Art 8a
+If a question under Article 7 or 8 is brought before competent authorities in different contracting states, between the same parties, the authority where the claim was brought last shall of its own motion dismiss the claim in favour of the authority where the claim was brought first.
+A question of separation and a question of divorce shall, in the application of the first paragraph, be regarded as being the same question.
+@@ 32 § art-9
+# Art 9
+When dealing with questions under Articles 7 and 8 the state shall apply the law in force there. Questions of division of the property shall nevertheless always be decided by the law which under Article 3 is to be applied to the spouses' property relations.
+Separation obtained in one of the states gives the same right to divorce in the other states as if it had been obtained there.
+In a contracting state where there are no rules on separation, but where divorce is in certain cases conditional on a prior period of reflection, spouses who have been separated in another contracting state, and who have subsequently lived apart for a period corresponding to the period of reflection, and have not resumed cohabitation, have the right to be divorced without a prior period of reflection.
+@@ 33 § art-10
+# Art 10
+If separation has been obtained between spouses whose property relations are determined under the law of a contracting state which has no rules on separation, property which a spouse acquires after the separation shall be his separate property and liability for debts shall be calculated according to the circumstances at the time of the separation. Otherwise the rules of that state on division of the estate after divorce apply correspondingly.
+If a spouse has died after obtaining a separation which still subsisted, the separation shall be equated with divorce as regards the surviving spouse's right to inherit from the deceased under the law or a will, when the law of a contracting state which has no rules on separation is to be applied.
+@@ 34 § art-11
+# Art 11
+If a national of one of the contracting states who is resident in one of them wishes to adopt someone who is a national of one of the states, permission shall be applied for in the state where the adopter is resident.
+@@ 35 § art-12
+# Art 12
+In deciding the application, the law in force there is applied in each state. If the person to be adopted has not reached the age of 18, and if he is resident in the state of which he is a national, the application must nevertheless not be granted in another state unless the child welfare authority concerned in the country of nationality has had the opportunity to express its opinion.
+@@ 36 § art-13
+# Art 13
+Questions of dissolution of an adoptive relationship which exists between nationals of the contracting states, and which was established in one of them, are decided in the state where the adopter is resident, or, if he is not resident in any of the contracting states, in the state where the adopted person is resident.
+In making the decision, the law in force there is applied in each state.
+@@ 37 § art-14
+# Art 14
+Guardianship of a minor who is a national of one of the contracting states and is resident in one of the others comes under the authorities of the latter state, unless guardianship is already exercised in one of the other states by a statutory or appointed guardian.
+The same applies to declaration of legal incapacity and guardianship of a person declared legally incapable.
+@@ 38 § art-15
+# Art 15
+A temporary guardian may be appointed and other temporary measures taken in each of the states.
+@@ 39 § art-16
+# Art 16
+The decisions dealt with in Articles 14 and 15 are made in each state under the law in force there.
+@@ 40 § art-17
+# Art 17
+The legal effects of the incapacity in respect of property law and the guardian's power of disposal are determined under the law of the state where the guardianship is exercised.
+This provision does not apply to the capacity to incur obligations under a bill of exchange or cheque.
+@@ 41 § art-18
+# Art 18
+A guardianship may, after negotiation between the ministries concerned, be transferred to one of the other states if the person under guardianship has settled there, or if it is found appropriate for other reasons.
+@@ 42 § art-19
+# Art 19
+Questions of revocation of a declaration of legal incapacity made in one of the contracting states shall, when the person declared legally incapable is a national of one of them, be decided in the state where the guardianship is exercised.
+In making the decision, the law in force there is applied in each state.
+@@ 43 § art-20
+# Art 20
+If a national of one of the contracting states is declared legally incapable in one of the others, or if the declaration of legal incapacity is revoked, notification shall be sent without delay to the ministry concerned in the state of which he is a national.
+@@ 44 § art-21
+# Art 21
+The provisions of Articles 17, 19 and 20 apply correspondingly when a national of one of the contracting states, who is resident in Denmark and has not already been declared legally incapable in one of the states, is placed under curatorship (lagvergemål) in Denmark.
+This guardianship does not prevent a declaration of legal incapacity in one of the other states where the person concerned settles.
+@@ 45 § art-22
+# Art 22
+Administrative decisions and final and binding judicial decisions which have been issued in one of the states in accordance with Articles 5, 7, 8, 11, 13, 14, 15, 19 or 21 shall be valid in the other states without separate confirmation and without review of the correctness of the decision or the competence of the authority. The same applies to final and binding judicial decisions which have been issued in one of the states and which concern the nullity or annulment of a marriage between nationals of a contracting state.
+@@ 46 § art-23
+# Art 23
+This Convention shall be ratified, and the ratifications shall be exchanged in Stockholm as soon as possible.
+The Convention enters into force on the 1st of January or the 1st of July following the exchange of the ratifications.
+Each of the states may, in relation to each of the others, denounce the Convention at six months' notice to expire on the following 1st of January or 1st of July.
+In witness whereof the respective plenipotentiaries have signed this Convention and affixed their seals to it.
+Done at Stockholm in one copy in each of the following languages: Norwegian, Danish, Finnish, Icelandic and Swedish, and as regards the Swedish language in two texts, one for Finland and one for Sweden, on the 6th of February 1931.
+@@ 47 heading
+Second chapter. On undertakings carried out in Norway.
+@@ 48 heading
+Third chapter. On undertakings carried out in Sweden.
+@@ 49 heading
+Fourth chapter. Passage and timber floating.
+@@ 50 heading
+Fifth chapter. Miscellaneous provisions on undertakings carried out in Norway or in Sweden.
+@@ 51 heading
+Sixth chapter. Commencement.
+@@ 52 § 1
+1. This Act covers, to the extent laid down in the following provisions, installations, works or other measures in watercourses in Norway or Sweden which are of such a nature that they cause a noticeable change in watercourses within the other realm with regard to depth, position, direction, water level or volume of water, or cause an obstacle to the passage of fish to the detriment of the fishery within that realm.
+2. This Act also covers passage and timber floating in watercourses which form the boundary between the realms, or which otherwise fall within the territory of both realms, or which discharge into such watercourses.
+3. In this Act, watercourses also means lakes and other bodies of water. Installations, works or measures dealt with in no. 1 are in this Act called undertakings.
+@@ 53 § 2
+1. Subject to compliance with the provisions of the Convention of 11 May 1929 and of this Act, an undertaking is subject to the Norwegian watercourse legislation in force at any time.
+2. For the carrying out of such an undertaking as is dealt with in § 6 no. 1 of this Act, permission from the King is nevertheless always required, if under the general rules of the watercourse legislation the undertaking could be carried out without a permit.
+@@ 54 § 3
+A permit for an undertaking may be granted regardless of whether the waterfall or the real property or the passage or timber floating interest on whose account the undertaking is intended to be carried out belongs in Norway or Sweden.
+@@ 55 § 4
+1. In deciding whether an undertaking may be carried out, account shall be taken of its effects both in Norway and in Sweden. As a rule, however, only a benefit to the waterfall or the real property or the passage or timber floating interest on whose account the undertaking is intended to be carried out is regarded as a benefit of the undertaking.
+2. In deciding whether an undertaking may be carried out without special authority, account is also taken of its effects in Sweden.
+@@ 56 § 5
+If the undertaking is intended to be carried out on account of a waterfall or other real property situated in Sweden, the provisions of the Convention of 11 May 1929 Art. 8 on charges and funds apply.
+@@ 57 § 6
+1. A permit for an undertaking may not be granted unless Sweden, in accordance with Art. 12 of the Convention between Norway and Sweden of 11 May 1929, has given its consent, if the undertaking can be assumed to cause inconvenience of any significance within Sweden to the use of a watercourse for passage or timber floating or to cause an obstacle to the passage of fish to the detriment of the fishery within Sweden, or if the undertaking can be assumed to bring about considerable disturbances there in the water conditions within a larger area.
+2. Sweden may attach to its consent conditions which concern the planning of the undertaking and the prevention or reduction of damage and inconvenience to public interests, and concerning the provision of security for the fulfilment of the conditions laid down for consent and of the obligations which may otherwise follow from the undertaking within Sweden.
+@@ 58 § 7
+1. An application for a permit for an undertaking shall, in addition to the information etc. otherwise required by Norwegian watercourse legislation, also be accompanied by the information etc. necessary for assessing the effects of the undertaking in Sweden.
+2. If the waterfall or the real property or the passage or timber floating interest on whose account the undertaking is intended to be carried out belongs in Sweden, the application shall be accompanied by a statement from the Swedish authority concerned that there is no objection from the Swedish side to the application being taken up for consideration. This provision does not apply if the Swedish state is the applicant.
+3. When an application has been received by the ministry concerned, a copy of the application with annexes, accompanied by the necessary information on the processing of the application in this realm, shall be sent to the Swedish authority concerned.
+@@ 59 § 9
+1. A permit for an undertaking shall contain both the conditions laid down by the authority concerned in Norway and the conditions which Sweden, pursuant to the Convention of 11 May 1929 Art. 13, may have set for its consent. The permit shall also contain a reservation that it does not apply in Sweden until the applicant has obtained from the Swedish authority concerned such a certificate as is dealt with in no. 3 of this section.
+2. When a final decision has been made, a copy of it shall be sent to the Swedish authority concerned at the same time as the decision is sent to the applicant.
+3. When a permit for an undertaking has been granted, the applicant shall, within 180 days after the permit has become final, obtain a certificate from the Swedish authority concerned that the permit has been issued in the manner prescribed in the Convention of 11 May 1929. If such a certificate is not requested within the said time, the undertaking may not be proceeded with without a new permit.
+@@ 60 § 10
+A charge payable to the state as a contribution to the costs of processing an application for a permit for an undertaking may, according to the circumstances, be reduced by the King below what may otherwise be laid down.
+@@ 61 § 11
+When an undertaking is carried out in Sweden, the King may, subject to compliance with the provisions of the Convention of 11 May 1929 and of this Act, for a waterfall, other real property or a passage or timber floating interest belonging in Norway, enforce the obligations and the rights which under Norwegian watercourse legislation would apply to these if the installation, the works or the measure were to be carried out in Norway. In this connection, account shall be taken solely of the effects of the undertaking in this realm and of interests within it.
+@@ 62 § 12
+An application for a permit to carry out an undertaking in Sweden on account of a waterfall, other real property or a passage or timber floating interest belonging in Norway shall, in so far as the Norwegian state is not the applicant, be accompanied by a statement from the Norwegian ministry concerned that there is no objection from the Norwegian side to the application being taken up for consideration. The application shall further, in addition to the information etc. required under Swedish law, also be accompanied by the information etc. which Norwegian law prescribes when submitting an application for installations, works or measures of a similar kind in Norway.
+@@ 63 § 13
+1. When the Swedish authority concerned, in accordance with the Convention of 11 May 1929 Art. 14 no. 3, has sent an application to the Norwegian authority concerned, the application shall undergo the same preparatory processing as would apply under Norwegian watercourse legislation if the installation, the works or the measure were to be carried out in Norway.
+2. The ministry concerned shall in addition, in the manner it finds suitable, inform the interested parties of the processing of the application in Sweden and in that connection obtain the necessary information on this from the Swedish authority concerned.
+@@ 64 § 14
+1. Questions of whether, under the Convention of 11 May 1929 Art. 12, Norwegian consent is needed for an undertaking carried out in Sweden, and of whether consent shall be granted and of the conditions for this, are decided by the King. If consent is necessary, the question shall be decided in accordance with the principles which apply to installations, works or measures of a similar kind under Norwegian watercourse legislation, but subject to compliance with the provisions of §§ 3 and 4 of this Act.
+2. Norway may attach to its consent conditions which concern the planning of the undertaking and the prevention or reduction of damage and inconvenience to public interests, and concerning the provision of security for the fulfilment of the conditions laid down for consent and of the obligations which may otherwise follow from the undertaking within the realm.
+@@ 65 § 15
+1. When a permit for an undertaking has been granted in Sweden, the applicant shall, within 180 days after the permit has become final, obtain a certificate from the Norwegian ministry concerned that the permit has been issued in the manner prescribed in the Convention of 11 May 1929. If such a certificate is not requested within the said time, the permit given is without validity in relation to Norwegian interests.
+2. If the waterfall or the real property or the passage or timber floating interest on whose account the permit for the undertaking has been granted belongs in Norway, a certificate may not be given until a decision has been made on what will be imposed on the applicant under the Convention of 11 May 1929 Art. 3 no. 2.
+3. When such a certificate exists, everyone is obliged, in return for compensation, to cede the necessary land and to tolerate the burdens on property and the damage or inconvenience caused by the undertaking, all in accordance with what applies under Norwegian watercourse legislation to installations, works or measures of a similar kind carried out in Norway.
+@@ 66 § 16
+The ministry concerned may decide that a permit to carry out an undertaking, and the provisions which may have been made by the King pursuant to § 11 of this Act, shall be registered as an encumbrance on the waterfalls or properties for which the permit or the provisions may entail obligations.
+@@ 67 § 17
+With regard to the opening, maintenance or use of watercourses as mentioned in § 1 no. 2 for passage or timber floating, Swedish inhabitants shall enjoy the same rights and be subject to the same obligations in Norway as Norwegian inhabitants.
+@@ 68 § 18
+1. A Swedish inhabitant who floats timber in Norway and is not represented through a Norwegian timber floating association is obliged to have an authorised representative resident in this realm who on his behalf answers before the courts and other authorities and receives notices in civil disputes and other matters relating to the timber floating. Before timber floating takes place, the authorised representative must have been notified to and approved by the district court in the district where the timber floating is to begin. If such notification is not given, the district court may, at the request of an interested party, appoint such an authorised representative with binding effect for the Swedish timber floater. The district court shall announce the name and address of the authorised representative in the manner it finds suitable.
+2. The King may prescribe that a Swedish inhabitant shall provide security for the obligations incumbent on him as a timber floater and the manner in which this shall be done.
+@@ 69 § 19
+The Norwegian authority concerned is obliged to give the Swedish authority concerned the information on the effects of an undertaking in Norway which is needed when processing an application for a permit for the undertaking.
+@@ 70 § 20
+The King may decide that an application for an undertaking shall be dealt with by a commission under the Convention of 11 May 1929 Art. 17.
+@@ 71 § 21
+If a commission is appointed in accordance with the Convention of 11 May 1929 Art. 17, the application concerned is dealt with in accordance with Arts. 18 and 19 of the Convention.
+@@ 72 § 22
+1. What Norwegian watercourse legislation contains on the right or duty to participate in an installation, works or a measure may not be invoked in favour of or against a waterfall or other real property or interest in Sweden. An agreement made between interested parties from both realms to join together in an undertaking is nevertheless valid if it is approved by the King and by the Swedish authority concerned.
+2. If there is such an agreement as mentioned in no. 1, only that part of the costs of the undertaking which according to the agreement falls on a waterfall or other real property or interest in this realm may be apportioned within Norway.
+3. The mutual relationship between interested parties in this realm concerning the right or duty to participate in an undertaking carried out in Sweden is decided, subject to compliance with the provisions of no. 2 of this section, under the same rule as would apply under Norwegian watercourse legislation if the installation, the works or the measure were to be carried out in Norway.
+@@ 73 § 23
+1. As regards compensation for damage and inconvenience resulting from an undertaking, the law of the realm where the damage or inconvenience arises applies. With regard to measures to prevent or reduce damage or inconvenience, the law of the realm where the measure is to be carried out applies.
+2. No duty may be imposed to supply power from a waterfall in one of the realms as compensation for damage or inconvenience or otherwise to accommodate interests in the other realm.
+@@ 74 § 24
+1. As regards supervision of an undertaking and its maintenance, the law of the realm where the undertaking has been carried out applies; however, for measures within the other realm to prevent or reduce damage or inconvenience, the law of that realm shall apply. The inhabitants of both realms shall have the same right to safeguard their interests.
+2. As regards compensation for damage and inconvenience resulting from inadequate maintenance, the law of the realm where the damage or inconvenience arises applies.
+3. As regards the release of water, what is provided in this section on maintenance shall apply correspondingly.
+@@ 75 § 25
+1. With regard to the discontinuance of an undertaking, the law of the realm where the undertaking has been carried out applies. The inhabitants of both realms shall have the same right to safeguard their interests. The provisions of the Convention of 11 May 1929 Arts. 15 and 16 apply correspondingly in this connection.
+2. As regards compensation for damage and inconvenience resulting from the discontinuance of an undertaking, the provisions of § 23 no. 1 of this Act apply correspondingly.
+@@ 76 § 26
+As regards investigative works in preparation for an undertaking, Swedish inhabitants shall enjoy the same rights and be subject to the same obligations within Norway as Norwegian inhabitants.
+@@ 77 § 27
+A person who holds a permit for an undertaking and who is not resident in this realm may be ordered by the ministry concerned to appoint an authorised representative approved by it, who shall be resident within the realm and who on his behalf answers before the courts and other authorities and receives notices in civil disputes and other matters relating to the undertaking. The name and address of the authorised representative shall be notified to the ministry concerned. If what is thus prescribed is not complied with within the time limit set, the ministry may appoint an authorised representative. The ministry shall announce the name and address of the authorised representative in Norsk lysingsblad.
+@@ 78 § 28
+1. A final and binding judgment or a final and binding order in Sweden concerning an undertaking or concerning passage or timber floating covered by this Act shall, if the judgment or the order can be enforced in Sweden and concerns something other than a penalty, be capable of being required to be enforced directly in this realm.
+2. If the person under the obligation was not a national of or resident in Sweden, enforcement may not be required unless he has entered an appearance in the proceedings or a writ of summons to them has been lawfully served in due time either on him personally or on an authorised representative appointed pursuant to the provisions of § 18 or § 27 of this Act.
+3. The provisions of no. 1 on a judgment or order apply correspondingly to any other decision or claim in Sweden which under Swedish law can be enforced or recovered in the same way as a final and binding judgment.
+4. A petition for enforcement must have been sent by the legal department of the Swedish Ministry for Foreign Affairs (Utrikesdepartementets rättsavdelning) or by the county administrative board (lensstyrelse) concerned to the Norwegian ministry concerned. The petition shall be accompanied by a certificate from the sending authority that the judgment, the order, the decision or the claim meets the conditions for enforcement laid down above. The Ministry sends the petition to the district court.
+5. Enforcement is carried out under the law in force. The priority which may be accorded in Norwegian law to the recovery of charges and funds shall nevertheless not be capable of being invoked. The amounts received are sent to the authority which has petitioned for enforcement.
+6. Compensation for legal costs imposed on the person under the obligation in connection with the decision may be recovered under the rules of this section.
+@@ 79 § 29
+If an undertaking has been carried out without a permit, the inhabitants of both realms shall, as regards its lawfulness, have the same right to safeguard their interests.
+@@ 80 § 30
+What is laid down in this Act on rights and obligations for Swedish inhabitants shall also apply to the Swedish realm and its municipalities and to companies, associations and foundations belonging there. Municipalities also means county councils (landsting).
+@@ 81 § 31
+If under Norwegian watercourse legislation something is to be begun or completed within a certain time limit after a permit for an undertaking has been granted, the time limit shall be calculated from the time when a certificate as dealt with in § 9 and § 15 has been issued, for undertakings carried out in Norway and in Sweden respectively.
+@@ 82 § 32
+If an undertaking comprises the transfer of water from one catchment area to another, the King or the Swedish authority concerned may demand that the question, pursuant to the Convention of 11 May 1929 Art. 2, shall be made the subject of separate negotiations between the realms, in which they are not bound by the provisions of the Convention. In that case this Act does not apply either. However, the King may, as far as Norway is concerned, give effect to those of the provisions of the Act which are found suitable for this.
+@@ 83 § 33
+This Act enters into force from the time the King decides. From the same time, the Act on the use of watercourses etc. of 1 July 1887 § 76 and the Act on watercourse regulation of 14 December 1917 § 24 are repealed, in so far as they concern watercourses which form the boundary with Sweden. For installations, works or measures which have been carried out or begun before the Convention of 11 May 1929 enters into force, or are carried out after this under the authority of a permit granted earlier, older provisions shall continue to apply. The provisions of §§ 24 and 25 of this Act nevertheless also apply to such undertakings.
+@@ 84 § 1
+The shipper of packages or objects which have a gross weight of 1,000 kg or more shall ensure that the package or the object has the gross weight in kilograms clearly and durably marked on the outside before the goods are loaded on a vessel. If the goods are to be loaded in a foreign port, the duty of marking rests on the person who in this realm sends the goods to a place abroad.
+If, owing to special circumstances, the exact weight exceptionally cannot be determined, the approximate weight shall be marked.
+Further regulations may be issued by the ministry concerned.
+@@ 85 § 2
+Compliance with this Act shall be monitored by the inspectorate established by the Act on the protection of workers in industrial enterprises. In this connection the relevant provisions of that Act shall apply correspondingly.
+If the police, the ship inspection authority, the port authority or the customs service becomes aware of any contravention of this Act, these authorities shall immediately report this to the nearest inspectorate.
+@@ 86 § 3
+A shipper or sender who contravenes the provisions of § 1 or the regulations issued by the Ministry pursuant to that section is punished by fines.
+@@ 87 § 4
+This Act enters into force on 1 January 1933.

@@ -1,0 +1,313 @@
+@@ 0 heading
+Chapter I. Scope, etc.
+@@ 1 heading
+Chapter II. The carrier's liability for others.
+@@ 2 heading
+Chapter III. Conclusion and performance of the contract of carriage.
+@@ 3 heading
+Consignment note.
+@@ 4 heading
+Obstacles to delivery.
+@@ 5 heading
+Costs of instructions.
+@@ 6 heading
+The carrier's duty to take care of the goods.
+@@ 7 heading
+The carrier's duty to examine.
+@@ 8 heading
+Evidential value of the consignment note, etc.
+@@ 9 heading
+Defective packing of the goods.
+@@ 10 heading
+Dangerous goods.
+@@ 11 heading
+Documents to be placed at the carrier's disposal.
+@@ 12 heading
+Right of disposal over the goods during the carriage.
+@@ 13 heading
+Delivery of the goods, etc.
+@@ 14 heading
+Obstacles to the performance of the carriage.
+@@ 15 heading
+Chapter IV. The carrier's liability.
+@@ 16 heading
+Conditions for liability.
+@@ 17 heading
+Loss of the goods.
+@@ 18 heading
+Amount of compensation in the event of loss.
+@@ 19 heading
+Amount of compensation in the event of damage to the goods.
+@@ 20 heading
+Compensation for delayed delivery, etc.
+@@ 21 heading
+Interest, etc.
+@@ 22 heading
+Claims for compensation on a basis other than contract.
+@@ 23 heading
+Intent and gross negligence.
+@@ 24 heading
+Chapter V. Reduction of liability for compensation.
+@@ 25 heading
+Chapter VI. Notice of claims, limitation, legal actions, etc.
+@@ 26 heading
+Notice of claims.
+@@ 27 heading
+Limitation.
+@@ 28 heading
+Jurisdiction. Venue.
+@@ 29 heading
+Enforcement of judgments, etc.
+@@ 30 heading
+Arbitration.
+@@ 31 heading
+Chapter VII. Carriage performed by several successive carriers.
+@@ 32 heading
+Chapter VIII. Commencement. Repeal of other Acts.
+@@ 33 § 1
+This Act applies to contracts for the carriage of goods by vehicle by road when the carriage is performed for remuneration and, under the contract of carriage, is to take place between places in the Realm (domestic carriage) or to or from the Realm or between foreign states at least one of which has acceded to the Geneva Convention of 19 May 1956 on the Contract for the International Carriage of Goods by Road (international carriage). If the contract of carriage concerns international carriage, the Act shall nevertheless not apply to the extent that it deviates from the law of another Convention state and it follows from general choice-of-law rules that the latter law shall apply.
+In accordance with an agreement with a state that has not acceded to the said Convention, the King may decide that the carriage of goods between that state and Norway shall be wholly or partly exempted from the Act's rules on international carriage. The King may further decide that the carriage of goods in local frontier traffic shall wholly or partly be treated as equivalent to domestic carriage.
+@@ 34 § 2
+The Act does not apply to the carriage of deceased persons, the carriage of household removal goods or carriage that is covered by the Postal Services Act.
+Nor does the Act apply to the carriage of goods by road that is subject to the international convention concerning the carriage of goods by rail, or that is arranged by a railway undertaking as part of the performance of a contract for the carriage of goods by rail.
+@@ 35 § 3
+Vehicle means a motor vehicle, trailer, semi-trailer or other vehicle that is coupled to a motor vehicle.
+@@ 36 § 4
+If a vehicle loaded with goods is carried for part of the journey by vessel, railway or aircraft without the goods being unloaded from the vehicle for any reason other than that dealt with in § 22, this Act shall nevertheless apply to the carriage in its entirety.
+If it is proved that loss, damage or delay that has occurred during the carriage by the other means of transport is not due to the road carrier, but to an event that could only occur during and because of the carriage by that means of transport, the road carrier's liability shall however be determined by the statutory rules that apply to the carriage of goods by the other means of transport, in so far as those rules cannot be derogated from by an agreement that entails a restriction of the carrier's liability. If there are no such mandatory statutory rules, the road carrier's liability shall be determined under this Act.
+@@ 37 § 5
+In international carriage, an agreement to change the burden of proof or to assign the right to insurance sums to the carrier, or any other provision in the contract of carriage that deviates from this Act, is invalid unless otherwise provided by § 48 third paragraph.
+In domestic carriage, the provisions of this Act may not be derogated from to the detriment of the sender or the consignee, unless the unusual nature or condition of the goods or the special circumstances of the carriage make this reasonable.
+@@ 38 § 6
+The carrier is liable for acts or omissions in the course of their service by the carrier's employees or others whom the carrier uses to perform the carriage, as if the act or omission were the carrier's own.
+@@ 39 § 7
+In international carriage, the contract of carriage shall be confirmed by a consignment note. The same applies in domestic carriage, unless the sender and the carrier agree to dispense with it or it entails particular inconvenience or is not customary for the kind of carriage in question.
+The contract is valid and subject to this Act even if a consignment note has not been made out or does not have the prescribed content.
+If the goods are to be loaded on several vehicles, or if different kinds of goods or separate lots are involved, the sender or the carrier may require a separate consignment note to be made out for each vehicle, kind of goods or lot.
+@@ 40 § 8
+In international carriage, the consignment note shall be made out in three original copies and signed by the sender and the carrier. The first copy shall be delivered to the sender, the second shall accompany the goods and the third shall be kept by the carrier.
+In domestic carriage, a consignment note, where there is one, shall be made out in several copies if the sender or the carrier so requires. The consignment note shall be signed by the carrier. One copy shall be delivered to the sender.
+If the consignment note is made out in the Realm, the signature on the consignment note may be printed or replaced by a stamp. Otherwise, the law of the country where the consignment note is made out applies in this respect.
+@@ 41 § 8a
+Where use of an electronic consignment note has been agreed, access to the information in the electronic consignment note shall have the same legal effect as possession of a copy of a consignment note on paper. The sender may nevertheless require the carrier to issue a receipt for the goods and to give all information that is necessary to obtain access to the information in the electronic consignment note and to identify the consignment. An electronic consignment note is deemed to have been delivered when the consignee has obtained access to the information in it.
+An electronic consignment note that has been made out in the Realm is deemed to have been signed when it is signed with a reliable electronic signature that ensures that it is linked to the electronic consignment note. The Ministry may in regulations lay down rules on what shall be regarded as a reliable electronic signature, and on other permitted methods of electronic authentication. Otherwise, the rules of the state where the consignment note was made out apply, provided that this state is a party to the Additional Protocol of 20 February 2008 concerning the Electronic Consignment Note to the Geneva Convention of 19 May 1956 on the Contract for the International Carriage of Goods by Road.
+Electronic consignment notes shall be made out in such a way that the original content of the consignment note is preserved, while any later change can be traced. The parties shall include in the consignment note an agreed procedure for the use of electronic consignment notes that is in accordance with the rules of this Act and that also safeguards the distinctive character of the consignment note and the integrity of its content.
+@@ 42 § 9
+If a consignment note is made out in domestic carriage, it shall contain information on:
+a. the name and address of the sender,
+b. the name and address of the carrier,
+c. the place and date of the taking over of the goods and the place of destination,
+d. the name and address of the consignee,
+e. the number of packages, their special marks and numbers or a corresponding description of the goods,
+f. the gross weight of the goods or their quantity stated in another way, and
+g. in the case of dangerous goods, the generally accepted designation.
+Both the sender and the carrier may require other information as mentioned in § 10 first paragraph letters a-j or second paragraph to be included in the consignment note. When they agree, they may include in the consignment note other information that they consider necessary.
+@@ 43 § 10
+In international carriage, the consignment note shall contain the following information:
+a. the place and date of its making out,
+b. the name and address of the sender,
+c. the name and address of the carrier,
+d. the place and date of the taking over of the goods and the place of destination,
+e. the name and address of the consignee,
+f. the usual designation of the nature of the goods and the method of packing, and in the case of dangerous goods the generally accepted designation,
+g. the number of packages, their special marks and numbers,
+h. the gross weight of the goods or their quantity stated in another way,
+i. costs in connection with the carriage (freight, supplementary costs, customs duties and other costs incurred in the period from the conclusion of the contract to delivery)
+j. necessary instructions concerning customs clearance and other formalities,
+k. a statement that the carriage, regardless of any other agreement, is subject to the Convention (cf. § 1) or to law that is in accordance with the Convention.
+Where applicable, the consignment note shall also give information on:
+a. a prohibition on transhipment,
+b. the costs that the sender undertakes to pay,
+c. the cash-on-delivery amount to be collected on delivery,
+d. the declared value of the goods and the amount that represents a special interest in delivery, cf. §§ 33 and 35 second paragraph,
+e. the sender's instructions to the carrier on insurance of the goods,
+f. the agreed time limit for completion of the carriage,
+g. a list of the documents that have been placed at the carrier's disposal.
+The parties may include in the consignment note other information that they consider necessary.
+@@ 44 § 11
+The sender is liable for costs and damage that the carrier incurs because information and instructions that the sender gives concerning the making out or content of the consignment note are incorrect or incomplete.
+If the carrier, at the sender's request, has entered in the consignment note information or instructions as mentioned in the first paragraph, the carrier is deemed to have done so on behalf of the sender unless otherwise proved.
+If the consignment note does not contain a statement as mentioned in § 10 first paragraph letter k, the carrier is liable for costs and damage thereby incurred by the person entitled to the goods.
+@@ 45 § 12
+If the consignment note has been made out, the carrier shall, on taking over the goods, examine whether information in the consignment note on the number of items, marks and numbers is correct. If this cannot be done by reasonable means, or if there is reason to doubt the correctness of the information, the carrier shall enter a reasoned reservation in the consignment note.
+The carrier shall also examine the visible condition of the goods and the packing and, where applicable, give reasons for the reservations that the carrier includes in the consignment note. If no consignment note has been made out in domestic carriage, the carrier shall, in so far as the circumstances do not indicate otherwise, examine the visible condition of the goods and the packing and notify the sender of the reservations that the carrier finds it necessary to make.
+Reservations as mentioned in the first and second paragraphs do not bind the sender, unless the sender has expressly accepted them in the consignment note or, in domestic carriage when a consignment note has not been made out, in another express statement.
+On covering the costs, the sender may require the carrier to examine the content of the consignment, its gross weight or its quantity expressed in another way. If a consignment note has been made out, the result of the examination shall be entered in it.
+@@ 46 § 13
+Unless otherwise proved, the consignment note serves as evidence of the terms of the contract and of the carrier's taking over of the goods.
+If the carrier has not made a reasoned reservation in the consignment note, it shall be presumed, unless otherwise proved, that the goods and their packing appeared to be in good condition when the carrier took them over, and that the number of packages, their marks and numbers corresponded to the information in the consignment note. If the carrier has a duty in domestic carriage without a consignment note to examine the visible condition of the goods and the packing, but no reservation has been made, it shall be presumed that the goods and their packing appeared to be in good condition when the carrier took them over, unless otherwise proved.
+@@ 47 § 14
+The sender is liable to the carrier for damage to persons, equipment or other goods and for costs, when the damage or costs are due to defective packing of the goods. This does not apply if the defect was visible or known to the carrier when the carrier took over the goods without making a reservation.
+@@ 48 § 15
+If dangerous goods are handed over for carriage, the sender shall give the carrier precise information on the nature of the danger and, if necessary, on the precautions that must be followed. If such information has not been included in the consignment note, it is for the sender or the consignee to prove in another way that the carrier knew the precise nature of the danger that the carriage of the goods entailed.
+If the carrier had no knowledge of the dangerous properties of the goods as stated in the first paragraph, the carrier may, without incurring liability for compensation, at any time and in any place unload the goods or, if there is no reason to assume that the danger can be averted by less intrusive measures, destroy them or render them harmless. The sender is liable for costs and damage resulting from the goods having been handed over or being carried.
+@@ 49 § 16
+For compliance with customs provisions and other public regulations that are to be observed before the delivery of the goods, the sender shall place the necessary documents at the disposal of the carrier and otherwise provide the carrier with the information that is needed.
+The sender is liable to the carrier for damage that may result from such documents or information being missing or being incomplete or incorrect, unless the damage is due to fault or neglect on the part of the carrier. The carrier does not have a duty to examine whether the documents and the information are correct and complete.
+The carrier is liable for the consequences of loss or misuse of the documents that have been placed at the carrier's disposal, unless the carrier proves that the loss or misuse is not due to fault or neglect on the carrier's part. The compensation may not exceed the amount that would have been payable if the goods had been lost.
+@@ 50 § 17
+The sender has the right to dispose of the goods, in particular by asking the carrier to stop the goods in transit, change the place of destination or deliver the goods to a consignee other than the one previously stated.
+The sender's right of disposal ceases when the consignee makes use of its right under § 20 first paragraph or, in international carriage, when the second copy of the consignment note is delivered to the consignee. From then on, the carrier shall comply with the consignee's orders.
+The right to dispose of the goods nevertheless belongs to the consignee from the time when the consignment note is made out, if the sender includes a provision to this effect in the consignment note.
+If the consignee, in exercising the right of disposal, has ordered the goods to be delivered to another person, that person may not name other consignees.
+@@ 51 § 18
+If the sender or, in cases as mentioned in § 17 third paragraph, the consignee wishes to exercise its right to dispose of the goods, it must compensate the carrier for costs and damage arising from the implementation of new measures.
+The carrier does not have a duty to comply with instructions received if implementation is not possible at the time when the instructions reach the person who is to carry them out, or would hinder the normal operation of the carrier's business or be detrimental to senders or consignees of other consignments. The carrier shall immediately notify the person who has given the instructions that the carrier cannot comply with them.
+Nor does the carrier have a duty to comply with instructions that entail division of the consignment.
+In international carriage, a sender or, in cases as mentioned in § 17 third paragraph, a consignee who wishes to exercise its right to dispose of the goods must produce the first copy of the consignment note with the new instructions entered on it.
+@@ 52 § 19
+If the carrier fails to comply with instructions that the carrier has a duty to follow under §§ 17 and 18, or if in international carriage the carrier complies with such instructions without requiring the first copy of the consignment note to be produced, the carrier becomes liable for damage thereby caused.
+@@ 53 § 20
+When the goods have arrived at the place of destination, the consignee may require the carrier to deliver the goods against a receipt and, in international carriage, to deliver the second copy of the consignment note. If it is established that the goods have been lost, or if they have not arrived by the expiry of the time limit mentioned in § 27 second paragraph, the consignee may in its own name assert the rights that follow from the contract of carriage.
+In domestic carriage, the consignee has the right to receive a copy of the consignment note that has been made out to the consignee.
+A consignee who makes use of its right under the first paragraph shall pay the amount that is due under the contract of carriage, and in international carriage the amount that is due according to the consignment note. If a dispute arises about the amount, the carrier does not have a duty to deliver the goods unless the consignee provides security.
+@@ 54 § 21
+If the goods are delivered to the consignee without payment of the cash-on-delivery amount that the carrier was to collect under the contract of carriage, the carrier shall compensate the sender for the sender's loss up to that amount, but may claim reimbursement of the amount of compensation from the consignee.
+@@ 55 § 22
+If it becomes apparent before the arrival of the goods at the place of destination that it is impossible for the carrier to perform the contract in accordance with the provisions of the consignment note or – in domestic carriage – what has otherwise been agreed, the carrier shall obtain instructions from the person who may dispose of the goods under §§ 17-18.
+If the carriage can be performed in a manner other than that originally laid down, and the carrier has not been able within a reasonable time to obtain instructions from the person who may dispose of the goods under §§ 17-18, the carrier shall take the measures that the carrier finds best accord with that person's interests.
+@@ 56 § 23
+If, after the arrival of the goods at the place of destination, there is an obstacle to delivery, the carrier shall obtain instructions from the sender. If the consignee in international carriage refuses to accept the goods, the sender may dispose of them without producing the first copy of the consignment note.
+Even if the consignee has refused to accept the goods, the consignee may require them to be delivered as long as the carrier has not received other instructions from the sender.
+If an obstacle to delivery arises after the consignee, pursuant to § 17 third paragraph, has ordered the goods to be delivered to another person, the consignee shall, in the application of the first and second paragraphs, be regarded as the sender and the other person as the consignee.
+@@ 57 § 24
+The carrier may claim reimbursement of the costs that the carrier has had in obtaining and implementing instructions as mentioned in §§ 22 and 23 unless the costs are due to fault or neglect on the carrier's part.
+@@ 58 § 25
+In cases as mentioned in § 22 first paragraph and § 23, the carrier may immediately unload the goods for the account of the person entitled. The carriage shall thereupon be regarded as completed, but the carrier has a duty to take care of the goods on behalf of the person entitled. The carrier may nevertheless entrust the care of the goods to a third party and is in that case liable only for the third party having been chosen with due care. The goods may continue to be retained as security for the amounts that are due, in international carriage according to the consignment note or in domestic carriage under the contract of carriage, and for other costs for which reimbursement may be claimed.
+@@ 59 § 26
+The carrier may sell the goods without awaiting the instructions mentioned in §§ 22 and 23, provided that the goods are exposed to rapid deterioration or their condition otherwise gives reason for it or the costs of preserving them are not in reasonable proportion to their value. The carrier may also otherwise sell the goods if the carrier has not within a reasonable time received other instructions that the carrier must reasonably be regarded as having a duty to follow.
+The sale shall take place in a satisfactory manner. As far as possible, the carrier shall in good time notify the person entitled to the goods of the time and place of the sale. The sale of goods outside the Realm shall take place according to the rules that apply in the country where the goods are.
+The proceeds of sale shall, after deduction of the amounts covered by the carrier's security right in the goods (cf. § 25) and the costs of sale, be placed at the disposal of the person entitled. If the costs exceed the proceeds of sale, the carrier may claim compensation for the excess.
+@@ 60 § 27
+The carrier is liable for loss of and damage to the goods occurring in the period from their taking over to their delivery, and for delayed delivery.
+There is delayed delivery when the goods have not been delivered at the agreed time or – if a time limit for delivery has not been agreed – when the actual duration of the carriage exceeds what it would be reasonable in the circumstances to allow a careful carrier. In the case of part loads, particular account shall be taken of the time that is usually needed to assemble a full load.
+@@ 61 § 28
+The carrier is free of liability under § 27 if the carrier proves that the loss, damage or delay is due to fault or neglect on the part of the person entitled, instructions from that person that were not caused by fault or neglect on the carrier's part, the defective nature of the goods, or circumstances that the carrier could not avoid and the consequences of which the carrier was also not able to prevent.
+To be relieved of liability, the carrier may not invoke defects in the vehicle that the carrier used for the carriage, or fault or neglect on the part of the person from whom the carrier may have hired the vehicle, or that person's staff.
+@@ 62 § 29
+The carrier is likewise free of liability under § 27 when the loss or damage is due to the special risk associated with one or more of the following circumstances:
+a. use of an open vehicle without a tarpaulin by express agreement included in the consignment note, or, in domestic carriage, with the sender's approval;
+b. missing or defective packing of goods that by their own nature are exposed to wastage or damage if they are not packed or are defectively packed;
+c. handling, loading, stowage or unloading of the goods carried out by the sender or the consignee or by someone acting on their behalf;
+d. the nature of certain kinds of goods that particularly exposes them to loss or damage, especially through breakage, rust, spontaneous deterioration, desiccation, leakage, normal wastage or attack by insect pests or rodents;
+e. insufficient or incorrect marks or numbers on the goods;
+f. carriage of live animals.
+If the carrier proves that the loss or damage, in the circumstances of the case, may have arisen because of a risk covered by the first paragraph, it shall be presumed that the loss or damage was caused in this way, unless it is proved that this is not the case. This rule nevertheless does not apply in cases as mentioned in the first paragraph letter a if there is loss of an abnormal extent or of whole packages.
+If the carriage is performed with a vehicle that is specially equipped to protect against heat, cold, variations in temperature or humidity, the carrier may not claim relief from liability under the first paragraph letter d, unless the carrier proves that everything has been done that was incumbent on the carrier in the circumstances with regard to the choice, maintenance and use of such equipment, and that the carrier has followed all special orders given to the carrier.
+The carrier may not claim relief from liability under the first paragraph letter f unless the carrier proves that everything has been done that was normally incumbent on the carrier in the circumstances, and that the carrier has followed all special orders given to the carrier.
+@@ 63 § 30
+If the carrier under § 28 or § 29 is not liable for some of the circumstances that have caused the loss, damage or delay, the carrier is liable only to the extent that circumstances for which the carrier is responsible have contributed to causing such a harmful consequence.
+@@ 64 § 31
+If the goods have not been delivered within 30 days after the expiry of the agreed time limit for delivery or – if such a time limit has not been agreed – within 60 days after the carrier took over the goods, the person entitled may require the carrier to be liable for the goods as if they had been lost.
+On receiving compensation for the lost goods, the person entitled may request in writing to be notified immediately if the goods should be recovered within one year from the payment of the compensation. The carrier shall confirm in writing that such a request has been made.
+The person entitled may require the goods to be delivered within 30 days after receiving notification as mentioned in the second paragraph, against payment of the amount that is due, in international carriage according to the consignment note and in domestic carriage under the contract of carriage, and repayment of the compensation received, less the costs that are included in the compensation. The person entitled may nevertheless claim compensation for delayed delivery in accordance with § 35.
+If no request as mentioned in the second paragraph has been made, or delivery has not been required within the time limit laid down in the third paragraph, or the goods are not recovered until more than one year after the payment of the compensation, the carrier may dispose of the goods subject to the restrictions that may follow from the rights of third parties. For goods outside the Realm, the rules in the country where the goods are apply.
+@@ 65 § 32
+Compensation for total or partial loss of the goods shall be calculated according to the value of the goods at the place and time of their taking over for carriage. The value shall be determined according to the commodity exchange price or – in the absence of such a price – according to the market price. If there is no such price either, the value shall be calculated according to the usual value of goods of the same nature and quality.
+In domestic carriage, the compensation may nevertheless not exceed 17 SDR for each kilogram of the lost goods in gross weight.
+In international carriage, the compensation shall not exceed 8.33 SDR for each kilogram of the lost goods in gross weight.
+For settlement in Norwegian money, the conversion rate that applies on the settlement date shall be used as the basis.
+In addition, reimbursement may be claimed for freight, customs duties and other costs of the carriage, in full in the event of total loss and proportionately in the event of partial loss.
+In international carriage, higher compensation than under the preceding paragraphs of this section may be claimed only if the value of the goods or a special interest in delivery has been stated in accordance with §§ 33 or 35.
+@@ 66 § 33
+If the sender has stated in the consignment note a value of the goods beyond the limit laid down in § 32 second or third paragraph, and has paid such additional remuneration as may have been agreed, the stated value replaces that limit as the limit for the amount of compensation.
+@@ 67 § 34
+In the event of damage to the goods, the carrier shall compensate for the reduction in value calculated on the basis of the value of the goods under the rules in § 32 first and fifth paragraphs.
+The compensation shall nevertheless not exceed the amount that would have been payable if the consignment or – if only part of the consignment has been reduced in value as a result of the damage – that part had been lost.
+@@ 68 § 35
+If it is proved that damage has been suffered as a result of delayed delivery, the carrier has a duty to compensate for the damage, but not beyond the amount of the freight.
+Compensation beyond what follows from §§ 32-34 and the first paragraph of this section may be claimed if the sender, against payment of such additional remuneration as may have been agreed, has fixed in the consignment note an amount that states what a special interest in correct delivery represents in the event of loss or damage or the time limit for delivery being exceeded.
+@@ 69 § 36
+In international carriage, the person entitled to compensation may claim interest on the amount of compensation at 5% per year from the day on which a written claim is sent to the carrier or – if such a claim is not made – from the day on which legal action is brought. In domestic carriage, interest may be claimed under the Act relating to interest on overdue payments, etc.
+If compensation is claimed in a currency that is not legal tender at the place where payment is made, the amount shall be converted into the currency of that place according to the value on the date of payment.
+@@ 70 § 37
+If compensation for loss, damage or delay is claimed on a basis other than contract, the carrier and, where applicable, anyone for whom the carrier is responsible under § 6 may invoke the provisions of this Act that exclude the carrier's liability, or that state or limit the amount of compensation.
+@@ 71 § 38
+If the carrier has caused the damage intentionally or by gross negligence, the carrier may not invoke the provisions of this chapter that exclude or limit the carrier's liability or that change the burden of proof.
+The same applies if someone for whom the carrier is responsible under § 6 has, in the course of their service, shown intent or gross negligence. In that case, such persons may not invoke the provisions mentioned in the first paragraph for their personal liability either.
+@@ 72 § 39
+If, in domestic carriage, the sender or, in the case of carriage that is not part of the commercial carriage of goods, the carrier has incurred liability for compensation under this Act, the liability may be reduced under the rules in the Act of 13 June 1969 no. 26 on compensation for damage § 5-2.
+If, in domestic carriage, compensation is claimed from someone for whom the carrier or the sender is responsible, the liability may be reduced in a corresponding manner.
+The provisions of this section do not restrict the application of the rules otherwise in force on the reduction of liability for compensation.
+@@ 73 § 40
+In domestic carriage, a person who wishes to claim compensation for partial loss of or damage to the goods, or for delayed delivery, shall give the carrier notice of this without undue delay. If that person fails to do so, that person may later make a claim only if the carrier has shown intent or gross negligence.
+If, in international carriage, the consignee has accepted the goods without examining their condition together with the carrier and without making an objection to the carrier on account of loss or damage, stating the nature of the loss or damage, it shall, unless otherwise proved, be presumed that the consignee has received the goods in the condition stated in the consignment note. An objection as mentioned must be made at the latest on delivery in the case of visible loss or damage, and otherwise within 7 days thereafter, not including Sundays and public holidays. The objection must be made in writing unless the loss or damage was visible.
+If, in international carriage, the consignee and the carrier have jointly examined the condition of the goods, evidence against what has thereby been established may be presented only if the loss or damage was not visible, and the consignee has made the objection in writing within 7 days after the examination, not including Sundays and public holidays.
+In international carriage, compensation for delayed delivery shall be paid only if the consignee, within 21 days after the goods were placed at the consignee's disposal, has notified the carrier in writing that the consignee will invoke the delay.
+In calculating the time limit under this section, the day of delivery and, where applicable, the day on which an examination was carried out or the goods were placed at the consignee's disposal are not included.
+The carrier and the consignee shall give each other reasonable assistance in carrying out necessary examinations.
+@@ 74 § 41
+Claims concerning carriage covered by this Act become time-barred after one year, but after three years when the claim is based on intent or gross negligence.
+The limitation period runs:
+a. in the event of partial loss, damage or delayed delivery, from the day on which the goods were delivered,
+b. in the event of total loss, from the thirtieth day after the expiry of the agreed time limit for delivery or – if such a time limit has not been agreed – from the sixtieth day after the carrier took over the goods,
+c. in other cases, when three months have passed from the day on which the contract of carriage was concluded.
+In international carriage, a claim made in writing suspends the running of the limitation period until the carrier rejects the claim in writing and returns the documents that were sent together with the claim. If part of the claim is accepted, the limitation period begins to run again for the part of the claim that is still in dispute. It is for the party asserting that the claim or the reply has been received by the other party, or that the documents have been returned, to prove this. The running of the limitation period is not suspended if further claims are made concerning the same subject matter.
+With regard to interruption and extension of the limitation period, the general Norwegian rules on limitation otherwise apply when legal action is brought before a Norwegian court, and otherwise the law of the country where legal action is brought.
+Nor may a claim that is time-barred be asserted against a claimant or for set-off during legal proceedings.
+@@ 75 § 42
+Legal action concerning international carriage may be brought only in a state where the defendant has its residence, head office or the branch or representative through which the contract of carriage was concluded, or where the carrier took over the goods or the place of destination is located. The parties may agree that legal action may be brought in another Convention state.
+In the Realm, legal action concerning a contract for international carriage shall, where applicable, be brought at the place or at one of the places where the case has a connection that gives grounds for jurisdiction, or at another place that the parties have agreed.
+In domestic carriage, legal action may, in addition to in a judicial district where there is venue under the Dispute Act chapter 4, also be brought in a judicial district where the goods were taken over for carriage or where the place of destination is located.
+@@ 76 § 43
+If legal action has been brought before or decided by a competent court in accordance with § 42, new legal action may not be brought between the same parties on the same subject matter, provided that the decision of the court where legal action was first brought will be enforceable in the Realm.
+A judgment, including a default judgment, delivered by a court in a Convention state, and a settlement concluded or confirmed before such a court, may be enforced in the Realm when the judgment or settlement is enforceable in the state where the judgment was delivered or the settlement concluded. This nevertheless does not apply to a foreign court decision that is only provisionally enforceable, or that orders a claimant to pay compensation in addition to legal costs because the claimant's action has wholly or partly been unsuccessful.
+A petition to the district court for enforcement of a judgment as mentioned in the second paragraph shall be accompanied by a certified transcript of the judgment and a statement from the authorities in the foreign state that the judgment concerns carriage covered by the Convention mentioned in § 1, and that the judgment is final and enforceable in the state where it was delivered. The same applies correspondingly to foreign court settlements.
+If a document as mentioned in the third paragraph is drawn up in a foreign language other than Danish and Swedish, it shall be accompanied by a translation into Norwegian certified by a sworn translator or by a Norwegian diplomatic or consular officer.
+A person who is a national of a Convention state, or who has a residence or place of business in such a state, may not be ordered to provide security for payment of legal costs in legal action concerning carriage under this Act.
+@@ 77 § 44
+A contract for international carriage may provide that disputes shall be decided by arbitration, when it is at the same time provided that the arbitral tribunal shall apply the rules of the Convention or of law that is in accordance with the Convention.
+@@ 78 § 45
+If the carriage is performed by several successive road carriers on the basis of one and the same contract of carriage that has been confirmed by the making out of a consignment note in several copies, one of which accompanies the goods, each of the carriers is liable for the carriage in its entirety, so that the second and each subsequent carrier, by receiving the goods and the consignment note, becomes a party to the contract of carriage on the terms of the consignment note.
+@@ 79 § 46
+A carrier who receives the goods from a preceding carrier shall give the latter a dated and signed receipt and enter its name and address on the second copy of the consignment note. If there is reason to do so, the carrier shall make a reservation as mentioned in § 12 first and second paragraphs on this copy and on the receipt. The provisions of § 13 apply correspondingly to the relationship between the carriers.
+In domestic carriage, the provisions of the first paragraph apply only when one of the carriers so requires.
+@@ 80 § 47
+Except when a claim against the claimant or an objection of set-off is asserted in legal action concerning a claim based on the same contract of carriage, legal action concerning liability for loss, damage or delayed delivery may be brought only against the first or the last carrier or against the carrier for the part of the carriage during which the event occurred that caused the loss, damage or delay. Legal action may be brought against several of these carriers at the same time.
+@@ 81 § 48
+A carrier who has paid compensation may claim reimbursement of the compensation with interest and costs from the other carriers who have taken part in the carriage, according to the following rules:
+a. a carrier who has caused the damage is solely liable for the compensation;
+b. if the damage has been caused by several carriers, each of them shall be liable in proportion to its share of the responsibility for causing the damage, or – if it is not possible to apportion the responsibility – in proportion to its share of the freight;
+c. if it cannot be established which of the carriers bears the liability, all of them shall be liable, each in proportion to its share of the freight.
+If one of the carriers is unable to pay, the amount that this carrier does not cover shall be apportioned among the others in proportion to their share of the freight.
+The carriers may by agreement derogate from the provisions of the first and second paragraphs.
+@@ 82 § 49
+A carrier against whom a claim is made under the rules in § 48 may not assert that the carrier making the claim has paid wrongly, when the compensation has been determined by a court and the former carrier has been given due notice of the legal action and an opportunity to intervene in the case.
+In international carriage, legal action concerning claims under § 48 may be brought in a state where one of the carriers against whom the claim is made has its residence, head office or the branch or representative through which the contract of carriage was concluded. All carriers may be sued jointly in the same legal action. § 2 second paragraph applies correspondingly.
+The provisions of § 43 second and following paragraphs and § 41 shall apply correspondingly. The limitation period shall however run from the day on which a final court decision on compensation was made or – if there is no such decision – from the day on which the compensation was paid.
+@@ 83 § 1
+Under the rules of this Act, persons who at the time of being summoned have reached the age of 18 and are resident and staying in Denmark, Finland, Iceland or Sweden may be ordered to appear as witnesses in this country before the ordinary courts and the land consolidation courts.
+A summons may be issued only when it is of great importance that the witness testifies in this country and the testimony must be considered to be important to the case. In the assessment, account shall be taken of the weight of the case and of whether the summons will be very inconvenient for the witness. A summons to a court other than the adjudicating court may be issued only when particularly strong reasons so indicate.
+The rules of the Criminal Procedure Act and the Dispute Act on the summoning and examination of witnesses apply correspondingly, unless otherwise provided by this Act.
+@@ 84 § 2
+A witness summons with an order to appear may be issued only by the court. The summons shall contain such notice as the witness is entitled to. The Ministry may issue further regulations on the content of the summons.
+@@ 85 § 3
+No one may be ordered to give testimony contrary to the rules of the Criminal Procedure Act §§ 117 to 125 or the Dispute Act chapter 22 (cf. nevertheless the Children Act § 21), or to the legislation of the country where the witness is resident.
+@@ 86 § 4
+If a witness does not appear after being summoned, or in another way becomes guilty of an act or neglect as mentioned in the Courts of Justice Act §§ 205-207, the said rules apply. If the witness fails to comply with an order from the court to bring documents or other things that the witness has a duty to produce, the Courts of Justice Act § 209 applies correspondingly. Otherwise, the Courts of Justice Act §§ 213-217 apply as far as these sections are appropriate in the application of the rules in the first and second sentences.
+The rules of the Criminal Procedure Act § 115 first paragraph and the Dispute Act § 24-5 first alternative, on the fetching of witnesses who do not appear, may not be used against a witness as long as the witness is staying outside Norway.
+@@ 87 § 5
+The rules of this Act on summoning and examination in court also apply in relation to the person who is the aggrieved party in a criminal act, when the person concerned is resident in Finland or Sweden and, under the legislation there, is not regarded as a witness in the criminal case. Coercive measures may nevertheless not be used against the aggrieved party if the aggrieved party refuses to testify. Nor may the aggrieved party be punished for false testimony.
+@@ 88 § 6
+A person who appears as a witness under the rules of this Act may not, during their stay in this country, be subjected to prosecution or execution of a sentence for criminal acts committed before that person came here to give testimony. This nevertheless does not apply if the person concerned either personally gives consent in a court hearing or remains in this country for more than two weeks after giving testimony, even though that person could freely have left the country earlier.
+The first paragraph applies correspondingly to extradition to a state other than the one from which the person concerned came.
+@@ 89 § 7
+Witnesses who appear after being summoned in accordance with this Act are entitled to an allowance for travel and subsistence according to the scale for domestic travel at the state's expense.
+If the witness proves that they have suffered financial loss, the court may determine reimbursement of expenses and lost earnings as far as it finds this reasonable.
+If the witness, because of physical disability, illness, age, language difficulties or other special circumstances, has needed to be accompanied by another person, that person shall receive a corresponding allowance.
+The allowance shall be paid by the court. A person who is summoned shall be offered advance payment of expenses for travel and subsistence together with the summons itself.
+The determination of an allowance under this Act may be appealed to a higher court under the rules in the Legal Aid Act § 27.
+@@ 90 § 8
+§§ 1 first and second paragraphs, 2, 3 and 6 apply correspondingly to parties in cases concerning paternity, parental responsibility and right of access under the Children Act. The court may determine that the party shall have an allowance under § 7.
+The court may order the party to bring documents or other things that the party has a duty to produce both under Norwegian law and under the law of the country where the party is resident.
+Penalties and liability for compensation under the Courts of Justice Act §§ 205 and 209 may be imposed on parties who do not appear or who do not comply with an order under the second paragraph. § 4 first paragraph third sentence applies correspondingly. A party who does not appear and who is staying in this country may be fetched under the rules in the Dispute Act § 23-1 fourth paragraph.
+Otherwise, the rules on parties in the Dispute Act and the Children Act apply correspondingly.
+@@ 91 § 9
+When a witness appears voluntarily without being summoned, §§ 3, 6 and 8 second paragraph apply correspondingly. The same applies to a party in cases as mentioned in § 8 first paragraph.
+@@ 92 § 10
+Persons who have reached the age of 18, who are resident in Norway and who are staying here or in Denmark, Finland, Iceland or Sweden, have a duty to appear and testify before the court in those countries according to the rules that apply in the country concerned and that mainly correspond to the rules of this Act. The same applies to persons who are staying in Norway and are resident in Denmark, Finland, Iceland or Sweden.
+@@ 93 § 11
+A decision by a Danish, Finnish, Icelandic or Swedish court that orders a person who has been summoned under an Act on the Nordic duty to testify to pay legal costs (because that person has not appeared or for other neglect) shall be enforced in this country when this is requested. Enforcement shall take place under the rules in the Act on the recognition and enforcement of Nordic judgments in the field of private law.
+@@ 94 § 12
+This Act enters into force from the time the King determines.
+The King may bring the Act into force separately in relation to individual states among those it is to cover.

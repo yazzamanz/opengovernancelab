@@ -1,0 +1,382 @@
+@@ 0 heading
+Management of the Fund
+@@ 1 heading
+General meeting
+@@ 2 § 1
+# Purpose and instruments
+The purpose of the State Investment Fund for Business Activity in Developing Countries (NORFUND) is to contribute equity and other risk capital, and to provide loans and furnish guarantees, for the development of sustainable business activity in developing countries. The aim is to establish viable, profitable activity that would not otherwise be initiated because of high risk.
+Only countries classified by the OECD as lower middle-income countries and countries with a lower income per inhabitant than these, and other countries that the Storting decides may receive assistance under the business and industry schemes, are eligible as recipients.
+The Fund may cooperate with others to achieve its purpose, including, among other things, by participating in Norwegian and foreign companies. The Fund may establish and carry on its activity through subsidiaries. The general meeting may in the articles of association under § 8 lay down further conditions and guidelines for such establishment and carrying on of activity through subsidiaries.
+The Fund may also perform other management tasks assigned to it by the Ministry.
+@@ 3 § 2
+# Group
+The Fund constitutes a group together with a subsidiary or subsidiaries.
+The Fund is a parent company if, because of an agreement or as the owner of shares or ownership interests in a company, it has a controlling influence over another company. The Fund shall always be deemed to have a controlling influence if the Fund:
+1. owns so many shares or interests in another company that they represent the majority of the votes in the other company, or
+2. has the right to elect or remove a majority of the members of the other company's board.
+A company that stands in a relationship to the Fund as mentioned in the second paragraph is deemed to be a subsidiary.
+When calculating voting rights and rights to elect or remove board members, rights held by the Fund and the Fund's subsidiaries shall be included. The same applies to rights held by anyone acting in their own name but for the account of the parent company or a subsidiary.
+@@ 4 § 3
+# Ownership and liability
+The Fund is owned by the State. The State is not liable for the Fund's obligations.
+@@ 5 § 4
+# Status as a party
+The Fund itself has rights and obligations, is a party to agreements with private parties and public authorities and has the status of a party before courts and other authorities.
+@@ 6 § 5
+# The Fund's capital
+The Fund obtains funds for its activity through grants from the State.
+@@ 7 § 6
+# Registration in the Register of Business Enterprises
+The Fund shall be registered in the Register of Business Enterprises.
+@@ 8 § 7
+# Relationship to other legislation
+The Act of 10 February 1967 on procedure in cases concerning the public administration (Public Administration Act) does not apply to the Fund. The same applies to individual decisions that the Fund makes on behalf of the State. The rules of the Public Administration Act on disqualification nevertheless apply to the Fund's elected officers, employees and persons who carry out assignments for the Fund.
+The Act of 16 June 2017 no. 67 on state employees etc. (State Employees Act) and the Act of 18 July 1958 no. 2 on public service labour disputes (Public Service Labour Disputes Act) do not apply to the Fund.
+The Act of 10 April 2015 no. 17 on financial undertakings and financial groups does not apply to the Fund.
+@@ 9 § 8
+# Articles of association
+The general meeting may lay down articles of association for the Fund's procedures, organisation and activity.
+@@ 10 § 9
+# The Fund's board
+The Fund shall have a board with at least three members. The members of the board are elected by the general meeting, which also decides whether deputy members shall be elected. The general manager may not be a member of the board.
+The rules in the Limited Liability Companies Act § 20-6 on representation of both sexes on the board apply correspondingly.
+The board members serve for two years. A shorter or longer term of office may be laid down in the articles of association, though not longer than four years. In the case of a by-election, a shorter term of office may be laid down. The term of office is calculated from the election when nothing else has been decided. It ends at the close of the ordinary general meeting in the year in which the term of office expires. Even if the term of office has expired, the board member shall remain in office until a new member has been elected.
+The third paragraph does not apply to a board member elected under § 10 .
+A board member has the right to resign before the term of office has expired if there is a special reason. The board and the party that elected the board member shall be given reasonable advance notice. A board member may be removed by the party that elected the board member. This does not apply to a board member elected under § 10 .
+Remuneration of board members, deputy members and observers is set by the general meeting.
+@@ 11 § 10
+# Employees' right to elect board members
+If the Fund has more than 30 employees, a majority of the employees may require that one board member and one observer, with deputies, be elected by and from among the employees.
+If the Fund has more than 50 employees, a majority of the employees may require that up to one third, and at least two, of the board's members, with deputies, be elected by and from among the employees.
+If the Fund has more than 200 employees, the employees shall elect one board member with a deputy member or two observers with deputy members in addition to the representation that follows from the second paragraph.
+The King may issue regulations on the calculation of the number of employees, including on the use of average figures. The King may also issue regulations on the election, including on the conditions for the right to vote and eligibility, the method of election and on the settlement of disputes about the election. The King may make exceptions from the first, second or third paragraph.
+When the Fund belongs to a group, the King may, on application from the group, from trade unions comprising two thirds of its employees, or from a majority of the employees in the group, decide that the employees in the group shall be regarded as employed by the Fund when the first, second or third paragraph is applied.
+The King may decide that the fifth paragraph shall apply to parts of a group.
+@@ 12 § 11
+# Authority of the board
+The administration of the Fund is the responsibility of the board. The board shall ensure that the Fund's activity is properly organised.
+The board shall, to the extent necessary, adopt plans and budgets for the Fund's activity. The board may also lay down guidelines for the activity.
+The board shall keep itself informed of the Fund's financial position and has a duty to see to it that its activity, accounts and asset management are subject to adequate control.
+The board shall supervise the day-to-day management and the company's activity otherwise.
+The board may lay down instructions for the day-to-day management.
+The board lays down rules of procedure for the board. The rules of procedure shall, among other things, contain rules on which matters shall be considered by the board and on the general manager's tasks and duties towards the board. The rules of procedure shall also contain rules on notice of meetings and the conduct of meetings.
+The board initiates the investigations it finds necessary to be able to perform its tasks. The board shall initiate such investigations if this is required by one or more of the board members.
+@@ 13 § 12
+# Board meetings
+The chair of the board ensures that the board holds meetings as often as needed. A member of the board and the general manager may require that the board be convened. Unless the board decides otherwise in the individual case, the general manager has the right to be present and to speak at the board meetings.
+The board meetings are chaired by the chair or, in the chair's absence, by a person elected to chair the meeting by and from among the members of the board.
+Minutes shall be kept of the board meetings and signed by all the board members present. If a board member or the general manager disagrees with the board's decision, they may require that their view be entered in the minutes.
+@@ 14 § 13
+# Quorum and majority requirements
+The board forms a quorum when more than half of all the board members are present.
+The decision of the board is that for which the majority of those attending have voted or, in the event of a tie, that for which the chair of the meeting has voted.
+In elections or appointments, the person who receives the most votes is deemed to be elected or appointed. The board may decide in advance that a new vote shall be held if no one receives a majority of the votes cast. If there is a tie in the election of the chair of the meeting, the election is decided by drawing lots.
+@@ 15 § 14
+# Duty of confidentiality
+Board members, employees and persons who carry out assignments for the Fund have a duty of confidentiality concerning what they learn by virtue of their position about the business or private affairs of others, unless they have a duty by law to give the information. The duty of confidentiality does not apply to communications that the board, or anyone authorised by the board, gives to the Ministry on behalf of the Fund.
+@@ 16 § 15
+# Prohibition against receiving gifts etc.
+Board members, employees and persons who carry out assignments for the Fund may not, for themselves or others, receive gifts, commissions, services or other benefits from anyone other than the Fund that are likely to influence, or are intended by the giver to influence, their actions for the Fund.
+Nor may gifts, services or other benefits as mentioned in the first paragraph be received by the person's spouse, a person with whom the person lives, anyone who is related to them by blood or marriage in the direct ascending or descending line, or by a company in which anyone mentioned in the first paragraph has a prominent interest.
+Anyone who has received benefits in contravention of the prohibition in this section has a duty to pay the Fund an amount corresponding to what has been wrongfully received.
+@@ 17 § 16
+# General manager
+The Fund shall have a general manager who is appointed by the board. The board sets the general manager's remuneration.
+@@ 18 § 17
+# Authority of the general manager
+The general manager is in charge of the day-to-day management of the Fund's activity and shall follow the guidelines and orders the board has given.
+The day-to-day management does not include matters that, in view of the Fund's circumstances, are of an unusual nature or of major importance.
+The general manager may otherwise decide a matter under authorisation from the board in the individual case or when the board's decision cannot be awaited without substantial inconvenience to the Fund. The board shall be notified of the decision as soon as possible.
+The general manager shall ensure that the Fund's accounts are in accordance with law and regulations, and that the asset management is arranged in an adequate manner.
+The board may at any time require the general manager to give the board a more detailed account of specific matters. Such an account may also be required by the individual board member.
+@@ 19 § 18
+# External representation of the Fund
+The board represents the Fund externally. The board may decide that a board member or the general manager alone, or several jointly, may bind the Fund. Articles of association under § 8 may limit the board's authority under the second sentence and may also themselves lay down provisions on the power to bind the Fund.
+The general manager represents the Fund externally in matters covered by the general manager's authority under § 17 .
+@@ 20 § 19
+# Exceeding the right of representation
+If anyone who represents the Fund externally under § 18 has exceeded their authority by acts on behalf of the Fund, the act is not binding on the Fund if the other contracting party realised or should have realised that the authority had been exceeded, and that it would therefore be contrary to good faith to assert a right under the act.
+@@ 21 § 20
+# Authority of the general meeting and right and duty to be present at the general meeting
+Through the general meeting, the Ministry exercises the supreme authority in the Fund.
+In addition to the Ministry, the Fund's board, general manager and auditor have the right to be present at the general meeting and to speak. The general manager and the chair of the board have a duty to be present unless this is clearly unnecessary or there is a valid reason for absence. In the latter case, a substitute shall be appointed. The Fund's auditor has a duty to be present in so far as the matters to be considered are of such a nature that the auditor's attendance may be considered necessary.
+@@ 22 § 21
+# Ordinary general meeting
+The ordinary general meeting is held within 6 months after the end of each financial year.
+At the ordinary general meeting, the following matters shall be considered and decided:
+1. Approval of the Fund's annual accounts and annual report, including the application of the profit for the year or the covering of the loss for the year.
+2. Approval of the consolidated accounts.
+3. Other matters which under the Act or the articles of association are the responsibility of the general meeting.
+The annual accounts, the annual report and the auditor's report shall be enclosed with the notice of the ordinary general meeting.
+@@ 23 § 22
+# Extraordinary general meeting
+An extraordinary general meeting is held when the Ministry, the board or the auditor finds it necessary.
+@@ 24 § 23
+# Notice of the general meeting
+The Ministry is responsible for giving notice of both ordinary and extraordinary general meetings and decides the method of giving notice. The notice shall have been sent no later than one week before the meeting is to be held, unless shorter notice is absolutely necessary in special cases.
+Those who under § 20 second paragraph have the right to be present at the general meeting are called to the meeting. In addition, the Office of the Auditor General is called.
+The notice shall specify the matters to be considered at the meeting. Matters that have not been communicated to those entitled to notice under the second paragraph may only be decided by the general meeting when the members of the board attending unanimously consent to it. If the general manager or a member of the board disagrees with the decision made by the Ministry at the general meeting, that person shall require that their dissent be entered in the minutes.
+@@ 25 § 24
+# Chairing of the meeting and keeping of minutes
+The general meeting is chaired by the chair of the board or by the person the board has appointed.
+The chair of the meeting shall ensure that minutes are kept of the general meeting. The decisions of the general meeting shall be entered in the minutes. The minutes shall be signed by the chair of the meeting and another person elected by the general meeting from among those present.
+@@ 26 § 25
+# Accounts and auditing
+The Fund has a duty to keep accounts under the Accounting Act.
+The Fund shall have a state-authorised public accountant as auditor, who is elected by the general meeting. The auditor's remuneration shall be approved by the general meeting.
+@@ 27 § 26
+# Annual report on activity
+The Fund shall each year prepare a yearly report on its activity, which contains the annual accounts and annual report for the parent company and the group.
+@@ 28 § 27
+# Control by the Office of the Auditor General
+The Office of the Auditor General monitors the management of the State's interests and may carry out investigations etc. in the Fund under the Auditor General Act .
+@@ 29 § 28
+# Dissolution and winding-up of the Fund
+Dissolution of the Fund is decided by Act. The King appoints a winding-up board and issues further rules on the winding-up of the Fund.
+@@ 30 § 29
+# Return of the Fund's assets to the State
+On the winding-up of the Fund, its remaining assets shall be returned to the Treasury.
+The Storting may decide that parts of the Fund's assets shall be returned to the Treasury.
+@@ 31 § 30
+# Amendments to other Acts
+In the Act of 18 August 1911 no. 8 on tax on wealth and income (Taxation Act), the following amendment is made: – – –
+@@ 32 § 31
+# Commencement
+The Act enters into force from the time the King decides. § 23 (amendment to the Taxation Act § 26 first paragraph letter e) shall apply from and including the income year 1997.
+The King may lay down further transitional provisions.
+@@ 33 § 1
+# Purpose
+The Register of Reporting Obligations shall ensure effective coordination and utilisation of reporting obligations that public bodies impose on persons carrying on business. The Register shall at all times contain an updated overview of all such reporting obligations and contribute information about these and the coordination that takes place.
+@@ 34 § 2
+# Organisation
+The King is responsible for the establishment, organisation and operation of the Register of Reporting Obligations. The Register of Reporting Obligations is headed by a registrar who is appointed by the King.
+The Ministry may issue further rules on the Register's organisation, location and administration, the keeping of the Register, and payment for the Register's services.
+@@ 35 § 3
+# Collection of information exempted from the scope of the Act
+The King may wholly or partly exempt public bodies' collection of information from the provisions of this Act.
+@@ 36 § 4
+# Duty to submit notification
+Before new reporting obligations are put into effect, or existing reporting obligations are changed, every public body has a duty to send notification to the Register of Reporting Obligations.
+The reporting obligation may not be implemented before it has been registered in the Register of Reporting Obligations.
+The King may issue further rules on what information shall accompany the notification under the first paragraph and on the procedures for processing it, including provisions on exceptions from the prohibition against implementation in the second paragraph, and time limits for the processing of the notification by the Register of Reporting Obligations.
+@@ 37 § 5
+# Duty of coordination
+Public bodies have a duty, where it is practically possible, to coordinate reporting obligations when the reporting obligations are suited to coordination.
+A reporting obligation is suited to coordination when it contains the same information as other reporting obligations and the public bodies each have legal authority to collect this information from the persons carrying on business.
+Coordination may, among other things, take place by information being transferred from one public body to another, or by two or more public bodies joining together in a common collection of information or a common time for reporting.
+In the case of coordination of reporting obligations that takes place without the assistance of the Register of Reporting Obligations, public bodies have a duty to notify the Register of Reporting Obligations of such coordination immediately. The activity of Statistics Norway is not covered by this duty.
+The King may issue further rules on how coordination shall take place and make exceptions from the duty of coordination.
+@@ 38 § 6
+# Exception from the statutory duty of confidentiality
+When a final decision on coordination has been made in accordance with § 5 first, second and third paragraphs, such coordination may take place notwithstanding a statutory duty of confidentiality.
+The exception in the first paragraph does not include the Statistics Act § 8 .
+@@ 39 § 7
+# Correction of errors
+If information in a public body's register has been entered incorrectly, or an error has otherwise been made in connection with the registration, the error shall be corrected by the body concerned without undue delay.
+If the error concerns information that has been coordinated, the other registers covered by the coordination shall be notified of the error without undue delay by the public body that discovers the error.
+@@ 40 § 9
+# Amendments to other legislation
+From the time the Act enters into force, the following amendments are made to other Acts: – – –
+@@ 41 heading
+Chapter 1 General provisions
+@@ 42 heading
+Chapter 2 Responsibility as controller, information security and internal control
+@@ 43 heading
+Chapter 3 Processing of information
+@@ 44 heading
+Chapter 4 Access to the system, disclosure and duty of confidentiality
+@@ 45 heading
+Chapter 5 Access, rectification and erasure
+@@ 46 heading
+Chapter 6 Compensation
+@@ 47 heading
+Chapter 7 Supervision
+@@ 48 heading
+Chapter 8 Regulations
+@@ 49 § 1
+# Implementation of regulations on the Schengen Information System (SIS)
+The following regulations apply as law:
+1. Regulation (EU) 2018/1862 on the establishment, operation and use of the Schengen Information System (SIS) in the field of police cooperation and judicial cooperation in criminal matters (the Police Cooperation Regulation), as amended by
+- Regulation (EU) 2019/818
+- Regulation (EU) 2021/1133
+- Regulation (EU) 2021/1150
+- Regulation (EU) 2022/1190
+2. Regulation (EU) 2018/1861 on the establishment, operation and use of the Schengen Information System (SIS) in the field of border checks (the Border Checks Regulation), as amended by
+- Regulation (EU) 2019/817
+- Regulation (EU) 2021/1134
+- Regulation (EU) 2021/1152
+3. Regulation (EU) 2018/1860 on the use of the Schengen Information System in connection with the return of illegally staying third-country nationals (the Return Regulation), as amended by
+- Regulation (EU) 2021/1134
+- Regulation (EU) 2021/1152.
+@@ 50 § 2
+# SIS and SIRENE
+SIS is an information system linked to the Schengen cooperation.
+The SIRENE Bureau is the national contact point for the exchange of supplementary information, for which Kripos (the National Criminal Investigation Service) is responsible.
+@@ 51 § 3
+# Geographical scope
+The Act does not apply to Svalbard.
+@@ 52 § 4
+# Responsibility as controller
+Kripos is the controller for the processing of information under the Police Cooperation Regulation and the Border Checks Regulation.
+The Directorate of Immigration is the controller for the processing of information under the Return Regulation.
+@@ 53 § 5
+# Information security
+The rules on information security in the Police Databases Act § 15 apply to the processing of information under the Police Cooperation Regulation.
+For the processing of information under the Border Checks Regulation and the Return Regulation, the rules on information security in the General Data Protection Regulation chapter IV apply.
+@@ 54 § 6
+# Internal control
+The rules on internal control in the Police Databases Act § 16 apply to the processing of information under the Police Cooperation Regulation.
+For the processing of information under the Border Checks Regulation and the Return Regulation, the rules on internal control in the General Data Protection Regulation chapter IV apply.
+@@ 55 § 7
+# Information that may be processed
+Information may be processed about persons as mentioned in:
+1. the Police Cooperation Regulation Article 20
+2. the Border Checks Regulation Article 20
+3. the Return Regulation Article 4.
+Concerning objects, information may be processed as mentioned in the Police Cooperation Regulation Article 38, or other means of payment as mentioned in Article 36 no. 1.
+@@ 56 § 8
+# Conditions for processing information about persons and objects
+Processing of information about persons shall take place on the conditions set out in:
+1. the Police Cooperation Regulation Articles 26, 32, 34, 36, 37 a and 40
+2. the Border Checks Regulation Articles 24, 25 and 26
+3. the Return Regulation Article 3.
+Information may be processed about objects sought for seizure or as evidence in a criminal case, cf. the Police Cooperation Regulation Article 38, or on conditions as mentioned in Article 26 no. 5, Article 32 no. 8, Article 34 no. 2, Article 36 or Article 37 a no. 12.
+The registration of information in SIS must have been decided by a competent authority.
+@@ 57 § 9
+# Links between alerts
+Links may be created between alerts on conditions as mentioned in:
+1. the Police Cooperation Regulation Article 63
+2. the Border Checks Regulation Article 48
+3. the Return Regulation Article 19.
+@@ 58 § 10
+# Processing of information for other purposes
+The information processed in SIS may not be processed for purposes other than those laid down for the individual processing, unless this is permitted in accordance with:
+1. the Police Cooperation Regulation Article 56 no. 5
+2. the Border Checks Regulation Article 41 no. 5
+3. the Return Regulation Article 19.
+@@ 59 § 11
+# Exchange of information not communicated via SIS (supplementary information)
+Information that is not communicated via SIS (supplementary information) shall be exchanged via the SIRENE Bureau. Supplementary information shall only be used for the purpose for which the information was given, unless prior consent has been obtained from the issuing state as mentioned in:
+1. the Police Cooperation Regulation Article 8 no. 2
+2. the Border Checks Regulation Article 8 no. 2
+3. the Return Regulation Article 19.
+The Police Databases Act applies to the processing of supplementary information under the Police Cooperation Regulation. The Personal Data Act applies to the processing of supplementary information under the Border Checks Regulation and the Return Regulation, unless it is laid down in or pursuant to the Police Databases Act that the information to be exchanged is governed by the Police Databases Act .
+Supplementary information shall be erased in accordance with:
+1. the Police Cooperation Regulation Article 64
+2. the Border Checks Regulation Article 49
+3. the Return Regulation Article 19.
+@@ 60 § 12
+# Access to SIS
+The following authorities shall have access (the possibility of direct searches) to SIS:
+1. police and customs authorities and the Coast Guard when they carry out border control and other control
+2. prosecuting and police authorities
+3. immigration authorities, for purposes as mentioned in the Police Cooperation Regulation Article 44 no. 1 letter d and no. 2, the Border Checks Regulation Article 34 no. 1 letters d and f and no. 2 and the Return Regulation Article 19
+4. authorities responsible for the registration of vehicles, for purposes and information as mentioned in the Police Cooperation Regulation Article 45
+5. authorities responsible for issuing registration certificates or ensuring traffic management for boats and aircraft etc., for purposes and information as mentioned in the Police Cooperation Regulation Article 46
+6. authorities responsible for issuing licences for firearms, for purposes and information as mentioned in the Police Cooperation Regulation Article 47
+7. authorities responsible for carrying out tasks under Regulation (EU) 2024/1356, cf. the Border Act § 8 first paragraph no. 6.
+Access to the register shall only be given to persons who have received special authorisation. The users may only search for information that is necessary to perform their tasks.
+@@ 61 § 13
+# Disclosure of information from SIS
+Information about persons and objects may, on request, be disclosed from the register to:
+1. police and customs authorities and the Coast Guard when they carry out border control
+2. police and customs authorities when they carry out control other than border control, and the Coast Guard when it performs tasks that are otherwise assigned to police and customs authorities
+3. prosecuting and police authorities
+4. immigration authorities in cases as mentioned in § 12 first paragraph no. 3
+5. road authorities in cases as mentioned in § 12 first paragraph no. 4
+6. authorities responsible for issuing registration certificates or ensuring traffic management for boats and aircraft etc. in cases as mentioned in § 12 first paragraph no. 5
+7. authorities responsible for issuing licences for firearms in cases as mentioned in § 12 first paragraph no. 6
+8. authorities that may have tasks connected with the Police Cooperation Regulation Article 32
+9. the Ministry and the National Police Directorate in connection with the exercise of superior authority.
+Only information that is necessary to perform the recipient's tasks may be disclosed.
+@@ 62 § 14
+# Duty of confidentiality
+Anyone who, in the course of service or work, gains access to or knowledge of information from SIS has a duty to prevent unauthorised persons from gaining knowledge of it. The duty of confidentiality also applies after the person concerned has ended the service or work.
+The Public Administration Act §§ 13 to 13 d and 13 g do not apply.
+@@ 63 § 15
+# Access
+The right of access to information registered pursuant to the Police Cooperation Regulation is governed by the Police Databases Act § 49 .
+The right of access to information registered pursuant to the Border Checks Regulation and the Return Regulation is governed by the Border Checks Regulation Article 53.
+@@ 64 § 16
+# Erasure of information about persons and objects
+Information registered pursuant to the Police Cooperation Regulation shall be erased according to the time limits in Articles 53, 54 and 55 of the Regulation.
+Information registered pursuant to the Border Checks Regulation shall be erased according to the time limits in Articles 39 and 40 of the Regulation.
+Information registered pursuant to the Return Regulation shall be erased according to the time limits in Articles 6, 8 to 12 and 14 of the Regulation.
+@@ 65 § 17
+# Rectification and erasure of incorrect information etc.
+The Police Databases Act §§ 51 and 53 apply to the rectification and erasure of incorrect or incomplete information registered pursuant to the Police Cooperation Regulation.
+The General Data Protection Regulation Articles 16 and 17 apply to the rectification and erasure of incorrect or incomplete information registered pursuant to the Border Checks Regulation and the Return Regulation. The controller shall as far as possible ensure that the error does not have consequences for the data subject.
+If registered information as mentioned in the first and second paragraphs has been entered by another state, the controller shall without delay notify that state with a request to rectify, supplement or erase the information.
+@@ 66 § 18
+# Procedural rules for requests for access, rectification and erasure
+A request for access, rectification or erasure is submitted to the controller or the authority that decided on the registration, but is decided by the controller. If the alert to which access is requested has been entered by another state, the controller has a duty to give that state an opportunity to express its views before access is given.
+The data subject may be ordered to present a written and signed request.
+Requests for access, rectification or erasure shall be answered in writing without undue delay and no later than 30 days from the day on which the enquiry was received. If it is disproportionately difficult to answer the enquiry within 30 days, implementation may be postponed for up to two months. In that case, a provisional answer shall be given stating the probable time when an answer can be given.
+If a request for access to information registered pursuant to the Police Cooperation Regulation is not granted, the Police Databases Act § 54 third paragraph applies correspondingly. A request for rectification and erasure of such information shall only be considered if the data subject has previously been given access to or notification of the registration to which the request relates.
+The data subject shall be informed of their rights under § 21 and of the possibility of bringing the case before a court.
+@@ 67 § 19
+# Compensation
+A person is entitled to compensation for damage caused as a result of information having been registered or used in contravention of the rules on the processing of information in SIS. This applies regardless of whether there has been fault on the part of the controller or the controller's processor or of anyone else who has made a decision on registration or entered an alert for registration.
+The compensation shall correspond to the financial loss that the data subject has suffered through the unlawful registration or use of the information. The compensation may also include compensation for violation or other damage of a non-financial nature (redress) to the extent this is found reasonable.
+A claim for compensation is submitted to the controller or the authority that decided on the registration, but is considered by the controller. A claim for compensation must be submitted no later than one year after the injured party became aware of the registration. When a claim is submitted after the injured party has been charged in a criminal case, the procedural rules in the Criminal Procedure Act chapter 31 nevertheless apply. The Criminal Procedure Act § 444 , § 445 and § 446 do not apply to claims for compensation under this provision.
+@@ 68 § 20
+# Right of appeal
+Decisions on compensation connected with the processing of information under the Police Cooperation Regulation or the Border Checks Regulation may be appealed to the National Police Directorate by the data subject or the owner of a registered object. Decisions on compensation connected with the processing of information under the Return Regulation may be appealed to the Ministry by the data subject.
+The Public Administration Act chapter VI applies correspondingly as far as appropriate.
+@@ 69 § 21
+# Supervision and control by the Data Protection Authority etc.
+For the processing of personal data under the Police Cooperation Regulation, the Police Databases Act §§ 58 first sentence, 59 , 60 and 61 on supervision and control by the Data Protection Authority etc. apply.
+Supervision and control by the Data Protection Authority of the processing of personal data under the Border Checks Regulation and the Return Regulation are governed by the General Data Protection Regulation chapters VI to VIII and the Personal Data Act chapters 6 and 7 .
+If the information has been entered by another state, the control shall be carried out in consultation with that state's control body. The procedural rules in § 18 apply correspondingly.
+@@ 70 § 22
+# Special rules on alerts entered by another state
+If the Data Protection Authority's order concerns an alert that has been entered by another state, the controller shall send the decision to that state with a request for its execution.
+The controller shall execute final decisions made by the authorities of other states that concern alerts entered by Norwegian authorities.
+@@ 71 § 23
+# Regulations
+The Ministry may issue regulations to supplement and implement this Act, including on the responsibility as controller under § 4 .
+@@ 72 § 1
+# Purpose
+The purpose of this Act is to ensure that the trade in grain, flour and concentrated feed takes place in a manner that safeguards the needs of society and contributes to the fulfilment of the goals and guidelines for such trade adopted by the Storting at any given time.
+@@ 73 § 3
+# Price equalisation amount for concentrated feed
+The King may decide that a price equalisation amount shall be paid on the sale and use of concentrated feed or raw materials that can be used for concentrated feed.
+@@ 74 § 4
+# Export duty
+The King may decide that a duty shall be charged on the export of grain, flour and concentrated feed.
+@@ 75 § 5
+# Duty to provide information
+Anyone who sells or exports goods covered by this Act has a duty to provide the information found necessary to implement the individual provisions. The information shall be given to the authority that the King designates, and the duty also includes the presentation of business records and similar documents.
+Persons or enterprises covered by the first paragraph have a duty to provide the information that is necessary to be able to establish the composition of the goods, and shall if necessary make samples of the goods available without payment.
+@@ 76 § 6
+# Implementing provisions
+The King sets the size of the price equalisation amount and duty that may be collected pursuant to this Act. The King may further lay down that interest shall be paid on such duty amounts that are not paid in due time. Price equalisation amounts and export duty owed are a basis for enforcement by execution lien.
+The King may issue further regulations on the implementation of this Act, including on the collection of price equalisation amounts and export duty, the duty to provide information for those who export or sell goods covered by the Act, and control of these goods.
+@@ 77 § 7
+# Penalties
+Anyone who intentionally or negligently contravenes provisions laid down in this Act or regulations issued pursuant to the Act is punished by fines, in so far as the matter is not covered by a stricter penal provision.
+Anyone who intentionally or negligently gives incorrect or incomplete information or documentation is punished in the same way.
+@@ 78 § 8
+# Commencement
+The Act enters into force from the time the King decides.
+From the same time, the Act of 22 June 1928 no. 27 on the country's grain supply is repealed.
+@@ 79 § 1
+# Purpose
+The purpose of the Act is to strengthen the financing of research and development (R&D), in order to facilitate increased value creation, environmental adaptation, restructuring and innovation in the fisheries and aquaculture industry.
+@@ 80 § 2
+# Levy
+The Ministry may issue regulations providing that anyone who exports fish and fish products or other marine resources, and goods of which marine resources constitute a substantial part, shall pay a levy calculated on the value at export.
+The Ministry issues further provisions on the levy, including on the duty to pay the levy, the size of the levy, calculation of the levy, collection of the levy and use of the levy funds.
+A levy owed is a basis for enforcement by execution lien.
+@@ 81 § 3
+# Administration
+The levy funds are managed by a limited liability company in which the State owns all the shares. The limited liability company shall perform the tasks laid down in or pursuant to the Act.
+Expenses for the management and administration of the limited liability company are covered by the levy funds.
+The Public Administration Act applies to the limited liability company. Individual decisions made by the company may not be appealed, and the decisions may only be reversed by the company itself.
+The Archives Act chapters 1 , 2 and 4 apply to the company.
+@@ 82 § 4
+# Duty to provide information
+Anyone who exports goods covered by the Act has a duty to provide the information that is necessary for the administration to be able to perform its tasks under the Act.
+@@ 83 § 5
+# Regulations
+The Ministry may issue regulations on the limited liability company's organisation and procedures, dissolution of the company, the procedure in cases concerning decisions under § 2 and the scope of the duty to provide information under § 4 .

@@ -1,0 +1,208 @@
+@@ 0 heading
+Chapter 1. General provisions on the Court of Impeachment.
+@@ 1 heading
+Chapter 2. The individual stages of the proceedings.
+@@ 2 heading
+The Storting's Accountability Commission
+@@ 3 § 1
+The hearings of the Court of Impeachment are public. When regard for the State's relations with a foreign power or other special considerations so require, the court may decide that the proceedings shall take place behind closed doors and that they shall be kept secret. Proceedings on whether to exclude the public take place behind closed doors.
+@@ 4 § 2
+The proceedings of the Court of Impeachment are oral.
+A record of the proceedings is kept in a court record book set up for each case, which is authorised by the President of the Storting. The statements and accounts given by the accused and the defence counsel, the prosecutor, witnesses and experts are reproduced in the court record to the extent the court decides.
+The court may decide that the proceedings, instead of being entered in the court record, shall be recorded by the technical means the court decides, and that they shall be printed and published.
+@@ 5 § 3
+The Court of Impeachment convenes in the premises of the Supreme Court. If there are special reasons for holding the court proceedings in another place, in or outside the capital of the realm, this may be decided by the president of the court as regards the first hearing, and later by the Court of Impeachment itself.
+@@ 6 § 4
+If the president of the Court of Impeachment is found to be disqualified, or if he is unable to attend, the Supreme Court judge who is most senior by time of appointment takes his place.
+If another of the members of the Supreme Court is found to be disqualified, or is unable to attend, the Supreme Court judge who is next most senior by time of appointment takes his place.
+If a member elected by the Storting is found to be disqualified or is unable to attend, one of the elected deputies of the Impeachment Selection Committee takes his place in the order laid down.
+The president of the Court of Impeachment may decide that one or more of the deputies under the second and third paragraphs respectively shall attend the proceedings in order to join the court if any of the judges becomes unable to attend.
+@@ 7 § 5
+The Director of the Supreme Court serves as keeper of the records at the Court of Impeachment. Instead of or in addition to the Director, the president may engage one or more special keepers of the records.
+@@ 8 § 6
+The grounds for disqualification of judges and keepers of the records in the Court of Impeachment are governed by the provisions of the legislation on the ordinary courts of law. The judge whose exclusion as disqualified is in question also takes part in the decision.
+@@ 9 § 7
+If any judge of the Court of Impeachment has been absent from one or more hearings, the court decides whether the absence shall be given the significance that he can no longer serve as a judge in the case. The judge concerned may not himself take part in the decision.
+@@ 10 § 8
+The accused is summoned to appear in person before the Court of Impeachment. If he fails to appear, the case may nevertheless proceed and be adjudicated. However, the case shall be adjourned if it has been stated or is probable that he has a valid reason for absence, and the court finds his presence necessary for the clarification of the case.
+The court may decide that an accused or convicted person shall be held in custody.
+@@ 11 § 9
+Evidence is presented directly before the Court of Impeachment.
+The court may, however, decide that an item of evidence shall be presented through a separate taking of evidence, which in that case is carried out at the district court of the place concerned in accordance with the rules of the Dispute Act. Appeals against the decisions of the district court go to the Court of Impeachment.
+If the Court of Impeachment finds it expedient, it may also decide that witnesses who are summoned to give testimony shall be examined before a committee of the members of the court. This committee, which is elected by the court, shall in that case have three members, of whom one shall be a Supreme Court judge, who serves as chair, and two shall be from among the members elected by the Storting. The question of the duty to testify is decided by the committee, unless the committee finds that the decision should be made by the full court. If the committee makes the decision, it may be brought before the Court of Impeachment, with suspensive effect, within a time limit set by the committee. In that case the members of the committee also take part in the decision of the Court of Impeachment.
+Testimony given before the special committee shall be read out at a sitting of the full court, unless the court decides that the reading may be omitted.
+Written evidence produced in the case is read out at a hearing to the extent the court finds it necessary.
+@@ 12 § 10
+Any person who is staying in the realm and any Norwegian national is obliged, when summoned, to appear as a witness before the Court of Impeachment regardless of the distance between the witness's place of stay and the place where the court sits. The same duty to appear applies to a person whom the court appoints to serve as an expert in the case.
+The Court of Impeachment decides whether testimony shall be received about secret negotiations, deliberations or decisions in matters that are of importance to the security of the realm or its rights in relation to another state. The Court of Impeachment likewise decides whether a witness shall be released from the duty of confidentiality that rests on the witness under statute or another valid provision.
+Otherwise, the duty to testify and the duty to serve as an expert, and the procedure for summoning and examining witnesses and experts, are governed by the rules of the Dispute Act. Witnesses are entitled to remuneration from the Treasury under the provisions of the general legislation. However, the court may set a higher remuneration. The remuneration of experts is set by the court and paid by the Treasury.
+@@ 13 § 11
+For a penalty to be imposed by judgment of the Court of Impeachment, a majority of the members of the adjudicating court must have voted for conviction. The same applies to the decision on whether damages or compensation for the costs of the case shall be awarded. In other decisions the president has the casting vote if the votes are equal.
+When any member of the court so demands, decisions of the Court of Impeachment in the course of the case shall be made after deliberation and voting as laid down in § 25 of this Act.
+@@ 14 § 12
+The procedure for service of documents, the calculation of time limits and penalties for procedural offences are governed by the provisions of the legislation on the ordinary courts of law, unless otherwise follows from the provisions of this Act.
+@@ 15 § 13
+In so far as this Act has not laid down provisions on the court procedure, the Court of Impeachment may, in dealing with the case, proceed in the manner it finds expedient and consistent with the general rules of court procedure.
+Every public authority has a duty to give the Court of Impeachment the assistance it requests.
+@@ 16 § 14
+The Storting's Accountability Commission is governed by the rules in chapter 3.
+When a decision to bring charges before the Court of Impeachment has been made, the Storting engages one or more prosecutors to conduct the case.
+The President of the Storting sends a transcript of the decision to bring charges to the Government and to the Chief Justice of the Supreme Court, and notifies the latter that it has been decided to convene the Court of Impeachment and of the choice of prosecutor or prosecutors. As president of the Court of Impeachment, the Chief Justice of the Supreme Court ensures that the decision to bring charges is served on the accused without delay. Service is effected by a notary public. However, a written acknowledgement from the accused may take the place of such service. On service, the accused is informed of the provisions of § 15 of this Act.
+@@ 17 § 15
+As soon as the Storting has made a decision to bring charges before the Court of Impeachment, the accused person or persons may demand the appointment of a defence counsel whom they themselves designate. If there is more than one prosecutor, the appointment of a corresponding number of defence counsel may be demanded.
+The appointment is made by the president of the Court of Impeachment. If he finds it reasonable, he may on petition appoint separate defence counsel for one or some of several accused persons. If a petition for the appointment of more than one defence counsel is not granted, the decision may be reviewed by the Court of Impeachment.
+If a petition for the appointment of defence counsel is not submitted within two weeks of service of the decision to bring charges, the president appoints defence counsel in all cases.
+The president notifies the accused and the prosecutor of the appointment.
+@@ 18 § 16
+When defence counsel has been appointed, the president of the Court of Impeachment sends by registered letter a list of the members of the Supreme Court and the members elected by the Storting to the prosecutor, the accused and the defence counsel. At the same time he schedules a hearing in the case. He issues a summons to the accused with at least two weeks' notice and ensures that the summons is served. The manner of service is governed by the provision in § 14 third paragraph.
+The president notifies the prosecutor and the defence counsel of the scheduling and summons them to the hearing.
+@@ 19 § 17
+When the Court of Impeachment has convened, the members elected by the Storting make a written judicial affirmation in accordance with the rules in § 60 of the Courts of Justice Act, in so far as they have not previously made such an affirmation. The content of the affirmation is governed by the same rules as for appointed judges. The staff who serve at the court make a written affirmation in accordance with the rules in § 141 of the Courts of Justice Act that they will preserve secrecy about proceedings that it is decided to keep secret.
+The president then asks the members of the court, the prosecutor, the accused and the defence counsel whether any ground for disqualification is thought to exist for any judge, the president at the same time expressly drawing attention to the fact that § 111 of the Courts of Justice Act also applies to the Court of Impeachment. The prosecutor and the defence counsel are in that case given the opportunity to speak twice each before the question of disqualification is decided. The accused has the opportunity to speak in addition to the defence counsel.
+@@ 20 § 21
+When the court has been lawfully constituted, the prosecutor gives a brief account of the case and a brief overview of the evidence that will be presented and what it is intended to prove by it.
+After the defence counsel has been given the floor for a corresponding account and overview of evidence, the accused is examined if he is willing to make a statement.
+The examination is conducted by the president of the Court of Impeachment or, when he is unable to attend or so decides, by the most senior Supreme Court judge. The prosecutor and the defence counsel may put questions directly to the accused when the president permits it.
+@@ 21 § 22
+After the accused has been examined, the evidence is presented. The prosecutor and the defence counsel are obliged to show each other in good time the documents they intend to use during the proceedings, and no document may be produced in court by the prosecutor that does not bear the defence counsel's endorsement that it has been shown. The same applies to the defence counsel or the accused. If there has not been sufficient time to prepare the presentation of evidence, the court may for this reason adjourn the case for as long as is found necessary.
+When witnesses are examined before the full court, the examination is conducted by the president of the Court of Impeachment or, when he so decides, by the most senior Supreme Court judge. The same applies to the examination of experts. It may be left to the prosecutor and the defence counsel to carry out the examination in whole or in part.
+@@ 22 § 23
+When the presentation of evidence has been completed, the court may on petition adjourn the case for as long as is found necessary for the prosecutor and the defence counsel to prepare their addresses to the court.
+The prosecutor is given the floor first and submits a claim. The defence counsel is then given the floor and submits his claim.
+The prosecutor and the defence counsel are entitled to be given the floor twice each. The accused, or if there is more than one accused each of them, may speak each time the defence counsel has had the floor. If there is more than one prosecutor and defence counsel, each of them may take the floor twice.
+@@ 23 § 24
+When the court finds that the case is ready for adjudication, the president of the Court of Impeachment declares the proceedings closed and the case taken up for judgment.
+@@ 24 § 25
+The members of the adjudicating court convene without delay for deliberation and voting behind closed doors.
+Voting begins no later than the 6th working day after the case has been taken up for judgment. Once voting has begun, it must not be interrupted before judgment has been given. The judges of the Supreme Court, except the president of the Court of Impeachment, vote first. After the members elected by the Storting have voted, the president gives his vote. The order of voting is otherwise decided by the drawing of lots.
+During voting each of the members of the court shall give a full statement of the grounds for the conclusion he proposes, provided, however, that a person voting later may refer in whole or in part to what has been stated in an earlier vote.
+The judgment is read out by the president of the Court of Impeachment in open court.
+@@ 25 § 26
+In connection with the delivery of judgment, the court sets the remuneration due to the prosecutor, the defence counsel and specially appointed keepers of the records. The remuneration is paid by the Treasury. If the Director of the Supreme Court or any of the recording secretaries of the Supreme Court has served as keeper of the records at the Court of Impeachment, he may be granted remuneration to the extent the court finds reasonable.
+If the accused is convicted or the court finds that the conduct of the accused has not been lawful under the Constitution, he may be ordered in the judgment to pay compensation to the Treasury for the costs of the case. The liability for costs shall in that case be set at an amount adapted to the convicted person's guilt and financial means.
+@@ 26 § 27
+When the judgment of the Court of Impeachment is delivered, the votes are made public either by being read out in court or in another manner decided by the court. At the same time, the votes on which decisions made in the course of the case are based are made public, unless these votes have previously been made public or are to be secret by decision of the court.
+If it has been decided that any part of the proceedings or votes of the Court of Impeachment shall be secret, the Storting may later decide whether, when and to what extent they may be made public.
+@@ 27 § 28
+When the case has thus been concluded, a copy of the judgment is issued, which is signed by the president of the Court of Impeachment and initialled by its secretary. If the Storting is assembled when judgment is given, this copy of the judgment shall first be sent to the President of the Storting, to be read out in the Storting, after which it is endorsed as published by the President of the Storting and sent back to the president of the Court of Impeachment, who then sends it to the Government with a request that the Government take steps for the enforcement of the judgment. If the Storting is not assembled, the president of the Court of Impeachment, after having notified the President of the Storting, sends the copy of the judgment directly to the Government with such a request as mentioned.
+The documents in the case and the court record of the case are kept in the archives of the Storting.
+@@ 28 § 29
+The enforcement of a judgment given by the Court of Impeachment is governed by the provisions of the general legislation on the enforcement of judgments.
+@@ 29 § 30
+When the Storting so requests, the Storting's Accountability Commission initiates investigations to clarify whether there is a basis for bringing charges before the Court of Impeachment pursuant to § 86 of the Constitution.
+The Accountability Commission shall have 5 members who are elected by the Storting for a period of up to 6 years on the recommendation of the Presidium of the Storting. If special reasons so indicate, the Storting may elect a deputy for a member of the Commission in an individual case, or release a member from office and hold a new election for the remaining part of the period.
+The Storting may lay down further rules on the composition, working methods and administration of the Commission. Otherwise the Commission itself decides its working methods, and engages the assistance it finds necessary. The Commission may not be instructed as to its exercise of authority.
+@@ 30 § 31
+The Accountability Commission gives an assessment of whether it considers that there is a basis for invoking constitutional responsibility against anyone and reports to the Storting. The report shall be public, unless special considerations indicate that it should be confidential in whole or in part.
+@@ 31 § 32
+As soon as the Storting has decided to ask the Accountability Commission to initiate investigations, the person against whom the investigations are directed is entitled to have a publicly appointed defence counsel. The appointment is made by the chair of the Commission. The person against whom the investigations are directed otherwise has the same rights as a person under investigation pursuant to the Criminal Procedure Act.
+@@ 32 § 33
+The Accountability Commission may initiate such investigative steps as may be decided under the Criminal Procedure Act by the police or the prosecuting authority.
+Every person has a duty to appear before the Commission when summoned. The Commission, or a person acting on its behalf, may conduct examinations in accordance with the rules on police interviews. In accordance with the rules of the Criminal Procedure Act, the Commission may submit a petition to the district court for an inspection, the use of coercive measures or the taking of evidence, and the Commission may seek the assistance of experts. The Commission may request the police to carry out specified investigative steps.
+§ 10 third paragraph second sentence on remuneration of witnesses applies correspondingly to a person who complies with an order to appear before the Commission.
+@@ 33 heading
+First chapter. On the right of ownership to watercourses.
+@@ 34 § 2
+When a river or stream forms the boundary between properties, the boundary shall follow the line of greatest depth in the watercourse, unless otherwise follows from a special legal basis.
+@@ 35 § 3
+Where properties lying on opposite sides of a lake adjoin each other under the water, the boundary shall, unless otherwise follows from a special legal basis, run so that each place on the bed belongs to the side of the land of which it is most nearly a continuation.
+@@ 36 § 4
+Between properties on the same side of a watercourse the boundary shall, unless otherwise follows from a special legal basis, run so that each place on the bed belongs to the shore that lies nearest to it at low water level.
+@@ 37 § 5
+1. Every person has the right to demand that the boundaries of his property in a watercourse be determined with binding effect and marked out. As regards ground that is not subject to a right of ownership, the claim may be directed against or brought by the ministry concerned. The Ministry lays down further provisions on mapping and marking, cf. the Act on property registration.
+2. Between properties lying on opposite sides of a river, stream or lake, the boundary is determined by judicial appraisal.
+@@ 38 § 6
+Silting up or a change in the course of the water does not alter the property boundaries. The watercourse falls to the owners of the ground over which the water has taken its new course, and the new line of greatest depth is not taken into consideration.
+@@ 39 § 1
+This Act applies to dealings with:
+a. A state with which Norway is at war (enemy state).
+b. A natural person who lives or is permanently resident in enemy territory.
+c. A legal person (company, association, corporation or foundation), private or public, which has its seat in enemy territory or is under the control of a legal entity as mentioned in letter a, b or d.
+d. Other public or private legal entities when the King or the person he authorises so determines.
+In this Act, enemy territory means territory over which an enemy state has supreme authority (sovereignty) and which is not occupied by Norwegian or allied forces, and also territory that an enemy state has occupied. The same applies to territory that the King or the person he authorises has determined shall be regarded as enemy territory.
+@@ 40 § 2
+It is prohibited to have dealings with a legal entity as mentioned in § 1 or to act in a manner that is suited to procuring an advantage for such a legal entity.
+It is thus prohibited, among other things:
+a. To make an agreement with or for the benefit of such a legal entity.
+b. To assume an obligation towards or for the benefit of such a legal entity.
+c. To render a service, deliver goods or securities, pay money, or create or transfer rights of any kind whatsoever to such a legal entity or for the benefit of such a legal entity.
+d. To receive a service, goods, securities or other performance from such a legal entity.
+e. In any manner whatsoever, directly or through an intermediary, to send a communication of any kind to such a legal entity.
+The prohibition does not apply to acts done on public business.
+The King or the person he authorises may make exceptions from the prohibition.
+@@ 41 § 3
+A legal transaction that is contrary to § 2 has no legal effect. Such a legal transaction may not be the basis for the acquisition of rights in good faith. An exception nevertheless applies to money and securities made out to bearer.
+@@ 42 § 4
+If anyone contravenes the provisions of § 2, he is punished by a fine or by imprisonment for up to 3 years or by both these penalties, if he is not sentenced under the legislation on treason. If the contravention was committed through negligence, the penalty is a fine.
+@@ 43 § 5
+The King determines the date on which this Act shall enter into force.
+The King or the person he authorises determines the extent to which the Act shall apply to Svalbard.
+@@ 44 § 1
+In this Act, enemy means:
+a. A state with which Norway is at war (enemy state).
+b. A national of an enemy state wherever he lives or stays.
+c. A natural person who lives or is permanently resident in enemy territory.
+d. A legal person (company, association, corporation or foundation), private or public, which has its seat in enemy territory, or such a legal person over which the enemy has control.
+In this Act, enemy territory means territory over which an enemy state has supreme authority (sovereignty). The same applies to territory that the King or the person he authorises has determined shall be regarded as enemy territory.
+The King or the person he authorises may determine that legal entities other than those mentioned in the first paragraph shall be regarded as an enemy under this Act. In the same manner it may be determined that legal entities that come under the provisions of the first paragraph shall not be regarded as an enemy.
+@@ 45 § 2
+Enemy property under this Act is the following assets when they belong to an enemy:
+a. Real property, ships, movable property and goods that are in this realm, even if the right to such property is attached to a document that is outside the realm.
+b. Means of payment, securities and documents of all kinds that confer or serve as evidence of rights and that are in this realm.
+c. Shares and other holdings or capital interests in Norwegian undertakings.
+d. Claims against debtors who are domiciled in this realm, even if the claim is attached to a negotiable instrument of debt that is outside the realm.
+e. Patent, design and trade mark rights, rights to business signs, rights to photographs and rights to intellectual works, all in so far as they have legal protection in Norway. Likewise rights attached to applications for patent, design or trade mark protection in Norway.
+f. Rights under an insurance agreement with a Norwegian insurance company or with a representative (general agent) in Norway of a foreign insurance company.
+g. All other financial assets that are in this realm.
+h. Rights in rem and contractual rights concerning assets as mentioned under a-g.
+The Act does not apply to war materiel and other things that are specially made for military purposes or spoils of war taken by Norwegian or allied military forces, unless so determined by the King or the person he authorises.
+@@ 46 § 3
+Enemy property is administered by the Directorate for Enemy Property under the leadership of a director. The King or the person he authorises may appoint a council and otherwise issue further provisions on the organisation and work of the Directorate.
+The expenses of the activity are taken from the assets that the Directorate administers.
+@@ 47 § 4
+All persons who owe money or other performance to the enemy or who own, are in possession of, keep, have control over or supervise enemy property have a duty to report this to the Directorate for Enemy Property in the manner and within the time limit that the Directorate determines. The same applies to all persons who manage or take part in the management of Norwegian companies or other undertakings in which the enemy has a share. The Directorate may by general rules or a special provision make exceptions from the duty to report.
+The Directorate may make inquiries in order to obtain an overview of enemy property. For this purpose it may demand information from public and municipal authorities, individuals and institutions. It may also demand to examine recorded accounting information, accounting material, business books, board minute books and meeting minute books and other documents and books. If it is necessary, it may demand to inspect assets or places where there are assets. The police shall assist with such inquiries when the Directorate so demands. The Directorate may order the district court to register and, if needed, seal enemy property in the judicial district concerned. The statutory duty of confidentiality of public officials, banks, lawyers, brokers and others does not give release from the duty to give notification or information under this Act or provisions issued pursuant to it.
+All persons who in their service receive information under this section shall, in so far as it does not conflict with their official duty, keep complete silence about what they have learned. They must not in their own business activity make use of secret operating arrangements or procedures of which they have gained knowledge in this way.
+@@ 48 § 5
+It is prohibited to pay a debt to the enemy or to dispose of, encumber, use up or otherwise deal with enemy property in such a manner that it is lost or is considerably reduced in value. The Directorate for Enemy Property may by general rules or special permission make exceptions from this prohibition.
+A legal transaction contrary to the prohibition in the preceding paragraph has no legal effect. Good faith gives no basis for acquiring a right of ownership or another right to enemy property. An exception nevertheless applies to money and to shares and instruments of debt issued to bearer.
+An execution lien and other enforcement against enemy property may not be carried out without the consent of the Directorate for Enemy Property. The same applies to inclusion in a bankruptcy estate.
+@@ 49 § 6
+The Directorate for Enemy Property may assert all the rights that the enemy has to property as mentioned in § 2 and is in that respect entitled to act on behalf of the enemy. This applies even if the rights are attached to documents that are not available. If the right is registered or entered in a public register, a note of this should be made in the register.
+@@ 50 § 7
+The Directorate for Enemy Property may take the measures it considers necessary to safeguard, maintain or utilise enemy property that it has under its administration, or that the original owner, the holder or another person himself administers with the consent and under the control of the Directorate. If it is expedient, the property may be sold and the consideration taken under administration in the usual manner. Business activity that belongs to the enemy may be taken under administration by an administrator appointed by the Directorate. The administrator shall, in accordance with further instructions and under the control of the Directorate, take the measures that the purpose requires.
+@@ 51 § 8
+Unperformed financial contracts with the legal entities mentioned in § 1 letters a, c and d lapse on the outbreak of war unless the Directorate for Enemy Property determines that they shall continue to apply.
+When such contracts as are mentioned in the first paragraph have been performed by the enemy wholly or to any extent, the Directorate may demand to enter into them. If it does not make use of this right, it may assert all rights that, apart from the state of war, would have accrued to the enemy when the contract lapsed.
+If the enemy has not performed the contract in full, there is no right to enter into the contract unless the remaining obligations are performed with the deviations that may follow from statute or another binding provision. Performance may in this case not be demanded unless the demand is made within a reasonable time after it became possible to do so.
+@@ 52 § 9
+With the exceptions that appear from this section or provisions issued pursuant to this section, the provisions of this Act shall apply correspondingly as far as appropriate to property as mentioned in § 2 letters a-h when it belongs to a natural person who lives or is permanently resident in a territory that is occupied by the enemy, or a legal person that has its seat in such a territory.
+Property as mentioned in the preceding paragraph may not be sold unless it has been bought or produced in order to be sold or there is a danger of a reduction in value or maintaining it would entail disproportionately large expenses.
+Contracts between persons as mentioned in the first paragraph shall continue to apply if they do not lapse under the legal rules that otherwise apply.
+As regards property as mentioned in the first paragraph, the King or the person he authorises may also otherwise issue provisions that deviate from this Act.
+@@ 53 § 10
+The King or the person he authorises may issue further provisions for the implementation of this Act.
+@@ 54 § 11
+If anyone contravenes this Act or provisions issued pursuant to the Act, he is punished by a fine or by imprisonment for up to one year or by both these penalties. If the contravention was committed through negligence, the penalty is a fine.
+No prosecution is brought except at the request of the Directorate for Enemy Property. This nevertheless does not apply to contraventions of the provisions of § 4, last paragraph.
+The provisions also apply to acts that a Norwegian national or anyone domiciled in Norway has committed abroad.
+@@ 55 § 12
+The King determines the date on which this Act shall enter into force.
+The King or the person he authorises determines the extent to which the Act shall apply to Svalbard.
+The Act on enemy property etc. of 22 March 1946 shall continue to apply to property that comes under that Act.
+@@ 56 § kapI
+# I.
+Personnel at the Norwegian field hospital in Korea who suffer injury through illness or accidents in the service are entitled to benefits under the Act on war pensions for Home Front personnel and civilians of 13 December 1946.
+The same applies to surviving relatives of personnel as mentioned in the first paragraph who have died as a result of such injury or illness.
+The provisions of the first and second paragraphs have effect from 15 April 1951.
+@@ 57 § kapIII
+# III.
+1. For all persons who have been or are granted a pension under the provisions of the Acts on war pensions for military personnel and for Home Front personnel and civilians of 13 December 1946, the full disability pension under the various pension bases shall correspond to the full disability pension in the Norwegian Public Service Pension Fund according to the pay in the pay grades listed below in the State pay scale as of 30 April 1986: Military personnel: Pension basis NOK Pay grade in the State pay scale 10,000 23 Civilians: Pension basis NOK Pay grade in the State pay scale Group 1 10,000 23 Group 2 4,000 12 Group 3 3,200 12 The war pensions shall be calculated according to the said pay grades with the pension adjustments that are carried out in the Norwegian Public Service Pension Fund in connection with the pay adjustments for public officials. For pensioners with a pension basis of NOK 10,000, NOK 9,000 and NOK 8,000, a supplement shall be given for lack of adjustment from 1976 corresponding to what is carried out in the Norwegian Public Service Pension Fund.
+2. The widow's pension shall from 1 October 1964 amount to 2/3 of the full disability pension that corresponds to the husband's pension basis, cf. point 1.
+3. A child supplement and a child's pension may be granted up to and including the month in which the child reaches the age of 21, when the child continues its training or education.
+4. From 1 January 2011, war pensions in payment are adjusted in line with the growth in wages until the age of 67 is reached. From the age of 67, war pensions in payment are adjusted in line with an average of the growth in wages and prices. On the first adjustment after the age of 67 is reached, the provision in the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund § 42 first paragraph second sentence applies correspondingly. In the adjustment, the adjustment factors that the King determines under § 19-14 eighth paragraph of the National Insurance Act are used. The adjustment takes place annually with effect from 1 May.
+@@ 58 § kapIV
+# IV.
+A Norwegian seaman is entitled to benefit under the provisions of the Act on war pensions for Home Front personnel and civilians of 13 December 1946 when he has contracted a lasting illness or lastingly impaired health owing to exceptionally severe strain as a result of the war of 1939-45 during service at sea, without the illness or the impaired state of health being due to a war accident or an accident that comes under the Act on accident insurance for seamen of 24 June 1931.
+Benefit is not paid if the seaman has a shorter period of sea service than six months during the war of 1939-45, or if the degree of disability is lower than 20 per cent.
+Surviving relatives of a seaman who has died as a result of illness or impairment as mentioned in the first paragraph, cf. the second paragraph, are entitled to benefit under the Act on war pensions for civilians.

@@ -1,0 +1,361 @@
+@@ 0 heading
+International design registration
+@@ 1 heading
+Application for registration of a design
+@@ 2 heading
+Public access and duty to provide information
+@@ 3 heading
+Period of validity of the design registration
+@@ 4 heading
+Review and invalidity, etc.
+@@ 5 heading
+Compensation and penalties, etc.
+@@ 6 § 1
+# Exclusive right to a design
+The person who has created a design (the designer), or the person to whom the designer's right has passed, may by registration obtain an exclusive right to exploit the design in accordance with the provisions of this Act (design right).
+Registration of a design does not preclude protection under other legislation if the conditions for protection under other legislation are fulfilled, including protection under the Trade Marks Act, the Copyright Act and the Patents Act.
+@@ 7 § 2
+# Definitions
+In this Act, the following definitions apply:
+1. design: the appearance of a product or part of a product resulting in particular from the characteristic features of the lines, contours, colours, shape, texture or material of the product or the ornamentation of the product.
+2. product: an industrially produced or handcrafted item, including parts intended to be incorporated into a complex product, packaging, get-up, graphic symbols and typographic typefaces, but not computer programs.
+3. complex product: a product consisting of several component parts which can be replaced, so that the product can be taken apart and reassembled.
+@@ 8 § 3
+# Novelty and individual character
+A design right may only be obtained if the design is new and has individual character.
+A design is deemed to be new if no identical design has been made available to the public before the day on which the application was filed (the filing date) or before the date of priority, if priority under § 16 has been claimed. A design shall be deemed to be identical to another design if the characteristic features differ from each other only in immaterial details.
+A design is deemed to have individual character if the overall impression the design produces on the informed user differs from the overall impression produced on such a user by another design which has been made available to the public before the day mentioned in the second paragraph. In assessing whether the design has individual character, regard shall be had to the degree of freedom the designer had in developing the design.
+@@ 9 § 4
+# Complex products
+The design of a component part of a complex product is deemed to be new and to have individual character only to the extent that
+1. the component part is visible during normal use of the complex product, and
+2. the visible part of the component part fulfils the conditions as to novelty and individual character.
+Normal use means the end user's use of the complex product, with the exception of maintenance, servicing or repair of the product.
+@@ 10 § 5
+# Availability of the design to the public
+A design is available to the public under this Act if it has been published through registration or in another way. The same applies if the design has been exhibited, exploited commercially or become known in another way.
+The design is nevertheless not deemed to have been made available to the public if
+1. the circles specialised in the sector concerned in the EEA could not reasonably, in the normal course of their business, have become aware of the design through circumstances mentioned in the first paragraph before the filing date or before the date of priority, if priority under § 16 has been claimed, or
+2. others have become aware of the design under an implied or express condition of confidentiality.
+@@ 11 § 6
+# Acts that do not destroy novelty (grace period)
+The design is not deemed to have been made available to the public under § 5 if, no earlier than twelve months before the day mentioned in § 3 second paragraph, it has been made available to the public
+1. by the designer or the person to whom the designer's right has passed,
+2. by others on the basis of information provided or acts performed by the designer or the person to whom the designer's right has passed, or
+3. as a consequence of an abuse in relation to the designer or the person to whom the designer's right has passed.
+@@ 12 § 7
+# Designs contrary to public interests and the rights of others
+A design may not be registered if it
+1. is contrary to public order or morality, or
+2. without permission contains a coat of arms or other sign covered by § 165 letter b and § 166 of the Penal Code, a national flag or an official control or guarantee mark for products of the same or a similar kind as the products to which the design relates, or anything that is liable to be perceived as such a sign, flag or mark.
+A design right may not be obtained if the design conflicts with a design in an earlier application for a design right in this country which was not available to the public before the filing date of the new application or before the date of priority, if priority under § 16 has been claimed, but which is made public at a later time.
+Nor may a design right be obtained if the design infringes another person's right in this country to:
+1. a trade mark, business name or other business sign,
+2. an intellectual work or photographic picture,
+3. a designation that is protected by regulations under the Food Act, or
+4. a name, stage name or the like or a portrait, unless it obviously refers to a person long deceased.
+@@ 13 § 8
+# Designs dictated by technical function
+A design right may not be obtained for those features of the appearance of a product
+1. which are dictated solely by technical function, or
+2. which must be reproduced in their exact form and dimensions in order for the product to be mechanically connected to or placed in, around or against another product, so that both products perform their function.
+A design right may nevertheless be obtained for the design of mutually interchangeable products which can be assembled or connected in different ways within a modular system.
+@@ 14 § 9
+# Content and scope of the design right
+The design right means that no one may exploit the design without the consent of the holder of the design right (the design holder), with the exceptions that follow from §§ 10 to 12. Such exploitation concerns in particular the making, offering, putting on the market, importing, exporting or using of a product in which the design is incorporated or to which it is applied, and the stocking of a product for the purposes mentioned.
+The design right covers any design that does not produce a different overall impression on the informed user. In assessing the scope of the design right, regard shall be had to the degree of freedom the designer had in developing the design.
+@@ 15 § 10
+# Exceptions from the design right
+The design right does not prevent the design from being
+1. exploited for private and non-commercial purposes,
+2. exploited for experimental purposes, or
+3. reproduced for the purpose of making citations or of teaching, provided that the act is in accordance with good business practice and does not unreasonably prejudice the normal exploitation of the design, and that the source is stated.
+@@ 16 § 11
+# Equipment on ships and aircraft
+The design right does not prevent
+1. the exploitation of equipment on ships and aircraft that are registered in another state, if the vessel or craft is temporarily in this country,
+2. the importation into Norway of spare parts and accessories for the repair of such vessels or craft and the carrying out of repairs.
+@@ 17 § 12
+# Exhaustion of the design right
+The design right does not prevent the exploitation of design-protected products that have been put on the market within the EEA by the design holder or with the design holder's consent.
+@@ 18 § 13
+# The application for registration
+An application for registration of a design shall be filed in writing with the Norwegian Industrial Property Office.
+The application shall state the applicant's name and address and the product or products to which the design relates, and contain pictures that clearly show the design.
+If the applicant also files a model of the design before it is registered, it is the model that shall be deemed to show the design.
+If registration is applied for by a person other than the person who has created the design, the designer's name shall be entered in the Design Register if the applicant or the designer so requests. If the design is the result of collaboration between several designers in a group, a statement of the name of the group may replace the statement of each individual designer.
+The application shall in addition fulfil the requirements laid down by the King by regulations. The prescribed fee shall be paid, failing which the application shall be shelved.
+@@ 19 § 14
+# Amendment of the application
+An application for registration of a design may not be amended to relate to a product other than that stated in the application. The design in an application may only be amended if the design in its amended form retains its identity and fulfils the conditions for registration.
+@@ 20 § 15
+# Application for registration of more than one design (multiple registration)
+An application may cover more than one design if the products to which the designs relate belong to the same class under the Locarno Agreement of 8 October 1968 on the international classification of designs.
+@@ 21 § 16
+# Priority
+A person who has filed an application for protection of a design in Norway or in a state party to the Paris Convention of 20 March 1883 for the protection of industrial property or the Agreement of 15 April 1994 establishing the World Trade Organization (the WTO Agreement), and who within six months thereafter applies for a design right in this country, may claim that the new application shall be deemed to have been filed at the same time as the first application.
+A person who has displayed a design at an official or officially recognised international exhibition as mentioned in the Convention of 22 November 1928 on international exhibitions, and who within six months thereafter applies for a design right in this country, may claim that the application shall be deemed to have been filed on the day on which the design was first displayed at the exhibition.
+The King may by regulations lay down further conditions for the right to claim priority. The King may also decide that priority may be claimed in cases other than those mentioned in the first and second paragraphs.
+@@ 22 § 17
+# Conditions for registration
+The Norwegian Industrial Property Office shall ensure that the application fulfils the requirements of §§ 13 to 15. The Norwegian Industrial Property Office shall also ensure that the application relates to a design as mentioned in § 2 no. 1, and that the conditions in § 7 first paragraph are fulfilled.
+To the extent provided in regulations laid down by the King, the Norwegian Industrial Property Office shall in addition, at the request of the applicant, examine whether there are other circumstances that may prevent a design right, and if so inform the applicant thereof. The prescribed fee shall be paid for the examination.
+@@ 23 § 18
+# Registration and publication
+If the application fulfils the conditions mentioned in § 17 first paragraph, the design shall be registered and a certificate of registration sent to the applicant. The registration of a design shall be published.
+The registration may nevertheless be deferred for up to six months from the day mentioned in § 3 second paragraph, provided that the applicant so requests in the application.
+@@ 24 § 19
+# Correction of the application
+If the application does not fulfil the conditions mentioned in § 17 first paragraph, the Norwegian Industrial Property Office shall notify the applicant thereof and provide information on the effect the deficiencies may have. The applicant shall be given a reasonable time limit for submitting comments and, if possible, correcting the deficiencies.
+If the deficiencies are corrected within the time limit set by the Norwegian Industrial Property Office, the application shall be regarded as filed on the day on which it was received by the Norwegian Industrial Property Office. The application is nevertheless not regarded as filed until pictures or a model of the design have been received by the Norwegian Industrial Property Office.
+If the applicant has not submitted comments or corrected the deficiencies by the expiry of the time limit, the application shall be shelved.
+The processing of a shelved application shall be resumed if the applicant submits comments or corrects the deficiencies within two months after the expiry of the time limit. The prescribed fee shall be paid. The processing of an application may only be resumed once.
+@@ 25 § 20
+# Refusal
+If the application has deficiencies that are not corrected in accordance with the rules in § 19, and the design cannot be registered in amended form under § 14 second sentence, the application shall be refused. This does not apply if the Norwegian Industrial Property Office finds that the applicant should be given a new time limit for correction.
+@@ 26 § 21
+# Access to the documents in the application case
+Any person may, from and including the filing date, demand access to the application with annexes and all documents in the case, unless otherwise provided in the second to fifth paragraphs.
+Access may not be demanded to documents that may reveal the appearance of the design until the design has been registered under § 18. When six months have passed from the day mentioned in § 3 second paragraph, the documents shall be public even if the design has not been registered. If the application has been shelved or refused, the right of access applies only if the applicant requests resumption, appeals against the decision or demands reinstatement.
+If the applicant so demands, the documents that may reveal the appearance of the design shall be public earlier than follows from the second paragraph.
+Information on trade secrets may be exempted from public access if the applicant so demands. When such a demand has been filed, the information does not become public until the demand has been finally refused. Information that is of significance for whether a design right may be obtained or for the scope or duration of the design right may not be exempted from public access.
+Documents that the Norwegian Industrial Property Office has prepared for its own internal preparation of the case may be exempted from public access.
+@@ 27 § 22
+# Duty of design applicants to provide information
+An applicant who invokes the design application against another person before the design has been made available to the public shall on request allow that person to become acquainted with the documents in the application.
+A person who by direct communication or in advertisements or in another way has made it known to outsiders that a design right has been applied for or granted, without stating the number of the application or registration, shall on request without undue delay state the number. A person who has provided information that may give the impression that a design right has been applied for or granted shall on request without undue delay state whether the design has been registered or registration has been applied for.
+@@ 28 § 23
+# Duration of the registration
+The design registration is valid for the period or periods of five years for which the application has been filed, calculated from the filing date. A registration that is valid for a shorter period than twenty-five years may be renewed for further five-year periods up to a total of twenty-five years. Each period runs from the end of the previous period.
+The registration is valid for a maximum of five years for a design for a component part that is used to repair a complex product in order to restore its original appearance (spare parts).
+@@ 29 § 24
+# Renewal of the registration
+A request for renewal shall be filed in writing with the Norwegian Industrial Property Office no earlier than one year before and no later than six months after the expiry of the registration period. The prescribed fee shall be paid. If the request for renewal is filed after the expiry of the registration period, an additional fee shall be paid.
+Payment of a renewal fee stating the registration number of the design within the time limits in the first paragraph shall be deemed to be a request for renewal.
+The renewal of a registration shall be entered in the Design Register and published.
+@@ 30 § 25
+# Administrative review and judicial review
+A design registration shall be wholly or partly revoked by the Norwegian Industrial Property Office or declared invalid by a court in accordance with the provisions of §§ 26 to 28 if the design does not fulfil the conditions in §§ 2 to 8. If the design has been registered for a person who does not have the right to the design, the registration shall be revoked in accordance with the provisions of §§ 26 and 27, or transferred to the rightful holder under §§ 29 and 30.
+The registration may not be revoked or declared invalid on the ground that the design holder has the right to only a share of the design.
+@@ 31 § 26
+# Time limits and requirements as to connection to the case
+A demand for administrative review may be made by any person for as long as the registration subsists, unless otherwise provided in the second and third paragraphs.
+A demand for administrative review may only be made by
+1. the person who claims to have the right to the design, if the ground for the demand is that the design holder does not have the right to the design.
+2. the person who is applying for or holds the earlier right, if the ground for the demand is that the registration infringes rights mentioned in § 7 second and third paragraphs.
+3. the Ministry or by the person or the body affected by the use, if the ground for the demand is that the registration infringes rights mentioned in § 7 first paragraph no. 2.
+If the ground for the demand is that the design holder does not have the right to the design, it must be made no later than one year after the person making the demand became aware of the registration and the other circumstances on which the demand is based. If the design holder was in good faith when the design was registered, or when the registration was transferred to the design holder, the demand may not be made later than three years after the registration or the transfer.
+The first to third paragraphs apply correspondingly to legal proceedings for invalidity.
+Legal proceedings for invalidity may be brought also after the registration has lapsed, or after the registration has been surrendered. A person who brings legal proceedings in such cases must have a legal interest in the case.
+If a demand for administrative review with a claim that the design holder does not have the right to the design has been made to the Norwegian Industrial Property Office within the time limit in the third paragraph, legal proceedings on the question may be brought within two months after the day on which notification of the final decision of the Norwegian Industrial Property Office was sent to the party concerned.
+@@ 32 § 27
+# Filing and processing of demands for administrative review
+A demand for administrative review shall be filed in writing with the Norwegian Industrial Property Office and
+1. state the name and address of the person who has filed the demand,
+2. state the registration and, where applicable, which design in the registration is demanded to be reviewed,
+3. state the grounds on which the demand is based, and
+4. contain the necessary documentation of circumstances invoked in support of the demand.
+The demand shall in addition fulfil the conditions laid down by the King by regulations. The prescribed fee shall be paid, failing which the demand is deemed not to have been received.
+If the demand does not fulfil the conditions in the first paragraph and § 26, the Norwegian Industrial Property Office shall give a reasonable time limit for submitting comments and, if possible, correcting the deficiencies. If the deficiencies are not corrected by the expiry of the time limit, the demand shall be dismissed unless the Norwegian Industrial Property Office finds that a new time limit for correction should be given.
+If the demand for review has been made by a person other than the design holder, the Norwegian Industrial Property Office shall as soon as possible notify the design holder of the demand with a reasonable time limit for submitting comments.
+If two or more demands for review of the same registration have been filed, the Norwegian Industrial Property Office may join the cases into one case unless an objection to this is made on reasonable grounds.
+The Norwegian Industrial Property Office may take into account circumstances that are not touched on in the demand for review. If a demand for review has been withdrawn, the Norwegian Industrial Property Office may continue the processing of the case if there are special grounds. This paragraph applies only in so far as it is compatible with § 26 second paragraph.
+Any person may demand access to the documents in a case concerning administrative review. The provisions of § 21 fourth and fifth paragraphs apply correspondingly.
+@@ 33 § 28
+# Amendment of a registered design
+The registration of a design may be partly revoked by the Norwegian Industrial Property Office if the design in its amended form retains its identity and fulfils the conditions for registration, and the design holder has requested or consented to the amendment.
+The registration of a design may on the same conditions be declared partly invalid by a court.
+The amended design is entered in the Design Register, and a new certificate of registration is sent to the design holder. Notification of the amendment with pictures of the design in its amended form shall be published.
+@@ 34 § 29
+# The right to the design
+A person who in a case concerning administrative review proves that he or she has the right to a design that is registered for another person may demand that the registration be transferred instead of revoked.
+If someone proves that he or she has the right to a design in an application filed by another person, the Norwegian Industrial Property Office shall transfer the application. The person to whom the application is transferred shall pay a new application fee, failing which the application shall be shelved.
+If the Norwegian Industrial Property Office finds a question as mentioned in the first and second paragraphs doubtful, the person who claims to have the right to the design may be invited to bring legal proceedings within a reasonable time limit. If legal proceedings are not brought within the time limit, the Norwegian Industrial Property Office may disregard the claim. The person who has made the claim shall be made aware of this.
+@@ 35 § 30
+# Legal proceedings for transfer of an application or registration
+A person who claims to have the right to a design in an application filed by another person, or a design that is registered for another person, may bring legal proceedings before the courts for transfer of the application or the registration. Legal proceedings for transfer of a registration must be brought within the time limit in § 26 third paragraph, cf. sixth paragraph.
+@@ 36 § 31
+# Right to continued exploitation
+If the person who is deprived of a registration under §§ 29 or 30 has in good faith begun to exploit the design in this country or made extensive preparations to do so, that person may continue or begin the exploitation in return for reasonable remuneration and otherwise on reasonable terms. This right applies on the same conditions to holders of registered licences.
+Rights under the first paragraph may only pass to others together with the enterprise in which the right arose, or in which the exploitation was intended to take place.
+@@ 37 § 32
+# Relationship between cases before the Norwegian Industrial Property Office and the courts
+If a case concerning transfer of an application is pending before the Norwegian Industrial Property Office, the Norwegian Industrial Property Office may not amend, shelve, refuse or grant the application before the case concerning transfer has been finally decided. If the case concerns the right to a design in a registration, the registration may not be revoked, amended or deleted before that time.
+If legal proceedings on the right to the design have been brought before the courts, the Norwegian Industrial Property Office shall postpone the processing of a case concerning registration, revocation or transfer until the legal proceedings have been decided with final legal effect. If legal proceedings for invalidity have been brought, the Norwegian Industrial Property Office shall postpone the processing of a case concerning revocation until that time.
+A person who has made a demand for administrative review may not bring legal proceedings for invalidity or transfer while the case is pending before the Norwegian Industrial Property Office.
+@@ 38 § 33
+# Revocation on the Office's own initiative
+If a registration of a design, a renewal or an amendment of a registration has been made through an obvious error, the Norwegian Industrial Property Office may on its own initiative wholly or partly revoke the entry.
+The holder of the registration shall be notified with a reasonable time limit for submitting comments before revocation takes place.
+@@ 39 § 34
+# Deletion of the registration
+The registration shall be deleted from the Design Register after the expiry of the registration period if it is not renewed, cannot be renewed or if the design holder makes a written demand for deletion.
+If legal proceedings for transfer of the registration have been brought or an attachment has been levied on the design right, the registration may not be deleted at the demand of the design holder before the legal proceedings have been decided with final legal effect, or the attachment has lapsed.
+@@ 40 § 35
+# Entry in the Design Register and publication
+If a demand for administrative review of a registration has been made or legal proceedings for invalidity or transfer of a registration have been brought, this shall be entered in the Design Register and published. When the case has been finally decided, the outcome shall be entered in the Design Register and published.
+Revocation of a registration under § 33 and deletion of a registration under § 34 shall be entered in the Design Register and published.
+A right to continued exploitation under § 31 shall be entered in the Design Register and published if one of the parties so requests.
+@@ 41 § 36
+# Appeal against decisions of the Norwegian Industrial Property Office
+The decision of the Norwegian Industrial Property Office on a design application or a request that an international design registration shall have effect in Norway may be appealed by the applicant to the Norwegian Board of Appeal for Industrial Property Rights (the Board of Appeal) if the decision has gone against the applicant.
+The decision in a case concerning administrative revocation under § 25 may be appealed to the Board of Appeal by the party against whom the decision has gone. If a demand under § 29 for transfer of an application or registration is granted, the decision may be appealed to the Board of Appeal by the applicant or the design holder.
+The decision to revoke an entry under § 33 may be appealed to the Board of Appeal by the holder.
+The decision to dismiss or refuse a demand for
+1. resumption under § 19 fourth paragraph,
+2. exemption from public access under §§ 21 fourth paragraph, 27 sixth paragraph and 38 fifth paragraph,
+3. access to documents in cases under this Act,
+4. renewal of a design registration under § 24, or
+5. a case to be taken up for processing under § 50,
+may be appealed to the Board of Appeal by the person who has made the demand.
+Other decisions of the Norwegian Industrial Property Office may not be appealed.
+@@ 42 § 37
+# Filing of appeals
+An appeal must be filed in writing with the Norwegian Industrial Property Office within two months after the day on which notification of the decision was sent to the party concerned. The appeal shall state
+1. the appellant's name and address,
+2. the decision appealed against,
+3. the change desired in the decision, and
+4. the grounds on which the appeal is based.
+The appeal shall in addition fulfil the conditions laid down by the King by regulations. The prescribed appeal fee shall be paid, failing which the appeal shall not be taken up for processing.
+@@ 43 § 38
+# Processing of appeals
+Other parties to the case shall as soon as possible be notified of the appeal with a reasonable time limit for submitting comments.
+If the conditions for processing the appeal are fulfilled, the Norwegian Industrial Property Office may set aside or alter the decision if it finds it clear that the appeal is well founded. If no such decision is made, the documents in the case shall be sent to the Board of Appeal. If the Norwegian Industrial Property Office submits a statement to the Board of Appeal, a copy shall be sent to the parties.
+If the conditions for processing the appeal are not fulfilled, the appellant shall be given a reasonable time limit for submitting comments and, if possible, correcting the deficiencies. If the deficiencies are not corrected by the expiry of the time limit, the appeal shall be dismissed unless the Board of Appeal finds that a new time limit for correction should be given.
+If the appeal is taken up for processing, the Board of Appeal shall undertake the examinations to which the appeal gives cause. It may take into account circumstances that are not touched on in the appeal. If the appeal has been withdrawn, the Board of Appeal may continue the processing of the case if there are special grounds. This paragraph applies only in so far as it is compatible with § 26 second paragraph.
+Any person may demand access to the documents in the appeal case. The provisions of § 21 fourth and fifth paragraphs apply correspondingly.
+@@ 44 § 39
+# Judicial review of decisions of the Norwegian Board of Appeal for Industrial Property Rights
+A decision may only be brought before the courts if the right of appeal under § 36 has been used and the Board of Appeal has decided the appeal. The preceding sentence does not affect the right to bring legal proceedings for invalidity or transfer under §§ 25 and 30.
+The decision of the Board of Appeal in an appeal case may be brought before the courts by the party against whom the decision has gone, unless otherwise follows from the third paragraph. Legal proceedings must be brought within two months after the day on which notification of the decision was sent to the party concerned. Information on the time limit for legal proceedings shall be included in the notification of the decision. Legal proceedings shall be directed against the State represented by the Board of Appeal.
+The decision of the Board of Appeal in a case concerning administrative transfer of an application or registration may not be brought before the courts. The same applies to a decision in which the Board of Appeal dismisses or refuses a demand for administrative revocation, or upholds a decision of the Norwegian Industrial Property Office on dismissal or refusal.
+@@ 45 § 39a
+# Prohibition of infringement
+A person who has infringed another person's right under this Act, or contributed to this, may by judgment be prohibited from repeating the act. A person who has made substantial preparations with a view to performing an act that will constitute an infringement, or who has otherwise acted in such a way that there is particular reason to fear that the person will commit an infringement, may by judgment be prohibited from carrying out the act.
+@@ 46 § 40
+# Remuneration and compensation for design infringement
+For intentional or negligent design infringement, the infringer shall pay to the right holder:
+a. remuneration corresponding to a reasonable licence fee for the exploitation, and compensation for damage resulting from the infringement that would not have arisen in the case of licensing,
+b. compensation for damage resulting from the infringement, or
+c. remuneration corresponding to the gain obtained by the infringement.
+Remuneration and compensation are determined on the basis of whichever of the grounds in letters a to c is most favourable to the right holder.
+If the infringer has acted intentionally or with gross negligence, the infringer shall, if the right holder so demands, instead of remuneration and compensation determined under the first paragraph pay remuneration corresponding to double a reasonable licence fee for the exploitation.
+The first and second paragraphs apply correspondingly to contribution.
+For infringement that has taken place in good faith, the infringer shall, to the extent that it does not appear unreasonable, pay remuneration corresponding to a reasonable licence fee for the exploitation or to the gain obtained by the infringement.
+Liability under the first to third paragraphs may be reduced under § 5-2 of the Act of 13 June 1969 no. 26 on compensation for damage.
+@@ 47 § 41
+# Measures to prevent infringement
+In order to prevent infringement, the court may, to the extent found reasonable, order preventive measures for products that constitute design infringement and for materials and aids that have mainly been used, or are mainly intended to be used, to produce such products. Such an order may among other things provide that products and materials and aids shall be:
+a. recalled from the channels of commerce,
+b. definitively removed from the channels of commerce,
+c. destroyed, or
+d. surrendered to the right holder.
+The decision on whether measures shall be ordered and the choice between possible measures shall be made on the basis of an assessment of proportionality. Regard shall be had, among other things, to the seriousness of the infringement, the effects of the measures and the interests of third parties.
+The first paragraph applies correspondingly in cases mentioned in § 39 a second sentence.
+Measures under this section shall not be conditional on the right holder paying compensation to the person against whom the measure is directed, and do not affect the right holder's right to remuneration or compensation under § 40. Measures shall be carried out at the defendant's expense unless special grounds indicate otherwise.
+@@ 48 § 41a
+# Permission for exploitation
+Instead of ordering measures under §§ 39 a and 41, the court may, when there are very special grounds, grant permission for exploitation of the design during the period of validity of the design right or a part thereof in return for reasonable remuneration to the right holder and otherwise on suitable terms. Such permission may only be granted to a person who has acted with due care and in good faith.
+@@ 49 § 41b
+# Communication of information on judgments in infringement cases
+In a judgment in an infringement case, the court may decide that information on the judgment shall be communicated in a suitable manner at the infringer's expense. This applies correspondingly to contribution to infringement and in cases mentioned in § 39 a second sentence.
+@@ 50 § 42
+# Exploitation before registration
+If someone without the consent of the applicant exploits a design for which registration has been applied for, and the exploitation takes place after the documents showing the design have become public under § 21, but before the publication of the registration, § 39 a, § 40 first to third and fifth paragraphs, §§ 41, 41 a and 41 b apply correspondingly if the application results in registration.
+The limitation period for claims under this provision does not begin to run until the design has been registered.
+@@ 51 § 43
+# Grounds for finding for the defendant in civil cases
+In civil cases concerning design infringement, it may only be relied on that the registration is invalid or may be demanded to be transferred under the provisions of chapter 5 if a judgment for invalidity or transfer has first been given, or if the Norwegian Industrial Property Office has made a final decision on revocation or transfer.
+@@ 52 § 44
+# Penalties
+A person who commits design infringement is punishable by fines or imprisonment for up to one year.
+If there are particularly aggravating circumstances, the penalty is fines or imprisonment for up to three years. In assessing whether there are particularly aggravating circumstances, particular weight shall be given to the damage caused to the right holder, including damage to the right holder's commercial reputation, the gain obtained by the infringer, and the extent of the infringement otherwise.
+@@ 53 § 45
+# Penalties and compensation for breach of the duty to provide information under § 22
+A person who has intentionally or negligently breached the duty to provide information under § 22 is punishable by fines and shall, to the extent found reasonable, compensate for any damage that may have arisen.
+@@ 54 § 46
+# Mandatory venue
+The following legal proceedings must be brought before Oslo District Court:
+1. Legal proceedings on the right to a design for which registration has been applied for under this Act, cf. § 30.
+2. Legal proceedings for review of a decision made by the Board of Appeal as referred to in § 39.
+3. Legal proceedings for invalidity or for transfer of a registration, cf. §§ 25 and 30.
+4. Civil proceedings concerning design infringement.
+Oslo District Court is the venue for applicants and design holders who are not resident in Norway.
+@@ 55 § 47
+# Notification of legal proceedings
+A person who brings legal proceedings for invalidity or for transfer of a registration shall at the same time notify the Norwegian Industrial Property Office thereof and by registered letter notify every licensee who is entered in the Design Register with an address. A licensee who brings legal proceedings concerning design infringement shall by registered letter notify the person who is entered in the Design Register as design holder thereof, if the address is stated in the register.
+If the claimant does not document that the necessary notifications have been given, the court may set a time limit for giving the notifications. If the time limit is not met, the case shall be dismissed.
+@@ 56 § 48
+# Transmission of judgments
+The court shall send the Norwegian Industrial Property Office transcripts of judgments in civil cases under this Act.
+@@ 57 § 49
+# Address for correspondence
+Notifications from the Norwegian Industrial Property Office or the Board of Appeal to an applicant, a design holder or a person who has demanded administrative review are always regarded as given when they have been sent to the address that the person concerned has most recently stated to the Norwegian Industrial Property Office or the Board of Appeal. The address is entered in the Design Register. For applicants and design holders who have an agent, notifications under this paragraph may be sent to the agent.
+If the registered address proves to be incorrect, the notification or a summary is published in the Norwegian Designs Gazette (Norsk Designtidende) with information that the document can be obtained from the Norwegian Industrial Property Office or the Board of Appeal.
+If service or other procedural notification cannot take place at the registered address or on the agent, the second paragraph applies correspondingly to the court. The document is in that case deemed to have been served or notified four weeks after the publication of the Norwegian Designs Gazette.
+If an applicant or design holder has otherwise appointed an agent to represent him or her in matters relating to the application or the design registration, the agent's name and address shall be entered in the Design Register. The same applies if a person who demands administrative review has appointed an agent to represent him or her in matters relating to the demand.
+@@ 58 § 50
+# Failure to meet time limits
+A person who in relation to the Norwegian Industrial Property Office has failed to meet a time limit laid down in or pursuant to the provisions of chapters 2, 4 or 6, and who as a consequence has suffered a loss of rights, shall, when that person so demands, nevertheless have a case taken up for processing if it is proved that the failure to meet the time limit was unintentional. The demand must be filed in writing with the Norwegian Industrial Property Office within two months after the obstacle that led to the failure to meet the time limit ceased, and no later than four months after the expiry of the time limit. Within the same time limit, the omitted act shall have been performed. The prescribed fee shall be paid, failing which the demand is deemed not to have been received.
+The first paragraph does not apply to time limits under § 16 on priority or the time limit for legal proceedings under § 39 second paragraph second sentence. Nor may an appeal against decisions mentioned in § 36 second paragraph be taken up for processing if the time limit in § 37 has not been met.
+@@ 59 § 51
+# On the Design Register, etc.
+The Norwegian Industrial Property Office keeps the Design Register and issues a gazette in which registrations, etc. are published.
+Any person has the right to see the Design Register and to obtain a certified transcript of it. The prescribed fee shall be paid for transcripts.
+The prescribed fee shall be paid for copies of documents that are public under this Act.
+The fee rates for uncertified transcripts and copies shall be set so that the total income does not exceed the actual costs of communicating the information, with the addition of a reasonable profit.
+@@ 60 § 52
+# Regulations under the Act (charges and fees, etc.)
+The King may by regulations issue further provisions to supplement and implement this Act. The King may among other things issue provisions on
+1. the scope of the Norwegian Industrial Property Office's examination of applications,
+2. international applications and registrations,
+3. the length of time limits under the Act,
+4. division and merger of applications and registrations,
+5. the keeping of and access to the Design Register, and
+6. rates for charges and fees, and payment of these. In this connection the King may set fees for division and merger of applications and registrations.
+@@ 61 § 53
+# Licence
+A design holder may grant another person the right to exploit the design (licence). The licensee may not transfer the right further, unless the agreement with the design holder gives the right to do so.
+If the licence forms part of an enterprise, it may be transferred together with the enterprise unless otherwise agreed. The person who transfers the enterprise remains responsible for the fulfilment of the licence agreement.
+A licence shall be entered in the Design Register and published if one of the parties so requests. The same applies if a registered licence has been transferred or has ceased.
+@@ 62 § 54
+# Legal effect, etc. of entries in the Design Register
+Legal proceedings relating to a design registration may always be brought against the person who is listed as holder in the Design Register, and notifications that the Norwegian Industrial Property Office shall give to the design holder may always be sent to that person.
+If a design right has been transferred to another person, this shall be entered in the Design Register and published if one of the parties so requests. If individual designs in a multiple registration under § 15 have been transferred, the transfer may only be entered in the Design Register and published if the design holder demands division of the registration. The prescribed fee shall be paid for such division, failing which the demand for division is deemed not to have been received.
+An attachment on the design right shall be entered in the Design Register and published following notification from the enforcement authorities.
+Voluntary transfer of a design registration or grant of a licence that has been notified for registration takes precedence, in the event of conflict, over a transfer or grant of a licence that has not been, or is only later, notified for registration, provided that the right holder concerned was in good faith at the time of notification.
+@@ 63 § 55
+# Definitions
+An international design registration means a registration of a design made by the International Bureau of the World Intellectual Property Organization (WIPO) on the basis of the Geneva Act of 2 July 1999 of the Hague Agreement of 6 November 1925 concerning the international registration of designs.
+The Norwegian Industrial Property Office is the registration authority in Norway in cases concerning international design registration.
+@@ 64 § 56
+# Application for international design registration
+A person who is a Norwegian national or is resident or carries on business in Norway may apply for international registration of a design by filing an application for this with the Norwegian Industrial Property Office or the International Bureau.
+The application shall fulfil the requirements laid down in the Geneva Act.
+When an application for international design registration has been filed with the Norwegian Industrial Property Office, the Norwegian Industrial Property Office shall transmit the application to the International Bureau within the time limit laid down by regulations. The prescribed fee shall be paid for such transmission.
+@@ 65 § 57
+# Request that an international design registration shall have effect in Norway
+When the Norwegian Industrial Property Office receives notification from the International Bureau with a request from the holder that an international registration shall have effect in Norway, the Norwegian Industrial Property Office shall examine whether the registration relates to a design as mentioned in § 2 no. 1, and whether the conditions in § 7 first paragraph are fulfilled.
+If the conditions are not fulfilled, the Norwegian Industrial Property Office shall wholly or partly refuse to give the international registration effect in Norway. Refusal must be notified to the International Bureau within the time limit laid down by regulations.
+In the event of refusal, the holder of the international registration may, on the conditions laid down by regulations, demand that the Norwegian Industrial Property Office make a renewed assessment of the question whether the international registration shall have effect in Norway.
+If the conditions are fulfilled, the Norwegian Industrial Property Office shall enter the international registration in the Design Register and publish that it has effect in Norway.
+§§ 19 and 50 apply correspondingly to the Norwegian Industrial Property Office's processing of requests that an international registration shall have effect in Norway. If the international design holder has claimed priority, § 16 applies.
+@@ 66 § 58
+# Effects of an international design registration
+An entry in the Design Register that an international registration has effect in Norway has the same effect as if the design had been registered in this country. The entry has effect from the day on which the registration at the International Bureau is deemed to have been made.
+Until the international registration has been entered in the Design Register and published under § 57 fourth paragraph, the registration has the same effect as an application for design registration in Norway. If someone exploits the design without the consent of the international design holder, and the exploitation takes place after the international registration has been published by the International Bureau, § 39 a, § 40 first to third and fifth paragraphs and §§ 41, 41 a and 41 b apply correspondingly if the registration is later entered in the Design Register. The limitation period for claims under this paragraph does not begin to run until the registration has been entered in the Design Register.
+The entry may be renewed in accordance with the provisions of the Geneva Act. When the Norwegian Industrial Property Office receives notification from the International Bureau of the renewal of an international registration, this shall be entered in the Design Register and published.
+An entry in the Design Register that an international registration has effect in Norway may be revoked, declared invalid, transferred or deleted in accordance with the provisions of chapter 5. Revocation under § 33 must take place within the time limit laid down by regulations.
+@@ 67 § 59
+# Effect of the cessation of an international design registration
+If an international registration wholly or partly ceases to be valid, its effect in Norway ceases at the same time to the same extent. This shall be entered in the Design Register and published.
+@@ 68 § 60
+# Repeal of the former Designs Act (mønsterloven) and terminological amendments to other Acts
+– – –
+@@ 69 § 62
+# Commencement and transitional provisions
+The Act applies from the time decided by the King. The King may bring the individual provisions into force at different times.
+The Designs Act also applies to designs that were registered or for which registration was applied for before the Act entered into force, with the exceptions that follow from this section.
+For applications filed before the Act entered into force, the earlier provisions on the content of applications, case processing, access, appeal and judicial review of appeal decisions apply.
+The provisions of §§ 4 and 8 do not apply to designs that were registered or for which registration was applied for before the Act entered into force. Review by the Norwegian Industrial Property Office or the courts of a registration made on the basis of the earlier provisions takes place on the basis of those provisions.
+If someone before the Act entered into force exploited a design in a way that did not require the consent of the design holder under the earlier provisions, but which requires such consent under this Act, that person may continue the exploitation notwithstanding the new provisions. The same right is held by a person who had made substantial preparations to exploit the design.

@@ -1,0 +1,309 @@
+@@ 0 heading
+Chapter I. Scope of the pension insurance.
+@@ 1 heading
+Chapter X Retirement pension under new rules
+@@ 2 heading
+Chapter XI. Commencement of the Act.
+@@ 3 heading
+Chapter II. Pensionable sea service.
+@@ 4 heading
+Chapter III. Retirement pension.
+@@ 5 heading
+Chapter IV. Payment.
+@@ 6 heading
+Chapter V. Covering of the expenditure.
+@@ 7 heading
+Chapter VI. Refund of contributions.
+@@ 8 heading
+Chapter VII. Administration.
+@@ 9 heading
+Chapter VIII. Miscellaneous rules.
+@@ 10 heading
+Chapter IX. Transitional provisions.
+@@ 11 § 1
+1. The pension insurance covers, with the exceptions that follow from the Act, every Norwegian national or person permanently resident in Norway reported to the population register, who is employed as an employee on board a ship as mentioned in no. 2 first paragraph.
+2. The following are regarded as ships in the pension insurance:
+a. any ship, fishing and catching vessel, drilling vessel and other mobile installation at sea that has its own means of propulsion or equipment for drilling for subsea natural deposits, and that is entered in a Norwegian ship register with 100 tonnage units/gross register tons or more,
+b. Ships of less than 100 tonnage units/gross register tons that are entered in a Norwegian ship register, if the shipping company at the same time has at its disposal larger ships that come under letter a, and the employees on board are permanently employed by the shipping company pursuant to the Ship Labour Act or the Working Environment Act § 1-2 second paragraph letter a, with a right and duty to serve on all of the shipping company's ships,
+c. Rescue vessels belonging to Norsk Selskab til Skibbrudnes Redning (the Norwegian Society for Sea Rescue),
+d. Ships that are entered in a foreign ship register when an employee on board is insured under the National Insurance Act § 2-1. The same applies when an employee who comes under no. 1 is insured under other provisions of the National Insurance Act and the pension insurance decides that the person concerned shall also be covered by this Act under rules laid down by the board.
+The following are not regarded as ships in the pension insurance:
+a. ships that mainly operate on Norwegian lakes and rivers,
+b. ships belonging to the Norwegian Armed Forces.
+3. The employee is covered by the pension insurance for as long as the employment on board lasts, and also in periods before or after this while the person concerned receives
+a. wages, holiday pay and compensation for time off under an agreement or statute for up to 12 months at a time,
+b. sickness benefit under the National Insurance Act chapter 8 for illness that has arisen at a time when the employee is covered by the insurance under the provisions of this section, cf. § 2. The same applies to care benefit, attendance allowance, training allowance, pregnancy benefit and parental benefit under the National Insurance Act chapters 9 and 14 for up to 52 weeks when the case arises at a time when the employee is covered by the insurance.
+4. In addition to the general provisions that follow from nos. 1-3, the following special provisions apply:
+a. On vessels engaged in fishing and catching, the pension insurance covers employees employed on board in a position as master, mate, bosun acting as mate, engineer, assistant engineer, stoker (motorman), coal trimmer, greaser, engine boy, steward, cook or galley boy.
+If the vessel, after having delivered the catch, is put into a trade other than fishing and catching, the pension insurance covers everyone who has their work on board during the period in which the vessel is in such trade.
+b. On drilling vessels (drillships and mobile drilling platforms for drilling for subsea natural deposits), the pension insurance covers employees who are employed in a position on board by the owner of the drilling vessel, the party that has the drilling vessel at its disposal, a drilling contractor or by subcontractors of these – including a catering company.
+c. Also covered by the pension insurance are shipowners and part-owners in a full-time position on board when an employee in such a position would be covered by the insurance, and caterers on board who run the business for their own account.
+@@ 12 § 2
+1. The board may in special cases decide that employees and mobile installations that do not come under the pension insurance under § 1 shall nevertheless be covered by the insurance.
+2. Exempt from the pension insurance are employees who, because of their position on board, are members of the Norwegian Public Service Pension Fund or of another public pension scheme that the board finds equivalent to the pension insurance under this Act. Also exempt from the pension insurance, regardless of the provisions of § 1 no. 1, are persons employed in hotel and restaurant activities on board tourist ships registered in the Norwegian International Ship Register. The board may in special cases exempt from the pension insurance:
+a. employees on ships of less than 200 tonnage units/gross register tons and on ships used in ferry or harbour traffic or for a purpose other than transport, fishing and catching.
+b. employees who do not belong to the crew. In the case of exemption from the pension insurance for larger groups (more than 50 persons), these must also perform a major part of their annual work ashore, and the consent of the Ministry must have been given.
+3. The Ministry may exempt groups of employees on drilling vessels and other mobile installations at sea as mentioned in § 1 no. 2 letter a, cf. no. 4 letter b, if the employees' and employers' organisations agree on this. The employees must be covered by another pension scheme that the Ministry finds to be at least as good.
+@@ 13 § 3
+1. Time that comes under § 1, cf. § 2, and for which contributions have been paid, is counted as pensionable sea service (months of sea service). When the board finds it reasonable, time that comes under § 1, cf. § 2, may in special cases be counted as pensionable even if contributions have not been paid. Also counted as pensionable sea service is the time during which the person concerned has received remuneration as mentioned in § 1 no. 3 before a duty to pay contributions was introduced for such time, or has received hospital treatment for illness that arose in pensionable service. The board may issue rules on simplified calculation for time for which holiday pay and compensation for time off were paid before 1 October 1975, and for which contributions have not been paid.
+2. In service on rescue vessels belonging to Norsk Selskab til Skibbrudnes Redning, each month of sea service after 1 July 1951, but before 1 July 1975, is counted as one and a half pensionable months of sea service. During the catching season in pensionable service in whaling outside the Realm, each month of sea service after 1 July 1951 is counted as one and a half pensionable months of sea service, when the employee did not overwinter in the shipping company's service between the seasons. In one year, 1 October – 30 September, no more than 12 pensionable months of sea service are counted.
+3. Part of a calendar month is counted as half a month of sea service if 15 days or less have been earned, and otherwise as a whole month of sea service.
+@@ 14 § 4
+1. An employee who has at least 150 pensionable months of sea service has a right to a retirement pension. In order to reach the minimum requirement of 150 months, the following may be included
+a. premium weeks earned under the Act of 28 June 1957 no. 12 on pension insurance for fishermen if the employee has earned at least 12 pensionable months of sea service as mentioned in § 3. The board may in special cases decide that service time in another pension scheme earned on ships shall be included.
+b. qualifying time in other pension schemes, if the employee is exempt from the insurance under § 2 no. 3. The board issues further rules.
+c. compulsory military service completed before 1981 if the service began within six months of the end of a pensionable period or maritime schooling.
+Time as mentioned in the second paragraph may not be included in the calculation of a retirement pension under this Act.
+2. The pensionable age is 60 years for an employee who began in pensionable service
+a. before 1 January 1969, or
+b. after 31 December 1968, and who has earned at least 120 pensionable months of sea service after reaching the age of 40.
+For an employee who began in pensionable service after 31 December 1968, the pensionable age is raised by one month for every two months by which the person concerned falls short of 120 pensionable months of sea service after reaching the age of 40.
+3. A retirement pension is granted up to and including the calendar month in which the pensioner reaches the age of 67, or until the calendar month in which the pensioner receives disability benefit or work assessment allowance under the National Insurance Act for full disability or a full contractual early retirement pension that is covered by the Pension Coordination Act § 1 first paragraph letter d.
+4. A retirement pension to an employee who has not reached the age of 62 may only be granted when he has ceased to earn pensionable sea service as mentioned in § 1, cf. § 2, and does not have corresponding service on a foreign ship.
+5. A retirement pension may be granted up to 5 years before the employee reaches the age of 60 when the condition in no. 4 is met and the sum of the employee's age and pensionable sea service is 80 years or more. In such cases the pension is not given for a period further back than 3 months before the calendar month in which the claim was submitted.
+@@ 15 § 5
+1. The annual pension is calculated on the basis of the number of pensionable months of sea service multiplied by the pension rates that apply at the time of drawing the pension for sea service earned as an officer and/or a rating. The rates at the time of drawing the pension are for
+- an officer 0.91 per cent of the National Insurance basic amount, and for
+- a rating 0.76 per cent of the National Insurance basic amount when the sea service was earned after 30 April 1993 and 0.65 per cent of the National Insurance basic amount when the sea service was earned before 1 May 1993.
+The division corresponds to the groups for payment of employee contributions, see § 9. A month for which the employee receives a pension under this Act is not counted. The retirement pension is not calculated for more than 360 months of sea service in total. If the employee has more than 360 months of sea service, the pension is calculated on the basis of the months that give the largest pension.
+2. For a pensioner who has disability benefit or work assessment allowance under the National Insurance Act for less than full disability or a graduated contractual early retirement pension that is covered by the Pension Coordination Act § 1 first paragraph letter d, a proportionate part of the retirement pension corresponding to the degree of disability or the pension degree lapses.
+3. Retirement pensions in payment are adjusted annually with effect from 1 May in accordance with an average of wage and price growth. At the first adjustment date after the pension is drawn in the months June to April, the deduction is reduced proportionately on the basis of when in the period the pension was drawn. When pensions are adjusted under the first paragraph, the adjustment factors laid down by the King under the National Insurance Act § 19-14 eighth paragraph and § 20-18 eighth paragraph are used.
+4. For a pensioner who supports children under the age of 18, a child supplement of 10 per cent of the retirement pension is granted for each child.
+5. When a retirement pension is granted before the employee reaches the age of 60, see § 4 no. 5, the pension is reduced by 0.7 per cent for each month by which the person concerned falls short of reaching the age of 60 when the pension begins. In such cases no supplement is given under § 6.
+@@ 16 § 6
+A supplement to the pension is given to a pensioner who has at least 36 pensionable months of sea service in the course of the last 60 months before the month in which the pension is drawn (the effective date). No supplement is given if the person concerned has an annual pensionable income, cf. the National Insurance Act § 3-15, above twice the National Insurance basic amount. The board may issue further rules on the implementation.
+The supplement is
+a. 23 per cent of the pension for persons born in one of the years 1934-42,
+b. 20 per cent of the pension for persons born in one of the years 1943-45,
+c. 17 per cent of the pension for persons born in one of the years 1946-48,
+d. 14 per cent of the pension for persons born in one of the years 1949-51,
+e. 11 per cent of the pension for persons born in one of the years 1952-54,
+f. 8 per cent of the pension for persons born in one of the years 1955-59, and
+g. 5 per cent of the pension for persons born in one of the years 1960-64
+@@ 17 § 7
+1. Benefits under chapter III of this Act run from and including the calendar month after the calendar month in which the right to the benefit arises.
+2. If the right to the benefit ceases, it runs to the end of the calendar month. In the event of death, the net benefit fixed runs to the end of the month after the death of the person concerned.
+3. The benefit is not given for a period further back than three years before the calendar month in which the claim was submitted.
+4. The provision in no. 3 does not apply if the person concerned has previously submitted a claim for the benefit, and this claim was wholly or partly refused through an error by the bodies of the pension insurance or as a result of incomplete or misleading information from someone other than the pensioner, and to which the person concerned has not themselves given cause. In such cases back payment shall be made from the time when the benefit should have been given if the claim had been accepted the first time it was submitted.
+5. The insurance does not pay interest on back payment of benefits.
+6. The benefit is paid in arrears each month. Instalments are rounded to the nearest whole krone.
+7. The benefit is paid to the person entitled, but may, when special reasons so indicate, be paid to persons other than the person entitled.
+@@ 18 § 8
+The expenditure on benefits under this Act and on the administration of the insurance is covered by:
+a. contributions from employees, cf. § 9 and § 40,
+b. contributions from shipping companies, cf. § 11 and § 41,
+c. grants from the insurance's fund, cf. § 14,
+d. grants from the state, cf. § 15.
+The insurance is guaranteed by the state.
+@@ 19 § 9
+1. Employees are divided into contribution groups as follows:
+group 1 (officers), master, mate, engineer, and other positions that the board finds equivalent.
+group 2 (ratings), able seamen and others who are not covered by group 1.
+2. The employee contribution is per month 1.17 per cent of the National Insurance basic amount for employees in group 1 and 0.91 per cent of the National Insurance basic amount for employees in group 2.
+3. The contribution is calculated per calendar month. If the employee is covered by the insurance for 15 days or less in a calendar month, half the contribution is payable. Otherwise the full monthly contribution is payable. The contribution amounts are rounded to the nearest whole krone. Employee contributions on sickness benefit as mentioned in § 1 no. 3 may be calculated by daily rates. The board may issue further rules on the implementation of the provisions of the first and second paragraphs.
+@@ 20 § 10
+The shipping company is responsible for the employee contribution for every employee on board and for payment of it, and has the right to deduct it when wages are settled. If the shipping company fails to do this, the contribution may not be claimed from the employee when 3 months have passed since the wage settlement.
+During illness as mentioned in § 1 no. 3, the party that pays sickness benefit under the National Insurance Act chapter 8 is responsible for the employee's contribution and may deduct it from the sickness benefit under the rules in the first paragraph.
+@@ 21 § 11
+1. The shipping company pays as a contribution an amount equal to 3.3 per cent of the employee's gross income on board, including on wages etc. as mentioned in § 1 no. 3 letter a and on sickness benefit as mentioned in § 1 no. 3 letter b that the shipping company is obliged to pay. For an employee on a vessel engaged in fishing and catching, however, the contribution shall be an amount equal to 150 per cent of the employee's contribution under § 9. The board of the pension insurance may issue further rules on the implementation and may in that connection decide that the contribution shall be calculated under the first paragraph second sentence in other cases also.
+@@ 22 § 12
+The board issues regulations on contribution periods and due dates. If employee and shipping company contributions are not paid when due, the shipping company shall pay default interest. The rate of interest is 3 percentage points higher than the ordinary default interest laid down pursuant to the Act of 17 December 1976 no. 100 on interest on overdue payments etc. § 3 first paragraph.
+Contributions under §§ 9 and 11, cf. § 10, are a basis for enforcement by execution lien against the shipping company.
+The shipping company may not pass on to an employee interest and costs arising from late payment of contributions.
+@@ 23 § 13
+The board shall at least every four years carry out an actuarial calculation of the insurance's pension obligations, and calculate future income and expenditure. On this basis the board shall put forward proposals on possible changes in the benefits of the insurance and on how the expenditure shall be covered, cf. § 8.
+@@ 24 § 14
+1. A surplus in the accounting year is added to the regulation fund of the pension insurance. A deficit is covered by the regulation fund.
+2. The board lays down management rules in accordance with the Ministry's instructions for the board under § 17 second paragraph. The board manages the regulation fund in accordance with the management rules laid down.
+@@ 25 § 15
+1. From 1 January 1967 the state covers the calculated part of the pension expenditure that is due to:
+a. the war service supplement, see § 28.
+b. widow's pensions after employees who left pensionable service before 1 September 1939,
+c. pensions for sea service in foreign whaling, before 1 September 1939 and after 31 December 1945.
+2. Each year from and including 1967 and for 40 years onwards, the state also provides a grant of NOK 6.25 million to the insurance.
+3. Each year from and including 1983 the state provides a grant of NOK 8 million to the insurance.
+@@ 26 § 16
+1. An employee has the right to a refund of contributions he has paid to the pension insurance, if he:
+a. has ceased to earn pensionable sea service as mentioned in § 1, cf. § 2,
+b. does not have enough months of sea service to receive a pension, cf. § 4 no. 1,
+c. has paid for at least 36 pensionable months of sea service,
+d. has reached the pensionable age, cf. § 4 no. 2,
+e. at the time when the conditions in letters a to d are met, does not receive disability benefit or work assessment allowance from the National Insurance scheme for full disability or a full contractual early retirement pension that is covered by the Pension Coordination Act § 1 first paragraph letter d.
+The right to claim a refund ceases:
+a. from and including the calendar month after the month in which the employee reaches the age of 67.
+b. on the death of the employee.
+2. Contributions refunded under this provision shall correspond to 2/3 of one year's retirement pension under § 5 no. 1, on the basis of the pensionable months of sea service he has earned. If the employee has a benefit from the National Insurance scheme as mentioned in no. 1 first paragraph letter e for less than full disability or a graduated contractual early retirement pension, a refund shall be given of 50 per cent of the amount under the first paragraph.
+3. If an employee who has received a refund under no. 2 later becomes entitled to a retirement pension, the amount refunded may be deducted from future pensions.
+@@ 27 § 17
+The pension insurance is headed by a board of five members appointed by the Ministry for four years at a time. Two members with deputy members are appointed on the proposal of the seafarers' organisations and two members with deputy members on the proposal of the employers' organisations. The fifth member shall be the chair of the board.
+The Ministry lays down instructions for the board.
+@@ 28 § 18
+The Ministry appoints the general manager of the insurance.
+@@ 29 § 19
+The accounts of the pension insurance are audited by the Office of the Auditor General.
+@@ 30 § 20
+1. The general manager lays down rules on the submission of statements of wages paid, on payment of contributions and on the submission of pension claims etc.
+2. A pension applicant (pensioner) must themselves obtain the proofs of identity, declarations and the like that the board finds necessary.
+@@ 31 § 21
+1. The Pension Insurance for Seamen may require that public authorities, shipping companies and institutions that administer other pension schemes shall, without remuneration and notwithstanding any duty of confidentiality, give the Pension Insurance for Seamen the information that is necessary to perform tasks under this Act. The pension insurance may, notwithstanding any duty of confidentiality, obtain from the National Population Register the information that is necessary to perform tasks under this Act. The pension insurance shall also have access to information in the register for analysis and the production of statistics.
+2. The insurance has the right at any time to examine a shipping company's crew lists, wage accounts etc. in order to check the statements to and the settlement with the insurance.
+@@ 32 § 21a
+The Pension Insurance for Seamen may process personal data, including personal data as mentioned in the General Data Protection Regulation articles 9 and 10, when this is necessary to administer the pension insurance.
+The Pension Insurance for Seamen may make decisions that are based solely on automated processing of personal data. The processing must safeguard the party's requirement of proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in statute or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.
+The Pension Insurance for Seamen may process personal data obtained in order to calculate expected pension and contributions, and to improve the information to employees who are covered by the pension scheme.
+The Pension Insurance for Seamen may give the shipping company information that the shipping company has previously given about the employees, so that the shipping company can check whether the information is correct, and check the basis for the employee and shipping company contributions.
+The Pension Insurance for Seamen may process personal data obtained when this is necessary for analysis and the production of statistics and analyses, but only if it is impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
+The Pension Insurance for Seamen may process personal data obtained, including personal data as mentioned in the General Data Protection Regulation articles 9 and 10, in order to develop and test IT systems, when this is necessary to ensure efficient processing of cases and correct decisions. This applies only if it is impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
+The Ministry may issue regulations on the processing, including on the purpose of the processing, responsibility as controller, which types of personal data may be processed, whom personal data may be processed about, the use of automated decisions, the right to further processing, disclosure, entry in registers and access to registers.
+@@ 33 § 22
+1. A person who claims a retirement pension and/or a supplement to a retirement pension is obliged to give the information that is necessary for the Pension Insurance for Seamen to be able to assess whether the person concerned has a right to the benefit.
+2. A person who receives a retirement pension with any supplements is obliged to notify the Pension Insurance for Seamen of changes in circumstances that may be decisive for whether the person concerned has a right to a benefit or for the size of the benefit.
+@@ 34 § 23
+The general manager may refuse a claim for a pension or supplement and withhold or stop a benefit granted, wholly or partly, if the person concerned
+a. knowingly gives incorrect information, or
+b. withholds information that is important for rights or duties under this Act.
+@@ 35 § 24
+1. If a pensioner has received benefits under this Act contrary to honesty and good faith, repayment of the amount may be claimed. Repayment of a benefit wrongly paid may also be claimed when the pensioner, or someone who has acted on the pensioner's behalf, has negligently given incorrect or incomplete information. The same applies if the payment is due to an error by the Pension Insurance for Seamen and the recipient ought to have understood this. The amount may be covered by deduction from future benefits. A claim for repayment is a basis for enforcement by execution lien.
+2. In cases other than those mentioned in no. 1, repayment of what has been overpaid may be claimed if special reasons make it reasonable. In the assessment of whether there are special reasons, weight shall be given, among other things, to how long it is since the incorrect payment took place, and whether the person concerned has acted in reliance on the payment. The claim for repayment under this number is limited to the amount that remains when the person concerned becomes aware that the payment was incorrect.
+3. When a retirement pension or supplement to a retirement pension mentioned in the second paragraph has been wrongly paid, what has been overpaid shall be set off by deduction from future pension under this Act. The set-off arrangement applies to
+a. a retirement pension that has been paid contrary to the conditions in § 4 no. 4, to employees who have not reached the age of 62
+b. a supplement to a retirement pension under § 6 that has been paid to pensioners with a pensionable income above twice the National Insurance basic amount.
+What has been overpaid shall be set off by up to 20 per cent of the monthly benefit.
+4. Deductions under no. 1 and no. 3 interrupt limitation under the Act of 18 May 1979 no. 18 on the limitation period for claims. If such deduction ceases, the effect of the interrupted limitation lasts for one year after the deduction ceased.
+@@ 36 § 25
+Unless the matter comes under a stricter penal provision, the following are punished by fines:
+a. a person who fails to give, by the time laid down under this Act, notifications, statements or information that are required,
+b. a person who intentionally or with gross negligence gives incorrect information on wage, work or support circumstances, or on the time when a service relationship began or ceased,
+c. a person who, despite an order, fails to pay contributions to the insurance.
+@@ 37 § 26
+The King may in regulations implement bilateral agreements with other countries on social security coordination.
+The provisions given in or pursuant to this Act shall be departed from to the extent necessary to comply with obligations that follow from the main part of the EEA Agreement, bilateral agreements as mentioned in the first paragraph and regulations and agreements as mentioned in the National Insurance Act §§ 1-3 a and 1-3 b.
+With the consent of the Ministry, the board may enter into an agreement with another pension institution on the transfer of employees and pensioners. The agreement determines to what extent the employees transferred shall have earlier service time included.
+@@ 38 § 28
+1. A person who reached the age of 67 before 1 January 2001 has a right to a retirement pension after reaching the age of 67 under the provisions of this Act that applied before this date, including a retirement pension at frozen pension rates and a war service supplement for months of sea service between 1 September 1939 and 31 December 1945. The frozen pension rates for an annual retirement pension are NOK 17.00 for each month of sea service as a rating and NOK 29.00 for each month of sea service as an officer. The war service supplement is annually 0.87 per cent of the National Insurance basic amount as at 1 January 2011 for each month of sea service as a rating and 1.22 per cent of the National Insurance basic amount as at 1 January 2011 for each month of sea service as an officer. The rates are adjusted annually with effect from 1 May in accordance with an average of wage and price growth. § 5 no. 3 second paragraph applies correspondingly.
+2. A person who has been granted or is granted a retirement pension under this Act and a disability pension or work assessment allowance from the National Insurance scheme or a contractual early retirement pension that is covered by the Pension Coordination Act § 1 no. 1 first paragraph letter d with effect from a time before 1 January 2001, has a right to a retirement pension under the provisions of this Act that applied before this date, including a pension at rates as mentioned in no. 1. The pension is granted under the earlier provisions also after the pensioner has reached the age of 67.
+3. In the case of deaths that took place before 1 January 2001, a widow's pension and transitional benefit are granted at frozen pension rates under the rules that applied before this date. The same applies to later deaths if the deceased at the time of death had a right to a war service supplement. The frozen pension rates for an annual widow's pension are NOK 5.00 for each month of sea service as a rating and NOK 12.00 for each month of sea service as an officer. The war service supplement is 60 per cent of the supplement under no. 1 third paragraph.
+4. A retirement pension, widow's pension and transitional benefit granted under nos. 1 – 3 of this section are commuted at their capital value, if
+a. the annual pension is less than an amount corresponding to 4 per cent of the National Insurance basic amount and
+b. no coordination with a personal injury pension takes place.
+The board issues further rules on the capital commutation.
+@@ 39 § 29
+1. If a retirement pensioner who has earned pensionable sea service before 1 January 1967 receives an ungraduated retirement pension from the National Insurance scheme which, as calculated at the age of 67 before life expectancy adjustment and with the addition of any dependant's supplement to the retirement pension under the National Insurance Act §§ 3-24, 3-25 and 3-26, is less than the retirement pension from the Pension Insurance for Seamen was before the age of 67 was reached, a transitional supplement corresponding to the difference shall be given from the pension insurance. The provision in the first paragraph does not apply to a decrease in pension that is due to insufficient insurance time in the National Insurance scheme, or to the lapse of a child supplement or a supplement under § 6 of this Act. If the pension from the National Insurance scheme increases beyond what is due to the adjustment of the pension, the transitional supplement is reduced by the excess.
+2. A pensioner who receives disability benefit or work assessment allowance from the National Insurance scheme, or a contractual early retirement pension that is covered by the Pension Coordination Act § 1 no. 1 first paragraph letter d, which is less than what a retirement pension under this Act would amount to if he had not had such a benefit from the National Insurance scheme or a contractual early retirement pension, is given a transitional supplement corresponding to the difference. In the comparison, any supplement under § 6 is included for a person who was covered by § 1, cf. § 2 of this Act for at least 36 months in the course of the last 60 months before the month in which the pension was drawn (the effective date).
+3. In order to prevent a retirement pensioner from having their total pension benefits reduced, including from a pension scheme outside Norway, the Pension Insurance for Seamen may, when special circumstances so indicate, on application grant a supplement to a retirement pensioner who receives a reduced pension or no pension from the National Insurance scheme. The supplement may be adjusted if the Pension Insurance for Seamen finds that new information or changed circumstances so indicate.
+@@ 40 § 30
+# To whom the chapter applies
+This chapter covers employees who are employed after the chapter has entered into force and employees who at the time of commencement have not reached the age of 50.
+@@ 41 § 31
+# Relationship to the other chapters of the Act
+The Act otherwise applies in so far as nothing else follows from this chapter.
+Chapters VI and IX and § 24 no. 3 do not apply.
+Chapter V applies with the exceptions that follow from §§ 40 and 41.
+The Ministry may issue regulations on the implementation of this chapter.
+@@ 42 § 32
+# Qualifying time
+Employees with at least 3 years' qualifying time have a right to a retirement pension.
+Qualifying time means service time for which contributions have been paid. Service time on ships of other EEA countries is also counted as qualifying time.
+@@ 43 § 33
+# Pension capital – accrual and calculation of retirement pension
+The annual pension is calculated on the basis of accumulated pension capital.
+The pension capital is built up by the sum of annual pension accrual, which is 6.3 per cent of the employee's gross income on board.
+For employees who are employed on board vessels engaged in fishing and catching, annual pension accrual is 6.3 per cent of gross income on board, advances on shares of the catch and share settlements.
+Pension accrual is given under the second and third paragraphs up to and including the month in which the employee reaches the age of 70.
+Income up to 12 times the National Insurance basic amount gives pension accrual. The accrual takes place continuously, so that changes take effect from the effective date.
+Income from service time as mentioned in § 32 second paragraph second sentence does not give a basis for pension accrual.
+@@ 44 § 34
+# Adjustment of pension capital and retirement pension
+The pension accrual for a calendar year is adjusted upwards by wage growth and added to the pension capital continuously.
+The pension capital is adjusted annually in accordance with wage growth.
+Pensions in payment are adjusted by an average of wage and price growth.
+Adjustment under the second and third paragraphs takes place annually with effect from 1 May, and the adjustment factors laid down by the King under the National Insurance Act § 20-18 eighth paragraph are used. At the first adjustment after the pension is drawn, the pension shall be adjusted under the third paragraph on the basis of when in the year the pension is drawn.
+@@ 45 § 35
+# Drawing of retirement pension
+The pension may be drawn in the period from when the employee reaches the age of 62 up to and including the month in which the employee reaches the age of 70. It may not be drawn in part.
+The pension may be paid from when the employee reaches the age of 62 until the age of 80 is reached, but not over a period shorter than 7 years. The payment period chosen may not be changed.
+The annual pension at the time of drawing is the pension capital divided by the number of years the payment period shall last. No child supplement or pension supplement is granted.
+When a pension is drawn, pension accrual under this chapter that is added to the pension capital after drawing shall be converted to an annual pension and added to the pension already drawn. Such conversions are made with effect from 1 May of the following year. The conversion of pension on the basis of accrual after the pension is drawn applies up to and including the year in which the employee reaches the age of 70.
+If the pension capital at the time of drawing is less than 28 per cent of the National Insurance basic amount, it is paid as a lump sum.
+@@ 46 § 36
+# Retirement pension and disability benefits from the National Insurance scheme
+A person who in all or parts of the period between reaching the ages of 62 and 67 receives work assessment allowance or disability benefit from the National Insurance scheme based on a degree of disability of 100 per cent does not have a right to a pension at the same time.
+A person who in all or parts of the period between reaching the ages of 62 and 67 receives work assessment allowance or disability benefit from the National Insurance scheme based on a degree of disability of less than 100 per cent has at the same time a right to a proportionate part of the pension corresponding to the difference between 100 per cent and the degree of disability.
+On reaching the age of 67, residual pension capital is fixed that takes into account time with disability benefit and work assessment allowance before the age of 67 was reached. The residual capital is based on the capital under § 33 second paragraph and is reduced proportionately for the time of receipt of disability benefit or work assessment allowance in the period between reaching the ages of 62 and 67 and the average degree of disability. The residual capital is the reduced capital less pension already paid, measured in the National Insurance basic amount. The residual capital is distributed over the remaining payment period.
+@@ 47 § 37
+# Cessation of the right to the pension capital
+The right to the pension capital ceases on the death of the employee.
+@@ 48 § 38
+# Conversion of accrual under chapter III
+Employees who have sea service under chapter III may add this time together with qualifying time under this chapter in order to meet the requirements of chapter III for sea service and to qualify for a pension from a given age.
+When the conditions in the first paragraph are met, the accrual under chapter III shall be added to the pension capital when the employee reaches the age of 62. Payment is made under this chapter.
+The value of the rights is calculated under chapter III.
+The total pension capital on reaching the age of 62 shall at least equal the annual pension under chapter III, based on sea service before the time of transition and multiplied by the number of years for which the person concerned would have received a pension under chapter III.
+@@ 49 § 39
+# Payment of retirement pension
+A retirement pension is given at the earliest from and including the month after the month in which notice of drawing the pension is given, nevertheless at the earliest from and including the month after the age of 62 is reached. In the event of death, the net pension fixed runs to the end of the month after the death of the person concerned.
+If the pension has not been drawn by the time the employee reaches the age of 70, the pension is paid for 7 years from and including the month after the age of 70 is reached.
+Pensions are paid in arrears each month. Instalments are rounded to the nearest whole krone.
+Pensions are paid to the person entitled, but may, when special reasons so indicate, be paid to persons other than the person entitled.
+@@ 50 § 40
+# Employee contributions to cover the expenditure on the benefits of the Act and on the administration of the pension scheme
+Employees shall pay as a contribution an amount equal to 1.7 per cent of gross income on board.
+Employees who are employed on board vessels engaged in fishing and catching shall pay as a contribution an amount equal to 1.7 per cent of gross income on board, advances on shares of the catch and share settlements.
+Contributions shall be calculated per calendar month. Income up to 12 times the National Insurance basic amount is subject to contributions. The duty to pay contributions applies up to and including the month in which the employee reaches the age of 70.
+The shipping company is responsible for the employee contribution for every employee on board and for the payment of it, and has the right to deduct it from wage settlements, advances on shares of the catch and share settlements. If the shipping company fails to do this, the contribution may not be claimed from the employee when 3 months have passed since the settlement.
+During illness as mentioned in § 1 no. 3, the party that pays sickness benefit under the National Insurance Act chapter 8 is responsible for the employee's contribution and may deduct it from the sickness benefit under the rules in the fourth paragraph.
+@@ 51 § 41
+# Shipping company contributions to cover the expenditure on the benefits of the Act and on the administration of the pension scheme
+The shipping company shall pay as a contribution an amount equal to 3.3 per cent of the employee's gross income on board, including on wages etc. as mentioned in § 1 no. 3 letter a, and on sickness benefit as mentioned in § 1 no. 3 letter b, that the shipping company is obliged to pay.
+If the employee is employed on board a vessel engaged in fishing and catching, the contribution shall be an amount equal to 3.3 per cent of gross income on board, advances on shares of the catch and share settlements.
+Contributions shall be calculated per calendar month. The duty to pay contributions applies up to and including the month in which the employee reaches the age of 70.
+@@ 52 § 42
+# Coordination
+The Act of 6 July 1957 no. 26 on the coordination of pension and social security benefits does not apply to pensions under this chapter.
+@@ 53 § 43
+This Act enters into force immediately.
+The right to a pension and the duty to pay contributions do not arise before 1 July 1949.
+@@ 54 § 1
+Lost property is movable property that has been lost to its possessor without his wanting it, and that someone has found and taken charge of. Wild animals, or fur animals other than mink, that have escaped and are later recaptured or possibly killed through the action of persons other than the owner, are regarded as lost property.
+Found livestock and other domestic animals, salvaged fishing gear and boat equipment, wreck and other lost movable property on which provisions are given in a separate Act shall not be regarded as lost property unless this follows from the special provisions.
+Buried property and other movable property that has lain hidden for a long time in real property or in an item of movable property shall not be regarded as lost property when it seems clear from the circumstances that there is no longer a reasonable hope of finding out who the owner is. The owner of the land, building or item of movable property where such a find was made, and the finder, shall each have one half of what has been found. If the property comes under the Act of 9 June 1978 no. 50 on cultural heritage, the provisions there apply.
+The King may issue special provisions on what shall be done with property that seafarers own or have at their disposal and that has been handed in to a Norwegian mission abroad or sent home from there to an authority here in the Realm.
+@@ 55 § 2
+If the finder knows who owns the property, or if he learns of it, he shall immediately give the property back or put it at the owner's disposal.
+If the finder does not know who the owner is, and does not come to know it either, he shall as soon as possible report the find to the police at the place where the property was found. The finder shall do the same when the owner has been asked to collect the property but does not do so within a reasonable time, or he refuses to pay a finder's reward or other costs that have been incurred.
+@@ 56 § 3
+When any of the staff of a public transport undertaking finds lost property on premises or in an area that the undertaking has at its disposal, he shall take care of the property if the owner cannot have it back immediately. If others find lost property in such a place, they shall let one of the staff have it. The same applies to lost property found in a church, assembly building, school, theatre, cinema, hotel, lodging house, inn, office, workplace, shop or the like.
+If the owner does not come forward and collect the property within a reasonable time, the person or persons in charge of the institution or the undertaking shall ensure that the property is handed over to the police under the rules on lost property.
+In the same way, the provisions of this section apply to property that has been handed in for safekeeping or dispatch and that is not collected at the right time, or is left lying because the payment is not made or because the right recipient cannot be found.
+This also applies to travellers' property and other things that are forgotten or left behind in a hotel, lodging house or the like. It likewise applies to prizes in a lottery when the prize is not collected and the provisions in force do not lay down another procedure.
+The section does not apply to postal items on which special provisions are given in statute or pursuant to statute.
+The King may consent to a public institution, and likewise a public transport undertaking, dealing with lost property in a manner other than that stated in this Act.
+@@ 57 § 4
+When someone reports lost property in accordance with § 2 second paragraph, he shall at the same time or as soon as possible afterwards give the property to the police. If this is especially difficult or especially costly, the police shall collect the property. The police may consent to the finder taking care of the property when special reasons make it expedient.
+@@ 58 § 5
+A person who is in possession of lost property shall take good care of it. If the property is lost or is appreciably damaged and he has acted with gross negligence, he is liable for the loss the owner suffers.
+@@ 59 § 6
+When the police receive lost property, they shall make the inquiries for the owner that it is reasonable to make in the circumstances. If the property is rather valuable, or if it is reasonable for other reasons, the find should be made known by a notice posted, an announcement in a newspaper or in another suitable manner. If the owner comes forward and proves his right, he shall have the property back on payment of the finder's reward and other costs and claims mentioned in § 7, third paragraph.
+@@ 60 § 7
+If the lost property is not given back to the owner within 3 months after the police took charge of it or consented to the finder taking charge of it, it shall be sold through the enforcement authorities under the rules on forced sale as far as appropriate. The rules in the Enforcement Act § 8-16 first paragraph do not apply in this case. Property that probably cannot be turned into money shall be given to the finder or others if the person concerned so wishes, or it shall be treated as waste under the rules in the Pollution Control Act.
+If the owner comes forward and proves his right before the sale, the proceeds of sale shall be given to him after the finder's reward and other costs have been deducted. In other cases the finder shall have one third of the proceeds of sale, when the costs have been deducted, and two thirds shall go to the Treasury. What the finder or the owner is to have falls to the Treasury when he does not come forward and claim the money within 3 months after he has been notified.
+If someone has a claim for payment because he has carried or taken care of property mentioned in § 3, or if he has other claims that he could have enforced by retaining the property, he shall have payment from the proceeds of sale before anything goes to the owner or to the Treasury.
+@@ 61 § 8
+Lost property that does not tolerate being kept, or cannot be kept for long without considerable cost or loss of value, shall be sold by the police by private sale or through the enforcement authorities under the rules on forced sale as far as appropriate, as soon as it is expedient to do so, even if the three-month time limit has not expired. The rules in the Enforcement Act § 8-16 first paragraph do not apply in this case. If the owner comes forward and proves his right before the time limit has expired, he shall have the proceeds of sale after the finder's reward and other costs have been deducted. Otherwise the rules in § 7 second paragraph second and third sentences and third paragraph apply.
+@@ 62 § 9
+The finder may refuse to give up the lost property to the owner before the owner has paid a suitable finder's reward and the costs the finder has had with the property. If the parties do not agree, the police fix how much the finder shall have. For such property as is mentioned in § 3, no finder's reward may be claimed.
+Lost property that the police have taken charge of shall be given back to the owner only on payment of a finder's reward of the size fixed by the police, except in the case of property as mentioned in § 3 or where the finder's reward has been waived or the finder consents.
+When a finder's reward is fixed, regard shall be had to what kind of property is concerned, what value it has, at what place it was found and other circumstances in connection with the find. The finder's reward should ordinarily not be set at more than 20 per cent and not above NOK 15 when the value of the property is NOK 100 or less, 15 per cent, but not above NOK 50, for greater values until it reaches NOK 500, and not more than 10 per cent when the value is above NOK 500.
+A finder's reward that the police have credited to the finder shall go to the Treasury if the finder does not come forward and claim the money within 3 months after he has received notice.
+@@ 63 § 10
+What is laid down in §§ 2-3 and 5-9 on the owner of lost property applies correspondingly to a person who has lawfully had the thing pursuant to a right of use, charge, lease or other such right.
+Proceeds from the sale of lost property under §§ 7 and 8 shall go to the owner if no other person comes forward who proves that he has the right to the money or to some of it.
+@@ 64 § 12
+A person who unlawfully appropriates lost property is punished by fines or by imprisonment for up to 6 months.
+A person who unlawfully fails within a reasonable time to report a found object to the police, or to hand it in to the police or others who under a statutory provision are to take care of it, is punished by fines.
+@@ 65 § 13
+The King, or the person he authorises, may issue further rules to supplement and implement the provisions of this Act.
+– – –
+@@ 66 § 14
+This Act enters into force on 1 July 1953.
+From the same time the following provisions cease to apply: – – –

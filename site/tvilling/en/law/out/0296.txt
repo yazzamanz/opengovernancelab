@@ -1,0 +1,393 @@
+@@ 0 heading
+Requirement for a permit, form of undertaking, organisation, etc.
+@@ 1 heading
+Further requirements for the activity
+@@ 2 heading
+Qualification requirements. Title
+@@ 3 heading
+Requirements for independence
+@@ 4 heading
+The assignment and its performance
+@@ 5 heading
+Remuneration. Outlays
+@@ 6 § 1-1
+# Purpose
+The purpose of the Act is to facilitate that the sale and purchase of real property through an intermediary takes place in a secure, orderly and efficient manner, and to facilitate that the parties to the transaction receive impartial assistance.
+@@ 7 § 1-2
+# Scope
+(1) The Act applies to estate agency activity carried on in Norway. The King may decide that the Act shall also apply to activity carried on in Svalbard or Jan Mayen.
+(2) Estate agency means acting as an intermediary, including handling settlement, in connection with
+1. the sale and purchase of real property, including an owner-occupied unit and an undivided share in real property,
+2. the conclusion and transfer of a ground lease or tenancy agreement for real property, with the exception of agreements covered by the Act of 25 June 1965 no. 1 on agricultural tenancy,
+3. the sale and purchase of a share in a housing cooperative and of a share, share certificate, mortgage deed or other document of title with an associated tenancy right or right of residence to a dwelling or other area in a built-up property,
+4. the sale and purchase of interests in a partnership, cf. the Act of 21 June 1985 no. 83 on general partnerships and limited partnerships (the Partnerships Act) § 1-2 first paragraph letter a, or shares in a limited liability company or public limited liability company, cf. the Act of 13 June 1997 no. 44 on limited liability companies (the Limited Liability Companies Act) and the Act of 13 June 1997 no. 45 on public limited liability companies (the Public Limited Liability Companies Act), which are not listed on a stock exchange, if the transaction is mainly aimed at the transfer of property or a right as mentioned in nos. 1 to 3,
+5. the sale and purchase of a timeshare right that concerns real property and falls within the Act on agreements on timeshare rights and long-term holiday products, etc.
+6. the sale and purchase of an agreement on the acquisition of rights as mentioned in nos. 1 to 5.
+(3) Anyone who carries on letting and renting activity for the purpose of arranging a ground lease or tenancy agreement for real property is regarded as an intermediary under the second paragraph no. 2.
+(4) The arranging of an agreement on the letting of a cabin or private dwelling, or rooms in these, for leisure purposes, and the arranging of rooms in hotels, hostels, etc. for overnight accommodation or stays, are not regarded as estate agency. The exception does not cover a timeshare right that concerns real property and falls within the Act on agreements on timeshare rights and long-term holiday products, etc.
+(5) Services performed for undertakings within the same group, cf. the Limited Liability Companies Act and the Public Limited Liability Companies Act § 1-3, or for undertakings within a grouping with a corresponding connection between the undertakings, are not regarded as estate agency under the second paragraph, if the property in question is not wholly or partly suitable for use for residential or leisure purposes.
+(6) Where the terms purchase, transaction, sale and the like are used in this Act, they also include the other acquisitions mentioned in the second paragraph.
+@@ 8 § 1-3
+# Derogation outside consumer relationships
+The provisions of § 6-4, § 6-5, § 7-1, § 7-2 first to third paragraphs, § 7-4 first and third paragraphs and § 8-8 may be derogated from outside consumer relationships. In this Act, consumer relationships means cases where the client is a natural person who is not mainly acting as part of business activity.
+@@ 9 § 1-4
+# Regulations on certain forms of estate agency activity
+(1) The Ministry may in regulations lay down further rules, including exceptions from the other rules of the Act, for estate agency activity carried on by cooperative housing associations.
+(2) The Ministry may in regulations lay down further rules, including exceptions from the other rules of the Act, for estate agency activity connected with tenancy agreements for real property.
+(3) The Ministry may in regulations lay down further rules, including exceptions from the other rules of the Act, for estate agency activity connected with property that is not wholly or partly suitable for use for residential or leisure purposes.
+(4) The Ministry may in regulations lay down further rules, including exceptions from the other rules of the Act, for estate agency activity connected with the sale and purchase of property situated outside Norway. The Ministry may in regulations also lay down special rules for such activity.
+(5) The Ministry may in regulations lay down further rules, including exceptions from the other rules of the Act, for estate agency activity connected with the sale and purchase of an agreement on the acquisition of real property, a document of title as mentioned in § 1-2 second paragraph no. 3 or timeshares as mentioned in § 1-2 second paragraph no. 5. The Ministry may in regulations also lay down special rules for such activity.
+@@ 10 § 2-1
+# Requirement for a permit to carry on estate agency
+(1) Estate agency for remuneration may only be carried on:
+1. by an undertaking that has a permit for this from the Financial Supervisory Authority (estate agency undertaking), cf. § 2-3 first paragraph, or
+2. by virtue of a Norwegian licence to practise as a lawyer, when the lawyer has provided security under the Lawyers Act § 5.
+(2) A permit is not required for banks that handle settlement as mentioned in § 1-2 second paragraph.
+(3) The Ministry may issue regulations providing that estate agency for remuneration may also be carried on by undertakings that provide legal assistance under the rules of the Lawyers Act chapter 14.
+(4) The Ministry may in regulations lay down rules providing that estate agency for remuneration may also be carried on temporarily by persons who are lawfully established in another EEA state with a view to carrying on such activity there, and may lay down further rules on the performance of such activity, including exceptions from the rules of the Act.
+@@ 11 § 2-2
+# Notification of the establishment of a branch, etc.
+(1) An undertaking or lawyer that carries on estate agency, cf. § 2-1, shall send notification to the Financial Supervisory Authority no later than 14 days before the establishment of a branch in Norway. § 2-3 third paragraph applies correspondingly to the notification.
+(2) An undertaking or lawyer that carries on estate agency, cf. § 2-1, must have a permit from the Financial Supervisory Authority to establish a branch or subsidiary abroad. The Ministry may in regulations lay down further rules for such branches/subsidiaries.
+@@ 12 § 2-3
+# Licensing authority. Application for a permit
+(1) The Financial Supervisory Authority may grant a permit to carry on estate agency to undertakings that meet the requirements of §§ 2-4 to 2-9. Conditions may be set for the permit, including that the undertaking, before the activity starts, documents to the Financial Supervisory Authority that the requirement in § 2-10 is met.
+(2) If the requirements in § 2-5 second paragraph and § 2-9 second paragraph third sentence are met, the Financial Supervisory Authority may grant a permit as mentioned in § 2-2.
+(3) An application for a permit shall contain information showing that the requirements mentioned in the first paragraph first sentence or the second paragraph are met, and other information of significance for the assessment of whether a permit shall be granted. The Financial Supervisory Authority may ask for additional information that is of significance for the processing of the application. The Ministry may in regulations lay down further rules on what information shall be stated in the application.
+(4) The Ministry may issue regulations on procedural rules supplementing the rules of the Services Act for a permit to carry on estate agency, including on the time limit for processing and the legal effects of exceeding the time limit. Exceptions from the Services Act § 11 second paragraph may only be made when this is justified by overriding reasons in the public interest, including regard for the interests of private individuals that merit protection. The procedural rules may derogate from the rules of the Public Administration Act.
+@@ 13 § 2-4
+# Requirements for the form of undertaking
+A permit to carry on estate agency may be granted to:
+1. a limited liability company, cf. the Limited Liability Companies Act, or a public limited liability company, cf. the Public Limited Liability Companies Act,
+2. a cooperative housing association, cf. the Act of 6 June 2003 no. 38 on cooperative housing associations,
+3. foreign undertakings registered in the Register of Business Enterprises, cf. the Business Enterprises Register Act, that meet further requirements for organisation and the duty to have accounts audited laid down in regulations issued by the Ministry, and
+4. other undertakings that meet further requirements for organisation and the duty to have accounts audited laid down in regulations issued by the Ministry.
+@@ 14 § 2-5
+# Requirement for a permanent place of business
+(1) An undertaking or lawyer that carries on estate agency, cf. § 2-1, shall have a permanent place of business in Norway. The Financial Supervisory Authority may by individual decision make exceptions from the requirement for a permanent place of business, provided that the undertaking's documents concerning assignments covered by this Act are kept at a permanent location in Norway in an orderly and proper manner. The documents shall be available and arranged for access by public control authorities and for other access authorised by law.
+(2) The first paragraph applies correspondingly to a branch as mentioned in § 2-2.
+@@ 15 § 2-6
+# Financial requirements
+(1) An undertaking that carries on estate agency, cf. § 2-1, must:
+1. be able to meet its obligations as they fall due,
+2. have equity that is adequate in view of the risk and the extent of the activity in the undertaking,
+3. have assets with a value that exceeds the undertaking's total obligations, and
+4. have fully paid-up share capital at the time of application, if the activity is organised as a limited liability company or public limited liability company.
+(2) A lawyer who carries on estate agency, cf. § 2-1 first paragraph no. 2, must be able to meet his or her obligations as they fall due.
+@@ 16 § 2-7
+# Provision of security
+(1) An undertaking or lawyer that carries on estate agency, cf. § 2-1, must provide security covering the liability they may incur in the performance of the estate agency activity.
+(2) The Ministry may in regulations lay down further rules on security as mentioned in the first paragraph. The Ministry may in regulations or by individual decision make exceptions from the requirement in the first paragraph.
+@@ 17 § 2-8
+# Shareholder structure
+(1) An owner of a significant ownership interest in an estate agency undertaking, cf. § 2-1 first paragraph no. 1, shall be suitable to ensure that the undertaking is run in accordance with Acts, regulations and good estate agency practice. A significant ownership interest means a direct or indirect ownership interest that represents at least 10 per cent of the share capital or the votes, or that in another way makes it possible to exercise significant influence over the management of the company. Shares owned by the owner's related parties are regarded as equal to the owner's own shares. In this provision, related parties means persons as mentioned in the Act of 29 June 2007 no. 75 on securities trading § 2-5.
+(2) The acquisition of a significant ownership interest in an estate agency undertaking may only be carried out after notification of this has been sent in advance to the Financial Supervisory Authority.
+(3) Notification to the Financial Supervisory Authority shall also be sent before an increase of an ownership interest that results in the person's share of the share capital or the votes reaching or exceeding 20 per cent, 33 per cent or 50 per cent.
+(4) The Financial Supervisory Authority shall, within three months from the day on which notification under the second and third paragraphs is received, refuse such an acquisition if the acquirer does not meet the conditions in the first paragraph.
+(5) The Ministry may in regulations lay down further rules on the duty of estate agency undertakings to give notification of the undertaking's owners.
+@@ 18 § 2-9
+# Requirements for the management and employees
+(1) Board members and the general manager of an estate agency undertaking, cf. § 2-1, shall have relevant qualifications and professional experience, have led an honourable life, cf. the third paragraph, and otherwise not have shown improper conduct that gives reason to assume that the position or office could not be attended to in a proper manner.
+(2) The undertaking shall have a person with professional responsibility (professional manager), who has either an estate agent's certificate, cf. § 4-2, a licence to practise as a lawyer or a permit under § 4-3. The person concerned shall be suitable to ensure that the undertaking is run in accordance with Acts, regulations and good estate agency practice. If the board of the undertaking finds it justifiable, the same person may be the professional manager for several branches. The Financial Supervisory Authority may grant permission for the same person to be the professional manager for more than one undertaking.
+(3) Persons as mentioned in the first and second paragraphs shall present a limited exhaustive police certificate of conduct under the Police Databases Act § 41 no. 1, cf. regulations issued by the Ministry under the sixth paragraph.
+(4) The first and third paragraphs apply correspondingly to trainee estate agents, cf. § 4-5 second paragraph, and assistants who have passed an examination in settlement, cf. § 4-4 second paragraph, in an estate agency undertaking or with a lawyer who carries on estate agency, cf. § 2-1. The first sentence nevertheless does not apply to an authorised associate lawyer, cf. the Act of 12 May 2022 no. 28 on lawyers and others who provide legal assistance § 11.
+(5) An estate agency undertaking shall within 14 days send notification to the Financial Supervisory Authority upon a change of board member, general manager or professional manager. The same applies upon the employment of settlement assistants and trainee estate agents as mentioned in the fourth paragraph.
+(6) The Ministry may in regulations lay down further rules supplementing and implementing this section, including on the undertaking's duty to give notification under the fifth paragraph, on rights and duties of the professional manager, and on which criminal offences shall be noted on the police certificate of conduct and on the handling of the certificate.
+@@ 19 § 2-10
+# Affiliation to an out-of-court dispute resolution scheme
+An undertaking or lawyer that carries on estate agency, cf. § 2-1, shall be affiliated to an out-of-court dispute resolution scheme approved pursuant to an Act.
+@@ 20 § 3-1
+# Keeping of a journal
+An undertaking or lawyer that carries on estate agency, cf. § 2-1, has a duty to keep a journal of assignments received and performed in accordance with regulations laid down by the Ministry.
+@@ 21 § 3-2
+# Management and handling of client funds
+(1) Undertakings and lawyers that carry on estate agency, cf. § 2-1, shall keep client funds separate from their own funds and other funds that do not belong to clients.
+(2) Client funds belong to the person who has paid or handed them over to the undertaking or lawyer, until they are used in the manner agreed. Client funds may not be disposed of in any other manner than that agreed.
+(3) Creditors may only seek satisfaction from the purchase price held in accordance with the first paragraph if the amount belongs to the debtor at the time of seizure, cf. the Creditors' Recovery Act § 2-2, and the conditions for release that apply between the parties to the transaction are met.
+(4) The Ministry may in regulations lay down further rules on the handling and safeguarding of client funds.
+@@ 22 § 3-3
+# The board's responsibility for routines for the estate agency work
+The board of the estate agency undertaking, cf. § 2-1, shall ensure that routines are prepared for how the estate agency work shall be performed and that these are updated when needed. The board shall confirm in writing that this has been done.
+@@ 23 § 3-4
+# Right to make proposals, attend and speak at board meetings
+In an estate agency undertaking, cf. § 2-1, the professional manager as mentioned in § 2-9 and the responsible estate agent as mentioned in § 6-2 shall have the right to propose that the board consider matters concerning professional estate agency issues. In such matters the person concerned has the right to attend and speak at board meetings. A professional manager or responsible estate agent who does not agree with a decision may demand that his or her opinion be entered in the minutes.
+@@ 24 § 3-5
+# Use of contract assistants
+Undertakings and lawyers that carry on estate agency, cf. § 2-1, may use contract assistants who themselves have a permit to carry on estate agency under chapter 2 or who carry on estate agency by virtue of a licence to practise as a lawyer under § 2-1 first paragraph no. 2. The Ministry may in regulations lay down further rules on the use of contract assistants.
+@@ 25 § 3-6
+# Duty of confidentiality
+Undertakings and lawyers that carry on estate agency, cf. § 2-1, employees and elected officers, and other persons connected with such enterprises, shall maintain confidentiality towards unauthorised persons about what they, in the performance of their work or office, learn about anyone's personal circumstances or operational and business matters.
+@@ 26 § 3-7
+# Use of electronic communication, electronic media, etc.
+(1) Requirements in or pursuant to this Act that information or notifications shall be given in writing do not prevent the use of electronic communication if the recipient so wishes.
+(2) Requirements in or pursuant to this Act that an agreement shall be concluded in writing do not prevent the agreement from being concluded by means of an electronic medium if the parties to the agreement so wish, and
+a. the content of the agreement in its entirety is available when the agreement is concluded, and
+b. a satisfactory method has been used to authenticate the conclusion of the agreement.
+(3) The Ministry may in regulations lay down rules on electronic communication and electronic media.
+@@ 27 § 4-1
+# Qualification requirements
+(1) The professional manager, cf. § 2-9 second paragraph, and the responsible estate agent, cf. § 6-2, must have an estate agent's certificate, cf. § 4-2, a licence to practise as a lawyer or a permit under § 4-3.
+(2) An assistant to the responsible estate agent must have passed an examination as mentioned in § 4-4.
+@@ 28 § 4-2
+# Estate agent's certificate
+(1) An estate agent's certificate is issued by the Financial Supervisory Authority to persons who:
+1. are considered suitable to carry on estate agency activity,
+2. have passed an approved estate agent examination,
+3. have at least two years' practical experience after passing the estate agent examination,
+4. are of full age and legal capacity, and
+5. are able to meet their obligations as they fall due.
+(2) The applicant must present a police certificate of conduct as mentioned in § 2-9 third paragraph.
+(3) The Ministry may in regulations lay down further rules on the requirements for examination and practical experience, including making exceptions from the requirement for practical experience.
+(4) The Ministry may in regulations lay down provisions on the approval of applicants with professional qualifications from other countries.
+(5) The applicant may demand that the estate agent's certificate be issued on paper.
+@@ 29 § 4-3
+# Right of law graduates to be professional manager and responsible estate agent
+(1) The Financial Supervisory Authority may grant a permit to be professional manager, cf. § 2-9 second paragraph, and responsible estate agent, cf. § 6-2, to persons who have passed the Norwegian law degree examination and who:
+1. are considered suitable to carry on estate agency activity,
+2. have at least two years' practical experience after passing the law degree examination,
+3. are of full age and legal capacity and
+4. are able to meet their obligations as they fall due.
+(2) The applicant must present a police certificate of conduct as mentioned in § 2-9 third paragraph.
+(3) The Ministry may in regulations lay down further rules on the requirements for practical experience, including making exceptions from this requirement.
+(4) The Financial Supervisory Authority may accept a law examination from abroad under the rules of the Courts of Justice Act § 241.
+(5) The applicant may demand that the permit be issued on paper.
+@@ 30 § 4-4
+# Assistants to the responsible estate agent
+(1) Only persons who have passed an examination approved by the Ministry may be an assistant to the responsible estate agent.
+(2) Assistants who work with settlement shall have passed a separate examination approved by the Ministry, which shows that the person concerned has the necessary qualifications connected with carrying out settlement.
+(3) The Ministry may in regulations lay down requirements for an examination as mentioned in the first and second paragraphs and lay down exceptions from the requirement that the examination must have been passed at the time of employment. Furthermore, the Ministry may in regulations lay down requirements for the supervision of a settlement assistant who carries out settlement.
+@@ 31 § 4-5
+# Title
+(1) The title “estate agent” (eiendomsmegler) may only be used by persons who have an estate agent's certificate, cf. § 4-2, law graduates with a permit under § 4-3, lawyers who carry on estate agency, and persons with a permit under regulations laid down pursuant to § 9-1 second paragraph.
+(2) The title “trainee estate agent” (eiendomsmeglerfullmektig) may only be used by persons with an estate agent examination, cf. § 4-2 first paragraph no. 2, and persons with the Norwegian law degree examination, who are employed in an estate agency undertaking, cf. § 2-1, or with a lawyer who carries on estate agency under § 2-1 first paragraph no. 2, and who work under the supervision of a responsible estate agent.
+(3) The first and second paragraphs apply correspondingly to persons with a permit pursuant to §§ 4-2 fourth paragraph and 4-3 fourth paragraph.
+(4) The title “state-authorised estate agent” (statsautorisert eiendomsmegler) may not be used.
+@@ 32 § 4-6
+# Continuing education
+Persons who have an estate agent's certificate under § 4-2, a licence to practise as a lawyer, or a permit under § 4-3, and assistants under § 4-4, who are engaged in estate agency activity, shall undergo continuing education in accordance with regulations laid down by the Ministry.
+@@ 33 § 5-1
+# The undertaking's right to carry on other business activity
+(1) Undertakings and lawyers that carry on estate agency, cf. § 2-1, may in addition to estate agency only carry on activity that has a natural connection with estate agency and that is not liable to weaken confidence in the undertaking's integrity and independence.
+(2) The first paragraph does not prevent lawyers from carrying on legal assistance activity that is not liable to weaken confidence in their integrity and independence.
+(3) The Ministry may in regulations lay down further rules on the right to carry on other activity under the first and second paragraphs. The Ministry may in regulations or by individual decision make exceptions from the first and second paragraphs.
+@@ 34 § 5-2
+# Employees' right to carry on business activity, etc.
+(1) Employees of, and persons with a corresponding connection to, undertakings that carry on estate agency, cf. § 2-1, and owners and elected officers of such undertakings who normally take part in the day-to-day operation, may not directly or indirectly trade in real property or carry on other activity that is liable to weaken confidence in the undertaking's integrity and independence. The same applies to persons with a corresponding connection to lawyers who carry on estate agency, cf. § 2-1 first paragraph no. 2. The prohibition in the first and second sentences applies only to persons who perform work that is part of estate agency.
+(2) The Ministry may in regulations lay down further rules on the keeping of a register of rights in real property that wholly or partly belong to persons as mentioned in the first paragraph and on a duty for such persons to provide information about their rights in real property.
+(3) The Ministry may in regulations lay down further rules on the right to carry on other activity under the first paragraph. The Ministry may in regulations or by individual decision make exceptions from the first paragraph.
+@@ 35 § 5-3
+# Prohibition of own-account trading. Duty to provide information about own interest
+(1) Employees of, and persons with a corresponding connection to, undertakings that carry on estate agency, cf. § 2-1, and owners and elected officers of such undertakings who normally take part in the day-to-day operation, may not sell their own property through the enterprise in question. The same applies to persons with a corresponding connection to lawyers who carry on estate agency, cf. § 2-1 first paragraph no. 2. Nor may persons as mentioned in the first and second sentences purchase property or acquire other rights as mentioned in § 1-2 second paragraph which the enterprise in question has, or has had, an assignment to act as intermediary for.
+(2) The first paragraph applies correspondingly to purchase or sale for:
+1. a spouse of, and a person living in a marriage-like relationship with, persons mentioned in the first paragraph,
+2. minor children of persons mentioned in the first paragraph, and minor children of a person as mentioned in no. 1 with whom persons mentioned in the first paragraph live, and
+3. an undertaking in which persons as mentioned in the first paragraph or the second paragraph nos. 1 and 2, alone or together, have such influence as mentioned in the Limited Liability Companies Act and the Public Limited Liability Companies Act § 1-3 second paragraph or the Partnerships Act § 1-2 second paragraph.
+(3) Undertakings and lawyers that carry on estate agency, cf. § 2-1, may not convey bids for persons and undertakings as mentioned in the first and second paragraphs. Nor may the undertaking in any other way act as an intermediary in transactions to which such persons or undertakings are a party.
+(4) Undertakings and lawyers that carry on estate agency, cf. § 2-1, may not purchase or sell their own property through their own enterprise.
+(5) Undertakings and lawyers that carry on estate agency, cf. § 2-1, may not accept assignments from
+1. persons and undertakings as mentioned in the first and second paragraphs,
+2. relatives in the ascending and descending line and siblings of persons as mentioned in the first paragraph,
+3. a spouse of, and a person living in a marriage-like relationship with, relatives as mentioned in no. 2,
+4. an undertaking in which persons or undertakings as mentioned in this paragraph, alone or together, have such influence as mentioned in the Limited Liability Companies Act and the Public Limited Liability Companies Act § 1-3 second paragraph or the Partnerships Act § 1-2 second paragraph.
+(6) The prohibition in the first to fifth paragraphs does not cover
+1. employees in branches, cf. § 2-2, of the undertaking or law practice other than the branch that performs the assignment, or
+2. employees in branches, cf. § 2-2, of the undertaking or law practice that only handle settlement.
+(7) If persons or undertakings as mentioned in the first and second paragraphs in other cases have or acquire a personal or financial interest in the transaction to which the assignment relates, the parties shall immediately be informed of this.
+(8) The Ministry may in regulations lay down further rules on own-account trading, and in regulations or by individual decision make exceptions from this provision.
+@@ 36 § 5-4
+# Relationship to other service providers
+Undertakings and lawyers that carry on estate agency, cf. § 2-1, and persons as mentioned in § 5-3 first paragraph, may not receive income or other advantages from anyone other than the client for the performance of the assignment, including from service providers used for carrying it out.
+@@ 37 § 6-1
+# The agent
+(1) In this Act, the agent means an undertaking or lawyer that carries on estate agency, cf. § 2-1, and that has by agreement undertaken to provide estate agency services, cf. § 1-2 second paragraph.
+(2) Duties that rest on the agent under this chapter also rest on the individual person with an estate agent's certificate, cf. § 4-2, law graduate with a permit under § 4-3, trainee estate agent, cf. § 4-5 second paragraph, and lawyer who has the right to carry on estate agency, in the performance of their activity.
+@@ 38 § 6-2
+# Responsible estate agent
+(1) A responsible estate agent shall be designated for each assignment. The responsible estate agent shall have an estate agent's certificate, cf. § 4-2, a licence to practise as a lawyer or a permit under § 4-3.
+(2) The responsible estate agent shall personally perform the most essential elements of the estate agency work, but may make use of assistants, cf. § 4-4, for less essential tasks and tasks of a routine or technical nature.
+(3) The second paragraph does not prevent assignments from being performed by a trainee estate agent as mentioned in § 4-5 second paragraph under the supervision of the responsible estate agent for the assignment, or settlement from being carried out by an assistant who has passed an examination in settlement, cf. § 4-4 second paragraph.
+(4) The Ministry may in regulations lay down further rules on the rights and duties of the responsible estate agent, and on the division of work and responsibility between the responsible estate agent and any assistants. Furthermore, the Ministry may in regulations lay down further rules on the responsible estate agent's supervision of assignments performed by a trainee estate agent.
+@@ 39 § 6-3
+# Good estate agency practice
+(1) The agent shall in the performance of its activity act in accordance with good estate agency practice with care for the interests of both parties. The agent may not act in any way that is liable to weaken confidence in the agent's integrity and independence.
+(2) The agent shall give the buyer and the seller advice and information of significance for the transaction and its completion.
+(3) The agent shall not enter into an agreement on estate agency if entry into such an agreement is set as a condition in an agreement on something other than estate agency.
+(4) In connection with estate agency assignments, it may not be set as a condition that the client enters into an agreement on services that are not reasonably connected with the assignment.
+@@ 40 § 6-4
+# The assignment agreement
+(1) The assignment agreement shall be in writing and contain at least the following information:
+1. the agent's name, address and organisation number and the client's name, address and national identity number or organisation number,
+2. the nature of the assignment (sale, purchase, letting, renting, settlement or other),
+3. which property the assignment concerns,
+4. what has been agreed on the agent's remuneration, including what the agent may claim if no transaction is concluded,
+5. what has been agreed on the agent's right to claim reimbursement of outlays, including an estimate of the size of the outlays,
+6. an overall, itemised cost estimate of the total remuneration and the total outlays,
+7. the duration of the assignment and what applies to termination of the assignment,
+8. the agent's right, if any, to remuneration for a transaction concluded through others or without an intermediary and, if so, the detailed conditions for this right,
+9. whether other agents have worked on the same assignment during the last three months,
+10. the opportunity to use out-of-court dispute resolution schemes,
+11. who is the responsible estate agent for the assignment and any trainee estate agents who shall work on the assignment.
+(2) If a contract assistant as mentioned in § 3-5 is to be used, the contract assistant's name, address and organisation number shall be stated.
+(3) The agreement shall be signed by the client and the responsible estate agent for the assignment.
+(4) The client shall be informed in writing of a change of responsible estate agent.
+@@ 41 § 6-5
+# Duration of the assignment
+(1) The assignment shall be given for a specific period that may not be longer than six months. The assignment may be renewed for up to six months at a time. Renewal shall be in writing.
+(2) The assignment may be terminated without notice by either of the parties.
+(3) The agent is entitled to reasonable remuneration for work performed if the assignment is terminated by the client. Reimbursement of outlays may be claimed in accordance with the agreement irrespective of the termination, cf. § 6-4.
+@@ 42 § 6-6
+# Authority
+The agent may not bind the client in relation to a third party without special authority.
+@@ 43 § 6-7
+# The agent's duty to investigate and provide information
+(1) The agent shall ensure that the buyer, before a transaction is concluded, receives in writing and clearly the information that the buyer has reason to expect to receive and that may be of significance for the agreement. If the agent has not obtained and checked information as mentioned in the first sentence, the buyer shall, before a transaction is concluded, be informed in writing of the reason for this.
+(2) The agent has a duty, before a transaction is concluded, to give the buyer a written statement containing at least the following information:
+1. the property's registered designation and address,
+2. ownership,
+3. registered obligations,
+4. appurtenant rights,
+5. land areas,
+6. the areas of the buildings and a statement of age and method of construction,
+7. certificate of completion or temporary permission for use,
+8. any right to let the property or parts of it for residential purposes,
+9. the value in the tax assessment and public charges,
+10. the relationship to final public plans, the duty to obtain a concession and allodial rights, where relevant,
+11. a specification of fixed running costs,
+12. if a purchase price has been set, the total cost including the share of joint debt, all fees, charges and other costs,
+13. if a purchase price has not been set, an overall statement including the asking price, share of joint debt, all fees, charges and other costs, and the sum of these amounts,
+14. what has been agreed on the agent's remuneration and right to claim reimbursement of outlays, cf. § 6-4 first paragraph nos. 4 to 6,
+15. the agent's registered name, business address and organisation number,
+16. the agent's cooperation with or connection to other undertakings with products or services offered to the parties in connection with the assignment,
+17. who is the responsible estate agent for the assignment and
+18. the procedure for bidding and the bidder's rights and duties.
+(3) For transactions covered by § 1-2 second paragraph no. 3 of the Act, the written statement shall also contain the following information:
+1. the loan terms for repayment of joint debt and monthly joint costs, and other fixed costs connected with this,
+2. a separate calculation of monthly joint costs after any period without instalments,
+3. information that the buyer may be held liable for a shortfall in the coverage of joint costs and for unsold units belonging to the project,
+4. information on whether the housing cooperative has protection against loss of joint costs, cf. the Act of 6 June 2003 no. 39 on housing cooperatives chapter 5 section VII, and, if so, who the provider is, the duration of the agreement and the terms of termination,
+5. relevant rights and obligations for the housing company under Acts, regulations, articles of association, decisions and agreements that are of significance for the transaction,
+6. essential information about the housing company's budget and accounts, and information that these documents are available from the agent.
+(4) When acting as intermediary for shares in co-ownership and owner-occupied units, the third paragraph nos. 1, 5 and 6 apply correspondingly.
+(5) In connection with transactions covered by § 1-2 second paragraph no. 4 of the Act, the written statement shall contain essential information about the company's budget and accounts, and information that these documents are available from the agent.
+(6) With the exception of the sale of a dwelling that has not yet been completed, the agent may not market the property for sale before a statement as mentioned in the second paragraph is completed and available.
+(7) The Ministry may in regulations lay down further rules on what information shall be included in a statement as mentioned in the second, third and fourth paragraphs, and lay down additional requirements.
+@@ 44 § 6-8
+# The agent's duties in connection with bidding
+(1) The agent shall facilitate the proper conduct of the bidding round.
+(2) The agent shall encourage the client not to enter into an agreement directly with the bidder, but to refer the bidder to the agent. The agent shall further encourage the client to consult the agent if the client receives bids directly.
+(3) The agent shall not convey bids with a shorter time limit for acceptance than that laid down by the Ministry in regulations. The agent shall not convey bids with a reservation that the bid or reservations in the bid shall be kept hidden from other bidders and interested parties.
+(4) The agent shall only convey bids, acceptances and rejections that are given in writing. The agent shall obtain valid proof of identity and a signature from the bidder before bids are conveyed.
+(5) The agent shall, as far as necessary and possible, inform the client, bidders and other interested parties in writing of bids received, including the size of the bid, reservations and time limit for acceptance. The agent shall as soon as possible confirm in writing to bidders that their bids have been received. The agent shall also assist in the assessment of bids.
+(6) The agent shall check the bidder's financing before a transaction is concluded. If the agent has not carried out such a check, the seller shall, before a transaction is concluded, be informed in writing of the reason for this, and of possible consequences of the check not having been carried out.
+(7) The agent shall give the parties to the transaction and bidders access to the bid journal in accordance with further rules laid down in regulations by the Ministry.
+(8) The Ministry may in regulations lay down further rules on the agent's duties in connection with bidding.
+@@ 45 § 6-9
+# The agent's duties in connection with the conclusion of the contract.
+(1) Unless the buyer and the seller wish otherwise, the agent shall draw up a written contract of sale containing all essential terms of the transaction.
+(2) The contract of sale may be drawn up electronically if both the buyer and the seller have expressly accepted this.
+@@ 46 § 6-10
+# The agent's duties in connection with the completion of the transaction
+(1) Unless the buyer and the seller wish otherwise, the agent shall ensure
+1. the drawing up and registration of the deed of conveyance,
+2. the drawing up and, where applicable, registration of other documents connected with the transaction,
+3. the drawing up of an application for a concession and other applications, declarations and the like, and
+4. the carrying out of the financial settlement.
+(2) Agents who assist with tasks as mentioned in the first paragraph no. 1, 2 or 4 are, under the Act of 12 December 1975 no. 59 on stamp duty, the Act of 6 June 2003 no. 39 on housing cooperatives and the Act of 7 June 1935 no. 2 on registration of rights in real property, responsible for ensuring that duties, fees and interest connected with the registration of the deed of conveyance and other documents connected with the sale are paid.
+(3) Agents who handle settlement shall ensure that the buyer has obtained legal protection for the acquisition against third parties before the purchase price is disposed of on behalf of the seller. The Ministry may lay down further rules in regulations on the carrying out of the financial settlement, including exceptions from the rule in the first sentence.
+@@ 47 § 7-1
+# Price information
+Undertakings and lawyers that carry on estate agency, cf. § 2-1, shall provide information on the prices of their services, so that they can easily be seen by the customers. The Ministry may in regulations lay down further rules on such a duty to provide price information.
+@@ 48 § 7-2
+# General provisions on remuneration
+(1) Commission-based remuneration in which the percentage rate to be paid of the purchase price increases with the size of the purchase price may not be agreed.
+(2) The agent shall prepare a written offer to potential clients based on an hourly rate and give an estimate of the time assumed to be necessary to carry out the assignment. If the client chooses this form of remuneration, the agent has a duty to notify the client if the time spent is expected to substantially exceed that stated in the estimate.
+(3) Regardless of the form of remuneration agreed, the agent shall issue an invoice. The invoice shall make it possible for the client to assess the nature and extent of the work performed.
+(4) It may not be agreed that anyone other than the client shall pay the agent's remuneration, including outlays.
+(5) The Ministry may in regulations lay down further rules on the agent's remuneration, the duty to give an offer based on an hourly rate as mentioned in the second paragraph and the duty to issue an invoice as mentioned in the third paragraph.
+@@ 49 § 7-3
+# The agent's claim to remuneration
+(1) The agent is entitled to remuneration if a transaction is concluded during the assignment period. This applies even if the conclusion of the transaction is not due to the agent's efforts. A transaction is concluded when the parties are finally bound.
+(2) The agent is also entitled to remuneration if a transaction is concluded within three months after the end of the assignment period with someone
+1. with whom the agent has negotiated during the assignment period, or
+2. who, on request, has received information about the property from the agent during the assignment period.
+(3) For purchase assignments, the provisions of the first paragraph second sentence and the second paragraph apply only if this is specifically agreed in the assignment.
+(4) This provision may be derogated from by agreement.
+@@ 50 § 7-4
+# Payment of remuneration
+(1) The agent's claim to remuneration falls due for payment when a transaction is concluded.
+(2) The client has the right to withhold as much of the remuneration as secures the claims the client has as a result of breach on the part of the agent.
+(3) The agent may only satisfy its claim to remuneration from client funds belonging to the client if the client has consented to this after a transaction has been concluded.
+@@ 51 § 7-5
+# Reimbursement of outlays
+The agent may claim reimbursement of outlays specified in the assignment agreement as they are to be paid by the agent.
+@@ 52 § 7-6
+# Sharing of remuneration
+The remuneration may not be shared with the buyer or the seller or with anyone who does not personally have the right to carry on estate agency.
+@@ 53 § 7-7
+# Reduction of remuneration
+If there is a not insignificant breach of duty on the part of the agent, the client may demand that the remuneration be reduced or lapse.
+@@ 54 § 8-1
+# Supervision of estate agency
+(1) The Financial Supervisory Authority exercises control and supervision under the Financial Supervision Act of
+1. undertakings and lawyers that carry on estate agency, cf. § 2-1,
+2. persons with an estate agent's certificate, cf. § 4-2,
+3. law graduates with a permit under § 4-3 and
+4. lawyers who work as professional manager or responsible estate agent for an undertaking or lawyer that carries on estate agency, cf. § 2-1.
+(2) Undertakings and persons as mentioned in the first paragraph have a duty to give the Financial Supervisory Authority the information that may be required concerning the activity. They also have a duty to present and, where applicable, hand over for inspection business records and other documents and printouts of the electronically stored information concerning the estate agency activity.
+(3) The first and second paragraphs apply correspondingly to undertakings, lawyers and persons as mentioned in the first paragraph who have been deprived of a permit to carry on estate agency under § 8-2, are prohibited from carrying on estate agency under § 8-3, have had their estate agent's certificate revoked under § 8-4, have been deprived of their permit under § 8-5, are prohibited from being professional manager or responsible estate agent under § 8-6, or who have themselves relinquished the said rights.
+@@ 55 § 8-2
+# Revocation of an undertaking's permit and decision to stop activity in a branch
+(1) The Financial Supervisory Authority may revoke an undertaking's permit to carry on estate agency, cf. § 2-1, if it is found inadvisable to allow the estate agency activity to continue because the undertaking
+1. is made subject to bankruptcy proceedings,
+2. no longer meets the requirements of §§ 2-4, 2-5, 2-6, 2-7, 2-8 or 2-9 first paragraph,
+3. no longer has a professional manager and responsible estate agent, cf. § 2-9 second paragraph and § 6-2,
+4. no longer meets conditions laid down for the permit,
+5. has failed to comply with orders issued by the Financial Supervisory Authority,
+6. has grossly or repeatedly breached its duties under Acts or regulations,
+7. has been guilty of irregularities that give reason to fear that a continuation of the estate agency activity may be harmful to the public interest, or
+8. does not, within the time limit set by the Financial Supervisory Authority, comply with an order to join an out-of-court dispute resolution scheme.
+(2) The Financial Supervisory Authority may stop the activity in a branch, cf. § 2-2, if the branch no longer meets the conditions in § 2-5 second paragraph or § 2-9 second paragraph third sentence, or one or more of the conditions in the first paragraph nos. 5 to 7 are met for the branch.
+(3) In cases as mentioned in the first paragraph, the Financial Supervisory Authority may appoint an administrator who personally has a permit to carry on estate agency under § 2-1 first paragraph to complete assignments under this Act. The Ministry may in regulations lay down further provisions on the administrator's rights and duties. If it is necessary for the proper winding up of current assignments, the Ministry may by individual decision make exceptions from the provisions of the Act.
+@@ 56 § 8-3
+# Power to prohibit a lawyer from carrying on estate agency under § 2-1 first paragraph no. 2
+(1) The Financial Supervisory Authority may prohibit lawyers from carrying on estate agency, cf. § 2-1 first paragraph no. 2, if it is found inadvisable to allow the estate agency activity to continue because the lawyer:
+1. no longer has a licence to practise as a lawyer,
+2. no longer meets the requirement in § 2-6 second paragraph,
+3. has failed to comply with orders issued by the Financial Supervisory Authority or the Supervisory Authority for Lawyers,
+4. has grossly or repeatedly breached his or her duties under Acts or regulations,
+5. has been guilty of irregularities that give reason to fear that a continuation of the estate agency activity may be harmful to the public interest, or
+6. does not, within the time limit set by the Financial Supervisory Authority, comply with an order to join an out-of-court dispute resolution scheme.
+(2) In a case as mentioned in the first paragraph, the Financial Supervisory Authority may appoint an administrator who personally has a permit to carry on estate agency under § 2-1 first paragraph to complete assignments under this Act. The rules in § 8-2 third paragraph second and third sentences apply correspondingly.
+@@ 57 § 8-4
+# Revocation of an estate agent's certificate
+The Financial Supervisory Authority may revoke an estate agent's certificate, cf. § 4-2, if a holder of such a certificate is considered unsuitable because the person concerned
+1. no longer meets the conditions in § 4-2 first paragraph no. 5,
+2. has been guilty of a criminal act and this must be assumed to weaken the confidence that is necessary for the practice of the profession, or
+3. has grossly or repeatedly breached his or her duties under Acts or regulations.
+@@ 58 § 8-5
+# Revocation of a law graduate's permit
+The Financial Supervisory Authority may revoke a law graduate's permit, cf. § 4-3, if the person concerned is considered unsuitable because he or she
+1. no longer meets the conditions in § 4-3 first paragraph no. 4,
+2. has been guilty of a criminal act and this must be assumed to weaken the confidence that is necessary for the practice of the profession, or
+3. has grossly or repeatedly breached his or her duties under Acts or regulations.
+@@ 59 § 8-6
+# Power to prohibit a lawyer from being professional manager and responsible estate agent
+The Financial Supervisory Authority shall prohibit lawyers from being professional manager, cf. § 2-9 second paragraph, and responsible estate agent, cf. § 6-2, if the lawyer no longer has a licence to practise as a lawyer. The Financial Supervisory Authority may also prohibit lawyers from being professional manager and responsible estate agent if the lawyer is considered unsuitable because he or she
+1. has been guilty of a criminal act and this must be assumed to weaken the confidence that is necessary for the practice of the profession, or
+2. has grossly or repeatedly breached his or her duties under Acts or regulations.
+@@ 60 § 8-6a
+# Power to prohibit a person from being a trainee estate agent or settlement assistant
+The Financial Supervisory Authority may prohibit a person from being a trainee estate agent or settlement assistant if the person is considered unsuitable because he or she
+1. has been guilty of a criminal act and this must be assumed to weaken the confidence that is necessary for the practice of the profession, or
+2. has grossly or repeatedly breached his or her duties under Acts or regulations.
+@@ 61 § 8-7
+# Suspension of the right to carry on estate agency.
+If an undertaking with a permit to carry on estate agency, cf. § 2-1, is charged with an offence that may lead to revocation of the permit, the Financial Supervisory Authority may suspend the permit until the criminal case is concluded. The Financial Supervisory Authority may correspondingly prohibit a lawyer from carrying on estate agency, cf. § 2-1 first paragraph no. 2, until the criminal case is concluded.
+@@ 62 § 8-8
+# Consideration of disputes by an appeals body
+The King may approve an appeals body for the consideration of disputes between an undertaking or lawyer that carries on estate agency and the seller, buyer or other parties interested in an object as mentioned in § 1-2, when the body has been established by agreement between one or more organisations representing undertakings or lawyers that carry on estate agency on the one side, and on the other side one or more organisations representing actors in the property market. The King may in regulations lay down provisions on the activity of the appeals body, including on:
+a. who may bring cases before the appeals body,
+b. conditions for the consideration of cases by the appeals body,
+c. the effect of the consideration between the parties, including the relationship to the ordinary courts, the right to bring cases directly before the district court and the enforceability and legal force of the appeals body's decisions,
+d. the relationship to other legislation on out-of-court dispute resolution, and
+e. the duty to provide information to the customers of the undertaking and the lawyer and other interested parties.

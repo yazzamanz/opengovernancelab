@@ -1,0 +1,126 @@
+@@ 0 heading
+General provisions.
+@@ 1 heading
+Commencement and transitional provisions.
+@@ 2 heading
+Notice to neighbours and advance decisions.
+@@ 3 heading
+Compensation.
+@@ 4 heading
+Rectification.
+@@ 5 heading
+Properties and other things that are particularly sensitive.
+@@ 6 heading
+Right to special measures on neighbouring property.
+@@ 7 heading
+Determination of compensation and consideration.
+@@ 8 heading
+Neighbour appraisal proceedings.
+@@ 9 heading
+Licensing requirement and provisions on air pollution.
+@@ 10 § 1
+The provisions of this Act apply only in so far as nothing else follows from agreement or special legal relationships.
+@@ 11 § 2
+No one must have, do or initiate anything that unreasonably or unnecessarily causes damage or nuisance on neighbouring property. Nuisance also includes the fact that something must be regarded as dangerous.
+In deciding whether something is unreasonable or unnecessary, weight shall be given to what it is technically and economically possible to do to prevent or limit the damage or nuisance. Regard shall also be had to the natural diversity of the place.
+In deciding whether something is unreasonable, weight shall further be given to whether it is to be expected in view of the conditions of the place and whether it is worse than what usually follows from ordinary uses or methods of operation in such places.
+Even if something is to be expected or is ordinary under the third paragraph, it may be regarded as unreasonable in so far as it leads to a considerable deterioration in the conditions of use that affects only, or to a particular degree, a limited group of persons.
+@@ 12 § 3
+If it is not of appreciable importance to the owner or to the natural diversity of the place, the owner must not have trees that cause damage or particular nuisance to the neighbour closer to a house, garden, yard or cultivated land on the neighbouring property than one third of the height of the tree. The King may issue further provisions on the method of measurement.
+A hedge that is lower than 2 metres is not unlawful under this section. A hedge that must be regarded as a fence between neighbours does not come under this Act.
+The provisions of this section do not give a right to keep standing trees that the neighbour is entitled to have removed under § 10, cf. § 2.
+@@ 13 § 4
+No one must build in such a way that dripping from the roof or sliding snow falls onto neighbouring property to the damage or nuisance of the neighbour.
+A door, and likewise a window or other transparent opening, in a wall facing a neighbour must not be closer to the neighbouring property than 1.25 metres. If a wall opening as mentioned has a special legal basis, the neighbour must not build closer to the opening than 1.25 metres.
+@@ 14 § 5
+No one must initiate excavation, building, blasting or the like without providing for necessary precautions against landslides, subsidence, vibration, flying stones, air pressure and other such effects on neighbouring property.
+@@ 15 § 6
+When someone intends to begin planting, excavation, building, industrial activity or another measure that may cause damage or nuisance on neighbouring property, that person shall notify the neighbour a reasonable time in advance.
+If it is not possible to find the person who is to be notified, or if it is uncertain how many are to be given notice, a public notice shall be published in at least one newspaper that is widely read in the place. The same method of notification may be used when for other reasons it is difficult to have the neighbour notified directly in the ordinary way.
+Notice to neighbours is not required when the measure has such a right of expropriation as mentioned in § 10 first paragraph letter (b).
+@@ 16 § 7
+Questions of how a measure ought to be carried out, so that it does not come into conflict with this Act, may be brought by any of the neighbours for decision in advance by neighbour appraisal proceedings. If someone other than the person carrying out the measure wishes to demand such appraisal proceedings, this must be done no later than 4 weeks after that person received notice as mentioned in § 6. The demand for appraisal proceedings may in any event be dismissed when it does not have reasonable grounds. When appraisal proceedings have been demanded, the measure must not be carried out without the specific consent of the appraisal court before a final decision has been made in the appraisal case.
+If the appraisal court finds that the measure comes into conflict with this Act, it shall prohibit the measure from being carried forward when there is a danger that carrying it out will cause serious damage to another person's property. Even if there is no such danger, a prohibition as mentioned shall be imposed if it is clear that the measure comes into conflict with the Act.
+The appraisal court may make a decision on advance security for liability under § 9. It may likewise make a decision on precautions under § 5 and on the obligations of the parties under § 13.
+Neighbour appraisal proceedings may not be demanded when the measure has such a right of expropriation as mentioned in § 10 first paragraph letter (b).
+@@ 17 § 8
+If experience shows that conditions or orders in a decision under § 7 first paragraph are too strict or have a different effect from that intended, new neighbour appraisal proceedings may remove them or relax them for the future.
+@@ 18 § 9
+The financial loss that someone suffers from damage or nuisance contrary to any provision of §§ 2-5 the person liable is obliged to compensate, whether or not that person, or someone for whom that person is answerable, has been guilty of negligence. This also applies to damage or nuisance from measures that have been carried out in accordance with decisions under § 7, cf. § 8, or from measures with such a right of expropriation as mentioned in § 10 first paragraph letter (b), or that are lawful under the Pollution Control Act of 13 March 1981 no. 6.
+The liability of the person liable may be reduced under the rules of the Compensation Act § 5-2. If damage or nuisance arises to real property or things, regard shall be had, in the application of the Compensation Act § 5-2, to whether the property or the thing is particularly sensitive.
+When the injured party, in accordance with good neighbourly conduct, ought to have spoken up earlier, the claim for compensation may lapse or the compensation may be reduced.
+This section does not reduce the right that anyone has to compensation under the legal rules otherwise in force.
+@@ 19 § 10
+A condition or circumstance that conflicts with any provision of §§ 2-5 the neighbour is entitled to have rectified. This nevertheless does not apply:
+a. when the measure has been carried out in accordance with a decision under § 7, cf. § 8,
+b. when a decision has been made on, or consent has been given to, expropriation of land for the measure, or when such a right of expropriation follows directly from the Act, or
+c. in so far as the Pollution Control Act of 13 March 1981 no. 6 § 10 second paragraph makes an exception from the duty to rectify.
+d. in so far as the Water Resources Act § 6 third paragraph makes an exception from the duty to rectify.
+In cases where the rectification would cause such great expense or other loss that it would clearly be disproportionate to the benefit, an exception may be made from the duty to rectify when there is nothing appreciable for which the person responsible for the measure can be blamed, on condition that the neighbour receives consideration, which must not be set lower than the damage or nuisance.
+@@ 20 § 11
+A house or other structure that unlawfully stands in such a way that part of it is on neighbouring property the neighbour is entitled to have removed or put right. In cases where this would cause such great expense or other loss that it would clearly be disproportionate to the benefit, and there is nothing appreciable for which the owner of the structure can be blamed, an exception may be made from the duty to rectify in return for the neighbour receiving consideration, which must not be set lower than the damage or nuisance.
+If the structure was from the outset placed unlawfully on the neighbouring property, the consideration for the right to have it standing must ordinarily not be set lower than the gain from the encroachment.
+If the structure is rebuilt or moved, or if it is destroyed, the right over the neighbouring property lapses.
+@@ 21 § 12
+Trees, branches and roots that extend into neighbouring property and cause appreciable damage or nuisance the neighbour has the right to cut or trim off along the boundary line and to appropriate. For trees and branches this applies only when notice has been given and they have then not been removed within a reasonable time.
+This provision does not apply to boundary-mark trees, nor where there is forest on both sides of the boundary line.
+@@ 22 § 13
+A person who carries out a measure is not obliged to pay for additional measures that become necessary because structures or other things on neighbouring property tolerate less than what must otherwise be tolerated between neighbours. But when such measures are suited to being carried out in connection with the measure otherwise, that person shall carry them out, provided that he or she has assurance that the neighbour wishes it and bears the expenses.
+When one of the parties realises that additional measures are necessary, that party shall notify the other without needless delay.
+@@ 23 § 14
+A person who, for lawful building, repair, excavation, blasting or other similar measures on his or her own land, or for safety measures for his or her property, has to cause damage to or make temporary use of neighbouring property, may be given the right to do so in return for consideration, if it does not have an unreasonable effect and the gain for that person is considerably greater than the damage it causes the neighbour.
+The decision falls under neighbour appraisal proceedings. The provisions of § 16 third and fourth paragraphs apply correspondingly.
+@@ 24 § 15
+If a structure or anything else poses a danger of serious damage to neighbouring property, the neighbour may be allowed to provide for necessary safety measures at the owner's expense.
+The decision falls under neighbour appraisal proceedings.
+@@ 25 § 16
+In the case of damage and nuisance, the compensation or consideration shall as a general rule be set at a sum of money once and for all (a lump sum).
+In the case of personal injury, the Compensation Act § 3-9 on periodic payments applies. For other damage, nuisance or loss, the court may determine that the compensation or consideration shall wholly or partly be paid in periodic payments if:
+a. it is uncertain how long an activity limited in time will lead to damage, nuisance or loss, or
+b. there is reason to expect that the damage, nuisance or loss will be substantially reduced within a reasonable time.
+The court may also determine periodic compensation or consideration that shall apply until further notice if it is uncertain what extent the damage, nuisance or loss will have, and the court therefore decides to wait a certain time before determining the final compensation. Each of the parties may nevertheless demand that the court at once assess compensation or consideration for the loss that it is possible to establish immediately.
+The court determines how periodic amounts shall be calculated and for how long the payments shall be made. Each of the parties may demand that periodic compensation or consideration under the second paragraph letters (a) and (b) be reviewed anew when at least 5 years have passed since the last determination. The court may determine that security shall be provided for periodic compensation or consideration and what kind of security is necessary.
+The property or the measure concerned under the second paragraph letters (a) and (b) is in addition charged as security for the compensation or consideration. When the decision is final, the head of the court shall register in the land register information on the liability to pay compensation or consideration and on the charge. The owner bears the cost of registration.
+@@ 26 § 18
+Neighbour appraisal proceedings are judicial appraisal proceedings.
+@@ 27 § 24
+1. This Act applies from the time determined by the King.
+2. From the time this Act begins to apply, the following amendments are made to other Acts:
+– – –
+The provision in § 10, second paragraph first sentence, applies correspondingly to measures that have been carried out in accordance with neighbour appraisal proceedings under §§ 13 and 14 of the Neighbours Act of 27 May 1887.
+5. The King may issue further provisions for the implementation of this Act.
+@@ 28 § 1
+For payment of claims for wages and claims of equal standing that cannot be covered because of the opening of bankruptcy proceedings against the employer, the State is guarantor under the rules of this Act. The same applies when an insurance company or bank is placed under public administration and in the case of public administration of an insolvent deceased's estate and of an insolvent company that is wound up pursuant to the Limited Liability Companies Act § 16-15 and the Public Limited Liability Companies Act § 16-15.
+The guarantee covers claims due for wages and other remuneration for work in an employment relationship, including holiday pay, claims on the employer for pension and lost remuneration for work, and any interest and costs of recovering such claims. The guarantee also covers costs that an employees' organisation has in connection with the recovery of an employee's claim.
+The claims are covered by the guarantee to the extent that they have priority under the Creditors' Recovery Act chapter 9, but with the following limitations:
+1. The guarantee is in each individual case limited to an amount corresponding to two times the National Insurance basic amount on the cut-off date.
+2. After the opening of bankruptcy proceedings, claims as mentioned in the second paragraph are covered for up to one month counted from the time of the opening of bankruptcy proceedings.
+3. Cover is given only for holiday pay that has been earned in the same year as the year of the cut-off date in the bankruptcy and the year before.
+The following claims are covered by the guarantee, with the same limitation of amount as in the third paragraph no. 1, even if they do not have priority under the Creditors' Recovery Act chapter 9:
+1. claims for remuneration as mentioned in the Creditors' Recovery Act § 9-3 first paragraph no. 1 first paragraph letters c and d, and
+2. wage claims that have fallen due in the course of the last 12 months before the cut-off date. The Creditors' Recovery Act § 9-3 first paragraph no. 1 third paragraph first sentence and § 9-3 second paragraph do not apply. The guarantee also covers claims for interest up to the cut-off date and recovery costs for claims under this paragraph.
+For banks and insurance companies under public administration, the provisions of the Creditors' Recovery Act chapter 9 apply correspondingly as far as appropriate. The day on which the decision on public administration was made is regarded as the cut-off date.
+The guarantee also covers reasonable costs that an employee or an employees' organisation has in connection with the bankruptcy petition. The claims are covered to the extent that they are preferential claims against the estate under the Creditors' Recovery Act § 9-2 second paragraph no. 1, and the estate itself does not have funds to cover them.
+If the employee transfers claims as mentioned in this section before the opening of bankruptcy proceedings, the State guarantee lapses. The same applies if a third party, before the opening of bankruptcy proceedings, in another way is subrogated to claims against the employer after having redeemed or covered the employee's claim. The guarantee nevertheless does not lapse if a public authority is subrogated to the claims. Nor does the guarantee lapse if others take over or are subrogated to the claim and it is obvious that this does not take place as part of concealed operating credit or other misuse of the wage guarantee scheme.
+@@ 29 § 2
+The guarantee covers wages etc. in employment relationships in which employer's contributions to the National Insurance scheme are to be paid, unless the King decides otherwise.
+The guarantee is financed by an employer's contribution that is included in the employer's contributions to the National Insurance scheme.
+@@ 30 § 3
+An application for payment of a guarantee amount is submitted to the employer or the employer's estate, which shall be given the opportunity to comment.
+@@ 31 § 4
+If the claim is disputed wholly or partly by the employer or the employer's estate, the employee may be referred to bringing an action on the claim against the employer or the employer's estate within a certain time limit. If the time limit is exceeded, the right to cover under this Act is lost. The time limit may in special cases be extended, or a new time limit may be set.
+@@ 32 § 5
+On payment of a guarantee amount under the rules of this Act, mandatory deductions shall, to the extent that the available information so indicates, be made in the same way as on payment from the employer.
+Public authorities, the employer and the employer's estate are obliged, notwithstanding any duty of confidentiality, to give the information needed for the processing of cases under this Act.
+@@ 33 § 6
+When the State covers claims under the guarantee, it is subrogated to the employee's claim against the employer and the employer's estate. This applies even if the conditions for payment of the wage guarantee were not met. In the case of a transfer of an undertaking, the State may also direct a recourse claim against the new employer, cf. the Working Environment Act § 16-2 first paragraph.
+@@ 34 § 7
+Employees who take work for an employer who they know or ought to know is unable to cover the current wage obligations may be refused cover. Cover may also be refused if the employees know or ought to know that the premise for an employment relationship or terms of employment or a change in an employment agreement is that claims shall wholly or partly be covered by the State guarantee.
+The same applies if the employee stands in such a relationship to the employer that cover of the claim by the State guarantee must be regarded as unreasonable.
+@@ 35 § 8
+If the State is caused a loss on payment under the Act through error or neglect by an employee or someone acting on the employee's behalf, repayment of the amount may be claimed. The same applies to an amount paid in excess that has been received contrary to honesty and good faith.
+@@ 36 § 9
+If the matter does not come under a stricter penal provision, a person shall be punished by fines who, knowingly, gives incorrect information or withholds material information of significance for rights or obligations under this Act, or who, after being ordered to do so, fails to give such notifications and information as are required in or pursuant to the Act.
+@@ 37 § 10
+The Ministry determines the detailed conditions for the wage guarantee. For cover of claims relating to the time after the cut-off date, it may be set as a condition that the employee has registered with the Labour and Welfare Administration. The Ministry may otherwise issue rules for the implementation and supplementing of this Act, including on the power to write off claims for recovery against the employer or the employer's estate and on the duty of the district court and the estate administrator to assist in the processing of cases under the Act. The Ministry issues further regulations on the determination of remuneration for the work on cases under the Act, on the extent to which the remuneration shall be covered by the bankruptcy estate and on any reimbursement from the wage guarantee scheme.
+The Ministry may issue special rules for employees on ships or groups of these and in doing so make departures from the rules of this Act.

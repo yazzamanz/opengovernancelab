@@ -1,0 +1,284 @@
+@@ 0 § cisg-a8
+(1) For the purposes of the Convention, a party's statements and other conduct shall be interpreted in accordance with his intent if the other party understood or could not have been unaware of the meaning.
+(2) If the preceding paragraph cannot be applied, a party's statements and other conduct shall be interpreted in accordance with the understanding that a reasonable person in the same capacity and position as the other party would have had under the same circumstances.
+(3) In determining the intent of a party and the understanding a reasonable person would have had, regard shall be had to all relevant circumstances of the case, including negotiations, any practices that the parties have followed between themselves, trade usage and the subsequent conduct of the parties.
+@@ 1 § cisg-a9
+(1) The parties are bound by trade usage to which they have agreed and by practices that they have followed between themselves.
+(2) Unless otherwise agreed, the parties are considered to have accepted, in their contract or for the conclusion of their contract, trade usage that they knew or ought to have known and that in international trade is widely known and regularly observed by parties to corresponding contracts within the branch of trade concerned.
+@@ 2 § cisg-a10
+In the application of the Convention:
+(a) when a party has more than one place of business, the place of business that has the closest connection with the contract and its performance shall be taken as the basis, having regard to such circumstances as the parties knew or contemplated before or at the time of the contract.
+(b) when a party has no place of business, his place of residence shall be taken as the basis.
+@@ 3 § cisg-a11
+A contract of sale need not be concluded or confirmed in writing and is not subject to any other requirement as to form. It may be proved by any means, including by the testimony of witnesses.
+@@ 4 § cisg-a12
+The provisions of Article 11, Article 29 or Part II that permit a contract of sale to be concluded, amended or terminated by agreement, or that permit an offer, acceptance or other dispositive statement to be made, otherwise than in writing, do not apply when one of the parties has his place of business in a Contracting State that has made a declaration as mentioned in Art. 96 of the Convention. The parties may not derogate from this Article or alter its effects.
+@@ 5 § cisg-a13
+In the Convention, the expression «in writing» also includes telegram and telex.
+@@ 6 § cisg-a14
+(1) A proposal for concluding a contract of sale addressed to one or more specific persons is regarded as an offer if it is sufficiently definite in its content and indicates the intention of the offeror to be bound in the event of acceptance. A proposal is sufficiently definite if it indicates the goods and expressly or implicitly fixes, or makes provision for determining, the quantity and the purchase price.
+(2) A proposal addressed to an indefinite group of persons is to be considered merely as an invitation to make offers, unless the person making the proposal clearly expresses the contrary.
+@@ 7 § cisg-a15
+(1) An offer takes effect when it reaches the offeree.
+(2) An offer may be withdrawn, even if it has been made irrevocable, provided that the withdrawal reaches the offeree before or at the same time as the offer.
+@@ 8 § cisg-a16
+(1) Until a contract has been concluded, an offer may be revoked if the revocation reaches the offeree before he has dispatched an acceptance.
+(2) An offer may nevertheless not be revoked:
+a. if it indicates, either by setting a specific time limit for acceptance or in some other way, that it is irrevocable; or
+b. if it was reasonable for the offeree to assume that the offer was irrevocable and he has acted in reliance on it (arranged his affairs in accordance with the offer).
+@@ 9 § cisg-a17
+An offer, even if it is irrevocable, lapses when a rejection reaches the offeror.
+@@ 10 § cisg-a18
+(1) A statement or other conduct by the offeree that indicates that he agrees to an offer shall be regarded as an acceptance. Silence or inactivity is not in itself sufficient to count as acceptance.
+(2) Acceptance of an offer takes effect when the acceptance reaches the offeror. The acceptance is not effective if it does not reach the offeror within the time limit he has fixed or, if no time limit is fixed, within a reasonable time depending on the circumstances of the contractual relationship and on the rapidity of the means of communication the offeror has used. An oral offer must be accepted immediately, unless otherwise indicated by the circumstances.
+(3) If it appears from the offer, from the practices the parties have followed between themselves or from trade usage that the offeree may accept by performing an act, for example by dispatching the goods or paying the purchase price, without notifying the offeror, the acceptance becomes effective when the act has been performed, provided that this takes place within the time limit stated in the preceding paragraph.
+@@ 11 § cisg-a19
+(1) A reply to an offer that purports to be an acceptance but contains additions, limitations or other modifications is regarded as a rejection of the offer and is to be considered a counter-offer (new offer).
+(2) If a reply to an offer that purports to be an acceptance contains additional terms or differing provisions that do not materially alter the content of the offer, the reply shall nevertheless be regarded as an acceptance, unless the offeror without undue delay objects to the discrepancy orally or in writing. If he does not do so, the terms of the contract are the terms that appear from the offer with the modifications contained in the acceptance.
+(3) Additional terms and differing provisions relating, among other things, to the purchase price, the payment, the characteristics and amount of the goods (quality and quantity), the place of delivery and time of delivery, the extent of one party's liability to pay compensation to the other or the resolution (settlement) of disputes between the parties are considered to alter the content of the offer materially.
+@@ 12 § cisg-a20
+(1) A time limit for acceptance fixed by the offeror in a telegram or a letter runs from the time when the telegram is handed in for dispatch or from the time shown on the letter or, if the letter shows no such date, from the date on the envelope. A time limit for acceptance given by the offeror by telephone, telex or other instantaneous means of communication runs from the time when the offer reaches the offeree.
+(2) Official holidays or days off that fall within the time limit for acceptance are included in the fixed time limit. However, if a notice of acceptance cannot be delivered at the address of the offeror on the last day of the time limit for acceptance because that day is an official holiday or a day off at the offeror's place of business, the time limit for acceptance is extended to the first following working day.
+@@ 13 § cisg-a21
+(1) An acceptance that arrives too late nevertheless has effect as an acceptance if the offeror without delay notifies the offeree (the acceptor) of this orally or in writing.
+(2) If a letter or other written document containing a late acceptance shows that it was sent under such circumstances that it would have arrived in time if its transmission had been normal, the late acceptance shall nevertheless have effect as an acceptance, unless the offeror without delay notifies the offeree orally or in writing that he considers his offer to have lapsed.
+@@ 14 § cisg-a22
+An acceptance may be withdrawn if the withdrawal reaches the offeror before or at the same time as the acceptance would have taken effect.
+@@ 15 § cisg-a23
+A contract is concluded at the time when an acceptance of an offer takes effect in accordance with the provisions of this Convention.
+@@ 16 § cisg-a24
+For the purposes of this Part of the Convention, an offer, an acceptance or another dispositive statement is considered to have «arrived» at («reached») the addressee when it is made orally to him or delivered in any other way to him personally, to his place of business or postal address or, if he has no place of business or postal address, to his residence.
+@@ 17 § cisg-a25
+A breach of contract by one of the parties is fundamental if it results in such detriment to the other party that he is to a significant degree deprived of what he was entitled to expect under the contract, unless the party in breach did not foresee the detrimental result and a reasonable man in the same capacity and position and under the same circumstances would not have foreseen it either.
+@@ 18 § cisg-a26
+A declaration of avoidance of the contract is effective only if notice of it is given to the other party.
+@@ 19 § cisg-a27
+Unless otherwise expressly provided in this Part of the Convention, if a notice, request or other communication is given by a party in accordance with this Part and by a means of communication that is appropriate in the circumstances, a delay or error in its transmission or its failure to arrive does not deprive that party of the right to rely on the communication.
+@@ 20 § cisg-a28
+If, in accordance with the provisions of the Convention, a party is entitled to require the other party to perform an obligation, a court is bound to give judgment for specific performance (performance in kind) only when it would have done so under the law of its own country in similar sales that do not come under the Convention.
+@@ 21 § cisg-a29
+(1) A contract may be amended or terminated by the mere agreement of the parties.
+(2) If a written contract contains a provision that any amendment or termination by agreement may take place only in writing, the contract may not be amended or terminated by agreement in any other way. However, a party may by his conduct lose the right to invoke such a provision to the extent that the other party has acted in reliance on that conduct.
+@@ 22 § cisg-a30
+The seller shall deliver the goods, hand over documents relating to them and transfer the ownership of the goods as provided in the contract and the Convention.
+@@ 23 § cisg-a31
+If the seller is not to deliver the goods at another particular place, his obligation to deliver consists:
+a. when the contract of sale involves carriage of the goods – in handing the goods over to the first carrier for transmission to the buyer;
+b. when, in cases not coming under the preceding subparagraph, the contract relates to specific goods or to goods defined by kind that are to be taken from a specific stock or are to be manufactured or produced, and the parties at the time of the conclusion of the contract knew that the goods were at, or were to be manufactured or produced at, a particular place – in placing the goods at the buyer's disposal at that place;
+c. in other cases – in placing the goods at the buyer's disposal at the place where the seller had his place of business at the time of the conclusion of the contract.
+@@ 24 § cisg-a32
+(1) If the seller, in accordance with the contract or the Convention, hands the goods over to a carrier, and they are not clearly identified to the contract by marking on the goods, by transport documents or in some other way, the seller shall give the buyer notice of the consignment specifying the goods.
+(2) If the seller is obliged to arrange for the dispatch of the goods, he shall conclude the necessary contracts for carriage to the place fixed by means of transport appropriate in the circumstances and on the usual terms for such carriage.
+(3) If the seller is not himself obliged to take out transport insurance for the goods, he shall at the buyer's request provide the buyer with all available information needed to take out such insurance.
+@@ 25 § cisg-a33
+The seller shall deliver the goods:
+a. if a day is fixed in or can be inferred from the contract, on that day;
+b. if a period of time is fixed in or can be inferred from the contract, at any time within that period unless it follows from the circumstances that it is for the buyer to choose the day; or
+c. in all other cases, within a reasonable time after the conclusion of the contract.
+@@ 26 § cisg-a34
+If the seller is obliged to hand over documents relating to the goods, he shall hand them over at the time, at the place and in the condition fixed by the contract. If the seller has handed over the documents before that time, he may, up to that time, remedy any defect in the documents, provided that the exercise of this right does not cause the buyer unreasonable inconvenience or unreasonable expense. The buyer nevertheless retains his right to claim compensation under the rules of the Convention.
+@@ 27 § cisg-a35
+(1) The seller shall deliver goods of the quantity, quality and type required by the contract, and in such packaging or container as the contract requires.
+(2) If the parties have not agreed otherwise, the goods conform to the contract only when they:
+a. are fit for the purposes for which goods of the same type are ordinarily used;
+b. are fit for a particular purpose that has expressly or implicitly been made known to the seller at the time of the conclusion of the contract, except where the circumstances show that the buyer did not rely on the seller's expertise and judgement, or where in the circumstances it was unreasonable for him to do so;
+c. have the characteristics of goods that the seller has held out to the buyer as a sample or model;
+d. are packed or packaged in the manner usual for such goods or, where there is no such manner, in a manner suited to preserving and protecting the goods.
+(3) The seller is not liable under subparagraphs (a) to (d) of the preceding paragraph for any lack of conformity of the goods that the buyer knew of, or could not have been unaware of, at the time of the conclusion of the contract.
+@@ 28 § cisg-a36
+(1) The seller is liable in accordance with the contract and the Convention for any lack of conformity that exists at the time when the risk passes to the buyer, even if the lack of conformity becomes apparent only later.
+(2) The seller is also liable for any lack of conformity that arises after the time stated in the preceding paragraph and that is due to a breach of any of his obligations, including a breach of a guarantee that for a certain period of time the goods will continue to be fit for their ordinary purpose or for some particular purpose or will retain specified characteristics or features.
+@@ 29 § cisg-a37
+If the seller has delivered goods before the fixed time for delivery, he may, up to that time, either deliver a missing part or make up a missing quantity, or deliver substitute goods in place of the non-conforming goods delivered, or remedy a lack of conformity in the goods delivered, provided that the exercise of this right does not cause the buyer unreasonable inconvenience or unreasonable expense. The buyer nevertheless retains his right to claim compensation under the rules of the Convention.
+@@ 30 § cisg-a38
+(1) The buyer shall examine the goods, or arrange to have them examined, as soon as is practicable in the circumstances.
+(2) If the contract involves carriage of the goods, the examination may be deferred until they have arrived at the place of destination.
+(3) If the goods are redirected in transit or redispatched by the buyer without his having had a reasonable opportunity to examine them, and the seller at the time of the conclusion of the contract knew or ought to have known of the possibility of such redirection or redispatch, the examination may be deferred until the goods have arrived at the new place of destination.
+@@ 31 § cisg-a39
+(1) The buyer loses the right to invoke a lack of conformity of the goods if he does not give the seller notice specifying the nature of the lack of conformity within a reasonable time after he discovered it or ought to have discovered it.
+(2) In all cases the buyer loses the right to invoke a lack of conformity of the goods if he does not give the seller notice of the lack of conformity at the latest within two years from the day on which the goods were actually handed over to the buyer, unless this time limit is inconsistent with an agreed period of guarantee.
+@@ 32 § cisg-a40
+The seller may not invoke the rules in Articles 38 and 39 when the lack of conformity relates to facts that he knew of or could not have been unaware of, and that he did not make known to the buyer.
+@@ 33 § cisg-a41
+The seller shall deliver goods that are free from any right or claim of a third person, unless the buyer has consented to receive the goods encumbered with such a right or such a claim. If, however, the right or claim is based on patent rights or other intellectual property rights, the seller's obligations are governed by Article 42.
+@@ 34 § cisg-a42
+(1) The seller shall deliver goods that are free from any right or claim of a third person that is based on patent rights or other intellectual property rights and that the seller at the time of the conclusion of the contract knew of or could not have been unaware of, provided that the right or claim is based on patent rights or other intellectual property rights under the law of the State:
+a. where the goods are to be resold or used, provided that the parties at the time of the conclusion of the contract assumed that the goods would be resold or used in that State; or
+b. in all other cases, where the buyer has his place of business.
+(2) The seller's obligations under the preceding paragraph do not apply in cases where:
+a. the buyer at the time of the conclusion of the contract knew of or could not have been unaware of the right or claim; or
+b. the right or claim results from the seller having followed technical drawings, descriptions, formulae or other such specifications provided by the buyer.
+@@ 35 § cisg-a43
+(1) The buyer loses the right to invoke the rules in Article 41 or Article 42 if he does not give the seller notice specifying the nature of the third person's right or claim within a reasonable time after he became or ought to have become aware of the right or claim.
+(2) The seller may not invoke the rules in the preceding paragraph if he knew of the third person's right or claim and the nature of the right or claim.
+@@ 36 § cisg-a44
+Notwithstanding the rules in Article 39 paragraph (1) and Article 43 paragraph (1), the buyer may claim a price reduction in accordance with Article 50 or claim compensation, except for loss of profit, provided that he has a reasonable excuse for not having given notice as laid down.
+@@ 37 § cisg-a45
+(1) If sellers do not perform one of their obligations under the contract of sale or the Convention, the buyer may:
+a. exercise the rights laid down in Articles 46 to 52;
+b. claim compensation as laid down in Articles 74 to 77.
+(2) The buyer does not lose any right he may have to claim compensation by exercising other remedies.
+(3) The seller may not be granted any extension of time (period of grace) by a court or arbitral tribunal when the buyer exercises a remedy for breach of contract.
+@@ 38 § cisg-a46
+(1) The buyer may require the seller to perform his obligations, unless the buyer has exercised a remedy for breach of contract that is inconsistent with this requirement.
+(2) If the goods do not conform to the contract, the buyer may require delivery of substitute goods only when the lack of conformity constitutes a fundamental breach of contract and a demand for substitute goods is made either in connection with notice given under Article 39 or within a reasonable time thereafter.
+(3) If the goods do not conform to the contract, the buyer may require the lack of conformity to be remedied by repair unless this is unreasonable having regard to all the circumstances. A demand for repair must be made either in connection with notice given under Article 39 or within a reasonable time thereafter.
+@@ 39 § cisg-a47
+(1) The buyer may fix a reasonable additional period of time for performance of the seller's obligations.
+(2) Unless the buyer has received notice from the seller that the seller will not perform the contract within the period so fixed, the buyer may not exercise any remedy for breach of contract while that period is running. However, the buyer does not thereby lose any right he may have to claim compensation for delayed performance.
+@@ 40 § cisg-a48
+(1) Subject to Article 49, the seller may, even after the expiry of the time for delivery, remedy at his own expense any failure to perform his obligations, provided that he can do so without unreasonable delay and without causing the buyer unreasonable inconvenience or uncertainty as to reimbursement by the seller of expenses the buyer has advanced. The buyer nevertheless retains his right to claim compensation under the rules of the Convention.
+(2) If the seller requests the buyer to make known whether he will accept performance, and the buyer does not reply within a reasonable time, the seller may perform within the time stated in his request. During that period of time the buyer may not exercise any remedy for breach of contract that is inconsistent with performance by the seller.
+(3) A notice from the seller that he will perform within a stated time is considered to be a request under the preceding paragraph that the buyer make his position known.
+(4) The seller's request or notice under paragraph (2) or (3) of this Article takes effect only when it has been received by the buyer.
+@@ 41 § cisg-a49
+(1) The buyer may declare the contract avoided:
+a. if the seller's failure to perform an obligation under the contract or this Convention constitutes a fundamental breach of contract; or
+b. in the event of non-delivery, if the seller does not deliver the goods before the expiry of the additional period of time fixed by the buyer in accordance with Article 47 paragraph (1) or declares that he will not deliver before the expiry of the period so fixed.
+(2) However, when the seller has delivered the goods, the buyer loses the right to avoid the contract unless he does so:
+a. in the event of late delivery, within a reasonable time after he became aware that delivery has taken place;
+b. in the event of a breach of contract other than delay, within a reasonable time:
+i. after he learned or ought to have learned of the breach of contract;
+ii. after the expiry of an additional period of time fixed by the buyer in accordance with Article 47 paragraph (1), or after the seller has declared that he will not perform within such an additional period; or
+iii. after the expiry of an additional period of time stated by the seller in accordance with Article 48 paragraph (2), or after the buyer has declared that he will not accept performance.
+@@ 42 § cisg-a50
+If the goods do not conform to the contract, and regardless of whether the purchase price has already been paid, the buyer may claim a price reduction in the same proportion as the value at the time of delivery of the goods actually delivered bears to the value that conforming goods would have had at the same time. However, the buyer may not claim a price reduction if the seller, in accordance with Article 37 or Article 48, remedies any failure to perform his obligations or if the buyer refuses to accept the seller's remedy in accordance with those Articles.
+@@ 43 § cisg-a51
+(1) If the seller delivers only a part of the goods, or if only a part of the goods delivered conforms to the contract, Articles 46 to 50 apply in respect of the part that is missing or that does not conform to the contract.
+(2) The buyer may avoid the contract in its entirety only if the failure to make complete delivery or to perform in conformity with the contract constitutes a fundamental breach of contract.
+@@ 44 § cisg-a52
+(1) If the seller delivers the goods before the fixed day of delivery, the buyer may choose whether to take or refuse the delivery.
+(2) If the seller delivers a greater quantity of goods than agreed, the buyer may choose whether to take the delivery or refuse to take the excess quantity. If the buyer takes the excess quantity in whole or in part, he shall pay for it at the agreed price rate.
+@@ 45 § cisg-a53
+The buyer shall pay the purchase price for the goods and take delivery of them as laid down by the contract and the Convention.
+@@ 46 § cisg-a54
+The buyer's obligation to pay the purchase price includes taking the steps and arranging the formalities that may be required under the contract, statute or regulations for payment to take place.
+@@ 47 § cisg-a55
+Where a contract has been bindingly concluded without expressly or implicitly fixing the purchase price or making provision for how the purchase price is to be determined, the parties are considered, in the absence of any indication to the contrary, to have implicitly referred to the price generally charged at the time of the conclusion of the contract for such goods sold under corresponding circumstances in the trade concerned.
+@@ 48 § cisg-a56
+When the price is fixed according to the weight of the goods, it is determined in case of doubt by the net weight.
+@@ 49 § cisg-a57
+(1) If the buyer is not obliged to pay the purchase price at any other particular place, he shall pay it to the seller:
+a. at the seller's place of business; or
+b. if payment is to be made against the handing over of the goods or of documents, at the place where the handing over takes place.
+(2) The seller must bear any increased costs in connection with the payment that result from his place of business having been moved after the conclusion of the contract.
+@@ 50 § cisg-a58
+(1) If the buyer is not obliged to pay the purchase price at any other particular time, he shall pay it when the seller places either the goods or documents giving control of them at the buyer's disposal in accordance with the contract and this Convention. The seller may make such payment a condition for handing over the goods or documents.
+(2) If the contract involves carriage of the goods, the seller may dispatch them on the condition that the goods, or documents giving control of them (which represent the goods), are not handed over to the buyer except against payment of the purchase price.
+(3) The buyer is not obliged to pay the purchase price until he has had an opportunity to examine the goods, unless the agreed procedure for delivery or payment is inconsistent with his being given such an opportunity.
+@@ 51 § cisg-a59
+The buyer shall pay the purchase price on the day that is fixed in or can be inferred from the contract and the Convention, without the need for any demand or other formality on the part of the seller.
+@@ 52 § cisg-a60
+The buyer's obligation to take delivery consists:
+a. in doing all acts that can reasonably be expected of him to enable the seller to make delivery; and
+b. in taking over the goods.
+@@ 53 § cisg-a61
+(1) If the buyer does not perform one of his obligations under the contract or the Convention, the seller may:
+a. exercise the rights laid down in Articles 62 to 65; or
+b. claim compensation as laid down in Articles 74 to 77.
+(2) The seller does not lose any right he may have to claim compensation by exercising other remedies.
+(3) The buyer may not be granted any extension of time (period of grace) by a court or arbitral tribunal when the seller exercises a remedy for breach of contract.
+@@ 54 § cisg-a62
+The seller may require the buyer to pay the purchase price, take delivery or perform his other obligations, unless the seller has exercised a remedy that is inconsistent with this requirement.
+@@ 55 § cisg-a63
+(1) The seller may fix a reasonable additional period of time for performance of the buyer's obligations.
+(2) Unless the seller has received notice from the buyer that he will not perform within the period so fixed, the seller may not exercise any remedy for breach of contract while that period is running. However, the seller does not thereby lose any right he may have to claim compensation for delayed performance.
+@@ 56 § cisg-a64
+(1) The seller may declare the contract avoided:
+a. if the buyer's failure to perform an obligation under the contract or the Convention constitutes a fundamental breach of contract; or
+b. if the buyer does not, within an additional period of time fixed by the seller in accordance with Article 63 paragraph (1), perform his obligation to pay the purchase price or take delivery of the goods, or if he declares that he will not do so within the period so fixed.
+(2) However, in cases where the buyer has paid the purchase price, the seller loses the right to declare the contract avoided if he does not do so:
+a. in the event of late performance by the buyer, before the seller has become aware that performance has taken place; or
+b. in the event of a breach of contract other than delay, within a reasonable time:
+i. after the seller learned or ought to have learned of the breach of contract; or
+ii. after the expiry of an additional period of time fixed by the seller in accordance with Article 63 paragraph (1), or after the buyer has declared that he will not perform his obligations within such an additional period.
+@@ 57 § cisg-a65
+(1) If under the contract the buyer is to specify the form, measurements or other features of the goods, and he does not give such specification either on the agreed day or within a reasonable time after receiving a request from the seller, the seller may, without losing any other rights he may have, make the specification himself in accordance with such requirements of the buyer as may be known to him.
+(2) If the seller makes such a specification himself, he shall notify the buyer of its details and fix a reasonable time limit for the buyer to give a different specification. If the buyer does not do so after receiving such notification and within the time limit fixed, the seller's specification is binding.
+@@ 58 § cisg-a66
+Loss of or damage to the goods after the risk has passed to the buyer does not release him from the obligation to pay the purchase price, unless the loss or damage is due to an act or omission of the seller.
+@@ 59 § cisg-a67
+(1) If the contract of sale involves carriage of the goods and the seller is not obliged to hand them over at a particular place, the risk passes to the buyer when the goods are handed over to the first carrier for dispatch to the buyer in accordance with the contract of sale. If the seller is obliged to hand the goods over to a carrier at a particular place, the risk does not pass to the buyer until the goods are handed over to the carrier at that place. If the seller is entitled to retain documents giving control of the goods (which represent the goods), this has no effect on the passing of the risk.
+(2) The risk nevertheless does not pass to the buyer until the goods are clearly identified to the contract, whether by marking of the goods, by transport documents, by notice to the buyer or in some other way.
+@@ 60 § cisg-a68
+The risk in respect of goods sold in transit passes to the buyer at the time of the conclusion of the contract. However, when it appears from the circumstances, the risk is assumed by the buyer from the time when the goods were handed over to the carrier who issued the documents concerning the contract of carriage. The seller nevertheless bears the risk of loss of or damage to the goods if at the time of the conclusion of the contract he knew or ought to have known that the goods had been lost or damaged and did not make the buyer aware of this.
+@@ 61 § cisg-a69
+(1) In cases not covered by Articles 67 and 68, the risk passes to the buyer when he takes over the goods or, if he does not do so in due time, from the time when the goods are placed at his disposal and he commits a breach of contract by not taking delivery.
+(2) However, if the buyer is obliged to take over the goods at a place other than the seller's place of business, the risk passes when the time for delivery has come and the buyer is aware that the goods have been placed at his disposal at that place.
+(3) If the contract relates to goods not yet identified, the goods are not considered to be placed at the buyer's disposal until they have been clearly identified to the contract.
+@@ 62 § cisg-a70
+If there is a fundamental breach of contract on the part of the seller, the provisions of Articles 67, 68 and 69 do not restrict the remedies that the buyer has on account of that breach of contract.
+@@ 63 § cisg-a71
+(1) A party may suspend the performance of his obligations if, after the conclusion of the contract, it becomes apparent that the other party will not perform a substantial part of his obligations as a result of:
+a. a serious deficiency in his ability to perform or in his creditworthiness; or
+b. his conduct in connection with preparing to perform or in performing the contract.
+(2) If the seller has already dispatched the goods before it became clear that there were grounds as mentioned in the preceding paragraph, he may prevent the handing over of the goods to the buyer, even if the buyer holds a document that entitles him to obtain them. This paragraph applies only to rights in the goods as between the buyer and the seller.
+(3) A party who suspends performance, whether before or after dispatch of the goods, must immediately give the other party notice of this and must continue performance if the other party provides adequate security for the performance of his obligations.
+@@ 64 § cisg-a72
+(1) If before the time for performance of the contract it is clear that one of the parties will commit a fundamental breach of contract, the other party may declare the contract avoided.
+(2) If time allows, the party who intends to declare the contract avoided must give reasonable notice to the other party to enable him to provide adequate security for his performance.
+(3) The provisions of the preceding paragraph do not apply if the other party has declared that he will not perform his obligations.
+@@ 65 § cisg-a73
+(1) In cases where delivery by instalments has been agreed, and one party's failure to perform his obligations with respect to an instalment constitutes a fundamental breach of contract with respect to that instalment, the other party may declare the contract avoided with respect to that instalment.
+(2) If a party does not perform one of his obligations with respect to an instalment, and this gives the other party good grounds to conclude that a fundamental breach of contract will occur with respect to future instalments, he may declare the contract avoided for the future, provided that he does so within a reasonable time.
+(3) A buyer who avoids the contract with respect to one delivery may at the same time declare it avoided with respect to deliveries that have already taken place or with respect to future deliveries if, by reason of their interdependence, those deliveries cannot be used for the purposes contemplated by the parties at the time of the conclusion of the contract.
+@@ 66 § cisg-a74
+Compensation for breach of contract by one party consists of a sum equal to the loss, including loss of profit, that the other party has suffered as a consequence of the breach of contract. Such compensation must not exceed the loss that the party in breach foresaw or ought to have foreseen at the time of the conclusion of the contract as a possible consequence of the breach of contract, in the light of the facts and circumstances of which he then knew or ought to have known.
+@@ 67 § cisg-a75
+If the contract is avoided and the buyer has made a cover purchase or the seller a cover sale in a reasonable manner and within a reasonable time after the avoidance, the party claiming compensation may claim both the difference between the contract price and the price in the cover transaction and any further compensation recoverable under the provisions of Article 74.
+@@ 68 § cisg-a76
+(1) If the contract is avoided and the goods have a current price, the party who claims compensation and has not made a cover purchase or cover sale under Article 75 may claim both the difference between the price fixed in the contract and the current price at the time of avoidance and any further compensation recoverable under Article 74. However, if the party claiming compensation has avoided the contract after taking over the goods, the current price at the time of taking over shall be applied instead of the current price at the time of avoidance.
+(2) For the application of the preceding paragraph, the current price is the price prevailing at the place where the goods should have been delivered or, if there is no current price at that place, the current price at another place that serves as a reasonable alternative, taking into account differences in transport costs.
+@@ 69 § cisg-a77
+The party who invokes a breach of contract must take such steps as are reasonable in the circumstances to limit the loss, including loss of profit, resulting from the breach of contract. If he does not do so, the party in breach may claim a reduction of the compensation by an amount corresponding to the part of the loss that should have been avoided.
+@@ 70 § cisg-a78
+If a party does not pay the purchase price or any other sum that is in arrears, the other party is entitled to interest on that sum, without prejudice to any claim for compensation under Article 74.
+@@ 71 § cisg-a79
+(1) A party is not liable for a failure to perform any of his obligations if he proves that the failure to perform is due to an impediment beyond his control and that he could not reasonably be expected to have taken the impediment into account at the time of the conclusion of the contract or to have avoided or overcome it or its consequences.
+(2) If the party's failure to perform is due to a failure to perform by a third person whom he has engaged to perform the whole or a part of the contract, that party is exempt from liability only when:
+a. he is exempt under the preceding paragraph, and
+b. the third person whom he has engaged would also have been exempt if the provisions of this paragraph had applied to him.
+(3) Exemption from liability under this Article has effect for as long as the impediment exists.
+(4) The party who does not perform must give notice to the other party of the impediment and its effect on his ability to perform. If the notice is not received by the other party within a reasonable time after the party who cannot perform knew or ought to have known of the impediment, that party is liable for damage resulting from such non-receipt.
+(5) No provision of this Article prevents a party from making any claim other than for compensation under the Convention.
+@@ 72 § cisg-a80
+A party may not invoke a failure to perform by the other party to the extent that it is due to the first party's act or omission.
+@@ 73 § cisg-a81
+(1) Avoidance of the contract releases both parties from their obligations under it, subject to any compensation that may be claimed. Avoidance has no effect on any provision of the contract on the settlement of disputes or on the rights and obligations of the parties consequent upon avoidance.
+(2) A party who has performed the contract in whole or in part may claim restitution from the other party of everything he has delivered or paid under the contract. If both parties are obliged to make restitution, they shall do so concurrently.
+@@ 74 § cisg-a82
+(1) The buyer loses the right to declare the contract avoided or to require delivery of substitute goods if it is impossible for him to return the goods in substantially the same condition as that in which he received them.
+(2) The preceding paragraph does not apply if:
+a. the impossibility of returning the goods, or of returning them in substantially the same condition as that in which they were received, is not due to the buyer's act or omission;
+b. the goods or parts of them have been destroyed or have deteriorated as a result of the examination prescribed in Article 38; or
+c. the goods or parts of them have been sold in the normal course of business or have been consumed or transformed by the buyer in the course of normal use before he discovers the lack of conformity or ought to have discovered it.
+@@ 75 § cisg-a83
+A buyer who under Article 82 has lost the right to declare the contract avoided or to require delivery of substitute goods retains all other remedies under the contract and the Convention.
+@@ 76 § cisg-a84
+(1) If the seller is obliged to refund the purchase price, he must also pay interest on it from the day on which the purchase price was paid.
+(2) The buyer must account to the seller for all benefits that he has derived from the goods or parts of them:
+a. when he must return the goods in whole or in part; or
+b. when it is impossible for him to return the whole or a part of the goods, or to return the whole or a part of the goods in substantially the same condition as that in which they were received, but he has nevertheless declared the contract avoided or required the seller to deliver substitute goods.
+@@ 77 § cisg-a85
+If the buyer does not take over the goods in due time, or he does not pay the purchase price in cases where payment and delivery of the goods are to be made concurrently, and the seller either has the goods in his possession or otherwise under his control, the seller must take such steps as are reasonable in the circumstances to preserve them. He is entitled to retain them until his reasonable expenses have been covered by the buyer.
+@@ 78 § cisg-a86
+(1) If the buyer has received the goods and intends to exercise any right to reject them under the contract or the Convention, he must take such steps as are reasonable in the circumstances to preserve them. He is entitled to retain them until his reasonable expenses have been covered by the seller.
+(2) If goods dispatched to the buyer have been placed at his disposal at the place of destination and he invokes the right to reject them, he must take charge of them on behalf of the seller, provided that this can be done without paying the purchase price and without unreasonable inconvenience or unreasonable expenses. The provisions here do not apply if the seller or a person authorised to take care of the goods on his behalf is present at the place of destination. When the buyer takes charge of the goods under this paragraph, his rights and obligations are governed by the preceding paragraph.
+@@ 79 § cisg-a87
+A party who is obliged to take steps to preserve the goods may, at the other party's expense, deposit the goods in a warehouse belonging to a third person, provided that the expenses of doing so are not unreasonable.
+@@ 80 § cisg-a88
+(1) A party who is obliged to preserve the goods in accordance with Articles 85 or 86 may sell them in any appropriate manner if there has been an unreasonable delay by the other party in taking possession of the goods or in taking them back or in paying the purchase price or the expenses of preservation, provided that reasonable notice has been given to the other party of the intention to make a sale.
+(2) If the goods are subject to rapid deterioration or their preservation would involve unreasonable expenses, the party who is obliged to preserve the goods in accordance with Articles 85 or 86 must take reasonable steps to sell them. As far as possible he must give notice to the other party that he intends to sell.
+(3) The party who sells the goods is entitled to retain from the proceeds of the sale an amount equal to the reasonable expenses of preserving and selling the goods. He must account to the other party for the balance.
+@@ 81 § cisg-a89
+The Secretary-General of the United Nations is hereby designated as the depositary for this Convention.
+@@ 82 § cisg-a90
+The Convention does not prevail over any international agreement that has already been or will be entered into and that contains provisions concerning matters governed by the Convention, provided that the parties have their places of business in States that are parties to such an agreement.
+– – –
+@@ 83 § cisg-a92
+(1) A Contracting State may at the time of signature, ratification, acceptance, approval or accession declare that it makes a reservation that it will not be bound by Part II or Part III of the Convention.
+(2) A Contracting State that makes a declaration in accordance with the preceding paragraph in respect of Part II and Part III of the Convention shall not be considered a Contracting State within the scope of Article 1 paragraph (1) of the Convention in respect of matters governed by the Part to which the declaration applies. – – –
+@@ 84 § cisg-a94
+(1) Two or more Contracting States that have the same or closely related legal rules on matters governed by the Convention may at any time declare that the Convention shall not apply to contracts of sale or to their conclusion in cases where the parties have their places of business in those States. Such declarations may be made jointly or by separate reciprocal declarations.
+(2) A Contracting State that has the same or closely related legal rules as one or more non-Contracting States on matters governed by the Convention may at any time declare that the Convention shall not apply to contracts of sale or to their conclusion in cases where the parties have their places of business in those States.
+(3) If a State to which a declaration under the preceding paragraph applies subsequently becomes a Contracting State, the declaration made shall, from the day on which the Convention enters into force in respect of the new Contracting State, have the same effect as a declaration made under paragraph (1), provided that the new Contracting State joins in such a declaration or makes a separate reciprocal declaration. Done at Vienna on 11 April nineteen hundred and eighty in a single original copy, of which the Arabic, Chinese, English, French, Russian and Spanish texts are equally authentic. – – –

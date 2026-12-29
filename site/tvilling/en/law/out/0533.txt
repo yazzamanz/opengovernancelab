@@ -1,0 +1,271 @@
+@@ 0 § 47
+# Cross-border recovery by Norwegian debt collection undertakings in other EEA states under Directive (EU) 2021/2167
+Norwegian debt collection undertakings that wish to recover claims covered by Directive (EU) 2021/2167 in another EEA state shall give written notification of this to the Financial Supervisory Authority. In the notification, the undertaking shall state the following:
+a. the host state in which the debt collection undertaking wishes to recover claims
+b. the state in which the credit was granted, if the debt collection undertaking knows which state this is, and it is an EEA state other than the host state or Norway
+c. the address of any branch of the debt collection undertaking in the host state
+d. the identity and address of any contractual assistant for professional debt collection tasks in the host state
+e. the identity of the persons responsible for the management of the recovery in the host state
+f. any adaptations made to the debt collection undertaking's risk management and internal control to ensure compliance with the rules in force
+g. the measures implemented to ensure compliance with the host state's rules on the prevention of money laundering and terrorist financing, if the undertaking will be subject to obligations under the host state's legislation implementing Directive (EU) 2015/849
+h. whether the debt collection undertaking is able to communicate in the language of the host state or the language in which the credit agreement is written
+i. whether the debt collection licence applies to debt collection on behalf of others or to the collection of purchased debts
+j. whether or not the licence gives the right to handle client funds.
+No later than 45 working days after a complete notification under the first paragraph was received, the Financial Supervisory Authority shall forward the notification to the competent authorities in the host state. When receipt of the forwarded notification has been confirmed, the Financial Supervisory Authority shall inform the debt collection undertaking of the date on which the notification was forwarded and the date on which receipt of it was confirmed. The Financial Supervisory Authority shall also forward the notification to the state in which the credit was granted, if that is an EEA state other than the host state or Norway.
+The debt collection undertaking may begin the recovery in the host state when the Financial Supervisory Authority has stated that the competent authorities in the host state have confirmed receipt of the notification. If the debt collection undertaking does not receive any information that the competent authorities in the host state have confirmed receipt of the notification, the recovery may begin two months after the Financial Supervisory Authority forwarded the notification to the competent authorities in the host state.
+The debt collection undertaking shall notify the Financial Supervisory Authority of any changes to the information given in a notification under the first paragraph. The second and third paragraphs apply correspondingly as far as appropriate.
+If the debt collection licence is revoked, the Financial Supervisory Authority shall immediately notify the competent authorities in the host state and in any other EEA state in which the credit was granted.
+Debt collection undertakings domiciled in Svalbard or Jan Mayen may not recover claims covered by Directive (EU) 2021/2167 in other EEA states.
+The King shall lay down in regulations what is to be regarded as claims covered by Directive (EU) 2021/2167, and what is to be regarded as the home state and the host state under the Directive.
+@@ 1 § 48
+# Cross-border recovery by foreign undertakings in Norway under Directive (EU) 2021/2167
+Undertakings that hold a licence from another EEA state to recover claims under Directive (EU) 2021/2167 have the right to recover claims covered by the Directive in Norway, within the limits of the licence and the rules otherwise in force. The undertaking nevertheless does not have the right to recover claims in Svalbard or Jan Mayen.
+When the Financial Supervisory Authority receives notification from a competent authority in another EEA state that an undertaking licensed in that state wishes to carry on cross-border recovery in Norway under Directive (EU) 2021/2167, the Financial Supervisory Authority shall immediately confirm that the notification has been received.
+The undertaking may begin the recovery in Norway when the competent authorities in the home state have stated that the Financial Supervisory Authority has confirmed receipt of the notification under the second paragraph. If the undertaking does not receive any information that the Financial Supervisory Authority has confirmed receipt of the notification, the recovery may begin two months after the competent authorities in the home state forwarded a complete notification to the Financial Supervisory Authority.
+The second and third paragraphs apply correspondingly as far as appropriate to notification of changes to a notification under the second paragraph.
+The rules for debt collection undertakings in this Act and in regulations issued pursuant to this Act apply correspondingly as far as appropriate to foreign undertakings that carry on cross-border recovery in Norway under the Directive. If an undertaking that recovers claims in Norway under the rules in this section contravenes the rules in force, the Financial Supervisory Authority may prohibit further recovery until the competent authority in the home state has made an appropriate decision or the undertaking has taken the necessary measures to remedy the contravention.
+§ 47 seventh paragraph applies correspondingly.
+@@ 2 § 49
+# Orders and prohibitions
+The Financial Supervisory Authority may order debt collection undertakings to change practices that entail a risk of contraventions of this Act or the Financial Supervision Act, with regulations. If a debt collection undertaking has breached the rules in force for the debt collection activity or conditions of the debt collection licence, the Financial Supervisory Authority may prohibit the debt collection activity. Orders under the rules here and the Financial Supervision Act § 4-1 may also be given to board members, deputy board members, the general manager, the general manager's deputy, the professionally responsible person, authorised representatives in legal proceedings and owners with significant ownership interests.
+The Financial Supervisory Authority may order a debt collection undertaking to change the composition of the board or to replace the general manager or the general manager's deputy in the event of contraventions of the rules on suitability, knowledge and experience in § 7 first paragraph letters d and e, cf. § 12. If an owner with a significant ownership interest is not suitable under § 7 first paragraph letter d, cf. § 12, the Financial Supervisory Authority may order the owner to dispose of the ownership interest and not to exercise voting rights for the ownership interest. If a professionally responsible person or an authorised representative in legal proceedings does not meet conditions for their approval under §§ 10 or 11, cf. § 12 and regulations issued pursuant to § 13, the Financial Supervisory Authority may set a time limit for meeting the condition or prohibit the person concerned from acting as a professionally responsible person or authorised representative in legal proceedings.
+@@ 3 § 50
+# Revocation of a debt collection licence
+The Financial Supervisory Authority may revoke a debt collection licence under § 7 if the Authority finds it inadvisable to allow the debt collection activity to continue because
+a. the conditions for granting the licence are no longer met
+b. the undertaking does not meet conditions laid down in the licence
+c. the undertaking has breached the rules in force for the debt collection activity
+d. the undertaking has failed to comply with orders from the Financial Supervisory Authority or
+e. there are other special grounds.
+The Financial Supervisory Authority may also revoke a debt collection licence if
+a. the undertaking has not commenced the debt collection activity within twelve months after the licence was granted
+b. the undertaking has not carried on debt collection activity for more than twelve months or
+c. the debt collection licence was granted on the basis of incorrect information or on another wrongful basis.
+When a debt collection licence is revoked, the Financial Supervisory Authority may appoint an administrator to complete assignments under the Act. The King may in regulations lay down rules on the administrator's rights and duties. If it is necessary for the proper winding up of ongoing assignments, the Financial Supervisory Authority may in individual decisions make exceptions from provisions laid down in or pursuant to this Act.
+@@ 4 § 51
+# Revocation of approval of a professionally responsible person and an authorised representative in legal proceedings
+The Financial Supervisory Authority may revoke the approval of a professionally responsible person under § 10 if the Authority no longer considers the professionally responsible person suitable and qualified to discharge the professional responsibility. In the assessment, weight shall be given to whether the conditions for the approval under § 10, cf. § 12, are no longer met.
+The Financial Supervisory Authority may revoke the approval of an authorised representative in legal proceedings in an undertaking that collects debts on behalf of others under § 11 if the Authority no longer considers the authorised representative suitable and qualified to perform all kinds of debt collection tasks in accordance with statute, regulations and good debt collection practice. In the assessment, weight shall be given to whether the conditions for the approval under § 11, cf. § 12, are no longer met.
+If a professionally responsible person or an authorised representative in legal proceedings under § 11 is charged with a matter that may lead to revocation, the Financial Supervisory Authority may suspend the approval until the criminal case has been concluded.
+@@ 5 § 52
+# Administrative fine
+The Financial Supervisory Authority may impose an administrative fine on a debt collection undertaking when the undertaking or someone who has acted on behalf of the undertaking has intentionally or negligently contravened
+a. a limitation in the debt collection licence under § 6 second paragraph fourth sentence
+b. requirements of suitability under § 7 first paragraph letters c and d, cf. fourth paragraph, and § 10 and § 12
+c. chapter 3
+d. §§ 31 to 37
+e. §§ 44 to 49.
+The same applies to contravention of orders or prohibitions issued pursuant to the provisions specified in the first paragraph and to contravention of provisions of regulations issued pursuant to these provisions when it is laid down in the regulations that such contravention of the provision in question may lead to an administrative fine.
+If the undertaking is part of a group, both the undertaking's parent company and the parent company of the group of which the undertaking is a part are secondarily liable for the amount, and a decision on an administrative fine is a basis for enforcement by execution lien against them.
+Board members, deputy board members, the general manager, the general manager's deputy, the professionally responsible person and owners with significant ownership interests may have an administrative fine imposed on them if they have intentionally or with gross negligence committed contraventions or been accessory to committing contraventions as specified in the first and second paragraphs.
+The power to impose an administrative fine becomes time-barred five years after the contravention has ceased. The time limit is interrupted when the Financial Supervisory Authority gives advance notice of, or makes a decision on, an administrative fine.
+The King may in regulations lay down rules on the determination of the amount of administrative fines.
+@@ 6 § 53
+# Factors in the imposition of administrative sanctions
+In the assessment of which administrative sanctions are to be imposed as a result of contraventions of statute, regulations, orders, prohibitions or conditions for the activity, and in the individual determination of the amount of an administrative fine, account shall be taken of, among other things,
+a. the gravity and duration of the contravention
+b. the offender's degree of fault
+c. the offender's financial capacity
+d. the size of the gain obtained, or loss avoided, through the contravention
+e. loss caused to third parties as a result of the contravention
+f. the extent to which the offender has cooperated with the Financial Supervisory Authority
+g. previous contraventions
+h. any actual or potential systemic consequence of the contravention.
+@@ 7 § 54
+# Penalties
+A penalty of fines or imprisonment for up to three months shall be imposed on any person who intentionally
+a. contravenes § 44 second paragraph, § 45, § 46 third paragraph, § 47 fourth paragraph first sentence, § 48 fifth paragraph second sentence or § 49, or
+b. repeatedly or grossly contravenes provisions in chapter 3.
+The same applies to contravention of orders or prohibitions issued pursuant to the provisions specified in the first paragraph, and to contravention of provisions of regulations issued pursuant to these provisions when it is laid down in the regulations that such contravention of the provision in question is punishable.
+Grossly negligent contraventions are punishable by fines.
+@@ 8 § 55
+# Commencement and transitional provisions
+The Act applies from the time decided by the King. The individual provisions may be brought into force at different times.
+From the same time, the Act of 13 May 1988 no. 26 on debt collection activity and other recovery of overdue pecuniary claims is repealed.
+The King may issue transitional provisions.
+@@ 9 § 56
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts:
+1. In the Act of 17 December 1976 no. 100 on interest on overdue payments etc., § 4 letter b shall read:
+b. The creditor may not, in addition to the interest on overdue payment, claim other fees or loss items calculated on an average basis than the compensation amounts that may be claimed under the Debt Collection Act § 18 or regulations issued pursuant to the Debt Collection Act § 19.
+2. In the Act of 8 June 1984 no. 58 on debt negotiation and bankruptcy, § 149 second paragraph second sentence shall read:
+In addition, a person who is approved as an authorised representative in legal proceedings in an undertaking that collects debts on behalf of others under the Debt Collection Act § 11 may be an authorised representative under the same rules as advocates for a creditor in debt collection assignments that the debt collection undertaking has for the creditor.
+3. In the Act of 26 June 1992 no. 86 on enforcement, the following amendments are made:
+§ 5-1 second paragraph second sentence shall read:
+In addition, a person who is approved as an authorised representative in legal proceedings in an undertaking that collects debts on behalf of others under the Debt Collection Act § 11 may be an authorised representative under the same rules as advocates during enforcement in debt collection assignments that the debt collection undertaking has for the party.
+§ 6-2 first sentence shall read:
+A person who is approved as an authorised representative in legal proceedings in an undertaking that collects debts on behalf of others under the Debt Collection Act § 11 may be an authorised representative under the same rules as advocates during enforcement in debt collection assignments that the debt collection undertaking has for the party.
+4. In the Act of 17 June 2005 no. 90 on mediation and procedure in civil disputes, the following amendments are made:
+§ 6-3 third paragraph second sentence shall read:
+If the complainant claims compensation for costs of out-of-court recovery, the demand for payment under the Debt Collection Act § 21 shall be enclosed.
+§ 6-7 first paragraph letter c shall read:
+c. a person who is approved as an authorised representative in legal proceedings in an undertaking that collects debts on behalf of others under the Debt Collection Act § 11 with a debt collection assignment for the case,
+@@ 10 § kapI
+# I
+In the Act of 6 November 2020 no. 127 on integration through training, education and work, § 16 shall read:
+§ 16. Integration declaration
+The participant shall sign an integration declaration in connection with the preparation of an integration plan under § 15.
+The integration declaration shall state the participant's obligations as a participant in the introduction programme, and key duties and rights that apply to persons living in Norway.
+The Ministry may issue regulations on the content of the integration declaration.
+@@ 11 § kapII
+# II
+The Act applies from the time decided by the King, and applies to participants for whom an integration plan is prepared after the amendments enter into force.
+@@ 12 § kapI
+# I
+In the Act of 20 May 2005 no. 28 on punishment, the following amendments are made:
+§ 68 first paragraph is repealed.
+The current second to fifth paragraphs become the first to fourth paragraphs.
+The third paragraph shall read:
+Extended confiscation may be carried out without it being shown which criminal act the proceeds derive from. One, several or all of the offender's assets may be confiscated if the offender does not show on the balance of probabilities that the assets were acquired lawfully. Instead of confiscation of the asset, all or part of the value of the asset may be confiscated. In the case of such confiscation of value, it may be decided that the asset is to serve as security for the confiscation amount.
+A new § 68 a shall read:
+§ 68 a. Independent confiscation
+An asset that most probably derives from an offence may be confiscated without a specific offence having been shown (independent confiscation). Independent confiscation shall not be carried out to the extent that it would be disproportionate in view of the consequences for the owner of the asset and any others affected and the circumstances otherwise.
+If confiscation of the asset would be disproportionate or other special grounds so indicate, all or part of the value of the asset may be confiscated instead. In the case of such confiscation of value, it may be decided that the asset is to serve as security for the confiscation amount.
+Independent confiscation may be carried out in respect of an asset located in Norway. Confiscation may also be carried out in respect of an asset located outside Norway, if the case has a sufficient connection to Norway.
+The rules in this section apply regardless of when the asset was acquired.
+§ 72 first paragraph shall read:
+If proceeds, cf. § 67, or things as mentioned in § 69, have after the time of the act been transferred from someone against whom confiscation may be carried out, that which was transferred or its value may be confiscated from the recipient if the transfer was made as a gift or the recipient most probably understood or should have understood the connection between that which was transferred and a criminal act.
+§ 73 first paragraph letters b, c and new letter d shall read:
+b. on whose behalf the offender has acted,
+c. who, when the right was legally secured in a manner other than by an execution lien, arrest or a statutory charge, understood or should have understood that the thing was to be used in a criminal act, or
+d. who, when the right was legally secured in a manner other than by an execution lien, arrest or a statutory charge, most probably understood or should have understood that the thing could be confiscated.
+§ 92 new third sentence shall read:
+No limitation period applies to independent confiscation under § 68 a.
+§ 100 second paragraph shall read:
+A case concerning confiscation of proceeds, including confiscation under § 68 and § 72 second paragraph, may be brought even if the person liable is dead. Otherwise, liability to confiscation lapses on the death of the person liable.
+The current second paragraph becomes a new third paragraph and shall read:
+Confiscation of proceeds that has been imposed may be enforced after the death of the person liable, if this is decided by order of the court that adjudicated the case at first instance, or of the district court under which the case falls under the Criminal Procedure Act § 12 when the confiscation has been accepted by way of an optional penalty writ. The court may decide on confiscation of an amount instead of a thing.
+@@ 13 § kapII
+# II
+The Act applies from the time decided by the King. The various provisions may be brought into force at different times.
+@@ 14 § kapI
+# I
+In the Act of 9 January 2009 no. 2 on the control of marketing and contract terms etc., the following amendments are made:
+§ 5 letter e and new letters f to n shall read:
+e. guarantee: any obligation that the trader has undertaken towards the consumer in connection with the sale of goods, services or other products that gives the consumer rights in addition to the rights the consumer otherwise has,
+f. environmental claim: any message or representation that is not mandatory under EEA law or national law, in whatever form, including text, images, graphics or symbols, for example labels, brand names, company names or product names, in connection with commercial communication, and that states or implies that a product, a product category, a brand or a trader has a positive or no impact on the environment or is less harmful to the environment than other products, product categories, brands or traders, or has improved its impact over time,
+g. generic environmental claim: any environmental claim made in written or oral form, including through audiovisual media, that is not included on a sustainability label, and where the claim is not specified in a clear and prominent manner on the same medium,
+h. sustainability label: any voluntary trust mark, quality mark or equivalent, either public or private, that aims to set apart and promote a product, a process or a business by reference to its environmental characteristics or social characteristics or both, and that does not include mandatory labels required under EEA law or national law,
+i. certification scheme: a scheme with third-party verification that certifies that a product, a process or a business meets certain requirements and may thereby use the corresponding sustainability label, and whose terms, including the requirements, are publicly available and meet the following criteria:
+1. The scheme is, on transparent, fair and non-discriminatory terms, open to all traders that are willing and able to meet the requirements of the scheme.
+2. The requirements of the scheme have been drawn up by the owner of the scheme in consultation with relevant experts and affected parties.
+3. The scheme lays down procedures for dealing with failure to meet the requirements of the scheme and contains provisions on the withdrawal or suspension of traders' use of the sustainability label if the requirements of the scheme are not met.
+4. The monitoring of a trader's compliance with the requirements of the scheme is subject to an objective procedure and is carried out by a third party whose competence and independence in relation to both the owner of the scheme and the trader are based on standards and procedures at international and national level and at EEA level.
+j. recognised excellent environmental performance: environmental performance that is in accordance with Regulation (EC) No 66/2010 of the European Parliament and of the Council on the EU Ecolabel, which has been incorporated into Norwegian law under the Consumer Labelling Act § 9 first paragraph, and any rules issued pursuant to the Consumer Labelling Act § 9 second paragraph, or that is in accordance with national or regional type I ecolabelling schemes under EN ISO 14024 that are officially recognised in the EEA states, or the best environmental performance in accordance with other EEA law in force,
+k. durability: the ability of the goods to maintain their necessary functions and their necessary performance under normal use,
+l. software update: an update that is necessary for goods with digital elements, digital content and digital services to remain free of defects under the rules of the Consumer Purchases Act and the Digital Content and Services Act, including a security update or a functionality update,
+m. consumable: any component of a product that is used up repeatedly and must be replaced or refilled for the product to function as intended,
+n. functionality: the ability of the goods to perform their functions having regard to their purpose.
+§ 7 first paragraph letter b shall read:
+b. the main characteristics of the product, for example its availability, benefits or risks, the execution, quantity, composition, environmental characteristics or social characteristics of the product, specifications, accessories, aspects relating to circularity, such as durability, reparability or recyclability, origin, how or when the product is manufactured or provided, delivery, use or fitness for a purpose, results that may be expected from its use, tests or checks carried out on the product, or after-sales service and complaint handling,
+§ 7 second paragraph letter b and new letters c and d shall read:
+b. a product is marketed as identical to a product marketed in other EU/EEA states, when the composition or characteristics of these products differ significantly from each other, unless this is justified by legitimate and objective factors
+c. an environmental claim is made relating to future environmental performance without clear, objective, publicly available and verifiable commitments set out in a detailed and realistic implementation plan that includes measurable and time-bound targets and other relevant elements necessary to support the implementation, such as allocation of resources, and that is regularly verified by an independent third-party expert whose findings are made available to the consumers
+d. benefits are advertised to the consumers that are irrelevant and do not result from any characteristic of the product or the business.
+§ 8 new seventh paragraph shall read:
+If a trader provides a service that compares products and gives the consumer information on environmental characteristics or social characteristics or on aspects relating to circularity, such as durability, reparability or recyclability, of these products or the suppliers of these products, information on the method of comparison, the products compared and the suppliers of the products, and on the measures implemented to keep the information up to date, shall be regarded as material information.
+@@ 15 § kapII
+# II
+In the Act of 20 June 2014 no. 27 on the duty to provide information and the right of withdrawal in distance sales and off-premises sales, the following amendments are made:
+§ 2 letter i shall read:
+i. contracts on gambling,
+§ 5 letter o and new letters p to t shall read:
+o. interoperability: the ability of digital content or digital services to function with hardware or software other than that with which digital content or digital services of the same type are normally used,
+p. commercial guarantee of durability: a guarantee where the producer guarantees to the consumer the durability of the goods for the entire term of the guarantee, so that the producer undertakes to repair or replace the goods if the durability is not maintained,
+q. durability: the ability of the goods to maintain their necessary functions and their necessary performance under normal use,
+r. producer: the person who manufactures goods, the person who imports the goods into the EEA, and any person who presents themselves as the producer by placing their name, their trade mark or another distinctive sign on the goods,
+s. reparability score: a score that indicates the extent to which it is possible to repair goods, based on harmonised requirements laid down at EEA level,
+t. software update: a free update, including a security update, that is necessary for goods with digital elements, digital content and digital services to remain free of defects under the rules of the Consumer Purchases Act and the Digital Content and Services Act.
+§ 8 first paragraph letters g to w shall read:
+g. the arrangements for payment, delivery, including environmentally friendly delivery options where available, performance, time of delivery and how the trader handles complaints,
+h. that there is a right of withdrawal and the conditions, time limits and procedures for exercising the right of withdrawal, cf. § 20 first and second paragraphs,
+i. that the consumer must bear the costs of returning the goods if the right of withdrawal is exercised. If the goods by their nature cannot normally be returned by post, the costs of returning the goods shall be stated,
+j. that a consumer who exercises the right of withdrawal after having requested that provision of the service begin in accordance with §§ 12 or 19 shall be liable for reasonable costs, cf. § 26 first paragraph,
+k. that the contract is covered by the exceptions from the right of withdrawal in § 22, if this is the case, or, where applicable, the circumstances in which the right of withdrawal may be lost,
+l. the statutory liability period for the goods to be in conformity with the contract, and the main elements of this, including that the liability period has a duration of at least two years, cf. the Consumer Purchases Act § 27 second paragraph,
+m. any commercial guarantees of durability at no extra cost that cover the entire goods, the duration of the guarantee and that it is longer than the statutory liability period, cf. letter l,
+n. the statutory liability period for digital content and a digital service to be in conformity with the contract,
+o. the minimum period, stated as a period or a date, during which the producer or the supplier provides software updates for goods with digital elements, for digital content and for digital services, provided that the producer or the supplier has made the information available to the trader,
+p. any after-sales service and any commercial guarantees, and the conditions for these,
+q. where relevant, the reparability score of the goods, cf. § 5 letter s,
+r. in cases where letter q is not relevant, the availability, estimated costs and procedure for ordering spare parts that are necessary for the goods to remain in conformity with the contract, the availability of repair and maintenance instructions and restrictions on repair, provided that the producer makes the information available to the trader,
+s. relevant codes of conduct and where these can be found,
+t. where relevant, the duration of the contract and any minimum commitment period, or, for contracts that are of indefinite duration or are extended automatically, the conditions for terminating the contract,
+u. any deposits or other financial guarantees paid or provided by the consumer and the conditions for these,
+v. where relevant, any out-of-court complaint and redress mechanism to which the trader is affiliated, and the procedure for gaining access to it,
+w. where relevant, that the price is personalised on the basis of automated decisions.
+§ 8 second paragraph shall read:
+The trader shall also give the consumer a standardised form for exercising the right of withdrawal (withdrawal form). The trader shall be deemed to have given information under the first paragraph letters h, i and j if the trader has given the consumer a correctly completed form with information on the right of withdrawal. Where relevant, information shall be given on the existence and placement of an electronic withdrawal function, cf. § 20 a.
+§ 8 third paragraph shall read:
+The information under the first paragraph letter l shall be displayed in a prominent manner by using a harmonised notice. The information under the first paragraph letter m shall, together with the information under the first paragraph letter l, be displayed in a prominent manner by using a harmonised label, cf. the sixth paragraph.
+§ 8 current fifth paragraph becomes a new sixth paragraph and shall read:
+The Ministry may in regulations lay down further provisions on the standardised withdrawal form and on how the duty to provide information shall be fulfilled, including that information on the right of withdrawal shall be given by using a standardised form for information on the right of withdrawal. The Ministry may in regulations also lay down provisions on the content of and the design and placement of the harmonised notice and the harmonised label.
+The current third and fourth paragraphs become the fourth and fifth paragraphs.
+§ 16 first paragraph shall read:
+When a contract that is to be concluded electronically obliges the consumer to pay, the trader shall clearly and in highlighted form make the consumer aware of the information laid down in § 8 first paragraph letters a, e, m and t immediately before the consumer places the order.
+§ 20 second paragraph new second sentence shall read:
+For contracts concluded by using an online interface, the notification may also be given by means of an electronic withdrawal function, cf. § 20 a.
+A new § 20 a shall read:
+§ 20 a. Electronic withdrawal function for contracts concluded by means of an online interface
+For distance contracts concluded by means of an online interface, the trader shall ensure that the consumer can also exercise the right of withdrawal by using an electronic withdrawal function.
+The withdrawal function shall be labelled in an easily legible manner with the words «withdraw from the contract» or a corresponding unambiguous formulation. The withdrawal function shall be available continuously right up to the expiry of the withdrawal period. The withdrawal function shall have a prominent place in the online interface and be easily accessible to the consumer.
+The withdrawal function shall make it possible for the consumer to notify the trader that the consumer wishes to exercise the right of withdrawal. By means of the withdrawal function, the consumer shall easily be able to give or confirm the following information:
+a. the consumer's name
+b. information identifying the contract from which the consumer wishes to withdraw
+c. the electronic means of communication to which the confirmation of the consumer's exercise of the right of withdrawal shall be sent.
+The trader shall make it possible for the consumer to submit a completed notification of withdrawal by means of a button or another confirmation function. The button or the confirmation function shall be labelled in an easily legible manner and only with the words «Confirm exercise of right of withdrawal» or a corresponding unambiguous formulation.
+After the consumer has activated the button or the confirmation function, the trader shall without undue delay and on a durable medium send the consumer an acknowledgement of receipt of the notification of withdrawal. The acknowledgement shall contain information on the content of the declaration of withdrawal and the date and time of submission.
+The consumer shall be deemed to have exercised their right of withdrawal within the withdrawal period if the electronic notification was sent before the expiry of the withdrawal period.
+@@ 16 § kapIII
+# III
+In the Act of 31 May 1918 no. 4 on the conclusion of contracts, on powers of attorney and on invalid declarations of intent, chapter 4 shall read:
+Chapter 4. Special provisions for consumer contracts
+§ 38 a. Scope and definitions
+The provisions in this chapter apply to contracts concluded between a trader and a consumer, unless otherwise provided by statute or by provisions issued pursuant to statute. The provisions may not be derogated from by agreement to the detriment of a consumer.
+In this chapter, the following definitions apply:
+1. consumer: a natural person who is not acting mainly in the course of business activity,
+2. trader: a natural or legal person who is acting, including through an agent, in the course of business activity,
+3. commercial guarantee of durability: a guarantee where the producer guarantees to the consumer the durability of the goods for the entire term of the guarantee, so that the producer undertakes to repair or replace the goods if the durability is not maintained,
+4. durability: the ability of the goods to maintain their necessary functions and their necessary performance under normal use,
+5. producer: the person who manufactures goods, the person who imports the goods into the EEA, and any person who presents themselves as the producer by placing their name, their trade mark or another distinctive sign on the goods,
+6. reparability score: a score that indicates the extent to which it is possible to repair goods, based on harmonised requirements laid down at EEA level,
+7. software update: a free update, including a security update, that is necessary for goods with digital elements, digital content and digital services to remain free of defects under the rules of the Consumer Purchases Act and the Digital Content and Services Act.
+§ 38 b. Information requirements in consumer contracts
+With the exception of contracts covered by § 38 c, the trader shall, before a contract is concluded, give the consumer the following information:
+1. the most important characteristics of the goods or service, to the extent that the means of communication and the goods or service are suited to this,
+2. the identity of the trader, such as business name, geographical address and telephone number, email address and any online means of communication that enable the consumer to store all written correspondence on a durable medium, and the identity and geographical address of any trader on whose behalf the trader is acting,
+3. the total price of the goods or service including taxes, or, if the nature of the goods or service means that the price cannot reasonably be calculated in advance, the method for calculating the price, and any additional costs of freight, delivery, postage or other costs, or, if these cannot reasonably be calculated in advance, that such additional costs may be incurred. For contracts of indefinite duration and for subscription contracts, the total price shall include the total costs per billing period, and in the case of payment of a fixed amount also the total monthly costs, and if the total costs cannot be calculated in advance, the method for calculating the price,
+4. the arrangements for payment, delivery, performance and time of delivery, and how the trader handles complaints,
+5. the statutory liability period for the goods to be in conformity with the contract, and the main elements of this, including that the liability period has a duration of at least two years, cf. the Consumer Purchases Act § 27 second paragraph,
+6. any commercial guarantees of durability at no extra cost that cover the entire goods and that have a duration longer than the statutory liability period,
+7. the statutory liability period for digital content and a digital service to be in conformity with the contract,
+8. any after-sales service and any commercial guarantees, and the conditions for these,
+9. the minimum period, stated as a period or a date, during which the producer or the supplier provides software updates, provided that the producer or the supplier has made the information available to the trader,
+10. where relevant, the reparability score of the goods,
+11. in cases where no. 10 is not relevant, the availability, estimated costs and procedure for ordering spare parts that are necessary for the goods to remain in conformity with the contract, the availability of repair and maintenance instructions and restrictions on repair, provided that the producer makes the information available to the trader,
+12. the duration of the contract, or, for contracts that are of indefinite duration or are extended automatically, the conditions for terminating the contract,
+13. where relevant, the functionality, including relevant technical protection measures, of goods with digital elements, digital content and digital services,
+14. where relevant, the compatibility and interoperability of goods with digital elements, digital content and digital services of which the trader is aware or can reasonably be expected to be aware,
+15. where relevant, that the price is personalised on the basis of automated decisions.
+The information under the first paragraph shall be given in a clear and comprehensible manner, provided that the information is not already apparent from the context.
+The information under the first paragraph no. 5 shall be displayed in a prominent manner by using a harmonised notice. The information under the first paragraph no. 6 shall, together with the information under the first paragraph no. 5, be displayed in a prominent manner by using a harmonised label. The Ministry may in regulations lay down provisions on the content of and the design and placement of the harmonised notice and the harmonised label.
+§ 38 c. Exceptions from the information requirements
+The information requirements under § 38 b do not apply to
+1. contracts on day-to-day transactions that are performed immediately on conclusion of the contract,
+2. contracts on financial services,
+3. contracts on package travel,
+4. contracts covered by the Timeshare Act,
+5. contracts on the construction of buildings,
+6. contracts on passenger transport services,
+7. contracts concluded with an electronic communications provider through public payphones for the use of these, or concluded for the use of one single telephone, internet or fax connection established by a consumer,
+8. contracts on the supply of foodstuffs, beverages or other goods intended for current consumption in the household, and that are physically supplied by a trader on frequent and regular rounds to the consumer's home, residence or workplace,
+9. contracts on the sale of goods sold at a forced auction or otherwise by compulsion under statute.
+Nor do the information requirements under § 38 b apply to distance sales contracts and off-premises contracts. The Right of Withdrawal Act applies to such contracts.
+§ 38 d. Supervision
+The Norwegian Consumer Authority and the Market Council shall, out of regard for consumers, supervise that traders comply with the provisions laid down in § 38 b, cf. § 38 c. Supervision is carried out in accordance with the rules in the Marketing Control Act §§ 32 to 41, § 42 first paragraph second sentence and §§ 43 to 43 c.
+In the event of an intentional or negligent contravention of § 38 b, cf. § 38 c, that is regarded as material or has occurred repeatedly, an administrative fine may be imposed on the person responsible.
+The Ministry may in regulations lay down further rules on the determination of the amount of administrative fines.
+@@ 17 § kapIV
+# IV
+1. The Act applies from the time decided by the King. The King may bring the individual provisions into force at different times.
+2. The Act has effect only for supervision and control carried out after the commencement of the Act. The King may issue transitional provisions.

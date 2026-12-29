@@ -1,0 +1,340 @@
+@@ 0 heading
+The general limitation period.
+@@ 1 heading
+Special limitation periods.
+@@ 2 heading
+Additional periods.
+@@ 3 heading
+Interruption of limitation.
+@@ 4 heading
+The effect of interrupted limitation.
+@@ 5 heading
+The effects of limitation.
+@@ 6 heading
+Convention of 14 June 1974 on the limitation period in the international sale of goods.
+@@ 7 heading
+Part I. Substantive provisions
+@@ 8 heading
+The length and starting point of the limitation period
+@@ 9 heading
+Cessation and extension of the running of the period
+@@ 10 heading
+Derogation from the limitation period by the parties
+@@ 11 heading
+General limit of the limitation period
+@@ 12 heading
+Effects of the expiry of the limitation period
+@@ 13 heading
+Calculation of the period
+@@ 14 heading
+International effect
+@@ 15 heading
+Part II. Implementation.
+@@ 16 heading
+Part III. Declarations and reservations.
+@@ 17 § 1
+# (Introductory provisions.)
+1. A claim for money or other performance becomes time-barred under the rules of this Act when not otherwise provided by statute.
+2. Limitation in the international sale of goods is governed by the New York Convention of 14 June 1974, as it reads in the Norwegian translation printed in Norsk Lovtidend. The King may nevertheless decide that the Convention shall not apply to contracts of sale where both the seller and the buyer have their relevant place of business in the Nordic countries (Norway, Denmark, Finland, Iceland and Sweden).
+@@ 18 § 2
+# (The length of the period.)
+The general limitation period is 3 years.
+@@ 19 § 3
+# (The starting point of the period.)
+1. The limitation period is calculated from the day on which the creditor is first entitled to demand performance.
+2. For claims that arise upon breach, the limitation period is calculated from the day on which the breach occurs.
+3. If, because of the debtor's breach or another circumstance that has occurred, a contract may or shall be regarded as terminated before the time for performance, or a claim may or shall be regarded as due before the time otherwise fixed, the limitation period for claims based on such a circumstance is calculated only from the day on which the creditor notifies the debtor that he is invoking the ground for termination or for the claim falling due. If that ground is not invoked, the period is calculated from the due date otherwise fixed.
+4. When the seller or an earlier link in the chain of sale has given a guarantee for the item sold by undertaking to remedy defects or assuming other liability, the limitation period for claims based on this guarantee is calculated from the day on which the buyer gives notice of the circumstance on which the claim is based, but at the latest from the day on which the guarantee expires. The same applies correspondingly when a provider of services or the like has guaranteed the result of the assignment.
+@@ 20 § 4
+# (Bank deposits, etc.)
+1. A claim against a bank or a public treasury in respect of deposits or valuables given into safe keeping, and claims for interest connected with such a claim, become time-barred only 20 years after notice has been given under the Financial Contracts Act § 4-46. This applies even if interest is credited to the account after such notice has been given. Limitation takes effect only if the institution, before the expiry of the limitation period, has done what may reasonably be expected in order to get in touch with the account holder or the heirs.
+2. Limitation is interrupted when the creditor contacts the institution or the account is operated by withdrawal or by funds being paid into the account. Any other institution which, by authority of statute, obtains funds for its activity by receiving deposits from an indefinite group of depositors is treated as equal to a bank.
+3. The Financial Contracts Act § 4-46 applies correspondingly to claims against a public treasury.
+@@ 21 § 5
+# (Debt instruments and money loans.)
+1. When a debt instrument has been issued for a claim, or the claim is registered in a central securities depository, the limitation period is 10 years, except for interest or company dividends falling due later and periodic payments falling due later as referred to in § 6.
+2. A claim based on a money loan, interest excepted, also becomes time-barred after 10 years. This ten-year period does not apply to loans given by the seller, or by any other person by agreement with the seller, to finance a purchase on credit.
+@@ 22 § 6
+# (Pensions, maintenance, etc.)
+A claim, agreed or determined, for a pension, annuity, retired farmer's rights of support (føderåd), maintenance or other payment which falls due at fixed intervals and is not an instalment of a principal sum, becomes time-barred when 10 years have passed from the day on which the last payment was made. If nothing has been paid, this period runs from the day on which the creditor could have demanded the first payment. The individual periodic payments that have fallen due also become time-barred under §§ 2 and 3, but so that the period for claims for maintenance is 10 years.
+@@ 23 § 7
+# (Suretyship.)
+When a claim is secured by suretyship or a corresponding guarantee, the limitation period in relation to the guarantor is calculated under the same rules as apply to the principal claim. It is of no significance for the calculation that performance cannot be demanded from the guarantor before payment has been sought in vain from the principal debtor, or that the guarantee is otherwise of a subsidiary nature.
+@@ 24 § 8
+# (Claims for recourse.)
+If several debtors are liable to the creditor, and one of them discharges his obligation before limitation had taken effect in relation to him, his claim for recourse against a co-debtor becomes time-barred 1 year after the discharge. The claim nevertheless does not become time-barred before the expiry of the limitation period that he would have had if the claim discharged had been assigned to him. If the creditor's claim against the co-debtor was time-barred at the time of the discharge, the claim for recourse may be made only if the co-debtor has been notified of the discharge within a reasonable time. If, before the discharge, the period has been interrupted or an extension under § 28 has been agreed, it is further required that the co-debtor has been notified of this within a reasonable time.
+@@ 25 § 9
+# (Claims for damages.)
+1. Claims for damages or redress become time-barred 3 years after the day on which the injured party obtained or should have obtained the necessary knowledge of the damage and the person liable. For claims under the Compensatory Damages Act § 3-2 a third paragraph, the period nevertheless runs at the earliest from the day on which the injured party became entitled to demand performance. In the event of breach of the duty to notify under the Compensatory Damages Act § 3-2 a fourth paragraph, the period under the first sentence is 6 years instead of 3 years.
+2. The claim nevertheless becomes time-barred at the latest 20 years after the act causing the damage or other basis of liability ceased. This does not apply to personal injury if
+a. the injury was caused in the course of commercial activity or activity treated as equal to it, or was caused while the injured party was under 18 years of age, and
+b. the person liable, or someone for whom that person is liable, before the circumstance causing the injury ceased, knew or should have known that it could entail danger to life or serious injury to health.
+3. This section does not apply to claims arising out of contract, except claims for compensation for personal injury.
+@@ 26 § 10
+# (Lack of knowledge and other impediments.)
+1. If the creditor has not made the claim because he lacked the necessary knowledge of the claim or the debtor, limitation takes effect at the earliest 1 year after the day on which the creditor obtained or should have obtained such knowledge.
+2. If limitation cannot be interrupted because of Norwegian or foreign law or another insurmountable impediment that is not due to the creditor's own circumstances, limitation takes effect at the earliest 1 year after the day on which the impediment ceased.
+3. If the debtor has left the country after the claim arose, and the creditor can interrupt limitation only by steps under § 23, limitation takes effect at the earliest 1 year after the day on which the creditor obtained or should have obtained knowledge that the debtor again has a general venue in this country, or that limitation can be interrupted by steps other than those under § 23.
+4. The limitation period may not be extended under this section by more than 10 years in total. The periods in § 9 no. 2 for claims for damages, etc. may not be extended under the present section. Otherwise, the section applies to other periods and additional periods under this Act.
+@@ 27 § 11
+# (Claims in connection with a criminal case.)
+Even if the limitation period has expired, claims for compensation, redress and confiscation arising out of a criminal act may be made in a criminal case in which the debtor is found guilty of the matter that entails the liability. Such a claim may also be made by a separate action brought within 1 year after the conviction in the criminal case became final. The same applies correspondingly when the debtor accepts an optional penalty writ concerning a matter as mentioned.
+@@ 28 § 12
+# (Claims against a guardian, etc. and certain claims in company relationships.)
+1. When the claim belongs to:
+a. a person under guardianship, against a guardian, or
+b. a right holder that is not a natural person, such as a limited liability company, public limited liability company, association or foundation – against a co-owner or a member of a body of the right holder,
+limitation of liability which the person concerned has incurred in this capacity takes effect at the earliest 1 year after the office has ceased. If the proper person who can make the claim on behalf of the creditor has, before the office ceased, become aware of the circumstances on which the claim is based, the period runs from this earlier time. The rule also applies to the relationship between the bankrupt debtor and the bodies of the estate.
+2. For a claim under an obligation which, pursuant to a partnership agreement, rests on a member to make contributions to the assets of the partnership, limitation begins to run only when the membership has ceased and the partnership has been informed of this.
+@@ 29 § 13
+# (Notice to creditors.)
+If, before the expiry of the limitation period, the debtor has issued, or there has been issued in his estate, a notice to creditors (proklama) or another public notice calling on the creditors to submit their claims within a specific fixed time limit, limitation does not take effect before this time limit has expired. For a claim submitted in time, limitation does not take effect before 1 year has passed after the expiry of the time limit for submission. In the event of bankruptcy, debt negotiations under the Bankruptcy Act or public administration of an estate, §§ 18, 21 and 22 nos. 2 and 3 apply. In the event of debt negotiations under the Debt Settlement Act, § 18 no. 2, § 21 no. 3 fourth sentence and § 22 no. 2 apply.
+@@ 30 § 14
+# (Acknowledgement.)
+Limitation is interrupted when the debtor, expressly or by his conduct, acknowledges the obligation to the creditor, such as by a promise of payment or by paying interest.
+@@ 31 § 15
+# (Legal steps, etc.)
+1. Limitation is interrupted when the creditor takes legal steps against the debtor to obtain a judgment, judicial appraisal, arbitral award or corresponding decision. The same applies when the debtor takes such steps to obtain a declaratory judgment concerning the claim. Limitation is also interrupted by the aggrieved party petitioning for the prosecuting authority to bring the claim in a criminal case under the Criminal Procedure Act § 427.
+2. If the claim is made before a court, interruption takes place:
+a. by an application to the conciliation board or a writ of summons, or
+b. by a demand concerning the claim being made, or the claim being invoked for set-off, in a case that has been brought between the parties.
+c. when the aggrieved party brings a claim for adjudication in a criminal case under the Criminal Procedure Act § 428.
+3. If it has been agreed that a dispute concerning a claim shall be decided by arbitration, limitation is interrupted when arbitral proceedings have been commenced under the Arbitration Act § 23. If there is otherwise legal authority for another special manner of decision, limitation is interrupted by the creditor doing what is needed on the creditor's part to set the case in motion. The provision in no. 2 letter b applies correspondingly.
+@@ 32 § 15a
+# (Class actions)
+(1) A writ of summons in a class action interrupts limitation for the claims that fall within the scope of the action. If the class action is not approved, the interruption has effect only for claims for which, within one month after the order dismissing the action is final, a new step has been taken to interrupt the limitation period.
+(2) Approval of a class action interrupts limitation for claims covered by the approval, if interruption has not already taken place under the first paragraph. In class actions under the Dispute Act § 35-6, the interruption becomes effective only if the creditor is registered as a class member.
+(3) For a person who withdraws as a class member, the limitation period continues to run from the time when the court receives notice of the withdrawal.
+@@ 33 § 16
+# (Administrative decision, etc.)
+1. Limitation is interrupted when a dispute concerning the claim is brought for decision before an administrative body that has special authority to decide such a dispute. This applies even if the decision may be reviewed by other bodies or brought before the courts. If the case is prepared by another body, it is sufficient that the claim has been brought before that body in order to have it decided.
+2. The rules in no. 1 apply correspondingly to:
+a. a dispute concerning a claim that is brought before an appeals or complaints board established by the debtor or the trade organisation of which he is a member, or with their participation. The same applies if the statutes of the board are publicly approved under a special statutory provision or if the debtor accepts that a dispute concerning the claim is brought before an established appeals or complaints board.
+b. a dispute concerning a claim that is brought before the Consumer Authority or another mediation body that has been notified under the Approval Act § 25 first paragraph.
+c. a dispute concerning a claim that is brought before the Anti-Discrimination Tribunal.
+d. a dispute concerning a claim against the public administration that is brought before the Parliamentary Ombud.
+@@ 34 § 17
+# (Enforcement.)
+1. If the creditor has a basis for enforcement for his claim, limitation is interrupted by a petition for enforcement (execution lien or satisfaction of the claim).
+2. For claims to be recovered in a foreign state, limitation is interrupted by a petition for recovery being submitted to the relevant authority in this country or in the foreign state in accordance with statute or an agreement between the states on recovery in the foreign state.
+3. For claims recovered under the Debt Collection by the State Act, limitation is interrupted when the debtor has been given notice under the Debt Collection by the State Act § 25. In cases where such notice has not been given, limitation is interrupted when an execution lien, attachment of earnings or compulsory satisfaction has been decided on, or the attempt at recovery has been concluded with a decision that there is nothing available for an execution lien. For claims that may be recovered in a foreign state under statute or an agreement, limitation is also interrupted by a petition for recovery being submitted to the proper authority in the foreign state.
+4. For claims which the municipalities recover as a special enforcement authority, limitation is interrupted when the debtor has been given notice under the Enforcement Act § 2-15 second paragraph. Otherwise, no. 3 applies correspondingly.
+@@ 35 § 18
+# (Bankruptcy, debt negotiations and administration of estates).
+1. When the creditor petitions for bankruptcy or public administration of an estate, limitation of his claim is thereby interrupted.
+2. If the debtor's estate is subject to bankruptcy, debt negotiations under the Bankruptcy Act or public administration, or if debt negotiations have been opened under the Debt Settlement Act, limitation is otherwise interrupted when the creditor submits the claim in the estate or to the enforcement authority. Limitation of all claims submitted before the expiry of the time limit for submission in the estate is regarded as interrupted on the day on which bankruptcy, debt negotiations under the Bankruptcy Act or the Debt Settlement Act, or public administration was opened.
+3. Interruption also has effect in relation to the debtor and his heirs.
+@@ 36 § 19
+# (Third-party notice.)
+1. If proceedings in accordance with §§ 15 or 16 no. 1 have been commenced in time against one of several debtors, the claim shall be regarded as pursued in time against the others when the creditor, before limitation has taken effect, has given them notice of the proceedings in the manner laid down in the Dispute Act § 15-9, and later pursues his claim against the person concerned within 1 year after the case has been concluded by settlement, judgment or in another manner.
+2. The same rule applies when the claim depends on a legal relationship concerning which a case has been brought by or against the creditor.
+@@ 37 § 20
+# (New period after acknowledgement.)
+When limitation is interrupted by acknowledgement under § 14, a new limitation period runs under the rules of this Act from the acknowledgement or from the later day on which the creditor is first entitled to demand performance.
+@@ 38 § 21
+# (New period after proceedings, decision, etc.)
+1. If limitation has been interrupted by proceedings under §§ 15 to 19, no limitation takes place as long as the proceedings are in progress. If an enforcement authority decides that the claim shall be satisfied by attachment of earnings, no limitation takes place as long as the attachment of earnings remains in force. Limitation nevertheless takes effect if the creditor does not notify the Collection Authority that the claim still exists within 10 years from when the decision on attachment was made, the last payment to the creditor took place, or the creditor last gave such notice. The third sentence does not apply to claims which the Collection Authority has in the attachment.
+2. If the claim is established with binding effect by an in-court settlement, judgment or other decision as mentioned in §§ 15 or 16, a new limitation period of 10 years runs from the day on which the in-court settlement was entered into, the judgment was delivered or the other decision was made, or from the day on which the creditor may first demand performance. If the creditor obtains a decision as mentioned without the claim being established with binding effect, the new limitation period is 3 years. The same applies to a dispute concerning a claim against the public administration that is brought before the Parliamentary Ombud, if the Ombud expresses a view as mentioned in the Parliamentary Ombud Act § 12 first paragraph and asks the administrative body to consider the case anew. A claim for interest or company dividends falling due later nevertheless becomes time-barred under §§ 2 and 3, and a periodic payment falling due later under § 6.
+3. If enforcement under § 17 is carried forward without the creditor obtaining full satisfaction of his claim, a new period of 10 years is calculated from the conclusion of the case. If the claim is recognised in bankruptcy or public administration of an estate, a new period of 10 years is calculated from the conclusion of the administration of the estate, where applicable by decision at a higher instance, even if the claim has been separately recognised earlier. No. 2 fourth sentence applies correspondingly. If the claim is covered by a debt settlement under the Debt Settlement Act, a new period of 10 years is calculated from the day on which the time limit for taking a position on a voluntary debt settlement under the Debt Settlement Act § 4-12 first paragraph expired, or from the day on which a compulsory debt settlement was confirmed.
+4. For claims where limitation has been interrupted under § 17 no. 3 or no. 4, a new limitation period of 10 years runs from the day on which limitation was interrupted. For interest falling due later, the new period is 3 years.
+5. If limitation has been interrupted under §§ 15 to 19, the limitation period for interest falling due later does not run as long as the interest-bearing claim exists.
+@@ 39 § 22
+# (Additional period after dismissal, etc.)
+1. If proceedings under §§ 15, 16 or 17 do not lead to a settlement or decision on the merits as mentioned in §§ 15 or 16 or to enforcement being carried forward, and this is not due to intentional conduct on the part of the creditor, the effect of the timely proceedings lasts for 1 year after the case has been concluded. If the creditor has not been notified of this within a reasonable time, the period is calculated from the day on which the creditor became aware that the case had been concluded or should have sought information about it. The effect nevertheless ceases at the latest 3 years after the conclusion of the case. The same also applies in so far as the creditor does not fully succeed in a decision under § 16. When the aggrieved party withdraws his or her petition to have a claim adjudicated in a criminal case, the effect of timely proceedings under § 15 lasts for one year from when the aggrieved party notified the court or the prosecuting authority of the withdrawal.
+2. If a petition for bankruptcy or public administration of an estate, cf. § 18, is not granted, or a claim submitted in time is not recognised in the estate, the effect of the interruption lasts for 1 year after a decision was made, where applicable at a higher instance, not to grant the petition or not to recognise or examine the claim. If a formal decision on this has not been made and notified to the creditor, the period is calculated from the day on which the proceedings were concluded, where applicable by decision at a higher instance. If a proposal for a voluntary or compulsory debt settlement under the Debt Settlement Act is not adopted or confirmed, cf. the Debt Settlement Act §§ 4-12 and 5-4, the effect of the interruption lasts for 1 year after a decision was made, where applicable at a higher instance, to refuse confirmation of a compulsory debt settlement, or for 1 year after the time limit for taking a position on a voluntary debt settlement under the Debt Settlement Act § 4-12 has expired.
+3. In the event of debt negotiations under the Act, the provision in no. 2 second sentence applies correspondingly to a claim submitted in time.
+4. If an attachment of earnings in which the claim has a share ceases, limitation does not take effect until at the earliest 1 year after the cessation. No. 1 second and third sentences apply correspondingly.
+@@ 40 § 23
+# (Interruption and decision abroad.)
+1. If the creditor, before the expiry of the limitation period under this Act, takes interrupting steps as mentioned in §§ 15 or 16 no. 1 against the debtor in a foreign state where there is a reasonable venue for the case, the interruption also has effect in this country as long as the proceedings are in progress. If these do not lead to a settlement or decision on the merits as mentioned in §§ 15 or 16, § 22 no. 1 applies correspondingly.
+2. If the claim is established by an in-court settlement or decision on the merits that is recognised in this country, a new limitation period of 10 years runs under the rules in § 21 no. 2. If the decision cannot be recognised in this country, the effect of the timely pursuit of the claim under no. 1 of the present section nevertheless lasts for 1 year calculated from the day on which the decision was made, but only to the extent that the decision allows the claim.
+@@ 41 § 24
+# (Loss of the right to performance, interest, etc.)
+1. Upon limitation, the creditor loses his right to performance.
+2. Limitation of a claim also covers interest, dividends and similar additional payments.
+@@ 42 § 25
+# (The situation where there are several debtors.)
+1. The fact that limitation has taken effect in relation to one of several debtors has no influence on the creditor's claim against the others, in so far as not otherwise provided by agreement.
+2. In the case of suretyship or a corresponding guarantee, the claim against the guarantor is nevertheless regarded as time-barred when limitation has taken effect in relation to the principal debtor before the claim has been made against the guarantor by steps as mentioned in §§ 15 to 19, in so far as not otherwise provided by agreement.
+@@ 43 § 26
+# (Set-off.)
+Limitation of a claim does not entail that the creditor loses the right of set-off, provided that:
+a. this right has been agreed, or
+b. the claim against which set-off is made arises out of the same legal relationship as the time-barred claim and arose before that claim became time-barred.
+@@ 44 § 27
+# (Charges, etc.)
+1. When the claim becomes time-barred, the following lapse:
+a. a statutory charge without possession that is not registered in the land register or in a special register of rights,
+b. a charge without possession pursuant to an indemnity bond as security for a possible future debt liability,
+c. a charge without possession for claims for interest or other payment that falls due at fixed intervals and is not an instalment of a principal sum owed.
+2. A right under a retention of title to, or a vendor's charge on, movable property that has been delivered lapses when the claim for the purchase price becomes time-barred. This nevertheless does not apply when the right, pursuant to statute, is registered in the land register or in a special register of rights.
+3. Otherwise, limitation has no influence on charges and rights of retention.
+4. Of a right that rests as a perpetual charge (grunnbyrde) on real property, only the individual payments become time-barred.
+@@ 45 § 28
+# (Agreement to extend or shorten the limitation period.)
+1. The debtor may not agree with binding effect that limitation shall not take effect in accordance with the rules of this Act. After the claim has arisen, he may nevertheless agree to an extension of the period with effect for up to 3 years at a time calculated from the agreement, but not beyond 10 years from the day on which the limitation period would otherwise have expired.
+2. The limitation period for a claim under a bond issued in a series (mengdegjeldsbrev) may be extended by an express provision in the bond.
+3. The limitation period for a claim under an interest or dividend coupon may be extended by agreement, but not shortened.
+@@ 46 § 29
+# (Calculation of periods, etc.)
+1. Periods under this Act include the day which by its number in the month corresponds to the day from which the period is calculated. In the absence of a corresponding day, the period expires on the last day of the month.
+2. If the period ends on a Saturday, a public holiday or a day which under legislation is treated as equal to a public holiday, the period is extended to the next following working day.
+3. Interruption has taken place in time when the necessary document has reached the relevant authority or person, or when it has been posted in this country to the addressee before the period has expired. The provisions of the Act of 13 August no. 5 on the courts § 146 third and fourth paragraphs apply correspondingly.
+@@ 47 § 30
+# (Relationship to special legislation.)
+When another Act lays down special limitation periods or other special provisions on limitation for certain claims, the rules of this Act apply to the extent that nothing else follows from the other Act or from the special nature of the matter.
+@@ 48 § 31
+# (Commencement.)
+The Act begins to apply on 1 January 1980, but § 1 no. 2 from the time determined by the King. It also applies to claims that arose earlier and which were not time-barred before the said day under the rules then in force. Limitation under this Act shall nevertheless in no case take effect before the end of the year 1982, unless the claim would have been time-barred at an earlier time also under the rules that applied when the Act entered into force.
+@@ 49 § 32
+# (Repeal or amendment of other Acts.)
+From the day on which the Act begins to apply, the following amendments are made to other legislation: – – –
+@@ 50 § fik-a1
+1. This Convention lays down the conditions for when claims between a buyer and a seller which arise out of an international contract for the sale of goods, or which relate to its breach, termination or invalidity, can no longer be made because a period of time has expired. This period of time is hereinafter called «the limitation period».
+2. This Convention does not affect time limits which a party has for notifying the other party or taking measures other than the institution of legal proceedings, as a condition for acquiring or exercising his claim.
+3. In this Convention:
+a. «buyer», «seller» and «party» mean: persons who buy or sell or who agree to buy or sell goods, and successors to and assignees of their rights and obligations under the contract of sale;
+b. «creditor» means: a party who makes a claim, whether or not it concerns payment of a sum of money;
+c. «debtor» means: a party against whom a creditor makes a claim;
+d. «breach of contract» means: a party's failure to perform his obligations under the contract or any performance that is not in conformity with the contract;
+e. «proceedings» includes: court proceedings, arbitral proceedings and administrative proceedings;
+f. «person» also includes a company, association, partnership, foundation or entity under private or public law which can sue or be sued;
+g. «in writing» also includes communications by telegram or telex;
+h. «year» means: a year calculated according to the Gregorian calendar.
+@@ 51 § fik-a2
+In this Convention:
+a. a contract of sale is regarded as international if, at the time of the conclusion of the contract, the buyer and the seller have their places of business in different states;
+b. the fact that the parties have their places of business in different states shall be taken into account only if this appears from the contract or from negotiations between, or information given by, the parties at any time before or at the conclusion of the contract;
+c. if a party to a contract of sale has places of business in more than one state, the place of business shall be the one that has the closest connection with the contract and its performance, having regard to circumstances known to or taken into consideration by the parties at the conclusion of the contract;
+d. a party's place of residence shall be used as the basis if he has no place of business;
+e. regard shall be had neither to the nationality of the parties nor to the civil or commercial character of the parties or of the contract.
+@@ 52 § fik-a3
+1. This Convention applies only if, at the conclusion of the contract, the parties to an international contract of sale have their places of business in Contracting States.
+2. In so far as not otherwise provided in this Convention, it applies irrespective of the law that would otherwise be applicable under the rules of private international law.
+3. This Convention does not apply when the parties have decided by express agreement that it shall not be applied.
+@@ 53 § fik-a4
+This Convention does not apply to sales:
+a. of goods bought for personal use or for use by a family or household;
+b. by auction;
+c. by enforcement or otherwise by virtue of authority conferred by law;
+d. of shares, interests in companies, securities, negotiable instruments or money;
+e. of ships, vessels or aircraft;
+f. of electricity.
+@@ 54 § fik-a5
+This Convention does not apply to claims based on:
+a. personal injury or the death of a person;
+b. nuclear damage caused by the goods sold;
+c. a right of retention, charge or other security right in property;
+d. a judgment or decision made in proceedings;
+e. a document that is a direct basis for enforcement under the law of the place where enforcement is sought;
+f. a bill of exchange, cheque or negotiable debt instrument.
+@@ 55 § fik-a6
+1. This Convention does not apply to contracts in which the preponderant part of the seller's obligations consists in carrying out work or other services.
+2. Contracts for the supply of goods to be manufactured or produced are regarded as sales, unless the party who orders the goods is to supply a substantial part of the materials needed for such manufacture or production.
+@@ 56 § fik-a7
+In the interpretation and application of the provisions of this Convention, regard shall be had to its international character and the need to promote uniformity.
+@@ 57 § fik-a8
+The limitation period is four years.
+@@ 58 § fik-a9
+1. In so far as nothing else follows from Articles 10, 11 and 12, the limitation period runs from the day on which the claim falls due.
+2. The starting point of the limitation period is not postponed by the fact that:
+a. it is required that the party shall be notified as mentioned in Article 1 paragraph 2, or
+b. an arbitration agreement provides that no right shall arise before an arbitral award has been made.
+@@ 59 § fik-a10
+1. A claim arising from a breach of contract falls due on the day on which the breach occurs.
+2. A claim arising from a defect falls due on the day on which the goods are actually handed over to the buyer or on which an offered delivery is refused by him.
+3. A claim based on deceit or fraud committed before or at the conclusion of the contract or during the performance of the contract falls due on the day on which the fraudulent circumstance was or could reasonably have been discovered.
+@@ 60 § fik-a11
+If the seller has expressly undertaken to guarantee the goods sold for a certain period, expressed in time or indicated in another manner, the limitation period for claims arising out of such a guarantee shall run from the day on which the buyer notifies the seller of the circumstance on which the claim is based, but at the latest from the day on which the period of the guarantee expires.
+@@ 61 § fik-a12
+1. If, under the law applicable to the contract, a party is in certain circumstances entitled to declare the contract terminated or lapsed before the time fixed for performance has arrived, and he exercises this right, the limitation period for claims based on any such circumstance shall run from the day on which the declaration is made to the other party. If the contract is not declared terminated or lapsed before the time for performance has arrived, the limitation period shall run from this due date.
+2. The limitation period for claims arising out of a party's breach of a contract for delivery or payment by instalments shall, in relation to each individual instalment, begin to run from the day on which the breach in question occurs. If, under the law applicable to the contract, a party is entitled to declare the contract terminated or lapsed because of such a breach, and he exercises this right, the limitation period for all relevant instalments shall run from the day on which the declaration is made to the other party.
+@@ 62 § fik-a13
+The limitation period ceases to run when the creditor performs any act which, under the law of the place where the proceedings are instituted, has the effect that court proceedings against the debtor are regarded as brought in order to obtain performance or recognition of the creditor's claim, or that the claim is regarded as made for the said purpose in court proceedings already instituted against the debtor.
+@@ 63 § fik-a14
+1. If the parties have agreed to submit to arbitration, the limitation period ceases to run when one of the parties commences arbitral proceedings in the manner provided for in the arbitration agreement or in the law applicable to such arbitration.
+2. In the absence of such a provision, arbitral proceedings are regarded as commenced on the day on which a request for arbitration is delivered at the other party's place of residence or place of business or – if there is none – at his last known place of residence or place of business.
+@@ 64 § fik-a15
+In proceedings other than those mentioned in Articles 13 and 14, including proceedings brought on the occasion of:
+a. the debtor's death, legal incapacity or lack of capacity to enter into legal transactions,
+b. bankruptcy or any case whatsoever of insolvency concerning the whole of the debtor's assets, or
+c. the dissolution or winding up of a company, association, partnership, foundation or entity that is the debtor,
+the limitation period ceases to run when the creditor makes his claim in such proceedings in order to obtain performance or recognition of the claim, unless otherwise provided by the law applicable to the proceedings.
+@@ 65 § fik-a16
+In relation to Articles 13, 14 and 15, any act in the form of a counterclaim shall be regarded as performed on the same day as the act relating to the principal claim, provided that both the principal claim and the counterclaim arise out of the same contract or out of several contracts that form part of the same transaction.
+@@ 66 § fik-a17
+1. When a claim has been made before the expiry of the limitation period in accordance with Articles 13, 14, 15 or 16, but the proceedings are concluded without having led to a decision on the merits, the limitation period is regarded as having continued to run.
+2. If, at the conclusion of the proceedings, the limitation period has expired or has less than one year left to run, the creditor is given an additional period of one year from the day on which the proceedings were concluded.
+@@ 67 § fik-a18
+1. When proceedings have been brought against a debtor, the limitation period under this Convention shall cease to run in relation to any other party who is jointly and severally liable with the debtor, provided that the creditor notifies the party concerned in writing before the expiry of the period that proceedings have been brought.
+2. When a subsequent buyer has brought proceedings against the buyer, the limitation period under this Convention shall cease to run for the buyer's claim for recourse against the seller, provided that the buyer notifies the seller in writing before the expiry of the period that proceedings have been brought.
+3. When proceedings as mentioned in paragraph 1 or 2 of this Article have been concluded, the limitation period for the creditor's or the buyer's claim for recourse against the party jointly and severally liable or against the seller shall be regarded as not having ceased to run under the said paragraphs, but the creditor or the buyer is given an additional period of one year from the day on which the proceedings were concluded, if the limitation period at that time had expired or had less than one year left to run.
+@@ 68 § fik-a19
+When the creditor, in the state where the debtor has his place of business and before the expiry of the limitation period, performs any act other than those mentioned in Articles 13, 14, 15 and 16, and this act under the law of such state entails that a new limitation period begins to run, a new limitation period of four years runs from the day laid down by the said law.
+@@ 69 § fik-a20
+1. When the debtor, before the expiry of the limitation period, acknowledges his obligation to the creditor in writing, a new limitation period of four years runs from the day on which the obligation was acknowledged.
+2. The debtor's payment of interest or partial performance of an obligation shall have the same effect as an acknowledgement under paragraph 1 of this Article, if the payment or performance can reasonably be understood to mean that the debtor acknowledges the obligation.
+@@ 70 § fik-a21
+If the creditor, because of circumstances which are beyond his control and which he could neither avoid nor overcome, has been prevented from causing the limitation period to cease to run, the limitation period is extended so that it does not expire before one year after the day on which the impediment in question ceased.
+@@ 71 § fik-a22
+1. The limitation period or its running may not be derogated from or altered by any declaration or agreement between the parties, except as provided in paragraph 2.
+2. The debtor may at any time during the running of the limitation period extend the period by a declaration in writing to the creditor. This declaration may be renewed.
+3. The provisions of this Article do not affect the validity of a clause in the contract of sale which provides that arbitral proceedings shall be brought within a shorter limitation period than that laid down in this Convention, provided that this clause is valid under the law applicable to the contract of sale.
+@@ 72 § fik-a23
+Notwithstanding the other provisions of this Convention, the limitation period in any event expires at the latest 10 years from the day on which it began to run under Articles 9, 10, 11 and 12 of this Convention.
+@@ 73 § fik-a24
+The fact that the limitation period has expired shall be taken into account only if it is invoked by a party to the proceedings.
+@@ 74 § fik-a25
+1. Unless otherwise provided by the provisions of paragraph 2 of this Article and of Article 24, no claim shall be recognised or enforced in any proceedings brought after the expiry of the limitation period.
+2. Even if the limitation period has expired, a party may rely on his claim as a defence or for set-off against a claim from the other party, but in the latter case only provided that:
+a. both claims arise out of the same contract or out of several contracts that form part of the same transaction; or
+b. the claims could have been set off at any time before the expiry of the limitation period.
+@@ 75 § fik-a26
+If the debtor performs his obligation after the expiry of the limitation period, he shall not for that reason be entitled to claim restitution (repayment or return), even if at the time of performance he was unaware that the limitation period had expired.
+@@ 76 § fik-a27
+The expiry of the limitation period for the principal claim has the same effect on an obligation to pay interest on the claim.
+@@ 77 § fik-a28
+1. The limitation period is calculated so that it expires at the end of the day whose date corresponds to the day on which the period began to run. If there is no such corresponding day, the period expires at the end of the last day of the last month of the period.
+2. The limitation period is calculated according to the date at the place where the proceedings are brought.
+@@ 78 § fik-a29
+If the last day of the limitation period falls on an official public holiday or a day off treated as equal to it (dies non juridicus) which precludes the legal step in question in the jurisdiction where the creditor brings proceedings or makes a claim as provided for in Articles 13, 14 or 15, the limitation period is extended so that it does not expire until the end of the next following day on which such proceedings can be brought or such a claim can be made in the said jurisdiction.
+@@ 79 § fik-a30
+The acts and circumstances mentioned in Articles 13 to 19 which have taken place in one Contracting State shall, for the purposes of this Convention, have the same effect in another Contracting State, provided that the creditor has done everything that can reasonably be required of him to ensure that the debtor is informed of the matter as soon as possible.
+@@ 80 § fik-a31
+1. If a Contracting State comprises two or more territories which under its constitution have different systems of law as regards the matters dealt with in this Convention, the state may, at the time of signature, ratification or accession, declare that the Convention shall extend to all its territories or only to one or more of them, and may at any time amend its declaration by making a new declaration.
+2. The Secretary-General of the United Nations shall be notified of these declarations, which shall expressly state the territories to which the Convention extends.
+3. If a Contracting State as mentioned in paragraph 1 of this Article makes no declaration at the time of signature, ratification or accession, the Convention shall apply to all the territories of the state.
+@@ 81 § fik-a32
+When this Convention refers to the law of a state with different systems of law, the reference shall be understood as being to the law of the system of law concerned.
+@@ 82 § fik-a33
+Each Contracting State shall apply the provisions of this Convention to contracts concluded on or after the day on which the Convention enters into force.
+@@ 83 § fik-a34
+Two or more Contracting States may at any time declare that contracts of sale between sellers who have a place of business in one of these states and buyers who have a place of business in another of the states shall not be governed by this Convention, because they apply the same or closely related legal rules to matters governed by the Convention.
+@@ 84 § fik-a35
+A Contracting State may, when depositing its instrument of ratification or accession, declare that it will not apply the provisions of this Convention to actions concerning the invalidity of the contract.
+@@ 85 § fik-a36
+Any state may, when depositing its instrument of ratification or accession, declare that it shall not be bound to apply the provisions of Article 24 of the Convention.
+@@ 86 § fik-a37
+This Convention shall not derogate from conventions which have been or may be entered into and which contain provisions on matters dealt with in this Convention, provided that the seller and the buyer have their places of business in states that are parties to such other convention.
+@@ 87 § fik-a38
+1. A Contracting State that is a party to an existing convention on the international sale of goods may, when depositing its instrument of ratification or accession, declare that it will apply the present Convention exclusively to international contracts of sale as defined in the said other convention.
+2. The effect of such a declaration shall cease on the first day of the month next following the expiry of 12 months after a new convention on the international sale of goods adopted under the auspices of the United Nations has entered into force.
+@@ 88 § fik-a39
+No reservation is permitted other than those that may be made pursuant to Articles 34, 35, 36 and 38.
+@@ 89 § fik-a40
+1. Declarations made under this Convention are addressed to the Secretary-General of the United Nations and take effect at the same time as the Convention enters into force for the state concerned, except declarations made thereafter. The latter declarations take effect from the first day of the month next following the expiry of 6 months after they have been received by the Secretary-General of the United Nations.
+2. Any state that has made a declaration under this Convention may at any time withdraw the declaration by giving notice to the Secretary-General of the United Nations. Such withdrawal takes effect from the first day of the month next following the expiry of 6 months after the notice has been received by the Secretary-General of the United Nations. If a declaration has been made under Article 34 of the Convention, the withdrawal also entails that any corresponding reciprocal declaration made by another state under the same Article becomes inoperative from the day on which the withdrawal takes effect.
+@@ 90 § fik-a41
+This Convention is open until 31 December 1975 for signature by all states at the Headquarters of the United Nations.
+@@ 91 § fik-a42
+This Convention shall be ratified. The instruments of ratification are deposited with the Secretary-General of the United Nations.
+@@ 92 § fik-a43
+This Convention shall be open for accession by any state. The instruments of accession are deposited with the Secretary-General of the United Nations.
+@@ 93 § fik-a44
+1. This Convention enters into force on the first day of the month next following the expiry of 6 months after the tenth instrument of ratification or accession has been deposited.
+2. For each state that ratifies or accedes to this Convention after the tenth instrument of ratification or accession has been deposited, the Convention enters into force on the first day of the month next following the expiry of 6 months after the state concerned has deposited its instrument of ratification or accession.
+@@ 94 § fik-a45
+1. Any Contracting State may denounce this Convention by notifying the Secretary-General of the United Nations thereof.
+2. The denunciation takes effect from the first day of the month next following the expiry of 12 months after the notice has been received by the Secretary-General of the United Nations.
+@@ 95 § fik-a46
+The original of this Convention, of which the Chinese, English, French, Russian and Spanish texts are all equally authentic, shall be deposited with the Secretary-General of the United Nations.

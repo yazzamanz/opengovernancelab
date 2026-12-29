@@ -1,0 +1,380 @@
+@@ 0 heading
+Chapter I. Scope etc.
+@@ 1 heading
+Chapter X. Dispute resolution
+@@ 2 heading
+Chapter XI. Amendments to other Acts. Commencement
+@@ 3 heading
+Chapter II. The contractor's performance
+@@ 4 heading
+Chapter III. Delay on the part of the contractor
+@@ 5 heading
+Chapter IV. Defects in the contractor's performance
+@@ 6 heading
+Chapter V. The consumer's performance
+@@ 7 heading
+Chapter VI. Cancellation
+@@ 8 heading
+Chapter VII. Delay on the part of the consumer
+@@ 9 heading
+Chapter VIII. Prolonged interruption
+@@ 10 heading
+Chapter IX. Liability of consultants for compensation
+@@ 11 § 1
+# Scope
+This Act applies to agreements between a contractor and a consumer on the construction of a new owner-occupied home. This comprises
+a. an agreement on the construction of a building for residential purposes and an agreement on work that is carried out directly as part of such construction, and
+b. an agreement on a right to real property with a new owner-occupied home when work for which the contractor is responsible has not yet been completed at the time of the agreement. An agreement on the resale of such a right shall be regarded as equivalent to this.
+Chapter IX applies to agreements between a consultant and a consumer on the planning of the construction of a building for residential purposes or the planning of work that is carried out directly as part of such construction.
+In this Act, construction of a new owner-occupied home also comprises construction of a holiday home. A condominium unit is regarded as an owner-occupied home. Complete conversion shall be regarded as equivalent to construction.
+@@ 12 § 1a
+# Homes in housing cooperatives
+The rules on a right to real property with an owner-occupied home, cf. § 1 first paragraph letter b, apply correspondingly to an agreement between a consumer and a cooperative building association or other professional party on a right to a home that is linked to or is to be linked to a share in a housing cooperative, if work covered by the agreement has not been completed at the time of the agreement. Transfer of or subscription for a share in the housing cooperative shall be regarded as transfer of title if the housing cooperative holds title to the property.
+The agreement shall state the cash consideration, the share of the joint debt of the housing cooperative and the total sum of these amounts.
+The housing cooperative may assert claims relating to common areas or to joint rights or obligations otherwise.
+@@ 13 § 1b
+# Condominiums
+The board of a condominium may assert claims relating to common areas under the rules in the Condominium Act § 60 first paragraph third sentence.
+@@ 14 § 2
+# The parties
+A natural person who is not mainly acting as part of business activity is regarded as a consumer.
+This Act applies only if the contractor has entered into the agreement as part of business activity, including cases where organisations or public bodies, in return for payment, are responsible for performance that is part of the construction of a new owner-occupied home.
+@@ 15 § 3
+# The agreement
+Terms that are less favourable to the consumer than what follows from the provisions of this Act may not be agreed or invoked.
+The parties may require that the agreement be drawn up in writing.
+@@ 16 § 4
+# Relationship to other legislation
+The provisions of this Act apply only in so far as nothing else follows from the Act of 13 May 1988 no. 27 on sale of goods.
+An agreement on a right to real property that is not covered by § 1 first paragraph letter b is governed by the Act of 3 July 1992 no. 93 on the sale of real property or the Act of 20 December 1996 no. 106 on ground leases, unless otherwise provided by this Act.
+@@ 17 § 5
+# The risk for sending of notice
+If a party gives notice in accordance with this Act and sends it in a proper manner, and nothing else is apparent, the sender may invoke that the notice was given in time even if it is delayed or in some other way does not arrive as it should.
+@@ 18 § 6
+# Liability for compensation
+The provisions on the liability of the contractor and the consultant for compensation do not apply to loss resulting from personal injury or to loss in business activity. For such loss, and for loss that does not result from a breach of contract, the general rules on compensation apply.
+A contractor may not disclaim liability for loss outside business activity which the consumer suffers because of damage to property.
+@@ 19 § 6a
+# Use of electronic communication
+Requirements in this Act that an agreement or notice etc. shall be in writing do not prevent the use of electronic communication if the consumer has expressly accepted this.
+@@ 20 § 7
+# Performance and materials
+The contractor shall carry out the work in a professionally sound manner and otherwise safeguard the consumer's interests and environmental considerations with due care. In so far as the circumstances give reason to do so, the contractor shall consult with or give guidance to the consumer.
+The contractor shall supply the materials that are needed, unless otherwise provided by the agreement or the circumstances. The materials shall be of ordinary good quality unless another quality has been agreed.
+@@ 21 § 8
+# Duty to advise against
+If the contractor, on the basis of its professional knowledge, must see that it is not in the consumer's interest to have the work carried out under the agreement, the contractor shall say so. The work shall be stopped until the contractor has been able to consult with the consumer, if this must be assumed to benefit the consumer.
+If the contractor has not informed the consumer or has not stopped the work in accordance with the first paragraph, the contractor's claim for consideration shall not be greater than it would probably have been if the contractor had fulfilled the duty under the first paragraph. The contractor may nevertheless have costs beyond this covered in so far as this is reasonable, provided that the total consideration does not become greater than the value that the work carried out has for the consumer.
+@@ 22 § 9
+# Changes and additional work
+The consumer may require changes to the work and order the contractor to carry out additional work that is connected with the performance agreed, and that does not differ substantially in scope or character from that performance.
+The consumer may nevertheless not require changes or additional work if this would lead to inconvenience for the contractor that is not in proportion to the consumer's interest in requiring the change or the additional work.
+It may be agreed in advance that the consumer may not require changes or additional work that will alter the consideration by 15 per cent or more.
+The contractor may require that orders for changes or additional work be made in writing.
+Provisions on the consideration in connection with changes or additional work are set out in § 42.
+@@ 23 § 10
+# Time of performance
+The contractor shall comply with time limits that have been agreed for handover, for completion of the work or parts of it and for transfer of title.
+The contractor shall, in consultation with the consumer, plan the progress of the work so that reasonable account is taken of contributions from the consumer and of other tasks that are to be carried out in connection with the work.
+If time limits as mentioned in the first paragraph have not been agreed, the contractor shall start the work as soon as possible after the consumer has given notice of this. The work shall then be carried out with reasonable progress and without unnecessary interruption.
+@@ 24 § 11
+# Extension of time
+The contractor may require an extension of agreed time limits if
+a. the consumer requires changes or additional work that delays the work,
+b. the work is delayed because the consumer or someone for whom the consumer is responsible does not contribute in accordance with the agreement, or the work is delayed because of other circumstances for which the consumer is responsible, or
+c. the work is delayed because of an impediment beyond the contractor's control, and it is not reasonable to expect that the contractor could have taken the impediment into account at the time of the agreement, or that the contractor should avoid or overcome the consequences of the impediment.
+If the work is delayed because of a subcontractor who, by agreement with the contractor, is to carry out the work or parts of it, the contractor is entitled to an extension of time if the subcontractor would have been entitled to an extension of time under the first paragraph.
+The extension of time under the first paragraph shall correspond to the delay that the circumstances mentioned have caused, with an addition for necessary interruption of the work, and with an addition or deduction for disadvantages or advantages the contractor has had because the work must be postponed to another season.
+The contractor is entitled to an extension of time under the first paragraph only if notice of the claim has been given to the consumer without undue delay after the contractor became aware of the circumstance that gives a right to an extension.
+@@ 25 § 12
+# Guarantee for fulfilment of the agreement
+The contractor shall provide a guarantee for the fulfilment of the agreement. Such a duty nevertheless does not apply if, at the time of the agreement, it can be expected that the consideration will not exceed two times the National Insurance basic amount.
+The contractor shall provide the guarantee immediately after the agreement is entered into. If the agreement contains a reservation concerning the opening of a construction loan, the sale of a certain number of homes or permission to commence work, it is nevertheless sufficient that the contractor provides the guarantee immediately after the reservations cease to apply. The same applies to a reservation with corresponding effect on the part of the consumer. The contractor shall in all cases provide the guarantee before the construction work begins.
+The guarantee shall apply until five years after the handover and cover a sum corresponding to at least ten per cent of the consideration. For claims that are asserted at a later time than in connection with the handover, the guarantee sum may nevertheless be five per cent of the consideration.
+For agreements that comprise a right to land (§ 1 first paragraph letter b), the guarantee shall apply until five years after the handover and cover a sum corresponding to at least five per cent of the consideration. For claims that are asserted before the handover, the guarantee sum may nevertheless be three per cent of the consideration. In addition, § 47 second and third paragraphs on a guarantee for advance payment apply.
+In the case of agreements on a right to a home that is linked to or is to be linked to a share in a housing cooperative, cf. § 1 a, the guarantee sum in the second and third paragraphs shall be calculated on the basis of the total sum of the cash consideration and the share of the joint debt of the housing cooperative.
+The guarantor may not make a reservation limiting the liability because of failure to pay premiums or other breach on the part of the contractor. No time limit may be set for notice to the guarantor of claims that have been asserted in time against the contractor. If the consumer has replied to an enquiry from the guarantor about which claims have been asserted within the time limits, the liability applies only to claims that are mentioned in the reply from the consumer.
+The guarantee may also be invoked by the consumer's successors in title. The guarantor may not make reservations limiting this right.
+The guarantee shall be given in the form of a guarantee under which the guarantor is liable as for its own debt, or equivalent, from a financial undertaking that is entitled to offer such a service in Norway. The deposit of a sum of money in a financial undertaking as mentioned in the first sentence on corresponding terms shall be regarded as equivalent to a guarantee.
+Until it is documented that there is a guarantee in accordance with this section, the consumer is entitled to withhold all consideration.
+@@ 26 § 13
+# Special requirements for the contractor's performance under certain agreements
+The requirements for the contractor's performance that follow from this section apply to agreements on a right to real property with a new owner-occupied home (§ 1 first paragraph letter b), and otherwise when the contractor is responsible for the main part of both the planning and the construction of the home.
+If parts of the property or fixed installations that are needed to take the home into ordinary use are not included in what the contractor is to provide, these parts or installations shall be mentioned specifically in the contract document or in an annex. If this has not been done, such parts and installations shall be regarded as included in what the contractor is to provide, with the exception of parts and installations that the consumer must have understood were not included.
+Unless otherwise agreed, the contractor shall ensure access to the building site, storage space, site electricity, heating and snow clearing during the construction period, removal of remnants and waste and similar measures that are needed for the completion of the work.
+Unless otherwise agreed, the contractor shall keep work on the consumer's property insured until the handover. The insurance agreement shall also cover materials that have been brought to the property. The consumer's rights as a co-insured party under the Act of 16 June 1989 no. 69 on insurance contracts § 7-1 second paragraph may not be derogated from in the insurance agreement. Until it is documented that there is insurance in accordance with these provisions, the consumer is entitled to withhold all consideration.
+@@ 27 § 14
+# Handover
+Handover takes place by a handover meeting.
+If the work has been completed and the consumer has moved into the home, the performance has been taken over even if no handover meeting has been held.
+On handover
+a. the risk for the performance passes from the contractor to the consumer, cf. § 45,
+b. the time limits for giving notice of defects begin to run, cf. § 30,
+c. any liquidated damages for delay cease to accrue, cf. § 18,
+d. the contractor becomes entitled to final settlement, cf. § 46.
+@@ 28 § 15
+# Handover meeting
+After the contractor has notified the consumer of when the work will be completed, each of the parties may, with at least seven days' notice, call a handover meeting with inspection of the contractor's performance.
+If one party fails to attend the handover meeting without valid reason, the other party may carry out the handover meeting alone. If it is the consumer who fails to attend after being called by the contractor, this nevertheless applies only if the written notice of the meeting has drawn attention to
+a. the provision in the first sentence of this paragraph,
+b. the provisions in § 30 second paragraph that defects which the consumer should have discovered at the handover meeting must be invoked as soon as possible, and
+c. that handover has the effects otherwise mentioned in § 14 third paragraph.
+The consumer may refuse to take over the performance if there is a defect that gives reasonable grounds for the refusal.
+At the handover meeting a record should be kept, of which both parties receive a signed copy.
+@@ 29 § 16
+# Later inspection
+Each of the parties may require that an inspection of the contractor's performance be held when about one year has passed after the handover.
+If an inspection required by the contractor is not carried out because the consumer fails to contribute, the provisions in § 30 third paragraph nevertheless apply, if the consumer's attention has been specifically drawn to this in a written notice in advance.
+@@ 30 § 17
+# Delay
+The performance is delayed if handover cannot take place by the time the consumer is entitled to require under §§ 10 and 11. The same applies if the work or parts of the work have not been completed or transfer of title does not take place by the times the consumer is entitled to require.
+If the performance is delayed, the consumer may
+a. claim liquidated damages under § 18,
+b. terminate the agreement under § 20,
+c. claim compensation under § 19 or § 22,
+d. withhold consideration under § 24.
+If the contractor does not fulfil other obligations under the agreement in time, the provisions on delay apply correspondingly as far as appropriate, but not the provisions on liquidated damages.
+@@ 31 § 18
+# Liquidated damages
+If handover cannot take place by the time the consumer is entitled to require under §§ 10 and 11, the consumer may claim liquidated damages for each day the delay lasts.
+Unless higher damages have been agreed, the liquidated damages per day shall be 1 per mille of the total consideration the contractor is to have. If the agreement comprises ownership of the land, the lowest rate shall nevertheless be 0.75 per mille. The liquidated damages per day shall in no case be less than one half per cent of the National Insurance basic amount at the time the delay arose. Liquidated damages may not be claimed for more than 100 days.
+The consumer may claim liquidated damages irrespective of financial loss.
+@@ 32 § 19
+# Compensation
+The consumer may claim compensation for loss exceeding the liquidated damages only if the loss is due to the contractor, or someone for whom the contractor is responsible, having acted with gross negligence or otherwise contrary to honour and good faith.
+In periods when liquidated damages do not accrue, the consumer may claim compensation
+a. for loss resulting from the work or parts of the work not being completed by the time the consumer may require,
+b. for loss resulting from transfer of title not taking place by the time the consumer may require.
+The compensation shall cover financial loss in so far as the contractor could reasonably have foreseen the loss as a consequence of the delay. If the consumer fails to limit the loss through reasonable measures, the compensation is reduced correspondingly.
+Compensation in cases of termination is governed by § 22.
+@@ 33 § 20
+# Termination
+The consumer may terminate the agreement if the delay constitutes a material breach of contract. The consumer may also terminate the agreement if it is clear that a delay as mentioned in the first sentence will arise. The consumer may terminate the agreement only if notice of the claim for termination has been given to the contractor before handover.
+If the agreement with the contractor is terminated because the contractor's performance is delayed, the consumer may also terminate an agreement on a right to the land that has been entered into with someone other than the contractor if
+a. planning and construction of the home is a condition of the agreement on the right to the land, and
+b. the agreement with the contractor comprises the main part of both the planning and the construction of the home.
+In such cases the consumer may also terminate the agreement with the contractor if the agreement on the right to the land is terminated because of delay. If both agreements are terminated, the settlement on termination shall take place under § 21 third paragraph.
+@@ 34 § 21
+# Effects of termination
+If the agreement is terminated, the contractor is entitled to consideration for what has been carried out in accordance with the agreement. The consideration shall be determined on the basis of the prices agreed or, if this is not possible, under the provisions in § 41 second paragraph.
+After termination the contractor shall to a reasonable extent secure work carried out and materials and equipment that are on the building site. The consumer is entitled to make use of equipment and materials that are on the building site and that are needed for the completion of the work. Reasonable consideration shall be paid for that use.
+In the case of agreements on a right to real property with a new owner-occupied home (§ 1 first paragraph letter b), the consumer may require that the settlement on termination, instead of under the first and second paragraphs, shall take place by each party's obligation to perform ceasing to apply. If the agreement has been fulfilled in whole or in part, each party is entitled to have returned what has been provided. The contractor may claim consideration for a reduction in value for which the consumer is responsible. A party may nevertheless withhold what has been received until the other party gives up what that party has received. The same applies when the party is entitled to compensation or interest and adequate security for the claim is not provided.
+If the termination leads to a home that has been taken over having to be returned to the contractor, the consumer shall exercise such proper supervision of the home as is reasonable in the circumstances. The consumer may claim to have necessary costs of the supervision covered.
+@@ 35 § 22
+# Compensation on termination
+On termination the consumer may claim to have necessary additional costs covered that result from others having to complete the work. In addition, the consumer may claim compensation for other financial loss that the delay causes, in so far as the contractor could reasonably have foreseen the loss as a consequence of the delay. If the consumer fails to limit the loss through reasonable measures, the compensation is reduced correspondingly.
+The consumer may not claim liquidated damages for the time after the termination, and liquidated damages accrued are deducted from compensation under the first paragraph second sentence.
+@@ 36 § 23
+# Reduction of liability
+Liquidated damages or compensation may be reduced if they will have an unreasonable effect for the contractor in view of the scope of the work, the size of the loss and the circumstances otherwise.
+@@ 37 § 24
+# The consumer's right to withhold consideration
+If the consumer has a claim as a result of the delay, the consumer may withhold as much of the consideration as is necessary to ensure that the claim is covered.
+@@ 38 § 25
+# Defects
+There is a defect if the result is not in accordance with the requirements that follow from the agreement or from the provisions in §§ 7, 9 and 13. There is nevertheless no defect if the deviation is due to circumstances on the part of the consumer.
+There is also a defect if the result is not in accordance with public law requirements laid down in an Act or pursuant to an Act. This nevertheless does not apply if the circumstances show that the consumer in that respect did not rely on the contractor's expertise and assessment, or did not have reasonable grounds to do so.
+@@ 39 § 26
+# Lack of information
+There is also a defect if the consumer, before the agreement was entered into, was not given information about the work, the materials or the property which the contractor knew or must have known of, and which the consumer had reason to expect to receive. This nevertheless applies only if it can be assumed that the fact that the information was not given had an effect on the agreement.
+@@ 40 § 27
+# Incorrect information
+There is also a defect if the result does not correspond to information about characteristics or use that was given in connection with the conclusion of the agreement or in marketing
+a. by the contractor or on behalf of the contractor, or
+b. by someone else in the capacity of, or on behalf of, a supplier of materials or an earlier link in the chain of sale.
+The first paragraph nevertheless applies only if it can be assumed that the information had an effect on the agreement, and the information was not corrected in time in a clear manner.
+@@ 41 § 28
+# Time of the assessment of defects
+Whether or not the contractor's performance has a defect shall be decided on the basis of the circumstances at the time of handover, even if the defect only becomes apparent later.
+The contractor is also responsible for faults that arise later, if the cause of the fault is a breach of contract by the contractor. The same applies if the contractor, by guarantee or in another way, has assumed responsibility for characteristics or other aspects of the performance until a later time.
+@@ 42 § 29
+# The consumer's claims as a result of a defect
+If there is a defect, the consumer may
+a. withhold consideration under § 31,
+b. require the defect to be remedied under § 32, claim a price reduction under § 33 or terminate under § 34,
+c. claim compensation under § 35.
+For other faults in the contractor's fulfilment, the provisions on defects apply as far as appropriate.
+@@ 43 § 30
+# Notice of defects
+The consumer loses the right to invoke a defect if notice has not been given to the contractor that the defect is being invoked within a reasonable time after the consumer discovered or should have discovered the defect. A defect may not be invoked later than five years after the handover. The contractor may nevertheless have undertaken to be responsible for defects for a longer time.
+If the consumer wishes to invoke defects that were or should have been discovered at the handover, this must be done as soon as possible if the handover takes place by a handover meeting.
+When a later inspection is held under § 16, the consumer must invoke defects that were or should have been discovered as soon as possible.
+The contractor may not invoke that notice of defects has been given too late under this section if the defect is due to the contractor, or someone for whom the contractor is responsible, having acted with gross negligence or otherwise contrary to honour and good faith.
+The right to invoke a defect may also be lost under the rules on limitation in the Limitation Act.
+@@ 44 § 31
+# The consumer's right to withhold consideration
+If the consumer has a claim as a result of the defect, the consumer may withhold as much of the consideration as is necessary to ensure that the claim is covered.
+@@ 45 § 32
+# Remedying of defects and damage
+The consumer may require the contractor to remedy a defect unless the remedying will lead to costs or inconvenience that are not in reasonable proportion to what the consumer achieves. Damage that the defect has caused to work or property covered by the agreement between the consumer and the contractor shall also be remedied if the damage is a proximate and foreseeable consequence of the defect.
+If the consumer wishes to invoke a defect, the contractor is entitled to remedy the defect if the remedying can take place without substantial inconvenience for the consumer, and the consumer does not otherwise have particular reason to oppose remedying.
+Remedying shall take place within a reasonable time after the consumer has invoked the defect and has made it possible for the contractor to remedy it. If there is to be an inspection under § 16, remedying may be postponed until after the inspection if this is not inconvenient for the consumer.
+Remedying takes place at the contractor's expense. The contractor shall bear costs of access, costs of establishing the defect and other costs that are a direct and necessary consequence of the remedying. The contractor may nevertheless claim a price supplement for work and materials that are not included in the price, and that would have been necessary even if the performance had been free of defects from the outset.
+@@ 46 § 33
+# Price reduction
+If a defect is not remedied in accordance with § 32, the consumer may claim a price reduction. This nevertheless does not apply if the consumer refuses remedying that the contractor is entitled to carry out under § 32 second paragraph.
+The price reduction shall be equal to the consumer's costs of having the defect remedied, apart from such costs as are mentioned in § 32 fourth paragraph third sentence. If the costs are unreasonably high in relation to the significance of the defect for the consumer, the price reduction shall be equal to the reduction in value that the defect causes. The price reduction shall nevertheless at least correspond to what the contractor has saved by not delivering performance free of defects.
+@@ 47 § 34
+# Termination
+The consumer may terminate the agreement if the defect constitutes a material breach of contract. The consumer may also terminate the agreement before the time of handover if it is clear that the performance will have such a defect as mentioned in the first sentence.
+§ 21 applies correspondingly to the effects of termination.
+If the agreement with the contractor is terminated because of a defect in the contractor's performance, the consumer may also terminate an agreement on a right to the land that has been entered into with someone other than the contractor if
+a. planning and construction of the home is a condition of the agreement on the right to the land, and
+b. the agreement with the contractor comprises the main part of both the planning and the construction of the home.
+In such cases the consumer may also terminate the agreement with the contractor if the agreement on the right to the land is terminated because of a defect. If both agreements are terminated, the settlement on termination shall take place under § 21 third paragraph.
+@@ 48 § 35
+# Compensation for defects
+The consumer may claim compensation for financial loss that is due to a defect, and that is not covered by a price reduction under § 33, without there being fault on the part of the contractor. This nevertheless does not apply in so far as the contractor proves that the defect arose because of an impediment beyond the contractor's control, and it is not reasonable to expect that the contractor could have taken the impediment into account at the time of the agreement, or that the contractor could have overcome or avoided the consequences of the impediment.
+If the cause of the defect lies with a subcontractor who, by agreement with the contractor, is to carry out the work or parts of it, the contractor is free of liability only if the subcontractor would also be free of liability under the provisions in the first paragraph.
+The consumer may also claim compensation for damage to things that are not closely and directly connected with the contractor's performance. However, this liability for compensation ceases to apply if the contractor proves that the loss is not due to fault or neglect on the part of the contractor.
+@@ 49 § 36
+# Extent of the liability
+The compensation shall correspond to the financial loss the consumer has had (outlays, price difference, lost earnings from work, damage to property etc.). This nevertheless applies only to loss that could reasonably have been foreseen as a possible consequence of the defect.
+If the consumer fails to limit the loss through reasonable measures, the consumer must bear the corresponding part of the loss.
+The liability may be reduced if it will have an unreasonable effect for the contractor. In the assessment, weight is given to the size of the loss compared with loss that ordinarily arises in similar cases, and the circumstances otherwise.
+@@ 50 § 37
+# Claims against earlier links in the chain
+The consumer may assert a claim as a result of a defect against an earlier contracting party that has entered into the agreement as part of business activity, to the same extent as the defect may be invoked by the contractor or another contracting party.
+An agreement restricting the claim that the contractor or another contracting party has may not be invoked against the consumer to a greater extent than could have been agreed between the consumer and the contractor.
+In the case of claims against an earlier contracting party, the provisions on notice of defects in § 30 apply correspondingly to the relationship between the consumer and the earlier contracting party.
+To the extent that the consumer asserts claims against the contractor that could also have been asserted against an earlier contracting party, the time limit for notice of defects in § 30 first paragraph second sentence applies to further claims for defects from the contractor against the earlier contracting party, unless otherwise provided by the agreement between the contractor and the earlier contracting party. This provision applies correspondingly to further claims between earlier contracting parties that result from the consumer having asserted claims for defects.
+@@ 51 § 38
+# Liability of third parties for information
+A person who does not have liability for defects under § 37 is liable to the consumer under the rules in § 35 if the person concerned has given such information about the performance as § 27 mentions, on behalf of the contractor or in the capacity of, or on behalf of, an earlier link in the supply chain.
+For claims as mentioned in the first paragraph, the provisions on notice of defects in § 30 apply correspondingly.
+@@ 52 § 39
+# Defects in title
+If a third party has a right of ownership, a charge or another right in what the contractor is to provide, the provisions on defects apply correspondingly, unless the consumer is to take over the encumbrance under the agreement. The consumer may nevertheless not require remedying under § 32.
+The consumer may nevertheless always claim compensation for loss resulting from the fact that what the contractor is to provide belonged to someone other than the contractor when the agreement was entered into, if the consumer neither knew nor should have known of this.
+If a third party claims to have a right in what the contractor is to provide, and this is disputed by the contractor, the provisions in the first and second paragraphs apply correspondingly when the claim is not clearly unfounded.
+@@ 53 § 40
+# Public law restrictions on the right of disposal
+For agreements that comprise a right to land (§ 1 first paragraph letter b), the provisions on defects apply correspondingly in relation to public law restrictions on the right of disposal or public law burdens on the property.
+@@ 54 § 41
+# Determination of the consideration
+The consumer shall pay the consideration that has been agreed.
+To the extent that it has not been agreed what consideration the contractor is entitled to, the consumer shall pay consideration that covers necessary costs and a reasonable mark-up.
+If the contractor has given a price estimate, the consideration shall not exceed the stated sum substantially, and by no more than 15 per cent. This provision nevertheless does not apply if another limit for the consideration has been expressly agreed, nor to the extent that the contractor is entitled to additional consideration under §§ 42 or 43.
+It is the contractor that must prove an assertion that the consideration was stated as a price estimate or as non-binding price information.
+The consideration shall be regarded as stated with value added tax included, unless the consumer must have known that the tax was not included.
+The contractor is not entitled to a supplement for price increases unless this has been agreed in writing.
+@@ 55 § 42
+# Adjustment for changes and additional work
+The parties may require adjustment of the consideration as a result of changes and additional work to the extent that this follows from the original agreement or is laid down in a separate written agreement on the changes or the additional work.
+Otherwise, adjustment of agreed consideration may be required only
+a. if a claim for a supplement or deduction was put forward in connection with the requirement for changes or additional work, or
+b. to the extent that the other party must have understood that the changes or the additional work would lead to such a claim.
+Adjustment of the consideration under the second paragraph shall take place on the basis of the necessary increase in costs or the achievable saving for the contractor, with a corresponding change in the contractor's mark-up.
+@@ 56 § 43
+# Additional consideration in other cases
+The contractor may claim additional consideration for necessary costs that are due to circumstances on the part of the consumer, with a corresponding change in the contractor's mark-up. The contractor may nevertheless not claim additional consideration because of a lack of contribution if the consumer is entitled to an extension of time under § 51.
+@@ 57 § 44
+# Consideration for preparation etc.
+For studies, drawings, preparation of price quotations and similar preparation before the performance has been ordered, the consumer shall pay consideration only if this was stated or a reservation concerning it was made in advance.
+@@ 58 § 45
+# The risk for the performance
+The consumer shall not pay for work or materials that are damaged or lost through an event before the handover that is not due to circumstances on the part of the consumer. The contractor also bears the risk for materials that the consumer has procured, if they have been handed over to the contractor.
+@@ 59 § 46
+# Time of payment
+If the time of payment has not been agreed, the consumer shall pay when the contractor requires it after handover. In the case of agreements that comprise a right to land (§ 1 first paragraph letter b), the contractor may only require payment in return for transfer of title.
+It may be agreed that the consumer shall provide a guarantee or give security in another way for correct payment. If security is not given in accordance with the agreement, this shall be regarded as equivalent to non-payment.
+@@ 60 § 47
+# Advance payment
+An agreement that the consumer shall pay instalments or an advance on the contractor's consideration applies only in so far as
+a. the value of work that has been carried out on the property, together with materials that have been brought to the property, at least corresponds to what has been paid at any given time,
+b. there is no vendor's charge or other encumbrance on materials that have been built in or brought to the property and that are to be paid for by the instalment, and
+c. at least one tenth of the consideration is not to be paid before the handover.
+In the case of agreements that comprise a right to land (§ 1 first paragraph letter b), advance payment under the first paragraph may be agreed only if the payment is to take place after title to the property has been transferred to the consumer without encumbrances other than those the consumer is to take over, or a guarantee as mentioned in the third paragraph has been provided.
+Even if the conditions in the first paragraph letters a and b are not met, it may be agreed that the consumer shall pay instalments in return for a guarantee, under which the guarantor is liable as for its own debt, from a financial institution that is entitled to offer such a service in Norway. § 12 sixth and seventh paragraphs apply correspondingly.
+@@ 61 § 48
+# Invoice, final settlement and fees
+The consumer may make it a condition for payment of instalments and final settlement that the contractor presents an invoice that can be checked. Supplements for price increases, adjustment of the consideration under § 42 and supplements under § 43 shall be shown separately.
+If the consumer has received an invoice for final settlement, the contractor may not later require correction of the final settlement. This nevertheless does not apply if a specific reservation has been made or the consumer must have understood that there was an error in the invoice.
+An invoice for final settlement without reservation is binding on the consumer if no objection has been raised at the latest one month after the invoice was received. This nevertheless does not apply if lower consideration follows from the agreement, or if the claim is unreasonable.
+The contractor may not charge a booking fee, order fee, handling fee, fee for writing an invoice or the like in addition to the consideration.
+@@ 62 § 49
+# Deposit of disputed consideration
+If it has been agreed that the final settlement shall be paid before handover or before transfer of title, and some of the consideration is disputed, the payment shall nevertheless be regarded as having taken place if the disputed part has been deposited under the provisions in the second and third paragraphs and the rest has been paid.
+Deposit shall take place by paying the sum of money into an account in a financial institution that is entitled to offer such a service in Norway. It shall be possible for the money, including interest, to be disposed of only by the consumer and the contractor jointly. The financial institution shall nevertheless pay out from the account in accordance with a legally binding judgment or other decision that has the effect of a legally binding judgment.
+If a condition has been set for the deposit of a larger sum than the contractor is entitled to, the consumer may claim interest and compensation for loss of interest under the Act of 17 December 1976 no. 100 on late payment etc. from the time of deposit for the excess part. Interest income on the corresponding part of the deposited sum shall be deducted from the claim. The consumer's duty to pay interest and compensation for loss of interest is governed by § 59.
+@@ 63 § 50
+# The consumer's contribution
+If the consumer or someone for whom the consumer is responsible is to deliver drawings, procure materials or contribute in another way, the contribution shall be made at the time agreed, and otherwise at such a time that reasonable account is taken of the performance of the contractor's work.
+@@ 64 § 51
+# Extension of time
+The consumer may require an extension of time limits for payment and contribution if
+a. the payment or the contribution is delayed because of the contractor's circumstances, or
+b. the payment or the contribution is delayed because of an impediment beyond the consumer's control, and it is not reasonable to expect that the consumer could have taken the impediment into account at the time of the agreement, or that the consumer should avoid or overcome the consequences of the impediment.
+If the payment or the contribution is delayed because of a third party for whom the consumer is responsible, the consumer is entitled to an extension of time if the third party would have been entitled to an extension of time under the second paragraph.
+@@ 65 § 52
+# Cancellation
+The consumer may cancel the performance or parts of it before handover.
+For work that has been carried out before the cancellation, the contractor may claim consideration. The consideration shall be determined on the basis of the prices agreed or, if this is not possible, under the provisions in § 41 second paragraph.
+The contractor may further claim compensation for financial loss in so far as the consumer could reasonably have foreseen the loss as a consequence of the cancellation. This also applies to lost profit in so far as it is proved that it was not possible to obtain a corresponding profit from assignments from others. In the assessment of the amount, the provisions in § 36 otherwise apply correspondingly.
+Compensation under the third paragraph may nevertheless not be claimed if the cancellation is due to the consumer being unable to make use of the work, make a necessary contribution or pay because of an impediment that is beyond the consumer's control, and it is not reasonable to expect that the consumer could have taken the impediment into account at the time of the agreement, or that the consumer should avoid or overcome the consequences of the impediment.
+@@ 66 § 53
+# Cancellation that comprises a right to land
+§ 52 second to fourth paragraphs do not apply when the cancellation comprises a right to land (cf. § 1 first paragraph letter b). In such cases the contractor may claim compensation for financial loss in so far as the consumer could reasonably have foreseen the loss as a consequence of the cancellation. In the assessment of the amount, the provisions in § 36 apply correspondingly.
+If the entire performance under the agreement with the contractor is cancelled, the consumer may also cancel the performance under an agreement on a right to the land that has been entered into with someone other than the contractor if
+a. planning and construction of the home is a condition of the agreement on the right to the land, and
+b. the agreement with the contractor comprises the main part of both the planning and the construction of the home.
+The right of cancellation applies irrespective of whether the agreement on the land has been fulfilled, but the contractor may make it a condition for cancellation that what has been provided under the agreement on the right to the land is returned. Compensation may be claimed under the provisions in the first paragraph.
+@@ 67 § 54
+# Cancellation fee
+Instead of liability for compensation under § 52 or § 53, the agreement may lay down standardised compensation (a cancellation fee) on cancellation. The standardised compensation must have a reasonable effect in the light of the provisions in § 52 and § 53. The exceptions from the duty to pay compensation in § 52 fourth paragraph apply correspondingly.
+@@ 68 § 55
+# The contractor's claims in the event of delay
+If payment or contribution on the part of the consumer is not made at the times the contractor may require under §§ 46, 47, 50 and 51, the contractor may
+a. stop the work and claim additional consideration under § 56, cf. § 43,
+b. terminate the agreement and claim compensation under §§ 57 and 58,
+c. claim interest and compensation for loss of interest under § 59.
+If the agreement comprises a right to land (§ 1 first paragraph letter b), the consumer is not entitled to handover or transfer of title before payment and contribution have been made in accordance with the agreement, but see § 49 on the opportunity to deposit disputed amounts.
+@@ 69 § 56
+# Stopping of the work
+If the consumer does not pay an agreed instalment or advance on the contractor's consideration at the right time, the contractor may give the consumer notice of stoppage. If the consumer does not pay as soon as possible after receiving such a notice, the contractor may stop the work. The contractor shall nevertheless to a reasonable extent secure work carried out and materials and equipment that are on the building site. § 58 third paragraph applies correspondingly.
+If the work is stopped, the contractor may claim additional consideration under § 43.
+The provisions in the first and second paragraphs apply correspondingly if it is clear that the payment will be delayed, and the consumer on request does not give adequate security for the payment.
+@@ 70 § 57
+# Termination
+The contractor may terminate the agreement if delay in the consumer's payment or contribution constitutes a material breach of contract. The contractor may also terminate the agreement if it is clear that such delay will arise, and the consumer on request does not give adequate security for the fulfilment.
+The contractor may not terminate the agreement after handover or after a deed of conveyance or ground lease document has been registered or given to the consumer. The right of termination remains in force if the contractor has made a reservation concerning it, or if the consumer does not stand by the agreement.
+When the consumer has paid, the contractor may not terminate the agreement unless notice of the claim for termination was given to the consumer before or immediately when the contractor learned of the payment or the contribution.
+@@ 71 § 58
+# Effects of termination
+If the agreement is terminated, the contractor is entitled to settlement as if the consumer had cancelled at the time of termination (§ 52 or § 53).
+After termination the contractor shall to a reasonable extent secure work carried out and materials and equipment that are on the building site.
+The contractor is not entitled to have returned parts of work that has been carried out on the consumer's property, or paid-for materials that have been brought to the property, unless otherwise provided by a valid reservation.
+If an agreement on a right to the land has been entered into with someone other than the contractor, and the construction of the home is a condition of the agreement on the right to the land, the contractor may require that what has been provided under that agreement be returned if the agreement between the contractor and the consumer is terminated because of breach by the consumer.
+@@ 72 § 59
+# Interest and compensation for loss of interest
+In the event of late payment the contractor may claim interest and compensation for loss of interest under the Act of 17 December 1976 no. 100 on interest on late payment etc.
+@@ 73 § 60
+# Prolonged interruption
+Each of the parties may declare itself released from the agreement if the work must be interrupted or cannot be started because of circumstances as mentioned in § 11 first paragraph letter c or § 51 first paragraph letter b, for so long a time that the basis for the agreement is substantially changed. Postponement of handover or transfer of title shall be regarded as equivalent to interruption of the work.
+The provisions in § 21 apply correspondingly if one of the parties declares itself released from the agreement under the first paragraph. The parties are not entitled to compensation.
+If one of the parties declares itself released from the agreement under the first paragraph, each of the parties may require that what has been provided under an agreement on a right to the land that has been entered into with someone other than the contractor be returned if
+a. planning and construction of the home is a condition of the agreement on the right to the land, and
+b. the agreement with the contractor comprises the main part of both the planning and the construction of the home.
+@@ 74 § 61
+# Scope of the chapter
+The provisions in this chapter apply to consultancy agreements with consumers.
+A consultancy agreement means an agreement between an independent service provider (the consultant) and a client (the consumer, cf. § 2) on the planning of the construction of a building for residential purposes or the planning of work that is carried out directly as part of such construction.
+The provisions in the chapter apply only if the consultant is to carry out the work as part of business activity, including cases where organisations or public bodies are responsible for planning in return for payment.
+@@ 75 § 62
+# Disclaimer of liability for compensation because of errors
+The consultant may not disclaim liability for compensation that he or she has under general rules because of errors.
+@@ 76 § 63
+# Notice of claims
+The consumer loses the right to claim compensation because of errors if notice of the claim has not been given to the consultant within a reasonable time after the consumer discovered or should have discovered the error. Notice of the claim may not be given later than five years after the handover of the performance to which the assignment relates, unless the consultant has undertaken to be responsible for errors for a longer time.
+The consultant may not invoke that notice has been given too late under this section if the loss is due to the consultant, or someone for whom the consultant is responsible, having acted with gross negligence or otherwise contrary to honour and good faith.
+@@ 77 § 64
+# Dispute resolution
+This provision applies to agreements with consumers on the construction of an owner-occupied home, cf. § 1, and consultancy agreements with consumers, cf. § 61.
+If, on the basis of an agreement between the organisations of the contractors or the consultants and the Consumer Council, a board has been established for disputes concerning agreements that fall within this Act, and it has been approved under the Act on approval of complaints boards for consumer disputes, each of the parties may bring before the board a dispute in which the board is competent. As long as the dispute is being considered by the board, the contractor may not bring legal proceedings concerning the same subject matter of dispute.
+@@ 78 § 65
+# Amendments to other Acts
+These provisions in other Acts are amended as follows: – – –
+@@ 79 § 66
+# Commencement
+This Act applies from the time the King determines. The Act has effect only for agreements that are entered into after it enters into force.
+§ 65 no. 1 (amendments to the Act of 18 May 1979 no. 18 on the limitation period for claims), § 65 no. 3 (amendment to the Act of 23 December 1988 no. 104 on product liability) and § 65 no. 6 (amendment to the Act of 25 August 1995 no. 57 on package tours) nevertheless enter into force immediately. The amendments to the Act of 18 May 1979 no. 18 on the limitation period for claims also apply to claims that arose earlier and that are not time-barred when the Act enters into force.

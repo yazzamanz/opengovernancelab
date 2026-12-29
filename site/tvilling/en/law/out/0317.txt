@@ -1,0 +1,337 @@
+@@ 0 heading
+I. General provisions.
+@@ 1 heading
+Chapter 1. Scope of the Act. The concept of war damage. Financing.
+@@ 2 heading
+Chapter 2. Organisation.
+@@ 3 heading
+Chapter 3. Notification and appraisal of damage.
+@@ 4 heading
+Chapter 4. Settlement of compensation.
+@@ 5 heading
+II. Special provisions on insurance.
+@@ 6 heading
+Chapter 6. Establishment of insurance schemes.
+@@ 7 heading
+Chapter 7. General building insurance.
+@@ 8 heading
+Chapter 8. General movable property insurance.
+@@ 9 heading
+Chapter 9. Other insurance schemes.
+@@ 10 heading
+III. Final provisions.
+@@ 11 § 1
+# Scope.
+The Act covers, with the exceptions mentioned below, all Norwegian property – immovable and movable – which is located in the Realm, including Svalbard, Jan Mayen and the dependencies. Ships and aircraft which have their home here are deemed to be located in the Realm even if they are outside the territorial limits.
+Ships of more than 100 gross register tons and goods in transit are covered by the Act only in so far as the King so decides. The same applies to property belonging to the State or a State institution.
+The King may decide that the Act shall not cover property which is owned in part by the State or a State institution, or which is wholly or partly owned by a company or association in which the State has a prominent economic interest or by a foundation formed by the transfer of State funds. The King may likewise decide that certain kinds of movable property and property below a certain value, or property belonging to municipalities or institutions, shall fall outside the Act.
+The King may decide that the Act shall cover
+a. property in the Realm which wholly or partly has a foreign owner;
+b. property outside the Realm which wholly or partly has a Norwegian owner;
+c. goods in transit to and from Norway which do not come under the first to third paragraphs.
+The King may decide that the Act, to the extent he determines, shall also cover rights and other interests.
+@@ 12 § 2
+# War damage.
+In this Act, war damage means damage to property or an interest which is a direct consequence of war or a state of war in which the Realm finds itself, regardless of the manner in which the damage was caused. If the war or the state of war has to a not insignificant degree been a contributory cause of the damage, the War Damage Scheme may decide that the damage shall wholly or partly be regarded as war damage, in so far as it is not covered by ordinary indemnity insurance.
+When war has broken out, the King may decide that damage which was caused before the outbreak of war and which is connected with the war shall be covered by the Act.
+Damage caused by the owner or others on his behalf in order to deny the enemy resources or to avert or reduce damage as mentioned in the first paragraph is regarded as war damage only if the measure was justifiable in the circumstances.
+Damage resulting from requisition authorised by Norwegian law is not covered by this Act.
+@@ 13 § 3
+# Financing.
+For compensation for war damage, use is made of funds which the Storting makes available and funds which are raised through insurance schemes established pursuant to this Act.
+As far as these funds suffice, the damage is compensated according to the rules laid down by the Act.
+With the consent of the Ministry of Finance, the War Damage Scheme may raise loans for the account of one or more of the insurance schemes established under the provisions of chapters 6-9. The funds of the insurance schemes concerned are liable for the loan. The Ministry may also consent to the issue, for the loan, of bearer bonds or bonds registered in a central securities depository.
+@@ 14 § 4
+# The War Damage Scheme.
+Registration and appraisal of war damage, collection of premiums and assessed contributions and determination and payment of compensation are the responsibility of the War Damage Scheme.
+The War Damage Scheme shall have its seat at the place the King decides.
+@@ 15 § 5
+# Administration.
+1. The War Damage Scheme is headed by a board which is appointed by the King when he finds that circumstances so require. The board shall have as many members and deputy members as the King decides at any time. The King decides who shall be chair and deputy chair of the board, and may make provision for the distribution of business between the members of the board. The members' term of office and remuneration are determined by the King. The King may decide that the board shall temporarily cease to function if he finds that circumstances no longer require it to be in operation. The board holds meetings as often as the chair finds necessary. A meeting shall also be held when required by at least two of the members. The board has a quorum when at least half of the members are present. Decisions are made by a majority of votes. In the event of a tie, the chair has the casting vote. Minutes of the meetings are kept and are signed by all those attending. The War Damage Scheme is bound by the signature of the acting chair of the board. The board may grant a power of procuration. The King appoints the managing director of the War Damage Scheme on the recommendation of the board. Other officials are appointed by the board. The pay and terms of service of the director and the officials are determined by the board with the approval of the ministry concerned. The board should, to the extent possible, consult the War Damage Council in the case of decisions of significance in principle. The board shall each year, within three months of the end of the financial year, send the Ministry annual accounts and a report on the activities of the War Damage Scheme. The accounts and the report shall be communicated to the Storting by the Ministry. With the consent of the Ministry, the board may appoint special boards for one or more of the insurance schemes established pursuant to § 23. The sphere of authority of the special boards is determined in instructions approved by the Ministry.
+2. As long as no board has been appointed for the War Damage Scheme, the working committee of the Norwegian War Damage Council makes the decisions which rest with the board and which are considered necessary to prepare the activities of the War Damage Scheme. When the working committee finds reason to do so, it may submit a matter to the Council for decision. The rules in point 1 fifth to seventh and eleventh and twelfth paragraphs apply correspondingly. The rules in the first paragraph apply correspondingly if the board has temporarily been put out of function under the provision in point 1 fourth paragraph.
+@@ 16 § 6
+# Assistance from authorities and institutions.
+Municipal and other public authorities, Norwegian indemnity insurance companies and representatives of foreign indemnity insurance companies which carry on activities in this country, or associations of such companies, are obliged to assist the War Damage Scheme.
+More detailed rules on this and on remuneration are laid down by the King.
+The War Damage Scheme may, with the approval of the Ministry, enter into an agreement that a private or public institution shall be in charge of parts of the activities of the War Damage Scheme under the supervision and direction of the board.
+If the War Damage Scheme finds it necessary, it may require evidence to be taken before the courts. The rules in the Dispute Act §§ 28-3 to 28-5 apply correspondingly.
+@@ 17 § 7
+# Notification of damage.
+A person who wishes to apply for compensation for war damage pursuant to this Act must without undue delay send notification of the damage to the municipality where he was resident when the damage occurred. If the damage affects immovable property or business activity in a municipality other than the municipality of residence, notification must at the same time be sent to the municipality where the property is situated or the activity is carried on.
+The municipality registers the damage and immediately sends notification to the War Damage Scheme with any comments.
+The War Damage Scheme issues more detailed rules on what the notification shall contain and determines the form for it. It also issues more detailed rules on how the municipality shall proceed if the connection with the War Damage Scheme is broken or other special circumstances exist.
+The injured party is obliged to provide all the information he can give for the assessment of the damage. A person who intentionally or with gross negligence gives incorrect or incomplete information may be wholly or partly refused compensation and be ordered to pay back amounts received. Compensation may nevertheless not be refused to the detriment of a holder of rights (cf. § 18 fourth paragraph) when the latter is not complicit in the matter.
+The War Damage Scheme may set specific time limits for the submission of notifications of damage, with the effect that notifications submitted later are not taken into consideration. If the owner is prevented by the war from submitting a notification before the expiry of the time limit, the notification is in time when he sends it as soon as possible after the impediment has ceased to exist.
+When special grounds make it reasonable, the War Damage Scheme may extend a time limit that has been set or refrain from invoking that the notification has arrived too late or that applicable rules have otherwise been disregarded.
+@@ 18 § 8
+# Inspection and appraisal.
+When the War Damage Scheme has received notification of war damage, it shall ensure that an inspection is carried out as soon as possible to establish the cause of the damage. In connection with the inspection, an appraisal is held if the damage is assumed to come under the Act.
+With the consent of the Ministry, the War Damage Scheme may decide that damage which has not been notified in accordance with § 7 shall also be inspected and appraised.
+Inspection and appraisal are carried out by two appraisers appointed by the War Damage Scheme or the person the Scheme authorises. If the appraisers do not agree, they call in a third appraiser who is appointed in the same way.
+The outcome of the inspection and appraisal is reported on a form determined by the War Damage Scheme. A transcript of the proceedings is sent as soon as possible to the injured party, the War Damage Scheme and the municipality or municipalities concerned. The injured party is at the same time notified of the right to demand a reappraisal and of the time limit for requesting it.
+The War Damage Scheme, with the approval of the Ministry, issues more detailed rules on the procedure for inspection and appraisal.
+For damage which the War Damage Scheme finds to be of little economic significance to the injured party, it may decide on a simplified method of inspection and appraisal, or that inspection and appraisal may be dispensed with entirely. If the War Damage Scheme finds it appropriate and justifiable, it may, instead of holding an inspection and appraisal, enter into an agreement with the injured party on the extent of the damage.
+@@ 19 § 9
+# Reappraisal.
+The injured party and anyone who has a charge or other security in the damaged property may demand a reappraisal. The demand is sent to the War Damage Scheme. It must have been made within three months after the injured party was made aware of the appraisal. The War Damage Scheme may consent to a reappraisal being held even if the demand has been received after the expiry of the time limit. If consent is refused, the decision on this may be brought before the Ministry. The War Damage Scheme may also demand a reappraisal. Notification of the demand must have been sent to the injured party within six months after the appraisal was held. The time limit may be extended by the Ministry.
+The reappraisal is carried out by three appraisers appointed by the War Damage Scheme or the person the Scheme authorises. One of the appraisers is appointed as chair.
+If the Ministry finds it necessary, it may issue rules restricting the right to demand a reappraisal when it must be assumed that the reappraisal would be of little significance to the injured party or would entail disproportionate cost or delay.
+The provisions in § 8 fourth and fifth paragraphs apply correspondingly.
+@@ 20 § 10
+# Costs of appraisal and reappraisal.
+The War Damage Scheme pays the costs of inspection and appraisal.
+The costs of a reappraisal are paid by the person who has demanded the reappraisal if the appraisal goes against him. Otherwise they are paid by the War Damage Scheme.
+@@ 21 § 11
+# Price basis.
+In an appraisal and reappraisal, prices and values immediately before the outbreak of war are used as the basis. The War Damage Scheme may set a specific day as the starting point.
+With the approval of the Ministry, the War Damage Scheme may determine that the prices at another time shall be used as the basis or that specific standard rates shall be used.
+The War Damage Scheme may, with the approval of the Ministry, issue more detailed rules on the price basis.
+@@ 22 § 12
+# Rejection of application. Appeal.
+If the War Damage Scheme finds that there is no war damage which comes under this Act, or that the conditions for compensation are for other reasons not met, it shall notify the injured party in a secure manner and briefly state the grounds for the decision.
+The injured party and a person who has a charge or other security in rem in the damaged object may, within three months after the injured party has received notification, bring the rejection before the courts or appeal against it to the War Damage Council, cf. the Act on the Norwegian War Damage Council of 6 July 1951 § 1 d. The War Damage Scheme may extend the time limit when special grounds make it reasonable. Reinstatement may be granted under the rules in the Dispute Act §§ 16-12 to 16-14.
+Even if the case has been brought before the War Damage Council, the Council may refer it to the courts if the Council finds that it should not itself make the decision. In that case, it sets a time limit for the appellant to bring the case before the court. If the War Damage Council decides the case, the decision is binding on the person who has appealed and on the War Damage Scheme.
+@@ 23 § 13
+# Compensable damage.
+If the War Damage Scheme finds that war damage comes under the Act, it determines the compensable damage which forms the final basis for the settlement of compensation. The compensable damage is set at the appraisal or, where applicable, the reappraisal, but it may be set lower when the damage is without particular economic significance to the injured party, when the damage mainly affects the appearance without impairing the utility value, when the damage is to things in the nature of luxuries or when other circumstances make it reasonable. If an appraisal has not been held (cf. § 8 penultimate sentence), or if the damage is otherwise of little economic significance, it may be decided that compensation shall not be paid. In the insurance schemes, the compensable damage must not be set higher than the sum insured.
+The statutes of the insurance schemes established by the War Damage Scheme (cf. § 23) may provide that the injured party himself bears a certain part of the damage.
+The War Damage Scheme shall notify the injured party of the result in a secure manner and briefly state the grounds for the decision. In the notification, attention is drawn to the fact that the injured party has no legal claim to the amount determined.
+The injured party and anyone who has a charge or other security in the damaged object may, within three months after the injured party has received notification of the decision, bring it before the War Damage Council if the difference between the damage appraisal and the compensable damage determined by the War Damage Scheme is at least an amount determined by the King. The Ministry may allow an appeal even if the difference does not reach this amount.
+The determination of the compensable damage is final, cf. however § 16.
+@@ 24 § 14
+# Special rules for certain groups of things or damage.
+If the War Damage Scheme finds it appropriate and justifiable, it may, with the approval of the Ministry, prescribe for certain groups of things or damage other rules for notification, appraisal and compensation than those laid down in this chapter.
+@@ 25 § 15
+# Time.
+The Storting decides when the settlement of compensation may begin.
+Before this time, the War Damage Scheme may pay full or partial compensation where strong public interest considerations or other particularly weighty reasons so indicate. The Ministry issues more detailed rules on this.
+@@ 26 § 16
+# General rules.
+1. In the insurance schemes (cf. §§ 23 et seq.), the compensable damage is covered by the funds of the insurance scheme. Whether interest shall be paid, and if so from what time and at what rate of interest, is decided by the War Damage Scheme with the approval of the Ministry. In the same way it may be determined that an addition to or a deduction from the compensation shall be made on account of a change in the price level. If the funds of an insurance scheme are not sufficient for payment under the preceding paragraph, all unpaid compensation is reduced proportionately. If the funds are more than sufficient, the Storting decides how the surplus shall be used.
+2. The War Damage Scheme distributes the funds the Storting makes available. In accordance with any guidelines the Storting may lay down, the War Damage Scheme decides, on the basis of considerations of equity which shall in particular take account of socio-economic and social interests
+a. whether, and if so in what amount, compensation shall be paid for damage which is not subject to insurance;
+b. whether, and if so in what amount, compensation shall be paid for damage which an insurance scheme does not have funds to cover.
+The King, with the approval of the Storting, issues rules on the order of priority between the different kinds of damage, on the settlement and on the procedure for determining the compensation. The rules may provide that the decision of the War Damage Scheme may in certain cases be appealed to a higher authority.
+@@ 27 § 17
+# Settlement in special circumstances.
+The Storting may decide that the War Damage Scheme shall carry out settlement of all the country's war damage under the rules mentioned in § 16 no. 2, if the damage becomes so great that this procedure is found necessary to achieve a result that is justifiable for society.
+The funds of the insurance schemes shall in that case be included in the settlement together with the funds the Storting makes available. The Storting decides whether, and if so to what extent, those who have made payments to the insurance schemes shall have any preferential right to the amounts paid in.
+@@ 28 § 18
+# Payment.
+Payment of compensation shall be made conditional on the amount being used for rational rebuilding or replacement.
+Payment is made to the owner when the condition in the preceding paragraph is, in the discretion of the War Damage Scheme, met, or when security has been provided that this will be done.
+A right of charge and other security right which rested on what has been damaged is transferred to what has been rebuilt or replaced with the compensation.
+If the compensation is paid without a duty of restoration, cf. the last paragraph, a chargee and another holder of a special right in the thing are covered according to their priority ahead of the owner, if the right is registered or the holder of the right has reported to the War Damage Scheme.
+If the War Damage Scheme finds reason to do so, it may depart from what is provided in the first and second paragraphs, and, in the case of compensation under § 16 no. 2 or § 17, also from what is provided in the third and fourth paragraphs.
+@@ 29 § 19
+# Transfer etc. of claims for compensation.
+The King may issue regulations on restriction of the right to transfer, charge or otherwise dispose of claims for compensation under this Act and of the right to make them subject to enforcement. The King may also issue regulations on extension of the time limit for priority of interest under the Mortgages and Pledges Act § 1-5 as regards claims secured by a charge on war-damaged property.
+@@ 30 § 20
+# Administrative costs.
+The King decides, on the proposal of the War Damage Scheme, how the administrative costs shall be divided between the State and the various insurance schemes.
+@@ 31 § 21
+# Tax provisions.
+Premiums and assessed contributions under this Act give a right to deduction from income in the tax assessment for the year in which the amount is paid.
+The King may decide that income from compensation under this Act shall be wholly or partly exempt from tax to the State and municipality.
+@@ 32 § 22
+# Liability of the State and third parties.
+The War Damage Scheme may wholly or partly claim back compensation paid from a third party who is liable to the injured party for the damage.
+@@ 33 § 23
+# The insurance schemes.
+The War Damage Scheme establishes a general insurance scheme for buildings and a general insurance scheme for movable property and as many other insurance schemes as it finds are needed.
+Each insurance scheme keeps its own accounts and carries out its own settlement of compensation, cf. however § 17.
+@@ 34 § 24
+# Scope.
+The general building insurance covers buildings. This means fixed structures and installations of every kind with fixed interior and exterior accessories, such as fixed machinery and fixed fittings and other things which generally come under fire insurance of immovable property.
+Bridges, quays, bulwarks, dam structures, external pipes and power lines, cranes, water and sewage pipes, underground cables and the like, as well as fixed machinery and fixed fittings in rented premises, are also regarded as buildings.
+The King may decide that other things shall also be regarded as buildings, or that certain buildings shall not be covered by the insurance scheme.
+@@ 35 § 25
+# Compulsory insurance.
+The general building insurance is compulsory for all buildings which at the beginning of the war are, or later during the war but before the damage has occurred become, insured against fire. Whether and on what conditions the compulsory insurance shall apply to buildings which are insured against fire with a foreign insurance institution that does not have the right to carry on insurance activities in the Realm under the Financial Institutions Act is determined in the statutes. Buildings which are or can be insured in another insurance scheme established by the War Damage Scheme do not come under the general building insurance.
+The sum insured is the fire insurance sum, including any sum insured for compulsory building in masonry and other mandatory requirements.
+Buildings which are included in the general building insurance under this section may not leave the building insurance without the consent of the War Damage Scheme. This applies even if the building ceases to be insured against fire.
+@@ 36 § 26
+# Voluntary insurance.
+Buildings which are not included in the general building insurance under the preceding section and which are not, and cannot be, insured in another insurance scheme established by the War Damage Scheme either, may be enrolled voluntarily in the general building insurance for a sum insured which the War Damage Scheme accepts.
+For a building which is included in the general building insurance under § 25, additional insurance against war damage may be taken out with the consent of the board.
+Enrolment is made with the War Damage Scheme or with a fire insurance company. The company immediately sends the enrolment to the War Damage Scheme with any comments.
+Buildings which have been enrolled in the general building insurance under this section may not be withdrawn without the consent of the War Damage Scheme.
+@@ 37 § 27
+# Funds of the building insurance.
+Funds for the general building insurance are raised by assessment on the sums insured. Assessment may only take place with the consent of the King, who determines the extent of the assessment and issues more detailed rules for it.
+Without the consent of the Storting, no more than 2 per cent may be assessed for the same war.
+On amounts which are not paid when due, interest is payable at a rate of interest determined by the King.
+An assessed contribution that has fallen due, with accrued interest, has the same security and may be recovered in the same way as public property taxes.
+@@ 38 § 28
+# Statutes.
+Statutes for the general building insurance are laid down by the King on the proposal of the War Damage Scheme.
+@@ 39 § 29
+# Scope.
+The general movable property insurance covers movable property which is not kept outside the Act pursuant to § 1 and which is not and cannot be insured in another insurance scheme established by the War Damage Scheme. In this section, movable property means all property other than buildings, forest and land.
+The War Damage Scheme may temporarily decide that certain kinds of movable property shall be kept outside the movable property insurance.
+@@ 40 § 30
+# Compulsory insurance.
+The general movable property insurance is compulsory for movable property which at the beginning of the war is, or later during the war but before the damage has occurred becomes, insured against fire. Whether and on what conditions the compulsory insurance shall apply to movable property which is insured against fire with a foreign insurance institution that does not have the right to carry on insurance activities in the Realm under the Insurance Act is determined in the statutes.
+The sum insured is the fire insurance sum.
+The King may decide that certain kinds of movable property shall be covered by the compulsory insurance regardless of whether it is insured against fire, and in that case determines how the sum insured shall be calculated.
+Movable property which is included in the general movable property insurance under this section may not leave the movable property insurance without the consent of the War Damage Scheme. This applies even if the movable property ceases to be insured against fire.
+@@ 41 § 31
+# Voluntary insurance.
+Movable property which is not included in the general movable property insurance under the preceding section may be enrolled voluntarily in the general movable property insurance for a sum insured which the War Damage Scheme accepts.
+For movable property which is included in the general movable property insurance under the preceding section, additional insurance against war damage may be taken out with the consent of the board.
+Enrolment is made with the War Damage Scheme or with a fire insurance company. The company immediately sends the enrolment to the War Damage Scheme with its comments.
+Movable property which has been enrolled in the general movable property insurance under this section may not be withdrawn without the consent of the War Damage Scheme.
+@@ 42 § 32
+# Statutes.
+Statutes for the general movable property insurance are laid down by the King on the proposal of the War Damage Scheme. In so far as the statutes do not provide otherwise, the provisions in § 27 apply correspondingly.
+@@ 43 § 33
+# Statutes and scope.
+Statutes for other insurance schemes which the War Damage Scheme establishes pursuant to § 23 are laid down by the King on the proposal of the War Damage Scheme.
+The scope of the insurance scheme, whether it shall be compulsory or voluntary and how the funds for it shall be raised, are determined in the statutes.
+In so far as the statutes do not provide otherwise, the provisions in § 27 apply correspondingly.
+@@ 44 § 34
+# Implementation.
+The King may issue more detailed provisions for the implementation of the Act.
+@@ 45 § 35
+# Later amendment.
+The rules in this Act and provisions issued pursuant to it may be amended at any time with effect for everyone.
+@@ 46 § 36
+# Commencement.
+This Act enters into force from the day the King decides.
+From the same day – – –
+@@ 47 § 1
+# Scope of the Act
+This Act applies to monetary claims in the field of the law of property and obligations in so far as nothing else follows from agreement or is provided in or pursuant to statute.
+@@ 48 § 2
+# Conditions for late payment interest
+The creditor may claim interest under this Act (late payment interest) when the claim is not met when due. The interest runs from the due date when this has been fixed in advance, and otherwise from 30 days after the creditor has sent the debtor a written demand calling for payment. A demand may be sent by means of electronic communication if the debtor has expressly accepted this.
+Late payment interest shall not be payable if the delay is caused by circumstances on the creditor's side.
+@@ 49 § 2a
+# Special rules for agreements between enterprises on the purchase of goods or services
+In agreements between enterprises on the purchase of goods or services, the time limit for payment shall not exceed 60 days, unless otherwise expressly agreed.
+If, under an agreement as mentioned in the first paragraph, a verification procedure is to be carried out to ensure that the goods or services are in conformity with the agreement, and the creditor may only present a claim for payment after such a verification procedure has been completed, the verification procedure shall not exceed 30 days from receipt of the goods or services. This nevertheless does not apply if otherwise expressly agreed.
+@@ 50 § 2b
+# Special rules for agreements between enterprises and public authorities on the purchase of goods or services
+This section applies to agreements between enterprises and public authorities on the purchase of goods or services.
+If the debtor is a public authority, the time limit for payment shall not exceed
+a. 30 days after the debtor received the invoice or an equivalent request for payment,
+b. 30 days after receipt of the goods or services, if it is unclear when the invoice or an equivalent request for payment was received,
+c. 30 days after receipt of the goods or services, if the debtor receives the invoice or an equivalent request for payment earlier than the goods or services,
+d. 30 days after the date of acceptance and verification, if a verification procedure provided for by statute or agreement is to be carried out to ensure that the goods or services are in conformity with the agreement, and the debtor receives the invoice or an equivalent request for payment earlier than or on the same day as the verification procedure is completed.
+A longer time limit for payment than that which follows from the second paragraph may be set only if this is expressly agreed and such a time limit is objectively justified in the light of the specific circumstances of the contractual relationship. Such a longer time limit may never exceed 60 days. The King may in regulations determine that the time limit for payment in the second paragraph letters a to d may be extended to 60 days for certain public authorities.
+If the debtor is a public authority, the following rules apply in addition to the other provisions of the Act:
+a. It may not be agreed between the debtor and the creditor when an invoice shall be deemed to have been received by the debtor.
+b. A verification procedure as mentioned in the second paragraph letter d shall not exceed 30 days from receipt of the goods or services. This nevertheless does not apply if otherwise expressly provided in the agreement or in the tender documents.
+c. It may not be agreed that the late payment interest payable by public authorities under this provision shall be lower than the statutory late payment interest under § 3.
+@@ 51 § 3
+# Rate of late payment interest. Claims beyond late payment interest
+The Ministry sets the rate of late payment interest every half-year at a fixed percentage of annual interest, which shall correspond to the monetary policy key rate as set by Norges Bank as of 1 January and 1 July of the year in question, plus at least eight percentage points. For debtors who are debtors in the capacity of consumer, the Ministry may set a lower late payment interest. A change in the rate of late payment interest takes effect from its entry into force also for claims where the creditor is entitled to late payment interest before the entry into force.
+If interest was running in the relationship before the duty to pay arose, the creditor may, instead of late payment interest under the first paragraph, claim the running interest.
+Compensation for loss of interest and the like which is not covered by the late payment interest is determined with regard to the situation of the parties and the circumstances otherwise.
+@@ 52 § 3a
+# Compensation for recovery costs
+When the creditor may claim late payment interest under § 2, the creditor may also claim compensation from the debtor for recovery costs equivalent to 40 euros.
+The Ministry may in regulations set the compensation under the first paragraph in Norwegian kroner.
+The rules in this section may not be departed from by agreement to the detriment of the creditor.
+The Ministry may in regulations issue rules on the relationship to the Debt Collection Act, including that the compensation shall be deducted from compensation for out-of-court recovery costs under the Debt Collection Act.
+@@ 53 § 4
+# Special rules in consumer relationships
+If the debtor is a debtor in the capacity of consumer, the following rules apply in addition to §§ 2 and 3:
+a. The late payment interest may be reduced if the debtor has had reasonable grounds for his refusal to pay.
+b. The creditor may not, in addition to the late payment interest, claim other fees or loss items calculated on an average basis than the amounts of compensation which may be claimed pursuant to the Debt Collection Act §§ 17 to 20.
+c. The rules in this section and in §§ 2 and 3 may not be departed from by agreement to the detriment of the debtor.
+d. The provisions in §§ 2 a, 2 b, 3 a and 4 a do not apply when the debtor is a consumer.
+@@ 54 § 4a
+# Application of the Contracts Act § 36 etc.
+In the application of the Contracts Act § 36, a term or a practice which excludes interest for late payment shall always be regarded as unreasonable. A term or a practice which excludes compensation for recovery costs in accordance with § 3 a shall be presumed to be unreasonable.
+The court may, on application by a party, determine that a judgment in the case shall apply to each and every person who makes use of a standard term or a commercial practice concerning the time of payment or the consequences of late payment.
+The rules in this section may not be departed from by agreement to the detriment of the creditor.
+@@ 55 § 5
+# Late payment interest outside the law of property and obligations
+In an enforceable judgment for a monetary claim outside the field of the law of property and obligations, the court may, on application by a party, award late payment interest from the institution of proceedings or, if the claim falls due later, from the due date.
+@@ 56 § 6
+# Commencement. Repeal and amendment of other Acts
+This Act enters into force from the time the King decides. Interest under this Act is not calculated for the time before the commencement of the Act.
+From the same time the following amendments are made to the Acts mentioned below: – – –
+@@ 57 § 1
+# (purpose).
+The purpose of this Act is, on the basis of an overall view of the interests of society, to regulate motor traffic in uncultivated land and watercourses with a view to protecting the natural environment and promoting well-being.
+@@ 58 § 2
+# (scope).
+In this Act, motor traffic means the use of vehicles (car, tractor, motorcycle, tracked vehicle, snowmobile and the like) and boats or other floating or hovering craft driven by a motor, as well as landing and take-off with motor-driven aircraft.
+Uncultivated land means untilled land which under the Act on outdoor recreation § 1 a first paragraph is not regarded as cultivated land or equated with cultivated land. Mountain farm pasture, house sites, hay meadows, cultivated pasture and forest plantations which are situated in uncultivated land are in this Act equated with uncultivated land.
+A road in uncultivated land which has not been constructed for driving by car is regarded in this Act as uncultivated land. The same applies to a constructed road which has not been cleared of snow for driving by car.
+Watercourses means open and ice-covered rivers, streams and lakes.
+The Act does not apply to a landing place for aircraft when a licence has been granted under the Act of 11 June 1993 no. 101 on aviation § 7-5.
+For areas covered by the Marka Act, the Marka Act §§ 10 and 15 apply instead of this Act.
+@@ 59 § 3
+# (prohibition of motor traffic in uncultivated land and watercourses).
+In uncultivated land and watercourses, motor traffic is not permitted unless otherwise follows from this Act or decisions made pursuant to the Act.
+@@ 60 § 4
+# (permissions directly under the Act).
+Notwithstanding § 3, motor traffic is permitted in connection with:
+a. police, ambulance and rescue services and inspection and supervision services established pursuant to statute,
+b. public postal and telecommunications services,
+c. necessary transport of persons and goods to and from permanent dwellings and in the agricultural, forestry and reindeer husbandry industries. Hunting, trapping, fishing and berry picking are not regarded as an industry in this connection,
+d. the exercises, movements and transport operations of the armed forces,
+e. construction and operation of public roads and installations,
+f. scheduled transport operated with a licence pursuant to the Professional Transport Act
+The Ministry may by regulations also grant other permissions for motor traffic.
+Traffic with motor vessels is permitted on lakes which are 2 square kilometres or larger, on stretches of river, and on lakes smaller than 2 square kilometres if these form part of a navigable watercourse. The municipality may nevertheless decide that traffic as mentioned shall wholly or partly not be permitted.
+@@ 61 § 4a
+# (regulations on the use of motor vehicles in uncultivated land and on ice-covered watercourses)
+Motor vehicles may be used in uncultivated land and on ice-covered watercourses only in accordance with regulations issued by the Ministry.
+The Ministry may give the municipality authority to issue regulations on the establishment of trails for driving snowmobiles in winter conditions. In Finnmark and Nord-Troms (the municipalities of Kvænangen, Kåfjord, Lyngen, Nordreisa, Skjervøy and Storfjord), the authority also includes the power to permit in regulations driving off the trail on ice-covered lakes in order to take a rest.
+The Ministry may, in up to six municipalities, give the municipality authority to issue regulations on the establishment of trails for passenger transport by tracked vehicle in winter conditions to starting points for alpine skiing (catskiing) as a trial for up to six years. The trial may not be extended. The trails shall start from existing alpine skiing facilities.
+Trails established under the second and third paragraphs shall not be laid in protected areas, proposed protected areas or national wild reindeer areas. The trails shall not cause significant damage or inconvenience to reindeer husbandry or require alterations to the terrain. When establishing the trails, the municipality shall take particular account of noise and other inconveniences for outdoor recreation. The municipality shall also take account of natural diversity, residential and cabin areas, landscape, cultural monuments and cultural environments and the safety of those driving and others. Before establishing the trails, the municipality shall assess the effect the trails will have on outdoor recreation and natural diversity in the area of influence, and shall map and evaluate the outdoor recreation areas where the trails are planned, and consider these areas in relation to other outdoor recreation areas in the municipality.
+The Ministry may in regulations issue more detailed rules on the trails and the municipality's case processing, including rules on appeals against the municipality's decision on the establishment of trails under the second, third and fourth paragraphs.
+@@ 62 § 5
+# (permissions by decision)
+The municipality may issue regulations on permission for:
+a. landing and take-off with aircraft at specific places in uncultivated land and watercourses. The permission may be limited to landing and take-off for specific purposes, at specific times and to apply to companies or individuals who carry on commercial aviation activities.
+b. use of motor vessels on lakes smaller than 2 square kilometres when there are special grounds, which in that case must be stated in the regulations.
+Draft regulations are sent to the county authority and affected specialised State authorities for comment. If any of these has had an objection which the municipality has not taken into account, the municipality's decision shall be sent to the county governor for approval.
+The municipality may issue regulations or make individual decisions on permission for the use of motor vessels with an electric motor with an input power of up to 800 watts on lakes smaller than 2 square kilometres. In the assessment of whether such traffic shall be allowed, weight shall be given to the consideration of the water as a habitat for game species and birds, and particular weight to the consideration of nesting areas. Permission may not be given for motor traffic which entails significant harm to bird life.
+@@ 63 § 6
+# (permissions on application when special grounds exist)
+When special grounds exist, the municipality may grant a permit for use of a motor vessel or aircraft which otherwise may not take place under this Act or pursuant to the Act.
+A permit under the first paragraph may be granted for specific occasions or for specific periods. The municipality may set conditions for the permit.
+The municipality's decision may be appealed to the county governor.
+@@ 64 § 7
+# (authority for the Ministry to issue special provisions for important natural and outdoor recreation areas and to limit the municipality's authority under §§ 5 and 6 and the county governor's authority under § 5).
+The Ministry may issue more detailed rules on the municipality's use of the authority under §§ 5 and 6 and may determine that it shall not be possible to grant permits for certain forms of motor traffic or certain purposes of use. The Ministry may issue more detailed rules on the county governor's use of the authority under § 5.
+The Ministry may, for particularly valuable natural and outdoor recreation areas, by regulations prohibit or issue more detailed provisions for motor traffic which is not permitted under § 4 first paragraph, including for motor traffic on private roads.
+@@ 65 § 8
+# (general provisions on the conduct of motor traffic in uncultivated land and watercourses).
+Motor traffic in uncultivated land and watercourses shall take place with care and consideration in order to avoid damage and inconvenience to the natural environment and people.
+@@ 66 § 9
+# (cooperation arrangements).
+The Ministry may issue provisions on cooperation between two or more municipalities on the regulation of traffic which must be coordinated across municipal boundaries.
+@@ 67 § 10
+# (relationship to landowners etc.).
+This Act does not restrict the right a landowner and user has under applicable rules of law to prohibit or limit motor traffic on his property.
+@@ 68 § 11
+# (Svalbard and Jan Mayen).
+On Svalbard and Jan Mayen the Act applies only to the extent the King so decides.
+@@ 69 § 12
+# (criminal liability).
+Any person who intentionally or negligently contravenes this Act or regulations, rules or conditions laid down pursuant to the Act is punished by fines.
+@@ 70 § 12a
+# (supervision and control)
+The Norwegian Nature Inspectorate checks that provisions issued in or pursuant to this Act are complied with. The rules in the Nature Inspectorate Act § 3 apply to checks under this Act. In addition to the powers in the Nature Inspectorate Act § 3, the Inspectorate may require the driver of a motor vehicle or the operator of a motor vessel to produce documents which it is mandatory to carry while driving.
+@@ 71 § 12b
+# (administrative fine)
+The Norwegian Nature Inspectorate may impose an administrative fine on the driver of a motor vehicle or the operator of a motor vessel if the driver or operator does not comply with provisions issued in or pursuant to this Act. An administrative fine may also be imposed for breach of duties under the Nature Inspectorate Act § 3 fourth paragraph, cf. second paragraph, in checks under this Act.
+The administrative fine falls due for payment 2 months from when the decision is made. A final decision on an administrative fine is a basis for enforcement of attachment. If the driver or operator brings an action against the State to have the decision reviewed, its enforceability is suspended.
+The power to impose an administrative fine becomes time-barred 2 years after the contravention has ceased. The time limit is interrupted when the supervisory authority gives advance notice or makes a decision on an administrative fine.
+The Ministry in regulations issues more detailed rules on the size of the administrative fine and the case processing.
+@@ 72 § 13
+# (regulations).
+The Ministry may issue regulations for the implementation and supplementation of the provisions of this Act, including on limitation of speed and motor size, and that motor traffic shall take place at a certain distance from the shoreline.
+@@ 73 § 14
+# (commencement and amendments to other Acts).
+This Act enters into force from the time the King decides.
+From the commencement of the Act the following amendments are made to other Acts: – – –
+@@ 74 § 14a
+# (repeal of temporary provision)
+§ 4 b is repealed on 1 June 2015.

@@ -1,0 +1,423 @@
+@@ 0 heading
+Recognition and enforcement
+@@ 1 heading
+Relationship to the ordinary courts
+@@ 2 heading
+The arbitration agreement
+@@ 3 heading
+Composition of the arbitral tribunal
+@@ 4 heading
+Jurisdiction of the arbitral tribunal
+@@ 5 heading
+Procedure before the arbitral tribunal
+@@ 6 heading
+Ruling on the arbitration case
+@@ 7 heading
+Invalidity
+@@ 8 § 1
+# Scope of the Act
+The Act applies to arbitration that has been agreed or that follows from statute, regardless of whether the parties are Norwegian or foreign. It applies only to arbitration that takes place in Norway, unless otherwise provided by the second to fourth paragraphs.
+The provisions of §§ 7 and 8 also apply when the place of arbitration is abroad or has not yet been determined.
+The courts may make the rulings that §§ 13, 15 and 16, cf. § 6, assign to them, even if the place of arbitration has not been determined, if at least one of the parties has its place of business or habitual residence in Norway.
+Chapter 10 also applies to foreign arbitral awards.
+@@ 9 § 2
+# Right to depart from the rules of the Act by agreement
+The rules of the Act may be departed from by agreement to the extent laid down in the individual section.
+@@ 10 § 3
+# When written communication is deemed to have been received
+Unless otherwise agreed, written communication is deemed to have been received on the day the document is delivered to the addressee in person or delivered to the addressee's place of business, residential address or postal address. If none of these addresses can be ascertained after reasonable inquiry, written communication is deemed to have been received on the day the document is sent to the recipient's last known place of business, residential address or postal address. If the parties have agreed to use electronic communication, written communication is deemed to have been received when it has been sent to the correct electronic address and the addressee has access to it.
+This provision does not apply to proceedings before the ordinary courts.
+@@ 11 § 4
+# Loss of the right to raise an objection
+A party who is aware that the arbitral proceedings are not in accordance with provisions of this Act that may be departed from, or with the arbitration agreement, must raise an objection to this within the time limits that have been set and, if no such time limit has been set, without undue delay. Otherwise the objection may not be invoked.
+@@ 12 § 5
+# Duty of confidentiality and public access
+Unless the parties have agreed otherwise for the individual case, the arbitral proceedings and the rulings of the arbitral tribunal are not subject to a duty of confidentiality.
+Third parties may be present during the arbitral hearings only when and to the extent that this follows from agreement between the parties.
+@@ 13 § 6
+# Relationship to the courts
+The courts have authority to hear or rule on disputes that are subject to arbitration only where this follows from this Act.
+When the courts have authority under this Act, the competent court is the court before which the dispute could have been brought if there had been no arbitration agreement. If no court has authority under the provision in the first sentence, Oslo District Court is the competent court. The court that first became involved in the case shall hear later petitions to the courts in the same arbitration case. Evidence may also be secured before another court.
+The rules of the Dispute Act apply to the courts' dealings with the case unless otherwise provided by this Act. Proceedings before the court are normally in writing. An oral hearing is held when considerations of a sound and fair trial so indicate. The oral proceedings may be limited to particular issues. Actions to set aside an arbitral award under chapter 9 are heard under the ordinary rules of the Dispute Act.
+@@ 14 § 7
+# Actions before the courts
+The courts shall dismiss actions concerning legal relationships that are subject to arbitration if a party petitions for dismissal no later than at the same time as that party addresses the merits of the case. The court shall allow the case to proceed if it finds that an arbitration agreement is invalid or for other reasons cannot be carried out.
+If an arbitration case has been commenced under § 23 when an action is brought, the case shall be allowed to proceed only if the court finds it clear that the arbitration agreement is invalid or that arbitration for other reasons cannot be carried out.
+Even if an action is pending before the courts, the arbitral tribunal may commence or continue the arbitral proceedings, and may also rule on the dispute.
+@@ 15 § 8
+# Interim measures of protection
+The courts may decide to use interim measures of protection under chapters 32 to 34 of the Dispute Act even if a dispute is subject to arbitration.
+@@ 16 § 9
+# Subject matter of arbitration
+Disputes concerning legal relationships that are at the free disposal of the parties may be decided by arbitration.
+The private law effects of competition legislation may be tried in an arbitration case.
+@@ 17 § 10
+# The arbitration agreement
+The parties may agree on arbitration for disputes that have arisen, and for all or particular disputes that may arise in a specific legal relationship.
+Unless otherwise agreed between the parties in the arbitration agreement, the arbitration agreement follows with it on transfer of the legal relationship it covers.
+@@ 18 § 11
+# Consumer relationships
+An arbitration agreement entered into before the dispute arose is not binding on the consumer.
+An arbitration agreement to which a consumer is a party shall be set out in a separate document and signed by both parties. The agreement may be entered into electronically if a satisfactory method has been used to authenticate the conclusion of the agreement and secure its content.
+A consumer who takes part in proceedings before the arbitral tribunal without having been made aware of what an arbitral award will mean as regards the possibility of review, and that under the rules in the first and second paragraphs the arbitration agreement is not binding, may invoke that arbitration has not been bindingly agreed, regardless of the time limit in § 18 third paragraph.
+@@ 19 § 12
+# Number of arbitrators
+The parties may agree how many arbitrators the arbitral tribunal shall consist of. Unless otherwise agreed, the arbitral tribunal shall consist of three arbitrators.
+@@ 20 § 13
+# Appointment of the arbitral tribunal
+The arbitrators shall be impartial and independent of the parties, and be qualified for the office.
+The parties shall as far as possible appoint the arbitral tribunal jointly.
+If the arbitral tribunal is to have three members, and the parties do not agree on its composition, each party appoints one member. The time limit is one month after the party received a request for appointment. These members jointly appoint the chair of the arbitral tribunal within one month.
+If the arbitral tribunal cannot be established in accordance with the agreement or the second and third paragraphs, each of the parties may demand that the court appoint the arbitrator or arbitrators who are lacking. The appointment may not be appealed.
+The first to third paragraphs may be departed from by agreement.
+@@ 21 § 14
+# Grounds for objection to arbitrators
+A person who is contacted about possible appointment as an arbitrator shall, without being asked, disclose circumstances that may be liable to give rise to justified doubt about impartiality or independence. From the appointment and throughout the arbitral proceedings, an arbitrator shall immediately inform the parties of any new circumstances of this kind.
+An objection to an arbitrator may be invoked only if there are circumstances that give rise to justified doubt about the arbitrator's impartiality or independence, or if the arbitrator does not have the qualifications agreed between the parties. An objection to an arbitrator in whose appointment the party has taken part may be invoked only on the ground of circumstances of which the party became aware after the appointment was made.
+@@ 22 § 15
+# Consideration of an objection to an arbitrator
+Unless the parties have agreed on another procedure, an objection to an arbitrator shall be reasoned and submitted in writing to the arbitral tribunal within 15 days after the party became aware of the appointment of the arbitrator and of the circumstances on which the objection is based. The arbitral tribunal rules on the objection, unless the arbitrator withdraws or the other party agrees with the objection.
+If an objection is not upheld, and the parties have not agreed on another procedure, the party who raised the objection may bring the question before the courts within one month from receipt of notification that the objection was not upheld. The court decides the question by order. The order may not be appealed. The objection may not later be used as a ground for invalidity or as an objection to recognition or enforcement. The arbitral tribunal, including the arbitrator to whom the objection has been made, may continue the arbitral proceedings and rule on the dispute even if the question is pending before the court.
+@@ 23 § 16
+# Failure to fulfil an arbitrator's mandate
+If it becomes legally or factually impossible for an arbitrator to fulfil his or her mandate, or an arbitrator for other reasons fails to act without undue delay, the mandate ends if the arbitrator withdraws or the parties agree that the mandate shall end. Otherwise, each of the parties may demand that the courts decide by order the question of whether the mandate shall end for a reason as mentioned. The order may not be appealed.
+The fact that an arbitrator withdraws or that the parties agree that the mandate shall end under the first paragraph or § 15 first paragraph does not entail any acceptance that an objection under the first paragraph or § 14 second paragraph is well founded.
+@@ 24 § 17
+# Appointment of a new arbitrator
+When the arbitrator's mandate ends under §§ 15 or 16, the arbitrator withdraws for another reason, the parties agree to revoke the appointment, or in other cases where the mandate ends, a new arbitrator shall be appointed under the rules that are used for the appointment of the arbitrator who is being replaced.
+All previous arbitral hearings that form part of the basis for the ruling are repeated if a new arbitrator is appointed.
+This section may be departed from by agreement.
+@@ 25 § 18
+# The arbitral tribunal's ruling on its own jurisdiction
+The arbitral tribunal rules on questions concerning its own jurisdiction, including objections to the existence or validity of the arbitration agreement.
+In rulings under the first paragraph, an arbitration agreement that forms part of a contract shall be regarded as a separate agreement independent of the other parts of the contract. A ruling by the arbitral tribunal that the contract is invalid does not in itself mean that the arbitration agreement is invalid.
+An objection that the arbitral tribunal lacks jurisdiction to rule on the case or the claim must be invoked no later than in the party's first submission on the merits of the claim. The arbitral tribunal may allow objections to its jurisdiction to be raised at a later time if the party is not materially to blame for the objection not having been raised earlier. A party is not precluded from raising such an objection by taking part in the appointment of the arbitral tribunal.
+The arbitral tribunal may consider objections to its jurisdiction either during the arbitral proceedings or in the arbitral award that decides the dispute. If the arbitral tribunal rules during the arbitral proceedings that it has jurisdiction, each of the parties may, within one month from receipt of the ruling, bring the question before the courts, which decide it by order. The arbitral tribunal may continue the arbitral proceedings and rule on the dispute even if the question is pending before the courts.
+@@ 26 § 19
+# The arbitral tribunal's power to decide on interim measures
+The arbitral tribunal may, on petition from a party, order any party to take such interim measures as the arbitral tribunal finds necessary based on the content of the dispute. The arbitral tribunal may, as a condition for the entry into force and implementation of the measure, order the party who has petitioned for the measure to provide security for any consequences of it within a set time limit.
+The arbitral tribunal may limit or revoke an interim measure.
+If it turns out that the claim that the interim measure was to secure did not exist at the time the measure was decided on, the party who petitioned for the measure is obliged to compensate the financial loss that it has caused other parties. The claim for compensation is decided by the arbitral tribunal on petition from a party.
+This section may be departed from by agreement.
+@@ 27 § 20
+# Equal treatment of the parties
+The parties shall be given equal treatment at every stage of the arbitral proceedings and have full opportunity to present their case.
+@@ 28 § 21
+# Rules of procedure
+Within the framework of the parties' agreement and this Act, the arbitral tribunal shall conduct the case in the manner it finds appropriate. As soon as the arbitral tribunal has been appointed, it or its chair shall, after discussion with the parties, establish a plan for the further proceedings, unless otherwise agreed.
+@@ 29 § 22
+# Place of arbitration
+In the absence of agreement on the place of arbitration, the arbitral tribunal determines the place of arbitration, having regard to the practical conduct of the case, including the parties' possibility of taking part in an oral hearing.
+Regardless of the place of arbitration, the arbitral tribunal may, unless the parties have agreed otherwise, hold meetings where it finds it appropriate in order to deliberate, to examine witnesses, experts or parties, or to inspect evidence.
+@@ 30 § 23
+# Commencement of the arbitration case
+Unless the parties have agreed otherwise, the arbitration case is commenced on the day the respondent received a demand that the dispute be dealt with by arbitration.
+@@ 31 § 24
+# Language of the arbitration
+In the absence of agreement on the language of the arbitration, the arbitral tribunal determines the language of the arbitration.
+If the language of the arbitration is Norwegian, Swedish or Danish may be used.
+The language of the arbitration shall be used in every written statement from the parties, in oral hearings and in rulings and other communication from the arbitral tribunal.
+The arbitral tribunal may require written evidence to be translated into the language on which the parties have agreed or which the arbitral tribunal has determined.
+The second to fourth paragraphs may be departed from by agreement.
+@@ 32 § 25
+# Statement of claim and defence
+The claimant shall, within the time limit set by the parties or the arbitral tribunal, submit a statement of claim to the arbitral tribunal. The statement of claim shall state the claim that is made, a prayer for relief stating the result the claimant demands in the award, the factual and legal grounds for the claim and the evidence that will be presented.
+The respondent shall, within the time limit set by the parties or the arbitral tribunal, submit a defence to the arbitral tribunal. The defence shall state whether the claim in the statement of claim is accepted or disputed, or whether objections are made to the arbitral tribunal hearing the case. The defence shall contain a prayer for relief with the result the respondent demands in the award, the factual and legal grounds for the prayer for relief and the evidence that will be presented. If the respondent makes claims on which an award is sought, the rules on statement of claim and defence apply to that claim.
+The parties may by agreement depart from the requirements for the content of the statement of claim and defence set by the first and second paragraphs.
+Unless the parties have agreed otherwise, they may make new claims, extend the prayer for relief in respect of claims that have been made, and submit new grounds for the prayer for relief and new evidence. The arbitral tribunal may, at the demand of a party, refuse to allow the amendment when consideration for the progress of the case or other weighty circumstances indicate that it should not be allowed.
+@@ 33 § 26
+# Oral and written proceedings
+The arbitral tribunal decides whether an oral hearing shall be held in the case or whether it shall be decided on the basis of written proceedings. A party may demand an oral hearing, which shall then be held at an appropriate time during the proceedings.
+The parties shall be given reasonable advance notice of every oral hearing and every meeting at which they are entitled to be present.
+All notices, documents and other information submitted to the arbitral tribunal shall at the same time be sent by the party to the other parties to the case. Material that the arbitral tribunal receives directly from persons other than the parties shall immediately be forwarded by it to them.
+This section may be departed from by agreement, except in consumer relationships.
+@@ 34 § 27
+# Default by the parties
+If the claimant without reasonable cause fails to submit a statement of claim under § 25 first paragraph, the arbitral tribunal shall terminate the arbitration case.
+If the respondent without reasonable cause fails to submit a defence under § 25 second paragraph, the arbitral tribunal shall continue the proceedings without treating the default as an admission of the claimant's claim.
+If a party without reasonable cause fails to appear at an oral hearing or fails to produce documentary evidence, the arbitral tribunal may continue the proceedings and make the award on the basis that is available.
+This section may be departed from by agreement.
+@@ 35 § 28
+# Evidence
+The parties are responsible for presenting the facts of the case and are entitled to present the evidence they wish.
+The arbitral tribunal may refuse to admit evidence if it is obviously of no significance for the ruling on the dispute. The arbitral tribunal may limit the presentation of evidence if there is no reasonable proportion between the significance of the dispute or the significance of the evidence for the ruling on the dispute and the extent of the presentation of evidence.
+This section may be departed from by agreement.
+@@ 36 § 29
+# Experts
+The arbitral tribunal may appoint one or more experts to give a statement on specific questions that are to be decided by the arbitral tribunal. The arbitral tribunal may require the parties to give the expert all relevant information and to produce or provide access to evidence.
+An expert who has given a written statement is obliged, if the parties so demand or the arbitral tribunal finds it necessary, to attend an oral hearing where the parties are given the opportunity to ask questions and to call expert witnesses on the subject.
+The rules on objections to arbitrators in §§ 14 and 15 first paragraph apply as far as appropriate to experts appointed by the arbitral tribunal.
+This section may be departed from by agreement.
+@@ 37 § 30
+# Assistance from the courts
+The arbitral tribunal, or a party with the consent of the arbitral tribunal, may request that the courts take statements from parties, testimony from witnesses and other evidence. The arbitral tribunal shall be given reasonable advance notice of the taking of evidence. The arbitrators are entitled to be present and to ask questions.
+When an arbitral tribunal must take a position on the interpretation of the EEA Agreement with protocols, annexes and the legal acts dealt with in the annexes, it may, unless the parties have agreed otherwise, on its own initiative or on petition from a party, request a court to refer the question of interpretation to the EFTA Court under the rules in § 51 a of the Courts of Justice Act. The court may request the EFTA Court to give an advisory opinion on the interpretation of the EEA Agreement.
+@@ 38 § 31
+# Application of law
+The arbitral tribunal shall apply the rules of law that the parties have chosen for the substantive issues in dispute in the case. A reference to the law or legal system of a country shall be regarded as a reference to that country's substantive rules of law and not to its choice of law rules, unless otherwise indicated.
+Where the parties have not chosen rules of law, the arbitral tribunal shall apply the rules that follow from Norwegian choice of law rules.
+The arbitral tribunal shall rule on the basis of equity only if the parties have expressly authorised the arbitral tribunal to do so.
+When the arbitral tribunal rules on its jurisdiction under § 18 first paragraph, this section applies only in so far as it is compatible with § 43 first paragraph letter a and second paragraph.
+@@ 39 § 32
+# Relationship to the parties' procedural acts. Assessment of evidence
+The arbitral tribunal may rule only on the claims that have been brought in the case. The ruling must lie within the scope of the prayers for relief submitted by the parties, and the tribunal may base itself only on the grounds for the prayers for relief that have been invoked.
+The arbitral tribunal determines the facts on which the ruling shall be based by a free assessment of the evidence that has been presented.
+This section may be departed from by agreement.
+@@ 40 § 33
+# Division of hearing and ruling
+The arbitral tribunal may decide that one or more claims in the case, or one or more points in dispute, shall be heard separately.
+The arbitral tribunal may rule separately on one or more claims in the case or on part of a claim.
+The arbitral tribunal may rule separately on a ground for the prayer for relief only when this leads to the ruling on a claim.
+This section may be departed from by agreement.
+@@ 41 § 34
+# Voting rules
+The arbitral tribunal makes rulings by a majority of votes. If it is not possible to obtain a majority of votes, the vote of the chair of the arbitral tribunal is decisive. If there is no majority for any result when amounts of money or other quantities are to be determined, the votes for higher amounts or quantities are added to the votes for those next following until there is a majority.
+If a minority of the arbitrators refuse to take part in a vote, the other arbitrators may make the ruling.
+Procedural questions may be decided by the chair of the arbitral tribunal alone if the chair has been authorised to do so by the parties or by a unanimous arbitral tribunal.
+This section may be departed from by agreement.
+@@ 42 § 35
+# Settlement
+If the parties enter into a settlement before the arbitral tribunal, the arbitral tribunal shall, on petition from the parties, confirm the settlement in an arbitral award, unless it has reason to object to this.
+An arbitral award that confirms a settlement has the same effect as other arbitral awards.
+@@ 43 § 36
+# The arbitral award
+The arbitral award shall be in writing and signed by all the arbitrators. In arbitration cases with more than one arbitrator, it is sufficient that the majority sign the arbitral award if the reason why not all have signed is stated in the award.
+The arbitral award shall state the reasons on which it is based, unless the award confirms a settlement under § 35. It shall be stated whether the award is unanimous. If that is not the case, it is stated who dissents and which points the dissent concerns.
+The arbitral award shall state the time and place of the making of the award under § 22 first paragraph. The arbitral award shall be deemed to have been made at that place.
+The arbitral award is sent to the parties.
+The arbitral tribunal shall send a signed copy of the arbitral award to the district court for safekeeping in the court's archives.
+The second and fourth paragraphs may be departed from by agreement.
+@@ 44 § 37
+# Conclusion of the arbitration case
+The arbitration case is concluded by the final arbitral award or by the arbitral tribunal's decision on termination under the second to fourth paragraphs.
+The arbitral tribunal shall terminate the arbitration case if the claimant withdraws the claim, unless the respondent objects to termination and the arbitral tribunal finds that the respondent has reasonable grounds for obtaining an arbitral award.
+The arbitral tribunal shall terminate the arbitration case if the parties agree on this.
+The arbitral tribunal shall terminate the arbitration case if it finds that a continuation of the case is unnecessary or impossible.
+The authority of the arbitral tribunal ends when the arbitration case has been concluded, with the exception of what follows from §§ 38 and 44 second paragraph.
+@@ 45 § 38
+# Correction of the arbitral award. Supplementary award
+Each of the parties may, within one month after the award has been received, request the arbitral tribunal to
+a. correct an award that, because of a clerical error or error of calculation, misprint or similar clear error, has been given a wording that did not accord with the intention of the arbitral tribunal, and
+b. make a supplementary award ruling on claims that were made during the arbitration case and that should have been ruled on, but that have not been included in the award.
+The request is sent at the same time to the other parties. The arbitral tribunal shall grant the request if there is a basis for it. Correction must be made no later than one month after the request was received. A supplementary award must be made no later than two months after the request was received.
+The arbitral tribunal may, within one month after the making of the award, make a correction on its own initiative. The parties shall then be notified and given an opportunity to express their views before the correction.
+The rules in § 36 also apply to correction of the arbitral award and the making of a supplementary award.
+This section may be departed from by agreement, except as regards the right to correct errors as mentioned in the first paragraph letter a.
+@@ 46 § 39
+# Costs of the arbitral tribunal
+The arbitral tribunal determines its own remuneration and coverage of expenses, unless otherwise agreed between the arbitral tribunal and the parties. The determination is included in the award or in the ruling that concludes the case. The amount falls due for payment one month after the award or ruling has been made.
+The parties are jointly and severally liable for the costs of the arbitral tribunal, unless otherwise agreed between the arbitral tribunal and the parties.
+The determination under the first paragraph becomes enforceable unless it is brought before the courts within one month from the day the party received the ruling on costs. If correction or the making of a supplementary award under the rules in § 38 is requested or carried out, a new time limit runs from the day the party received the ruling. The court decides the question by order. If the costs of the arbitral tribunal are reduced, this also has effect for the parties who did not bring the question before the courts.
+@@ 47 § 40
+# Allocation of case costs
+The arbitral tribunal shall, on petition from a party, allocate the costs of the arbitral tribunal between the parties as it finds right.
+The arbitral tribunal may, on petition from a party, order another party to cover all or part of the party's costs of the case if it finds this right.
+The arbitral tribunal's allocation of costs is included in the award or in the ruling that concludes the case. The arbitral tribunal's allocation of costs between the parties is final.
+This section may be departed from by agreement.
+@@ 48 § 41
+# Provision of security
+The arbitral tribunal may order the parties to provide security for the costs of the arbitral tribunal, unless otherwise agreed between the arbitral tribunal and the parties. The arbitral tribunal may wholly or partly conclude the arbitration case if such security is not provided.
+If a party fails to provide security as ordered, the other party may provide the entire security or bring the dispute before the courts for a ruling, unless the parties have agreed otherwise.
+@@ 49 § 42
+# Claim for setting aside of the arbitral award
+An arbitral award may be set aside as invalid by the courts only through an action under §§ 43 and 44.
+@@ 50 § 43
+# Grounds for invalidity
+An arbitral award may be set aside by the courts only if
+a. one of the parties to the arbitration agreement lacked legal capacity; or the arbitration agreement is invalid under the rules of law that the parties have agreed shall apply to the agreement or, in the absence of such agreement, under Norwegian law, or
+b. the party who has brought the action for invalidity was not given sufficient notice of the appointment of an arbitrator or of the arbitration case, or has not been given an opportunity to present its views on the case, or
+c. the arbitral award lies outside the jurisdiction of the arbitral tribunal, or
+d. the arbitral tribunal was incorrectly composed, or
+e. the procedure is contrary to the Act or the agreement of the parties and it is likely that the error may have been of significance for the ruling.
+When the question of the validity of an arbitral award has been brought before the courts, the court shall on its own initiative set the award aside if
+a. the dispute cannot be decided by arbitration under Norwegian law, or
+b. the arbitral award is offensive to the legal order (ordre public).
+If the ground for invalidity affects only part of the award, the invalidity has effect only for that part.
+@@ 51 § 44
+# Time limit for bringing an action and hearing of the action
+An action to set aside an arbitral award must be brought within three months from the day the party receives the arbitral award. If the arbitral tribunal makes a correction or a supplementary award under § 38, the time limit runs from that time. The same applies where the arbitral tribunal decides not to grant a party's request for correction or for the making of a supplementary award under § 38.
+When an action has been brought under the first paragraph and there is a basis for invalidity, the court may, on petition from a party, adjourn the case on setting aside and remit the arbitration case for further proceedings and a new ruling by the arbitral tribunal if this may cause the basis for invalidity to cease to exist.
+The setting aside of an arbitral award means that the arbitration agreement in question becomes effective again, unless otherwise agreed between the parties or provided by the judgment on setting aside.
+@@ 52 § 45
+# Recognition and enforcement
+An arbitral award shall be recognised and be enforceable under this provision and § 46, regardless of the country in which it was made.
+Recognition and enforcement of an arbitral award are conditional on a party making the arbitral award available in the original or as a certified copy. If the arbitral award is not drawn up in Norwegian, Swedish, Danish or English, the party shall also make available an authorised translation. Documentation may be required that there was an agreement or other basis for arbitration.
+Enforcement takes place under the rules of the Enforcement Act in so far as this chapter does not provide otherwise.
+@@ 53 § 46
+# Circumstances that prevent recognition and enforcement
+Recognition or enforcement of an arbitral award may be refused only if:
+a. one of the parties to the arbitration agreement lacked legal capacity; or the arbitration agreement is invalid under the rules of law that the parties have agreed shall apply to the agreement or, in the absence of such agreement, under the law of the country where the arbitral award was made, or
+b. the party against whom the arbitral award is invoked was not given sufficient notice of the appointment of an arbitrator or of the arbitration case, or has not been given an opportunity to present its views on the case, or
+c. the arbitral award lies outside the jurisdiction of the arbitral tribunal, or
+d. the arbitral tribunal was incorrectly composed, or
+e. the procedure is contrary to the law of the place of arbitration or the agreement of the parties and it is likely that the error may have been of significance for the ruling, or
+f. the arbitral award is not yet binding on the parties, or it has been permanently or temporarily set aside by a court at the place of arbitration or by a court in the country whose rules of law were applied in ruling on the subject matter of the dispute.
+The courts shall on their own initiative refuse recognition and enforcement of an arbitral award when:
+a. the dispute could not have been decided by arbitration under Norwegian law, or
+b. recognition or enforcement of the arbitral award is offensive to the legal order (ordre public).
+If the reason for refusing recognition or enforcement affects only part of the award, only that part may be refused recognition or enforcement.
+@@ 54 § 47
+# Postponement and provision of security
+The court may postpone the ruling on recognition and enforcement if it finds this appropriate and an action to set aside an arbitral award has been brought before a court as mentioned in § 46 first paragraph letter f. In such a case the court may, at the demand of the party who demands recognition or enforcement, order the other party to provide security.
+@@ 55 § 49
+# Transitional provisions
+The Act applies to arbitration where the arbitration case is commenced after the Act has entered into force, with the exceptions that follow from the second to fifth paragraphs.
+§§ 10 second paragraph and 11 apply to arbitration agreements entered into after the Act has entered into force.
+The provisions of §§ 5 and 19 apply to arbitration where the arbitration agreement was entered into after the Act has entered into force.
+Chapter 9 applies to cases on the setting aside of arbitral awards made after the Act has entered into force. For cases on the setting aside of arbitral awards made before the Act has entered into force, chapter 32 of the Civil Procedure Act applies.
+Chapter 10 applies to cases on recognition and enforcement where the petition for enforcement is submitted after the Act has entered into force.
+@@ 56 § 50
+# Amendments to other Acts
+From the time the Act enters into force, chapter 32 of the Civil Procedure Act is repealed.
+From the same time, the following amendments are made to other Acts: – – –
+@@ 57 § 1
+# Purpose
+The purpose of the Act is to regulate certain matters that arise on the transfer of the activities of Statkraft SF to a subordinate limited liability company with subsidiaries.
+@@ 58 § 2
+# Transfer of assets, obligations etc.
+Transfer of obligations from Statkraft SF to companies as mentioned in § 1 in connection with the transfer of Statkraft's activities takes place with discharging effect for Statkraft SF. Nor may the transferred obligations be invoked against the State. Creditors and other rights holders may not object to the transfer and may not invoke that the transfer constitutes a ground for the lapse of the legal relationship.
+The first paragraph does not apply to loans that fall under the State's liability under section III no. 2 of the Act of 20 December 2002 no. 88 on amendments to the Act of 30 August 1991 no. 71 on state enterprises etc.
+@@ 59 heading
+XIX. Transitional provisions
+@@ 60 § kapXIV
+# XIV
+The following amendments are made to the Act of 26 March 1999 no. 14 on tax on wealth and income (the Taxation Act): – – –
+§ 6-46 new fourth paragraph shall read: – – –
+@@ 61 § kapXIX
+# XIX. Transitional provisions
+On the commencement of amendments under XIV § 2-38, the following transitional provisions apply:
+On the commencement of the amendments under XIV § 10-10 first paragraph first sentence, § 10-12, § 10-30, § 10-31 first and third paragraphs and § 10-32 second paragraph, the following transitional provisions apply:
+The following transitional provision for the same amendments enters into force immediately, with effect from 1 January 2005:
+Determination of the share's basis for the shielding deduction and input value
+(1) The share's basis for the shielding deduction under §§ 10-12 and 10-31, cf. § 10-32, is set at the historical cost price of the share plus any RISK amounts from the period in which the shareholder has owned the share. The input value of the share shall be adjusted upwards or downwards by RISK amounts from the period in which the shareholder has owned the share.
+(2) – – –
+(3) – – –
+(4) For shares with a total negative RISK amount that exceeds the original cost price of the share (negative input value), the share's basis for the shielding deduction is set equal to the negative input value of the share. No shielding deduction shall be calculated on a negative basis for the shielding deduction.
+(5) For shares not listed on a stock exchange whose input value has been adjusted upwards under the authority of the former Company Taxation Act of 20 July 1991 no. 65 § 10-2 no. 4 second and third paragraphs, the share's basis for the shielding deduction is set at the original cost price of the share plus any RISK amounts attached to the share, or at the share's proportionate part of the company's total tax value of net wealth as at 1 January 1992 plus any RISK amounts attached to the share. The company's net wealth value is allocated according to the nominal amount of the shares. On realisation of shares not listed on a stock exchange whose input value has been adjusted upwards under the authority of the former Company Taxation Act of 20 July 1991 no. 65 § 10-2 no. 4 second and third paragraphs, the assessed value of the share as at 1 January 1992, or the share's proportionate part of the company's equity in the accounts as at 1 January 1992, may nevertheless be used as the input value in the calculation of gains.
+(6) For shares listed on a stock exchange whose input value has been adjusted upwards under the authority of the former Company Taxation Act of 20 July 1991 no. 65 § 10-2 no. 2 or 3, the share's basis for the shielding deduction is set at the upwardly adjusted value of the share plus any RISK amounts attached to the share, or at the original cost price of the share plus any RISK amounts attached to the share.
+(7) – – –
+On the commencement of the amendment under XIV § 9-3 sixth paragraph and § 14-81, the following transitional provisions apply:
+a. To § 9-3 sixth paragraph:
+On realisation in 2005 or later of an ordinary farm or forestry holding, the taxpayer's input value is determined on the basis of the historical cost price with the addition of costs capitalised later and with deduction of depreciation made. The part of the cost price and additions that after allocation does not fall on depreciable operating assets or a farmhouse dwelling is adjusted upwards according to the rise in prices during the period of ownership under rules and rates laid down by the Ministry.
+– – –
+On the commencement of the amendment under XIV § 10-34, the following transitional provision applies:
+(1) Correction of errors of calculation or registration in the determination and allocation of change in the company's taxed capital that takes place from and including 1 January 2006 shall adjust the input value of the share with the same effective time as the adjustment amount originally determined incorrectly.
+(2) – – –
+@@ 62 § 1
+# Purpose
+The purpose of this Act is to regulate certain transitional matters in connection with the conversion of the production business of the Norwegian Coastal Administration into a limited liability company.
+@@ 63 § 2
+# Transfer of obligations
+Transfer to the limited liability company of obligations connected with the production business of the Norwegian Coastal Administration has discharging effect for the State.
+Creditors and other rights holders may not object to the transfer or invoke that the transfer constitutes a ground for the lapse of the legal relationship.
+@@ 64 § 3
+# Transfer of public rights, licences, permits etc.
+Public rights, licences, permits and so on that concern the activity that is to be converted are transferred to the limited liability company from the time of conversion.
+@@ 65 § 1
+# Purpose
+The purpose of this Act is to regulate certain transitional matters in connection with the conversion of the Norwegian National Rail Administration's business unit BaneService into a limited liability company.
+@@ 66 § 2
+# Transfer of private law obligations
+Transfer to the limited liability company of obligations connected with the parts of the Norwegian National Rail Administration's production business that the conversion concerns has discharging effect for the State.
+Creditors and other rights holders may not object to the transfer or invoke that the transfer constitutes a ground for the lapse of the legal relationship.
+@@ 67 § 3
+# Transfer of public rights, licences, permits etc.
+Public rights, licences, permits and so on that concern the activity that is to be transferred are transferred to the limited liability company from the time of conversion.
+Re-registration in the land register and other public registers in connection with the conversion takes place by change of name.
+@@ 68 heading
+Council Regulation (EC) No 2679/98 of 7 December 1998 on the functioning of the internal market in relation to the free movement of goods within the EEA
+@@ 69 § 1
+The Act applies to measures against serious factual obstacles to the free movement of goods between Norway and other EEA States, for example blockades and acts of destruction, and to the exchange of information on such obstacles.
+The Act does not apply to Svalbard.
+@@ 70 § 2
+The EEA Agreement Annex II chapter XX point 1 (Regulation (EC) No 2679/98) on the functioning of the internal market in relation to the free movement of goods between the EEA States applies as Norwegian law with the adaptations that follow from Annex II and Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 71 § 3
+The Act is brought into force immediately.
+@@ 72 § art-1
+# Art 1
+For the purposes of this Regulation:
+1. "obstacle" means an obstacle to the free movement of goods between the EEA States that is attributable to action or inaction on the part of an EEA State and may constitute a breach of Articles 30-36 of the Treaty, and that:
+a. leads to serious disruption of the free movement of goods by physically or otherwise preventing, delaying or diverting imports into, exports from or transit through an EEA State,
+b. causes serious loss to the private individuals affected, and
+c. requires immediate action in order to prevent the disruption or loss from continuing, spreading or worsening,
+2. "inaction" means that the competent authorities of an EEA State, when private individuals cause an obstacle, fail to take all necessary and appropriate measures that they have the power to take in order to remove the obstacle and ensure the free movement of goods in the territory of that EEA State.
+@@ 73 § art-2
+# Art 2
+This Regulation may not be interpreted as affecting in any way the exercise of the fundamental rights as recognised in the EEA States, including the right or freedom to strike. These rights may also include the right or freedom to take other actions on the basis of particular labour market conditions in the individual EEA State.
+@@ 74 § art-3
+# Art 3
+1. When an obstacle arises or there is a danger that an obstacle will arise:
+a. any EEA State (whether or not it is itself affected) that has relevant information shall immediately transmit it to the Commission or the EFTA Surveillance Authority, and
+b. the Commission and the EFTA Surveillance Authority shall immediately transmit to the EEA States this information and any information, from whatever source, that it considers relevant.
+2. The EEA State concerned shall as soon as possible respond to requests from the Commission, the EFTA Surveillance Authority and the other EEA States for information concerning the nature of the existing or possible obstacle and the measures it has taken or will take. Information that the EEA States transmit to each other shall also be transmitted to the Commission or the EFTA Surveillance Authority.
+@@ 75 § art-4
+# Art 4
+1. Subject to Article 2, when an obstacle arises, the EEA State concerned shall:
+a. take all necessary and appropriate measures to ensure the free movement of goods in its territory in accordance with the Treaty, and
+b. inform the Commission or the EFTA Surveillance Authority of the measures that the competent authorities of the EEA State have taken or will take.
+2. The Commission and the EFTA Surveillance Authority shall immediately transmit to the other EEA States the information they have received under no. 1 letter b).
+@@ 76 § art-5
+# Art 5
+1. When the Commission or the EFTA Surveillance Authority considers that there is an obstacle in an EEA State, they shall notify the EEA State concerned of the reason why it has reached this conclusion, and request the EEA State to take all necessary and appropriate measures to remove the obstacle within a time limit that it sets according to the urgency of the case.
+2. The Commission and the EFTA Surveillance Authority shall have regard to Article 2 when reaching their conclusion.
+3. The Commission or the EFTA Surveillance Authority may publish the text of the notification that it has sent to the EEA State concerned in the Official Journal of the European Communities, or the EEA Supplement to it, and shall immediately transmit the text to any party who requests it.
+4. The EEA State concerned shall, within a time limit of five working days after it has received the text:
+- inform the Commission or the EFTA Surveillance Authority of the measures it has taken or will take to implement no. 1, or
+- transmit a reasoned statement of why it considers that there is no obstacle in breach of Articles 11 to 13 of the EEA Agreement.
+5. The Commission or the EFTA Surveillance Authority may exceptionally extend the time limit mentioned in no. 4 if the EEA State submits a reasoned request for this and the reasons appear acceptable.
+[This Regulation is binding in its entirety and directly applicable in all Member States.]
+@@ 77 § kapI
+# I
+The Act of 4 December 1992 no. 127 on broadcasting is amended as follows:
+§ 4-4 third paragraph shall read:
+If the choice of which broadcasts are to be retransmitted in the cable network has not been carried out in accordance with the provisions in or under this Act, the Norwegian Media Authority may order the cable owner or the person who has the cable network at their disposal to carry out a new choice.
+The present third paragraph becomes the new fourth paragraph.
+§ 4-6 is repealed.
+@@ 78 § kapII
+# II
+This Act enters into force from the time the King determines. The individual rules may be brought into force at different times.
+@@ 79 § 1
+The assets that belong to the entailed estate of Ekeberg shall pass to become the free property of the holder of the entailed estate.
+@@ 80 § 2
+The Act applies from the time the King decides.
+@@ 81 § kapIII
+# III
+The following amendments are made to the Act of 17 July 1992 no. 100 on child welfare services (the Child Welfare Act): – – –
+§ 9-3 third paragraph shall read:
+The county board decides the claim in cases where the decision that gives the basis for the placement falls under the county board's area of authority.
+@@ 82 § kapX
+# X
+III-IX enter into force from the time the King decides. The King may bring the individual provisions into force at different times.
+The King may issue further transitional provisions.
+@@ 83 § kapX
+# X
+The heading of § 10-50 shall read:
+Bonus of cooperative societies and allocation to share capital
+§ 10-50 first paragraph second sentence shall read:
+In addition, a deduction may be given for allocation to jointly owned share capital of up to 15 per cent of the income.
+The present § 10-50 first paragraph second sentence becomes the third sentence.
+The present § 10-50 first paragraph third sentence becomes the new fourth sentence.
+§ 10-50 new fifth paragraph shall read:
+Housing associations covered by the Act on housing associations may claim a deduction for allocation to jointly owned share capital. The first paragraph second to fourth sentences apply correspondingly, but such that a deduction may be given from income from turnover with the members and affiliated housing cooperatives.
+The present § 10-50 fifth paragraph becomes the new sixth paragraph.
+@@ 84 § kapXI
+# XI
+The amendment under VII shall nevertheless enter into force immediately as regards transitional provisions for the repeal of § 6-47 first paragraph letters c and d of the Taxation Act.
+The amendments under X enter into force from the time the King decides.
+@@ 85 § 1
+It is prohibited to sell tickets to cultural and sports events at a higher price than the price stated on the ticket by the organiser, or the price for which the ticket was first sold. If the ticket has been sold through an operator other than the organiser on the basis of an agreement between the organiser and the operator, and a separate ticket fee that is stated on the ticket has been paid, the ticket fee may also be included in the sale price on resale.
+@@ 86 § 2
+The buyer may reclaim from the seller the part of a ticket price paid that exceeds the amounts that follow from § 1.
+@@ 87 § 3
+The Act applies from the time the King determines.
+@@ 88 § kapI
+# I
+§ 6-2 new fourth to seventh paragraphs shall read:
+The authority may in special cases, on application from the police and the Armed Forces, grant a permit for the use of frequencies that have been assigned to others when this must be considered necessary to meet important official needs.
+Correspondingly, the authority may on application grant the correctional service a permit for the use of frequencies that have been assigned to others for the establishment of mobile-free zones in and in connection with its institutions.
+The police may, without a permit from the authority, start using frequencies that have been assigned to others if the conditions for identification of communications equipment under § 216 b second paragraph letter c of the Criminal Procedure Act are met. The police shall notify the authority as soon as possible after frequencies assigned to others have been taken into use.
+The use of frequencies under the fourth, fifth and sixth paragraphs shall take place in a manner that interferes as little as possible with rights that follow from frequency permits already assigned.
+The present fourth paragraph becomes the new eighth paragraph.
+@@ 89 § kapII
+# II
+This Act applies from the time the King decides.

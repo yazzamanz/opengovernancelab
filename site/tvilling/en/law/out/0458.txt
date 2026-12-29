@@ -1,0 +1,416 @@
+@@ 0 heading
+Agreement on the European Economic Area.
+@@ 1 heading
+Part I. Objectives and principles.
+@@ 2 heading
+Protocol 25 on competition regarding coal and steel.
+@@ 3 heading
+Part II. Free movement of goods.
+@@ 4 heading
+Basic principles.
+@@ 5 heading
+Agricultural and fishery products.
+@@ 6 heading
+Cooperation in customs-related matters and trade facilitation.
+@@ 7 heading
+Other rules relating to the free movement of goods.
+@@ 8 heading
+Coal and steel products.
+@@ 9 heading
+Part III. Free movement of persons, services and capital.
+@@ 10 heading
+Employees and self-employed persons.
+@@ 11 heading
+Right of establishment.
+@@ 12 heading
+Services.
+@@ 13 heading
+Capital.
+@@ 14 heading
+Economic and monetary policy cooperation.
+@@ 15 heading
+Transport.
+@@ 16 heading
+Part IV. Competition rules and other common rules.
+@@ 17 heading
+Provisions applicable to undertakings.
+@@ 18 heading
+State aid.
+@@ 19 heading
+Other common rules.
+@@ 20 heading
+Part V. Provisions relating to all four freedoms.
+@@ 21 heading
+Social policy.
+@@ 22 heading
+Consumer protection.
+@@ 23 heading
+Environment.
+@@ 24 heading
+Statistics.
+@@ 25 heading
+Company law.
+@@ 26 heading
+Part VI. Cooperation outside the four freedoms.
+@@ 27 heading
+Part VII. Provisions on the institutions.
+@@ 28 heading
+The organisation of the cooperation.
+@@ 29 heading
+Section 1. The EEA Council.
+@@ 30 heading
+Section 2. The EEA Joint Committee.
+@@ 31 heading
+Section 3. Parliamentary cooperation.
+@@ 32 heading
+Section 4. Cooperation between the social partners.
+@@ 33 heading
+The decision-making procedure.
+@@ 34 heading
+Homogeneity, surveillance procedure and settlement of disputes.
+@@ 35 heading
+Section 1. Homogeneity.
+@@ 36 heading
+Section 2. Surveillance procedure.
+@@ 37 heading
+Section 3. Settlement of disputes.
+@@ 38 heading
+Safeguard measures.
+@@ 39 heading
+Part VIII. The loan and grant scheme.
+@@ 40 heading
+Part IX. General provisions and final provisions.
+@@ 41 heading
+Agreement between the EFTA States on the Establishment of a Surveillance Authority and a Court of Justice.
+@@ 42 heading
+Part I.
+@@ 43 heading
+Part II. The EFTA Surveillance Authority.
+@@ 44 heading
+Part III. The EFTA States' fulfilment of their obligations under the EEA Agreement and this Agreement.
+@@ 45 heading
+Part IV. The EFTA Court.
+@@ 46 heading
+Part V. General provisions and final provisions.
+@@ 47 heading
+Protocol 3 on the functions and powers of the EFTA Surveillance Authority in the field of State aid.
+@@ 48 heading
+Part I. General rules
+@@ 49 § 1
+The provisions of the main part of the Agreement on the European Economic Area shall apply as Norwegian law, with the amendments that follow from the Protocol adjusting the Agreement of 17 March 1993, from the EEA Enlargement Agreement of 14 October 2003, from the EEA Enlargement Agreement for Bulgaria and Romania in 2007 and from the EEA Enlargement Agreement for Croatia of 2014. The same applies to Articles 1 to 3 of Protocol 25 to the Agreement on competition regarding coal and steel.
+@@ 50 § 2
+Provisions of Acts that serve to fulfil Norway's obligations under the Agreement shall, in the event of conflict, take precedence over other provisions that govern the same matter. The same applies correspondingly if regulations that serve to fulfil Norway's obligations under the Agreement conflict with other regulations, or come into conflict with a later Act.
+@@ 51 § 3
+§§ 1 and 2 do not prevent other Acts and regulations from being applied to the extent that special transitional rules or other special arrangements in the Agreement otherwise allow for this.
+@@ 52 § 4
+Decisions on pecuniary obligations as mentioned in Article 110 of the Agreement, which the institutions of the European Communities address to undertakings in Norway, shall not be enforceable in Norway.
+@@ 53 § 5
+Notwithstanding any statutory duty of confidentiality, Norwegian authorities may give the EFTA Surveillance Authority and the EFTA Court the information that the Surveillance Authority and the Court may require pursuant to the Agreement on the European Economic Area and the Agreement between the EFTA States on the Establishment of a Surveillance Authority and a Court of Justice.
+@@ 54 § 6
+This Act does not apply to Svalbard.
+@@ 55 § 7
+This Act enters into force at the same time as the Agreement on the European Economic Area enters into force for Norway.
+@@ 56 § eøsl-a1
+1. The aim of this Agreement of association is to promote a continuous and balanced strengthening of trade and economic relations between the Contracting Parties, with equal conditions of competition and compliance with the same rules, with a view to creating a homogeneous European Economic Area, hereinafter referred to as the EEA.
+2. In order to attain the objectives set out in no. 1, the cooperation shall, in accordance with the provisions of the Agreement, comprise:
+a. the free movement of goods,
+b. the free movement of persons,
+c. the free movement of services,
+d. the free movement of capital,
+e. the setting up of a system ensuring that competition is not distorted and that the rules are complied with in the same way, and
+f. closer cooperation in other fields, such as research and development, the environment, education and social policy.
+@@ 57 § eøsl-a2
+In this Agreement:
+a. "Agreement" means the main part of the Agreement, its Protocols and Annexes and the acts referred to in them,
+b. "EFTA States" means Iceland, the Principality of Liechtenstein, the Kingdom of Norway,
+c. "Contracting Parties" means, as regards the Community and the EC Member States: the Community and the EC Member States, or the Community, or the EC Member States. The meaning to be given to the term in each case must be deduced from the relevant provisions of this Agreement and from the powers conferred on the Community and the EC Member States respectively, as they follow from the Treaty establishing the European Economic Community.
+d. "Act of Accession of 16 April 2003" means the Act concerning the conditions of accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic and the adjustments to the Treaties on which the European Union is founded, adopted in Athens on 16 April 2003.
+e. "Act of Accession of 25 April 2005" means the Act concerning the conditions of accession of the Republic of Bulgaria and Romania and the adjustments to the Treaties on which the European Union is founded, adopted in Luxembourg on 25 April 2005,
+f. "Act of Accession of 9 December 2011" means the Act concerning the conditions of accession of the Republic of Croatia and the adjustments to the Treaty on European Union, the Treaty on the Functioning of the European Union and the Treaty establishing the European Atomic Energy Community, signed in Brussels on 9 December 2011.
+@@ 58 § eøsl-a3
+The Contracting Parties shall take all measures, whether general or particular, that are suited to fulfilling the obligations arising from this Agreement.
+They shall abstain from all measures that could jeopardise the attainment of the objectives of this Agreement.
+They shall moreover facilitate cooperation within the framework of this Agreement.
+@@ 59 § eøsl-a4
+Any discrimination on grounds of nationality shall be prohibited within the scope of this Agreement, without prejudice to the special provisions it itself contains.
+@@ 60 § eøsl-a5
+A Contracting Party may at any time raise a matter of importance in the EEA Joint Committee or the EEA Council in accordance with the more detailed rules in Article 92 no. 2 and Article 89 no. 2 respectively.
+@@ 61 § eøsl-a6
+In the implementation and application of the provisions of this Agreement, and without prejudice to future developments of case law, the provisions shall, in so far as they are identical in substance to the corresponding rules of the Treaty establishing the European Economic Community and the Treaty establishing the European Coal and Steel Community and to acts adopted pursuant to those two Treaties, be interpreted in accordance with the relevant rulings that the Court of Justice of the European Communities has given prior to the signing of this Agreement.
+@@ 62 § eøsl-a7
+Acts referred to or contained in the Annexes to this Agreement or in decisions of the EEA Joint Committee shall be binding on the Contracting Parties and shall be, or be made, part of their internal legal order as follows:
+a. an act corresponding to an EEC regulation shall as such be made part of the internal legal order of the Contracting Parties;
+b. an act corresponding to an EEC directive shall leave to the authorities of the Contracting Parties the choice of form and means of implementation.
+@@ 63 § eøsl-a8
+1. In accordance with the provisions of this Agreement, free movement of goods shall be introduced between the Contracting Parties.
+2. Unless otherwise specifically stated, Articles 10 to 15, 19, 20 and 25 to 27 apply only to products originating in the Contracting Parties.
+3. Unless otherwise specifically stated, the provisions of this Agreement apply only to
+a. products falling within Chapters 25 to 97 of the Harmonized Commodity Description and Coding System, excluding products listed in Protocol 2;
+b. products listed in Protocol 3, in accordance with the special provisions laid down in that Protocol.
+@@ 64 § eøsl-a9
+1. The rules of origin are set out in Protocol 4. They apply without prejudice to international obligations that have been, or may be, entered into by the Contracting Parties under the General Agreement on Tariffs and Trade.
+2. With a view to building on what has been achieved in this Agreement, the Contracting Parties will continue their efforts to further improve and simplify all aspects of the rules of origin and to extend customs cooperation.
+3. A first review will take place before the end of 1993. Subsequent reviews will take place at two-yearly intervals. On the basis of the reviews, the Contracting Parties shall decide which measures it will be appropriate to include in this Agreement.
+@@ 65 § eøsl-a10
+Customs duties on imports and exports and charges having equivalent effect shall be prohibited between the Contracting Parties. Without prejudice to the provisions laid down in Protocol 5, this shall also apply to customs duties of a fiscal nature.
+@@ 66 § eøsl-a11
+Quantitative restrictions on imports and all measures having equivalent effect shall be prohibited between the Contracting Parties.
+@@ 67 § eøsl-a12
+Quantitative restrictions on exports and all measures having equivalent effect shall be prohibited between the Contracting Parties.
+@@ 68 § eøsl-a13
+The provisions of Articles 11 and 12 shall not preclude prohibitions or restrictions on imports, exports or goods in transit that are justified on grounds of public morality, public policy and public security, the protection of the life and health of humans and animals, plant life, national treasures of artistic, historic or archaeological value, or industrial or commercial property. Such prohibitions or restrictions must not, however, be capable of being used for arbitrary discrimination or constitute a disguised restriction on trade between the Contracting Parties.
+@@ 69 § eøsl-a14
+No Contracting Party shall, directly or indirectly, impose on products from other Contracting Parties internal taxes of any kind that are higher than those imposed directly or indirectly on similar domestic products.
+Furthermore, the Contracting Parties shall abstain from imposing on products from other Contracting Parties internal taxes of such a nature that they indirectly protect the production of other products.
+@@ 70 § eøsl-a15
+For products exported to the territory of another Contracting Party, the repayment of internal taxes may not exceed the taxes that have been directly or indirectly imposed on those products.
+@@ 71 § eøsl-a16
+1. The Contracting Parties shall ensure that State monopolies of a commercial character are adjusted so that there will be no discrimination between nationals of the EC Member States and the EFTA States as regards the conditions of supply and marketing.
+2. The provisions of this Article shall apply to any body that the authorities of the Contracting Parties, in law or in fact, directly or indirectly, use to supervise, direct or appreciably influence imports or exports between the Contracting Parties. The provisions shall also apply to monopolies to which rights have been delegated by the State.
+@@ 72 § eøsl-a17
+Annex I contains special provisions and arrangements on veterinary and phytosanitary matters.
+@@ 73 § eøsl-a18
+Without prejudice to the special arrangements governing trade in agricultural products, the Contracting Parties shall ensure that the arrangements under Articles 17 and 23 letters a) and b), when applied to products other than those covered by Article 8 no. 3, are not counteracted by other technical barriers to trade. Article 13 applies.
+@@ 74 § eøsl-a19
+1. The Contracting Parties shall examine the difficulties that may arise in trade in agricultural products, and shall endeavour to find appropriate solutions.
+2. The Contracting Parties shall continue their efforts with a view to a gradual liberalisation of trade in agricultural products.
+3. To this end, the Contracting Parties will, before the end of 1993 and subsequently at two-yearly intervals, review the conditions of trade in agricultural products.
+4. In the light of the results of the reviews, within the framework of their respective agricultural policies and taking into account the results of the Uruguay Round, the Contracting Parties will, within the framework of this Agreement, decide on further reductions of any type of barrier to trade in the agricultural sector, on a preferential, bilateral or multilateral basis and on a mutually beneficial basis, including barriers to trade resulting from State monopolies of a commercial character in the agricultural sector.
+@@ 75 § eøsl-a20
+Provisions and arrangements that apply to fish and other products of the sea are laid down in Protocol 9.
+@@ 76 § eøsl-a21
+1. The Contracting Parties shall simplify border controls and formalities with a view to facilitating trade between them. Provisions on this are set out in Protocol 10.
+2. The Contracting Parties shall assist each other in customs matters so that customs legislation can be correctly applied. Provisions on this are set out in Protocol 11.
+3. The Contracting Parties shall strengthen and broaden cooperation with a view to simplifying the procedures for trade in goods, in particular in the context of Community programmes, projects and actions aimed at facilitating trade, in accordance with the rules set out in Part VI.
+4. Notwithstanding Article 8 no. 3, this Article applies to all products.
+@@ 77 § eøsl-a22
+A Contracting Party that is considering reducing the effective level of its duties, or charges having equivalent effect, applicable to third countries benefiting from most-favoured-nation treatment, or that is considering suspending their application, shall, as far as possible, notify the EEA Joint Committee of this no later than thirty days before the reduction or suspension takes effect. The Contracting Party shall take note of any comments from other Contracting Parties regarding distortions that might result from this.
+@@ 78 § eøsl-a23
+Special provisions and arrangements are laid down in:
+a. Protocol 12 and Annex II as regards technical regulations, standards, testing and certification,
+b. Protocol 47 as regards the abolition of technical barriers to trade in wine,
+c. Annex III as regards product liability.
+The provisions apply to all products, unless otherwise specifically stated.
+@@ 79 § eøsl-a24
+Annex IV contains special provisions and arrangements on energy.
+@@ 80 § eøsl-a25
+Where compliance with the provisions of Articles 10 and 12 leads to
+a. re-export to a third country towards which the exporting Contracting Party maintains quantitative export restrictions, customs duties or measures or charges having equivalent effect for the product concerned, or
+b. a serious shortage, or a risk of a serious shortage, of a product that is of crucial importance to the exporting Contracting Party,
+and where the situations mentioned above give rise, or are likely to give rise, to considerable difficulties for the exporting Contracting Party, that Contracting Party may take appropriate measures in accordance with the procedures laid down in Article 113.
+@@ 81 § eøsl-a26
+Anti-dumping measures, countervailing duties and measures against illicit commercial practices attributable to third countries shall not be applied between the Contracting Parties, unless otherwise specifically stated in this Agreement.
+@@ 82 § eøsl-a27
+Provisions and arrangements on coal and steel products are laid down in Protocols 14 and 25.
+@@ 83 § eøsl-a28
+1. Free movement of employees shall be implemented between the EC Member States and the EFTA States.
+2. The free movement entails that all discrimination on grounds of nationality against employees from the EC Member States and the EFTA States shall be abolished as regards employment, pay and other working conditions.
+3. Without prejudice to the limitations justified on grounds of public policy, public security and public health, the free movement shall confer the right
+a. to accept offers of employment actually made,
+b. to move freely within the territory of the EC Member States and the EFTA States for this purpose,
+c. to stay in the territory of an EC Member State or an EFTA State in order to work there in accordance with the Acts and regulations that apply to domestic employees,
+d. to remain in the territory of an EC Member State or an EFTA State after having been employed there.
+4. The provisions of this Article shall not apply to posts in the public administration.
+5. Annex V contains special provisions on the free movement of employees.
+@@ 84 § eøsl-a29
+In order to implement the free movement of employees and self-employed persons, the Contracting Parties shall, in accordance with the provisions of Annex VI, in the field of social security, in particular ensure for employees and self-employed persons and their dependants:
+a. that all periods to which the individual national legislations attach importance for acquiring and retaining the right to benefits and for calculating them are aggregated, and
+b. that benefits due to persons resident in the territories of the Contracting Parties are paid.
+@@ 85 § eøsl-a30
+In order to make it easier to take up and pursue activities as an employee and a self-employed person, the Contracting Parties shall take the necessary measures, as laid down in Annex VII, for the mutual recognition of diplomas, certificates and other evidence of qualifications, and for the coordination of the provisions that the Contracting Parties have laid down by Act or regulations concerning access to taking up and pursuing activities as an employee and a self-employed person.
+@@ 86 § eøsl-a31
+1. In accordance with the provisions of this Agreement, there shall be no restrictions on the freedom of establishment of nationals of an EC Member State or an EFTA State in the territory of any other of these States. This shall also apply to the freedom to set up agencies, branches or subsidiaries as regards nationals of an EC Member State or an EFTA State who have established themselves in the territory of one of these States. Freedom of establishment shall include the right to take up and pursue activities as a self-employed person and to set up and manage undertakings, in particular companies as defined in Article 34 second paragraph, on the conditions that the legislation of the State of establishment lays down for its own nationals, without prejudice to the provisions of the Chapter on capital.
+2. Annexes VIII to XI contain special provisions on the right of establishment.
+@@ 87 § eøsl-a32
+Activities that, for a Contracting Party, involve the exercise of official authority, even if only occasionally, shall as regards that Contracting Party not be covered by the provisions of this Chapter.
+@@ 88 § eøsl-a33
+The provisions of this Chapter, and measures taken pursuant to these provisions, shall not prevent provisions on special treatment for foreign nationals from being applied where they are laid down by Act or regulations and justified on grounds of public policy, public security and public health.
+@@ 89 § eøsl-a34
+As regards the application of the provisions of this Chapter, companies formed in accordance with the legislation of an EC Member State or an EFTA State, and having their registered office, central administration or principal place of business within the territory of the Contracting Parties, shall be treated in the same way as natural persons who are nationals of the EC Member States or the EFTA States.
+Companies shall be understood as companies under civil or commercial law, including cooperative societies, and other legal persons under public or private law, except for those that do not carry on activities for profit.
+@@ 90 § eøsl-a35
+The provisions of Article 30 shall apply to the matters covered by this Chapter.
+@@ 91 § eøsl-a36
+1. Within the framework of the provisions of this Agreement, there shall be no restrictions on the freedom to provide services within the territory of the Contracting Parties for nationals of an EC Member State or an EFTA State who have established themselves in an EC Member State or EFTA State other than that of the recipient of the service.
+2. Annexes IX to XI contain special provisions on the freedom to provide services.
+@@ 92 § eøsl-a37
+In this Agreement, services shall be understood as services that are normally provided for remuneration, in so far as they are not covered by provisions on the free movement of goods and the free movement of capital and persons.
+Services include above all
+a. industrial activities,
+b. commercial activities,
+c. activities of craftsmen,
+d. activities within the liberal professions.
+The person providing a service may, in order to provide the service in a State, temporarily pursue their activity there on the same conditions as that State lays down for its own nationals, without prejudice to the provisions of Chapter 2.
+@@ 93 § eøsl-a38
+The freedom to provide services in the field of transport shall be governed by the provisions of Chapter 6.
+@@ 94 § eøsl-a39
+The provisions of Article 30 and Articles 32 to 34 shall apply to the matters covered by this Chapter.
+@@ 95 § eøsl-a40
+Within the framework of the provisions of this Agreement, there shall be no restrictions between the Contracting Parties on the movement of capital belonging to persons resident in the EC Member States or the EFTA States, and no discrimination based on the nationality or place of residence of the parties or on the place where the capital is invested. Annex XII contains the provisions necessary to implement this Article.
+@@ 96 § eøsl-a41
+Current payments connected with the movement of goods, persons, services or capital between the Contracting Parties within the framework of the provisions of this Agreement shall be free of all restrictions.
+@@ 97 § eøsl-a42
+1. All discrimination shall be avoided when internal rules governing the capital and credit market are applied to the movements of capital that are liberalised in accordance with the provisions of this Agreement.
+2. Loans for the direct or indirect financing of an EC Member State or an EFTA State or its local administrative units may not be issued or placed in other EC Member States or EFTA States except by agreement between the States concerned.
+@@ 98 § eøsl-a43
+1. If differences between the foreign exchange provisions of the EC Member States and the EFTA States should lead persons resident in one of these States to use the easier facilities for currency transfers within the territory of the Contracting Parties mentioned in Article 40 to evade the provisions that the State concerned maintains for movements of capital to or from third countries, the Contracting Party concerned may take appropriate measures to resolve these difficulties.
+2. If movements of capital lead to disturbances in the functioning of the capital market in an EC Member State or an EFTA State, the Contracting Party concerned may take protective measures that regulate the movements of capital.
+3. If the authorities of a Contracting Party alter the rate of exchange in a way that seriously distorts the conditions of competition, the other Contracting Parties may, for a strictly limited period, take the necessary measures to counter the consequences of this step.
+4. Where an EC Member State or an EFTA State encounters difficulties, or where there is a serious risk that difficulties may arise, in connection with its balance of payments, either because of a lack of equilibrium in the overall balance of payments or as a result of the type of currency at its disposal, and in particular if these difficulties would entail a risk that this Agreement does not function, the Contracting Party concerned may take protective measures.
+@@ 99 § eøsl-a44
+The Community, on the one hand, and the EFTA States, on the other, shall apply their internal procedures, as laid down in Protocol 18, to implement the provisions of Article 43.
+@@ 100 § eøsl-a45
+1. The EEA Joint Committee shall be notified of the decisions, opinions and recommendations that relate to the measures laid down in Article 43.
+2. All measures shall be the subject of prior consultations and exchange of information within the EEA Joint Committee.
+3. In a situation as mentioned in Article 43 no. 2, the Contracting Party concerned may, however, on account of the need for confidentiality or urgency, take the measures if necessary without prior consultations and exchange of information.
+4. In a situation as mentioned in Article 43 no. 4 where a crisis in the balance of payments arises suddenly and the procedure in no. 2 cannot be followed, the Contracting Party concerned may, as a precaution, take the necessary protective measures. The measures must cause the least possible disturbance to the functioning of this Agreement and must not go further than strictly necessary to remedy the difficulties that have suddenly arisen.
+5. When measures are taken in accordance with nos. 3 and 4, notice of them shall be given no later than the day on which they enter into force, and the exchange of information and consultations as well as notifications under no. 1 shall take place as soon as possible thereafter.
+@@ 101 § eøsl-a46
+The Contracting Parties shall exchange views and information on the implementation of this Agreement and on the impact of the integration on economic activity and on economic policy, including monetary policy. They may furthermore discuss the macroeconomic situation, economic policy and economic prospects. The exchange of views and information shall take place on a non-binding basis.
+@@ 102 § eøsl-a47
+1. Articles 48 to 52 shall apply to transport by rail, road and inland waterway.
+2. Annex XIII contains special provisions on all modes of transport.
+@@ 103 § eøsl-a48
+1. The provisions that an EC Member State or an EFTA State has laid down for transport by rail, road and inland waterway, and that are not covered by Annex XIII, must not be amended in such a way that they become, directly or indirectly, less favourable to carriers from the other States than to domestic carriers.
+2. A Contracting Party that departs from the principle in no. 1 shall notify the EEA Joint Committee of this. The other Contracting Parties that do not accept the departure may take corresponding countermeasures.
+@@ 104 § eøsl-a49
+Aid that meets the need for coordination of transport or that constitutes reimbursement for certain obligations connected with the concept of a public service shall be compatible with this Agreement.
+@@ 105 § eøsl-a50
+1. In the case of transport within the territory of the Contracting Parties, there shall be no discrimination that consists in a carrier charging, on the basis of the country of origin or the destination of the goods carried, different rates and imposing different conditions for the same goods over the same transport links.
+2. The authority that is competent under Part VII shall, on its own initiative or at the request of an EC Member State or an EFTA State, investigate such cases of discrimination as are referred to in this Article, and take the necessary decisions within the framework of its internal rules.
+@@ 106 § eøsl-a51
+1. If the competent authority referred to in Article 50 no. 2 does not give its consent, it shall be prohibited, for transport within the territory of the Contracting Parties, to fix rates and conditions that may serve to support or protect one or more particular undertakings or one or more particular industries.
+2. The competent authority shall, on its own initiative or at the request of an EC Member State or an EFTA State, examine the rates and conditions referred to in no. 1; in doing so, particular account shall be taken, on the one hand, of the requirements of an appropriate regional economic policy, the needs of underdeveloped areas and the problems in areas seriously affected by political circumstances, and, on the other hand, of how these rates and conditions affect competition between the different modes of transport. The competent authority shall take the necessary decisions within the framework of its internal rules.
+3. The prohibition in no. 1 shall not apply to tariffs fixed to meet competition.
+@@ 107 § eøsl-a52
+Amounts that a carrier charges, in addition to the transport rates, for taxes or fees in connection with the crossing of frontiers must not exceed a reasonable level, taking into account the actual costs associated with the crossing. The Contracting Parties shall endeavour to reduce these costs gradually.
+@@ 108 § eøsl-a53
+1. Any agreement between undertakings, any decision by associations of undertakings and any form of concerted practice that may affect trade between the Contracting Parties, and that has as its object or effect the prevention, restriction or distortion of competition within the territory covered by this Agreement, shall be incompatible with the functioning of this Agreement and prohibited, in particular those that consist in
+a. directly or indirectly fixing purchase or selling prices or other trading conditions,
+b. limiting or controlling production, marketing, technical development or investment,
+c. sharing markets or sources of supply,
+d. applying dissimilar conditions to equivalent transactions with trading partners, thereby placing them at a competitive disadvantage,
+e. making the conclusion of contracts subject to acceptance by the other parties of supplementary obligations which, by their nature or according to normal commercial practice, have no connection with the subject of the contract.
+2. Agreements or decisions that are prohibited pursuant to this Article shall have no legal effect.
+3. It may, however, be declared that the provisions of no. 1 shall not apply to
+- agreements or categories of agreements between undertakings,
+- decisions or categories of decisions by associations of undertakings, and
+- concerted practices or categories of such practices,
+that contribute to improving the production or distribution of the goods or to promoting technical or economic development, while ensuring consumers a fair share of the benefits achieved, and without
+a. imposing on the undertakings concerned restrictions that are not absolutely necessary to attain these objectives, or
+b. giving these undertakings the possibility of eliminating competition in respect of a substantial part of the products in question.
+@@ 109 § eøsl-a54
+Any abuse by one or more undertakings of their dominant position within the territory covered by this Agreement, or in a substantial part of it, shall be prohibited and incompatible with the functioning of this Agreement in so far as it may affect trade between the Contracting Parties.
+Such abuse may, in particular, consist in
+a. directly or indirectly imposing unfair purchase or selling prices or other unfair trading conditions,
+b. limiting production, marketing or technical development to the detriment of consumers,
+c. applying dissimilar conditions to equivalent transactions with trading partners, thereby placing them at a competitive disadvantage,
+d. making the conclusion of contracts subject to acceptance by the other parties of supplementary obligations which, by their nature or according to normal commercial practice, have no connection with the subject of the contract.
+@@ 110 § eøsl-a55
+1. Without prejudice to the provisions of Protocol 21 and Annex XIV to this Agreement implementing Articles 53 and 54, the EC Commission and the EFTA Surveillance Authority, cf. Article 108 no. 1, shall ensure the application of the principles laid down in Articles 53 and 54. The competent surveillance authority under Article 56 shall, on its own initiative or at the request of a State within its territory or of the other surveillance authority, investigate cases of suspected infringement of these principles. The competent surveillance authority shall carry out these investigations together with the national authorities concerned within its territory and in cooperation with the other surveillance authority, which shall provide assistance in accordance with its internal rules. If the surveillance authority finds that there is an infringement, it shall propose appropriate measures to bring it to an end.
+2. If the infringement is not brought to an end, the competent surveillance authority shall establish in a reasoned decision that there is an infringement of the principles. The competent surveillance authority may publish its decision and authorise the States within its territory to take the necessary countermeasures on the conditions and according to the rules it lays down. It may also request the other surveillance authority to authorise the States within its territory to take countermeasures.
+@@ 111 § eøsl-a56
+1. Individual cases falling under Article 53 of this Agreement shall be dealt with by the surveillance authorities in accordance with the following provisions:
+a. Individual cases that affect only trade between the EFTA States shall be dealt with by the EFTA Surveillance Authority.
+b. Without prejudice to letter c), the EFTA Surveillance Authority shall, pursuant to Article 58, Protocol 21 and its implementing rules, Protocol 23 and Annex XIV, deal with the cases where the turnover of the undertakings concerned in the territory of the EFTA States amounts to 33 per cent or more of the undertakings' turnover in the territory covered by this Agreement.
+c. The EC Commission shall deal with the other cases, including also the cases under letter b) where trade between EC States is affected, taking into account the provisions of Article 58, Protocol 21, Protocol 23 and Annex XIV.
+2. Individual cases falling under Article 54 shall be dealt with by the surveillance authority in whose territory an undertaking is found to have a dominant position. The provisions of no. 1 letters b) and c) apply only where such dominance is found within the territories of both surveillance authorities.
+3. Individual cases falling under no. 1 letter c), and where the effect on trade between the EC Member States or on competition within the Community is not appreciable, shall be dealt with by the EFTA Surveillance Authority.
+4. The terms undertaking and turnover are, for the purposes of this Article, defined in Protocol 22.
+@@ 112 § eøsl-a57
+1. Concentrations of undertakings that are subject to control pursuant to no. 2, and that create or strengthen a dominant position as a result of which effective competition is significantly impeded within the territory covered by this Agreement, or in a substantial part of it, shall be declared incompatible with the Agreement on the European Area.
+2. Control of the concentrations falling under no. 1 shall be carried out by
+a. the EC Commission in cases falling under Regulation (EEC) no. 4064/89, in accordance with the Regulation and in accordance with Protocols 21 and 24 and Annex XIV. Without prejudice to review by the EC Court of Justice, the Commission alone shall have the power to make decisions in these cases,
+b. the EFTA Surveillance Authority, in cases not falling under letter a), where the relevant thresholds laid down in Annex XIV to this Agreement are met in the territory of the EFTA States in accordance with Protocols 21 and 24 and Annex XIV. This does not affect the powers of the EC Member States.
+@@ 113 § eøsl-a58
+The competent bodies shall cooperate in accordance with the provisions of Protocols 23 and 24 with a view to developing and maintaining uniform surveillance of competition throughout the European Economic Area and to promoting a homogeneous implementation, application and interpretation of the provisions of the Agreement to this end.
+@@ 114 § eøsl-a59
+1. In the case of public undertakings, or undertakings to which EC Member States or EFTA States grant special or exclusive rights, the Contracting Parties shall abstain from taking or maintaining measures that are contrary to the rules of this Agreement, in particular the rules in Article 4 and in Articles 53 to 63.
+2. Undertakings that have been entrusted with the task of providing services of general economic interest, or that have the character of a fiscal monopoly, shall be subject to the rules of this Agreement, above all the competition rules, in so far as the application of these rules does not, in law or in fact, prevent them from performing the particular tasks assigned to them. The development of trade must not be affected to an extent that is contrary to the interests of the Contracting Parties.
+3. The EC Commission and the EFTA Surveillance Authority shall, within the area of competence assigned to each of them, ensure that the provisions of this Article are complied with, and shall, to the extent necessary, adopt measures to this effect in relation to the States falling within their respective territories.
+@@ 115 § eøsl-a60
+Annex XIV contains special provisions implementing the principles in Articles 53, 54, 57 and 59.
+@@ 116 § eøsl-a61
+1. With the exceptions laid down in this Agreement, aid granted by EC Member States or EFTA States, or aid granted through State resources in any form, that distorts or threatens to distort competition by favouring certain undertakings or the production of certain goods, shall be incompatible with the functioning of this Agreement in so far as the aid affects trade between the Contracting Parties.
+2. The following shall be compatible with the functioning of this Agreement:
+a. aid of a social character granted to individual consumers, provided that it is granted without discrimination on the basis of the origin of the products,
+b. aid intended to make good damage caused by natural disasters or other exceptional occurrences,
+c. aid to the economy of certain areas of the Federal Republic of Germany affected by the division of Germany, in so far as the aid is necessary to compensate for the economic disadvantages caused by the division.
+3. The following may be considered compatible with the functioning of this Agreement:
+a. aid intended to promote the economic development of areas where the standard of living is abnormally low, or where there is serious underemployment,
+b. aid intended to ensure that an important project of common European interest can be realised, or to remedy a serious disturbance in the economy of an EC Member State or an EFTA State,
+c. aid intended to facilitate the development of certain branches of industry or of certain economic areas, provided that the aid does not alter the conditions of trade to an extent that is contrary to the common interest,
+d. other forms of aid specified by the EEA Joint Committee in accordance with Part VII.
+@@ 117 § eøsl-a62
+1. All existing State aid schemes in the territory of the Contracting Parties and all plans to introduce or alter State aid shall be subject to constant review in order to establish whether they are compatible with Article 61. This review shall be carried out
+a. as regards the EC Member States, by the EC Commission in accordance with the rules laid down in Article 93 of the Treaty establishing the European Economic Community,
+b. as regards the EFTA States, by the EFTA Surveillance Authority in accordance with the rules laid down in an agreement between the EFTA States establishing the EFTA Surveillance Authority, which has the powers and functions laid down in Protocol 26.
+2. With a view to ensuring uniform surveillance of State aid within the territory covered by this Agreement, the EC Commission and the EFTA Surveillance Authority shall cooperate in accordance with the provisions of Protocol 27.
+@@ 118 § eøsl-a63
+Annex XV contains special provisions on State aid.
+@@ 119 § eøsl-a64
+1. If one of the surveillance authorities considers that the other surveillance authority is applying Articles 61 and 62 of this Agreement and Article 5 of Protocol 14 in a manner that is not in conformity with the maintenance of equal conditions of competition within the territory covered by this Agreement, an exchange of views shall take place within two weeks in accordance with the procedure in Protocol 27 letter f). If a commonly acceptable solution has not been found by the end of the two-week period, the authorities of the Contracting Party affected may immediately adopt appropriate interim measures to remedy the distortion of competition that has arisen. Consultations shall then be held in the EEA Joint Committee with a view to finding a commonly acceptable solution. If the EEA Joint Committee has not been able to find such a solution within three months, and if the practice in question distorts or threatens to distort competition, thereby affecting trade between the Contracting Parties, the interim measures may be replaced by definitive measures that are strictly necessary to offset the effect of this distortion of competition. Priority shall be given to measures that least disturb the functioning of the EEA.
+2. The provisions of this Article also apply to State monopolies that are established after this Agreement has been signed.
+@@ 120 § eøsl-a65
+1. Annex XVI contains special provisions and arrangements for procurement and shall apply to all products and the services listed, unless otherwise specifically stated.
+2. Protocol 28 and Annex XVII contain special provisions and arrangements for copyright and industrial and commercial property and shall apply to all products and services, unless otherwise specifically stated.
+@@ 121 § eøsl-a66
+The Contracting Parties agree that it is necessary to work for an improvement of the living and working conditions of employees.
+@@ 122 § eøsl-a67
+1. The Contracting Parties shall in particular endeavour to improve the working environment in order to protect the health and safety of employees. To help attain this objective, minimum requirements shall be put into effect and implemented gradually, taking into account the conditions and the technical rules in each of the Contracting Parties. The minimum requirements shall not prevent any Contracting Party from maintaining or introducing more stringent protective measures that are compatible with this Agreement.
+2. Annex XVIII specifies the provisions that shall be implemented as the minimum requirements referred to in no. 1.
+@@ 123 § eøsl-a68
+In the field of labour law, the Contracting Parties shall implement the measures necessary to ensure that this Agreement functions satisfactorily. The measures are specified in Annex XVIII.
+@@ 124 § eøsl-a69
+1. Each Contracting Party shall implement the principle of equal pay for female and male employees for the same work and ensure that this principle is maintained. In this Article, pay shall be understood as the ordinary basic or minimum wage and all other remuneration that the employer, by reason of the employment relationship, directly or indirectly pays the employee in cash or in kind. Equal pay, without discrimination between the sexes, entails
+a. that pay for the same work at piece rates shall be set on the basis of the same units of measurement, and
+b. that pay for work at time rates shall be the same for the same work.
+2. Annex XVIII contains special provisions for the implementation of no. 1.
+@@ 125 § eøsl-a70
+The Contracting Parties shall promote the principle of equal treatment for women and men by implementing the provisions specified in Annex XVIII.
+@@ 126 § eøsl-a71
+The Contracting Parties shall endeavour to promote the dialogue between employers and employees at European level.
+@@ 127 § eøsl-a72
+Annex XIX contains provisions on consumer protection.
+@@ 128 § eøsl-a73
+1. The activities of the Contracting Parties in the field of the environment have the following objectives:
+a. to preserve, protect and improve the quality of the environment,
+b. to contribute to the protection of human health,
+c. to ensure a prudent and rational utilisation of natural resources.
+2. The activities of the Contracting Parties in the field of the environment shall be based on the principles that preventive action should be taken, that damage to the environment should preferably be rectified at source, and that the polluter pays. Environmental protection requirements shall be a component of the Contracting Parties' policies in other fields.
+@@ 129 § eøsl-a74
+Annex XX contains the special provisions on protective measures that shall apply pursuant to Article 73.
+@@ 130 § eøsl-a75
+The protective measures referred to in Article 74 shall not prevent any Contracting Party from maintaining or introducing more stringent protective measures that are compatible with this Agreement.
+@@ 131 § eøsl-a76
+1. The Contracting Parties shall ensure that coherent and comparable statistical information is produced and disseminated, with a view to describing and monitoring all relevant economic, social and environmental aspects of the European Economic Area.
+2. To this end, the Contracting Parties shall develop and use harmonised methods, definitions and classifications as well as common programmes and procedures for organising statistical work at appropriate administrative levels, and take into account the need for confidential treatment of statistical data.
+3. Annex XXI contains special provisions on statistics.
+4. Protocol 30 contains special provisions on the organisation of cooperation in the field of statistics.
+@@ 132 § eøsl-a77
+Annex XXII contains special provisions on company law.
+@@ 133 § eøsl-a78
+The Contracting Parties shall strengthen and broaden cooperation within the framework of the Community's activities in the fields of
+- research and technological development,
+- information services,
+- the environment,
+- education, training and youth issues,
+- social policy,
+- consumer protection,
+- small and medium-sized enterprises,
+- tourism,
+- the audiovisual sector, and
+- civil protection,
+in so far as these matters are not governed by provisions in other Parts of this Agreement.
+@@ 134 § eøsl-a79
+1. The Contracting Parties shall strengthen the dialogue between them by all appropriate means, in particular by using the procedures referred to in Part VII, in order to identify areas and activities where closer cooperation could contribute to the attainment of their common objectives in the fields referred to in Article 78.
+2. They shall in particular exchange information and, at the request of a Contracting Party, hold consultations within the EEA Joint Committee regarding plans or proposals for the establishment or amendment of framework programmes, specific programmes, actions and projects in the fields referred to in Article 78.
+3. Part VII applies correspondingly to this Part where this is expressly laid down in this Part or in Protocol 31.
+@@ 135 § eøsl-a80
+Cooperation under Article 78 shall normally take the form of
+- participation by the EFTA States in EC framework programmes, specific programmes, projects or other actions;
+- establishment of joint activities in specific areas, which may include adaptation or coordination of activities, merging of existing activities and establishment of joint activities for the individual case;
+- formal and informal exchange or provision of information;
+- joint efforts to encourage certain activities throughout the territory of the Contracting Parties;
+- parallel legislation of identical or similar content, where appropriate;
+- coordination of efforts and activities in or through international organisations and of cooperation with third countries, where this is of mutual interest.

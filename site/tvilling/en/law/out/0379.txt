@@ -1,0 +1,454 @@
+@@ 0 heading
+Enforcement of fines, etc.
+@@ 1 heading
+Enforcement of custodial sentences.
+@@ 2 heading
+Execution of non-custodial sentences.
+@@ 3 heading
+Supervision, etc. in connection with release on probation.
+@@ 4 § 1
+Fines imposed in Denmark, Finland, Iceland or Sweden may on petition be enforced in Norway.
+The same applies to «viter» (default fines) imposed by judgment which
+1. in Finland or Sweden have been imposed on a party or another person for the performance of duties during court proceedings.
+2. in Finland have been imposed by marknadsdomstolen (the Market Court) or, following an appeal against the decision of marknadsdomstolen, by högsta domstolen (the Supreme Court), or
+3. in Sweden have been imposed by konsumentsombudsmannen (the Consumer Ombudsman), näringsfrihetsombudsmannen (the Competition Ombudsman) or marknadsdomstolen (the Market Court).
+The same also applies to decisions on confiscation, on costs in criminal cases and on seizure of the property of the person charged as security for fines, confiscation, compensation, redress or costs.
+@@ 5 § 2
+Decisions that have been made in Norway and that are of the kind mentioned in § 1 may be sought enforced in Denmark, Finland, Iceland or Sweden.
+@@ 6 § 3
+Fængsel and hæfte imposed in Denmark, tukthus and fängelse imposed in Finland, fangelsi and vardhald imposed in Iceland and straffarbete and fängelse imposed in Sweden may on petition be enforced in Norway if the convicted person is a Norwegian national or is permanently resident in Norway at the time when the sentence is to be enforced. The same applies if the convicted person is staying in Norway and it is found most appropriate to enforce the sentence here.
+The provision in the first paragraph also applies when a petition is submitted for enforcement of an alternative custodial sentence.
+@@ 7 § 4
+The sentence shall be enforced as a sentence of imprisonment. All types of penalty mentioned in § 3 are in this respect deemed to correspond to a sentence of imprisonment. One day of imprisonment is counted as one day of the term of the sentence laid down in the judgment, regardless of the type of penalty.
+@@ 8 § 4a
+If a convicted person seeks to evade the enforcement of a custodial sentence imposed in Denmark, Finland, Iceland or Sweden by fleeing to Norway, the convicted person may be arrested and remanded in custody under the rules in the Criminal Procedure Act chapter 14 to the same extent as if the judgment had been delivered in Norway. The Criminal Procedure Act §§ 181 and 184, cf. § 188, apply correspondingly.
+@@ 9 § 5
+A sentence of imprisonment imposed in Norway may be sought enforced in Denmark, Finland, Iceland or Sweden if the convicted person is a national of or is permanently resident in the country concerned at the time when the sentence is to be enforced. The same applies if the convicted person is staying in the country concerned and it is found most appropriate to enforce the sentence there.
+The provision in the first paragraph also applies to a petition for enforcement of an alternative custodial sentence.
+@@ 10 § 6
+The rules that apply to prosecution, enforcement of sentences and onward surrender and extradition for other acts committed before the surrender in respect of persons who have been surrendered from Norway to another Nordic state apply correspondingly to convicted persons who, pursuant to the provision in § 5 of this Act, are transferred to Denmark, Finland, Iceland or Sweden to serve a custodial sentence there.
+@@ 11 § 7
+Community service imposed in Denmark, Finland, Iceland or Sweden may on petition be carried out in Norway. The same applies to supervision of persons who in one of the said countries have been given a suspended sentence with supervision, or who in Sweden have been sentenced to skyddstilsyn (probation).
+@@ 12 § 8
+If the execution of community service is initiated under § 7 first sentence, the rules on community sentences in the Penal Code chapter 8 apply as far as appropriate. If supervision is initiated under § 7 second sentence, the rules on the duty to report in the Penal Code § 36 apply.
+In the execution in Norway of community service or a community sentence, conditions and provisions laid down in the decision shall be complied with in so far as they do not conflict with Norwegian law. In the event of conflict, such conditions and provisions shall be adapted so that they correspond as far as possible to what is laid down in the decision.
+The special conditions laid down in the suspended sentence, and the conditions that apply to the community service or the community sentence, have effect in Norway as far as appropriate. The Ministry may, in connection with a decision being made under § 17, make changes to conditions that correspond as far as possible.
+The provisions in the Penal Code §§ 39 and 52 apply correspondingly. If the court makes a decision on enforcement of a suspended custodial sentence or an alternative custodial sentence, this shall be enforced as a sentence of imprisonment, cf. § 4. If no custodial sentence is laid down in the judgment, the court may determine the sentence or leave the decision to the competent authority in the country of judgment under the last paragraph.
+If the circumstances so indicate, the Ministry or the court may leave it to the competent authority in the country of judgment to make decisions where, under the rules in the fourth paragraph, there is a question of amending a suspended sentence or of enforcing a custodial sentence.
+@@ 13 § 9
+When a person who in Denmark, Finland, Iceland or Sweden has been sentenced to community service or a community sentence or has been given a suspended sentence, or who in Iceland has had an unconditional sentence of imprisonment converted to community service, is found guilty in Norway of a criminal act, the court may, even if supervision or other measures under § 7 have not been initiated, impose a joint sentence for both acts in accordance with the rules on this in the Penal Code §§ 39 third paragraph or 52 third paragraph.
+@@ 14 § 10
+A petition may be submitted to the authorities in Denmark, Finland, Iceland or Sweden for the initiation there of the execution of a community sentence, or of measures decided on in a suspended sentence, imposed by a judgment delivered in Norway.
+If the execution of a community sentence or of measures under a provision in a suspended sentence has been transferred pursuant to the first paragraph to the authorities in Denmark, Finland, Iceland or Sweden, the provisions in the Penal Code and the Execution of Sentences Act on community sentences or suspended sentences apply only if the convicted person is found guilty in Norway of a criminal act, or the authorities in the country concerned leave it to a court in Norway to make a decision on enforcement of an alternative custodial sentence or amendment of the suspended sentence.
+If the authorities in the country to which the execution of a non-custodial sentence has been transferred make a decision on extension of the period of execution or the probation period or on amendment of special conditions laid down in the judgment, this decision has effect in Norway.
+For convicted persons who have been transferred to Denmark, Finland, Iceland or Sweden for the execution of a community sentence or of measures under a provision in a suspended sentence, the provision in § 6 applies correspondingly as far as appropriate.
+@@ 15 § 11
+If a decision is made in Denmark, Finland, Iceland or Sweden on enforcement of a sentence for an act for which a suspended sentence or a community sentence has been imposed in Norway, this decision has the same effect as a decision made under the rules in the Penal Code § 39 or § 52.
+If a person who in Norway has been given a suspended sentence or a community sentence is convicted in Denmark, Finland, Iceland or Sweden of a criminal act committed during the probation period or the period of execution, without the new judgment deciding the question of amendment of the suspended sentence or enforcement of the alternative custodial sentence, the question of whether the suspended sentence or the alternative custodial sentence is to be enforced may be brought before the district court for decision.
+@@ 16 § 12
+On petition, supervision may be initiated in Norway of persons who have been released on probation from a sentence of fængsel in Denmark, tukthus or fängelse in Finland, fangelsi in Iceland or straffarbete or fängelse in Sweden.
+@@ 17 § 13
+When supervision has been initiated pursuant to § 12, the provisions on the probation period and the supervision period that apply under the rules in the other country have effect in Norway. Otherwise, the rules on persons released on probation that are laid down in or pursuant to the Execution of Sentences Act apply.
+If the circumstances so indicate, the Ministry may revoke one or more of the conditions that have been set or change them to others that correspond as far as possible.
+If the person released on probation is to serve the remainder of the sentence under a statutory provision or under a lawful decision, it shall be enforced in accordance with the rules in § 4.
+If the circumstances so indicate, the Ministry may leave it to the competent authority in the other country to make decisions in cases concerning breach of the conditions of probation.
+@@ 18 § 14
+When a person who in Denmark, Finland, Iceland or Sweden has been released on probation is found guilty in Norway of a criminal act, the remainder of the sentence may be enforced in accordance with the rules in the Execution of Sentences Act, even if supervision under § 12 has not been initiated here.
+@@ 19 § 15
+Persons who in Norway are released on probation from a sentence of imprisonment may on petition be made subject to supervision in Denmark, Finland, Iceland or Sweden.
+If the supervision of a person released on probation has been transferred pursuant to the first paragraph to the authorities in Denmark, Finland, Iceland or Sweden, the provisions in the Execution of Sentences Act § 44 apply only if the person concerned is found guilty in Norway of a criminal act or the authorities in the country of supervision leave it to the Ministry to make a decision concerning other breaches of the conditions.
+If the authorities in the country to which the supervision has been transferred make a decision on amendment of the conditions set for the release on probation, this decision has effect in Norway.
+@@ 20 § 16
+If a decision is made in Denmark, Finland, Iceland or Sweden on the recommittal to prison of a person who in Norway has been released on probation from a sentence of imprisonment, this decision has effect in Norway.
+@@ 21 § 17
+Decisions on enforcement of a sentence, etc. or on the initiation of supervision or a similar measure in Norway pursuant to the rules in this Act are made by the Ministry after a petition for this has been submitted by the proper authority in the country concerned. The Ministry examines whether the petition meets the requirements of the Act and whether it ought to be complied with in the individual case. If the judgment imposes a custodial sentence, a community sentence, community service or a similar sanction, the convicted person shall as a general rule be given an opportunity to make a statement before a decision is made.
+@@ 22 § 18
+A decision under § 17 may be made only if the decision on which the petition is based can be enforced in the country where it was made.
+@@ 23 § 19
+The question of whether Norwegian authorities have a legal basis in this Act for making a decision on enforcement or on the initiation of supervision or similar measures may be reviewed by the district court. The case is dealt with under the rules of the Criminal Procedure Act. If the judgment imposes a custodial sentence or a community sentence or a similar sanction, a public defence counsel shall be appointed for the convicted person. A petition for judicial review may be submitted by the person affected by the decision.
+A petition for judicial review does not prevent enforcement or the initiation of supervision or a similar measure, unless the court so decides.
+If the court finds that the conditions of the Act are not met, the petition from the foreign authority may not be complied with.
+The court makes its decision by order.
+@@ 24 § 20
+Enforcement of sentences, etc. under §§ 1 and 3, cf. § 4, and § 7, takes place in accordance with Norwegian law, and the Norwegian rules on release on probation and on pardon apply correspondingly.
+The question of whether the right to carry out enforcement is time-barred is decided under the law of the country where the sentence was imposed. If a pardon is granted in the said country, enforcement may not take place.
+@@ 25 § 21
+When, under the rules in this Act, a decision has been made on enforcement of a sentence or on the initiation of supervision in Norway, no indictment may be brought and no optional penalty writ may be issued here for the act to which the decision in the other country relates.
+@@ 26 § 22
+The State bears the costs of enforcement and of other measures under this Act.
+@@ 27 § 23
+Petitions to the authorities in Denmark, Finland, Iceland or Sweden under §§ 2, 5, 10 and 15 are submitted by the Ministry.
+@@ 28 § 24
+The King issues the further provisions that are necessary for the implementation of this Act.
+It may be left to the Directorate of the Norwegian Correctional Service or the prosecuting authority to submit petitions or make decisions which under this Act are assigned to the Ministry.
+Authority to make decisions under § 1 and authority to submit petitions under § 2 may also be delegated to Innkrevingsmyndigheten (the Collection Authority).
+@@ 29 § 25
+This Act enters into force from the time the King decides. The King may bring the Act into force separately in relation to individual states among those covered by the Act.
+From the time the Act has entered into force in relation to Denmark and Sweden, the Act of 14 May 1948 on when certain foreign judgments in criminal cases are binding and may be enforced, etc. is repealed.
+@@ 30 § 1
+Norsk Lovtidend (the Norwegian Law Gazette) is published at public expense and shall contain:
+a. constitutional provisions,
+b. Acts and decisions on the commencement, repeal and scope of Acts,
+c. provisional ordinances and decisions on the repeal of such ordinances,
+d. the Storting's tax resolutions,
+e. that which by statute or pursuant to statute is required to be announced in Norsk Lovtidend.
+Administrative decisions that are not required to be announced, statements, circulars, etc. and agreements with a foreign state may be announced in Norsk Lovtidend if this is found appropriate. The King may lay down rules on announcement under this provision.
+The King may decide that an Act that has been amended shall be included in Norsk Lovtidend in its entirety with the new wording.
+@@ 31 § 2
+The King may decide that Norsk Lovtidend shall be issued in several sections, and in that case determines what is to be announced in the various sections.
+@@ 32 § 3
+Every Act that does not itself provide otherwise shall enter into force one month after the day on which the issue of Norsk Lovtidend containing the announcement of the Act was published. The same applies to announcements under § 1 first paragraph letters c and d and to the announcement of regulations under provisions covered by letter e. For the calculation of the time limit, the Courts of Justice Act § 148 second paragraph applies correspondingly.
+Each issue of Norsk Lovtidend shall bear the date of publication.
+@@ 33 § 4
+The King may issue further rules on the publication and operation of Norsk Lovtidend and on other ways for the State to disseminate knowledge of the content of Acts and regulations. It may be laid down that databases and the like in which such material of Acts and regulations forms a substantial part shall not be subject to attachment for debt or arrest and shall not be capable of being transferred or charged without the consent of the Ministry.
+@@ 34 § 5
+The Act enters into force on 1 January 1970.
+From the same time the following are repealed – – –
+@@ 35 § 1
+When Norway has entered into a convention with Denmark, Finland, Iceland and/or Sweden on provisions of private international law in the field of family law or the law of persons, the King may announce the convention as applicable with the force of law in Norway and issue the regulations needed for the implementation of the convention.
+@@ 36 § 2
+This Act enters into force immediately.
+From the same time the following are repealed – – –
+@@ 37 heading
+Chapter I. Swedish reindeer grazing in Norway.
+@@ 38 heading
+Grazing areas.
+@@ 39 heading
+Proof of identity.
+@@ 40 heading
+Representatives.
+@@ 41 heading
+Supervision and herding.
+@@ 42 heading
+Gathering and separation.
+@@ 43 heading
+Costs relating to reindeer belonging to others.
+@@ 44 heading
+Unmarked reindeer.
+@@ 45 heading
+Slaughter.
+@@ 46 heading
+Hunting and fishing.
+@@ 47 heading
+Wood.
+@@ 48 heading
+Installations for reindeer husbandry, etc.
+@@ 49 heading
+Grazing periods.
+@@ 50 heading
+Barrier fences.
+@@ 51 heading
+Nature conservation.
+@@ 52 heading
+Dogs.
+@@ 53 heading
+Bringing of equipment, etc.
+@@ 54 heading
+Weapons and ammunition.
+@@ 55 heading
+Radio transmitters and receivers.
+@@ 56 heading
+Motor vehicles.
+@@ 57 heading
+Exemption from customs duties and other duties.
+@@ 58 heading
+Contagious animal diseases.
+@@ 59 heading
+Notification of unlawful grazing.
+@@ 60 heading
+The use of the grazing areas.
+@@ 61 heading
+Grazing charge.
+@@ 62 heading
+Compensation for damage.
+@@ 63 heading
+Exemptions.
+@@ 64 heading
+From which Sami villages reindeer may be brought to graze in Norway.
+@@ 65 heading
+Number of reindeer.
+@@ 66 heading
+Safeguarding of the grazing resources.
+@@ 67 heading
+Swedish reindeer owners who may use the grazing areas in Norway.
+@@ 68 heading
+Stays in Norway by Swedish reindeer owners.
+@@ 69 heading
+Notification of grazing.
+@@ 70 heading
+Chapter II. Norwegian reindeer grazing in Sweden.
+@@ 71 heading
+Notification of migration plan.
+@@ 72 heading
+Return migration to Norway.
+@@ 73 heading
+Chapter III. Penal provisions.
+@@ 74 heading
+Chapter IV. Expropriation.
+@@ 75 heading
+Chapter V. Transitional provisions, commencement, etc.
+@@ 76 heading
+Regulations.
+@@ 77 heading
+Commencement. Repeal and amendment of other Acts,
+@@ 78 § 1
+The purpose of this Act is to provide a basis for sustainable development of the reindeer husbandry of Norwegian Sami and to ensure stable and predictable framework conditions that contribute to sustainable cross-border reindeer husbandry, until a new convention between Norway and Sweden on reindeer grazing can enter into force.
+Reindeer grazing in Norway by Swedish Sami may take place only in the grazing areas laid down by the King by regulations. The grazing areas shall be determined on the basis of the former convention of 9 February 1972 between Norway and Sweden on reindeer grazing (the Convention). The King may make adjustments to the areas if Norwegian reindeer grazing districts are prevented from using winter pastures in Sweden to which they have had a right under the Convention. Such adjustments may also be made if Norwegian and Swedish reindeer herders agree on a different use of the grazing areas.
+@@ 79 § 2
+The grazing areas may be used as pasture for Swedish reindeer during the following periods:
+1. In Troms county: From and including 1 May up to and including 14 September.
+2. In Nordland and Trøndelag counties: From and including 1 July up to and including 31 August.
+@@ 80 § 3
+The King may by regulations lay down that Swedish reindeer may stay in certain areas at times other than those laid down in § 2 when reindeer husbandry is carried on in adjacent border tracts in Sweden.
+@@ 81 § 4
+The grazing areas may not be used as pasture for Norwegian reindeer during the time of the year when Swedish reindeer grazing is permitted there under § 2 of the Act.
+@@ 82 § 5
+The grazing areas may be used for reindeer from the following Sami villages:
+1. In Troms county: Könkämä, Lainiovuoma, Saarivuoma and Talma.
+2. In Nordland and Trøndelag counties: Rautasvuoma, Kaalasvuoma, Norrkaitum, Mellanbyn, Sörkaitum, Sirkas, Tuorpon, Luokta-Mavas, Semisjaur-Njarg, Svaipa, Gran, Ran, Umbyn, Vapsten, Vilhelmina norra, Vilhelmina södra and Frostvikens norra.
+@@ 83 § 6
+In the Anjavassdalen grazing area the maximum permitted number of reindeer is 9,000, not including calves born in the same year as the grazing takes place.
+@@ 84 § 7
+In reindeer grazing under this Act, the pastures may not be used in such a way that they deteriorate for the future.
+@@ 85 § 8
+The grazing areas may be used
+1. for reindeer belonging to reindeer owners who are of Sami descent or who are or have been married to, or are an adopted child of, such a reindeer owner, and who under Swedish law have a right to reindeer husbandry, and
+2. for reindeer belonging to the undivided estate of deceased reindeer owners as mentioned under no. 1.
+@@ 86 § 9
+A reindeer owner who lets his reindeer graze in Norway under this Act, and who has reindeer husbandry as his main occupation, and the members of his household and reindeer herders, are entitled to cross the national border and stay in Norway during the permitted grazing period and otherwise when it is necessary for the sake of the reindeer husbandry.
+@@ 87 § 10
+Lantbruksnämnden (the Swedish county agricultural board) shall, no later than two months before the grazing period begins, send notification to the county governor concerned of how the grazing areas in Norway will be used.
+Notification is given for each Sami village and shall contain information on
+1. the names, years of birth, places of residence, numbers of reindeer and reindeer marks of the reindeer owners;
+2. the grazing areas that will be used;
+3. the names and years of birth of the persons who will cross the national border and stay in Norway under § 9, and
+4. the name of the representative and his place of stay during the grazing period.
+If a list of reindeer marks has been submitted previously, the notification shall contain only a list of new marks or changes in marks.
+@@ 88 § 11
+A person who stays in Norway pursuant to § 9 and who has reached the age of 15 shall carry a special identity document issued by Swedish authorities. This shall be shown to Norwegian authorities on demand.
+The identity document shall be valid for a maximum of five years.
+@@ 89 § 12
+Each Sami village that makes use of the right to reindeer grazing in Norway shall have a representative with one or two deputies. There shall likewise be a representative with one or two deputies for each reindeer grazing district that is affected by Swedish reindeer grazing in Norway.
+The representative shall be the link between Norwegian authorities and the reindeer owners in questions that arise in connection with reindeer from Sweden grazing in Norway. He shall ensure that the provisions of the Act are observed in the practice of the reindeer husbandry. Furthermore, he may give reindeer owners who belong to his Sami village or reindeer grazing district the orders, and require of them the assistance, that are necessary for the Act to be complied with.
+In particular, the Swedish representatives have a duty
+1. to stay at an appropriate place in or near the grazing area when reindeer grazing is permitted in Norway;
+2. to implement the measures that are necessary if the Act is contravened;
+3. to seek to ascertain to whom the reindeer that have caused alleged damage belong.
+The King may issue regulations on a representative with a deputy for reindeer grazing districts that may be affected by Swedish reindeer grazing in Norway.
+@@ 90 § 13
+During stays and migration in Norway, such supervision of the reindeer shall be carried out as good reindeer husbandry requires.
+The reindeer shall be kept under such herding that they are as far as possible prevented from causing damage, straying outside the grazing areas or becoming mixed with reindeer belonging to others.
+If the reindeer are not herded as provided in the preceding paragraph, and the situation is not remedied following an order to do so, the county governor where the reindeer are located may engage herding assistance at the expense of the Sami village.
+@@ 91 § 14
+Gathering for calf marking or for slaughter, or separation, may not be carried out unless notification of the time and place has been sent to the representatives of the reindeer grazing districts in Norway that have adjacent areas. Notification shall be given in as good time as possible.
+@@ 92 § 15
+If reindeer from Norway and Sweden have become mixed, gathering and separation shall be initiated as soon as possible.
+Gathering and separation may, however, be postponed or omitted if the representatives in the affected reindeer grazing districts and Sami villages agree on this, or it is so decided by the county governor where the reindeer are located.
+Gathering and separation shall be initiated by the representative of the district where the reindeer are. When the representative so requires, other affected reindeer owners and Sami villages shall send sufficient labour to take part in the work and to take charge of their reindeer. The representative decides how large a crew they are to send, having regard to the number of reindeer they are assumed to have in the mixed herd and to the circumstances otherwise.
+The representative shall in as good time as possible send notification of the time and place of the separation to the representatives in the other affected districts and Sami villages.
+@@ 93 § 16
+If a representative has reason to believe that reindeer from his district have become mixed with Swedish reindeer, he has the right to inspect these together with the representative of the Sami village to which the reindeer herd belongs.
+@@ 94 § 17
+Before Swedish reindeer finally leave the reindeer grazing area in Norway or adjacent Swedish territory, and no later than the end of the grazing period laid down in § 2, gathering and separating out of Norwegian reindeer shall be carried out.
+Separation shall take place on the Norwegian side of the national border unless the county governor consents to separation being carried out on Swedish territory.
+Gathering and separation may be omitted if the county governor consents. Consent should be given when there is reason to believe that mixing has not occurred, or if other circumstances so indicate. The county governor may decide that such consent shall apply until further notice.
+Gathering and separation shall be initiated by the Swedish representative. The time and place shall be approved by the county governor, who gives notification to the representatives of the affected reindeer grazing districts.
+The county governor may order the reindeer owners in the affected reindeer grazing districts to send sufficient labour for the separation, and to take charge of their reindeer.
+@@ 95 § 18
+Reindeer that are in Norway without a legal basis in this Act may not be taken back to Sweden before separation has been carried out.
+For the separation and prior gathering, the rules in § 15 apply correspondingly. The county governor where the reindeer are located may order the representative of the district or the Sami village to which most of the reindeer belong to initiate the gathering or the separation.
+The county governor may make exceptions from the provision in the first paragraph. He may decide that the representative shall carry out separation at a suitable place in Sweden, and may give the representative further directions for the separation. Notification of the separation shall be given to lantbruksnämnden where the separation is to be carried out.
+@@ 96 § 19
+The county governor where the reindeer are may issue an order for gathering and separation when
+1. the representative, contrary to this Act, has failed to initiate gathering or separation;
+2. representatives under § 15 second paragraph have agreed to postpone or omit gathering or separation, but the county governor finds that this should take place without delay;
+3. there is reason to believe that mixing has taken place, or
+4. there is otherwise special reason for it.
+The county governor determines the time and place of the gathering and the separation.
+Before an order is issued pursuant to the first paragraph, the representatives concerned shall be given an opportunity to make a statement.
+@@ 97 § 20
+After separation, the reindeer owner and the Sami village to which separated reindeer belong shall ensure that the reindeer are immediately taken back to their own area.
+A Sami village that collects separated reindeer in Norway shall, when this can be done without significant inconvenience, also take back to Sweden separated reindeer that belong to another Sami village.
+The representative who carries out the separation shall ensure that marked reindeer that are not taken charge of in the manner laid down in the first and second paragraphs are herded until they are collected by the reindeer owner or Sami village to which they belong. The representative shall inform the representative of the district or the Sami village of where the reindeer may be collected, and state a time limit, reasonable in the circumstances, within which collection must take place.
+If the reindeer cannot be herded or taken back without significant inconvenience, the county governor may consent to the reindeer being sold for slaughter for the owner's account. The same applies if the reindeer owner or Sami village to which the reindeer belong fails to collect the reindeer within the time limit set.
+@@ 98 § 21
+If disagreement arises in the carrying out of gathering or separation, the county governor may implement the measures that the circumstances indicate.
+@@ 99 § 22
+Costs of necessary work with reindeer belonging to others, and expenses that arise in this connection, shall be paid by the reindeer owner or Sami village to which the reindeer belong.
+If Norwegian and Swedish reindeer have become mixed, the costs of gathering and separation are divided between the reindeer owner and the Sami village in proportion to the number of reindeer they have in the mixed herd. If the mixing is due to negligence, or to insufficient supervision and herding, the responsible reindeer owner or Sami village may be ordered to pay a larger share of or all the costs.
+The representative shall keep a record of the costs, divide them and send itemised invoices to those against whom claims are made.
+If the claim is not accepted, the county governor should, if one of the parties so requests, assist in bringing about a settlement.
+@@ 100 § 23
+Reindeer that have not been marked by the end of April of the year after that in which they were born (unmarked reindeer), and that are in Norway, are dealt with in accordance with Norwegian law.
+For unmarked reindeer that are in grazing areas laid down by regulations under § 1 during the grazing period determined in § 2 for the area concerned, the following nevertheless applies:
+1. If mixing of Norwegian and Swedish reindeer has not occurred, unmarked reindeer shall be dealt with in accordance with Swedish law, unless it is probable that the reindeer belong in Norway.
+2. If Norwegian and Swedish reindeer are mixed, unmarked reindeer shall be divided in proportion to the number of marked reindeer in the mixed herd.
+The provisions in this section apply correspondingly to reindeer with a destroyed or unknown mark.
+@@ 101 § 24
+During a permitted stay in Norway, slaughter of Swedish reindeer may take place in compliance with Norwegian law.
+Reindeer that are in Norway without a legal basis in the Act may not be slaughtered without the consent of the county governor in the county where the reindeer are.
+For meat and other products of Swedish reindeer slaughtered in Norway, Norwegian law on import and sale applies.
+@@ 102 § 25
+A person who stays in Norway pursuant to § 9 has, during the grazing period laid down in § 2, the right to hunt and fish within the grazing area under the provisions that apply to Norwegian reindeer owners. The right applies only to hunting and fishing for household needs, and only during the time he is staying in Norway.
+@@ 103 § 26
+Swedish reindeer owners who let reindeer graze in Norway under this Act may, within the grazing area, take wood for use in the reindeer husbandry under the provisions that apply to Norwegian reindeer owners.
+If the provisions require the trees to be assigned for felling, a petition for this shall be submitted no later than six months before the felling.
+@@ 104 § 27
+Swedish reindeer owners who let reindeer graze in Norway under this Act are entitled, within the grazing area, to erect installations or dwellings that are necessary in the reindeer husbandry under the provisions that apply to Norwegian reindeer owners.
+When it is rational, installations for reindeer husbandry should be used jointly by Norwegian and Swedish reindeer owners. The county governor should assist in bringing about the agreement on this.
+@@ 105 § 28
+Barrier fences may be erected along the national border and along the boundaries of the grazing areas in order to facilitate reindeer husbandry.
+Further provisions on the erection and maintenance of fences, including on fence lines, the construction of the fences and the division of costs, are laid down by special agreement between Norwegian and Swedish authorities.
+Where a fence line deviates from the national border or the boundary of the grazing area, the fence shall be regarded as the reindeer grazing boundary in the application of the provisions in this Act.
+Within a grazing area, barrier fences may be erected under special agreement between Norwegian and Swedish authorities.
+By special agreement between Norwegian and Swedish authorities it may be decided that, instead of barrier fences, reindeer herders' cabins shall be erected.
+@@ 106 § 29
+In the planning, siting, erection and maintenance of installations in the reindeer husbandry, including fences, due regard shall be had to nature conservation interests.
+The installations shall as far as possible be constructed and maintained so that animals are not injured.
+A person who has erected an installation shall ensure that the site is cleared after the construction work has been carried out, and that materials, etc. that have not been used are removed. Installations that are not maintained or are no longer necessary for the reindeer husbandry shall be removed and the necessary clearing shall be carried out.
+@@ 107 § 30
+For the herding of the reindeer, Swedish reindeer owners may bring reindeer dogs to Norway, subject to any restrictions that may be laid down under § 36.
+@@ 108 § 31
+For use in the reindeer husbandry, a person as mentioned in § 9 may bring to Norway necessary equipment, implements and provisions, and materials for the erection and maintenance of installations, etc. as mentioned in § 27.
+@@ 109 § 32
+For use in the reindeer husbandry and for hunting under § 25, a person as mentioned in § 9 may bring weapons and ammunition to Norway.
+Further provisions on this may be laid down by special agreement between Norwegian and Swedish authorities.
+@@ 110 § 33
+A person as mentioned in § 9 may bring to Norway and use in the reindeer husbandry radio transmitters and receivers, in compliance with Norwegian law.
+Further provisions may be laid down by special agreement between Norwegian and Swedish authorities.
+@@ 111 § 34
+For use in the reindeer husbandry, a person as mentioned in § 9 may bring to Norway a motor vehicle that is registered in Sweden.
+For the use of off-road motor vehicles, the same provisions apply as for Norwegian reindeer owners.
+Outside the permitted grazing period, however, off-road motor vehicles may be used in the reindeer husbandry only after notification has been given to the county governor where the motor vehicle is to be used.
+@@ 112 § 35
+Customs duty and other duties shall not be charged on the import of equipment, implements and other goods mentioned in §§ 31 to 34.
+@@ 113 § 36
+When there is reason to believe that there is a malignant contagious disease among reindeer or livestock in Sweden and that there is a danger that Swedish reindeer grazing in Norway may lead to further spread of the disease, the veterinary authorities in the two countries shall consult each other. Norwegian veterinary authorities may thereafter implement the measures and issue the orders or prohibitions that are necessary to prevent the spread of the disease.
+Prohibitions against reindeer or reindeer dogs from Sweden entering Norway are issued by the Ministry. Such a prohibition shall be lifted as soon as the danger of spread of the disease has ceased.
+@@ 114 § 37
+When Swedish reindeer stay in Norway without a legal basis in this Act, notification shall be given as soon as possible to the county governor where the reindeer are. The duty to give such notification rests with the owner of the reindeer, the person who in the owner's place is responsible for herding and supervision, and the person who has a lawful right to reindeer husbandry in the area where the reindeer belonging to others are.
+The county governor shall as soon as possible inform the representative of the district where the reindeer are, and the Swedish lantbruksnämnd concerned and, if possible, the representative of the Sami village to which the reindeer are assumed to belong.
+The provisions in the first paragraph apply correspondingly when reindeer stay in the grazing areas contrary to § 4. The county governor shall as soon as possible inform the Swedish representative concerned and, if possible, the representative of the Norwegian reindeer owners.
+@@ 115 § 38
+When Swedish reindeer have stayed in Norway without a legal basis in this Act, the Sami village concerned may be ordered to pay a grazing charge.
+The amount of the grazing charge is determined by the King.
+No grazing charge is calculated for calves under one year of age.
+@@ 116 § 39
+Orders for payment of a grazing charge are issued by the county governor where the unlawful stay has taken place.
+If the reindeer owner or the person who on his behalf is responsible for the reindeer cannot be blamed for the unlawful stay, or other circumstances make it unreasonable to impose the full charge, the county governor may reduce the amount of the charge or, in special cases, waive the grazing charge entirely.
+The county governor sends the order to lantbruksnämnden where the reindeer, or most of them, belong, and at the same time provides information on the circumstances on which the order is based.
+An order for a grazing charge may be appealed to the Norwegian Agriculture Agency by the person whom the order affects, or by lantbruksnämnden, within five weeks after the representative has received the order.
+@@ 117 § 40
+If an order for a grazing charge has not been sent to lantbruksnämnden within three months after the unlawful stay was brought to an end, a claim for a grazing charge may not be asserted.
+@@ 118 § 41
+The grazing charge shall be paid to the county governor within three months after the claim has become final.
+@@ 119 § 42
+When reindeer have stayed in an area contrary to § 4, a grazing charge may be imposed in accordance with § 38. The provisions in §§ 39-41 apply correspondingly as far as appropriate.
+@@ 120 § 43
+Grazing charges shall be used for reindeer husbandry purposes.
+@@ 121 § 44
+When there are no special provisions on compensation in this Act, damage caused by the practice of Swedish reindeer husbandry in Norway shall be compensated under the Norwegian law of damages. No compensation is paid for damage caused to reindeer pasture.
+@@ 122 § 45
+If anyone claims compensation for damage caused by Swedish reindeer husbandry in Norway, and no agreement is reached on the settlement, the county governor where the damage occurred shall, at the request of one of the parties, investigate the question of liability and the extent of the damage and present a proposal for a settlement.
+@@ 123 § 46
+Legal action for compensation for damage as mentioned in § 44 may be brought where the damage occurred.
+@@ 124 § 47
+When weather or grazing conditions or other circumstances make it necessary, the Norwegian Reindeer Husbandry Administration may, at the request of lantbruksnämnden, make a decision on a temporary exception from the provisions on grazing areas, grazing periods and number of reindeer.
+If a quick decision is required, an exception as mentioned in the first paragraph may be granted at the direct request of the representative of the Sami village.
+With the consent of lantbruksnämnden, the Norwegian Agriculture Agency may make temporary exceptions from § 4 on the use of the grazing areas.
+@@ 125 § 48
+For each reindeer grazing district that wishes to make use of the right to reindeer grazing in Sweden there shall be a representative with one or two deputies. The King may issue regulations on the representative.
+@@ 126 § 49
+A reindeer owner who wishes to make use of the right to reindeer grazing in Sweden shall inform the representative of this no later than three months before the grazing period begins.
+No later than 10 weeks after the expiry of the time limit, the representative sends notification for the reindeer grazing district to the county governor concerned containing information on:
+1. the reindeer owner's name, year of birth, place of residence and reindeer marks;
+2. the grazing area that will be used;
+3. the names and years of birth of the persons who will cross the national border and stay in Sweden in connection with the reindeer husbandry, and
+4. the name of the representative and his place of stay during the grazing period.
+@@ 127 § 50
+No later than three weeks before migration to Sweden begins, the reindeer owners or their representative shall send lantbruksnämnden a plan for the migration.
+If the migration cannot be carried out in accordance with the plan, lantbruksnämnden shall be informed as soon as possible of this and of when the migration will begin.
+The provisions in this section do not apply to migration into the grazing areas Leipikvattnet and Blåsjökilen in Jämtlands län (Jämtland County).
+@@ 128 § 51
+Reindeer owners, members of their households and reindeer herders who stay in Sweden in connection with the reindeer husbandry, and who have reached the age of 15, shall carry a special identity document.
+The identity document is issued by the county governor and is valid for five years. The King may issue further regulations on the document.
+@@ 129 § 52
+On the return migration of Norwegian reindeer from winter pasture in Sweden, gathering and separating out of Swedish reindeer shall be carried out before the reindeer cross the national border.
+Gathering and separation may be omitted if lantbruksnämnden consents.
+@@ 130 § 53
+Norwegian reindeer that are unlawfully in Sweden may not, without the permission of lantbruksnämnden, be taken back to Norway before separation has been carried out.
+@@ 131 § 54
+A person shall be punished by fines who intentionally or negligently:
+1. carries out gathering for calf marking or slaughter, or separation, without notification as mentioned in § 14 having been sent;
+2. takes reindeer back from the grazing areas in Norway or adjacent Swedish territory without gathering and separation having been carried out as provided in § 17 first paragraph, and without consent as provided in § 17 second or third paragraph;
+3. takes reindeer to Sweden without separation having been carried out as provided in § 18 first paragraph, and without an exception as mentioned in § 18 third paragraph having been made;
+4. fails to comply with an order issued by the county governor pursuant to § 18 second paragraph second sentence or § 19;
+5. slaughters reindeer contrary to § 24 second paragraph;
+6. uses an off-road motor vehicle outside the permitted grazing period without notification as mentioned in § 34 third paragraph having been sent;
+7. takes reindeer back to Norway without gathering and separation having been carried out as provided in §§ 52-53, and without lantbruksnämnden having consented to separation being omitted.
+Punishment under this provision does not apply if the matter is covered by any provisions of the general penal legislation.
+@@ 132 § 56
+A person who is indicted in Sweden for a matter as mentioned in § 54 may not be indicted for the same matter in Norway. The same applies if the case in Sweden has been decided by a waiver of prosecution.
+@@ 133 § 57
+If the King finds that it is necessary to dispose of land that is in private ownership or use, the owner or the user is obliged, in return for compensation, to give up the necessary land or right of use.
+@@ 134 § 60
+The King may issue further regulations for the implementation of the Act.
+@@ 135 § 61
+1. This Act enters into force from 1 May 1972.
+2. From 1 May 1972 the following Acts and statutory provisions are repealed or amended:
+a. Act of 18 July 1919 no. 7 on the right of the migratory Lapps to reindeer grazing under the convention between Norway and Sweden of 5 February 1919, with amendments of 14 December 1949. Repealed.
+b. – – –
+@@ 136 § 1
+# Application.
+The Act applies to containers used in transport to or from Norway or in transit through Norway.
+On Norwegian ships outside the realm, the master may refuse a container that does not satisfy the requirements of the Act or provisions issued pursuant to this Act.
+The Act does not apply to containers that are specially designed for air transport.
+The King in Council may decide that the Act shall apply in whole or in part to containers used only domestically.
+The Ministry lays down regulations on the inspection, approval, testing, maintenance and control of such containers.
+@@ 137 § 2
+# Definitions.
+1. The Container Convention: The International Convention of 2 December 1972 for Safe Containers with any future amendments to which Norway has acceded.
+2. Container: Transport equipment that is:
+a. of a permanent character and of sufficient strength to be suitable for repeated use,
+b. specially designed to facilitate the transport of goods, by one or more modes of transport, without reloading,
+c. designed to be secured and/or readily handled, with corner fittings for these purposes, and
+d. of such a size that the area enclosed by the four outer bottom corners is either at least 14 square metres (150 square feet) or, if corner fittings are fitted to the top, at least 7 square metres (75 square feet).
+3. Corner fittings: An arrangement of apertures and faces at the top and/or bottom of a container for use in handling, stacking and/or securing.
+4. Supervisory authority: The Ministry and a public or private institution or person to whom authority has been assigned by the Ministry, cf. § 7 first paragraph.
+5. Approved: Approved by the supervisory authority.
+@@ 138 § 3
+# Inspection and approval. Regulations.
+Containers shall be inspected and approved by the supervisory authority. The Ministry may, in accordance with the Container Convention, issue further regulations on the inspection, approval, testing, maintenance and control of containers.
+@@ 139 § 4
+# Approval and marking by other countries.
+If a container has been approved in another country and fitted with a safety plate in accordance with the Container Convention, the approval also applies in Norway.
+@@ 140 § 5
+# The owner's control.
+The owner of a container shall keep it in a safe condition and check it in accordance with the regulations in force at any time (self-inspection). This duty also applies when the container is used in transport outside Norway between other states of which at least one is a party to the Container Convention, when the owner has his residence or head office in Norway or the place of business most closely connected with the use of the container is located in this country.
+The owner may, by written agreement with the person who in the owner's place has the right to dispose of the container, transfer his responsibility to that person.
+@@ 141 § 6
+# Prohibition against use of a container.
+The owner may not use a container unless it has been approved, and fitted with a valid safety plate, and has undergone self-inspection within the time limits laid down in regulations. The provision in § 5 second paragraph applies correspondingly.
+A container that has not undergone self-inspection as mentioned may nevertheless be used with special permission from the supervisory authority if it is otherwise considered sufficiently safe.
+A container may not be used if it is in such a condition that it represents an obvious safety risk.
+@@ 142 § 7
+# Supervision.
+Supervision of compliance with the provisions of the Act rests with the Ministry, which also issues further regulations on the supervision. The Ministry may exercise supervision by means of:
+a. ship inspectors
+b. public institutions
+c. consuls
+d. recognised classification societies
+e. other private institutions or persons
+f. the authorities of foreign countries.
+The supervisory authority has the right to require from the manufacturer, owner or user the information on tests carried out that is considered necessary for the performance of the supervision.
+The owner or user may not claim compensation for a container that is taken out for tests.
+@@ 143 § 8
+# Fee
+1. The King may set a fee payable to the Treasury for the work that the supervisory body carries out pursuant to this Act. The fee shall be paid by the manufacturer, supplier or others who request approval of their containers.
+2. The King determines what remuneration is due to a supervisory authority mentioned in § 7 letters d and e for their duties under this Act, and may decide that these shall themselves collect the remuneration directly from the person who has requested the service.
+@@ 144 § 9
+# Penalties.
+Intentional or negligent contravention of this Act or regulations issued pursuant to the Act is punishable by fines or imprisonment for up to three months or both if the matter is not covered by a more severe penal provision. Complicity is not punishable.
+@@ 145 § 10
+# Commencement.
+The Act enters into force from the time the King decides.

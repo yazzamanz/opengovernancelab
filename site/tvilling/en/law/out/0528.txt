@@ -1,0 +1,395 @@
+@@ 0 heading
+Chapter 1 Purpose and scope of the Act
+@@ 1 heading
+Chapter 10 Implementation and coercive fines
+@@ 2 heading
+Chapter 11 Administrative sanctions
+@@ 3 heading
+Chapter 12 Boards and independent bodies in the central government administration
+@@ 4 heading
+Chapter 13 Regulations
+@@ 5 heading
+Chapter 14 Final provisions
+@@ 6 heading
+Chapter 2 General provisions
+@@ 7 heading
+Chapter 3 Delegation of authority
+@@ 8 heading
+Chapter 5 Duty of confidentiality
+@@ 9 heading
+Chapter 6 Exercise of discretion by the administration
+@@ 10 heading
+Chapter 7 Processing of cases concerning individual decisions
+@@ 11 heading
+Chapter 8 Appeals
+@@ 12 heading
+Chapter 9 Correction, reversal and invalidity
+@@ 13 § 1
+# Purpose of the Act
+(1) The Act shall promote legal safeguards for the individual and facilitate a public administration that is efficient, uniform and inspires trust.
+@@ 14 § 2
+# Scope of the Act
+(1) The Act applies to
+a. the state, the county authorities and the municipalities
+b. other legal persons in cases where they make individual decisions or issue regulations.
+(2) When a legal person is covered by the Act under the first paragraph letter b, it is regarded as an administrative body under the rules of the Act.
+(3) The rules in chapter 4 on impartiality and chapter 5 on the duty of confidentiality apply to any person who performs work or an assignment for an administrative body.
+(4) The Act applies unless otherwise provided in or pursuant to statute.
+@@ 15 § 3
+# Exception for the courts, the Storting and bodies of the Storting
+(1) The Act does not apply to the activities of the courts or to the Storting or bodies of the Storting.
+@@ 16 § 4
+# Exceptions for certain cases
+(1) The Act does not apply when an administrative body itself processes or decides cases pursuant to
+a. the Courts of Justice Act
+b. the Dispute Act
+c. the Arbitration Act
+d. the Enforcement Act
+e. the Criminal Procedure Act
+f. the Appraisal Procedure Act
+g. the Land Consolidation Act
+h. the Bankruptcy Act
+i. the Debt Settlement Act
+j. Part Three of the Inheritance Act
+k. the Court Fees Act.
+(2) When an administrative body acts on the basis of private law, only the rules in chapter 4 on impartiality and chapter 5 on the duty of confidentiality apply.
+@@ 17 § 5
+# Application of the Act in Svalbard and Jan Mayen
+(1) The Act also applies in Svalbard and Jan Mayen. The King may issue regulations on the application of the Act in Svalbard and Jan Mayen that supplement or depart from the rules of the Act.
+@@ 18 § 6
+# Emergency powers
+(1) When the realm is at war or war threatens or the independence or security of the realm is in danger, and because of these circumstances there is danger in delay, the King in Council may in temporary regulations depart from rules on case processing in this Act or in other Acts. Such regulations may be issued only when and to the extent that it is necessary in order to maintain essential functions of society, safeguard weighty interests of society or carry out emergency preparedness measures.
+(2) The Emergency Preparedness Act §§ 3 and 4 apply correspondingly.
+@@ 19 § 7
+# Definitions
+(1) An individual decision means a determination that is made in the exercise of public authority, that determines the rights or duties of one or more specific private persons, and that concludes a case or part of it. Among others, the following determinations directed at private persons are regarded as individual decisions:
+a. an order, prohibition, exemption or permit based on statute or regulations
+b. the award or cessation of cash benefits based on statute or regulations
+c. the award or cessation of services or other benefits in kind based on statute or regulations
+d. the dismissal without consideration of the merits of a case concerning an individual decision
+e. the use of special coercive measures to have an individual decision implemented.
+(2) Regulations means a determination that is made in the exercise of public authority and that determines the rights or duties of an indeterminate group of private persons.
+(3) A party is a person at whom a determination is directed, or whom the case otherwise directly concerns. In the assessment of whom the case directly concerns, weight shall be given, among other things, to the nature of the determination and to the legal or significant factual effects the determination will have.
+(4) An administrative body is treated as equivalent to a private legal person under this section if the body has the same interest or position in the case as private parties may have.
+@@ 20 § 8
+# Application of the Act to decisions on the appointment etc. of public officials and appointment to public offices
+(1) Determinations concerning the appointment, dismissal with notice, suspension, summary dismissal and transfer of a public official are regarded as individual decisions. The same applies to the imposition of disciplinary penalties.
+(2) When an administrative body makes an individual decision in a case concerning appointment, the rules on grounds in § 56, appeals in §§ 61 to 68 or reversal in § 72 second paragraph do not apply.
+(3) When a municipal or county authority body makes an individual decision on dismissal with notice, summary dismissal, suspension or a disciplinary penalty, the rules on appeals in §§ 61 to 68 do not apply.
+(4) The second paragraph applies correspondingly to determinations on appointment to public offices when the determination is an individual decision.
+(5) The King may issue regulations providing that the rules on the processing of cases concerning individual decisions in §§ 42 to 60, appeals in §§ 61 to 68 and reversal in §§ 71 and 72 shall wholly or partly not apply in specific cases covered by the first paragraph, or in cases concerning appointment to public offices when the determination is an individual decision. The King may also issue regulations providing that determinations in public service relationships other than those mentioned in the first paragraph shall be regarded as individual decisions.
+@@ 21 § 9
+# Written case processing and translation
+(1) Case processing in the administration shall be in writing.
+(2) The administration's internal case processing may be oral if the consideration of expedient handling of the case so indicates. The administrative body's determinations and communications to private persons may be oral only if this is necessary because the case is urgent or other special grounds so indicate.
+(3) Oral communications, notifications and determinations in a case shall be written down by the administrative body if they contain new information that is of significance for the processing of the case or that ought to be preserved for posterity. The same applies to observations that the administration makes during inspections etc.
+(4) If it is necessary in order to safeguard the consideration of legal safeguards or to provide proper help and service, the administrative body shall as far as possible ensure that key parts of a decision with grounds and other important documents in the case are translated into a language that a private individual who is a party understands. In the assessment of whether a translation shall be provided, weight shall be given, among other things, to whether the body can communicate properly with the party without a written translation, the seriousness and nature of the case, the administrative body's capacity and available resources and whether the party has asked for a translation.
+@@ 22 § 10
+# Communication with and within the administration
+(1) An administrative body shall be accessible and make arrangements so that everyone is able to communicate with the body in a secure, efficient and user-friendly manner.
+(2) An administrative body may use electronic communication when it contacts others. Anyone who contacts an administrative body may use electronic communication if the body has made arrangements for it and it is done in the manner indicated. When the administrative body receives an electronic communication under the second sentence, it shall as soon as possible confirm that the communication has been received.
+(3) When an individual decision, an advance notice or another notification that is of significance for the recipient's legal position or the processing of a case is made available in an electronic information system, the administrative body shall ensure that the recipient is notified of where and how the person concerned can become acquainted with the content.
+(4) The King may issue regulations on electronic communication and case processing in the administration and on electronic communication between administrative bodies and the individual, including on exceptions from the rules in the second and third paragraphs, the right to opt out of electronic communication, the use of rules on time limits and requirements for accessibility, integrity and confidentiality.
+@@ 23 § 11
+# Automation of case processing
+(1) An administrative body may automate case processing, including making determinations by automated means, provided that the requirements that otherwise apply to case processing are met.
+(2) A determination may not be made by automated means if the legal basis on which the determination rests precludes it.
+(3) The administrative body may not without specific legal authority make automated determinations that are covered by the General Data Protection Regulation Article 22.
+(4) The King may issue regulations on the development and use of systems for automated case processing and on the content of such systems. The King may also issue regulations on automated determinations, including on the power to make determinations covered by the third paragraph in specific subject areas.
+@@ 24 § 12
+# Rights and duties in connection with automated determinations covered by the General Data Protection Regulation Article 22
+(1) An administrative body that makes automated determinations covered by the General Data Protection Regulation Article 22 shall implement measures to ensure
+a. that the personal data are processed in a secure manner, and that errors in the data are prevented and rectified
+b. that the determinations do not entail unjustified differential treatment
+c. that appropriate mathematical and statistical procedures are used, particularly if the determinations concern profiling.
+(2) The data subject has the right to an explanation and a manual review of the determination that has been made. The administrative body shall give the explanation and provide information on the right to manual review as soon as possible after the determination has been made, and in cases concerning individual decisions at the latest in the notification of the decision, cf. § 59 third paragraph letter b. Information that may be excepted from a party's access under § 50 may be omitted from the explanation.
+(3) The King may issue regulations on duties in connection with the automation of determinations covered by the General Data Protection Regulation Article 22, including regulations that supplement and specify the duties in the first paragraph and on duties for the administrative body other than those that follow from the first paragraph.
+(4) The King may issue regulations on the right to an explanation and manual review under the second paragraph, including on the relationship to the general rules on grounds in § 56 and appeals in chapter 8, and providing that an explanation of specific forms of automated determinations is given only at the request of the data subject. Regulations that make exceptions from the right to an explanation and manual review may be issued only if weighty grounds make it necessary. The King may also issue regulations on other rights for persons who are the subject of an automated determination.
+(5) The King may issue regulations providing that the rules in this section shall apply in cases that do not concern natural persons, or that do not concern the processing of personal data.
+@@ 25 § 13
+# Documentation of the legal content of automated case processing systems
+(1) The administrative body shall document the legal content of automated case processing systems. The documentation shall be made public, unless special considerations weigh against it.
+(2) The King may issue regulations on documentation and publication under the first paragraph.
+@@ 26 § 14
+# The administration's duty to provide guidance
+(1) An administrative body shall provide guidance within its subject area. The guidance shall serve to give parties and others the opportunity to safeguard their interests.
+(2) The administrative body shall on request provide guidance on
+a. which rules apply, and normal practice in the subject area
+b. the procedure in the case
+c. which factual circumstances may in particular be of significance for the outcome of the case.
+(3) The extent of the guidance shall be adapted to the importance of the case, the needs of the individual and the capacity of the administrative body
+(4) When the administrative body is processing a case, the body shall on its own initiative assess the parties' need for guidance.
+@@ 27 § 15
+# How guidance shall be provided
+(1) The administrative body decides how guidance shall be provided. In the assessment, weight shall be given to the wishes and needs of the person who is to receive the guidance.
+(2) A person who contacts an administrative body with questions that are of current interest to the person concerned has, where needed, the right to an oral conversation with a person in the body. The right under the first sentence applies only as far as the proper performance of the body's tasks permits.
+(3) In cases with parties who have conflicting interests, the administrative body shall provide guidance in a manner that does not give reason to doubt the body's objectivity.
+(4) Guidance shall be free of charge.
+(5) The King may issue regulations on how far the duty to provide guidance extends, and on how guidance shall be provided.
+@@ 28 § 16
+# Referral to the correct administrative body and correction of errors and deficiencies
+(1) If someone contacts the wrong administrative body, the body shall if possible refer them to the correct body.
+(2) If a communication to an administrative body contains errors, inaccuracies or other deficiencies that the sender ought to correct, the body shall give notice of the deficiency and if necessary provide guidance on how it can be corrected, and set a time limit for correction.
+@@ 29 § 17
+# Case processing time and duty to provide information on the progress of the case
+(1) The administrative body shall process the case without undue delay.
+(2) If there is reason to believe that it will take more than one month before a communication is answered, the administrative body shall give a provisional reply with information on the expected case processing time. The body may refrain from giving a provisional reply if this must be regarded as clearly unnecessary, including if information on the expected case processing time has been given in a confirmation under § 10 second paragraph third sentence.
+(3) If the case is significantly delayed beyond a case processing time that has been stated, the administrative body shall give information about this, unless it must be regarded as clearly unnecessary. The administrative body shall give information on the reason for the delay and, as far as possible, when a final reply can be expected.
+(4) The King may issue regulations on the calculation of time limits for case processing.
+@@ 30 § 18
+# Authorised representative
+(1) Everyone has the right to be assisted by an authorised representative during the processing of the case. An administrative body may in special cases permit the use of several authorised representatives in a case.
+(2) Any person over the age of 18 may be an authorised representative. An association or foundation may be an authorised representative if the case concerns a question that lies within its purpose and natural field of activity. A person who is employed in an administrative body within the administrative area to which the case belongs may not be an authorised representative.
+(3) The administrative body may reject an authorised representative if
+a. there is reason to believe that the authorised representative will spread confidential information
+b. the authorised representative works against the principal's case contrary to the principal's wishes
+c. the authorised representative in other ways proves unfit to act as an authorised representative.
+(4) The authorised representative shall present a written authorisation. An advocate need present a written authorisation only if the administrative body finds reason to require it.
+(5) All communications in a case may be made through the authorised representative, and the principal has the right to be accompanied by the authorised representative in meetings with the administrative body. The administrative body shall contact the authorised representative on questions that are covered by the authorisation. If the body finds it expedient, it may in addition contact the principal directly. The principal may require to be contacted in addition to or instead of the authorised representative.
+@@ 31 § 19
+# Orders to provide information etc.
+(1) In an order to provide information or hand over documents or other objects, the administrative body shall refer to the rules on which the order is based, and state that it may be appealed against under the rules in the second paragraph. In cases concerning administrative sanctions, the administrative body shall give information on the right to silence etc. as far as follows from § 83.
+(2) The person who receives the order may appeal in writing or orally against the order on the grounds that the person concerned has no duty or lawful right to comply with it. The time limit for appeal is one week. Otherwise the rules on appeals in chapter 8 apply correspondingly.
+(3) The order shall be complied with even if the appeal has not been decided, unless the administrative body that issued the order grants a postponement. A postponement should be granted if the appeal raises reasonable doubt about the lawfulness of the order. If the documents or objects to which the order relates are sealed and deposited, a postponement shall be granted.
+@@ 32 § 20
+# Search or seizure
+(1) In a determination on search or seizure, the administrative body shall refer to the rules on which the determination is based, and state that it may be appealed against under the rules in the second paragraph.
+(2) The person whom the search or seizure concerns may appeal against the determination orally or in writing. The time limit for appeal is one week. Otherwise the rules on appeals in chapter 8 apply correspondingly.
+(3) The determination may be carried out even if the appeal has not been decided, unless the administrative body that made the determination grants a postponement. A postponement should be granted if the appeal raises reasonable doubt about the lawfulness of the determination.
+(4) The person whom the search or seizure concerns has the right to be present, provided that this does not lead to significant inconvenience or counteract the purpose of the search or seizure. The person concerned has in all cases the right to have a witness present.
+(5) The person who leads the search or seizure shall without being asked prove his or her identity and give information on the purpose and on the right to have a witness present.
+(6) After a search or seizure has been carried out, a report shall be drawn up, if this is not clearly unnecessary. The report shall state the purpose, the time and place and who was present. If unlawful circumstances were uncovered, it shall state which circumstances are concerned. If a seizure was made, it shall state what was seized, and where. As soon as the report is finished, it shall be sent to the person whom the search or seizure concerns.
+(7) This section does not apply to a search or seizure that is carried out at a public office or another specific place of service.
+@@ 33 § 21
+# Use of experts etc.
+(1) The administrative body may use experts, consultants and the like in the preparation of the case, but shall assess the case independently before it makes a determination.
+@@ 34 § 22
+# Delegation of public authority
+(1) The rules in this chapter apply to the delegation of authority that an administrative body has to make individual decisions or issue regulations.
+(2) An administrative body that delegates authority may issue instructions on how the authority shall be exercised. A delegation may be withdrawn at any time.
+@@ 35 § 23
+# The power to delegate
+(1) The King and the ministries may delegate authority to their subordinate administrative bodies.
+(2) Other central government administrative bodies may delegate authority to subordinate bodies when this follows from statute, regulations or a decision by a superior body, or if, for the sake of expedient handling of cases in the administrative bodies concerned, there is a special need for delegation.
+(3) Delegation from central government administrative bodies to independent bodies, private persons or other independent legal persons requires statutory authority.
+(4) Delegation from central government administrative bodies to municipalities and county authorities requires statutory authority.
+(5) For delegation internally within municipalities and county authorities and from municipalities and county authorities to other independent legal persons, the rules in the Local Government Act chapter 5 apply.
+@@ 36 § 24
+# Requirements for the decision on delegation and duty of promulgation
+(1) A delegation of authority shall be in writing. The delegation shall be promulgated in Norsk Lovtidend (the Norwegian Law Gazette) if it is not limited to specific individual cases that are being processed.
+(2) The first paragraph second sentence does not apply to delegations in municipalities and county authorities. For municipalities and county authorities, the rules in the Local Government Act apply.
+@@ 37 § 25
+# What disqualification entails
+(1) Any person who performs work or an assignment for an administrative body shall refrain from preparing the basis for or making a determination in a case where a connection to the case makes the person concerned disqualified under §§ 26 or 27.
+(2) When a person is disqualified, a direct subordinate in the same administrative body may not make a determination in the case either. The subordinate may nevertheless prepare the basis for the determination.
+@@ 38 § 26
+# Circumstances that automatically lead to disqualification
+(1) A person who is personally a party to the case is disqualified.
+(2) A person is disqualified if a party to the case is that person's
+a. present or former spouse or cohabitant, or present fiancé or fiancée
+b. relative in a direct line of ascent or descent or such a relative's spouse, cohabitant or fiancé or fiancée
+c. sibling or a sibling's spouse, cohabitant or fiancé or fiancée
+d. spouse's, fiancé's or fiancée's or cohabitant's sibling or relative in a direct line of ascent or descent
+e. foster child or foster parent
+f. stepchild or step-parent.
+(3) A person is disqualified when the person concerned
+a. is or has been a guardian or authorised representative for a party after the case was initiated
+b. has a leading position in or holds office on the board or corporate assembly of an undertaking, an association or a foundation that is a party to the case.
+A deputy member is covered by letter b when the person concerned has taken part in the board's consideration of the case.
+(4) A person in the appellate instance is disqualified if the person concerned made the determination in the case in the lower instance. This nevertheless does not apply to an appeal to the King against a determination that has been made by a ministry.
+@@ 39 § 27
+# Disqualification following a specific assessment
+(1) A person is disqualified when there are special circumstances that are liable to weaken confidence in that person's impartiality.
+(2) In the assessment of impartiality, weight shall be given, among other things, to whether the determination in the case may entail a particular advantage or disadvantage for the person personally or for someone to whom the person concerned has a close personal connection, and in that connection to how close the connection is, what kind of advantage or disadvantage is involved and how great it is, and how likely it is that the advantage or disadvantage will arise.
+@@ 40 § 28
+# Processing of the case despite disqualification
+(1) If a postponement will cause significant inconvenience, the person who is disqualified may prepare the basis for and make a provisional determination in the case.
+(2) The person who is disqualified may prepare the basis for and make a determination in the case if it is clear that the connection to the case or the parties cannot be of significance for the determination and neither public nor private interests indicate that the disqualified person shall stand down.
+@@ 41 § 29
+# Decision on the question of impartiality etc.
+(1) The question of impartiality shall be assessed as soon as a person becomes aware of circumstances that may be of significance for that person's impartiality.
+(2) Each individual shall decide on his or her own impartiality. If the person whom the question of impartiality concerns finds reason for it, the decision shall nevertheless be made by a superior. In collegiate bodies, the decision shall be made by the body if the chair or the member whom the question of impartiality concerns finds reason for it. In such cases, the decision shall be made without the member in question taking part.
+(3) If a collegiate body is to assess the impartiality of several members in the same case, none of them shall take part in the decision on their own or others' impartiality. If it is necessary in order for the body to form a quorum, all members attending shall nevertheless take part.
+(4) If necessary, a substitute shall be appointed or elected for the disqualified person. In special cases, the King may decide that the case shall be transferred to an administrative body at the same or a higher level.
+@@ 42 § 30
+# What the duty of confidentiality entails
+(1) Any person who performs work or an assignment for an administrative body is obliged to prevent others from gaining access to or knowledge of confidential information that the person concerned learns of in connection with the work or assignment. Nor may confidential information be exploited for private purposes. The duty of confidentiality also applies after the work or assignment has ended.
+@@ 43 § 31
+# Duty of confidentiality concerning personal circumstances
+(1) Information on a person's personal circumstances is confidential.
+(2) The duty of confidentiality does not cover information on national identity number or a number with a corresponding function, citizenship, place of residence, postal address, e-mail address, telephone number, marital status, occupation, employer or place of work, unless the information reveals a client relationship or other circumstances that must be regarded as personal. Nor does the duty of confidentiality cover information that appears in a public register that is accessible to the general public, information that is publicly known in such a way that the basis for the duty of confidentiality must be regarded as having lapsed, or information for which the basis for the duty of confidentiality does not apply on other, quite special grounds.
+(3) The King may issue regulations on which information is covered by the duty of confidentiality under this section.
+@@ 44 § 32
+# Duty of confidentiality concerning trade secrets
+(1) Information on trade secrets is confidential.
+(2) Trade secrets means business strategies, business ideas, procedures, production methods or other information on operational or business matters that it will be of competitive significance to keep secret out of consideration for the person whom the information concerns.
+(3) Information on an enterprise's administrative circumstances and general financial circumstances does not constitute trade secrets under this section. The same applies to information on decisions that are made in relation to the enterprise.
+@@ 45 § 33
+# Lapse of the duty of confidentiality
+(1) The duty of confidentiality under § 31 lapses 100 years after the information came into being, or when it is clear that the person whom the information concerns has been dead for at least 20 years.
+(2) The duty of confidentiality under § 32 lapses 60 years after the information came into being.
+(3) The King may issue regulations providing that the duty of confidentiality for specific types of information shall lapse earlier or later than what follows from the first or second paragraph, and on when information shall be regarded as having come into being.
+@@ 46 § 34
+# Exceptions from the duty of confidentiality and sharing of personal data
+(1) The duty of confidentiality under §§ 31 and 32 does not preclude
+a. information being shared with the consent of the person it concerns
+b. information being shared with the person it concerns
+c. the information in a case being shared with the parties to the case or their representatives
+d. information being shared in order to achieve the purpose for which it was given or obtained
+e. information being shared within the administrative body or agency as far as is necessary for guidance or for use in cases within the same or a related field, or for use in archiving, the dispatch of decisions and corresponding practical tasks
+f. information being shared with other administrative bodies as far as is necessary in order to perform tasks assigned to the body providing the information
+g. information on a person's connection with the body and on determinations that have been made being shared with other administrative bodies
+h. information being shared in connection with scrutiny of the administration
+i. information being shared in order to be used for statistical processing
+j. an administrative body reporting offences or giving information on offences to the prosecuting authority, or giving information on offences to supervisory authorities if this has a natural connection with the body's tasks or is desirable out of general considerations
+k. information being shared on the outcome of a pardon case
+l. information on a serious incident being shared with persons who were present or are otherwise directly affected, when this is necessary in order to safeguard their interests
+m. information being shared as far as is necessary in order to avoid danger to life or health
+n. information on a deceased person being shared if weighty grounds speak in favour of it.
+(2) Information that is confidential under § 31 may nevertheless not be shared under the first paragraph if the sharing will constitute a disproportionate interference in relation to the person whom the information concerns.
+(3) Personal data, including personal data that are covered by the General Data Protection Regulation Articles 9 and 10, may be shared if this is permitted under the first and second paragraphs.
+@@ 47 § 35
+# Regulations on sharing and other processing of confidential information
+(1) The King may issue regulations providing that the duty of confidentiality under §§ 31 and 32 shall not preclude specific administrative bodies, or specific administrative bodies and specific independent legal persons as mentioned in the Freedom of Information Act § 2 first paragraph letters c and d, from sharing information in order to perform tasks assigned to the body providing or the body receiving the information, as far as the sharing does not constitute a disproportionate interference in relation to the person whom the information concerns. Regulations under the first sentence may also cover other processing of information in connection with the sharing.
+(2) Where there is an established cooperation between administrative bodies, regulations under the first paragraph may if necessary also give permission to share information that under another Act is wholly or partly excepted from the permission to share under § 34. The same applies where there is an established cooperation between administrative bodies and independent legal persons as mentioned in the Freedom of Information Act § 2 first paragraph letters c and d.
+@@ 48 § 36
+# Duty of confidentiality for parties, parties' representatives and witnesses
+(1) Parties, parties' representatives and witnesses who are given access to confidential information are themselves subject to a duty of confidentiality. The administrative body shall give information on this and on the criminal liability under the Penal Code § 209 at the latest at the same time as access is given. The criminal liability under the Penal Code § 209 applies only if the administrative body has given information on it.
+(2) A party and the party's representative may use the information only as far as is necessary in order to safeguard the party's interests in the case.
+@@ 49 § 37
+# Information on the duty of confidentiality and storage of confidential information
+(1) The administrative body shall ensure that the duty of confidentiality is made known to those to whom it applies, and may require a written declaration that they know and will comply with the rules.
+(2) The administrative body shall ensure the secure storage of confidential information and document the measures that have been implemented to ensure this.
+(3) The King may issue regulations on the storage of confidential information.
+@@ 50 § 38
+# Exceptions from the duty of confidentiality for information for use in research
+(1) The Ministry may in individual cases decide that an administrative body, notwithstanding the duty of confidentiality under §§ 31 and 32, may or shall give information for use in research.
+(2) The King may issue regulations on researchers' access to confidential information and on the use and publication of confidential information given for use in research.
+@@ 51 § 39
+# Duty of confidentiality for researchers
+(1) Any person who performs work or an assignment in connection with a research task that an administrative body has supported, approved or given confidential information for is obliged to prevent others from gaining access to or knowledge of
+a. confidential information under §§ 31 or 32 that the researcher has received from an administrative body
+b. information that in connection with research work has been received under a promise of confidentiality
+c. information concerning an individual who is in a relationship of dependence with the enterprise that has put the person in contact with the researcher.
+(2) The information may be used only to the extent that is necessary for the research work. The rules in § 30 second and third sentences apply correspondingly.
+(3) The duty of confidentiality under the first paragraph does not preclude the results of the work being published or used externally if the person whom the information concerns consents under § 34 first paragraph letter a, or the need for protection is met by the information being given without individually identifying characteristics.
+(4) The rules in § 36 first paragraph second and third sentences apply correspondingly.
+@@ 52 § 40
+# Limits on the exercise of discretion
+(1) Even if a determination or assessment is left to the free discretion of the administration, the administrative body may not give weight to extraneous considerations, exercise unjustified differential treatment or make grossly unreasonable determinations.
+@@ 53 § 41
+# The power to set conditions
+(1) In decisions on the award of permits or other goods to which the party is not entitled, the administrative body may set conditions. The conditions must have an objective connection with the award and may not be disproportionately burdensome.
+@@ 54 § 42
+# Advance notice of an individual decision
+(1) The administrative body shall notify the party as early as possible in the preparation of an individual decision. The duty to notify does not apply when the party has initiated the case by application or has otherwise made a statement in the case.
+(2) The advance notice shall explain what the case concerns, and otherwise contain what is necessary in order for the party to be able to safeguard his or her interests in a proper manner. The party shall be given a reasonable time limit for making a statement on the case.
+(3) Advance notice may be omitted if
+a. notification will entail a danger that the decision cannot be implemented
+b. a rapid determination in the case is required
+c. notification is not practically possible, for example because it will be disproportionately demanding to trace the party
+d. notification is clearly unnecessary.
+@@ 55 § 43
+# Presentation of information to the party during the preparation of the case
+(1) Information that the administrative body receives during the preparation of the case on a party or on the enterprise that the party runs or is planning shall be presented to the party. Unless it will entail an unfortunate delay of the case, other information of significant importance for the determination on which the party is assumed to have an interest in making a statement shall also be presented to the party. The duty of presentation applies only when the party has a right of access to the information under §§ 46 to 50. The party shall be given a reasonable time limit for making a statement on the information.
+(2) Presentation of information may be omitted if
+a. the information is confirmed by an account that the party has personally given or checked in connection with the case
+b. a rapid determination in the case is required
+c. presentation is not practically possible, for example because it will be disproportionately demanding to trace the party
+d. presentation is clearly unnecessary.
+@@ 56 § 44
+# The administrative body's duty to investigate and assistance from the party
+(1) The administrative body shall ensure that the case is properly investigated before it makes a decision. The extent of the investigation shall be adapted to the nature of the case and the consideration of responsible use of resources in the administrative body. In the balancing, weight shall be given, among other things, to the significance of the decision for the parties and for any other public and private interests and to whether there is a need for a rapid determination.
+(2) In a case that a party personally initiates, the party shall as far as possible present information that is of significance for the determination. The administrative body shall inform the party of the duty to assist under the first sentence and give the party guidance on the duty where needed.
+@@ 57 § 45
+# Inspection
+(1) If the administrative body is to hold an inspection, the party shall be notified of the time and place of the inspection and be given the opportunity to be present. If the inspection requires statutory authority, the notice shall refer to the rules on which the inspection is based. Notice may be omitted when the conditions in § 42 third paragraph are met.
+@@ 58 § 46
+# The party's right of access to the documents of the case
+(1) A party has a right of access to the documents of the case unless otherwise laid down in or pursuant to statute. The right of access also applies after a decision has been made in the case.
+(2) When it is permitted to make exceptions from access, the administrative body shall nevertheless consider giving full or partial access. Access should be given if the party's need for access outweighs the need for an exception.
+(3) The King may issue regulations on how the rules on a party's access shall be applied in specific subject areas. If weighty grounds speak in favour of it, regulations may also be issued on exceptions from the rules on a party's access.
+@@ 59 § 47
+# Exceptions from a party's access for documents drawn up for internal preparation of the case
+(1) An administrative body may make exceptions from a party's access for documents that the body has drawn up for its internal preparation of the case. The first sentence does not apply to
+a. factual information that is of significance for the determination and is not found in another document to which the party has access, and summaries or other adaptations of such information
+b. recommendations in matters that have been considered by the King in Council
+c. precedent cards that do not reproduce assessments internal to the body.
+@@ 60 § 48
+# Exceptions from a party's access for documents obtained from outside for use in internal preparation of the case
+(1) When it is necessary in order to ensure proper internal decision-making processes, an administrative body may make exceptions from a party's access for documents that the body has obtained from a subordinate body for use in its internal preparation of the case. The same applies to documents that a ministry has obtained from another ministry for use in its internal preparation of the case.
+(2) Exceptions from a party's access may be made for those parts of a document that contain advice on or assessments of how an administrative body should act in a case, and that the body has obtained for use in its internal preparation of the case, when this is required out of consideration for the proper safeguarding of the public sector's interests in the case.
+(3) The exceptions in the first and second paragraphs apply correspondingly to
+a. documents on the obtaining of documents as mentioned in the first and second paragraphs
+b. notices convening and minutes of meetings between superior and subordinate bodies, between ministries and between a body and someone who gives advice or assessments as mentioned in the second paragraph.
+(4) The exceptions in the first to third paragraphs do not apply to information as mentioned in § 47 second sentence letter a.
+@@ 61 § 49
+# Special rules on a party's access to documents held by municipalities and county authorities
+(1) The exceptions in §§ 47 and 48 do not apply to
+a. case presentations with appendices to elected bodies in municipalities and county authorities
+b. agendas for meetings of elected bodies in municipalities and county authorities
+c. documents from or to municipal and county authority control committees, audit bodies and appeals boards
+d. documents in cases where a municipal or county authority unit acts as an external party in relation to another such unit.
+The exception in § 47 nevertheless applies to documents that are exchanged between municipal and county authority control committees and the committee secretariat.
+(2) The exception in § 47 does not apply to documents from or to
+a. a municipal or county authority body established under special legislation
+b. a municipal or county authority enterprise under the Local Government Act chapter 9
+c. a municipal or county authority unit in areas where the units have independent decision-making authority.
+(3) The exception in § 47 nevertheless applies to
+a. documents in cases where the chief municipal executive or the municipal executive board carries out control measures in relation to a unit as mentioned in the second paragraph letter c
+b. drafts of decisions and recommendations that are presented to the chief municipal executive or the municipal executive board before a decision is made, or before a recommendation is presented to an elected body
+c. comments on drafts under letter b.
+@@ 62 § 50
+# Exceptions from a party's access for certain information
+(1) Exceptions from the right to a party's access may be made for information
+a. on a person's personal circumstances under § 31, when it is not of significant importance for the party to become acquainted with the information
+b. on trade secrets under § 32
+c. on research ideas or research projects in cases concerning financial support or advice from the public sector in connection with research projects
+d. of which, out of consideration for the party's health or the relationship with persons close to the party, it must be regarded as inadvisable for the party to gain knowledge
+e. that may identify a source of information, if weighty grounds indicate that the source should not be made known to the party
+f. that it is required to except because access will facilitate the commission of criminal acts or expose individuals to danger
+g. that is of significance for Norway's foreign policy interests or national defence and security interests, and that may be excepted from access under the Freedom of Information Act §§ 20 or 21.
+(2) Information that is covered by the first paragraph letter d shall on request nevertheless be made known to a representative of the party unless special grounds weigh against it. Letter d does not cover information on the party's own health.
+@@ 63 § 51
+# Exceptions from a party's access for the rest of a document
+(1) When a body makes a partial exception from a party's access for a document, the rest of the document may also be excepted from the party's access if the remaining parts will give a clearly misleading impression of the content of the document or the excepted information constitutes the most significant part of the document.
+@@ 64 § 52
+# How the body shall give a party access
+(1) The party may require to be given a paper copy or electronic copy of documents. Copies shall be given free of charge. Otherwise the administrative body decides, out of consideration for proper case processing, how documents shall be made available to the party. The King may issue regulations on the power to require payment for copies if special circumstances relating to the documents or the body so indicate.
+(2) If a party's access may counteract the possibility of having the case clarified, it may be laid down that the party shall not have access to the documents as long as investigations are in progress.
+(3) When a party has on request been given access to a document under § 46, a time limit shall be set for a possible statement if no time limit has been set under § 43 first paragraph fourth sentence or the time limit set is not regarded as sufficient. This nevertheless does not apply if the consideration of significant public or private interests weighs against a postponement.
+@@ 65 § 53
+# Refusal, grounds and appeal against a determination on a party's access
+(1) A refusal of a request for a party's access shall be given in writing and state which provision forms the basis for the refusal. The refusal shall also give information on the right of appeal under the second paragraph and the time limit for appeal under § 63.
+(2) Determinations on a party's access may be appealed against under the rules in chapter 8. Determinations to give a party access may not be appealed against. The county governor is the appellate instance when the determination has been made by a municipal or county authority body.
+(3) If the King in Council will be the appellate instance, the administrative body shall inform the appellant that the right to bring the case before the Parliamentary Ombud does not apply to determinations made in the Council of State.
+@@ 66 § 54
+# Special rules on children's procedural rights
+(1) A child who is a party to an administrative case is represented by the guardian unless otherwise laid down in or pursuant to statute.
+(2) A child who is capable of forming opinions on a case to which the child is a party shall be allowed to express those opinions freely. The child's opinions shall be given weight in accordance with the child's age and maturity. The child shall be given sufficient and adapted information that enables the child to form opinions on the case.
+(3) When a child who is a party is represented by a guardian, the child also has the right to an oral conversation under § 15 second paragraph and the right of access to the documents of the case under § 46. Children under the age of 15 shall not be given confidential information.
+(4) When a child over the age of 15 who is a party to a case is represented by a guardian, the child shall also be given advance notice under § 42, information under § 43 and notification of the decision under § 58.
+@@ 67 § 55
+# Form of the decision
+(1) An individual decision shall be in writing.
+(2) If a rapid determination in the case is required or written form is not practically possible on other grounds, the administrative body may make an individual decision orally. Oral decisions shall be recorded in writing without undue delay.
+@@ 68 § 56
+# Requirement of grounds
+(1) Grounds shall be given for an individual decision. The grounds shall be given at the same time as the decision is made.
+(2) In cases other than appeal cases, the administrative body may refrain from giving grounds at the same time if it grants an application and there is no reason to believe that any parties will be dissatisfied with the decision. The same applies in cases concerning the distribution of permits or other advantages between several parties.
+(3) A party may in cases mentioned in the second paragraph nevertheless require grounds after the decision has been made. A request for grounds must be made within the time limit for appeal. If no time limit for appeal is running, the request must be made no later than three weeks after notification of the decision has reached the party. The rules in §§ 63, 64 and 65 apply correspondingly.
+(4) The King may for specific subject areas issue regulations providing that decisions for which grounds are to be given under the first paragraph shall instead have grounds given under the rules in the second paragraph. If weighty grounds make it necessary, the King may for specific subject areas issue regulations providing that grounds may be omitted.
+@@ 69 § 57
+# Requirements for the content of the grounds
+(1) The grounds shall serve to explain the outcome of the case to the party. The grounds shall give information on
+a. which factual circumstances have been of significance for the outcome of the case
+b. which rules the decision is based on, and to the extent necessary what the rules provide
+c. which considerations the administrative body has given particular weight to in its assessment.
+(2) The extent of the grounds shall be adapted to the significance of the decision.
+(3) Information that may be excepted from a party's access under § 50 may be omitted from the grounds.
+@@ 70 § 58
+# Notification of an individual decision etc.
+(1) The administrative body shall ensure that the party is given notification of the decision as soon as possible.
+(2) Notification may be omitted if it is clearly unnecessary and the decision does not cause harm or inconvenience to the party, or if it will be disproportionately demanding to trace the party.
+(3) If an oral decision has been made under § 55 second paragraph and the decision-making situation makes it necessary, the administrative body may give a party oral notification of the decision. The administrative body shall without undue delay give parties who have received oral notification a written confirmation of the decision with the information mentioned in § 59, unless the conditions in the second paragraph are met.
+(4) If advance notice has been sent under § 42 and the case is concluded without an individual decision being made, the party shall be informed that the case has been concluded.

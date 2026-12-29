@@ -1,0 +1,425 @@
+@@ 0 heading
+The purpose of the cash-for-care benefit and the relationship to social security coordination
+@@ 1 heading
+Conditions for the cash-for-care benefit
+@@ 2 heading
+Amount and payment of the cash-for-care benefit
+@@ 3 heading
+Duties of the benefit recipient
+@@ 4 heading
+Financing of the cash-for-care benefit
+@@ 5 § 1
+# Purpose of the Act
+The purpose of this Act is to contribute to families having more time to care for their own children themselves, to families being given real freedom of choice as regards the form of care for children, and to there being greater equality in the transfers that the individual family receives from the State for child care, regardless of how the care is arranged.
+@@ 6 § 1a
+# Relationship to provisions on international social security coordination
+The cash-for-care benefit is a family benefit under the Social Security Regulation. The provisions of this Act shall be departed from to the extent necessary out of regard for relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see the National Insurance Act §§ 1-3 a and 1-3 b.
+@@ 7 § 2
+# Conditions relating to the child
+The cash-for-care benefit is paid for children between 12 and 20 months who are resident in the realm, and who do not, or only partly, make use of a kindergarten place for which a public operating grant is paid, cf. § 7 third paragraph.
+A child is regarded as resident in the realm when it has stayed or is going to stay in the realm for more than 12 months. A temporary stay abroad of up to 3 months does not interrupt a period of residence.
+The Act applies to children who are staying in Svalbard and who are members of the National Insurance scheme under the National Insurance Act § 2-3.
+@@ 8 § 3
+# Conditions relating to the benefit recipient
+The cash-for-care benefit is paid to the person with whom the child lives permanently. The benefit recipient must be resident in the realm, and have been a member of the National Insurance scheme for at least five years. If the child lives together with both parents, both parents must have been members of the National Insurance scheme for five years. The rule in § 2 second and third paragraphs applies correspondingly.
+@@ 9 § 3a
+# Employees on the continental shelf
+The provisions of the Social Security Regulation and the Implementing Regulation, cf. the National Insurance Act § 1-3 a, apply correspondingly to an employee etc. who works on exploration for or extraction of oil, gas or other natural resources on the Norwegian part of the continental shelf, as if the person concerned had worked on Norwegian territory. Agreements as mentioned in § 22 first paragraph and the National Insurance Act § 1-3 b first paragraph apply on the continental shelf to the extent laid down in the individual agreement.
+@@ 10 § 4
+# Children of a person employed at a foreign mission or in another administrative branch of service
+The cash-for-care benefit is not granted for children who have their permanent residence with a person employed at a foreign mission or in another administrative branch of service here in the realm, unless the employee concerned is a Norwegian citizen or is permanently resident here and pays tax to Norway on his or her earned income. The cash-for-care benefit is nevertheless granted for children of the spouse or cohabitant of a posted employee at a foreign mission or in another administrative branch of service here in the realm when the spouse or cohabitant wholly or partly supports the child and pays tax in Norway on his or her annual earned income that exceeds twice the National Insurance basic amount.
+@@ 11 § 5
+# Exceptions in the case of rights under foreign social security schemes etc.
+The Ministry issues regulations with further rules on exceptions from the right to the cash-for-care benefit for children in cases where there is satisfactory cover from abroad.
+@@ 12 § 6
+# Children in a foster home or institution
+The cash-for-care benefit is not paid for children who are staying in a foster home or institution pursuant to the Child Welfare Act.
+@@ 13 § 7
+# Amount of the cash-for-care benefit
+The cash-for-care benefit is paid in the amounts set by the Storting.
+The full cash-for-care benefit is paid if the child does not make use of a kindergarten place for which a public operating grant is paid.
+If the child makes use of a kindergarten place for which a public operating grant is paid and reduced hours of attendance have been agreed in writing, a partial cash-for-care benefit is paid as follows:
+a. at 80 per cent of the full cash-for-care benefit when the agreed hours of attendance are up to and including 8 hours per week
+b. at 60 per cent of the full cash-for-care benefit when the agreed hours of attendance are from and including 9 up to and including 16 hours per week
+c. at 40 per cent of the full cash-for-care benefit when the agreed hours of attendance are from and including 17 up to and including 24 hours per week
+d. at 20 per cent of the full cash-for-care benefit when the agreed hours of attendance are from and including 25 up to and including 32 hours per week.
+The cash-for-care benefit is not paid if the agreed hours of attendance are 33 hours or more per week.
+The provision in the third paragraph does not apply in cases where the parents have entered into an agreement on division of the cash-for-care benefit under § 9 second paragraph.
+@@ 14 § 8
+# Benefit period
+The cash-for-care benefit is paid from and including the calendar month after the right to the cash-for-care benefit arises, up to and including the calendar month before the right to the cash-for-care benefit lapses. The cash-for-care benefit is nevertheless not paid for longer than up to and including the calendar month in which the child reaches the age of 19 months.
+The cash-for-care benefit is granted for up to three months before the month in which the application was submitted, if the conditions for the right to the benefit were met in this period.
+@@ 15 § 9
+# Payment of the cash-for-care benefit
+The cash-for-care benefit is paid monthly by the body that the Directorate of Labour and Welfare decides. The cash-for-care benefit is paid to the applicant, cf. § 14. If the parents live together and both apply for the cash-for-care benefit, the benefit is paid to the mother.
+If the parents do not live together and have agreed in writing on shared residence in accordance with the Children Act § 36 first paragraph, the parents may have the cash-for-care benefit paid with one half to each if they agree on such a division. There is no right to divide a partial cash-for-care benefit that is paid pursuant to § 7 third paragraph.
+@@ 16 § 10
+# Payment of the cash-for-care benefit for adopted children
+The cash-for-care benefit for adopted children is paid from and including the calendar month after the benefit period for full parental benefit under the National Insurance Act § 14-9 second paragraph has expired.
+If a lump-sum grant has been given under the National Insurance Act § 14-17, the cash-for-care benefit is paid from the same time as if full parental benefit had been granted under § 14-9 second paragraph of the same Act.
+Regardless of the age limit in § 2 first paragraph, the cash-for-care benefit for adopted children may be paid for seven months, provided that the child is under compulsory education age and has not started primary and lower secondary education either, cf. the Education Act § 2-1.
+@@ 17 § 11
+# Recovery after incorrect payment
+If anyone has received the cash-for-care benefit under this Act contrary to honesty and good faith, repayment of the amount may be claimed. The cash-for-care benefit may also be claimed back when the benefit recipient, or someone who has acted on his or her behalf, has negligently given incorrect or incomplete information. The same applies if the payment is due to an error on the part of the Labour and Welfare Service and the benefit recipient ought to have understood this.
+In cases other than those mentioned in the first paragraph, the amount overpaid may be claimed back if special grounds make it reasonable. In the assessment of whether there are special grounds, weight shall be given, among other things, to how much time has passed since the incorrect payment took place and whether the person concerned has arranged his or her affairs in reliance on the payment. The claim for repayment under this paragraph is limited to the amount that remains when the person concerned becomes aware that the payment was incorrect.
+An amount that is claimed back under the first paragraph may either be covered by deduction from future cash-for-care benefit or be collected by the Collection Authority. A decision on recovery is a basis for enforcement by execution lien.
+Deduction under the third paragraph interrupts the limitation period. If such deduction ceases, the effect of the interrupted limitation period lasts for one year after the deduction ceased.
+@@ 18 § 12
+# Benefit recipient's duty to provide information
+The benefit recipient has a duty to notify the Labour and Welfare Service immediately, and within 14 days at the latest, of all changes that may be of significance for the right to the cash-for-care benefit and its amount.
+The benefit recipient shall immediately, and within 14 days at the latest, send notice of a move to the body that has paid the benefit up to the move.
+@@ 19 § 13
+# Refusal of an application. Stopping of payment
+An application for the cash-for-care benefit may be refused and a current cash-for-care benefit may be stopped if:
+a. information that is required is not given, or incorrect information is given or information of significance is concealed,
+b. the recipient does not comply with orders that are authorised by this Act.
+@@ 20 § 14
+# Application for the cash-for-care benefit
+An application for the cash-for-care benefit is submitted by the person with whom the child lives permanently. When the child lives permanently together with both parents, the application is submitted by one of them.
+Unless the Directorate of Labour and Welfare decides otherwise, the application shall be submitted in writing to the joint local office of the Labour and Welfare Administration at the applicant's place of residence, or the applicant's place of stay if the person concerned has no permanent residence. If the applicant has no permanent residence, the application is submitted to the local office at the applicant's place of stay. The joint local office that the applicant contacts has a duty to give him or her the necessary guidance.
+@@ 21 § 15
+# Who decides an application for the cash-for-care benefit
+An application for the cash-for-care benefit is decided by the body that the Directorate of Labour and Welfare decides. A decision on the cash-for-care benefit is an individual decision under the Public Administration Act.
+@@ 22 § 16
+# Duty to provide information
+The applicant has a duty to give the information and submit the declarations and certificates that are necessary for the Labour and Welfare Service to be able to decide whether the person concerned has a right to the cash-for-care benefit. The Labour and Welfare Service checks the information the applicant has given, cf. the Kindergarten Act § 8.
+@@ 23 § 17
+# Case processing
+In the processing of cases under this Act, the rules in the Public Administration Act apply, but with the rules in the National Insurance Act § 21-4, § 21-10 first paragraph and § 21-11 applying as far as appropriate.
+@@ 24 § 18
+# Administration
+The cash-for-care benefit scheme is administered by the Labour and Welfare Service.
+@@ 25 § 19
+# Relationship between the Labour and Welfare Service and the municipalities
+Transfer of information from municipal registers to the Labour and Welfare Service, cf. the Kindergarten Act § 10, takes place every month. The Directorate of Labour and Welfare may issue further rules on this.
+@@ 26 § 20
+# Financing
+The Labour and Welfare Service's expenses for payment of the cash-for-care benefit and for administration of the cash-for-care benefit scheme are covered by the Treasury.
+@@ 27 § 21
+# Who has the grant at their disposal on behalf of the State
+The State places the necessary funds at the disposal of the Directorate of Labour and Welfare in advance and at the latest at the time of payment.
+The Labour and Welfare Service shall keep the funds for the cash-for-care benefit separate in its accounts from other funds that the Service has at its disposal.
+@@ 28 § 23
+# Penalty for giving incorrect information and for not giving necessary information
+Any person who, knowing better, gives incorrect information, or withholds information that is important for rights or duties under this Act, is punished with fines if the matter does not fall under a stricter penal provision.
+Any person who fails to give in due time such notices and information as are required in or under this Act is punished in the same way.
+@@ 29 § 24
+# Regulations
+The Ministry may issue regulations for the implementation of the provisions of this Act.
+@@ 30 § 25
+# Commencement
+The Act enters into force on 1 August 1998.
+@@ 31 § 1
+# Who the Act applies to
+This Act applies to ballet dancers, solo singers and chorus singers who are employed at Den Norske Opera & Ballett.
+@@ 32 § 2
+# Pension scheme
+Ballet dancers, solo singers and chorus singers are members of the Norwegian Public Service Pension Fund, with the rights and the duties that follow from the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund, but with the exceptions that follow from this Act.
+This provision applies only to a person who is permanently employed or temporarily employed for at least one year, and who works at least 50 per cent of the working hours of a full-time post.
+@@ 33 § 3
+# Age limit and pensionable age
+The age limit is the time when the employment of the ballet dancer, solo singer or chorus singer at Den Norske Opera & Ballett ends without notice. For ballet dancers this limit is the end of the season in which the person concerned reaches the age of 41, while for solo singers and chorus singers it is the end of the season in which the person concerned reaches the age of 52 and 56 respectively. The artist may nevertheless continue in active, paid service at Den Norske Opera & Ballett for up to three seasons after the age limit has been reached, when the artist and the Opera agree on it.
+The pensionable age is the earliest time when the ballet dancer, solo singer or chorus singer may draw a retirement pension. For ballet dancers and solo singers this age is the same as the age limit, while for chorus singers it is the end of the season in which the person concerned reaches the age of 53.
+@@ 34 § 4
+# Calculation of pension
+Calculation of pension shall take place under the rules in the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund, with the exception of chapter 5 a. Retirement pension is calculated under chapter 5. The required period of service for the right to a full pension for a person who holds a post on retirement is 20 years for ballet dancers and 23 years for solo singers and chorus singers.
+For a person who has a right to a deferred pension, the deferred pension shall constitute such a share of the full pension as corresponds to the ratio between the period of service earned and the period of service the person concerned would have had from the day he or she became a member of the pension scheme and up to the age limit, but not more than 40 years and not less than 20 years for ballet dancers and 23 years for solo singers and chorus singers.
+A member may be entitled to a guaranteed pension level under the rules in the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund §§ 24 b and 24 c, but with the required full period of service being set under the first and second paragraphs of this provision.
+@@ 35 § 5
+# Regulations
+The Ministry may issue supplementary provisions to §§ 2 to 4.
+The King may issue regulations on the time of payment of a deferred pension that depart from the provisions of the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund.
+@@ 36 § 6
+# Commencement. Transitional provisions
+This Act enters into force from the time the King decides. The time during which the ballet dancer, solo singer or chorus singer has been covered by the earlier agreement-based pension scheme for the artistic staff at Den Norske Opera & Ballett is counted as pensionable service under this Act. The Act does not interfere with rights earned before the Act enters into force. The King may issue further transitional provisions.
+@@ 37 § 1
+# Purpose
+The purpose of the Act is to regulate the relationship to the Commercial Banks Act, the Limited Liability Companies Act, the Postbanken Act and certain transitional questions in connection with the conversion of Postbanken BA to a limited liability company (Postbanken AS).
+@@ 38 § 2
+# Conversion
+Postbanken BA may be dissolved by the bank's assets, rights and obligations being transferred as a whole to Postbanken AS as the State's contribution to the company in return for the State acquiring all the shares in it. The Postbanken Act § 10-1, cf. the Limited Liability Companies Act chapter 16, does not apply to the dissolution of Postbanken BA under the first sentence.
+@@ 39 § 5
+# Transfer of public rights etc.
+Public rights, licences, permits etc. that apply to Postbanken BA are transferred to Postbanken AS on the conversion of the bank to a limited liability company.
+@@ 40 § 6
+# Transfer of obligations
+On the conversion of Postbanken BA to a limited liability company, Postbanken BA's obligations are transferred to Postbanken AS with discharging effect for Postbanken BA. Nor may such obligations be asserted against the State as a consequence of the dissolution of Postbanken BA.
+Creditors and other holders of rights may not oppose a transfer under the first paragraph or assert that the transfers constitute a ground for the legal relationship lapsing.
+@@ 41 § 8
+# Commencement
+The Act enters into force immediately, with the exception of § 9 nos. 1 to 12, which enter into force from the time the King decides. The King may issue transitional provisions.
+@@ 42 § 9
+# Amendments to other Acts
+From the time that appears from § 8, the following amendments are made to other Acts: – – –
+@@ 43 § 1
+# Scope, purpose etc.
+This Act applies to trading activity in used and discarded
+1. goods of precious metal,
+2. precious stones and pearls,
+3. cultural objects,
+4. works of art, collectors' items and antiques,
+5. motor vehicles and trailers for motor vehicles.
+The Ministry lays down further regulations on which goods and objects shall be regarded as covered by the scope under points 1 to 5.
+Trading activity means trade in goods by way of business for one's own or another's account and in one's own or another's name. The taking of orders for goods by way of business for later delivery is also regarded as trading activity.
+Trading activity shall be carried on in accordance with good business practice.
+The purpose of the Act is to prevent the sale of stolen or unlawfully received objects and to facilitate the work of the police in tracing such objects.
+The King issues regulations on the application of the Act in Svalbard and may lay down special rules having regard to the local conditions.
+@@ 44 § 2
+# Requirement of a licence from the police
+Trading activity in, and buying up with a view to sale of, used and discarded goods and objects as mentioned in § 1 first paragraph requires a licence from the police. A licence must be held in all places where the activity is carried on, both at the place of purchase and the place of sale.
+A licence as mentioned in the first paragraph may be refused and may be withdrawn if the way in which the activity is carried on, or other circumstances, give reason to fear misuse. Such decisions may be appealed to the Ministry under the rules in the Public Administration Act §§ 28-34.
+@@ 45 § 3
+# Exceptions from the police licence
+The provisions in § 2 do not apply to auction activity that is carried on by advocates.
+@@ 46 § 4
+# Authority to issue regulations
+The Ministry may issue regulations on activity as mentioned in § 2, and activity as mentioned in § 3.
+The Ministry may also issue regulations on a duty to notify the police and on the keeping of records etc., for undertakings that acquire used and discarded things for use in their own business.
+@@ 47 § 5
+# Penalty
+Any person who intentionally or negligently contravenes provisions laid down in or pursuant to this Act is punished with fines or, in aggravating circumstances, with imprisonment for up to three months.
+@@ 48 § 6
+# Commencement and transitional provisions
+The Act applies from the time the King lays down. From the same time, the Act of 6 June 1980 no. 21 on trading activity is repealed.
+Licences from the police granted under the Act of 6 June 1980 no. 21 on trading activity also apply after the commencement of this Act.
+@@ 49 § 7
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts: – – –
+@@ 50 § 1
+A cooperative must have at least two members. The Ministry may approve that a cooperative shall be wholly owned by another association.
+@@ 51 § 2
+The undertaking shall at all times have equity that is adequate in view of the risk and the extent of the activity in the undertaking.
+If it must be assumed that the equity is lower than what is adequate in view of the risk and the extent of the activity in the undertaking, the board shall deal with the matter immediately. The board shall within a reasonable time call the annual meeting, give it an account of the undertaking's financial position and propose measures that will give the undertaking adequate equity.
+If the board does not find grounds for proposing measures as mentioned in the second paragraph, or such measures cannot be carried out, the board shall propose that the undertaking be dissolved.
+@@ 52 § 1
+# Scope and purpose
+The purpose of the Act is to strengthen the financial market and safeguard the interest of financial stability by contributing to secure, orderly and efficient provision of financial collateral.
+The Act applies to financial collateral arrangements.
+The Act applies when both the collateral provider and the collateral taker belong to one of the following categories:
+a. public authorities, including authorities that are responsible for or assist in the management of public debt or hold accounts for customers,
+b. central banks, the European Central Bank, the Bank for International Settlements, the International Monetary Fund, the European Investment Bank, the International Bank for Reconstruction and Development, the International Finance Corporation, the Inter-American Development Bank, the Asian Development Bank, the African Development Bank, the Council of Europe Resettlement Fund, the Nordic Investment Bank, the Caribbean Development Bank, the European Bank for Reconstruction and Development, the European Investment Fund and the Inter-American Investment Corporation,
+c. financial institutions, pension funds, investment firms, securities funds and management companies for securities funds,
+d. clearing houses, central counterparties and similar institutions regulated by law that trade in financial instruments as mentioned in the Securities Trading Act § 2-4 seventh paragraph, or legal persons that act in the capacity of asset manager or under authority from one or more persons, for example trustees for bondholders in the bond market or special purpose entities established in connection with securitisation.
+The Act also applies to financial collateral arrangements that have been entered into between any legal person and an institution as mentioned in the third paragraph.
+The King may decide that the Act shall apply wholly or partly to Svalbard and Jan Mayen.
+@@ 53 § 2
+# Definitions etc.
+In this Act the following terms mean:
+a. financial collateral arrangement: an agreement on transfer of title to financial collateral, including a repurchase agreement, and an agreement on the charging of financial collateral, with the purpose of securing the performance of financial obligations,
+b. financial obligation: an obligation that is covered by the financial collateral arrangement, and that gives a right to cash settlement or delivery of financial instruments,
+c. financial collateral: cash deposits, financial instruments and credit claims,
+d. cash deposits: deposits in a credit institution and similar cash claims in any currency, including money market deposits,
+e. collateral provider: the person who transfers or charges financial collateral as security for financial obligations,
+f. collateral taker: the person who acquires title to or a charge on financial collateral as security for financial obligations.
+g. credit claim: a pecuniary claim that arises as a consequence of a credit institution granting credit in the form of a loan. A loan to a consumer is nevertheless regarded as a credit claim only if the collateral taker or the collateral provider is an institution as mentioned in § 1 third paragraph letter b.
+Under this Act, collateral is not regarded as provided before legal protection has been established.
+@@ 54 § 3
+# Transfer of title
+Provision of financial collateral may be agreed in the form of transfer of title to financial collateral.
+@@ 55 § 4
+# Right of use of charged financial collateral
+It may be agreed that the collateral taker shall have a right of use of financial collateral provided, but such a right of use may not be agreed for credit claims. The agreement may give a right to lending, charging, sale or other re-use of the collateral.
+By exercising the right of use, the collateral taker incurs a duty to transfer equivalent collateral to the collateral provider at the latest on the due date of the collateral provider's financial obligations. It may be agreed that the duty to transfer equivalent collateral may be fulfilled in another way, including by the value of the equivalent collateral being set off against the financial obligations. The collateral taker retains the original legal protection in relation to equivalent collateral that has been transferred in accordance with the first sentence.
+Equivalent collateral means:
+a. when the collateral consists of a cash deposit: payment of the same amount in the same currency, and
+b. when the collateral consists of financial instruments: financial instruments that are part of the same issue or class, that are issued for the same nominal amount and in the same currency and that are otherwise of the same description as the collateral, or other assets if the agreement gives a right to transfer such assets upon an event that affects the financial instruments in question.
+@@ 56 § 4a
+# Legal protection
+Norges Bank may enter into a financial collateral arrangement in which the financial collateral is one or more specified credit claims. The collateral provider retains the right of disposal over the credit claims, unless otherwise follows from what has been agreed.
+The security in the claims also gives security in the collateral for the claims. Norges Bank has legal protection for its security without a separate act of perfection. This does not apply where a credit claim is linked to a negotiable instrument or an instrument payable on presentation.
+The Ministry may in regulations lay down further rules on the conditions for such a financial collateral arrangement, including on the delimitation and identification of loans and underlying collateral.
+@@ 57 § 5
+# Joint insolvency proceedings
+A financial collateral arrangement may be entered into, financial collateral may be provided, and a financial obligation may arise up to the time of the opening of joint insolvency proceedings against the collateral provider. If an agreement has been entered into, collateral provided or a financial obligation has arisen on the day of, but after the time of, the opening of joint insolvency proceedings, the agreement, the provision of collateral or the claim stands in relation to the joint proceedings if the collateral taker, having exercised due care, was in good faith with regard to joint proceedings having been opened.
+A provision of collateral may not be avoided solely on the ground that it was provided for a financial obligation that had already been incurred.
+Joint insolvency proceedings means debt negotiations under the Bankruptcy Act, bankruptcy and public administration.
+@@ 58 § 6
+# Close-out netting
+Financial obligations that are covered by a financial collateral arrangement may be closed out by netting on the conditions that follow from a written agreement between the parties. An agreement on close-out netting may be enforced notwithstanding the Creditors' Recovery Act §§ 7-3 and 8-1 or the Debt Instruments Act § 26.
+Close-out netting means that, on the occurrence of a situation agreed in advance, the parties' obligations are fixed as pecuniary claims in accordance with agreed criteria, and are settled by set-off. The party that owes the larger amount has a duty to pay a net sum corresponding to the difference between the parties' obligations to the other party.
+@@ 59 § 7
+# Enforcement of claims
+Financial collateral provided may be realised in the manner and on the conditions that follow from a written agreement between the parties.
+If there is no written agreement on realisation, the rules in the Enforcement Act, the Bankruptcy Act and the Mortgages and Pledges Act apply.
+@@ 60 § 8
+# Commercially reasonable terms
+Realisation and valuation of financial collateral, and calculation of financial obligations, shall take place on commercially reasonable terms.
+@@ 61 § 9
+# Choice of law
+For financial collateral in the form of registered financial instruments, any question of the legal nature of the collateral and the effects that may be derived from it, the relationship to third parties, including the collateral provider's bankruptcy estate, and realisation of the collateral, is governed by the law of the state where the relevant account is held. No account shall be taken of choice-of-law rules on renvoi or onward reference.
+@@ 62 § 10
+# Commencement
+The Act applies from the time the King decides.
+The King may issue transitional provisions.
+@@ 63 heading
+Purpose – definitions
+@@ 64 heading
+Persons covered – stays abroad
+@@ 65 heading
+Determination of benefits
+@@ 66 heading
+Case processing etc.
+@@ 67 § 1
+# Purpose of the Act
+The purpose of the Act is to guarantee a minimum total income for persons who have reached the age of 67 and disabled refugees with low or no benefits from the National Insurance scheme because of a short period of residence in Norway.
+@@ 68 § 2
+# Definitions
+In this Act, refugee means a person who has a residence permit under the Immigration Act § 28. In this Act, disabled refugee means a refugee who has not reached the age of 67 and who meets the conditions in the National Insurance Act §§ 12-4 to 12-7.
+In this Act, the basic amount means the basic amount under the National Insurance Act § 1-4.
+In this Act, guarantee pension level means the rates under the National Insurance Act § 20-9.
+In this Act, spouse means persons who are married under the Marriage Act and who live together in one household, persons who live together as a married couple without being married to each other, and registered partners who live together in one household.
+@@ 69 § 3
+# Who may receive the benefit
+The supplementary benefit is granted to persons who are resident in Norway and who either have reached the age of 67 or are disabled refugees. A person is regarded as resident if he or she is registered in the National Population Register and has Norwegian citizenship, or under the Immigration Act has been granted a permanent residence permit or a temporary residence permit that gives a basis for a permanent residence permit.
+Family members in the ascending line, or an uncle or aunt, of the reference person or the guarantor, who have been granted a residence permit in Norway on the basis of family reunification, do not have a right to the supplementary benefit. This applies only if, in the first decision on the applicant's residence permit, a requirement was made concerning maintenance by the reference person or the guarantor.
+The reference person means the person with whom the applicant wishes to be reunited or to establish family life. The guarantor means the person who provides a financial guarantee (third-party guarantee) and presents a written declaration that the person concerned undertakes to guarantee the maintenance of the applicant, and who is part of the reference person's household.
+It is a condition for the right to the supplementary benefit that the benefit recipient and any spouse over the age of 67 make full use of their right to a pension from the National Insurance scheme or other Norwegian or foreign schemes.
+@@ 70 § 4
+# Stays abroad
+The right to the supplementary benefit lapses when a person stays or intends to stay abroad for more than 90 consecutive days or for more than 90 days in total in a benefit period.
+If the stay abroad is intended to last for more than 90 consecutive days, the benefits lapse from and including the month after the month in which the stay abroad began. In other cases, the benefits lapse from and including the month after the month in which the person concerned had been abroad for 90 days or the sum of the stays abroad in a benefit period amounts to 90 days.
+In cases that fall under the second paragraph second sentence, benefits may be granted for a longer time than mentioned if the benefit recipient presents documentation that he or she could not return to Norway because of his or her own illness.
+@@ 71 § 5
+# Full supplementary benefit
+The full supplementary benefit for persons who have reached the age of 67 shall correspond to
+a. the guarantee pension level at the high rate for single benefit recipients and for benefit recipients with a spouse who has not reached the age of 67, and who is not a disabled refugee,
+b. the guarantee pension level at the ordinary rate for benefit recipients with a spouse who has reached the age of 67, or who is a disabled refugee, and for benefit recipients who share a home with their adult children or other adults, without the relationship between them being defined as similar to marriage (shared household).
+The full supplementary benefit for disabled refugees shall correspond to
+a. the minimum annual benefit for disability benefit at the high rate for single benefit recipients and for benefit recipients with a spouse who has not reached the age of 67, and who is not a disabled refugee,
+b. the minimum annual benefit for disability benefit at the ordinary rate for benefit recipients with a spouse who has reached the age of 67 or who is a disabled refugee. The same applies to benefit recipients who share a home with their adult children or other adults, without the relationship between them being defined as similar to marriage (shared household).
+@@ 72 § 6
+# Income that is deducted from the supplementary benefit
+The full supplementary benefit shall be reduced by the income of the benefit recipient himself or herself as well as that of the spouse.
+If the spouse has reached the age of 67, the spouse's income shall nevertheless be included in the means-testing of the benefits to the benefit recipient only with the part that exceeds the full supplementary benefit under § 5 first paragraph letter b. If the spouse is a disabled refugee, the spouse's income shall be included in the means-testing of the benefits to the benefit recipient only with the part that exceeds the full supplementary benefit under § 5 second paragraph letter b.
+The following are regarded as income
+a. earned income
+b. pension, disability benefit and other benefits from the National Insurance scheme for subsistence, including dependant's supplement
+c. introduction benefit for newly arrived immigrants, qualification benefit, cash-for-care benefit and maintenance under the Marriage Act
+d. other Norwegian public or private pensions, disability benefits and other benefits for subsistence, including dependant's supplement
+e. capital income
+f. corresponding income or benefits as mentioned in letters a to e from abroad.
+For disabled refugees, earned income shall not be set lower than the expected income after disability, see the National Insurance Act § 12-9 third paragraph.
+@@ 73 § 7
+# Calculation of the supplementary benefit
+The supplementary benefit is granted if the full supplementary benefit under § 5 is higher than the income basis under § 6. The benefit shall amount to the difference between these amounts.
+@@ 74 § 8
+# Assets
+If an applicant or the spouse has assets above 0.5 times the basic amount, the application shall be refused. An ordinary home or ordinary things for daily use are not regarded as assets.
+The Ministry may issue regulations to supplement the rules in this section.
+@@ 75 § 9
+# Low benefit amounts
+The supplementary benefit is not granted if the benefit would amount to less than two per cent of the full supplementary benefit under § 5 letter a.
+@@ 76 § 10
+# Changes
+A benefit that has been set shall be increased or reduced if changes occur in the income or the other circumstances that were taken as a basis when the benefit was set, and this leads to a change in the benefit of at least 10 per cent.
+On a change in the guarantee pension level and the basic amount, the supplementary benefit shall be adjusted in line with these changes.
+Deductions from the benefit under § 6 because of retirement pension or disability benefit from the National Insurance scheme, or other benefits that are directly linked to the basic amount or are adjusted under corresponding rules as for retirement pension from the National Insurance scheme, shall be adjusted in line with the change in these benefits.
+The right to the benefit lapses if the income basis under § 6 during the benefit period corresponds to or is higher than the full supplementary benefit under § 5. The same applies if the benefit recipient or the spouse acquires assets above the limit mentioned in § 8 first paragraph.
+@@ 77 § 11
+# Benefit period and payment
+The supplementary benefit is granted for a period of 12 months. The benefit recipient may apply for extension of the benefits by 12 months at a time.
+The benefit is granted from and including the month after the month in which the conditions for the benefit were met, but on extension of the benefit period as mentioned in the first paragraph at the earliest from and including the month after the expiry of the last benefit period. If the right to benefits lapses for reasons other than the benefit period expiring, benefits are granted up to and including the month in which the right lapsed.
+If a change as mentioned in § 10 leads to the benefit being increased, this applies from and including the month in which the change occurred. If the benefit is reduced, this takes effect from and including the month after the month in which the change occurred.
+The supplementary benefit is not granted for a time further back than three months before the month in which the application for benefits was submitted. Interest is not granted. Nor may compensation for loss of interest or for benefits for months earlier than three months before the month of application be claimed under the Compensatory Damages Act or under general rules of the law of damages.
+If financial assistance has been paid under chapter 4 of the Act of 18 December 2009 no. 131 on social services in the Labour and Welfare Administration in periods for which the supplementary benefit is paid in arrears, a deduction corresponding to the financial assistance shall be made from the payment in arrears. This also applies to financial assistance paid in the month in which the supplementary benefit is paid out.
+The benefit is paid in monthly amounts before the end of the individual month. The monthly amounts are rounded to the nearest whole krone.
+@@ 78 § 12
+# Stays in an institution etc.
+Persons who have been admitted to an institution where the stay is wholly or partly covered by public funds do not have a right to the supplementary benefit for periods after the stay has lasted for one calendar month beyond the month in which he or she was admitted.
+The rules in the first paragraph apply correspondingly to stays in prison etc.
+@@ 79 § 13
+# Recovery
+Supplementary benefit that has been paid without the conditions for it being met shall be claimed back if the person who received the payment understood or ought to have understood that the payment was due to an error. A decision to claim back such amounts is a basis for enforcement by execution lien.
+Amounts that are to be claimed back under the first paragraph may be set off against future instalments of the supplementary benefit or other benefits for subsistence that are administered by the Labour and Welfare Service. The set-off may not amount to more than 10 per cent of the instalments in question.
+Amounts that are not collected under the second paragraph may be collected under the rules in the Debt Collection by the State Act.
+When the supplementary benefit has been paid abroad contrary to the rules in § 4, the overpaid benefit shall be set off month by month in a new benefit period regardless of whether the conditions for recovery under the first paragraph are met.
+@@ 80 § 14
+# Financing
+The expenses that the Labour and Welfare Service has for the supplementary benefit and for administration of the scheme are covered by the Treasury. The money needed to cover the expenses shall be transferred to the Directorate of Labour and Welfare in advance, and at the latest at the time when payment is to take place. The Labour and Welfare Service shall keep separate accounts of the money that is transferred to cover the supplementary benefit.
+@@ 81 § 15
+# Relationship to the Public Administration Act
+The rules in the Public Administration Act apply to the processing of cases concerning the supplementary benefit, with the exceptions that appear from this Act.
+@@ 82 § 16
+# Decisions under the Act
+Cases concerning benefits under the Act are decided by the Directorate of Labour and Welfare, which may delegate the decision to another body in the Labour and Welfare Service.
+@@ 83 § 17
+# Application
+An application for the supplementary benefit shall be submitted to the joint local office of the Labour and Welfare Administration at the applicant's place of residence on a form laid down by the Directorate of Labour and Welfare. The applicant shall appear in person at the joint local office. The applicant shall be given help in filling in the form as far as this is necessary.
+@@ 84 § 18
+# Duty to give information
+A person who applies for the supplementary benefit has a duty to give the information and submit the documents that the Labour and Welfare Service needs to assess whether he or she has a right to the benefit. A person who receives the supplementary benefit shall notify the Labour and Welfare Service of changes in all circumstances that affect the right to or the amount of the benefit.
+The Labour and Welfare Service may require that a person who receives the supplementary benefit gives the information and submits the documents that the Labour and Welfare Service needs to check the amount of the benefit or whether he or she still has a right to the benefit.
+If an applicant or benefit recipient does not present documentation that the Labour and Welfare Service has asked for, an application for benefits may be refused, and benefits that have been granted may be withheld. The same applies if the applicant gives incorrect information that is important for the right to or the amount of the benefit or fails to give such information.
+@@ 85 § 19
+# Obtaining information etc.
+The Labour and Welfare Service may require the Tax Administration to give information on the income and assets of a person who applies for or has been granted the supplementary benefit. This also applies in relation to earlier tax assessments.
+In the processing of claims for benefits under the Act, and in the checking of benefits that have been granted, the Labour and Welfare Service has a right to obtain necessary information from the social services, the police, other public bodies, employers, banks, insurance companies and private pension schemes.
+The Labour and Welfare Service may order health institutions, prisons and other institutions to give routine notices when clients are admitted or discharged.
+Those who are ordered to give information have a duty to do so without undue delay and notwithstanding a duty of confidentiality. They may not demand payment for giving the information.
+@@ 86 § 20
+# Information about the spouse
+The spouse of a person who applies for or receives the supplementary benefit under the Act has a duty to give information on his or her income or assets under the rules in § 18. The rules in § 19 apply correspondingly in relation to obtaining such information.
+@@ 87 § 21
+# Checks
+The Directorate of Labour and Welfare may decide that cases concerning the supplementary benefit shall be reassessed at set intervals, and may issue rules on how such review shall be carried out.
+The Ministry may issue regulations on measures aimed at checking that the conditions in § 4 are met or whether a benefit recipient has stayed abroad contrary to the rules. The regulations may provide that a benefit recipient shall appear in person at the joint local office up to twice a year and show a passport or other travel document.
+@@ 88 § 22
+# Appeal to the National Insurance Court
+Decisions on the supplementary benefit under this Act may be appealed to the National Insurance Court. The rules in the National Insurance Act § 21-12 apply correspondingly as far as appropriate.
+@@ 89 § 23
+# Other rules on case processing
+The rules in the National Insurance Act §§ 21-10, 21-11, 22-1, 22-6 and 22-18 apply correspondingly as far as appropriate.
+@@ 90 § 24
+# When the Act begins to apply
+The Act begins to apply from the time the King decides.
+@@ 91 heading
+II. Commencement and transitional provisions
+@@ 92 § kapII
+# II. Commencement and transitional provisions
+The Act enters into force on 1 January 2010.
+The amendment to § 3-5 and the amendment to the upper age limit in § 3-15 are given effect for persons born from and including 1943. The amendment to the lower age limit in § 3-15 shall apply to income earned from and including 2010.
+The amendments to § 1-4 and in chapter 19 are given effect from 1 January 2011. The Ministry sets rates for the minimum pension level under § 19-8 as at 1 January 2011 corresponding to the rates for the minimum pension under § 3-4, cf. §§ 3-2 and 3-3. § 20-18 first paragraph is given effect from 1 January 2011. In 2010 the pension capital is adjusted in accordance with the change in the basic amount.
+The current § 19-6 first paragraph shall continue to apply to persons born in 1942 and earlier years.
+If persons born in 1943 draw and stop a pension in 2010, account shall be taken, on a new drawing from 2011 or later, of the fact that a pension was paid in 2010.
+For persons born in 1943 who draw a pension in 2010, the Ministry issues rules on how recalculation shall take place.
+For the birth cohorts 1943–1949, life expectancy ratios shall be set in 2010. The ratios shall be set as stated in §§ 19-6 and 19-7 as these will read from 1 January 2011.
+§ 20-6 is given effect for persons who begin their initial military service after 31 December 2009.
+The Ministry issues regulations on the implementation of these rules, including on recalculation of pension for persons born up to and including 1942 in the event of increased earning of pension rights and a change in marital status etc. after drawing.
+@@ 93 § 1
+# Who the Act applies to
+The Act applies to contractors in emergency foster homes or specialised foster homes who have entered into a contract for services with the State or the City of Oslo as principal.
+@@ 94 § 2
+# Pension scheme
+Unless otherwise provided under this Act, the contractor has the same rights and duties as a member of the Norwegian Public Service Pension Fund, and the principal has the same rights and duties as an employer under the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund.
+The Ministry may in regulations lay down further rules on which provisions under the Act on the Norwegian Public Service Pension Fund shall not apply to the principal and the contractor.
+@@ 95 § 3
+# Conditions for pension. Other work
+If the contractor is to have a right to membership of the pension scheme, the contractor must undertake by contract not to perform other work during the contract period.
+Other work may nevertheless be agreed in writing with the principal if it does not prevent the assignment from being attended to in a good way.
+The Ministry may in regulations lay down further rules on conditions for pension and what shall be regarded as work under this provision.
+@@ 96 § 4
+# Pension basis
+The contractor's pension basis is the fixed remuneration for the contract relationship that gives a right to membership of the pension scheme.
+The Ministry may in regulations lay down which other supplements shall be included in the pension basis.
+@@ 97 § 5
+# Age limit
+The age limit for contractors under this Act is the same as the general age limit that at any time follows from the Act of 21 December 1956 no. 1 on age limits for public officials and others. That Act applies as far as appropriate.
+@@ 98 § 6
+# Contractual early retirement pension
+Unless otherwise provided under this Act, the contractor has a right to a contractual early retirement pension as in the central government collective agreement area.
+The Ministry may in regulations lay down separate conditions on contractual early retirement pension for contractors under this Act.
+@@ 99 § 7
+# Administration
+The pension scheme shall be administered by the Norwegian Public Service Pension Fund.
+The Ministry may in regulations lay down rules for the administration of the scheme and rules on access to the contracts of each individual contractor.
+@@ 100 § kapI
+# I
+In the Act of 10 June 2005 no. 44 on insurance companies, pension undertakings and their activities etc. (Insurance Activity Act), the following amendments are made: – – –
+Chapter 12 shall read: – – –
+§ 12-17. Equalisation scheme
+One or more mutual equalisation schemes shall be established for further specified insurance policies (essential insurance policies) for private customers. The King may lay down that non-life insurance companies that offer such insurance policies here in the realm shall be members of an equalisation scheme.
+The King may in regulations lay down further rules on equalisation schemes as stated in the first paragraph, including on membership, which insurance policies shall be covered, on equalisation between the companies and on the organisation of the scheme.
+@@ 101 § kapII
+# II
+The Act enters into force from the time the King decides. The King may bring the individual provisions into force at different times.
+The King may lay down transitional provisions.

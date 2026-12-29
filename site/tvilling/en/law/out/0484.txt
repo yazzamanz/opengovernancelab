@@ -1,0 +1,240 @@
+@@ 0 heading
+Prescriptive acquisition of ownership.
+@@ 1 heading
+Prescriptive acquisition of rights of use.
+@@ 2 heading
+Extinction by adverse use and extinction by non-use.
+@@ 3 § 1
+Under this Act, ownership of or a right of use in things may be acquired by prescription.
+Things means real property, movable property and negotiable securities. Securities means negotiable debt instruments and documents treated as equivalent to them, and negotiable instruments representing the right to a share in a company.
+A possessory pledge is regarded as equivalent to a right of use.
+Movable property that has archaeological, prehistoric, historical, literary, artistic or scientific value may not be acquired by prescription where it has been taken from someone
+a. by theft, unlawful taking for temporary use, robbery or other violence or threat of violence, or
+b. by the movable property having been unlawfully excavated, or unlawfully retained in connection with a lawful excavation.
+Nor may movable property covered by the Act of 2 June 1978 no. 37 on good faith acquisition of movable property § 2 no. 2 be acquired by prescription.
+Exceptions from the provisions of this Act may be made by agreement with a foreign state.
+@@ 4 § 2
+A person who has a thing as his own for 20 years continuously acquires ownership by prescription.
+For movable property and securities the prescription period is 10 years.
+@@ 5 § 3
+If two or more persons have a thing one after the other continuously and the transfer between them is lawful, prescription is completed when the prescription period under § 2 has expired.
+@@ 6 § 4
+A person who knows that he does not own the thing does not acquire it by prescription. The same applies to a person who does not know this because he has not been as careful as he ought to have been in the circumstances.
+Nor may anyone acquire by prescription when the guardian or another person who manages the thing for him has knowledge as mentioned or is not sufficiently careful.
+@@ 7 § 5
+A person who has the thing for safekeeping, on hire, on loan or as a pledge may not acquire ownership by prescription. The same applies to a person who has another right to be in possession of the thing.
+@@ 8 § 6
+Prescription ceases to run when legal proceedings are brought against the person acquiring by prescription concerning the right to the thing, provided that they end with the claimant succeeding.
+The same applies when the person acquiring by prescription loses the thing and does not get it back within 2 years, or does not within the same time limit bring legal proceedings concerning the thing or claim the thing back from the person in possession of it in accordance with the Act on lost property.
+If the thing comes back to its rightful owner, prescription ceases to run in all cases.
+@@ 9 § 7
+A person who uses or has the thing as if he were the holder of a right of use acquires a right of use by prescription. This also applies to particular rights of use such as rights of way and others.
+The provisions of §§ 2-6 apply correspondingly.
+@@ 10 § 8
+For a right over another person's property for a use that is not evidenced by a fixed installation, the prescription period is 50 years. This does not apply to a right to a necessary road or storage place.
+Likewise, the prescription period is 50 years for a right of use for the people of a rural district or hamlet, or of a town or another wider circle.
+@@ 11 § 9
+To the extent that the thing is used in conflict with a particular right, that right lapses (extinction by adverse use).
+This also applies to rights with which persons other than the person acquiring by adverse use have encumbered the thing after the prescription began to run.
+@@ 12 § 10
+Rights of use which the holder of the right leaves unused for the full prescription period lapse upon prescriptive acquisition of ownership or when the owner has been in possession of the thing for the prescription period, even if the thing has not been used in conflict with the right (extinction by non-use). The same applies to a right to periodic payments and other charges on land.
+The right does not lapse when a legal impediment is the reason why it has been unused.
+@@ 13 § 10a
+An unregistered non-possessory charge for a claim that does not bind the person acquiring by prescription, and with which persons other than the person acquiring by prescription have encumbered the thing, lapses upon prescriptive acquisition of ownership, provided that the right is not registered before the prescription period has expired. The same applies when the owner has been in possession of the thing for the prescription period.
+A registered non-possessory charge for a claim that does not bind the person acquiring by prescription, and with which persons other than the person acquiring by prescription have encumbered the thing, lapses when the person acquiring by prescription has been in possession of the thing for the full prescription period after the charge was imposed. The same applies when the owner has been in possession of the thing for the full prescription period after the charge was imposed.
+Recording in a separate register of rights for the thing is regarded as equivalent to registration.
+@@ 14 § 10b
+When ownership of a piece of real property passes to a neighbour by prescription (boundary prescription), the person acquiring by prescription receives the piece free from any registered or unregistered non-possessory charge encumbering the property from which it was acquired.
+@@ 15 § 11
+The provisions of §§ 2 to 6 apply correspondingly to extinction by adverse use or extinction by non-use under §§ 9 to 10 b.
+@@ 16 § 12
+This Act begins to apply on 1 January 1967.
+From the same time the following provisions cease to apply: – – –.
+Prescription under the provisions of this Act is not in any case completed before 1 January 1972 unless the prescription would have been completed before that time under the rules that applied until this Act began to apply.
+@@ 17 § 1
+In this Act "the Convention" means the convention concluded in Washington on 18 March 1965 on the initiative of the International Bank for Reconstruction and Development, concerning the settlement of disputes between a state and nationals of other states regarding investments.
+"Arbitral award" here also includes decisions under articles 50, 51 or 52 of the Convention that an arbitral award may be interpreted, revised or annulled.
+@@ 18 § 2
+An arbitral award made under the Convention is binding in this country.
+If an arbitral award requires someone to pay money, the award may be enforced in this country provided that enforcement has not been stayed under the rules of the Convention. A petition for enforcement shall be submitted to the enforcement officer. Enforcement Act § 4-2 fourth paragraph does not apply to enforcement of an arbitral award made under the Convention.
+If it is stated that enforcement has been stayed under the rules of the Convention, enforcement proceedings pending in this country shall likewise be stayed. Otherwise, enforcement here may not be stayed on the ground that it has been requested that the arbitral award be interpreted, revised or annulled under the rules of the Convention.
+@@ 19 § 3
+The International Centre for Settlement of Investment Disputes, the officials of the Centre and others who represent the Centre shall have the immunity and the privileges laid down in the Convention. The same applies to those who appear in proceedings under the Convention and are parties, representatives, assistants, advocates, witnesses or experts.
+@@ 20 § 4
+The King may issue further provisions for the implementation of the Act.
+@@ 21 § 5
+The King determines the date on which the Act shall begin to apply.
+@@ 22 § 1
+The King may issue provisions prohibiting the shipowner of a Norwegian ship from complying with demands from foreign authorities for information on business matters, including demands for the surrender of business documents.
+@@ 23 § 2
+A person who contravenes provisions issued under this Act shall be punished by fines or imprisonment for up to 3 months.
+@@ 24 § 1
+If transport by Norwegian ships to or from a foreign state is subjected to discrimination in relation to transport by ships registered in that state or another state, the King may, in order to safeguard Norwegian interests in international shipping, adopt provisions prohibiting or restricting the right to enter into agreements on the chartering of or transport by ships registered in the state where the discrimination takes place.
+@@ 25 § 1
+This Act applies to:
+1. Persons who performed active service in resistance activities in occupied Norway.
+2. Persons who were held in captivity because of active service in resistance activities in occupied Norway, as hostages or because of their race.
+3. Persons who in the period 8 April 1940-2 September 1945 served in war zone waters a) on a Norwegian ship at the disposal of the Norwegian government, or b) on a foreign ship operated from belligerent countries with which Norway was allied, though only if the service was performed with the consent of a Norwegian authority, or without such consent was to be regarded as permitted.
+4. Persons who because of service as mentioned in no. 3 were held in enemy captivity.
+5. Military personnel who during the campaign in Norway in 1940 were exposed to exceptionally severe strain.
+6. Military personnel who otherwise performed active war service on assignment from Norwegian or allied authorities.
+@@ 26 § 2
+For the groups mentioned in § 1 nos. 1-4 and no. 6 it is required that the service or captivity lasted for at least six months, and for the groups mentioned in § 1 nos. 1, 2 and 6 it is also required that the service or captivity entailed exceptionally severe strain. If a person falls within several of the groups mentioned in § 1, the periods of service or captivity may be added together.
+When special reasons so indicate, an exemption may be granted from the requirement of six months' duration of the period of service or captivity.
+If the person concerned was not a Norwegian national during the service or captivity, he may be granted benefits only if the Directorate of Labour and Welfare so decides. Decisions under the preceding sentence may be appealed to the Ministry.
+@@ 27 § 3
+Persons covered by §§ 1 and 2 whose earning capacity has been permanently reduced are entitled to benefits under the provisions of the Act on war pensions for military personnel or the Act on war pensions for home forces personnel and civilians, unless it is obvious that there cannot be a connection between the loss of earning capacity and service or captivity as mentioned in § 1.
+Entitlement to benefits under the first paragraph arises, however, only when the loss of earning capacity amounts to at least 50 per cent.
+@@ 28 § 4
+When a person covered by §§ 1 and 2 dies, and at the time of death he was receiving a pension under § 3, a pension shall be paid to the surviving relatives under the provisions laid down in the Act on war pensions for military personnel §§ 13-16 and the Act on war pensions for home forces personnel and civilians §§ 17-20, nevertheless so that the widow's pension shall amount to at least 2/3 of a full widow's pension.
+If the deceased did not have a pension as mentioned, the widow may be granted a pension if special reasons make it reasonable. In that case the pension is set at 2/3 of a full widow's pension.
+@@ 29 § 6
+The Ministry may issue supplementary provisions on the implementation of this Act.
+@@ 30 § 7
+1. This Act enters into force on 1 April 1968. The provisions of § 3 nevertheless have effect from 1 November 1967.
+2. For the widow of a person who dies in the period 1 November 1967 – 31 October 1969, the pension is calculated on the basis of the average degree of disability in the period from 1 November 1967 until the death.
+3. The provisions of § 4, second paragraph, apply correspondingly to the widow and children of a person who died before the commencement of this Act and who would have been covered by §§ 1 and 2 of the Act. – – –
+@@ 31 heading
+General rules on the exercise of rights.
+@@ 32 heading
+Alteration and termination.
+@@ 33 heading
+Transfer and pre-emption.
+@@ 34 heading
+Special provisions on rights of use in forest.
+@@ 35 heading
+Misuse of rights.
+@@ 36 heading
+Decisions on alteration, termination or designation
+@@ 37 § 1
+This Act applies to particular rights over another person's real property to particular kinds of use or other power of exploitation, or to prohibit particular kinds of activity, use or condition. The Act does not apply to agricultural tenancy, ground lease or other general right of use.
+Unless otherwise stated, the provisions yield to what follows from agreement or particular legal circumstances.
+@@ 38 § 2
+Neither the holder of the right nor the owner must use his powers over the property in such a way that it is unreasonably or unnecessarily to the detriment or inconvenience of the other.
+In deciding whether something is unreasonable, weight shall be given to what the purpose of the right is, what is in keeping with the times and the circumstances, and what is suited to promoting the biodiversity of the place.
+@@ 39 § 3
+Where the matter concerns an exploitation to which both the owner and the holder of the right are entitled, neither of them has any priority over the other.
+If the needs of both cannot be fully met, they must reduce their use proportionately by the same amount.
+@@ 40 § 4
+A right intended to safeguard a particular arrangement for housing and building in an area belongs to each property in the area and applies to the extent that it may be of any benefit to the property.
+@@ 41 § 5
+If there is no decisive reason against it, each of the parties may demand to have the use moved or more precisely determined, or the legal relationship altered in another way, when he bears the cost himself and the new arrangement is at least as good for the other party as the previous one.
+If it is clear that the alteration will be to the advantage of both parties, the cost may be divided with an appropriate sum on each.
+Without the agreement of the parties, alteration under this section may not go so far that the right becomes of a different kind than before.
+@@ 42 § 6
+If the matter is of great importance to one party, and the gain on his side will be considerably greater than the loss on the other, he may obtain alteration, even if the new arrangement is not as good for the other party as the previous one.
+In such cases the person who demands the alteration shall provide an equalising payment in land, rights or money. The equalising payment must not be set so low that the alteration is to the detriment of the other party.
+@@ 43 § 7
+The owner may have a right that is clearly of more harm than benefit terminated, provided that the disproportion cannot be remedied by alteration under §§ 5 or 6.
+In such cases the owner shall provide compensation in land, rights or money. The compensation must not be set lower than what the right is worth to the holder of the right.
+@@ 44 § 8
+Neither of the parties may waive the right to alteration or termination for a longer time than 10 years. This does not apply to rights that are created for at most 20 years.
+When the right has been created or altered in expropriation, land consolidation or another decision under public law, alteration or termination under this Act may not be demanded until at least 20 years have passed or new circumstances give reasonable grounds for it.
+@@ 45 § 9
+A holder of a right may transfer the whole or part of his right to whomever he wishes, when this does not lead to any increase in the burden other than there would otherwise have been a right to.
+A right belonging to real property must not be transferred except together with the property or an appropriate part of it. A right that has no connection with business activity on the property, or is not tied to the use of the property in other ways, may nevertheless be transferred separately if the right is unnecessary or unsuitable for exploitation together with the property.
+A right intended to meet a purely personal need of the holder of the right must not be transferred.
+@@ 46 § 10
+When a right passes to a new holder, the owner has a right of pre-emption. The provisions of the Act on Redemption Rights §§ 2, 8, 10 first to third paragraphs, 11, 12 first and second paragraphs and 13 to 22 apply correspondingly as far as appropriate.
+The first paragraph does not apply when a right belonging to a real property or an undertaking passes together with the property or the undertaking.
+@@ 47 § 11
+A right to burn off heather, grass or other vegetation must not be imposed on forest. The same applies to a right to take bark, birch bark, leaves, twigs or conifer sprigs from trees that are not to be felled within 1 year.
+@@ 48 § 12
+A right to take timber for household or farm use must not be imposed on forest for a longer time than 25 years or the lifetime of husband and wife.
+A right to take other forest produce, or ownership of forest trees on another person's land, may not be agreed for a longer time than 3 years ahead. The agreement may nevertheless provide that trees that have been marked for felling when the said time limit ends may be felled in the next 2 years.
+@@ 49 § 13
+When the forest owner so demands, a person who has a right to timber for household or farm use must take it according to designation. It may be demanded that the designation shall take place at certain times, fixed in advance, that are suitable for both parties. If the holder of the right has asked for designation, but the forest owner fails to make a designation within a reasonable time or – if applicable – at the fixed time, the holder of the right may take the necessary timber in a responsible manner without designation.
+The holder of the right is not entitled to have young forest or particularly valuable trees designated, or to take them without designation, when other suitable timber can be taken without too much additional work in felling and collection.
+If what has been designated is not taken out of the forest within 2 years after the designation, the forest owner may dispose of it himself.
+For timber that has not been used responsibly, the forest owner has the right to make a deduction at the next designation for the same purpose, or a claim to compensation calculated according to the value the standing timber had for him.
+@@ 50 § 14
+A right to grazing, haymaking or the taking of moss must not for a longer time than 25 years or the lifetime of husband and wife be imposed on coniferous forest or forest of oak, ash, elm or beech. The same applies to land that is best suited to such forest. For land without forest, this nevertheless applies only in so far as the land is regarded as forest land under Forestry Act § 2.
+A right to graze goats must not be imposed on forest or land as mentioned.
+Whether an area on which a right to grazing, haymaking or the taking of moss is to be imposed falls within the provisions of the first or second paragraph, the owner may have determined in advance with binding effect by the forestry inspectorate.
+@@ 51 § 15
+A grazing right shall not prevent the forest owner from protecting, at his own expense, young forest and new growth by keeping up to one tenth of the grazing closed off to grazing animals. If silvicultural measures in the last 10 years have increased the growth of grass on some parts of the forest, the tenth shall not be calculated differently for that reason.
+If the right dates from the time before 1 January 1864, the holder of the right is entitled to be compensated for the loss if the protection makes an appreciable inroad into his use of the grazing.
+@@ 52 § 16
+If an agreement provides for something that conflicts with §§ 11-15, it is not binding.
+@@ 53 § 17
+If a party persistently and despite warnings uses his powers over the property in conflict with §§ 2 or 3, the other party may demand judgment either for termination of the right against compensation once and for all or for the right to be suspended for a certain time against a lump-sum compensation or an annual charge.
+For the misuse, the party at fault may be ordered to pay appropriate damages, even if no financial loss has been caused.
+@@ 54 § 18
+The land consolidation court makes decisions under §§ 5 to 7 and § 13 in cases in connection with a case before the land consolidation court and as a separate case. Land Consolidation Act § 5-7 applies to the hearing by the land consolidation court of cases under this Act.
+When the right has been altered in a decision under §§ 5 or 6, alteration or termination under this Act may not be demanded until at least 20 years have passed, or new circumstances give reasonable grounds for it. The same applies when alteration or termination has been refused in a decision on the merits under this Act.
+@@ 55 § 19
+When the parties agree to it, the land consolidation court carries out necessary surveying work as part of the case. Land Consolidation Act §§ 6-29, 7-1 second paragraph and 8-1 apply correspondingly.
+The cost of a decision by the land consolidation court under this Act shall be imposed on the party who demands the decision, unless the land consolidation court finds reason to do otherwise. If the alteration is to the benefit of both parties, the cost may be divided with an appropriate sum on each.
+@@ 56 § 20
+This Act applies from the time determined by the King.
+From the same time the following Acts and statutory provisions are repealed or amended as follows: – – –.
+@@ 57 heading
+The Act may be departed from.
+@@ 58 heading
+Movable property.
+@@ 59 heading
+Real property.
+@@ 60 heading
+Claims for surrender and the right to the yield.
+@@ 61 heading
+Liability for damages.
+@@ 62 § 2
+When items of movable property from two or more owners become so mixed or joined together that each cannot have his own separated again without excessive damage and cost, co-ownership arises.
+Each owner receives a share as large as corresponds to the value that derives from him.
+@@ 63 § 3
+If one of the things brought together is the principal thing in the mixture or the joined object, the owner of the principal thing receives the right to the whole.
+@@ 64 § 4
+A person who makes an item of movable property from another person's material receives the right to the thing when the work is worth more than the material and there is no appreciable reason to blame him for what has happened. If the maker himself owns some of the material, its value shall be added to the value of the work.
+In a decision under the first paragraph, account shall be taken to a reasonable extent of whether the thing has a particular value for any of the parties.
+@@ 65 § 5
+A person who loses the right to his thing under §§ 3 or 4 is entitled to compensation, but not more than the value that derives from him. The same applies to a maker who does not receive the right to the thing under § 4.
+If there is reason to blame the person claiming compensation for what has happened, the compensation may be reduced or may lapse.
+@@ 66 § 6
+For a person who has a right of use or other particular right, the same applies as for an owner under §§ 2-5.
+@@ 67 § 7
+The duty to pay compensation under §§ 5 or 6 follows the thing, provided that the applicable rules on acquisition of rights in good faith do not lead to a different result.
+When the person entitled to compensation is in possession of the thing, the Act of 29 May 1953 on the right of craftsmen and others to sell things that are not collected applies in a corresponding manner.
+@@ 68 § 8
+When an item of movable property is used for building on another person's land, the landowner receives the right to everything that must be regarded as used up or that cannot be separated again without excessive damage and cost. The same applies to plants, seed, fertiliser, soil, sand and the like that have been used on the property.
+@@ 69 § 9
+In cases where flood, landslide or other particular natural events carry something over from one real property to another, § 8 applies correspondingly.
+@@ 70 § 10
+A person who loses the right to his thing under §§ 8 or 9 is entitled to compensation, but not more than the value that has been added to the property. In cases as mentioned in § 9, account shall be taken to a reasonable extent of how great the damage to the properties is as a whole and other such circumstances.
+If there is reason to blame him for what has happened, the compensation may be reduced or may lapse.
+@@ 71 § 11
+When someone cultivates or improves or in another way increases the value of another person's property, § 10 applies correspondingly.
+@@ 72 § 12
+For a person who has a right of use or other particular right, the same applies as for an owner under §§ 8-11.
+@@ 73 § 13
+The duty to pay compensation under §§ 10 or 11 follows the property, provided that the applicable rules on acquisition of rights in good faith do not lead to a different result.
+@@ 74 § 14
+A person who makes a claim to have a thing surrendered must prove that he himself has a better right to have the thing than the person in possession of it. This does not apply when the other has taken the thing from him in an unlawful manner.
+@@ 75 § 15
+A person who is in possession of another person's thing receives the right to crops, produce and anything else the thing yields. This does not apply if he knows that he has no right to the yield, or ought to have known it if he had been as careful as it is reasonable to require in the circumstances.
+If he is ordered by judgment to give up the thing to the rightful owner, he shall pay compensation for the yield and benefit he has had from the thing after the legal proceedings were brought, with a deduction for the cost of ordinary care and maintenance. For the time before the legal proceedings he is liable only for gains that do not form part of the annual yield or benefit.
+@@ 76 § 16
+When a person who without right is in possession of another person's thing is not appreciably to blame, the time for surrender or vacation shall be set so that he has a reasonable opportunity to make arrangements.
+@@ 77 § 17
+The provisions of §§ 14-16 apply correspondingly to negotiable debt instruments and shares.
+@@ 78 § 18
+The provisions of this Act do not reduce the duty that any of the parties has to pay damages under the legal rules otherwise applicable.
+@@ 79 § 19
+This Act applies from 1 July 1969.
+– – –
+@@ 80 § 1
+A person who teaches Christian studies at a state, county authority or municipal upper secondary school, university college or university shall teach in accordance with the Evangelical Lutheran doctrine.
+@@ 81 § 2
+The King may determine that the provision in § 1 shall also apply to a private school and a private university college that has the right to hold examinations or receives grants from the state or a municipality.
+@@ 82 § 3
+A person who does not have his principal post as a teacher of Christian studies and who does not belong to the Church of Norway or the Evangelical Lutheran Free Church of Norway is not obliged to teach the subject even if he is qualified. Doubt as to what is a principal post is decided by the King.
+@@ 83 § 4
+This Act begins to apply on 1 January 1972.
+@@ 84 § 1
+The right to petroleum in the ground beneath Norwegian land territory and the part of the seabed that is subject to private ownership belongs to the state.
+Petroleum means mineral oils, related hydrocarbons and gases that are found in a natural state in the subsoil. The state's right also includes sulphur and other substances that are extracted in connection with the exploitation of petroleum.
+@@ 85 § 2
+The King may give Norwegian and foreign nationals, foundations, companies and other associations access to exploration for or extraction of petroleum. Specific conditions may be set for such permits.
+@@ 86 § 3
+The King may issue rules for exploration for and extraction of petroleum.
+@@ 87 § 6
+In the Act of 23 October 1959 on expropriation of real property shall – – –.

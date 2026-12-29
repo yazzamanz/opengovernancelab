@@ -1,0 +1,345 @@
+@@ 0 § kapI
+# I
+The following amendments are made to the Act of 10 April 2015 no. 17 on financial undertakings and financial groups:
+§ 1-5 fourth paragraph shall read:
+(4) Banks, credit undertakings and undertakings as mentioned in the Capital Requirements Regulation Article 4 no. 1 point 1 letter b are regarded as credit institutions.
+§ 1-5 fifth paragraph shall read:
+(5) Undertakings as defined in the Capital Requirements Regulation Article 4 no. 1 point 26 are regarded as financial institutions.
+The current fifth to ninth paragraphs become the sixth to tenth paragraphs.
+The current tenth and eleventh paragraphs are repealed.
+§ 1-5 new eleventh paragraph shall read:
+(11) Where this Act refers to sustainability or sustainability matters, this means environmental, social and governance matters, including matters concerning employees, respect for human rights and the combating of corruption and bribery.
+§ 1-5 new twelfth paragraph shall read:
+(12) Where this Act refers to the Capital Requirements Regulation, this means Regulation (EU) No 575/2013 as implemented in regulations laid down pursuant to § 1-7 second paragraph.
+§ 1-7 shall read:
+§ 1-7. Regulations etc.
+(1) The Ministry may issue regulations on the implementation, supplementation and delimitation of the Act, and on further requirements for financial undertakings out of regard for promoting financial stability.
+(2) The Ministry may in regulations lay down further rules that implement EEA rules on supervisory and capital requirements for credit institutions.
+(3) The Ministry may in regulations lay down further rules on which undertakings are to be regarded under this Act as large undertakings and as smaller and non-complex undertakings respectively.
+(4) The King in Council may assign to Norges Bank the task of laying down requirements pursuant to this Act for financial undertakings out of regard for promoting financial stability. The decision may lay down that the Central Bank Act § 1-4 second paragraph shall apply correspondingly, and that it shall not be possible to appeal against individual decisions.
+§ 1-8 is repealed.
+§ 2-1 first paragraph second sentence shall read:
+Financing activity may also be carried on by foreign credit institutions and financial institutions that under this Act are entitled to carry on such activity in Norway.
+§ 2-8 a shall read:
+§ 2-8 a. Licence as a credit institution for investment firms
+(1) Investment firms that hold a permit to provide investment services and perform investment activities as mentioned in the Securities Trading Act § 2-1 first paragraph nos. 3 and 6, and that exceed one of the threshold amounts in the second paragraph letter a or b, must have a permit to carry on activity as a credit institution.
+(2) The investment firm shall apply for a permit under the first paragraph no later than the date on which one of the following threshold amounts is exceeded, calculated over a continuous period of twelve months:
+a. the average of total monthly assets constitutes an amount in Norwegian kroner at least equivalent to 30 billion euros,
+b. the undertaking is part of a group with other undertakings that hold a permit to provide investment services and perform investment activities as mentioned in the Securities Trading Act § 2-1 first paragraph nos. 3 and 6, the undertakings each have total assets constituting an amount in Norwegian kroner equivalent to less than 30 billion euros, and the total value of the consolidated assets of all the undertakings, including assets in branches and subsidiaries established outside the EEA, constitutes an amount in Norwegian kroner at least equivalent to 30 billion euros.
+(3) The undertaking may continue to provide investment services and perform investment activities as mentioned in the Securities Trading Act § 2-1 first paragraph nos. 3 and 6 pending the permit to carry on activity as a credit institution.
+(4) The provisions on credit undertakings in Acts and in regulations issued pursuant to Acts apply to undertakings as mentioned in this section.
+(5) The Ministry may in regulations lay down further rules on the processing of licence applications for undertakings as mentioned in this section and on the calculation of the threshold amounts.
+(6) The Financial Supervisory Authority may by individual decision make exceptions from the permit requirement in the first paragraph, cf. the second paragraph. In assessing whether an exception is to be made, the Financial Supervisory Authority shall at least give weight to:
+a. if the undertaking is part of a group; the group's organisation and its practice for accounting and for the allocation of assets between the undertakings in the group,
+b. the nature, size and complexity of the activity in Norway and the EEA, and
+c. the interconnectedness with the financial system in Norway and the EEA.
+The Financial Supervisory Authority shall reassess decisions under the first sentence every three years.
+§ 2-10 a second paragraph shall read:
+(2) The rules in chapter 3 apply to account information service providers, with the exception of § 3-1 second paragraph and third paragraph letter a on ownership and letters c, d, i and j, and § 3-3, § 3-4 and § 3-7 letters g and h. Chapters 4 and 5 and associated regulations apply correspondingly.
+§ 3-1 fourth paragraph shall read:
+(4) An application under the third paragraph shall contain information on qualifications, professional experience and matters mentioned in §§ 9-1 to 9-3, and an ordinary police certificate under the Police Databases Act § 40 for each board member, deputy member and observer on the board, the general manager, other persons in positions that form part of the actual management of the enterprise or parts of it, and persons with a key function in the undertaking. The Ministry may in regulations lay down further rules on what information is to be provided.
+§ 3-2 second paragraph letter d shall read:
+d. it has not been shown that the financial undertaking will be able to meet requirements for the composition of the board that follow from § 8-4 first paragraph, or requirements for sound activity that follow from §§ 8-16 to 8-20, §§ 13-4 to 13-7, § 13-13, chapter 14 and § 16-1,
+§ 3-5 first paragraph shall read:
+(1) The undertaking may not have board members, a general manager, persons in positions that form part of the actual management of the enterprise or parts of it, or persons with key functions who:
+a. cannot be assumed to have the necessary qualifications and professional experience to hold the position or office,
+b. have been convicted of a criminal offence, where the criminal offence gives reason to assume that the person concerned will not be able to attend to the position or office in a sound manner,
+c. in a position or in the exercise of other offices have shown such conduct that there is reason to assume that the person concerned will not be able to attend to the position or office in a sound manner.
+§ 3-5 third paragraph is repealed.
+§ 3-7 first paragraph shall read:
+(1) The Ministry may wholly or partly revoke, amend or set new conditions for a permit under this Act if:
+a. the financial undertaking has not commenced its activity within one year of the day the permit was granted, expressly renounces the permit or has not carried on active licensable activity in the last six months,
+b. the financial undertaking has obtained the permit by using incorrect information or by other irregularities,
+c. the financial undertaking no longer meets the conditions for the permit,
+d. the financial undertaking commits serious or systematic breaches of provisions laid down in or pursuant to Acts, or under licence conditions or articles of association,
+e. the financial undertaking fails to comply with orders from the Financial Supervisory Authority,
+f. board members, the general manager or a person who forms part of the actual management of the enterprise or parts of it have acted in such a way that the requirements for the management under § 3-5 are no longer met, including that persons on the board or in the management leave during the first full year of operation after the activity has been started,
+g. the ownership of the undertaking has changed through acquisition in breach of the rules in chapter 6 or
+h. the financial undertaking does not meet solvency requirements laid down in or pursuant to Acts or there is reason to believe that the financial undertaking is no longer able to meet its obligations, including in particular that it will not be able to pay depositors,
+i. the financial undertaking would constitute a threat to the stability of, or confidence in, the payment system if it continued its payment service activity,
+j. the financial undertaking only carries on activity as mentioned in § 2-8 a, and for five consecutive years has had average total assets below the threshold amounts as mentioned in that section.
+§ 5-3 shall read:
+§ 5-3. Branch of a financial institution with its head office in another EEA state
+(1) A financial institution established in another EEA state may carry on activity through a branch in Norway if
+a. the financial institution has a permit to carry on, and carries on, corresponding activity in the home state,
+b. one or more credit institutions established in the same state as the financial institution, which are entitled to carry on activity in Norway under § 5-2, own shares that together represent at least 90 per cent of the votes in the financial institution,
+c. the credit institution, or credit institutions, with the consent of the supervisory authority in the home state, have assumed joint and several liability for the financial institution's obligations in Norway, and
+d. the financial institution and the credit institution, or credit institutions, are subject to consolidated supervision under rules corresponding to the rules in chapter 18.
+(2) The provisions of § 5-2 apply correspondingly. The information to be received from the supervisory authorities in the undertaking's home state shall in addition contain a declaration that the conditions under the first paragraph are met.
+(3) The provisions of the first and second paragraphs apply correspondingly to subsidiaries of a financial institution as mentioned in the first paragraph.
+§ 5-4 first paragraph first sentence shall read:
+Chapter 1 and the provisions of §§ 2-19 to 2-22, § 9-1 second and third paragraphs, § 9-2, §§ 9-4 to 9-6, § 12-27, § 12-29, § 13-5 fourth paragraph, § 13-7 first paragraph, § 13-17, chapter 16, § 17-11 sixth paragraph, § 17-12, § 17-13 first and third paragraphs, § 19-2, § 20A-3 second paragraph, § 21-7 second paragraph, §§ 22-1 to 22-3 and §§ 22-5 to 22-7 apply to a branch that carries on activity in Norway under the rules in §§ 5-2 and 5-3.
+§ 5-5 second paragraph shall read:
+(2) The first paragraph applies correspondingly to a financial institution that meets the conditions in § 5-3 for being able to carry on activity in Norway through a branch, and to subsidiaries of such a financial institution.
+§ 5-6 shall read:
+§ 5-6. Branch of foreign financial undertakings with their head office outside the EEA
+(1) A financial undertaking that has its head office in a foreign state, and that does not meet the conditions for carrying on activity in Norway under §§ 5-2 and 5-3, may, with a permit granted by the Ministry under the rules in §§ 2-7 to 2-18, establish and carry on activity through a branch in Norway. The rules in chapters 2 and 3, except §§ 3-3 and 3-4, chapter 17 and the provisions specified in or laid down pursuant to § 5-4 first and fourth paragraphs, apply correspondingly.
+(2) A permit under the first paragraph may only be granted for carrying on activity corresponding to the activity the undertaking has a permit to carry on in the home state, and only if the undertaking is subject to satisfactory supervision in the home state and there is no reason to assume that the branch will be used, or that attempts will be made to use it, for money laundering or terrorist financing. Before a foreign financial undertaking starts its activity in Norway, satisfactory cooperation on supervision shall have been established between the supervisory authorities in the undertaking's home state and the Financial Supervisory Authority.
+(3) The financial undertaking shall deposit capital in Norway, which shall be managed in a satisfactory manner by a Norwegian bank that is not part of the same group as the financial undertaking. The capital may not be released or paid out by the bank without the consent of the Financial Supervisory Authority.
+(4) If the foreign financial undertaking becomes subject to insolvency proceedings in the home state, or if the Financial Supervisory Authority otherwise has reason to assume that obligations entered into through the branch in Norway will not be met, § 20-49 and chapter 21 apply.
+(5) The undertaking shall register the branch in the Register of Business Enterprises before the branch begins its activity. The person in charge of the management of the branch shall have authority to act on behalf of the undertaking and to bring and receive legal actions concerning the branch's activity in Norway.
+(6) The Ministry may in regulations lay down further rules with requirements for activity in a branch covered by the first paragraph, rules on the Financial Supervisory Authority's power to order restrictions on or changes to the activity, and rules on exceptions from the permit requirement for providing services that are provided directly from a place of business outside the EEA to undertakings that are part of the same group, to another credit institution, or on the initiative of a customer.
+(7) The Financial Supervisory Authority may decide that foreign undertakings with their head office outside the EEA that wish to carry on activity in Norway shall carry on activity through a subsidiary when this is considered necessary to safeguard the purpose of the Act. The Ministry may lay down further rules in regulations.
+§ 5-7 shall read:
+§ 5-7. Branch of foreign insurance undertakings and foreign pension undertakings with their head office outside the EEA
+(1) In addition to the provisions specified in § 5-6, the following provisions of the Insurance Activity Act with associated regulations shall apply correspondingly to the activity at a branch of an insurance undertaking in accordance with a permit under § 5-6 first paragraph: § 2-7, § 3-1 fourth paragraph, §§ 3-3 to 3-7, § 3-11 first, sixth and seventh paragraphs, §§ 3-12 to 3-14, §§ 3-16 to 3-18, § 3-22, § 3-24, § 3-25, § 4-6 and § 4-16, and chapters 5, 6 and 7. Unless otherwise provided in or pursuant to an Act, the foreign financial undertaking shall be subject to Norwegian law in all legal relationships arising from the branch's activity.
+(2) The provisions specified in the first paragraph apply to a branch of a foreign pension undertaking to the extent that the provisions apply to Norwegian pension undertakings under the Insurance Activity Act §§ 2-6 and 2-11.
+(3) For insurance undertakings and pension funds that carry on life insurance, capital as mentioned in § 5-6 third paragraph shall at least correspond to provisions calculated under the rules in §§ 14-7 to 14-11 or in § 14-16.
+(4) The Ministry may by regulations lay down further rules for activity in a branch of a foreign insurance or pension undertaking. The Ministry may by regulations and individual decision make exceptions from this section when corresponding rules apply to the activity under the legislation of the home state.
+§ 6-2 shall read:
+§ 6-2. Content of the notification and its processing
+(1) A notification under § 6-1 first paragraph shall state the size of the holding that it is intended to acquire, and the size of the total holding in the financial undertaking after the acquisition. The notification shall give information on the matters that will be of significance in calculating the owner's total holding under the rules in § 6-1.
+(2) The notification shall also contain the information that will be of significance in assessing whether a permit is to be granted.
+(3) The Ministry lays down further rules on the processing of notifications under § 6-1 in regulations, including the time limit for confirming receipt, the time limit for processing, rules on interruption of time limits if, at the same time as the notification of the acquisition, an application is made for a permit to establish a holding undertaking in a financial group under § 17-3 or for an exception from the requirement for such a permit under § 17-3 a, and on the coordination of time limits if an acquisition is also notifiable under § 13-11 a.
+§ 6-4 new third paragraph shall read:
+(3) The Ministry may refuse the acquisition if the acquirer is domiciled in a third country that is listed as a high-risk country with strategic deficiencies in its regime for combating money laundering and terrorist financing, cf. regulations pursuant to the Anti-Money Laundering Act § 17 third paragraph, or in a third country covered by restrictive measures implemented in Norwegian law and this in the Ministry's assessment affects the acquirer's ability to comply with requirements in the anti-money laundering rules.
+The current third to fifth paragraphs become the fourth to sixth paragraphs.
+§ 6-4 fifth paragraph shall read:
+(5) If the question of a permit has not been decided by the expiry of the processing time limit as laid down in regulations, a permit shall be regarded as granted for acquisition of the holding stated in the notification to the Financial Supervisory Authority under § 6-1 first paragraph.
+§ 8-4 shall read:
+§ 8-4. Composition of the board etc.
+(1) A financial undertaking shall have a board of varied composition with at least five members who together have sufficient knowledge and experience to be able to manage the undertaking's activity. The board members shall be able to assess, challenge and supervise the day-to-day management of the undertaking, they shall have sufficient time to attend to the office, and they shall meet the requirements that follow from § 3-5 first paragraph.
+(2) The general manager may not be a member of the board. The chair of the board and in total at least two thirds of the board shall not be employed in the undertaking or in an undertaking in the same group. The board of a pension fund shall have at least one member with no other connection to an employer, undertaking or association with a pension scheme in the pension fund, and one member who represents members, including pensioners, of the pension scheme in the pension fund.
+(3) The chair of the board and the other members are elected by the general meeting unless otherwise provided by § 8-4 a or by § 8-15. The Ministry may in regulations lay down requirements that the general meeting in further specified undertakings shall appoint a nomination committee to prepare the election, who may be appointed, and further rules on the work of the nomination committee. The articles of association shall contain rules on the election.
+(4) The Public Limited Liability Companies Act §§ 6-6 to 6-11 a otherwise applies correspondingly to undertakings that are not organised as a limited liability company or a public limited liability company.
+(5) The Ministry may in regulations or by individual decision lay down further requirements for the board as a whole and for the individual member, including limits on the number of offices a board member may hold. The Ministry may in regulations or an individual decision make exceptions from the minimum requirement for the number of board members or order the undertaking to have more board members.
+New § 8-4 a shall read:
+§ 8-4 a. Right of employees to elect board members
+(1) In undertakings with at least 15 employees, a majority of the employees may demand that one board member and one observer, with deputy members, be elected by and from among the employees.
+(2) In undertakings with more than 50 employees that do not have a corporate assembly, a majority of the employees may demand that up to one third and at least two of the members of the board, with deputy members, be elected by and from among the employees. If an undertaking belongs to a group or another group of undertakings linked together through ownership interests or joint management, employees in the group may here be regarded as employed in the undertaking.
+(3) The Public Limited Liability Companies Act § 6-11 b otherwise applies correspondingly to undertakings that are not organised as a limited liability company and public limited liability company.
+(4) The Ministry may in regulations lay down rules on the calculation of the number of employees, including on the use of average figures. Furthermore, the Ministry may issue regulations on the election, including on conditions for the right to vote and eligibility, the method of election and disputes concerning the election, and on the lapse of office as a board member. The Ministry may in regulations also make exceptions for pension funds from the requirement for employee representation under the first and second paragraphs.
+§ 8-5 first paragraph second sentence shall read:
+The provision in § 8-4 a second paragraph does not apply to subsidiaries in a financial group if the employees are represented on the board of the parent company.
+§ 8-9 shall read:
+§ 8-9. Assessment of the suitability of board members and notification to the Financial Supervisory Authority
+(1) The undertaking shall assess and document that board members individually and collectively meet the requirements in § 8-4 first paragraph before they take office as board members, and thereafter ensure that the requirements are met at all times. The undertaking must also assess and document that deputy members meet the requirements in § 8-4 first paragraph second sentence.
+(2) If the undertaking concludes that an elected board member or deputy member does not meet the requirements, the undertaking shall ensure that the person concerned does not take office. If the undertaking concludes that existing board members do not meet the requirements, the undertaking shall inform the Financial Supervisory Authority and either implement measures so that the requirements are again met, or ensure that board members or deputy members who do not meet the requirements step down.
+(3) The undertaking shall notify the Financial Supervisory Authority when the composition of the board changes. The undertaking shall also give notification of observers on the board and changes to these. The notification shall contain information as laid down in regulations pursuant to the fifth paragraph.
+(4) The Financial Supervisory Authority may order changes to the board or lay down conditions to ensure that the requirements that follow from § 8-4 are met. The Financial Supervisory Authority may also order the removal from the board of an observer who does not meet the requirements in § 3-5.
+(5) The Ministry may in regulations lay down further rules on the undertaking's assessment of the suitability of board members and on notification to the Financial Supervisory Authority of changes to the composition of the board, including on the content of the notification, the time limit for sending notification and rules for the Financial Supervisory Authority's processing of these. The Ministry may in regulations lay down rules that exempt financial undertakings or groups of financial undertakings from the duty to send notification under the third paragraph.
+The heading of chapter 8 part III shall read:
+III. Day-to-day management and persons with key functions
+The heading of § 8-10 shall read:
+§ 8-10. General manager
+§ 8-10 new fifth and sixth paragraphs shall read:
+(5) The general manager shall have sufficient time to perform his or her tasks in the financial undertaking.
+(6) The Ministry may in regulations lay down further requirements for the general manager and limit the number of offices the general manager may hold.
+§ 8-14 shall read:
+§ 8-14. Assessment of the general manager's suitability and notification to the Financial Supervisory Authority
+(1) Financial undertakings shall assess and document that the requirements in § 3-5 first paragraph and § 8-10 fifth paragraph are met before a person takes up the position of general manager and thereafter ensure that the general manager meets these requirements at all times. § 8-9 second paragraph applies correspondingly.
+(2) Financial undertakings shall, as far as possible in advance, notify the Financial Supervisory Authority of a change of general manager. The notification shall contain information as laid down in regulations pursuant to the third paragraph. § 8-9 fourth paragraph applies correspondingly.
+(3) The Ministry may in regulations lay down further rules on the undertaking's assessment of the general manager's suitability and on notification to the Financial Supervisory Authority, including on the content of the notification, the time limit for sending notification and rules for the Financial Supervisory Authority's processing of these. The Ministry may in regulations also lay down rules that exempt financial undertakings or groups of financial undertakings from the duty to send notification under the second paragraph.
+New § 8-14 a shall read:
+§ 8-14 a. Assessment of the suitability of persons in the actual management and persons with a key function
+(1) Financial undertakings shall assess and document that the requirements in § 3-5 first paragraph are met before a person takes up a position that forms part of the actual management of the enterprise or a key function, and thereafter ensure that the person concerned meets the requirements at all times. § 8-9 second paragraph applies correspondingly.
+(2) Financial undertakings shall notify the Financial Supervisory Authority when persons in the actual management or persons with key functions are replaced. The notification shall contain information as laid down in regulations pursuant to the fourth paragraph. § 8-9 fourth paragraph applies correspondingly.
+(3) A person in the actual management means a person with considerable influence on the enterprise or parts of it who formally forms part of the undertaking's management. A person with a key function means a person who has considerable influence on the management of the undertaking, but who does not formally form part of the management. The chief financial officer and the heads of internal control functions shall always be regarded as persons with a key function if the position does not formally form part of the undertaking's management.
+(4) The Ministry may in regulations lay down further rules on the undertaking's suitability assessment of persons in the actual management and persons with a key function, and on notification to the Financial Supervisory Authority, among other things on the content of the notification, the time limit for sending notification and rules for the Financial Supervisory Authority's processing of these. The Ministry may in regulations lay down rules that wholly or partly exempt financial undertakings or groups of financial undertakings from the duty to send notification under the second paragraph.
+§ 8-15 fifth paragraph first sentence shall read:
+The Public Limited Liability Companies Act §§ 6-36 to 6-39 applies correspondingly.
+§ 8-15 new seventh paragraph shall read:
+(7) The Ministry may issue supplementary regulations to the first, third and sixth paragraphs, including on conditions for the right to vote and eligibility, the method of election, disputes concerning the election and on the lapse of office as a member of the corporate assembly. The Ministry may also issue regulations on the calculation of the number of employees and on the use of average figures.
+The heading of chapter 8 part V shall read:
+V. Internal control functions, auditor etc.
+§ 8-16 shall read:
+§ 8-16. Internal control functions
+(1) A financial undertaking shall have internal control functions with responsibility for internal audit, risk management and compliance with requirements laid down in or pursuant to Acts or regulations. Insurance undertakings and pension funds shall, in addition to control functions that follow from the first sentence, have internal control functions with responsibility for actuarial tasks.
+(2) The internal control functions shall be independent and have expertise and resources that are sufficient in view of the undertaking's activity.
+(3) The head of an internal control function shall have direct access to, and be able to report directly to, the board. The head of an internal control function may not be removed without the consent of the board.
+(4) The board shall organise and lay down guidelines for the internal audit. The board appoints and removes the head of the internal audit and determines that person's terms. The internal audit shall at least once a year submit a report to the board on the risk management and the internal control and on its own activity.
+(5) The Ministry may in regulations lay down further rules on the organisation of and reporting from internal control functions and make exceptions from requirements for internal control functions under the first paragraph.
+§ 10-6 first paragraph second sentence shall read:
+The Limited Liability Companies Act § 8-4 and the Public Limited Liability Companies Act § 8-4 do not apply to financial undertakings.
+§ 12-1 shall read:
+§ 12-1. Permit
+(1) Mergers and divisions of financial undertakings and the creation of a financial foundation in connection with mergers and divisions may only be carried out with a permit granted by the Ministry.
+(2) Financial undertakings that are to be merged or divided must send an application to the Financial Supervisory Authority after the merger or division has been adopted, but before the transaction is carried out. The Ministry may in regulations lay down further rules on what information the application shall contain.
+(3) Merger and division here mean:
+a. mergers and demergers as mentioned in the Public Limited Liability Companies Act and the Limited Liability Companies Act chapters 13 and 14
+b. mergers and demergers as mentioned in the Cooperatives Act § 102 and § 119
+c. corresponding mergers and divisions as mentioned in letters a and b of other undertakings that are not public limited liability companies, limited liability companies or cooperatives
+d. transfer of activity where the transferring undertaking receives consideration in shares or other units representing the capital of the acquiring undertaking.
+For undertakings covered by letter c, consideration transferred to a foundation created by the transferring undertaking in connection with the merger or division, and any rights in a primary capital fund in the acquiring undertaking, are treated as equivalent to consideration to the owner of a transferring undertaking. The Ministry may lay down further rules in regulations on which types of mergers and divisions are covered by letter c.
+(4) Amendments to articles of association in connection with the merger or division shall be approved by the Ministry. The same applies to articles of association for financial undertakings that are created as a result of the merger or division.
+(5) Mergers and divisions that require a permit under chapter 3 or approval as a holding undertaking in a financial group under chapter 17, and mergers and divisions as a result of the use of resolution measures under § 20-19, are not covered by the provisions of this chapter.
+(6) In the case of a merger or division where all the undertakings are part of the same group, including credit institutions affiliated to a central body that is subject to supervision as a group under the Capital Requirements Regulation Article 10, the Ministry may, after an application under the second paragraph has been received, decide that the merger or division does not require a permit.
+(7) The Ministry may in regulations lay down further rules on the processing of applications for a permit for mergers and divisions of financial undertakings.
+New § 12-1 a shall read:
+§ 12-1 a. Assessment criteria
+(1) To ensure that the activity of the undertakings is sound after the transaction has been carried out, and to ensure that the risks to which the undertakings that are part of the transaction are or may become exposed as a result of the transaction are identified, the Ministry shall, in deciding whether a permit is to be granted under § 12-1 first paragraph, give weight to the following criteria:
+a. the reputation of the undertakings,
+b. the financial soundness of the undertakings, in particular in relation to the undertakings' activity and planned activity after the transaction,
+c. whether the undertakings, as a result of the merger or division, will be able to comply and continue to comply with the requirements laid down in this Act and other financial legislation,
+d. whether the plan for the transaction is realistic, solid and sound,
+e. whether there are reasonable grounds to assume that, in connection with the proposed transaction, money laundering or terrorist financing is taking place or being attempted, or that the proposed transaction will increase the risk of this.
+(2) The Ministry may only refuse a permit for the merger or division on the basis of the criteria in the first paragraph or if the case is not sufficiently clarified even though supplementary information has been requested.
+New § 12-1 b shall read:
+§ 12-1 b. Customer information and right of termination
+(1) Financial undertakings that are to be merged or divided shall without undue delay give the customers information about the decision and what it means for the customers' rights and security. If the decision leads to changes of significance for the customers, the customer shall have the right to terminate the customer relationship. The undertaking shall provide information on the customers' right to end the customer relationship.
+(2) In the case of a merger or division of undertakings that accept deposits, the undertaking shall provide information as mentioned in the first paragraph at least one month before the transaction is carried out. Depositors may, within three months after the information under the first paragraph has been received, demand that eligible deposits that are not guaranteed under § 19-4 be paid out or transferred to another bank.
+The heading of § 12-3 shall read:
+§ 12-3. Special rules for undertakings that are not limited liability companies or public limited liability companies
+§ 12-3 new fifth to seventh paragraphs shall read:
+(5) No later than one month after the plan for the merger or division has been approved, the Register of Business Enterprises shall be notified of the merger or division. The provisions on public announcement and notice to creditors and notification of commencement in the Public Limited Liability Companies Act §§ 13-14 to 13-16 and 14-7 and 14-8 apply correspondingly.
+(6) When the time limit laid down in the notice to creditors has expired, and the relationship to any creditors who have raised objections has been settled, the Register of Business Enterprises shall be notified that the merger or division shall enter into force, including notification of registration of a financial undertaking or financial foundation that is to be created as a result of a decision on merger or division. The Register of Business Enterprises shall check that a permit has been granted, and that the articles of association have been approved. When the merger or division has been registered in the Register of Business Enterprises, the merger or division enters into force and may be carried out. The Public Limited Liability Companies Act §§ 13-17 to 13-19, 14-8 and 14-9 applies correspondingly.
+(7) The provisions of the Public Limited Liability Companies Act §§ 13-20 to 13-23 and 14-10 on the time limit for legal action, the effects of invalidity etc. apply correspondingly.
+§§ 12-5, 12-6 and 12-7 are repealed.
+§ 12-9 third paragraph shall read:
+(3) § 12-1 b first paragraph on information to the customers applies correspondingly.
+The heading of chapter 12 part VI shall read:
+VI. Transfer of portfolios and transfer of activity
+The heading and first paragraph of § 12-27 shall read:
+§ 12-27. Transfer of portfolios etc. for insurance and pension undertakings
+(1) An agreement on the transfer of an insurance portfolio, loan portfolio or other body of claims that constitutes a substantial part of the undertakings' activity, and an agreement on the acquisition and disposal of all or a substantial part of the activity with associated assets and obligations, require the approval of the Ministry. In cases of doubt, the Ministry decides by individual decision whether the disposal or acquisition comprises a substantial part of the activity.
+New § 12-29 shall read:
+§ 12-29. Transfer of portfolios etc. for credit institutions and others
+(1) Credit institutions, financing undertakings, payment undertakings, e-money undertakings and holding undertakings in a financial group shall send written notification to the Financial Supervisory Authority in reasonable time before the undertaking acquires or disposes of assets or obligations of a substantial extent. The Ministry may lay down rules in regulations on what information the notification shall contain.
+(2) An acquisition or a disposal as mentioned in the first paragraph is of a substantial extent if it constitutes 10 per cent or more of the total assets of the transferor or the recipient. If the transaction takes place within a group, it is substantial if it constitutes at least 15 per cent of the total assets of the transferor or the recipient. For holding undertakings in a financial group, the thresholds shall be assessed at consolidated level.
+(3) The following transactions are not covered by the duty to notify under the first paragraph:
+a. transfer of non-performing loans
+b. loans transferred to a credit undertaking to be included in the cover pool under the rules on covered bonds in chapter 11 part II
+c. loans transferred to a special purpose undertaking for securitisation under the Financial Institutions Act chapter 11 part III
+d. transactions in connection with resolution measures under § 20-19 first paragraph letters a to c.
+(3) The provisions of § 12-1 b apply correspondingly.
+(4) The Ministry may lay down further rules on the processing of notifications under the first paragraph in regulations.
+§ 13-5 first paragraph shall read:
+(1) A financial undertaking shall be organised and run in a sound manner. The undertaking shall have a clear organisational structure and division of responsibility and clear and appropriate management and control arrangements. The undertaking shall have appropriate guidelines and procedures for identifying, managing, monitoring and reporting risk to which the undertaking is, or may become, exposed. The undertaking shall also have appropriate guidelines and procedures for the implementation, monitoring and regular assessment of remuneration schemes.
+§ 13-5 second paragraph is repealed. The third to sixth paragraphs become the second to fifth paragraphs.
+§ 13-6 second paragraph first sentence shall read:
+In the assessment of risk associated with the activity and total risk exposure, account shall be taken of credit risk, liquidity risk, financing risk, market and currency risk, operational risk, risk associated with sustainability matters and other risk associated with the individual areas of activity.
+§ 13-6 seventh paragraph shall read:
+(7) The Ministry may in regulations lay down provisions on the monitoring, assessment, management and control of risk and capital needs. The Ministry may in regulations make exceptions from the rules in this section for pension undertakings and undertakings covered by § 14-15.
+§ 13-9 shall read:
+§ 13-9. Holdings in undertakings that carry on other activity
+(1) Banks and credit undertakings may, notwithstanding § 13-1, have qualifying holdings in undertakings that are not undertakings in the financial sector, if the book value of the holding does not exceed 15 per cent of the undertaking's eligible capital according to the latest annual or interim accounts. The total portfolio of such holdings shall not in any case exceed 60 per cent of the undertaking's eligible capital.
+(2) A qualifying holding means a holding that represents ten per cent or more of the capital or votes in an undertaking, or that otherwise makes it possible to exercise a significant influence on the management of the undertaking and its activity. Undertakings in the financial sector mean undertakings as defined in the Capital Requirements Regulation Article 4 no. 1 point 27. Eligible capital means capital as defined in the Capital Requirements Regulation Article 4 no. 1 point 71 letter a.
+(3) The Ministry may lay down supplementary rules in regulations on holdings in undertakings that carry on other activity. The Ministry may in special cases by individual decision make exceptions from the provisions of this section and set conditions for the exception.
+New §§ 13-11 a to 13-11 c shall read:
+§ 13-11 a. Acquisitions that constitute a material capital holding
+(1) Credit institutions and financing undertakings that directly or indirectly intend to carry out acquisitions that constitute a material capital holding must send written notification to the Financial Supervisory Authority in advance. In the event that the acquisition constitutes a material capital holding at consolidated level, notification shall also be sent to the consolidating supervisory authority. The second sentence also applies to holding undertakings in a financial group of which undertakings as mentioned in the first sentence are part, if the acquisition constitutes a material capital holding at consolidated level.
+(2) In this section, a material capital holding means a holding in another undertaking that upon the acquisition will constitute 15 per cent or more of the acquirer's eligible capital, cf. the Capital Requirements Regulation Article 4 no. 1 point 71 letter a.
+(3) Undertakings as mentioned in the first paragraph that directly or indirectly intend to dispose of a material capital holding shall in advance inform the Financial Supervisory Authority, or the consolidating supervisory authority, in writing.
+(4) The duty to notify does not apply to acquisitions covered by § 13-2 second paragraph.
+§ 13-11 b. Content of the notification and its processing
+(1) A notification under § 13-11 a shall state the size of the holding and contain the information that is necessary for the Financial Supervisory Authority to be able to assess the acquisition.
+(2) The Ministry may in regulations lay down rules on requirements for the content of the notification. The Ministry lays down further rules on the processing of notifications under § 13-11 a in regulations, including the time limit for confirming receipt, the time limit for processing, rules on interruption of time limits if, at the same time as notification of the acquisition, an application is made for a permit to establish a holding undertaking in a financial group under § 17-3 or for an exception from the requirement for such a permit under § 17-3 a, and on the coordination of time limits if an acquisition is also notifiable under § 6-1.
+(3) If the Financial Supervisory Authority has not refused the acquisition in writing by the expiry of the processing time limit as laid down in regulations, the acquisition may be carried out in accordance with the notification.
+§ 13-11 c. Assessment of the acquisition
+(1) In assessing whether the acquisition is to be refused, the Financial Supervisory Authority shall, in order to ensure sound and satisfactory management of the financial undertaking and its activity, take account of risks to which the acquirer is or may be exposed as a result of the acquisition. The assessment shall be based on the following criteria:
+a. whether the acquirer will be able to comply with the provisions laid down in or pursuant to this Act, or other legislation in the financial field,
+b. whether there are reasonable grounds to assume that, in connection with the acquisition, money laundering or terrorist financing is taking place or being attempted, or that the acquisition will increase the risk of this.
+(2) The Financial Supervisory Authority may only refuse the acquisition if there are reasonable grounds for this on the basis of the criteria in the first paragraph, or if the case is not sufficiently clarified even though the acquirer has been asked to provide supplementary information.
+(3) The Financial Supervisory Authority may set a time limit for carrying out the acquisition.
+The heading of chapter 14 part I shall read:
+I. Solvency requirements for banks, credit undertakings and financing undertakings
+§ 14-1 shall read:
+§ 14-1. Minimum requirements for capital adequacy and leverage ratio
+(1) Banks, credit undertakings, financing undertakings and holding undertakings in a financial group of which such undertakings are part shall have own funds, which may consist of Common Equity Tier 1 capital, other approved Tier 1 capital and Tier 2 capital. Such undertakings shall at all times meet
+a. minimum requirements for the risk-weighted Common Equity Tier 1 capital ratio, risk-weighted Tier 1 capital ratio and risk-weighted capital adequacy ratio as laid down in the Capital Requirements Regulation Article 92 no. 1 letters a to c, cf. nos. 2 to 6,
+b. the minimum requirement for the leverage ratio as laid down in the Capital Requirements Regulation Article 92 no. 1 letter d, cf. the Capital Requirements Regulation Part Seven, and
+c. any higher capital requirements laid down by the Financial Supervisory Authority pursuant to § 14-6 second paragraph.
+(2) The Ministry may in regulations lay down further rules on requirements for risk-weighted capital adequacy and leverage ratio, including rules on the calculation of capital requirements and on own funds.
+(3) The Ministry may in regulations or an individual decision exempt holding undertakings in a financial group that comprises both a bank and an insurance undertaking (mixed groups) from the requirements under the first paragraph.
+§ 14-2 shall read:
+§ 14-2. Requirements for a liquidity reserve and stable long-term funding
+(1) Banks, credit undertakings, financing undertakings and holding undertakings in a financial group of which such undertakings are part shall meet requirements for a liquidity reserve and requirements for stable long-term funding. Requirements for a liquidity reserve mean requirements as laid down in the Capital Requirements Regulation Article 412. Requirements for stable long-term funding mean requirements as laid down in the Capital Requirements Regulation Article 413.
+(2) The Ministry may in regulations lay down further rules on requirements for a liquidity reserve and stable funding. The Ministry may by regulations or individual decision exempt undertakings from requirements for a liquidity reserve and requirements for stable long-term funding.
+§ 14-3 shall read:
+§ 14-3. Buffer requirements
+(1) Financial undertakings shall have a conservation buffer of Common Equity Tier 1 capital constituting 2.5 per cent of the basis of calculation as laid down in regulations, in addition to the minimum requirement for risk-weighted capital adequacy under § 14-1 and other buffer requirements under this section.
+(2) Financial undertakings shall have a systemic risk buffer consisting of Common Equity Tier 1 capital in addition to the minimum requirement for risk-weighted capital adequacy under § 14-1 and other buffer requirements under this section. The Ministry lays down the basis of calculation and the level of the buffer requirement for exposures in Norway and other countries in regulations.
+(3) Financial undertakings shall have a countercyclical buffer of Common Equity Tier 1 capital constituting between 0 and 2.5 per cent of the basis of calculation as laid down in regulations, in addition to the minimum requirement for risk-weighted capital adequacy under § 14-1 and other buffer requirements under this section. The Ministry lays down the level of the buffer requirement for exposures in Norway and other countries in regulations. The buffer requirement may in special cases be set higher than 2.5 per cent.
+(4) Financial undertakings that are systemically important in Norway shall have a systemic importance buffer of Common Equity Tier 1 capital constituting between 0 and 3 per cent of the basis of calculation as laid down in regulations, in addition to the minimum requirement for risk-weighted capital adequacy under § 14-1 and other buffer requirements under this section. The Ministry makes decisions on which undertakings are to be regarded as systemically important and the level of the buffer requirement for the individual undertaking. The buffer requirement may in special cases be set higher than 3 per cent.
+(5) Financial undertakings that are globally systemically important shall have a global systemic importance buffer of Common Equity Tier 1 capital constituting between 1 and 3 per cent of the basis of calculation as laid down in regulations, in addition to the minimum requirement for risk-weighted capital adequacy under § 14-1 and other buffer requirements under this section. The buffer requirement may in special cases be set higher than 3 per cent. If the undertaking is required on a consolidated basis to have a systemic importance buffer under the fourth paragraph, the requirement for a global systemic importance buffer applies only if the latter requirement is higher. The Ministry may in regulations lay down criteria for which undertakings are to be regarded as globally systemically important undertakings, and how the size of the buffer requirement is to be determined, and lay down special conduct of business rules and solvency requirements for globally systemically important undertakings. The Ministry makes a decision on which undertakings are to be regarded as globally systemically important undertakings, and the level of the buffer requirement for the individual undertaking.
+(6) If a financial undertaking cannot simultaneously meet the buffer requirements in this section, the undertaking shall draw up a plan for increasing the capital, and the undertaking may not without the consent of the Financial Supervisory Authority pay dividends to the shareholders or holders of equity certificates, bonuses to employees or interest on other approved Tier 1 capital.
+(7) The Ministry may issue regulations with further rules on the buffer requirements under this section, including on the calculation of the buffer requirements and the consequences if the buffer requirements are not met.
+§ 14-5 shall read:
+§ 14-5. Duty of disclosure
+(1) Undertakings as mentioned in § 14-1 first paragraph shall publish information on the activity as laid down in the Capital Requirements Regulation Part Eight and other information on the activity as laid down in regulations pursuant to the second paragraph.
+(2) The Ministry may in regulations lay down further rules on requirements for publication, including provisions that make exceptions from the Personal Data Act, and rules that exempt financing undertakings from requirements for publication under the first paragraph.
+§ 14-6 second paragraph new second sentence shall read:
+The Financial Supervisory Authority may in an individual decision lay down higher capital requirements or restrictions on activity to ensure that own funds are in accordance with the undertaking's risk exposure. The Ministry may in regulations lay down rules on the procedure for laying down higher capital requirements and restrictions on activity under this paragraph.
+§ 14-6 third paragraph second sentence letter c shall read:
+c. to change or restrict the activity, including the right to accept deposits,
+§ 14-6 third paragraph second sentence letter g and new letter h shall read:
+g. to use the profit for the year to increase the Tier 1 capital ratio and not to pay dividends and interest on Tier 1 capital,
+h. to reduce the risk associated with sustainability matters, including risks that arise as a result of change and transition to regulatory sustainability objectives, by changing the organisation and governance of the activity, strategies and risk management, and laying down stricter targets and measures than in the undertaking's plans for transition.
+The heading of part IV in chapter 14 is moved to after § 14-17.
+§ 14-18 shall read:
+§ 14-18. Capital requirements for payment undertakings and e-money undertakings
+The Ministry may issue regulations on minimum requirements for own funds for payment undertakings and e-money undertakings and on the supervisory authority's power to lay down higher or lower requirements for individual undertakings.
+§ 15-1 first paragraph first sentence shall read:
+The Ministry may by regulations lay down further rules to ensure that financial undertakings lay down and at all times have and practise a remuneration scheme for the whole undertaking and subsidiaries that covers all employees and elected officers, including making exceptions for individual subsidiaries.
+§ 17-3 a shall read:
+§ 17-3 a. Exceptions from the permit requirement for holding undertakings
+(1) The Financial Supervisory Authority shall upon application make an exception from the permit requirement under § 17-3 if the following conditions are met:
+a. the principal activity of the undertaking is to own shares in subsidiaries,
+b. the undertaking has not been designated as a resolution entity,
+c. a subsidiary of the undertaking is a credit institution, or a subsidiary is a holding undertaking in a financial group with a permit under § 17-3, which is responsible for meeting supervisory requirements that apply at consolidated level in the group, and can meet these requirements in an effective manner,
+d. the undertaking does not take part in management, operational or financial decisions that affect the group or the regulated subsidiaries, and
+e. there is nothing that prevents effective supervision of the group at consolidated level.
+(2) For holding undertakings that have been granted an exception under the first paragraph, the Financial Supervisory Authority may in special cases grant an exception from the undertaking being included in the consolidation under § 18-2 if the following conditions are met:
+a. the exception does not affect the effectiveness of the supervision of the credit institution that is a subsidiary, or of the group,
+b. the holding undertaking does not own shares in companies other than shares in the credit institution that is a subsidiary, or in the intermediate holding undertaking that controls the credit institution that is a subsidiary, and
+c. the holding undertaking does not have substantial debt and has no exposures that are not connected with the ownership of the credit institution that is a subsidiary, or of an intermediate holding undertaking that controls the credit institution that is a subsidiary.
+§ 18-1 eighth paragraph new second and third sentences shall read:
+A holding undertaking and another parent company in a financial group may apply for the provisions of the first to seventh paragraphs wholly or partly not to apply to subsidiaries established in a third country. The Financial Supervisory Authority shall grant such permission to the extent that the holding undertaking or other parent company in a financial group shows that full or partial application of the provisions would conflict with the legislation of the third country in which the subsidiary is established.
+§ 20-1 first paragraph letter a shall read:
+a. banks and credit undertakings, and investment firms that are covered by the minimum requirement for initial capital in the Securities Trading Act § 9-41 first paragraph,
+§ 20-24 second paragraph first sentence shall read:
+Bail-in may only be used as mentioned in the first paragraph letter a when there is a reasonable prospect that the recapitalisation, together with measures in a reorganisation plan under § 20-27 and other relevant measures, will restore the undertaking's financial position and viability.
+§ 20-27 second paragraph first sentence shall read:
+The reorganisation plan shall give an account of measures that can restore the financial position and viability of all or parts of the undertaking within a reasonable time.
+The heading of chapter 22 shall read:
+Chapter 22. Supervision, administrative measures, administrative sanctions and penalties
+§ 22-2 shall read:
+§ 22-2. Orders and coercive measures
+(1) The Ministry may order that circumstances contrary to this Act or a provision laid down pursuant to the Act shall cease. The Ministry may set a time limit for bringing the circumstances into accordance with the order.
+(2) To ensure that the provisions laid down in or pursuant to this Act are complied with, the Financial Supervisory Authority may impose a coercive fine on a person who does not comply with an order under the first paragraph. The coercive fine runs for each day that passes after the expiry of the time limit set for compliance with the order, until the order has been complied with. The coercive fine may be imposed for a period of up to six months at a time. The Public Administration Act § 51 second paragraph first sentence does not apply to decisions on coercive fines under this section. The Ministry may in regulations lay down further rules on the determination of a coercive fine, including the size of the coercive fine.
+(3) A holding acquired in breach of rules on ownership control shall immediately be subject to forced sale. The same applies if a permit has been revoked under § 6-4 sixth paragraph. The Enforcement Act § 10-6, cf. § 8-16, does not apply. Voting rights may not be exercised for such holdings. If the Ministry has reason to assume that an owner of a qualifying holding in a financial undertaking shows or will show conduct that will be contrary to sound and satisfactory management of the financial undertaking, the Ministry may make a decision on an order or prohibition under the rules in the first and second paragraphs, including that voting rights may not be exercised for the holdings. The same applies if a permit has been revoked under § 6-4 sixth paragraph.
+(4) If an undertaking as mentioned in § 13-11 a first paragraph fails to give notice of a planned acquisition of a material capital holding under the rules in §§ 13-11 a and 13-11 b, or has acquired a material capital holding even though the Financial Supervisory Authority has refused this, the Financial Supervisory Authority may take suitable measures, including deciding that voting rights may not be exercised.
+New § 22-2 a shall read:
+§ 22-2 a. Administrative measures against holding undertakings in a financial group
+(1) If a holding undertaking in a financial group has been established in breach of § 17-3, or no longer meets the conditions for obtaining a permit to be a holding undertaking in a financial group under § 17-5 third paragraph, the Financial Supervisory Authority may use one or more of the following measures against the holding undertaking:
+a. order the undertaking not to exercise voting rights for shares in subsidiaries that are a credit institution or investment firm
+b. order the undertaking to transfer the shares in subsidiaries that are a credit institution or investment firm to the undertaking's shareholders
+c. designate another holding undertaking, or another credit institution in the group, as responsible for compliance with solvency and security requirements at consolidated level
+d. order the undertaking to restrict the payment of dividends to shareholders, or prohibit such payment
+e. order the undertaking to sell, or reduce its holding in, a credit institution, investment firm or other undertakings in the financial sector
+f. order the undertaking to submit a plan for compliance with requirements that apply to the undertaking.
+(2) When using measures against holding undertakings in mixed groups, the Financial Supervisory Authority shall take particular account of the effects on the group.
+New § 22-5 shall read:
+§ 22-5. Administrative fine
+(1) The Financial Supervisory Authority may impose an administrative fine for breach of chapter 2, § 3-5, § 6-1, § 6-2, § 6-5, § 10-6, §§ 11-6 to 11-13, § 12-1, § 12-27, § 12-29, § 13-5, § 13-7, § 13-8, § 13-10, § 13-11 a, § 13-12, § 14-3 sixth paragraph, § 14-5, § 14-12, chapter 15, § 16-1, § 16-8, § 17-3, § 20-5, § 20-6, § 20-8, § 20-13 first and third paragraphs and regulations issued to supplement these provisions.
+(2) The Financial Supervisory Authority may impose an administrative fine for breach of the Capital Requirements Regulation Article 92 no. 1, Article 430 nos. 1 to 3, Article 430a, Article 431 nos. 1 to 3 and Article 451 no. 1 and the Capital Requirements Regulation Part Two, Part Three Titles II to VI, Part Four, Part Six Titles I and IV and Part Seven, and regulations issued to supplement these provisions.
+(3) The Financial Supervisory Authority may impose an administrative fine for breach of the Securitisation Regulation, cf. § 11-16, Article 6 on risk retention, Article 7 on transparency requirements, Article 9 on criteria for credit-granting, Article 27 no. 4 on notifications to the European Securities and Markets Authority, Article 28 on the duty to notify the authorities and regulations issued to supplement these provisions. An administrative fine may also be imposed for use of the designation simple, transparent and standardised securitisations without the requirements in the Securitisation Regulation, cf. § 11-16, Articles 19 to 26 or Article 27 no. 1, or regulations issued to supplement these provisions, being met.
+(4) The Financial Supervisory Authority may impose an administrative fine if a permit, approval or consent is required under this Act or under provisions laid down pursuant to this Act, and someone acts without such a permit, approval or consent. The first sentence applies correspondingly if someone has obtained a permit, consent or approval by means of incorrect information or other irregularities.
+(5) The Financial Supervisory Authority may impose an administrative fine on a person who does not comply with duties that follow from individual determinations made pursuant to this Act or pursuant to regulations issued to supplement the Act.
+(6) Regulations on requirements for the lending practice of financial undertakings issued pursuant to § 1-7 may lay down that an administrative fine may be imposed on a person who intentionally or negligently breaches the regulations.
+(7) Complicity in breach of provisions and duties as mentioned in the first to sixth paragraphs may be sanctioned in the same way.
+(8) An administrative fine may be imposed on natural persons for intentional or negligent breaches. An administrative fine may be imposed on undertakings for intentional or negligent breaches committed by the undertaking or by someone who has acted on behalf of the undertaking. The Ministry may in regulations lay down provisions on a stricter requirement of fault as a condition for imposing an administrative fine.
+(9) An administrative fine of up to 50 million kroner may be imposed on natural persons. An administrative fine of up to 50 million kroner or 10 per cent of total annual turnover, if this constitutes a higher amount, may be imposed on undertakings. The administrative fine may be set at up to two times the profit obtained or loss avoided as a result of the breach, if this constitutes a higher amount than under the first and second sentences.
+(10) The Ministry may lay down supplementary regulations to this section, including on the calculation of total annual turnover when imposing an administrative fine.
+The current § 22-5 becomes § 22-6 and shall read:
+§ 22-6. Factors in the imposition and determination of administrative measures and administrative sanctions
+In assessing which administrative measures or administrative sanctions are to be imposed and in determining the size of an administrative fine, account may be taken of
+a. the gravity and duration of the breach,
+b. the financial strength of the person in breach, in particular total turnover or annual income and assets,
+c. the size of the gain obtained or loss avoided by the breach,
+d. loss caused to third parties as a result of the breach,
+e. the extent to which the person in breach has cooperated with the Financial Supervisory Authority,
+f. previous breaches,
+g. the degree of fault of the person in breach,
+h. any consequences of the breach for financial stability,
+i. previous criminal sanctions against the same natural or legal person for the same breach,
+j. matters as mentioned in the Public Administration Act § 46 second paragraph, and
+k. other relevant matters.
+The current §§ 22-6 and 22-7 become §§ 22-7 and 22-8.
+§ 22-8 second paragraph first sentence shall read:
+Any person who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons regarding information concerning administrative measures and administrative sanctions connected with breach of rules in this Act, or regulations issued pursuant to the Act, if publication of the information is considered unreasonable following a prior assessment, may create serious unrest in the financial markets, may harm an ongoing criminal investigation and the person concerned is aware of this or may cause the parties affected disproportionately great harm.
+New § 22-9 shall read:
+§ 22-9. Prohibition on holding a management function
+(1) The Financial Supervisory Authority may make a decision that board members, other elected officers, contractors or employees in undertakings with a permit to carry on activity covered by the Act may not hold a management function in such undertakings if the person concerned must be considered unfit for this because of breach of, or complicity in breach of, provisions laid down in or pursuant to this Act. A decision as mentioned in the first sentence may also include a prohibition on holding a management function in insurance mediation undertakings.
+(2) A decision under the first paragraph may be made with a duration of up to five years.
+(3) The Ministry may lay down supplementary regulations to this section.

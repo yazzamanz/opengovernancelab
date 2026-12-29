@@ -1,0 +1,409 @@
+@@ 0 heading
+Chapter 1. Introduction.
+@@ 1 heading
+Chapter 2. Administration.
+@@ 2 heading
+Chapter 3. Benefits during sickness.
+@@ 3 heading
+Chapter 4. Benefits during incapacity for work.
+@@ 4 heading
+Chapter 5. Benefits in the event of death.
+@@ 5 heading
+Chapter 6. Reduction of benefits.
+@@ 6 heading
+Chapter 7. Loss of benefits.
+@@ 7 heading
+Chapter 8. Miscellaneous.
+@@ 8 heading
+Chapter 9. Final provisions.
+@@ 9 § 1
+# Scope.
+The Act covers:
+A. Military personnel, persons who have been ordered to serve in the police and members of the emergency response units of the Civil Defence who have suffered injury or sickness during service when the Realm is at war, and the surviving relatives of such persons when they have died of the injury or sickness.
+The first paragraph includes anyone who takes part in the war as a member of a military unit or of the emergency response units of the Civil Defence, pursuant to conscription in accordance with current law or as a volunteer, as well as persons liable to serve under the Act on compulsory service in the police of 21 November 1952.
+The King may decide that Norwegian nationals who take part in war in the service of an allied country shall wholly or partly be entitled to benefits under this Act for themselves and their surviving relatives. The same applies to Norwegian nationals who, in a Norwegian military formation, take part either in other acts of war or in occupation service.
+B. Norwegian nationals who do not come under A and who have suffered injury or sickness through a war accident in the Realm – which here includes Svalbard and Jan Mayen – or while they are signed on or in service on a Norwegian ship or in enemy political captivity, and the surviving relatives of such persons who have died of the injury or sickness.
+The Ministry may in special cases decide that Norwegian nationals who have suffered injury or sickness through a war accident abroad or on a foreign ship, and persons who have suffered injury or sickness through a war accident here in the Realm or on Norwegian ships and who are not Norwegian nationals, shall wholly or partly be entitled to benefits under this Act for themselves and their surviving relatives.
+@@ 10 § 2
+# Injury or sickness through a war accident.
+1. Injury or sickness is deemed to have been suffered through a war accident as mentioned in § 1 B if it occurred when the Realm is at war and is a consequence of gunfire, an air attack, a bomb or shell explosion, torpedoing, a mine explosion or another similar event of war, or if the injury or sickness is a consequence of participation in patriotic work or of a patriotic stance.
+When it is found reasonable, full or partial benefits under this Act may also be paid for injury or sickness suffered through another event that is due to the war.
+2. When war has broken out, the King may decide that injury or sickness suffered through such an event as mentioned in point 1 before the outbreak of war shall be deemed to have been suffered through a war accident.
+@@ 11 § 3
+# Financing.
+The State bears the expenditure that this Act entails. However, the King may decide that the expenditure on benefits for seafarers as mentioned in § 4, group 1 letter e, shall wholly or partly be covered by the shipowners under further rules laid down by the Ministry.
+@@ 12 § 4
+# Division into groups.
+The persons who come under this Act are divided into these groups:
+Group 1.
+a. Military personnel.
+b. Civilians who take an active part in patriotic work or who are in the service of Norwegian or allied military forces.
+c. Persons who have been ordered to serve under the Act on compulsory service in the police of 21 November 1952.
+d. The emergency response units of the Civil Defence and medical personnel in the service of an approved relief organisation, when during the service they are particularly exposed to war accidents.
+e. Seafarers, coastal pilots, State pilots, pilot's assistants and postal officials on ships and, as further decided by the Ministry, other persons in service on ships.
+f. The Ministry may decide that injured persons other than those mentioned above shall also come under group 1 when they incur injury in circumstances that can be equated with those mentioned in the preceding letters.
+Group 2.
+Fishermen and other civilians in an occupation or business that the Labour and Welfare Administration considers particularly exposed to war accidents, unless they were working in the interest of the enemy when the accident occurred.
+Group 3.
+Civilians who belong to groups 1 and 2 when the injury is unconnected with the said service or employment, and civilians who do not belong to these groups.
+@@ 13 § 5
+# Administrative bodies
+The benefit scheme is administered by the Labour and Welfare Administration.
+Decisions under this Act are made by the Directorate of Labour and Welfare, which may delegate the authority to make decisions to subordinate bodies.
+@@ 14 § 7
+# Overview.
+A person who has suffered injury or sickness as mentioned in § 1 is entitled to free medical treatment and to sickness benefit under the rules in this chapter.
+@@ 15 § 8
+# Medical treatment.
+Medical treatment covers necessary medical assistance, medicine, treatment and care – where applicable in a hospital or other treatment institution – and necessary expenses for travel to and from a doctor, hospital or other treatment institution. Necessary dental treatment as a consequence of captivity is provided under rules laid down by the Ministry.
+Political prisoners are entitled to medical treatment from the time they are released from captivity.
+No benefit is paid for treatment and care in a military infirmary or the like, or for treatment that a military doctor or military dentist has a duty to give without separate payment.
+@@ 16 § 9
+# Sickness benefit.
+1. If the injury or sickness entails loss of earning capacity, sickness benefit is paid for as long as the medical treatment lasts, in the form of a daily allowance corresponding to a pension with any dependants' supplement under the rules in §§ 11 and 12.
+However, sickness benefit is not paid for the first six days counted from and including the day on which the incapacity for work begins. Sickness benefit is paid to military personnel at the earliest from and including the day after discharge.
+2. If free treatment and care are provided in a hospital or other treatment institution, a person who has a wife or children to support shall, for the duration of the stay, instead of benefits under point 1, be paid sickness benefit corresponding to a pension under the rules in §§ 19 and 22.
+A person who does not have a wife or children to support is paid half of the sickness benefit under point 1 during the stay.
+@@ 17 § 10
+# Overview.
+A person who, after the end of medical treatment, proves to have suffered permanent injury that entails loss of more than 15 per cent of earning capacity is entitled to benefits under the rules in this chapter. During sickness as mentioned in § 1, the rules in chapter 3 apply.
+When deciding the degree to which earning capacity has been lost, regard shall be had to the injured person's possibilities of earned income before and after the injury. Special regard may also be had to the medical nature and extent of the injury.
+@@ 18 § 11
+# Pension for persons incapable of work.
+1. In the event of complete loss of earning capacity, a person who has reached the age of 18 is entitled to a full pension. For a person in group 1 the pension amounts to 75 per cent of the income from work that it must be assumed he would have had if he had not been affected by the injury or sickness, provided, however, that it shall nevertheless not be lower or higher than specific amounts fixed by the Storting.
+For young people who, because of uncompleted education or lack of practical experience, have little or no income from work at the time of the injury, a rising pension may be fixed or regard may be had in another way to the income from work that it must be assumed they would have obtained in the future.
+For persons in groups 2 and 3 the full pension amounts to specific amounts fixed by the Storting.
+2. If earning capacity is only partly lost, the pension is reduced in proportion to the loss of earning capacity.
+3. When it is found reasonable, a pension may also be granted to a person who has not yet reached the age of 18. The pension is fixed on a discretionary basis with regard to all the circumstances at hand and must not exceed the amount fixed for group 3.
+4. A pension for incapacity for work is as a general rule fixed when the medical treatment has ended. The pension may be fixed provisionally for specific periods.
+If there is a material change in the circumstances that were decisive when the pension was fixed, it may be reconsidered and changed. An increase of the pension may only be claimed for the time after a claim for it has been made.
+5. A pension with any supplements runs from and including the day on which the medical treatment has ended and up to and including the day one month after the death of the entitled person.
+@@ 19 § 12
+# Dependants' supplement and supplement for help in the home.
+1. A person who has a wife or children under the age of 18 to support is entitled to a dependants' supplement for them if he has lost at least 25 per cent of his earning capacity.
+A child means the person's own child born in marriage, or born outside marriage when the child was conceived before the injury or sickness occurred and paternity has been established under the Act of 8 April 1981 no. 7 on children and parents, as well as adopted children and foster children who were taken in to be brought up without payment before the said time. For adopted children and foster children, no child supplement is paid to the actual parents.
+2. In special cases a dependants' supplement may be granted wholly or partly also for a child over the age of 18 when the child is permanently incapable of work.
+3. If the disabled person's wife is permanently incapable of work, or if he has no wife but has the care of children, a supplement for help in the home may be paid in addition to the dependants' supplement under point 1.
+4. The dependants' supplement is paid in amounts fixed by the Storting.
+If earning capacity is only partly lost, the dependants' supplement is reduced in proportion to the loss of earning capacity.
+The supplement under point 3 is fixed on a discretionary basis with regard to all the circumstances at hand, but it must not exceed the dependants' supplement that is paid for the first dependant.
+5. If it is a woman who has a pension, the rules above apply correspondingly if she supports children or a husband who, because of age or health, cannot reasonably be expected to support himself.
+@@ 20 § 13
+# Commutation of the pension.
+If the loss of earning capacity is less than 25 per cent, the pension shall be commuted once and for all to an amount corresponding to the pension for 3 years.
+If the loss of earning capacity is greater, the pension may, when the person entitled to the pension so wishes, be commuted wholly or partly to a corresponding part of the cash value if it must be assumed that such commutation will help to create a lasting income-producing occupation. On the same condition a dependants' supplement may, if the dependant consents to it, be commuted, but only for a period of 3 years at a time. Even if the condition in the second paragraph is not met, seafarers who come under § 4 group 1 d are entitled to have the cash value of the pension commuted by up to NOK 10,000 in the event of complete loss of earning capacity, and proportionately less if earning capacity is only partly lost, but by at least 25 per cent.
+The Ministry lays down the basis for the calculation of the cash value.
+The provision in § 11 point 4, second paragraph, applies even if the pension has been commuted in accordance with the provisions of this section.
+@@ 21 § 14
+# Supplement for helplessness.
+If a person who has a pension under the rules in this chapter needs special supervision and care because of helplessness, he may be paid a supplement for helplessness of up to 50 per cent of the full pension for group 2.
+@@ 22 § 15
+# Prostheses.
+Suitable benefits are paid for the acquisition of artificial limbs or other aids. Maintenance and renewal of such aids are provided at the discretion of the Labour and Welfare Administration.
+@@ 23 § 16
+# Help with education etc.
+The Directorate of Labour and Welfare may, with the consent of the Ministry, pay benefits for education, vocational training or help towards an occupation if it must be assumed that this will be of lasting use to a person who has wholly or partly lost his earning capacity and he does not himself have the means to cover the expenses.
+The benefit must not exceed the highest full pension, cf. § 11, point 1.
+@@ 24 § 17
+# Overview.
+If the injury or sickness has resulted in death, a funeral grant and benefits for the surviving relatives of the deceased are paid under the rules in this chapter.
+@@ 25 § 18
+# Funeral grant.
+A funeral grant is paid in amounts fixed by the Storting, provided, however, that any funeral grant that another public insurance scheme has a duty to pay is deducted.
+A funeral grant may also be paid for the moving of a grave.
+@@ 26 § 19
+# Pension for a widow or widower.
+1. A widow is entitled to a widow's pension from the death of her husband if she has the care of children mentioned in § 12, point 1. The same applies if she does not have the care of children, but had reached the age of 55 at her husband's death. If she is younger, the pension right begins when she reaches the age of 55. The widow's pension amounts to 60 per cent of the pension with dependants' supplement for a spouse to which the deceased would have been entitled in the event of complete loss of earning capacity.
+2. A widow who does not receive a pension on her husband's death is entitled to a transitional benefit corresponding to two years' pension, reduced proportionately if she is older than 53.
+3. A full or partial widow's pension may be granted to:
+a. a widow who is not entitled to a pension under point 1 if she is permanently incapable of work, or has the care of children mentioned in § 12, point 2,
+b. a woman who was not married to the deceased, when she has the care of the deceased's children and was supported by him,
+c. a wife when the marriage has been dissolved by judgment because the husband has disappeared.
+5. No right to a pension arises if the marriage was entered into after the deceased suffered injury or sickness as mentioned in § 1. When special reasons so indicate, a full or partial pension may nevertheless be granted in such a case.
+6. A pension under point 1 runs from and including the day on which the husband dies or from and including the day on which the widow reaches the age of 55, up to and including the day one month after her death, cf. however § 20.
+7. A widower's pension may be granted wholly or partly under the rules in point 1 if the husband is permanently incapable of work and was supported by his wife,
+@@ 27 § 20
+# New marriage.
+1. A widow's pension ceases from and including the day on which she remarries.
+2. If she becomes a widow again, or if the new marriage is dissolved by divorce, she may, if her financial circumstances make it reasonable, be granted a pension of up to the difference between the widow's pension under the rules of this Act and any maintenance or pension that she may be secured through a later marriage.
+3. If a pension has been granted to a widower pursuant to § 19, point 7, the above rules apply correspondingly.
+@@ 28 § 21
+# Commutation of the pension.
+A pension for a widow or widower may be commuted wholly or partly to a corresponding part of the cash value if it must be assumed that such commutation will help to create a lasting income-producing occupation.
+Even if the condition in the first paragraph is not met, the widow of a seafarer who comes under § 4 group 1 e is entitled to have up to NOK 10,000 of the cash value of the pension commuted.
+The Ministry lays down the basis for the calculation of the cash value.
+@@ 29 § 22
+# Pension for children.
+1. Children mentioned in § 12, point 1, are entitled to a child's pension. For children over the age of 18 the rules in § 12, point 2, apply correspondingly.
+A child's pension is paid in amounts fixed by the Storting. If no widow's pension is paid, the pension for the first child shall, however, correspond to the amount that the widow's pension would have been. This nevertheless does not apply if the widow's pension has ceased under § 20 or been commuted under § 21.
+2. If the deceased leaves several sets of children who at the time of the death are being brought up separately, the pension is calculated separately for each set of children. For sets of children who have neither of their parents living, the pension is calculated under point 1, second paragraph. A pension for two or more children is deemed to be paid in an equal amount to each child in the individual set.
+3. In the calculation of a child's pension, the surviving spouse is regarded as mother or father in relation to stepchildren, adopted children and foster children who remain in her (his) care. If any of them are not in the care of the person concerned and both their actual parents are dead, the pension for these children is calculated as their proportionate share of the pension under point 1 second paragraph, cf. point 2.
+4. For the same child a pension may only be paid in respect of one of the parents and, where applicable, in respect of the one who gives rise to the highest amount.
+5. The pension runs from and including the day of the provider's death, up to and including the day on which the child reaches the age of 18, cf. however § 23. If the child dies before then, the pension runs up to and including the day one month after the child's death. For children over the age of 18, the Labour and Welfare Administration decides how long the pension shall run.
+@@ 30 § 23
+# Extension of the pension
+It may be decided that a child's pension shall run beyond the child's 18th year if it is found reasonable out of regard for the child's education.
+@@ 31 § 24
+# Pension for more distant relatives.
+1. If the deceased leaves relatives in the direct ascending line or siblings, they may be granted a pension if they are unable to support themselves and the deceased contributed substantially to their maintenance. Adoptive parents and foster parents are regarded as equal to relatives in the direct ascending line.
+The pensions are fixed with regard to all the circumstances at hand, provided, however, that in total they must not exceed the pension for a widow in the group to which the deceased belonged.
+2. The pension runs up to and including the day one month after the person entitled to it dies.
+@@ 32 § 25
+# Compensation from a foreign state.
+Compensation from a foreign state on account of the injury or sickness is deducted from benefits under this Act. The Ministry issues further rules.
+@@ 33 § 26
+# Benefits for both spouses.
+1. If a husband and wife who live together are both entitled to sickness benefit or a disability pension, the sickness benefit or pension is reduced by 50 per cent for the spouse who receives the lowest amount.
+A dependants' supplement for a spouse is not paid if the spouse is entitled to a higher sickness benefit or pension. If the sickness benefit or pension is lower, only the dependants' supplement is paid.
+2. If both parents are entitled to sickness benefit or a disability pension, a dependants' supplement for children is paid only to the parent who is entitled to the highest supplement.
+@@ 34 § 27
+# Right to several kinds of benefit.
+If a person is entitled under this Act both to sickness benefit or a disability pension and to a widow's pension, the lowest of the amounts is reduced by 50 per cent.
+@@ 35 § 28
+If a person is entitled to sickness benefit or a disability pension under this Act and at the same time entitled to a disability pension or sickness benefit under one of the Acts on war pensions, under the Act on occupational injury insurance or to disability benefit calculated under the special rules for occupational injury in chapter 13 of the Act on national insurance, the benefit under this Act shall not be greater than such that the total benefit corresponds to what he would have been entitled to in the event of full incapacity for work under the Act that gives him the highest benefit.
+When a pension is reduced under the first paragraph, the dependants' supplement shall be reduced correspondingly.
+@@ 36 § 29
+# Treason etc.
+1. A person who has been guilty of conduct covered by the penal provisions on treason, or by the provisions in the Penal Code chapter 17 or § 184 or by the articles of war in the Military Penal Code, is not entitled to benefits. If the question of guilt has not been decided under criminal law, the same applies when the Ministry assumes that the person concerned has been guilty of such conduct as mentioned.
+The Ministry may nevertheless grant benefits wholly or partly in the cases mentioned in the first paragraph if there are special reasons.
+The provisions in the first paragraph also apply to the surviving relatives of the guilty person unless the Ministry decides otherwise.
+2. If a person is otherwise assumed to have been guilty of grossly unworthy conduct, the Ministry may decide that he and his surviving relatives shall not be entitled to benefits under the Act.
+3. The rules in this section apply correspondingly to a spouse and dependant.
+@@ 37 § 30
+# Residence abroad
+A person who is resident abroad is not entitled to benefits. If he is a Norwegian national and later settles here in the Realm, he is entitled to benefits from and including the day on which he makes the claim to the Labour and Welfare Administration.
+When it is found reasonable, the Directorate of Labour and Welfare may, with the consent of the Ministry, make exceptions from the rule in the first paragraph first sentence.
+@@ 38 § 31
+# Serving of a custodial sentence etc.
+Benefits may be wholly or partly withdrawn for a person who is serving a custodial sentence or the like of more than 30 days.
+If this concerns a person who has a spouse and children to support, half of the benefit and the full dependants' supplements shall be paid to the spouse or the person who has the care of the children.
+@@ 39 § 32
+# Incorrect information
+A claim for benefits under this Act may be refused, or the benefit may be wholly or partly withdrawn or withheld, if the person entitled to it intentionally or with gross negligence gives incorrect information, conceals material circumstances or fails to comply with an order concerning something of significance to the case.
+@@ 40 § 33
+# Notification
+1. A claim for benefits must be notified as soon as possible to the local Labour and Welfare Administration.
+2. Benefits during sickness, cf. chapter 3, may be refused if a claim has not been made without undue delay.
+3. The right to benefits lapses if a claim has not been made within three years after the injury or sickness arose. This provision may be disregarded if there are special reasons.
+@@ 41 § 34
+# Decisions of the Labour and Welfare Administration
+As soon as the Labour and Welfare Administration has received the necessary information, it shall make a decision on the payment of benefits and give notification of the result in a satisfactory manner. Brief reasons shall be given for the decision.
+@@ 42 § 35
+# Payment of benefits
+1. Pensions with dependants' supplements are paid in advance for each month, or for each quarter when the Labour and Welfare Administration finds that this is most suitable.
+If the pension ceases during the month or quarter, a person who has been paid too much has no duty to repay this.
+Transitional benefit under § 19, point 2, is paid in such instalments and in the manner that the Labour and Welfare Administration decides.
+Sickness benefit is paid in arrears weekly or every fourteen days. A funeral grant is paid as soon as possible after the death.
+2. The Labour and Welfare Administration may decide that a child's pension and dependants' supplement for children shall be paid to those who have the care of the child, regardless of whether this is the entitled person. In other cases too it may, when there are special reasons, be decided that benefits are paid to someone other than the entitled person.
+@@ 43 § 37
+# Assistance from authorities
+1. Municipal and other public authorities have a duty to assist the Labour and Welfare Administration.
+A duty of confidentiality may not be invoked unless it concerns regard for the security of the Realm.
+2. If the Labour and Welfare Administration finds it necessary, evidence may be taken in accordance with the Dispute Act.
+@@ 44 § 39
+# Reciprocity agreements.
+Subject to reciprocity, provision may be made by treaty for benefits under the rules of this Act to be paid to nationals of other countries who have been injured through a war accident in the Realm.
+The provision in § 30, first paragraph, does not apply to persons who settle in a country with which the King makes an agreement on reciprocity.
+@@ 45 § 39a
+The National Insurance Act chapters 5, 8, 12 and 13 do not apply to sickness or injury that comes under this Act.
+@@ 46 § 40
+# Amendment.
+The rights conferred by this Act may be changed, restricted or revoked by a later Act.
+@@ 47 § 41
+# Commencement.
+1. This Act enters into force from the time the King decides. It does not apply to sickness or injury that occurred during or is a consequence of the war of 1939-45.
+2. – – –
+@@ 48 § 1
+Any senior official or civil servant who collects or receives money for the State, or who is otherwise accountable to the State for the paying in, paying out, safekeeping or management of money or securities, is liable to the State for loss that is due to his not having acted with due care.
+The King may reduce a liability in damages that has been incurred or allow it to lapse if this is found reasonable with regard to the fault shown, the extent of the damage and the circumstances otherwise.
+@@ 49 § 2
+The King may issue rules that all or some of the State's collectors, cashiers or accounting officers shall provide specified security for their liability to the State.
+@@ 50 § 3
+The provision in § 1, second paragraph, shall also apply to liability that arose before the commencement of the Act.
+From the commencement of the Act the following provisions are repealed in so far as they are still in force: – – –
+@@ 51 § 1
+In so far as the Storting decides that a levy shall be paid to the Treasury on admission charges for performances and showings etc., the provisions laid down in or pursuant to this Act apply.
+@@ 52 § 2
+The person who arranges the performance or showing etc. is liable for the levy.
+The person who is liable for the levy has a duty to give the collection authority and the control authority the information that these authorities must have in order to establish the extent of the liability to pay the levy.
+@@ 53 § 3
+The ministry concerned issues the further provisions on the calculation and collection of the levy, including control provisions.
+The Ministry may issue provisions on a duty to pay interest on a levy that has not been paid in due time.
+The levy is a basis for enforcement by execution lien.
+@@ 54 § 4
+A person who intentionally or negligently contravenes provisions laid down in or pursuant to this Act is punished by fines, provided that the matter is not covered by a more severe penal provision.
+A person who, with intent to obtain an unlawful gain for himself or others, fails to pay the levy on admission charges subject to the levy is punished as provided for embezzlement in the Penal Code chapter 27.
+@@ 55 § 5
+If the person liable to pay the levy has in a punishable manner contravened provisions laid down in or pursuant to this Act, he may be ordered by the ministry concerned to pay up to twice the amount of the levy that has been or could have been evaded from the Treasury. If the person concerned has previously been punished for contravention of provisions as mentioned in the first sentence or been ordered to pay an increased levy under the first sentence, the amount of the levy may be increased up to four times.
+If there is doubt about the size of the amount of the levy, the amount is fixed by the Ministry.
+In the application of the provisions of this section, acts committed by the assistants, spouse and children of the person liable to pay the levy, and which are punishable or would have been punishable if these persons had themselves been liable to pay the levy, count equally with that person's own acts.
+When special reasons so indicate, the Ministry may wholly or partly waive a claim for an increased levy imposed under the first paragraph.
+The provisions in §§ 2 and 3 apply correspondingly to an increased levy under the first paragraph.
+@@ 56 § 6
+Anyone who, in connection with collection and control under the Act, gains knowledge of operating or business secrets or other matters that are not generally known shall maintain confidentiality about this towards unauthorised persons. Nor may he make use of such information in his business activity.
+@@ 57 § 1
+It is prohibited to carry out a nuclear weapon test explosion or any other nuclear explosion contrary to the Comprehensive Nuclear-Test-Ban Treaty of 10 September 1996.
+The King is authorised to issue further provisions and individual decisions to fulfil Norway's obligations under the treaty.
+@@ 58 § 2
+The persons who under the treaty shall have immunity and privileges are, notwithstanding Norwegian law, given immunity and privileges in accordance with the provisions of this treaty.
+The King may issue further rules on how the provisions on immunity and privileges shall be implemented.
+@@ 59 § 3
+Inspections of private parties may be initiated in accordance with the provisions of the treaty, including the carrying out of drilling in the ground.
+The King may impose on the landowner or other holders of rights such duties as are needed for it to be possible to carry out an inspection.
+@@ 60 § 5
+A person who contravenes this Act or provisions or orders issued pursuant to the Act is punished by fines or imprisonment for up to five years. Negligent acts are punished by fines or imprisonment for up to two years.
+@@ 61 § 6
+The Act enters into force at the time the treaty enters into force.
+@@ 62 § 7
+From the time this Act begins to apply, the following amendments are made to the General Civil Penal Code of 22 May 1902 no. 10:
+§ 12 first paragraph no. 3 letters f, g and i shall read:
+f. shall be punishable pursuant to the UN Convention on the Law of the Sea of 10 December 1982 article 113 (damage to submarine cables and pipelines),
+g. is punishable under the Act of 17 July 1998 no. 54 on the implementation of the Convention on the Prohibition of the Use, Stockpiling, Production and Transfer of Anti-Personnel Mines and on their Destruction § 5, or
+i. is punishable under the Act of 18 June 1999 no. 40 on the implementation of the Comprehensive Nuclear-Test-Ban Treaty § 5;
+@@ 63 § kapI
+# I
+The following amendments are made to the Act of 22 May 1981 no. 25 on legal procedure in criminal cases:
+§ 100 a first paragraph first sentence shall read:
+When the court deals with a case under §§ 200 a, 202 c, 202 e, 208 a, 210 a, 210 d, 210 f, 216 a, 216 b, 216 m, 242 a, 264 sixth paragraph, 267 first paragraph third sentence or § 292 a, it shall immediately appoint a public advocate for the suspect.
+New § 118 a shall read:
+The court may only receive testimony from a witness who has a duty of confidentiality pursuant to the Electronic Communications Act § 2-9 first and second paragraphs about information as mentioned in §§ 210 b and 210 c provided that the conditions for disclosure of the information in question are met.
+[§ 203 second paragraph is repealed.]
+[§ 210 first paragraph third sentence is repealed.]
+[New] § 210 b shall read:
+The court may by order require the disclosure, for a specific period, of traffic data, and of location data not covered by § 210 c, which the provider has a duty to store under the Act of 4 July 2003 no. 83 on electronic communications § 2-7 a. An order may be made when there is just cause for suspicion of one or more criminal acts
+a. which under the law may carry a penalty of imprisonment for 4 years or more, or
+b. which under the law may carry a penalty of imprisonment for 3 years or more and there is reason to believe that the act was committed as part of the activity of an organised criminal group, cf. the Penal Code § 79 letter c, or
+c. which are covered by the Penal Code §§ 121, 123, 125, 126, 127 cf. 123, 129, 198, 201, 202, 204, 205 letters a and b, 231, 234, 266, 306, 309, 311, 332 cf. 231, 335 cf. 231, 337 cf. 231, 340 cf. 231, or 371 letter b, or by the Immigration Act § 108 fourth paragraph.
+An increase of the maximum penalty because of repetition or concurrence of offences is not taken into account.
+Disclosure under this section may only be ordered if it must be assumed that the information will be of material significance to the investigation.
+Outside the ordinary office hours of the court, a petition for disclosure is submitted to Oslo District Court under further provisions issued by the Ministry.
+§ 210 second and fourth paragraphs apply correspondingly.
+[New] § 210 c shall read:
+The court may by order require the disclosure, for a limited period, of information about which telephones or other communication equipment within a specified geographical area have been connected with specific telephones or communication equipment and which the provider has a duty to store under the Act of 4 July 2003 no. 83 on electronic communications § 2-7 a. An order may be made when there is just cause for suspicion of one or more criminal acts
+a. which under the law may carry a penalty of imprisonment for 5 years or more, or
+b. which under the law may carry a penalty of imprisonment for 3 years or more and there is reason to believe that the act was committed as part of the activity of an organised criminal group, cf. the Penal Code § 79 letter c, or
+c. which are covered by the Penal Code §§ 121, 123, 125, 126, 127 cf. 123, 129, 198, 231, 234, 332 cf. 231, 335 cf. 231, 337 cf. 231, and 340 cf. 231, or by the Immigration Act § 108 fourth paragraph.
+§ 210 b second to fifth paragraphs apply correspondingly.
+New § 210 d shall read:
+The court may by order decide that notification of a disclosure order under § 210 b and § 210 c to the suspect or others affected by the disclosure order may be postponed if it is strictly necessary for the investigation of the case that notification is not given.
+§ 208 a applies correspondingly.
+The current § 210 b and § 210 c become new § 210 e and § 210 f.
+§ 210 f first paragraph shall read:
+The court may decide that notification to the suspect of a disclosure order under § 210 e may be postponed if it is strictly necessary for the investigation of the case that notification is not given.
+§ 215 a fifth paragraph is repealed.
+@@ 64 § kapII
+# II
+In the Act of 4 August 1995 no. 53 on the police (the Police Act), § 17 f new third paragraph shall read:
+Breach of the duty of confidentiality under this provision may be punished under the Penal Code § 209. This also applies to persons who are not in the service of or working for a state or municipal body, if the person concerned has been made aware that the breach may be punished.
+@@ 65 § kapIII
+# III
+The following amendments are made to the Act of 4 July 2003 no. 83 on electronic communications (the Electronic Communications Act):
+The heading of § 2-7 shall read:
+§ 2-7. Protection of communications etc. Duty to erase data
+§ 2-7 second paragraph shall read:
+Traffic data, location data and data necessary to identify the subscriber or user shall be erased or anonymised as soon as they are no longer necessary
+1. for communication or invoicing purposes,
+2. to fulfil the duty under § 2-7 a to store data or
+3. to fulfil other requirements laid down pursuant to statute.
+Other processing of such data requires the consent of the user.
+New § 2-7 a shall read:
+§ 2-7 a. Duty to store data
+A provider of an electronic communications network that is used for a public electronic communications service and a provider of such a service shall store traffic data, location data and data necessary to identify the subscriber or user for 6 months for use in the investigation, detection and prosecution of serious criminal offences. The duty under the first sentence applies to data generated or processed in the provider's electronic communications network in the use of fixed telephones, mobile telephones, internet telephony, internet access and e-mail.
+The Authority may issue regulations, make individual decisions or enter into agreements on the duty to store data, including on measures to safeguard the confidentiality, integrity and availability of the data. The Authority may issue regulations providing that the provider may require the production of a police certificate of conduct from persons who are to process, on the provider's behalf, data subject to the duty of storage. The Authority may by regulations or individual decision wholly or partly exempt from the duty to store data under the first paragraph, or wholly or partly impose on others than those covered by the first paragraph a duty to store data if this is needed to achieve the purpose of the provision.
+§ 2-9 third paragraph shall read:
+The duty of confidentiality does not prevent information being given to the prosecuting authority or the police about a contractually unlisted telephone number or other subscriber information, or an electronic communications address. The same applies to testimony before the court. Nor does the duty of confidentiality prevent information as mentioned in the first sentence being given to another authority pursuant to statute.
+§ 2-9 new fifth paragraph shall read:
+Nor does the duty of confidentiality prevent data other than those mentioned in the third paragraph being disclosed to the police and the prosecuting authority pursuant to the Criminal Procedure Act §§ 210 b, 210 c, 216 b or 222 d, or to the Police Security Service pursuant to the Police Act § 17 d, or to the Financial Supervisory Authority pursuant to the Securities Trading Act § 15-3 second paragraph no. 3.
+§ 2-9 current fifth paragraph becomes the sixth paragraph.
+§ 2-9 current sixth paragraph becomes the new seventh paragraph.
+@@ 66 § kapIV
+# IV
+In the Act of 17 June 2005 no. 90 on mediation and procedure in civil disputes (the Dispute Act), § 22-3 new fourth paragraph shall read:
+(4) A witness who has a duty of confidentiality pursuant to the Act of 4 July 2003 no. 83 on electronic communications § 2-9 first and second paragraphs may not be ordered to give evidence about information that a provider of an electronic communications network and service has stored for use in the investigation, detection and prosecution of serious criminal offences and that is not covered by § 2-9 third paragraph.
+@@ 67 § kapV
+# V
+In the Act of 29 June 2007 no. 75 on securities trading (the Securities Trading Act), § 15-3 second paragraph shall read:
+(2) The duty to provide information in the first paragraph does not apply to information that the person concerned would have been prevented from giving in a criminal case. The duty to provide information nevertheless applies notwithstanding:
+1. a statutory duty of confidentiality that otherwise rests on tax assessment authorities, other tax and duty authorities and authorities whose task is to monitor public regulation of business activity,
+2. a duty of confidentiality as mentioned in the Act on electronic communications § 2-9 as regards information about a contractually unlisted telephone number or other subscriber information and an electronic communications address, and
+3. a duty of confidentiality as mentioned in the Act on electronic communications § 2-9 as regards information about traffic data, if an exemption from such a duty of confidentiality has been granted. A petition for such an exemption from the duty of confidentiality is submitted by the Financial Supervisory Authority to the district court at the place where this can most practically be done. The court may by order grant the provider such an exemption. In assessing whether an exemption shall be granted, weight shall be given, among other things, to regard for the duty of confidentiality and for the clarification of the case. The Criminal Procedure Act § 170 a applies correspondingly.
+The court ensures that the order is communicated as soon as possible to the suspect or others affected by the lifting of the duty of confidentiality. The Criminal Procedure Act § 210 a cf. § 100 a applies correspondingly. The Ministry may in regulations issue further rules on judicial review and the Financial Supervisory Authority's handling of cases under this provision, including rules on the handling of surplus information.
+@@ 68 § kapVI
+# VI
+In the Act of 14 April 2000 no. 31 on the processing of personal data (the Personal Data Act), § 35 new second paragraph shall read:
+In the processing of personal data that shall be stored under the Electronic Communications Act § 2-7 a, it shall be assessed whether conditions on encryption should be set. The King may by regulations issue further rules on such encryption.
+@@ 69 § kapVII
+# VII
+1. The Act applies from the time the King decides. The King may bring the individual provisions into force at different times.
+2. The King may issue further transitional rules.
+@@ 70 § kapI
+# I
+The following amendment is made to the Act of 15 May 2008 no. 35 on the admission of foreign nationals into the Realm and their stay here:
+New § 80 a shall read:
+§ 80 a. Parties, representatives and persons with a right of appeal in immigration cases
+The applicant or, in cases that do not depend on an application, the person at whom a decision in the case is directly aimed, is regarded as a party in cases under this Act and regulations under the Act.
+A party is entitled to be assisted by a representative in the case. A representative who is not an advocate shall produce a written authorisation. If, because of war, lack of infrastructure, health circumstances or corresponding reasons, it is impossible or disproportionately difficult to produce a written authorisation, it may be accepted that another person acts as representative without a written authorisation.
+The King may issue regulations that supplement the rules or extend the rights under the first and second paragraphs.
+The King may issue regulations on who has the right to submit an appeal, including provisions that limit the right of appeal under the Public Administration Act § 28 first paragraph on the right of a party or another person with a legal interest in appealing to appeal against an individual decision. Limitations may also be laid down in the party rights of a person who becomes a party by using the right of appeal. No stricter limitations may be laid down than are necessary.
+@@ 71 § kapII
+# II
+The Act applies from the time the King decides. The King may lay down transitional provisions in regulations.
+@@ 72 § kapI
+# I
+The following amendments are made to the Act of 15 May 2008 no. 35 on the admission of foreign nationals into the Realm and their stay here:
+§ 93 first paragraph shall read:
+An application for protection under § 28 shall be submitted to the police without undue delay. National ID cards, passports or other travel documents in the foreign national's possession shall be handed in together with the application or as soon as they come into the foreign national's possession. Documents handed in may be retained until a final decision has been made in the case concerning a residence permit or the foreign national leaves the Realm.
+§ 103 first paragraph letter a shall read:
+a. does not cooperate in clarifying his or her identity pursuant to § 21 or § 83 of the Act, gives a false identity, or conceals or withholds information of material significance to a case under the Act,
+New § 103 b shall read:
+§ 103 b. Search and examination in connection with registration of an application for protection
+In connection with the registration of an application for protection, a search of the foreign national and an examination of objects that the foreign national brings along may be carried out as a matter of routine, for the purpose of uncovering information about identity, travel route and other information of significance to the application, and to safeguard security at the place of registration. A search or examination shall not be carried out if it is obviously unnecessary.
+For such purposes as mentioned in the first paragraph, an examination may also be carried out of electronic devices and of user accounts on network-based communication and storage services to which such devices give access, unless
+a. such examination is obviously unnecessary
+b. the foreign national objects to such examination and the examination would be disproportionate, or
+c. the foreign national has a residence permit.
+When there are specific grounds for assuming that the foreign national is concealing or withholding information mentioned in the first paragraph or objects that may entail a danger to security at the place of registration, an examination of the foreign national's person may also be carried out. The examination shall be carried out as gently and considerately as possible, in the least intrusive manner possible and by a person of the same sex as the person examined. Inspection of body cavities is not permitted. An examination of the person of a minor may only take place when it is strictly necessary.
+A decision on search and examination may be made by a police officer on the spot, who may also decide on the use of force for a search or for an examination under the first paragraph of objects other than electronic devices. If the foreign national objects to an examination of electronic devices etc. under the second paragraph or an examination of the person under the third paragraph, the decision on examination and on any use of force in these cases is made by the chief of police or the person whom the chief of police authorises. The Criminal Procedure Act § 199 a first and second paragraphs, on the duty to assist in giving the police access to a computer system and the right of the police to use force to gain access to a system that requires biometric authentication, apply correspondingly.
+In the event of an examination of the person under the third paragraph, a report on the examination shall be drawn up as soon as possible. If the foreign national, on the spot or within one week after the examination, demands that the basis for an examination under the third paragraph be explained, a brief written statement of reasons shall be given within one week thereafter. An appeal or a demand for reasons that has been submitted does not entail postponed implementation of the examination.
+A decision on examination of electronic devices, cf. the second paragraph, or of the foreign national's person, cf. the third paragraph, may be appealed against under the rules in the Public Administration Act chapter VI. The foreign national shall be made aware of this right.
+The King may issue regulations on the implementation of and conditions for search and examination of persons or objects. This may include rules on the examination of electronic devices, among other things on restriction of access, processing and erasure of information, and an appeals scheme.
+New § 103 c shall read:
+§ 103 c. Secondary use by the police of information from examination of electronic devices
+The police may only use information obtained through examination of electronic devices under § 103 b second paragraph for police purposes (secondary use) that consist in
+a. assessing whether the foreign national constitutes a threat to public order and security
+b. preventing and investigating offences that may be punished by imprisonment for two years or more or that are punished as illegal stay under the Immigration Act § 108 second paragraph letter a, cf. the Immigration Act § 55 second paragraph.
+The King may issue regulations on secondary use of information from examination of electronic devices, cf. § 103 b second paragraph.
+§ 104 first paragraph shall read:
+Travel documents, tickets, electronic devices, stored data or other material that may help to clarify or document the foreign national's identity or other circumstances of significance to a case under the Act may be seized when there is doubt about the foreign national's identity, or there are specific grounds for assuming that the foreign national is concealing or withholding information of significance to a case under the Act.
+New § 104 a shall read:
+§ 104 a. Seizure from asylum seekers
+Travel documents, tickets, electronic devices, stored data or other material that may uncover information about an asylum seeker's identity, travel route and other circumstances of significance to the application may be seized, as may material that must be seized to safeguard security at the place where the asylum seeker registers or is accommodated. Such material may also be seized if the asylum seeker objects to an examination of objects being carried out under § 103 b.
+A decision on seizure may be made by a police officer. § 104 fifth paragraph second and third sentences, and sixth to ninth paragraphs, apply correspondingly.
+The King may issue supplementary rules in regulations.
+@@ 73 § kapII
+# II
+The Act applies from the time the King decides. The King may bring the individual provisions into force at different times and may lay down transitional provisions.
+@@ 74 § kapI
+# I
+The following amendments are made to the Act of 10 December 2004 no. 82 on the Convention concerning International Carriage by Rail:
+§ 2 new letter h shall read:
+h. The Uniform Rules concerning the safe operation of trains in international traffic (EST – APPENDIX H to the Convention) lay down requirements for the safe operation of trains in international traffic, including for safety certification and supervision, pursuant to Article 1 of EST.
+New § 2 a shall read:
+§ 2 a. Exercise of the tasks of public authorities
+For requirements in the Convention that concern safety certification, supervision and the exercise of the tasks of public authorities otherwise, the Railway Act applies correspondingly.
+§ 7 second sentence shall read:
+The Ministry may issue further regulations to supplement and implement the Act, including requirements on operation and safety, safety management systems, safety certification, supervision and other tasks of public authorities, when it is necessary to implement provisions of the Convention.
+@@ 75 § kapII
+# II
+The Act applies from the time the King determines.
+@@ 76 § kapI
+# I
+The following amendment is made to the Act of 21 December 2005 no. 123 on the Government Pension Fund:
+§ 4 third paragraph no. 2 shall read:
+tax revenues from emissions of CO2 in petroleum activities on the continental shelf
+@@ 77 § kapII
+# II
+The Act enters into force from the time the King decides.
+@@ 78 § kapI
+# I
+The Act of 21 December 1990 no. 72 on tax on emissions of CO2 in petroleum activities on the continental shelf is repealed.

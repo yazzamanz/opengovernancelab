@@ -1,0 +1,350 @@
+@@ 0 § 1
+# Purpose
+The purpose of the Act is to improve safety in the Armed Forces through investigations of accidents and incidents.
+@@ 1 § 2
+# Scope
+The Act applies to the activities of the Armed Forces. The Act also applies to activities carried out in connection with, or in close association with, the performance of the activities of the Armed Forces.
+The Act applies on Norwegian territory, including in Svalbard, Jan Mayen and the dependencies. The Act also applies on Norwegian vessels, including aircraft, and on fixed and floating installations at sea. Unless precluded by the legislation of other states, international agreement or international law otherwise, the Act also applies to the activities of the Armed Forces abroad.
+The Ministry may issue regulations on the scope of the Act.
+@@ 2 § 3
+# Definitions
+In the Act, the following terms mean
+a. accident: an undesired or unintended event, or a specific series of such events, which has harmful consequences. Harmful consequences mean, among other things, loss of human life, serious personal injury, extensive damage to or loss of materiel and extensive damage to property or the environment.
+b. incident: any undesired or unintended event other than an accident, which is connected with military activity and which affects safety in the Armed Forces.
+c. serious incident: an incident which under slightly different circumstances could have led to an accident.
+@@ 3 § 4
+# The investigation authority
+Investigation of accidents and incidents in the Armed Forces shall be carried out by the authority determined by the Ministry.
+The investigation authority shall be a professionally independent body. It shall perform its tasks independently and autonomously, and may not be instructed in professional matters. It decides itself how the work shall be arranged and organised.
+The investigation authority shall clarify the course of events and causal factors behind the accident or incident for use in the accident prevention work in the Armed Forces. The investigation shall not take a position on whether there are grounds for disciplinary measures or whether there is fault and liability under civil law or criminal law. The investigations shall be conducted independently of any other investigation or inquiry which wholly or partly has such a purpose.
+The Ministry may issue regulations on the organisation of the investigation authority.
+@@ 4 § 5
+# Tasks of the investigation authority
+The investigation authority is responsible for ensuring that investigations under § 12 are initiated and carried out. The investigation authority has the overall responsibility for ensuring that matters assumed to be of significance for the prevention of accidents and incidents are examined. After a report has been prepared under § 21, the investigation authority is responsible for ensuring that the report with any recommendations is sent to the Armed Forces and other relevant authorities for follow-up.
+The Ministry may issue regulations on the tasks of the investigation authority.
+@@ 5 § 6
+# Annual reporting
+The investigation authority shall each year publish a report on the investigations carried out in the preceding year, with associated safety recommendations.
+The Ministry may issue regulations on the investigation authority's duty to report on its work.
+@@ 6 § 7
+# Notification
+The Ministry may issue regulations on responsibility and procedures for notification and reporting of accidents and incidents.
+@@ 7 § 8
+# Site of the accident and securing of evidence etc.
+The person present with the highest military rank shall immediately initiate measures to limit the extent of the damage and ensure that necessary rescue measures are implemented. The person concerned is also responsible for ensuring that acts are carried out which cannot be postponed without risk of harm and which are necessary to secure evidence in the case, such as cordoning off the scene, securing witnesses and traces etc.
+The Ministry may issue regulations on duties and procedures for securing the site of the accident and evidence in the case.
+@@ 8 § 9
+# Prohibition against removal of wreckage etc.
+Materiel and other items damaged in an accident or incident, such as wreckage and other traces of the accident or incident, may not be removed or touched without the consent of the investigation authority, the military police and the police, unless it is necessary in order to save or avert danger to life or property or to prevent something that may be of significance for the investigation from being destroyed or disappearing.
+The investigation authority shall conclude its investigations at the site of the accident as soon as possible if the investigations obstruct public traffic etc.
+@@ 9 § 10
+# Measures to obtain information
+The investigation authority has the right to use private land and may demand to examine and take possession of vessels, vehicles, wreckage, roadway, documents, systems that record sound and images, and other items that have been involved in the accident or incident.
+The investigation authority shall be given access to results of examinations of persons who have been involved in the accident or incident, and of autopsies of deceased victims. The investigation authority may order a medical examination of all persons who have been involved in the accident or incident, and request that tests be carried out on samples taken from such persons. The investigation authority shall have immediate access to the result of such examinations or tests.
+Measures under the first and second paragraphs may only be carried out to the extent necessary to be able to conduct the investigation. The investigation authority may request assistance from the military police or the police.
+The investigation authority shall have access to information in the defence sector of significance for the investigation.
+The investigation authority's access to information under this provision applies notwithstanding any statutory duty of confidentiality.
+The Ministry may issue regulations on the investigation authority's measures to obtain information.
+@@ 10 § 11
+# Initiation of investigation and scope of the investigation
+When the investigation authority receives notification of an accident or incident, it shall without undue delay assess whether the conditions for initiating an investigation under § 12 are met.
+The investigation authority itself decides the scope of the investigation and how it shall be carried out in order to achieve the purpose of the Act.
+If new information emerges of significance for the conclusion in the case or other weighty considerations so indicate, the investigation authority may decide to investigate matters relating to accidents or incidents that occurred earlier.
+@@ 11 § 12
+# Investigation
+The investigation authority shall investigate every accident and serious incident within the Armed Forces or in which the Armed Forces are involved.
+When a closer investigation of a causal relationship is desirable, the investigation authority may decide to investigate other incidents as well. In this assessment, particular weight shall be given to what lessons the investigation is expected to provide with a view to improving safety in the Armed Forces, the degree of seriousness and whether the occurrence forms part of a series of accidents or incidents.
+The investigation authority may refrain from investigating a matter if another authority is investigating the occurrence.
+The Ministry may issue regulations on when the investigation authority shall investigate accidents and incidents.
+@@ 12 § 13
+# Limitation of the right to investigate
+The Ministry may, if relations with other countries or essential security policy interests so indicate, decide to limit the work of the investigation authority, or stop further investigations.
+@@ 13 § 14
+# Composition, competence and progress
+The Ministry may issue regulations on the mandate, work, progress and competence requirements for the conduct of the investigation work.
+@@ 14 § 15
+# Aim of the investigation
+The aim of the investigation is to
+a. ascertain the nature and extent of the damage, the course of events and the cause,
+b. clarify which Acts, regulations, instructions or orders applied to the activity or the mission in which the incident occurred, and
+c. comment on what can be done to avert similar accidents or incidents in the future.
+@@ 15 § 16
+# Duty to give a statement
+Everyone has a duty to give a statement to the investigation authority on information he or she possesses that may be of significance for the investigation. This duty applies irrespective of any duty of confidentiality by which the individual is bound. Anyone who gives a statement has the right to be assisted during the statement, unless this significantly delays the case.
+@@ 16 § 17
+# Securing of evidence
+The investigation authority may demand the securing of evidence outside legal proceedings under the rules in the Dispute Act chapter 28. A request for the securing of evidence is submitted to the district court where those who are to be examined live or are staying, or where real evidence is to be examined.
+@@ 17 § 18
+# Rights of those whom the case concerns
+When the investigation authority initiates an investigation, it shall as far as possible notify affected units, the victims and their families, manufacturers, representatives of the personnel, affected emergency services and others whom the case concerns. Such notification shall be given as soon as possible. Information shall be given about the rights under the second paragraph and under § 22.
+Before the investigation is concluded, those mentioned in the first paragraph shall be given the opportunity to provide information and views on the accident or incident and its causal factors to the extent practically possible. They should be given the opportunity to be present during the investigations and to acquaint themselves with the documents, to the extent the investigation authority finds that this can be done without hindrance to the investigation. The second sentence applies with the limitations that follow from the duty of confidentiality in § 19.
+The Ministry may issue regulations on rights of those whom the case concerns.
+@@ 18 § 19
+# Duty of confidentiality
+Anyone who performs service or work for the investigation authority has a duty of confidentiality under the Public Administration Act concerning what they learn in the performance of their work. The Public Administration Act § 13 b first paragraph no. 6 nevertheless does not apply.
+When persons as mentioned in the first paragraph receive information that is subject to a stricter duty of confidentiality than that which follows from the Public Administration Act, a corresponding duty of confidentiality shall apply, unless the information is necessary to explain the cause of the accident or incident. For security-classified information, the Security Act § 5-4 applies.
+Persons as mentioned in the first paragraph have in addition a duty of confidentiality concerning information that has emerged during a statement to the investigation authority under § 16. This nevertheless does not apply if the information is necessary to explain the accident or incident, or if no legitimate interest indicates that it be kept secret, for example when it is generally known or generally available elsewhere.
+A duty of confidentiality as mentioned in the second and third paragraphs does not prevent unclassified information from being passed on if the person entitled to confidentiality consents, the information is in statistical form, or individualising characteristics are omitted in another way.
+Information that is confidential under the third paragraph may be passed on to foreign and international authorities and organisations when this follows from international agreements that Norway has entered into.
+@@ 19 § 20
+# Information to relevant supervisory bodies and authorities
+The investigation authority shall, within the limits of the duty of confidentiality under § 19, continuously keep relevant supervisory bodies and authorities informed of matters uncovered in the course of the investigation, and its preliminary assessments of these, to the extent considered necessary for safety in the Armed Forces or society otherwise.
+@@ 20 § 21
+# Investigation report
+When the investigation authority has investigated a course of events under § 12, it shall prepare a report which shall be sent to the Chief of Defence with a copy to the Ministry. The report shall state the aim of the investigation. The report shall give an account of the course of events and contain the investigation authority's assessment of the causes. As far as is expedient, the report shall contain any recommendations of the investigation authority on measures that should be taken or considered in order to prevent similar accidents or incidents in the future.
+The report shall not contain references to the names or addresses of individuals.
+The investigation authority's decision under this section may not be appealed.
+The Ministry may issue regulations on the design of the reports.
+@@ 21 § 22
+# Handling of draft investigation report
+Before the investigation authority finalises the report, the draft report shall be sent to the Armed Forces and affected agencies with a reasonable time limit for making comments.
+Those mentioned in § 18 first paragraph have on request the right to be sent the draft report unless special circumstances or the rules on the duty of confidentiality in § 19 prevent this. The right under the first sentence applies only to those parts of the draft on which the person concerned, because of his or her connection with the case or the investigation, is particularly well placed to comment. The recipient shall be given a reasonable time limit for making comments.
+The investigation authority's decisions under the second paragraph may not be appealed.
+The Ministry may issue regulations on the submission of draft investigation reports for comment.
+@@ 22 § 23
+# Public access
+A draft investigation report may be exempted from public access.
+Refusals of requests for access may be appealed under the rules in the Freedom of Information Act. Anyone who performs work or service for the appeals body has a duty of confidentiality in accordance with § 19 of this Act for information they become acquainted with in connection with the appeal.
+@@ 23 § 24
+# Prohibition against use of information as evidence in criminal proceedings
+Information the investigation authority receives under § 16 may not be used as evidence in subsequent criminal proceedings against the person who provided the information.
+@@ 24 § 25
+# Prohibition against use of information as a basis for other sanctions
+A conscript or employee who gives a statement under § 16 shall not as a consequence of this be subjected to any form of sanctions from the superior or the employer.
+The first paragraph does not apply to
+a. measures that the superior or the employer implements with the main purpose of improving the qualifications of the conscript or employee.
+b. cases where the information received shows that the conscript or employee does not meet health requirements for holding his or her position.
+c. circumstances relating to the conscript or employee or his or her acts and omissions that have become known in another way than through his or her statement under § 16.
+@@ 25 § 26
+# Penalties
+Anyone who negligently or intentionally contravenes §§ 9 first paragraph, 16, 19 or 25 of this Act shall be punished by fines if the matter does not fall under a stricter penal provision.
+@@ 26 § 27
+# Commencement and amendments to other Acts
+The Act enters into force from the time the King determines.
+– – –
+@@ 27 § kapI
+# I
+In the Act of 9 March 1973 no. 14 on protection against tobacco-related harm the following amendments are made:
+New § 21 a shall read:
+§ 21 a. Registration scheme for domestic distance selling
+It is prohibited to engage in domestic distance selling of tobacco products, electronic cigarettes and refill containers in Norway without registration with the Norwegian Directorate of Health.
+It is prohibited to hand over goods as mentioned in the first paragraph to consumers in Norway unless the enterprise is registered as a deliverer with the Norwegian Directorate of Health.
+The Ministry may in regulations lay down further provisions on the implementation of the registration scheme for distance selling, including requirements for the registration, local representative, deliverer, age verification system and fees.
+New chapter 6A shall read:
+Chapter 6A. Electronic cigarettes, herbal products for smoking and novel tobacco products
+§ 34 a. Registration, quality and safety of electronic cigarettes etc.
+It is prohibited to bring into Norway or sell electronic cigarettes and refill containers that are not registered with the Norwegian Directorate of Health.
+Manufacturers and importers of electronic cigarettes and refill containers shall apply to have their products registered at least six months before they are planned to be placed on the Norwegian market. In the event of any substantial change, the product shall be registered anew.
+The Ministry may in regulations lay down further provisions on the implementation of the registration duty, publication of information received, and fees and charges to cover expenses connected with registration and supervision.
+The Ministry may in regulations lay down further provisions on requirements for the quality, safety, design and instructions for use of the products.
+§ 34 b. Harmful and undesirable effects of electronic cigarettes etc.
+Manufacturers, importers and distributors of electronic cigarettes and refill containers shall have a system for collecting information about all suspected harmful or undesirable effects of the product on human health.
+Manufacturers, importers and distributors who have reason to believe that electronic cigarettes or refill containers which are in their possession, and are planned to be placed or have been placed on the market, are not safe or of good quality or do not comply with the provisions of the Act, shall immediately implement measures to rectify the fault, withdraw the product from the market or recall it. The supervisory authority where the product is planned to be placed or has been placed on the market shall be notified immediately.
+The Ministry may in regulations lay down further provisions on the implementation of the provision, including duties to take measures and to notify.
+§ 34 c. Market surveillance of electronic cigarettes etc.
+Manufacturers and importers of electronic cigarettes and refill containers shall report annually on sales volume, consumer preferences, mode of sale and summaries of market surveys.
+The Ministry may in regulations lay down further provisions on the implementation of the reporting duty and on market surveillance.
+§ 35 shall read:
+(Repealed)
+New § 37 a shall read:
+@@ 28 § kapII
+# II
+The Act applies from the time the King determines. The King may determine that the individual provisions shall enter into force at different times and lay down transitional periods.
+@@ 29 § 1
+# Purpose
+The Act shall contribute to ensuring that research under public and private auspices is conducted in accordance with recognised norms of research ethics.
+@@ 30 § 2
+# Scope
+The Act applies to researchers and research in Norway. In Svalbard and Jan Mayen the Act applies if the research is conducted by researchers employed by a Norwegian employer or if a substantial part of the funds comes from Norway.
+The Investigation Committee may furthermore issue opinions on research abroad if the research is conducted by a researcher employed by a Norwegian employer or if a substantial part of the funds comes from Norway.
+@@ 31 § 3
+# Independence
+Committees and boards appointed under this Act shall be professionally independent.
+@@ 32 § 4
+# Researchers' duty of care
+Researchers shall act with due care to ensure that all research is conducted in accordance with recognised norms of research ethics. This also applies during preparations for research, reporting of research and other research-related activities.
+@@ 33 § 5
+# Requirements for research institutions
+Research institutions are public or private institutions that have research as one of their main tasks.
+Research institutions shall ensure that the research at the institution is conducted in accordance with recognised norms of research ethics. The institution is responsible for:
+a. necessary training of students, doctoral candidates and employees in recognised norms of research ethics and
+b. ensuring that everyone who carries out or participates in the research is familiar with recognised norms of research ethics.
+@@ 34 § 6
+# Handling of misconduct cases at research institutions
+Research institutions are responsible for handling cases concerning possible breaches of recognised norms of research ethics. The Public Administration Act chapters IV and V apply to these cases.
+Research institutions shall have an integrity committee. The committee shall have the necessary competence in research, research ethics and law. The committee shall have at least one member who is not employed at the institution.
+Research institutions shall lay down guidelines for the handling of cases concerning possible breaches of recognised norms of research ethics. The guidelines shall also state when an opinion shall be obtained from the integrity committee as part of the handling of such cases.
+Research institutions shall report cases concerning possible serious breaches of recognised norms of research ethics to the Investigation Committee.
+Opinions concluding that a researcher has engaged in scientific misconduct may be appealed by the researcher to the Investigation Committee, cf. § 7 second paragraph. The Public Administration Act chapter VI applies with the limitations that follow from this Act.
+@@ 35 § 7
+# The Investigation Committee
+The Ministry appoints a national committee for the investigation of misconduct in research. The Investigation Committee shall have the necessary competence in research and research ethics. The chair shall hold a Norwegian law degree (juridisk embetseksamen) or a master's degree in law.
+The Investigation Committee is the appeals body for opinions concluding that a researcher has engaged in scientific misconduct. The Committee may also handle cases concerning possible breaches of recognised norms of research ethics on its own initiative. The Public Administration Act chapters IV and V apply to these cases. The opinions of the Investigation Committee are final and may not be appealed further.
+The Investigation Committee shall guide research institutions on the handling of cases concerning possible breaches of recognised norms of research ethics.
+@@ 36 § 8
+# Opinions in misconduct cases
+In opinions from research institutions under § 5, integrity committees under § 6 second paragraph and the Investigation Committee under § 7 in cases concerning possible breaches of recognised norms of research ethics, a position shall always be taken on:
+a. whether or not the researcher has engaged in scientific misconduct,
+b. whether there are systemic failures at the institution and
+c. whether the scientific work should be corrected or withdrawn.
+Scientific misconduct means falsification, fabrication, plagiarism and other serious breaches of recognised norms of research ethics committed intentionally or with gross negligence in the planning, conduct or reporting of research.
+@@ 37 § 9
+# National research ethics committees
+The Ministry appoints national research ethics committees which together cover all subject areas, and determines the area of responsibility of each committee. The members are appointed by the Ministry on the proposal of relevant bodies. Each committee shall have competence in relevant research disciplines, ethics and law, and shall have at least one lay representative.
+The committees shall be advisory bodies in research ethics.
+@@ 38 § 10
+# Regional committees for medical and health research ethics
+The Ministry appoints regional committees for medical and health research ethics. Each committee shall have competence in relevant research disciplines, ethics and law, and shall have at least one lay representative.
+The committees' areas of responsibility follow from the Health Research Act and other legislation that assigns tasks to the committees.
+The national research ethics committee for medicine and health sciences is the appeals body for the committees' decisions, including decisions under the Freedom of Information Act. The decision of the national committee is final and may not be appealed further.
+@@ 39 § 11
+# Exemption from public access
+The Freedom of Information Act § 24 second paragraph applies to cases concerning possible breaches of recognised norms of research ethics under this Act.
+@@ 40 § 12
+# Regulations
+The Ministry may issue regulations with further rules on the appointment of and case processing in committees and boards under the Act.
+@@ 41 § 13
+# Commencement
+The Act enters into force at the time the King determines.
+From the same time the Act of 30 June 2006 no. 56 on the handling of ethics and integrity in research is repealed.
+@@ 42 § 1
+# Purpose
+The purpose of the grant scheme for the employment of seafarers is to facilitate Norwegian maritime activity. The scheme shall ensure maritime competence and the recruitment of seafarers and contribute to securing the competitiveness of seafarers and shipping as an emergency preparedness resource.
+@@ 43 § 2
+# Grant recipients
+Grants may be given to organisations that operate ships registered in ship registers as further specified in regulations.
+@@ 44 § 3
+# Calculation of grants
+Grants are calculated on the basis of tax, national insurance contributions and Norwegian employer's contributions for employees who are eligible for grants under the scheme.
+@@ 45 § 4
+# Regulations
+The Ministry may issue regulations with further provisions on the design of the grant scheme, such as provisions on scope, calculation of grants and administration of the scheme, and on duties and sanctions for private parties in connection with the public administration's control of the grant scheme.
+@@ 46 § 5
+# Commencement
+The Act applies from the time the King determines.
+The current regulations on grants for the employment of seafarers also apply after the Act has entered into force.
+@@ 47 § kapV
+# V
+1. The Act enters into force on 1 January 2018.
+2. The amendments to § 8-2 second paragraph second and third sentences apply to claims submitted after 31 December 2017.
+3. The amendments to § 11-2 apply to claims submitted after 31 December 2017.
+4. For recipients of work assessment allowance as at 31 December 2017, the earlier rules in § 11-10 apply until the work assessment allowance ceases. The provisions in new § 11-12 second and third paragraphs on exceptions from the maximum duration nevertheless apply from and including 1 January 2018.
+5. For recipients of work assessment allowance as at 31 December 2017, the earlier rules in § 11-15 apply until the work assessment allowance ceases.
+6. For recipients of supplementary benefits as at 31 December 2017, the earlier rules in § 11-4 apply until the employment-related measure ends.
+7. The amendment to § 21-12 first paragraph third sentence applies from and including 1 January 2017.
+8. The Ministry may lay down further transitional rules in regulations.
+@@ 48 heading
+Chapter 2 Conditions and permits
+@@ 49 heading
+Chapter 3 Receipt and disclosure of debt information
+@@ 50 heading
+Chapter 4 Supervision, duty of confidentiality and penalties etc.
+@@ 51 heading
+Chapter 5 Commencement etc.
+@@ 52 § 1
+# Purpose of the Act
+The purpose of the Act is to facilitate secure, orderly and efficient registration and disclosure of debt information in order to contribute to better credit assessments and prevent debt problems among individuals.
+@@ 53 § 2
+# Definitions
+In this Act, the following terms mean:
+a. debt information undertaking: an undertaking with a permit under this Act to receive, obtain, register and disclose debt information,
+b. financial institution: an undertaking as mentioned in the Financial Institutions Act § 1-3. This also applies to foreign financial institutions that carry on activities through a branch in Norway, or by cross-border activities, cf. the Financial Institutions Act § 1-2 second paragraph,
+c. credit information undertaking: an undertaking that carries on credit information activities in accordance with the Credit Information Act,
+d. debt information: information about an individual's debt or unused credit limit which is not secured by a registered charge on an asset belonging to the person concerned. The Ministry may in regulations determine that debt information shall also include debt secured by a charge,
+e. credit information: a communication that sheds light on creditworthiness or financial reliability,
+f. credit score: a mathematically calculated score or code that describes an individual's risk profile as a credit customer, and that is used by credit information undertakings and financial institutions to assess creditworthiness.
+@@ 54 § 3
+# Conditions for carrying on activities as a debt information undertaking
+Activities as a debt information undertaking may only be carried on by undertakings with a permit from the Ministry.
+A permit may only be granted if:
+a. the owners of the undertaking are suitable to ensure good, efficient and sound management of the undertaking,
+b. the undertaking can document the ability to carry out secure, orderly and efficient disclosure and, where relevant, registration of debt information, and
+c. the undertaking is organised as a limited liability company or public limited liability company and meets the requirements laid down in the Limited Liability Companies Act or the Public Limited Liability Companies Act, in addition to the requirements that follow from or are laid down pursuant to this Act.
+In the assessment of whether the owners of the undertaking are suitable under the second paragraph letter a, particular weight shall be given to the owners' general reputation, professional competence, previous conduct, available financial resources, the need for sound activities and the possibility of exercising effective supervision.
+Conditions may be set for the permit.
+@@ 55 § 4
+# Application for a permit
+An application for a permit to carry on activities as a debt information undertaking shall contain the information that is of significance for the processing of the application, and that shows that the requirements laid down in Acts and regulations are met.
+A decision on a permit shall be communicated to the applicant as soon as possible and no later than six months after the application has been received. If the application does not contain the information necessary for the processing of the application, the time limit is calculated from the time such information has been received.
+@@ 56 § 5
+# Amendment and revocation of a permit
+The Ministry may amend, set new conditions for or revoke the permit to carry on activities as a debt information undertaking if the debt information undertaking:
+a. does not make use of the permit within twelve months after the permit was granted, expressly renounces the permit, or has ceased to carry on activities as a debt information undertaking for more than six months,
+b. has obtained the permit by means of incorrect information or other irregularities,
+c. commits serious or systematic contraventions of provisions laid down in or pursuant to an Act, or
+d. does not comply with orders issued by the Financial Supervisory Authority.
+@@ 57 § 6
+# Board and management
+A debt information undertaking shall have a general manager and a board with at least three members. The general manager or another employee may not be a member of the board.
+Board members, the general manager and other persons who form part of the actual management of the activities of a debt information undertaking shall have relevant qualifications and professional experience and shall not have displayed conduct that gives reason to assume that the position or office will not be able to be discharged in a proper manner.
+Persons as mentioned in the second paragraph shall present an ordinary police certificate of conduct under the Police Databases Act § 40.
+A debt information undertaking shall notify the Financial Supervisory Authority of any change in the composition of the board and of any change of general manager or other persons who actually take part in the management of the activities. The notification shall as far as possible be given in advance and must contain necessary information about qualifications, professional experience, good conduct and offices or positions in other enterprises. The Financial Supervisory Authority may issue an order that the change shall not be implemented if the change is assumed to entail that the requirements in the second paragraph are not met.
+@@ 58 § 7
+# Articles of association
+The articles of association of a debt information undertaking and amendments to them shall be approved by the Ministry.
+The Ministry may in regulations lay down further rules on the content of the articles of association.
+@@ 59 § 8
+# Internal control
+The board shall lay down guidelines for internal control and check that the internal control is established, carried out and documented in a proper manner in accordance with the board's guidelines and orders. The Ministry may in regulations lay down further rules on internal control.
+The general manager shall ensure that internal control is established and carried out in accordance with Acts and regulations. The same applies to the guidelines and orders adopted by the board.
+A debt information undertaking may use subcontractors in its activities.
+@@ 60 § 9
+# Limitation of activities
+A debt information undertaking may receive, obtain, register and disclose debt information. Other activities subject to a licence shall be carried on in a separate undertaking.
+Beyond activities as mentioned in the first paragraph first sentence, a debt information undertaking may only carry on other activities that are directly connected with the debt information activities, and that are not liable to weaken confidence in the integrity and independence of the undertaking. A debt information undertaking must report to the Financial Supervisory Authority and the Ministry if it carries on such other activities.
+A debt information undertaking may not receive, obtain, register or disclose credit information other than debt information.
+The Ministry may in regulations lay down further rules and make individual decisions on what kind of activities a debt information undertaking may carry on.
+@@ 61 § 10
+# Duty of financial institutions to make debt information available
+Financial institutions shall report or in another way make debt information, cf. § 2 letter d, available to debt information undertakings.
+The Ministry may in regulations lay down further rules on reporting and other making available of debt information, including on technical matters, the level of detail of the information and the frequency of reporting.
+@@ 62 § 11
+# Duty of debt information undertakings to facilitate and register
+Debt information undertakings shall make arrangements so that reporting or other making available of debt information from financial institutions under § 10 can take place in an appropriate manner.
+Debt information undertakings that establish a register shall register debt information when it is received.
+The Ministry may in regulations lay down further rules on the duty to facilitate and register.
+@@ 63 § 12
+# Disclosure of debt information from debt information undertakings
+Debt information undertakings may disclose debt information to:
+a. financial institutions, the Norwegian State Housing Bank and the Norwegian Public Service Pension Fund, when these are to carry out a credit assessment in connection with a specific credit application or an application for a change of terms of an existing credit,
+b. a municipality, in connection with the processing of an application for a start-up loan or an application for a change of terms of a start-up loan granted,
+c. credit information undertakings, when these at the request of credit providers as mentioned in letters a and b are to carry out a credit assessment, or when these are to prepare a credit score at the request of someone who has a justified need to obtain credit information, and
+d. the person whom the information concerns.
+Debt information that is necessary for the preparation of credit score models may be disclosed to financial institutions and credit information undertakings.
+Debt information may also be disclosed to recipients as mentioned in the first paragraph letters a and b in connection with checks upon payment of credit granted.
+Norges Bank, the Financial Supervisory Authority and Statistics Norway may demand disclosure of debt information for analysis, monitoring and statistical purposes. Other public authorities may have debt information disclosed to them when there is specific legal authority for this.
+Debt information may be disclosed for research purposes. The Central Securities Depository Act § 8-4 applies correspondingly.
+A person who pursuant to the first to fifth paragraphs has received debt information from a debt information undertaking may not pass the information on to others. For financial institutions and credit information undertakings this also applies in relation to other undertakings in the same group. Exceptions apply to credit information undertakings under § 13 and in the case of a demand for access from the person whom the information concerns.
+Debt information may only be disclosed in writing, either electronically or on paper.
+The Ministry may in regulations lay down further rules or make individual decisions on disclosure of debt information from debt information undertakings, including on disclosure of debt information for the preparation of credit score models.
+@@ 64 § 13
+# Disclosure of debt information and credit scores from credit information undertakings
+Credit information undertakings may disclose debt information to credit providers as mentioned in § 12 first paragraph letters a and b when credit information undertakings at the request of these are to carry out a credit assessment in connection with a specific credit application or an application for a change of terms of an existing credit, and to the person whom the information concerns.
+Credit information undertakings may also disclose information about a credit score where debt information forms part of the basis of calculation, to a person who has a justified need for the information. The debt information itself may not be disclosed.
+The Ministry may issue regulations with further provisions on the right of credit information undertakings to disclose debt information and credit scores.
+@@ 65 § 14
+# Right of debt information undertakings to remuneration for information disclosed
+Debt information undertakings may demand remuneration for disclosure of debt information. This does not apply to information to which public authorities are entitled under an Act or regulations, or in the case of a demand for access from the person whom the information concerns.
+The Ministry may in regulations lay down further rules on remuneration for services provided by debt information undertakings.
+@@ 66 § 15
+# Erasure of debt information
+Debt information undertakings that establish a register shall erase debt information from the register when the debt has been paid and any credit limit has been terminated.
+The Ministry may in regulations lay down further rules on erasure of debt information.
+@@ 67 § 16
+# Supervision, relationship with the supervisory authority
+Debt information undertakings are subject to supervision by the Financial Supervisory Authority under the Financial Supervision Act.
+A debt information undertaking and anyone acting on behalf of the undertaking have a duty to provide the information that the Financial Supervisory Authority demands about matters concerning the activities of the undertaking, and to present and hand over to the Financial Supervisory Authority documentation concerning the activities.
+The Financial Supervisory Authority may issue an order for rectification if a debt information undertaking acts in contravention of an Act, provisions laid down pursuant to an Act or its own rules and terms of business. The same applies to anyone acting on behalf of the undertaking. The Financial Supervisory Authority may also issue an order for rectification if the management or board members of the undertaking do not meet the requirements for qualifications and suitability in § 6.
+The board and the general manager of a debt information undertaking have a duty to notify the Financial Supervisory Authority if a decision is made to wind up the undertaking, or a risk arises that the undertaking will not be able to perform functions subject to a licence.
+@@ 68 § 17
+# Duty of confidentiality
+Officers, employees and the auditor of a debt information undertaking have a duty of confidentiality concerning what they in their work learn about anyone's debt situation or business or personal circumstances, unless otherwise provided by an Act. The same applies to others who perform work or assignments on behalf of a debt information undertaking. The duty of confidentiality also applies after the person concerned has ended the service, the assignment or the office.
+For information for use in research and researchers' duty of confidentiality, the Central Securities Depository Act §§ 8-4 and 8-5 apply correspondingly.
+@@ 69 § 18
+# Penalties
+Officers and employees of a debt information undertaking who intentionally or negligently contravene the provisions in § 16 fourth paragraph shall be punished by fines or by imprisonment for up to six months.
+Contravention of § 17 on the duty of confidentiality is punished under the Penal Code § 209.
+@@ 70 § 19
+# Relationship with the Personal Data Act and the Credit Information Act
+The Personal Data Act applies unless otherwise provided by this Act.
+The Ministry may in regulations lay down further rules on the relationship with the Personal Data Act and the Credit Information Act.

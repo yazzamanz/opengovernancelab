@@ -1,0 +1,387 @@
+@@ 0 § 11-2
+# Duty of confidentiality
+Any person who performs work or service for the Intelligence Service shall maintain lifelong confidentiality concerning information of which that person becomes aware through the work or service, if it may harm national security interests for the information to become known to unauthorised persons.
+Employees of the Intelligence Service shall maintain lifelong confidentiality concerning their own or others' employment.
+The duty of confidentiality under the first paragraph also applies to any person who becomes aware of classified information under § 2-4 third paragraph.
+Information as mentioned in the first to third paragraphs may not be exploited in activities outside the Intelligence Service.
+The duty of confidentiality does not prevent information from being disclosed under the provisions of this Act or under rules laid down in another Act, or information from being made known to others in the Intelligence Service in accordance with the applicable authorisation rules and the need-to-know principle.
+@@ 1 § 11-3
+# Requirements for citizenship and security clearance
+Military personnel and civilian employees of the Intelligence Service shall hold Norwegian citizenship and have security clearance for STRENGT HEMMELIG (TOP SECRET).
+The Head of the Intelligence Service may, for particular positions with a lower clearance need, decide that the personnel may have security clearance for HEMMELIG (SECRET).
+@@ 2 § 11-4
+# Protection of intelligence operations, etc.
+In order to protect its operations, the Intelligence Service may use cover structures and incorrect, false or misleading identities, documents and information, and take control of, modify or deploy electronic equipment.
+Provisions on the duty to provide information in other Acts do not apply to information on remuneration that the Intelligence Service pays to sources and contractors who are not employed by the Service. Such remuneration and payments shall not be regarded as taxable income for the recipient or be included in the basis for calculating or reducing social benefits or the like.
+The King in Council may issue provisions that derogate from other Acts, including requirements for reporting information to public registers, to the extent necessary to protect the Intelligence Service's employees, sources, capabilities, methods or operations against public exposure or compromise in relation to other states.
+@@ 3 § 11-5
+# Archives, information systems and intelligence registers
+The Intelligence Service's archives, information systems and intelligence registers shall be adequately secured and inaccessible to persons other than its own authorised personnel with an official need for access and persons appointed to carry out control and oversight of the Intelligence Service.
+@@ 4 § 11-6
+# Emergency preparedness
+The Intelligence Service shall prepare and maintain emergency preparedness plans, including prepared measures to ensure that the Service's information and systems do not come under the control of unauthorised persons in a crisis or armed conflict, based on the National Emergency Preparedness System and the operational plans of the Norwegian Armed Forces.
+@@ 5 § 11-7
+# Complaints and notification
+Any person may complain to the EOS Committee under the Act on Oversight of the Intelligence and Security Services. The Intelligence Service is not obliged to notify a person who has been the subject of information collection that may entail an interference with human rights.
+@@ 6 § 11-8
+# Penalties
+Any person who acts in contravention of a decision on facilitation under § 7-3 or breaches the duty of confidentiality under § 7-4 shall be punished by a fine or imprisonment for up to 6 months.
+@@ 7 § 12-1
+# Commencement
+The Act enters into force from the date decided by the King. The various provisions may be brought into force at different times.
+@@ 8 § 12-2
+# Repeal
+From the date on which the Act enters into force, the Act of 20 March 1998 no. 11 on the Intelligence Service is repealed.
+@@ 9 § 1
+# Purpose of the Act
+The purpose of the Act is to establish a temporary scheme for grants to employers with a zero rate for the calculation of employer's contributions, and who therefore do not benefit from the reduction of compulsory employer's contributions for May and June 2020.
+@@ 10 § 2
+# Employers entitled to receive grants
+(1) The compensation scheme applies to employers who for May and/or June 2020 shall wholly or partly calculate employer's contributions at the rate that applies to zone V, cf. § 3 of the Storting's resolution on the determination of contributions, etc. to the National Insurance scheme for 2020.
+(2) The compensation scheme does not apply to the state administration covered by the rules issued pursuant to the National Insurance Act § 24-5 third paragraph.
+@@ 11 § 3
+# Amount of the grant
+(1) Employers as mentioned in § 2 shall be paid a grant corresponding to 4 per cent of the basis for employer's contributions, cf. the National Insurance Act § 23-2, for May and June 2020. The grant shall be given only for the part of the contribution basis that has a zero rate (Zone V and Svalbard), cf. §§ 1-5 of the Storting's resolution on the determination of contributions, etc. to the National Insurance scheme for 2020. No grant shall be calculated on pay and other remuneration that is exempt from employer's contributions under the National Insurance Act § 23-2.
+(2) A calculated grant of less than NOK 1,000 shall not be awarded. If the calculated grant is NOK 1,000 or more, the whole of the calculated grant shall be paid.
+@@ 12 § 4
+# General administrative rules
+(1) With the special rules given in §§ 5 to 8, the Tax Administration Act applies as far as appropriate to the processing of cases under this Act. The Public Administration Act does not apply to the processing of cases under this Act, with the exception of the Public Administration Act chapter VII on regulations.
+(2) The Ministry may issue regulations on administrative rules that shall apply to the processing of cases under this Act, including supplementing and derogating from the rules in the Tax Administration Act.
+@@ 13 § 6
+# Decisions on grants
+The grant authority shall make decisions on the determination of grants under this Act. The grant authority may make decisions that are based solely on automated processing of personal data.
+@@ 14 § 7
+# Administrative sanctions
+(1) An administrative sanction shall be imposed on an employer who with intent or through gross negligence gives the grant authority incorrect or incomplete information, or fails to give information that is compulsory, when the employer understands or ought to understand that this may lead to unjustified financial advantages. The time limit for imposing an administrative sanction is five years after the end of the period to which the decision on the grant applies.
+(2) An administrative sanction shall be calculated at 30 or 60 per cent of the grant that the employer has received without entitlement.
+(3) The Tax Administration Act §§ 14-8 to 14-11 apply correspondingly as far as appropriate.
+(4) The Ministry may issue regulations on administrative sanctions.
+@@ 15 § 8
+# Penalties
+The Penal Code §§ 378 to 380 on tax fraud apply correspondingly to any person who with intent or through gross negligence gives the grant authority incorrect or incomplete information, or fails to give information that is compulsory, when that person understands or ought to understand that this may lead to unjustified financial advantages.
+@@ 16 § 9
+# Payment and collection
+(1) The Ministry may issue regulations on the payment of grants under this Act, including on claims for repayment and collection of grants paid and administrative sanctions and on interest. The Ministry may also issue regulations on who is the claims authority.
+(2) A claim for repayment of a grant is a basis for enforcement by execution lien.
+@@ 17 § 10
+# Commencement of the Act
+The Act enters into force immediately.
+@@ 18 heading
+Chapter 2 Mediation by the Consumer Authority
+@@ 19 heading
+Chapter 3 Complaint handling by the Consumer Complaints Board
+@@ 20 heading
+Chapter 5 Commencement, transitional provisions and amendments to other Acts
+@@ 21 § 1
+# Scope
+The Act applies to the handling by the Consumer Authority and the Consumer Complaints Board of complaints concerning purchases of goods and services, if the agreement has been entered into between a consumer and a trader that is established in Norway or directs its activities at consumers in Norway. Consumer means a natural person who is not acting mainly as part of business activity.
+The Ministry may in regulations determine which complaints the Consumer Authority and the Consumer Complaints Board shall handle, including value limits. The Ministry may in regulations determine that the Act also applies to complaints concerning purchases of real property and complaints between two consumers.
+The King may issue regulations on the application of the Act to Svalbard and Jan Mayen and may lay down special rules having regard to local conditions.
+@@ 22 § 2
+# The Consumer Authority
+The Consumer Authority mediates in complaint cases under § 1 in order to achieve an amicable settlement between parties. The Consumer Authority also prepares complaint cases that are brought before the Consumer Complaints Board, cf. § 13 first paragraph.
+The Consumer Authority is a professionally independent administrative body that may not be instructed on the handling of the individual complaint case under this Act or on its professional activities otherwise.
+The Ministry may in regulations lay down competence requirements for mediators and others in the Consumer Authority who handle or are responsible for cases under this Act.
+@@ 23 § 3
+# The Consumer Complaints Board
+The Consumer Complaints Board makes decisions under § 1 in complaint cases that have been mediated in the Consumer Authority.
+The Consumer Complaints Board is a professionally independent administrative body that may not be instructed on the handling of the individual complaint case or on its professional activities otherwise.
+The Consumer Complaints Board shall consist of a chair and as many deputy chairs and other members as are at any time necessary to perform the Board's tasks.
+The Ministry shall in regulations lay down provisions on the composition of the Consumer Complaints Board when deciding cases, competence requirements for the members and the organisation of the Consumer Complaints Board.
+@@ 24 § 4
+# Relationship to the Public Administration Act
+The Public Administration Act applies unless otherwise provided by this Act or by regulations under the Act.
+@@ 25 § 5
+# Impartiality
+The Consumer Authority and the Consumer Complaints Board shall act impartially when handling complaints under this Act.
+@@ 26 § 6
+# Legal assistance
+Complaint handling shall be offered also where the parties receive legal assistance from a third party. The Consumer Authority shall inform the parties of this before the complaint handling begins.
+@@ 27 § 7
+# Fees
+The Ministry may in regulations lay down provisions on fees for the handling of complaints.
+@@ 28 § 8
+# Complaints to the Consumer Authority
+The Consumer Authority shall make arrangements so that the consumer or the trader can submit a complaint and case documents both electronically and on paper. On request, the Authority shall give the complainant assistance in drawing up the complaint.
+The Consumer Authority decides with final effect whether a complaint falls within its remit under § 1.
+The Consumer Authority shall be able to receive and handle complaints through the EU's online complaints portal in accordance with the requirements of the Regulation on online dispute resolution for consumer disputes, cf. the Approval Act § 26.
+The Ministry may in regulations set a time limit for bringing a case before the Consumer Authority.
+@@ 29 § 9
+# Dismissal by the Consumer Authority
+The Consumer Authority may dismiss a complaint from mediation if
+a. the complainant has not attempted to resolve the case directly with the opposing party,
+b. the complaint is frivolous or unfounded,
+c. the complaint is being handled or has been handled by a notified complaints body, cf. the Approval Act § 25, by the Consumer Complaints Board or by a court,
+d. the value of the claim is below or above a limit laid down in regulations, cf. § 1 second paragraph,
+e. the time limit for complaining has been exceeded, cf. § 8 fourth paragraph,
+f. the complaint cannot be handled without the handling impairing the effectiveness of the Consumer Authority to a particular degree,
+g. the complainant does not have a genuine need to have the claim decided in relation to the opposing party, cf. the Dispute Act § 1-3 second paragraph.
+The Consumer Authority shall dismiss a complaint from mediation if a fee laid down in regulations under § 7 has not been paid.
+A decision on dismissal shall state the grounds. The decision shall be communicated to the parties within three weeks from when the Consumer Authority received the complaint or from the time when the Consumer Authority received the documentation necessary to be able to consider whether the case may be dismissed.
+The Consumer Authority's decision on dismissal may not be appealed.
+@@ 30 § 10
+# Exchange of information
+The Consumer Authority shall send the complaint, case documents, arguments, evidence and facts that the opposing party has presented, and any declarations and statements from experts, to the parties. The Consumer Authority shall recommend that the parties obtain expert statements to the extent this is considered necessary to clarify the case.
+The parties shall be kept informed of the progress of the case and be given the opportunity to comment on the factual and legal aspects of the case and the information presented by the opposing party. The Consumer Authority shall set reasonable time limits for the comments.
+The Consumer Authority shall ensure that the parties can exchange information about the case electronically or by post.
+@@ 31 § 11
+# The mediation
+As soon as the Consumer Authority has received necessary and relevant documents from both parties and the mediation can begin, the Consumer Authority shall inform the parties of this.
+The Consumer Authority shall inform the parties of the principles on which the case processing is based, and that the Consumer Authority mediates as a neutral body independent of the parties.
+The Consumer Authority shall, through written or oral guidance and advice, seek to find solutions that the parties can accept.
+The Consumer Authority may at any stage of the case processing put forward proposals for resolving the case. If a proposal for a solution is put forward, the parties shall be given a reasonable period for reflection to consider the result. Before the parties accept a proposed solution, the parties shall be informed
+a. that the possibility of bringing legal proceedings before the courts is not lost by using the Consumer Authority's offer of mediation,
+b. that the proposed solution may differ from a court decision,
+c. that they may choose whether they wish to follow the proposal,
+d. of the legal effect of accepting or following the proposal.
+If the parties do not reach agreement during the mediation, the Consumer Authority shall inform the parties in writing that the case is being closed, and of the right to have the complaint handled by the Consumer Complaints Board and the time limit for this, cf. § 13.
+The Ministry may in regulations issue further provisions on the Consumer Authority's mediation and the information that shall be given to the parties.
+@@ 32 § 12
+# Time limit for case processing, etc.
+The result of the mediation shall be made available to the parties within 90 days from when the parties were informed that the mediation could begin, cf. § 11 first paragraph. In particularly complex cases, the time limit may be extended. The parties shall be informed of the extension and of the new time limit.
+The parties shall be informed in writing or on a durable medium of the result of the mediation and the grounds. Durable medium means any device that enables the parties to store information in such a way that the information is accessible in unaltered form in the future.
+@@ 33 § 13
+# Complaints to the Consumer Complaints Board
+Each of the parties may bring the case before the Consumer Complaints Board. The complaint must be sent within one month from when the parties were notified by the Consumer Authority that the mediation has been concluded. The Consumer Complaints Board may grant reinstatement where the time limit has been exceeded.
+The complaint and relevant documents that have not been submitted previously shall be sent to the Consumer Authority. The Consumer Authority shall make arrangements so that the complaint and case documents can be sent both electronically and on paper. On request, the Authority shall give the complainant assistance in drawing up the complaint.
+The Ministry may in regulations issue provisions on requirements for the complaint.
+@@ 34 § 14
+# Dismissal by the Consumer Complaints Board
+The Consumer Complaints Board may dismiss a complaint if
+a. the complainant has not attempted to resolve the case directly with the opposing party,
+b. the complaint has been decided or is being handled by a court, by the Consumer Complaints Board or by a notified complaints body other than the Consumer Authority, cf. the Approval Act § 25 first paragraph,
+c. the complainant clearly cannot succeed in the light of the Consumer Complaints Board's previous practice,
+d. the value of the claim is below or above a limit laid down in regulations, cf. § 1 second paragraph,
+e. the complaint is unfounded or frivolous,
+f. the complaint raises questions of evidence that are not suitable for written proceedings,
+g. the complaint cannot be handled without the handling impairing the effectiveness of the Consumer Complaints Board to a particular degree,
+h. the time limit for complaining has been exceeded, cf. § 13 first paragraph second sentence.
+The Consumer Complaints Board shall dismiss a complaint if
+a. it does not fall within the scope of the Consumer Complaints Board under § 1,
+b. the complaint has not been handled by the Consumer Authority,
+c. any case processing fee laid down in regulations has not been paid, cf. § 7,
+d. the complainant does not have a genuine need to have the claim decided in relation to the opposing party, cf. the Dispute Act § 1-3 second paragraph,
+e. one of the parties does not have procedural capacity and does not have a legal representative, cf. the Dispute Act chapter 2,
+f. the opposing party cannot be sued before Norwegian courts.
+A decision on dismissal shall be made no later than three weeks from when the complaint and other case documents from the complainant were received by the Consumer Authority.
+@@ 35 § 15
+# Service of the complaint and preparation of cases for the Consumer Complaints Board
+The Consumer Authority serves the complaint on the opposing party, who shall be given the opportunity to comment on the complaint. The opposing party shall at the same time be given information on the effect of failure to reply.
+Service shall be effected by direct transmission, either electronically using a secure technical solution that provides proof that the document has been received by the right person, by ordinary letter enclosing an acknowledgement of receipt or by registered letter. The document shall nevertheless be regarded as served if it is shown to be probable that the opposing party has received the document, for example by confirmation by telephone, e-mail or the like, and there is no reason to doubt that the person concerned is the right person. Otherwise, the rules in the Courts of Justice Act chapter 9 apply.
+The Consumer Authority may ask the parties to present further documentation and expert statements. The parties shall be given the opportunity to comment on the factual and legal aspects of the case and information presented by the opposing party. The Consumer Authority shall set reasonable time limits for the comments. The Consumer Authority shall keep the parties informed of the progress of the case.
+The Ministry may in regulations issue further provisions on the Consumer Authority's preparation of cases for the Consumer Complaints Board.
+@@ 36 § 16
+# Case processing by the Consumer Complaints Board
+The Consumer Complaints Board shall handle the complaint on the basis of the parties' written presentation and the other written material that has been presented. The Consumer Complaints Board handles the cases in closed session, and the parties do not have a right to attend. If the Consumer Complaints Board finds that the case is not sufficiently clarified, the Board may ask the Consumer Authority to obtain further information from the parties, cf. § 15 third paragraph. The Consumer Complaints Board is bound by the parties' claims, prayers for relief and grounds for the relief sought.
+The Ministry may in regulations issue further provisions on the case processing of the Consumer Complaints Board.
+@@ 37 § 17
+# Decisions of the Consumer Complaints Board
+The decision of the Consumer Complaints Board shall be in writing or on a durable medium, cf. § 12 second paragraph second sentence. The decision shall state the grounds. The decision shall state whether it is unanimous. If the decision is not unanimous, the view of the minority and its grounds shall also be stated.
+The decision shall be served on the parties, who shall at the same time be informed of the effect of the decision, the right to bring the decision before the district court and where a writ of summons may be sent. § 15 second paragraph applies correspondingly.
+The decision may not be appealed. The Public Administration Act § 35 does not apply.
+A decision that is not brought before the district court under § 22 has the effect of a final and binding judgment, and may be enforced under the rules for judgments.
+If the case has previously been brought before the court, but stayed pursuant to § 23, a copy of the decision of the Consumer Complaints Board shall be sent to the court concerned.
+@@ 38 § 18
+# Decisions where the opposing party has not commented
+If the opposing party has not commented on the case within a reasonable time limit set by the Consumer Authority, cf. § 15 first paragraph, cf. third paragraph, and there is no reason to believe that the failure is due to valid absence, the Consumer Complaints Board may decide the case on the basis of the complainant's presentation of the case, unless this conflicts with generally known facts. Such a decision may be made only when the opposing party has by service been informed of the effect of not commenting, and may be challenged by a petition for reinstatement. Reinstatement may be granted only if the failure is due to valid absence. Otherwise, the rules on reinstatement in the Dispute Act § 16-6 first and second paragraphs, § 16-12 first paragraph first sentence and second paragraph and § 16-13 apply as far as appropriate.
+@@ 39 § 19
+# Costs of legal assistance
+The Consumer Complaints Board shall not impose on a party liability for the opposing party's costs of legal assistance.
+If any of the parties has submitted a prayer for relief or in another way put forward a claim that the Consumer Complaints Board finds clearly cannot succeed, the Board may nevertheless decide that the party shall wholly or partly bear the costs of legal assistance that the case has entailed for the opposing party.
+@@ 40 § 20
+# Reopening
+Final and binding decisions of the Consumer Complaints Board may be reopened on the petition of a party. The petition shall be sent to the Consumer Authority. Reopening may be petitioned for if
+a. there is a breach of impartiality requirements, cf. the Public Administration Act § 6,
+b. there are other procedural errors, and it cannot be ruled out that the error was decisive for the content of the decision,
+c. information on factual circumstances that was unknown when the case was decided indicates that the decision would very probably have been different.
+A petition for reopening may not be made
+a. on a ground that was rejected during the handling of the case,
+b. on a ground that the party ought to have invoked during the ordinary handling of the case, by legal proceedings before the district court or by a petition for reinstatement,
+c. if there is a reasonable preponderance of probability that a new handling of the case will not lead to a change of significance to the party.
+A refusal of a petition for reopening may be brought before the district court. Otherwise, the provisions on reopening in the Dispute Act §§ 31-6 to 31-9 apply as far as appropriate.
+@@ 41 § 21
+# Correction and supplementary decision
+The Consumer Complaints Board may correct a decision which, because of a clerical or arithmetical error, misunderstanding, oversight or other obvious error, has been given a wording that did not correspond to the Consumer Complaints Board's intention.
+If no decision has been made on something that should have been decided, the Consumer Complaints Board may give a supplementary decision if a petition for this is made within the time limit for bringing the case before the district court under § 22 first paragraph.
+Otherwise, the rules on correction and supplementary decisions in the Dispute Act §§ 19-8 and 19-9 apply.
+@@ 42 § 22
+# Court proceedings
+Decisions that determine the merits of the case may be reviewed by legal proceedings before the district court. The writ of summons must be sent within one month after the decision has been served on the parties. If a case before the courts has been stayed under § 23 second paragraph, a pleading with a petition for continuation must be submitted within the same time limit. The writ of summons or pleading may be sent to the Consumer Authority or directly to the district court, cf. the Dispute Act § 9-2 fourth paragraph.
+The time limit in the first paragraph does not run during court vacations, cf. the Courts of Justice Act § 140, and is calculated under the rules in the Courts of Justice Act chapter 8.
+The Consumer Complaints Board may grant reinstatement where the time limit in the first paragraph has been exceeded, under the rules in the Dispute Act §§ 16-12 to 16-14. A decision on reinstatement may be brought before the district court.
+@@ 43 § 23
+# Relationship to the ordinary courts
+As long as a case is being handled by the Consumer Authority or the Consumer Complaints Board, the parties to the case may not bring the case before the ordinary courts. The case is regarded as being handled from when the Consumer Authority received the complaint until the time limit for bringing the case before the Consumer Complaints Board has expired, cf. § 13 first paragraph, or until the Consumer Complaints Board has made a decision in the case.
+If a case has been brought before the ordinary courts, and a party wishes the case to be handled by the Consumer Authority or the Consumer Complaints Board, the court may stay the further proceedings on the petition of the party. The rules in the Dispute Act § 16-15, § 16-18 third and fourth paragraphs and § 16-19 apply correspondingly. In the court's decision on whether the case shall be stayed, weight shall be given to whether it is reasonable to stay the case pending the handling by the Consumer Authority and the Consumer Complaints Board, taking into account the time spent and the costs that will be incurred by the parties as a result of the stay.
+The case shall be resumed in the ordinary courts on the petition of one of the parties, at the earliest when the case is no longer being handled by the Consumer Authority and the Consumer Complaints Board, and at the latest within one month after the Board's decision has been served.
+@@ 44 § 24
+# Arbitration agreements
+An agreement that a case covered by this Act shall be decided by arbitration does not prevent the case from being brought before the Consumer Authority and the Consumer Complaints Board.
+@@ 45 § 25
+# Public information and website
+The Consumer Authority shall have a website with updated and easily accessible information on the Consumer Authority and the Consumer Complaints Board and the complaint handling in these bodies. On request, the same information shall be given on a durable medium, cf. § 12 second paragraph second sentence.
+The decisions of the Consumer Complaints Board shall be made available to the general public.
+The Consumer Authority shall prepare an annual report on the complaint handling in the Consumer Authority and the Consumer Complaints Board. The report shall be sent to the Ministry by 1 March each year. The Ministry may in regulations determine what information shall be given in the annual report and on the website.
+@@ 46 § 26
+# Commencement and transitional provisions
+The Act applies from the time decided by the King. From the same time, the Act of 17 February 2017 no. 7 on the Consumer Complaints Board is repealed.
+The Ministry may lay down transitional provisions.
+@@ 47 § 1
+# Purpose of the Act
+The purpose of the Act is to establish a temporary scheme for grants to employers who take their own laid-off employees back to work.
+@@ 48 § 2
+# Temporal scope
+(1) The grant scheme applies to the calendar months of July, August, October, November and December 2020 and to the period 15 March to 31 August 2021.
+(2) For 2020, employers may apply for grants for the individual employee either for
+a. July and August, or one of these months, or
+b. October, November and December, or one of these months.
+(3) For 2021, employers may apply for grants for the individual employee for the period 15 March to 31 August.
+@@ 49 § 3
+# Employers who may apply for grants
+The grant scheme applies to the following employers:
+a. Sole proprietorships and companies
+b. An institution or organisation covered by the Taxation Act § 2-32.
+@@ 50 § 4
+# Svalbard
+The Ministry may issue regulations on the application of the Act to Svalbard and may lay down special rules having regard to the local conditions.
+@@ 51 § 5
+# Conditions for grants
+(1) In order to be able to receive a grant for July and August 2020 or one of these months, the employee must have been wholly or partly laid off as at 28 May 2020. The employee may not be laid off again, be under notice of dismissal or be given notice of dismissal before 1 October 2020.
+(2) In order to be able to receive a grant for October, November and December 2020 or one of these months, the employee must have been wholly or partly laid off as at 31 August 2020. The employee may not be laid off again, be under notice of dismissal or be given notice of dismissal before 1 February 2021.
+(3) In order to be able to receive a grant under the first or second paragraph,
+a. the employee must return to work with the employer in at least the same percentage of full-time employment as before the layoff.
+b. the employee must have been at work with the employer throughout the period for which the grant is applied for.
+c. sole proprietorships and companies must have had a fall in turnover of more than 10 per cent.
+(4) In order to be able to receive a grant for all or parts of the period 15 March to 31 August 2021, the employee must have been wholly or partly laid off on 5 March 2021 and on one or more of the dates 15 November 2020, 1, 15 or 31 December 2020, or 15 January 2021. The support is calculated on the basis of how long the employee has been at work during the period. Sole proprietorships and companies must have had a fall in turnover of more than 15 per cent.
+(5) The applicant must carry on lawful activity.
+(6) The applicant must not be subject to bankruptcy proceedings.
+(7) The Ministry may issue regulations supplementing this section and lay down further conditions for grants. The Ministry may, among other things, issue rules that limit the employer's right to carry out new layoffs, dismissals or reductions in working hours in the period 28 May to 1 January 2021 and 5 March to 31 August 2021.
+@@ 52 § 6
+# Calculation of grants for 2020
+(1) Sole proprietorships and companies that have had a fall in turnover of at least 30 per cent shall be given a grant of NOK 15,000 per month per full-time employee who is taken back from layoff.
+(2) For sole proprietorships and companies that have had a fall in turnover of less than 30 per cent, the grant per month per full-time employee is calculated as NOK 75,000 multiplied by the percentage fall in turnover less 10 percentage points.
+(3) An institution or organisation that is covered by the Taxation Act § 2-32 and that does not carry on taxable activity shall be given a grant of NOK 10,000 per month per full-time employee who is taken back from layoff. A fall in turnover is not required.
+(4) An institution or organisation that is covered by the Taxation Act § 2-32 and that carries on taxable activity may choose whether the grant shall be calculated under the first and second paragraphs or under the third paragraph.
+(5) The amount of the grant is graduated according to the employee's percentage of full-time employment at the time of the layoff and the degree of layoff as at
+a. 28 May 2020 for grants for July and August or one of these months
+b. 31 August 2020 for grants for October, November and December or one of these months.
+(6) For apprentices, grants are calculated under the first to fifth paragraphs, but limited to a maximum of NOK 10,000.
+@@ 53 § 6A
+# Calculation of grants for 2021
+(1) Sole proprietorships and companies that have had a fall in turnover of at least 70 per cent shall be given a grant of NOK 25,000 per month per full-time employee who is taken back from layoff.
+(2) For sole proprietorships and companies with a fall in turnover of less than 70 per cent, the grant of NOK 25,000 per month per full-time employee who is taken back from layoff shall be reduced. The grant is reduced linearly down to NOK 10,000 for a fall in turnover of 15 per cent.
+(3) An institution or organisation that is covered by the Taxation Act § 2-32 and that does not carry on taxable activity shall be given a grant of NOK 15,000 per month per full-time employee who is taken back from layoff. A fall in turnover is not required.
+(4) An institution or organisation that is covered by the Taxation Act § 2-32 and that carries on taxable activity may choose whether the grant shall be calculated under the first and second paragraphs or under the third paragraph.
+(5) The amount of the grant is graduated according to
+a. the employee's percentage of full-time employment on 5 March
+b. the reduction in the degree of layoff
+c. how large a proportion of the period 15 March to 31 August 2021 the employee has been at work, limited to a maximum of 108 days.
+(6) For apprentices, grants are calculated under the first to fifth paragraphs, but limited to a maximum of NOK 15,000.
+(7) The Ministry may issue regulations supplementing §§ 6 and 6A, including on the calculation of turnover and fall in turnover. The Ministry may set upper limits for grants for parts or all of the period to which the grant scheme applies, for the individual undertaking and in total for a group. The Ministry may also issue further rules on reduction of the support in the event of part-time employment, reduction of working hours, taking of holiday, layoff and dismissal, and issue rules on reduction of the support in the event of disproportionately low payment to employees.
+@@ 54 § 7
+# General administrative rules
+(1) With the special rules given in §§ 8 to 18, the Tax Administration Act applies as far as appropriate to the processing of cases under this Act. The Public Administration Act does not apply to the processing of cases under this Act, with the exception of the Public Administration Act chapter VII on regulations.
+(2) The Ministry may issue regulations on administrative rules that shall apply to the processing of cases under this Act, including supplementing and derogating from the rules in the Tax Administration Act.
+@@ 55 § 10
+# Publication of information
+(1) The grant authority may make information on grants, including the basis of calculation and the amount of the grant, available on the Internet for general inspection. The information shall be given in searchable form as decided by the grant authority. The Freedom of Information Act does not apply to requests for access to such information.
+(2) The duty of confidentiality under the Tax Administration Act chapter 3 does not cover information that is published under the first paragraph.
+(3) The Ministry may in regulations issue further rules on the publication of information, including which information shall be made publicly available.
+@@ 56 § 12
+# Applicant's duty to provide information
+(1) A person who applies for a grant under this Act shall give correct and complete information. The applicant shall act with due care and in good faith, and shall notify the grant authority of any errors. Notification shall also be given of changes that may be of significance to the grant.
+(2) The Ministry may issue regulations on confirmation and documentation of information from the applicant and on the duty to provide information for a person who has received a grant. The provision in § 9 second paragraph applies correspondingly.
+@@ 57 § 14
+# Administrative sanctions
+(1) An administrative sanction shall be imposed on a grant recipient who with intent or through gross negligence gives the grant authority incorrect or incomplete information, or fails to give information that is compulsory, when the recipient understands or ought to understand that this may lead to unjustified financial advantages.
+(2) The time limit for imposing an administrative sanction is five years after the end of the period to which the decision on the grant applies.
+(3) An administrative sanction shall be calculated at 30 or 60 per cent of the grant that the grant recipient has received without entitlement.
+(4) The Tax Administration Act §§ 14-8 to 14-11 apply correspondingly as far as appropriate.
+(5) The Ministry may issue regulations on administrative sanctions.
+@@ 58 § 16
+# Claims authority, etc.
+(1) Claims for repayment of grants paid incorrectly and administrative sanctions shall be paid to and collected by the Collection Authority.
+(2) The Ministry may in regulations supplement and derogate from rules on the payment of grants under this Act, including on claims for repayment and collection of grants paid and administrative sanctions and on interest. The Ministry may also issue regulations on who is the claims authority.
+@@ 59 § 17
+# Due date for payment of grants
+Payment of grants shall be made as soon as possible and no later than three weeks after a decision on payment of the grant has been made.
+@@ 60 § 18
+# Repayment of grants paid incorrectly
+If a grant has been paid in contravention of the provisions of this Act, or regulations issued pursuant to this Act, the amount paid incorrectly shall be repaid. A claim for repayment of a grant is a basis for enforcement by execution lien.
+@@ 61 § 19
+# Due date for claims for repayment and administrative sanctions
+(1) Claims for repayment under § 18 fall due for payment three weeks after notification of the decision on repayment has been sent to the debtor.
+(2) Administrative sanctions imposed under § 14 fall due for payment three weeks after the time limit for appealing against the decision determining the claim has expired, or in the event of an appeal, three weeks after the appeal has been decided. If deferred implementation of a claim is granted under the Tax Administration Act § 14-10 second paragraph, the claim falls due for payment three weeks after the expiry of the time limit for legal proceedings, or in the event of legal proceedings, three weeks after a final court decision has been given.
+@@ 62 § 20
+# Late payment interest
+(1) For repayment claims and administrative sanctions that have not been paid by the due date under § 19, late payment interest shall be paid.
+(2) The interest rate corresponds to the interest rate applicable at any time laid down in regulations pursuant to the Act of 17 December 1976 no. 100 on interest on late payment, etc. (Late Payment Interest Act) § 3 first paragraph first sentence. The interest is calculated from the due date under § 19 until payment is made. The Late Payment Interest Act § 2 second paragraph applies correspondingly.
+@@ 63 § 21
+# Interest compensation for late payment of grants
+If a grant is paid later than the time limit laid down in § 17, interest compensation shall be paid from the due date until the payment is made. Otherwise, § 20 second paragraph applies correspondingly.
+@@ 64 § 1
+# Purpose of the Act
+(1) The purpose of the Act is to establish a temporary scheme for grants to undertakings with additional costs resulting from entry quarantine in connection with covid-19.
+@@ 65 § 2
+# Scope
+(1) The Act applies on Norwegian territory, including on Svalbard. The Ministry shall in regulations lay down special conditions for undertakings on Svalbard to come under the scheme.
+(2) The grant scheme applies to the period from 1 November 2020 to 28 February 2021. The Ministry may in regulations extend the duration of the scheme.
+@@ 66 § 3
+# Administration of the scheme and relationship to the Public Administration Act
+(1) The Public Administration Act applies to the processing of cases under the Act.
+(2) The Brønnøysund Register Centre is the grant authority, and the Ministry is the appeals body.
+(3) The Ministry may issue regulations on the processing of cases under the Act, including supplementing and derogating from the provisions of the Public Administration Act.
+@@ 67 § 5
+# Conditions for grants
+(1) Undertakings that fulfil the following conditions may receive grants:
+a. The undertaking must be registered in the Register of Business Enterprises pursuant to the Business Enterprises Register Act § 2-1, and sole proprietorships registered in the Central Coordinating Register for Legal Entities.
+b. The undertaking must be liable to tax to Norway, cf. the Taxation Act § 2-2 first paragraph, or the participants in the undertaking must be liable to tax to Norway for the company's income, cf. the Taxation Act § 2-2 third paragraph. The scheme also covers cases where the undertaking or the owner of the undertaking is taxed in Norway for activity here under the Taxation Act § 2-3 first paragraph letter b.
+c. The undertaking has employees. This condition does not apply to sole proprietorships and general partnerships where the undertaking's income is the main income of the proprietor or at least one of the participants.
+d. The undertaking must fulfil the following conditions in, or pursuant to, the Infection Control Act:
+i. The undertaking has, during the period for which the grant is applied for, had employees or contractors who were subject to a requirement for entry quarantine.
+ii. The employee or contractor as mentioned in letter d i) did not complete the quarantine stay at a quarantine hotel.
+iii. The undertaking, as employer or client, was responsible for the completion of the quarantine stay at a suitable place of stay.
+e. The undertaking has, during the period for which the grant is applied for, had additional costs linked to requirements for entry quarantine in, or pursuant to, the Infection Control Act.
+f. The undertaking carries on lawful activity.
+g. The undertaking is not subject to bankruptcy proceedings, and it has not been decided to wind it up or to dissolve it compulsorily under the rules in chapter 16 of the Limited Liability Companies Act or the Public Limited Liability Companies Act.
+(2) The Ministry shall issue regulations supplementing this section and lay down further conditions for grants, including requirements for entry quarantine in, or pursuant to, the Infection Control Act, requirements for the completion of the quarantine stay, and the definition and calculation of additional costs of entry quarantine in, or pursuant to, the Infection Control Act.
+@@ 68 § 6
+# Amount of the grant
+(1) Grants are calculated according to the number of employees or contractors in entry quarantine who are covered by § 5 (1) letter d. The grant may not exceed the undertaking's additional costs linked to requirements for entry quarantine under the Infection Control Act or regulations issued pursuant to the Infection Control Act.
+(2) Grants are given at a fixed daily rate per employee or contractor, but are reduced in line with the undertaking's additional costs.
+(3) The Ministry shall issue regulations supplementing and implementing this section, including rules on the calculation of the grant, which costs are covered, and the calculation of additional costs.
+@@ 69 § 7
+# Obtaining information
+(1) The grant authority may order public authorities and private legal persons, notwithstanding a duty of confidentiality, to give information that is necessary for the determination of grants under this Act and the control of this.
+(2) The Ministry may issue regulations on obtaining information under the first paragraph, including on from whom the grant authority may obtain information, the format for transfer and what information may be obtained.
+@@ 70 § 12
+# Commencement of the Act and transitional provisions
+(1) The Act enters into force immediately.
+(2) The Ministry may issue regulations on transitional provisions.
+@@ 71 § 1
+# Purpose
+The purpose of the Act is to facilitate the rental of small electric vehicles on public land contributing to accessible and safe public spaces, efficient administration, climate-friendly solutions and a good environment and local environment.
+@@ 72 § 2
+# Scope
+This Act applies to the rental of small electric vehicles. What is regulated for small electric vehicles applies correspondingly to bicycles with an auxiliary motor (electric bicycles). The Ministry may in regulations issue further provisions on what shall be regarded as small electric vehicles and bicycles with an auxiliary motor (electric bicycles).
+@@ 73 § 3
+# Regulations on the rental of small electric vehicles on public land
+The municipality may issue regulations on the use of public land for the rental of small electric vehicles. The regulations may, among other things, contain provisions on:
+1. places or zones on public land for the deployment or parking of small electric vehicles
+2. areas on public land where restrictions on use are introduced, such as speed limits and prohibitions on use
+3. periods of time when rental may take place
+4. small electric vehicles having to meet further specified standards such as requirements for battery life and environmentally sound battery types
+5. small electric vehicles being equipped with technology that can ensure compliance with requirements laid down in nos. 1-3, for example geofencing, etc.
+6. making data available, such as the disclosure of anonymous information on the use of small electric vehicles.
+@@ 74 § 4
+# Permit scheme for the rental of small electric vehicles on public land
+The municipality may issue regulations providing that the rental of small electric vehicles on public land may be carried out only with a permit from the municipality.
+The regulations may have provisions on the duration of the permit, the maximum number of vehicles that may be placed on public land for rental, on the maximum number of rental operators that shall be granted a permit, and other conditions for the permit.
+The regulations may lay down case processing rules for the permit scheme. In the event of repeated or serious contraventions of the municipality's regulations or conditions set in the permit, the municipality may withdraw the permit.
+The regulations may lay down further provisions on this.
+@@ 75 § 5
+# Fees
+The municipality may issue regulations on fees to cover the municipality's expenses in connection with the administration of and facilitation for, as well as expenses for supervision and control of, rental activities regulated in this Act.
+@@ 76 § 6
+# Removal and impoundment
+Small electric vehicles that have been deployed for rental or parked in contravention of regulations issued pursuant to § 3, or in contravention of a permit under § 4, may if necessary be removed and impounded by the municipality. In municipalities that have a permit scheme under § 4, small electric vehicles that have been deployed or parked without the rental operator having a permit under § 4 may be removed or impounded by the municipality. Small electric vehicles that have been impounded are at the rental operator's expense and risk. They may be returned when the rental operator has paid the expenses that the municipality has incurred in connection with the removal and impoundment. The Road Traffic Act § 37 fifth and sixth paragraphs apply correspondingly to the sale of vehicles impounded under this section.

@@ -1,0 +1,280 @@
+@@ 0 heading
+Chapter 1 Purpose of the Act and definitions
+@@ 1 heading
+Chapter 2 Material and territorial scope
+@@ 2 heading
+Chapter 3 Firearms, weapon parts and ammunition
+@@ 3 heading
+Chapter 4 Grounds for being able to acquire and possess firearms, weapon parts and ammunition
+@@ 4 heading
+Chapter 5 Who may acquire and possess firearms, weapon parts and ammunition
+@@ 5 heading
+Chapter 6 Lending, storage, transport and import and export of firearms, weapon parts and ammunition
+@@ 6 heading
+Chapter 7 Business activity, manufacture, marking, deactivation and approval of shooting organisations, weapon collectors' organisations and shooting ranges
+@@ 7 heading
+Chapter 8 Control of licences granted
+@@ 8 heading
+Chapter 9 Administration, fees and penalties
+@@ 9 § 1
+# Purpose
+The purpose of the Act is to safeguard society against undesirable incidents involving weapons and to promote the safe use of weapons.
+@@ 10 § 2
+# Definitions
+In this Act, the following terms mean:
+1. Weapon: an implement or device that is made for use in combat or hunting, or that is made to resemble such items.
+2. Firearm: a weapon or other device that can fire, or in another manner emit, projectiles, gas, signal lights, radiation, rockets, fire or the like, and weapons that can fire ammunition without a projectile. Firearms that have been deactivated under § 27, and items that can easily be converted to fire or in another manner emit projectiles or substances as mentioned in the first sentence, are also regarded as firearms.
+3. Weapon parts: items that are made for or specially adapted for use in firearms.
+4. Ammunition:
+a. cartridges or other items that are made to be fired in firearms,
+b. propellants, primers and projectiles for items mentioned in letter a,
+c. hand grenades, bombs, rockets, mines or similar items that are made to detonate, deflagrate or emit light, gas, poison, smoke or the like.
+@@ 11 § 3
+# Material scope
+The Act applies to weapons, firearms, weapon parts and ammunition.
+The Act nevertheless does not apply to weapons, firearms, weapon parts or ammunition that are intended for or used in the activities of the Armed Forces or the police.
+@@ 12 § 4
+# Territorial scope
+The Act applies to Norway.
+The Act applies to Svalbard, Jan Mayen and in the Norwegian dependencies, cf. Act of 27 February 1930 no. 3 on Bouvet Island, Peter I Island and Queen Maud Land etc., with the limitations that the King lays down as a consequence of local conditions.
+@@ 13 § 5
+# Licences etc. for firearms
+Any person who wishes to acquire or possess a firearm must have a licence from the police. Any person who wishes to dispose of a firearm must ensure that the person acquiring the firearm has a licence from the police to be able to acquire the item.
+Except in the cases mentioned in §§ 10, 12 or 13, the police may not grant a licence to acquire, possess, manufacture, import or trade in the following firearms:
+1. fully automatic firearms,
+2. firearms that are disguised as another item,
+3. semi-automatic rifles that were originally designed for fully automatic operation or for the military or the police,
+4. firearms that are ordinarily used as weapons of war,
+5. firearms other than those mentioned in numbers 1 to 4 that lack a lawful use or that have particularly dangerous properties.
+The King issues regulations on which firearms are not permitted under the second paragraph no. 5, exceptions from the licence requirement under the first paragraph and a duty of registration for firearms that are excepted from the licence requirement.
+@@ 14 § 6
+# Licences etc. for weapon parts
+Any person who wishes to acquire or possess weapon parts as laid down pursuant to the third paragraph must have a licence from the police. Any person who wishes to dispose of weapon parts subject to a licence must ensure that the person acquiring the item has a licence from the police to be able to acquire the item. The police may only grant a licence for acquisition under the first sentence when the person concerned has a licence to possess a firearm in which the weapon part can be used.
+Except in the cases mentioned in §§ 10, 12 or 13, the police may not grant a licence to acquire, possess, manufacture, import or trade in further specified weapon parts that lack a lawful use or that give firearms particularly dangerous properties.
+The King issues regulations on which weapon parts are subject to a licence under the first paragraph, a duty of registration for weapon parts that are not subject to a licence, and which weapon parts are not permitted under the second paragraph.
+@@ 15 § 7
+# Licences etc. for ammunition
+Any person who wishes to acquire or possess ammunition must either have a licence to possess and use a firearm that the ammunition fits, or have a special licence from the police. A special licence to acquire ammunition under the first sentence shall, except in the cases mentioned in § 13, be limited to a further specified quantity and may not be granted for a longer period than three months, unless otherwise laid down in regulations.
+Any person who wishes to dispose of or hand over ammunition must ensure that the acquirer either has a licence to possess and use a firearm that the ammunition fits, or has a special licence for acquisition from the police. The first sentence does not apply to handing over for use pursuant to § 18 fourth paragraph. Ammunition may only be disposed of or handed over in quantities that are in reasonable proportion to the purpose that justifies the acquisition.
+Except in the cases mentioned in §§ 10 or 13, the police may not grant a licence to acquire, possess, manufacture, import or trade in the following types of ammunition:
+1. armour-piercing, incendiary and explosive ammunition,
+2. ammunition for centre-fire pistols or revolvers that has projectiles with an expanding effect, with the exception of ammunition used for sport shooting,
+3. types of ammunition other than those mentioned in nos. 1 and 2, when the ammunition either lacks a lawful use or gives firearms particularly dangerous properties.
+@@ 16 § 8
+# Weapons that are not firearms
+Except in the cases mentioned in § 10, it is not permitted to acquire, possess, import, manufacture or trade in further specified weapons that are not regarded as firearms and that have a great potential for harm or that lack a lawful use.
+@@ 17 § 9
+# Conversion of firearms
+Any person who has firearms subject to a licence may not make material alterations to the firearm except with a licence from the police.
+@@ 18 § 10
+# Exemption in special cases
+The police may grant a licence to acquire, possess, import, manufacture or trade in items mentioned in or pursuant to § 5 second and third paragraphs, § 6 second and third paragraphs, § 7 third paragraph or § 8 when there is a special need and when considerations of public security do not weigh against it.
+@@ 19 § 11
+# Acquisition of firearms, weapon parts and ammunition for hunting
+Persons who are entered in the Register of Hunters may be granted a licence to acquire and possess up to eight complete firearms that are subject to a licence under § 5, and weapon parts and ammunition subject to a licence under §§ 6 and 7, for hunting. Persons who can document a special need may nevertheless be granted a licence to acquire and possess more than eight firearms.
+The police may grant a licence under the first paragraph to acquire and possess single-shot or manually reloaded rifles and shotguns and semi-automatic shotguns that are permitted in or pursuant to § 5 second and third paragraphs. The police may also grant a licence under the first paragraph for the acquisition of semi-automatic rifles that satisfy the requirements for construction and design laid down pursuant to the fourth paragraph. The firearms mentioned in the first and second sentences shall in addition satisfy the requirements for hunting weapons laid down in or pursuant to the Wildlife Resources Act § 24.
+The police may in special cases grant exemption from the requirement of entry in the Register of Hunters and the requirement as to type of weapon under the second paragraph third sentence.
+The King issues regulations on the approval of semi-automatic rifles for hunting.
+@@ 20 § 12
+# Acquisition of firearms, weapon parts and ammunition for sport shooting
+Persons who are members of an approved shooting organisation, and who satisfy the requirements for activity and training laid down pursuant to the fourth paragraph no. 1, may be granted a licence to acquire and possess firearms, weapon parts and ammunition subject to a licence under §§ 5, 6 and 7 for sport shooting. The licence applies only to firearms and weapon parts that can be used in the shooting organisation's approved shooting programmes, and in the number laid down pursuant to the fourth paragraph no. 2.
+The police may grant a licence under the first paragraph to acquire and possess single-shot or manually reloaded rifles or shotguns, semi-automatic shotguns, pistols and revolvers that are permitted in or pursuant to § 5 second and third paragraphs. The police may also grant a licence for the acquisition of semi-automatic rifles that satisfy the requirements for construction and design laid down pursuant to the fourth paragraph no. 4.
+A licence under the second paragraph may, on conditions laid down pursuant to the fourth paragraph no. 1, also cover semi-automatic rifles as mentioned in § 5 second paragraph no. 3 and further specified weapon parts that are prohibited pursuant to § 6 third paragraph.
+The King issues regulations on:
+1. requirements for activity and training for the acquisition of firearms, weapon parts and ammunition subject to a licence under §§ 5, 6 and 7, including special requirements for the acquisition of firearms and weapon parts under the third paragraph,
+2. the number of firearms subject to a licence that may be acquired for sport shooting,
+3. which weapon parts may be acquired pursuant to the third paragraph,
+4. approval of semi-automatic rifles for sport shooting, including approval of semi-automatic rifles as mentioned in § 5 second paragraph no. 3.
+@@ 21 § 13
+# Acquisition of firearms, weapon parts and ammunition for collection
+Persons who are members of an approved weapon collectors' organisation, and who satisfy the requirements for weapons proficiency laid down pursuant to the fifth paragraph no. 2, may be granted a licence to acquire and possess firearms, weapon parts and ammunition subject to a licence under §§ 5, 6 and 7 for collection. A licence as mentioned in the first sentence shall be limited in subject matter to one or more fields of collection justified by weapons history.
+The police may only grant a licence to acquire and possess firearms that are mentioned in § 5 second paragraph, or that are prohibited pursuant to § 5 third paragraph, and weapon parts that are prohibited pursuant to § 6 third paragraph, when the firearm or the weapon part either is particularly rare, or when the item documents matters of particular historical significance.
+The police may, in accordance with regulations laid down pursuant to the fifth paragraph no. 4, grant a licence to acquire and possess ammunition as mentioned in § 7 third paragraph or pursuant to § 41 no. 6.
+Any person who has acquired items subject to a licence as mentioned in §§ 5, 6 or 7 under the rules in this section may not use the items for purposes other than collection.
+The King issues regulations on:
+1. conditions for regarding fields of collection as justified by weapons history,
+2. requirements for weapons proficiency for acquisition for collection,
+3. the number of firearms or weapon parts subject to a licence under §§ 5 and 6 that may be acquired for collection,
+4. acquisition of ammunition subject to a licence for collection, including ammunition as mentioned in § 7 third paragraph,
+5. test and demonstration shooting with firearms subject to a licence that have been acquired for collection.
+@@ 22 § 14
+# Acquisition of firearms, weapon parts and ammunition for other purposes
+Persons who can document a need or other reasonable ground for acquiring and possessing firearms, weapon parts and ammunition subject to a licence under §§ 5, 6 and 7 for purposes other than those mentioned in §§ 11 to 13 may be granted a licence to acquire and possess such items. A need or other reasonable ground as mentioned in the first sentence may for example be sentimental value, museum purposes or business activity.
+@@ 23 § 15
+# Age requirements
+The age limit for being able to acquire and possess firearms, weapon parts or ammunition is 18 years. For being able to acquire and possess pistols and revolvers that require a licence under § 5 first paragraph, or weapon parts for pistols or revolvers that are subject to a licence pursuant to § 6 third paragraph, the age limit is nevertheless 21 years.
+The police may grant persons who have reached the age of 16 years exemption from the age requirement for shotguns and rifles when the guardian consents to the acquisition, and when the firearm or the weapon part can be stored by the guardian or another person who satisfies the requirements as to age, good conduct and personal qualities under the first paragraph and § 16. The police may nevertheless not grant persons under 18 years of age a licence to purchase firearms.
+The police may grant persons over 18 years of age exemption from the age requirement for being able to acquire and possess pistols, revolvers and weapon parts for such weapons. A decision on exemption under the first sentence shall be limited in time to up to one year.
+@@ 24 § 16
+# Requirements as to good conduct and personal qualities
+The police may only grant a licence to acquire and possess firearms, weapon parts and ammunition subject to a licence under §§ 5, 6 or 7 to persons who satisfy requirements as to good conduct and sobriety, and who are not unsuitable for other reasons. Unsuitable under the first sentence means health conditions, association with criminal circles or other circumstances that affect the ability to use the item, or the confidence that the person concerned will use the item, in accordance with the conditions or assumptions for the licence.
+The police may, in accordance with regulations laid down pursuant to the third paragraph, decide that persons who cannot document the requirement of good conduct under the first paragraph must satisfy requirements as to period of residence before a licence may be granted to acquire and possess items subject to a licence under §§ 5, 6 or 7.
+The King issues regulations on the requirement of good conduct under the first paragraph and the requirement as to period of residence under the Police Databases Act § 36 second paragraph.
+@@ 25 § 17
+# Requirements for legal persons
+The police may only grant a licence to acquire and possess firearms, weapon parts and ammunition subject to a licence under §§ 5, 6 or 7 to legal persons that satisfy requirements as to good conduct. The natural persons in the organisation who are responsible for issuing, using and storing the items on behalf of the organisation must in addition satisfy the requirements as to age, good conduct and personal qualities under § § 15 and 16.
+@@ 26 § 18
+# Loan or handing over of firearms, weapon parts and ammunition
+Any person who has a licence to possess firearms and weapon parts subject to a licence under §§ 5 or 6 may borrow a corresponding item. The lender must ensure that the borrower has a licence before lending it out, and shall provide a written statement concerning the loan.
+Any person who does not have a licence under the first paragraph must have a licence from the police to be able to borrow firearms or weapon parts subject to a licence. Chapters 4 and 5 of this Act apply correspondingly to licences for the loan of firearms or weapon parts.
+Any person who has firearms, weapon parts and ammunition that are exempt from the licence requirement under §§ 5, 6 or 7 may not lend or hand over the item to persons under 18 years of age, unless the person concerned has a special licence under § 15 second paragraph. This also applies to items that are subject to a special age limit pursuant to § 41 no. 14.
+The first, second and third paragraphs do not apply to the brief handing over of firearms, weapon parts or ammunition under the proper supervision of the owner or licence holder or of someone acting on behalf of the owner or licence holder. Firearms, weapon parts or ammunition may nevertheless not be handed over to persons who either have had their licence revoked under § 31 first paragraph first sentence, who have been prohibited from acquiring or possessing firearms, weapon parts or ammunition under § 31 second paragraph, or when there is otherwise reason to believe that the person concerned does not satisfy the conditions under § 16.
+@@ 27 § 19
+# Requirements for storage of firearms, weapon parts and ammunition
+Any person who stores a firearm shall ensure that it is emptied of ammunition.
+Any person who has firearms, weapon parts or ammunition subject to a licence under §§ 5, 6 or 7 shall store these in his or her permanent residence, unless an exception has been made under the fourth paragraph no. 7.
+Firearms subject to a licence, or further specified parts of the firearm, shall be stored locked in an approved security cabinet or in an approved weapons room. Ammunition shall be stored locked away.
+The King issues regulations on:
+1. which weapon parts may be stored locked away instead of complete firearms,
+2. requirements for the storage of ammunition,
+3. requirements for the approval of security cabinets or weapons rooms,
+4. special storage requirements for persons who have a licence to possess a further specified number of firearms subject to a licence,
+5. special requirements for the storage of firearms, weapon parts or ammunition for persons who carry on business activity under § 23,
+6. special requirements for the storage of firearms, weapon parts or ammunition for legal persons other than those carrying on business under § 23,
+7. storage of firearms, weapon parts and ammunition subject to a licence under §§ 5, 6 or 7 in a place other than a permanent residence.
+@@ 28 § 20
+# Requirements for temporary storage, transport and dispatch of firearms, weapon parts and ammunition
+Any person who has, uses, temporarily stores or transports firearms, weapon parts or ammunition subject to a licence under §§ 5, 6 or 7 shall carry documentation of lawful access to the items and shall present the documentation at the request of the police.
+Any person who temporarily stores or transports firearms, weapon parts or ammunition as mentioned in the first paragraph shall ensure that the items are properly secured against unauthorised persons obtaining them. During transport or temporary storage the items shall be packed so that they are not visible or easily accessible. Firearms and ammunition as mentioned in the first paragraph shall be kept separate during transport and temporary storage, unless the firearms and ammunition are stored in a security cabinet or weapons room under § 19.
+@@ 29 § 21
+# Import of firearms, weapon parts and ammunition
+Any person who is to bring firearms, weapon parts or ammunition subject to a licence under §§ 5, 6 or 7 into or through Norwegian customs territory must have a licence from the police. The first sentence also applies to items that have been deactivated in accordance with the rules under § 27. The police may grant a licence under the first sentence when the applicant can document that the import satisfies the conditions laid down pursuant to the second paragraph.
+The King issues regulations on:
+1. conditions for the import of firearms, weapon parts or ammunition pursuant to a licence under § 23,
+2. conditions for the import of firearms, weapon parts or ammunition for personal use,
+3. temporary import of firearms, weapon parts or ammunition.
+@@ 30 § 22
+# Export of firearms, weapon parts and ammunition
+Any person who, pursuant to a licence under § 23, is to take firearms, weapon parts or ammunition subject to a licence under §§ 5, 6 or 7 out of Norwegian customs territory must have a licence from the Ministry of Foreign Affairs. The first sentence also applies to firearms, weapon parts and ammunition that have been deactivated in accordance with the rules under § 27. The Ministry of Foreign Affairs may grant a licence under the first sentence when the applicant can document that the export satisfies the conditions laid down in an Act or in regulations issued pursuant to an Act.
+Any person who is to export items subject to a licence under §§ 5, 6 or 7 in the capacity of a private person must have a licence from the police. The first sentence also applies to items that have been deactivated in accordance with the rules under § 27. The police may grant a licence under the first sentence to persons who can document that the export satisfies the conditions laid down pursuant to the third paragraph.
+The King issues regulations on conditions for export under the second paragraph and temporary export of firearms, weapon parts or ammunition.
+@@ 31 § 23
+# Business activity involving firearms, weapon parts and ammunition
+Any person who is to carry on business activity involving firearms, weapon parts or ammunition must have a licence from the police. Business activity under the first sentence means, among other things, trade, manufacture for sale, repair or conversion, hiring out or brokering.
+A licence under the first paragraph may only be granted to persons who satisfy the requirements as to personal qualities under § 16 and the requirements as to age and professional knowledge laid down pursuant to the fourth paragraph.
+If the application for a licence under the first paragraph concerns a legal person, the undertaking must satisfy the requirements as to good conduct under § 17. The general manager of the organisation, and others who are responsible for the day-to-day operations, must in addition satisfy the requirements as to personal qualities under § 16 and the requirements as to age and professional knowledge laid down pursuant to the fourth paragraph.
+The King issues regulations on:
+1. requirements as to age and professional knowledge for being able to be granted a licence under the first paragraph,
+2. requirements as to opening hours, business premises, fittings, equipment, documentation, registration and reporting of operations pursuant to a licence under the first paragraph.
+@@ 32 § 24
+# Transfer of a licence to carry on business activity involving firearms, weapon parts and ammunition to the estate of a deceased person or a bankruptcy estate
+If the person who has a licence to carry on business activity under § 23 dies or becomes bankrupt, the estate of the deceased, the successors in title or the bankruptcy estate may carry on the business pursuant to the licence for up to one year.
+Any person who wishes to carry on operations pursuant to the first paragraph must send notification of the continued operations and the names of the general manager and others who are responsible for the day-to-day operations to the authority that granted the licence.
+Operations pursuant to the first paragraph may only take place when the general manager and others who are responsible for the day-to-day operations satisfy the conditions under § 23 second paragraph.
+@@ 33 § 25
+# Manufacture of firearms, weapon parts and ammunition for personal use
+Any person who wishes to manufacture firearms, weapon parts or ammunition that are subject to a licence under §§ 5, 6 or 7 for personal use must have a licence from the police.
+The police may grant a licence under the first paragraph to persons who satisfy the conditions for acquisition under chapters 4 and 5.
+Persons who have a licence to possess and use firearms may nevertheless, for personal use, manufacture ammunition for these firearms without a special licence from the police.
+@@ 34 § 26
+# Marking of firearms, weapon parts and ammunition
+Any person who manufactures, permanently imports or trades in firearms or weapon parts that are subject to a licence or registration under §§ 5 or 6 shall ensure that the items have a unique mark.
+Any person who manufactures, permanently imports or trades in ammunition that is subject to a licence under § 7 shall ensure that the ammunition satisfies the marking requirements laid down pursuant to this Act. The first sentence does not apply to the manufacture of ammunition for personal use.
+The King issues rules on exceptions from the marking of firearms under the first paragraph in order to avoid marking destroying the cultural or historical value of the firearm.
+@@ 35 § 27
+# Deactivation and destruction of firearms, weapon parts and ammunition
+Any person who has a licence to carry on conversion, repair or manufacture of firearms may also deactivate firearms. Deactivation of firearms shall take place in accordance with rules laid down in regulations pursuant to this Act.
+Firearms, weapon parts and ammunition may be destroyed by handing over the items to the police.
+@@ 36 § 28
+# Approval of shooting organisations, weapon collectors' organisations and technical programmes
+Shooting organisations or weapon collectors' organisations must be approved by the police in order for documented membership to be able to provide grounds for a licence for the acquisition of firearms, weapon parts and ammunition under § 12.
+The police may approve shooting organisations and weapon collectors' organisations when they:
+1. have a purpose that has a substantive connection with the shooting activity,
+2. organise regular shooting or collecting activities, and
+3. have a permanent organisational structure, including a central register of members.
+The police may, on application from approved shooting organisations, approve the technical programmes of the shooting federations in accordance with the requirements laid down pursuant to this Act.
+@@ 37 § 29
+# Approval of shooting ranges
+Organised shooting may only take place at a shooting range or other area that has been approved by the police.
+The King issues regulations on safety and environmental requirements for shooting ranges and firing areas.
+@@ 38 § 30
+# Control by the police
+The police shall check that those who have a licence under this Act continue to satisfy the requirements as to personal qualities laid down in or pursuant to §§ 16 or 17.
+The police may check whether other conditions or assumptions for a licence under this Act are satisfied. As part of this control, the police may require to be given copies of membership lists from approved shooting organisations and weapon collectors' organisations.
+The police shall take charge of firearms, weapon parts and ammunition that are subject to a licence under §§ 5, 6 or 7 when the person concerned cannot document lawful access and when it does not appear clear from the circumstances that the person concerned nevertheless has a licence to possess the item.
+The police may take charge of weapons, firearms, weapon parts or ammunition that are not subject to a licence when the person who has, stores or transports the item does not satisfy the age requirement under § 15 and is not under the proper supervision of a person of full age and legal capacity. Items that are taken charge of under the first sentence shall on request be handed over to the owner, or to the guardian when the owner is under 18 years of age. The police may destroy items whose return has not been demanded within 12 months.
+In order to check whether the requirements for storage under § 19 second paragraph are satisfied, the police may demand access to the holder's private home in accordance with the conditions laid down pursuant to § 41 no. 28.
+@@ 39 § 31
+# Revocation of a licence to possess firearms, weapon parts and ammunition
+The police shall revoke a licence to possess firearms, weapon parts and ammunition subject to a licence under §§ 5, 6 and 7 when the person concerned no longer satisfies the conditions in or pursuant to §§ 16 or 17. The police may also revoke a licence to possess items mentioned in the first sentence when the person concerned no longer has a need for or other reasonable ground for possessing the item subject to a licence.
+On the conditions that follow from the first paragraph first sentence, the police may make a decision that the person concerned may not acquire or possess firearms that are excepted from the licence requirement under § 5 third paragraph, or weapon parts and ammunition for such firearms.
+When the police have made a decision under the first or second paragraph, the person to whom the decision applies shall hand over the items to the police in accordance with an order from the police. The police may also order that persons who have received advance notice of revocation of a weapons licence shall temporarily hand over firearms, weapon parts and ammunition to the police.
+When the police have a reasonable suspicion of a breach of the conditions in or pursuant to § 16, and there is reason to believe that the weapon may be misused, the police may order that the person concerned shall hand over firearms, weapon parts or ammunition to the police for up to two weeks before advance notice has been sent.
+Any person whose licence has been withdrawn under the first or second paragraph shall dispose of the items within 12 months from the time at which the licence was withdrawn. The police may destroy items that have not been disposed of within this time without any obligations to the owner. The police shall hand over items that belong to persons other than the person whose licence has been withdrawn to the owner.
+@@ 40 § 32
+# Revocation of a licence to carry on business activity involving firearms, weapon parts and ammunition
+The police shall revoke a licence to carry on business activity under § 23 first paragraph when the person who has the licence, or the person responsible for the operations, no longer satisfies the conditions laid down in or pursuant to § 23 second and third paragraphs. The police may also revoke a licence to carry on business activity under § 23 first paragraph when the person who has the licence does not satisfy other requirements for the licence laid down in this Act or in regulations issued pursuant to this Act.
+The rules in § 31 second to fifth paragraphs apply correspondingly to the revocation of a licence to carry on business activity.
+@@ 41 § 33
+# Revocation of approval as a shooting organisation or weapon collectors' organisation
+The police may revoke approval as a shooting organisation or weapon collectors' organisation when the organisation no longer satisfies the conditions and requirements laid down pursuant to this Act.
+@@ 42 § 34
+# Bankruptcy estates
+If the trustee in bankruptcy finds firearms, weapon parts or ammunition that are subject to a licence or registration under §§ 5, 6 or 7, the trustee shall notify the police without undue delay. The trustee may, with the consent of the police, temporarily store items mentioned in the first sentence until the administration of the estate has been completed.
+The rules on storage in or pursuant to § 19 apply correspondingly to storage in connection with the administration of a bankruptcy estate.
+@@ 43 § 35
+# Estates of deceased persons
+If a person who has firearms, weapon parts or ammunition that are subject to a licence or registration under §§ 5, 6 or 7 dies, the heirs may, with the consent of the police, temporarily store the items until the administration of the estate has been completed. The rules on storage laid down in or pursuant to § 19 apply correspondingly to storage in connection with the administration of the estate of a deceased person.
+@@ 44 § 36
+# Weapons register
+The police shall keep a central weapons register of firearms, weapon parts and ammunition that are subject to a licence under §§ 5, 6 or 7, and of persons who have a licence or approvals under this Act. The register shall also contain information on firearms and weapon parts that are subject to registration under § 5 third paragraph or § 6 third paragraph, and on persons who acquire or possess such items.
+The purpose of the register is to process information in order to check that the rules in the Weapons Act and regulations are complied with and to ensure proper administration of weapons.
+All information from the central weapons register may be exempted from public access when there is reason to believe that the information could be used for criminal acts.
+@@ 45 § 37
+# Fees and expenses
+To cover the expenses of the administration of weapons, the police may demand a fee on application for a licence or approvals granted in or pursuant to this Act. The fee may also cover necessary expenses for expert assistance when the processing of the case requires special professional competence.
+@@ 46 § 38
+# Relationship to the Public Administration Act and use of automated decisions
+The Public Administration Act applies to cases under this Act with the special rules laid down in this section or in regulations pursuant to § 41 no. 32. The police may require persons to attend an interview in order to assess whether the conditions under § 16 are satisfied. The right to appeal, to be given grounds and to access as a party under the Public Administration Act does not apply to cases concerning a licence for temporary import for hunting purposes.
+The police may make decisions in cases under this Act that are based solely on automated processing of personal data, including special categories of personal data as mentioned in the General Data Protection Regulation articles 9 and 10. The processing must ensure proper case processing and be consistent with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.
+@@ 47 § 39
+# Penalties
+Intentional or negligent breach of provisions laid down in or pursuant to §§ 5, 6, 7, 8, 9, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29, 34 or 35 is punished by fines or imprisonment for up to three months if the matter does not come under a stricter penal provision.
+@@ 48 § 40
+# Time-limited weapons amnesty
+The King may decide that there shall be no prosecution for breach of the requirement of a licence or registration under §§ 5, 6 or 7 for persons who, within a period decided by the King, notify the police that the person concerned has such items.
+@@ 49 § 41
+# Regulations
+The King may issue regulations on, among other things:
+1. definition of weapons and items mentioned in this Act,
+2. the material scope of the Act, including rules on when the Act shall apply to ammunition that comes under the Norwegian Directorate for Civil Protection,
+3. exceptions from the Weapons Act for firearms, weapon parts or ammunition that are to be used on drilling platforms, Norwegian ships etc., cf. § 4,
+4. requirements for checking the acquirer's identity and weapons licence in distance selling of firearms, weapon parts and ammunition, cf. §§ 5, 6 and 7,
+5. case processing rules for applications for a licence under §§ 5, 6 and 7, including the issue of weapons cards and the EU firearms pass, how long a licence for acquisition under §§ 5 and 6 is valid, and exceptions from the licence requirement under § 7 first paragraph,
+6. which ammunition is not permitted under § 7 third paragraph no. 3,
+7. how long a licence for the acquisition of ammunition may be valid, cf. § 7 first paragraph second sentence,
+8. which weapons are not permitted under § 8,
+9. which alterations mentioned in § 9 require a licence from the police,
+10. conditions for exemption under § 10,
+11. what is regarded as a special need for the acquisition of more than eight firearms subject to a licence for hunting, cf. § 11 first paragraph, and conditions for exemption under § 11 third paragraph,
+12. conditions for the approval of fields of collection, cf. § 13 first paragraph, and conditions for the acquisition of firearms or weapon parts under § 13 second paragraph, including requirements for a historical or weapons-technical basis,
+13. grounds for acquisition under § 14 and requirements for training, which types of weapon may be acquired, and the number of firearms or weapon parts subject to a licence under §§ 5 and 6 that may be acquired under § 14,
+14. conditions for exemption from the age requirement in § 15 second and third paragraphs and on an age limit for being able to acquire and possess further specified weapons that are not regarded as firearms under § 2,
+15. the requirement that the applicant must be suitable under § 16,
+16. acquisition of firearms, weapon parts or ammunition for legal persons, including requirements for weapons proficiency, cf. § 17,
+17. the requirement of good conduct for legal persons, cf. § 17,
+18. requirements for the handing over and loan of firearms, weapon parts or ammunition, cf. § 18,
+19. requirements for the storage of firearms, weapon parts or ammunition that are not subject to a licence under §§ 5, 6 or 7, cf. § 19,
+20. requirements for temporary storage, transport and dispatch of firearms, weapon parts or ammunition, cf. § 20,
+21. requirements for marking and registration on temporary import of firearms, weapon parts or ammunition, cf. § 21,
+22. a licence requirement for the import or export of weapons, firearms, weapon parts or ammunition that are not subject to a licence or registration under §§ 5, 6 or 7, cf. §§ 21 and 22,
+23. case processing rules for applications for a licence for the import or export of weapons, firearms, weapon parts or ammunition, cf. § 21 and 22,
+24. implementation of § 23, including the licence requirement for business activity involving items that are not subject to a licence under §§ 5, 6 or 7, exemption from the licence requirement for approved shooting organisations' sale of ammunition, rules on change of general manager, rules on the handing over of firearms, weapon parts and ammunition between persons who have a licence under § 23, and case processing rules for applications for a licence,
+25. marking under § 26,
+26. technical requirements for deactivation and rules on the control and documentation of firearms having been deactivated in a lawful manner, cf. § 27,
+27. requirements for the approval of shooting associations or weapon collectors' associations and conditions for the approval of technical rules and shooting programmes, cf. § 28,
+28. control by the police of licences granted, including requirements that sport shooters with a licence under § 12 third paragraph document activity in an approved shooting organisation, and conditions for demanding access to a private home, cf. § 30,
+29. conditions for the revocation of a licence under §§ 31 to 33 and orders to hand over firearms under §§ 31 and 32,
+30. implementation of § 36, including rules on who is the controller, which categories of information may be registered, who has access to the information, information security and internal control, disclosure of information and the processing of complaints,
+31. setting of fees, cf. § 37,
+32. the relationship to the Public Administration Act, including case processing rules, rules relating to interviews and exceptions from the duty of confidentiality, and the use of automated decisions, cf. § 38 first and second paragraphs,
+33. weapons amnesty, cf. § 40,
+34. transitional rules under § 43, including requirements on the disposal of firearms that have been lawfully deactivated before the commencement of this Act, and rules for the implementation of the prohibitions against firearms, weapon parts or ammunition that become prohibited pursuant to § 5 second paragraph no. 5, § 6 third paragraph and § 41 no. 6.
+@@ 50 § 42
+# Commencement
+The Act applies from the time decided by the King.
+The King may bring the various rules into force at different times. From the same time, Act of 9 June 1961 no. 1 on firearms and ammunition etc. is repealed.
+@@ 51 § 43
+# Transitional provisions
+The prohibition against possessing semi-automatic rifles under § 5 second paragraph no. 3 enters into force three years after the commencement of this Act.
+The King may issue further transitional rules.

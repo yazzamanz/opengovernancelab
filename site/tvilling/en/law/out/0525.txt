@@ -1,0 +1,386 @@
+@@ 0 heading
+Chapter 1 Fundamental rights of children
+@@ 1 heading
+Chapter 10 Mediation
+@@ 2 heading
+Chapter 11 General rules on procedure in parental disputes
+@@ 3 heading
+Chapter 12 Special rules on procedure in parental disputes
+@@ 4 heading
+Chapter 13 Special rules on procedure in cases concerning parental responsibility etc. after a death
+@@ 5 heading
+Chapter 14 Enforceability and enforcement
+@@ 6 heading
+Chapter 15 Private international law
+@@ 7 heading
+Chapter 16 Other provisions
+@@ 8 heading
+Chapter 17 Commencement rules and transitional rules. Amendments to other Acts
+@@ 9 heading
+Chapter 2 Who the parents of a child are
+@@ 10 heading
+Chapter 3 The responsibility of the public authorities for establishing parentage etc.
+@@ 11 heading
+Chapter 4 Procedure in parentage cases
+@@ 12 heading
+Chapter 5 Procedure in kinship cases other than parentage cases
+@@ 13 heading
+Chapter 6 Parental responsibility
+@@ 14 heading
+Chapter 7 The child's residence and day-to-day authority when the parents do not live together
+@@ 15 heading
+Chapter 8 Contact
+@@ 16 heading
+Chapter 9 Responsibility to support the child and duty to pay maintenance etc.
+@@ 17 § 1-1
+# The best interests of the child
+In all decisions and actions under this Act, what is best for the child shall be a fundamental consideration.
+@@ 18 § 1-2
+# The child's right to participation
+Children who are capable of forming their own opinions have the right to participate in everything that concerns themselves under this Act. Children shall receive sufficient and adapted information, and shall be allowed to express their opinions freely. Weight shall be given to their opinions in accordance with their age and maturity.
+@@ 19 § 1-3
+# The child's right to care, development and protection against violence
+Children have the right to care and shall have the best possible conditions for development.
+Children have the right to protection against violence, abuse and other inconsiderate behaviour. They shall not be subjected to anything that may harm them physically or mentally, either in their upbringing or in other contexts.
+@@ 20 § 1-4
+# The child's right not to be discriminated against
+All children have equal and inalienable rights.
+No child shall be discriminated against in decisions or actions under this Act because of the child's own or a closely related person's national, ethnic or social origin, birth, skin colour, sex, language, religion, belief, political opinion, property, functional ability, sexual orientation, gender identity, gender expression, age or other status.
+@@ 21 § 1-5
+# The child's right to family life
+Children have the right to respect for their family life.
+The child's right to contact with both parents shall be safeguarded, as far as this is in the best interests of the child.
+@@ 22 § 2-1
+# The parentage of a child
+Who the parents of a child are shall be established under this Act or under the Adoption Act.
+A child may not have more than two parents.
+Courts and other authorities may only examine the parentage of a child in cases under this Act.
+@@ 23 § 2-2
+# Maternity
+The person who has given birth to the child is the mother of the child.
+Maternity may not be transferred through an agreement to give birth to a child for another person.
+@@ 24 § 2-3
+# Co-maternity
+A woman who consents to a spouse or cohabitant undergoing assisted fertilisation by sperm donation becomes the co-mother of the child. This applies only when the fertilisation has taken place in Norway in accordance with the rules in the Biotechnology Act.
+If assisted fertilisation has taken place abroad, it must have been performed within an approved health service, the identity of the sperm donor must be known, and the person claiming co-maternity must be over 18 years of age in order for co-maternity to be established.
+Where other Acts and regulations assign rights or duties to a father, the rules shall apply correspondingly to a person who is a co-mother under this Act.
+The Ministry may issue regulations on the establishment of co-maternity after assisted fertilisation.
+@@ 25 § 2-4
+# Paternity by marriage
+If the mother was married to a man when the child was born, the man shall be regarded as the father of the child.
+The first paragraph does not apply if the spouses were separated by licence or judgment when the child was born.
+A deceased spouse shall be regarded as the father if conception may have taken place before the death.
+@@ 26 § 2-5
+# Paternity by declaration for children born in Norway
+A man may declare paternity of a child born in Norway, during the pregnancy or later, unless paternity already follows from the rules in this Act. The declaration is valid only when it has been given by the person whom the mother has named as the father, or when the mother has accepted the declaration in writing. If the person who wishes to declare paternity under this section is under 18 years of age, those who have parental responsibility for him must also sign the declaration. The father must identify himself in a secure manner.
+Paternity shall be declared either digitally to the Labour and Welfare Administration or in writing by appearing in person before
+a. a midwife or doctor at an antenatal check-up or birth,
+b. the population register authority (tax office),
+c. a Nav office, or
+d. a posted foreign service employee, if the father is abroad.
+Paternity may also be declared by returning a form in which the Labour and Welfare Administration calls on the person to declare paternity, cf. § 3-3 third paragraph.
+The Ministry may issue regulations on the implementation of the rules on declaration of paternity of children born in Norway.
+@@ 27 § 2-6
+# Paternity by declaration for children born abroad
+A man may declare paternity of a child born abroad if the child does not already have a father under the rules in this Act. This may be done in writing, by appearing in person before a posted foreign service employee or a Nav office, when this is in accordance with the rules in § 15-2. § 2-5 first paragraph second to fourth sentences of the Act apply correspondingly.
+If the information in the case does not provide a basis for ascertaining paternity with reasonable certainty, the authority may request a suitable sample for DNA analysis from the child, the mother and the person who wishes to declare himself the father, in the following cases:
+a. when the child, the mother or a person who wishes to declare himself the father cannot document their identity, or
+b. when there is reason to believe that someone has given incorrect information about who the father is in order to obtain Norwegian citizenship for the child.
+When a person who wishes to declare himself the father refuses to give a sample under the second paragraph, or when a DNA analysis shows that he is not the father of the child, he may not declare paternity.
+The Ministry may issue regulations on the implementation of the rules on declaration of paternity of children born abroad.
+@@ 28 § 2-7
+# Paternity of a spouse or cohabitant who was dead before assisted fertilisation
+A deceased spouse or deceased cohabitant of the mother becomes the father of the child if the child was conceived by assisted fertilisation using sperm from the deceased or an egg fertilised with sperm from the deceased in accordance with the rules in the Biotechnology Act § 2-17.
+@@ 29 § 2-8
+# Change of parentage when another person declares paternity
+Paternity or co-maternity may be changed by a declaration of paternity under §§ 2-5 or 2-6 from a person who believes himself to be the father, when the mother accepts the declaration in writing and the person who has been regarded as the parent consents in writing to the parentage being changed. The parentage may only be changed when the Labour and Welfare Administration has ascertained, following a DNA analysis, that the person declaring paternity is the biological parent of the child. If the child has reached the age of 18, the parentage may not be changed under this section without the consent of the child.
+@@ 30 § 2-9
+# The child's right to knowledge of the biological father
+From the age of 18, the child has the right to learn who the biological father is, in accordance with the rules in the second paragraph. The information on biological paternity does not change the legal paternity.
+A person who has reached the age of 18 and who believes that a particular person may be their father may demand that the Labour and Welfare Administration order that person to provide a suitable sample for DNA analysis under § 3-3. The person who has demanded the order has the right to know the result of the analysis. If such an order is not complied with, the court may make a decision under § 4-6 second paragraph.
+The Ministry may issue regulations on the procedure for the child to obtain knowledge of their biological father.
+@@ 31 § 3-1
+# Duty to give notification of birth
+When a child is born, a doctor or midwife shall give notification of the birth to the population register authority. The notification shall state who the parents of the child are, or whom the mother has named as the father or co-mother of the child.
+When the child is born without a doctor or midwife present, the mother herself shall give notification of the birth to the population register authority within one month. If she gives birth to the child while staying temporarily abroad, she shall notify the population register authority within eight days after the child has come to Norway.
+Notification of birth shall also be given when the child is stillborn.
+The notification of birth shall also be sent to the Labour and Welfare Administration when paternity or co-maternity has not yet been established or the parents do not live together.
+The Ministry may issue regulations on the notification of births.
+@@ 32 § 3-2
+# The responsibility of the public authorities for establishing or clarifying parentage
+If the Labour and Welfare Administration learns that it has not been clarified who the mother of a child is, the Administration shall, if possible, find the identity of the person who gave birth to the child.
+If the Labour and Welfare Administration learns that a child does not have a father or co-mother, the Administration shall process the case in order to have it established who the father or co-mother is under the rules in this Act. If the mother has named a person who may be the father, the Labour and Welfare Administration shall notify him. If a person who has been named as the father does not declare paternity under §§ 2-5 or 2-6, or if the mother has not named anyone as the father, the Administration may require the mother or those who may be the father of the child to give a statement.
+The Ministry may issue regulations on the implementation of the duty of the public authorities to have parentage established and clarified.
+@@ 33 § 3-3
+# Obtaining samples for DNA analysis in paternity cases
+In paternity cases, the Labour and Welfare Administration may order the child, the mother and the person or persons who may be the father of the child to give suitable samples for DNA analysis. In special cases, the person who may be the father may be ordered to give a suitable sample for DNA analysis before the child is born.
+If anyone fails to comply with an order under the first paragraph, the court may make a decision under § 4-6 second paragraph.
+The person whom the analysis identifies as the father shall be called on by the Labour and Welfare Administration to declare paternity under §§ 2-5 or 2-6.
+The Ministry may issue regulations on identity checks, sampling, suitable biological material and DNA analysis for use in cases concerning paternity and other kinship.
+@@ 34 § 3-4
+# Discontinuance of a parentage case
+When it is not possible to clarify the identity of the mother in accordance with § 3-2 first paragraph, the Labour and Welfare Administration may discontinue the case.
+When it is not possible to establish paternity or co-maternity in accordance with § 3-2 second paragraph, the Labour and Welfare Administration may discontinue the case if the mother consents to this.
+In a paternity case where it may be possible to have the parentage ascertained by DNA analysis, the Labour and Welfare Administration may only discontinue the case if there are strong reasons for doing so.
+When a case has been discontinued under the first to third paragraphs, the Labour and Welfare Administration may open a case to clarify or establish the parentage later, if new information emerges.
+If the Labour and Welfare Administration discontinues the case under the first to third paragraphs, the child, the person registered as the only parent of the child, or a person who believes themselves to be a parent of the child may personally bring a case before the court for the establishment of parentage.
+@@ 35 § 3-5
+# When the Labour and Welfare Administration shall bring a case before the court
+If the parentage is not clarified or established under § 3-2 and the case has not been discontinued under § 3-4, the Labour and Welfare Administration shall bring a case concerning who is a parent of the child.
+If a court case ends without the parentage being established, the Labour and Welfare Administration may send a new writ of summons to the district court if new information has emerged that will make it possible to establish paternity or clarify maternity.
+@@ 36 § 4-1
+# Scope of the chapter and relationship to other rules on procedure
+The rules in this chapter apply when maternity has not been clarified or paternity or co-maternity has not been established for the child, and when parentage has been established and a case has been brought with a claim that someone else is a parent of the child.
+@@ 37 § 4-2
+# Which court the parentage case belongs under
+The case shall be brought where the child has their ordinary venue at the time the case is brought. If the child lives outside Norway or if the child is not alive, the case shall be brought where the defendant has their ordinary venue.
+In parentage cases, § 12-3 second paragraph applies correspondingly.
+@@ 38 § 4-3
+# The parties to the case
+The child, each person who is regarded as a parent of the child, and each person who may become a parent of the child, are parties to cases under this chapter.
+If a person who may be a parent of the child is dead, the estate or the heirs of that person shall be made a party.
+If information emerges that indicates that a person who has not been a party to the case may be a parent, the court shall make that person a defendant by means of a procedural document.
+When a writ of summons is to be served under the Courts of Justice Act § 181, the names of parties other than the person on whom service is made shall not be disclosed.
+@@ 39 § 4-4
+# Temporary guardian for children who are minors
+If a case under this chapter is to be dealt with at a main hearing and the child whom the case concerns is a minor, the court shall arrange for the appointment of a temporary guardian to safeguard the interests of the child when the mother has not named who the father is, when there is information that indicates that the father may be a person other than the one the mother has named, and when it is otherwise necessary. It is the county governor who appoints a guardian under the rules in the Guardianship Act.
+@@ 40 § 4-5
+# Conditions and time limits for bringing a case for change of paternity or co-maternity
+A child may always bring a case for change of paternity or co-maternity. If the child is a minor, the case is brought by a temporary guardian. If the child has reached the age of 15, the guardian may not bring a case without the consent of the child. When special reasons so indicate, the Labour and Welfare Administration may bring the case.
+Each of the parents may bring a paternity case after having presented information that indicates that someone other than the person regarded as the father or co-mother may be the father of the child. The case must be brought within one year after the parent became aware of the information. If the parent became aware of it before the child was born, the time limit nevertheless runs until the child reaches the age of one year. The court decides by order whether the conditions for bringing a case are met, and may by order make an exception from the time limit when special reasons so indicate.
+A person who believes himself to be the father of a child may, until the child reaches the age of three years, bring a case for change of paternity after having presented information that indicates that he may be the father of the child. The court may by order extend the time limit when special reasons so indicate. The rules in the second paragraph second and third sentences apply correspondingly.
+@@ 41 § 4-6
+# Sampling and DNA analysis
+In parentage cases, the court may order all the parties to the case to attend a doctor to give a suitable sample for DNA analysis. The court may also give such an order to a man who is not a party, if there is reason to believe that he may be the father, but only when he has first been allowed to state his opinion. The municipal medical officer designates a doctor who has a duty to take the samples that are needed.
+If anyone fails to comply with an order under the first paragraph to attend for sampling and DNA analysis, either personally or with children they live with, the court may decide by order that the person concerned shall be apprehended by the police and brought to a doctor for sampling.
+If a person who may be the father of the child is dead or unavailable for other reasons, the court may, as evidence in a paternity case, obtain and use samples previously taken from the person concerned, or obtain other biological material.
+The Ministry may issue regulations on the obtaining and use of samples taken previously, or the use of other biological material.
+@@ 42 § 4-7
+# Conditions for delivering judgment in a parentage case
+If a person is identified as the father following a DNA analysis, judgment shall be delivered that he is the father.
+If there is no DNA analysis, there is reason to believe that the DNA analysis is flawed, or close relatives may also be possible fathers, the ordinary rules on the assessment of evidence apply.
+If assisted fertilisation has been performed on the mother with the consent of the spouse or cohabitant and paternity or co-maternity has not been established, judgment shall be delivered that the spouse or cohabitant is a parent, unless it is unlikely that the child was conceived by assisted fertilisation.
+A person who is a sperm donor under the Biotechnology Act may not be adjudged to be the father, unless he is the spouse or cohabitant of the mother.
+@@ 43 § 4-8
+# Judgment without a main hearing
+The court may give judgment without a main hearing in paternity cases when the result of a DNA analysis either identifies or excludes someone as the father of the child. The parties shall nevertheless be given the opportunity to comment on the extent to which the conditions for such a judgment are met.
+@@ 44 § 4-9
+# Dismissal of the case
+The court may dismiss the case by order in the following cases:
+a. when someone declares paternity in accordance with §§ 2-5 or 2-6, or
+b. when a person against whom a case has been brought lives abroad and it is impossible to obtain sufficient information to establish the parentage.
+@@ 45 § 4-10
+# Extended legal force
+A final and enforceable judgment in a case under this chapter applies for and against everyone, and shall be taken as a basis in all contexts where the parentage is of significance.
+@@ 46 § 4-11
+# Special rules on appeal cases
+All the parties to the case at first instance continue to be parties to the appeal case. A person who has been found not to be the father under § 4-8 is nevertheless a party only when the court or any of the other parties brings the person concerned into the case. If information that emerges in the appeal case indicates that a person who has not been a party to the case may be a parent, the court shall either make the person concerned a party by means of a procedural document or set aside the judgment and send the case for a new hearing in the district court.
+@@ 47 § 4-12
+# Special rules on reopening
+In paternity cases where no DNA analysis has been carried out, it may be demanded that a final and enforceable decision be reopened for new examination without regard to the conditions in the Dispute Act §§ 31-3 to 31-6. If anyone demands that the case be reopened, the court shall order a suitable sample for DNA analysis under the rules in § 4-6.
+In paternity cases where a DNA analysis has been carried out, and in cases concerning other parentage, the time limit in the Dispute Act § 31-6 second paragraph for demanding that the case be reopened does not apply.
+@@ 48 § 4-13
+# The costs of the case
+The State bears the costs that the court incurs in cases under this chapter, including the costs of obtaining information that the court considers necessary.
+@@ 49 § 5-1
+# Scope and relationship to general rules of procedure
+The rules in this chapter apply to cases before the courts concerning kinship in a direct ascending or descending line (kinship case), other than parentage.
+In a kinship case, other disputes may only be raised when they follow from the kinship or the kinship case.
+@@ 50 § 5-2
+# Who may be a party to a kinship case
+Only those who are claimed to be related may bring a kinship case between themselves. The case must be brought against the person or persons who are claimed to be most closely related.
+In order to safeguard public interests, the Labour and Welfare Administration has the right to appear in a kinship case and to appeal or demand that the case be reopened. The court shall notify the Labour and Welfare Administration that a case has been brought, and shall also give such notification if any of the parties fails to appear.
+If a person who claims to be more distantly related has brought a case, the issue of a relative who is no longer alive have the right to join the case and to appeal or demand that the case be reopened.
+If a party dies before judgment has been given, the closest relatives of the deceased in a direct ascending or descending line may continue the case. If a party dies after judgment has been given, those mentioned in the first sentence, the estate or heirs whose interests are affected by the judgment may appeal or demand that the case be reopened.
+@@ 51 § 5-3
+# The position of the guardian
+The guardian may not bring a kinship case for a person with a guardian who has reached the age of 15 without the consent of the person, unless the person is not capable of understanding what consent entails.
+@@ 52 § 5-4
+# Extended legal force
+A final and enforceable judgment in a kinship case applies for and against everyone, and shall be taken as a basis in all contexts where the kinship is of significance.
+If the case has been brought between persons who are claimed to be more distantly related, the judgment applies against a closer relative or his or her issue only if the person concerned has joined the case or has been notified of it.
+The same applies to a person who personally claims to be the person whom the kinship case concerns.
+@@ 53 § 5-5
+# Special rules on reopening
+The time limit under the Dispute Act § 31-6 second paragraph for demanding that the case be reopened does not apply in kinship cases.
+@@ 54 § 6-1
+# Who has parental responsibility
+Parents have joint parental responsibility for children they have together.
+Parents who separate or divorce or move apart continue to have joint parental responsibility, but they may agree that the parent who lives with the child shall have parental responsibility alone.
+If the parents do not live together when the child is born, and the mother wishes to have parental responsibility alone, she may notify the population register authority within one year from when paternity was established. The father may also give notification that he does not wish to have joint parental responsibility. When one of the parents has given such notification, the mother has parental responsibility alone.
+If the parents disagree, the court decides whether parental responsibility shall be joint or whether one of them shall have parental responsibility alone.
+@@ 55 § 6-2
+# Parental responsibility after a death
+If the parents have parental responsibility together and one of them dies, the surviving parent has parental responsibility alone. If the surviving parent has been charged with or indicted for having intentionally caused the death of the other parent, the court shall make an interim decision on parental responsibility under the rules in § 13-3.
+If a parent who has parental responsibility alone dies, the surviving parent is given parental responsibility if the child lived with both of them at the time of the death. This does not apply when the surviving parent has been charged with, indicted for or convicted of having intentionally caused the death of the other parent.
+The surviving parent and others may claim parental responsibility under the rules in § 13-1.
+@@ 56 § 6-3
+# Notification of parental responsibility to the population register authority
+When the parents enter into an agreement on parental responsibility under this Act, they shall notify the population register authority of the agreement. An agreement on parental responsibility that has not been notified to the population register authority is not valid.
+When the court makes a decision on parental responsibility, the court shall notify the population register authority of this.
+@@ 57 § 6-4
+# The duty of care that accompanies parental responsibility
+Those who have parental responsibility shall safeguard the child's rights under chapter 1. They shall take into account that what is best for the child may change throughout the child's upbringing, among other things on the basis of age and maturity.
+Those who have parental responsibility shall give the child care, love, support and an upbringing with respect for the child's inherent worth. They shall also contribute to the child receiving an education. The child has the right to care from both parents, and parents must as far as possible cooperate in safeguarding the health, quality of life and development of the child.
+@@ 58 § 6-5
+# Decisions that belong to parental responsibility
+Parents with parental responsibility have the right and duty to make decisions for the child in personal matters within the limits set by the child's right of self-determination and right to participation.
+Parents who have joint parental responsibility shall make the decisions together, unless otherwise provided by law. When one parent has parental responsibility alone and contact has been agreed or determined, the parent who has parental responsibility shall give the person who has a right of contact the opportunity to comment before decisions are made that will make it significantly more difficult to carry out the contact.
+The rules in the Guardianship Act apply to the right to make decisions for the child in financial matters.
+An agreement on marriage made by parents or others on behalf of the child is not binding.
+@@ 59 § 6-6
+# The parents' duty to fulfil the child's right of self-determination and right to participation
+The parents shall listen to what the child expresses before they make decisions that concern personal matters for the child. They shall give weight to the child's opinion, depending on how old and mature the child is.
+The parents shall give the child a gradually greater right of self-determination with age and until the child reaches the age of 18 or gains the right of self-determination under special rules.
+@@ 60 § 6-7
+# The child's right to protection of privacy
+Children have the right to protection of privacy. When parents make decisions that involve children's personal data, they shall always take this right into account.
+In the assessment under § 6-6 of the Act of whether the child is capable of making decisions about their own personal data, the parents shall, among other things, give weight to the child's age and maturity, the child's ability to understand what the decision involves, the nature of the personal data, the character of the use of the data, the purpose of the use, and the consequences the use will have for the child's privacy.
+Children may refuse to allow their parents to publish pictures, films or sound recordings of them.
+@@ 61 § 6-8
+# Membership of associations
+A child who has reached the age of 12 personally decides questions of joining or leaving associations. No child shall be enrolled in an association against their will.
+@@ 62 § 6-9
+# Moving out of the country and stays outside the country
+The person or persons who have parental responsibility may decide that the child shall move out of the country or stay outside the country. When the parents have joint parental responsibility, they must agree on the move or stay. The same applies where an agreed stay is extended or changed.
+A child who has reached the age of 12 must consent to a decision that the child shall move or stay outside the country without a parent who has parental responsibility. The same applies where an agreed stay is extended or changed.
+If a case has been brought concerning parental responsibility, residence, day-to-day authority or moving out of the country under § 12-1, the child may not move out of the country before the case has been decided.
+If one of the parents wishes to move out of the country, and an agreement or a decision has been made on contact with the other parent, the parent who wishes to move shall notify the other no later than three months before the move. If the parents disagree on whether the child shall move, one of the parents may demand mediation under § 10-2 third paragraph.
+@@ 63 § 6-10
+# Travel abroad with the child
+When the parents have joint parental responsibility, one of them may take or send the child on shorter trips abroad without the consent of the other parent with parental responsibility.
+On the demand of a parent who does not have parental responsibility, the court may decide by order that this parent may travel abroad with the child, when everything indicates that the child will come back. The decision may apply to a single trip or generally, and may also be made in a parental dispute before the court. The court may make an interim decision for the period until the case has been finally decided.
+A child who has reached the age of 12 must consent to a decision on travel abroad without a parent who has parental responsibility.
+@@ 64 § 6-11
+# Prohibition against travel abroad with the child
+If the parents have joint parental responsibility, the court may by order impose a prohibition against travel abroad if there is a risk that the child will not come back. The prohibition may apply to a single trip or generally. The prohibition may be imposed in a separate case and in a parental dispute before the court. The court may impose a temporary prohibition against leaving the country until the case has been finally decided.
+If there is a risk that the child will not come back, the police may impose a temporary prohibition against leaving the country until the court makes a decision in the case. Decisions on a temporary prohibition against leaving the country may not be appealed.
+If the court or the police impose a prohibition against leaving the country, the child's passport shall be withdrawn or the child shall be removed from the passport of the person who wishes to leave the country.
+@@ 65 § 6-12
+# Right to information about the child
+Persons with parental responsibility have, on request, the right to information about the child. If one of the parents has parental responsibility alone, that parent shall on request give the other parent information about the child. The other parent also has, on request, the right to receive information about the child from kindergartens, schools, the health and social services, the child welfare service and the police, unless the information is covered by a statutory duty of confidentiality that applies in relation to the parents. A request for such information under this paragraph may be refused if disclosing it may be harmful to the child.
+Refusal of a demand for information under the first paragraph first sentence or third sentence may be appealed to the county governor under the rules in the Public Administration Act. Refusal of a demand for information from the other parent may nevertheless not be appealed.
+In special cases, the county governor may decide that the person who does not have parental responsibility shall lose the right to information under this section.
+@@ 66 § 7-1
+# The child's residence
+Parents who do not live together must agree on where the child shall live. They may agree that the child shall live with both of them (shared residence) or with one of them. The child may only live with parents who have day-to-day authority.
+If the parents disagree, the court decides whether the child shall live with both of them or with one of them. The court may set conditions for residence.
+@@ 67 § 7-2
+# Authority to make day-to-day decisions
+The person or persons who have day-to-day authority for a child have a right and a duty to make the most important decisions about the daily life and care of the child.
+Parents who lived together when the child was born, and who later move apart, have day-to-day authority. Where the parents did not live together when the child was born, the mother has the authority alone. The first and second sentences do not apply if otherwise provided by agreement or decision. The best interests of the child shall be a fundamental consideration in an agreement or decision on day-to-day authority. Only those who have parental responsibility may have day-to-day authority.
+If the parents disagree, the court decides whether both or one of them shall have day-to-day authority. The court may set conditions for day-to-day authority.
+@@ 68 § 7-3
+# Moving within the country
+The person or persons who have day-to-day authority for the child have the right to decide where in the country the child shall live. Where both parents have day-to-day authority, they must agree on such a move.
+If a person who has day-to-day authority alone wishes to move with the child, the other parent shall be notified no later than three months before the move if an agreement or a decision has been made on contact.
+If the parents disagree, one of the parents may demand mediation under § 10-2 third paragraph.
+@@ 69 § 8-1
+# The right of the child and the parents to contact
+The child and the parent with whom the child does not live have the right to contact with each other, unless the contact is not in the best interests of the child.
+@@ 70 § 8-2
+# The extent of contact
+The parents agree between themselves how much contact there shall be between the child and the parent. If the parents disagree, the court decides whether there shall be contact and, if so, how much.
+@@ 71 § 8-3
+# Responsibility for carrying out contact
+Both parents are responsible for ensuring that the right of contact is fulfilled.
+The parents shall notify each other within a reasonable time when the contact cannot take place as determined, or when the time of the contact must be agreed in more detail.
+@@ 72 § 8-4
+# Duty of care and decisions that belong to contact
+The person who has contact with the child shall give the child care, love, support and an upbringing with respect for the child's inherent worth.
+The person who has contact with the child has the right and duty to make decisions concerning the care of the child during the contact.
+The rules in § 6-6 apply correspondingly to the person who has contact with the child.
+@@ 73 § 8-5
+# Power to set conditions for contact
+In an agreement or decision on contact, conditions may be set for the contact, for example that there shall be private supervision during the contact or measures for drug and alcohol testing.
+If the court sets a condition that private supervision shall be carried out, the court may designate a supervisor or ask the parents to do so.
+The parent who is to have contact covers the costs connected with the measures set as conditions for contact under this section. The court may in special cases determine a different apportionment of the costs.
+@@ 74 § 8-6
+# Contact with supported or protected supervision
+If consideration for the child so indicates, the court may in special cases order supported supervision or protected supervision during the contact.
+Supported supervision means that the child or the contact parent receives support or guidance during the contact.
+Protected supervision means that parents and children, in addition to support and guidance, are supervised throughout the contact. Protected supervision shall be used when it is necessary to protect the physical and mental health of the child.
+The municipal child welfare service may be ordered to appoint the persons who are to carry out supervision under an order for protected supervision, and to follow up the case. The Ministry may be ordered to appoint the persons who are to carry out supervision under an order for supported supervision, and to follow up the case.
+Supervision may be ordered in a judgment, in an interim decision under § 12-7 or in the court's decision following a court settlement. Before the decision is made, the court shall obtain a specific assessment from the municipal child welfare service or the Ministry of how the order can be carried out. The order shall determine the conditions for the contact, including the number of hours and limited duration. If the case is dismissed because of a court settlement, the court shall give an account of the purpose of the supervision and the needs of the child.
+The public authorities cover the costs of supervision under this section.
+The person who is to be appointed to carry out supervision under this section shall present a police certificate as mentioned in the Police Databases Act § 39.
+The Ministry may issue regulations on contact with supported or protected supervision.
+@@ 75 § 8-7
+# Contact in the event of a contact ban or restraining order
+A person who is prohibited from contact with a child under the Penal Code § 57 or the Criminal Procedure Act § 222 a may not have contact with the child under an agreement or decision under this Act. This nevertheless does not apply if the prohibition, under more detailed provisions, allows for it.
+@@ 76 § 8-8
+# Travel costs for contact with the parents
+Necessary travel costs for contact shall be divided between the parents according to the size of their income, unless they agree on something else. This applies to the travel costs of the child and the parents' travel costs connected with accompanying the child to and from the contact. It also applies to the travel and accommodation costs of the parent who is to have contact with the child where the child lives. The rules in § 9-5 seventh paragraph apply as far as appropriate.
+If the parents do not agree on how the costs shall be divided, each of them may bring a case before the court. When both parents request it, the Labour and Welfare Administration may decide the question. The rules in § 12-10 apply correspondingly. The decision of the Labour and Welfare Administration is a basis for enforcement by execution lien.
+A division of the costs other than that which follows from the first paragraph may only be determined if there is a special reason for it.
+When both parents request it, the Labour and Welfare Administration may determine that a written agreement on the division of costs shall be enforceable by execution lien under the Enforcement Act chapter 7.
+@@ 77 § 8-9
+# Right of contact for persons other than the parents
+If one or both of the parents are dead, or if one of them has been refused contact by judgment, relatives who are closely connected to the child may demand that the court determine whether they shall have contact with the child, and the extent of the right of contact. In other special cases, siblings or others who are closely connected to the child may demand that the court determine whether they shall have contact with the child, and the extent of the right of contact.
+The rules in §§ 8-3, 8-5 and 8-7 apply correspondingly. The rules in § 8-4 apply as far as appropriate.
+When contact has been determined by a decision under the first paragraph, the person with whom the child has contact bears the costs personally. The court may decide on a different division if there is a special reason for it.
+@@ 78 § 9-1
+# The parents' responsibility for supporting the child
+The parents shall bear the expenses of supporting and educating the child according to the parents' ability and financial circumstances, when the child does not personally have the means for this. Between themselves, the parents have a duty to contribute what is needed, according to ability.
+The rules under this chapter apply correspondingly to others who have been given parental responsibility after both parents have died.
+@@ 79 § 9-2
+# Child maintenance and special maintenance
+A parent who does not live with the child shall pay fixed monetary contributions, child maintenance, towards the support and education of the child. Fixed monetary contributions to children over the age of 18 under § 9-3 second and third paragraphs are also child maintenance. Parents who live with the child may also be ordered to pay monetary contributions when they neglect their responsibility to support the child under § 9-1. No one may waive the right that the child has under this paragraph.
+It is the child who is entitled to the child maintenance. Unless otherwise determined, the child maintenance shall be paid in advance for each month to the person with whom the child lives. The child maintenance shall be paid from and including the calendar month in which the claim arises, and to the end of the calendar month in which the conditions for child maintenance cease to be met.
+The parents may also be ordered to pay special maintenance for special expenses for as long as the responsibility to support the child lasts. The expenses must be reasonable and necessary and may not fall under the expenses that the child maintenance is to cover. Claims for special maintenance must be submitted within one year after the special expenses have been paid. The Ministry may issue regulations on special maintenance.
+@@ 80 § 9-3
+# How long the responsibility to support the child lasts
+The responsibility of the parents under §§ 9-1 and 9-2 lasts until the child is 18 years of age unless otherwise agreed or determined under this section.
+If, after reaching the age of 18, the child wishes to continue such schooling as must be regarded as usual, the child is entitled to maintenance under § 9-2 for the period that the schooling lasts. A time limit shall be determined for claims for maintenance under this rule.
+The parents may also be ordered to pay maintenance under § 9-2 towards other further education if this is reasonable in view of the child's interests and abilities, and on the basis of the child's opportunity to obtain means for the further education in another way and the circumstances otherwise. A time limit shall be determined for claims for maintenance under this rule.
+@@ 81 § 9-4
+# The relationship between the rules on the duty to pay maintenance under the Children Act and the Child Welfare Act
+Child maintenance determined under this Act ceases to apply from the time when a maintenance contribution for a child in care may be determined under the Child Welfare Act § 15-12 first paragraph.
+@@ 82 § 9-5
+# How maintenance is determined
+The parents may enter into an agreement on maintenance.
+If the parents do not agree, each of them may demand that the Labour and Welfare Administration determine the maintenance. The parents may demand that the Labour and Welfare Administration determine the child maintenance even if they have entered into an agreement on the child maintenance, but they may only have a new maintenance amount determined if the rules in the Act will entail a change of more than 12 per cent. The Ministry may issue regulations on fees where the Labour and Welfare Administration makes a decision on the determination and change of child maintenance.
+If the parents do not live together when the child is born, and they have not entered into an agreement on child maintenance, the Labour and Welfare Administration shall on its own initiative determine child maintenance for the child.
+A case concerning child maintenance shall nevertheless be decided by the courts
+a. when either of the parents requests that this be done in connection with a matrimonial case or a court case concerning parental responsibility, whom the child shall live with, or right of contact,
+b. when the Labour and Welfare Administration refers the parties to the courts because this is more appropriate given the nature of the case.
+As regards child maintenance under § 9-3 second and third paragraphs for children who have reached the age of 18, it is the child who personally enters into an agreement or is a party to the case.
+If the person liable to pay maintenance receives a child supplement from the Armed Forces in connection with completing initial military service, or is entitled to another benefit from the public authorities where a child supplement is part of the benefit, the Labour and Welfare Administration may on its own initiative determine child maintenance for the child for the period during which such a supplement is paid.
+The parents have a duty to inform the body that is to process the determination of maintenance of what work, education, income and wealth they have, and otherwise of everything else that may be of significance for the determination of the maintenance. In order to determine maintenance and fees, the body may, notwithstanding the duty of confidentiality, demand the information that is needed from employers, the Tax Administration, the Labour and Welfare Administration and insurance companies, banks and others who hold or manage assets. In order to determine maintenance after the child has reached the age of 18, the body may, notwithstanding the duty of confidentiality, demand information from educational institutions on whether the schooling is in progress, is continuing or has ended, and on academic progress.
+@@ 83 § 9-6
+# Assessment of child maintenance by the public authorities
+The Labour and Welfare Administration shall determine the child maintenance so that fixed expenses for the support of the child according to the child's age (the maintenance costs) are divided between the parents according to the size of their income. The child maintenance shall nevertheless not be determined at a higher amount than leaves the person liable to pay maintenance with fixed means for their own support etc. The child maintenance shall as a general rule be reduced for contact that has been agreed orally or in writing or determined by the public authorities. If the parents have agreed on shared residence under § 7-1 of the Act, special rules laid down in regulations apply.
+The Labour and Welfare Administration shall on its own initiative adjust the child maintenance when the child moves into a new age group, unless otherwise laid down in regulations under the fourth paragraph.
+The maintenance amount is rounded to the nearest whole ten kroner.
+The Ministry may issue regulations on the assessment of child maintenance by the public authorities.
+@@ 84 § 9-7
+# Determination of child maintenance for past periods
+Child maintenance may also be determined for past periods, but nevertheless not for a period longer than three years before the claim was submitted to the decision-making body. If the determination is to be made for more than one year back, it is a condition that the party has had a special reason for not having submitted the claim earlier.
+@@ 85 § 9-8
+# Index adjustment of child maintenance
+All child maintenance shall be index-adjusted under the rules in this section unless otherwise determined in the decision or agreement.
+The index adjustment also applies to the amount determined under the Advance Payment of Child Support Act § 5 first paragraph, unless the Storting decides otherwise.
+The adjustment is linked to the changes in the consumer price index from Statistics Norway. Child maintenance shall be adjusted each year on the basis of the change in the consumer price index for the month of January in relation to the index at the previous adjustment. Each adjustment applies only to maintenance instalments that fall due in June or later.
+Child maintenance shall be adjusted by the percentage by which the consumer price index has changed, calculated to the nearest tenth. The maintenance amount is rounded to the nearest whole ten kroner.
+The Labour and Welfare Administration recalculates child maintenance that is to be collected under the Maintenance Collection Act.
+The Ministry may issue regulations on the index adjustment of child maintenance.
+@@ 86 § 9-9
+# Special change of determined maintenance
+A demand may be made for a change to child maintenance determined by an administrative body or court if special reasons so indicate. The Ministry may issue regulations on changes to child maintenance determined by the public authorities.
+Maintenance that has been paid or should have been paid when the demand for a change was submitted may also be reduced, increased or remitted if strong reasons so indicate. The rules in § 9-7 second sentence apply correspondingly. The Ministry may issue regulations on the remission of maintenance determined by the public authorities.
+If a decision is made to reduce child maintenance that should already have been paid, private and public maintenance claims for the period to which the change applies shall be determined anew based on the new child maintenance rate.
+The rules in § 9-5 second and fourth paragraphs apply correspondingly to who may make a decision on a special change.
+The rules in § 9-5 sixth paragraph that the Labour and Welfare Administration may determine child maintenance on its own initiative apply correspondingly to changes to child maintenance.
+@@ 87 § 9-10
+# The relationship between the decision-making body and claims by the parties
+In appeal cases and in cases concerning changes to child maintenance under § 9-9, the decision-making body may go beyond what the parties claim. The decision-making body may also change other maintenance under the Children Act and the Marriage Act even if none of the parties demands it.
+In cases where a person liable to pay maintenance with several children does not have full ability to pay maintenance, where the total duty to pay maintenance is higher than a certain percentage of income, or where a maintenance contribution for a child in care has been determined under the Child Welfare Act § 15-12, the decision-making body may on its own initiative make a combined proportionate determination of the child maintenance for the children. This applies in all types of cases where at least one demand for first-time determination, appeal or change is received or where the Labour and Welfare Administration may raise a claim on its own initiative. The rule applies regardless of whether the person liable to pay maintenance has children with the same maintenance recipient or several maintenance recipients. § 9-5 second paragraph and § 9-9 first paragraph of the Act apply correspondingly. The Ministry may issue regulations on the combined proportionate determination of maintenance.
+@@ 88 § 9-11
+# Interim decision on child maintenance
+The Labour and Welfare Administration may without delay determine interim child maintenance. If the matter is urgent, such a decision may be made without the parties being allowed to state their opinion.
+The Labour and Welfare Administration may on demand make an interim decision to reduce child maintenance without the opposing party being allowed to state their opinion. This applies if the Labour and Welfare Administration finds it clear that the conditions for this are present.
+An interim decision under the first and second paragraphs applies at the earliest from the month in which the demand for determination or change was submitted. Such a decision may be enforced immediately unless otherwise determined, and applies only until there is a final decision in the case.
+When a case concerning child maintenance is to be decided by the court, this section applies correspondingly. Interim child maintenance shall be determined by the court by order.
+@@ 89 § 9-12
+# Appeals
+A decision on maintenance determined by the Labour and Welfare Administration may be appealed to the immediately superior body or the body that the Directorate of Labour and Welfare decides. The right of appeal does not apply to a decision that concerns only adjustment on transition to a new age group under § 9-6 second paragraph.

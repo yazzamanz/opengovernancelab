@@ -1,0 +1,202 @@
+@@ 0 heading
+The national border and areas near the border
+@@ 1 heading
+Border crossing and entry and exit control
+@@ 2 heading
+Border surveillance
+@@ 3 heading
+Processing of personal data and duty of confidentiality
+@@ 4 heading
+Screening
+@@ 5 heading
+Regulations, penalties and commencement, etc.
+@@ 6 § 1
+# Purpose of the Act
+The Act shall ensure that border supervision and border control of persons are carried out in accordance with national needs and international obligations, including clarifying responsibility and governance and promoting cooperation between the authorities concerned. The Act shall also facilitate lawful movement across the borders and contribute to combating cross-border crime, illegal immigration and threats to public health.
+@@ 7 § 2
+# Substantive scope of the Act and relationship to other rules
+The Act lays down rules on legal and physical matters connected with the national border and on border crossing and border control of persons. The Act also lays down rules on the carrying out of screening under Regulation (EU) 2024/1356. Rules on the admission of foreign nationals to the realm and their stay here follow from the Immigration Act.
+The Act applies subject to the limitations that are recognised in international law or follow from an agreement with another state.
+The Act does not apply to military tasks, including those for asserting sovereignty and sovereign rights, control of the movement of goods under the Customs Act, or other control activity on or at the border under another Act.
+@@ 8 § 3
+# Territorial scope of the Act
+The Act applies in the realm, on and at installations and facilities that are used on or are connected to the Norwegian continental shelf, and in the contiguous zone, cf. Act of 27 June 2003 no. 57 on Norway's territorial waters and contiguous zone § 4.
+The Act applies in another state's area of jurisdiction when this follows from an agreement with that state, and in areas where no state has sovereignty when this follows from international law.
+@@ 9 § 4
+# Responsibility of the police and cooperation with other authorities
+The police are responsible for the exercise of border surveillance and entry and exit control of persons under the Act. The exercise of authority on behalf of the police and assistance to the border control of the police under §§ 6 and 7 are carried out under the responsibility and command of the police.
+The police shall cooperate with other authorities that have been assigned tasks affecting the tasks of the police under the Act.
+The police are the screening authority under Regulation (EU) 2024/1356. The Ministry may issue regulations providing that other authorities shall also exercise authority under the Regulation.
+@@ 10 § 5
+# Responsibility for special supervisory functions
+The King appoints an authority with responsibility for attending to special obligations and supervisory functions connected with the national border, and lays down instructions for the activities of the authority.
+@@ 11 § 6
+# Exercise of authority by the Armed Forces and assistance to the border control of the police
+The Armed Forces may on behalf of the police exercise border surveillance under § 19 on the Norwegian-Russian border. When exercising such border surveillance, the Armed Forces may use force within the limits of the Police Act § 6.
+The King lays down further rules on the border surveillance of the Armed Forces under the first paragraph, including on the training, arming and command of military personnel who are used.
+Assistance from the Armed Forces for other border control tasks is carried out under the rules on assistance from the Armed Forces in and pursuant to the Police Act § 27 a. The activities of the Coast Guard are governed by the Coast Guard Act.
+@@ 12 § 7
+# Assistance by Norwegian Customs to the entry and exit control of the police
+Norwegian Customs shall assist the police in carrying out entry and exit control under the Act. When providing such assistance, Norwegian Customs has the same rights and duties as the police have under § 15.
+The King issues regulations on the assistance of Norwegian Customs to the entry and exit control of the police.
+@@ 13 § 8
+# Implementation of EU legal acts and assistance from European border control teams
+The following legal acts apply as law:
+1. Regulation (EU) 2016/399 on the movement of persons across borders (the Borders Regulation), as amended by
+- Regulation (EU) 2017/458
+- Regulation (EU) 2017/2225
+- Regulation (EU) 2018/1240
+- Regulation (EU) 2019/817
+- Regulation (EU) 2021/1134
+- Regulation (EU) 2024/1717
+2. Regulation (EU) 2017/2226 on the establishment of the Entry/Exit System (the EES Regulation), as amended by
+- Regulation (EU) 2018/1240
+- Regulation (EU) 2019/817
+- Regulation (EU) 2021/1134
+- Regulation (EU) 2021/1152
+- Regulation (EU) 2024/1356
+3. Council Directive 2004/82/EC on the obligation of carriers to communicate passenger data (the API Directive)
+4. Regulation (EU) 2019/817 on establishing a framework for interoperability between EU information systems in the field of borders and visa, as amended by
+- Regulation (EU) 2021/1134
+- Regulation (EU) 2021/1152
+- Regulation (EU) 2024/1356
+5. Regulation (EU) 2019/818 on establishing a framework for interoperability between EU information systems in the field of police and judicial cooperation, asylum and migration, as amended by
+- Regulation (EU) 2021/1133
+- Regulation (EU) 2021/1150
+- Regulation (EU) 2024/1358
+6. Regulation (EU) 2024/1356 introducing the screening of third-country nationals at the external borders (the Screening Regulation).
+European border control teams may on request assist the police in carrying out border control. The Police Act § 20 a second and third paragraphs apply correspondingly to foreign officers who take part in the performance of such assistance tasks.
+@@ 14 § 9
+# Clearing and right of disposal in the border strip
+Along the national border runs a border strip with a width as agreed with the neighbouring state. It is prohibited for landowners and others to exercise a right of disposal in the border strip unless consent has been given under the second paragraph.
+The supervisory authority carries out necessary measures to keep the national border and the border strip cleared and marked, and may consent to a landowner or holder of rights felling forest or using the land as pasture or hayfield when an agreement with the neighbouring state does not prevent it and it does not involve alteration of the terrain or cultivation of the soil.
+@@ 15 § 10
+# Restrictions on the right of disposal in areas near the border
+For the purpose of carrying out border supervision and border control and for training and emergency preparedness purposes, the police, the supervisory authority and the Armed Forces have the right of access to the border strip on and off roads, and to the use of land in areas near the border. Damage shall be compensated.
+Efforts should be made to preserve the natural character of the areas near the border. The King may prohibit or regulate any type of activity and measure when this is considered necessary to facilitate border control, prevent damage to the national border or the course of the national border or prevent pollution of border watercourses.
+When it is necessary for the performance of tasks under the Act, the Ministry may, against compensation, compulsorily acquire land and rights, and have buildings and facilities erected.
+@@ 16 § 11
+# Rules of conduct
+Shooting across the national border and other threatening or frightening conduct at the border is prohibited. It is also prohibited to damage, move or soil a border strip or border markings belonging to Norway or a neighbouring state, and to remove objects from them.
+The King issues regulations on other requirements and prohibitions that follow from an agreement with a neighbouring state.
+@@ 17 § 12
+# Extraordinary restrictions on access
+The King may make decisions to prohibit or restrict stays, movement and crossing of the border in situations that cannot be handled through ordinary control measures, when it is necessary
+1. to safeguard the national border, the border crossing points and the conditions there,
+2. to strengthen the control of border crossings and movement,
+3. to protect society or nature, or
+4. for other health reasons or security matters.
+Measures under the first paragraph shall be limited in time and geographically.
+The King may issue regulations with further rules on extraordinary restrictions on access under the first and second paragraphs.
+@@ 18 § 13
+# Crossing of an external Schengen border
+An external Schengen border shall be crossed at a border crossing point determined by the Ministry or the person authorised by the Ministry, and within the fixed opening hours.
+When crossing the border, everyone has a duty to present themselves immediately for entry and exit control.
+The King issues regulations on border crossing and on exceptions from the requirements in the first and second paragraphs.
+@@ 19 § 14
+# Crossing of an internal Schengen border
+An internal Schengen border may be crossed anywhere unless border control has been temporarily reintroduced, cf. the second and third paragraphs.
+The Ministry may decide to reintroduce border control temporarily on all or parts of an internal Schengen border if there is a serious threat to public order or internal security.
+When border control has been temporarily reintroduced, an internal Schengen border shall be crossed at a border crossing point determined by the Ministry. The rules in and pursuant to §§ 13, 15 and 16 apply as far as appropriate.
+@@ 20 § 15
+# Carrying out of entry and exit control
+Entry and exit control may be carried out
+1. at a border crossing point or where the traveller reports or is encountered,
+2. on public means of transport and seagoing vessels after the last departure abroad and at the latest at the first stop in Norway,
+3. in the territorial waters on seagoing vessels on their way to or from a Norwegian port or internal waters,
+4. in the contiguous zone, and
+5. upon request, on installations and facilities that are used on or are connected to the Norwegian continental shelf.
+In entry and exit control it shall be ensured that everyone has a passport or other identity document that is approved as a travel document under the Immigration Act, that persons subject to a visa requirement have a valid visa, and that there are no grounds for rejection under the Immigration Act §§ 17 or 121.
+In entry and exit control, other forms of identity control may also be carried out, including iris control, control of fingerprints and facial recognition.
+The police may search persons and examine means of transport to obtain a passport or other identity document if it is not presented, or there is reason to suspect that the stated identity is false or that the person is concealing the identity documents of others. Means of transport may also be examined to establish whether there are persons there who are attempting to evade entry and exit control.
+@@ 21 § 16
+# Advance notification of travellers and crew
+The carrier of an aircraft arriving from or departing for a foreign country, and the master of a seagoing vessel on its way to or from internal waters or a Norwegian port, shall, unless otherwise decided, send information on travellers and crew to the police, and report the planned time and place of arrival or call and departure.
+@@ 22 § 16a
+# Advance notification of passengers (PNR data)
+For the purpose of combating terrorism and other serious crime, airlines have a duty, for flights to or from foreign countries, to transfer data on the passengers (PNR data) to the PNR unit. The data shall be transferred to the same extent as they have been collected in the ordinary course of business of the airlines.
+If the flight is shared with one or more airlines, the airline operating the flight shall transfer the PNR data on all passengers.
+The PNR data shall be transferred
+1. 24–48 hours before departure and
+2. immediately after the passengers have boarded the aircraft and the doors of the aircraft have been closed.
+Transfers under no. 2 are limited to updates of and supplementary information to the data provided under no. 1.
+When access to PNR data is exceptionally necessary to avert a specific and real threat in connection with terrorist acts or serious crime, the airlines shall, at the request of the PNR unit, transfer PNR data at times other than those mentioned in the third paragraph nos. 1 and 2.
+The airlines shall transfer the PNR data in electronic form to the PNR unit.
+The King issues regulations on the processing of PNR data, and may issue regulations on the transfer of such data at times other than those mentioned in the third paragraph.
+@@ 23 § 17
+# Control of seafarers leaving their position on a vessel, etc.
+A foreign national who leaves his or her position on board a seagoing vessel may not leave the vessel before the entry control is to be carried out. The same applies to a foreign national who is a stowaway on board a seagoing vessel. The police decide where and when the entry control shall take place.
+@@ 24 § 18
+# Definition
+Border surveillance means surveillance of border crossing points and of the borders on the stretches between border crossing points in order to prevent persons from circumventing entry and exit control, to detect unauthorised border crossings, contribute to heightened situational awareness, combat cross-border crime and implement measures against persons who have crossed the border illegally.
+@@ 25 § 19
+# Surveillance of an external Schengen border
+The police may carry out surveillance of an external Schengen border with adjacent areas, the territorial waters and the contiguous zone, as well as movement to and from the areas under surveillance.
+@@ 26 § 20
+# Surveillance of an internal Schengen border
+An internal Schengen border may only be placed under surveillance sporadically or when border control has been temporarily reintroduced under § 14.
+@@ 27 § 21
+# Control of persons during border surveillance
+If, in the course of border surveillance, an operational need for identification arises, persons may be required to present a passport or other suitable identification and to give an explanation of their stay at the border.
+Where there are reasonable grounds to suspect illegal border crossing or an attempt to evade entry and exit control, military personnel carrying out surveillance of the border on behalf of the police may carry out control measures under § 15 in consultation with the police.
+@@ 28 § 22
+# Processing of data for carrying out border control
+The police may process personal data, including special categories of personal data, that are necessary for carrying out border control under the Act.
+The police may process data on travellers in a register as a basis for carrying out entry and exit control. The register may be linked to other registers containing data that are necessary for carrying out entry and exit control.
+Biometric data (facial image and fingerprints) may be collected electronically from everyone who passes through border control or another control point for the control of travel documents. The data shall be destroyed as soon as possible after the identity has been verified against a valid travel document, or when the identity has been established in another way, with the exception of cases mentioned in § 22 a second paragraph.
+@@ 29 § 22a
+# Testing and development
+Data processed pursuant to § 22 first and second paragraphs may be processed to develop and test information systems for use for border control purposes if it would be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data. The data shall not be used for testing and development for longer than necessary.
+The police may also store facial images and fingerprints collected pursuant to § 22 third paragraph for up to six months if it is necessary to test and develop information systems for use for border control purposes, if it would be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data. Data stored under this paragraph may only be processed for this purpose.
+Data processed under the second paragraph of this provision shall be kept separate. Access shall only be given to persons who are specially authorised. Authorisation is given by the controller.
+Facial images and fingerprints shall be erased by means of destruction, cf. the Archives Act § 13 second paragraph.
+@@ 30 § 23
+# Surveillance methods and use of technical surveillance equipment
+Border surveillance may be carried out from fixed and mobile units and by the use of cameras and other technical, including electronic, aids.
+Visible notice of border surveillance shall be put up along the land border and at border crossing points where technical surveillance equipment may be used periodically or permanently.
+@@ 31 § 24
+# Duty of confidentiality
+The rules on the duty of confidentiality and exchange of information in the Public Administration Act §§ 13 to 13 f apply when the police and the authority with special supervisory functions perform tasks under this Act. The same applies to others who perform tasks under the Act.
+For the processing of data governed by the Police Databases Act, the provisions on the duty of confidentiality in the Police Databases Act chapters V and VI apply.
+@@ 32 § 24a
+# Processing of personal data for carrying out screening
+The screening authority may process personal data, including special categories of personal data, that are necessary for carrying out tasks under Regulation (EU) 2024/1356, cf. § 8 first paragraph no. 6.
+The screening authority shall, notwithstanding the duty of confidentiality, disclose to the immigration authorities data that are necessary for the performance of their tasks.
+@@ 33 § 24b
+# The foreign national's duty to be available
+Foreign nationals undergoing screening under Regulation (EU) 2024/1356, cf. § 8 first paragraph no. 6, shall be available to the screening authority at the place designated by the screening authority, until the screening has been completed.
+@@ 34 § 24c
+# The foreign national's duty to provide information. Use of coercion
+Foreign nationals undergoing screening have a duty to provide personal data, including giving biometric data, in accordance with Regulation (EU) 2024/1356 Article 9 no. 2, cf. § 8 first paragraph no. 6. Biometric data already collected under the Immigration Act § 100 may be reused for carrying out screening.
+The chief of police or the person authorised by the chief of police may decide that biometric data shall be collected by coercion. The person authorised by the chief of police must be a lawyer.
+Coercion may only be used when it is necessary and proportionate.
+The rules of the Public Administration Act on individual decisions do not apply to decisions on the use of coercion under this provision.
+The foreign national may demand that the question of the lawfulness of the coercive measure be brought before the court. The screening authority ensures that the foreign national is made aware of this right. In such court proceedings, the provisions of the Criminal Procedure Act chapter 26 apply correspondingly as far as appropriate.
+@@ 35 § 25
+# Regulations
+The King may issue regulations on the implementation of the Act, including on
+1. the application of the Act to Svalbard, Jan Mayen and the dependencies Bouvet Island, Peter I Island and Queen Maud Land, including on control of travellers and other special rules out of regard for the local conditions, cf. § 3,
+2. the fulfilment of obligations under an agreement with a neighbouring state, including on immunity and privileges, cf. chapter 2,
+3. border crossing points, including on their determination, the organisation of the control and cooperation between the border control authority and the owner or operator of a border crossing point, cf. § 13,
+4. temporary reintroduction of border control on an internal Schengen border, cf. § 14,
+5. the carrying out of entry and exit control, including for travellers coming from or travelling to Svalbard or installations and facilities that are used on or are connected to the Norwegian continental shelf, cf. § 15,
+6. the authority of the police to demand the surrender of passports and other travel or identity documents from a foreign national before entry, and to take copies of such documents, cf. § 15,
+7. a duty for the carrier of a seagoing vessel, an aircraft or commercial land transport of persons to check that the travellers have valid travel or identity documents and visas, and a duty to take copies of these, cf. § 15,
+8. which craft and information are covered by § 16, by whom, when and how the information shall be sent and on a duty for the master to comply with the instructions of the police on the place of arrival, call or departure for the carrying out of entry and exit control,
+9. shore leave for seafarers and the right of seafarers and stowaways to go ashore in the realm, and on case processing and the right of appeal in such cases, cf. § 17,
+10. the processing of personal data, including on access, rectification and erasure, the processing of data in connection with testing and development, and the processing, including exchange, of data in the coordination centre for Eurosur, cf. §§ 22 and 22 a,
+11. the use of technical surveillance equipment, cf. § 23,
+12. the implementation of legal acts mentioned in § 8 first paragraph, including on the processing of personal data,
+13. the implementation of Regulation (EU) 2019/817 Article 20 and Regulation (EU) 2019/818 Article 20,
+14. the implementation of amendments to Annexes III, IV, VIII and XI to Regulation (EU) 2016/399 (the Borders Regulation) with later amendments adopted by the European Commission pursuant to the Borders Regulation Article 36, cf. § 8 first paragraph no. 1.
+@@ 36 § 26
+# Penalties
+A fine or imprisonment for up to six months or both shall be imposed on any person who intentionally or negligently contravenes provisions, requirements, prohibitions or conditions laid down in or pursuant to § 9 first paragraph second sentence, § 10 second paragraph second sentence, §§ 11, 12 or 13, § 14 third paragraph, § 16, § 16 a, § 17 or § 25 no. 1, 2, 7 or 8. Attempts are punished in the same way.
+@@ 37 § 28
+# Repeal of and amendments to other Acts
+From the time the Act enters into force, Act of 14 July 1950 no. 2 on various measures for the implementation of the marking and surveillance of the national border is repealed.
+From the time the Act enters into force, the following amendments are made to other Acts:
+1. In Act of 4 August 1995 no. 53 on the police, the following amendments are made: – – –
+2. In Act of 13 June 1997 no. 42 on the Coast Guard, § 3 second paragraph second sentence shall read: – – –
+3. In Act of 19 June 1997 no. 82 on passports, § 6 a is repealed.
+4. In Act of 15 May 2008 no. 35 on the admission of foreign nationals to the realm and their stay here, the following amendments are made: – – –

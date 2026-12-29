@@ -1,0 +1,156 @@
+@@ 0 § eøsvl2-a36
+# Administration and follow-up
+1. The appropriations determined by the budgetary authority for the financing of conformity assessment, accreditation and market surveillance may also cover administrative expenses relating to preparation, follow-up, inspection, auditing and evaluation which are directly necessary for the achievement of the objectives of this Regulation, and in particular studies, meetings, information and publication, expenses relating to information networks for the exchange of information and any other expenses for administrative and technical assistance which the Commission may use in connection with conformity assessment and accreditation activities.
+2. The Commission shall assess whether the conformity assessment, accreditation and market surveillance activities receiving Community financing are relevant in the light of the requirements of Community principles and legislation, and inform the European Parliament and the Council of the outcome of that assessment by 1 January 2013 and every five years thereafter.
+@@ 1 § eøsvl2-a37
+# Protection of the financial interests of the Community
+1. When implementing activities financed under this Regulation, the Commission shall ensure the protection of the financial interests of the Community through preventive measures against fraud, corruption and other illegal activities, through effective checks and the recovery of amounts unduly paid and, if irregularities are detected, through penalties that are effective, proportionate to the infringement and dissuasive, in accordance with Council Regulation (EC, Euratom) No 2988/95 of 18 December 1995 on the protection of the European Communities' financial interests, Council Regulation (Euratom, EC) No 2185/96 of 11 November 1996 concerning on-the-spot checks and inspections carried out by the Commission in order to protect the European Communities' financial interests against fraud and other irregularities, and Regulation (EC) No 1073/1999 of the European Parliament and of the Council of 25 May 1999 concerning investigations conducted by the European Anti-Fraud Office (OLAF).
+2. For the Community activities financed under this Regulation, the term irregularity referred to in Article 1 no. 2 of Regulation (EC, Euratom) No 2988/95 shall mean any infringement of a provision of Community law or any breach of a contractual obligation resulting from an act or omission by an economic operator which harms, or could harm, the general budget of the European Union or budgets managed by it, as a result of an unjustified item of expenditure.
+3. Agreements and contracts resulting from this Regulation shall contain provisions on follow-up and financial control to be carried out by the Commission or an authorised representative of the Commission, and on audits carried out by the Court of Auditors, if necessary on the spot.
+@@ 2 § eøsvl2-a38
+# Technical guidelines
+In order to facilitate the implementation of this Regulation, the Commission shall draw up non-binding guidelines in consultation with the parties concerned.
+@@ 3 § eøsvl2-a39
+# Transitional provisions
+Accreditation certificates issued before 1 January 2010 may remain valid until they expire, but no later than 31 December 2014. This Regulation shall, however, apply in the case of extension or renewal of such accreditation certificates.
+@@ 4 § eøsvl2-a40
+# Review clause and reporting
+By 2 September 2013 at the latest, the Commission shall submit to the European Parliament and the Council a report on the application of this Regulation, of Directive 2001/95/EC and of other applicable Community acts on market surveillance. That report shall in particular contain an analysis of the consistency of the Community rules in the field of market surveillance. If appropriate, the report shall be accompanied by proposals to amend and/or consolidate the acts concerned with a view to achieving better regulation and simplification. The report shall contain an assessment of the extension of the scope of Chapter III of this Regulation to cover all products.
+By 1 January 2013 at the latest, and every five years thereafter, the Commission shall, in cooperation with the Member States, draw up and send to the European Parliament and the Council a report on the implementation of this Regulation.
+@@ 5 § eøsvl2-a41
+# Penalties
+The Member States shall lay down rules on penalties for economic operators, including criminal penalties for serious infringements, applicable to infringements of the provisions of this Regulation, and shall take all measures necessary to ensure that they are implemented. The penalties laid down shall be effective, proportionate to the infringement and dissuasive, and may be increased if the economic operator concerned has previously committed a corresponding infringement of the provisions of this Regulation. The Member States shall notify the Commission of those provisions by 1 January 2010 and shall notify it immediately of any subsequent amendments.
+@@ 6 § eøsvl2-a42
+# Amendment of Directive 2001/95/EC
+New Article 8 no. 3 of Directive 2001/95/EC shall read:
+«3. In the case of products posing a serious risk, the competent authorities shall quickly take appropriate measures as referred to in no. 1 letters b) to f). Whether there is a serious risk shall be determined by the Member States, which shall assess each individual case, taking into account the guidelines referred to in Annex II no. 8.»
+@@ 7 § eøsvl2-a43
+# Repeal
+Regulation (EEC) No 339/93 is repealed with effect from 1 January 2010.
+References to the repealed Regulation shall be construed as references to this Regulation.
+@@ 8 § eøsvl2-a44
+# Entry into force
+This Regulation enters into force on the 20th day after its publication in the Official Journal of the European Union.
+It shall apply from 1 January 2010.
+This Regulation shall be binding in its entirety and directly applicable in all Member States.
+Done at Strasbourg, 9 July 2008.
+@@ 9 § 1
+# EEA rules on credit rating agencies
+The EEA Agreement, Annex IX no. 31eb (Regulation (EC) No 1060/2009) on credit rating agencies (the Credit Rating Agencies Regulation), as amended by Regulation (EU) No 513/2011, Directive 2011/61/EU, Regulation (EU) No 462/2013 and Regulation (EU) 2022/2554, cf. the Act on digital operational resilience in the financial sector § 1, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 10 § 2
+# National supervisory authority
+The Financial Supervisory Authority is the competent authority under the Credit Rating Agencies Regulation as implemented in § 1 or regulations issued to supplement these provisions.
+@@ 11 § 3
+# Disclosure of information to the EFTA Court
+When the EFTA Court hears a case concerning the Credit Rating Agencies Regulation as implemented in § 1 or in regulations issued pursuant to the Act, any person may, notwithstanding a statutory duty of confidentiality, give the Court the information that the Court may require pursuant to the Agreement on the European Economic Area and the Agreement between the EFTA States on the Establishment of a Surveillance Authority and a Court of Justice.
+@@ 12 § 4
+# Permission from the district court and assistance from the police
+On-site inspection under the Credit Rating Agencies Regulation Article 23d no. 1 as implemented in § 1 requires permission from the district court.
+The Financial Supervisory Authority may require assistance from the police to carry out the court's decision on on-site inspection.
+A petition for permission under the first paragraph shall be submitted by the Financial Supervisory Authority or the EFTA Surveillance Authority to the district court at the place where this can most practicably be done. The court shall make its ruling by way of a decision. An appeal against the decision does not have suspensive effect. The Criminal Procedure Act § 201 first paragraph, §§ 117 to 120 cf. § 204, § 207, § 208, § 209, § 213 and chapter 26 and the Public Administration Act § 15 second paragraph apply as far as appropriate. If notice of on-site inspection may be omitted under the Credit Rating Agencies Regulation Article 23d no. 1 cf. § 1, and the Financial Supervisory Authority or the EFTA Surveillance Authority so requests the court, the party against whom the petition is directed shall not be notified of the petition or the decision.
+@@ 13 § 5
+# Enforcement
+The Financial Supervisory Authority verifies the authenticity of the basis for enforcement under the provisions on enforcement in the Credit Rating Agencies Regulation Article 36d as implemented in § 1.
+@@ 14 § 6
+# Sanctions for infringement of the rules on the use of credit ratings
+The Financial Supervisory Authority may impose an administrative fine on the undertaking if the undertaking or anyone who has acted on behalf of the undertaking has infringed the Credit Rating Agencies Regulation Article 4 no. 1 as implemented in § 1 or regulations issued to supplement these provisions. An administrative fine may be imposed even if no individual person is at fault.
+The Ministry may issue regulations on which circumstances may be given weight in deciding whether an administrative fine is to be imposed and in determining its amount, on standardised determination of the amount and on upper limits for administrative fines.
+Any person who performs services or work for the Financial Supervisory Authority has a duty of confidentiality towards unauthorised persons regarding information that concerns measures and sanctions for infringement of the Credit Rating Agencies Regulation Article 4 no. 1 as implemented in § 1, if publication of the information may cause serious disturbance in the financial markets or cause disproportionately great damage to the parties concerned.
+@@ 15 § 7
+# Regulations
+The Ministry may by regulations lay down further rules to supplement the Act.
+The Ministry may by regulations make amendments to, including laying down exceptions from, the provisions implemented in § 1 in order to implement Norway's obligations under the EEA Agreement.
+@@ 16 § 1
+# Purpose of the Act
+The Act shall ensure that intelligent transport systems within road transport and for interfaces with other modes of transport function in a coordinated and coherent manner.
+@@ 17 § 2
+# Scope
+The Act applies to ITS applications and services within road transport and their interfaces with other modes of transport within the EEA area. The Act applies to Svalbard to the extent decided by the King.
+The Act does not apply to matters that concern national security or that are necessary for defence reasons.
+@@ 18 § 3
+# Definitions
+In this Act:
+a. intelligent transport systems (ITS) means: systems for the application of information and communication technology for road transport, including infrastructure, vehicles and users, and within traffic management and mobility management, as well as for interfaces with other modes of transport,
+b. ITS application means: a practical tool for the application of ITS,
+c. ITS service means: the provision of an ITS application within a well-defined organisational and operational framework with a view to increasing the user's safety, efficiency and comfort and/or simplifying or supporting transport operations and journeys,
+d. interface means: a facility between systems that enables connection and communication between the systems,
+e. interoperability means: the capacity of the systems and the underlying business processes to exchange data and to share information and knowledge,
+f. continuity means: the ability to ensure seamless services,
+g. compatibility means: the general ability of a device or a system to work together with another device or another system without modifications,
+h. ITS user – all users of ITS applications or services, including passengers, vulnerable road users, users and operators of road transport infrastructure, fleet managers and operators of emergency services.
+@@ 19 § 4
+# Requirements for ITS applications and services
+The Ministry shall lay down by regulations the requirements for compatibility, interoperability and continuity that ITS applications and services shall meet.
+@@ 20 § 5
+# Supervision
+The Ministry decides which authority is to supervise provisions laid down in or pursuant to this Act. The Ministry may by regulations issue rules on the activities of the supervisory authority.
+@@ 21 § 6
+# Liability for compensation
+The Ministry may by regulations govern questions of liability for compensation in connection with the introduction of ITS applications and services.
+@@ 22 § 7
+# Regulations
+The Ministry may issue regulations to supplement and implement the Act, and make exceptions from it.
+@@ 23 § 8
+# Commencement
+The Act enters into force immediately, unless the King decides that all or parts of the Act shall enter into force at a later date.
+The Act does not apply to vehicles that were type-approved or taken into use before the commencement of the Act, unless the King decides that the Act shall nevertheless apply to such vehicles. The King may issue further transitional provisions if the Act is made applicable to vehicles as mentioned in the first sentence.
+@@ 24 § 1
+# EEA rules on the European Banking Authority
+The EEA Agreement, Annex IX no. 31g (Regulation (EU) No 1093/2010) on the establishment of a European Supervisory Authority (the European Banking Authority) as amended by Regulation (EU) No 1022/2013 and Regulation (EU) No 2023/1114, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 25 § 2
+# EEA rules on the European Insurance and Occupational Pensions Authority
+The EEA Agreement, Annex IX no. 31h (Regulation (EU) No 1094/2010) on the establishment of a European Supervisory Authority (the European Insurance and Occupational Pensions Authority) applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 26 § 3
+# EEA rules on the European Securities and Markets Authority
+The EEA Agreement, Annex IX no. 31i (Regulation (EU) No 1095/2010) on the establishment of a European Supervisory Authority (the European Securities and Markets Authority), as amended by Directive 2011/61/EU and Regulation (EU) No 2023/1114, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 27 § 3a
+# The ESAP Regulation
+@@ 28 § 4
+# EEA rules on the European Systemic Risk Board
+The EEA Agreement, Annex IX no. 31f (Regulation (EU) No 1092/2010) on macro-prudential oversight of the financial system in the European Union and on the establishment of a European Systemic Risk Board (the European Systemic Risk Board) applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 29 § 5
+# Disclosure of information to the EFTA Court
+When the EFTA Court hears a case concerning the provisions implemented in §§ 1 to 4 or in regulations issued pursuant to the Act, any person may, notwithstanding a statutory duty of confidentiality, give the Court the information that the Court may require pursuant to the Agreement on the European Economic Area and the Agreement between the EFTA States on the Establishment of a Surveillance Authority and a Court of Justice.
+@@ 30 § 6
+# Regulations
+The Ministry may by regulations lay down further rules to supplement the Act.
+The Ministry may by regulations make amendments to, including laying down exceptions from, the provisions implemented in §§ 1 to 4 in order to implement Norway's obligations under the EEA Agreement.
+@@ 31 § 7
+# Amendments to other Acts
+1. The following amendments are made to the Act of 29 June 2007 no. 75 on securities trading: – – –
+@@ 32 § 8
+# Commencement and transitional provisions
+The Act applies from the date decided by the King. The King may bring the individual provisions into force at different times. The King may issue transitional provisions.
+@@ 33 § 1
+# Purpose of the Act
+The Act shall facilitate the countering of threats to the independence and security of the realm and other vital national security interests by protecting and exercising control over information covered by this Act.
+The recording, use and dissemination of information shall be facilitated within the limits set by regard for the independence and security of the realm and other vital national security interests.
+@@ 34 § 2
+# Territorial scope of the Act
+The Act applies in Norway and within Norwegian territorial waters.
+The King may issue regulations on the application of the Act to Svalbard, Jan Mayen and the dependencies, and may lay down special rules having regard to local conditions.
+@@ 35 § 3
+# Recording and use of information on specifically designated areas and sensitive objects
+It is prohibited to record or in any other way use information relating to specifically designated areas if it may to any degree have harmful consequences for the independence and security of the realm and other vital national security interests if the information becomes known to unauthorised persons. The prohibition also applies to activity taking place in or near such areas.
+It is prohibited to record or in any other way use information relating to specifically designated sensitive objects. The same applies to activity taking place in or near such objects.
+The person who has control of areas or objects as mentioned in the first and second paragraphs may give permission to record or in any other way use information on the areas or objects.
+The Ministry shall issue regulations with further provisions on the recording and use of information on specifically designated areas and sensitive objects, including further procedures for the reporting of objects and areas that are covered by the prohibition in the first and second paragraphs.
+@@ 36 § 4
+# Recording and use of information on specifically designated seabed conditions
+It is prohibited to record or in any other way use information on specifically designated seabed conditions within the territorial waters if it may to any degree have harmful consequences for the independence and security of the realm and other vital national security interests if the information becomes known to unauthorised persons.
+The Ministry may give permission to record or in any other way use information as mentioned in the first paragraph.
+The Ministry shall issue regulations on the recording and use of information on specifically designated seabed conditions, including which information is covered by the prohibition in the first paragraph.
+@@ 37 § 5
+# Duty of confidentiality regarding, and disclosure of, collected information on seabed conditions
+The Ministry may in the individual case decide that information on seabed conditions that is security classified under the Security Act may be declassified and made subject to a duty of confidentiality.
+The Ministry may decide that information subject to a duty of confidentiality under the first paragraph may be disclosed. Conditions may be set for disclosure, including on what the information may be used for, who may have access to the information, how the information is to be processed and that the information is to be erased or returned after use has ended.
+@@ 38 § 6
+# Penalties
+Any person who intentionally or negligently contravenes §§ 3 and 4 shall be punished by a fine or imprisonment for up to 1 year, unless the matter is covered by a penal provision with a higher maximum penalty. The same applies to provisions issued pursuant to §§ 3 and 4.
+Breach of the duty of confidentiality under § 5 first paragraph, or of conditions under § 5 second paragraph second sentence, shall be punished in the same way.
+@@ 39 § 7
+# Regulations
+Regulations issued pursuant to the temporary Act of 7 August 2015 no. 83 on the protection of and control over geographical information for reasons of the security of the realm apply until they are amended or repealed pursuant to this Act.
+@@ 40 § 8
+# Commencement of the Act
+The Act enters into force on 1 October 2017.

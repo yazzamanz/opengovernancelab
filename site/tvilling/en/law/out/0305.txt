@@ -1,0 +1,139 @@
+@@ 0 § 1
+The King may decide that goods and technology which may be of significance for other countries' development, production or use of products for military use or which may directly serve to develop a country's military capability, as well as goods and technology which may be used to commit terrorist acts, cf. § 131 of the Penal Code, may not be exported from Norway without special permission. A prohibition may also be laid down against providing services as mentioned in the first sentence without special permission. Conditions may be set for the permissions.
+The King may likewise prohibit persons who are resident or staying in Norway, and Norwegian companies, foundations and associations, from trading in, acting as intermediaries for or otherwise assisting in the sale of weapons and military equipment from one foreign country to another without special permission. The same applies to strategic goods and technology specified in more detail in regulations.
+The Act applies to Svalbard and Jan Mayen. The King may issue regulations on the application of the Act to the Norwegian dependencies.
+The King shall issue further regulations to supplement and implement the Act.
+@@ 1 § 2
+Everyone has a duty to give the Ministry the assistance and the information required to verify that the provisions of the Act or of the regulations issued under it are complied with.
+For this purpose the Ministry may carry out inspections and demand access to recorded accounting information, accounting material, business papers and other documents that may be of significance. The Ministry may carry out the control itself or have it done by appointed experts. In connection with the control, the Ministry shall be given access to office and business premises and necessary help and guidance. An appeal under §§ 14 and 15 of the Public Administration Act does not have suspensive effect unless the subordinate body or the appeals body so determines.
+The duties under the first and second paragraphs apply notwithstanding any statutory duty of confidentiality.
+With the exceptions that follow from the provisions above, everyone has a duty of confidentiality concerning what they learn under this Act. The duty of confidentiality shall nevertheless not prevent
+1. the information from being used to achieve the purpose for which it was given or obtained; among other things, it may be used in connection with the preparation of a case, the decision, the implementation of the decision, follow-up and control,
+2. the information from being accessible to other officials within the body or agency to the extent needed for an appropriate system of work and archiving, among other things for use as guidance in other cases,
+3. the administrative body from giving other administrative bodies information about an undertaking's connection with the body and about decisions that have been made, when this is necessary to further the tasks of the disclosing body under this Act,
+4. the administrative body from reporting or giving information about offences to the prosecuting authority or the control authority concerned, when this is found desirable in the public interest or prosecution of the offence is naturally connected with the tasks of the disclosing body,
+5. the administrative body from giving another administrative body information (coordination) as provided for in the Act on the Register of Reporting Obligations of Enterprises.
+The Ministry may further decide that public bodies concerned with the assessment of wealth and income tax and the control of value added tax shall be given the opportunity to acquaint themselves with the information given under this Act.
+§§ 13 to 13 e and 13 g of the Public Administration Act do not apply.
+@@ 2 § 3
+The Ministry may demand the seizure of accounting material etc. as mentioned in § 2 second paragraph. If there is reason to believe that such material exists, and the circumstances otherwise give reason for it, the Ministry may demand a search of office premises and all other places that are not a private home.
+A demand for a search or seizure shall be addressed to the police. The further handling of the demand is governed by the rules of the Criminal Procedure Act as far as appropriate. The person against whom the demand is directed shall have the rights of a party under the Criminal Procedure Act and, to the extent necessary for the enterprise, access to what has been seized. That person shall nevertheless not for that reason be regarded as charged with a criminal offence. § 204 of the Criminal Procedure Act applies correspondingly. The court shall decide, without regard to § 212 first paragraph of the Criminal Procedure Act, which documents etc. the court shall look through.
+@@ 3 § 4
+When the Ministry demands a search or seizure in order to obtain information about a matter for which the person concerned has been charged or indicted, the demand shall be dealt with in a separate case under the rules in § 3 second paragraph. The same applies when the Ministry demands to see documents etc. which are held by the court or the prosecuting authority without it having been decided whether they can be used in the criminal case. If the court grants the demand from the Ministry, it may set as a condition that the information shall not be used in connection with the investigation in the criminal case before it has been finally decided whether the prosecuting authority may use it in that case. If the prosecuting authority does not succeed in its demand, the Ministry may not pass the information or the documents on to the prosecuting authority unless this is lawful under the rules that otherwise apply to their duty of confidentiality in the case of criminal offences.
+@@ 4 § 5
+If the matter is not covered by a stricter penal provision, a penalty of fines or imprisonment for up to five years or both shall be imposed on any person who:
+1. exports goods, technology or services in contravention of this Act or regulations issued under it, or
+2. contravenes any condition set under this Act, or
+3. orally or in writing gives incorrect information about matters of significance for the right to export goods, technology or services when this is done
+a. in a declaration made for use by a public authority or anyone acting on behalf of a public authority, in connection with export or an application for permission to export,
+b. in a declaration intended to enable another person to make such a declaration as is mentioned under point a, or
+4. in any other way contravenes provisions laid down in or under this Act.
+A negligent contravention as mentioned in the first paragraph is punishable by fines or imprisonment for up to two years.
+@@ 5 § 7
+The Ministry may impose on an undertaking or a person that does not fulfil its duty to provide information under § 2 a daily, running fine until the duty to provide information has been fulfilled.
+The amount of the coercive fine shall be set with regard to how important it is that the order is carried out.
+An order to pay a fine is a basis for enforcement of an attachment of assets.
+The King shall issue further regulations on the setting, calculation and remission of coercive fines.
+@@ 6 § 8
+The Act enters into force immediately. Regulations on the control of strategic exports issued under the Provisional Act of 13 December 1946 no. 30 on the prohibition of exports apply until further notice.
+The Act does not apply to permissions granted before the Act enters into force. The provision of services and communication of technology etc. after the commencement of the Act nevertheless require permission under this Act even if they are connected with permissions granted earlier.
+@@ 7 heading
+Notification and organisation of biobanks
+@@ 8 heading
+Information and consent
+@@ 9 heading
+Commencement, transitional provision, amendments to other Acts
+@@ 10 § 1
+# Purpose
+The purpose of the Act is to ensure that the collection, storage, processing and destruction of material that forms part of a biobank are carried out in an ethically sound manner, and that biobanks are used for the good of the individual and of society. This shall be done in accordance with fundamental considerations of protection of privacy, principles of respect for human dignity, human rights and personal integrity, and without discrimination against the people from whom the biological material originates.
+The Act shall facilitate the use of the material in the biobank for health-related purposes, including diagnostics, treatment and teaching, in an ethically sound manner.
+@@ 11 § 2
+# Definitions
+In this Act, diagnostic biobank and treatment biobank mean a collection of human biological material that has been given for medical examination, diagnostics and treatment.
+In this Act, human biological material means organs, parts of organs, cells and tissue and components of such material from living and dead humans.
+In this Act, donor means a person who gives biological material to a diagnostic biobank or treatment biobank.
+@@ 12 § 3
+# Scope
+The Act applies to the collection, storage, processing and destruction of human biological material and information that form part of a biobank, and to the organisation of this activity.
+Unless otherwise provided by this Act, health data and personal data derived from human biological material shall be processed under the rules in the General Data Protection Regulation, the Personal Data Act, the Patient Records Act, the Health Personnel Act and any other legislation that specifically regulates the protection of personal data.
+Biological material that is taken in connection with examination, diagnostics and treatment, and that is destroyed after a short time, is not covered by the Act.
+The Act does not apply to human biological material and health data and personal data derived from human biological material that are used or are to be used in research. The Health Research Act applies to the collection, storage, processing and destruction of human biological material and information in the context of research.
+The Act applies to Svalbard and Jan Mayen to the extent decided by the King. The King may lay down further rules having regard to local conditions, including rules that depart from provisions of this Act.
+@@ 13 § 5
+# Notification of the establishment of diagnostic biobanks and treatment biobanks
+Biobanks established in connection with diagnostics and treatment shall be notified to the Ministry. The notification must be sent to the Ministry within 2 months after the biobank was established. The notification shall contain information on
+1. the purpose of the establishment,
+2. what kind of material it is to contain and how the material is obtained,
+3. which persons and how many persons the material has been or is to be obtained from,
+4. how consent is to be obtained and what information is given beforehand,
+5. the duration of the biobank and what is to happen to the material when the biobank ceases to exist,
+6. what security measures are attached to the biobank activity,
+7. who is the responsible person under § 7 and the data controller under the Patient Records Act
+8. the financing of the biobank and whether the material in the biobank may give rise to financial gain.
+If material from a biobank established for diagnostics and treatment is to be used for research, the provisions of the Health Research Act apply.
+@@ 14 § 6
+# The Biobank Register
+The Ministry is responsible for keeping a register of notified biobanks. The register shall be publicly accessible.
+@@ 15 § 7
+# Responsible person
+Each biobank shall have a responsible person with a higher degree in medicine or biology. If the biobank contains information that can be linked to individual persons, it will also have a data controller under the Patient Records Act. The data controller shall designate the responsible person. The Ministry may decide that certain biobanks shall have a board in addition to a responsible person.
+The responsible person and the board shall ensure that the biobank is established and managed in accordance with this Act and other legislation.
+The Ministry may by regulations lay down further rules on which biobanks shall have a board, the tasks and composition of the board, etc.
+@@ 16 § 8
+# Cessation or closure of a biobank
+Any person who wishes to close a biobank or who wishes to destroy the material in a biobank in whole or in part shall send notification of this to the Ministry, or follow procedures for such closure or destruction that have been laid down and notified in advance.
+The notification shall state how the closure of the bank or the destruction of the material is to be carried out.
+If the Ministry has not raised objections or asked for further information within 45 days after such notification was received, the biobank may be closed or destroyed in whole or in part in accordance with the notification. If the Ministry finds that the biobank, because of its contents, should not be closed or destroyed, the Ministry may decide that the biobank shall continue to be stored, or that it shall be transferred to another biobank. The Ministry must then take over the financial responsibility and ensure that the biobank is looked after and managed in line with this Act.
+@@ 17 § 9
+# Storage requirements
+Material in biobanks shall be stored properly and in accordance with rules laid down in or under statute. Storage shall take place with respect for the donor of the material.
+The Ministry may by regulations issue further rules on how human biological material and information in a biobank shall be stored.
+@@ 18 § 9a
+# Storage and use of biological material in newborn screening
+Biological material obtained in the genetic mass screening of newborns for serious hereditary diseases may be stored in a national diagnostic biobank under the rules in this Act.
+The purpose of the biobank is to facilitate the professionally sound conduct of the mass screening and the monitoring and quality assurance of the health care provided for the diseases covered by the screening.
+The biological material in the biobank may be used for medical and health research under the rules in the Health Research Act.
+Parents may withdraw the consent and demand that the biological material be destroyed under § 14. From the time the child reaches the age of 16, it is the child who may withdraw the consent and demand destruction.
+The parents shall be informed of the right to withdraw the consent and demand destruction under § 14 between one and two years after the birth. The child and the parents shall be informed of the right to withdraw the consent and demand destruction under § 14 in the calendar year in which the child reaches the age of 16.
+The Ministry may issue further regulations on the storage and use of biological material obtained in the mass screening of newborns.
+@@ 19 § 10
+# Transfer abroad
+A biobank or parts of a biobank may only be sent out of the country after approval from the Ministry, and in accordance with consent from the donor of the material. The Ministry may set conditions that the material be destroyed or sent back after use.
+The requirement of the Ministry's approval does not apply if the transfer abroad takes place in connection with the provision of health care to individual persons.
+The Ministry may in regulations make exceptions from the requirement of approval from the Ministry for the transfer of samples and information that forms part of ordinary international cooperation.
+@@ 20 § 11
+# Consent provision for diagnostic biobanks and treatment biobanks
+Consent to health care under §§ 4-1 and 4-2 of the Patients' and Users' Rights Act also covers the obtaining, storage and processing of human biological material, including use of the material for prevention, quality control and development of methods.
+For persons without decision-making capacity under § 4-3 of the Patients' and Users' Rights Act, §§ 4-4 to 4-7 of the Patients' and Users' Rights Act on consent on behalf of others apply correspondingly.
+@@ 21 § 13
+# Changed, extended or new use
+In the event of changed, extended or new use of previously collected material in a biobank established for diagnostics and treatment, new voluntary, express and informed consent shall be obtained unless otherwise provided by the Act on medical and health research.
+@@ 22 § 14
+# Withdrawal of consent
+Any person who has given consent under §§ 11 and 13 may withdraw such consent at any time.
+If the consent is withdrawn, the person who gave the consent may demand that the biological material be destroyed.
+The right to withdraw the consent or to demand destruction, erasure or handing over under the first or second paragraph does not apply if the material or the information has been anonymised, if the material after processing forms part of another biological product, or if the information has already been included in scientific works. Nor does the right to destruction apply if it is laid down by statute that the material or the information shall be stored.
+@@ 23 § 15
+# Access by others to material in a biobank
+If there is consent from the donor of the material in line with §§ 11 and 13, others may be given access to the biological material in the biobank or to specified parts of the material. Access may be given by making the material in question available on the premises of the person responsible, by lending the material or by handing over the material or parts of it. The person requesting access shall give an account of the purposes for which the material is intended to be used, how and for how long the material will be processed, and whether the material will be destroyed, erased or returned when the planned use is completed.
+In the assessment of whether access to material is to be given under the first paragraph, weight shall be given to whether the access will make impossible or substantially impede the responsible person's own fulfilment of statutory duties concerning storage and processing of the material, the safeguarding of the interests of the donor of the material and the safeguarding of the responsible person's own and any others' processing of the material. If the donor of the material has already objected to such access, this shall be respected.
+Access to personally identifiable material may only be given if the recipient is entitled to process it under the Patient Records Act, the Personal Data Act or the General Data Protection Regulation.
+Payment may be demanded for costs connected with giving others access to material in a biobank under this section.
+If the person responsible for the biobank refuses the request for access, the decision may be appealed to the Ministry. The Ministry's decision may not be appealed.
+The King may in regulations decide that human biological material may quite exceptionally be handed over to the prosecuting authority or a court if very weighty private or public interests make this justified.
+@@ 24 § 16
+# Duty of confidentiality
+The provisions of the Health Personnel Act on the duty of confidentiality apply correspondingly to everyone who establishes, stores, uses or in other ways manages or works at a biobank.
+@@ 25 § 17
+# Supervision
+The Norwegian Board of Health Supervision shall, in accordance with the Health Supervision Act, supervise compliance with the provisions of the Act.
+The Norwegian Data Protection Authority shall supervise that the processing of the health data and personal data derived from the material in a biobank takes place in line with the General Data Protection Regulation, the Personal Data Act and the Patient Records Act.
+@@ 26 § 18
+# Sanctions
+The Ministry may issue orders or stop the further operation of biobanks that are operated in contravention of this Act or where the operation goes beyond what has been notified to the Ministry under § 5. The Ministry may take over the further operation or demand that the biobank be closed.
+A penalty of fines or imprisonment for up to one year or both shall be imposed on any person who intentionally or with gross negligence collects, stores, processes or destroys material that forms part of a biobank in contravention of this Act.
+@@ 27 § 19
+# Compensation and insurance
+The controller and the responsible person under § 7 shall compensate for damage that has arisen as a result of the activity having been operated in contravention of provisions in or under this Act, unless it can be proved that the damage is not due to error or neglect on their part. The compensation shall correspond to the financial loss that the injured party has incurred as a result of the breach of the provisions of this Act. The controller and the responsible person may also be ordered to pay such compensation for non-economic damage (redress) as appears reasonable.
+For private biobank activity, security shall be provided by insurance for the financial liability that may arise under the first paragraph.
+The Ministry may in regulations issue further provisions on the duty to have insurance.

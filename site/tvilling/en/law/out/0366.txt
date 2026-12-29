@@ -1,0 +1,292 @@
+@@ 0 § 12-11
+# (temporary cover in life insurance)
+If, in life insurance, the insurance undertaking has made the reservation that its liability shall not run until the first premium has been paid, the undertaking shall offer the policyholder temporary cover for death that is not connected with the insured's state of health at the time when the temporary cover enters into force.
+Unless otherwise agreed or following from the fourth paragraph, the temporary cover enters into force as soon as the premium for it has been paid. The cover lapses if a complete application for a specific insurance has not been sent to the insurance undertaking within one month after the temporary cover entered into force. If such an application has been sent, the cover lapses when the insurance applied for either enters into force or is refused, but nevertheless no later than one month after the policyholder received a premium notice for the insurance applied for. If the insurance undertaking has sent an offer of insurance on other terms, the cover lapses when the time limit for accepting the offer has expired.
+The temporary cover shall have the same scope as the insurance applied for, unless a lower limit of amount is laid down in the terms of the temporary cover.
+If the insurance undertaking has not, at the latest at the same time as an application for a specific insurance is received, made the policyholder aware of the possibility of obtaining temporary cover, the undertaking is liable as if such cover had been agreed.
+@@ 1 § 13-1
+# (the insurance undertaking's duty to inform)
+The insurance undertaking shall inform about the duty to provide information that follows from the rules in this chapter. The undertaking's questions in a written document shall be accompanied by a brief and easily understandable explanation of why the undertaking considers that the questions are of significance for the assessment of the risk, and what significance the answers may have.
+@@ 2 § 13-1a
+# (the duty of the policyholder and the insured to provide information on the risk)
+The insurance undertaking may ask for information that may be of significance for its assessment of the risk.
+As long as the insurance undertaking has not undertaken to cover the insurance, the policyholder and the insured shall answer the questions that the undertaking asks in order to be able to assess the risk. The policyholder and the insured shall give correct and complete answers to the undertaking's questions. At the request of the undertaking, the policyholder and the insured shall provide information on special circumstances that they must understand are of material significance for the undertaking's assessment of the risk.
+@@ 3 § 13-1b
+# (time limit for health information)
+The insurance undertaking may not ask for health information that dates back more than ten years.
+@@ 4 § 13-1c
+# (information that may not be used)
+Health information that has been collected, or has not been erased, in contravention of law may not be relied on by the insurance undertaking.
+@@ 5 § 13-2
+# (reduction of the insurance undertaking's liability when the duty to provide information has been neglected)
+If the policyholder or the insured has fraudulently neglected the duty to provide information under § 13-1 a, and an insured event has occurred, the insurance undertaking is without liability.
+If the policyholder or the insured has otherwise neglected his or her duty to provide information, and the person concerned is not only slightly to blame, the insurance undertaking's liability may be reduced or lapse.
+In the decision under the second paragraph, account shall be taken of the significance the error has had for the insurance undertaking's assessment of the risk, and of the degree of fault, the course of the damage and the circumstances otherwise.
+@@ 6 § 13-3
+# (the insurance undertaking's right to terminate the insurance, and amendment of the contract when the duty to provide information has been neglected)
+If, during the insurance period, the insurance undertaking becomes aware that the duty to provide information has been neglected, and the policyholder or the insured is not only slightly to blame, it may terminate the insurance on 14 days' notice. § 12-4 third paragraph applies correspondingly. If the policyholder has acted fraudulently, the undertaking may nevertheless terminate this and other insurance contracts it has with the policyholder with immediate effect.
+If it must be assumed that the insurance undertaking, with knowledge of the true circumstances, would have covered the insurance against a higher premium or otherwise on other terms, the policyholder may, before the expiry of the period of notice, demand to be allowed to continue the insurance relationship on such terms. As long as new terms have not been agreed, the original insurance runs with the limitation that follows from § 13-2 second and third paragraphs, but nevertheless not beyond three months from the termination. The right to continued insurance under this paragraph does not apply if there has been fraud.
+In the notice of termination, the insurance undertaking shall make the policyholder aware of the possibility of continued insurance that the policyholder may have. If the policyholder demands continued insurance, the undertaking may require the new information that it needs for its assessment.
+@@ 7 § 13-4
+# (limitation of the insurance undertaking's right to rely on deficient information)
+The insurance undertaking may not rely on the duty to provide information having been neglected if it knew or ought to have known that the information was incorrect or incomplete when it received the information. The same applies if the circumstance to which the information related was of no significance to the undertaking, or has later ceased to be of significance. If there has been fraud, the limitation in the first sentence applies only if the undertaking was aware that the information it received was incorrect or incomplete.
+In life insurance, the insurance undertaking may rely on the duty to provide information having been neglected only if the insured event has occurred or the undertaking has given notice under § 13-13 within two years after the undertaking's liability began to run. This limitation does not apply if there has been fraud. In the case of disability cover, the limitation does not apply either where the policyholder or the insured has neglected the duty to provide information through gross negligence.
+@@ 8 § 13-5
+# (limitation of liability on account of the insured's state of health)
+If the insurance covers the consequence of illness or defect, the insurance undertaking may not make the reservation that it is without liability in the event that the illness or defect already existed when the undertaking's liability began to run. Such a reservation is nevertheless valid if
+a. the reservation is based on information that the insurance undertaking has received about the insured, or
+b. the insurance undertaking is for special reasons precluded from obtaining information from the insured. In such cases the undertaking is nevertheless liable for illness or defect of which the insured had no knowledge when the undertaking's liability began to run.
+In sickness insurance, the insurance undertaking may in the terms make the reservation that it is liable only for illness that has shown symptoms after a specific time. The same applies to disability cover in connection with life insurance.
+If an insurance of limited duration has been renewed, the reservation may apply only to illness or defect that the insured had when the insurance was taken out for the first time.
+@@ 9 § 13-6
+# (limitation of liability on account of dangerous activity, etc.)
+If the insurance undertaking has made its liability conditional on the insured not taking part in a specific activity or exposing himself or herself to a specific danger, it is nevertheless liable for insured events that occur while the insured is taking part in the activity or exposing himself or herself to the danger if the insured event is not due to that circumstance.
+@@ 10 § 13-7
+# (reservation on adjustment of the premium to the insured's circumstances of life)
+If the insurance undertaking has made the size of the premium dependent on the insured's circumstances of life, such as occupation, etc., it may order the policyholder to give notice of any change in the circumstance. If such notice is not given at the latest on the first payment of premium after the change took place, and the neglect results in the premium not being increased, the undertaking may demand that its liability for any insured event be reduced proportionately. In calculating the liability, the premium that the undertaking would have demanded if it had known that the change would take place shall be used as a basis. The undertaking shall remind the policyholder of the order in connection with premium notices.
+@@ 11 § 13-8
+# (intentional causing of the insured event)
+If the insured has intentionally caused the insured event, the insurance undertaking is not liable. The undertaking is nevertheless liable if the insured, on account of age or state of mind, could not understand the implications of his or her act. In accident insurance, the undertaking may make the reservation that it is not liable for suicide or attempted suicide as a result of mental disorder.
+If the insured has taken or attempted to take his or her own life, the insurance undertaking is liable in life insurance if more than one year has passed since the undertaking's liability began to run, or if it must be assumed that the insurance was taken out without thought of suicide. If a short-term life insurance that covers only the risk of death has been renewed, the one-year period is calculated from the first time the insurance was taken out.
+@@ 12 § 13-9
+# (negligent causing of the insured event)
+If, in insurance other than life insurance, the insured has through gross negligence caused the insured event or increased the extent of the damage, the insurance undertaking's liability may be reduced or lapse. The same applies if the insured has through gross negligence caused the insured event by contravening a safety regulation. In the decision, emphasis shall be placed on the degree of fault, the course of the damage, whether the insured was in a state of self-induced intoxication, what effect a reduction or lapse of the undertaking's liability will have for the person who is entitled to the insurance or for other persons who are financially dependent on him or her, and the circumstances otherwise.
+In cases other than those mentioned in the first paragraph, the insurance undertaking may not rely on the insured having negligently caused the insured event.
+The insurance undertaking may not rely on the rules in the first paragraph if the insured, on account of age or state of mind, could not understand the implications of his or her act.
+@@ 13 § 13-10
+# (acts carried out to avert injury to person or damage to property)
+The insurance undertaking may not rely on the rules in §§ 13-6, 13-8 or 13-9 if the act in question was aimed at preventing injury to person or damage to property, and the act must be regarded as justifiable in the circumstances at hand.
+@@ 14 § 13-11
+# (notice of the insured event)
+If the insured event has occurred, anyone who considers that he or she has a claim against the insurance undertaking shall notify it without undue delay.
+If the insurance undertaking has been precluded from investigating circumstances surrounding the insured event of significance for the undertaking's liability, or from taking measures that would have limited the damage, because someone mentioned in the first paragraph has intentionally or through gross negligence neglected the duty to notify, the undertaking's liability towards the person concerned may be reduced or lapse.
+@@ 15 § 13-12
+# (measures to limit damage)
+The insurance undertaking may order the insured to take measures that will obviously limit the extent of the undertaking's liability, and shall cover the costs of these measures. The insured is not obliged to follow an order that constitutes an unreasonable interference with the freedom to decide over his or her own person.
+If the insured has intentionally or through gross negligence failed to follow an order with which he or she is obliged to comply, the undertaking's liability may be reduced or lapse.
+@@ 16 § 13-13
+# (the insurance undertaking's duty to give notice that it will use its rights)
+If the insurance undertaking wishes to assert that under one of the rules in this chapter it is wholly or partly free of liability or has the right to terminate the insurance, the undertaking shall notify the policyholder, or the person who is entitled to the insurance benefit, of its position in a written document. The notification shall be given without undue delay after the undertaking became aware of the circumstance that means that the rules can be applied. In this connection the undertaking shall also provide information on the opportunity to use out-of-court dispute resolution schemes and, where relevant, on other possibilities of having the case reviewed outside the courts.
+If the insurance undertaking neglects to give such notification, it loses the right to rely on the circumstance. In life insurance, the undertaking shall, at the same time as it gives notification under the first paragraph first sentence, register in the life insurance register that it has relied on the circumstance.
+@@ 17 § 14-2
+# (late payment of premium, later premium notices)
+If the premium has not been paid on the expiry of the time limit for payment under § 14-1, and the insurance undertaking's liability is running, the undertaking must, in order to become free of liability, send a new premium notice with a time limit for payment of at least 14 days from the dispatch. The notice shall clearly state that the liability ceases if the premium is not paid within the time limit stated.
+If it is shown that the policyholder has been unable to pay before the expiry of the time limit on account of unforeseen obstacles for which the policyholder cannot be blamed, the insurance undertaking's liability runs for up to three months after the expiry of the time limit.
+If, in accident and sickness insurance, the premium is paid after the expiry of the time limit in the first paragraph in cases other than those mentioned in the second paragraph, the payment is regarded as a request for a new insurance. § 12-2 third paragraph applies correspondingly, nevertheless such that the insurance undertaking is liable only from the day after the premium has been paid.
+@@ 18 § 14-3
+# (resumption of life insurance without new health information)
+If the insurance undertaking's liability in life insurance has ceased to run after premium has been paid for at least one year, the insurance may be put into force again without new health information if premiums due are paid within six months after the expiry of the time limit mentioned in § 14-2 first paragraph. If the surrender value of the insurance has been paid out, the surrender value must also be paid back to the insurance undertaking within the same time limit, cf. nevertheless § 12-10 first paragraph. The undertaking may demand statutory interest on late payment on the amounts. If the insurance is resumed, the undertaking's liability runs from the day after the amount has been paid.
+@@ 19 § 14-4
+# (separate premium notice in life insurance)
+In life insurance, the insurance undertaking shall also send notice under § 14-2 first paragraph to the person who, according to the life insurance register, is the chargee of the insurance. The policyholder's spouse, the insured and the person who has been finally designated as beneficiary may also demand such notice. If the undertaking neglects to send notice, it may not be asserted against the person concerned that the payment of premium is in default.
+@@ 20 § 15-1
+# (the right to the insurance undertaking's benefits when the policyholder has not disposed of the insurance)
+If the policyholder has not disposed of the insurance in another manner in accordance with the rules in this chapter, the rules in the second to sixth paragraphs apply.
+A sum insured that falls due on the death of the policyholder passes to the spouse. This nevertheless does not apply if, before the death, judgment had been given for, or a licence had been granted for, separation or divorce, even if the decision is not legally binding or final. A sum insured that passes to the spouse is not counted among the assets that are to be divided equally under the Marriage Act § 77, cf. § 58, unless the surviving spouse takes over the estate undivided in accordance with the Inheritance Act chapter 5.
+A sum insured that does not pass to a spouse under the rules in the second paragraph passes to the heirs by law or will. If the policyholder was in possession of an undivided estate on the basis of marriage in accordance with the Inheritance Act chapter 5, the sum insured is included in the assets that are to be divided equally between the heirs of the first deceased and of the longest living, cf. the Inheritance Act § 29 first paragraph.
+If the payment of an amount is linked to the condition that specific persons are alive, the amount passes to them.
+If several persons have taken out insurance jointly, and the sum insured becomes payable when the first of them dies, the sum insured passes to the surviving policyholder or policyholders. Several survivors share the sum insured equally, unless otherwise agreed.
+A sum insured that falls due on an event other than the death of the policyholder passes to the policyholder.
+@@ 21 § 15-2
+# (designation of a beneficiary)
+The policyholder may designate one or more persons to receive, as beneficiary, the sum insured with any additions, or a part of the sum insured, when it falls due. If the policyholder is married, the spouse should be informed of the designation, cf. § 15-6.
+A designation of a beneficiary may be revoked unless the policyholder has given the beneficiary an undertaking that it shall be final.
+@@ 22 § 15-3
+# (procedures for designation of a beneficiary)
+A designation of a beneficiary and revocation of a designation must be made by notice in a written document to the insurance undertaking. In connection with the taking out of insurance, a designation may nevertheless be notified to the undertaking in another manner.
+If a will contains a separate disposition of an insurance, this is regarded as designation or revocation of a beneficiary.
+Designation and revocation that have not been made in one of the ways mentioned in the first and second paragraphs are not valid.
+@@ 23 § 15-4
+# (rules of interpretation)
+Unless otherwise decided or following from the circumstances, the following applies:
+a. A designation of a beneficiary covers only a sum insured that falls due on death.
+b. If the policyholder has made several designations, the Inheritance Act § 58 letter e applies correspondingly.
+c. If the beneficiary dies before the insured, the Inheritance Act § 58 letter b applies correspondingly.
+d. If the insured's spouse has been designated, § 15-1 second paragraph applies correspondingly.
+e. If the insured's heirs have been designated, this also covers heirs by will.
+f. If the insurance is charged on the death of the policyholder, the Inheritance Act § 58 letter d applies correspondingly in the relationship between the estate of the deceased and the beneficiary.
+@@ 24 § 15-5
+# (the right under the insurance contract when a beneficiary has been designated)
+Designation of a beneficiary entails no restriction of the policyholder's right to dispose of the insurance or right under the insurance contract otherwise. If the insurance is charged, the beneficiary's right ranks behind that of the chargee, unless otherwise agreed.
+If the designation is final, the policyholder does not have the right to dispose of the insurance to the detriment of the beneficiary.
+As long as the insured event has not occurred, the beneficiary may not dispose of the insurance. If the policyholder is dead and the sum insured is not to be paid out until a later time, all rights under the insurance contract pass to the beneficiary unless otherwise apparent from the circumstances.
+@@ 25 § 15-6
+# (reversal of designation as beneficiary following a claim from dependants)
+If it appears clearly unreasonable in relation to a spouse or an heir of the body whom the policyholder supported or had a duty to support, and who would otherwise have been entitled to the sum insured under § 15-1, that a beneficiary receives the amount, the dependant may demand that the sum insured be wholly or partly paid out to himself or herself. In the decision, emphasis shall be placed on the motive for the designation, the needs of the dependant and of the beneficiary, and whether the dependant was given notice of the designation in reasonable time before the death.
+The same applies in relation to an heir of the body when the spouse is entitled to the sum insured under § 15-1 second paragraph.
+Claims under the first or second paragraph must be asserted by legal action against the beneficiary or the spouse within one year after the death.
+A beneficiary or spouse who has had the sum insured paid out is not obliged to pay back more than the amount that remained when the person concerned learned of the claim.
+@@ 26 § 15-7
+# (transfer of the insurance)
+If an insurance is transferred, the transferor's rights under the insurance contract pass to the transferee unless otherwise agreed. On the transfer, earlier designations of a beneficiary lapse unless otherwise agreed or following from the circumstances.
+@@ 27 § 15-8
+# (charging of the insurance)
+A capital insurance may be charged. The charge covers the right to have the sum insured paid out when it falls due, and the right to the surrender value of the insurance. Additions to the benefits originally determined are not covered by the charge, unless otherwise agreed.
+Without the consent of the chargee, the insurance undertaking may not pay out benefits due under the insurance, cf. the Mortgages and Pledges Act § 1-6 second paragraph.
+If the claim secured by the charge has fallen due, the chargee may demand that the surrender value be paid out to him or her so far as is necessary to cover the secured claim. In that case the chargee shall first, on two months' notice, give the chargor the opportunity to avert the chargee's claim by either covering the secured claim or paying an amount corresponding to the surrender value. The chargee does not have the right to realise the charge in another manner.
+If the insurance is charged on the death of the insured, and the secured claim is covered by the estate of the deceased, the estate may demand recompense from the sum insured unless otherwise following from the circumstances.
+@@ 28 § 15-9
+# (loss of the right to claim a sum insured)
+The rules in the Inheritance Act § 72 apply correspondingly to a person who has a right to a sum insured under the provisions in this chapter. This also applies to insurance benefits that are triggered by disablement that is a consequence of the act. In the case of insurance on the life of another, benefits of which the policyholder is deprived pass to the insured or, if the insured is dead, to the insured's survivors under the rules in § 15-1 second and third paragraphs.
+@@ 29 § 15-10
+# (annuity insurance)
+The rules in this chapter apply to annuity insurance in so far as nothing else is laid down in or pursuant to legislation otherwise, or in the insurance terms with the consent of the supervisory authority.
+@@ 30 § 16-1
+# (general rules on protection against creditors)
+Before the insured event has occurred, the right under the insurance contract may not serve to cover debts, unless the insurance has been transferred to someone other than the policyholder's spouse or the insured. If in that case the transferee's creditors wish to seek recovery from the value of the insurance, the rules in § 15-8 third paragraph apply correspondingly.
+A sum insured that is paid out on death may not be seized by the deceased's creditors, unless otherwise decided on designation of a beneficiary. In that case § 15-8 fourth paragraph applies correspondingly.
+If the sum insured falls due on an event other than the death of the insured, the insured's creditors may not, for one year from the due date, seek recovery from the insured's claim against the insurance undertaking. The same applies to the spouse's creditors when the insured's spouse acquires the right to the sum insured on the due date.
+In annuity insurance, the annuitant's creditors may seek recovery from the current annuity in accordance with the Act of 8 June 1984 no. 59 on creditors' right to recovery §§ 2-6, 2-7 and 2-11.
+@@ 31 § 16-2
+# (avoidance of payment of premium in bankruptcy, etc.)
+The policyholder's bankruptcy estate, compulsory composition estate or insolvent estate on death may demand recompense from the insurance undertaking for payment of premium that has taken place in the last three years before the reference date, cf. the Act of 8 June 1984 no. 59 on creditors' right to recovery § 1-2, to the extent that the payment of premium, when it took place, was obviously unreasonable in view of the policyholder's financial position and the circumstances otherwise. The recompense amounts to the increase in the value of the insurance that is due to the unreasonable payment of premium. If the estate wishes to assert a claim for recompense against the insurance undertaking, it shall also notify the policyholder and the person who is entitled to the sum insured on the due date.
+If the sum insured has been paid out, the estate may demand that an amount as mentioned in the first paragraph be returned by the person who has had the sum insured paid out. In that case § 15-6 last paragraph applies correspondingly.
+If the insurance is charged, and the charge has been registered no later than the day before the reference date, cf. the Creditors' Recovery Act § 1-2, a claim for recompense under this section may not be asserted in conflict with the right of the chargee. If the policyholder has transferred the insurance or made a final designation of a beneficiary, the same applies to the extent that the transferee or the beneficiary has given consideration for the right.
+If the beneficiary or someone who has protection under § 16-1 first paragraph has paid premiums, the rules in the first to third paragraphs apply correspondingly in relation to their creditors.
+Payment of premium for pension insurance, to the extent that the premiums were or could have been deductible in calculating the policyholder's taxable income, shall not be regarded as unreasonable under the rules in the first paragraph.
+@@ 32 § 17-1
+# (the life insurance register)
+A life insurance undertaking shall register the life insurance contracts that it enters into. For each contract the register shall contain information on
+a. the insurance terms that apply to the contract,
+b. the rights laid down concerning future benefits,
+c. payment of premium, and
+d. who is the policyholder and the insured.
+If someone has acquired a right to the insurance, the insurance undertaking shall on petition register the acquisition. If the acquisition is based on a voluntary disposition, it is a condition for registration that the disposition has been made by the person who according to the register is the policyholder. The undertaking shall give notice of the registration to the policyholder and the right holder.
+A previously registered acquisition of a right may be demanded deleted if proof is produced that the right has lapsed, or that the right holder consents to the deletion.
+A revocable designation of a beneficiary may be registered or deleted only on petition from the person who according to the register is the policyholder. Notice from the policyholder under § 15-3 first paragraph is regarded as a petition for registration or deletion.
+If public administration of the policyholder's estate has been opened, this shall be registered if the district court so petitions, cf. the Inheritance Act § 91 second paragraph. If public negotiations for compulsory composition have been opened, or if bankruptcy has been opened in the policyholder's estate, this shall be registered on petition from the composition committee or, as the case may be, the trustee in bankruptcy or the district court, cf. the Bankruptcy Act §§ 36 and 79. The same applies if the policyholder is deprived of legal capacity, cf. the Guardianship Act § 77 first paragraph letter b.
+A petition for registration shall be entered in a journal on the same day as it reaches the insurance undertaking, and entered in the register as soon as possible.
+@@ 33 § 17-2
+# (extract)
+An extract from the register may be demanded by the policyholder, the policyholder's spouse, the insured, a final beneficiary, a chargee of the insurance or of a charge on the insurance, or by the district court. An extract shall be based on what has been entered in the register at the time when it is issued by the insurance undertaking.
+An extract under the first paragraph shall contain only information of significance for the person who petitions for the extract. Otherwise the insurance undertaking shall maintain confidentiality about the content of the life insurance register.
+The King may issue further rules on the content of an extract under the second paragraph first sentence, and may issue provisions on payment of a fee to be further determined.
+@@ 34 § 17-3
+# (conflict between acquisitions of rights in the insurance)
+In the event of conflict, a registered acquisition of a right in the insurance takes precedence over acquisitions of rights in the insurance that have not been entered in the journal at the latest on the same day. Several acquisitions of rights that have been entered in the journal on the same day rank equally.
+An older acquisition of a right takes precedence over a later one, regardless of what is provided in the first paragraph, if the later one was created by voluntary disposition and the acquirer, when the acquirer's right was entered in the journal, knew or ought to have known of the older right.
+@@ 35 § 17-4
+# (the position of a right holder in good faith in relation to the insurance undertaking)
+Against a person who in good faith has had registered a right that has been acquired by agreement, the insurance undertaking may not assert objections other than those mentioned in the notice to the right holder under § 17-1 second paragraph third sentence.
+The undertaking may nevertheless assert objections that are based on:
+a. circumstances as mentioned in chapter 13, and of which the undertaking became aware only after notice under § 17-1 second paragraph was sent,
+b. the payment of premium being in default after notice under § 17-1 second paragraph was sent, cf. nevertheless § 14-4, or
+c. an instalment due having been paid out of a pension, annuity or periodic payment that under the contract shall run for a specific number of years, even if the payment took place before notice under § 17-1 second paragraph was sent.
+@@ 36 § 17-5
+# (payment of the sum insured to the person who appears to be entitled)
+If the insurance undertaking has in good faith paid out the sum insured or the surrender value to the person who is entered in the register as entitled, or who has a right to the sum insured under § 15-1, it may not be asserted against the undertaking that another person has a better right.
+@@ 37 § 17-6
+# (preclusion of objections from the person with registered title)
+Against a person who in good faith has registered a right created by agreement with the person who according to the register is the policyholder, it may not be asserted that the right of disposal of the person concerned is based on an invalid acquisition of a right. This nevertheless does not apply if the invalidity is due to forgery, falsification, insanity, serious duress as mentioned in the Contracts Act § 28, minority, or guardianship with deprivation of legal capacity.
+@@ 38 § 17-7
+# (what is meant by policyholder)
+What is provided in this chapter on dispositions made by the policyholder applies correspondingly to dispositions made by a person who has a limited right in the insurance.
+@@ 39 § 17-8
+# (regulations)
+The King may issue further regulations on the life insurance register.
+@@ 40 § 18-1
+# (the duty to provide information in the settlement of the claim)
+A person who wishes to make a claim against the insurance undertaking shall give the undertaking the information and documents that are available to him or her, and that the undertaking needs in order to be able to consider and pay out the insurance amount.
+If the insurance undertaking asks for consent to the obtaining from a third party of information subject to a duty of confidentiality, the consent shall be limited to what is needed at each stage of the case. The consent shall meet the requirements in the Personal Data Act.
+The insurance undertaking shall on request give the person who makes a claim access to information on the case and medical assessments that it has prepared or obtained in the case, unless it is necessary to keep the information or the assessments secret for the sake of the prevention, investigation, detection and legal prosecution of criminal acts.
+A person who in the settlement of the claim gives incorrect or incomplete information that he or she knows or must understand may lead to the payment of compensation to which he or she is not entitled, loses any claim for compensation against the insurance undertaking under this and other insurance contracts on account of the same event. If the conduct is only slightly blameworthy, concerns only a small part of the claim, or if there are otherwise special reasons, he or she may nevertheless receive partial compensation. § 13-13 applies correspondingly.
+In cases as mentioned in the fourth paragraph, the insurance undertaking may terminate any insurance contract it has with the person concerned on one week's notice. § 12-4 third paragraph first, second and fourth sentences apply correspondingly.
+@@ 41 § 18-2
+# (payment of compensation or sum insured)
+A claim for compensation or a sum insured falls due for payment as soon as the insurance undertaking has had reasonable time to clarify the question of liability and calculate its final liability. If the undertaking is liable for disability, further rules on the assessment of the disablement and the due date of the claim may be laid down in the insurance terms.
+If it is clear at an earlier time that the insurance undertaking shall in any event pay a part, the undertaking shall pay out a corresponding advance.
+@@ 42 § 18-3
+# (the insurance undertaking's right of set-off against the amount of compensation or insurance)
+Against an amount of compensation or insurance that passes to the policyholder, the insurance undertaking has the right to set off only premium due from the same or other insurance relationships with the undertaking.
+Against an amount of compensation or insurance that passes to persons other than the policyholder, the insurance undertaking may set off only premium from the same insurance relationship that has fallen due during the last two years before the payment of compensation. If the amount is to be divided among several persons, the set-off is distributed with proportionate amounts on each of them.
+@@ 43 § 18-4
+# (interest on compensation or sum insured)
+The insurance undertaking shall pay interest on compensation or a sum insured when two months have passed since notice of the insured event was sent to the undertaking.
+If the insurance undertaking is to compensate outlays, the duty to pay interest arises at the earliest two months after the outlay was made. If the undertaking is to compensate daily allowance, etc., interest is payable only from one month after the expiry of the period for which the undertaking is liable. If the undertaking is to pay specific amounts where the due date has been fixed in advance, interest is calculated from the due date.
+If the person entitled neglects to give information or hand over documents as mentioned in § 18-1 first paragraph, he or she may not claim interest for the time that is lost because of this. The same applies if the person entitled wrongfully rejects full or partial settlement.
+Otherwise the Act of 17 December 1976 no. 100 on interest on late payment, etc. §§ 2 second paragraph and 3 applies to the interest.
+Interest shall be paid even if the sum insured is thereby exceeded. The insurance terms shall draw attention to the right to interest under this section.
+@@ 44 § 18-5
+# (time limit in accident and sickness insurance for giving notice of the insured event and for taking legal steps)
+A person who in accident or sickness insurance has a right to compensation loses the right if the claim has not been notified to the insurance undertaking within one year after the person entitled gained knowledge of the circumstances on which the claim is based.
+If, in accident or sickness insurance, the undertaking rejects a claim for compensation wholly or partly, the person concerned loses the right to compensation unless legal action has been brought, or consideration by an out-of-court dispute resolution body approved pursuant to law has been demanded, within six months after he or she received notice of the rejection in a written document. The notice must state the length of the time limit, how it is interrupted and the consequence of its being exceeded. The Limitation Act of 18 May 1979 no. 18 § 10 nos. 2 and 4 applies correspondingly.
+@@ 45 § 18-6
+# (limitation)
+Claims for a sum insured in capital insurance within life insurance become time-barred after 10 years, and other claims for compensation or a sum insured after 3 years. The period begins to run on the expiry of the calendar year in which the person entitled gained the necessary knowledge of the circumstances on which the claim is based. The claim nevertheless becomes time-barred no later than 20 years, or 10 years, respectively, after the expiry of the calendar year in which the insured event occurred. If, in accident or sickness insurance, the insurance undertaking has sent such notice as is mentioned in § 18-5 second paragraph, limitation takes effect at the earliest on the expiry of the time limit laid down.
+Claims for pension or annuity insurance become time-barred when 10 years have passed from the day on which an instalment was last paid out. If no instalments have been paid, the period runs from the day on which the person entitled could have claimed the first instalment. Claims for instalments due also become time-barred 3 years from the due date.
+Claims that have been notified to the insurance undertaking before the limitation period has expired become time-barred at the earliest six months after the insured has received separate notice in a written document that limitation will be invoked. The notice must state how limitation is interrupted. The limitation period is not extended under this provision if more than 10 years have passed since the claim was notified to the undertaking.
+Otherwise the rules in the Limitation Act of 18 May 1979 no. 18 apply. The period in the first paragraph third sentence may nevertheless not be extended under § 10 of that Act.
+@@ 46 § 19-2
+# (what a group insurance contract shall contain)
+A contract on group insurance shall lay down:
+a. the insurance undertaking's benefits under the contract,
+b. whether there is an opportunity to opt out of membership,
+c. who are or may become members under the contract,
+d. how one shall proceed in order to become a member, to opt out of becoming a member if there is an opportunity to do so, or to withdraw from the scheme.
+e. whether a list of the members shall be kept, and whether the list shall in that case be kept by the policyholder or by the insurance undertaking,
+f. whether the premium shall be paid to the insurance undertaking by the policyholder or by the individual members,
+g. the policyholder's duties in connection with notices to or from the members,
+h. who is entitled to the sum insured, if the rules in § 15-1 are to be departed from,
+i. which conditions must be met for the insurance to become effective or to be able to be maintained, and
+j. the members' right to dispose of their rights under the contract, cf. §§ 19-12 and 19-13.
+A contract on group pension insurance shall lay down whether the surplus of the insurance shall be credited to the policyholder or the members. Surplus on assets linked to a company pension scheme with tax advantages shall nevertheless be used in accordance with rules given in the Act on company pensions. Surplus on assets linked to a defined contribution pension scheme with tax advantages shall be used in accordance with rules given in the Defined Contribution Pensions Act.
+@@ 47 § 19-3
+# (information on the insurance)
+When the insurance scheme has been established, and later at suitable intervals, the insurance undertaking and the policyholder shall in a proper manner ensure that those who are or may become members are informed of the matters mentioned in § 19-2 and of additional covers that it may be relevant for the members to take out.
+The insurance undertaking and the policyholder shall, at the request of members, provide information on the conditions for accrual of a right to a pension, what significance ending the employment relationship has for the pension rights, the value of the accrued pension rights and the conditions for management and adjustment of accrued pension rights.
+@@ 48 § 19-4
+# (insurance certificate)
+If a list of the members is kept pursuant to § 19-2 letter e, the party that keeps the list shall without undue delay ensure that everyone who becomes a member receives an insurance certificate and the terms that apply to the insurance.
+Against a person who has received an insurance certificate, it may not be asserted that he or she does not meet the conditions for being a member of the insurance scheme, or that he or she is not entitled to the benefits that appear from the certificate. This nevertheless does not apply if it is clear from the certificate that the person concerned does not meet the conditions or is not entitled to the benefits. Nor does it apply if the insurance undertaking may declare itself wholly or partly free of liability under the rules in § 13-2, or if notice has been given of cessation or amendment of the contract under § 19-6 or § 19-8.
+@@ 49 § 19-5
+# (when the insurance undertaking's liability begins to run)
+Unless otherwise agreed or following from the circumstances, the insurance undertaking's liability begins to run when the contract has been entered into.
+For a member who joins later, the insurance enters into force when, in accordance with the contract, notice has been sent or premium paid, or, if notice is not required, when the person concerned meets the conditions for being a member.
+§ 12-2 fourth paragraph applies correspondingly.
+@@ 50 § 19-6
+# (cessation of the insurance)
+When a member of a group insurance where a list of the members is kept leaves the group that the contract covers, the insurance ceases for that member at the earliest 14 days after a reminder in a written document has been sent by the insurance undertaking or the policyholder. In an insurance where no list of the members is kept, or where a reminder as mentioned in the first sentence is not sent, the insurance ceases at the earliest two months after the member left the group. In the case of insured events for which the insurance undertaking is liable under the first or second sentence, the undertaking may make a deduction from the compensation to the extent that the person concerned has in the meantime come under a corresponding insurance and receives compensation under it.
+If the policyholder or the insurance undertaking terminates or fails to renew the insurance, or the undertaking's liability ceases to run on account of the policyholder's failure to pay premium, the members shall be notified by notice in a written document or in another proper manner. For the individual member, the insurance in that case ceases at the earliest one month after notice has been given or the member has in another manner become aware of the circumstance. The first paragraph third sentence applies correspondingly.
+The rules in this section do not apply to an insurance that according to its purpose shall apply only for a limited period.
+@@ 51 § 19-7
+# (the member's right to continue a life insurance individually)
+When a group life insurance ceases, the members each have the right to continue the insurance relationship with individual calculation of premium without giving new health information. A member who for a reason other than age leaves the group that the insurance covers has the same right. The member shall be notified, in a written document or in another proper manner, of the opportunity to take out continuation insurance. The member must make use of this opportunity within six months after the insurance undertaking's liability has lapsed.
+The first paragraph applies only to an insurance that is covered in an undertaking that has a permit to carry on life insurance activities.
+The right to continue the insurance relationship under the first paragraph applies correspondingly to an employee who is a member of a pension scheme during temporary lay-off pursuant to the Defined Contribution Pensions Act § 4-3 fourth paragraph, the Company Pensions Act § 3-7 fourth paragraph or the Occupational Pensions Act § 3-6 fourth paragraph. The insurance undertaking shall send notice as mentioned in the first paragraph third sentence to the members. The time limit in the first paragraph last sentence applies correspondingly. On return to the employment relationship after temporary lay-off, the member has the right to end the insurance relationship and be repaid premium for the unexpired period. No requirement shall be made for a new self-declaration, declaration of fitness for work or qualifying period on return to the employment relationship.
+@@ 52 § 19-8
+# (amendment of the terms)
+The insurance undertaking may make the reservation that it may amend terms and premium during the insurance period.
+If the terms of the insurance are amended to the detriment of the members, the rules in § 19-6 second paragraph apply correspondingly.
+@@ 53 § 19-9
+# (notices from or to the members)
+If a notice in the insurance relationship is given to the policyholder, it may not be asserted that it has not reached the insurance undertaking. This nevertheless does not apply if the member had reason to believe that the notice would not reach the undertaking, and had the possibility of giving notice of this.
+If the policyholder under this Act or under the contract has a duty to send notice to the members or to notify them in another manner, and the policyholder fails to do so, the failure has the same effect in relation to the members as if it had occurred in the insurance undertaking. This nevertheless does not apply if the member had in another manner become aware of the notice, and had a reasonable possibility of acting accordingly.
+@@ 54 § 19-10
+# (taking out of life insurance without information on the risk)
+In group life insurance it may, notwithstanding § 13-5, be agreed that the insurance undertaking is not liable for incapacity for work that arises within two years after the undertaking's liability began to run, and that is due to illness or defect that the member had at this time, and of which it must be assumed that the member knew. The same applies to a risk linked to a co-insured person who has not given a health declaration. The first sentence also applies to special benefits that pass to survivors as a result of the member's death, but such that no longer freedom from liability may be agreed than one year from the time when the undertaking's liability began to run.
+@@ 55 § 19-11
+# (the right to a sum insured that falls due on the death of a member)
+In group insurance that does not serve the purpose of providing support, it may be agreed that the policyholder shall have the right to the sum insured.
+If group insurance has been taken out on the lives of employees, it may be laid down in an agreement between the employer and the employees or their organisation which provisions on the right to the sum insured on the death of a member shall be included in the insurance contract. The same applies when an association has taken out group insurance on the lives of its members.
+If no provisions as mentioned in the first and second paragraphs have been made, and the member has not designated a beneficiary either, cf. § 19-12, the rules in § 15-1 second to fourth paragraphs apply correspondingly in relation to the member's survivors.
+@@ 56 § 19-12
+# (designation of a beneficiary)
+In group insurance where the members themselves apply to the insurance undertaking with a wish for insurance, a member may designate a beneficiary.
+The same applies in other group insurance, unless otherwise provided in the insurance contract.
+In the application of the rules in § 15-2 to § 15-6, provisions that are directed at the policyholder shall be applied correspondingly to the member.
+@@ 57 § 19-13
+# (transfer and charging)
+As long as a member's claim against the insurance undertaking has not fallen due, the member may not transfer his or her right. The right under a group life insurance (capital insurance) may be charged unless the contrary is provided in the contract.
+@@ 58 § 19-14
+# (avoidance of payment of premium)
+In the application of the rules in § 16-2 first paragraph, payment of premium for a pension scheme shall not be regarded as unreasonable to the extent that the premiums were or could have been deductible in calculating the policyholder's taxable income.
+@@ 59 § 19-15
+# (registration of the insurance)
+In the case of group insurances, the insurance undertaking does not have a duty to register who are members in the life insurance register, unless otherwise agreed.
+An extract from the register may also be demanded by a person who shows on the balance of probabilities his or her membership of a group insurance where the members are not registered.
+The King may decide that the rules in §§ 17-2 to 17-4 shall apply correspondingly to a register of the members of group insurance that is kept by the policyholder.
+@@ 60 § 20-1
+# (the right to depart from Part Five of the Act)
+Unless otherwise stated, the provisions in Part Five of the Act may not be departed from by agreement.
+§ 22-1 second paragraph may be departed from by agreement on large risks, cf. § 1-3 second paragraph.
+§ 21-1, § 21-2 and § 22-1 third paragraph may be departed from by agreement with persons other than consumers.

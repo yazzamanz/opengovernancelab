@@ -1,0 +1,377 @@
+@@ 0 § 12-4
+# Claims on behalf of the cooperative
+(1) If the general meeting has granted discharge from liability or rejected a proposal to claim compensation under § 12-1, one tenth of the shareholders, but at least two, may assert liability for compensation on behalf of and in the name of the cooperative. If legal proceedings for compensation have been brought, they may continue even if some of the shareholders withdraw or the share passes to others.
+(2) The legal proceedings for compensation must be brought by a joint representative within three months after the decision was made by the general meeting. If an investigation has been requested under §§ 7-14 to 7-16, the time limit is calculated from the day on which the request is finally refused or, as the case may be, the investigation is concluded.
+(3) The costs of the legal proceedings for compensation are of no concern to the cooperative. The costs may nevertheless be claimed from the cooperative up to the amount that has accrued to the cooperative through the proceedings.
+(4) This section does not apply when the decision mentioned in the first paragraph has been made by the majority required for amendment of the articles of association. The same applies where a settlement has been entered into.
+@@ 1 § 12-5
+# Discharge from liability
+If the general meeting has made a decision on discharge from liability or that liability shall not be asserted, the cooperative may nevertheless bring claims based on circumstances about which the general meeting, on material points, did not receive correct and complete information when the decision was made.
+@@ 2 § 12-6
+# Competing claims
+Shareholders, creditors or others who have suffered loss because loss has been inflicted on the cooperative are bound by a settlement of the compensation claim with the cooperative, and their claims rank behind the cooperative's claim.
+@@ 3 § 12-7
+# Other claims on behalf of the cooperative
+The provisions of §§ 12-4 and 12-5 apply correspondingly to the cooperative's claim for repayment under § 3-3 third paragraph.
+@@ 4 § 13-1
+# Duty of confidentiality
+(1) Elected representatives, managers and employees in a housing cooperative shall prevent unauthorised persons from gaining access to what they have learned about personal matters in the activities of the cooperative. The duty of confidentiality does not apply when no legitimate interest indicates that the information shall be kept secret.
+(2) Breach of the duty of confidentiality may be punished by fines. Complicity is not punished.
+@@ 5 § 13-2
+# Procedure in the district court, etc.
+(1) When the district court deals with cases under this Act, the rules in § 169 of the Inheritance Act apply unless otherwise provided by this Act.
+(2) Orders and decisions made by the court under this Act may be appealed.
+(3) An appeal under the second paragraph may not be based on the ground that the decision is inexpedient or unfortunate. This does not apply to an order under §§ 7-14 to 7-16.
+@@ 6 § 13-3
+# Calculation of time limits
+(1) For time limits that shall be calculated in days, the day on which the time limit begins to run shall not be counted, but the day of the meeting, or the day on which the act to which the time limit applies may at the earliest be performed or must at the latest be performed, shall be included.
+(2) Time limits that shall be calculated in weeks, months or years end on the day of the last week or the last month which by its name or number corresponds to the day on which the time limit begins to run. If the month does not have this number, the time limit ends on the last day of the month.
+(3) If a time limit for performing an act ends on a Saturday, a public holiday or a day which under the legislation is equated with a public holiday, the time limit is extended to the next following working day.
+@@ 7 § 13-4
+# Disputes
+An agreement that a dispute between the shareholder and the cooperative shall be decided by arbitration, or otherwise with final effect by a body outside the courts, is valid only if the agreement was made after the dispute arose.
+@@ 8 § 13-5
+# Conversion of housing companies
+(1) A limited liability company whose object is to give the shareholders a tenancy right or other right of use to a dwelling may be converted into a housing cooperative under this section.
+(2) The proposal for conversion shall be prepared by the board and contain the necessary amendments to the articles of association, an opening balance sheet for the housing cooperative and also information on which dwelling is attached to each cooperative share, on any deposits and on the apportionment of the common costs.
+(3) The conversion must be decided on at a general meeting and requires the support of all the shareholders in the company.
+(4) The board shall obtain authorisations to delete any registered tenancy rights attached to the company shares, and shall obtain any mortgage deeds securing deposits attached to the company shares, together with authorisations to delete the mortgage deeds.
+(5) The conversion requires written consent from all those holding a charge on company shares that has been notified to the company or of which the board otherwise has knowledge.
+(6) When the conversion has been decided on, and the board has obtained authorisations and mortgage deeds as mentioned in the fourth paragraph, the decision shall be notified to the Register of Business Enterprises. Certified copies of consent from chargeholders as mentioned in the fifth paragraph, and a statement from the board that consent has been obtained from all known chargeholders, shall be enclosed with the notification. The association is a housing cooperative from the time the conversion decision is registered.
+(7) Creditors of the company and other contracting parties may not oppose the conversion if the equity after the conversion is at least as high as the share capital.
+(8) The cooperative shares shall be registered in the Land Register as soon as possible. Charges on company shares shall be registered as charges on the corresponding cooperative share.
+(9) As soon as possible after the registration in the Land Register, the board shall delete registered tenancy rights and mortgage deeds as mentioned in the fourth paragraph, and at the latest at the same time register a mortgage as mentioned in § 2-11 first paragraph with the best available priority. The board shall request that the change of name be noted in the Land Register on the basis of a certificate of registration.
+@@ 9 § 14-1
+# Commencement
+(1) The Act applies from the time decided by the King. The King may bring the individual provisions into force at different times.
+(2) The King decides when the Act of 4 February 1960 no. 2 on housing cooperatives is repealed.
+@@ 10 § 14-2
+# Affiliated cooperatives
+In housing cooperatives which under previously applicable rules are affiliated to a cooperative housing association, these special rules apply:
+1. It shall be regarded as a condition for being a shareholder that the person concerned is a shareholder in the cooperative housing association, and the cooperative shall be regarded as an affiliated cooperative under § 1-3, unless otherwise laid down in the articles of association with the consent of the cooperative housing association.
+2. An older provision in the articles of association that amendment of the articles is not valid without the consent of the cooperative housing association applies only to amendment of provisions of the articles as mentioned in § 7-12 if the amendment is adopted after this Act was brought into force.
+3. A management agreement between a cooperative housing association and an affiliated housing cooperative which was made before the Act began to apply, and which according to its content is non-terminable for more than five years or may be terminated only on certain conditions, may be terminated by the housing cooperative with six months' notice when five years have passed since this Act was brought into force, and at least ten years since the housing cooperative was founded. Termination may take place only if the general meeting of the housing cooperative consents to it by a two-thirds majority, and the cooperative housing association has been given the opportunity to comment in writing on the question to each shareholder in the housing cooperative at the latest at the same time as the notice of the general meeting.
+4. The district court may set aside a termination under number 3 if the termination would have an unreasonable effect, and the cooperative housing association has brought legal proceedings within 30 days after written notice of termination reached the association.
+@@ 11 § 14-3
+# Foundation
+Housing cooperatives founded before this Act was brought into force may be registered in the Register of Business Enterprises even if the foundation was not carried out in accordance with §§ 2-1 to 2-8. Registration must in that case take place no later than six months after the constituent general meeting.
+@@ 12 § 14-4
+# Agreements on the right to a share, etc.
+(1) If, before this Act was brought into force, one or more agreements were made with a cooperative housing association on the right to take over or subscribe for a share in a housing cooperative, cf. the Act of 4 February 1960 no. 2 on housing cooperatives § 8, the provisions of this Act, the Sale of Real Property Act § 1-1a or the Housing Construction Act § 1a do not apply to these agreements and corresponding agreements in the same housing cooperative. The Act otherwise does not apply to the housing cooperative until all the shares have been taken over or subscribed for.
+(2) If, in cases other than those mentioned in the first paragraph, one or more agreements have been made with a housing cooperative on the lease of a dwelling and an occupancy deposit, cf. the Act of 4 February 1960 no. 2 on housing cooperatives § 26, the provisions of this Act, the Sale of Real Property Act § 1-1a or the Housing Construction Act § 1a do not apply to these agreements and corresponding agreements in the same housing cooperative. The Act otherwise does not apply to the housing cooperative until all the dwellings have been taken over.
+@@ 13 § 14-5
+# Deposits
+(1) In housing cooperatives founded before this Act was brought into force, the provisions of § 2-10 and 2-11 shall apply to existing mortgages securing occupancy deposits. It is not necessary to change the priority of an existing mortgage which had a lower priority than mentioned in § 2-11 first paragraph when the Act was brought into force.
+(2) Legal effects attached to share bonds or loan certificates for deposits lapse when the share has been registered in the Land Register.
+@@ 14 § 14-6
+# Shares
+(1) The provision in § 3-1 on the size of the shares does not apply to cooperatives founded before this Act was brought into force.
+(2) Legal effects attached to share certificates lapse when the share has been registered in the Land Register. § 14-9 third paragraph applies to the legal protection of charges.
+@@ 15 § 14-7
+# Shareholders and right of pre-emption
+(1) An older provision in the articles of association which gives legal persons, etc. the right to own more shares than provided by § 4-3 shall apply notwithstanding that section.
+(2) In cooperatives founded before this Act was brought into force, it shall be regarded as a condition that a new shareholder shall be approved by the cooperative, cf. § 4-5, unless otherwise laid down in the articles of association.
+(3) The provisions of §§ 4-11 to 4-21 do not apply where the right of pre-emption was triggered before this Act was brought into force.
+@@ 16 § 14-8
+# The dwellings
+(1) A right of occupancy under chapter 5 replaces a tenancy right under the Act of 4 February 1960 no. 2 on housing cooperatives § 33, cf. § 34.
+(2) Co-ownership of a share that arose before this Act was brought into force may continue notwithstanding § 5-2.
+(3) If the use was transferred to persons other than the shareholder before this Act was brought into force, the use may continue notwithstanding the provisions of §§ 5-3 to 5-6.
+(4) Apportionment of the maintenance duty, etc. which departs from §§ 5-12 and 5-17, and which appears from older articles of association or leases generally used in the cooperative, applies until something else is laid down in the articles of association. A departing apportionment that has been specially agreed between the cooperative and individual shareholders may be changed only in accordance with the agreement.
+(5) Older apportionment of rent applies correspondingly to common costs notwithstanding § 5-19 until something else is laid down in accordance with the conditions in that section for changing the apportionment.
+(6) A charge under § 5-20 first paragraph replaces an older agreed charge which the cooperative has for claims under the lease, and otherwise ranks behind charges that had obtained legal protection against the shareholder's creditors before this Act was brought into force, unless otherwise provided by general rules on priority.
+(7) If the cooperative terminated the tenancy right or petitioned for eviction before this Act was brought into force, earlier rules on time limits, legal proceedings, orders to sell and enforcement apply. The same is the case if the shareholder has terminated the tenancy right.
+@@ 17 § 14-9
+# Registration in the Land Register
+(1) No later than six months after chapter 6 of this Act has been brought into force, the board shall send notification to the registrar for the registration of shares in housing cooperatives concerning registration of the shares. The notification shall at least contain:
+1. A list of the shares in the cooperative with information on which dwelling is attached to each share, and the name, address and national identity number or organisation number of the shareholders.
+2. A list of undischarged charges of which the cooperative has been notified for each share, with the name and address of the chargeholder and information on who holds the share certificate.
+(2) The charges that appear from the notification from the board shall be registered on the share, and the registrar shall send notification of the registration to the chargeholder.
+(3) Legal protection of a charge under previously applicable rules lapses if the charge has not been notified for registration no later than six months after the share was registered in the Land Register.
+(4) The provision in the Mortgages and Pledges Act § 1-4 does not apply to a charge which has legal protection under previously applicable rules and which is registered within the time limit under the third paragraph.
+(5) The King issues regulations on registration in cases where there is a dispute about the priority between several charges that had obtained legal protection against the shareholder's creditors before the shares were registered.
+(6) Until the shares are registered, the earlier rules on legal protection of acquisitions of rights and on forced sale apply. Legal protection of an agreed charge on a share in a housing cooperative may nevertheless not be established in any other way than by registration in the Land Register when one year has passed since this Act was brought into force.
+(7) A prohibition on seizure of a share in a housing cooperative and a restriction on disposal under the Creditors' Recovery Act § 3-2 in respect of such a share have legal protection without registration in the Land Register if the legal protection was secured before chapter 6 of this Act was brought into force.
+(8) If a restriction of the voting right under § 7-10 has been agreed pursuant to § 14-17, the restriction may continue in so far as this follows from the earlier rules.
+@@ 18 § 14-10
+# Management of funds
+Older agreements on the management of funds that conflict with § 8-13 apply for six months after this Act was brought into force, unless a shorter time follows from the agreement itself or a new agreement.
+@@ 19 § 14-11
+# Articles of association and agreements
+Provisions of articles of association and agreements that conflict with this Act lapse no later than one year after the statutory provisions were brought into force.
+@@ 20 § 14-12
+# Amendment of other Acts
+From the time this Act is brought into force, these Acts shall be amended as follows: – – –
+@@ 21 § 1
+The assets of the Government Pension Fund are owned by the state. The saving in the Government Pension Fund shall support the financing of the pension expenditure of the National Insurance scheme. The saving shall safeguard long-term considerations in the use of the state's petroleum revenues so that the petroleum wealth benefits both present and future generations.
+@@ 22 § 2
+The objective of the investments of the Government Pension Fund shall be to achieve the highest possible return at an acceptable risk. Within this framework, the fund shall be managed responsibly.
+@@ 23 § 3
+(1) The Government Pension Fund is managed by the Ministry. The fund consists of the Government Pension Fund Global (SPU) and the Government Pension Fund Norway (SPN).
+(2) The Government Pension Fund Global is placed as a deposit in an account with Norges Bank. The countervalue is managed under further provisions laid down by the Ministry, cf. § 10.
+(3) The Government Pension Fund Norway is placed as a capital contribution in Folketrygdfondet. The countervalue is managed under further provisions laid down by the Ministry, cf. § 10 first paragraph.
+@@ 24 § 4
+(1) The income of the Government Pension Fund Global is the net cash flow from the petroleum activities that is transferred from the central government budget, net financial transactions connected with the petroleum activities, and the return on the fund's investments.
+(2) The net cash flow from the petroleum activities is the gross income in the third paragraph less the expenditure in the fourth paragraph.
+(3) The following gross income is included in the cash flow from the petroleum activities:
+1. the total tax and duty revenues collected under the Act of 13 June 1975 no. 35 on the taxation of subsea petroleum deposits, etc. and the Act of 29 November 1996 no. 72 on petroleum activities
+2. taxes collected under the Act of 21 December 1990 no. 72 on tax on emissions of CO2 in petroleum activities on the continental shelf
+3. tax revenues from emissions of NOx in petroleum activities on the continental shelf
+4. operating income and other income from the State's Direct Financial Interest in the petroleum activities
+5. state income from net profit agreements in certain production licences
+6. dividends from Equinor ASA
+7. the state's income in connection with the removal or other disposal of installations on the continental shelf
+8. income from the sale of interests as part of the State's Direct Financial Interest in the petroleum activities.
+(4) The following expenditure shall be deducted from the gross income in the third paragraph:
+1. direct investments in the State's Direct Financial Interest in the petroleum activities
+2. operating expenditure and other direct expenditure in the State's Direct Financial Interest in the petroleum activities
+3. the state's expenditure in connection with the removal or other disposal of installations on the continental shelf
+4. the purchase of interests as part of the State's Direct Financial Interest in the petroleum activities.
+(5) Net financial transactions connected with the petroleum activities are the sum of gross income from state sales of shares in Equinor ASA, less state purchases of shares in Equinor ASA, defined as the market price the state pays for the shares, and less state capital contributions to Equinor ASA and companies that attend to the state's interests in the petroleum activities, as well as financial transactions connected with companies in the petroleum activities in which the state has ownership interests.
+@@ 25 § 5
+The income of the Government Pension Fund Norway is the return on the assets under management.
+@@ 26 § 6
+The Government Pension Fund Global shall be invested outside Norway and in foreign currency under further provisions laid down by the Ministry, cf. § 10.
+@@ 27 § 7
+(1) The assets of the Government Pension Fund may be used only for a transfer of an amount to the central government budget following a decision of the Storting.
+(2) The state shall not finance expenditure in the central government budget by borrowing as long as there are assets in the Government Pension Fund Global.
+(3) The first paragraph does not prevent the King in Council from using the assets of the Government Pension Fund Global as financing if the account arrangement in Norges Bank (the state's sight deposit account) is not available. The second paragraph does not prevent temporary borrowing in special situations where the state has a liquidity need, and where the assets of the Government Pension Fund Global are unavailable or the disposal of securities would entail a substantial cost. Borrowing under the preceding sentence may be decided on by the King in Council if there is not time to obtain the consent of the Storting.
+@@ 28 § 8
+The Government Pension Fund may not itself have rights or obligations in relation to private parties or public authorities, and may not sue or be sued.
+@@ 29 § 9
+The Ministry shall regularly evaluate the management of the Government Pension Fund Global and the Government Pension Fund Norway and report on this to the Storting.
+@@ 30 § 10
+(1) The Ministry may issue supplementary provisions for the implementation of the Act.
+(2) The Ministry may issue regulations on the processing of personal data by the Council on Ethics for the Government Pension Fund Global and Norges Bank, including on which personal data may be processed, the right to further processing and exceptions from the rights of the data subject.
+@@ 31 § 11
+The Act applies from the time decided by the King. The King may bring the individual provisions into force at different times. The Ministry may issue transitional rules.
+@@ 32 § 12
+From the time the Act enters into force, the following amendments are made to other Acts:
+1. The Act of 22 June 1990 no. 36 on the Government Petroleum Fund is repealed.
+– – –
+@@ 33 heading
+Commencement
+@@ 34 heading
+Amendments to other legislation
+@@ 35 heading
+Planning
+@@ 36 heading
+Licences
+@@ 37 heading
+Procedure for impact assessments
+@@ 38 heading
+Safety, etc.
+@@ 39 heading
+Decommissioning and expropriation
+@@ 40 heading
+System responsibility
+@@ 41 heading
+Export and import of electrical energy
+@@ 42 heading
+Compensation to fishermen in Norway
+@@ 43 § 1-1
+# (Purpose)
+This Act shall facilitate the utilisation of renewable energy resources at sea in accordance with the objectives of society, and facilitate energy installations being planned, built and operated in such a way that considerations of energy supply, the environment, safety, business activity and other interests are safeguarded.
+@@ 44 § 1-2
+# (Scope)
+The Act applies to renewable energy production and the conversion and transmission of electrical energy at sea.
+The Act applies in Norwegian territorial sea outside the baselines and on the continental shelf.
+The Act applies with the limitations that follow from international law.
+The King may decide that provisions of the Act shall apply in areas of jurisdiction established pursuant to the Act of 17 December 1976 no. 91 on the Economic Zone of Norway (Economic Zone Act).
+The King may, in regulations or in the individual case, decide that provisions of the Act shall apply to the territorial sea and internal waters at Svalbard and Jan Mayen, and may lay down special rules out of consideration for conditions there.
+The King may, in regulations or in the individual case, limit the application of the whole or parts of this Act with regard to installations, purposes or activities at sea covered by another Act.
+The King may, in regulations or in the individual case, extend the scope of individual provisions of this Act to internal waters.
+The King may decide that the Act shall be made applicable to production installations other than those covered by § 1-4 second paragraph.
+@@ 45 § 1-3
+# (The right to energy production at sea)
+The right to utilise renewable energy resources at sea belongs to the state.
+@@ 46 § 1-4
+# (Definitions)
+Renewable energy production means production of electrical energy by utilising renewable energy resources, for example wind, waves and tides.
+Production installation means equipment and associated structural works for the utilisation of renewable energy resources for the production of electrical energy.
+Grid installation means electrical equipment and associated structural works for the conversion and transmission of electrical energy.
+Energy installation means both production installations and grid installations.
+Licensee means a person who has been granted a licence or other rights in or pursuant to this Act. If a licence or other rights have been granted to several such persons jointly, the term licensee may cover both the persons collectively and the individual person.
+@@ 47 § 1-5
+# (Weight to be given to Sami interests)
+In decisions pursuant to the Act that directly affect Sami interests, due weight shall be given, within the framework that applies to the individual provision, to consideration for the natural basis of Sami culture.
+@@ 48 § 2-1
+# (Preliminary investigations)
+The Ministry may issue regulations on preliminary investigations, such as on the use of measuring devices and investigations of seabed conditions.
+@@ 49 § 2-2
+# (Opening of areas)
+The King in Council may decide that a specified, geographically delimited area covered by § 1-2 shall be opened with a view to the granting of a licence under § 3-1.
+Before the opening of an area under the first paragraph may take place, impact assessments shall be prepared. The impact assessments shall include assessments of the environmental and social consequences of renewable energy production, such as consequences for other business interests.
+A proposal for the opening of an area, with completed impact assessments, shall be sent for consultation and made available for public inspection.
+The Ministry may make exceptions from the rules on the opening of areas in special cases.
+The Ministry may issue regulations on the opening of areas.
+@@ 50 § 2-3
+# Announcement and allocation of areas
+One or more areas within an area that has been opened under § 2-2 shall as a main rule be announced and allocated through competition. The Ministry may in special cases allocate an area upon application without announcement and competition. Payment may be required for the allocation.
+At the announcement, the Ministry shall decide whether the allocation of an area shall take place by auction, by an assessment of the applicants on the basis of objective and non-discriminatory conditions, or by a combination. In the case of allocation in a manner other than by auction, the Ministry determines the amount of any payment.
+For the allocation of areas, applicants must have satisfactory technical competence and financial strength, and meet relevant requirements for health, environment and safety. The Ministry may require that the parties wishing to take part in a competition for the allocation of areas shall be prequalified before taking part. At the announcement, the Ministry may also set other objective and non-discriminatory conditions.
+A person who is allocated an area receives a time-limited exclusive right to carry out a project-specific impact assessment and to apply for a licence under § 3-1 for production installations within the area.
+The Ministry may issue regulations on conditions for the allocation of areas under this section.
+@@ 51 § 3-1
+# (Production installations)
+Production installations may not be built, owned or operated except under a licence from the Ministry. The same applies to the alteration or extension of existing installations.
+Before the building of a production installation with a licence under the first paragraph may begin, the licensee shall submit a detailed plan for development and operation to the Ministry for approval. The detailed plan shall give an account of the technical, safety-related and environmental conditions and otherwise supplement the licence in so far as this has been laid down. The Ministry may in special cases waive the requirement for a detailed plan.
+Before approval of a detailed plan under the second paragraph, the impact assessment of the development project shall have been approved unless otherwise laid down pursuant to § 4-1 third paragraph.
+@@ 52 § 3-2
+# (Grid installations)
+Grid installations may not be built, owned or operated except under a licence from the Ministry. The same applies to the alteration or extension of existing installations.
+Before the building of a grid installation with a licence under the first paragraph may begin, the licensee shall submit a detailed plan for development and operation to the Ministry for approval. The detailed plan shall give an account of the technical, safety-related and environmental conditions and otherwise supplement the licence in so far as this has been laid down. The Ministry may in special cases waive the requirement for a detailed plan.
+Impact assessments shall be enclosed with applications for a licence for grid installations unless otherwise laid down pursuant to § 4-1 third paragraph.
+@@ 53 § 3-3
+# (Application and processing of licence application and detailed plan)
+A licence application and detailed plan under §§ 3-1 and 3-2 shall be sent to the Ministry. The Ministry may issue regulations on licence applications and detailed plans, including on:
+1. the right to apply for and be granted a licence, including prequalification provisions,
+2. what kind of information an application shall contain,
+3. what kind of information a detailed plan shall contain,
+4. what kind of investigations the applicant must arrange for and
+5. requirements for announcement, public inspection, consultation and participation by relevant authorities and interests.
+@@ 54 § 3-4
+# (Conditions)
+For licences or the approval of a detailed plan under §§ 3-1 and 3-2, the Ministry may issue regulations and lay down conditions:
+1. on the commencement, building, execution, maintenance, operation and decommissioning of energy installations,
+2. on time limits for the preparation of a detailed plan where a licence has been granted, for the start of construction work and for putting into operation the installation or parts of it,
+3. on emergency preparedness and safety,
+4. on facilitation for or connection to other installations or systems,
+5. on measures to avoid or limit damage or inconvenience to the environment, the diversity of nature, cultural heritage and other use of areas,
+6. on preliminary and follow-up investigations,
+7. out of consideration for a rational energy supply,
+8. out of consideration for other business interests and
+9. on the use of external contractors and the licensee's responsibility for these.
+The Ministry may, in connection with the individual licence, lay down further conditions if public or private interests so require.
+@@ 55 § 3-5
+# (Licensing decision, etc.)
+A licence is granted to a legal person that is founded pursuant to Norwegian legislation and is registered in the Register of Business Enterprises, unless otherwise provided by international agreements.
+Licences under §§ 3-1 and 3-2 are granted for up to 30 years from when the installation is put into operation. The licence period may be extended upon application from the licensee.
+The Ministry may issue regulations and lay down conditions on the commencement and extension of the licence period.
+@@ 56 § 4-1
+# (Procedure)
+Before the start of impact assessments, a notification with a proposed assessment programme shall be prepared. The proposed assessment programme shall be sent for consultation and made available for public inspection before the programme is adopted.
+On the opening of areas under § 2-2, and in the case of a licence or approval of a detailed plan under §§ 3-1 and 3-2, it shall appear from the case presentation or the decision how the impact assessments and statements received have been assessed, and what significance they have had for the decision.
+The Ministry may issue regulations on impact assessments under this Act, such as further provisions on the harmonisation of assessment requirements for the various planning stages and the licences, and on what kind of projects and plans are covered by requirements for impact assessments.
+@@ 57 § 4-2
+# (Impact assessments in the case of transboundary effects)
+If projects or plans dealt with under this Act may have significant negative environmental effects in another state, the Ministry shall notify relevant authorities in the state concerned, and give them an opportunity to participate in the planning or assessment process under this Act.
+@@ 58 § 5-1
+# (Emergency preparedness, safety and working environment)
+The building, operation and decommissioning of energy installations pursuant to this Act shall take place in such a way that a high level of safety can be maintained and developed in step with technological development.
+The Ministry may issue regulations on requirements for emergency preparedness and safety in connection with the building, operation, alteration and decommissioning of energy installations covered by this Act, including requirements for technical structures, working conditions and qualifications.
+@@ 59 § 5-2
+# (Safety zones and marking)
+The Ministry may issue regulations on safety zones with a prohibition on activity in a specified area in and around energy installations covered by this Act. The Ministry may issue regulations on marking and other measures out of consideration for navigation.
+@@ 60 § 6-1
+# (Decommissioning)
+On the decommissioning of energy installations, the installation shall be removed, unless the Ministry decides otherwise.
+A person who has a licence for an energy installation shall submit a cessation plan to the Ministry in good time before the expiry of the licence. The Ministry may waive the requirement for a cessation plan if an extended licence is applied for.
+The Ministry may issue regulations on the decommissioning of energy installations.
+@@ 61 § 6-2
+# (Expropriation)
+The Ministry may make decisions on the expropriation of grid installations.
+Permission for expropriation may be given if consideration for the socially rational production, conversion and transmission of electrical energy or public interests otherwise so indicate.
+@@ 62 § 7-1
+# (System responsibility)
+The Ministry may assign authority to exercise system responsibility within the geographical scope of the Act on conditions laid down in more detail.
+The party with system responsibility shall ensure that there is at all times balance in the power system and may issue the orders that are necessary in the exercise of this responsibility.
+The Ministry may issue regulations and lay down conditions on system responsibility within the scope of this Act. This may, among other things, cover the coordination of system responsibility under this Act and under the Act of 29 June 1990 no. 50 (Energy Act) chapter 6, and energy installations under this Act that are not connected to the power system on land.
+@@ 63 § 8-1
+# (Export and import of electrical energy)
+Export and import of electrical energy to and from a foreign state may not take place without a licence from the Ministry.
+Conditions may be set in the licence if public interests so require.
+The Ministry may in special cases grant exemption from the licensing requirement.
+@@ 64 § 9-1
+# (Material scope and definitions)
+Financial loss inflicted on fishermen in Norway as a result of the activity occupying fishing grounds or causing pollution and waste, or by an energy installation or measures in connection with an energy installation causing damage, may be covered under this chapter.
+In this chapter, pollution and waste mean pollution and waste as mentioned in the Act of 13 March 1981 no. 6 on protection against pollution and on waste (Pollution Control Act) § 6 first paragraph no. 1 and 2 and § 27 first paragraph.
+In this chapter, fishermen in Norway means persons registered in the register of fishermen and owners of vessels entered in the register of Norwegian fishing vessels subject to compulsory marking.
+@@ 65 § 9-2
+# (Occupation of fishing grounds)
+If the activity under this Act in an area wholly or partly occupies a fishing ground, the state is obliged, to the extent that fishing is made impossible or substantially more difficult, to pay compensation for the financial loss this entails.
+The compensation may be fixed wholly or partly as a lump sum or as fixed annual amounts. Compensation may normally not be claimed for loss that has arisen more than seven years after the occupation.
+The state may claim recourse against the licensee if the licensee ought to have averted the loss.
+@@ 66 § 9-3
+# (Liability for pollution and waste)
+A licensee is liable, regardless of fault, for financial loss resulting from pollution and waste from activity covered by this Act, and for expenses for reasonable measures to avert or limit such damage or such loss.
+Liability under the first paragraph also applies to pollution and waste from supply or support vessels and to the transport or building of energy installations.
+For it to be possible to claim compensation for lost fishing time in connection with the locating, marking, retrieval or bringing ashore of objects, the objects must be properly marked or brought ashore and shown to the person authorised by the Ministry, unless there are absolute obstacles. The position must in any event be reported.
+What is mentioned in the third paragraph also applies to compensation for other loss in so far as it is reasonable to require such marking, statement of position or bringing ashore.
+The liability also covers other vessels that help a fishing vessel to bring objects ashore.
+If damage covered by this provision has been caused without it being possible to identify the party causing the damage, licensees shall be jointly and severally liable to the extent that the damage may conceivably have been caused by activity connected with the licence of the licensee concerned.
+@@ 67 § 9-4
+# (Installation causing damage)
+If an installation, or measures in connection with the placing of an installation, cause damage that is not covered by the rules in § 9-2, the licensee is liable, regardless of fault, for the financial loss that the fishermen suffer as a result of the damage.
+@@ 68 § 9-5
+# (Board)
+Claims made pursuant to this chapter shall be decided by a board. The Ministry may issue further regulations on the composition of the board and on procedure, and rules on the handling of appeals.
+Decisions of the appeals body may, within two months after the party concerned was notified of the decision, be brought directly before the district court by writ of summons.
+Claims determined by the board or by the appeals body are a basis for enforcement by execution after the time limit for appeal or the time limit mentioned in the second paragraph has expired.
+If the time limit in the second paragraph is exceeded, the appeals body may, under the rules in the Act of 10 February 1967 on procedure in cases concerning the public administration (Public Administration Act) § 31, decide that the district court shall take the case up for consideration. Decisions on the exceeding of the time limit may be appealed to the district court.
+@@ 69 § 10-1
+# (Processing fee)
+A fee may be charged for the processing of applications, approvals and control under this Act.
+@@ 70 § 10-2
+# (Area fee)
+For the use of areas for renewable energy production, a licensee may, on the granting of a licence or later, be ordered to pay an area fee to the state.
+The Ministry may issue regulations on the payment of the area fee, including on the amount of and basis for the fee.
+Claims for the fee with the addition of interest and costs are a basis for enforcement by execution.
+@@ 71 § 10-3
+# (Security)
+The Ministry may, on the granting of a licence or later, decide that the licensee shall provide such security as the Ministry approves for the fulfilment of the obligations the licensee has undertaken, and for possible liability in connection with energy installations under this Act.
+@@ 72 § 10-4
+# (Duty to provide information)
+All those who own or operate activity covered by this Act are obliged, irrespective of rules on the duty of confidentiality, to give the Ministry the information that is necessary to exercise authority under this Act and to attend to Norway's international obligations.
+The duty to provide information also covers information and statistics of a technical nature connected with development, operation and production, and resource or environmental conditions of interest to the Ministry.
+The Ministry may issue regulations on the duty to provide information, the duty of confidentiality and on the disclosure of information. This also applies to regulations on what kind of information those responsible under this provision are obliged to obtain and to hold.
+@@ 73 § 10-5
+# (Control)
+The Ministry supervises that provisions issued in or pursuant to this Act are complied with.
+The Ministry may issue the orders that are necessary for the implementation of provisions laid down in or pursuant to this Act.
+@@ 74 § 10-6
+# (Coercive fine)
+The Ministry may make decisions on a coercive fine pursuant to the Public Administration Act § 51 to ensure that an obligation that follows from or pursuant to this Act, or conditions set for a licence or decision in or pursuant to this Act, are fulfilled. Decisions on a coercive fine may also be made where time limits for the detailed plan, the start of building or other time limits connected with the progress of the project are exceeded.
+@@ 75 § 10-7
+# (Withdrawal of licence)
+If a licence has been granted on the basis of incorrect or incomplete information about material circumstances, the licence may be withdrawn. The same applies if the licensee can no longer be regarded as fit to operate the activity following gross or repeated breaches of the Act or of provisions or orders issued pursuant to the Act.
+A licence may also be withdrawn if this follows from the licensing decision, where time limits for the detailed plan, the start of building or other time limits connected with the progress of the project are exceeded.
+If a licence for an established installation is withdrawn, a time limit shall be set for ensuring that the installation is taken over by others who may lawfully operate it. The provisions of the Act of 28 November 2003 no. 98 on concession for the acquisition of real property, etc. (Concession Act) § 19 apply correspondingly if the time limit is not complied with.
+If a licence is withdrawn under the second paragraph, the Ministry may announce the licence in order to obtain applications from other interested parties, or impose a time limit for transfer under the third paragraph. In the event of an announcement, chapter 3 applies to the processing of applications as far as appropriate.
+@@ 76 § 10-8
+# (Alteration)
+In special cases, the conditions laid down may be changed out of consideration for public interests. In the decision, account shall be taken of the costs a change will impose on the licensee and the advantages and disadvantages the change will otherwise entail.
+Changes to the conditions may also be made upon application from the licensee. The provisions of chapter 3, cf. chapter 4, apply to applications under this provision as far as appropriate.
+@@ 77 § 10-9
+# (Administrative fine)
+The Ministry may impose a fine under the Public Administration Act § 44 on a person who intentionally or negligently contravenes
+1. § 3-1, § 3-2, § 5-1, § 6-1, § 8-1 first paragraph or § 10-4
+2. an order under § 10-5
+3. breach of a licence or decisions issued pursuant to § 3-4, § 7-1, § 8-1 second paragraph, § 10-2 or § 10-3
+4. regulations, when it is specially provided in the regulations that a breach may lead to an administrative fine.
+In deciding whether a fine shall be imposed and in the individual determination of the amount of the fine, particular weight shall be given to the factors mentioned in the Public Administration Act § 44 third paragraph and to whether there is repetition. Account shall also be taken of whether a decision has been made on confiscation of proceeds from the same offence.
+When a breach of a provision mentioned in the first paragraph has been committed by someone who has acted on behalf of an undertaking, an administrative fine may be imposed on the undertaking under the Public Administration Act § 44, cf. § 46.
+The Ministry may issue regulations on the determination of the amount of administrative fines.
+@@ 78 § 10-10
+# (Administrative confiscation of proceeds)
+The Ministry may wholly or partly confiscate proceeds from a breach of a provision or individual decision mentioned in § 10-9 first paragraph no. 1 to 3, regardless of whether fault has been shown. The same applies to a breach of regulations, when specially laid down in regulations. Confiscation is effected against the person responsible for the breach, unless this person shows on the balance of probabilities that the proceeds have gone to another. Confiscation may take place only as long as it would not be clearly unreasonable.
+Instead of the proceeds, the whole or parts of the value of the proceeds may be confiscated. Proceeds are also taken to include assets that replace the proceeds, and the return on and other advantages from the proceeds. It is the net proceeds that may be confiscated. If the amount of the net proceeds is not substantiated, the amount may be determined by discretion.
+The time limit for performance is four weeks from when the decision was made. A longer time limit may be set in the decision or later. A final decision on confiscation of proceeds is a basis for enforcement by execution.
+The Ministry may issue regulations on the confiscation of proceeds, including standardised determination of proceeds or determination by discretion and deduction of expenses.
+@@ 79 § 10-11
+# (Limitation)
+The Ministry may not impose an administrative fine or make a decision on confiscation of proceeds later than five years after the offence ceased. The time limit is interrupted when the Ministry gives written advance notice of a decision on a fine or confiscation of unlawful proceeds, or in another way gives written notice that the Ministry takes as its basis that it is probable that the person concerned has breached the rules.
+@@ 80 § 10-12
+# (Penalties)
+A person who intentionally or negligently contravenes a provision or individual decision mentioned in § 10-9 first paragraph no. 1 to 3 is punished by fines or imprisonment for up to one year. The Ministry may issue regulations providing that intentional or negligent breach of regulations shall be punished in the same way.
+If a danger of great harm to people, the environment or property has been caused, or there are other aggravating circumstances, the breach may be punished by imprisonment for up to two years, unless a stricter penal provision applies.
+@@ 81 § 10-13
+# (Regulations)
+The King may issue regulations for the implementation and supplementing of the Act and the scope of the Act, including regulations that are necessary to fulfil Norway's international obligations.
+The licensee shall ensure that employees on ships that supply services for the utilisation of renewable energy resources at sea do not have poorer pay conditions than those that follow from applicable nationwide collective agreements. The King may issue regulations on how the obligations of the licensees may be fulfilled.
+@@ 82 § 11-1
+# (Commencement)
+This Act applies from the time decided by the King.
+@@ 83 § 12-1
+# (Amendments to other legislation)
+From the time the Act is brought into force, the following amendments are made to other Acts: – – –

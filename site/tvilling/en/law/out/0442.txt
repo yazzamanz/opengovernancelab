@@ -1,0 +1,319 @@
+@@ 0 § 1
+# Scope
+This Act applies to student welfare organisations, students and institutions covered by the Universities and University Colleges Act, and to tertiary vocational colleges that are affiliated to a student welfare organisation and students at these colleges.
+The Ministry may lay down regulations on a student welfare organisation for Norwegian students abroad. To the extent that regulations have not been laid down, such a student welfare organisation may choose to depart from provisions of this Act.
+@@ 1 § 2
+# Form of organisation
+A student welfare organisation is a separate legal entity. Only the student welfare organisation is liable to the creditors for its obligations.
+The board is obliged to notify the student welfare organisation to the Register of Business Enterprises before it commences its activities. The Limited Liability Companies Act § 2-20 first and second paragraphs apply correspondingly.
+The Ministry decides whether student welfare organisations are to be established, closed down, divided or merged. A merger of student welfare organisations may be carried out by one or more student welfare organisations transferring their assets, rights and obligations as a whole to another student welfare organisation with continuity in the positions as regards rights and obligations. The Limited Liability Companies Act §§ 13-13 to 13-16 apply correspondingly as far as appropriate to such a merger. Divisions of student welfare organisations may be carried out by the student welfare organisation transferring part of its assets, rights and obligations to an existing or new student welfare organisation with continuity in the positions as regards rights and obligations. The Limited Liability Companies Act §§ 14-7 and 14-8 apply correspondingly as far as appropriate to such a division.
+When the assets, rights and obligations of a student housing foundation are transferred in their entirety by incorporation into a student welfare organisation, this is carried out with continuity in the positions as regards rights and obligations. Chapter 6 of the Foundations Act applies as far as appropriate to such incorporation. A student housing foundation means a foundation, cf. the Foundations Act § 2, whose purpose is essentially the management of student housing. The first sentence applies correspondingly to the incorporation of a limited liability company wholly owned by a student welfare organisation into the student welfare organisation. The Limited Liability Companies Act § 13-23 applies as far as appropriate to such incorporation.
+@@ 2 § 3
+# Tasks and organisation of the student welfare organisation
+The task of a student welfare organisation is to attend to the welfare needs of the students at the individual place of study.
+A student welfare organisation shall offer services to students. To a limited extent, a student welfare organisation may also offer services to persons other than students. This activity shall be run at a profit and benefit student welfare, and shall be kept separate in the accounts from the other activities of the student welfare organisation. Income from this activity shall cover the additional costs that the activity entails, including a proportionate share of the joint costs. The Ministry may lay down further rules in regulations.
+In this Act, student means persons with a right to study at a university, university college or tertiary vocational college who pay a semester fee. Groups of students whom the Ministry may, in regulations under the Student Welfare Organisations Act § 10, exempt from the requirement to pay a semester fee are also regarded as students.
+In order to carry on its activities, a student welfare organisation may form or participate in companies. If a student welfare organisation owns so many shares or interests in a company that they represent the majority of the votes in it, the student welfare organisation is regarded as the parent company and the company as a subsidiary. A parent company and a subsidiary together constitute a group, cf. the Partnerships Act § 1-2.
+@@ 3 § 4
+# Affiliation of universities, university colleges and tertiary vocational colleges to a student welfare organisation
+All institutions covered by the Universities and University Colleges Act shall be affiliated to a student welfare organisation. The Ministry decides which student welfare organisation the individual institution shall be affiliated to.
+Tertiary vocational colleges covered by the Tertiary Vocational Education Act have the right to be affiliated to a student welfare organisation. The Ministry decides which student welfare organisation the individual tertiary vocational college shall be affiliated to.
+For institutions that were covered by the Universities and University Colleges Act before 1 August 2008, the Ministry may grant exemption from the requirement of affiliation to a student welfare organisation when the institution has other satisfactory welfare schemes and consideration for the structure of student welfare organisations so indicates.
+@@ 4 § 5
+# Responsibility of the educational institution for the welfare of the students
+The educational institution has the overall responsibility for the students' learning environment. The management of the educational institution shall, in cooperation with the student welfare organisation, facilitate a good study environment and work to improve the overall learning environment at the educational institution.
+The chair of the board of the student welfare organisation, or the person authorised by the board, may attend with the right to speak and make proposals when the educational institution deals with matters affecting the work of the student welfare organisation.
+The educational institution has a duty to place suitable premises at the disposal of the student welfare organisation ("free premises and services").
+The educational institution may also place suitable premises at the disposal of measures aimed at students that are run by others than the student welfare organisation, if this will benefit the student welfare organisation and student welfare at the place in question.
+The Ministry lays down regulations with further rules on the responsibility of the educational institutions for student welfare, on "free premises and services" and on the cooperation with the student welfare organisation.
+@@ 5 § 6
+# Management of the student welfare organisation – the board
+A student welfare organisation shall have a board, which is the highest authority of the student welfare organisation. The board represents the student welfare organisation externally and is responsible for ensuring that the student welfare organisation is managed satisfactorily. The board shall adopt rules of procedure for the board, cf. the Limited Liability Companies Act § 6-23.
+The students shall be represented on the board. If they so wish, the students may choose to have a majority of the votes on the board.
+The educational institution shall be represented on the board. If several educational institutions are affiliated to the same student welfare organisation, one or more joint representatives of the educational institutions are elected. The Public Administration Act § 6 first paragraph letter e does not apply to the educational institution's representatives on the board of the student welfare organisation when the bodies of the educational institution deal with matters concerning the student welfare organisation.
+The Limited Liability Companies Act § 6-4 on the representation of employees on the board, with the exception of the third paragraph, applies correspondingly to student welfare organisations.
+The general manager of the student welfare organisation is the secretary of the board and has the right to speak and make proposals on the board. The general manager may not be a member of the board.
+The rules in the Limited Liability Companies Act §§ 6-1 to 6-34 apply as far as appropriate to the board and the general manager of a student welfare organisation. If the ordinary rules on board liability, bankruptcy etc. should indicate that a debtor's petition for bankruptcy shall be filed, this is the responsibility of the board and the board members, cf. the Limited Liability Companies Act § 6-18.
+There shall be the greatest possible degree of openness about the work of the board.
+The Ministry lays down further rules on the board, board members and the articles of association of the student welfare organisation in regulations.
+@@ 6 § 7
+# Accounts etc.
+The student welfare organisation has a duty to keep accounts under the Accounting Act.
+The content of the annual report may be limited to information as mentioned in the Accounting Act § 2-2 second and tenth paragraphs.
+The annual accounts and the annual report shall be sent to the bodies that elect or appoint the members of the board and to the Office of the Auditor General and the Ministry.
+@@ 7 § 8
+# Auditing etc.
+Student welfare organisations have a duty to have their accounts audited under the Auditors Act. The auditor is elected by the board. The election of an auditor requires the approval of the Ministry. The auditor shall be registered or state-authorised.
+The Ministry may give the auditor orders and instructions with regard to the audit, but these must not entail any restriction of the auditor's rights or duties under statute or regulations.
+@@ 8 § 9
+# Liability of board members and others
+Board members who intentionally or negligently cause the student welfare organisation loss are jointly and severally liable for the damage, cf. § § 5-3 and 2-3 no. 3, cf. no. 1 of the Compensatory Damages Act. The same applies to others who hold office in the student welfare organisation and to the general manager.
+Board members, affiliated educational institutions, student bodies and employees of the student welfare organisation are obliged to notify the Ministry if they believe that the board or a board member is about to put the activities of the student welfare organisation at risk.
+@@ 9 § 10
+# Semester fee
+All students shall pay a semester fee to the student welfare organisation. A student may not be required to pay a semester fee to more than one student welfare organisation for the same period.
+A person who does not pay the semester fee is not admitted to examinations at the educational institution.
+The board determines the amount of the semester fee. All decisions concerning the setting and increase of the semester fee shall be approved by the Ministry.
+Contributions to student-based international aid work may be collected together with the semester fee. Contributions to student-based international aid work shall be voluntary.
+The educational institution concerned is responsible for collecting the semester fee and contributions to student-based international aid work under regulations issued by the Ministry. If the students are not given the opportunity to opt out of paying contributions to international aid work in connection with the payment, they shall be able to claim a refund afterwards.
+The Ministry lays down further rules on payment and collection and on exemption from the requirement to pay a semester fee in regulations.
+@@ 10 § 11
+# Relationship to other legislation
+The Public Administration Act, the Archives Act and the Language Act do not apply to the student welfare organisations.
+@@ 11 § 12
+# Supervision by the Ministry
+The student welfare organisation and companies covered by § 3 fourth paragraph of this Act are subject to supervision by the Ministry.
+The auditor's duty of confidentiality does not apply in relation to the Ministry.
+The Ministry lays down further rules on the supervision in regulations.
+@@ 12 § 13
+# Control by the Office of the Auditor General
+The Office of the Auditor General monitors the management of the interests of the State and may carry out investigations etc. in the student welfare organisations and wholly owned subsidiaries under the Auditor General Act and instructions laid down by the Storting.
+@@ 13 § 14
+# Final provisions
+The Act applies from the date decided by the King.
+From the same date, the Act of 28 June 1996 no. 54 on student welfare organisations is repealed.
+The King may issue further transitional rules.
+@@ 14 § 1
+# Purpose
+The purpose of the State Finance Fund (the Finance Fund) is to contribute core capital temporarily to Norwegian banks in order to strengthen the banks and put the banks in a better position to maintain normal lending activities.
+@@ 15 § 2
+# Capital of the Finance Fund and liability of the State
+The capital of the Finance Fund is appropriated by the Storting. The Fund belongs to the State. The Ministry determines the annual return on the capital that is paid to the State.
+The liability of the State for the Finance Fund is limited to the capital that the Fund has at any time.
+@@ 16 § 3
+# Organisation and management
+The Finance Fund is a separate legal entity. The Finance Fund shall be registered in the Register of Business Enterprises.
+The Finance Fund is managed by a board of three members. The King appoints the members and designates the chair and deputy chair of the board for a period of three years. The King also appoints two deputy members.
+Board members and deputy members shall receive remuneration determined by the Ministry.
+The board shall ensure that the activities are properly organised and see to it that the control of asset management, accounts and other activities is satisfactory.
+The Limited Liability Companies Act § 6-17 applies correspondingly to the board of the Finance Fund.
+The Ministry lays down the articles of association of the Finance Fund.
+@@ 17 § 4
+# Management of the funds of the Finance Fund, the Ministry's authority to issue instructions etc.
+The board is in charge of the management of the funds of the Finance Fund. The board represents the Finance Fund externally and signs on its behalf. The board may grant authority to sign on behalf of the Fund. Such authority may also be laid down in the articles of association.
+Before the board makes a decision of particular importance, the matter shall be submitted in writing to the Ministry.
+The Ministry may in special cases instruct the board in writing in individual matters. The board shall have the opportunity to express its views before the Ministry makes such a decision.
+@@ 18 § 5
+# Investments of the Finance Fund
+The funds of the Finance Fund may be invested in the following ways:
+a. Acquisition of core capital instruments issued by Norwegian banks, and rights to such instruments. The Ministry may in regulations lay down that the Finance Fund may acquire core capital instruments issued by the parent company of a financial group.
+b. Account loans to the State.
+c. Payment of return to the State.
+The Finance Fund may not raise loans or provide guarantees for the obligations of others.
+The Finance Fund may assume such obligations as are necessary in connection with the management and administration of the Fund's activities.
+The Ministry may in regulations lay down further rules on which core capital instruments the Fund may invest in and on the design of terms for the State's capital contributions.
+@@ 19 § 6
+# Annual accounts, annual report and report to the Storting
+The Finance Fund shall each year prepare annual accounts and an annual report, which shall be sent to the Ministry by the end of March.
+The provisions of the Accounting Act and the Bookkeeping Act shall be followed. The Ministry may in regulations supplement or depart from the provisions on the Accounting Act and the Bookkeeping Act for the State Finance Fund.
+A report from the Ministry to the Storting on the activities of the Finance Fund shall be made at least once in each parliamentary term, and more often if special reasons so indicate.
+@@ 20 § 7
+# Auditing
+The Finance Fund shall have an auditor designated by the Ministry. The Ministry may in regulations issue further provisions on auditing.
+The auditor's remuneration is determined by the Ministry.
+@@ 21 § 8
+# Relationship to other legislation
+The Public Administration Act does not apply to the Finance Fund. The rules of the Public Administration Act on disqualification and the duty of confidentiality nevertheless apply to anyone who performs services or work for the Fund. The duty of confidentiality does not apply in relation to the Ministry, the Financial Supervisory Authority and Norges Bank. The Ministry may issue further rules on the delimitation of the duty of confidentiality.
+The State Finance Fund is regarded as a body under the Archives Act § 2 letter h.
+@@ 22 § 9
+# Winding up and conversion
+The King may decide that the Finance Fund shall be wound up or converted. In such cases the King may decide that all or part of the capital of the Finance Fund shall be returned to the Treasury.
+@@ 23 § 10
+# Supplementary rules
+The Ministry may issue regulations with further rules for the Finance Fund and its activities, and supplementary provisions for the implementation of the Act.
+@@ 24 § 12
+# Commencement and transitional provisions
+The Act enters into force on the date decided by the King.
+Different parts of the Act may be brought into force at different times.
+The King may issue transitional rules.
+@@ 25 heading
+General framework for projects and activities
+@@ 26 heading
+Access, outdoor recreation and considerate use of Marka
+@@ 27 heading
+The Council for Marka Matters (the Marka Council)
+@@ 28 heading
+Permits for projects, exemption, case processing and appeals
+@@ 29 heading
+Supervision, control, rectification and penalties
+@@ 30 § 1
+# Purpose
+The purpose of the Act is to promote and facilitate outdoor recreation, the experience of nature and sport. The Act shall safeguard the boundaries of Marka and preserve a rich and varied landscape and natural and cultural environment with cultural monuments.
+At the same time, account shall be taken of sustainable use for other purposes.
+@@ 31 § 2
+# Geographical and substantive scope
+The geographical scope of the Act (Marka) consists of the following areas: Kjekstadmarka, Vardåsmarka, Vestmarka, Krokskogen, Bærumsmarka, Nordmarka, Lillomarka, Romeriksåsene, Gjelleråsmarka, Østmarka and Sørmarka. The scope is further delimited as shown on the digital map "Markagrensen" of the Ministry of Climate and Environment.
+The King may issue regulations providing that the Act shall apply to nearby areas that have, or through facilitation or management may acquire, corresponding value for outdoor recreation.
+The King may issue regulations on adjustments that reduce the area within the Marka boundary if essential public interests make this necessary. A shortage of land resulting from development pressure in the region does not constitute an essential public interest.
+The King may issue regulations on minor adjustments that reduce the area within the boundary where it runs through residential properties, or where for other reasons it entails major practical disadvantages for the management of a property, and the adjustment is not of appreciable harm to outdoor recreation, sport or the experience of nature.
+In the assessment of whether the boundary shall be adjusted under the third or fourth paragraph, weight may be given to whether new suitable areas are added to Marka to replace the area that is taken out.
+The Act covers building and construction projects as mentioned in § 5, including building and construction projects in agriculture. The Act does not cover
+a. forest management, felling and the operation of agricultural land
+b. projects that are mentioned in the Planning and Building Act § 1-3 second paragraph, or that form part of a decision under the Planning and Building Act § 6-4 third paragraph.
+@@ 32 § 3
+# Authority under the Act
+The Ministry is the highest administrative authority under this Act. The Ministry may assign specified tasks under this Act to the individual county governor or the Norwegian Environment Agency.
+The King may in regulations confer authority on the municipality or the county authority under specified provisions in or pursuant to this Act. The Ministry may in regulations confer authority for areas protected under § 11 on municipalities that consent to this. The Ministry may decide that a specially appointed body is the administrative authority for an area protected pursuant to § 11.
+The Ministry has the same authority to reverse decisions of the municipality or the county authority under this Act as a superior body has under the provisions of the Public Administration Act on reversal.
+@@ 33 § 3a
+# Exemption from requirements of the Act for the Armed Forces
+If a project requires the use of security-classified information under the Security Act § 5-3, or the project affects an object or infrastructure that the Ministry of Defence has designated or will designate as requiring protection pursuant to the Security Act § 7-1, the project is exempt from the prohibition of building and construction projects in § 5 and the requirement of a permit for building and construction projects under § 14 or exemption under § 15. In such cases the Armed Forces shall give weight to safeguarding the purpose of the Marka Act.
+@@ 34 § 3b
+# Exemption from requirements of the Act for certain objects and infrastructure requiring protection
+If compelling security considerations make it necessary, each ministry may within its area of authority decide that a project that requires the use of security-classified information under the Security Act § 5-3, or that is to be carried out in connection with an object or infrastructure that is or will be designated as requiring protection under the Security Act § 7-1, shall be wholly or partly exempt from the prohibition of building and construction projects in § 5 and the requirement of a permit for building and construction projects under § 14 or exemption under § 15. The Planning and Building Act § 20-8 second to fourth paragraphs apply as far as appropriate.
+@@ 35 § 4
+# Land-use objective
+Unless otherwise decided in a plan confirmed pursuant to § 7 or in a central government land-use plan under the Planning and Building Act § 6-4, Marka has the land-use objective of agriculture, nature and outdoor recreation (LNF area) under the Planning and Building Act.
+Restrictions that follow from land-use plans adopted before 1 September 2009 apply in addition to this Act.
+@@ 36 § 5
+# Prohibition of building and construction projects
+Building and construction projects are prohibited in Marka. In this Act, building and construction projects means:
+a. erection, extension, addition of storeys, underbuilding or placing of a building, structure or installation
+b. substantial alteration of projects as mentioned under letter a
+c. permanent or temporary change of use, substantial expansion or substantial alteration of the previous operation of projects as mentioned under letter a
+d. installation or alteration of technical installations in buildings
+e. division of units of use in dwellings
+f. placing of signs and advertising devices
+g. placing of temporary buildings, structures or installations
+h. substantial interventions in the terrain
+i. construction of roads, car parks and landing places
+j. other activities and changes in land use that will be contrary to land-use objectives, plan provisions and zones requiring special consideration.
+The prohibition in the first paragraph does not cover the following projects if they are in accordance with a plan:
+a. internal and external works and installations on an existing building, structure or installation, including repairs, when this does not increase the usable floor space or in any other way increase the volume of building
+b. alterations to facades that do not change the character of the building, and restoration of a facade to a previously documented design
+c. erection of minor structures such as dog kennels, small playhouses and the like, which can easily be removed
+d. minor filling or levelling of terrain when the project does not entail a deviation of more than 0.5 metres from the original terrain level
+e. retaining walls up to 1 metre in height and not closer to the boundary with a neighbour than 4 metres
+f. permanent covering of firewood for own use on a surface that in total is not larger than 5 m2 on each property
+g. a hard surface on one outdoor area of up to 20 m2 on each property. The distance between the outdoor area and the nearest boundary with a neighbour shall be at least 4.0 metres
+h. a windbreak by an outdoor area with a height of up to 1.8 metres and which in total per property does not exceed 5 metres in length
+i. terraces that have a height of up to 1.0 metre above the existing terrain, are connected to a building and in total for each property do not exceed 20 m2. Such terraces may have an associated railing of up to 1.2 metres, but may not be roofed over. The distance between the terrace and the boundary with a neighbour shall be at least 4.0 metres
+j. erection of small signs showing information about trails, hiking destinations, nature, the cultural environment or food service and accommodation
+k. operation and maintenance and necessary repair in the event of acute failure of existing energy and power installations
+l. upgrading or renewal of power lines in order to raise the voltage level and increase the cross-section of the line when this is of no appreciable significance for safeguarding the purpose of the Marka Act
+m. maintenance and rehabilitation of watercourse installations
+n. decommissioning of watercourse installations where this requires a licence under the Water Resources Act § 41.
+The developer is responsible for ensuring that projects as mentioned in the second paragraph are carried out in accordance with the requirements otherwise laid down in or pursuant to statute.
+The Ministry may lay down regulations on which projects are covered by this section.
+@@ 37 § 6
+# Exceptions for projects in municipal or central government plans in Marka
+Municipal plans under the Planning and Building Act may, irrespective of § 4 first paragraph and § 5 first paragraph, allow for the following building and construction projects in Marka:
+a. projects in agriculture, including buildings and interventions in the terrain
+b. facilitation measures under § 9 first paragraph that require a zoning plan under provisions in or pursuant to the Planning and Building Act
+c. sports facilities that can be fitted within the purpose of the Act
+d. public infrastructure installations such as roads, car parks for access to recreation areas, railways, dams, water supply systems, power lines etc. and areas for ongoing extraction of raw materials
+e. conversion and minor extensions of existing buildings, installations and facilities
+f. limited scattered development in connection with existing buildings in Sørkedalen and Maridalen when the development is necessary to maintain an established local community
+g. expansion, modernisation or establishment of food service or accommodation activities whose purpose is to promote, or which overall have more advantages than disadvantages for, outdoor recreation, sport or the experience of nature
+h. projects whose purpose is to promote or facilitate outdoor recreation, sport or the experience of nature for the general public
+i. projects for military purposes
+j. measures to prevent damage from landslides, avalanches, rockfall or floods and for the management of surface water
+k. measures to prevent, stop, remove or limit the effect of pollution
+l. measures to improve or restore the condition of ecosystems that have been degraded or destroyed.
+Projects as mentioned in the first paragraph require an application and a permit under § 14.
+Municipal plans in Marka may also continue existing projects that are in line with earlier decisions on permanent establishment under this Act, or projects that were lawfully established as permanent projects before this Act entered into force.
+The authority under the Planning and Building Act § 6-4 may depart from the prohibition in § 5 by a central government land-use plan.
+@@ 38 § 7
+# Processing of municipal plans in Marka
+The start of work on a municipal plan as mentioned in § 6 first paragraph requires permission from the county governor. The county governor's decision is final and may not be appealed.
+The municipality's final decision on a municipal plan as mentioned in § 6 first paragraph must be confirmed by the Ministry before the plan acquires legal effect under the Planning and Building Act. Such plans shall be confirmed only if, in the view of the Ministry, they are compatible with the purpose of the Act. The Ministry may amend the municipality's plan if it considers this necessary for the plan to be in accordance with the purpose of the Act.
+The first and second paragraphs do not apply to projects covered by § 3 a and § 3 b on certain objects and infrastructure requiring protection pursuant to the Security Act.
+@@ 39 § 9
+# Facilitation of access, paths, trails, climbing routes and areas for the general public
+The construction of paths, trails, climbing routes and areas for outdoor recreation activities for the general public requires a permit under § 14 if this entails the erection of a structure or substantial interventions in the terrain. Minor measures such as signposting and marking of a new route, and simple maintenance and improvement of an existing route, laying of simple footbridges and the like, cleaning and bolting of climbing routes, removal of roots and minor interventions in the terrain, may be carried out without an application. For the implementation of major building and construction projects and other projects that may have substantial effects on the environment and society, a confirmed zoning plan is required, cf. the Planning and Building Act chapter 12 and § 7 of this Act, as well as a permit under § 14.
+The Ministry may in regulations issue further provisions on measures under the first paragraph. Provisions may be issued to the effect that paths or trails shall not, or shall only on specified conditions, be cleared, constructed, marked or prepared within certain areas of Marka.
+Permanent measures under the first paragraph require the consent of the landowner or lessee.
+The county governor may give public authorities and organisations whose purpose is outdoor recreation for the general public the right to construct, clear, mark and prepare paths, trails, climbing routes and areas for outdoor recreation activities for the general public. Permission may be given for delimited areas or for individual paths or trails.
+The county governor may in the individual case decide that interventions under the second and fourth paragraphs may be carried out without prior consent. If the measure causes damage, the owner or lessee concerned may demand that the question of compensation be decided by judicial appraisal. The statutory costs of the appraisal shall be reimbursed to the landowner or holder of rights, unless the appraisal finds that an exception can be made because the claimant has refused a reasonable offer of settlement or has demanded an appraisal without reasonable grounds. To the extent found reasonable, the claimant may also be awarded compensation for expenses that have been necessary to safeguard his interests during the appraisal proceedings.
+A landowner, lessee or user may demand the relocation of a measure under the first paragraph that causes him particular damage or inconvenience, if this can be done without substantial inconvenience to outdoor recreation or public interests otherwise. For measures that cause or may cause substantial damage to the natural environment, relocation may also be demanded by organisations whose purpose is nature conservation or outdoor recreation.
+A demand for relocation is addressed to the party that maintains the trail, path, climbing route or area. A dispute about relocation may be required to be decided by the county governor.
+@@ 40 § 10
+# Rules on motor traffic
+In Marka, motor traffic in outlying land and watercourses is not permitted unless otherwise provided by this Act or regulations issued pursuant to this Act. The Motor Traffic Act does not apply in Marka. All motor traffic in outlying land and watercourses shall take place with care and at times that cause the least possible inconvenience to outdoor recreation, damage to the terrain or disturbance to wildlife. On these conditions, necessary motor traffic is permitted in connection with:
+a. police, ambulance and rescue services and inspection and supervision services established pursuant to statute,
+b. public postal and telecommunications services,
+c. transport of persons and goods to and from permanent residences and in agricultural and forestry activities. Hunting, fishing and berry picking are not regarded as commercial activities in this connection,
+d. gentle transport of felled elk, red deer and wild boar,
+e. operation and maintenance of cabins that are open to the general public,
+f. exercises, movements and transport of the Armed Forces,
+g. transport in connection with the construction and operation of roads and major installations, including dams,
+h. maintenance of existing trails, paths, walking roads and areas for outdoor recreation activities for the general public when this is in accordance with provisions in or pursuant to § 9 and is carried out by municipalities, voluntary rescue corps, sports clubs, hiking associations or tourism businesses,
+i. construction of new and extension of existing trails and areas for outdoor recreation activities for the general public when this is in accordance with provisions in or pursuant to § 9 and is carried out by municipalities, voluntary rescue corps, sports clubs, hiking associations or tourism businesses,
+j. snow clearing or preparation of snow-covered ground or ice-covered lakes in order to establish trails, rinks or areas for outdoor recreation activities for the general public when this is in accordance with provisions in or pursuant to § 9 and is carried out by municipalities, voluntary rescue corps, sports clubs, hiking associations or tourism businesses,
+k. transport in connection with fish stock enhancement measures with a public purpose,
+l. operation and maintenance of existing and construction of new energy and power installations,
+m. necessary repair in the event of acute failure in areas that are protected or temporarily protected under § 11.
+Outlying land means uncultivated land that under the Outdoor Recreation Act § 1 a first paragraph is not regarded as infield land or equivalent to infield land. Summer farm meadows, house plots, hay meadows, cultivated pastures and forest plantations situated in outlying land are regarded in this Act as equivalent to outlying land.
+A road in outlying land that has not been constructed for driving with a car is regarded in this Act as outlying land. The same applies to a constructed road that has not been cleared of snow for driving with a car.
+Watercourses means open and ice-covered rivers, streams and lakes. In this Act, motor traffic means the use of vehicles (cars, tractors, motorcycles, tracked vehicles, snowmobiles and the like) and boats or other floating or hovering craft driven by a motor, and the landing and take-off of motor-driven aircraft.
+The Ministry may by regulations prohibit or restrict traffic by motor vehicle on private roads for persons other than permanent residents and visitors to them when the traffic does not have business, management or inspection as its purpose or does not take place for police, ambulance, fire protection or safety purposes. Regulatory provisions may be laid down for otherwise lawful traffic by motor vehicle on the roads.
+The Ministry may issue regulations on permission to use electric bicycles in outlying land in Marka and on the use of such bicycles.
+This Act does not restrict the right of a landowner or holder of rights to prohibit or restrict motor traffic on his or her property.
+@@ 41 § 11
+# Special protection of outdoor recreation areas
+The King may protect as outdoor recreation areas areas that, because of their value for the experience of nature, have special qualities for outdoor recreation. Further provisions on the area may be laid down, including provisions on management and use.
+The Ministry may protect areas temporarily in order to prevent damage to values worthy of protection. Further provisions on the area may be laid down, including provisions on management and use.
+The provisions on case processing in the Nature Diversity Act chapter V apply to the establishment of outdoor recreation areas.
+Projects that may substantially alter the value of the area as an outdoor recreation area may not be initiated in an outdoor recreation area. In cases of doubt, the Ministry decides whether a project may substantially alter the value of the area as an outdoor recreation area.
+An owner of, or holder of rights in, property that is wholly or partly protected as an outdoor recreation area is entitled to compensation from the State for financial loss when protection makes existing use more difficult. If the use needs a permit from a public authority, the right to compensation applies only when the permit was granted before notice was given under the Nature Diversity Act § 42. The Nature Diversity Act § 51 applies to the procedure for determining compensation under this provision.
+When the conditions under the fifth paragraph are met, compensation for loss resulting from existing use being made more difficult is determined in accordance with the rules on assessment in the Act of 6 April 1984 no. 17 on compensation for expropriation of real property. In applying the Act of 6 April 1984 no. 17 on compensation for expropriation of real property § 10, the date of the protection decision shall be used as the basis.
+@@ 42 § 12
+# Considerate use of Marka
+The Ministry may issue regulations on considerate use of Marka. The provisions of the regulations shall contribute to preserving and developing a good relationship between users of Marka within outdoor recreation, sport and commercial activity respectively, in addition to cabin owners and permanent residents. Weight shall be given to the multiple use of Marka taking place within the framework of sustainable use.
+@@ 43 § 13
+# The Council for Marka Matters (the Marka Council)
+The Ministry may appoint a council for Marka matters. The Marka Council shall work to promote the purpose of the Act and may on its own initiative take up matters for consideration in the Council. The Marka Council may, among other things, give an opinion on:
+a. applications for permits in major cases and for exemption
+b. proposals for plans
+c. proposals for special protection of an outdoor recreation area in accordance with § 11 of this Act.
+The Marka Council may prepare proposals for regulations on considerate use of Marka.
+The Marka Council, with deputy members, is appointed for four years at a time. The Council elects its own chair.
+The Ministry lays down further provisions on the composition of the Marka Council, the number of members, its tasks and working arrangements, and its secretariat arrangements, including which tasks the secretariat shall perform etc.
+@@ 44 § 14
+# Projects for which the municipality may grant a permit
+The municipality may, irrespective of § 5 first paragraph, grant a permit to
+a. carry out projects, including change of use, that are in accordance with an adopted and confirmed municipal plan, cf. §§ 6 and 7
+b. construct facilitation measures as mentioned in § 9 first paragraph first sentence, when these are in accordance with an adopted and confirmed municipal plan, cf. §§ 6 and 7
+c. rebuild buildings that have been lost through fire or natural damage, and that are in accordance with the applicable plan
+d. carry out building and construction projects that are in accordance with the land-use objective LNF, cf. § 4 first paragraph, the Planning and Building Act § 11-7 second paragraph no. 5 letter a or § 12-5 second paragraph no. 5.
+In a decision on a permit under the first paragraph, the assessment of whether a permit shall be granted shall state what significance the project has for safeguarding the purpose of the Act, and how this has been weighted. In cases concerning permits for building and construction projects in agriculture, the processing of the application shall be limited to checking that the project has an agricultural purpose, forms part of an area with the land-use objective LNF under § 4 first paragraph, the Planning and Building Act § 11-7 second paragraph no. 5 letter a or § 12-5 second paragraph no. 5 and is in accordance with any plans as mentioned in the first paragraph letter a.
+If a project triggers a requirement for a zoning plan under a provision in or pursuant to the Planning and Building Act, there shall be a confirmed zoning plan for the project before the municipality may grant a permit under the first paragraph.
+@@ 45 § 15
+# Exemption
+The municipality may grant permanent or temporary exemption from the provisions of § 4 first paragraph, § 5 first paragraph and § 10 first paragraph and from provisions in a plan laid down pursuant to § 7 second paragraph. Regional and central government authorities whose area of responsibility is directly affected shall be given the opportunity to express their views before a decision is made under this provision.
+Exemption may be granted only if the considerations in the purpose provision of the Act are not substantially set aside, and the advantages of granting exemption are, after an overall assessment, considered to be clearly greater than the disadvantages for outdoor recreation, the natural environment or public interests. Exemption may not be granted from the requirement to prepare a zoning plan under the Planning and Building Act or from other rules on case processing. Conditions may be set for the exemption.
+In the assessment of whether exemption shall be granted, the municipality shall give particular weight to opinions from directly affected central government or regional authorities. The assessment shall be stated in the decision. The municipality shall give authorities that have expressed their views a copy of the decision.
+@@ 46 § 16
+# Appeals
+The county governor is the appeals body for decisions of the municipality under this Act. The Norwegian Environment Agency is the appeals body for decisions of the county governor. The county governor and the county authority may on their own initiative appeal against decisions of the municipality under § 15 and other decisions that the municipality makes pursuant to this Act. Otherwise the rules on appeals in the Public Administration Act apply correspondingly.
+@@ 47 § 17
+# Supervision and control
+The municipality and the county governor shall, through advice, guidance and information, work to promote the purpose of this Act.
+The municipality shall supervise compliance with the provisions issued in and pursuant to this Act. The municipality decides in which areas supervision shall be carried out. Weight shall be given to carrying out supervision that is as effective as the circumstances warrant with the least possible burden on the environment.
+In the event of supervision, the person being inspected or the person responsible for the activity shall give the supervisory authority necessary assistance and information. The supervisory authority may stop persons, vessels and motor vehicles if this is necessary for the exercise of the supervision.
+The municipality and the county governor may point out duties under other Acts that are of significance for the purpose of this Act and shall report presumed breaches of duties under other legislation to the responsible supervisory authority.
+The Ministry may in regulations issue further rules on supervision, control and reporting.
+@@ 48 § 17a
+# Duty to follow up unlawful acts
+The municipality shall follow up contraventions of provisions issued in or pursuant to this Act.
+If the contravention is of minor importance, the municipality may refrain from following up the unlawful act. A decision not to follow up a contravention is not an individual decision under the Public Administration Act.
+@@ 49 § 18
+# Rectification and mitigating measures
+The municipality may order the person responsible to rectify or stop matters that are contrary to the Act or contrary to decisions made pursuant to the Act.
+A person who, by contravening the Act or decisions made pursuant to the Act, causes a danger of environmental deterioration shall implement measures to prevent such environmental deterioration from occurring. If the environmental deterioration has already occurred, the person causing the damage is obliged to prevent further environmental deterioration. As a general rule he is also obliged to restore the previous state of the environment by collection, clearing, removal, levelling or other suitable measures. Measures that may in themselves cause an environmental impact of any significance shall be implemented only with a permit from the Ministry or by order under the first paragraph.
+The duty to remedy and restore does not apply if, in the light of the costs and effects of the measures, the environmental effects of the contravention and the offender's culpability and financial position, it would be particularly unreasonable.
+@@ 50 § 19
+# Coercive fine
+In order to ensure that provisions issued in or pursuant to this Act are implemented, the municipality or the county governor may make a decision on a coercive fine.
+A coercive fine may be set when the contravention of a provision has been discovered. The coercive fine begins to run if the person responsible fails to meet the time limit set for rectifying the matter. A coercive fine may be set in advance if special reasons so indicate, and then runs from the time any contravention occurs. It may be laid down that the coercive fine runs for as long as the unlawful situation lasts, or that it falls due for each contravention. A coercive fine nevertheless does not run if compliance is impossible because of circumstances that are not attributable to the person responsible. A coercive fine may be set as a running fine or a single fine.
+A coercive fine is imposed on the person responsible for the contravention. An order for a coercive fine is a basis for enforcement by execution lien. The Ministry may waive an accrued coercive fine.
+@@ 51 § 20
+# Penalties
+A person who intentionally or with gross negligence contravenes the provisions in or pursuant to § 5, § 6, § 9, § 10, § 11, § 17 or § 18 is punished by fines or imprisonment for up to one year.
+If significant environmental damage has occurred or a danger of it has been caused, or if the contraventions are gross, imprisonment for up to three years may be applied. In assessing whether the contravention is gross, particular weight shall be given to the extent and effects of the contravention and the degree of culpability shown.
+@@ 52 § 22
+# Transitional provision
+The Ministry may in regulations issue further provisions on how the rules in the Planning and Building Act of 14 June 1985 no. 77 shall operate together with provisions of this Act.
+@@ 53 § 23
+# Amendments to other Acts
+In the Act of 21 June 1996 no. 38 on the State nature inspectorate (the Nature Inspectorate Act), § 2 first paragraph shall read: – – –

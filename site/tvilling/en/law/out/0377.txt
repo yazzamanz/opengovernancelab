@@ -1,0 +1,369 @@
+@@ 0 heading
+Duty to register and right to register in the Register of Business Enterprises
+@@ 1 heading
+What information shall be registered in the Register of Business Enterprises
+@@ 2 heading
+Notifications to the Register of Business Enterprises
+@@ 3 heading
+Public announcement, etc.
+@@ 4 heading
+Disclosure and exchange of information from the Register of Business Enterprises
+@@ 5 § 1-1
+# Purpose of the Act
+(1) The purpose of the Act is to facilitate the efficient use of key information on undertakings engaged in business through a nationwide register of business enterprises. The Act shall ensure that the general public and public authorities have access to information registered in the Register of Business Enterprises.
+(2) The Act shall contribute to making it possible for information registered in the Register of Business Enterprises to be used for the tasks of public authorities and public administration, research, statistics and to safeguard fundamental needs of society.
+@@ 6 § 1-2
+# Organisation of the Register of Business Enterprises
+(1) The State is responsible for the organisation and operation of the Register of Business Enterprises. The Register of Business Enterprises is kept by a registrar appointed by the King.
+(2) The registrar may delegate his or her authority under this Act to other employees of the register in accordance with further rules issued by the Ministry.
+(3) The Ministry issues further rules on the organisation, location and administration of the register and on the keeping of the register.
+@@ 7 § 1-3
+# Compilation, profiling and automated decisions
+(1) The registrar may compile personal data that have been collected when this is necessary for the registrar's work, including for control, guidance, analysis and statistical purposes. The registrar may use personal data that have been collected for profiling for the same purposes when the profiling is necessary in order to target measures that promote compliance with the Act. The degree of personal identification shall not be greater than what is necessary for the purpose.
+(2) The registrar may make decisions based solely on automated processing of personal data, including personal data as mentioned in Regulation (EU) 2016/679 (the General Data Protection Regulation) Articles 9 and 10, cf. the Personal Data Act § 1. The processing must safeguard the party's right to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has a right to manual review of the decision.
+(3) The registrar shall document and make public the legal content of automated case processing systems that the Register of Business Enterprises uses in its case processing. The Ministry may issue regulations with further rules on documentation and publication of the content of the systems.
+(4) The Ministry may issue regulations with further rules on compilation, profiling and automated decisions, including on the purpose of the processing, which personal data may be processed, and about whom personal data may be processed.
+@@ 8 § 2-1
+# Duty to register in the Register of Business Enterprises
+(1) The following undertakings shall be registered in the Register of Business Enterprises:
+a. limited liability companies, cf. the Limited Liability Companies Act
+b. public limited liability companies, cf. the Public Limited Liability Companies Act
+c. European companies, cf. the SE Act
+d. general partnerships, cf. the Partnerships Act
+e. limited partnerships, cf. the Partnerships Act
+f. shipowning partnerships, cf. the Maritime Code chapter 5
+g. European economic interest groupings, cf. the EEIG Act
+h. cooperatives, cf. the Cooperatives Act
+i. housing associations, cf. the Housing Associations Act
+j. housing cooperatives, cf. the Housing Cooperatives Act
+k. European cooperative societies, cf. the SCE Act
+l. foundations registered as commercial foundations in the Register of Foundations, cf. the Foundations Act
+m. savings banks that are not organised as public limited liability companies, cf. the Financial Institutions Act
+n. mutual insurance undertakings that are not organised as public limited liability companies, cf. the Financial Institutions Act
+o. pension funds, cf. the Financial Institutions Act
+p. associations engaged in business activity
+q. state enterprises, cf. the State Enterprises Act
+r. inter-municipal companies, cf. the Inter-Municipal Companies Act
+s. municipal and county authority undertakings, cf. the Local Government Act chapter 9
+t. regional health authorities and health trusts, cf. the Health Authorities and Health Trusts Act
+u. student welfare organisations, cf. the Student Welfare Organisations Act
+v. European research infrastructure consortia, cf. the ERIC Act
+w. other legal persons engaged in business activity
+(2) Foreign undertakings engaged in business activity in Norway or on the Norwegian continental shelf shall be registered in the Register of Business Enterprises.
+(3) Other undertakings shall be registered in the Register of Business Enterprises if this is laid down in or pursuant to an Act.
+@@ 9 § 2-2
+# Right to register in the Register of Business Enterprises
+(1) Sole proprietorships have a right to be registered in the Register of Business Enterprises.
+(2) Associations that are registered in the Register of Business Enterprises, but that are no longer engaged in business activity, have a right to remain registered in the register. The same applies to other legal persons as mentioned in § 2-1 first paragraph letter w.
+(3) The Ministry may issue regulations with further rules on
+a. the right to remain registered in the Register of Business Enterprises under the second paragraph
+b. deletion from the Register of Business Enterprises of associations and other legal persons that are no longer engaged in business activity, and on the procedure for deletion.
+@@ 10 § 2-3
+# Advance registration in the Register of Business Enterprises
+(1) An association may be registered in advance in the Register of Business Enterprises if it expects to engage in business activity within twelve months after notification of advance registration has been sent to the Register of Business Enterprises. The same applies to other legal persons as mentioned in § 2-1 first paragraph letter w.
+(2) The Ministry may issue regulations with further rules on deletion from the Register of Business Enterprises of associations and other legal persons that have been registered in advance, but that do not engage in business activity within the time limit in the first paragraph, and on the procedure for deletion.
+@@ 11 § 3-1
+# Information on the undertaking
+(1) The following information on the undertaking shall be registered:
+a. business name or name
+b. form of organisation
+c. business address
+d. purpose or activity as stated in the articles of association or partnership agreement, or, for sole proprietorships, the business activity to be carried on
+e. liable capital if an Act or provisions laid down pursuant to an Act require the undertaking to have liable capital
+(2) The following information on the undertaking shall be registered if it exists:
+a. articles of association
+b. date of formation
+c. document of formation
+@@ 12 § 3-2
+# Information on the management of the undertaking
+(1) The following information on the management of the undertaking shall be registered if it exists:
+a. board members and who is the chair of the board
+b. deputy members of the board
+c. general manager
+(2) It shall be registered who is the deputy chair of the board, if an Act or provisions laid down pursuant to an Act require the undertaking to have a deputy chair of the board.
+(3) It shall be registered whether the undertaking is subject to statutory requirements for gender composition of the board. In that case, the register shall contain information on the gender of the board members and deputy members.
+(4) For board members and deputy members, it shall be registered whether they have been elected by and from among the employees.
+@@ 13 § 3-3
+# Information on certain types of undertakings
+(1) For undertakings in which the participants have unlimited liability for the total obligations of the undertaking, jointly and severally or for shares that together make up the total obligations of the undertaking, it shall be registered who the participants in the undertaking are, and the participants' liability for the obligations of the undertaking.
+(2) For limited partnerships, it shall be registered who the general partners of the partnership are. It shall also be registered how much of the partnership capital has been paid in. In addition, it shall be registered who the limited partners of the partnership are, their obligation to contribute capital and how much each of them has paid in.
+(3) For health trusts, it shall be registered which regional health authority owns the undertaking.
+(4) For European companies, information that is subject to registration under Council Regulation (EC) No 2157/2001 shall be registered.
+(5) For European cooperative societies, information that is subject to registration under Council Regulation (EC) No 1435/2003 shall be registered.
+(6) For sole proprietorships, it shall be registered who is the natural person who owns the sole proprietorship (the proprietor).
+@@ 14 § 3-5
+# What shall be registered about the individual holder of a role
+For persons registered with roles as mentioned in § 3-2 to § 3-4, the name or business name, national identity number or D number or organisation number and address shall be registered. The same information shall be registered about persons appointed to be in charge of the winding-up of a European economic interest grouping.
+@@ 15 § 3-6
+# Information on auditor and accountant
+(1) If the undertaking has an auditor who is to audit the undertaking's annual accounts, the business name, organisation number and business address of the audit firm shall be registered. If a limited liability company has decided to dispense with auditing of the annual accounts under the rules in the Limited Liability Companies Act § 7-6, this shall be registered.
+(2) If the undertaking uses an external accountant to carry out accounting under the Accountants Act § 1-2 first paragraph, the business name, organisation number and business address of the accounting firm shall be registered.
+@@ 16 § 3-7
+# Information on administrator of the bankruptcy estate
+If an administrator of the bankruptcy estate is appointed for the undertaking under the Bankruptcy Act § 77, the administrator's name, national identity number or D number and business address shall be registered.
+@@ 17 § 3-8
+# Information on foreign undertakings
+(1) § 3-1 to § 3-7 and § 3-9 do not apply to foreign undertakings. The following information shall be registered on the foreign undertaking:
+a. business name, form of organisation and business address
+b. proprietor, fully liable participants or board, stating name, date of birth and address and the provisions on signatory powers that apply
+c. share capital if the undertaking is a limited liability company, and how much of the share capital has been paid in, or, where applicable, only the subscribed capital if the share capital has not been fully subscribed
+d. document of formation and articles of association
+e. the state to whose legislation the undertaking is subject
+f. whether the undertaking is registered in a public register of business enterprises in its home state, and if so the name and address of that register and the undertaking's registration number
+g. whether the undertaking carries on activity exclusively in Norway
+h. dissolution of the undertaking and appointment of the company's winding-up board or administrator of the estate and the provisions on signatory powers that apply to them, and the conclusion of the liquidation
+i. opening of bankruptcy, composition with creditors or corresponding proceedings in the undertaking and the conclusion of the liquidation
+(2) Information as mentioned in the first paragraph second sentence letters b, c and d need not be registered if it appears from a foreign register as mentioned in the first paragraph letter f that has been approved by the registrar, or that is covered by Directive (EU) 2017/1132.
+(3) The following information shall be registered on the Norwegian activity:
+a. business name and address of any place of business or operation in Norway or on the Norwegian continental shelf
+b. what kind of business activity is to be carried on
+c. the board and general manager if such have been elected or appointed specifically for the activity, and information as mentioned in § 3-5 first sentence on these
+d. whether the board and general manager that may have been elected or appointed specifically for the activity have authority to bind the undertaking by signature or power of procuration, and if so whether the signatory right or power of procuration may only be exercised by several persons jointly
+@@ 18 § 3-9
+# Information on prospectuses, etc.
+(1) For limited liability companies and public limited liability companies, it shall be registered whether the subscription for shares has taken place without a prospectus as mentioned in the Securities Trading Act chapter 7. In that case, it shall be registered why a prospectus was not necessary. For an EEA prospectus prepared under the Prospectus Regulation, cf. the Securities Trading Act § 7-1, a statement from the Financial Supervisory Authority of Norway that the prospectus has been approved shall be included in the notification to the Register of Business Enterprises. It shall be registered whether the Financial Supervisory Authority of Norway has approved the prospectus. National prospectuses shall be registered in the Register of Business Enterprises, cf. the Securities Trading Act § 7-8.
+(2) The first paragraph applies correspondingly to equity certificates.
+@@ 19 § 4-1
+# Notification of new registration
+(1) Undertakings subject to the duty to register shall be notified to the Register of Business Enterprises before the business activity begins. Undertakings subject to the duty to register shall in all cases be notified to the Register of Business Enterprises no later than three months after formation, unless otherwise provided in or pursuant to an Act. Associations subject to the duty to register shall be notified to the Register of Business Enterprises without undue delay after the duty to register under § 2-1 first paragraph letter p arises. The same applies to other legal persons as mentioned in § 2-1 first paragraph letter w.
+(2) Notification of new registration shall contain information as mentioned in chapter 3.
+(3) Notification of new registration of an undertaking that has been formed electronically using a template approved by the registrar shall be processed by the Register of Business Enterprises within five working days after the notification was received by the register. For other notifications of new registration, the time limit is ten working days. If the time limits in the first and second sentences cannot be met, the Register of Business Enterprises shall immediately inform the sender of the delay and the reason for it.
+@@ 20 § 4-2
+# Notifications of changes from the undertaking
+(1) If changes occur in matters that are registered or are to be registered in the Register of Business Enterprises, this shall be notified to the Register of Business Enterprises without undue delay. A changed name or address of a person registered with a role in a registered undertaking shall not be notified if this information is registered in the National Population Register, the Central Coordinating Register for Legal Entities or the Register of Business Enterprises.
+(2) If a registered undertaking ceases to exist, this shall be notified to the Register of Business Enterprises without undue delay. The same applies if the conditions for registration in the Register of Business Enterprises cease to be met. If the Register of Business Enterprises receives a notification as mentioned in the first or second sentence, the registrar shall delete the undertaking from the register.
+@@ 21 § 4-3
+# Who has a duty to notify
+(1) Those who have a duty to send notification under § 4-1 and § 4-2 are
+a. for sole proprietorships: the proprietor
+b. in undertakings as mentioned in § 3-3 first paragraph and limited partnerships: each liable participant, or each board member if the undertaking is organised with a board
+c. in European economic interest groupings: each liable participant and manager
+d. in all other undertakings: each board member.
+(2) In the event of transfer and changes in a registered matter other than cessation of the activity, anyone who after the change is proprietor, liable participant, board member or general manager has a duty to notify.
+(3) If the proprietor of a sole proprietorship dies, the proprietor's estate has a duty to notify. If a participant in an undertaking as mentioned in § 3-3 first paragraph or a limited partnership dies, the other liable participants and the deceased participant's estate have a duty to notify.
+(4) For foreign undertakings, the board of the activity in Norway has a duty to notify. If the activity does not have a board, the general manager in Norway has a duty to notify. If the activity has neither a board nor a general manager, the person or persons who may bind the foreign undertaking by signature have a duty to notify.
+@@ 22 § 4-4
+# Documentation of notified information
+(1) The following documentation shall be included in the notification if it is relevant to the information that is notified:
+a. document of formation, cf. § 3-1 second paragraph letter c. If there is no document of formation, a partnership agreement or other documentation that the undertaking has been lawfully formed shall be included in the notification instead. If no formal requirements apply to the formation of the undertaking, other documentation showing that the undertaking exists shall be included in the notification.
+b. articles of association, cf. § 3-1 second paragraph letter a
+c. confirmation from a board member, deputy member, general manager, auditor and accountant that he or she has taken on the role
+d. documentation of the decision that forms the basis for the notified information, that the decision has been made by a competent body, and that it appears from the decision that any statutory minimum requirements for the content of the decision have been met
+e. statement from a third party on payment of liable capital where an Act or provisions laid down pursuant to an Act require such a statement
+f. statement from an auditor that the information given on payment of partnership capital in general partnerships and limited partnerships and on payment of contributed capital in inter-municipal companies, regional health authorities and health trusts is correct
+g. documentation that a report or opening balance sheet has been prepared in connection with payment of liable capital where an Act or provisions laid down pursuant to an Act require such a report or opening balance sheet
+h. statement from an auditor on a report or opening balance sheet as mentioned in letter g where an Act or provisions laid down pursuant to an Act require such a statement
+i. confirmation from liable participants that the notification is made with their consent, if the notification concerns new registration or changes affecting participation
+j. confirmation from a liable participant who has withdrawn from the undertaking, if the notification concerns withdrawal
+k. statement from an auditor when a capital reduction is notified and the amount of the reduction is to be used to cover losses that cannot be covered in any other way, except when a capital reduction is notified under the Limited Liability Companies Act § 12-1 first paragraph second sentence no. 1
+l. other documentation that under or pursuant to an Act shall be sent to the Register of Business Enterprises
+(2) Confirmations and statements under the first paragraph shall be signed by the person who is to give the confirmation or statement. The requirement of confirmation under the first paragraph letters c, i and j may be met by the person who is to give the confirmation signing the notification.
+(3) The sender may redact information in documentation as mentioned in the first paragraph if it is not relevant for enabling information that has been notified to be registered in the Register of Business Enterprises.
+(4) The Ministry may issue regulations with further rules on documentation under this section, including rules on
+a. which documentation shall be included in the notification under the first paragraph letter a second and third sentences and letters d and g, including that the requirement of documentation may be met by giving a confirmation or statement
+b. requirements for data format and file format for the documentation
+c. requirements for the content of confirmations and statements
+d. requirements for signature on confirmations and statements.
+@@ 23 § 4-5
+# Order to submit notification
+(1) If an undertaking subject to the duty to register is not registered, the registrar may order the undertaking to send notification of new registration to the Register of Business Enterprises within a specified time limit. The same applies if the duty to send notification of changes under § 4-2 has not been fulfilled.
+(2) The registrar may order a registered undertaking to submit information in order to check that information registered on the undertaking in the Register of Business Enterprises is correct. The order shall set a reasonable time limit for submitting such information. If the undertaking does not comply with the order, the registrar may register an annotation about this in the Register of Business Enterprises.
+@@ 24 § 4-6
+# Notifications of changes from others
+(1) A board member, deputy member, general manager, authorised signatory, holder of a power of procuration, auditor or accountant who has left the role may personally give the Register of Business Enterprises notification of this. The same applies to a liable participant who has withdrawn from the undertaking.
+(2) A person who has obtained a judgment on matters that have been or should have been notified to the Register of Business Enterprises may demand that information registered in the Register of Business Enterprises be changed in accordance with the operative part of the judgment.
+(3) The courts and other public bodies shall send the Register of Business Enterprises notification of matters concerning registered undertakings, if this is laid down in or pursuant to an Act.
+(4) On the basis of a judgment, order or other judicial decision, the courts may demand that information on registered undertakings be registered in the Register of Business Enterprises.
+@@ 25 § 4-7
+# Further requirements for notifications, etc.
+(1) The Ministry may issue regulations with further rules on notifications to the Register of Business Enterprises under this chapter, including rules on the procedure for submitting notifications, who shall sign notifications, and requirements for language in notifications.
+(2) The Ministry may issue regulations on the registrar's right to close for receipt and registration of notifications.
+@@ 26 § 4-8
+# Fee for registration
+A fee shall be paid for new registration in the Register of Business Enterprises. A fee may also be charged for other notifications that are to be registered. Fees under the first and second sentences shall cover the costs of registering notifications and a proportionate share of the operating and maintenance costs of the Register of Business Enterprises. The Ministry may issue regulations on the size of the fees and the form of collection.
+@@ 27 § 4-9
+# Electronic formation and registration
+(1) The Ministry may issue regulations on the registrar's duty
+a. to draw up and publish templates for the formation and registration of undertakings
+b. to publish information on rules on the formation and registration of undertakings
+c. to publish information on rules on the registration of a branch of a foreign undertaking.
+(2) The Ministry may issue regulations on electronic solutions for the formation and registration of undertakings, including on technical requirements for the solutions and the registrar's right to approve electronic solutions. Rules on electronic formation under the first sentence may only be issued where electronic formation is permitted by an Act.
+@@ 28 § 4-10
+# Means of electronic identification
+The Ministry may issue regulations on
+a. the use of means of electronic identification in connection with electronic formation of undertakings and for electronic signing of notifications to the Register of Business Enterprises
+b. the use of means of electronic identification from other EEA states for notification to the Register of Business Enterprises and on publication of which means of identification may be used.
+@@ 29 § 5-1
+# Control of notifications to the Register of Business Enterprises
+(1) When the Register of Business Enterprises receives a notification as mentioned in chapter 4, the registrar shall check
+a. that the notification and the notified information meet requirements laid down in or pursuant to this Act, including requirements for documentation or confirmation of the notified information and requirements for who shall sign the notification
+b. that the notification and the notified information meet requirements laid down in other legislation, including requirements for documentation or confirmation of the notified information and that statutory time limits for notifying the information to the Register of Business Enterprises have been met
+c. that the undertaking meets requirements laid down in or pursuant to an Act for being registered as the notified form of organisation
+d. that a business name that has been notified is in accordance with the Business Names Act, cf. the Business Names Act § 2-7. For undertakings not covered by the Business Names Act, the registrar shall check that the undertaking's name is not contrary to law.
+e. that a natural or legal person notified as having a role in the undertaking meets requirements laid down in or pursuant to an Act for holding the role
+f. that a natural person notified as having a role in the undertaking has not been made subject to bankruptcy disqualification, sentenced to loss of rights or deprived by judgment of legal capacity in a way that prevents the person concerned from holding the role
+g. that a decision that forms the basis for notified information has been made by a competent body
+h. that it appears from a decision that forms the basis for notified information that any statutory minimum requirements for the content of the decision have been met
+i. that statutory requirements for gender composition of the board have been met.
+(2) The registrar may check that what has been notified, and the basis for it, is and has come into being in accordance with law and provisions issued pursuant to law. If the undertaking's articles of association are registered in the Register of Business Enterprises, the registrar may check that what has been notified, and the basis for it, conforms to the articles of association and has come into being in accordance with them.
+(3) The registrar may require the undertaking to produce the information that the registrar finds necessary in order to carry out the control under the first and second paragraphs.
+(4) If the registrar finds that registration of notified information may infringe the right of a third party, the registrar shall give the third party an opportunity to comment within a specified time limit.
+(5) When the basis for what is received for registration is subscription for shares or equity certificates, the registrar shall check that information has been given that a prospectus is not necessary, or that a national prospectus or the statement of approval of an EEA prospectus has been sent to the Register of Business Enterprises, cf. § 3-9.
+@@ 30 § 5-2
+# Registration of information in the Register of Business Enterprises
+When notified information has been checked and found to be in order, the registrar shall immediately register the information in the Register of Business Enterprises.
+@@ 31 § 5-3
+# Refusal of registration
+(1) The registrar shall refuse to register the notified information if the notification or notified information does not meet the requirements in § 5-1 first paragraph. The same applies if the registrar finds that what is notified, and the basis for it, is not or has not come into being in accordance with law or provisions issued pursuant to law or the articles of association, cf. § 5-1 second paragraph. The registrar shall also refuse registration if notified information or the basis for it is so indistinct or so unclear that it is not possible to establish how the information is to be understood.
+(2) If documentation that shall be included in the notification under § 4-4 has not been submitted, the registrar shall notify the sender of the notification and set a reasonable time limit for rectifying the matter. The notice shall also be sent to the undertaking. The notice shall state that registration of the notified information will be refused if the matter is not rectified within the time limit.
+@@ 32 § 5-4
+# Notice of the decision
+(1) The registrar shall immediately send notice of the decision to the sender of the notification and the undertaking. Notice shall also be sent to the person who has been given an opportunity to comment under § 5-1 fourth paragraph. If the decision concerns an issue of financial instruments, the central securities depository shall also be informed.
+(2) When changes are registered in the board or in who is general manager, the registrar shall immediately send notice of the decision to the person who is no longer registered as board member, deputy member or general manager as a result of the registration.
+(3) When information on an undertaking is registered, the registrar shall immediately send an overview of what has been registered to the sender of the notification and the undertaking or state where the overview is available. This applies correspondingly to those who shall receive notice of the decision under the first paragraph second and third sentences and the second paragraph.
+(4) On new registration in the Register of Business Enterprises, the registrar shall immediately send a certificate of registration to the sender of the notification and the undertaking or state where the certificate of registration is available. Certificate of registration means a standardised document from the Register of Business Enterprises on a particular undertaking identified by organisation number.
+(5) The Ministry may issue regulations with further rules on the content of an overview as mentioned in the third paragraph and a certificate of registration as mentioned in the fourth paragraph.
+@@ 33 § 6-1
+# Public announcement
+(1) On new registration of an undertaking, the registrar shall announce the following information in the Brønnøysund Register Centre's electronic announcement publication:
+a. the undertaking's name and organisation number
+b. the undertaking's purpose or description of activity
+c. the municipality where the undertaking has its business address
+d. the names of the members of the undertaking's board and general manager when this has been notified
+e. the name of the proprietor for sole proprietorships and of all liable participants in undertakings as mentioned in § 3-3 first paragraph and in limited partnerships
+The first sentence does not apply on new registration of a foreign undertaking.
+(2) The registrar shall ensure that the following is sent to the Publications Office of the European Union within one month after the announcement in the Brønnøysund Register Centre's electronic announcement publication:
+a. information on a European company that shall be published in the EEA Supplement to the Official Journal of the European Union under Council Regulation (EC) No 2157/2001 Article 14
+b. information on a European cooperative society that shall be published in the EEA Supplement to the Official Journal of the European Union under Council Regulation (EC) No 1435/2003 Article 13
+(3) On new registration of a European economic interest grouping as mentioned in Regulation (EEC) No 2137/85, the registrar shall announce information as mentioned in Article 8 of the Regulation and changes to it. The registrar shall also ensure that information that shall be published in the EEA Supplement to the Official Journal of the European Union, cf. Article 11 of the Regulation, is sent to the Publications Office of the European Union within one month after announcement in the Brønnøysund Register Centre's electronic announcement publication.
+(4) On new registration of a foreign undertaking, information as mentioned in § 3-8 first paragraph letters a and h and third paragraph shall be announced when this has been notified.
+(5) If a change is registered in an undertaking's business name or name or in what is registered and announced on an undertaking's liable participants, the change shall be announced. The same applies if a registered undertaking is deleted from the register. Other changes shall not be announced.
+(6) The registrar shall announce information as mentioned in Article 14 of Directive (EU) 2017/1132 in the Brønnøysund Register Centre's electronic announcement publication as soon as it has been registered.
+(7) The Ministry may issue regulations with further rules on announcement in the Brønnøysund Register Centre's electronic announcement publication, including on correction and deletion of announcements.
+@@ 34 § 6-2
+# Registration and announcement of company information and documents in the official languages of the Union
+(1) Limited liability companies and public limited liability companies have a right to have company information and documents as mentioned in Article 14 of Directive (EU) 2017/1132 registered and announced in any of the official languages of the Union.
+(2) If there is a discrepancy between documents and information published in the official language of the register and translations announced voluntarily, the latter may not be relied on against a third party. A third party may rely on translations published voluntarily, unless the company proves that the third party knew of the version that is subject to compulsory publication.
+@@ 35 § 7-1
+# Effects of registration in relation to third parties
+(1) When it follows from rules of law that it is decisive for the legal position of a third party whether the third party knew of a matter or not, what is registered in the Register of Business Enterprises shall be deemed to have come to the knowledge of the third party.
+(2) For dispositions that have taken place before the sixteenth day after the day of announcement of registered information, the information may not be relied on against a third party if the third party proves that it was impossible for the third party to have knowledge of the information.
+(3) Matters subject to the duty to notify that have not been notified, and that conflict with what is registered, may not be relied on against a third party, unless the third party knew or ought to have known of the matter.
+@@ 36 § 7-2
+# Requirements for identification of the undertaking on documents, etc.
+(1) An undertaking's websites, letters and business documents shall, regardless of the medium in which they are found, contain the undertaking's organisation number and business name or name. For undertakings registered in the Value Added Tax Register, sales documents shall in addition contain the letters MVA placed after the organisation number.
+(2) The websites, letters and business documents of a limited liability company and a public limited liability company shall, regardless of the medium in which they are found, in addition state the register in which the company is registered, form of organisation, head office and, where applicable, that the company is being wound up.
+(3) For a branch of a foreign undertaking, cf. § 3-8, the branch's letters, announcements and other documents shall in addition state the register in which the branch is registered. Information as mentioned in the second paragraph shall also be given on the foreign undertaking.
+(4) For a European economic interest grouping, the undertaking's documents shall contain information as mentioned in Regulation (EEC) No 2137/85 Article 25, cf. the EEIG Act § 1.
+@@ 37 § 8-1
+# Correction of errors in registered information
+(1) If the registrar discovers that registered information is incorrect, the registrar shall ensure that the error is corrected. The registrar shall immediately notify the undertaking of the error, how it will be corrected, and that the error will be corrected if the registrar does not receive objections within a specified time limit. When registered information has been corrected under the first sentence, the registrar shall announce what the correction covers.
+(2) The registrar may correct errors without notifying the undertaking if there are no concerns about doing so. Correction of errors under the first sentence shall not be announced.
+(3) If it is unclear what the correct information is, or the error for some other reason cannot be corrected without a new notification from the undertaking, the registrar may register an annotation about the error. The undertaking shall at the same time be ordered to submit a new notification within a specified time limit. If an annotation has been registered under the first sentence, the annotation shall be removed when the circumstance that was the reason for the annotation no longer applies.
+@@ 38 § 8-2
+# Annotations
+(1) The registrar may register an annotation if there are circumstances relating to registered information on the undertaking of which third parties should be made aware. The first sentence applies correspondingly if the duty to submit notification under § 4-1 or § 4-2 has not been fulfilled. If an annotation has been registered under the first or second sentence, the annotation shall be removed when the circumstance that was the reason for the annotation no longer applies.
+(2) The registrar shall register an annotation that a person has been deregistered from a role, if the person has
+a. given notification of his or her own withdrawal from the role, cf. § 4-6 first paragraph
+b. been made subject to bankruptcy disqualification or been sentenced to loss of rights that prevents the person concerned from holding the role
+c. been deprived of legal capacity by judgment or been temporarily deprived of legal capacity under the Guardianship Act § 61, which prevents the person concerned from holding the role.
+(3) If a person registered with a role in the Register of Business Enterprises is registered as deceased in the National Population Register, the registrar shall register an annotation about this in the Register of Business Enterprises.
+@@ 39 § 8-3
+# Deletion of undertakings that have ceased to exist
+(1) If the registrar has reason to believe that a registered undertaking has ceased to exist, the registrar shall notify the undertaking and those who have a duty to notify under § 4-3 that the undertaking may be deleted from the Register of Business Enterprises. The notice shall set a reasonable time limit for providing information that makes it probable that the undertaking still exists. If the registrar does not receive such information within the time limit, the notice shall be repeated with a new time limit by announcement in the Brønnøysund Register Centre's electronic announcement publication. If the registrar does not receive information within the time limit in the announcement, the undertaking shall be deleted from the Register of Business Enterprises.
+(2) If the Register of Business Enterprises has received notification under the Bankruptcy Act § 138 that the administration of the estate has been concluded pursuant to the Bankruptcy Act § 128 or § 135 in a registered undertaking with unlimited liability, the registrar shall notify those who have a duty to notify under § 4-3 that the undertaking will be deleted from the Register of Business Enterprises if they do not within one year provide information that the undertaking still exists. If such information is not provided within the time limit, the undertaking shall be deleted from the Register of Business Enterprises.
+(3) Deletion from the Register of Business Enterprises does not affect a participant's liability for the obligations of the undertaking or the personal liability of board members. If the undertaking, within six months after the deletion has been announced, sends notification to the Register of Business Enterprises that the undertaking still exists, the undertaking retains its priority right to the former business name.
+(4) The Ministry may issue regulations with further rules on deletion under this section.
+@@ 40 § 9-1
+# Disclosure of information from the Register of Business Enterprises
+(1) Everyone has a right of access to information and documents registered in the Register of Business Enterprises. This does not apply to national identity numbers and D numbers.
+(2) Public authorities and enterprises, private enterprises that perform statutory tasks or tasks on behalf of the public sector, credit information enterprises and financial institutions may have national identity numbers and D numbers disclosed to them from the Register of Business Enterprises for use in their activities.
+(3) The Ministry may issue regulations with further rules on how registered information and documents shall be made available, and may decide that a fee shall be paid for the services.
+@@ 41 § 9-2
+# Collection and registration of information from other registers
+(1) Information registered in other public registers may be collected and registered in the Register of Business Enterprises if there are no concerns about doing so.
+(2) The Ministry may issue regulations with further rules providing that information registered in registers not kept by public authorities may be collected and registered in the Register of Business Enterprises. Such regulations must state from which registers information may be collected. Rules may also be issued on how the collection shall take place.
+@@ 42 § 9-3
+# Transfer of information from the Register of Business Enterprises to other public registers
+The Ministry may issue regulations with further rules providing that information registered in the Register of Business Enterprises may be transferred to other public registers, including on how such transfer shall take place.
+@@ 43 § 9-4
+# Exchange and making available of information through the business registers interconnection system (BRIS)
+(1) The Register of Business Enterprises may exchange information with foreign registers of business enterprises in accordance with Directive (EU) 2017/1132. Disclosure of information by the Register of Business Enterprises under the first sentence shall be free of charge. The Ministry may issue regulations with further rules on the exchange of information under the first sentence and on the use and registration of such information.
+(2) The Ministry may issue regulations with further rules providing that the Register of Business Enterprises shall make certain information available to everyone through the business registers interconnection system, including which information shall be made available, on payment of a fee for access and which information shall be available free of charge.
+@@ 44 § 10-1
+# Appeal against the registrar's decision
+The registrar's decision may be appealed under the rules in the Public Administration Act. A decision on registration in the Register of Business Enterprises, cf. § 5-2, may nevertheless not be appealed when more than three months have passed since the decision was made.
+@@ 45 § 10-2
+# Conditions for bringing the decision before the courts
+A person who has received notice of the decision under § 5-4 first or second paragraph may only bring legal action concerning the registrar's decision if the person concerned has appealed against the decision and the appeal has been finally decided. The Public Administration Act § 27 third paragraph third and fourth sentences and § 27 b second sentence apply correspondingly.
+@@ 46 § 10-3
+# Suspension of the processing of a notification or appeal
+The registrar may suspend the processing of a notification if legal action has been brought concerning underlying matters that may be of significance for the registrar's control under § 5-1 first or second paragraph. A decision on suspension may apply until the legal action has been finally decided. The first and second sentences apply correspondingly to the registrar and the appeals body when processing an appeal against a decision to register or to refuse registration.
+@@ 47 § 11-1
+# Penalties
+In the event of intentional or negligent contravention of the provisions in § 4-1 or § 4-2, those who have a duty to notify under § 4-3 shall be punished by fines. Complicity is not punished.
+@@ 48 § 11-2
+# Coercive fine
+(1) If an undertaking does not comply with an order as mentioned in § 4-5 first or second paragraph or § 8-1 third paragraph second sentence, the registrar may impose on the undertaking and those with a duty to notify under § 4-3 a running coercive fine until the notification has been submitted.
+(2) If an undertaking's documents, etc. do not contain information as mentioned in § 7-2, the registrar may impose on the undertaking and those with a duty to notify under § 4-3 a running coercive fine until the documents, etc. are in accordance with § 7-2.
+(3) A decision on a coercive fine is a basis for enforcement by attachment.
+(4) The Ministry may issue regulations with further rules on coercive fines, including on the setting and calculation of coercive fines and on the remission of a fine that has been imposed.
+@@ 49 § 12-1
+# The State's liability for compensation for errors
+If the Register of Business Enterprises gives incorrect information in a transcript, certificate or announcement, a person who suffers a loss through no fault of their own is entitled to compensation from the State if the loss is due to the fact
+a. that the information does not correspond to what is registered in the Register of Business Enterprises, or to the notification that is the basis for the registration.
+b. that the information registered in the Register of Business Enterprises has been wrongly corrected or changed under the provisions in § 8-1 or § 9-2 without the undertaking being in any way to blame in that connection.
+@@ 50 § 13-1
+# Commencement
+(1) The Act enters into force from the time decided by the King. The King may bring the individual provisions into force at different times.
+(2) From the time the Act enters into force, the Act of 21 June 1985 no. 78 on the registration of undertakings is repealed.
+@@ 51 § 13-2
+# Transitional provisions
+(1) The Ministry may issue transitional provisions.
+(2) Institutions, commercial companies and associations that are registered in the Register of Business Enterprises before § 2-1 of this Act enters into force have a right to remain registered in the Register of Business Enterprises.
+@@ 52 § 13-3
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts:
+1. The following amendments are made to the Act of 13 June 1997 no. 44 on limited liability companies:
+– – –
+§ 3-8 fourth paragraph new second and third sentences shall read:
+It shall be registered in the Register of Business Enterprises that the register has received the report, when the report is dated, and who the parties to the agreement are. The statement shall be registered in the Register of Business Enterprises.
+§ 8-10 eighth paragraph new third and fourth sentences shall read:
+It shall be registered in the Register of Business Enterprises that the register has received the report, when the report is dated, and who provides and receives the assistance. The statement shall be registered in the Register of Business Enterprises.
+2. The following amendments are made to the Act of 13 June 1997 no. 45 on public limited liability companies:
+§ 3-8 fifth paragraph new second and third sentences shall read:
+It shall be registered in the Register of Business Enterprises that the register has received the report, when the report is dated, and who the parties to the agreement are. The statement shall be registered in the Register of Business Enterprises.
+§ 3-14 second paragraph new second and third sentences shall read:
+It shall be registered in the Register of Business Enterprises that the register has received the report, when the report is dated, and who the parties to the agreement are. The statement shall be registered in the Register of Business Enterprises.
+§ 8-10 seventh paragraph new third and fourth sentences shall read:
+It shall be registered in the Register of Business Enterprises that the register has received the report, when the report is dated, and who provides and receives the assistance. The statement shall be registered in the Register of Business Enterprises.
+– – –
+@@ 53 § 1
+The State publishes a public gazette. Its name shall be Norsk Lysingsblad.
+@@ 54 § 2
+The gazette includes announcements that shall or may be made public pursuant to an Act. When senior official posts and other government positions are to be announced as vacant, they shall be advertised in Norsk Lysingsblad unless the King has decided otherwise.
+@@ 55 § 3
+The King lays down rules for the operation of the gazette, including rules on which announcements may be included in the gazette.
+@@ 56 § 4
+This Act applies from the day decided by the King. – – –
+@@ 57 § 1
+Men and women who under the civil defence legislation are obliged to serve in the Civil Defence may instead be ordered to serve in the police.
+A person who is selected for such service in the police shall undergo a medical examination under rules laid down by the King and may be called up for training by the King with the consent of the Storting. The training period, including any refresher exercises, must not exceed 72 days in total, excluding travelling time to and from the place of training.
+@@ 58 § 2
+For service under § 1, the necessary number of persons liable for service who are considered suitable for police service shall be selected. Lots shall not be drawn.
+@@ 59 § 3
+Service after completed training may be ordered, as decided by the King, when military preparedness or a build-up of forces has been wholly or partly put into effect.
+Service aimed at averting or limiting natural disasters or other serious accidents may be ordered in accordance with rules laid down by the King.
+The King in Council may issue regulations on compulsory service in order to maintain public order, when important public interests so indicate.
+Service other than that dealt with in the first, second and third paragraphs of this section may only be ordered with the consent of the Storting.
+@@ 60 § 4
+A person who is transferred or returned to service in the Armed Forces may have training time and service under this Act credited as service performed under the Defence Act in accordance with rules laid down by the King.
+@@ 61 § 5
+During the training period, the personnel are entitled to maintenance and clothing or an allowance for the latter, as well as travel allowance, daily allowance, medical care and family allowance under rules laid down by the King. The King, or the person authorised by the King, also sets the remuneration the personnel shall have during later service.
+@@ 62 § 6
+The Defence Act chapter 8 applies with the deviations that, as decided by the King, are considered necessary out of regard for the service in the police.
+@@ 63 § 7
+A person who unlawfully seeks to evade training or service under this Act shall be punished by imprisonment for up to 2 years. If the contravention was committed through negligence, the penalty is fines or imprisonment for up to 3 months.
+Contravention of regulations issued pursuant to this Act shall be punished by fines.
+@@ 64 § 8
+The King, or the person authorised by the King, may issue further regulations for the implementation of this Act.

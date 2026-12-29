@@ -1,0 +1,394 @@
+@@ 0 § 5-23
+# Eviction
+(1) If the shareholder behaves in such a way that there is a danger of destruction or material deterioration of the property, or in such a way that it is a serious nuisance or annoyance to other users of the property, the cooperative may demand eviction from the dwelling under chapter 13 of the Enforcement Act. A petition for eviction may be submitted at the earliest at the same time as an order for sale is issued under § 5-22. The petition shall be submitted to the district court. If, within the time limit under § 13-6 of the Enforcement Act, objections to the eviction are raised that are not clearly unfounded, the petition for eviction shall not be granted without being heard in general civil procedure.
+(2) Claims for payment of shared costs that fall on the share are covered by the lien under § 5-20 irrespective of whether the shareholder is liable for the claim.
+@@ 1 § 5-24
+# Destruction by fire, etc.
+(1) If more than half of the dwellings in the cooperative are destroyed by fire or another event, the general meeting may decide by a two-thirds majority that the dwellings shall not be restored. Shareholders with destroyed dwellings shall in that case be bought out with a sum corresponding to the net assets of the cooperative after the destruction, distributed according to the relative values before the destruction.
+(2) Destruction that affects fewer dwellings, and other damage to property or buildings, shall be repaired by the cooperative unless otherwise agreed with the shareholders affected. If repair is impossible, the cooperative shall instead buy out the shareholders affected, under the rules in the first paragraph second sentence. The same applies if the costs are clearly disproportionate to what can be achieved by the repair, and the general meeting decides by a two-thirds majority that repair shall not be carried out.
+@@ 2 § 5-25
+# Bankruptcy. Forced sale and other change of ownership of the property
+(1) If the cooperative goes bankrupt, the right of occupancy shall be regarded as a right under a tenancy agreement of indefinite duration. Unless otherwise agreed, the rent shall be set at the current market rent, cf. § 4-3 of the Tenancy Act, with effect from the opening of bankruptcy proceedings. Rights and obligations otherwise follow the mandatory and non-mandatory rules in the Tenancy Act.
+(2) The rules in the first paragraph apply correspondingly from the takeover if property with a dwelling that is attached to a share changes owner by forced sale or in another way.
+@@ 3 § 5-26
+# Security against loss of shared costs
+(1) Security against loss of shared costs in housing cooperatives means the assumption of the risk borne by the housing cooperative for non-payment of shared costs.
+(2) Security as mentioned in the first paragraph may only be established and offered under this Act.
+@@ 4 § 5-27
+# Requirements for the provider
+Only undertakings that have a licence to carry on non-life insurance or financing activities may offer security under § 5-26.
+@@ 5 § 5-28
+# Requirements for the product
+The Ministry issues further regulations on requirements for the product, and may in that connection issue provisions that depart from the Insurance Activity Act and the Financial Institutions Act.
+@@ 6 § 5-29
+# Termination
+Termination of an agreement on security under this chapter shall be decided by the general meeting. If an agreement on security sets conditions on the use of a particular business manager, termination of the business management agreement must also be decided by the general meeting.
+@@ 7 § 5-30
+# Marketing and information
+Only security under §§ 5-26 to 5-29 may be marketed as security against loss of shared costs in the sale of shares in housing cooperatives. Nor may other schemes be marketed in a way that means they can be confused with being security under §§ 5-26 to 5-29.
+@@ 8 § 6-1
+# Registration in the Land Register
+(1) The shares in the housing cooperative shall be registered in the Land Register.
+(2) The rules in the Land Registration Act apply to the registration in so far as nothing else is laid down in this chapter.
+(3) The King issues further regulations on the registration, and may in that connection issue provisions that depart from the Land Registration Act with regulations.
+@@ 9 § 6-2
+# Registration of rights
+(1) Acquisitions of rights that relate to a share in a housing cooperative may be registered in the Land Register. Other information may be registered if this is laid down by law.
+(2) The writ of summons, or an extract of the writ of summons, in legal proceedings concerning a right as mentioned in the first paragraph may be registered if the court so decides by order.
+@@ 10 § 6-3
+# Conditions for registration
+(1) An acquisition of a right that is based on a voluntary disposition may only be registered if the disposition was made by, or with the consent of, the person who according to the Land Register has the right of disposal.
+(2) An acquisition of a right that requires the consent of a spouse or permission from the district court under the Marriage Act may only be registered when consent or final permission has been given.
+(3) The King may lay down further conditions for registration, including conditions on the use of approved forms and on the attestation of signatures.
+@@ 11 § 6-4
+# Time of registration
+(1) An acquisition of a right shall be registered when the request for registration is received. The Ministry lays down in regulations a time of day at which an acquisition of a right that has not been submitted electronically shall be regarded as registered under this Act.
+(2) Until it has been decided that the conditions for registration are met, it shall be apparent that the registration is not final.
+@@ 12 § 6-5
+# Main rules on priority
+(1) A registered acquisition of a right takes priority over an acquisition of a right that is not registered.
+(2) If several registered acquisitions of rights conflict, the order is decided by the time of registration. Acquisitions of rights that were registered at the same time rank equally.
+(3) Execution charges and arrests take priority over other created rights that are registered on the same day. If several execution charges are registered on the same day, the oldest takes priority.
+@@ 13 § 6-6
+# Exceptions from the priority rules, etc.
+(1) Irrespective of the rules in § 6-5, an older acquisition of a right takes priority over a more recent one if
+1. the more recent acquisition is based on an agreement or another basis that is in a similar position for the acquirer, and the acquirer knew or ought to have known of the older acquisition on the day of registration, or
+2. the more recent acquisition took place by inheritance.
+(2) For statutory rights, registration is of no significance unless otherwise laid down by law.
+(3) For rights that follow from the cooperative relationship, and that appear from a provision of the articles of association that is registered in the Register of Business Enterprises, registration in the Land Register is of no significance. That rule does not apply to liens other than the lien under § 5-20 first paragraph of the Housing Cooperatives Act.
+(4) On disposal or other transfer of ownership, a right that is derived from the previous owner, and that is registered no later than the same day as the transfer of ownership, shall take priority over a right derived from the new owner. As regards the priority of a charge that secures a loan for acquisition by forced sale, § 11-33 second paragraph second sentence and § 11-51 fourth paragraph third sentence of the Enforcement Act apply.
+@@ 14 § 6-7
+# Special rules for charges
+For charges that are not registered electronically, the provisions in § 6-5 do not apply to the transfer of the charge by way of ownership or pledge or to execution charges on the charge.
+@@ 15 § 6-8
+# Changes of priority
+(1) The priority of a registered right may be changed by the right holder yielding to an equal or lower-ranking right, if the registered owner of the share and those who have registered rights with intermediate priority consent.
+(2) Consent from those who have registered rights with intermediate priority is nevertheless not needed where a charge yields to another charge that is not for a greater sum than that to which the yielding applies.
+(3) A person who yields to a right is given priority after any rights with intermediate priority, unless the right holders consent to stand back.
+(4) Consent as mentioned in the first paragraph is not a condition for having a yielding of priority registered.
+@@ 16 § 6-9
+# Right to move up in priority
+Unless otherwise agreed or otherwise following from the basis on which the right was created or from § 6-10, lower-ranking rights move up without change to their relative priority, to the extent that a right with better priority lapses on redemption.
+@@ 17 § 6-10
+# Further borrowing and replacement of charges
+(1) A registered charge may, by agreement with the registered owner of the share, secure higher or new claims within the face value or maximum amount registered for the charge. Such further borrowing may nevertheless not take place after an execution charge has been registered of which the chargee has been notified or has otherwise become aware, and the chargee can discontinue the credit relationship without risk of suffering an unreasonable loss.
+(2) Where a charge is deleted, and a new charge is registered at the latest at the same time (replacement), the new right is given the same priority as the deleted one, provided that the issuer has made a statement to that effect, and the new charge does not have a greater face value or maximum amount than the deleted one.
+@@ 18 § 6-11
+# Legal protection in bankruptcy and composition
+(1) For a right that is based on a voluntary disposition to have legal protection in bankruptcy, the right must have been registered no later than the day before the opening of bankruptcy proceedings. Nevertheless, acquisitions of rights as mentioned in §§ 6-6 third and fourth paragraphs and § 6-7 have legal protection in bankruptcy irrespective of whether and when the acquisition was registered.
+(2) If negotiations on a compulsory composition have been opened during debt negotiations immediately before the bankruptcy, cf. § 1-4 sixth paragraph of the Creditors' Recovery Act, the right must have been registered no later than the day before the opening of negotiations on a compulsory composition. When the right was created with the consent of the debt negotiation committee, legal protection in relation to the bankruptcy estate is nevertheless not dependent on registration.
+(3) For a voluntarily created right to have legal protection in a compulsory composition, the right must have been registered no later than the day before the opening of negotiations on a compulsory composition.
+@@ 19 § 6-12
+# Priority in the event of registration errors, etc.
+(1) If an acquisition of a right is entered incorrectly in the Land Register, it may nevertheless be asserted against an acquisition of a right registered later.
+(2) It may be decided by judgment that a later registered acquisition that is based on an agreement or another basis that is in a similar position for the acquirer shall take priority over the acquisition that was previously entered incorrectly in the register. The conditions for this are
+1. that the acquirer of the later registered right was in good faith when the right was registered,
+2. that the acquirer, through no fault of their own, would suffer a loss by relying on the register if the right were to stand back for the one that was entered incorrectly, and
+3. that the loss for the acquirer of the later registered right would be materially greater than for the other party if the right had to yield, or that it would lead to material disruption of later registered legal relationships if the right that was entered incorrectly were to take priority.
+@@ 20 § 6-13
+# Defects in the title of the other contracting party, etc.
+(1) Against an acquisition of a right that is based on an agreement with the person who according to the Land Register had the right of disposal, it may not be asserted that the registered right holder nevertheless lacked the right of disposal. The condition is that the acquisition of the right is registered, and that the acquirer was in good faith at the time of registration. The conflict between several persons who have derived their right from the registered right holder is governed by §§ 6-5 to 6-11.
+(2) What is stated in the first paragraph does not apply where someone is registered as right holder on the basis of a document that is invalid because of forgery, falsification, duress as mentioned in § 28 of the Contracts Act, or because the issuer was a minor.
+(3) The first and second paragraphs apply correspondingly where someone in good faith has paid rent to, or addressed a notice of termination or the like to, the person who according to the Land Register is the right recipient.
+(4) This section does not change what follows from § 32 of the Marriage Act, cf. § 35.
+@@ 21 § 6-14
+# Lapse of legal protection
+(1) If a registered right is to encumber the share for a clearly specified period or until a clearly specified time, the effect of the registration lapses five years after that. The fact that the principal and instalments appear for a registered charge is not sufficient for this paragraph to be applied.
+(2) For a right that is to apply for someone's lifetime, the effect of the registration lapses one year after the death.
+(3) For execution charges, the effect of the registration lapses five years after the registration. For arrest or other interim security under enforcement, the time limit is two years.
+(4) If a right is not to encumber the share for ever, without the rules in the first, second and third paragraphs being applicable, the effect of the registration lapses thirty years after the right was registered, but not until five years after the minimum period has expired, if a minimum period is registered.
+(5) The effect of the registration does not lapse if new registration takes place before the time limit has expired. From the new registration, a new time limit runs that is as long as the original one.
+@@ 22 § 6-15
+# Appeal
+The rules in the Land Registration Act apply to appeals against decisions of the registrar in so far as nothing else is laid down in this chapter.
+@@ 23 § 6-16
+# Fees
+(1) A fee shall be paid for registration under this Act. The Ministry may nevertheless lay down exemptions from the duty to pay a fee for particular registrations. The Ministry issues regulations on the size of the fee. The Ministry may also issue regulations on how information on registered rights shall be made available, and may lay down that a fee shall be paid for the services.
+(2) The fee shall be paid by the person who has requested the transaction. A person who has requested a particular transaction must also pay for other transactions subject to a fee that necessarily follow from the transaction requested.
+(3) If a transaction is requested by a person or an authority on behalf of another, both are liable for the fee. On registration of documents connected with the sale of a housing cooperative share, an estate agency undertaking that assists the contracting parties with tasks as mentioned in § 6-9 first paragraph no. 1, 2 or 4 of the Estate Agency Act is also liable for the fee, irrespective of whether the estate agency undertaking has requested the transaction. If the state has requested a transaction on behalf of someone, the state may claim reimbursement from that person unless otherwise provided by law.
+(4) Claims for payment under this provision against others than the state, a county authority or a municipality are a basis for enforcement of an execution charge.
+@@ 24 § 6-17
+# Liability for compensation
+(1) The state shall compensate loss that someone suffers through no fault of their own because of registration errors by:
+1. relying on a certificate of registration or deletion or on a certified transcript of the register,
+2. an acquisition of a right not being registered or being registered or finally registered too late,
+3. an acquisition of a right having to stand back under § 6-12 for an acquisition that was registered later, or
+4. registration having taken place on the basis of a document as mentioned in § 6-13 second paragraph, and someone in good faith having had a right based on an agreement registered, in reliance on what was registered.
+@@ 25 § 7-1
+# Authority
+The general meeting has the highest authority in the cooperative.
+@@ 26 § 7-2
+# Right to attend
+(1) All shareholders have the right to take part in the general meeting, with the right to submit proposals, speak and vote. The shareholder's spouse, cohabitant or another member of the shareholder's household has the right to be present and to express an opinion.
+(2) Board members, the business manager and tenants of dwellings in the cooperative have the right to be present at the general meeting and to express an opinion. The chair of the board and the business manager have a duty to be present unless this is obviously unnecessary or they have a valid reason for absence.
+@@ 27 § 7-3
+# Proxy. Adviser
+(1) A shareholder may attend by proxy. No one may be proxy for more than one shareholder, but where several persons own a share together, they may have a joint proxy. A proxy authorisation may be revoked at any time.
+(2) Each shareholder may bring an adviser to the general meeting. The adviser only has the right to express an opinion if the general meeting allows it.
+@@ 28 § 7-4
+# Ordinary general meeting
+(1) The cooperative shall hold an ordinary general meeting by the end of June each year. The board shall notify all shareholders with a known address in advance of the date of the meeting and of the final time limit for submitting matters that anyone wishes to have taken up.
+(2) The question of approval of the annual accounts and any annual report shall always be taken up and decided at the ordinary general meeting.
+(3) The annual accounts, any annual report and the auditor's report shall be sent to all shareholders with a known address no later than eight days before the general meeting.
+(4) The board decides how the general meeting shall be conducted. The general meeting shall be conducted as a physical meeting if at least two shareholders who together have at least one tenth of the votes so demand. The board may set a time limit for when a demand for a physical meeting may be made. The time limit may at the earliest run from when the shareholders have been informed of which matters the general meeting shall consider, and must be long enough for the shareholders to have reasonable time to consider whether they shall make a demand for a physical meeting. If the general meeting is not conducted as a physical meeting, the board must ensure that it is conducted in a proper manner and that systems are in place which ensure that the requirements for general meetings in the Act are met. The systems must ensure that participation and voting can be verified in a secure manner, and a secure method must be used to confirm the identity of the participants.
+@@ 29 § 7-5
+# Extraordinary general meeting
+(1) An extraordinary general meeting shall be held when the board finds it necessary, or when the auditor or at least two shareholders who together have at least one tenth of the votes demand it and at the same time state which matters they wish to have taken up.
+(2) The provision in § 7-4 fourth paragraph applies correspondingly to extraordinary general meetings.
+@@ 30 § 7-6
+# Notice of general meeting
+(1) The general meeting shall be convened by the board. The notice shall be sent at least eight and at most twenty days before the meeting is to be held. An extraordinary general meeting may if necessary be convened at shorter notice, which shall nevertheless be at least three days.
+(2) If the board does not convene a general meeting that is to be held under the Act, the articles of association or a previous decision of the general meeting, the district court shall convene it as soon as possible and at the cooperative's expense if this is demanded by a board member, the business manager, the auditor or a shareholder.
+(3) All shareholders with a known address shall have written notice. It may be laid down in the articles of association that notice shall instead or in addition be given in another way. Shareholders who do not live in the cooperative shall in all cases have written notice.
+@@ 31 § 7-7
+# Matters to be included in the notice
+(1) The matters to be considered shall be clearly stated in the notice. If a proposal that under the Act or the articles of association must be adopted by at least a two-thirds majority is to be capable of being considered, its main content must be included in the notice.
+(2) Matters that a shareholder wishes to have taken up at the ordinary general meeting shall be mentioned in the notice when the board has received a demand for this before the time limit under § 7-4 first paragraph.
+@@ 32 § 7-8
+# Matters that the general meeting shall and may consider
+The general meeting may not make decisions in matters other than those mentioned in the notice, unless all the shareholders in the cooperative consent, and unless otherwise provided by a special statutory provision. The fact that the matter is not mentioned in the notice nevertheless does not prevent
+1. the ordinary general meeting from deciding matters that under the Act or the articles of association shall be taken up at every ordinary general meeting,
+2. the ordinary general meeting from deciding demands for an investigation as mentioned in § 7-14,
+3. board members from being elected where someone is up for election,
+4. a decision being made to convene a new general meeting to decide proposals made at the meeting.
+@@ 33 § 7-9
+# Chairing of the meeting. Minutes
+(1) The general meeting shall be chaired by the chair of the board unless the general meeting elects another chair of the meeting, who need not be a shareholder.
+(2) The chair of the meeting shall ensure that minutes are kept of all matters considered at the general meeting and all decisions made there. The minutes shall be signed by the chair of the meeting and at least one shareholder whom the general meeting shall elect from among those taking part. The minutes shall be kept available to the shareholders.
+@@ 34 § 7-10
+# Voting rights. Disqualification
+(1) Each shareholder has one vote at the general meeting, even if the shareholder has several shares. A shareholder may in addition vote as proxy for one other shareholder. For a share with several owners, only one vote may be cast.
+(2) No one may, in person or by proxy or as proxy, vote at the general meeting on an agreement with themselves or a related party or on liability for themselves or a related party in relation to the cooperative. The same applies to voting on an order for sale or a demand for eviction under §§ 5-22 and 5-23.
+(3) The Ministry may issue regulations on voting rights at the general meeting where an agreement on rent-to-own or part ownership in the cooperative is used.
+@@ 35 § 7-11
+# Majority requirements
+(1) Decisions of the general meeting require a majority of the votes cast, unless otherwise provided by the Act. In elections, the general meeting may lay down in advance that the person who receives the most votes shall be regarded as elected. Other majority requirements may be laid down in the articles of association.
+(2) In the event of a tie, the matter shall be decided by drawing lots unless otherwise provided by the articles of association.
+(3) Amendment of the articles of association requires two thirds of the votes cast. Stricter majority requirements may be laid down in the articles of association.
+@@ 36 § 7-12
+# Veto on the articles of association
+With the support of all shareholders, it may be laid down in the articles of association that a third party shall approve amendment of the following provisions of the articles of association for the amendment to be valid
+1. a provision concerning conditions for being a shareholder in the cooperative,
+2. a provision on a right of pre-emption to a share in the cooperative,
+3. a provision on the price on transfer of a share,
+4. a provision under this paragraph on approval of amendment of the articles of association.
+@@ 37 § 7-13
+# Abuse of authority
+The general meeting may not make any decision that is liable to give certain shareholders or others an unreasonable advantage to the detriment of other shareholders or the cooperative.
+@@ 38 § 7-14
+# Proposal for an investigation
+(1) A shareholder may propose an investigation of the formation or management of the cooperative or of further specified circumstances concerning the management or the accounts. The proposal may be made at an ordinary general meeting or at a general meeting where it appears from the notice that a matter concerning such an investigation is to be taken up.
+(2) If the proposal is supported by at least one tenth of the shareholders attending the general meeting, each shareholder may, within one month after the general meeting, demand that the district court decide on an investigation by order.
+@@ 39 § 7-15
+# Decision of the district court
+(1) The district court shall grant a demand under § 7-14 second paragraph if the court considers that there are reasonable grounds for it.
+(2) Before a decision is made in the matter, the court shall give the cooperative, and where applicable any others whom the investigation will cover, an opportunity to express an opinion.
+(3) The court shall appoint one or more investigators. What is laid down on auditors in §§ 4-1 to 4-7 and § 5-2 third paragraph of the Auditors Act applies correspondingly to the investigators. They have a duty of confidentiality under the same rules as auditors.
+(4) The court shall set the remuneration of the investigators. The costs of the investigation shall be borne by the cooperative. The court may decide that the cooperative shall deposit a suitable sum in advance.
+@@ 40 § 7-16
+# Investigation report
+(1) The investigators shall submit a written report on the investigation to the district court.
+(2) The court shall convene the general meeting to consider the investigation report. The report shall be sent to each shareholder with a known address so that the report will normally have arrived no later than one week before the meeting.
+@@ 41 § 8-1
+# Board
+The cooperative shall have a board. The board shall have at least three members. Only persons of full age and legal capacity may be board members.
+@@ 42 § 8-2
+# Election of board members
+(1) The general meeting shall elect the board members. The chair of the board shall be elected separately. It may be laid down in the articles of association that a housing association with which the housing cooperative is affiliated shall elect one of the board members, but a majority shall always be elected by the general meeting of the housing cooperative.
+(2) The general meeting may elect deputy members to the board. The articles of association may contain further provisions on this.
+@@ 43 § 8-3
+# Term of office. Removal
+(1) The board members serve for two years unless otherwise laid down by the general meeting.
+(2) A board member has the right to resign before the term of office has ended if there are special grounds for doing so. The board and the person or body that elected the board member shall have reasonable advance notice.
+(3) A board member may be removed by the person or body that elected the board member.
+@@ 44 § 8-4
+# Remuneration
+Any remuneration to the board members shall be set by the general meeting.
+@@ 45 § 8-5
+# Board meetings
+The chair of the board shall ensure that the board holds meetings as often as needed. A board member or the business manager may demand that the board be convened. The chair of the board decides whether the matters shall be considered at a physical meeting or in another way. All the board members may demand a physical meeting.
+@@ 46 § 8-6
+# Decisions
+(1) The board is quorate when more than half of all board members are present.
+(2) Decisions may be made by more than half of the votes cast. In the event of a tie, what the chair of the meeting has voted for applies. Those who vote for a decision that entails a change must nevertheless always constitute at least one third of all the board members.
+@@ 47 § 8-7
+# Chairing of the meeting. Minutes
+(1) The chair of the board shall chair the board meeting. If the chair of the board is not present, and no deputy chair has been elected, the board shall elect a chair of the meeting.
+(2) The board shall keep minutes of the board matters. The minutes shall be signed by the board members who took part.
+@@ 48 § 8-8
+# Tasks of the board
+The board shall manage the activities of the cooperative in accordance with law, the articles of association and decisions of the general meeting. The board may make all decisions that are not assigned to other bodies by law or the articles of association.
+@@ 49 § 8-9
+# Decisions that require the consent of the general meeting
+The board may not, unless the general meeting has given its consent by at least a two-thirds majority, make decisions on
+1. conversion, extension or other alterations of buildings or land that, in view of the circumstances of the cooperative, go beyond ordinary management and maintenance,
+2. increasing the number of shares or attaching shares to dwellings that were previously intended to be used for letting, cf. § 3-2 second paragraph,
+3. sale or purchase of real property,
+4. taking up loans that are to be secured by a mortgage with priority ahead of the deposits,
+5. other legal dispositions over real property that go beyond ordinary management,
+6. measures otherwise that go beyond ordinary management, when the measure entails financial liability or expenditure for the cooperative of more than five per cent of the annual shared costs.
+@@ 50 § 8-10
+# Business management
+(1) The cooperative shall have a business manager unless otherwise laid down in the articles of association. The business manager may be a legal person. As long as a trader as mentioned in § 2-12 owns more than one third of the shares in the cooperative, it may not be laid down in the articles of association that the housing cooperative shall not have a business manager.
+(2) A business management agreement may be made by the board. The agreement may be terminated by the cooperative at six months' notice unless shorter notice is agreed. By a two-thirds majority, the general meeting may consent to a business management agreement being made non-terminable for a period of up to five years.
+@@ 51 § 8-11
+# Business management for affiliated housing cooperatives
+A business management agreement with a housing association with which the housing cooperative is affiliated may, for up to ten years after the housing cooperative was formed, be non-terminable or have a longer notice period than six months. Such an agreement may contain conditions that termination may only take place if the general meeting of the housing cooperative consents to it by a two-thirds majority, and the housing association has been given an opportunity to express a written opinion on the question to each shareholder in the housing cooperative no later than at the same time as the notice of the general meeting.
+@@ 52 § 8-12
+# Reduction of remuneration. Termination for breach
+(1) If a business management agreement was made while a housing association or another developer owned all the shares in the housing cooperative, the housing cooperative may demand that the remuneration be reduced if it is materially higher than what is usual for corresponding services.
+(2) The housing cooperative may, irrespective of the provisions in §§ 8-10 and 8-11, terminate a business management agreement for breach on the ground of a material breach of contract.
+@@ 53 § 8-13
+# Management of funds
+(1) Funds belonging to the cooperative shall be managed in a proper manner and kept separate from funds belonging to others.
+(2) Money shall be placed as deposits in a Norwegian bank or in another financial institution that has the right to offer such a service in Norway. The funds may be lent or managed in a way other than that mentioned here if they are secured by a guarantee from a bank or another financial institution as mentioned in the preceding sentence. An agreement on such lending or such management may be terminated by the cooperative at six months' notice unless shorter notice is agreed.
+(3) The King may issue further regulations on the management of the funds.
+@@ 54 § 8-14
+# Disqualification
+A board member must not take part in the consideration or decision of any question in which the member personally or a related party has a clear personal or financial special interest. The same applies to the business manager.
+@@ 55 § 8-15
+# Abuse of position in the cooperative, etc.
+(1) The board and the business manager must not do anything that is liable to give certain shareholders or others an unreasonable advantage to the detriment of other shareholders or the cooperative.
+(2) The board or the business manager shall not comply with any decision of the general meeting if the decision is contrary to law or the articles of association.
+@@ 56 § 8-16
+# Representation and authorisation
+(1) The board represents the cooperative externally and signs for the undertaking. The board may give board members or the business manager the right to sign for the undertaking. Such authorisation may be revoked at any time.
+(2) The business manager represents the cooperative externally in matters concerning the day-to-day management.
+(3) If someone who represents the cooperative externally under the first and second paragraphs has exceeded their authority by a disposition on behalf of the cooperative, the disposition is not binding on the cooperative when the cooperative proves that the other contracting party understood or ought to have understood that the authority was exceeded, and it would be contrary to honesty and good faith to assert the disposition.
+(4) After the election of a board member or a business management agreement has been registered in the Register of Business Enterprises, defects in the election or the agreement may not be asserted against a third party, unless the cooperative proves that the third party knew of the defect.
+(5) In matters between the cooperative and the board or individual board members, the general meeting shall elect one or more persons to represent the cooperative in the matter. If this is not done, notice may be served on any of the shareholders.
+@@ 57 § 9-1
+# Auditor
+A housing cooperative shall have one or more state-authorised or registered auditors.
+@@ 58 § 9-2
+# Election of auditor
+The general meeting shall elect one or more auditors, and may elect one or more deputy auditors.
+@@ 59 § 9-3
+# Cessation of the engagement
+(1) The auditor serves until another auditor has been elected.
+(2) If the auditor's engagement ceases before the term of office has expired, the board shall without delay ensure that a new auditor is elected. The same applies if the auditor no longer meets the conditions for being eligible for election as auditor of the cooperative.
+@@ 60 § 9-4
+# Election of a new auditor
+(1) The general meeting may only elect a new auditor when it is stated in the notice that a proposal for a new election will be made. The auditor has the right to explain their view of the proposal to the general meeting.
+(2) If the general meeting has rejected a proposal for election of a new auditor, one tenth of all shareholders may, within one month after the general meeting, demand that the district court by order appoint an auditor in addition to other auditors of the cooperative. The demand shall be granted if there are reasonable grounds for it.
+(3) The district court sets the term of office and remuneration of an auditor appointed by the court. If the auditor wishes to leave before the term of office has expired, reasonable advance notice shall be given to the court.
+@@ 61 § 9-5
+# Auditor's report
+The auditor shall submit an auditor's report to the general meeting for each financial year. The auditor's report shall have reached the board no later than two weeks before the ordinary general meeting.
+@@ 62 § 9-6
+# The auditor's participation in the general meeting
+The auditor shall attend the general meeting when matters are to be considered that make this necessary. Beyond this, the auditor has the right to attend the general meeting.
+@@ 63 § 10-1
+# Merger of housing cooperatives
+(1) A housing cooperative may transfer its assets and liabilities as a whole to another housing cooperative in return for the shareholders becoming shareholders in the acquiring cooperative. It may be laid down that shareholders shall have consideration in money or other assets if distribution can take place under § 3-3, and it is needed in view of the relative values.
+(2) In cooperatives where a third party under an agreement or the articles of association may oppose amendment of provisions of the articles of association as mentioned in § 7-12, a decision on transfer is not valid without the approval of the third party. Approval may not be refused if corresponding conditions or a corresponding right of pre-emption are included in the articles of association of the acquiring cooperative.
+@@ 64 § 10-2
+# Plan for the merger and approval of the plan
+(1) The boards of the cooperatives shall draw up a plan that as a minimum shows the names of the cooperatives, proposed amendments to the articles of association of the acquiring cooperative, the time of the merger and any consideration to shareholders. The latest annual accounts, annual report and auditor's report for each of the cooperatives shall be attached to the plan.
+(2) The plan shall be approved by the general meetings with the support of at least two thirds of all the shareholders in each cooperative. The amendments to the articles of association of the acquiring cooperative must be adopted by such a majority as is laid down by law or the articles of association.
+@@ 65 § 10-3
+# Notification to the Register of Business Enterprises and notice to creditors
+(1) No later than one month after the merger has been approved in the cooperatives, and the decision on the merger is valid in the transferring cooperative, the decision together with the plan under § 10-2 shall be notified to the Register of Business Enterprises by the board of each cooperative. If the time limit is exceeded, the decisions lapse.
+(2) The Register of Business Enterprises shall announce the decisions on the merger in the Brønnøysund Register Centre's electronic publication for announcements and notify the creditors of the cooperatives that any objections to the merger must be notified to the cooperative within six weeks from the announcement.
+@@ 66 § 10-4
+# Objection from a creditor
+(1) If a creditor with an undisputed claim that has fallen due raises an objection within the time limit under § 10-3, the merger may not be implemented until the claim has been paid.
+(2) A creditor with a disputed claim or a claim that has not fallen due may demand adequate security for the claim if it is not already so secured. The district court decides disputes on whether the claim exists, and on whether the security is adequate.
+(3) The court may reject a demand for security under the second paragraph when it is clear that the claim does not exist, or that the prospects of payment will not be worsened by the merger.
+(4) A petition for a decision by the court must be submitted within two weeks after the creditor demanded payment or the provision of security.
+@@ 67 § 10-5
+# Implementation of the merger
+(1) When the time limit for objections under § 10-3 has expired, and the position of creditors who have raised objections has been settled, the acquiring cooperative shall notify the Register of Business Enterprises that the merger is to be implemented. When the merger is registered, the merger has been implemented, the transferring cooperative is dissolved, and claims for any consideration to shareholders fall due.
+(2) Even if the position of creditors who have raised objections has not been settled, the district court may, on the petition of the cooperative to which the claims relate, decide that the merger may be implemented and notified to the Register of Business Enterprises.
+(3) The acquiring cooperative shall keep accounting material from the transferring cooperative in accordance with § 2-7 of the Accounting Act for at least ten years after the final dissolution. The same applies to the books of the cooperative. It shall be possible to reproduce recorded accounting information in accordance with § 2-2 of the Accounting Act for at least ten years after the final dissolution.
+@@ 68 § 10-6
+# Division of a housing cooperative
+(1) A housing cooperative may transfer some of the dwellings and other assets and, where applicable, liabilities to a new cooperative of the shareholders who have the right to the dwellings concerned. It may be laid down that shareholders shall have consideration in money or other assets if distribution can take place under § 3-3, and it is needed in view of the relative values.
+(2) If a third party under an agreement or the articles of association may oppose amendment of provisions of the articles of association as mentioned in § 7-12 in the transferring cooperative, the provisions become part of the articles of association of the new cooperative without separate adoption unless the third party agrees to something else.
+@@ 69 § 10-7
+# Plan for the division and approval of the plan
+(1) The board shall draw up a plan that as a minimum shows
+1. proposed amendments to the articles of association of the transferring cooperative,
+2. articles of association, opening balance sheet and construction and financing plan for the new cooperative, cf. §§ 2-2 and 2-5,
+3. the time of the merger,
+4. the distribution of assets, rights and liabilities between the cooperatives taking part in the division, and
+5. any consideration to shareholders.
+(2) The latest annual accounts, annual report and auditor's report shall be attached to the plan.
+(3) The plan shall be approved by the general meeting with the support of at least two thirds of all those who are to become shareholders in the new cooperative, and at least two thirds of all the shareholders who are to remain in the transferring cooperative.
+@@ 70 § 10-8
+# Notification to the Register of Business Enterprises, notice to creditors and objections
+The provisions in §§ 10-3 and 10-4 apply correspondingly.
+@@ 71 § 10-9
+# Implementation of the division
+(1) When the time limit for objections under § 10-8, cf. § 10-4, has expired, and the position of creditors who have raised objections has been settled, the acquiring cooperative shall notify the Register of Business Enterprises that the division is to be implemented. When the division is registered, the division has been implemented, the new cooperative is formed, and claims for any consideration to shareholders fall due.
+(2) The provisions in § 10-5 second paragraph apply correspondingly.
+@@ 72 § 11-1
+# Decision on dissolution
+(1) Dissolution of the cooperative requires a decision at two successive general meetings, with an interval of at least four weeks. At each general meeting, at least two thirds of all the shareholders must vote for the decision. One of the general meetings shall be the ordinary general meeting.
+(2) In cooperatives where a third party under an agreement or the articles of association may oppose amendment of provisions of the articles of association as mentioned in § 7-12, a decision on dissolution is not valid without the approval of the third party. Approval may not be refused if corresponding conditions or a corresponding right of pre-emption are included in the bylaws of a co-ownership or attached as an encumbrance to an owner-occupied unit or other real property. In such cases it may be laid down in the bylaws of the co-ownership that they may not be amended without the approval of the third party, and a right of pre-emption may be attached for a longer period than 25 years notwithstanding § 6 of the Act on Redemption Rights.
+(3) The rule in the preceding paragraph applies correspondingly to the sale of dwellings from the cooperative.
+@@ 73 § 11-2
+# Winding-up board and general meeting
+(1) When a decision on dissolution is valid, the general meeting shall elect a winding-up board that replaces the board and the business manager. The election applies for an indefinite period with a notice period of three months for the members.
+(2) The provisions on the board in chapter 8 apply correspondingly to the winding-up board.
+(3) The rules on the general meeting apply as far as appropriate during the winding-up.
+(4) On the demand of at least one fifth of the shareholders, the district court may, if special grounds so indicate, decide that the court shall take the place of the general meeting. The court shall give the board an opportunity to express an opinion before the decision is made.
+@@ 74 § 11-3
+# Notification to the Register of Business Enterprises
+A decision to dissolve the cooperative shall be notified to the Register of Business Enterprises as soon as the decision is valid and a winding-up board has been elected. The notification shall contain information on the members of the winding-up board.
+@@ 75 § 11-4
+# Notice to creditors
+(1) On registration of the notification of dissolution, the Register of Business Enterprises shall announce the decision to dissolve the cooperative in the Brønnøysund Register Centre's electronic publication for announcements. In the announcement, the creditors of the cooperative shall be notified that they must notify their claims to the winding-up board within six weeks from the announcement. The name and address of the chair of the winding-up board shall appear from the announcement.
+(2) All creditors with a known address shall as far as possible be notified separately by the cooperative.
+@@ 76 § 11-5
+# Position of the cooperative during the winding-up
+(1) When a decision on dissolution is valid, the cooperative shall on letters, announcements and other documents add the words «under avvikling» (in the process of winding up) to the business name.
+(2) The activities of the cooperative may continue as far as is desirable for an expedient implementation of the winding-up.
+(3) During the winding-up, annual accounts shall be presented, audited and sent to the Register of Company Accounts under the same rules as otherwise.
+@@ 77 § 11-6
+# Winding-up balance sheet, etc.
+(1) The winding-up board shall prepare a list of the assets, rights and liabilities of the cooperative, and draw up a balance sheet with a view to the winding-up.
+(2) The list and the balance sheet shall, once audited, be made available at the cooperative's office for inspection by the shareholders. A copy of the balance sheet with a statement from the auditor shall be sent to all shareholders with a known address.
+@@ 78 § 11-7
+# Payment of the liabilities
+(1) The winding-up board shall ensure that the liabilities of the cooperative are paid to the extent that a creditor has not waived their claim or consents to accept another as debtor instead.
+(2) If a creditor cannot be found, or a creditor refuses to receive the amount owed to them, the sum shall be deposited with Norges Bank under the rules in the Act of 17 February 1939 no. 2 on deposit in debt relationships.
+(3) The occupancy deposits may not be demanded to be paid out if the dwellings are to be divided without being converted into money, cf. § 11-8.
+@@ 79 § 11-8
+# Conversion of assets into money
+(1) The assets of the cooperative shall be converted into money in so far as this is necessary to pay the liabilities of the cooperative. Otherwise, the assets shall be converted into money if at least one third of the shareholders so demand.
+(2) If the assets are to be converted into money, each shareholder has a right of pre-emption to the dwelling to which the share is attached. The rules in the Act on Redemption Rights apply to that right of pre-emption as far as appropriate.
+@@ 80 § 11-9
+# Division or payment
+(1) Division of the assets or payment to the shareholders may not take place before the cooperative's liabilities have been paid, and at least two months have passed since the last announcement of the notice to creditors under § 11-4.
+(2) Division of the assets or payment of a surplus shall take place on the basis of the relative values of the dwellings.
+(3) Distribution may nevertheless take place when only uncertain or disputed liabilities remain, and a sufficient sum is set aside to pay them. Unless otherwise agreed, the sum shall be paid into a joint account for the cooperative and the creditor concerned, so that withdrawals cannot be made without written consent from both parties or a final judgment.
+@@ 81 § 11-10
+# Final dissolution
+(1) After the division of assets or payment of a surplus has been completed, an audited settlement shall be presented to the general meeting. When the settlement has been approved, it shall be notified to the Register of Business Enterprises that the cooperative is finally dissolved.
+(2) The provisions in §§ 12-3 to 12-5 also apply after final dissolution.
+(3) The winding-up board shall ensure that accounting material is kept in accordance with § 2-7 of the Accounting Act for at least ten years after the final dissolution. The same applies to the books of the cooperative. It shall be possible to reproduce recorded accounting information in accordance with § 2-2 of the Accounting Act for at least ten years after the final dissolution.
+@@ 82 § 11-11
+# Subsequent distribution
+Whatever may accrue to the cooperative from sums set aside under § 11-9 second paragraph, distributions to shareholders that are not collected, and whatever otherwise may prove to belong to the dissolved cooperative, shall be distributed subsequently. If the sum is so small that it is not proportionate to the inconvenience or cost of a subsequent distribution, the winding-up board may instead use it for charity, for humanitarian purposes or for the benefit of the environment.
+@@ 83 § 11-12
+# Liability for unpaid liabilities
+(1) Towards creditors who have not received payment under § 11-7, and who are not sufficiently secured by a sum set aside under § 11-9 third paragraph either, the shareholders are jointly and severally liable, up to the value of what each has received under § 11-9 less deposits. Towards such a creditor, the members of the winding-up board are in addition jointly and severally liable without limitation unless it is proved that they have acted with due care.
+(2) In the recourse settlement, apportionment shall take place between the shareholders in proportion to what each has received in distribution. § 2 third paragraph of the Debt Instruments Act applies correspondingly.
+(3) The creditor's claim under the first paragraph becomes time-barred three years after the final dissolution was registered in the Register of Business Enterprises.
+@@ 84 § 11-13
+# Reversal of a decision on dissolution
+(1) A decision to dissolve the cooperative may be reversed by the general meeting if at least half of the shareholders in the cooperative vote for it.
+(2) Reversal may not be decided if division has been implemented or payment to the shareholders has taken place.
+(3) Reversal of a decision on dissolution shall immediately be notified to the Register of Business Enterprises by the members of the new board of the cooperative.
+@@ 85 § 12-1
+# Liability for compensation
+(1) A person who, in the capacity of board member, business manager, investigator or shareholder, intentionally or negligently causes loss to the cooperative, shareholders or others in the performance of their task has a duty to compensate the loss. The same applies to a member of other bodies that are established under the articles of association.
+(2) A trader or buyer who breaches the prohibition in § 2-12 a and intentionally or negligently causes loss to the cooperative or shareholders has a duty to compensate the loss.
+@@ 86 § 12-2
+# Reduction
+Liability for compensation under § 12-1 may be reduced under § 5-2 of the Compensatory Damages Act.
+@@ 87 § 12-3
+# Decision to pursue the cooperative's claim
+(1) The general meeting decides whether the cooperative shall pursue a claim for compensation under § 12-1. If debt negotiations or bankruptcy proceedings have been opened, the provisions in the Bankruptcy Act apply.
+(2) The first paragraph applies correspondingly to the conclusion of an advance agreement between the cooperative and someone mentioned in § 12-1 that regulates or limits their liability for compensation.

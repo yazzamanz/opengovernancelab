@@ -1,0 +1,340 @@
+@@ 0 heading
+Environmental Protection Convention of 19 February 1974, between Denmark, Finland, Norway and Sweden.
+@@ 1 § 1
+The Environmental Protection Convention of 19 February 1974 between Norway, Denmark, Finland and Sweden is given the force of law in the Realm.
+@@ 2 § art-1
+# Art. 1
+In this Convention, environmentally harmful activity means the discharge of solid or liquid waste, gas or other substances from land, buildings or installations into watercourses, the sea or the ocean, and the use of land, the seabed, buildings or installations in any other way which causes or may cause disturbance to the surroundings through water pollution or other effects on water conditions, sand drift, air pollution, noise, vibration, changes in temperature, ionising radiation, light or other similar effects.
+The Convention does not apply to the extent that environmentally harmful activity is regulated by a special agreement between two or more Contracting States.
+@@ 3 § art-2
+# Art. 2
+When deciding whether an environmentally harmful activity is to be permitted, the disturbances that such an activity causes or may cause in another Contracting State shall be treated as equal to disturbance in the State where the permit is to be granted.
+@@ 4 § art-3
+# Art. 3
+Any person who has been affected or who may be affected by disturbance from environmentally harmful activity in another Contracting State may bring before the competent court or administrative authority in that State the question of whether the activity is to be permitted, including legal action for measures to prevent damage, and may have the decision of the court or the authority reviewed to the same extent and on the same conditions as persons having legal capacity in the State where the activity is carried on.
+The provisions of the first paragraph apply correspondingly to legal action for compensation on account of environmentally harmful activity. The question of compensation must not be judged under rules which are less favourable to the injured party than the compensation rules of the State of the activity.
+@@ 5 § art-4
+# Art. 4
+Each State shall designate a special authority (supervisory authority) with the task of safeguarding general environmental protection interests in the country in connection with disturbances from environmentally harmful activity in another Contracting State.
+In order to safeguard such interests, the supervisory authority may bring proceedings before, or be heard by, the competent court or administrative authority in another Contracting State on the question of whether environmentally harmful activity is to be permitted, if an authority or other representative of general environmental protection interests in the State concerned may bring proceedings or be heard in such cases, and may have the decision of the court or the administrative authority reviewed in accordance with the procedural rules that apply to such cases in the State concerned.
+@@ 6 § art-5
+# Art. 5
+If a court or administrative authority which is to decide the question of a permit for environmentally harmful activity (the licensing authority) finds that the activity causes or may cause disturbance of significance in another Contracting State, the licensing authority shall, if announcement or public notice is used in cases of this kind, as soon as possible send a copy of the documents of the case to the supervisory authority in the other State and give that authority an opportunity to make a statement. Notification of the time and place of any meeting or inspection shall, where relevant, be given to the supervisory authority in good time. The supervisory authority shall also otherwise be kept informed of the processing of the case to the extent that this may be of interest to the authority.
+@@ 7 § art-6
+# Art. 6
+At the request of the supervisory authority, the licensing authority shall, to the extent that this is in accordance with the rules of procedure in the State concerned, order the applicant to provide the further information, drawings and technical descriptions which the licensing authorities consider necessary in order to assess the effects in the other State.
+@@ 8 § art-7
+# Art. 7
+The supervisory authority shall, to the extent that it considers this necessary having regard to general interests or individual interests, make notifications from the licensing authority known by announcement in a local newspaper or in another suitable manner, and shall otherwise carry out the examination of the effects in its own country that it finds necessary.
+@@ 9 § art-8
+# Art. 8
+The costs of the activities of the supervisory authority are paid by its home State.
+@@ 10 § art-9
+# Art. 9
+If, in a particular case, the supervisory authority has notified the competent court or administrative authority in the State where the permit is to be granted that the tasks of the supervisory authority in the case are to be performed by another authority, the provisions of the Convention on the supervisory authority apply to that authority as far as appropriate.
+@@ 11 § art-10
+# Art. 10
+Where it is considered necessary for the examination of the harmful effects of environmentally harmful activity in another country, the supervisory authority in that country shall, at the request of the licensing authority in the State of the activity, arrange for an on-site inspection. At such an inspection the licensing authority, or an expert designated by that authority, is entitled to be present.
+Where necessary, more detailed regulations on inspections as referred to in the first paragraph shall be drawn up in consultation between the countries affected.
+@@ 12 § art-11
+# Art. 11
+If the question of a permit for environmentally harmful activity which causes or may cause disturbance of material significance in another Contracting State is to be decided by the government or by the competent minister or ministry in the State of the activity, the question shall be discussed between the States if the government of the first-mentioned State so demands.
+@@ 13 § art-12
+# Art. 12
+In cases as mentioned in Article 11, the government of each of the States may demand that a commission shall give an opinion in the case. Unless otherwise agreed, the commission shall consist of a chair from another Contracting State, designated jointly by the parties, and three members from each of the States affected. When such a commission has been established, the case may not be decided before the commission has given its opinion.
+Each of the States shall remunerate the members designated by that State. Fees or other payment to the chair and other costs in connection with the activities of the commission which are not obviously to be regarded as the expenses of one State only shall be paid in equal shares by the States affected.
+@@ 14 § art-13
+# Art. 13
+The Convention also applies to activity in the continental shelf areas of the States.
+@@ 15 § art-14
+# Art. 14
+This Convention enters into force six months after the day on which Contracting States have notified the Swedish Ministry for Foreign Affairs that the constitutional measures required to bring the Convention into force have been carried out. The Swedish Ministry for Foreign Affairs shall notify the other Contracting States of the receipt of these communications.
+@@ 16 § art-15
+# Art. 15
+Cases which, at the entry into force of this Convention, have been commenced before a court or administrative authority and which concern questions covered by the Convention shall be heard and judged in accordance with the provisions previously in force.
+@@ 17 § art-16
+# Art. 16
+If a Contracting State wishes to denounce the Convention, written notice of this shall be delivered to the Swedish Government, which shall without delay notify the other Contracting States of the denunciation and of the date of its receipt.
+The denunciation enters into force twelve months after the date on which notification was received by the Swedish Government, or at a later date stated in the denunciation.
+The Convention shall be deposited with the Swedish Ministry for Foreign Affairs, and certified copies shall be sent by the Swedish Ministry for Foreign Affairs to the government of each of the Contracting States.
+In witness whereof the plenipotentiaries of the respective States have signed this Convention.
+Done at Stockholm on 19 February 1974 in one copy in the Danish, Finnish, Norwegian and Swedish languages, all of which are equally authentic.
+@@ 18 heading
+Part A
+@@ 19 heading
+Part C
+@@ 20 heading
+Part I. Definitions
+@@ 21 heading
+Part II. Competence
+@@ 22 heading
+Part III. Transfer of criminal proceedings
+@@ 23 heading
+Request for criminal proceedings
+@@ 24 heading
+Procedure for transfer
+@@ 25 heading
+Effects in the requesting State of a request for criminal proceedings
+@@ 26 heading
+Effects in the requested State of a request for criminal proceedings
+@@ 27 heading
+Provisional coercive measures in the requested State
+@@ 28 heading
+Part IV. Criminal proceedings in several States
+@@ 29 § 1
+Criminal proceedings for offences covered by the European Convention of 15 May 1972 on the transfer of criminal proceedings from or to another European country may take place in accordance with the rules in Parts I-IV of the Convention, cf. Part C of this Act. The rules in Article 23 shall nevertheless not apply.
+@@ 30 § 2
+Decisions in accordance with Articles 6-12 of the Convention on the transfer of criminal proceedings to a foreign State, and the decision on a request from a foreign State for the transfer of criminal proceedings to Norway, fall under the Director of Public Prosecutions. The same applies to decisions in accordance with Articles 31 and 32 of the Convention that criminal proceedings shall take place in Norway or a foreign State.
+The King may decide that decisions as mentioned in the first paragraph shall fall under another official of the prosecuting authority who would have been able to bring an indictment for the offence in question.
+@@ 31 § 3
+If the basis for the transfer of the criminal proceedings to Norway, in accordance with Article 7 no. 1 of the Convention, is that the alleged act would have been an offence if it had been committed in this country, and that the offender could in that case have been made subject to a sanction under Norwegian law, Norwegian criminal legislation shall apply also in the subsequent hearing of the case on these assumptions.
+@@ 32 § 4
+Cases prosecuted in this country are dealt with under the rules of the Criminal Procedure Act unless otherwise laid down in the Convention or in provisions issued under this Act.
+@@ 33 § 5
+The King may lay down regulations for the implementation of the Act. On the basis of reciprocity, he may decide that the Act shall also apply in the relationship between Norway and a State that is not a party to the Convention.
+@@ 34 § 6
+The Act applies only to acts committed after the Convention has entered into force between Norway and the foreign State.
+@@ 35 § 7
+The Act enters into force when the King decides.
+@@ 36 § oas-a1
+In this Convention
+a. “offence” comprises acts covered by criminal legislation and acts covered by the provisions listed in Annex III to this Convention, provided that where an administrative authority is competent to deal with the offence, it must be possible for the person concerned to have the case tried by a court;
+b. “sanction” means any punishment or other measure to which a person is sentenced or which is imposed on a person in respect of an offence or in respect of a violation of the provisions listed in Annex III.
+@@ 37 § oas-a2
+1. For the purposes of applying this Convention, every Contracting State shall have competence to prosecute under its own criminal legislation any offence to which the legislation of another Contracting State applies.
+2. Where the competence of the Contracting State is based exclusively on the rule in no. 1 of this Article, it may be exercised only when another Contracting State has requested criminal proceedings.
+@@ 38 § oas-a3
+Any Contracting State which is competent under its own legislation to prosecute an offence may, for the purposes of applying this Convention, waive or refrain from criminal proceedings against a suspect who is being or will be prosecuted for the same offence by another Contracting State. Any such decision to waive or refrain from criminal proceedings shall, having regard to Article 21 no. 2, be provisional until a final decision has been made in the other Contracting State.
+@@ 39 § oas-a4
+The requested State shall discontinue criminal proceedings which are based exclusively on Article 2 when it becomes aware that the right to impose punishment has lapsed under the legislation of the requesting State for reasons other than limitation. For limitation, the special rules in Articles 10 (c), 11 (f) and (g), 22, 23 and 26 apply.
+@@ 40 § oas-a5
+The provisions of Part III of this Convention do not limit the competence that the requested State has to conduct criminal proceedings under its national legislation.
+@@ 41 § oas-a6
+1. When a person is suspected of having committed an offence under the legislation of a Contracting State, that State may request another Contracting State to take criminal proceedings in the cases and on the conditions laid down in this Convention.
+2. If, under the rules of this Convention, a Contracting State may request another Contracting State to take criminal proceedings, the competent authorities of the first-mentioned State shall consider this possibility.
+@@ 42 § oas-a7
+1. Criminal proceedings may not take place in the requested State unless the offence for which criminal proceedings have been requested would have been an offence if it had been committed in the territory of that State, and the offender in that case could have been made subject to a sanction under the legislation of that country also.
+2. If the offence was committed by a person holding public office, or against such a person, an institution or anything else of a public nature in the requesting State, the offence shall in the requested State be regarded as having been committed by a person holding public office in that State, or against such a person, an institution or anything else of a corresponding nature in the requested State.
+@@ 43 § oas-a8
+1. A Contracting State may request another Contracting State to take criminal proceedings in one or more of the following cases:
+a. if the suspect is resident in the requested State;
+b. if the suspect is a national of the requested State or if that State is his original home country;
+c. if the suspect is serving or is to serve a sentence in the requested State involving deprivation of liberty;
+d. if criminal proceedings against the suspect for the same or other offences have been initiated in the requested State;
+e. if it finds that transfer of criminal proceedings is desirable in the interests of clearing up the case, in particular because the most important evidence is in the requested State;
+f. if it finds that enforcement in the requested State of a possible criminal judgment would improve the prospects for the resocialisation of the convicted person;
+g. if it finds that the personal presence of the suspect cannot be ensured during the hearing of the case in the requesting State and that his personal presence can be ensured during the hearing of the case in the requested State;
+h. if it finds that it will not itself be able to enforce a possible criminal judgment, even if extradition is available, and that the requested State will be able to do so.
+2. Where a suspect has been finally convicted in a Contracting State, that State may request the transfer of the criminal proceedings in one or more of the cases mentioned in the first paragraph of this Article only if it cannot itself enforce the judgment, even when the possibility of extradition is taken into account, and if the other Contracting State does not recognise enforcement of a foreign judgment on grounds of principle or refuses to enforce such a judgment.
+@@ 44 § oas-a9
+1. The competent authorities of the requested State shall deal with a request for criminal proceedings made in accordance with the preceding Articles. They shall, in accordance with their own legislation, decide what measures the request gives occasion for.
+2. Where, under the legislation of the requested State, punishment for the offence is imposed by an administrative authority, that State shall as soon as possible notify the requesting State of this, unless the requested State has made a declaration in accordance with the rule in no. 3 of this Article.
+3. Any Contracting State may, on signature or on deposit of its instrument of ratification, approval or accession, or at any later time, state by a declaration addressed to the Secretary General of the Council of Europe the conditions on which its legislation gives authority for certain offences to be punished by an administrative authority. Such a declaration shall take the place of the notification mentioned in no. 2 of this Article.
+@@ 45 § oas-a10
+The requested State shall not take any measures in respect of the request:
+a. if the request is not in accordance with the rules in Article 6 no. 1 and Article 7 no. 1;
+b. if it would be contrary to the rules in Article 35 to institute criminal proceedings;
+c. if the limitation period for criminal proceedings has already expired in the requested State in accordance with the legislation of that State when the request is made.
+@@ 46 § oas-a11
+Except in cases mentioned in Article 10, the requested State may refuse the request in whole or in part only in the following cases:
+a. if it finds that the basis for the request under Article 8 is insufficient;
+b. if the suspected person is not resident in the requested State;
+c. if the suspected person is not a national of the requested State and was not resident in the territory of that State at the time the offence was committed;
+d. if it finds that the offence to which the request for criminal proceedings relates is an offence of a political nature or a purely military or fiscal offence;
+e. if it finds that there are weighty grounds for assuming that the request for criminal proceedings is due to race, religion, nationality or political opinion;
+f. if its own legislation, independently of the request, can be applied to the offence, and criminal proceedings were time-barred under that legislation when the request for criminal proceedings was received; the rule in Article 26 no. 2 does not apply in such a case;
+g. if its competence is based exclusively on Article 2, and criminal proceedings would have been time-barred under its legislation when the request was received, even when account is taken of the extension of the time limit by 6 months laid down in Article 23;
+h. if the offence was committed outside the territory of the requesting State;
+i. if criminal proceedings would be contrary to the international obligations of the requested State;
+j. if criminal proceedings would be contrary to fundamental legal principles in the requested State;
+k. if the requesting State has breached any of the rules of procedure laid down in this Convention.
+@@ 47 § oas-a12
+1. The requested State shall withdraw its approval of the request if, after the request was approved, it proves that there is a ground mentioned in Article 10 of this Convention for not taking any measures in respect of the request.
+2. The requested State may withdraw its approval of the request:
+a. if it proves that the personal presence of the suspected person cannot be ensured during the hearing of the case in that State or that any judgment that may be given cannot be enforced in that State;
+b. if one of the grounds for refusal mentioned in Article 11 proves to exist before the case has been brought before the court; or
+c. in other cases, provided that the requesting State consents to it.
+@@ 48 § oas-a13
+1. All requests mentioned in this Convention shall be made in writing. They shall, in the same way as all communications necessary for the application of the Convention, be sent either by the ministry of justice of the requesting State to the ministry of justice of the requested State or – by special mutual agreement – directly by the authorities of the requesting State to the authorities of the requested State. They shall be returned through the same authorities.
+2. In urgent cases, requests and communications may be sent through the International Criminal Police Organization (INTERPOL).
+3. Any Contracting State may, by a declaration addressed to the Secretary General of the Council of Europe, state that for its own part it wishes to follow rules for transmission other than those laid down in no. 1 of this Article.
+@@ 49 § oas-a14
+If a Contracting State finds that the information provided by another Contracting State is not sufficient to enable it to apply this Convention, it shall ask for the necessary additional information. It may set a time limit for receiving such information.
+@@ 50 § oas-a15
+1. A request for criminal proceedings shall be accompanied by the documents of the criminal case in the original or a certified copy and the documents that are otherwise necessary. If the suspected person is held in custody in accordance with the rules in chapter 5 and the requesting State is unable to transmit these documents at the same time as the request for criminal proceedings, the documents may, however, be sent later.
+2. The requesting State shall also notify the requested State in writing of any procedural act and any measure in the requesting State after the request was transmitted, in so far as it is of significance for the criminal proceedings. This communication shall be accompanied by all documents of significance.
+@@ 51 § oas-a16
+1. The requested State shall without delay notify the requesting State of its decision on the request for criminal proceedings.
+2. The requested State shall also notify the requesting State that criminal proceedings have been waived, and of the decision that has resulted from the proceedings. A certified copy of every written decision shall be transmitted to the requesting State.
+@@ 52 § oas-a17
+If the competence of the requested State is based exclusively on Article 2, that State shall notify the suspected person of the request for criminal proceedings with a view to giving him an opportunity to present his views before that State has decided on the request.
+@@ 53 § oas-a18
+1. Subject to the provision in no. 2 of this Article, translation of the documents relating to the application of this Convention shall not be required.
+2. Any Contracting State may, on signature or on deposit of its instrument of ratification, approval or accession, by a declaration addressed to the Secretary General of the Council of Europe, reserve the right to require that the said documents be accompanied by a translation, with the exception of the copy of the written decision mentioned in Article 16 no. 2. The other Contracting States shall send the translations either in the national language of the receiving State or in one of the official languages of the Council of Europe, of which the receiving State shall give notification. Such notification is, however, not obligatory. The other Contracting States may require reciprocity.
+3. This Article shall not have any effect on provisions on the translation of requests and associated documents contained in any agreements or arrangements that are in force or that may be concluded between two or more Contracting States.
+@@ 54 § oas-a19
+Documents transmitted as part of the application of this Convention need not be legalised.
+@@ 55 § oas-a20
+The Contracting Parties shall not claim reimbursement from each other for any expenses resulting from the application of this Convention.
+@@ 56 § oas-a21
+1. When the requesting State has requested criminal proceedings, it may no longer prosecute the suspected person for the offence to which the request relates, or enforce a judgment previously given against him in that State for the same offence. Until the requested State's decision on the request for criminal proceedings has been received, the requesting State nevertheless retains its right to all measures with regard to criminal proceedings that do not involve the case being brought before the court, or the administrative authority that may be competent deciding the case.
+2. The right to conduct criminal proceedings and to enforce reverts to the requesting State:
+a. if the requested State notifies it of a decision in accordance with Article 10 not to take any action in respect of the request;
+b. if the requested State notifies it of a decision in accordance with Article 11 to refuse the request;
+c. if the requested State notifies it of a decision in accordance with Article 12 to withdraw the approval of the request;
+d. if the requested State notifies it of a decision not to institute criminal proceedings or to discontinue them;
+e. if the requesting State withdraws its request before the requested State has notified it of its decision to grant the request.
+@@ 57 § oas-a22
+A request for criminal proceedings made in accordance with the rules in this Part has the effect that the limitation period for criminal proceedings is extended by 6 months.
+@@ 58 § oas-a23
+If the competence of the requested State is based exclusively on Article 2, the limitation period in that State shall be extended by 6 months.
+@@ 59 § oas-a24
+1. If criminal proceedings in both States are dependent on a petition for prosecution, such a petition made in the requesting State shall have the same validity as a petition made in the requested State.
+2. If a petition for prosecution is necessary only in the requested State, that State may take criminal proceedings even if such a petition has not been made, provided that the person who may make it has not raised an objection within one month from the day on which he received notification from the competent authority of his right to raise an objection.
+@@ 60 § oas-a25
+The sanction to be applied to the offence in the requested State is the sanction laid down in its own legislation, unless that legislation provides otherwise. When the competence of the requested State is based exclusively on Article 2, the sanction determined in that State shall not be more severe than that laid down in the legislation of the requesting State.
+@@ 61 § oas-a26
+1. Any measure with a view to criminal proceedings taken in the requesting State in accordance with the legislation and regulations of that State shall have the same validity in the requested State as if it had been taken by the authorities of that State. Such a measure does not, however, acquire greater evidential weight than it has in the requesting State.
+2. Any act which interrupts the limitation period and which has been validly performed in the requesting State shall have the same effect in the requested State, and vice versa.
+@@ 62 § oas-a27
+1. When the requesting State announces that it will make a request for criminal proceedings, the requested State may, where its competence would be based exclusively on Article 2, upon petition by the requesting State and pursuant to this Convention, provisionally arrest and detain the suspected person:
+a. if the legislation of the requested State gives authority for remand in custody for the offence, and
+b. if there is reason to fear that the suspected person will abscond or that he will tamper with evidence.
+2. The petition for provisional arrest and detention shall state that there is an arrest warrant or a detention order or another decision which has the same effect in the requesting State, and which has been issued in accordance with the legislation of that State. It shall also give information on the offence for which criminal proceedings will be requested, when and where that offence was committed, and as accurate a description of the suspected person as possible. It shall further contain a brief account of the facts of the case.
+3. A petition for provisional arrest and detention shall be sent directly by the authorities of the requesting State mentioned in Article 13 to the corresponding authorities of the requested State, either by post, by telegram or in another manner which ensures written evidence or is accepted by the requested State. The requesting State shall be notified without delay of the outcome of the petition.
+@@ 63 § oas-a28
+When a request for criminal proceedings is received together with the documents mentioned in Article 15 no. 1, the requested State shall have competence to apply all the provisional coercive measures that could have been applied under its own legislation if the offence to which the request for transfer relates had been committed in its own territory, including remand in custody of the suspected person and seizure of property.
+@@ 64 § oas-a29
+1. Provisional coercive measures as laid down in Articles 27 and 28 shall be carried out in accordance with the rules of this Convention and the legislation of the requested State. The legislation of that State or the Convention shall also lay down the conditions for the termination of such measures.
+2. These measures shall cease in the cases mentioned in Article 21 no. 2.
+3. A person remanded in custody shall in all cases be released if he has been arrested and detained in accordance with Article 27 and the requested State does not receive a request for criminal proceedings within 18 days from the arrest.
+4. A person remanded in custody shall in all cases be released if he has been arrested and detained in accordance with Article 27 and the documents that should accompany the request for criminal proceedings have not been received by the requested State within 15 days from receipt of the request for criminal proceedings.
+5. Remand in custody imposed exclusively pursuant to Article 27 shall in no case last longer than 40 days.
+@@ 65 § oas-a30
+1. Any Contracting State which, before or during the criminal proceedings for an offence which it regards neither as being of a political nature nor as a purely military offence, becomes aware that proceedings are pending in another Contracting State against the same person for the same offence shall consider whether it can itself waive the proceedings, suspend them or transfer them to the other State.
+2. If, in the circumstances, it does not find it right to waive or suspend its own proceedings, it shall notify the other Contracting State in good time, and in any case before the case is decided on the merits.
+@@ 66 § oas-a31
+1. In the case mentioned in Article 30 no. 2, the States concerned shall, in every case after having assessed the matters mentioned in Article 8, as far as possible seek to reach agreement on which of them alone is to continue the criminal proceedings. During these negotiations the States concerned shall postpone a decision on the merits, but without being obliged to extend the postponement for longer than 30 days after they have given notification as mentioned in Article 30 no. 2.
+2. The rules in no. 1 are not binding:
+a. on the State which sends a notification as mentioned in Article 30 no. 2 where the main hearing was opened there in the presence of the defendant before the notification was sent;
+b. on the State to which the notification is sent where the main hearing was opened there in the presence of the defendant before the notification was received.
+@@ 67 § oas-a32
+In the interests of clearing up the case and with a view to arriving at a proper sanction, the States concerned shall examine whether it is expedient that one of them alone conducts the criminal proceedings, and if so seek to reach agreement on which of them this should be, when:
+a. several offences which are of different natures and which are covered by the criminal legislation of each of these States are attributed either to a single person or to several persons who have acted jointly;
+b. a single offence which is covered by the criminal legislation of each of these States is attributed to several persons who have acted jointly.
+@@ 68 § oas-a33
+All decisions in accordance with Article 31 no. 1 and Article 32 have, in the relationship between the States concerned, the same effects as a transfer of the criminal proceedings pursuant to this Convention. A State which waives the criminal proceedings is regarded as having transferred them to another State.
+@@ 69 § oas-a34
+The rules on the procedure for transfer laid down in Part III chapter 2 apply to the extent that they are compatible with the rules in Part IV.
+@@ 70 heading
+Recognition.
+@@ 71 heading
+Enforcement.
+@@ 72 heading
+Exceptions from recognition and enforcement.
+@@ 73 heading
+Procedure for enforcement.
+@@ 74 heading
+Lis pendens.
+@@ 75 heading
+Recognition and enforcement of Norwegian judgments in another Nordic country.
+@@ 76 § 1
+1. A final and legally binding decision on a private law claim made in a civil case or criminal case by a Danish, Finnish, Icelandic or Swedish court has binding effect in Norway unless otherwise provided by the rules in §§ 7 and 8.
+2. In this Act, decision means only the decision on the actual claim or legal relationship that is the subject matter of the case, unless otherwise provided by § 5 first paragraph.
+@@ 77 § 2
+The following decisions have binding effect in Norway in so far as they concern private law claims and have become final and legally binding:
+a. a decision by which a Finnish överexekutor (chief enforcement authority) or a Swedish court has imposed a duty to pay on the basis of an instrument of debt or other written evidence (“utslag i lagsökningsmål”); a Finnish utslag i lagsökningsmål is regarded as final and legally binding when the time limit for besvär (appeal) has expired, even if the time limit for återvinning (reopening) has not expired,
+b. Finnish “betalingsorder” (payment orders) and
+c. Swedish “bevis i mål om betalningsföreläggande om att utmätning må äga rum” (certificates in payment order cases that execution may take place).
+@@ 78 § 3
+The same binding effect further attaches to a final and legally binding decision on
+a. legal costs in a civil case concerning a claim covered by the Act,
+b. legal costs to the aggrieved party in a criminal case,
+c. remuneration to a witness or expert in a civil case or criminal case, and
+d. repayment to the public authorities of an advance paid to a witness, the aggrieved party in a criminal case or a party.
+@@ 79 § 4
+A decision which under the rules of this Act has binding effect in Norway, and which is enforceable in the State where the decision was made (the State of origin), shall upon petition be enforced here.
+The same applies to:
+a. A settlement of a private law claim which has been entered into before a court or other authority in Denmark, Finland, Iceland or Sweden, and which may be enforced in the State of origin.
+b. An out-of-court settlement and an instrument of debt which under the Danish Administration of Justice Act § 478 nos. 4 and 5 may be enforced in Denmark without legal action, but only provided that the settlement was entered into or the instrument of debt was signed in Denmark by the debtor, and the debtor was then resident there.
+c. A final and legally binding decision of a Finnish utmätningsman (enforcement officer) or överexekutor (chief enforcement authority) made in connection with the return of an item bought on instalment terms, and which requires the buyer or the seller to pay an amount to the other party, but only provided that the debtor was resident in Finland at the time of the return.
+d. A ruling of a Swedish kronofogdemyndighet (enforcement authority) in a case concerning betalningsföreläggande (payment order) which orders someone to pay a sum of money, and a ruling of a Swedish kronofogdemyndighet in a case concerning ordinary handräckning (enforcement assistance).
+@@ 80 § 5
+1. Judicial and administrative decisions, including interim decisions, which have been made in Denmark, Finland, Iceland or Sweden on parental responsibility for children, on the right to personal contact with children or on the handing over of children in other cases, and which may form the basis for enforcement in the State of origin, shall upon petition be enforced here. It is not required that the decision is final and legally binding. The same applies to settlements entered into before a court and agreements approved by an administrative authority in the said countries.
+2. Decisions, settlements and agreements which conflict with decisions made or settlements entered into in this country may be enforced here only if the first-mentioned are to apply under special rules to that effect.
+3. The rules in the first paragraph do not apply to decisions made by an enforcement authority or which the health and social welfare board or another authority has made under the legislation of the State concerned on public child and youth welfare or care treated as equivalent to it.
+@@ 81 § 6
+A decision which requires the payment of money, and which under this Act may acquire binding effect in Norway, may be enforced in the Realm when it is enforceable in the State of origin.
+@@ 82 § 7
+1. This Act does not apply to:
+a. a decision or settlement on the dissolution of community of property, separation, divorce, annulment of marriage, the establishment or dissolution of an adoptive relationship, full or partial deprivation of legal capacity or amendment of a decision on this, or on the division of property or compensation in connection with separation, divorce or annulment of marriage; as regards enforcement, the Act nevertheless applies to a decision which has binding effect in this country under Article 22 of the Convention of 6 February 1931 between Denmark, Finland, Iceland, Norway and Sweden concerning private international law provisions on marriage, adoption and guardianship,
+b. a decision or settlement on parental responsibility for children, on the right to personal contact with children or on the handing over of children in other cases, unless otherwise provided by § 5,
+c. a decision or settlement on a family law duty of maintenance,
+d. a decision or settlement on kinship,
+e. a decision or settlement on the right to an inheritance or legacy, the rights of a surviving spouse, the administration of a deceased person's estate or liability for a deceased person's debts, unless the deceased was a national of Denmark, Finland, Iceland, Norway or Sweden and resident in one of these States,
+f. a decision or settlement on bankruptcy proceedings or public composition proceedings, or on the avoidance or setting aside of legal dispositions on account of bankruptcy, unless the decision or settlement concerns the avoidance or setting aside of legal dispositions on account of a bankruptcy opened in Denmark, Finland, Iceland, Norway or Sweden, and the court, when opening the bankruptcy, based its competence on the debtor being, or at his death having been, resident in the country, or on a company, a cooperative, an association or a foundation having had its seat in the country.
+g. a decision or settlement in a case which is to be brought directly before the special courts that deal with questions of collective agreements in employment relationships.
+2. Nor does the Act apply to Nordic judgments etc. which are recognised and enforced in the Realm under the Lugano Convention 2007, nor in so far as otherwise provided by rules on recognition and enforcement in special matters.
+@@ 83 § 8
+The rules on recognition and enforcement do not apply to:
+1. Cases where the basis for the competence of the deciding authority is exclusively one or more of the following circumstances, unless the defendant has entered an appearance on the merits of the case without making a reservation:
+a. that the defendant had an asset in the State of origin, provided that the case does not concern a claim which relates to the asset or for which it had been provided as security,
+b. that the writ of summons was served on the defendant during his temporary stay in the State of origin,
+c. an agreement on venue which does not meet the requirements of the Dispute Act § 4-6, provided that the decision concerns a defendant who at the time of the agreement had his general venue in Norway and still has it.
+2. A decision made at first instance against a defendant who failed to appear, when the order to respond in the case has been served only by public announcement. The same applies to a decision at a higher instance, when the defendant has failed to appear at all instances and an order as mentioned has not at any instance been served in any other way than by public announcement. As regards a decision mentioned in § 7 first paragraph letter e, the exception applies only to a decision on the liability of a surviving spouse or of the individual heirs for the debts of the deceased.
+3. A decision on the same claim as that on which legal action between the same parties is already pending before a Norwegian court or before a court in another Nordic State, provided that this legal action was brought first and may lead to a decision which may acquire binding effect in Norway under this Act.
+4. A decision or settlement on a claim which a court in a State other than the State of origin has exclusive competence to decide because of the nature of the subject matter of the dispute.
+5. A decision or settlement in so far as recognition or enforcement would be manifestly offensive to the Norwegian legal order.
+@@ 84 § 9
+1. A petition for enforcement is addressed to the district court.
+2. A petition for enforcement shall be accompanied by a copy of the decision certified by the competent authority and proof that the decision is final and legally binding. If the decision is not final and legally binding, it shall instead be accompanied by proof that the decision is enforceable.
+3. When enforcement of a settlement is petitioned for, a certified copy of the settlement and proof that enforcement of the settlement may be demanded in the State of origin shall be presented.
+4. A petition for enforcement of an out-of-court settlement or an instrument of debt as mentioned in § 4 second paragraph letter b shall be accompanied by the original document and confirmation from the Danish ministry of justice that the claim could be recovered from the debtor in Denmark without legal action.
+5. A petition for enforcement of a decision, settlement and agreement covered by § 5 shall be accompanied by a certified copy of the document and proof that it may form the basis for enforcement in the State of origin.
+6. Documents written in languages other than Danish, Norwegian and Swedish shall be accompanied by a certified translation into one of these languages, unless the enforcement authority decides otherwise.
+7. The King may issue regulations on proof and other documents that may be required under this section.
+@@ 85 § 10
+1. The decision on whether enforcement is to take place is made without the defendant being heard. If it can be done without harmful delay, he may nevertheless, depending on the circumstances, be given an opportunity to make a statement.
+2. In the case of a petition for enforcement of an out-of-court settlement or an instrument of debt as mentioned in § 4 second paragraph letter b, the defendant shall be given an opportunity to make a statement, unless special reasons weigh against it. If an out-of-court document contains a provision on the costs of pursuing the claim, the amount may be reduced during the enforcement if the enforcement authorities find it disproportionately high.
+@@ 86 § 11
+Enforcement takes place as prescribed for domestic bases for enforcement, unless otherwise provided by this Act. Any special provisions on coercive measures that the decision or the settlement may contain do not apply.
+@@ 87 § 12
+If legal action is brought before a Norwegian court, and legal action on the same claim between the same parties is already pending before a court in Denmark, Finland, Iceland or Sweden, the legal action here shall be dismissed or stayed pending a final and legally binding decision in the other State, provided that it is assumed that the decision there will have binding effect in Norway under this Act.
+@@ 88 § 13
+1. Recognition and enforcement of Norwegian final and legally binding decisions etc. may be petitioned for in Denmark, Finland, Iceland and Sweden in accordance with the legislation on this in those countries.
+2. The King may issue regulations on the procedure in the Realm for petitions for enforcement in another Nordic country, including on proof and certificates that may be required in the country of enforcement, and on to whom a petition for enforcement is to be addressed in another Nordic country.
+@@ 89 § 14
+1. This Act enters into force from the time the King decides. The Act may be brought into force separately in relation to one or more of the Nordic countries.
+2. It does not apply to a decision made or a settlement entered into before the commencement of the Act.
+@@ 90 § 15
+From the time this Act enters into force, the following amendments are made to other Acts: – – –
+@@ 91 § 1
+1. If a movable item is sold by the person in possession of the item and the recipient has it handed over to him in good faith, the fact that the transferor lacks the right to dispose of the item does not prevent the acquisition of rights under the agreement. The same applies to other transfer for consideration, whether for ownership, use or as a charge.
+2. The recipient is in good faith when he does not understand that the transferor lacks the right and also should not have understood it had he been as careful as it must be possible to require in view of the circumstances of the transfer, the nature of the item and the circumstances otherwise.
+3. When the owner loses his right to the item, charges and other limited rights in the item also lapse to the extent that they conflict with the right of the recipient.
+@@ 92 § 2
+1. The recipient acquires no right under § 1 if the item has been, or must be assumed to have been, taken from the owner or someone in possession of the item on his behalf by theft, unlawful taking for temporary use, robbery or other violence or threat of violence. This applies even if the offender is not punished because of young age or lack of criminal capacity.
+2. Nor may the recipient otherwise acquire a right under § 1 to works of art, antiques, museum objects, movable cultural monuments or ship finds which are in public ownership or belong to a private collection that is open to the general public.
+@@ 93 § 3
+1. A claim to the item against a recipient in good faith must be made without unjustified delay after the owner has obtained such knowledge that he could assert the claim or should have obtained such knowledge.
+2. If a recipient in good faith must return the item and the owner can be blamed for its having gone astray, the recipient is entitled to have his expenses for the acquisition and improvement of the item covered, but nevertheless not more than what it is worth at the time of return. If the owner's fault is slight, his liability under this provision may be reduced in so far as it would have an unreasonably burdensome effect.
+@@ 94 § 4
+1. The Act does not apply to
+a. ships with a maximum length of 15 metres or more, or another ship or installation registered in the ship register,
+b. aircraft which may be registered in the aircraft register,
+c. – – –
+2. The rules in § 1 do not apply in relation to a person who has had a vendor's charge or execution lien registered in accordance with the Mortgages and Pledges Act § 3-17 third paragraph or § 5-5, in a motor vehicle which is registered under the rules in the Road Traffic Act of 18 June 1965 no. 4 § 15, cf. § 16.
+3. The Act does not prevent a recipient of a movable item from invoking rules otherwise in force on good faith acquisition of movables in special cases.
+@@ 95 § 5
+1. This section gives certain special rules for movable items which have an archaeological, prehistoric, historical, literary, artistic or scientific value.
+2. The recipient acquires no right under § 1 if someone's right to the item has been infringed by its having been unlawfully excavated or unlawfully retained in connection with a lawful excavation.
+3. A claim to the item against a recipient in good faith must be made within three years after an entitled person who is resident abroad has obtained such knowledge that he could assert the claim.
+4. A recipient in good faith is not entitled to compensation under § 3 no. 2 from an entitled person who is resident abroad unless the recipient has first made reasonable attempts to have the claim covered by others who are liable.
+5. § 4 no. 3 of the Act does not apply.
+@@ 96 § 6
+By agreement with a foreign State, exceptions may be made from the provisions of this Act.
+@@ 97 § 7
+The Act enters into force on 1 January 1979.
+– – –
+@@ 98 § 8
+From the time the Act enters into force, the following amendments are made to other Acts: – – –

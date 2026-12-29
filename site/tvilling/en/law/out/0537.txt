@@ -1,0 +1,349 @@
+@@ 0 § kapI
+# I
+The following amendments are made to the Act of 13 June 1997 no. 45 on public limited liability companies:
+New § 3-20 shall read:
+§ 3-20. Making information available through the European Single Access Point (ESAP)
+(1) Information provided in accordance with § 3-15 second paragraph and § 3-19 fifth paragraph shall be sent to the regulated market on which the company's shares are admitted to trading, or to the Financial Supervisory Authority. The information shall be provided in a data extractable or machine-readable format. The regulated market or the Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with Regulation (EU) 2023/2859, cf. the Act on EEA Financial Supervision § 3 a first paragraph.
+(2) The information sent under the first paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+1. the company's name and LEI (Legal Entity Identifier)
+2. the company's size category
+3. the company's sector category
+4. information category
+5. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+(4) The regulated market on which the company's shares are admitted to trading may charge the company a fee for making information mentioned in the first paragraph available through ESAP.
+§ 6-16 a sixth paragraph first sentence shall read:
+Guidelines that have been approved by the general meeting and the result of the vote, together with the date, shall without delay be made available on the company's website and be submitted and made available as stated in § 3-20.
+@@ 1 § kapII
+# II
+In the Act of 17 July 1998 no. 56 on annual accounts etc., new § 8-2 a shall read:
+§ 8-2 a. Making information available through the European Single Access Point (ESAP)
+(1) Undertakings covered by § 2-3 first and second paragraphs or § 2-8 first and second paragraphs shall send documents mentioned in § 8-2 first to fourth paragraphs to the Register of Company Accounts or to an officially appointed storage mechanism in a data extractable or machine-readable format. The Register of Company Accounts or the officially appointed storage mechanism shall ensure that they are made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(2) The information sent under the first paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+1. the undertaking's name and LEI (Legal Entity Identifier) and, if the undertaking is covered by § 2-5 third paragraph, the name of the parent company that reports at consolidated level and, where available, the parent company's LEI
+2. the undertaking's size category
+3. the undertaking's sector category
+4. information category
+5. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+@@ 2 § kapIII
+# III
+The following amendments are made to the Act of 29 June 2007 no. 75 on securities trading:
+§ 1-4 shall read:
+§ 1-4. Making information available through the European Single Access Point (ESAP)
+(1) Information covered by § 9-30 third paragraph, § 9-31 third paragraph nos. 3, 4 and 6, § 9-56 third paragraph, § 11-10 fifth paragraph third sentence, § 12-3 third paragraph and § 15-3 first paragraph no. 2 shall be sent to the recipient in a data extractable or machine-readable format.
+(2) The information sent under the first paragraph shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+1. name and, if available, LEI (Legal Entity Identifier) of the investment firm, the market operator, the issuer or the tied agent to which the information relates
+2. size category of the investment firm, the market operator or the issuer to which the information relates
+3. information category
+4. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+(4) The officially appointed storage mechanism or the operator of the multilateral trading facility may charge the issuer a fee for making information covered by § 5-12 and § 9-31 third paragraph available through ESAP.
+§ 3-1 first paragraph shall read:
+(1) Regulation (EU) no. 596/2014 on market abuse (the Market Abuse Regulation), as incorporated in the EEA Agreement Annex IX no. 29a, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from
+- Regulation (EU) 2016/1011
+- Regulation (EU) 2019/2115
+- Regulation (EU) 2023/2869
+- Regulation (EU) 2024/2809
+§ 3-1 third paragraph new second sentence shall read:
+The collection body for information under the Market Abuse Regulation Article 17 nos. 1 and 2 and Article 19 no. 3 shall be the operator of the trading venue where the financial instrument or the emission allowance is admitted to trading, cf. Article 21a.
+§ 3-5 first paragraph shall read:
+(1) Regulation (EU) no. 236/2012 on short selling and certain aspects of credit default swaps (the Short Selling Regulation), as incorporated in the EEA Agreement Annex IX no. 29f, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) no. 909/2014 and Regulation (EU) 2023/2869.
+§ 4-8 second paragraph shall read:
+(2) The Financial Supervisory Authority, or the party designated by the Financial Supervisory Authority, shall publish notifications under §§ 4-2 to 4-7 and make them available through the European Single Access Point (ESAP) under the rules in § 5-12 and supplementary regulations.
+New § 6-24 shall read:
+§ 6-24. Making information available through the European Single Access Point (ESAP)
+(1) Information provided in accordance with § 6-8 first paragraph, § 6-16 first paragraph first sentence or regulations issued under § 6-10 fourth paragraph second sentence shall be sent to the takeover supervisory authority in a data extractable or machine-readable format. The takeover supervisory authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(2) The information sent under the first paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+1. the undertaking's name and LEI (Legal Entity Identifier)
+2. the undertaking's size category
+3. information category
+4. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+§ 7-1 first paragraph shall read:
+(1) Regulation (EU) 2017/1129 on prospectuses for public offers and listing on a regulated market (the Prospectus Regulation), as incorporated in the EEA Agreement Annex IX no. 29bd, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from
+- Regulation (EU) 2019/2115
+- Regulation (EU) 2021/337
+- Regulation (EU) 2023/2869
+- Regulation (EU) 2024/2809
+§ 8-1 first paragraph shall read:
+(1) Regulation (EU) no. 600/2014 on markets in financial instruments (the Markets in Financial Instruments Regulation), as incorporated in the EEA Agreement Annex IX no. 31baa, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from
+- Regulation (EU) no. 1033/2016
+- Regulation (EU) 2022/858
+- Regulation (EU) 2023/2869
+- Regulation (EU) 2024/2809
+§ 9-16 a fourth and new fifth paragraphs shall read:
+(4) The information that shall be made available or published under the second and third paragraphs shall be sent to the Financial Supervisory Authority in a data extractable or machine-readable format. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(5) The information sent under the fourth paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+1. the investment firm's name and LEI (Legal Entity Identifier)
+2. the investment firm's size category
+3. information category
+4. an indication of whether the information contains personal data.
+The current fourth paragraph becomes the new sixth paragraph and shall read:
+(6) The Ministry may issue regulations on guidelines for active ownership and on which other metadata the submission under the fourth paragraph shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+§ 9-30 third paragraph shall read:
+(3) Anyone who suspends or removes a financial instrument from trading shall immediately publish the decision and give the Financial Supervisory Authority information about this in accordance with § 1-4. The Financial Supervisory Authority shall ensure that it is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+§ 9-31 fourth paragraph shall read:
+(4) Information mentioned in the third paragraph nos. 3, 4 and 6 shall be sent to the operator of the multilateral trading facility in accordance with § 1-4. The operator shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+The current fourth to sixth paragraphs become the fifth to new seventh paragraphs
+§ 9-39 first paragraph shall read:
+(1) Regulation (EU) 2019/2033 on prudential requirements for investment firms (the Investment Firms Regulation), as incorporated in the EEA Agreement Annex IX no. 19c, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2023/2869.
+§ 9-56 new third paragraph shall read:
+(3) Information published under the first and second paragraphs shall be sent to the Financial Supervisory Authority in accordance with § 1-4. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+§ 10-22 third paragraph second sentence shall read:
+The register shall be kept by the Financial Supervisory Authority, which shall ensure that the information in the register is made available through the European Single Access Point (ESAP) as set out in the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+§ 11-10 fifth paragraph third and new fourth sentences shall read:
+The market operator shall publish information on its own and the regulated market's owners and ownership interests and send the information to the Financial Supervisory Authority in accordance with § 1-4. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+§ 12-3 third paragraph shall read:
+(3) Anyone who suspends or removes a financial instrument from trading on a regulated market shall immediately publish the decision and inform the Financial Supervisory Authority of this in accordance with § 1-4. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+§ 15-3 first paragraph no. 2 shall read:
+2. The weekly report shall be sent to the Financial Supervisory Authority and the European Securities and Markets Authority in accordance with § 1-4.
+§ 17A-1 first paragraph shall read:
+(1) Regulation (EU) 2015/2365 on transparency of securities financing transactions and of reuse (SFTR), as incorporated in the EEA Agreement Annex IX no. 31bh, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulations (EU) 2019/463 and (EU) 2023/2869.
+§ 21-1 first paragraph shall read:
+(1) The Financial Supervisory Authority may impose an administrative fine for contravention of the Market Abuse Regulation, cf. § 3-1, Article 14 letter c on the prohibition of unlawful disclosure of inside information, Article 15 on the prohibition of market manipulation, Article 16 on the prevention and detection of market abuse, Article 17 on public disclosure of inside information, Article 18 on insider lists, Article 19 on transactions carried out by persons with managerial responsibilities, Article 20 on investment recommendations and statistics, Article 21 no. 1 on making information available through the European Single Access Point (ESAP), § 3-7 and regulations issued to supplement these provisions.
+§ 21-2 first paragraph shall read:
+(1) The Financial Supervisory Authority may impose an administrative fine for contravention of the Short Selling Regulation, cf. § 3-5, Articles 5 to 10 on reporting, Article 11a on making information available through the European Single Access Point (ESAP), Articles 12 to 15 on uncovered short selling and regulations issued to supplement these provisions.
+§ 21-3 second paragraph shall read:
+(2) The Financial Supervisory Authority may impose an administrative fine on undertakings mentioned in § 19-1 second paragraph if the undertaking's financial reporting, or reporting on payments to governments, is not in accordance with an Act or regulations.
+@@ 3 § kapIV
+# IV
+The following amendments are made to the Act of 25 November 2011 no. 44 on securities funds:
+§ 1-7 first paragraph shall read:
+(1) Regulation (EU) 2017/1131 on money market funds (the Money Market Funds Regulation), as incorporated in the EEA Agreement Annex IX no. 31m, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2023/2869.
+New § 8-4 a shall read:
+§ 8-4 a. Making information available through the European Single Access Point (ESAP)
+(1) Information provided, published or prepared in accordance with § 8-1 first paragraph, § 8-2 first paragraph and § 8-3 first paragraph shall be sent to the Financial Supervisory Authority in a data extractable or machine-readable format. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(2) The information sent under the first paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+1. the securities fund's name and LEI (Legal Entity Identifier)
+2. the securities fund's size category
+3. information category
+4. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+§ 8-8 fourth and new fifth paragraphs shall read:
+(4) The information made available or published under the second and third paragraphs shall be sent to the Financial Supervisory Authority in a data extractable or machine-readable format. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(5) The information sent under the fourth paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+1. the management company's name and LEI (Legal Entity Identifier)
+2. the management company's size category
+3. information category
+4. an indication of whether the information contains personal data.
+The fourth paragraph becomes the new sixth paragraph and shall read:
+(6) The Ministry may issue regulations on guidelines for active ownership and on which other metadata the submission under the fourth paragraph shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+@@ 4 § kapV
+# V
+The following amendments are made to the Act of 20 June 2014 no. 28 on the management of alternative investment funds:
+The heading of chapter 1a shall read:
+Chapter 1A. Implementation of international obligations
+§ 1a-1 section heading and first paragraph shall read:
+§ 1A-1. Implementation of the EuVECA Regulation
+(1) Regulation (EU) no. 345/2013 on venture capital funds (the EuVECA Regulation), as incorporated in the EEA Agreement Annex IX no. 31bd, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2017/1991 and Regulation (EU) 2023/2869.
+§ 1a-2 section heading and first paragraph shall read:
+§ 1A-2. Implementation of the EuSEF Regulation
+(1) Regulation (EU) no. 346/2013 on European social entrepreneurship funds (the EuSEF Regulation), as incorporated in the EEA Agreement Annex IX no. 31be, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2017/1991 and Regulation (EU) 2023/2869.
+§ 1a-3 section heading and first paragraph shall read:
+§ 1A-3. Implementation of the ELTIF Regulation
+(1) Regulation (EU) 2015/760 on European long-term investment funds (the ELTIF Regulation), as incorporated in the EEA Agreement Annex IX no. 31bgc, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2023/2869.
+§ 1a-4 section heading shall read:
+§ 1A-4. The Money Market Funds Regulation
+§ 1a-5 section heading shall read:
+§ 1A-5. Implementation of the Regulation on cross-border distribution of funds
+§ 4-7 fourth and new fifth paragraphs shall read:
+(4) The information made available or published under the second and third paragraphs shall be sent to the Financial Supervisory Authority in a data extractable or machine-readable format. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act of 17 June 2016 no. 30 on EEA financial supervision § 3 a first paragraph.
+(5) The information sent under the fourth paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+a. the manager's name and LEI (Legal Entity Identifier)
+b. the manager's size category
+c. information category
+d. an indication of whether the information contains personal data.
+The current fourth paragraph becomes the new sixth paragraph and shall read:
+(6) The Ministry may issue regulations on guidelines for active ownership and on which other metadata the submission under the fourth paragraph shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+@@ 5 § kapVI
+# VI
+In the Act of 20 June 2014 no. 30 on credit rating agencies, § 1 shall read:
+Regulation (EC) no. 1060/2009 on credit rating agencies (the Credit Rating Agencies Regulation), as incorporated in the EEA Agreement Annex IX no. 31eb, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from
+- Regulation (EU) no. 513/2011
+- Directive 2011/61/EU
+- Regulation (EU) no. 462/2013
+- Regulation (EU) 2023/2869
+@@ 6 § kapVII
+# VII
+The following amendments are made to the Act of 10 April 2015 no. 17 on the Act on financial undertakings and financial groups:
+New § 11-13 a shall read:
+§ 11-13 a. Making information available through the European Single Access Point (ESAP)
+(1) Information published in accordance with § 11-13 second paragraph shall be sent to a regulated market or the Financial Supervisory Authority. The information shall be sent in a data extractable or machine-readable format. The regulated market or the Financial Supervisory Authority shall ensure that the information is made available through ESAP in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(2) The information sent under the first paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+a. the credit institution's name and LEI (Legal Entity Identifier)
+b. the credit institution's size category
+c. information category
+d. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+(4) The regulated market may charge the credit undertaking a fee for making information mentioned in § 11-13 second paragraph available through ESAP.
+New § 13-24 shall read:
+§ 13-24. Making information available through the European Single Access Point (ESAP)
+(1) Information made available or published in accordance with § 13-22 first and third paragraphs and § 13-23 first and second paragraphs shall be sent to the Financial Supervisory Authority in a data extractable or machine-readable format. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(2) The information sent under the first paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+a. the pension undertaking's or life insurance company's name and LEI (Legal Entity Identifier)
+b. the pension undertaking's or life insurance company's size category
+c. information category
+d. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+New § 14-12 a shall read:
+§ 14-12 a. Making information available through the European Single Access Point (ESAP)
+(1) Information published in accordance with § 14-12 or associated regulations shall be sent to the Financial Supervisory Authority in a data extractable or machine-readable format. The Financial Supervisory Authority shall ensure that it is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(2) The information sent under the first paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+a. the insurance or reinsurance undertaking's name and LEI (Legal Entity Identifier)
+b. the insurance or reinsurance undertaking's size category
+c. information category
+d. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+New § 20-4 a shall read:
+§ 20-4 a. Making information available through the European Single Access Point (ESAP)
+(1) Information that shall be made available through ESAP under the rules in this chapter shall be sent to the recipient or provided in a data extractable or machine-readable format.
+(2) The information under the first paragraph shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+a. the undertaking's name and LEI (Legal Entity Identifier)
+b. the undertaking's size category
+c. information category
+d. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+§ 20-8 seventh paragraph shall read:
+(7) A group undertaking shall publish information on whether or not it is a party to an agreement on intra-group financial support, under rules laid down in or pursuant to § 14-5. The information shall be sent to the Financial Supervisory Authority in accordance with § 20-4 a in order to be made available through ESAP.
+§ 20-12 third paragraph shall read:
+(3) The administrator's tasks and authority, including authority that otherwise lies with the board, are determined by the Financial Supervisory Authority in the individual case. It may be determined that decisions in particular matters may not be made without the consent of the administrator or approval from the Financial Supervisory Authority, including in matters concerning the disbursement of funds or the taking on of new commitments. If the administrator is to take over the board's tasks and authority, this shall be notified to and announced by the Register of Business Enterprises and made available by the Financial Supervisory Authority through ESAP in accordance with § 20-4 a.
+§ 20-17 first paragraph shall read:
+(1) After the Ministry has made a decision under § 20-15 to place the undertaking under resolution or a decision under § 20-29 to wind up the undertaking, the Financial Supervisory Authority shall appoint an administration board. The administration board shall have at least three members with personal deputy members, and shall function as the board of the undertaking for a period of up to one year. The auditor is appointed by the Financial Supervisory Authority. The decision shall be notified to the Register of Business Enterprises and made available by the Financial Supervisory Authority through ESAP in accordance with § 20-4 a. The provisions in § 20-29 second paragraph apply correspondingly.
+§ 20-29 second paragraph shall read:
+(2) A decision on winding up under public administration shall be communicated to the Financial Supervisory Authority, Norges Bank and the Norwegian Banks' Guarantee Fund. The decision shall be notified to the Register of Business Enterprises and as soon as possible be announced in the Brønnøysund Register Centre's electronic publication for announcements. The decision shall be made available by the Financial Supervisory Authority through ESAP in accordance with § 20-4 a. The decision shall also be recorded in a securities register and registered with the registrar for registration in real property.
+§ 20-35 second paragraph shall read:
+(2) The Financial Supervisory Authority may give undertakings under resolution an order not to make payment or delivery under the undertaking's contracts in the period from publication of the order until midnight at the end of the first working day after the publication. The order shall be made available by the Financial Supervisory Authority through ESAP in accordance with § 20-4 a. If the order covers eligible deposits, the Financial Supervisory Authority may decide that the depositors shall receive an appropriate daily amount.
+§ 20-36 first paragraph shall read:
+(1) The Financial Supervisory Authority may, when an order for suspension is given under § 20-35 first paragraph, also give an order to parties to contracts with the undertaking not to cancel or terminate the contract in cases where resolution of the undertaking is being considered. The order applies from publication of the order, and may not apply for longer than until midnight at the end of the first working day after the publication. The order shall be made available by the Financial Supervisory Authority through ESAP in accordance with § 20-4 a.
+@@ 7 § kapVIII
+# VIII
+The following amendments are made to the Act of 4 December 2015 no. 95 on the determination of financial benchmarks:
+§ 1 first paragraph shall read:
+(1) Regulation (EU) 2016/1011 on indices used as benchmarks in financial instruments and financial contracts or to measure the performance of investment funds (the Benchmarks Regulation), as incorporated in the EEA Agreement Annex IX no. 31l, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2022/2554 and Regulation (EU) 2023/2869.
+§ 1 fourth paragraph shall read:
+(4) The Ministry may in regulations lay down rules on benchmarks, administrators of benchmarks, determination of benchmarks, contributors to benchmarks and making benchmarks available if this is necessary for the sake of financial stability and secure and well-functioning markets, and on which other metadata submission under the Benchmarks Regulation Article 28a shall include, data structure and a duty to use a machine-readable format and an electronic seal.
+§ 12 first paragraph first sentence shall read:
+The Financial Supervisory Authority may impose an administrative fine for contravention of provisions mentioned in the Benchmarks Regulation Article 42 no. 1, Article 28a no. 1 or regulations issued to supplement these provisions.
+@@ 8 § kapIX
+# IX
+In the Act of 17 June 2016 no. 30 on EEA financial supervision, new § 3 a shall read:
+§ 3 a. The ESAP Regulation
+(1) Regulation (EU) 2023/2859 establishing a European single access point providing centralised access to publicly available information of relevance to financial services, capital markets and sustainability (the ESAP Regulation), as incorporated in the EEA Agreement Annex IX no. 31s, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) The Ministry may lay down regulations supplementing this provision, including designating one or more collection bodies under Article 3 no. 2 of the Regulation, and may in regulations make amendments to, including laying down exceptions from, the provisions implemented in the first paragraph in order to implement Norway's obligations under the EEA Agreement.
+@@ 9 § kapX
+# X
+The following amendments are made to the Act of 20 November 2020 no. 128 on auditing and auditors:
+New § 6-5 shall read:
+§ 6-5. Making information available through the European Single Access Point (ESAP)
+(1) The Financial Supervisory Authority shall ensure that information covered by § 6-1 is sent to the European Single Access Point (ESAP) in a data extractable format.
+(2) The submission shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+a. name and, if available, LEI (Legal Entity Identifier) of the state-authorised auditor or the audit firm to which the information relates
+b. information category
+c. an indication of whether the information contains personal data.
+(3) The Ministry may in regulations lay down further provisions on which other metadata the submission shall include, data structure and a duty to use an electronic seal.
+§ 12-1 first paragraph shall read:
+(1) Regulation (EU) no. 537/2014 on specific duties regarding the audit of public-interest entities and repealing Commission Decision 2005/909/EC (the Audit Regulation), as incorporated in the EEA Agreement Annex XXII no. 10j, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Directive (EU) 2022/246443 and Regulation (EU) 2023/2869.
+§ 12-1 third paragraph shall read:
+(3) The Financial Supervisory Authority is the collection body under the Regulation mentioned in the first paragraph.
+The current third paragraph becomes the new fourth paragraph
+@@ 10 § kapXI
+# XI
+In the Act of 18 June 2021 no. 136 on proxy advisors, new § 4 a shall read:
+§ 4 a. Making information available through the European Single Access Point (ESAP)
+(1) Information made public in accordance with § 3 and § 4 shall be sent to the Financial Supervisory Authority in a data extractable or machine-readable format. The Financial Supervisory Authority shall ensure that the information is made available through the European Single Access Point (ESAP) in accordance with the ESAP Regulation as incorporated in the Act on EEA Financial Supervision § 3 a first paragraph.
+(2) The information sent under the first paragraph first sentence shall contain the following metadata in accordance with regulations issued under the Act on EEA Financial Supervision § 3 a second paragraph:
+a. the name of the proxy advisor and LEI (Legal Entity Identifier)
+b. the size category of the proxy advisor
+c. information category
+d. an indication of whether the information contains personal data.
+(3) The Ministry may issue regulations with further provisions on other metadata the submission shall contain, data structure and a duty to use a machine-readable format and an electronic seal.
+@@ 11 § kapXII
+# XII
+The following amendments are made to the Act of 22 December 2021 no. 161 on the disclosure of sustainability information in the financial sector and a framework for sustainable investments:
+§ 2 first paragraph shall read:
+Regulation (EU) 2019/2088 on making available sustainability-related information in the financial services sector (the Disclosure Regulation), as incorporated in the EEA Agreement Annex IX no. 31o, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2020/852 and Regulation (EU) 2023/2869.
+§ 3 first paragraph shall read:
+Regulation (EU) 2020/852 on the establishment of a framework to facilitate sustainable investments and amending Regulation (EU) 2019/2088 (the Taxonomy Regulation), as incorporated in the EEA Agreement Annex IX no. 31o, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+§ 4 shall read:
+§ 4. Supervisory authority and collection body
+The Financial Supervisory Authority supervises compliance with the provisions in this Act and in regulations issued under this Act, under the rules in the Financial Supervision Act. The Financial Supervisory Authority is the collection body for information that shall be sent to the European Single Access Point (ESAP) under the Disclosure Regulation.
+@@ 12 § kapXIII
+# XIII
+The following amendments are made to the Act of 21 June 2024 no. 40 on key information on packaged and insurance-based investment products:
+§ 2 first paragraph shall read:
+Regulation (EU) no. 1286/2014 on key information documents for packaged and insurance-based investment products for non-professional investors (the PRIIPs Regulation), as incorporated in the EEA Agreement Annex IX no. 31bg, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from
+- Regulation (EU) 2016/2340
+- Regulation (EU) 2019/1156
+- Regulation (EU) 2021/2259
+- Regulation (EU) 2023/2869
+§ 5 shall read:
+§ 5. Supervisory authority and collection body
+The Financial Supervisory Authority supervises compliance with the provisions laid down in or pursuant to this Act. The Financial Supervision Act applies. The Financial Supervisory Authority is the collection body for information mentioned in the PRIIPs Regulation Article 5 no. 1.
+§ 7 first paragraph first sentence shall read:
+The Financial Supervisory Authority may impose an administrative fine on natural or legal persons if the person concerned, or someone who has acted on behalf of the legal person concerned, has intentionally or negligently contravened the PRIIPs Regulation Article 5 no. 1, Article 6, Article 7, Article 8 nos. 1 to 3, Article 9, Article 10 no. 1, Article 13 nos. 1, 3 and 4, Article 14, Article 19 or Article 29a no. 1.
+@@ 13 § kapXIV
+# XIV
+In the Act of 21 June 2024 no. 41 on the Financial Supervisory Authority, § 6-5 fourth paragraph shall read:
+(4) The Ministry may in regulations lay down further rules on publication under this section, including on making information available through the European Single Access Point (ESAP).
+@@ 14 § kapXV
+# XV
+The following amendments are made to the Act of 27 May 2025 no. 20 on crypto-assets:
+§ 1 first paragraph shall read:
+(1) Regulation (EU) 2023/1114 on markets in crypto-assets (the Crypto-Assets Regulation), as incorporated in the EEA Agreement Annex IX no. 31r, applies as law. The Regulation applies with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2023/2869.
+§ 2 shall read:
+§ 2. Supervisory authority and collection body
+(1) The Financial Supervisory Authority supervises undertakings that have a permit to carry on activities in the crypto-asset market under the Crypto-Assets Regulation Parts III, IV and V, and compliance with the rules laid down in or pursuant to this Act.
+(2) The Financial Supervisory Authority is the collection body for information mentioned in the Crypto-Assets Regulation Article 88 no. 1.
+§ 17 first paragraph first sentence shall read:
+(1) The Financial Supervisory Authority may impose an administrative fine for contravention of the provisions stated in the Crypto-Assets Regulation, cf. § 1, Article 110a no. 1, Article 111 no. 1 first paragraph letters a) to e) and regulations issued to supplement these provisions.
+@@ 15 § kapXVI
+# XVI
+1. The Act applies from the time decided by the King. The King may bring the individual provisions into force at different times.
+2. The Ministry may lay down transitional provisions.
+@@ 16 § kapI
+# I
+The following amendments are made to the Act of 17 June 2005 no. 67 on the payment and collection of tax and duty claims:
+§ 1-1 second paragraph letter a shall read:
+a. tax on wealth and income and tonnage tax under the Taxation Act (wealth and income tax) and national insurance contributions under the National Insurance Act chapter 23, including advance tax deductions, tax deductions under §§ 5-4, 5-4a and 5-4b, advance tax, instalment tax and outstanding tax under chapters 5 to 7 of this Act, and claims for tax assessed by summary joint settlement under the Tax Administration Act § 12-4
+§ 1-1 second paragraph letter d is repealed.
+§ 4-2 new fifth paragraph shall read:
+(5) Instalment tax on income mentioned in the Taxation Act § 20-3 is charged under the provisions in chapter 6a.
+§ 4-3 first sentence shall read:
+The rules of the Public Administration Act do not apply to the charging of advance tax deductions and advance tax under chapters 4 to 6 and instalment tax under chapter 6a.
+§ 4-4 first paragraph shall read:
+(1) The taxpayer has a duty to send the notifications and to give the information necessary for the tax office to be able to determine and adjust advance tax deductions, advance tax and tax deductions under § 5-4 in accordance with the provisions in this part of the Act. The same applies to instalment tax. The Ministry lays down further rules on the duty of notification.
+§ 4-5 first paragraph shall read:
+(1) The charging of advance tax is carried out by the tax office. Instalment tax is charged by the Petroleum Tax Office.
+The heading of § 5-4 shall read:
+§ 5-4. Duty to make advance tax deductions and duty to make tax deductions from income under the rules in the Taxation Act chapter 21
+§ 5-4 first paragraph third sentence shall read:
+An employer who pays wages etc. to a taxpayer under the rules in the Taxation Act chapter 21 (withholding tax scheme) has a duty to make tax deductions according to the tax deduction card in force at any time and the rules on tax deductions from such payments in this chapter.
+§ 5-17 shall read:
+§ 5-17. Conversion of tax deductions under § 5-4 first paragraph (withholding tax scheme)
+Tax deducted under § 5-4 first paragraph and tax paid, cf. § 10-10 first paragraph, are converted into advance payment of tax when the taxpayer leaves the withholding tax scheme within an income year, cf. the rules in the Taxation Act chapter 21.
+The heading of new chapter 6a shall read:
+Instalment tax
+New § 6a-1 shall read:
+§ 6a-1. Instalment tax
+(1) Instalment tax shall be paid on income mentioned in the Taxation Act § 20-3 under the rules in the second to fifth paragraphs below.
+(2) Instalment tax under the first paragraph shall be charged at the amount that the assessed tax is expected to come to for the income year concerned. When charged, the instalment tax is divided into ten parts, cf. § 10-22 first paragraph. If special circumstances so indicate, a decision may in individual cases be made that the instalments shall not be of equal size. The taxpayer shall have the opportunity to make a statement before the charging takes place.
+(3) Instalment tax may be increased or reduced up to the due date for the sixth instalment, with effect for the last five instalments, when it is clearly more probable than not that the taxpayer, with the instalment tax charged, will have a remaining tax or a credit balance on the tax assessment for the year concerned. The taxpayer shall have the opportunity to make a statement before the increase or reduction takes place. Changes in instalment tax charged are paid together with, or are deducted on payment of, the last five instalments.
+(4) The taxpayer may, when the second instalment falls due, with effect for the first five instalments, pay a supplement to the instalment tax charged when this is assumed to be insufficient to cover the tax expected to be assessed. The supplement is paid in three equal amounts together with the second, third and fourth instalments. Correspondingly, the taxpayer may, when the seventh instalment falls due, with effect for the last five instalments, pay a supplement to the instalment tax charged. The supplement is paid in three equal amounts together with the seventh, eighth and ninth instalments.
+(5) The taxpayer shall be notified of instalment tax charged and later changes in such tax.
+(6) The Ministry may make decisions on liability for and the carrying out of payment of tax under this section, and issue supplementary regulations on the charging of instalment tax.
+§ 7-1 first paragraph shall read:
+(1) When the tax assessment has been carried out, advance tax deductions, advance tax charged and additional advance tax paid within the time limit in § 4-7 shall be deducted from the assessed tax. The same applies to instalment tax. The settlement is carried out by the tax office.
+§ 9-2 second paragraph letter c shall read:
+c. when tax mentioned in the Taxation Act § 20-3 has been credited to the tax office's account.
+§ 10-1 third paragraph first sentence shall read:
+The second paragraph does not apply to payments under the Taxation Act § 20-32.
+§ 11-2 fourth paragraph shall read:
+(4) On tax mentioned in the Taxation Act § 20-3 after a new settlement, cf. § 7-2, the interest is calculated from 1 January of the year after the income year.
+§ 11-4 fifth paragraph shall read:
+(5) On repayment of overpaid tax mentioned in the Taxation Act § 20-3 after a new settlement, cf. § 7-2, interest shall be calculated from 1 January of the year after the income year until the due date in § 10-60.
+§ 11-7 third paragraph shall read:
+(3) The Ministry may in regulations lay down rules on interest when, because of changes in instalment tax charged or additional payments under § 6a-1, there is a difference between the payments of the first five and the last five instalments.
+@@ 17 § kapII
+# II
+The amendments under I apply from the time decided by the King.

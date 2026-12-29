@@ -1,0 +1,104 @@
+@@ 0 heading
+Chapter XI. Transitional provisions. Commencement.
+@@ 1 heading
+Chapter II. Retirement pension.
+@@ 2 heading
+Chapter III. Widow's pension.
+@@ 3 heading
+Chapter IV. Reduction and loss of pension.
+@@ 4 heading
+Chapter V. Financing of the insurance scheme.
+@@ 5 heading
+Chapter VI. Repayment of premiums.
+@@ 6 heading
+Chapter VII. Bodies of the insurance scheme.
+@@ 7 heading
+Chapter VIII. Processing of claims for pension.
+@@ 8 heading
+Chapter IX. Appeal. Reconsideration.
+@@ 9 § 1
+Subject to compulsory insurance under this Act is, with the exceptions that follow from provisions in § 2, any person who is entered on sheet B of the register/census that has been set up under § 4 of this Act.
+@@ 10 § 2
+1. The following are exempt from compulsory insurance:
+a. a person who draws a retirement pension under this Act, or who has reached the age of 60 and has claimed repayment of premiums, cf. § 21,
+b. a person who submits a claim for it and who, in service on a fishing or hunting vessel, is covered by the pension insurance for seafarers or another public pension scheme that the Ministry finds equivalent to the pension scheme under this Act,
+c. a person who submits a claim for it and who is presumed to be going to be mainly occupied in an industry other than fishing or hunting for the greater part of the calendar year. If at the end of the calendar year it turns out that a person who is subject to compulsory insurance under § 1 has not been engaged in fishing or hunting because of a main occupation in another industry, or for the said reason has been engaged in fishing or hunting only to an insignificant extent in the calendar year, it may be decided that he shall be exempt from membership of the insurance scheme for the calendar year in question, even if no claim for this has been submitted.
+2. A person who is over 46 years of age at the time he first fulfils the conditions under § 1 may claim exemption from the insurance scheme. The claim is to be submitted to the bodies of the insurance scheme as soon as the conditions for compulsory insurance are met. The same applies to a person who is over 46 years of age as at 1 January 1994 and has no previous qualifying period in the pension insurance scheme.
+@@ 11 § 3
+1. A person who is covered by § 1, but is exempt from compulsory insurance pursuant to a decision under the provision in § 2 no. 1 letter b, has the right to be a voluntary member of the insurance scheme for the part of the calendar year in which he is not covered by a public pension scheme as mentioned. A claim for this and payment of the membership premium must be made to the bodies of the insurance scheme within three months after the end of the calendar year.
+2. A person who has not been entered on sheet B of the census of fishermen, cf. § 1, because he does not fulfil the condition for entry on sheet B on account of an elected or appointed office within the industry, has the right to be a voluntary member of the insurance scheme. The membership applies for the whole calendar year.
+@@ 12 § 4
+The Ministry may establish a register of all persons who are resident in the Realm and who have saltwater fishing or the hunting of animals at sea as their occupation. The register shall, among other things, be used to delimit who is covered by social schemes for fishermen. The Ministry may issue regulations on the keeping of the register.
+Decisions on entry in the register may not be appealed to the National Insurance Court.
+Municipal and other public authorities are obliged, without special remuneration and notwithstanding any duty of confidentiality, to give the keeper of the register the information needed for the registration.
+@@ 13 § 6
+1. A person who has at least 750 premium weeks has the right to a retirement pension. For a person who has at least 52 premium weeks, pensionable months of sea service earned under chapter II and qualifying periods under chapter X of the Act of 3 December 1948 no. 7 on a pension scheme for seafarers may be included in order to reach the minimum requirement of 750 premium weeks. With the exceptions that follow from the fourth to sixth paragraphs, membership gives, from and including 1971, the right to be credited with 52 premium weeks in the calendar year regardless of whether the member has been engaged in the fishing and hunting industry for the whole year or only part of it, cf. nevertheless § 2. In the case of voluntary membership under § 3 no. 1, premium weeks are credited for the period for which the membership lasts. Premium weeks are not credited for periods in which the insured person is covered by a pension scheme as mentioned in § 2 no. 1 letter b. Premium weeks are not credited for periods for which, despite notice, the membership premium has not been paid.
+2. The pensionable age is 60 years.
+@@ 14 § 7
+1. Retirement pension is not calculated for more than 1,560 premium weeks in total. The annual pension for 1,560 premium weeks shall, at the time of drawing, amount to 1.6 times the National Insurance basic amount, reduced proportionately if the person concerned has fewer than 1,560 premium weeks.
+2. Retirement pension in payment is adjusted annually with effect from 1 May in accordance with an average of wage and price growth. At the first adjustment date after the pension has been drawn in the months June to April, the deduction is reduced proportionately on the basis of when in the period the pension was drawn. When adjusting pensions under the first paragraph, the adjustment factors determined by the King under the National Insurance Act § 19-14 eighth paragraph and § 20-18 eighth paragraph are used.
+3. A pensioner who supports children under 18 years of age is granted a child supplement which for each child amounts to 30 per cent of the National Insurance basic amount. The supplement is reduced proportionately if the person concerned has fewer than 1,560 premium weeks.
+@@ 15 § 8
+Retirement pension is granted from and including the calendar month after the month in which the pensioner reaches the age of 60, but not for a period further back than the last three years before the month in which a claim as mentioned in § 24 was received by the bodies of the insurance scheme.
+Retirement pension ceases from and including the calendar month after the month in which the pensioner reached the age of 67, or from and including the calendar month in which the pensioner becomes entitled to disability benefit or work assessment allowance under the National Insurance Act for full disability or draws a full contractual early retirement pension as mentioned in the Pension Coordination Act § 1 no. 1 first paragraph letter d. If the benefit from the National Insurance scheme is calculated for less than full disability, or a partial pension is drawn from a contractual early retirement pension scheme, the pension from the pension insurance scheme lapses by a percentage corresponding to the pension level in the National Insurance scheme and the contractual early retirement pension scheme. In such cases, provided that the pensioner has been credited with at least 750 premium weeks in total, the calculation of the pension from the pension insurance scheme shall not be based on a lower number of premium weeks than 1,100.
+On the death of the pensioner, the retirement pension runs until the end of the calendar month in which the death occurs. If a child of the retirement pensioner for whom a supplement has been granted under § 7 no. 2 dies, the same applies correspondingly to payment of the child supplement.
+@@ 16 § 13
+The bodies of the insurance scheme may refuse a claim for pension and withhold or stop a granted benefit in whole or in part if the person concerned
+a. knowingly gives incorrect information, or
+b. withholds information that is important for rights or duties under this Act.
+@@ 17 § 15
+Expenses for pensions under this Act and for the administration of the insurance scheme are covered by
+a. premiums from the insured persons,
+b. – – –
+c. a levy on the sale of fish, cf. § 19.
+The insurance scheme is guaranteed by the State.
+@@ 18 § 16
+1. The King determines the amount of the premium that the member shall pay. The premium is set as an annual premium. For a member as mentioned in § 3 no. 1, however, the premium shall be set as a weekly premium corresponding to 1/52 of the annual premium. The premium is set so that, together with the levy as mentioned in § 15, it covers the expenses and makes it possible to build up a suitable liquidity fund. The membership premium is adjusted annually with effect from 1 January. The change in the membership premium shall at least correspond to the percentage change in the basic amount for the preceding year.
+2. The membership premium in compulsory insurance is paid in two instalments in the calendar year, for the periods 1 January – 30 June and 1 July – 31 December respectively. The Ministry issues further regulations on payment of the premium and may in that connection decide that it shall be possible to exempt members from paying the premium if special reasons make it reasonable.
+3. If the membership premium has not been paid when due, the member shall pay interest under the Act of 17 December 1976 no. 100 on interest on overdue payments etc. Claims for membership premiums constitute a basis for enforcement by attachment.
+@@ 19 § 17
+Collection of membership premiums for the pension insurance scheme and other collection tasks under the Act with regulations may be transferred to the Collection Authority for collection.
+@@ 20 § 19
+The levy as mentioned in § 15 letter c shall be paid by the fish sales organisations, cf. the Fish Sales Organisations Act.
+The amount of the levy is determined by the King.
+The King lays down further rules on the calculation and payment of the levy and issues the necessary control provisions.
+The levy constitutes a basis for enforcement by attachment against any person who is liable for it.
+@@ 21 § 20
+The Ministry may lay down rules for the management of the funds of the insurance scheme.
+@@ 22 § 21
+A person who on reaching the age of 60 has not accumulated 750 premium weeks may claim repayment of the compulsory and voluntary premiums paid, but with a deduction for the first 75 premium weeks.
+The widow and children of an insured person who dies before reaching the age of 60 have the same right to repayment of premiums.
+Repayment of premiums may not be claimed by a person who receives full disability benefit or widow's pension from the National Insurance scheme or has drawn a full contractual early retirement pension that is covered by the Pension Coordination Act § 1 no. 1 first paragraph letter d.
+@@ 23 § 22
+The pension insurance scheme is administered centrally by the Directorate of Labour and Welfare. The Ministry issues regulations with further provisions on the administration of the insurance scheme.
+@@ 24 § 24
+1. Claims for pension under this Act shall be submitted in writing and on a form laid down by the Directorate of Labour and Welfare.
+2. In the processing of cases under this Act, the rules in the Public Administration Act apply.
+@@ 25 § 26
+If new information emerges after a case has been decided, the case shall be taken up for reconsideration.
+@@ 26 § 27
+Pension is paid in arrears each month. The monthly amount is rounded to the nearest whole krone.
+Pension is paid to the person entitled to it, but may, when there are special reasons, be paid to persons other than the person entitled to it.
+@@ 27 § 29
+The bodies of the insurance scheme may require that public authorities and institutions that administer other pension or insurance schemes shall, without remuneration and notwithstanding any duty of confidentiality, give the bodies of the insurance scheme information that is necessary to perform tasks under this Act.
+The Guarantee Fund for Fishermen may, notwithstanding any duty of confidentiality, obtain from the National Population Register the information that is necessary to perform tasks under this Act. The Guarantee Fund shall also have access to information in the register for studies and the production of statistics.
+@@ 28 § 29a
+The bodies of the insurance scheme may process personal data, including data as mentioned in the General Data Protection Regulation Articles 9 and 10, when this is necessary to perform tasks under this Act.
+The bodies of the insurance scheme may make decisions that are based solely on automated processing of personal data. The processing must safeguard the party's claim to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.
+The bodies of the insurance scheme may process personal data obtained in order to calculate expected pension and premiums, and to improve the information to the members.
+The bodies of the insurance scheme may process personal data obtained when this is necessary for studies and the production of statistics and analysis, but only if it is impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
+The bodies of the insurance scheme may process personal data obtained, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, in order to develop and test IT systems, when this is necessary to ensure efficient processing of cases and correct decisions. This applies only if it is impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
+The Ministry may issue regulations on the processing, including on the purpose of the processing, responsibility for the processing, which types of personal data may be processed, whose personal data may be processed, the use of automated decisions, the right to further processing, disclosure, the keeping of registers and access to registers.
+@@ 29 § 30
+1. The King may by regulations implement bilateral agreements with other countries on the coordination of social security.
+2. The provisions laid down in or pursuant to this Act shall be departed from to the extent necessary to comply with obligations that follow from the main part of the EEA Agreement, bilateral agreements as mentioned in no. 1 and regulations and agreements as mentioned in the National Insurance Act §§ 1-3 a and 1-3 b.
+3. With the consent of the Ministry, the Directorate of Labour and Welfare may enter into an agreement with another pension scheme on the transfer of insured persons and pensioners. The agreement determines to what extent the persons transferred shall have earlier periods of service taken into account.
+@@ 30 § 32
+The Ministry may issue further rules on the implementation of this Act.
+@@ 31 § 33
+1. A person who has been covered by the pension insurance as a compulsory member for at least 15 weeks of the first year after the commencement of this Act is credited with 30 premium weeks for each year by which he is over 35 years of age at the commencement of the Act if he:
+a. has been entered in the census dealt with in the Act on accident insurance for fishermen for at least 7 of the last 10 years before the commencement of the Act, or
+b. for at least 20 weeks annually in 7 of the last 10 years before the commencement of the Act has been a fisherman, hunter or crew member on a Norwegian fishing or hunting vessel of 50 tonnage units/gross register tons or more, provided that he was a Norwegian national or had a permanent residence in Norway. The same applies to the owner of the vessel if he was in a full-time position on board and employees in such a position are covered by the insurance scheme.
+2. If a person has become unfit for work because of illness during the last 10 years before the commencement of the Act, or in the first year after the commencement of the Act, and for that reason does not fulfil the conditions under no. 1, the Directorate of Labour and Welfare may nevertheless credit him with premium weeks where the circumstances so indicate. The Directorate of Labour and Welfare may also otherwise credit premium weeks when there are special reasons.
+3. The crediting of premium weeks under the rules in nos. 1 and 2 does not in any case give the right to have a pension paid before the end of the first year after the commencement of the Act.
+4. The number of premium weeks that the insured person has earned in the period 1 January 1958 – 31 December 1970 is increased with effect from 1 January 1971 by 50 per cent, but so that the total number of premium weeks is limited to the number of weeks that the person concerned would have had with uninterrupted membership in the calendar years in which he was a member of the insurance scheme during the said period.

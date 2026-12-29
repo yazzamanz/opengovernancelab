@@ -1,0 +1,328 @@
+@@ 0 heading
+Chapter 1. Scope of the Act, etc.
+@@ 1 heading
+Chapter 2. General provisions on partnerships
+@@ 2 heading
+The partnership meeting
+@@ 3 heading
+The board
+@@ 4 heading
+Representation of the partnership
+@@ 5 heading
+Change of ownership, right of pre-emption, etc.
+@@ 6 heading
+Withdrawal
+@@ 7 heading
+Chapter 3. Special provisions on limited partnerships
+@@ 8 heading
+Partnership agreement
+@@ 9 heading
+Partnership meeting
+@@ 10 heading
+Increase and reduction of the partnership capital
+@@ 11 heading
+Certificates of partnership interest
+@@ 12 heading
+Chapter 4. Commencement and transitional provisions. Amendments to other Acts
+@@ 13 § 1-1
+# General scope of the Act
+(1) The Act applies when an economic activity is carried on for the joint account and risk of two or more partners, and at least one of the partners has unlimited personal liability for the total obligations of the activity. The Act also applies where two or more partners have unlimited liability for parts of the obligations when these parts together constitute the total obligations of the activity.
+(2) Chapter 2 applies to limited partnerships unless otherwise provided by chapter 3.
+(3) The provisions of §§ 2-8 to 2-18 and 2-27 also apply to activity carried on for the account and risk of individuals, when the undertaking has had on average more than 30 employees in the last three financial years or a decision on group representation has been made under § 2-10.
+(4) The Act does not apply to shipowning partnerships under chapter 5 of the Maritime Code. Nor does it apply to cooperation agreements linked to a permit granted pursuant to the Act of 29 November 1996 no. 72 on petroleum activities § 4-3 and cooperation agreements under § 3-3 fourth paragraph and § 4-7 of that Act, cf. § 4-3, and corresponding agreements entered into before the commencement of the Petroleum Act, or cooperation agreements linked to a permit granted pursuant to the Seabed Minerals Act §§ 3-1 and 4-1, cf. § 4-7.
+(5) A municipality, county authority or inter-municipal company may not be a partner in a general partnership or limited partnership under the Act.
+(6) The King issues regulations on the application of the Act to Svalbard, and may lay down special rules having regard to local conditions.
+@@ 14 § 1-2
+# Definitions
+(1) In this Act, the following terms mean:
+a. partnership: activity as mentioned in § 1-1 first paragraph,
+b. general partnership: a partnership in which the partners have unlimited personal liability for the total obligations of the partnership, undivided or for parts which together constitute the total obligations of the partnership, and which acts as such in relation to third parties,
+c. internal partnership: a partnership which does not act as such in relation to third parties,
+d. silent partner: a partner in a partnership where it is agreed that the participation shall not be disclosed externally and that the partner has only limited liability with a fixed sum,
+e. limited partnership: a partnership in which at least one partner has unlimited liability for the obligations of the partnership and at least one other partner has limited liability with a fixed sum for the obligations of the partnership without being a silent partner,
+f. general partner: a partner who has unlimited liability for the obligations of a limited partnership,
+g. limited partner: a partner who has limited liability for the obligations of a limited partnership without being a silent partner,
+h. group: parent company and subsidiary.
+(2) If a partnership owns so many shares or interests in another company that they represent the majority of the votes in the other company, the first is regarded as a parent company. A parent company is also a partnership which on the basis of an agreement has the controlling influence over another company and a significant share in its operating result. Under both provisions the other company shall be regarded as a subsidiary of the first. If a parent company together with a subsidiary owns, or if one or more subsidiaries together own, so many shares or interests in another company as stated in the first sentence, the latter company is regarded as a subsidiary of the parent company. If a parent company together with a subsidiary has, or if one or more subsidiaries together have, such controlling influence and share in another company's operating result as stated in the second sentence, the latter company is regarded as a subsidiary of the parent company.
+(3) The rules on subsidiaries in the second paragraph also apply to limited liability companies, public limited liability companies or other companies with limited liability and to shipowning partnerships.
+@@ 15 § 1-3
+# Territorial scope of the Act
+A partnership is covered by the Act:
+a. when it has its head office in the Realm or on the Norwegian continental shelf, or
+b. when a partner who alone owns, or several partners who together own, the most substantial part of the undertaking live in the Realm, and the activity of the undertaking is not carried on in another state.
+@@ 16 § 1-4
+# Derogation from the Act
+The provisions of this Act may not be derogated from, unless the contrary is specifically laid down in the Act or follows from the context.
+@@ 17 § 1-5
+# Use of electronic communication between the partnership and the partners
+(1) Unless otherwise provided by this Act, the partnership may use electronic communication when it is to give messages, notices, information, documents, notifications and the like under this Act to a partner, if the partner has expressly accepted this.
+(2) When a partner is to give messages etc. under this Act to the partnership, he or she may do so by using electronic communication to the email address or in the manner that the partnership has indicated for this purpose.
+@@ 18 § 2-1
+# Status as a party
+(1) General partnerships and limited partnerships may have rights, obligations and status as a party before courts and other authorities.
+(2) In internal partnerships, rights, obligations and status as a party shall be attributed to the partners. This nevertheless does not apply to silent partners.
+@@ 19 § 2-2
+# Partners in partnerships
+(1) Individuals as well as legal persons of any kind may be partners in partnerships.
+(2) If a partnership interest belongs to several persons jointly, they must appoint one single person to act as partner in relation to the partnership.
+@@ 20 § 2-3
+# Partnership agreement
+(1) In partnerships that are not internal partnerships, a dated written partnership agreement shall be drawn up, which shall be signed by all partners except silent partners. Later amendments shall be made in the same way when the amendments do not appear from the minutes of a partnership meeting. A partner who joins the partnership after it has been formed shall accede to the partnership agreement in writing.
+(2) A partnership agreement as mentioned in the first paragraph shall at least contain provisions on:
+a. the business name of the partnership,
+b. the name and place of residence of all partners except silent partners,
+c. the object of the partnership,
+d. the municipality in which the partnership shall have its head office,
+e. whether the partners shall make contributions, and if so the value of assets contributed.
+@@ 21 § 2-4
+# Liability for partnership obligations
+(1) The partners are jointly and severally liable for partnership obligations. A partner who joins after the partnership has been formed also becomes liable for earlier partnership obligations.
+(2) A creditor of the partnership must first assert his claim against the partnership. If the creditor does not obtain payment from the partnership within 14 days from the demand for payment, he may claim directly against the partners. The same applies when the partnership obviously cannot pay, and when the partnership cannot be found.
+(3) The first and second paragraphs may be derogated from in the partnership agreement. An agreement on a form of liability other than that stated in the first paragraph has effect in relation to third parties only when this form of liability is registered in the Register of Business Enterprises, unless the third party knew or ought to have known of the agreement. The condition of registration nevertheless does not apply to silent partners.
+(4) In internal partnerships, an agreement on a form of liability other than that stated in the first paragraph also applies in relation to third parties in good faith.
+@@ 22 § 2-5
+# Recourse
+(1) If a partner has fulfilled a partnership obligation, he may immediately recover his outlay from the partnership.
+(2) If he does not obtain payment from the partnership, he may recover from each of the other partners what should fall on each of them according to the partnership relationship. If one of the other partners does not pay, his share is divided between the other partners. § 2-4 second paragraph applies correspondingly to recourse claims under the first and second sentences here.
+(3) The provisions of the first and second paragraphs may be derogated from by agreement.
+@@ 23 § 2-6
+# Contributions
+(1) A partner is not obliged to make contributions to the partnership to a greater extent than follows from the partnership agreement or from this Act.
+(2) Unless otherwise agreed, an obligation to make a contribution falls due immediately.
+@@ 24 § 2-7
+# Separation of the partnership's assets
+The assets of the partnership shall be kept separate from the partners' other assets. The duty to keep the assets of the partnership separate does not apply in relation to silent partners, unless otherwise agreed.
+@@ 25 § 2-8
+(1) The partnership meeting is the highest authority of the partnership.
+(2) Unless otherwise agreed, all partners are members of the partnership meeting. A silent partner is not a member of the partnership meeting, cf. nevertheless § 2-9 third paragraph.
+(3) If the partnership has a board or a general manager, cf. §§ 2-13 and 2-18, these have a duty to attend the partnership meeting when it is not obviously unnecessary or there is no valid reason for absence, cf. § 2-11 third paragraph.
+@@ 26 § 2-9
+(1) In partnerships which in the last three financial years have had on average more than 30 employees, two thirds of the employees may demand that they elect from among themselves two of the members of the partnership meeting with deputy members.
+(2) In partnerships which in the last three financial years have had on average more than 50 employees, a majority of the employees may demand that they elect from among themselves up to one third, but at least two, of the members of the partnership meeting with deputy members.
+(3) In partnerships which in the last three financial years have had on average more than 200 employees and which have a board, the employees shall elect from among themselves up to one third, but at least four, of the members of the partnership meeting with deputy members. If the partnership does not have a board, the employees shall elect from among themselves up to one third, but at least six, of the members of the partnership meeting with deputy members.
+(4) If a partnership as mentioned in the first or second paragraph has fewer than four partners who may be members of the partnership meeting under § 2-8 second paragraph, these partners may appoint other persons, including silent partners, as members of the partnership meeting, so that those appointed together with the partners constitute not less than two thirds of the members of the partnership meeting. If a partnership as mentioned in the third and fourth paragraphs has fewer than twelve partners, the provision in the preceding sentence applies correspondingly. The right of appointment under this paragraph may in the partnership agreement be transferred to one or more specifically named partners.
+@@ 27 § 2-10
+(1) The King may issue supplementary regulations to § 2-9 first, second and third paragraphs, including on term of office, on conditions for the right to vote and eligibility, on the method of election, on the settlement of disputes, and on election to and lapse of office as a member of the partnership meeting.
+(2) The King may also by regulations for specified partnerships or by decision in the individual case determine that § 2-9 first, second and third paragraphs shall not apply.
+(3) If the partnership belongs to a corporate group or another group of undertakings linked together through ownership interests or common management, a written agreement may be entered into between the corporate group or the other group and a majority of the employees, or between the corporate group or the other group and one or more local trade unions representing a majority of the employees in the corporate group or the other group, that the employees in the corporate group or the other group shall be regarded as employed in the partnership when applying § 2-9 second and third paragraphs, and that elections under § 2-9 second and third paragraphs shall be held by and among the employees in the corporate group or the other group.
+(4) If the partnership belongs to a corporate group or another group of undertakings linked together through ownership interests or common management, and no agreement has been entered into under the third paragraph, the King may, on application from the corporate group or the other group, a majority of the employees or one or more local trade unions representing a majority of the employees in the corporate group or the other group, determine that the employees in the corporate group or the other group shall be regarded as employed in the partnership when applying § 2-9 second and third paragraphs, and that they shall hold elections under § 2-9 second and third paragraphs from among themselves.
+(5) The King may by regulations, or by decision in the individual case, determine that the fourth paragraph shall be applied to parts of the corporate group or the other group. The King may also issue supplementary regulations to the fourth paragraph, including on conditions for the right to vote and eligibility, the method of election, on the settlement of disputes about the election and on lapse of office as a member of the partnership meeting.
+@@ 28 § 2-11
+(1) The partnership meeting is convened in an appropriate manner and with the necessary notice. The notice of meeting shall state which questions are to be considered at the meeting, the form of meeting and the procedure for attending and voting.
+(2) Unless otherwise agreed, the individual partner, board member or managing agent may convene the partnership meeting when consideration of a specifically stated matter is desired. The employees' representatives collectively may convene the partnership meeting. In the partnership agreement others may also be given the right to convene the partnership meeting.
+(3) If a member who does not have a deputy member is prevented from attending the partnership meeting because of illness, absence on travel or another valid reason, he may be represented by a proxy with written authorisation or state his position in writing. In the latter case the decisions made shall be communicated to him without undue delay. The partnership agreement may provide that a member shall be able to attend by proxy in other cases as well. The first sentence does not prevent the partner from using electronic communication if a satisfactory method has been used to authenticate the sender.
+@@ 29 § 2-11a
+(1) The partnership meeting shall be held as a physical or electronic meeting. The person who convenes the partnership meeting decides the form of meeting. Partners and others who have a right or duty to attend the partnership meeting may nevertheless demand that the matter be considered in a physical meeting. If the partnership meeting is held as a physical meeting, persons as mentioned in the second sentence have the right to attend electronically.
+(2) The person who convenes the partnership meeting shall ensure that the meeting is conducted properly.
+(3) If all members agree, the matter may be considered without a meeting, including by written procedure. The first sentence does not apply if the partnership meeting has members elected by the employees, unless these consent in writing to the matter being considered without a meeting.
+(4) The provisions of the first to third paragraphs apply as far as appropriate to other bodies of the partnership.
+(5) The first paragraph, second paragraph, third paragraph first sentence and fourth paragraph may be derogated from in the partnership agreement.
+@@ 30 § 2-12
+(1) Only partners have the right to vote in the partnership meeting. All those who have the right to vote must have voted in favour if a proposed decision is to be regarded as adopted. The first and second sentences may be derogated from in the partnership agreement.
+(2) Unless otherwise agreed or decided in the individual case, minutes shall be kept of the proceedings of the partnership meeting. In partnership meetings with members elected by the employees, minutes shall always be kept. The individual member of the partnership meeting who does not agree with what is decided has the right to have his opinion entered in the minutes. The duty to keep minutes applies correspondingly when matters are decided without consideration in a meeting, cf. § 2-11 a third paragraph. The minutes shall state the time and form of meeting. The minutes shall be signed by the person who has convened the partnership meeting, and a partner who has attended the partnership meeting.
+@@ 31 § 2-13
+(1) It may be agreed that the partnership shall have a board. The general management of the partnership must then be left to it. The members of the board, and where applicable deputy members, are elected by the partnership meeting. Only persons of full age and legal capacity may be board members.
+(2) In partnerships which have a board, and where the employees have the right to elect members to the partnership meeting pursuant to § 2-9 first paragraph, two thirds of the employees may demand that they elect from among themselves one board member and one observer and deputy members. The provision in § 2-10 first and second paragraphs applies correspondingly.
+(3) In partnerships which have a board, and where the employees have the right to elect members to the partnership meeting pursuant to § 2-9 second paragraph, a majority of the employees may demand that they elect from among themselves up to one third, but at least two, of the members of the board with deputy members. The provision in § 2-10 applies correspondingly.
+(4) In partnerships which have a board and which in the last three financial years have had on average more than 200 employees, the employees shall elect one board member and deputy member in addition to the representation that follows from § 2-13 third paragraph. An agreement may be entered into between the partnership and trade unions comprising two thirds of the employees, or a majority of the employees, that instead of this board member the employees shall elect two observers and deputy members. The provision in § 2-10 applies correspondingly.
+(5) The board shall in particular see to it that asset management is organised in a satisfactory manner.
+(6) The board shall each year have a meeting with the auditor without the general manager or others from the day-to-day management being present. The Limited Liability Companies Act § 7-5 a applies correspondingly.
+@@ 32 § 2-13a
+# Requirements for gender composition on the board
+(1) The provisions of this section apply to partnerships in which all partners are legal persons, and which on the balance sheet date of the annual accounts either have operating income and financial income which together exceed 50 million kroner, or which have more than 30 employees. The number of employees under the first sentence shall be calculated in the same way as under § 2-9, cf. § 2-10 first paragraph.
+(2) If the board has three or more members, the gender composition of the board shall meet the following requirements:
+1. If the board has three or four members, a maximum of two board members may be of the same gender.
+2. If the board has five or six members, a maximum of three board members may be of the same gender.
+3. If the board has seven members, a maximum of four board members may be of the same gender.
+4. If the board has eight members, a maximum of five board members may be of the same gender.
+5. If the board has nine or more members, a maximum of 60 per cent of the board members may be of the same gender.
+(3) The second paragraph applies correspondingly to deputy members.
+(4) When a duty to meet the requirements for gender composition arises for a partnership, the board shall, no later than one month after the first subsequent partnership meeting, meet the requirements for gender composition under the second and third paragraphs.
+(5) For board members to be elected by the employees under § 2-13 second to fourth paragraphs, the requirements for gender composition in § 2-13 b apply.
+(6) The Ministry may in regulations lay down further rules on what is regarded as operating income and financial income under the first paragraph first sentence.
+@@ 33 § 2-13b
+# Requirements for gender composition for board members elected by and from among the employees
+(1) If three or more board members are to be elected by and from among the employees under § 2-13 second or third paragraph, these board members may not all be of the same gender. The same applies to deputy members. The first and second sentences do not apply if more than 80 per cent of the total number of employees in the partnership are of the same gender.
+(2) For partnerships with more than 200 employees, the gender composition among board members elected by and from among the employees under § 2-13 fourth paragraph shall meet the requirements in § 2-13 a second and third paragraphs. The number of employees under the first sentence shall be calculated in the same way as under § 2-9, cf. § 2-10 first paragraph.
+@@ 34 § 2-14
+(1) A board member serves for two years, unless otherwise agreed. A board member remains in office until a new board member has been elected, even if the term of office has expired.
+(2) The Limited Liability Companies Act § 6-7 first paragraph and § 6-8 apply correspondingly.
+(3) The provisions of the Act on board members apply as far as appropriate to deputy members and observers.
+@@ 35 § 2-15
+(1) The board shall have a chair. Unless otherwise agreed, the board elects the chair.
+(2) The board shall consider matters in a physical or electronic meeting, unless the chair of the board finds that the matter may be submitted in writing or considered in another manner. The manner of consideration shall be satisfactory. The first sentence may be derogated from in the partnership agreement.
+(3) The chair of the board shall ensure that the board members as far as possible can take part in a joint consideration of the matters dealt with. Each board member and the general manager may demand that the matter be considered in a meeting. If a matter is to be considered in a meeting, the chair of the board decides the form of meeting. More than half of the members of the board may nevertheless demand that the meeting be held as a physical or electronic meeting
+(4) As regards the chair's task and the keeping of minutes in board meetings, the Limited Liability Companies Act § 6-19 third and fourth paragraphs, § 6-20 and § 6-29 apply correspondingly.
+@@ 36 § 2-16
+(1) Unless otherwise agreed, the board has a quorum when more than half of all board members take part. The board may nevertheless not make a decision unless all members of and observers on the board have as far as possible been given the opportunity to take part in the consideration of the matter. If a board member or observer is unable to attend and there is a deputy member for him, the deputy member shall be given the opportunity to take part.
+(2) The decision of the board is that for which the majority of those taking part have voted, or in the event of a tie, that for which the chair of the meeting has voted. Those who vote for a decision must nevertheless always constitute more than one third of all board members.
+(3) In elections or appointments, the person who receives the most votes is elected or appointed. The board may decide in advance that a new vote shall be held if no one receives a majority of the votes cast. If the votes are equal in the election of a chair or chair of the meeting, the election is decided by drawing lots. In other cases, that for which the chair has voted applies.
+(4) Majority requirements that differ from what is laid down in the second and third paragraphs, and different rules on the consequence of a tie, may be agreed.
+@@ 37 § 2-17
+A board member or general manager must not take part in the consideration or decision of any question which is of such particular importance to himself or related parties that he must be regarded as having a prominent personal or financial special interest in the matter. Nor must a board member or general manager take part in a decision on a loan against or the discounting of any instrument that bears his name.
+@@ 38 § 2-18
+# General manager
+(1) The partnership meeting may appoint one or more natural persons, partners as well as others, to be in charge of the day-to-day management of the partnership.
+(2) The general manager shall follow the guidelines and orders that the partnership meeting or the board has given.
+(3) The day-to-day management does not include matters which, in the circumstances of the partnership, are of an unusual nature or of great importance. The general manager may decide such matters only when the partnership meeting or the board has in the individual case given him authority to do so, or when the decision of the partnership meeting or the board cannot be awaited without significant inconvenience to the activity of the partnership. The members of the partnership meeting, and where applicable the board, shall in that case be notified of the matter as soon as possible.
+(4) The general manager shall in particular see to it that asset management is organised in a satisfactory manner.
+@@ 39 § 2-19
+# Removal of a board member
+(1) Unless otherwise agreed, the partnership meeting may at any time remove a board member from office. The person concerned does not himself take part in the decision. The provision in the first sentence does not apply to a board member elected by the employees.
+(2) When a board member is removed, it is decided under general rules of contract law whether he is entitled to remuneration for the remaining term of office.
+@@ 40 § 2-20
+# The partners' management authority
+(1) When a board has not been elected and a general manager has not been appointed, the individual partner may carry out acts which are natural and reasonable parts of the day-to-day running of the activity of the partnership, and which another partner has not opposed. The provision in the preceding sentence may be derogated from by agreement.
+(2) If the partnership has a board or general manager and nothing else has been agreed, the individual partner is precluded from managing the partnership. The individual partner may nevertheless always carry out acts that are necessary to avert loss or damage to the partnership.
+(3) A silent partner does not have the right to manage the partnership under the first or second paragraph, nor may he be given such a right by agreement.
+@@ 41 § 2-21
+(1) A general partnership is represented externally by the individual partner, who also signs for the firm. It may be agreed that only one or more partners shall have the right to sign for the firm of the partnership, and that the partners who have such a right must exercise it jointly.
+(2) If a general partnership has a board, it is the board that represents the partnership externally and signs for its firm. The partnership meeting may decide that only one or more board members have the right to sign for the firm of the partnership, and that the board members who have such a right must exercise it jointly.
+(3) If the partnership has a general manager, he represents the partnership externally in matters that fall within his authority under § 2-18.
+(4) Unless otherwise agreed, a partner in an internal partnership does not represent the partnership or the other partners.
+@@ 42 § 2-22
+(1) A limitation of the right to sign as mentioned in § 2-21 first and second paragraphs may be invoked against a third party only when information on the agreement or decision is registered in the Register of Business Enterprises or when the third party knew or ought to have known of the limitation.
+(2) If someone who represents a partnership externally has exceeded his authority by an act on behalf of the partnership, the act is not binding on the partnership if the other contracting party realised or ought to have realised that the authority was exceeded, and it would therefore be contrary to honesty and good faith to assert rights under the act.
+@@ 43 § 2-23
+# Prohibition of competition
+(1) Unless otherwise agreed, a partner does not have the right to carry on, or to be a personally liable partner in, a competing activity. The provision in the first sentence does not apply to a silent partner.
+(2) A partner who has acted contrary to the provision in the first paragraph is obliged to pay the partnership an amount corresponding to the advantages he has obtained from the wrongful activity. § 2-43 second paragraph applies correspondingly.
+@@ 44 § 2-24
+# Accounting obligation
+(1) The individual partner is obliged to ensure that the partnership fulfils its accounting obligation under Acts, regulations or other provisions. The provision in the preceding sentence does not apply to a silent partner.
+(2) If the partnership has a board, the duty under the first paragraph rests with the board.
+(3) If the partnership has a general manager, the duty also rests with him.
+@@ 45 § 2-25
+# Profit and loss
+(1) Profit and loss shall be divided equally between the partners. Remuneration pursuant to § 2-26 first paragraph shall be regarded as an operating cost.
+(2) Before the division of profit in a partnership where profit is not divided according to capital shares, partners who own capital shares shall be credited with interest on their capital shares at the beginning of the financial year. The interest shall be regarded as an allocation of the profit for the year and is calculated at the rate laid down as interest on overdue payments under the Act of 17 December 1976 no. 100 on interest on overdue payments etc. § 3 first paragraph first sentence.
+(3) In partnerships with divided partner liability, profit or loss shall be divided between the partners according to the agreed rule on liability for partnership obligations.
+(4) The provisions of this section may be derogated from by agreement. Unless otherwise agreed, an agreement on the division of profit applies correspondingly to the division of loss.
+@@ 46 § 2-26
+# Distribution
+(1) A partner who takes part in the management of the partnership or in another way contributes work to the activity of the partnership is entitled to be paid separate remuneration for this.
+(2) Expenses which a partner has rightfully incurred in the interest of the partnership may be claimed from the partnership. If the partnership cannot pay, § 2-5 second paragraph applies correspondingly.
+(3) When the annual accounts and annual report of the partnership have been adopted by the partnership meeting, shares in profit shall be paid out unless the funds are needed for payment of partnership obligations or for the activity of the partnership. Payment may not be claimed by a partner with an overdue contribution obligation to the partnership, to the extent that the share in profit is used to cover the obligation.
+(4) The assets of the partnership may not be distributed or claimed for distribution to the partners to the extent that this would obviously harm the interests of the partnership or the creditors. Any transfer that directly or indirectly benefits a partner is regarded as distribution of the assets of the partnership. A distribution contrary to the provision in this paragraph shall be returned to the partnership.
+(5) The provisions of the first, second and third paragraphs may be derogated from by agreement.
+@@ 47 § 2-27
+# Duty to provide information and right of inspection
+(1) The board and the general manager are obliged to keep the partners and the members of the partnership meeting continuously informed, in an appropriate manner, of the activity of the partnership. This duty does not apply in relation to a silent partner.
+(2) The individual member of the partnership meeting may at the meeting demand information on the management of the partnership and on matters which may otherwise influence the assessment of matters that the partnership meeting is to consider. The partnership meeting may initiate investigations itself or by a committee.
+(3) The individual partner has, after prior notice, the right to examine and inspect the partnership's recorded accounting information, accounting material and other partnership documents of any kind, and may demand any information on the affairs of the partnership. The right of inspection may be exercised in person or through an expert.
+(4) A subsidiary is obliged to give the parent company the information needed to assess the position of the group and the result of the activity of the group. The duty to provide information under the preceding sentence applies correspondingly in relation to an individual who has such influence over a partnership as mentioned in § 1-2 second paragraph.
+@@ 48 § 2-28
+Unless otherwise agreed, a partnership interest may pass to a new owner only with the consent of all the other partners. As a condition for consent, the partners may demand security for the rights of the partnership under the Tax Payment Act § 16-1 third paragraph.
+@@ 49 § 2-29
+(1) If a right to change of ownership has been agreed, but subject to a right of pre-emption for the other partners without further conditions for the right of pre-emption having been agreed, the right of pre-emption must be exercised within 3 months from the time when the individual partner received written notification of the change of ownership. Within the same time limit he must tender the redemption sum, or if this has not yet been ascertained, provide reasonable security for the presumed value of the interest. If the interest is transferred for consideration, the redemption sum shall be set equal to the consideration. Otherwise the redemption sum shall be set at what the interest is worth, cf. § 2-33. The same applies if the interest is transferred for a consideration which is obviously below what the interest is worth.
+(2) If two or more partners wish to take over the interest, each of those who have retained the right of pre-emption has the right to take over so large a part of the interest that the proportions between them in the partnership remain the same as before.
+@@ 50 § 2-30
+(1) On a change of ownership, the acquirer takes over all the transferor's rights and obligations in relation to the other partners. He is bound in the same way as the transferor by the decisions and dispositions that the partnership has made before the change of ownership, and the partnership and the other partners may set off against him claims which according to the partnership relationship they have against the transferor.
+(2) For obligations that rested on the partnership at the change of ownership, the transferor and the acquirer are jointly and severally liable until the creditor must be regarded as having released the transferor from liability. If the transferor has to fulfil a partnership obligation, § 2-5 applies correspondingly, but the share to be borne by the acquirer may be recovered only from the acquirer.
+(3) The transferor may in writing on paper request the creditors of the partnership to be released from liability. If a creditor does not reply to such a request within 3 months after the request has been received, the creditor is regarded as having released the transferor from liability.
+(4) The third paragraph applies correspondingly to the transferor's liability to the partners.
+@@ 51 § 2-31
+# Death of a partner
+(1) A partner's participation is not transferred to the heirs or the surviving spouse on the death of a partner.
+(2) When a partner's participation ends on the death of a partner, the heirs or any surviving spouse shall be bought out. The buy-out sum is calculated on the basis of the value of the activity of the partnership at the time of death and falls due 6 months later. Otherwise §§ 2-33 to 2-35 apply correspondingly.
+(3) The provision in this section may be derogated from by agreement.
+@@ 52 § 2-32
+(1) The individual partner may, with 6 months' written notice, terminate his participation and demand to be bought out by the partnership. The buy-out sum is set at what the interest is worth at the expiry of the notice period.
+(2) The individual partner may demand to be bought out with immediate effect:
+a. when his right has been infringed by a material breach of the partnership relationship,
+b. when he has been outvoted by a majority decision on a material question,
+c. when a buy-out is otherwise called for by not insignificant considerations of reasonableness.
+(3) The buy-out sum under the second paragraph is set at what the interest was worth immediately before the ground for the buy-out existed.
+(4) A claim for a buy-out under the second paragraph must be made within a reasonable time; otherwise the right to demand a buy-out under this provision lapses.
+(5) The provisions of this section may be derogated from by agreement.
+@@ 53 § 2-33
+(1) The buy-out sum is calculated on the basis of the value of the activity of the partnership at the time which under § 2-32 shall form the basis of the calculation. In the valuation, account shall be taken of whether the partnership continues operations. The partners' capital accounts according to the balance sheet in the last annual accounts, adjusted for later contributions and distributions, shall in the valuation be regarded as obligations or assets of the partnership.
+(2) The equity of the partnership calculated under the first paragraph is divided equally between the partners. In partnerships with divided partner liability, it shall nevertheless be divided according to the agreed rule on liability for partnership obligations.
+(3) The partners' shares in the equity of the partnership are credited or debited to their capital accounts according to the balance sheet in the last annual accounts after these have been adjusted for later contributions and distributions. If the withdrawing partner's capital account shows a positive balance, this is his capital share. If his capital account shows a negative balance, this is his share of loss.
+(4) For a silent partner, the provisions of the preceding paragraphs apply within the limits of the limitation of liability.
+(5) The provisions of this section may be derogated from by agreement.
+@@ 54 § 2-34
+(1) A withdrawing partner's capital share shall be paid out immediately. If payment is not made within 14 days, the other partners become jointly and severally liable.
+(2) As a condition for payment under the first paragraph, the partnership and the other partners may demand security for the rights of the partnership under the Tax Payment Act § 16-1 third paragraph.
+(3) A withdrawing partner's share of loss shall be paid in immediately.
+(4) The provisions of this section may be derogated from by agreement.
+@@ 55 § 2-35
+(1) A partner who withdraws from the partnership is not released, in relation to the creditors of the partnership, from his liability for the obligations that rested on the partnership at his withdrawal, until the creditor must be regarded as having released him from liability.
+(2) The person who withdraws may in writing on paper request the creditors of the partnership to be released from the liability. If a creditor does not reply within 3 months after such a request has been received, he is regarded as having released the withdrawing partner from liability.
+(3) The second paragraph applies correspondingly to the withdrawing partner's liability to the partners.
+(4) If a partner who has withdrawn from the partnership has to meet a partnership obligation, § 2-5 applies correspondingly.
+@@ 56 § 2-36
+# Expulsion
+(1) A partner may by written order be expelled from the partnership by being bought out:
+a. when bankruptcy or public composition proceedings have been opened in the partner's estate, or he is otherwise unable to meet his obligations,
+b. when the partner has materially infringed the partnership relationship by breach, or
+c. when weighty reasons otherwise call for expulsion.
+(2) A decision on expulsion is made by the partnership meeting on a demand from a partner. The person against whom the demand is directed may not take part in the decision. A demand for expulsion must be made within a reasonable time after the ground for expulsion became known; otherwise the right to demand expulsion lapses.
+(3) If the partnership meeting does not comply with a demand for expulsion of a partner, the person who has demanded expulsion may demand that the partner be bought out by judgment.
+(4) When expulsion has been decided by the partnership meeting, the person whose expulsion has been decided does not have the right to take part in the management of the partnership as a partner, board member or general manager. The same applies when a partner has been expelled by a final and enforceable judgment, cf. the third paragraph.
+(5) The provisions of §§ 2-33 to 2-35 apply correspondingly.
+(6) The provisions of this section may be derogated from by agreement.
+@@ 57 § 2-37
+# Dissolution and winding up
+(1) A decision on dissolution is made by the partnership meeting.
+(2) The individual partner may demand that the partnership be dissolved immediately:
+a. when the partner's right has been infringed by a material breach of the partnership relationship and referring him to withdrawal under § 2-32 would not be reasonable, or
+b. when weighty reasons otherwise call for dissolution.
+(3) If the partnership meeting does not comply with a demand for dissolution, the person who has demanded dissolution may demand that the partnership be dissolved by judgment.
+(4) A silent partner does not have the right to demand that the partnership be dissolved.
+(5) The provisions of this section may be derogated from by agreement. Dissolution on another basis may also be agreed, including termination by a partner. Notice of termination shall be given in writing to all partners with at least 6 months' notice, unless otherwise agreed.
+@@ 58 § 2-38
+(1) A partnership whose dissolution has been decided shall be wound up by the partnership meeting. The individual partner may demand that the partnership meeting elect a winding-up board with one or more members with an indefinite term of office, but with a notice period of three months or another period that the partnership meeting determines.
+(2) If the partnership has a board or general manager, these cease to hold office. The board may be elected as winding-up board, but the individual partner who is a member of the partnership meeting may demand that the partnership meeting elect another winding-up board.
+(3) If the employees have representatives on the board under § 2-13, they may demand that the partnership meeting elect a winding-up board under the first paragraph, and that the employees be given corresponding representation on the winding-up board.
+(4) If the partnership meeting does not comply with a demand for election of a winding-up board under the first, second or third paragraph, the district court shall appoint a winding-up board on a petition from a board member or partner who has not voted for the decision of the partnership meeting. In other cases too, such a partner or board member may bring the partnership meeting's election of a winding-up board before the district court, which may appoint another winding-up board when it finds reason to do so.
+(5) The winding-up board has authority to make the dispositions needed to wind up the partnership. The provisions of §§ 2-14 to 2-17 apply correspondingly. During the winding up, the winding-up board represents the partnership externally and signs for its firm unless otherwise decided.
+@@ 59 § 2-39
+(1) A decision or other determination on dissolution shall immediately be notified to the Register of Business Enterprises. This does not apply to internal partnerships.
+(2) The Register of Business Enterprises shall, at the same time as registration, announce the decision or determination in the Brønnøysund Register Centre's electronic publication for announcements and notify the creditors of the partnership that they must come forward to the partnership within six weeks from the announcement.
+@@ 60 § 2-40
+(1) The person in charge of the winding up shall draw up a list of the partnership's assets and obligations and prepare a balance sheet with a view to the winding up.
+(2) The activity of the partnership may be continued to the extent that it is appropriate for the winding up.
+@@ 61 § 2-41
+(1) The assets of the partnership shall be converted into money unless all partners agree on division in kind.
+(2) When conversion into money may be demanded under the first paragraph, the individual partner may demand that the district court decide how this shall be done. The court's decision is made by an order which may be appealed.
+(3) The individual partner may demand that the obligations of the partnership be paid or secured by setting aside a sufficient amount to cover the obligations.
+(4) A silent partner may not exercise rights under the preceding paragraphs.
+(5) Between the partners, the provisions of §§ 2-33 and 2-34 apply correspondingly.
+(6) The rules above in this section may be derogated from by agreement.
+(7) When all partnership obligations have been paid or secured, shares of profit have been paid out and shares of loss have been paid in, the person in charge of the winding up shall present a written settlement to the partnership meeting for approval.
+(8) When the settlement has been approved, the person in charge of the winding up shall notify the Register of Business Enterprises that the partnership has been wound up. This does not apply to internal partnerships.
+@@ 62 § 2-42
+(1) In relation to a creditor who has not obtained payment, the partners have the same liability as before. § 2-5 applies correspondingly.
+(2) All claims become time-barred no later than 3 years from the time when the winding up of the partnership was registered in the Register of Business Enterprises.
+@@ 63 § 2-43
+# Liability for compensation
+(1) A partner, member of the partnership meeting, board member, general manager and member of a winding-up board is obliged to compensate for damage that he intentionally or negligently causes the partnership, the individual partner or others.
+(2) Liability for compensation under the first paragraph may be reduced to the extent that this is found reasonable having regard to the fault shown, the extent of the damage, financial capacity and the circumstances otherwise.
+@@ 64 § 3-1
+# The partnership capital and interests
+(1) A limited partnership shall have a fixed partnership capital, divided into one or more general partner interests and one or more limited partner interests.
+(2) At least two fifths of the partnership capital shall be restricted partnership capital which shall be paid in to the partnership and which the partners may not freely dispose of, cf. §§ 3-5 fourth paragraph cf. 3-18 second paragraph, 3-16, 3-17 first paragraph, 3-19 second paragraph cf. 3-25 second paragraph and 3-26 second paragraph.
+(3) The general partner shall contribute at least one tenth of the partnership capital, own at least one tenth of the net assets of the partnership at all times and have at least as large a share in profit and loss. If the partnership has several general partners, at least one of them must fulfil the conditions in the preceding sentence. A general partner interest may not belong to several persons jointly.
+(4) If a limited partner interest passes to the general partner, the interest shall be regarded as added to his general partner interest. This does not apply if he disposes of it, or if it is redeemed by the partnership or the partners of the partnership within one year.
+(5) A limited partnership may not acquire its own interests, nor may it by agreement acquire a charge on its own interests. A subsidiary may not acquire interests in the parent company or by agreement acquire a charge on such interests. An agreement contrary to these provisions is invalid. The provisions of the first to third sentences do not prevent interests from being acquired by gift, by the takeover of another business or by enforced recovery to cover the partnership's claim. An interest acquired in this way shall, if it is not cancelled by reduction of the partnership capital, be disposed of as soon as this can be done, and no later than within two years.
+@@ 65 § 3-2
+In addition to what follows from § 2-3, the partnership agreement shall contain provisions on:
+a. the partners' liability for partnership obligations
+b. the partnership capital and how large a part of it is restricted capital, cf. § 3-1 second paragraph
+c. the partners' contribution obligations
+d. payment of the partnership capital
+e. whether the general partner or general manager has the right to carry on other activity.
+@@ 66 § 3-3
+(1) The partnership agreement shall contain any provision that is made to the effect:
+a. that a partner shall have a right or duty to make contributions in assets other than money or on other special terms
+b. that the partnership shall take over such assets for consideration other than interests
+c. that the partnership shall cover the costs of the formation
+d. that anyone shall otherwise have special rights or advantages from the partnership.
+(2) The partnership agreement or a written supplement to it shall give an account of circumstances that may be of importance for the valuation of assets to be contributed or taken over, and for the assessment otherwise of provisions as mentioned in the first paragraph. The following shall be specifically stated:
+a. the name and residence of persons who are given benefits or obligations by the provision
+b. how large an interest or other consideration is to be given for assets to be contributed to or taken over by the partnership, and in outline the terms that shall otherwise apply to the contribution or takeover
+c. the costs presumed to be connected with the formation and which are to be covered by the partnership, with a specific statement of how much, if anything, is to be paid as remuneration to anyone for work in connection with the formation.
+(3) Assets as mentioned in the first paragraph letter a may not be contributed or taken over for a higher amount than that at which the assets are presumed to be capable of being entered in the balance sheet of the partnership. Performances that cannot be entered as assets in the balance sheet of the partnership may not be used as contributions or taken over by the partnership under the rules in this section. When a limited partnership is, pursuant to the partnership agreement, to take over assets other than money for consideration in interests or in another way, a statement from an auditor that the agreement is not contrary to the conditions in the preceding sentence shall be presented on registration in the Register of Business Enterprises.
+(4) If an existing enterprise is contributed or taken over, the partnership agreement shall either reproduce or refer to the annual accounts, the annual report and any auditor's report for the enterprise for the last two years, and information shall be given on the result of operations in the time thereafter. If reference is made to the documents, information shall be given on where they are kept available to the partners. If there are no annual accounts and annual report for the enterprise, information on the result of operations for the same period shall be given in the partnership agreement or in a written supplement.
+(5) Provisions which are not included in the partnership agreement or stated there as required under the rules in this section may not be invoked against the partnership or its partners.

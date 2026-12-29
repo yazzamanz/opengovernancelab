@@ -1,0 +1,288 @@
+@@ 0 heading
+EEA Agreement Annex II Chapter XIX no. 3b (Regulation (EC) No 765/2008) setting out the requirements for accreditation and market surveillance relating to the marketing of products.
+@@ 1 heading
+Chapter II. Accreditation
+@@ 2 heading
+Chapter III. Community framework for market surveillance and controls of products entering the Community market
+@@ 3 heading
+Section 2. Community framework for market surveillance
+@@ 4 heading
+Section 3. Controls of products entering the Community market
+@@ 5 heading
+Chapter IV. CE marking
+@@ 6 heading
+Chapter V. Community financing
+@@ 7 § 1
+# Enforcement of technical rules on goods from another EEA State
+EEA Agreement Annex II Chapter XIX no. 3u (Regulation (EU) 2019/515 on the mutual recognition of goods lawfully marketed in another Member State and repealing Regulation (EC) 764/2008) applies as law with the adaptations that follow from Annex II, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 8 § 2
+# Accreditation and market surveillance
+EEA Agreement Annex II Chapter XIX no. 3b (Regulation (EC) No 765/2008) setting out the requirements for accreditation and market surveillance relating to the marketing of products applies as law with the adaptations that follow from Annex II, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 9 § 3
+# Accreditation
+The national accreditation body in Norway is Norwegian Accreditation (Norsk akkreditering).
+Individual decisions on accreditation may be appealed to Norwegian Accreditation's appeals committee. The appeals committee may not make a decision in the case, but gives a recommendation to Norwegian Accreditation, which decides whether the appeal is to be upheld.
+The Ministry may issue regulations on the exercise of accreditation activities, on the processing of appeals and on payment for services performed by Norwegian Accreditation.
+@@ 10 § 4
+# Scope
+The Act does not apply to Svalbard.
+@@ 11 § 5
+# Authority to issue regulations
+The Ministry may issue regulations on the implementation of supplementary rules adopted pursuant to Regulation (EU) 2019/515 Article 11 no. 2.
+@@ 12 § 6
+# Commencement, etc.
+The Act enters into force immediately.
+@@ 13 § eøsvl2-a1
+# Purpose and scope
+1. This Regulation lays down rules on the organisation and operation of accreditation of conformity assessment bodies performing conformity assessment activities.
+2. This Regulation provides a framework for the market surveillance of products to ensure that those products fulfil requirements providing a high level of protection of public interests, such as health and safety in general, health and safety at the workplace, the protection of consumers, protection of the environment and security.
+3. This Regulation provides a framework for controls on products from third countries.
+4. This Regulation lays down the general principles of the CE marking.
+@@ 14 § eøsvl2-a2
+# Definitions
+For the purposes of this Regulation, the following definitions shall apply:
+1. "making available on the market" means any supply of a product for distribution, consumption or use on the Community market in the course of a commercial activity, whether in return for payment or free of charge,
+2. "placing on the market" means making a product available on the Community market for the first time,
+3. "manufacturer" means any natural or legal person who manufactures a product, or who has a product designed or manufactured, and who markets that product under his or her name or trademark,
+4. "authorised representative" means any natural or legal person established within the Community who has received a written mandate from a manufacturer to act on the latter's behalf in relation to specified tasks with regard to the latter's obligations under the applicable Community legislation,
+5. "importer" means any natural or legal person established within the Community who places a product from a third country on the market in the Community,
+6. "distributor" means any natural or legal person in the supply chain, other than the manufacturer or the importer, who makes a product available on the market,
+7. "economic operators" means the manufacturer, the authorised representative, the importer and the distributor,
+8. "technical specification" means a document that prescribes the technical requirements to be fulfilled by a product, process or service,
+9. "harmonised standard" means a standard adopted by one of the European standardisation bodies listed in Annex I to Directive 98/34/EC of the European Parliament and of the Council of 22 June 1998 laying down an information procedure for standards and technical regulations, on the basis of a request made by the Commission in accordance with Article 6 of that Directive,
+10. "accreditation" means an attestation by a national accreditation body that a conformity assessment body meets the requirements set by harmonised standards and, where relevant, any additional requirements, including those set out in relevant sectoral schemes, to carry out a specific conformity assessment activity,
+11. "national accreditation body" means the sole body in a Member State that performs accreditation with authority derived from the State,
+12. "conformity assessment" means a process for establishing whether specified requirements relating to a product, process, service, system, person or body have been fulfilled,
+13. "conformity assessment body" means a body that performs conformity assessment activities, including calibration, testing, certification and inspection,
+14. "recall" means any measure aimed at achieving the return of a product that has already been made available to the end user,
+15. "withdrawal" means any measure aimed at preventing a product in the supply chain from being made available on the market,
+16. "peer evaluation" means a process in which a national accreditation body is assessed by other national accreditation bodies in accordance with the requirements of this Regulation and, where relevant, additional sectoral technical specifications,
+17. "market surveillance" means the activities carried out and measures taken by public authorities to ensure that products comply with the requirements set out in the applicable Community harmonisation legislation and do not endanger health, safety or other aspects of the protection of public interests,
+18. "market surveillance authority" means an authority of a Member State responsible for carrying out market surveillance on the territory of that Member State,
+19. "release for free circulation" means the procedure laid down in Article 79 of Council Regulation (EEC) No 2913/92 of 12 October 1992 establishing the Community Customs Code,
+20. "CE marking" means a marking by which the manufacturer indicates that the product is in conformity with the applicable requirements set out in Community harmonisation legislation providing for such marking,
+21. "Community harmonisation legislation" means any Community legislation harmonising the conditions for the marketing of products.
+@@ 15 § eøsvl2-a3
+# Scope
+This chapter shall apply to accreditation, used on a compulsory or voluntary basis, relating to conformity assessment, whether that assessment is compulsory or not, and irrespective of the legal status of the body performing the accreditation.
+@@ 16 § eøsvl2-a4
+# General principles
+1. Each Member State shall appoint one national accreditation body.
+2. Where a Member State considers that it is not economically meaningful or sustainable to have a national accreditation body or to provide certain accreditation services, the Member State shall, as far as possible, have recourse to the national accreditation body of another Member State.
+3. A Member State shall inform the Commission and the other Member States where, in accordance with no. 2, it has recourse to the national accreditation body of another Member State.
+4. On the basis of the information referred to in no. 3 and in Article 12, the Commission shall draw up, update and publish a list of national accreditation bodies.
+5. Where accreditation is not performed directly by the public authorities themselves, a Member State shall entrust its national accreditation body with the performance of accreditation as a public authority activity and grant it formal recognition.
+6. The responsibilities and tasks of the national accreditation body shall be clearly distinguished from those of other national authorities.
+7. The national accreditation body shall operate on a not-for-profit basis.
+8. The national accreditation body shall not carry out activities or provide services that conformity assessment bodies offer, and shall not provide consultancy services, own shares in or otherwise have a financial interest or managerial responsibility in a conformity assessment body.
+9. Each Member State shall ensure that its national accreditation body has appropriate financial and human resources to perform its tasks satisfactorily, including to perform special tasks, such as activities for European and international accreditation cooperation and activities that are required to support public policy and that are not self-financing.
+10. The national accreditation body shall be a member of the body recognised under Article 14.
+11. National accreditation bodies shall establish and maintain appropriate structures to ensure the effective and balanced involvement of all interested parties, both within their organisations and within the body recognised under Article 14.
+@@ 17 § eøsvl2-a5
+# Accreditation
+1. A national accreditation body shall, when requested by a conformity assessment body, evaluate whether that conformity assessment body is competent to carry out a specific conformity assessment activity. Where this is the case, the national accreditation body shall issue an accreditation certificate.
+2. When a Member State decides not to use accreditation, it shall provide the Commission and the other Member States with all the documentary evidence necessary for verifying the competence of the conformity assessment bodies it selects for the implementation of the applicable Community harmonisation legislation.
+3. National accreditation bodies shall monitor the conformity assessment bodies to which they have issued an accreditation certificate.
+4. Where a national accreditation body ascertains that a conformity assessment body that has received an accreditation certificate is no longer competent to carry out a specific conformity assessment activity or has committed a serious breach of its obligations, the accreditation body shall take all appropriate measures within a reasonable time limit to restrict, suspend or withdraw the accreditation certificate.
+5. Member States shall establish procedures for dealing with appeals, including access to appeal in connection with accreditation decisions or the absence of accreditation decisions, where appropriate.
+@@ 18 § eøsvl2-a6
+# Principle of non-competition
+1. National accreditation bodies shall not compete with conformity assessment bodies.
+2. National accreditation bodies shall not compete with other national accreditation bodies.
+3. National accreditation bodies may operate across national borders, within the territory of another Member State, either at the request of a conformity assessment body in the circumstances set out in Article 7 no. 1, or, if they are asked to do so by a national accreditation body in accordance with Article 7 no. 3, in cooperation with the national accreditation body of that Member State.
+@@ 19 § eøsvl2-a7
+# Cross-border accreditation
+1. Where a conformity assessment body requests accreditation, it shall do so with the national accreditation body of the Member State in which it is established, or with the national accreditation body to which that Member State has had recourse in accordance with Article 4 no. 2. A conformity assessment body may, however, apply for accreditation to a national accreditation body other than those referred to in the first paragraph in the following situations:
+a. where the Member State in which the body is established has decided not to establish a national accreditation body and has not had recourse to a national accreditation body of another Member State in accordance with Article 4 no. 2,
+b. where the national accreditation bodies referred to in the first paragraph do not perform accreditation for the type of conformity assessment activities for which accreditation is sought,
+c. where the national accreditation bodies referred to in the first paragraph have not met the requirements of the peer evaluation under Article 10 for the type of conformity assessment activities for which accreditation is sought.
+2. Where a national accreditation body receives a request under no. 1 letter b) or c), it shall inform the national accreditation body of the Member State in which the requesting conformity assessment body is established. In such cases, the national accreditation body of the Member State in which the requesting conformity assessment body is established may participate as an observer.
+3. A national accreditation body may request another national accreditation body to carry out part of the assessment activity. In such a case, the accreditation certificate shall be issued by the requesting body.
+@@ 20 § eøsvl2-a8
+# Requirements for national accreditation bodies
+A national accreditation body shall fulfil the following requirements:
+1. It shall be organised in such a manner as to make it independent of the conformity assessment bodies it assesses and of commercial pressures, and to ensure that no conflicts of interest with conformity assessment bodies occur.
+2. It shall be organised and operated so that its activities are objective and impartial.
+3. It shall ensure that each decision relating to the attestation of competence is taken by competent persons other than those who carried out the assessment.
+4. It shall have adequate arrangements to ensure the confidential treatment of the information it receives.
+5. It shall identify the conformity assessment activities for which it is competent to perform accreditation and, where appropriate, refer to relevant Community legislation or national legislation and national standards.
+6. It shall set up the procedures necessary to ensure efficient management and appropriate internal control.
+7. It shall have a sufficient number of qualified personnel to be able to perform its tasks satisfactorily.
+8. It shall document the duties, responsibilities and authorities of the personnel who could affect the quality of the assessment and of the attestation of competence.
+9. It shall establish, implement and maintain procedures for monitoring the performance and competence of the personnel involved.
+10. It shall verify that conformity assessments are carried out in an appropriate manner, so that unnecessary burdens are not imposed on undertakings and due account is taken of the size of the undertakings, the sector in which they operate, their structure, the degree of complexity of the technology of the product in question and the mass or serial nature of the production process.
+11. It shall publish audited annual accounts prepared in accordance with generally accepted accounting principles.
+@@ 21 § eøsvl2-a9
+# Compliance with requirements
+1. Where a national accreditation body does not meet the requirements of this Regulation, or fails to fulfil its obligations under this Regulation, the Member State concerned shall take appropriate corrective action or ensure that such corrective action is taken, and inform the Commission thereof.
+2. Member States shall monitor their national accreditation bodies at regular intervals to ensure that they fulfil the requirements of Article 8 on a continuing basis.
+3. Member States shall take the utmost account of the results of the peer evaluation under Article 10 when carrying out the monitoring referred to in no. 2 of this Article.
+4. National accreditation bodies shall have in place the necessary procedures to deal with complaints against the conformity assessment bodies they have accredited.
+@@ 22 § eøsvl2-a10
+# Peer evaluation
+1. National accreditation bodies shall subject themselves to a peer evaluation organised by the body recognised under Article 14.
+2. Interested parties shall have the right to participate in the system set up for the supervision of peer evaluation, but not in individual peer evaluation procedures.
+3. Member States shall ensure that their national accreditation bodies regularly undergo peer evaluation as required by no. 1.
+4. The peer evaluation shall be carried out on the basis of sound and transparent evaluation criteria and procedures, in particular concerning structural requirements, requirements for human resources and processes, as well as confidentiality and complaints. Appropriate procedures shall be laid down for appeals against decisions taken as a result of the evaluation.
+5. The peer evaluation shall ascertain whether the national accreditation bodies meet the requirements of Article 8, taking into account the relevant harmonised standard referred to in Article 11.
+6. The body recognised under Article 14 shall publish the outcome of the peer evaluation and communicate it to all Member States and to the Commission.
+7. The Commission shall, in cooperation with the Member States, oversee the rules and the satisfactory functioning of the peer evaluation system.
+@@ 23 § eøsvl2-a11
+# Presumption of conformity for national accreditation bodies
+1. National accreditation bodies that demonstrate that they meet the criteria laid down in the relevant harmonised standard, the reference to which has been published in the Official Journal of the European Union, by having met the requirements of the peer evaluation under Article 10, shall be presumed to fulfil the requirements of Article 8.
+2. National authorities shall recognise the equivalence of the services delivered by those accreditation bodies that have met the requirements of the peer evaluation under Article 10, and thereby, on the basis of the presumption referred to in no. 1 of this Article, accept the accreditation certificates of those bodies and the attestations issued by the conformity assessment bodies accredited by them.
+@@ 24 § eøsvl2-a12
+# Duty to provide information
+1. Each national accreditation body shall inform the other national accreditation bodies of the conformity assessment activities for which it offers accreditation and of any changes to those activities.
+2. Each Member State shall inform the Commission and the body recognised under Article 14 of the identity of its national accreditation body and of all conformity assessment activities for which that body offers accreditation in support of Community harmonisation legislation, and of any changes.
+3. Each national accreditation body shall regularly publish information on the results of its peer evaluation, on the conformity assessment activities for which it offers accreditation and on any changes.
+@@ 25 § eøsvl2-a13
+# Requests to the body recognised under Article 14
+1. The Commission may, after consulting the Committee set up under Article 5 of Directive 98/34/EC, request the body recognised under Article 14 to contribute to the development, maintenance and implementation of accreditation in the Community.
+2. The Commission may also, following the procedure laid down in no. 1,
+a. request the body recognised under Article 14 to lay down evaluation criteria and procedures for peer evaluation and to develop sectoral accreditation schemes,
+b. accept any existing schemes that already cover evaluation criteria and procedures for peer evaluation.
+3. The Commission shall ensure that sectoral schemes identify the technical specifications necessary to achieve the level of competence required by Community harmonisation legislation in fields with specific requirements relating to technology, health and safety or environmental requirements or other aspects of the protection of public interests.
+@@ 26 § eøsvl2-a14
+# European accreditation infrastructure
+1. The Commission shall, after consulting the Member States, recognise a body that satisfies the requirements set out in Annex I to this Regulation.
+2. A body that is to be recognised pursuant to no. 1 shall conclude an agreement with the Commission. The agreement shall contain, among other things, a detailed description of the tasks of the body, funding provisions and provisions for the supervision of the body. Both the Commission and the body shall be able to terminate the agreement without giving any reason at the expiry of a reasonable period of notice to be laid down in the agreement.
+3. The Commission and the body shall make the agreement public.
+4. The Commission shall inform the Member States and national accreditation bodies of the recognition of a body pursuant to no. 1.
+5. The Commission may not recognise more than one body at a time.
+6. The first body recognised under this Regulation shall be the European cooperation for Accreditation, provided that it has concluded an agreement pursuant to no. 2.
+@@ 27 § eøsvl2-a15
+# Scope
+1. Articles 16–26 shall apply to products covered by Community harmonisation legislation.
+2. All provisions of Articles 16–26 shall apply in so far as there are no specific provisions with the same objective in Community harmonisation legislation.
+3. The application of this Regulation shall not prevent market surveillance authorities from taking specific measures as provided for in Directive 2001/95/EC.
+4. For the purposes of Articles 16-26, "product" means a substance, preparation or good produced through a manufacturing process, other than food, feed, living plants and animals, products of human origin and products of plants and animals relating directly to their future reproduction.
+5. Articles 27, 28 and 29 shall apply to all products covered by Community legislation in so far as other Community legislation does not contain specific provisions on the organisation of border controls.
+@@ 28 § eøsvl2-a16
+# General requirements
+1. Member States shall organise and carry out market surveillance as provided for in this chapter.
+2. Market surveillance shall ensure that products covered by Community harmonisation legislation which, when used in accordance with their intended purpose or under conditions that can be reasonably foreseen, and when properly installed and maintained, are liable to harm the health or safety of users, or which otherwise do not conform to the applicable requirements set out in Community harmonisation legislation, are withdrawn, prohibited or made available on the market only to a restricted extent, and that the public, the Commission and the other Member States are informed thereof.
+3. The national market surveillance infrastructures and programmes shall ensure that effective measures can be taken for any product category covered by Community harmonisation legislation.
+4. Market surveillance shall cover products assembled or manufactured for the manufacturer's own use where Community harmonisation legislation provides that its provisions shall apply to such products.
+@@ 29 § eøsvl2-a17
+# Duty to provide information
+1. Member States shall inform the Commission of their market surveillance authorities and their areas of responsibility. The Commission shall transmit that information to the other Member States.
+2. Member States shall ensure that the public is aware of the existence, areas of responsibility and identity of the national market authorities, and of how they can be contacted.
+@@ 30 § eøsvl2-a18
+# Obligations of the Member States as regards organisation
+1. Member States shall establish appropriate arrangements for communication and coordination between their market surveillance authorities.
+2. Member States shall establish adequate procedures in order to
+a. follow up complaints or reports on risks connected with products subject to Community harmonisation legislation,
+b. monitor accidents and harm to health that those products are suspected of having caused,
+c. verify that corrective action has been taken, and
+d. follow up scientific and technical knowledge concerning safety issues.
+3. Member States shall give the market surveillance authorities the powers, resources and knowledge required for them to be able to perform their tasks satisfactorily.
+4. Member States shall ensure that the market surveillance authorities exercise their powers in accordance with the principle of proportionality.
+5. Member States shall establish, implement and regularly update their market surveillance programmes. Member States shall draw up either a general market surveillance programme or sectoral programmes for sectors in which they conduct market surveillance, inform the other Member States and the Commission of those programmes and make them available to the public electronically and, where appropriate, by other means. The first such communication shall be made by 1 January 2010. Subsequent updates of the programmes shall be made public in the same manner. Member States may cooperate with all interested parties for this purpose.
+6. Member States shall regularly review and assess their surveillance activities. Such reviews and assessments shall be carried out at least every fourth year, and the results shall be communicated to the other Member States and the Commission and be made available to the public electronically and, where appropriate, by other means.
+@@ 31 § eøsvl2-a19
+# Market surveillance measures
+1. Market surveillance authorities shall perform, on an adequate scale, appropriate checks on the characteristics of products by means of documentary checks and, where appropriate, physical and laboratory checks on the basis of adequate samples. When doing so, they shall take account of established principles of risk assessment, complaints and other information. Market surveillance authorities may require economic operators to make available the documentation and information that the authorities consider necessary for them to be able to carry out their activities, and, where necessary and justified, to be given access to the premises of the economic operators and the right to take the necessary samples of the products. They may destroy or otherwise render inoperable products presenting a serious risk where they deem it necessary. Where economic operators present test reports or certificates attesting conformity that have been issued by an accredited conformity assessment body, market surveillance authorities shall take due account of such reports or certificates.
+2. Market surveillance authorities shall, within a reasonable time limit, take appropriate measures to alert users within their territories to hazards they have identified relating to a product, so that the risk of injury or other damage is reduced. They shall cooperate with economic operators on measures that can prevent or reduce risks caused by products that those economic operators have made available.
+3. Where the market surveillance authorities of one Member State decide to withdraw a product manufactured in another Member State, they shall inform the economic operator concerned at the address indicated on the product in question or in the documentation accompanying the product.
+4. Market surveillance authorities shall carry out their duties in an independent, impartial and objective manner.
+5. Market surveillance authorities shall observe confidentiality where this is necessary in order to protect trade secrets or personal data pursuant to national legislation, subject however to the requirement that information be made public under this Regulation to the extent necessary in order to protect the interests of users in the Community.
+@@ 32 § eøsvl2-a20
+# Products presenting a serious risk
+1. Member States shall ensure that products presenting a serious risk that requires rapid intervention, including a serious risk the effects of which are not immediate, are recalled or withdrawn from the market, or that making them available on the market is prohibited, and that the Commission is informed thereof without delay in accordance with Article 22.
+2. The decision as to whether a product presents a serious risk shall be based on an appropriate risk assessment that takes account of the nature of the hazard and the likelihood of its occurrence. The possibility of obtaining a higher level of safety or of procuring other products presenting a lesser risk shall not constitute sufficient grounds for considering that a product presents a serious risk.
+@@ 33 § eøsvl2-a21
+# Restrictive measures
+1. Member States shall ensure that any measure taken pursuant to the applicable Community harmonisation legislation with a view to prohibiting or restricting the availability of a product on the market, withdrawing it from the market or recalling it, is proportionate to its purpose, and that the grounds for the measure are stated precisely.
+2. Such measures shall be communicated immediately to the relevant economic operator, who shall at the same time be informed of the access to appeal available under the legislation of the Member State concerned and of the time limits applying to such appeal.
+3. Before a measure as referred to in no. 1 is taken, the economic operator concerned shall be given the opportunity to be heard within an appropriate period of at least ten days, unless such consultation is not possible because the measure is urgent in view of health or safety requirements or for other reasons relating to public interests covered by the applicable Community harmonisation legislation. If a measure has been taken without the economic operator having been heard, the economic operator shall be given the opportunity to be heard as soon as possible, and the measure taken shall be reviewed promptly thereafter.
+4. All measures referred to in no. 1 shall be promptly withdrawn or amended if the economic operator has demonstrated that effective action has been taken.
+@@ 34 § eøsvl2-a22
+# Exchange of information – Community Rapid Information System
+1. Where a Member State takes or intends to take measures in accordance with Article 20 and considers that the reasons for the measure or the effects of the measure go beyond the territory of that Member State, it shall immediately notify the Commission of such measures in accordance with no. 4 of this Article. The Member State shall also inform the Commission without delay of the modification or withdrawal of such measures.
+2. If a product presenting a serious risk has been made available on the market, Member States shall notify the Commission of any voluntary measures that an economic operator has taken and communicated.
+3. The information provided pursuant to nos. 1 and 2 shall include all available details, in particular those necessary for the identification of the product, the origin and the supply chain of the product, the related risk, the nature and duration of the national measures taken, and any voluntary measures taken by the economic operators.
+4. For the purposes of nos. 1, 2 and 3, the market surveillance and information exchange system provided for in Article 12 of Directive 2001/95/EC shall be used. Nos. 2, 3 and 4 of Article 12 of that Directive shall apply correspondingly.
+@@ 35 § eøsvl2-a23
+# General information system
+1. The Commission shall develop and maintain a general electronic system for the archiving and exchange of information on issues relating to market surveillance activities, programmes and related information on non-compliance with Community harmonisation legislation. The system shall appropriately reflect the notifications and information provided under Article 22.
+2. For the purposes of no. 1, Member States shall submit to the Commission information that they have at their disposal and that they have not already provided under Article 22, on products presenting a risk, in particular on the identification of risks, results of testing carried out, provisional restrictive measures, contacts with the economic operators concerned and the justification for measures having been taken or not taken.
+3. Without prejudice to Article 19 no. 5 or to national legislation on confidentiality, confidential treatment of the information content shall be ensured. The protection of confidentiality shall not prevent the dissemination to market surveillance authorities of information that is important for ensuring effective market surveillance.
+@@ 36 § eøsvl2-a24
+# Principles of cooperation between the Member States and the Commission
+1. Member States shall ensure efficient cooperation and exchange of information between their own market surveillance authorities and the market surveillance authorities of the other Member States, and between their own authorities and the Commission and the relevant Community agencies, regarding their market surveillance programmes and all issues relating to products presenting risks.
+2. For the purposes of no. 1, the market surveillance authorities of one Member State shall, on an adequate scale, assist market surveillance authorities of other Member States by supplying them with information or documentation, by carrying out appropriate investigations or taking any other appropriate measures and by participating in investigations initiated in other Member States.
+3. The Commission shall collect and organise such information on national market surveillance measures as will enable it to fulfil its obligations.
+4. Any information provided by an economic operator under Article 21 no. 3 or otherwise shall be included when the reporting Member State notifies other Member States and the Commission of its findings and measures. Any subsequent information shall be clearly identified as relating to the information already provided.
+@@ 37 § eøsvl2-a25
+# Sharing of resources
+1. The Commission or the Member States concerned may take market surveillance initiatives designed to share resources and expertise between the competent authorities of the Member States. Such initiatives shall be coordinated by the Commission.
+2. For the purposes of no. 1, the Commission shall, in cooperation with the Member States,
+a. develop and organise training programmes and exchanges of national officials,
+b. develop, organise and set up programmes for the exchange of experience, information and best practice, programmes and actions for common projects, information campaigns, joint visit programmes and the sharing of resources.
+3. Member States shall ensure that their competent authorities participate fully in the activities referred to in no. 2, where appropriate.
+@@ 38 § eøsvl2-a26
+# Cooperation with the competent authorities of third countries
+1. Market surveillance authorities may cooperate with the competent authorities of third countries with a view to exchanging information and technical assistance, promoting and facilitating access to European systems and promoting activities relating to conformity assessment, market surveillance and accreditation. The Commission shall, in cooperation with the Member States, develop appropriate programmes for this purpose.
+2. Cooperation with the competent authorities of third countries may take the form, among other things, of activities as referred to in Article 25 no. 2. Member States shall ensure that their competent authorities participate fully in those activities.
+@@ 39 § eøsvl2-a27
+# Controls of products entering the Community market
+1. The authorities of the Member States responsible for the control of products entering the Community market shall have the powers and resources necessary for them to be able to perform their tasks satisfactorily. They shall carry out, on an adequate scale, appropriate checks on the characteristics of products in accordance with the principles set out in Article 19 no. 1, before those products are released for free circulation.
+2. Where in a Member State more than one authority is responsible for market surveillance or external border controls, those authorities shall cooperate with each other by exchanging information necessary for them to be able to perform their tasks, and otherwise as needed.
+3. The authorities responsible for external border controls shall suspend release of a product for free circulation on the Community market if, in the course of the checks referred to in no. 1, they find the following:
+a. The product displays characteristics that give cause to believe that the product, when properly installed, maintained and used, presents a serious risk to health, safety, the environment or other public interests as referred to in Article 1.
+b. The product is not accompanied by the written or electronic documentation required by the applicable Community harmonisation legislation, or is not marked in accordance with such legislation.
+c. The CE marking has been affixed to the product in a false or misleading manner.
+The authorities responsible for external border controls shall immediately notify the market surveillance authorities of any such suspension of release.
+4. In the case of perishable products, the authorities responsible for external border controls shall, as far as possible, ensure that any requirements they may impose with regard to the storage of products or the parking of transport vehicles are compatible with the preservation of the products.
+5. For the purposes of this section, Article 24 shall apply to authorities responsible for external border controls, without prejudice to the application of provisions of Community law providing for more specific systems of cooperation between those authorities.
+@@ 40 § eøsvl2-a28
+# Release of products
+1. A product the release of which has been suspended by the authorities responsible for external border controls pursuant to Article 27 shall be released if, within three working days of the suspension of release, those authorities have not been notified of any measures taken by the market surveillance authorities, and provided that all other requirements and formalities pertaining to such release have been fulfilled.
+2. Where the market surveillance authorities find that the product in question does not present a serious risk to health and safety or cannot be regarded as being in breach of Community harmonisation legislation, the product shall be released, provided that all other requirements and formalities pertaining to such release have been fulfilled.
+@@ 41 § eøsvl2-a29
+# National measures
+1. Where the responsible market surveillance authorities find that a product presents a serious risk, they shall take measures to prohibit the placing of the product on the market and require the authorities responsible for external border controls to endorse the invoice accompanying the product, and all other relevant accompanying documents or, where data processing is carried out electronically, the data-processing system itself, as follows:
+"Dangerous product – release for free circulation not authorised – Regulation (EC) No 765/2008".
+2. Where the market surveillance authorities find that a product does not comply with Community harmonisation legislation, they shall take appropriate measures, which may, if necessary, include a prohibition on the product being placed on the market. Where placing a product on the market is prohibited pursuant to the first paragraph, the market surveillance authorities shall require the authorities responsible for external border controls not to release the product for free circulation and to endorse the invoice accompanying the product, and all other relevant accompanying documents or, where data processing is carried out electronically, the data-processing system itself, as follows:
+"Product not in conformity with applicable requirements – release for free circulation not authorised – Regulation (EC) No 765/2008".
+3. Where the product in question is subsequently declared for a customs procedure other than release for free circulation, and provided that the market surveillance authorities do not object, the endorsements referred to in nos. 1 and 2 shall, under the same conditions, be entered on the documents used in connection with that procedure.
+4. The authorities of the Member States may destroy or otherwise render inoperable products presenting a serious risk where they deem it necessary and proportionate.
+5. Market surveillance authorities shall provide authorities responsible for external border controls with information on product categories that have been found to present a serious risk or not to comply with applicable requirements pursuant to nos. 1 and 2.
+@@ 42 § eøsvl2-a30
+# General principles of the CE marking
+1. The CE marking shall be affixed only by the manufacturer or the manufacturer's authorised representative.
+2. The CE marking as shown in Annex II shall be affixed to products only where Community harmonisation legislation lays down specific provisions requiring the product to bear the CE marking, and shall not be affixed to any other product.
+3. By affixing the CE marking or having it affixed, the manufacturer indicates that he or she takes responsibility for the conformity of the product with all applicable requirements set out in the applicable Community harmonisation legislation providing for its affixing.
+4. The CE marking shall be the only marking that attests the conformity of the product with the applicable requirements set out in the applicable Community harmonisation legislation providing for its affixing.
+5. The affixing to a product of markings, signs or inscriptions that may mislead third parties regarding the meaning or graphic form of the CE marking is prohibited. Any other marking may be affixed to the product, provided that it does not make the CE marking less visible or legible or alter its meaning.
+6. Without prejudice to Article 41, Member States shall ensure the correct implementation of the provisions on the CE marking and take appropriate action in the event of improper use of the marking. Member States shall also provide for penalties for infringements, which may include criminal sanctions for serious infringements. Those penalties shall be proportionate to the seriousness of the infringement and effectively deter improper use.
+@@ 43 § eøsvl2-a31
+# Bodies pursuing an aim of general European interest
+The body recognised under Article 14 shall be regarded as a body pursuing an aim of general European interest under Article 162 of Commission Regulation (EC, Euratom) No 2342/2002 of 23 December 2002 laying down detailed rules for the implementation of Council Regulation (EC, Euratom) No 1605/2002.
+@@ 44 § eøsvl2-a32
+# Activities eligible for Community financing
+1. The Community may finance the following activities in connection with the application of this Regulation:
+a. the production and revision of sectoral accreditation schemes referred to in Article 13 no. 3,
+b. the activities of the secretariat of the body recognised under Article 14, such as the coordination of accreditation activities, technical work linked to the operation of the peer evaluation system, the provision of information to interested parties and the participation of the body in international organisations in the field of accreditation,
+c. the drawing up and updating of contributions to guidelines in the fields of accreditation, notification to the Commission of conformity assessment bodies, conformity assessment and market surveillance,
+d. comparative activities linked to the operation of safeguard clauses,
+e. the making available to the Commission of technical expertise in order to assist it in its implementation of administrative cooperation on market surveillance, including the financing of administrative cooperation groups, market surveillance decisions and cases concerning safeguard clauses,
+f. the performance of preparatory or ancillary work in connection with the implementation of conformity assessment, metrology, accreditation and market surveillance linked to the implementation of Community legislation, such as studies, programmes, evaluations, guidelines, comparative analyses, mutual joint visits, research work, the development and maintenance of databases, training activities, laboratory work, proficiency testing, inter-laboratory tests and conformity assessment work, as well as European market surveillance campaigns and similar activities,
+g. activities within the framework of programmes of technical assistance, cooperation with third countries and the promotion and enhancement of European conformity assessment, market surveillance and accreditation principles and systems among interested parties in the Community and at international level.
+2. The activities referred to in no. 1 letter a) shall be eligible for Community financing only if the Committee set up by Article 5 of Directive 98/34/EC has been consulted on the requests to be submitted to the body recognised under Article 14 of this Regulation.
+@@ 45 § eøsvl2-a33
+# Bodies eligible for Community financing
+Community financing may be granted to the body recognised under Article 14 for the implementation of activities as listed in Article 32.
+However, Community financing may also be granted to other bodies for activities as set out in Article 32, with the exception of the activities referred to in no. 1 letters a) and b) of that Article.
+@@ 46 § eøsvl2-a34
+# Financing
+The appropriations for the activities referred to in this Regulation shall be determined each year by the budgetary authority within the financial framework in force.
+@@ 47 § eøsvl2-a35
+# Financing arrangements
+1. Community financing shall be provided
+a. without a call for proposals, to the body recognised under Article 14, to carry out the activities referred to in Article 32 no. 1 letters a)–g) for which grants may be awarded in accordance with the Financial Regulation,
+b. in the form of grants after a call for proposals, or by public procurement, to other bodies to carry out the activities referred to in Article 32 no. 1 letters c)–g).
+2. The activities of the secretariat of the body recognised under Article 14 and referred to in Article 32 no. 1 letter b) may be financed on the basis of operating grants. In the event of renewal, the operating grant shall not be decreased automatically.
+3. Grant agreements may authorise flat-rate contributions to cover the beneficiary's general overheads up to a maximum of 10 % of the total direct eligible costs of actions, except in cases where the beneficiary's indirect costs are covered by an operating grant financed from the Community budget.
+4. The common objectives for the cooperation and the administrative and financial conditions for the grants awarded to the body recognised under Article 14 may be defined in a framework partnership agreement signed by the Commission and that body, in accordance with the Financial Regulation and Regulation (EC, Euratom) No 2342/2002. The European Parliament and the Council shall be informed of the conclusion of any such agreements.

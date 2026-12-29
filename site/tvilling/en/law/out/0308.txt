@@ -1,0 +1,327 @@
+@@ 0 heading
+Commencement, repeal of earlier Act, transitional provisions and amendments to other Acts
+@@ 1 heading
+Regulation (EU) 2017/2394 of the European Parliament and of the Council
+@@ 2 heading
+Regulation (EU) 2017/2394 of the European Parliament and of the Council of 12 December 2017 on cooperation between national authorities responsible for the enforcement of consumer protection laws and repealing Regulation (EC) No 2006/2004
+@@ 3 heading
+Chapter I Introductory provisions
+@@ 4 heading
+Chapter II Competent authorities and their powers
+@@ 5 heading
+Chapter III Mutual assistance mechanism
+@@ 6 heading
+Chapter IV Coordinated investigation and enforcement mechanisms for widespread infringements and for widespread infringements with a Union dimension
+@@ 7 heading
+Chapter V Union-wide activities
+@@ 8 heading
+Chapter VI Common arrangements
+@@ 9 heading
+Chapter VII Final provisions
+@@ 10 heading
+Commercial practices towards consumers
+@@ 11 heading
+Particular forms of marketing, etc.
+@@ 12 heading
+Special provisions on the protection of children
+@@ 13 heading
+Control of contract terms, etc.
+@@ 14 heading
+Protection of the interests of traders
+@@ 15 heading
+Enforcement
+@@ 16 heading
+Cross-border enforcement, etc.
+@@ 17 heading
+Penalties and civil sanctions
+@@ 18 § 1
+# What the Act applies to
+Unless otherwise provided, the Act applies to the control of marketing, commercial practices and contract terms in consumer relationships and sets requirements for good business practice between traders.
+@@ 19 § 2
+# Good marketing practice, etc.
+Marketing must not conflict with good marketing practice. In the assessment, weight is given to whether the marketing offends against general views on ethics and morals, or whether offensive means are used.
+Advertisers and those who create advertising shall ensure that the advertising does not conflict with the equal worth of the sexes, and that it does not exploit the body of one sex or give the impression of an offensive or derogatory view of women or men. Advertisers and those who create advertising shall further ensure that advertising in which the shape, size or skin of a body has been altered by retouching or other manipulation shall be labelled. The Ministry issues, by regulations, further provisions on how the advertising shall be labelled and on exemptions from the duty to label.
+In assessing whether the first or second paragraph has been contravened, weight is given to whether the marketing, because of its design, format, extent or other means, appears particularly intrusive.
+@@ 20 § 3
+# Documentation of marketing
+Claims in marketing about factual matters, including about the characteristics or effect of products, shall be capable of being documented. The documentation shall be in the advertiser's possession when the marketing takes place.
+@@ 21 § 4
+# Geographical scope of the Act
+The Act applies to acts and terms that are directed at consumers or traders in this country, with the limitations that follow from other legislation.
+With the exception of chapter 6, the Act also applies to acts and terms that have effect abroad, when they are also unlawful under the legislation of the country where they have effect.
+The King may by regulations decide whether and to what extent the Act shall apply to Svalbard and Jan Mayen.
+@@ 22 § 5
+# Definitions
+In this Act, the following terms mean:
+a. consumer: a natural person who is not acting primarily as part of business activity,
+b. trader: a natural or legal person who carries on business activity, and anyone acting in the name of or on behalf of that person,
+c. product: goods, services, immovable property, rights and obligations,
+d. commercial practice: any act, omission, conduct or representation, commercial communication, including advertising and marketing, on the part of a trader, that is directly connected with promoting the sale of, selling or supplying a product to consumers,
+e. guarantee: any obligation that the trader has undertaken towards the consumer in connection with the sale of goods, services or other products that gives the consumer rights in addition to the rights the consumer otherwise has.
+@@ 23 § 6
+# Unfair commercial practices
+Unfair commercial practices are prohibited.
+A commercial practice is unfair if it conflicts with good business practice towards consumers and is likely to materially alter the economic behaviour of consumers so that they make decisions they would not otherwise have made.
+If a commercial practice is directed at a particular group of consumers, or if only a clearly identifiable group of consumers is particularly vulnerable because of mental or physical infirmity, age or credulity and the trader ought to have understood this, the unfairness of the practice is assessed from the perspective of the group of consumers in question. The protection of vulnerable groups does not affect common and legitimate practice where exaggerated claims are made that are not intended to be taken literally.
+A commercial practice is always unfair if it is misleading under § 7 or § 8, or aggressive under § 9.
+The Ministry lays down by regulations the forms of commercial practice that shall in all circumstances be considered unfair.
+@@ 24 § 7
+# Misleading actions
+A commercial practice is misleading if it contains incorrect information and is thereby untruthful or is in some other way likely to mislead consumers with regard to one or more of the following elements:
+a. the existence or nature of the product,
+b. the main characteristics of the product, for example its availability, benefits or risks, the execution, quantity, composition, specifications, accessories or origin of the product, how or when the product is produced or provided, delivery, use or fitness for a purpose, results that can be expected from use, tests or checks carried out on the product, or after-sales service and complaint handling,
+c. the extent of the trader's obligations, motives for the commercial practice and the nature of the sales process, any statement or symbol in connection with direct or indirect sponsorship or approval of the trader or the product,
+d. the price of the product or how the price is calculated, or the existence of a price advantage,
+e. the need for service, parts, replacement or repairs,
+f. the nature, attributes and rights of the trader or the trader's agent,
+g. the rights of consumers, including the right to replacement or repayment, or risks to which consumers may be exposed,
+h. the trader's obligation to follow codes of conduct in the sector.
+A commercial practice is also misleading if:
+a. the marketing of a product, including comparative advertising, causes confusion with a competitor's product or trade mark, trade name or other distinguishing marks
+b. goods are marketed as identical to goods marketed in other EU/EEA states, when the composition or characteristics of these goods differ significantly from each other, unless this is justified by legitimate and objective factors.
+The practice is nevertheless considered misleading only if it is likely to influence consumers to make an economic decision that they would not otherwise have made.
+@@ 25 § 8
+# Misleading omissions
+A commercial practice is misleading if, in its specific context and on an overall assessment, it omits or hides material information that consumers, given the context, need in order to be able to make an informed economic decision, or presents the information in an unclear, unintelligible, ambiguous or unsuitable manner. A commercial practice is also misleading if it is not clearly stated that the commercial practice has a commercial purpose and this is not already clearly apparent from the context. In assessing whether information has been omitted, account shall be taken of limitations of space or time in the medium used to communicate the commercial practice, and of any measures taken by the trader to make the information available to consumers by other means.
+The practice is nevertheless considered misleading only if it is likely to influence consumers to make an economic decision that they would not otherwise have made.
+In the case of an invitation to purchase, the following information is regarded as material if it is not already apparent from the context:
+a. information on the main characteristics of the product, to an extent relevant to the medium and the product
+b. information on the geographical address and identity of the trader and on the relevant geographical address and identity of the trader on whose behalf the trader is acting
+c. information on terms of payment, delivery and performance, if these depart from the requirements of good business practice towards consumers
+d. for products and transactions covered by a right of withdrawal or a right of cancellation, information that such a right exists
+e. information on the price inclusive of taxes or, if the nature of the product means that the price cannot reasonably be calculated in advance, how the price is calculated. Where relevant, all additional costs relating to freight, delivery or postage shall be stated. If the costs cannot reasonably be calculated in advance, it shall be stated that such additional costs may be incurred
+f. for products offered on online marketplaces, whether or not the third party offering the products is a trader, on the basis of the third party's declaration to the provider of the online marketplace.
+Invitation to purchase means a commercial communication that indicates the characteristics and price of the product in a manner appropriate to the commercial communication used and thereby enables consumers to make a purchase.
+If consumers are given the possibility, in an online interface, to search for products offered by different traders or consumers, general information on the main parameters determining the ranking of the products presented to the consumer as a result of the search is considered material. The same applies to information on the relative importance of these parameters compared with other parameters. The information shall be made available in a specific section of the online interface that is directly and easily accessible from the page where the search results are presented. The first to third sentences do not apply to providers of online search engines as defined in Article 2 no. 6 of the Regulation on fair business practices on platforms (EU) 2019/1150.
+When a trader gives consumers access to consumer reviews of products, information on whether and how the trader ensures that the published reviews originate from consumers who have actually used or purchased the products is considered material.
+@@ 26 § 9
+# Aggressive commercial practices
+A commercial practice is aggressive if, in its specific context and on an overall assessment, by harassment, coercion, including the use of physical force, or undue influence, it is likely to significantly limit consumers' choices or conduct in connection with a product. Undue influence means exploiting a position of power in relation to consumers in order to exert pressure, even when physical force is not threatened or used, in a way that significantly reduces the ability of consumers to make an informed decision.
+In assessing whether a commercial practice is aggressive, account shall be taken of
+a. timing, place, nature and duration,
+b. the use of threatening or improper language or conduct,
+c. the trader's exploitation of a specific misfortune or circumstance that is so serious that it may impair the consumer's judgement, of which the trader is aware, to influence the consumer's decision in connection with the product,
+d. onerous or disproportionate obstacles that do not follow from the contract, which the trader imposes when consumers wish to exercise rights under the contract, including the right to terminate a contract or switch to another product or another trader,
+e. any threat of actions that are unlawful.
+The practice is nevertheless considered aggressive only if it is likely to influence consumers to make an economic decision that they would not otherwise have made.
+@@ 27 § 10
+# Price marking and duty to provide information, etc.
+Anyone who in business activity sells goods, services or other products to consumers shall, as far as is practically possible, provide information on the prices so that they can easily be seen by the customers.
+The Ministry may by regulations issue further rules on the implementation of the duty under the first paragraph.
+In order to make it easier for customers to assess the prices and quality of goods and services, the Ministry may by regulations order traders to implement measures beyond what follows from the requirement in the first paragraph. Such regulations on information measures may, among other things,
+a. require marking, notices or other information on price, terms of business, quality and other characteristics,
+b. impose requirements on sorting and provisions on measures and weight and information on price per unit (unit price) for goods offered for sale,
+c. impose requirements to state the previous price where the price of goods is marketed as reduced.
+@@ 28 § 10a
+# Information on complaints bodies, etc.
+Traders shall in a clear and comprehensible manner give consumers information on complaints bodies that can consider a case between the parties and that have been notified pursuant to the Approval Act § 25. The information shall refer to the complaints bodies' websites on the Internet. The information shall as a minimum be given in the general terms of contract, where such terms exist, and on the trader's website on the Internet, where there is one. The information shall be easily accessible on the website.
+Traders shall inform the consumer in accordance with the first paragraph when a case arises between the parties and it is clear that the parties themselves will not reach an amicable settlement. The information shall be given in writing or on another durable medium. Durable medium means any device that enables consumers to store information in such a way that the information is accessible in unchanged form in the future.
+@@ 29 § 11
+# Demands for payment for goods, services or other products without agreement, etc.
+In business activity it is prohibited
+a. to demand payment for goods, services or other products without agreement,
+b. to supply goods, services or other products with a demand for payment without agreement.
+In the case of supply in contravention of the first paragraph letter b, the recipient is not obliged to pay, unless otherwise provided by law.
+In business activity it is prohibited to refer consumers who are to contact the trader in connection with a contract that has been entered into to a telephone number that charges the consumer a higher cost than the basic rate.
+Before a contract is entered into, the trader shall obtain the consumer's express consent to any payment beyond the consideration for the main product. If such consent has not been obtained, but has been assumed through the use of default options that the consumer must deselect to avoid additional payment, the consumer has the right to have the additional payment refunded.
+The Ministry may by regulations issue further provisions on requirements for documentation and the retention of documentation for contracts entered into.
+@@ 30 § 12
+# Prohibition of telephone marketing in breach of an opt-out
+In business activity it is prohibited to direct telephone marketing at consumers who have opted out of such marketing in the Central Marketing Exclusion Register.
+In business activity it is prohibited to direct telephone marketing at natural persons who have opted out of such marketing directly with the trader.
+It is nevertheless permitted to direct telephone marketing at natural persons who have opted out under the first or second paragraph, if the natural person has made an express request to a particular trader to receive such marketing from the trader. The request may be withdrawn at any time.
+It is also permitted to direct telephone marketing at consumers who have opted out of such marketing in the Central Marketing Exclusion Register if there is an existing customer or donor relationship and where the trader has received the consumer's contact information in connection with a sale or fundraising. Such marketing may only concern the trader's own products corresponding to those on which the customer or donor relationship is based.
+For voluntary organisations, an existing donor relationship shall also be considered to exist if the donor, after the first contribution, has consented to or asked to be contacted on a later occasion, or the donor has made sporadic contributions within a three-year period.
+@@ 31 § 13
+# Prohibition of marketing by addressed mail in breach of an opt-out
+In business activity it is prohibited to direct marketing by addressed mail at consumers who have opted out of such marketing in the Central Marketing Exclusion Register.
+In business activity it is prohibited to direct marketing by addressed mail at natural persons who have opted out of such marketing directly with the trader.
+It is nevertheless permitted to direct marketing by addressed mail at natural persons who have opted out under the first or second paragraph, if the natural person has made an express request to a trader to receive such marketing from the trader. The request may be withdrawn at any time.
+It is also permitted to direct marketing by addressed mail at consumers who have opted out of such marketing in the Central Marketing Exclusion Register if there is an existing customer or donor relationship where the trader has received the consumer's contact information in connection with a sale or fundraising. Such marketing may only concern the trader's own products corresponding to those on which the customer or donor relationship is based.
+@@ 32 § 13a
+# Common rules on opting out of telephone marketing and marketing by addressed mail
+The Central Marketing Exclusion Register shall make it possible for consumers to choose to opt out only of marketing from others than voluntary organisations.
+Traders shall update their address register against the Central Marketing Exclusion Register before making contact for the first time and before making contact in the month in which marketing is carried out.
+Traders shall ensure that natural persons are able, simply and free of charge, to opt out of marketing directly with the trader.
+The Ministry may by regulations issue further rules on the Central Marketing Exclusion Register and on opting out directly with the trader.
+@@ 33 § 14
+# Prohibition of telephone marketing at certain times and of calling from a withheld telephone number, etc.
+In business activity it is prohibited to direct telephone marketing at consumers on Saturdays, public holidays or days that are by law equated with public holidays, and on working days before 09.00 and after 21.00.
+In business activity it is prohibited to direct telephone marketing at consumers from a withheld telephone number and from a telephone number that is not registered and searchable in the directory enquiry services.
+@@ 34 § 15
+# Limitations on the use of certain methods of communication
+In business activity it is prohibited, without the recipient's prior consent, to direct marketing communications at natural persons by electronic methods of communication that permit individual communication, such as electronic mail, fax or automated calling systems (voice machines).
+The requirement of prior consent under the first paragraph nevertheless does not apply to marketing where the natural person is contacted orally by telephone.
+Nor does the requirement of prior consent under the first paragraph apply to marketing by electronic mail in existing customer relationships where the contracting trader has received the customer's electronic address in connection with a sale. The marketing may only concern the trader's own goods, services or other products corresponding to those on which the customer relationship is based. When the electronic address is collected, and on each subsequent marketing communication if any, the customer shall be given the opportunity, simply and free of charge, to opt out of such communications.
+In this provision, electronic mail means any communication in the form of text, speech, sound or image that is sent via an electronic communications network and that can be stored in the network or in the recipient's terminal equipment until the recipient retrieves it. This includes text and multimedia messages to mobile telephones.
+The provisions of the E-Commerce Act, including § 9 on electronic marketing, apply in addition to this provision.
+@@ 35 § 16
+# Duty to provide information in unsolicited telephone marketing and marketing by addressed mail
+In unsolicited telephone marketing or marketing by addressed mail, the trader shall state who has provided the personal data on which the communication is based. Where relevant, the trader shall provide information on the right to opt out in the Central Marketing Exclusion Register and directly with the trader.
+In unsolicited telephone marketing to consumers, the trader shall immediately introduce himself or herself and state that the communication is made for marketing purposes. If the communication is made on behalf of another, this shall be stated.
+@@ 36 § 16a
+# Special provisions on activities of voluntary organisations that are not carried on as business
+Where the activities of voluntary organisations are not regulated by the ordinary rules of the Act, the following applies:
+a. Natural persons may opt out of fundraising by voluntary organisations through telephone marketing and marketing by addressed mail. The rules on telephone marketing and marketing by addressed mail in § 12, § 13, § 13 a second to fourth paragraphs, § 14 and § 16 apply correspondingly to fundraising by voluntary organisations.
+b. Voluntary organisations are prohibited from sending natural persons a request for financial support that is likely to be perceived as a demand for payment.
+The Ministry may by regulations issue further rules on the design of requests to give financial support.
+@@ 37 § 17
+# Delivery of unaddressed advertising and free newspapers
+In business activity it is prohibited to deliver, or to engage an intermediary to deliver, unaddressed advertising or free newspapers to consumers who have clearly indicated that they object to this. An intermediary is nevertheless not liable for the delivery if the intermediary has been informed, and has reason to assume, that what is delivered is not advertising or a free newspaper.
+Inserts in newspapers and other printed matter that are covered by editorial responsibility are not considered to be unaddressed advertising or a free newspaper under this provision.
+@@ 38 § 17a
+# Limitations on unsolicited doorstep selling, etc.
+In business activity, marketing communications by home visits (doorstep selling) shall not be directed at consumers who have clearly indicated that they object to this.
+In business activity, unsolicited doorstep selling to consumers shall not take place in the period from 21.00 to 09.00. Nor shall such doorstep selling in business activity take place on Saturdays, public holidays or days that are by law equated with public holidays. The second sentence does not apply to the business activity of voluntary organisations.
+In unsolicited doorstep selling, the trader shall immediately introduce himself or herself and state that the communication is made for marketing purposes. Where relevant, the trader shall also provide information on the right to object to doorstep selling under the first paragraph and the right to opt out of doorstep selling directly with the trader.
+For contracts entered into through unsolicited doorstep selling where the contract sum exceeds NOK 1,500, the trader may not demand payment until at the earliest 14 days after the service or the goods have been delivered.
+@@ 39 § 18
+# Additional benefits in marketing to consumers
+Traders who in marketing offer consumers an additional benefit or a possibility of obtaining such a benefit, for example in the form of discounts, gifts, or participation in competitions or games, shall ensure that the conditions for making use of the offer are clear and easily accessible to consumers.
+@@ 40 § 19
+# General provision
+When a commercial practice is directed at children, or may otherwise be seen or heard by children, particular care shall be shown with regard to children's impressionability, lack of experience and natural credulity.
+In assessing whether a commercial practice conflicts with provisions in or pursuant to this Act, account shall be taken of age, development and other factors that make children especially vulnerable.
+@@ 41 § 20
+# Unfair commercial practices towards children
+In assessing whether a commercial practice is unfair under § 6, weight shall be given to whether the commercial practice is specifically directed at children. Even if the commercial practice is not specifically directed at children, weight shall be given to whether, because of its nature or the product, it is likely to influence children, and whether the trader can be expected to foresee the particular vulnerability of children to the practice.
+It is prohibited to include in advertising direct exhortations to children to buy advertised products or to persuade their parents or other adults to buy the advertised products for them.
+@@ 42 § 21
+# Special provisions on good marketing practice towards children
+When marketing towards children is assessed under § 2, weight shall be given, among other things, to whether the marketing
+a. encourages breaches of the law, dangerous conduct or breaches of ordinary safety standards,
+b. plays on social insecurity, bad conscience or poor self-confidence or contributes to body image pressure,
+c. uses frightening means or is likely to create fear or anxiety, or
+d. uses aggressive means such as violence, sexuality or intoxicants.
+@@ 43 § 22
+# Unfair contract terms
+In business activity, unfair contract terms shall not be used, or be intended to be used, towards consumers. The same applies to terms towards associations that are not acting primarily as part of business activity, provided that the contract is to serve the personal purposes of the members.
+In the assessment of fairness, weight shall be given to the consideration of balance between the rights and duties of the parties and to the consideration of clarity in contractual relationships.
+The first and second paragraphs do not apply to the content of price terms or of pay and working conditions in the service of others. The King may issue further rules providing that the first and second paragraphs shall also not apply to other special contractual relationships.
+@@ 44 § 23
+# Requirements for guarantee terms in consumer relationships
+If a guarantee is given, the following shall be stated in a clear and easily understandable manner in the guarantee terms:
+a. the content of the guarantee, including any limitations and special conditions,
+b. that the consumer's rights under relevant and further specified legislation come in addition to the guarantee, and that these rights are not affected by the guarantee,
+c. what is necessary in order to make use of the guarantee, including the duration and geographical scope of the guarantee and the name and address of the guarantor,
+d. the longest time limit for giving notice of defects under relevant and further specified legislation, if it is longer than the guarantee period,
+e. that notice of defects may in any event be given in respect of the product as a whole under relevant and further specified legislation, if the guarantee is limited, for example in that the guarantee applies only to a part of the product or only parts of the repair costs are covered by the guarantee.
+Where the marketing prior to the conclusion of the contract is directed at Norwegian consumers, the guarantee terms shall be drawn up in Norwegian.
+The guarantee terms shall be handed over to the consumer on a durable medium no later than on delivery of the product.
+@@ 45 § 24
+# Delimitation in relation to the Competition Act
+The Competition Act § 10 does not apply to the use of contract terms that have been negotiated in cooperation with the Consumer Authority.
+@@ 46 § 25
+# Good business practice
+In business activity, no act must be performed that conflicts with good business practice among traders.
+@@ 47 § 26
+# Misleading business methods
+In business activity it is prohibited to use an incorrect representation, or a representation that is misleading for some other reason, that is likely to influence the demand for or supply of goods, services or other products. In this chapter, representation means any form of communication or statement in speech, in writing or in any other way, thus also including designations, pictures, demonstrations, the shape, size or get-up of packaging and the like.
+The Ministry may by regulations issue further provisions on comparative advertising.
+@@ 48 § 27
+# Insufficient guidance, etc.
+In business activity it is prohibited to use a representation that is likely to influence the demand for or supply of goods, services or other products, when the representation does not give proper or sufficient guidance or brings in irrelevant matters, and must therefore be considered unfair.
+@@ 49 § 28
+# Presentation of marketing
+Marketing shall be designed and presented so that it clearly appears as marketing.
+@@ 50 § 30
+# Imitation of another's product
+In business activity it is prohibited to use imitated distinguishing marks, products, catalogues, advertising materials or other creations in such a way and under such circumstances that it must be considered an unfair exploitation of another's efforts or results and entails a risk of confusion.
+@@ 51 § 31
+# Incorrect geographical designations for wine and spirits
+In business activity it is prohibited to use geographical designations of wine or spirits for wine and spirits that do not have the geographical origin that the designation indicates. This applies even if the actual origin is also stated, or the geographical designation is translated or accompanied by expressions such as «kind», «type», «imitation» or the like.
+@@ 52 § 32
+# The authorities and their independence, etc.
+The Consumer Authority and the Market Council shall monitor traders' commercial practices and contract terms in accordance with chapter 7.
+The Consumer Authority and the Market Council are professionally independent administrative bodies that are administratively subordinate to the Ministry. The King and the Ministry may not direct the exercise of authority by the Consumer Authority or the Market Council in individual cases or their general interpretation of the law. The Ministry does not consider rulings made by the Consumer Authority or the Market Council. The Ministry nevertheless considers appeals against rulings other than decisions which the Market Council makes at first instance and which may be appealed under the Public Administration Act. The Ministry also considers appeals against refusals of requests for access under the Freedom of Information Act.
+If a business activity that falls under this Act also falls under regulatory or control provisions in other Acts, the King may issue further rules on the mutual delimitation of the areas of responsibility of the various authorities and on the cooperation between them.
+@@ 53 § 33
+# Organisation of the authorities
+The Consumer Authority is headed by a director. The director is appointed by the King for a fixed term of six years, with the possibility of reappointment once.
+The Market Council shall have a chair, a deputy chair and as many members as are necessary to perform the tasks of the Market Council.
+The chair and deputy chair of the Market Council shall meet the requirements for judges in the Courts of Justice Act § 53 first paragraph and § 54 second paragraph. The chair, the deputy chair and the other members are appointed by the King for four years.
+@@ 54 § 34
+# Duty to provide information and on-site inspection, etc.
+Everyone has a duty to give the Consumer Authority and the Market Council the information these authorities require in order to be able to perform their tasks under the Act, including information that is necessary to assess whether a commercial practice is unfair. The information may be required to be given in writing or orally, within a set time limit. On the same conditions as mentioned in the first and second sentences, all types of information and carriers of such information may be required to be handed over.
+The Consumer Authority and the Market Council may examine all premises, land, installations and equipment, including means of transport, that the trader uses in its business activity. Representatives or employees of the trader have a duty to provide necessary guidance and assistance in the conduct of the inspection. The Consumer Authority and the Market Council may request assistance from the police to carry out the inspection.
+The Consumer Authority and the Market Council may themselves seize documents and objects, and take copies, that they find necessary in order to perform their tasks under the Act. The seizure may be maintained only for as long as and to the extent that it is necessary.
+The duty of confidentiality that follows from statute, order or agreement does not prevent the duty to provide information, or the right to conduct on-site inspection and seizure, under this section. This nevertheless does not apply to information, documents, objects or other things covered by the duty of confidentiality as mentioned in the Criminal Procedure Act §§ 117 to 120, with the exception of § 118 first paragraph first sentence. When there is suspicion of contravention of provisions that the Consumer Authority supervises under § 35 first paragraph, and special considerations make it necessary, a provider of access to an electronic communications network or service may be ordered to give information on the number of marketing communications by electronic methods of communication, contractually unlisted telephone numbers or other subscription information, as well as electronic communication addresses, even if the information is covered by the Criminal Procedure Act § 118 first paragraph second sentence.
+The Consumer Authority may purchase goods and services, if necessary under a concealed identity, in order to uncover breaches of provisions that the Consumer Authority supervises under § 35 first paragraph, and in order to obtain evidence for use in the Consumer Authority's processing of cases. The Consumer Authority may wholly or partly demand repayment of the purchase price or demand that a claim for payment be waived, to the extent that this does not lead to a disproportionate disadvantage for the trader.
+@@ 55 § 35
+# Tasks of the Consumer Authority
+The Consumer Authority supervises compliance with the provisions of this Act chapters 1 to 5, and the provisions issued pursuant to this Act. The Consumer Authority shall further conduct such supervision as it is charged with under other legislation.
+The Consumer Authority conducts supervision on the basis of the interests of consumers. Supervision under § 2 second paragraph first sentence is nevertheless conducted on the basis of the interest of gender equality, with particular emphasis on how women are portrayed. Supervision under § 10 with regulations is conducted on the basis of the consideration that consumers shall be able to find their way in the market and easily compare prices.
+@@ 56 § 36
+# The Consumer Authority's processing of cases and power to make decisions
+The Consumer Authority shall, on its own initiative or following an approach from others, seek to influence traders to comply with the provisions that the Consumer Authority shall supervise under § 35, including by conducting negotiations with the traders or their organisations.
+If the Consumer Authority finds that a trader is acting in contravention of the provisions mentioned in § 35, the Consumer Authority may obtain written confirmation that the unlawful situation shall cease, or make a decision. The Consumer Authority may also obtain written confirmation that a trader shall offer remedial measures to affected consumers.
+@@ 57 § 37
+# Tasks of the Market Council, etc.
+The Market Council considers appeals against the decisions of the Consumer Authority, other rulings that may be appealed under the Public Administration Act and rulings under the second paragraph. The Market Council also considers appeals against rulings made by bodies other than the Consumer Authority, when this follows from other legislation.
+The Consumer Authority's rulings that terms or commercial practices are lawful, or that a case shall not be prioritised, may be brought before the Market Council by traders or consumers who are affected by the act or the term, or by an association of traders, consumers or wage earners.
+The decisions of the Market Council may not be appealed.
+@@ 58 § 38
+# Regulations
+The Ministry may by regulations issue further provisions on the organisation, tasks and processing of cases of the Consumer Authority and the Market Council.
+@@ 59 § 39
+# Decisions of the Consumer Authority and the Market Council
+The Consumer Authority and the Market Council may, if they find that intervention is warranted by considerations mentioned in § 35 second paragraph, make individual decisions on:
+a. prohibitions or mandatory orders under § 40
+b. coercive fines under § 41
+c. administrative fines under § 42.
+A decision under letters a and b applies for five years unless otherwise stated in the decision. The decision may apply for a maximum of ten years. The decision may be renewed.
+The Consumer Authority may make decisions under the first paragraph letter a with temporary effect if there are reasonable grounds to assume that there is a breach of provisions that the Consumer Authority supervises under § 35, and there is a risk of serious harm to the interests of consumers. A decision with temporary effect shall apply for a specified period that may not exceed three weeks from the time it takes effect. The decision may be renewed if the conditions in the first sentence are met.
+Decisions under the first and second paragraphs may also be directed at accessories. This nevertheless does not apply to decisions against advertising in contravention of the Broadcasting Act § 3-1 first paragraph and regulations issued pursuant to the Broadcasting Act § 3-1 third paragraph. § 48 fifth paragraph applies correspondingly.
+Legal proceedings concerning the decisions of the Market Council or the Consumer Authority must be brought within six months from when the party received notification of the decision. The time limit is calculated under the rules in the Courts of Justice Act §§ 148 and 149. Reinstatement may be granted for failure to meet the time limit under the rules in the Dispute Act §§ 16-12 to 16-14.
+@@ 60 § 40
+# Decisions on prohibitions and mandatory orders
+Prohibitions may be imposed and mandatory orders issued to ensure compliance with provisions as mentioned in § 35 first paragraph. The use or intended use of terms as mentioned in § 22 may be prohibited.
+@@ 61 § 41
+# Decisions on coercive fines
+To ensure compliance with decisions under § 40 or confirmations under § 36 second paragraph, a coercive fine shall be set which must be paid if the decision or the confirmation is not complied with. The setting of a coercive fine may be omitted if special reasons so warrant.
+The coercive fine may be set as a continuous fine or as a lump sum. In setting the coercive fine, weight shall be given to the consideration that it shall not be profitable to contravene the decision.
+To ensure that orders under § 34 first paragraph are complied with, a coercive fine may be set which shall be paid if the order is not complied with. The second paragraph first sentence applies correspondingly.
+A final decision on payment of a coercive fine is grounds for enforcement of an execution lien.
+The Ministry may by regulations lay down further rules on the imposition of coercive fines.
+@@ 62 § 42
+# Decisions on administrative fines
+In the event of intentional or negligent contravention of § 2 second paragraph second sentence, § 6, § 10, § 11, § 12, § 13, § 13 a, § 14 first paragraph, § 15, § 16, § 16 a first paragraph letter a, § 17, § 17 a, § 18, § 20 second paragraph, § 21 cf. § 2 or § 22 or of regulations issued pursuant to § 6 fifth paragraph or § 10, that is considered material or has occurred repeatedly, an administrative fine may be imposed on the person responsible. Where the trader, or someone acting on behalf of the trader, intentionally or negligently breaches the duty to assist in on-site inspection under § 34 second paragraph, an administrative fine may be imposed on the trader.
+The Ministry may by regulations issue further rules on the determination of the amount of administrative fines.
+@@ 63 § 43
+# Orders to remove digital online content, etc.
+If a contravention of provisions that the Consumer Authority supervises under § 35 first paragraph entails a risk of serious harm to the interests of consumers, and there are no other effective means of stopping the contravention, the court may, on petition from the Consumer Authority, order
+a. a hosting service provider or an owner of an online interface to remove content on the interface or insert a clear warning that consumers see when they access the online interface,
+b. an Internet service provider to restrict access to an online interface,
+c. a hosting service provider to remove, disable or restrict access to an online interface,
+d. a registry for top-level domains or a domain registrar to delete, suspend or re-register a fully qualified domain name to the Consumer Authority.
+In assessing whether an order shall be given, account shall be taken, among other things, of freedom of information and expression, the interests of consumers, the interests of the defendant and the possibilities for less intrusive measures.
+@@ 64 § 43a
+# Interim injunction for orders under § 43
+The court makes orders under § 43 as an interim injunction under the rules in the Dispute Act chapters 32 and 34, with the adaptations that follow from § 43 b and § 43 c. The person who contravenes the legislation under § 43 first paragraph and the person who is to carry out the order under § 43 first paragraph letters a to d have the status of defendants.
+A petition for an interim injunction is submitted in writing to Oslo District Court. The petition must state all the parties. The petition shall give an account of the grounds on which it is based. Documents that are invoked and that are in the claimant's possession shall accompany the petition.
+@@ 65 § 43b
+# The court's ruling, etc.
+If the person who contravenes the legislation under § 43 first paragraph is unknown or has an unknown address, an order deciding on an interim injunction under § 43 a first paragraph may be made without the person who contravenes the legislation being summoned to an oral hearing. Communications from the court to the person who contravenes the legislation under § 43 first paragraph may in that case be omitted. In cases as mentioned in the first sentence, the person who contravenes the legislation under § 43 first paragraph may demand a subsequent oral hearing under the Dispute Act § 32-8.
+If an appeal case has not been decided when the person who contravenes the legislation under § 43 first paragraph demands a subsequent oral hearing under the Dispute Act § 32-8, the hearing of the appeal case shall be stayed. The appeal case, and rulings in the appeal case that concern the merits of the case, lapse if the court makes a new ruling on the merits following a subsequent oral hearing. The court's ruling made on the basis of a subsequent oral hearing may be appealed.
+@@ 66 § 43c
+# Relationship to the rules of the Dispute Act
+The person who is to carry out the order under § 43 first paragraph letters a to d may be held liable for the claimant's legal costs under the Dispute Act chapter 20 only in an appeal case where this party has appealed. Legal costs may nevertheless be imposed under the Dispute Act § 20-4 letter c.
+The Dispute Act § 32-9 does not apply to the person who is to carry out the order under § 43 first paragraph letters a to d.
+The Dispute Act § 34-6 first paragraph letter c does not apply where the claimant has succeeded in the claim.
+@@ 67 § 44
+# Scope
+The provisions of this chapter apply to acts performed in business activity that conflict with provisions that under the EEA Agreement protect the collective interests of consumers as they are implemented in Norwegian law.
+§§ 45 and 46 apply to acts that conflict with provisions implementing the EEA legislation included in Annex 1 to Directive 2009/22/EC of the European Parliament and of the Council on injunctions for the protection of consumers' interests. The provisions apply only to acts performed in business activity in Norway that have effect in another EEA state or that are performed in business activity in another EEA state and have effect in Norway.
+§ 47 applies to acts that conflict with provisions implementing the EEA legislation included in the Annex to Regulation (EU) 2017/2394 of the European Parliament and of the Council on cooperation between national authorities responsible for the enforcement of consumer protection laws and repealing Regulation (EC) No 2006/2004. The provision applies only if the breach of the law affects consumers who are resident in a member state other than the one where the breach of the law originates or has taken place, where the trader is established or where the evidence is located.
+The Ministry lays down by regulations which provisions at any given time protect the collective interests of consumers under the second and third paragraphs.
+@@ 68 § 45
+# Right to bring cases before the Consumer Authority and the Market Council
+Foreign authorities and organisations that are included in the list of approved institutions which, under the provisions of the EEA Agreement, is published by the European Commission in the Official Journal of the European Communities and in the EEA Supplement thereto, may bring a case before the Consumer Authority and the Market Council with a view to having a prohibition imposed on an act as mentioned in § 44 second paragraph.
+@@ 69 § 46
+# Approval of authorities and organisations
+The Ministry approves Norwegian authorities and organisations that may act as a party to a case in other EEA states with a view to having a prohibition imposed on an act as mentioned in § 44 second paragraph. The Ministry notifies the Standing Committee of the EFTA States of the names and purposes of the designated authorities and organisations, with a view to inclusion in the list mentioned in § 45.
+The Ministry may by regulations lay down further rules on approval under the first paragraph.
+@@ 70 § 47
+# Incorporation of the Regulation on cooperation between national authorities responsible for the enforcement of consumer protection laws
+EEA Agreement Annex XIX no. 7f (Regulation (EU) 2017/2394 of the European Parliament and of the Council on cooperation between national authorities responsible for the enforcement of consumer protection laws and repealing Regulation (EC) No 2006/2004 (Regulation on consumer protection cooperation)) applies as law with the adaptations that follow from the Annex itself, Protocol 1 to the Agreement and the Agreement otherwise.
+The Ministry may by regulations appoint authorities that enforce the provisions of the Regulation, a single liaison office and external alert bodies.

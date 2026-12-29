@@ -1,0 +1,272 @@
+@@ 0 § 1
+# Purpose of the Act
+The purpose of the Act is to prevent social housing challenges and to contribute to ensuring that people who are disadvantaged in the housing market receive assistance in obtaining and keeping a suitable home.
+@@ 1 § 2
+# Scope
+The Act applies to everyone staying in the Realm, with the exception of
+a. persons who are not lawfully staying in the Realm
+b. persons who have applied for protection and who have been or may be given state accommodation
+c. persons who are not Norwegian nationals and who have no connection to the Realm, unless otherwise provided by an agreement under international law.
+@@ 2 § 3
+# Responsible municipality
+The municipality's responsibility for providing individually adapted assistance under § 6 applies to everyone staying in the municipality.
+For a person staying in an institution or in housing with round-the-clock care services, individually adapted assistance shall nevertheless be provided by the municipality that was the municipality of stay prior to the admission.
+A person who is resident in a municipality that receives an integration grant for the person concerned has a right to assistance in that municipality. If a person as mentioned in the first sentence moves to another municipality, the person concerned has a right to assistance there, provided that the move has been agreed between the two municipalities.
+@@ 3 § 4
+# Disadvantaged people in the housing market
+In this Act, disadvantaged people in the housing market means persons who are unable to safeguard their own interests in the housing market and who therefore need assistance in obtaining or keeping a suitable home.
+@@ 4 § 5
+# Responsibility for organisation and planning
+In its work in the field of social housing, the municipality shall ensure cooperation across sectors and coordination of its services. Otherwise, the municipality shall cooperate with other public actors that can contribute to the work for disadvantaged people in the housing market.
+The municipality shall have an overview of the need for both ordinary and adapted housing for disadvantaged people in the housing market. The overview shall form part of the basis for the work on the municipality's planning strategy under the Planning and Building Act § 10-1. A discussion of the municipality's social housing work should be included in the strategy. In its work on the municipal master plan under the Planning and Building Act chapter 11, the municipality shall lay down overall goals and strategies for the social housing work. The goals and strategies shall be suited to meeting the challenges the municipality faces, on the basis of the overview mentioned in the first sentence.
+@@ 5 § 6
+# Duty to provide individually adapted assistance to disadvantaged people in the housing market
+The municipality shall provide individually adapted assistance to disadvantaged people in the housing market.
+The municipality assesses what assistance is to be provided. The nature and extent of the assistance shall be adapted to the needs of the individual.
+The assistance may, among other things, consist of giving advice and guidance on finances, coping with living in a home, state and municipal services or other matters of significance to the housing situation. The municipality may also provide practical assistance, such as help in applying for support, loan and grant schemes or for housing at the municipality's disposal, assistance in a specific purchase or rental process or assistance in preventing eviction.
+The duty to provide individually adapted assistance also includes assistance in obtaining housing with special adaptation and with assistance and protective measures for those who need it because of age, disabilities or for other reasons.
+@@ 6 § 7
+# Case processing and appeals
+When someone, by application or in another way, asks for assistance from the municipality, the municipality shall decide whether the person is disadvantaged in the housing market. A determination to grant or refuse assistance is an individual decision.
+If the municipality makes a decision on individually adapted assistance under § 6, the main content of the assistance shall be stated in the decision.
+The municipality shall as far as possible cooperate with the person who is to receive the assistance, and take that person's wishes into account.
+In appeals against individual decisions, the county governor is the appeals body.
+@@ 7 § 8
+# Processing of personal data
+The municipality and the county governor may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, when this is necessary to perform tasks under this Act.
+Information collected may, when necessary, be used in connection with the preparation of statistics and analyses, but only if the purpose cannot be achieved by using anonymised information.
+The Ministry may issue regulations on the processing of personal data, including on the purpose of the processing, responsibility for the processing, whom personal data may be processed about, which personal data may be processed, the right to further processing, disclosure, and measures to ensure lawful and fair processing.
+@@ 8 § 9
+# Obtaining information. Access to information from the National Population Register and the tax authorities
+Information shall as far as possible be obtained in cooperation with the person asking for assistance or in such a way that he or she is aware that it is being obtained.
+When it is necessary to perform tasks under this Act, the municipality may demand information from other public bodies. If the information requested is subject to a duty of confidentiality, the question of whether it can be given without hindrance from the duty of confidentiality shall be decided under the provisions on the duty of confidentiality that apply to the body giving the information.
+Organisations and private parties that perform tasks for the state, a county authority or a municipality are regarded as equivalent to public bodies.
+The municipality may, without hindrance from the duty of confidentiality, obtain information from the National Population Register that is necessary to perform tasks under this Act. The same applies to information from the tax authorities that is necessary to perform tasks under this Act.
+The Ministry may issue regulations, including on what information the municipality may obtain, which bodies information may be obtained from, and what information may be obtained from the tax authorities under the fourth paragraph second sentence.
+@@ 9 § 10
+# Transitional provision
+The requirements for a planning strategy and municipal master plan under § 5 second paragraph shall be met no later than four years after the Act enters into force.
+@@ 10 § 12
+# Amendments to other Acts
+With effect from the entry into force of the Act, the following amendments are made to other Acts: – – –
+@@ 11 § 1
+# Scope
+The Act applies when goods are imported into the customs territory as defined in the Movement of Goods Act § 1-2 second paragraph, or are brought to an artificial island, a fixed or floating installation or any other structure on the Norwegian continental shelf or in the Norwegian economic zone to the extent that these areas are adjacent to the customs territory.
+The Act also applies when actors established in Norway import goods into other customs territories in the EEA, with the exception of the customs territory of Liechtenstein, or bring goods to an artificial island, a fixed or floating installation or any other structure in economic zones or continental shelves that are adjacent to other customs territories in the EEA.
+@@ 12 § 2
+# Carbon price adjustment mechanism (CBAM)
+Regulation (EU) 2023/956 establishing a carbon border adjustment mechanism (the CBAM Regulation), as incorporated in the EEA Agreement Annex xx no. 21azu, applies as law. The Regulation applies with the adaptations that follow from Annex xx, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from Regulation (EU) 2025/2083.
+The King may issue regulations to implement underlying legal acts that are adopted by the European Commission pursuant to the CBAM Regulation and incorporated in the EEA Agreement.
+The King may issue regulations on provisions that it is necessary to adopt in order to supplement the CBAM Regulation and legal acts adopted pursuant to it, cf. the second paragraph.
+@@ 13 § 3
+# Competent authority
+The King decides who is the competent authority under the Act.
+@@ 14 § 4
+# Supervision
+The competent authority may supervise compliance with the provisions laid down in or pursuant to the Act. The customs authorities may carry out supervision in accordance with the provisions laid down pursuant to the Act when CBAM goods are brought to the Norwegian continental shelf or the Norwegian economic zone.
+The competent authority shall have free access to buildings, means of transport, warehouses, installations or areas where goods covered by this Act are or may be located, or which are used in the business activities of actors that import or store such goods.
+The competent authority may demand to have presented to it, and to examine, documents and other material that may be of significance to its tasks under this Act.
+The competent authority may examine, take samples of and inspect goods that are, or may be, regulated in or pursuant to this Act.
+@@ 15 § 5
+# Duty to provide information and police certificate
+When it is necessary in order to check whether the conditions in the CBAM Regulation Article 17 no. 2 are complied with, the competent authority shall order the applicant or the authorised CBAM declarant to provide information and to present a limited exhaustive police certificate under the Police Databases Act § 41 no. 1. The King may issue regulations on which criminal offences are to be noted on the police certificate, and on the processing of the certificate.
+The competent authority may order the tax authorities and the customs authorities to provide information when this is necessary to assess whether the conditions in the CBAM Regulation Article 17 no. 2 letter a are complied with. The competent authority may issue a corresponding order to the collection authority when this is necessary to assess whether the conditions in Article 17 no. 2 letter b are complied with.
+The competent authority may order importers of CBAM goods, their representatives and their contracting parties and contractual assistants to provide information that is necessary to perform tasks that follow from the CBAM Regulation Article 19 nos. 2 and 5 and Article 25a.
+Information provided under this provision shall be provided without hindrance from any statutory duty of confidentiality. The competent authority may decide in what form the information shall be provided.
+@@ 16 § 6
+# Coercive fine
+The competent authority may make an individual decision on a coercive fine payable to the state to ensure that responsible actors carry out and fulfil their duties under the Act or in regulations or individual decisions issued pursuant to the Act.
+A coercive fine may be set when a contravention of the Act, or of regulations or an individual decision issued pursuant to the Act, has been discovered.
+A coercive fine is imposed on the party responsible for the contravention. If the contravention has been committed on behalf of an undertaking, the coercive fine shall normally be imposed on the undertaking as such.
+@@ 17 § 7
+# Administrative fine
+The competent authority shall, regardless of fault, impose an administrative fine on the responsible party, including undertakings, under the rules in the CBAM Regulation Article 26, cf. § 2 first paragraph.
+The right to impose an administrative fine under the CBAM Regulation Article 26 no. 1 becomes time-barred five years after the contravention has ceased. The right to impose an administrative fine under the CBAM Regulation Article 26 no. 2 and no. 2a becomes time-barred two years after the contravention has ceased. The time limit is interrupted if the competent authority gives advance notice of or makes an individual decision on an administrative fine.
+@@ 18 § 8
+# Collection
+Claims determined pursuant to §§ 6 and 7 shall be collected by the collection authority. Late payment interest accrues from the due date of the claims until payment is made. Interest shall be calculated at the rate set pursuant to the Act of 17 December 1976 no. 100 on interest on late payment etc. § 3 first paragraph first sentence.
+@@ 19 heading
+Chapter 1 Purpose of the Act
+@@ 20 heading
+Chapter 2 Acquisitions of waterfalls requiring a concession
+@@ 21 heading
+Chapter 3 Duration and scope of the concession
+@@ 22 heading
+Chapter 4 Requirements for case processing etc.
+@@ 23 heading
+Chapter 5 Conditions and mitigating measures
+@@ 24 heading
+Chapter 6 Changes in ownership and rights
+@@ 25 § 1
+# Purpose
+The country's hydropower resources belong to the general public and shall be managed for its benefit. This shall be ensured through public ownership at state, county and municipal level.
+@@ 26 § 2
+# Requirement for a concession
+Without permission from the King (concession), no one other than the state may with full legal effect acquire ownership of waterfalls (falls or rapids) which, if regulated, are assumed to be capable of yielding more than 4,000 natural horsepower, either alone or in conjunction with other waterfalls that the acquirer owns or uses, when the falls can expediently be developed together. The acquisition of rights other than ownership over waterfalls as mentioned in the first sentence may only take place pursuant to this Act.
+If the acquisition concerns waterfalls which, if regulated, are assumed to be capable of yielding more than 20,000 natural horsepower, or if there are considerable conflicting interests, the matter shall be submitted to the Storting before a concession is granted, unless the Ministry finds this unnecessary.
+The concession gives the right to utilise the waterfall as a source of power.
+@@ 27 § 3
+# Exceptions from the requirement for a concession or from conditions for a concession
+A concession is not necessary for the acquisition of waterfalls on the division of matrimonial community property or by inheritance, redemption under allodial right or transfer when the acquirer (the heir) has a better allodial right than the transferor (the deceased), is the latter's spouse, or is related to him by blood or marriage in the direct ascending or descending line or in the first or second collateral line. If a concession has previously been granted for the acquisition of the waterfall, the concession conditions also apply to the new acquirer.
+When special considerations exist, the Ministry may make an individual decision on exemption from the requirement for a concession and from the right of pre-emption.
+If the waterfall acquired is not to be utilised for power production, the King may grant permission for the acquisition without the ownership requirement in § 5 being met and without conditions being set under chapter 5.
+If the concession holder later applies for development, the King shall lay down conditions under this Act. If development is begun without conditions having been laid down, § 14 third and fourth paragraphs and § 17 apply.
+@@ 28 § 4
+# Transfer of waterfalls for which a concession has been granted
+Entities as mentioned in § 5 may be granted a concession for the onward transfer of a waterfall for which a concession has previously been granted. The conditions in the original concession apply to the acquirer. Conditions may also be set under chapter 5.
+@@ 29 § 5
+# Requirement for public ownership
+Undertakings organised under the State Enterprises Act, and Norwegian municipalities and county authorities, may be granted a concession to acquire ownership of waterfalls on the detailed conditions laid down by the King. A concession may also be granted to a specific company, undertaking or partnership or a specific association that is directly or indirectly owned by a state enterprise or by one or more municipalities or county authorities in such a way that the state enterprise, the municipality or the county authority, alone or together, directly or indirectly holds at least two thirds of the capital and the votes, and the organisation is such that there is clearly genuine public ownership.
+@@ 30 § 6
+# The state's right of pre-emption
+If a concession is required under § 2 to acquire ownership of a waterfall, the state has a right of pre-emption, unless the acquisition takes place through a forced sale.
+If other real property, rights or movable property are transferred at the same time and the state wishes to exercise its right of pre-emption, the applicant for the concession may demand that the state also take over the rest, in whole or in part. The demand must be made in connection with the concession application. Even if such a demand is not made, the state has the right to extend the right of pre-emption to plots of land and rights that are transferred together with the waterfall, if these are necessary to develop or regulate the watercourse or to build a power station. Whether this is the case is decided, failing an amicable agreement, by judicial assessment.
+The state's right to assert a right of pre-emption to a waterfall arises when an application for a concession is received by the Ministry. A decision to exercise the state's right of pre-emption shall be made as soon as possible, and no later than within one year. If the right of pre-emption is not asserted, the Ministry shall immediately notify the county authority where the fall is located.
+If the right of pre-emption is asserted, the state takes over the buyer's rights and obligations. The part of the consideration that does not consist of money or the provision of a farm life annuity (føderåd), or that is conditional on a circumstance outside the state's control, shall nevertheless be valued at a sum of money. Failing agreement, the value is determined by judicial assessment. If the buyer is a company, and part of the consideration is to be provided in the form of shares or interests in the company, the state may nevertheless provide this part of the consideration by paying the value of the shares or interests at par. If a conditional performance cannot be valued in money, which in cases of dispute is also decided by judicial assessment, the performance lapses without consideration.
+If the conditions of sale reserve a right for the seller to repurchase or to withdraw from the sale on conditions whose fulfilment is not under the state's control, such a right of repurchase or withdrawal may not be asserted against the state.
+If the state exercises its right of pre-emption, it shall pay compensation to the applicant for the concession of 2 per cent of the first 50,000 kroner of the purchase price and 1 per cent of the amount in excess. In addition, the state shall pay compensation for expenses incurred.
+If it is stated in the concession application that the transfer is wholly or partly a gift, and the application states a sum that is assumed to correspond to the value of the property, this sum is used as the basis for the right of pre-emption, unless the Ministry finds that it has been set too high. In that case the Ministry may decide that the purchase price shall be determined by judicial assessment.
+If a joint purchase price has been set for a waterfall and other real property, rights or movable property that are disposed of together, it shall also be determined by judicial assessment how large a part of the joint purchase price corresponds to the waterfall and, where relevant, also how large a part corresponds to the rest that the state is to take over under the second paragraph.
+If the seller is in possession of the property when the right of pre-emption is asserted, the seller has a duty to deliver the property to the state in the condition that the contracting party was entitled to demand. If the state is caused a loss because the requirements in the first sentence are not met, the state may claim compensation for the loss.
+If the seller's contracting party has taken possession of the property without having been granted a concession, the contracting party has a duty to deliver it to the state in undiminished condition. Otherwise, the state may demand from the contracting party a deduction from the purchase price, which is determined by judicial assessment and shall correspond to the reduction in value. The costs of the assessment are deducted from the purchase price. If the acquirer has encumbered the property so that the total amount of the encumbrances exceeds the purchase price, where relevant with a deduction under the second sentence, the excess part of the encumbrances is not binding on the state.
+@@ 31 § 7
+# The county authority's right of pre-emption
+If the state does not exercise the right of pre-emption under § 6, the county authority where the waterfall is located has the right to assert a right of pre-emption.
+If the acquisition concerns waterfalls in several counties, the county authorities may assert the right of pre-emption jointly. If they do not agree, and the waterfalls located in each of the counties cannot expediently be developed independently of the others, the county authorities that, based on public and economic considerations, are assumed to have the greatest interest in the sale shall have the right of pre-emption. Disputes under the second sentence are decided with final effect by the King. The King may impose on the county authority that is given the right to assert the right of pre-emption a duty to supply power to the others, and lay down detailed rules on what quantities of power are to be supplied and on the conditions for the supply.
+The county authorities' right to assert a right of pre-emption arises as soon as it is clear that the state will not assert its right of pre-emption.
+The right of pre-emption lapses if a decision to assert it has not been made within 3 months after the county authority has received notification under § 6 third paragraph third sentence that the state's right of pre-emption will not be exercised.
+The county authority's decision to assert the right of pre-emption must be approved by the King. Notice of the decision shall be sent immediately to the Ministry, the applicant for the concession and the seller. If the county authority has not at the same time provided information on development plans, power needs etc., the Ministry shall set a time limit for presenting such information.
+Section 6 second paragraph and § 6 fourth to ninth paragraphs apply correspondingly. If a judicial assessment has already been held under § 6 second paragraph and § 6 fourth to eighth paragraphs, the assessment is binding on the county authority.
+The county authority may not agree to waive the right of pre-emption in return for consideration. If an agreement has been entered into in contravention of the first sentence, the Ministry may decide that the consideration shall be confiscated as revenue for the Treasury.
+What a county authority has acquired through the right of pre-emption, it may not dispose of without permission from the King.
+@@ 32 § 8
+# Duration of the concession
+Concessions under § 5 are granted for an unlimited period.
+@@ 33 § 9
+# Right to revision
+The conditions of a concession for the acquisition of ownership or a right of use under this Act may be taken up for general revision after 30 years. If several acquisition concessions have been granted in the same watercourse, a shorter revision period may be set. If the conditions are revised, the concession holder has the right to relinquish the concession within 3 months after having been notified of the revised conditions. If the concession is relinquished, § 14 third and fourth paragraphs and § 17 apply correspondingly. If the concession is not relinquished within the time limit, the concession holder is bound by the new conditions.
+The King may issue regulations with detailed provisions on the case processing in the revision of concession conditions.
+@@ 34 § 10
+# Alteration of concession conditions
+The King may, on application, amend conditions laid down in a concession under this Act or under earlier legislation on the acquisition of waterfalls. The amendment must nevertheless not go beyond the limits that follow from the provisions of this Act on concession conditions. An application for alteration of previously laid down conditions on limitation in time and reversion to the state shall be granted provided that the acquirer meets the conditions in § 5.
+@@ 35 § 11
+# The state's right of reversion
+On expiry of the concession period, the waterfall with all the installations by which the course and bed of the water are altered, such as dams, canals, tunnels, basins, pipelines etc., the plots of land and rights acquired for the development, the power stations with associated machinery and other accessories, and workers' housing and other buildings belonging to the power plant, pass to the state with full ownership and without consideration. What does not pass to the state, it may redeem at its value according to a judicial assessment at the state's expense or demand to have removed within a time limit set by the Ministry.
+On expiry of the concession period, the plant with buildings and installed machinery shall be in full working order. Disputes under the first sentence are decided by judicial assessment. The concession holder has a duty to carry out whatever the assessment may determine. The court decides who shall bear the costs of the assessment.
+In the last 3 years of the concession period for a waterfall that under a concession is to pass to the state, the state shall have unhindered access to the installations and the right to make the arrangements necessary to prepare for the state's takeover and ensure continued uninterrupted operation. This must nevertheless not be done to the detriment of or cause damage to the concession holder's utilisation of the waterfall in accordance with the concession. The concession holder has a duty to provide the information and give the guidance and assistance found necessary for the state to be able to safeguard its interests under this provision. Expenses in this connection are covered by the state.
+When a waterfall with installations passes to the state under a concession, a part of the plant or its value, though not more than one third, shall be allocated to the municipalities where the waterfall, the power plant or the regulation installations are located. The Storting determines, where relevant, the value and the municipalities' share of it and makes the distribution between them. The Storting may also decide that a fund for the benefit of the municipalities shall be established from the proceeds, or that they shall be paid a share of the financial return that the plant may yield.
+@@ 36 § 12
+# Content of the application
+An application for a concession or other decision under this Act shall give a description of the matters the case concerns, with the necessary documentation. It may be demanded that the application be supplemented.
+An application from a company shall be accompanied by a declaration from the board that the information given in connection with the concession application about the management of the company and the ownership of the share capital is exhaustive and covers the actual situation. If a concession is granted, the company's board shall later submit a declaration under the first sentence and confirmation that the concession conditions have been complied with, if the Ministry so requires.
+@@ 37 § 13
+# Statements from the county authority and municipal council
+Before an application for a concession under this Act is decided, a statement shall normally be obtained from the county authority and municipal council concerned.
+@@ 38 § 14
+# Time limits
+An application for a concession or other decision under the Act shall be sent to the Ministry within four weeks after an agreement was entered into on the acquisition of ownership or another right that requires a concession or other decision under the Act, or after the acquirer gained control of the property or right. In the case of a forced sale, the time limit is counted from the confirmation of the bid.
+If the time limit in the first paragraph is not complied with, the Ministry shall set a new time limit for applying for a concession or consent.
+If an application has not been submitted within the time limit under the second paragraph, if the application has been refused, or if a time-limited concession has expired, the Ministry shall set a time limit for the acquirer to ensure that the transfer is either reversed or that the property or right is transferred to someone who can be granted a concession or consent or to someone who does not need these. The time limit may be extended if special considerations so indicate.
+The Ministry's determinations under the third paragraph shall be registered in the Land Register.
+@@ 39 § 15
+# Registration of a concession
+The concession with associated conditions shall be registered in the Land Register at the concession holder's expense.
+All encumbrances registered later on the properties and objects mentioned in § 11 first and second paragraphs lapse when, under the concession, these pass to or are redeemed by the state. When the waterfall passes to the state, notification of this from the Ministry shall be sent to the land registration authority for registration.
+@@ 40 § 16
+# Registration where there is no concession
+If registration is requested of any document concerning an acquisition that requires a concession or other decision under this Act, and the concession or decision is not presented, the registrar may not refuse registration. If a concession or decision is lacking, or if for other reasons it is found doubtful whether the acquisition is in contravention of the Act, the registrar shall make a note in the Land Register and on the document. The note shall be sent to the Ministry, which may decide that it shall be deleted.
+@@ 41 § 17
+# Forced sale
+If the time limit for winding up ownership under § 14 third paragraph is exceeded, the Ministry may demand that the property be sold through the enforcement authorities under the rules on forced sale as far as they are appropriate. The provision in the Enforcement Act § 11-20 on the lowest bid that may be confirmed does not apply.
+If the time limit under § 14 third paragraph is exceeded in respect of other rights, the Ministry may have the right sold by forced sale under the first paragraph or declare the right to have lapsed.
+The first paragraph applies correspondingly to the transfer of a share or interest in a company. If the holder of a certificate of interest that has been sold by forced sale under this section fails to hand it over, the buyer may, at the joint expense of the owner and the holder, demand that the certificate be declared void. The company then has a duty to issue a new certificate, which shall contain an express statement that it replaces the one that has been declared void.
+@@ 42 § 18
+# Concession fee
+The concession holder shall be ordered to pay an annual fee to the state and an annual fee to the municipalities and county authorities that the King decides, calculated according to the average quantity of power that the waterfall, after the development carried out, can produce with the water flow that can be expected from year to year. If annual regulation fees are payable on the waterfall, they shall be deducted from the fees imposed under this item, in so far as concerns the part of the quantity of power for which regulation fees are paid.
+The King issues regulations on what maximum and minimum rates shall apply. When the regulations are laid down, particular account shall be taken of changes in the purchasing power of the krone. Concession fees shall be adjusted every 5th year on the basis of adjustment standards laid down in such regulations.
+Detailed provisions on the payment of fees and control of water consumption are laid down by the Ministry if this has not been laid down by the King.
+If the fee is not paid by the due date, interest is payable as set pursuant to the Late Payment Interest Act § 3 first paragraph. The fee is a basis for enforcement by execution against assets.
+If the annual fee amount to the state or municipalities is less than the minimum amount decided by the King, and both those entitled to the fee and those liable to pay it consent, the Ministry may decide that the annual fee shall be redeemed by a lump sum under regulations laid down by the King. In special circumstances the King, or the Storting if the concession has been submitted to it, may reduce or waive the fee for a specific period.
+The fee to the county authorities and to the municipalities is distributed among them as decided by the King. If there are changes in regulations of watercourses, transfers of water, municipal boundaries or other matters that may significantly affect the result of the distribution, a new distribution may be made. The fee is set aside separately for each municipality in a fund, which is used as decided by the county council or the municipal council. The fund's resources shall preferably be used for the development of business and industry in the district.
+The fee to the state shall contribute to the financing of research, development, training and information in the field of energy and watercourses. The fee to the state may in extraordinary cases cover expenses for preventing, compensating for and mitigating damage as a result of or in connection with power developments or regulations of watercourses.
+@@ 43 § 19
+# Concession power
+It shall be laid down in the concession that the concession holder shall cede to municipalities and county authorities in which the power plant is located up to 10 per cent of the average quantity of power that the waterfall, after the development carried out, can yield with the water flow that can be expected from year to year. The cession and distribution are decided by the Ministry on the basis of the municipality's needs for the general electricity supply. The municipality may use power supplied at its own discretion.
+It may be decided that the concession holder shall in addition cede up to 5 per cent of the power to the state, calculated as in the first paragraph first sentence. The state freely disposes of power allocated to it.
+The duty to cede power arises as the waterfall for which the concession has been granted is gradually taken into use. The concession shall contain provisions on notice to the concession holder before the power is taken out or terminated.
+The Ministry decides how the power shall be ceded and calculates output and energy. Power is taken out at the power station's switchgear for outgoing lines or from the concession holder's lines with a utilisation time down to 5,000 hours annually. The concession holder may not object to the power being taken out from the lines of others, and in that case has a duty to make the power available. The costs of converting and transmitting the power when it is taken out at places other than the power station's switchgear for outgoing lines are paid by the party taking out the power. Interruption or curtailment of the supply that is not due to force majeure must not take place without the consent of the Ministry.
+The price of the power is set on the basis of the average cost of production for a representative number of hydropower plants throughout the country. Taxes calculated on the power production's profit in excess of the normal return are not included in the calculation of the cost of production. The Ministry shall each year set the price of the power delivered at the power station's switchgear for outgoing lines. The first and third sentences do not apply to concessions granted under provisions that applied before the Act of 10 April 1959 no. 2 entered into force.
+Decisions on the cession and distribution of power may be taken up for reassessment after 20 years.
+The King may issue regulations with detailed provisions on cession, distribution and price.
+@@ 44 § 20
+# Further conditions and business development funds
+Further conditions may be set in the concession, including an order to establish business development funds for the individual municipality, when in the individual case this is found to be required by public interests or to safeguard private interests that are harmed. The Watercourse Regulation Act § 17 applies to business development funds.
+@@ 45 § 21
+# Time limits for construction
+The work on developing the waterfall must be begun within 5 years from the date of the concession, and the plant must be completed and put into operation within a further 5 years.
+The time limits may be extended by the Ministry. Time that it has not been possible to use because of extraordinary circumstances (force majeure) is not included in the time limits.
+@@ 46 § 22
+# Changes in the organisation of public companies etc.
+In the event of direct or indirect changes to the organisation of public companies, undertakings, partnerships or associations that hold waterfall rights requiring a concession under the Act or earlier legislation on the acquisition of waterfalls, § 5 applies correspondingly as far as appropriate.
+If, as a result of changes as mentioned in the first paragraph, the company, undertaking, partnership or association does not meet the conditions in § 5, §§ 14, 16 and 17 apply correspondingly.
+@@ 47 § 23
+# Transfer of a share in a company with limited liability
+On the acquisition of shares, interests or rights to shares or interests in a company with limited liability in such a number that the acquirer thereby becomes the holder of shares, interests or rights to shares or interests representing more than one fifth of all the shares, interests or votes in the company, a concession is required if the company holds ownership or another right that the acquirer could not acquire without a concession or decision under this Act. The concession is likewise necessary when two or more persons or other legal entities, either jointly or separately, acquire shares, interests or rights to shares or interests in a company with limited liability in a number as mentioned above, when the acquisition has taken place following prior mutual agreement. Shares, interests or rights to shares or interests that, either directly or indirectly through a company or in another way, belong to or are controlled by the acquirer or by any persons, companies or other legal entities closely associated with him are also counted together with the acquirer's shares, interests or rights to shares or interests.
+The provisions of this Act on the acquisition of shares, interests or rights to shares or interests in companies with limited liability shall also apply to the acquisition of shares, interests or rights to shares or interests in companies (holding companies) that directly or indirectly own shares, interests or rights to shares or interests representing one fifth of all the shares, interests or votes in other companies that hold ownership or another right as dealt with in this Act.
+The provisions of this Act on the acquisition of shares or interests shall apply correspondingly when the proportion of voting rights or proportion of the share capital of the shares or interests concerned increases as a result of the company buying its own shares or interests for cancellation.
+The acquisition of shares or interests that entails a requirement for a concession under this section is not valid without the consent of the company's board.
+A concession is not necessary on the division of matrimonial community property or when the acquirer is the owner's spouse, or is related to him by blood or marriage in the direct ascending or descending line or in the first or second collateral line. If a concession has previously been granted for the acquisition of the shares or interests concerned, the conditions laid down in the concession shall also apply to the new acquirer (cf. nevertheless § 10).
+When granting a concession under this section, the King may lay down conditions found to be required by public interests.
+If shares or interests are acquired in a company that holds ownership of waterfalls of such a size as mentioned in § 2 first paragraph, without transfer to the state free of consideration having been laid down for these, it may be stipulated that the shares or interests shall pass to the state without consideration on expiry of a time limit laid down in the concession. The time limit must not exceed 60 years.
+A concession may not be granted that results in a company, undertaking, partnership or association as mentioned in § 22 first paragraph not meeting the conditions in § 5.
+The Ministry may issue regulations with detailed provisions on a duty to notify in the event of changes in the direct or indirect ownership of companies that hold waterfall rights requiring a concession under this Act. The provisions on the duty to notify may also contain requirements for notification of significant changes affecting the organisation of companies that own waterfalls, and on § 22 second paragraph being applied within a specified time limit.
+@@ 48 § 24
+# Transfer of 90 per cent of the shares in a company
+The provisions of the Act on the acquisition of ownership of waterfalls or other control over waterfalls shall apply to the acquisition of more than 90 per cent of the shares, interests or rights to the shares or interests in companies as mentioned in §§ 23 or 25 that directly or indirectly hold ownership or another right that the acquirer could not acquire without a concession or decision under this Act.
+In the assessment under the first paragraph of whether someone has acquired more than 90 per cent of the shares, interests or rights to the shares or interests, account shall also be taken of whether two or more persons or other legal entities, either jointly or separately, acquire shares, interests or rights to shares or interests when the acquisition has taken place following prior mutual agreement. Shares, interests or rights to shares or interests that, either directly or indirectly through a company or in another way, belong to or are controlled by the acquirer or by any persons, companies or other legal entities closely associated with him are also counted together with the acquirer's shares, interests or rights to shares or interests.
+On acquisition under the first paragraph, concession processing may be carried out, or conditions may be amended in concessions granted for earlier acquisitions to the company that holds the waterfall rights. The acquirer may be granted a concession without conditions being set under chapter 5.
+@@ 49 § 25
+# Acquisition of an ownership interest in a general partnership
+A concession from the Ministry is required for the acquisition of an interest in a general partnership that directly or indirectly holds rights whose acquisition requires a concession or decision under this Act. A concession may not be granted that results in a company, an undertaking, a partnership or an association not meeting the conditions in § 5. The public majority ownership shall, through majority requirements, company bodies, provisions on amendments to the partnership agreement and other matters, be ensured full control over the company and the waterfall rights in the same way as in a company with limited liability. The Ministry may at any time and without hindrance from the duty of confidentiality demand documentation that there is genuine public ownership. Otherwise, § 23 applies correspondingly as far as appropriate.
+@@ 50 § 26
+# Acquisition of an ownership interest in other companies
+For the acquisition of an ownership interest in companies other than those covered by §§ 23 and 25, the provisions of the Act on the acquisition of ownership of waterfalls or other control over waterfalls apply, in so far as the company directly or indirectly holds ownership or another right that the acquirer could not acquire without a concession or decision under this Act.
+On acquisition under the first paragraph, concession processing may be carried out, or conditions may be amended in concessions granted for earlier acquisitions to the company, partnership or association that holds the waterfall rights. The acquirer may be granted a concession without conditions being set under chapter 5.
+@@ 51 § 27
+# On rights to waterfalls and shares in companies
+If ownership or another right as dealt with in this Act is held by someone who does not need a concession or other decision for acquisition, but it is stated that there are such circumstances that it must be considered probable that the property or right belongs to someone who could not acquire it without a concession or other decision, or who has such rights in respect of the property or right that the ostensible holder's right to dispose of it or receive the financial return is significantly curtailed, the property or right shall, in the application of this Act, be regarded as belonging to the person who must in reality be assumed to be the owner or to have rights as mentioned.
+Real property may not be taken as a possessory charge with a right of use or for compulsory use for a period longer than 3 years without a concession. If the time limit is exceeded, §§ 14, 16 and 17 apply correspondingly.
+When a share or interest in a company is in the name of someone who could, without a concession, acquire such properties or rights as the company holds, but it is stated that there are such circumstances that it must be considered probable that the share or interest in reality belongs to someone who could not acquire the company's properties and rights without a concession or decision, or that this person has such rights in respect of the share or interest that the ostensible holder's right to dispose of it or receive the financial return from it is significantly curtailed, then the share or interest shall, in the application of this Act, be regarded as belonging to the person who is assumed in reality to be the owner or to have rights as mentioned.
+@@ 52 § 28
+# Agreements in contravention of the Act
+An agreement that is in contravention of §§ 23 or 25 may only be carried out if a concession is granted for the acquisition.
+An option or other legal transaction in which someone reserves a right to acquire ownership of or another right to a waterfall loses its validity after 5 years. If the legal transaction has been registered, it shall be deleted from the Land Register on expiry of the time limit.
+@@ 53 § 29
+# Operator agreements and lease agreements for power plants
+The owner of developed waterfall rights requiring a concession may enter into an agreement with an operator on the operation and maintenance of power plants and associated installations for a period of up to 15 years.
+The owner of developed waterfall rights requiring a concession may enter into an agreement on the lease of power plants and associated installations to a lessee for a period of up to 15 years. Subletting is not permitted.
+Agreements under the first and second paragraphs must be approved by the Ministry. The owner of developed waterfall rights requiring a concession is responsible for all contracting out under concessions granted under this Act, the Watercourse Regulation Act, the Water Resources Act or earlier watercourse legislation.
+The King issues regulations with detailed provisions on the conditions for entering into agreements under the first and second paragraphs, including on requirements for the owner's organisation and competence, requirements for competence and local representation for operators and lessees, and on commencement.
+@@ 54 § 30
+# Agreements on rights to waterfalls
+On application, the Ministry may make a decision that a concession for the lease of a waterfall that has already been developed shall be extended for up to 30 years at a time. On application, the Ministry may make a decision that the extension of agreements on the lease of waterfalls entered into without a requirement for a concession may be made without a concession for up to 30 years at a time. The lease may be transferred in cases as mentioned in the third paragraph.
+Conditions may be set for extensions under the first paragraph first sentence. Section 2 third paragraph and §§ 19, 20, 21 and 31 apply correspondingly as far as appropriate.
+The Ministry may consent to existing rights of use, time-limited long-term rights of disposal and leases as mentioned in the first paragraph being transferred to undertakings etc. as mentioned in § 5 in connection with reorganisation or the like. The Ministry may consent to undertakings etc. that meet the conditions in § 5 acquiring co-ownership of hydropower production without limit in time.
+The provisions in § 10 first sentence and §§ 14, 16 and 17 apply correspondingly as far as appropriate.
+@@ 55 § 31
+# Control
+The concession holder must accept such control of compliance with the conditions laid down in the concession or pursuant to it as the Ministry finds necessary. The concession holder may be required to cover expenses for the control.
+@@ 56 § 32
+# Contravention of the concession
+When a foundation, a company or another association that has been granted a concession under the Act or earlier legislation on the acquisition of waterfalls etc. has later undergone such a change that the conditions of the Act or the concession concerning the registered office, the board or the proportions of voting rights are no longer met, or it turns out that the conditions have never been met, §§ 14, 16 and 17 apply correspondingly.
+The same applies if a foundation, a company or another association has, without needing a concession or other decision, acquired ownership or another right as dealt with in this Act, and has later undergone such a change with regard to its activities, registered office, board or proportions of voting rights that the conditions for acquisition without a concession under the Act, or the statutory provisions that applied when the acquisition took place, are no longer present.
+@@ 57 § 33
+# Coercive fine and withdrawal of a concession
+The King may make a decision on a coercive fine to ensure that a duty that follows from the Act or from decisions pursuant to the Act is fulfilled. The coercive fine may be set as a continuous fine or as a lump sum. The coercive fine accrues to the Treasury.
+If a concession has been granted or another decision has been made on the basis of incorrect or incomplete information about matters of significant importance, or if the acquirer contravenes conditions laid down that are of significant importance, the concession or permission may be withdrawn.
+If the concession is withdrawn, a time limit shall be set for the holder to ensure that the property or right is transferred to someone who can lawfully acquire it. If the time limit is exceeded, § 17 applies correspondingly.
+@@ 58 § 34
+# Commencement and relationship to earlier legislation etc.
+The Act enters into force immediately.
+The rules of the Act apply with the limitations that follow from any treaty existing at the commencement of the Act on 14 December 1917.
+Where other Acts refer to the Act of 18 September 1909 on the acquisition of waterfalls, mines and other real property, the corresponding provisions of this Act apply.

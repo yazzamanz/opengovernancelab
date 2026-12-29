@@ -1,0 +1,266 @@
+@@ 0 heading
+The trader's duty to provide information
+@@ 1 heading
+Form and content of the contract
+@@ 2 heading
+Payment and provision of security, etc.
+@@ 3 heading
+Right of withdrawal and termination of ancillary contracts
+@@ 4 heading
+Commencement, repeal of earlier Act and amendments to other Acts
+@@ 5 § 1
+# Scope
+The Act applies to contracts entered into between traders and consumers on
+a. timeshares,
+b. long-term holiday products,
+c. resale of timeshares and long-term holiday products,
+d. exchange of timeshares.
+The Act applies to Svalbard and Jan Mayen. The King may nevertheless decide that all or parts of the Act shall not apply, and issue special rules out of regard for the local conditions. § 5 fourth paragraph and § 7 second paragraph do not apply on Svalbard.
+@@ 6 § 2
+# Definitions
+In this Act, the following definitions apply:
+a. timeshare contract: a contract of more than one year's duration which gives a consumer, for consideration, the right to use one or more units of accommodation for more than one period of occupation,
+b. long-term holiday product contract: a contract of more than one year's duration which gives a consumer, for consideration, primarily the right to obtain discounts or other benefits in connection with accommodation, alone or together with travel or other services,
+c. resale contract: a contract under which a trader, for consideration, assists a consumer in selling or buying a timeshare or a long-term holiday product,
+d. exchange contract: a contract under which a consumer, for consideration, joins an exchange system which gives the consumer access to accommodation or other services in exchange for other persons temporarily being able to benefit from the rights conferred by the consumer's timeshare,
+e. trader: any natural or legal person who carries on business activity, and anyone acting in that person's name or on that person's behalf,
+f. consumer: a natural person who is not primarily acting in the course of business activity,
+g. ancillary contract: a contract under which the consumer receives services which are linked to a timeshare contract or to a contract for a long-term holiday product, and which are provided by the trader or a third party on the basis of an arrangement with the trader,
+h. durable medium: any device which enables the consumer or the trader to store information addressed personally to him or her, in such a way that it will be accessible in the future for a period of time adequate for the purposes of the information, and which allows the unchanged reproduction of the information stored.
+@@ 7 § 3
+# Mandatory nature of the Act
+The Act may not be derogated from to the detriment of the consumer.
+@@ 8 § 4
+# Choice of law outside the EEA
+If the legislation of a country outside the EEA is applicable to the contract, the consumer may not be deprived of the protection under this Act if:
+a. one of the immovable properties concerned is situated within the territory of an EEA State, or
+b. the trader, in connection with a contract not directly linked to immovable property, carries on business activity in an EEA State or directs its activity towards an EEA State.
+@@ 9 § 5
+# Duty to provide information before the contract is entered into
+In good time before a contract covered by this Act is entered into, the trader shall give the consumer accurate and sufficient information on:
+a. the trader who is to be a party to the contract,
+b. the nature and content of the rights under the contract,
+c. the period for which the contract applies and the conditions for termination of the contract,
+d. a description of the property, etc. to which the contract relates,
+e. the price, additional costs and other expenses,
+f. the services covered by the contract,
+g. the right of withdrawal and the length of the withdrawal period under § 12,
+h. the payment schedule and termination under § 11,
+i. the prohibition of advance payment under § 9,
+j. the possibilities of participating in an exchange system,
+k. the opportunity for out-of-court dispute resolution.
+The Ministry shall by regulations issue supplementary provisions on how the duty to provide information shall be fulfilled, including that specific standard information forms shall be used.
+The trader shall, free of charge, provide the information in writing on paper or another durable medium which is easily accessible to the consumer.
+The information shall be given in an official language of the State in which the consumer is resident or of which the consumer is a national. If more than one language is relevant, the consumer may choose the language, provided that this language is an official language under the EEA Agreement.
+@@ 10 § 6
+# Marketing
+When marketing products covered by this Act, the trader shall state that it is possible to obtain information as mentioned in § 5 first paragraph, cf. second paragraph, and where the information can be obtained.
+When contracts covered by this Act are offered to a consumer in person at a marketing or sales event, the trader shall clearly indicate in the invitation the commercial purpose and nature of the event. Information as mentioned in § 5 first paragraph, cf. second paragraph, shall be available to the consumer at all times during the event.
+It is prohibited to market timeshares or long-term holiday products as an investment.
+@@ 11 § 7
+# Formal requirements and language
+Contracts covered by this Act shall be drawn up in writing on paper or on another durable medium and be signed by both parties.
+The contract shall be drawn up in an official language of the State in which the consumer is resident or of which the consumer is a national. If more than one language is relevant, the consumer may choose the language, provided that this language is an official language under the EEA Agreement. In the case of a timeshare contract relating to a specific property situated in an EEA State other than that in which the consumer is resident or of which the consumer is a national, the trader shall in addition provide a certified translation of the contract into a language of that country which is an official language under the EEA Agreement.
+The consumer shall receive a copy of the contract when it is entered into.
+A contract that has not been drawn up in accordance with the first and second paragraphs is not binding on the consumer.
+@@ 12 § 8
+# Content of the contract
+Contracts covered by this Act shall contain information as mentioned in § 5 first paragraph, cf. second paragraph. The information shall be regarded as part of the contract and may not be changed without express agreement, unless the changes result from unusual or unforeseeable circumstances beyond the trader's control and the consequences could not have been avoided even if due care had been exercised. The changes shall be expressly stated in the contract and be communicated to the consumer in writing or on another durable medium before the contract is entered into.
+The contract shall also contain the names, addresses and signatures of the parties, and the date and place of the conclusion of the contract.
+The consumer shall sign separately the contract terms on the right of withdrawal, the length of the withdrawal period and the prohibition of advance payment under § 5 first paragraph letters g and i.
+The contract shall contain a separate standard form on the right of withdrawal, which is laid down by the Ministry by regulations.
+@@ 13 § 9
+# Prohibition of advance payment
+In the case of contracts on timeshares, long-term holiday products and exchange, the trader may not demand or receive advance payment, provision of security, reservation of money on an account, express acknowledgement of debt or other consideration to the trader or a third person before the withdrawal period under § 12 has expired. In the case of resale contracts, a corresponding prohibition applies until the sale actually takes place or the resale contract is otherwise terminated.
+If a timeshare contract relates to property under construction, the trader may not demand or receive any form of payment from the consumer before security has been provided under § 10.
+If the trader has received consideration in contravention of this provision, the consumer may claim repayment of the amount with the addition of interest on overdue payment under the Act of 17 December 1976 no. 100 on interest on overdue payments, etc. from the day on which the payment was received.
+@@ 14 § 10
+# Provision of security for timeshare facilities under construction
+If a timeshare contract relates to property under construction, the trader shall provide adequate security for the consumer's financial claims arising from the contract being terminated because the dwelling, or necessary common services to which the consumer is to have access, are not completed by the agreed time.
+The Ministry may issue further regulations on the security to be provided.
+@@ 15 § 11
+# Payment schedule and termination of contracts for long-term holiday products
+For contracts for long-term holiday products, payment shall be made according to a payment schedule. The trader may not demand or receive payment beyond what follows from the payment schedule. The payments, including any membership fee, shall be divided into annual instalments of equal size. The trader shall send a written payment notice on paper or another durable medium at least 14 days before each due date.
+From the payment of the second instalment onwards, the consumer may withdraw from the contract for a long-term holiday product if the consumer notifies the trader of this within 14 days after receipt of the payment notice for each instalment. The trader may not demand any form of consideration or compensation as a result of the consumer terminating the contract under this provision.
+@@ 16 § 12
+# Right to withdraw from the contract (right of withdrawal)
+The consumer may withdraw from contracts covered by this Act without giving any reason within 14 days after the conclusion of the contract, or the day on which the consumer receives the contract if it is received later than at the conclusion of the contract.
+The time limit of 14 days nevertheless does not begin to run until the consumer receives all the information mentioned in § 5 first paragraph, cf. second paragraph, and the standard withdrawal form under § 8 fourth paragraph.
+If the information mentioned in § 5 first paragraph, cf. second paragraph, has not been given to the consumer, the withdrawal period expires three months and 14 days after the time that follows from the first paragraph. If the standard withdrawal form under § 8 fourth paragraph has not been given to the consumer or has not been filled in, the period expires one year and 14 days after the time that follows from the first paragraph.
+If the consumer is offered an exchange contract together with and at the same time as a timeshare contract, the withdrawal period for both contracts shall be calculated as for the timeshare contract.
+@@ 17 § 13
+# Notice of exercise of the right of withdrawal
+If the consumer wishes to exercise the right of withdrawal under § 12, notice of this shall be given to the trader on paper or another durable medium before the expiry of the time limit. The consumer may use the standard withdrawal form which the trader has provided under § 8 fourth paragraph.
+The time limit is deemed to have been met if the notice has been sent before the expiry of the time limit. If the time limit ends on a Saturday, Sunday or public holiday, the time limit is extended to the next working day.
+@@ 18 § 14
+# Effects of exercise of the right of withdrawal
+When the consumer exercises the right of withdrawal, the parties' obligation to perform the contract lapses. The trader may not demand any form of consideration or compensation from the consumer, including consideration for services that have been provided.
+If the contract is withdrawn from under § 12 third paragraph and consideration has been received which is to be repaid, the consumer may claim interest on overdue payment under the Act of 17 December 1976 no. 100 on interest on overdue payments, etc. from the day on which the payment was received.
+@@ 19 § 15
+# Termination of ancillary contracts
+When the consumer withdraws from a contract for a timeshare or long-term holiday product, any ancillary exchange contracts or other ancillary contracts shall be terminated automatically and at no cost to the consumer.
+Contracts for credit which is granted to the consumer by the trader, or by a third party under an agreement with the trader, and which are wholly or partly linked to consideration for a contract covered by this Act, shall be terminated automatically and at no cost to the consumer upon exercise of the right of withdrawal under § 12 or the right of termination or § 11 second paragraph. If the credit contract has been wholly or partly performed by either of the parties, what has been received shall be returned. The trader shall notify any third party immediately after notice of withdrawal from the contract has been received.
+@@ 20 § 16
+# Commencement and repeal of earlier Act
+The Act applies from the date decided by the King.
+From the same date, the Act of 13 June 1997 no. 37 on the sale of timeshares in holiday homes is repealed.
+@@ 21 § 17
+# Amendments to other Acts
+From the date on which the Act is brought into force, the following amendments are made to other Acts: – – –
+@@ 22 § 1
+The King in Council may order members of the Government, state secretaries and political advisers to register their posts and financial interests in a register that is accessible to the general public. The registered information shall be removed from the electronic register after the person concerned has left office as a member of the Government, state secretary or political adviser.
+@@ 23 § 2
+The King in Council may issue further rules on what the registration shall cover, including that the registration shall not state amounts or the like, or shall only cover matters that entail benefits above a certain amount.
+@@ 24 § 1
+# Purpose
+The purpose of Arts Council Norway is to stimulate the diverse artistic and cultural expressions of the present day and to contribute to art and culture being created, preserved, documented and made accessible to as many people as possible.
+@@ 25 § 2
+# Organisation and tasks
+Arts Council Norway is a state administrative body whose area of activity is the whole country.
+Arts Council Norway shall administer the Arts and Culture Fund (Norsk kulturfond) and other state grants assigned to the Council, and be an advisory body to the state on cultural matters.
+Arts Council Norway may appoint committees to prepare cases. It may delegate decision-making authority to committees, the chair of the Council and the secretariat.
+Arts Council Norway shall have ten members and numbered deputy members as needed. The members of Arts Council Norway, including the chair, and deputy members are appointed by the King on the recommendation of the Ministry, and they may be reappointed once. The members shall be appointed on the basis of artistic and cultural expertise.
+Half of the members of Arts Council Norway shall be appointed every two years. The appointments shall be made in each election year with effect from 1 January of the following year, and they shall apply for four years. The Ministry may depart from the provisions of the first and second sentences if this is necessary to ensure that Arts Council Norway has its full number of members and can perform its tasks.
+@@ 26 § 5
+# Authority to issue instructions
+Arts Council Norway is professionally independent in its work and may not be instructed as regards individual decisions on the allocation of grants.
+@@ 27 § 6
+# Appeals
+The Ministry may not review decisions made by Arts Council Norway as regards the exercise of artistic and cultural judgement.
+@@ 28 § 7
+# Authority to reverse decisions
+The Ministry may not, on the basis of a different artistic and cultural judgement, reverse decisions on grants made by Arts Council Norway.
+@@ 29 § 8
+# Authority to issue regulations
+The Ministry may issue regulations on grant schemes.
+@@ 30 heading
+Age limits
+@@ 31 heading
+Age checks and other protective measures
+@@ 32 heading
+Supervision and appeals, etc.
+@@ 33 § 1
+# Purpose
+The purpose of the Act is to protect minors against harmful influence from moving images.
+@@ 34 § 2
+# Definitions
+In this Act, the following definitions apply:
+a. minors: persons who have not reached the age of 18
+b. audiovisual programme: a set of moving images, with or without sound, constituting a distinct unit
+c. associated material: content made available before, during or after an audiovisual programme, including advertising, self-promotion, trailers and the like
+d. videogram: a disc, record, magnetic tape or other unit with stored information that is suitable for reproducing audiovisual programmes
+e. audiovisual programme distributor: the person who holds, or has acquired, the rights to make the audiovisual programme available on the Norwegian market
+f. place of screening: a cinema and other venue for the public screening of audiovisual programmes
+g. point of sale: a shop, website or the like that sells tickets to screenings of audiovisual programmes, or gives the general public access to videograms through purchase, rental or the like
+h. harmful content: depictions in audiovisual programmes that may have an emotionally upsetting or cognitively disturbing effect on the well-being of minors
+i. seriously harmful content: depictions in audiovisual programmes that may have a strongly emotionally upsetting or strongly cognitively disturbing effect on the well-being of minors, in particular close-up depictions of sexual activity, gross violence and other highly disturbing or frightening themes.
+The Ministry may issue regulations on the interpretation of the definitions in this provision.
+@@ 35 § 3
+# Scope
+The Act applies to the making available of audiovisual programmes and associated material to the general public by
+a. television and on-demand audiovisual services covered by the Broadcasting Act
+b. screening at a public gathering in Norway, including a cinema or other place of screening
+c. the making available of videograms in Norway when the audiovisual programme is made available by an undertaking that is registered in Norway or has a place of business in Norway, by a person who is a Norwegian national or is resident in Norway, or the decision to make it available has been taken in Norway.
+The Act also applies on Svalbard and Jan Mayen. The Ministry may issue regulations on such exceptions and special rules as the local conditions warrant.
+@@ 36 § 4
+# Age limits
+An audiovisual programme may not be made available without having been given one of the following age limits:
+a. suitable for all
+b. 6 years
+c. 9 years
+d. 12 years
+e. 15 years
+f. 18 years
+The age limit shall be set following an assessment of whether the content of the audiovisual programme may be harmful to persons below the age limit in question. Audiovisual programmes with seriously harmful content shall have an age limit of 18.
+Exempt from the requirement in the first paragraph are audiovisual programmes that mainly contain
+a. news and current affairs material,
+b. educational and research material,
+c. information material on non-profit, political or religious activities,
+d. music material,
+e. sports material,
+f. hobby, instructional and leisure material and
+g. live broadcasts.
+The Ministry may issue regulations on further exceptions from the requirement in the first paragraph.
+@@ 37 § 6
+# Setting of age limits
+The age limit for audiovisual programmes is set by the audiovisual programme distributor.
+Age limits shall be set on the basis of guidelines laid down by the Norwegian Media Authority.
+The Norwegian Media Authority may by individual decision review age limits set by an audiovisual programme distributor pursuant to the first paragraph.
+The Ministry may issue regulations on exceptions from the requirements in this section and on the preparation of guidelines for age classification.
+@@ 38 § 7
+# Duty to inform
+The public shall be informed of the age limit in a clear and neutral manner before the audiovisual programme in question is made available.
+Information on the age limit of the audiovisual programme shall as a minimum be made available in the following ways:
+a. On television, the service provider shall give oral information on the age limit before the programme starts or clearly mark the audiovisual programme with the age limit throughout the broadcast. The service provider shall also make the age limit available in its programme listings and electronic programme guides.
+b. In on-demand audiovisual services, the service provider shall give information on the age limit before the final order is completed, and in the presentation and description of the audiovisual programme.
+c. In the case of screening at a public gathering, the place of screening and the point of sale shall give information on the age limit in advertisements and when tickets are purchased.
+d. When videograms are made available, the audiovisual programme distributor shall give information on the age limit by clear marking on the front of the videogram's cover.
+The Ministry may issue regulations on the duty to inform, including on exceptions and marking.
+@@ 39 § 8
+# Duty to implement protective measures
+Anyone who makes audiovisual programmes available has a duty to implement suitable measures to protect minors against harmful and seriously harmful content.
+The Ministry may issue regulations on age checks, other protective measures and on the use of personal data relating to minors.
+@@ 40 § 9
+# Protective measures when making programmes available on television
+Audiovisual programmes with seriously harmful content may not be broadcast on television.
+The service provider shall, through the choice of broadcasting time or technical measures, ensure that minors do not normally gain access to audiovisual programmes or associated material with harmful content. News and current affairs programmes are exempt from the requirements in the first sentence.
+Personal data relating to minors which are collected or otherwise generated by the service provider as part of protective measures under this section shall not be processed for commercial purposes, for example direct marketing, profiling or behavioural advertising.
+@@ 41 § 10
+# Protective measures when making programmes available in on-demand audiovisual services
+The service provider shall implement measures which ensure that minors do not normally gain access to audiovisual programmes or associated material with seriously harmful content.
+The service provider shall offer measures that can be activated by parents or guardians or others acting in their place, to ensure that minors do not normally gain access to audiovisual programmes or associated material with harmful content. News and current affairs programmes are exempt from the requirements in the first sentence.
+Personal data relating to minors which are collected or otherwise generated by the service provider as part of protective measures under this section shall not be processed for commercial purposes, for example direct marketing, profiling or behavioural advertising.
+@@ 42 § 11
+# Protective measures for screening at a public gathering
+The place of screening and the point of sale shall draw up routines for and carry out age checks when making available audiovisual programmes that are classified under § 6.
+Associated material shall be adapted to the age limit of the audiovisual programme.
+When accompanied by parents or guardians or others acting in their place, minors may be admitted to screenings with an age limit one step higher than their age would indicate. The age limit of 18 is nevertheless absolute.
+@@ 43 § 12
+# Protective measures for the making available of videograms
+The point of sale shall draw up routines for and carry out age checks when making available audiovisual programmes that are classified under § 6.
+Associated material shall be adapted to the age limit of the audiovisual programme.
+@@ 44 § 13
+# Supervision
+The Norwegian Data Protection Authority supervises the processing of personal data under § 9 third paragraph and § 10 third paragraph. The Norwegian Media Authority supervises compliance with the other provisions laid down in and pursuant to this Act.
+If the Norwegian Media Authority through its supervisory activities becomes aware of audiovisual programmes that fall within § 311 of the Penal Code, the matter shall be reported to the police.
+@@ 45 § 14
+# Duty of retention and surrender
+The audiovisual programme distributor has a duty to retain the audiovisual programme for at least two months after the audiovisual programme was first shown publicly or otherwise made available. If an appeal is brought pursuant to § 16, the audiovisual programme shall be retained until the appeal has been decided. The audiovisual programme shall also be retained until the case has been decided with final and binding effect, if notice is given that legal proceedings are being brought.
+The audiovisual programme distributor has a duty on request to surrender audiovisual programmes under the first paragraph to the Norwegian Media Authority and the Appeals Board for Media Cases (the Media Appeals Board).
+The Ministry may issue regulations on the duty of retention and surrender, including who is covered by the duty and how the retention shall take place.
+@@ 46 § 15
+# Duty to provide information
+Everyone has a duty to give the Norwegian Media Authority the information that the Authority requires in order to be able to perform its tasks under the Act, or to be able to fulfil Norway's treaty obligations towards a foreign state or international organisation. The information may be required to be given in writing or orally within a set time limit.
+The Ministry may issue regulations on the duty to provide information, including on who is covered by the duty to provide information and on what information may be required.
+@@ 47 § 16
+# Appeals
+Appeals against the Norwegian Media Authority's individual decisions under the Act or rules laid down pursuant to the Act are dealt with by the Media Appeals Board. The Appeals Board may not reverse the Norwegian Media Authority's decisions on its own initiative.
+The audiovisual programme distributor has a right of appeal against the Authority's decisions on age limits set under § 6 third paragraph. Otherwise, the rules in chapter VI of the Public Administration Act apply.
+The Media Appeals Board is appointed by the King. The King determines who shall be the chair and deputy chair of the Appeals Board, and may issue regulations on the size, composition and tasks of the Board.
+Any legal proceedings concerning the decisions of the Media Appeals Board shall be brought against the state represented by the Appeals Board for Media Cases.
+@@ 48 § 17
+# Limitations on the authority to reverse decisions and issue instructions
+The Ministry may not instruct the Norwegian Media Authority or the Media Appeals Board in individual cases or reverse the decisions of the Authority or the Appeals Board under this Act.
+The Ministry may order the Norwegian Media Authority to take up a case for consideration.
+In cases of principle or of major importance to society, the King in Council may reverse the decisions of the Norwegian Media Authority or the Media Appeals Board under the rules in § 35 second, third and fifth paragraphs of the Public Administration Act.
+@@ 49 § 18
+# Warning
+In the event of contravention of this Act or a provision or condition laid down pursuant to this Act, the Norwegian Media Authority may give the person responsible for the contravention a warning.
+@@ 50 § 19
+# Administrative fine
+In the event of contravention of provisions laid down in or pursuant to this Act, or of individual decisions made pursuant to these provisions, the Norwegian Media Authority may impose on the person responsible for the contravention an administrative fine payable to the state, calculated in accordance with regulations laid down by the Ministry.
+The Ministry may issue regulations on an increased fine for repeated contravention. The Norwegian Media Authority may in special cases waive an administrative fine that has been imposed.
+A fine that has been imposed is a basis for enforcement by execution lien. The Ministry may issue regulations on the imposition of administrative fines, including on collection and on the time limit for payment. It may be laid down in regulations that interest shall be paid on an administrative fine that has been imposed.
+@@ 51 § 20
+# Coercive fine
+To ensure that duties laid down in or pursuant to this Act are fulfilled, the Norwegian Media Authority may impose a coercive fine on the person responsible. A coercive fine may be imposed when a contravention has been discovered.
+The coercive fine may be set as a continuous fine or as a lump sum. In the case of a continuous fine, the Norwegian Media Authority may decide that the fine shall be set for each day, week or month that passes. The coercive fine begins to run if the person responsible exceeds the time limit for rectifying the matter. In the case of a coercive fine in the form of a lump sum, the Norwegian Media Authority may decide that the fine shall be paid at a separately set time limit for fulfilment of the duty, if this time limit has expired without the duty having been fulfilled.
+A coercive fine accrues to the Treasury and is a basis for enforcement by execution lien.
+The Norwegian Media Authority may in special cases reduce or waive an accrued coercive fine including interest.
+The Ministry may issue regulations on the imposition of coercive fines, including on conditions for coercive fines, on the size of the coercive fine and on interest on overdue payment.
+@@ 52 § 21
+# Commencement
+The Act enters into force from the date decided by the King. The King may bring the individual provisions into force at different times.
+@@ 53 § 22
+# Amendments to other Acts
+With effect from the date on which the Act enters into force, the following amendments are made to other Acts: – – –

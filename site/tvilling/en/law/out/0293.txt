@@ -1,0 +1,254 @@
+@@ 0 § 45
+# (local venue in the Realm)
+1. Legal proceedings which under § 44 fall within Norwegian jurisdiction may only be brought in the judicial district in the Realm where the nuclear incident occurred, unless otherwise stated below in this section.
+2. If the nuclear incident occurred outside the Realm, proceedings may only be brought in the judicial district where the nuclear installation concerned in the Realm is situated, or – when the case concerns the liability of the operator of a nuclear installation abroad – in accordance with § 4-3 second paragraph of the Dispute Act.
+3. If proceedings concerning liability for the same nuclear incident may under the foregoing rules be brought in more than one judicial district, the ministry concerned shall determine where the venue shall be. Proceedings as mentioned in § 44 no. 2 may nevertheless be brought in any judicial district that is a venue for the case under ordinary procedural rules. On application, the Ministry may also determine the venue if it cannot be ascertained in which judicial district proceedings shall be brought under the foregoing rules. Chapter 2 of the Courts of Justice Act applies.
+4. Proceedings against the State under §§ 39 to 42 shall be brought in the same judicial district that under the foregoing rules in this section is the venue for proceedings against the operator in connection with the same nuclear incident.
+@@ 1 § 46
+# (representation on behalf of injured parties, etc.)
+1. A state may bring a claim for compensation for nuclear damage on behalf of its own nationals or persons who are domiciled or staying in its territory, and who have consented to this.
+2. A person to whom a claim for compensation for nuclear damage has been assigned, or who is authorised by the injured party to bring the claim, may bring it.
+@@ 2 § 47
+# (recognition and enforcement of foreign judgments)
+1. A judgment against an operator or the operator's guarantor in a case concerning liability for nuclear damage shall have binding effect and be enforceable in the Realm within the limits of the limitation of liability under § 30, cf. 31, provided that the judgment was delivered, on the basis of the Paris Convention or the Vienna Convention, by a court in a convention state and may be enforced there. This does not apply to a judgment that is only provisionally enforceable. Enforcement takes place under the rules of the Enforcement Act without any review of the merits of the case other than that permitted by the convention concerned.
+2. A petition for enforcement of a foreign judgment shall be submitted to the district court concerned together with
+a. a certified transcript of the judgment,
+b. a declaration from the authorities in the country of the court that the judgment concerns compensation for nuclear damage under the rules of the convention and that the judgment may be enforced in the country of the court, and
+c. an authorised translation into Norwegian of any document drawn up in a foreign language other than Danish or Swedish.
+3. The rules in this section apply correspondingly to court settlements that have the effect of a judgment.
+@@ 3 § 48
+# (ship's reactor, etc.)
+1. Unless otherwise expressly stated, the rules in this chapter do not cover a nuclear reactor that is a component of a vessel or other means of transport and that is used or intended to be used as a source of power.
+2. The King may make the rules of the chapter apply, with necessary modifications, in whole or in part to such nuclear reactors. He may also lay down rules that are based in whole or in part on an international agreement, even if Norway has not acceded to the agreement concerned. The operator's liability may in all cases be limited to the amount determined by the King. Provisions under this paragraph may be made generally or with effect only for one particular vessel or other means of transport.
+@@ 4 § 49
+# (public safety measures)
+The King may decide that regional health authorities and municipal and county authorities in the area where a nuclear installation is or is being constructed, or in the surrounding danger area, shall cooperate with the operator on safety measures for the protection of the population in the area. In accordance with further rules issued by the King, a plan should be drawn up for safety and relief measures in the event of an accident, including, if necessary, compulsory evacuation.
+@@ 5 § 50
+# (registration, etc. of injuries)
+When a nuclear incident has occurred, the Ministry may order that all persons who were in the danger area at the time of the incident shall report this to the municipal medical officer or the police within a fixed time limit and give the information required for the registration of injuries and possible injuries, and shall present themselves for medical examination as further summoned or announced by the health authorities.
+@@ 6 § 51
+# (control of the peaceful use of nuclear energy)
+The King may issue the regulations needed to ensure and control that nuclear installations, equipment for nuclear installations, nuclear fuel, radioactive products and other materials for nuclear energy purposes that are subject to international safeguards under an agreement to which Norway has acceded are used only for peaceful and non-explosive purposes. Norwegian inspectors shall for control purposes have access to nuclear installations and to other places where material and equipment as mentioned is found or is presumed to be found. The inspectors are entitled to receive the information they find necessary to be able to establish whether such installation, equipment or material is used only for peaceful and non-explosive purposes. To the extent that it follows from an agreement on international safeguards to which Norway has acceded, foreign inspectors shall also have such a right to information and, accompanied by Norwegian inspectors or authorised persons, have access to nuclear installations, etc. in accordance with the second sentence.
+@@ 7 § 52
+# (right of pre-emption and requisition)
+When needed to secure supplies for public needs, the State may, against compensation, requisition nuclear fuel and radioactive products. In so far as the substance is needed for control purposes, it may be requisitioned without compensation.
+@@ 8 § 53
+# (duty of confidentiality)
+Subject to the limitations that follow from this Act, everyone has a duty to maintain confidentiality concerning what the person concerned, by virtue of his or her position under the Act, learns about
+a. technical devices and procedures, as well as operational or business matters which for competitive reasons it is important to keep secret in the interests of the person whom the information concerns, or
+b. detailed descriptions of nuclear installations, and detailed information on measures for the physical protection of nuclear installations or nuclear substances, and detailed information on the transport of nuclear substances, which, if they became known, could harm the safety of nuclear installations, increase the danger of theft or unlawful proliferation of nuclear material or technology, or increase the danger of sabotage, terrorist acts or espionage.
+The duty of confidentiality also applies after the person concerned has left the service or work. Nor may the person concerned make use of information as mentioned in this section in his or her own activity or in service or work for others.
+Otherwise, the provisions of §§ 13 -13 f of the Public Administration Act apply as far as appropriate.
+The duty of confidentiality under the first paragraph shall not prevent exchange of information (coordination) as provided for in the Act on the Register of Reporting Obligations or as follows from international obligations.
+Information on discharges and danger of discharges shall be public.
+@@ 9 § 54
+# (regulations supplementing the Act)
+The King may issue further regulations supplementing the Act.
+@@ 10 § 55
+# (penal provisions)
+1. A penalty of fines or imprisonment for up to 1 year or both shall be imposed on any person who
+a. intentionally or negligently contravenes any provision laid down in or pursuant to chapter II or §§ 50, 51, 53 or 54, or
+b. contrary to the rules of this Act fails to take out or keep in force insurance or to comply with an order for other security under § 35.
+@@ 11 § 55a
+# (administrative fine)
+The Norwegian Radiation and Nuclear Safety Authority may impose an administrative fine on any person who intentionally or negligently contravenes the provisions of §§ 4 , 5 , 11 to 16 , 50 , 51 , 53 and 54 . The same applies to contravention of regulations issued pursuant to §§ 5, 6, 16 third paragraph, 17, 51 and 54 when it is laid down in regulations that the contravention may lead to such a sanction. An administrative fine may also be imposed for breach of conditions laid down in decisions made pursuant to §§ 8 , 11 no. 2, 13 no. 2 and 14.
+The Ministry may issue regulations on which considerations may or shall be given weight in the assessment of whether an administrative fine shall be imposed.
+The Ministry shall lay down in regulations provisions on the determination and payment of the administrative fine, including on interest and additional charges if the administrative fine is not paid when due.
+The power of the Norwegian Radiation and Nuclear Safety Authority to impose an administrative fine becomes time-barred after 3 years. The time limit is calculated from the time the contravention took place. The time limit is interrupted when the supervisory authority gives advance notice of or makes a decision on an administrative fine. The Ministry may issue further provisions on limitation in regulations, including derogating from the provisions on the limitation period and its interruption for particular types of contraventions.
+@@ 12 § 56
+# (confiscation)
+Nuclear fuel and radioactive products with which someone has dealt contrary to provisions laid down in or pursuant to chapter II or §§ 51 or 54 may by judgment be confiscated from the guilty person or the person on whose behalf he or she acted, without it being necessary that criminal proceedings have been, or could be, brought against anyone.
+@@ 13 § 56a
+# (coercive fine)
+The Norwegian Radiation and Nuclear Safety Authority may make a decision on a coercive fine in the form of a single fine or a continuous daily fine to ensure that the provisions of this Act or decisions made pursuant to the Act are complied with.
+A coercive fine is imposed on the person responsible for contravention of the provisions of the Act or decisions made pursuant to the Act.
+A coercive fine may be set when a contravention has been discovered and begins to run when the person responsible exceeds the time limit set for rectifying the matter. A coercive fine may also be set in advance and then runs from the time the contravention begins.
+The Ministry may issue regulations on the setting, calculation and collection of coercive fines.
+@@ 14 § 57
+# (fee and charge)
+1. A processing fee shall be paid for the processing of a licence application. The fee shall be submitted together with the licence application or in instalments as decided by the Ministry.
+2. For supervision carried out by the Norwegian Radiation and Nuclear Safety Authority in connection with the construction and operation of nuclear installations, a supervision charge shall be paid.
+3. The fee and charge are determined by the King.
+@@ 15 § 57a
+# Appeals body
+The Ministry is the appeals body for appeals against decisions made by the Norwegian Radiation and Nuclear Safety Authority under this Act.
+@@ 16 § 58
+# (commencement, etc.)
+This Act enters into force from the time the King decides . Sections 40 and 41 may be brought into force from a later time than the rest of the Act.
+The Act also applies to Svalbard, Jan Mayen and the Norwegian dependencies, unless the King decides otherwise. The King may lay down such changes as local conditions may make necessary.
+– – –
+@@ 17 § 59
+# (amendments to other Acts)
+@@ 18 heading
+Chapter I. – What the Act applies to.
+@@ 19 heading
+Chapter X. – Summer farms and additional land.
+@@ 20 heading
+Chapter XI. – Hunting and trapping.
+@@ 21 heading
+Chapter XII. – Fishing.
+@@ 22 heading
+Chapter XIII. – Judicial assessment
+@@ 23 heading
+Chapter XIV. – Miscellaneous provisions.
+@@ 24 heading
+Chapter II. – The right to use of the common.
+@@ 25 heading
+Chapter III. – Mountain boards.
+@@ 26 heading
+Chapter IV. – Case processing.
+@@ 27 heading
+Chapter V. – Mountain fund.
+@@ 28 heading
+Chapter VI. – Use of land.
+@@ 29 heading
+Chapter VII. – Disposal.
+@@ 30 heading
+Chapter VIII. – By-laws.
+@@ 31 heading
+Chapter IX. – Grazing.
+@@ 32 § 1
+The provisions of this Act apply to the state commons.
+The King may decide that the Act shall apply in whole or in part also to other areas belonging to the State.
+The Act does not apply to forestry and felling rights in forest.
+Rights in the state commons held by virtue of a special legal basis do not come under the Act.
+@@ 33 § 2
+The right to use of the common belongs to a rural community or hamlet that has had such a right from time immemorial. It shall be possible to exercise the right in a manner that at any time is in accordance with rational use, and that is natural according to the time and circumstances.
+A right attached to an agricultural property may only be exercised in so far as this takes place in connection with the operation of the property as agriculture, and for as long as the property is operated as agriculture. With the exceptions that follow from this Act, such a right may not be disposed of, leased out or be required to be redeemed for consideration. If farming is discontinued and the land is taken into use for purposes outside the agricultural industry, the right lapses. The same applies if a property, through sale or expropriation, loses so much of its land that it is no longer to be regarded as an agricultural unit, or is divided in such a way that none of the parcels of land after the division is to be regarded as agriculture.
+Disputes under the last sentence of the second paragraph are decided by judicial assessment.
+@@ 34 § 3
+In each municipality where there is a state common there shall be a mountain board.
+The mountain board shall administer the use and exploitation of rights and benefits in the state common in so far as not otherwise laid down in or pursuant to statute. It shall work to ensure that the common is used in a manner that promotes economic activity in the rural community and safeguards nature conservation and outdoor recreation interests.
+The mountain board shall have five members with personal deputy members. They are elected by the municipal council, one member as chair and one as deputy chair.
+The majority of the members with deputy members shall be elected from among persons who for the last year have been and still are permanently resident in the area where the common is situated – and the boundaries of which are determined by the King – or in a rural community or hamlet where the inhabitants from time immemorial have exercised use of the common in the common.
+The term of office is four years and follows the municipal election period.
+The municipal council shall ensure that hunting, fishing and outdoor recreation interests are represented on the mountain board and that at least two members with deputy members are elected from among those who have the right to use of the common in the common as farmers. The King may, for areas that are or are brought under the Act, lay down that the reindeer husbandry industry shall be represented on the mountain board and that one or both of the two who shall have rights of common as farmers shall instead be reindeer owners. Otherwise, the rules of the Local Government Act on who may be elected as a member of municipal committees apply correspondingly to the election of mountain boards.
+@@ 35 § 4
+If there are several state commons within a municipality, the King shall determine – after the municipal council has given its opinion on the matter – whether one or more mountain boards shall be elected. Otherwise, § 3 applies correspondingly also when one mountain board is to be elected for several commons.
+@@ 36 § 5
+If a state common is situated in several municipalities, so that two or more mountain boards are to be elected under § 3 for the same common, the King may decide that there shall be a joint mountain board for the common, either instead of or in addition to separate mountain boards as mentioned in § 3 . The members with personal deputy members are elected by the municipal councils in the municipalities concerned.
+Before the King makes a decision under the first paragraph, the mountain boards and the municipal councils in the municipalities concerned shall be given the opportunity to express their views. The decision shall lay down how many members there shall be from each municipality on the joint board, and how the election of the chair and deputy chair shall be arranged.
+A mountain board under this section may have five or seven members. If more than five are elected, at least four of the members and deputy members shall have the right to use of the common in the common as farmers.
+The King may in certain cases make exceptions as regards the number of members of the joint board under the third paragraph of this section. Otherwise, § 3 applies correspondingly.
+@@ 37 § 6
+If the right to use of the common belongs to a rural community or hamlet in one or more municipalities other than the one in which the common is situated, the King may decide on the establishment of a reinforced mountain board with representatives also from the municipality or municipalities that only have the right to use of the common.
+The second and third paragraphs of § 5 apply correspondingly.
+The provisions of this section apply correspondingly when rights in the common held by virtue of a special legal basis belong to farms or hamlets in municipalities other than the one in which the common is situated.
+@@ 38 § 7
+The members of the mountain board shall have reasonable remuneration for their work. The remuneration is determined by the municipal council on the proposal of the mountain board, and is paid by the mountain fund, cf. § 11 . If there are not sufficient means in the mountain fund, the remuneration is paid by the municipality.
+@@ 39 § 8
+A mountain board with five members forms a quorum when at least three of the members attend. A mountain board with more than five members forms a quorum when at least four of the members attend. In the event of a tie, the chair has the casting vote.
+@@ 40 § 9
+If a dispute arises between the mountain board and the commons board (cf. Act of 19 June 1992 no. 60 on forestry, etc. in the state commons § 1-2 and § 1-3 ) concerning the arrangement of the use of the common, the chair of the mountain board shall call the two boards to a joint meeting. If agreement is not reached, each of the boards may bring the dispute before the Ministry, which may decide it or refer it for decision by judicial assessment.
+@@ 41 § 10
+The provisions on individual decisions in the Public Administration Act of 10 February 1967 apply to case processing by the mountain board, also when the decision concerns all holders of rights of use. The King shall lay down further rules on, among other things, the forms of advance notification and the announcement or notification of mountain board decisions.
+Mountain board decisions may be appealed to and reversed by the Ministry under the rules in chapter VI of the Public Administration Act. Decisions under §§ 12 and 16 may not be appealed to the Ministry. The same applies to decisions under §§ 2 , 15 , 18 and 21 in so far as disputes under these sections are under the Act to be decided by judicial assessment. Instead of upholding or reversing a mountain board decision that has been appealed, the Ministry may refer the case for decision by judicial assessment on the initiative of the mountain board.
+Mountain board decisions take effect 4 weeks after they have been announced or notification has been given under the rules in the first paragraph, unless the King determines otherwise.
+@@ 42 § 11
+For each mountain board there shall be a mountain fund. Unless otherwise laid down, income that follows from this Act shall go into the mountain fund, while the expenses for which the mountain board is liable are paid from it.
+The mountain board shall each year submit accounts to the Ministry through the forest manager in the district. A copy of the accounts shall be sent to the municipal council. The King shall lay down further rules on the keeping of accounts and on the audit.
+The mountain board shall determine by decision how a surplus in the mountain fund shall be used. If the surplus is greater than what is needed for measures within the common, funds may be granted from the excess for purposes that aim to strengthen the economic basis in the rural communities that have the right to use of the common. With the consent of the Ministry, funds may also be granted for purposes of public benefit in these rural communities.
+@@ 43 § 12
+Land use measures – including measures concerning watercourses – may only be implemented in a state common when this does not entail significant damage to anyone who has a right of use, and with regard to the principles of nature conservation. Whether a measure will entail significant damage to rights of use is decided by judicial assessment.
+Land use measures may only be undertaken by the Ministry or with permission from the Ministry, unless otherwise specifically laid down. Before the Ministry makes a decision, the mountain board and, where applicable, the commons board shall have had the opportunity to give an opinion on the matter.
+The right to prohibit or reduce motor traffic in a state common for others than Statskog SF lies with the mountain board. Before the mountain board makes a decision, Statskog SF and, where applicable, the commons board shall have had the opportunity to give an opinion on the matter.
+Of the income that the State has from ground leases for cabins and hotels, the mountain fund concerned shall have half. Otherwise, the use of the State's landowner income comes under the Ministry. The Ministry shall use these funds to cover expenses in connection with the administration of the state commons, support for a joint organisation for the mountain boards and, after consultation with that organisation, for measures in the state commons. In addition, the funds may be used for the redemption of private special rights to fishing in a state common, cf. § 32 .
+@@ 44 § 13
+State common land may not ordinarily be disposed of.
+Common land that is cultivated or is to be used as a farm or as additional land for a farm may nevertheless be disposed of.
+In special cases, land for building plots may be disposed of. The provision in the first paragraph does not prevent a plot that is leased out for a dwelling house from being redeemed under chapter VI of the Ground Lease Act .
+The provision in § 12 second paragraph second sentence applies correspondingly.
+@@ 45 § 14
+The mountain board may adopt general by-laws on the use of the common. By-laws must be confirmed by the King before they are put into effect. The rules in § 10 apply to the case processing. Amendment or repeal of older by-laws takes place in the same way.
+@@ 46 § 15
+A farmer with grazing rights in a state common has the right to graze as large a stock of animals as he or she can feed through the winter on the property.
+The mountain board may consent to grazing with a larger stock than mentioned in the first paragraph, when this can take place without damage to other holders of rights of use.
+In so far as there is grazing in the common that is not used by the holders of rights of use, the mountain board may on corresponding conditions make a decision to give others – including persons living outside the rural community – the right to use this grazing, on terms laid down by agreement.
+Disputes on whether grazing as mentioned in the second and third paragraphs will be damaging to any holder of rights of use are decided by judicial assessment.
+@@ 47 § 16
+The mountain board shall lay down further rules on the arrangement of grazing within the state common. The rules may, among other things, concern division of the grazing into areas, the fixing of grazing periods and limitations on the number of grazing animals of the various kinds within the individual grazing areas. The rules shall state whether there shall be an opportunity for grazing with loose livestock and, if so, on what conditions.
+The land consolidation court may arrange the grazing when the mountain board has made a decision on a grazing arrangement under the first paragraph, and a holder of grazing rights affected by this arrangement has requested that the case be brought before the land consolidation court within 6 months.
+@@ 48 § 17
+Outside the reindeer grazing areas that are or will be laid down pursuant to statute, domesticated reindeer husbandry in a state common may only be carried on with special permission from the mountain board. Such permission may be given for up to 10 years at a time, but only provided that domesticated reindeer husbandry will not entail significant damage or inconvenience to the holders of rights of use and that no other considerations make it inadvisable.
+A mountain board decision under this section must be confirmed by the Ministry in order to be valid. The Ministry may refer the question of whether domesticated reindeer husbandry will entail significant damage or inconvenience to the holders of rights of use for decision by judicial assessment.
+@@ 49 § 18
+A farmer with grazing rights in a state common who proves that a summer farm is needed for the operation of his or her farm may be allotted such a summer farm, either alone or together with other holders of grazing rights.
+The mountain board makes decisions on allotment as mentioned in the first paragraph. It is a condition that allotment can take place without significant damage to other use of the common or to the forest, and that it will not prevent an appropriate division and use of the grazing either.
+Questions of allotment in coniferous forest areas are decided by the mountain board and the commons board jointly.
+Disputes on whether the conditions for allotment are met are decided by judicial assessment.
+If what has been allotted is not within 5 years taken into use in accordance with information given in the application, or with any conditions set for the allotment, the right lapses.
+@@ 50 § 19
+Farmers with grazing rights in a state common may – either alone or together with other holders of grazing rights – be allotted land suitable for cultivation or for improved pasture as additional land.
+If what has been allotted is not taken into use within 5 years, the allotment lapses.
+@@ 51 § 20
+A summer farm in a state common may, with the consent of the mountain board, be transferred for use by another property that has the right to a summer farm in the common.
+Allotted additional land may, with the consent of the Ministry, be transferred for use by another property with grazing rights in the common.
+@@ 52 § 21
+A summer farm in a state common may be transferred for use by a farmer or farmers who do not have grazing rights in the common, when none of the holders of grazing rights wishes to take over the summer farm and the mountain board consents. The same applies to allotted additional land, when both the Ministry and the mountain board consent.
+Furthermore, the mountain board may allot a summer farm to a farmer or farmers who do not have grazing rights in the common, when there is a suitable unused grazing area that none of the holders of grazing rights is interested in using.
+Land that is suitable for cultivation or for improved pasture, and that none of the holders of grazing rights applies to be allotted, may be leased out by the Ministry, with the consent of the mountain board, to a farmer or farmers who do not have grazing rights in the common. The lease income accrues to the mountain fund.
+The new use under the second and third paragraphs of the section must not cause significant damage to the use of the common by the holders of rights of use or to the forest. Disputes on this are decided by judicial assessment. The detailed terms – including consideration for the use – are laid down by agreement.
+@@ 53 § 22
+The right to an established summer farm with its home pasture and appurtenant improved pasture lapses:
+1. On surrender without reservation.
+2. When the summer farm for a continuous period of 20 years has not been in use as a summer farm.
+Lapse of the right to a summer farm under the first paragraph no. 2 only takes effect 5 years after the Act has entered into force, unless the right would have lapsed earlier under § 20 of the Act of 12 March 1920.
+The right to allotted additional land under § 19 , which is not directly attached to a summer farm, lapses:
+1. On surrender without reservation.
+2. When the additional land has not been in use for 5 continuous years.
+@@ 54 § 23
+In a state common, those who for the last year have been and still are permanently resident in Norway shall have the right, on equal conditions, to obtain the opportunity to hunt small game without a dog.
+The mountain board decides whether permission shall be given for trapping of small game and hunting of small game with a dog. The mountain board likewise decides whether permission for such hunting shall be given to persons who have hunting rights under the first paragraph or only to persons who for the last year have been and still are permanently resident in the area where the common is situated – and the boundaries of which are determined by the King – or in a rural community or hamlet where the inhabitants from time immemorial have exercised use of the common in the common.
+The mountain board may limit the number of game of various kinds that anyone may kill or trap, and restrict the time, manner and area for the hunting and trapping. The mountain board may also limit the number of those who may be given the opportunity to trap small game, of those who may be given the opportunity to hunt small game without a dog and of those who may be given permission to hunt such game with a dog. In the event of any limitation of the number of those who may be given the opportunity for such hunting as mentioned in the first paragraph, the mountain board must ensure that there is a reasonable balance between persons living within and outside the rural community.
+Before the mountain board makes any decision under the second and third paragraphs, the municipality shall express its views. If there is disagreement between the mountain board and the municipality, the mountain board decision must be submitted to the Ministry, which decides the matter.
+@@ 55 § 24
+The mountain board gives permission for hunting of wild reindeer in a state common in accordance with general provisions and allocated quotas. Otherwise, § 23 second paragraph, third paragraph first and second sentences and fourth paragraph apply correspondingly to mountain board decisions under this section as far as appropriate.
+@@ 56 § 25
+Hunting and trapping in a state common may only be carried on upon obtaining a hunting permit card and paying a charge. The charge, which is set by the mountain board, must be approved by the Ministry. The mountain board may set a different charge for those who are resident in an area, rural community or hamlet as mentioned in § 23 second paragraph and for other hunters. The charge may also be set differently for hunting small game without a dog and for such hunting with a dog.
+The holder shall carry the hunting permit card during the hunt, and has a duty to show it when this is demanded by the hunting wardens, the police or anyone from the mountain board.
+The mountain board may refuse to issue a hunting permit card to a person who in the last 3 years has by final judgment been sentenced to a penalty, or has accepted a penalty notice, for contravention of any provision on hunting.
+The King shall lay down further regulations on hunting permit cards and on control of hunting and trapping in a state common.
+@@ 57 § 26
+The King shall lay down regulations for hunting of elk, red deer, fallow deer, roe deer and beaver and hunting of predators.
+@@ 58 § 27
+The mountain board may make a decision that a state common or part of a state common shall be included in a larger hunting area, when this is appropriate having regard to the use of the common for hunting.
+On the same conditions, the mountain board may make a decision to lease out the small game hunting in the common or parts of it to an organisation that has the promotion of hunting and game management as its purpose.
+Before a decision as mentioned in the first and second paragraphs is made, the municipality shall give an opinion. The decision must be confirmed by the Ministry. An agreement on the establishment of a joint hunting area or on leasing out must not lead to those mentioned in § 23 first paragraph being placed in a significantly worse position than before with regard to being able to obtain the opportunity to hunt.
+@@ 59 § 28
+In a state common, those who for the last year have been and still are permanently resident in Norway shall have the right, on equal conditions, to obtain the opportunity to fish with a hook without fixed gear, but not to fish with an otter board.
+For fishing for anadromous salmonids, § 4 of the Act on salmonids and freshwater fish, etc. applies.
+The mountain board may give permission to carry on other kinds of fishing as well for those who for the last year have been and still are permanently resident in the area where the common is situated – and the boundaries of which are determined by the King – or in a rural community or hamlet where the inhabitants from time immemorial have exercised use of the common in the common. The mountain board may likewise give such permission also to others who have fishing rights under the first paragraph, when this can take place without being at the expense of the other holders of fishing rights and it cannot be regarded as being damaging to the fish in the watercourse. The farms and parts of rural communities that have fished with fixed gear from time immemorial shall have a preferential right to such fishing ahead of others.
+The mountain board may also give foreign nationals – who do not meet the residence requirement under the first paragraph – permission to carry on such fishing as mentioned in the first paragraph.
+Before the mountain board makes a decision under the third paragraph, second sentence and the fourth paragraph, the local fisheries body shall give an opinion. If there is disagreement between the mountain board and the local fisheries body, the mountain board decision must be submitted to the Ministry, which decides the matter.
+@@ 60 § 29
+Fishing in a state common may only be carried on upon obtaining a fishing permit card and paying a charge. The charge, which is set by the mountain board, must be approved by the Ministry. For those who for the last year have been and still are permanently resident in Norway, the charge for fishing under § 28 first paragraph shall be equal. Otherwise, the charge may be set differently for those who are given permission to fish under § 28 second paragraph, first sentence, or second paragraph second sentence, and under the third paragraph. It may also be set differently for fishing with a hook without fixed gear, for fishing with an otter board and for fishing with fixed gear. Children under 16 years of age do not need to obtain a fishing permit card or pay a charge for fishing with a hook without fixed gear.
+The holder shall carry the fishing permit card while fishing, and when he or she is staying at or travelling to or from the fishing places with fishing gear. The holder has a duty to show it when this is demanded by the fishing wardens, the police or anyone from the mountain board.
+The King shall lay down further regulations on fishing permit cards and on control of the exercise of fishing.
+@@ 61 § 30
+The mountain board may limit the number of fishing permit cards and otherwise implement such restrictions with regard to fishing and the use of gear as it finds necessary. The mountain board may nevertheless not make restrictions on fishing under § 28 first paragraph in any other way than by limiting the number of fishing permit cards, and the limitation must in that case be made so that there is a reasonable balance between persons living within and outside the rural community.
+Before a decision on restrictions on fishing under the first paragraph is made, the local fisheries body shall give an opinion. If there is disagreement between the mountain board and the local fisheries body, the mountain board decision must be submitted to the Ministry, which decides the matter.
+The mountain board may, with the approval of the Ministry, make a decision that particular areas of the common shall be protected from all fishing for a period of up to 10 years at a time. An approved decision on this shall be announced in the press, by posting of notices or in another way at least 4 weeks before it takes effect.
+@@ 62 § 31
+The mountain board may make a decision that a state common or part of a state common shall be included in a larger fishing area, when this is appropriate having regard to the use of the fishing in the common.
+On the same conditions, the mountain board may make a decision that the fishing in a state common or part of a state common shall be leased out to an organisation that has the promotion of fishing as its purpose.
+Before a decision under the first and second paragraphs is made, the local fisheries body shall give an opinion. An agreement under this section must be approved by the Ministry, and must not lead to those mentioned in § 28 first paragraph being placed in a significantly worse position than before with regard to being able to obtain the opportunity to fish.
+@@ 63 § 32
+The King may, at the request of the mountain board, give consent to expropriation of private special rights (cf. § 1 fourth paragraph) to fishing in a state common, for the benefit of those who will be able to obtain the opportunity to fish under this Act.
+@@ 64 § 33
+Assessment under this Act is judicial assessment. Summons and service, etc. may take place under the rules in the Act of 19 June 1992 no. 59 on rural commons §§ 1-7 and 1-8 .
+@@ 65 § 34
+A request for judicial assessment under § 2 third paragraph, § 15 fourth paragraph, § 18 fourth paragraph, and likewise under § 21 fourth paragraph for the decision of a dispute on allotment of a summer farm under the second paragraph, must be made within 3 weeks after the mountain board decision has been announced or notification of it has been given under the rules in § 10 . The mountain board may request judicial assessment under these sections before a decision is made.
+Judicial assessment under § 12 first paragraph, and likewise under § 21 fourth paragraph for the decision of a dispute on the leasing out of land under the third paragraph, must be requested within 3 weeks after the person requesting judicial assessment became aware of the measure or the lease agreement. The Ministry may request judicial assessment under these sections before a decision is made.
+@@ 66 § 35
+The mountain board may erect necessary hunting and fishing huts and boathouses in a state common, after a plot has been allotted by the forest manager. The conditions under other legislation must be met.
+@@ 67 § 36
+The mountain board may appoint wardens to supervise the state common. Wardens may be given police authority under § 20 third paragraph of the Act of 4 August 1995 no. 53 on the police.
+Wardens are paid by the mountain fund. When the appointment has been made in accordance with a warden scheme approved by the Ministry, the mountain board is entitled to have half of the salary expenses refunded by the Treasury.
+The mountain board issues instructions for the warden service. The instructions shall be approved by the Ministry.
+@@ 68 § 37
+Contravention of orders or prohibitions in this Act, of by-laws laid down pursuant to § 14 or rules and regulations laid down on the basis of §§ 11 second paragraph, 16 , 23 third paragraph, 25 fourth paragraph, 26 , 29 third paragraph and 30 first and third paragraphs is punishable by fines or by imprisonment for up to 3 months, unless the matter comes under stricter penal provisions. Complicity is not punished.
+Unless it concerns contravention of a provision on hunting, trapping or fishing, a public prosecution is not brought unless it is requested by the mountain board or someone who is aggrieved. The mountain board may give the chair general authority to request prosecution.
+@@ 69 § 38
+The King may lay down further regulations for the implementation of the Act, including transitional provisions in connection with the implementation of the Act. The provisions of § 37 apply correspondingly in so far as it is laid down in regulations under this section that contravention of them shall be punishable.
+@@ 70 § 39
+The Act applies from the time determined by the King. From the same time, the following amendments are made to the Acts mentioned below: – – –

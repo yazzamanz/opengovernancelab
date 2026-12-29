@@ -1,0 +1,369 @@
+@@ 0 heading
+I. Act on Transfer of Convicted Persons
+@@ 1 heading
+Part A.
+@@ 2 heading
+Chapter I. Introductory provisions.
+@@ 3 heading
+Chapter II. Special provisions on cases under the European Convention of 21 March 1983 on the Transfer of Sentenced Persons (the Transfer Convention).
+@@ 4 heading
+Chapter III. Special provisions on cases under the European Convention of 28 May 1970 on the International Validity of Criminal Judgments (the Validity Convention).
+@@ 5 heading
+Chapter IV. Special provisions on cases not covered by the Transfer Convention or the Validity Convention
+@@ 6 heading
+Chapter V. Common rules for the handling of cases under chapters II, III and IV
+@@ 7 heading
+Part B
+@@ 8 heading
+Additional Protocol
+@@ 9 heading
+Part C.
+@@ 10 heading
+Part I. Definitions.
+@@ 11 heading
+Part II. Enforcement of European criminal judgments.
+@@ 12 heading
+Section 1. General provisions.
+@@ 13 heading
+a. General conditions of enforcement.
+@@ 14 heading
+b. Effects of the transfer of enforcement.
+@@ 15 heading
+c. Miscellaneous provisions.
+@@ 16 heading
+Section 2. Requests for enforcement.
+@@ 17 heading
+Section 3. Judgments rendered in absentia and «ordonnances pénales».
+@@ 18 heading
+Section 4. Provisional measures.
+@@ 19 heading
+Section 5. Enforcement of sanctions.
+@@ 20 heading
+a. General provisions.
+@@ 21 heading
+b. Provisions relating specifically to the enforcement of sanctions involving deprivation of liberty.
+@@ 22 heading
+c. Provisions relating specifically to the enforcement of fines and confiscation.
+@@ 23 heading
+d. Provisions relating specifically to the enforcement of disqualification.
+@@ 24 heading
+Part III. International legal effects of European criminal judgments.
+@@ 25 heading
+Section 1. Ne bis in idem.
+@@ 26 heading
+Section 2. The possibility of taking previous criminal judgments into consideration.
+@@ 27 heading
+Part IV. Final provisions.
+@@ 28 § 1
+Under the rules of this Act, Norwegian decisions on criminal sanctions may be enforced abroad and foreign decisions on criminal sanctions may be enforced in Norway. The Act does not apply to decisions covered by the Act of 15 November 1963 on the enforcement of Nordic criminal judgments, etc.
+@@ 29 § 2
+The King may lay down further rules on the implementation of the Act.
+@@ 30 § 3
+Decisions on criminal sanctions covered by the Transfer Convention, cf. Part B of the Act, may be enforced under the rules of the Convention. If the other State is a party to the Additional Protocol to the Convention of 18 December 1997, enforcement may take place in accordance with the Transfer Convention as supplemented by the rules of the Additional Protocol. A request from another State for the transfer of a convicted person to or from Norway is decided by the Ministry. The Ministry shall immediately inform the requesting State of the outcome of the request. A Norwegian request to another State for the transfer of a convicted person to or from Norway is made by the Ministry.
+@@ 31 § 4
+A Norwegian national within the meaning of the Transfer Convention means a person who has Norwegian nationality, or who is resident in Norway, or who otherwise has such a connection with the country that transfer is natural.
+@@ 32 § 5
+When it has been decided that a convicted person shall be transferred to Norway, the Ministry may decide that the enforcement of the sentence shall take place
+a. under the rules on continued enforcement in Article 10 of the Transfer Convention, cf. § 6 of the Act, or
+b. under the rules on conversion of the sentence in Article 11 of the Transfer Convention, cf. § 7 of the Act.
+Enforcement in Norway of a foreign criminal sanction against a person who is not criminally responsible may only take place following a judgment for transfer to compulsory mental health care under § 62 of the Penal Code or to compulsory care under § 63 of the Penal Code.
+@@ 33 § 6
+When the Ministry decides that continued enforcement shall take place, the Correctional Service is requested to initiate enforcement of the remainder of the custodial sentence. If the custodial sentence by its nature is contrary to Norwegian law, or if the sentence for the crime exceeds the maximum penalty for the same act under Norwegian law, the prosecuting authority is instead requested to bring the case before the court, which shall by judgment determine a new sentence for the act. The sentence shall as far as possible correspond to the sentence imposed in the sentencing State, but must by its nature be compatible with Norwegian law. It must not exceed the Norwegian maximum penalties for corresponding acts and must not aggravate the penal position of the convicted person.
+@@ 34 § 7
+When the Ministry decides that the criminal sanction shall be converted, the prosecuting authority is requested to bring the case before the court. The court shall by judgment convert the foreign sentence into the custodial sentence that follows from Norwegian law for corresponding acts. In determining the sentence, the court shall
+a. be bound by the description of the facts on which the foreign judgment is expressly or implicitly based,
+b. not convert a custodial sentence into a pecuniary sanction,
+c. deduct in full the time for which the convicted person has been deprived of liberty, and
+d. not aggravate the penal position of the convicted person. In this connection, the court shall not be bound by the minimum penalty laid down in Norwegian law for the act to which the case relates.
+@@ 35 § 7a
+In the event of a request from the administering State under Article 3 fourth paragraph letter a of the Additional Protocol or corresponding provisions in other international agreements, the procedures for assessing extradition or surrender apply correspondingly.
+@@ 36 § 8
+The provisions on the enforcement of criminal sanctions in the Transfer Convention also apply to decisions made before the Convention entered into force between Norway and the country concerned.
+@@ 37 § 9
+Decisions on criminal sanctions covered by the Validity Convention, cf. Part C of the Act, may be enforced under the rules of the Convention. The decision on whether or not enforcement shall take place is made by judgment. A decision under Article 39 no. 2 first sentence of the Validity Convention is made by order, which may be appealed against under the rules on appeals against judgments.
+@@ 38 § 10
+A penalty notice may be issued in all cases where the foreign judgment or similar decision imposes a fine or confiscation.
+@@ 39 § 11
+The provisions on the enforcement of criminal sanctions in the Validity Convention apply to decisions made after the Convention has entered into force between Norway and the State concerned. The King may nevertheless, on the basis of an agreement with the State concerned, decide that the provisions shall also apply to earlier decisions.
+@@ 40 § 12
+Final and enforceable decisions on criminal sanctions that are to be capable of enforcement in another State pursuant to an agreement other than the Transfer Convention or the Validity Convention may be enforced in accordance with the provisions of the agreement.
+Unless the agreement provides otherwise, continued enforcement may take place without a new judgment being given, even if the sentence exceeds the Norwegian maximum penalties for corresponding acts. In such cases, the consent of the convicted person is nevertheless required.
+For enforcement in Norway, chapter II or III of the Act applies correspondingly in so far as they are compatible with the provisions of the agreement. Enforcement of custodial sentences takes place in accordance with the rules laid down in or pursuant to the Execution of Sentences Act.
+@@ 41 § 13
+If there are special reasons, the King may decide that a criminal sanction involving deprivation of liberty imposed by a final and enforceable decision in another State may be enforced in this country even if this does not follow from an agreement as mentioned in §§ 3, 9 or 12.
+On the same conditions, the King may decide that a criminal sanction involving deprivation of liberty imposed by a Norwegian court may be enforced in another State.
+The provisions of § 12 second and third paragraphs apply correspondingly.
+@@ 42 § 14
+Cases to be decided by a Norwegian court are dealt with under the rules of the Criminal Procedure Act, with the exceptions that follow from the Act and the conventions it implements.
+@@ 43 § 15
+The cases shall at first instance always be heard by a district court, and without an indictment being issued. Lay judges are summoned only if the person charged so requests. The provisions of the first paragraph nevertheless do not apply to cases covered by Article 25 no. 1 or 26 no. 1 of the Validity Convention. The operative part of the judgment shall state that the foreign judgment or similar decision is to be enforced by the person charged being sentenced to a specified penalty, in accordance with this Act and the relevant Norwegian penal provision (which applies to the act or would have applied to it if it had taken place in Norway).
+@@ 44 § 16
+A public defence counsel is appointed in all cases where a penalty notice has not been issued under § 10. If a penalty notice has been issued, the rules of the Criminal Procedure Act on the appointment of defence counsel apply.
+@@ 45 § 17
+If the case concerns the enforcement of a foreign decision imposing a custodial sentence or another criminal-law consequence involving deprivation of liberty, remand in custody may be effected pursuant to Article 11 no. 2 and Article 16 no. 5 of the Transfer Convention, Article 2 no. 2 of the Additional Protocol to the Transfer Convention, Article 13 and Article 32 of the Validity Convention or an agreement as mentioned in § 12, and otherwise pursuant to the provisions of the Criminal Procedure Act. §§ 181 and 184, cf. § 188, of the Criminal Procedure Act apply correspondingly.
+@@ 46 § 18
+Costs in connection with decisions of the district court under this Act may not be awarded unless a full review of the case has been carried out.
+@@ 47 § oad-a1
+# Definitions
+In this Convention:
+a. «criminal sanction» shall mean any penalty or other sanction imposed by a court on account of a criminal offence and involving deprivation of liberty for a limited or unlimited period of time;
+b. «judgment» shall mean a court decision imposing a criminal sanction on a person;
+c. «the sentencing State» shall mean the State in which the criminal sanction was imposed on the person who may be, or has been, transferred;
+d. «the administering State» shall mean the State to which the convicted person may be, or has been, transferred for enforcement of the criminal sanction.
+@@ 48 § oad-a2
+# General principles
+1. The Parties undertake to cooperate to the greatest extent possible in respect of the transfer of convicted persons in accordance with the provisions of the Convention.
+2. A person convicted in the territory of a Party may, in accordance with the provisions of the Convention, be transferred to the territory of another Party for enforcement of the criminal sanction imposed on him. To that end, he may express to the sentencing State or to the administering State his wish to be transferred under the rules of the Convention.
+3. A request for transfer may be made by either the sentencing State or the administering State.
+@@ 49 § oad-a3
+# Conditions for transfer
+1. Transfer of a convicted person under the Convention may only take place on the following conditions:
+a. that the convicted person is a national of the administering State;
+b. that the judgment is final and enforceable;
+c. that the convicted person, at the time the request for transfer is received, still has at least six months of the criminal sanction left to serve, or that the criminal sanction is indeterminate;
+d. that the convicted person consents to the transfer or, where one of the two States finds it necessary in view of the convicted person's age or his physical or mental condition, that the convicted person's guardian or other legal representative consents;
+e. that the acts or omissions on account of which the criminal sanction has been imposed are criminal offences under the law of the administering State or would be criminal offences if they were committed in the territory of the administering State; and
+f. that the sentencing State and the administering State agree to the transfer.
+2. In special cases, the Parties may consent to a transfer even if the time the convicted person has left to serve is less than that laid down in the first paragraph letter c.
+3. A State may, at the time it signs the Convention or deposits its instrument of ratification, approval, acceptance or accession, by a declaration to the Secretary General of the Council of Europe, give notice that it intends to exclude the application of one of the procedures laid down in Article 9 first paragraph letters a and b in relation to other Parties.
+4. A State may at any time, by a declaration to the Secretary General of the Council of Europe, define, as far as it is concerned, the term «national» for the purposes of the Convention.
+@@ 50 § oad-a4
+# Duty to provide information
+1. A convicted person to whom the Convention may apply shall be informed by the sentencing State of the contents of the Convention.
+2. If the convicted person has expressed to the sentencing State a wish to be transferred pursuant to the Convention, that State shall inform the administering State of this as soon as practicable after the judgment has become final and enforceable.
+3. The notification shall contain the following information:
+a. the convicted person's name, date of birth and place of birth;
+b. his address, if any, in the administering State;
+c. a description of the facts on which the criminal sanction was based;
+d. the nature and duration of the criminal sanction and when the serving of it began.
+4. If the convicted person has expressed his wish to the administering State, the sentencing State shall, on request, give the administering State the information mentioned in the third paragraph above.
+5. The convicted person shall be notified in writing of any measures taken by the sentencing State or the administering State in accordance with the preceding paragraphs, and likewise of any decisions made by either State on a request for transfer.
+@@ 51 § oad-a5
+# Requests and replies
+1. Requests for transfer and replies shall be in writing.
+2. Requests shall be addressed by the Ministry of Justice of the requesting State to the Ministry of Justice of the requested State. Replies shall be communicated through the same channels.
+3. A Party may, by a declaration to the Secretary General of the Council of Europe, give notice that it will use other channels of communication.
+4. The requested State shall immediately inform the requesting State of its decision on whether or not it consents to the requested transfer.
+@@ 52 § oad-a6
+# Supporting documents
+1. The administering State shall, if requested to do so by the sentencing State, send the latter the following documents:
+a. a document or statement showing that the convicted person is a national of the administering State;
+b. a copy of the relevant statutory provision of the administering State showing that the acts or omissions on account of which the criminal sanction has been imposed in the sentencing State are criminal offences under the law of the administering State, or would be criminal offences if they were committed in its territory;
+c. a statement containing the information mentioned in Article 9 second paragraph.
+2. If a transfer is requested, the sentencing State shall send the following documents to the administering State, unless either State has already indicated that it will not consent to the transfer:
+a. a certified copy of the judgment and of the statutory provisions on which it is based;
+b. a statement indicating how much of the criminal sanction has already been served, including information on any remand in custody or other detention before the conviction, on remission and on any other factor relevant to the enforcement of the criminal sanction;
+c. a statement containing the consent to the transfer as mentioned in Article 3 first paragraph letter d; and
+d. when there is reason to do so, any medical reports or social inquiry reports on the convicted person, information about his treatment in the sentencing State and any recommendations for his further treatment in the administering State.
+3. Either State may ask to be provided with any document or statement mentioned in the first or second paragraph above before it makes a request for transfer or makes a decision on whether or not it consents to the transfer.
+@@ 53 § oad-a7
+# Consent and its verification
+1. The sentencing State shall ensure that the person who is to give consent to the transfer under Article 3 first paragraph letter d does so voluntarily and with full knowledge of the legal consequences thereof. The procedure for giving such consent shall follow the rules of the law of the sentencing State.
+2. The sentencing State shall give the administering State an opportunity to verify, through a consul or another official agreed upon with the administering State, that the consent has been given in accordance with the conditions laid down in the first paragraph above.
+@@ 54 § oad-a8
+# Effect of transfer for the sentencing State
+1. When the authorities of the administering State take charge of a convicted person, the enforcement of the criminal sanction in the sentencing State ceases.
+2. The sentencing State may no longer enforce the criminal sanction if the administering State considers its enforcement to have been completed.
+@@ 55 § oad-a9
+# Effect of transfer for the administering State
+1. The competent authorities of the administering State shall:
+a. continue the enforcement of the criminal sanction immediately or through a court decision or an administrative decision on the conditions laid down in Article 10, or
+b. through a judicial or administrative decision convert the criminal sanction imposed in the sentencing State into a sanction laid down in the law of the administering State for the same offence, on the conditions laid down in Article 11.
+2. When requested to do so, the administering State shall inform the sentencing State before the transfer of the convicted person which of the said procedures it intends to follow.
+3. The enforcement of the criminal sanction shall take place in accordance with the law of the administering State, and that State alone shall be competent to make all necessary decisions.
+4. A State which under its own national law cannot use one of the procedures mentioned in the first paragraph to enforce sanctions which another Party has imposed on convicted persons who are not criminally responsible, and which is prepared to receive such persons for further treatment, may by a declaration to the Secretary General of the Council of Europe indicate the procedure it will follow in such cases.
+@@ 56 § oad-a10
+# Continued enforcement
+1. In the event of continued enforcement, the administering State is bound by the legal nature and duration of the criminal sanction as determined by the sentencing State.
+2. However, if the criminal sanction, because of its nature or duration, is incompatible with the law of the administering State, or if its law so requires, that State may, through a court decision or an administrative decision, adapt the sanction to the penalty or measure laid down in its own law for a similar offence. That penalty or measure shall as far as possible correspond to the criminal sanction to be enforced. It shall not aggravate, either as regards its nature or its duration, the criminal sanction imposed in the sentencing State, nor exceed the maximum penalty laid down in the law of the administering State.
+@@ 57 § oad-a11
+# Conversion of the criminal sanction
+1. In the event of conversion of the criminal sanction, the procedures laid down in the law of the administering State shall be applied. When converting the criminal sanction, the competent authority shall:
+a. be bound by the description of the facts on which the judgment given in the sentencing State is expressly or implicitly based;
+b. not convert a sanction consisting of deprivation of liberty into a pecuniary sanction;
+c. deduct in full the time for which the convicted person has been deprived of liberty; and
+d. not aggravate the penal position of the convicted person and not be bound by any minimum penalty that may be laid down in the law of the administering State for the criminal offence or offences committed.
+2. If the conversion proceedings take place after the transfer of the convicted person, the administering State shall keep the person concerned in custody or otherwise ensure that he is present in the administering State pending the outcome of the case.
+@@ 58 § oad-a12
+# Pardon, amnesty, commutation
+Each Party may grant pardon, amnesty or commutation of the criminal sanction in accordance with its constitution or other laws.
+@@ 59 § oad-a13
+# Reopening
+Only the sentencing State has the right to decide on a petition for the reopening of the judgment.
+@@ 60 § oad-a14
+# Termination of enforcement
+The administering State shall terminate the enforcement of the criminal sanction as soon as it has been informed by the sentencing State of any decisions or measures as a result of which the criminal sanction can no longer be enforced.
+@@ 61 § oad-a15
+# Information on enforcement
+The administering State shall give the sentencing State information on the enforcement of the criminal sanction:
+a. when it considers the enforcement of the criminal sanction to have been completed;
+b. if the convicted person has escaped from remand custody or other detention before the enforcement of the criminal sanction has been completed; or
+c. if the sentencing State requests a special report.
+@@ 62 § oad-a16
+# Transit
+1. A Party shall, in accordance with its own law, grant a request for the transit of a convicted person through its territory if the request is made by another Party and that Party has agreed with yet another Party or a third State on the transfer of the person concerned to or from its territory.
+2. A Party may refuse transit:
+a. if the convicted person is one of the Party's own nationals, or
+b. if the offence for which the criminal sanction has been imposed is not an offence under its own law.
+3. Requests for transit and replies shall be communicated through the channels mentioned in the provisions of Article 5 second and third paragraphs.
+4. A Party may grant a request from a third State for the transit of a convicted person through its territory if that State has agreed with another Party on the transfer of the convicted person to or from its territory.
+5. The requested Party which is asked to grant transit may keep the convicted person in custody only for such time as is necessary for transit through its territory.
+6. The Party which is asked to grant transit may be asked to give an assurance that the convicted person will not be prosecuted or, with the exception mentioned in the preceding paragraph, will not be detained or otherwise subjected to restriction of liberty in the territory of the transit State on account of any offences committed or criminal sanction imposed before the convicted person's departure from the territory of the sentencing State.
+7. No request for transit is required if the transport takes place through the airspace over the territory of a Party and no intermediate landing is provided for in the route plan. However, a State may, by a declaration to the Secretary General of the Council of Europe at the time it signs the Convention or deposits its instrument of ratification, approval, acceptance or accession, require that it be notified of any such transit over its territory.
+@@ 63 § oad-a17
+# Language and costs
+1. Information under Article 4 second to fourth paragraphs shall be given in the language of the Party to which it is addressed or in one of the official languages of the Council of Europe.
+2. Subject to the third paragraph below, no translation of requests for transfer or of supporting documents is required.
+3. A State may, at the time it signs the Convention or deposits its instrument of ratification, approval, acceptance or accession, require, by a declaration to the Secretary General of the Council of Europe, that requests for transfer and supporting documents be accompanied by a translation into the State's own language or into such one of these languages as the State indicates. It may in that connection declare itself prepared to accept translations in any other language in addition to the official language or languages of the Council of Europe.
+4. Except as provided in Article 6 second paragraph letter a, documents transmitted in application of the Convention need not be certified.
+5. Costs incurred in the application of the Convention shall be borne by the administering State, except costs incurred exclusively in the territory of the sentencing State.
+@@ 64 § oad-a18
+# Signature and entry into force
+1. The Convention is open for signature by the member States of the Council of Europe and non-member States which have participated in the drafting of the Convention. It shall be subject to ratification, approval or acceptance. Instruments of ratification, approval or acceptance shall be deposited with the Secretary General of the Council of Europe.
+2. The Convention shall enter into force on the first day of the month following the expiry of a period of three months after the date on which three member States of the Council of Europe have consented to be bound by the Convention in accordance with the provisions of the first paragraph.
+3. In respect of a signatory State which subsequently consents to be bound by the Convention, it shall enter into force on the first day of the month following the expiry of a period of three months after the date of deposit of the instrument of ratification, approval or acceptance.
+@@ 65 § oad-a19
+# Accession by non-member States
+1. After the Convention has entered into force, the Committee of Ministers of the Council of Europe may, after consulting the Contracting States, invite a State which is not a member of the Council of Europe and which is not mentioned in Article 18 first paragraph either, to accede to the Convention, by a decision taken by a majority as provided for in Article 20 letter d of the Statute of the Council of Europe and with the unanimous agreement of the representatives of the Contracting States entitled to sit on the Committee.
+2. In respect of an acceding State, the Convention shall enter into force on the first day of the month following the expiry of a period of three months after the date of deposit of the instrument of accession with the Secretary General of the Council of Europe.
+@@ 66 § oad-a20
+# Territorial scope
+1. A State may, at the time it signs the Convention or deposits its instrument of ratification, approval, acceptance or accession, specify the territory or territories that the Convention shall have.
+2. A State may at a later date, by a declaration to the Secretary General of the Council of Europe, extend the scope of the Convention to another territory specified in the declaration. In respect of such a territory, the Convention shall enter into force on the first day of the month following the expiry of a period of three months after the date of the Secretary General's receipt of such a declaration.
+3. Declarations made pursuant to the two preceding paragraphs, in respect of a territory specified in such a declaration, are withdrawn by a notification to the Secretary General. The withdrawal enters into force on the first day of the month following the expiry of a period of three months after the date of the Secretary General's receipt of such a notification.
+@@ 67 § oad-a21
+# Temporal scope
+The Convention shall apply to the enforcement of criminal sanctions imposed either before or after its entry into force.
+@@ 68 § oad-a22
+# Relationship to other conventions and agreements
+1. The Convention does not affect rights and obligations that follow from extradition treaties or other treaties on international cooperation in criminal matters which provide for the transfer of detained persons for the purpose of confrontation or the giving of evidence.
+2. If two or more Parties have already concluded an agreement or treaty on the transfer of convicted persons or have otherwise established mutual relations in such matters, or should they do so in future, they shall be entitled to apply that agreement or treaty or to regulate the mutual relations in accordance therewith, instead of by this Convention.
+3. This Convention does not affect the right of the States that are Parties to the European Convention on the International Validity of Criminal Judgments to conclude bilateral or multilateral agreements with one another on matters dealt with in that Convention with a view to supplementing its provisions or facilitating the application of the principles embodied in it.
+4. If a request for transfer falls within the scope of both this Convention and the European Convention on the International Validity of Criminal Judgments or another agreement or treaty on the transfer of convicted persons, the requesting State shall, when making the request, indicate the basis on which the request rests.
+@@ 69 § oad-a23
+# Friendly settlement
+The European Committee on Crime Problems of the Council of Europe shall be kept informed of the application of the Convention and shall do whatever is necessary to facilitate a friendly settlement of problems that may arise in the application of the Convention.
+@@ 70 § oad-a24
+# Denunciation
+1. A Party may at any time denounce the Convention by a notification to the Secretary General of the Council of Europe.
+2. Such a denunciation shall enter into force on the first day of the month following the expiry of a period of three months after the date of the Secretary General's receipt of the notification.
+3. The Convention shall, however, continue to apply to the enforcement of criminal sanctions concerning persons who have been transferred in accordance with the provisions of the Convention before the time at which such a denunciation enters into force.
+@@ 71 § oad-a25
+# Notifications
+The Secretary General of the Council of Europe shall notify the members of the Council of Europe, the non-member States which have participated in the drafting of the Convention, and States which have acceded to the Convention of:
+a. any signature;
+b. the deposit of instruments of ratification, approval, acceptance or accession;
+c. any date of entry into force of the Convention in accordance with Articles 18 second and third paragraphs, 19 second paragraph and 20 second and third paragraphs;
+d. any other act, declaration, notification or communication relating to the Convention.
+@@ 72 § oad-p1-a1
+# General provisions
+1. The words and expressions used in the Protocol shall be interpreted in accordance with the meaning they have in the Convention.
+2. The provisions of the Convention shall apply to the extent that they are compatible with the provisions of this Protocol.
+@@ 73 § oad-p1-a2
+# Persons who have fled from the sentencing State
+1. When a national of a Party on whom a criminal sanction has been imposed in the territory of another Party as part of a final and enforceable judgment seeks to avoid enforcement or continued enforcement of the criminal sanction in the sentencing State by fleeing to the territory of the former Party before the criminal sanction has been served, the sentencing State may ask the other Party to take over the enforcement of the criminal sanction.
+2. At the request of the sentencing State, the administering State may, before it receives the documents supporting the request, or before it decides on the request, arrest the convicted person or take other measures to ensure that the convicted person remains in its territory until a decision on the request has been made. Requests for provisional measures shall contain the information mentioned in Article 4 no. 3 of the Convention. The penal position of the convicted person shall not be aggravated as a result of time spent in custody under this no.
+3. It shall be possible to transfer the enforcement of the criminal sanction without the consent of the convicted person.
+@@ 74 § oad-p1-a3
+# Convicted persons subject to an expulsion decision
+1. At the request of the sentencing State, the administering State may, subject to the provisions of this Article, agree to the transfer of a convicted person without the consent of the person concerned when the criminal sanction imposed on the latter, or an administrative decision resulting from the criminal sanction, contains an expulsion decision or another measure as a result of which the person concerned is no longer allowed to stay in the territory of the sentencing State when he or she is released from prison.
+2. The administering State shall not give its agreement as mentioned in no. 1 without having taken into consideration the convicted person's own opinion.
+3. In connection with the application of this Article, the sentencing State shall submit to the administering State:
+a. a statement containing the convicted person's own opinion on the proposed transfer, and
+b. a copy of the expulsion decision or another decision as a result of which the convicted person is no longer allowed to stay in the territory of the sentencing State when he or she is released from prison.
+4. A person transferred under the provisions of this Article shall not be prosecuted, sentenced or held in custody with a view to the execution of a criminal sanction or detention order, for any criminal act committed before he or she was transferred, except the act on which the criminal sanction to be enforced is based, nor shall his or her personal liberty be restricted for any other reason, except in the following cases:
+a. when the sentencing State permits it; a request for permission shall be submitted together with all relevant documents and a court record containing the convicted person's statement; permission shall be given when the criminal act on which the request is based would in itself have justified extradition under the law of the sentencing State, or when only the extent of the penalty would exclude extradition;
+b. when the convicted person, having had an opportunity to leave the territory of the administering State, has not done so within 45 days of final release, or if he or she has returned to that territory after having left it.
+5. Notwithstanding the provisions of no. 4, the administering State may take such measures as may be necessary under its law, including criminal proceedings in absentia, to prevent the legal effects of the expiry of a time limit.
+6. Any Party to the Convention may, by a declaration addressed to the Secretary General of the Council of Europe, indicate that it will not take over the enforcement of criminal sanctions in the circumstances described in this Article.
+@@ 75 § igs-a1
+In this Convention
+a. «European criminal judgment» means any final decision made by a criminal court of a Contracting State following criminal proceedings;
+b. «offence» includes, in addition to acts covered by criminal law, such acts as are dealt with under the provisions listed in Appendix II to this Convention, provided that the person concerned, if those provisions assign the decision to an administrative authority, has the opportunity to have the case tried by a court;
+c. «conviction» means the imposition of a sanction;
+d. «sanction» means any penalty or other measure expressly imposed on a person on account of an offence in a European criminal judgment or in an «ordonnance pénale»;
+e. «disqualification» means any permanent or temporary loss of rights, any circumstance or loss of legal capacity;
+f. «judgment rendered in absentia» means any decision considered as such pursuant to Article 21 no. 2;
+g. «ordonnance pénale» means any of the decisions listed in Appendix III to this Convention and made in another Contracting State.
+@@ 76 § igs-a2
+This Part applies to:
+a. sanctions involving deprivation of liberty;
+b. fines or confiscation;
+c. disqualification.
+@@ 77 § igs-a3
+1. In the cases and on the conditions laid down in this Convention, a Contracting State has competence to enforce a sanction imposed in another Contracting State which is enforceable there.
+2. Such competence may only be exercised after the other Contracting State has requested enforcement.
+@@ 78 § igs-a4
+1. A sanction may not be enforced by another Contracting State unless the act to which the sanction relates would have been an offence under the law of that State if it had been committed in its own territory, and the offender could have been sentenced to a penalty there.
+2. If the conviction relates to two or more offences and some of these do not satisfy the conditions under no. 1, the sentencing State shall specify which part of the sanction relates to the offences that satisfy the conditions.
+@@ 79 § igs-a5
+The sentencing State may only request another Contracting State to enforce the sanction if one or more of the following conditions are satisfied:
+a. the convicted person is permanently resident in the other State;
+b. it must be assumed that enforcement of the sanction in the other State will improve the prospects of social rehabilitation of the convicted person;
+c. the sanction involves deprivation of liberty and it could be enforced following on from another sanction which involves deprivation of liberty and which the convicted person is serving or is to serve in the other State;
+d. the other State is the convicted person's original home country and has declared itself willing to assume responsibility for enforcing this sanction;
+e. the sentencing State finds that it cannot itself enforce the sanction, not even by having recourse to extradition, and that the other State is able to do so.
+@@ 80 § igs-a6
+Enforcement requested in accordance with the preceding provisions may be refused in whole or in part in the following cases:
+a. if enforcement would be contrary to the fundamental legal principles of the requested State;
+b. if the requested State considers the offence for which judgment was given to be of a political nature or to be a purely military offence;
+c. if the requested State finds that there are weighty reasons to assume that the judgment was brought about or aggravated on grounds of race, religion, nationality or political opinion;
+d. if enforcement would be contrary to the international obligations of the requested State;
+e. if the act is already the subject of prosecution in the requested State or the latter decides to institute a prosecution for the act;
+f. if a competent authority in the requested State has decided not to prosecute or to discontinue a prosecution already begun for the same act;
+g. if the act was committed outside the territory of the requesting State;
+h. if the requested State is not able to enforce the sanction;
+i. if the request is based on Article 5 letter e and none of the other conditions mentioned in Article 5 is satisfied;
+j. if the requested State finds that the requesting State is itself able to enforce the sanction;
+k. if the convicted person could not have been prosecuted in the requested State because of his age at the time when the offence was committed;
+l. if the sanction imposed can, under the law of the requested State, no longer be enforced because of limitation;
+m. in so far as the conviction entails disqualification.
+@@ 81 § igs-a7
+A request for enforcement shall not be granted if enforcement would be contrary to the principles recognised in Part III Section 1 of this Convention.
+@@ 82 § igs-a8
+In the application of Article 6 letter 1 and the reservation mentioned in Appendix I letter c to this Convention, any act which interrupts or suspends limitation and which has been validly performed by the authorities of the sentencing State shall be given the same effect with regard to the calculation of limitation in the requested State under the law of the latter.
+@@ 83 § igs-a9
+1. A convicted person who has been detained in the requesting State and has been transferred to the requested State for the purpose of enforcement may not be charged, indicted, convicted or detained for the purpose of enforcement of a penalty or security measure, or be subjected to any other restriction of his personal liberty, for any offence committed before the transfer other than that on which the judgment to be enforced is based, except in the following cases:
+a. When the State that transferred him consents. A request for consent shall be submitted, accompanied by all relevant documents and a transcript of any statement the convicted person may have made concerning the offence in question. Consent shall be given when the offence to which the request relates would in itself allow extradition under the law of the requesting State, or when extradition would be excluded only because of the severity of the penalty.
+b. When the convicted person, although he has had the opportunity to do so, has not left the State to which he has been transferred within 45 days of his final release, or he has returned to the territory of that State after having left it.
+2. The requested State may nevertheless take any measure necessary to remove the person concerned from its territory, or which under its law is necessary to interrupt limitation, including proceedings in the absence of the person concerned.
+@@ 84 § igs-a10
+1. Enforcement shall take place under the law of the requested State, and only that State may make all appropriate decisions, including on release on probation.
+2. Only the requesting State has the right to decide on an application for the reopening of the case.
+3. Both States may exercise the right of amnesty or pardon.
+@@ 85 § igs-a11
+1. When the sentencing State has requested enforcement, it may no longer itself begin the enforcement of a sanction to which the request relates. The sentencing State may nevertheless begin the enforcement of a sanction involving deprivation of liberty when the convicted person is already detained within the territory of that State at the time the request is made.
+2. The requesting State regains the right of enforcement:
+a. if it withdraws the request before the requested State has informed it that it intends to act on the request;
+b. if the requested State gives notice that it refuses to act on the request;
+c. if the requested State expressly relinquishes its right of enforcement. Such relinquishment may only take place if both States agree to it, or enforcement is no longer possible in the requested State. In the latter case, the requested State is obliged to relinquish its right if the requesting State so requests.
+@@ 86 § igs-a12
+1. The competent authorities of the requested State shall discontinue enforcement as soon as they have knowledge of a pardon, amnesty or application for reopening or any other decision by reason of which the sanction can no longer be enforced. The same applies to the enforcement of a fine when the convicted person has paid the fine to the competent authority in the requesting State.
+2. The requesting State shall immediately inform the requested State of any decision or procedural step within its territory which under no. 1 causes the right of enforcement to lapse.
+@@ 87 § igs-a13
+1. Transit through the territory of a Contracting State of a detained person who is to be transferred to a third Contracting State pursuant to this Convention shall be permitted at the request of the State in which the person concerned has been detained. The transit State may require that any appropriate document be sent to it before it decides on the request. The person to be transferred shall remain in detention in the territory of the transit State, unless the State from which he is being transferred requests that he be released.
+2. Except in cases where transfer is requested pursuant to Article 34, any Contracting State may refuse to grant permission for transit
+a. on one of the grounds mentioned in Article 6 letters b and c,
+b. if the person concerned is one of its own nationals,
+3. If air transport is used, the following provisions apply:
+a. When it is not intended that a landing should take place, the State from which the person concerned is to be transferred may notify the State over whose territory the flight is to be made that the person concerned is being transferred pursuant to this Convention. In the event of an unforeseen landing, this notification has the effect of a request for arrest and detention as mentioned in Article 32 no. 2, and a formal request for transit shall be made.
+b. When it is intended that a landing shall take place, a formal request for transit shall be made.
+@@ 88 § igs-a14
+The Contracting States may not claim from one another reimbursement of expenses resulting from the application of this Convention.
+@@ 89 § igs-a15
+1. All requests dealt with in this Convention shall be made in writing. The requests and all notifications necessary for the application of this Convention are sent either by the Ministry of Justice of the requesting State to the Ministry of Justice of the requested State or, if the Contracting States concerned so agree, directly by the authorities of the requesting State to the authorities of the requested State, and they are returned through the same authorities.
+2. In urgent cases, requests and notifications may be sent through the International Criminal Police Organization (INTERPOL).
+3. Any Contracting State may, by making a declaration to the Secretary General of the Council of Europe, indicate that it intends to adopt rules on transmission other than those mentioned in no. 1.
+@@ 90 § igs-a16
+The request for enforcement shall be accompanied by an original or a certified copy of the decision whose enforcement is requested, and of all other necessary papers. The documents of the criminal case or a part of them shall be sent to the requested State in the original or a certified copy if that State so requires. The competent authority of the requesting State shall certify that the sanction is enforceable.
+@@ 91 § igs-a17
+If the requested State finds that the information provided by the requesting State is not sufficient to enable it to apply this Convention, it asks for the necessary additional information. It may set a time limit for the receipt of the information.
+@@ 92 § igs-a18
+1. The authorities of the requested State shall without delay inform the authorities of the requesting State of measures taken on the request for enforcement.
+2. The authorities of the requested State shall, where applicable, send the authorities of the requesting State a document certifying that the sanction has been enforced.
+@@ 93 § igs-a19
+1. Except in the cases mentioned in no. 2, translation of requests or annexes to them may not be required.
+2. Any Contracting State may, by making a declaration to the Secretary General of the Council of Europe in connection with the signature or with the deposit of its instrument of ratification, approval or accession, reserve the right to require that requests and annexes to them be accompanied by a translation into its own language or into one of the official languages of the Council of Europe or into a specified one of these languages. The other Contracting States may claim reciprocity.
+3. This Article does not affect provisions on the translation of requests and annexes to them that may be found in agreements or arrangements which are now in force or are concluded between two or more Contracting States.
+@@ 94 § igs-a20
+Evidence and documents sent pursuant to this Convention need not be legalised.

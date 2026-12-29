@@ -1,0 +1,379 @@
+@@ 0 § 8-8
+# (fishing permits)
+Any person who wishes to fish in a rural common shall obtain a fishing permit. The payment for fishing permits is set by the commons board and accrues to the commons fund, unless otherwise provided by an arrangement under §§ 8-4, 8-5 and 8-6. The payment may be set differently for those who have fishing rights under § 8-1 and for others. Different payments may also be set for hook fishing and fishing with other gear, and for fishing in watercourses with salmon and watercourses without salmon.
+@@ 1 § 9-2
+# (the Ministry's authority to grant approval and its decisions)
+Decisions made by the Ministry pursuant to the provisions of this Act may not be appealed.
+@@ 2 § 9-3
+# (penalties and prosecution)
+Contravention of the provisions of this Act, of rules of use approved by the Ministry, or of orders or prohibitions issued by the Ministry or by the commons board under this Act, is punishable by fines. Complicity is not punishable.
+Both the Ministry and the commons board are entitled to request prosecution.
+@@ 3 § 9-5
+# (transitional rules)
+Older rules of use shall continue to apply until new rules of use have been announced and have entered into force in accordance with § 3-9 first paragraph. Within five years after the commencement of the Act, each commons board shall have prepared a draft of new rules of use for the common.
+The Ministry may otherwise lay down further transitional provisions in connection with the commencement of the Act.
+@@ 4 heading
+II. Private commons
+@@ 5 heading
+III. Commencement
+@@ 6 § kapII
+# II. Private commons
+In connection with the commencement of the Act or later, the Ministry may issue necessary provisions on the election of a governing body for rights of use in private commons, and on which functions and authority such governing bodies shall have. Private common means a common where the right of ownership belongs to fewer than half of the agricultural properties that have had rights of use in the common since olden times.
+@@ 7 § kapIII
+# III. Commencement
+The Act enters into force from the time the King decides.
+@@ 8 § 1
+# Scope of the Act
+The Act applies to the choice of law in direct insurance contracts.
+@@ 9 § 2
+# Definitions
+In this Act, the following terms mean:
+1. The country of the commitment: The country where the policyholder has his or her habitual residence or, if the policyholder is a legal person, the country where the enterprise to which the contract relates is situated.
+2. The country where the risk is situated:
+a. The country where the property is situated, when the insurance relates either to real property or to real property with contents, to the extent that the contents are covered by the same insurance policy,
+b. the country where registration has been made, when the insurance relates to means of transport of any kind,
+c. the country where the policyholder took out the insurance, in the case of insurance contracts with a duration of four months or less which cover risks in connection with travel and holidays, regardless of the class of insurance,
+d. the country where the policyholder has his or her habitual residence or, if the policyholder is a legal person, the country where the enterprise to which the contract relates is situated, in all cases not expressly mentioned in letters a to c.
+@@ 10 § 3
+# Reference to the law of a country does not include the choice-of-law rules
+When this Act provides that the law of a country shall be applied, this means the legal rules of that country apart from the choice-of-law rules.
+@@ 11 § 4
+# States with more than one legal system
+If a state comprises several territorial units, each of which has its own legal rules for contractual obligations, each territorial unit is regarded as one country when determining which country's law shall be applied.
+@@ 12 § 5
+# Internationally mandatory rules
+Even if foreign law is applied, Norwegian courts shall apply mandatory rules of Norwegian law when they are compelling regardless of which country's law is otherwise applied.
+@@ 13 § 6
+# Compulsory insurance
+For insurance required by law, all mandatory rules of the country that imposes the duty to insure shall be applied.
+@@ 14 § 7
+# The Act is not exhaustive
+Non-statutory choice-of-law rules on contractual obligations apply provided that they do not conflict with provisions of this Act.
+@@ 15 § 8
+# Choice of law in life insurance
+A contract to take out life insurance is governed by the legislation of the country of the commitment.
+When the policyholder is a natural person and has his or her habitual residence in a country of which the person concerned is not a national, the parties may also choose the legislation of the country of which the person concerned is a national.
+When the policyholder is a legal person and Norway is the country of the commitment, the parties may, when the insured has his or her habitual residence in or is a national of another country, also choose the legislation of that country.
+When the country of the commitment is a country other than Norway, and the legislation of that country permits freedom of contract beyond what follows from the first and second paragraphs, the parties may choose the legislation to the extent that the legislation of that country permits it.
+@@ 16 § 9
+# Choice of law in insurance other than life insurance
+A contract to take out insurance other than life insurance is governed by the legislation of the country where the risk is situated, when the policyholder has his or her habitual residence or its head office in the country concerned.
+When a policyholder does not have his or her habitual residence or its head office in the country where the risk is situated, the parties to the insurance contract may choose to apply either the legislation of the country where the risk is situated, or the legislation of the country where the policyholder has his or her habitual residence or its head office.
+When a policyholder carries on commercial or industrial activity or a liberal profession, and the contract covers two or more risks that relate to these activities and are situated in different countries, the parties may choose between the legislation of these countries and that of the country where the policyholder has his or her habitual residence or its head office.
+When the risks covered by the contract are limited to damage that arises in a country other than the country where the risk is situated, the parties may always choose the legislation of the country where the damage may arise.
+The parties' adoption of a particular legislation may not, if all other relevant circumstances at the time of adoption are connected only with one single country, set aside mandatory rules in the legislation of that country.
+@@ 17 § 9a
+# Extended right to agree on the choice of law in insurance other than life insurance
+In contracts relating to the following classes of insurance, the parties may always choose the legislation of any country:
+- railway rolling stock,
+- aircraft,
+- seagoing vessels and vessels on lakes, rivers and canals,
+- goods in transit,
+- liability insurance for aircraft,
+- liability insurance for seagoing vessels and vessels on lakes, rivers and canals.
+When the policyholder carries on commercial or industrial activity or a liberal profession, the parties may also choose the legislation of any country in the following classes of insurance:
+- credit,
+- suretyship,
+provided that the contract relates to the activity.
+When the policyholder is an undertaking covered by the Insurance Contracts Act § 1-3 second paragraph letter a, the parties may also choose the legislation of any country in the following classes of insurance:
+- land vehicles,
+- fire and natural damage,
+- other damage to property and belongings,
+- liability insurance for motor vehicles,
+- general liability insurance,
+- miscellaneous financial loss.
+In relationships where Norwegian law will apply under § 9 first paragraph, or could apply by the choice of the parties pursuant to § 9 second or third paragraph, the following applies:
+1. For insurance covered by the Insurance Contracts Act § 1-3 second paragraph letter c, the parties may choose the legislation of any country.
+2. For insurance of the person where the insured has his or her permanent residence in or is a national of a country other than Norway, the parties may, in addition to the freedom of choice that follows from § 9 second and third paragraphs, choose the legislation of that country.
+In relationships where the legislation of a country other than Norway would apply under § 9 first paragraph or could apply by the choice of the parties pursuant to § 9 second or third paragraph, the parties may also choose the legislation of a third country to the extent that the legislation of the other country permits it.
+§ 9 fifth paragraph applies correspondingly to this section.
+@@ 18 § 10
+# The general choice-of-law rule for insurance other than life insurance
+If the parties to a contract for insurance other than life insurance have not adopted a valid choice of law, and the choice of law does not follow from the provisions of this Act, a legal relationship is governed by the law of the country with which it has its closest connection according to the connecting factors mentioned in § 9. It shall be assumed that the contract has its strongest connection with the country where the risk is situated, when nothing else is apparent on the whole.
+If a part of the contract can be separated and has a stronger connection with another of the countries that may come into consideration under § 9, the legislation of the country concerned may be applied to this part of the contract when special reasons so indicate.
+@@ 19 heading
+EEA Agreement Annex XIII no. 53 (Council Regulation (EEC) no. 4055/86 of 22 December 1986 on the application of the principle of freedom to provide services to maritime transport between Member States and between Member States and third countries)
+@@ 20 heading
+EEA Agreement Annex XIII no. 53 (Council Regulation (EEC) no. 3573/90 of 4 December 1990 amending, as a result of German reunification, Regulation (EEC) no. 4055/86 on the application of the principle of freedom to provide services within maritime transport between Member States and between Member States and third countries)
+@@ 21 heading
+EEA Agreement Annex XIII no. 53a (Council Regulation (EEC) no. 3577/92 of 7 December 1992 on the application of the principle of freedom to provide services within maritime transport in the Member States (maritime cabotage)
+@@ 22 § 1
+1) The Act applies to the free exchange of services within maritime transport between and in states party to the European Economic Area, and between states party to the European Economic Area and third countries, as a consequence of the Agreement on the European Economic Area.
+2) EEA Agreement Annex XIII no. 53 (Council Regulation (EEC) no. 4055/86, as amended by Council Regulation (EEC) no. 3573/90) on the application of the principle of freedom to provide services in maritime transport between states party to the European Economic Area, and between these states and third countries, applies as law with the clarifications and limitations that follow from Annex XIII, Protocol 1 to the Agreement and the Agreement otherwise.
+3) Council Regulation (EEC) 3577/92 of 7 December 1992 on the application of the principle of freedom to provide services within maritime transport in the Member States (maritime cabotage) is incorporated in EEA Agreement Annex XIII as a new no. 53a, and applies as law with the clarifications and limitations that follow from Annex XIII, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 23 § 2
+1) The Act enters into force on the same day as the Agreement on the European Economic Area enters into force for Norway.
+2) From the time the Act enters into force, the following amendments are made to: – – –
+@@ 24 § sttl1-a1
+1. Nationals of the Contracting Parties established in a Contracting Party other than that of the recipient of the service shall have the right to provide maritime transport services between the Contracting Parties and between the Contracting Parties and third countries.
+2. The provisions of this Regulation also apply to nationals of the Contracting Parties established outside the Contracting Parties and to shipping companies established outside the Contracting Parties and controlled by nationals of a Contracting Party, if their vessels are registered in that Contracting Party in accordance with its legislation.
+3. The provisions of Articles 55 to 58 and Article 62 of the Treaty apply to the matters covered by this Regulation.
+4. In this Regulation, the following shall be regarded as maritime transport services between Contracting Parties and between Contracting Parties and third countries, if the services are normally provided for remuneration:
+a. transport within the Contracting Parties: carriage by sea of passengers or cargo between a port of one Contracting Party and a port or offshore installations of another Contracting Party,
+b. traffic with third countries: carriage by sea of passengers or cargo between a port of a Contracting Party and a port or offshore installations of a third country.
+@@ 25 § sttl1-a2
+[There shall be no unilateral national restrictions on the carriage of certain goods which is partly reserved for vessels flying the national flag.]
+@@ 26 § sttl1-a3
+Cargo-sharing arrangements in existing bilateral agreements concluded by the Contracting Parties with third countries shall be phased out or adjusted in accordance with the provisions of Article 4.
+@@ 27 § sttl1-a4
+1. Existing cargo-sharing arrangements not phased out in accordance with Article 3 shall be adjusted in accordance with the legislation of the European Economic Area, and in particular:
+a. for trades governed by the United Nations conference on a code of conduct for liner conferences, the arrangements shall be in accordance with the code and the obligations of the Contracting Parties under EEA Agreement Annex XIII no. 52,
+b. for trades not governed by the United Nations conference for the conduct of liner conferences, the agreements shall be adjusted as soon as possible and in any event before 1 January 1993, so that all nationals of the Contracting Parties, as defined in Article 1, are ensured fair and free access without discrimination to the cargo shares to which the Contracting Parties concerned are entitled.
+2. The EFTA countries and the EFTA Surveillance Authority shall be notified immediately of national measures taken in accordance with no. 1. The consultation procedure introduced by Council Decision 77/587/EEC applies.
+3. The EFTA countries shall, every six months to begin with and every year later, report to the EFTA Surveillance Authority on progress made with regard to the adjustments mentioned in no. 1 letter b).
+4. If difficulties arise in adjusting the agreements to bring them into accordance with no. 1 letter b), the EFTA countries concerned shall notify the EFTA Surveillance Authority of this. If the agreements are incompatible with no. 1 letter b) and the EFTA country concerned so requests, the EFTA Surveillance Authority shall take appropriate measures.
+@@ 28 § sttl1-a8
+Subject to the provisions of the Treaty on the right of establishment, a provider of maritime transport services may, in order to perform the services, temporarily pursue its activity in the Contracting Party where the services are received on the same conditions as apply to that state's own nationals.
+@@ 29 § sttl1-a9
+As long as the restrictions on the freedom to provide services have not been removed, each Contracting Party shall apply them to all service providers mentioned in Article 1 nos. 1 and 2, without distinction on the basis of nationality or residence.
+@@ 30 § sttl1-a10
+Before EFTA countries adopt the acts and regulations necessary to implement this Regulation, they shall consult the EFTA Surveillance Authority, and they shall communicate to the EFTA Surveillance Authority all provisions adopted in this connection.
+@@ 31 § sttl1-a11
+The EEA Joint Committee shall, in accordance with the conditions of the Treaty, review this Regulation by 1 January 1995.
+@@ 32 § sttl1-a12
+This Regulation enters into force from the same time as the rest of the EEA Agreement.
+This Regulation is binding in its entirety and [directly] applicable in all Contracting Parties.
+@@ 33 § sttl2-a1
+In Regulation (EEC) no. 4055/86 Article 4 no. 1 letter b), a new paragraph shall read:
+«The agreements concluded by the former German Democratic Republic shall be adjusted as soon as possible, but no later than 1 January 1995.»
+@@ 34 § sttl2-a2
+This Regulation enters into force from the same time as the rest of the EEA Agreement.
+This Regulation is binding in its entirety and [directly] applicable in all the Contracting Parties.
+@@ 35 § sttl3-a1
+1. From 1 January 1993, the freedom to provide maritime transport services within an EEA State (maritime cabotage) shall apply to all EEA shipowners with vessels that are registered in a Member State and fly the flag of that Member State, provided that the vessels meet all conditions for carrying out cabotage in the Member State, including vessels registered in Euros as soon as that register has been approved by the Council.
+2. By way of derogation, the application of the provision in no. 1, which lays down that vessels shall meet all conditions for carrying out cabotage in EEA States where they are registered at that time, shall be temporarily suspended until 31 December 1996.
+@@ 36 § sttl3-a2
+In this Regulation, the following terms mean
+1. «maritime transport services within an EEA State (maritime cabotage)», services normally offered for remuneration, including in particular:
+a. mainland cabotage: carriage by sea of passengers or goods between ports situated on the mainland or the main territory of one and the same EEA State, without calls at islands,
+b. offshore supply services: carriage by sea of passengers and goods between any port in an EEA State and installations or structures on the continental shelf of that Member State,
+c. island cabotage: carriage by sea of passengers or goods between
+- ports situated on the mainland and on one or more of the islands of one and the same EEA State,
+- ports situated on the islands of one and the same EEA State;
+Ceuta and Melilla shall be treated in the same way as island ports,
+2. «EEA shipowner»
+a. nationals of an EEA State who are established in an EEA State in accordance with the legislation of that EEA State, and who pursue maritime transport activities,
+b. shipping companies established in accordance with the legislation of an EEA State, and whose principal place of business is situated in an EEA State where actual control is also exercised, or
+c. nationals of an EEA State established outside the EEA or shipping companies established outside the EEA and controlled by nationals of an EEA State, if their vessels are registered in an EEA State and fly the flag of that EEA State in accordance with its legislation,
+3. «public service contract», a contract concluded between the competent authorities of an EEA State and an EEA shipowner in order to provide the public with adequate transport services.
+A public service contract may in particular cover
+- transport services that meet fixed standards of continuity, regularity, capacity and quality,
+- additional transport services,
+- transport services at specified prices and on specified conditions, in particular for certain categories of passengers or on certain routes,
+- adjustments of services to actual needs,
+4. «public service obligations», the obligations which the EEA shipowner in question would not assume, or would not assume to the same extent or on the same conditions, if he were to consider his own commercial interest,
+5. «serious disturbance of the national transport market», the occurrence of problems on the market which are particular to that market, and which
+- are of such a nature that they may lead to a serious and potentially lasting excess of supply in relation to demand,
+- are due to or aggravated by maritime cabotage activities, and
+- constitute a serious threat to the financial stability and ability to survive of a significant number of EEA shipowners,
+provided that the short-term and medium-term forecasts for the market in question do not show substantial and lasting improvements.
+@@ 37 § sttl3-a3
+1. For vessels carrying out mainland cabotage, and for cruise vessels, all matters relating to manning shall be the responsibility of the state in which the vessel is registered (the flag state), with the exception of vessels of less than 650 GRT, which may be subjected to the conditions of the host state.
+2. For vessels carrying out island cabotage, all matters relating to manning shall be the responsibility of the state in which the vessel performs a maritime transport service (the host state).
+3. For cargo vessels of more than 650 GRT carrying out island cabotage, however, all matters relating to manning shall from 1 January 1999 be the responsibility of the state in which the vessel is registered (the flag state), if the voyage in question follows or precedes a voyage to or from another state.
+[4. The Commission shall make a thorough examination of the economic and social effects of the liberalisation of island cabotage and shall submit a report to the Council no later than 1 January 1997. On the basis of the report, the Commission shall submit to the Council a proposal which may include adjustments of the provisions laid down in nos. 2 and 3 on the nationality of the crew, so that the final arrangement can be approved by the Council in good time before 1 January 1999.]
+@@ 38 § sttl3-a4
+1. An EEA State may conclude public service contracts with shipping companies that take part in regular services to, from and between islands, or impose public service obligations on them as a condition for providing cabotage services. When an EEA State concludes public service contracts or imposes public service obligations, it shall do so without discrimination between EEA shipowners.
+2. When the EEA States impose public service obligations, they shall limit themselves to requirements concerning which ports are to be called at, regularity, continuity, frequency, capacity to provide the service, rates to be charged, and the manning of the vessel. All EEA shipowners shall have access to receive any compensation for public service obligations.
+3. Existing public service contracts may continue to apply until they expire.
+@@ 39 § sttl3-a5
+[1. In the event of a serious disturbance of the national transport market due to the liberalisation of cabotage, a Member State may request the Commission to adopt safeguard measures. After consulting the other Member States, the Commission shall, where appropriate, decide on the necessary safeguard measures within 30 working days after it received the relevant request from a Member State. The measures may include the temporary exclusion of the area concerned from the scope of this Regulation for a period which may not exceed twelve months. The Commission shall notify the Council and the Member States of any decision it makes on safeguard measures. If, on expiry of the period of 30 working days, the Commission has not made a decision in the matter, the Member State concerned shall have the right to apply the measures requested until the Commission has made its decision. In an emergency, however, the Member States may unilaterally adopt appropriate temporary measures, which may be in force for a period of no more than three months. In such a case, the Member States shall immediately notify the Commission that such measures have been adopted. The Commission may repeal the measures or confirm them with or without amendments until it makes its final decision in accordance with the second paragraph.
+2. The Commission may also adopt safeguard measures on its own initiative after consulting the Member States.]
+@@ 40 § sttl3-a6
+1. By way of derogation, the following maritime transport services carried out in the Mediterranean and along the coast of Spain, Portugal and France shall be temporarily exempted from the implementation of this Regulation:
+- cruise services, until 1 January 1995,
+- transport of strategic goods (oil, petroleum products and drinking water), until 1 January 1997,
+- services carried out by vessels of less than 650 GRT, until 1 January 1998,
+- regular passenger and ferry transport services, until 1 January 1999.
+2. By way of derogation, island cabotage in the Mediterranean and cabotage relating to the archipelagos of the Canary Islands, the Azores and Madeira, as well as Ceuta and Melilla, the French islands along the Atlantic coast and the French overseas departments, shall be temporarily exempted from the implementation of this Regulation until 1 January 1999.
+3. For reasons of socio-economic cohesion, the duration of the derogation laid down in no. 2 shall be extended for Greece until 1 January 2004 for regular passenger and ferry transport services and for services carried out by vessels of less than 650 GRT.
+@@ 41 § sttl3-a7
+Unless otherwise provided in this Agreement, the Contracting Parties shall not introduce any new restrictions on the freedom to provide services actually attained on the day the EEA Joint Committee makes the decision to incorporate this Regulation in the Agreement.
+@@ 42 § sttl3-a8
+Subject to the provisions of the EEA Agreement on the right of establishment and the provisions of this Regulation, a person who provides a maritime transport service may, for this purpose, temporarily pursue his or her activity in the EEA State where the service is provided, on the same conditions as that state imposes on its own nationals.
+@@ 43 § sttl3-a9
+[Before the EFTA States in the EEA adopt the acts and regulations necessary to implement this Regulation, they shall consult the EFTA Surveillance Authority. They shall notify it of all measures adopted in that way.]
+@@ 44 § sttl3-a10
+[By 1 January 1995 and every two years thereafter, the Commission shall submit to the Council a report on the implementation of this Regulation and any necessary proposals.]
+@@ 45 § sttl3-a11
+[This Regulation enters into force on 1 January 1993.
+This Regulation is binding in its entirety and directly applicable in all Member States.]
+@@ 46 § 1
+# Payment for exhibition.
+For the public exhibition of publicly owned copies of works of visual art and artistic handicraft and photographic works, payment shall be made through annual appropriations in the national budget. The same applies to the public exhibition of such copies owned by institutions that receive public support.
+The payment is made collectively and is paid out to such funds as are mentioned in § 4 in support of certain groups of authors.
+@@ 47 § 2
+# The basis for calculating the payment.
+The payment is calculated according to a rate for each exhibition unit. The Ministry may determine what shall be regarded as an exhibition unit. The calculation of the number of exhibition units is based on copies as mentioned in § 1 of works that have been created in Norway or by Norwegian visual artists and craft artists and that are available for public exhibition. The calculation of the payment shall be based on statistics on the number of works available for public exhibition. The Ministry may decide which exhibitions, collections etc. shall be included in the calculation.
+@@ 48 § 3
+# Determination of payment.
+The rate of payment for each exhibition unit and the number of copies of works on which the calculation of the payment shall be based are determined by agreement between the State and a joint association which is approved by the Ministry, and which consists of organisations representing a substantial proportion of Norwegian authors in the field. If no agreement is reached on rates of payment, each of the parties may demand mediation under rules laid down by the Ministry.
+@@ 49 § 4
+# Distribution to funds.
+The payment is distributed to funds managed by authors' organisations within the fields to which the Act applies. The statutes of the funds shall be approved by the Ministry.
+The means of the funds may be used for the benefit of authors, or for the benefit of purposes relating to the group of authors concerned. In the case of payments to individual authors, it shall not be possible to take organisational affiliation into account.
+The Ministry may lay down further rules on the distribution of the payment and the use of the means.
+@@ 50 § 5
+# Commencement.
+The Act enters into force immediately.
+@@ 51 § 1
+The purpose of the Act is to counteract market disturbances due to the offering of fish and fish products from abroad at abnormally low prices.
+@@ 52 § 2
+If fish and fish products from abroad are offered at prices lower than the minimum prices set for corresponding goods in domestic first-hand sales, and significant quantities of these goods are imported, the Ministry may by regulations set a minimum import price for the goods concerned.
+The minimum import price shall normally correspond to the minimum price set for corresponding goods pursuant to the Act of 14 December 1951 no. 3 on the sale of raw fish.
+@@ 53 § 3
+It is prohibited to import fish and fish products in contravention of provisions laid down pursuant to this Act.
+The Ministry may lay down further regulations for the implementation and control of this Act and provisions laid down pursuant to the Act.
+@@ 54 § 4
+Any person who intentionally or negligently contravenes provisions issued in or pursuant to this Act is punishable by fines. Attempts are punishable in the same way.
+– – –
+@@ 55 § 1
+# Scope of the Act etc.
+Petitions for extradition, other forms of legal assistance etc. from the international tribunal that is to hear cases concerning serious violations of international humanitarian law in the former Yugoslavia (the Tribunal) are dealt with in accordance with the provisions of this Act. The provisions of the Act apply correspondingly to the international tribunal that is to hear cases concerning serious violations of international humanitarian law in Rwanda.
+The Criminal Procedure Act § 65 no. 5 does not apply to the prosecution of acts covered by the jurisdiction of the Tribunal.
+@@ 56 § 2
+# Extradition
+On petition from the Tribunal, a person who is charged with, indicted for or convicted of an act covered by the jurisdiction of the Tribunal and who is staying in the realm may be extradited to the Tribunal.
+In dealing with the petition for extradition, the rules in the Act of 13 June 1975 no. 39 on the extradition of offenders etc. chapter II apply as far as appropriate. Petitions for extradition shall be submitted to the Ministry.
+Coercive measures may be used in connection with the extradition in accordance with the rules in the Act of 13 June 1975 no. 39 on the extradition of offenders etc. §§ 15 and 20.
+The Ministry may consent to a person who is being extradited from a foreign state to the Tribunal being conveyed across Norwegian territory.
+@@ 57 § 3
+# Other legal assistance
+Norwegian courts and other authorities may on petition give the Tribunal legal assistance in connection with the hearing of cases that fall under the jurisdiction of the Tribunal. Such legal assistance may, among other things, be the identification and location of persons, the examination of witnesses and experts, the obtaining of other evidence, the service of documents, and the arrest and remand in custody of persons.
+The rules in the Act of 13 June 1975 no. 39 on the extradition of offenders etc. chapter V and the Courts of Justice Act § 46 and chapter 9 apply as far as appropriate. The same applies to the Act of 13 June 1975 no. 39 on the extradition of offenders etc. § 20 and the Criminal Procedure Act chapter 14 in relation to arrest and remand in custody.
+The Tribunal may be given consent to examine in Norway, among others, suspects and witnesses in respect of acts covered by the jurisdiction of the Tribunal, and to carry out other investigations here in the realm.
+@@ 58 § 4
+# Defence counsel
+A person who is suspected of or indicted for acts covered by the jurisdiction of the Tribunal shall, if he or she so requests or it is found necessary, have the right to defence counsel. The rules in the Criminal Procedure Act chapter 9 and the Act of 13 June 1975 no. 39 on the extradition of offenders etc. § 16 apply as far as appropriate.
+@@ 59 § 5
+# Effects of lis pendens and res judicata
+No criminal case may be brought or criminal judgment delivered here in the realm for criminal acts that are being heard or have been finally decided by the Tribunal.
+@@ 60 § 6
+# Enforcement of custodial sentences in Norway
+Custodial sentences imposed by the Tribunal may on petition be enforced in Norway. The rules in the Act of 20 July 1991 no. 67 on the transfer of sentenced persons apply as far as appropriate.
+@@ 61 § 7
+# Penalties for false statements
+With regard to criminal liability for false statements before the Tribunal, the Penal Code § 221 applies correspondingly.
+@@ 62 § 8
+# Regulations
+The King may issue further rules to supplement and implement this Act.
+@@ 63 § 1
+The Act applies to employees in positions that give a right to membership of the Pension Scheme for Pharmacies etc.
+@@ 64 § 2
+Employees who leave their position after reaching the age of 62 have the right to a pension under this Act when this is laid down in a collective agreement that the board of the pension scheme has accepted. The Act applies to pensions paid until the employee, on reaching the age of 65, may be granted a retirement pension under the Act on the pension scheme for pharmacies etc., § 7 no. 1 fourth sentence.
+@@ 65 § 3
+The pension is calculated according to a collective agreement that the board of the pension scheme has accepted, and in accordance with the provisions of the Act on contractual early retirement pension for members of the Norwegian Public Service Pension Fund chapter 1.
+A pension may not be paid to persons who receive or have received
+a. a contractual early retirement pension for which a state grant is given under the AFP Grants Act or the Act on contractual early retirement pension for members of the Norwegian Public Service Pension Fund chapter 2 or a corresponding scheme,
+b. a conditional occupational pension under the Act on the Norwegian Public Service Pension Fund § 26 f or a corresponding scheme.
+The pension scheme is administered by the Labour and Welfare Administration as regards the granting, calculation and payment of pensions. The pension scheme is otherwise administered by the Norwegian Public Service Pension Fund.
+@@ 66 § 4
+The Ministry may issue regulations supplementing the conditions in §§ 1 - 3.
+@@ 67 § 1
+# The main scope of the Act, definitions
+The Act applies to redemption rights to real property. Redemption right means the right a person has to take over a real property later, when the property is in any case changing owner, or at another time. A redemption right that may only be exercised when the property is disposed of or changes owner in another way is called a right of pre-emption. Land and buildings, and otherwise other installations that are permanently attached to the land, are regarded as real property.
+The Act also applies to redemption rights to co-owners' shares in real property, to owner-occupied units, to ground leases and to special rights of disposal over real property.
+The Act does not apply to redemption rights that have their basis in statute, unless otherwise provided.
+@@ 68 § 2
+# Appurtenances
+A redemption right to real property also applies to the appurtenances of the property. The provisions in the Sale of Real Property Act §§ 3-4 to 3-6 apply correspondingly.
+@@ 69 § 3
+# Shares and company interests
+Redemption rights to shares or other company interests come under the Act when the main object of the company is to own and manage real property (property company).
+Redemption rights as mentioned also apply to tenancy rights, deposits and the like that are attached to the company interest.
+The first and second paragraphs do not apply to redemption rights laid down in the articles of association of housing cooperatives or redemption rights regulated by the Act on limited liability companies §§ 4-19 to 4-23, the Act on public limited liability companies §§ 4-19 to 4-23 and the Act of 21 June 1985 no. 83 on general partnerships and limited partnerships (Partnerships Act) § 2-29.
+@@ 70 § 4
+# Right to derogate from the Act
+The provisions of the Act may be derogated from by agreement or other legal basis when nothing else is specifically stated.
+@@ 71 § 5
+# Form of agreement and use of electronic communication
+A redemption right created by agreement may be made orally or in writing.
+An oral agreement shall be drawn up in writing when any of the parties so demands. The provision in the preceding sentence is mandatory.
+Requirements under §§ 10, 12 or 13 that offers, notices or claims shall be in writing do not prevent the use of electronic communication if the parties agree on this.
+@@ 72 § 6
+# Maximum period
+A redemption right does not apply for a longer period than 25 years.
+The first paragraph does not apply to a redemption right
+a. that belongs to another real property, when the right relates to land that has been separated from the property or that is suitable for being merged with it,
+b. to a share or other interest when the right belongs to other owners of interests in the same company or co-ownership.
+A redemption right that belongs to an undertaking and relates to land for expansion or resources for the operation of the undertaking may apply for up to 50 years.
+The first and third paragraphs are mandatory.
+@@ 73 § 7
+# Prohibition of transfer and separation
+A redemption right may not be transferred or pass by inheritance.
+A redemption right as mentioned in § 6 second and third paragraphs follows, on transfer of title, the property, interest or undertaking to which the right belongs, and may not be separated from it.
+@@ 74 § 8
+# Transfer of title to close relations
+A right of pre-emption may not be exercised when the property passes to a spouse, to an heir of the body, to a foster child who in fact has the same position as an heir of the body, or to any other person who in the last two years has belonged to the same household as the previous owner. Nor may a right of pre-emption be exercised in respect of residential property when the property passes on division of property after separation or divorce, or when a member of the household takes over the property under the provisions in the Act of 4 July 1991 no. 45 on the right to the shared home and household goods on the cessation of a shared household § 3. In the cases mentioned in the second sentence, the right of pre-emption may nevertheless be exercised if it is of particular importance to the holder of the right of pre-emption, and it will not in the circumstances have an unreasonable effect.
+This section is mandatory as regards rights of pre-emption to residential property and holiday property.
+@@ 75 § 9
+# Redemption right in connection with service
+A right of pre-emption to a residential property that the owner was allowed to take over in connection with service may, notwithstanding § 8 first paragraph, be exercised if it is of particular importance to the holder of the right of pre-emption, and it will not in the circumstances have an unreasonable effect. A redemption right to a residential property may not be exercised when the owner leaves the service to retire on a retirement pension or to receive a disability pension or disability benefit.
+This section is mandatory.
+@@ 76 § 10
+# Advance offer
+An owner who wishes to dispose of a real property may give the holder of the right of pre-emption a written offer to take it over on specified terms in accordance with the right of pre-emption, with a time limit of two months from receipt of the notice to state in writing whether he or she accepts the offer. The written offer shall give information on the effect of the holder of the right of pre-emption not accepting the offer within the time limit, cf. the third paragraph.
+If the holder of the right of pre-emption accepts the offer within the time limit, the owner is bound to stand by the offer.
+If the holder of the right of pre-emption does not accept, the owner may within two years thereafter dispose of the property on the same or equally strict or stricter terms to whomever the owner wishes, notwithstanding the right of pre-emption.
+If a disposal of the property as mentioned in the third paragraph is carried out, the right of pre-emption may not be exercised at this change of owner or later.
+@@ 77 § 11
+# Triggering of a right of pre-emption
+Disposal of property triggers a right of pre-emption from the time when it has been agreed in a binding manner that the property shall pass to a new owner.
+A forced sale triggers a right of pre-emption that has not been set aside under the Enforcement Act § 11-21, from the time when there is a final and enforceable confirmation order under the Enforcement Act §§ 11-30 and 11-51, cf. § 11-23.
+Inheritance triggers a right of pre-emption from the time of death. If the right may only be exercised against some of the heirs, it must first be bindingly decided in the division of the estate which of them shall take over the property.
+An agreement that gives a right to a lease for more than 10 years triggers a right of pre-emption to the property. This does not apply to an agreement on resources for the operation of an undertaking.
+If a right of pre-emption encumbers a property that belongs to a company, the right to redeem the property may be exercised when so large a part of the shares or company interests changes owner that the right of control in the company comes into other hands.
+@@ 78 § 12
+# Time limit for exercising a right of pre-emption
+A right of pre-emption must be exercised within six months after the holder of the right of pre-emption gained or should have obtained knowledge of the legal circumstances that trigger the right under § 11.
+A party to the legal transaction may give written notice to the holder of the right of pre-emption with a time limit for exercising the right within two months from the time the notice has reached the holder of the right of pre-emption.
+When a right of pre-emption has not been exercised within the time mentioned in the first or second paragraph, the right of pre-emption may not be exercised at this change of owner or later.
+@@ 79 § 13
+# The redemption claim
+A claim to take over a property on the basis of a redemption right shall be made in writing.
+A claim to take over a property on the basis of a redemption right other than a right of pre-emption shall be made to the owner of the property.
+A claim to take over a property on the basis of a right of pre-emption under § 11 first paragraph shall be made to the transferor and the acquirer of the property. If the right of pre-emption has been triggered by a forced sale under § 11 second paragraph, it is sufficient that the claim is made to the acquirer.
+If the right of pre-emption has been triggered by inheritance under § 11 third paragraph, the claim shall be made to the district court if the estate has not been taken over by heirs who administer it privately. Otherwise, the claim shall be made to the heirs or their representative, or to the person who has taken over the right of ownership of the property.
+A redemption claim made against the person who has registered title to the property is always sufficient to interrupt the time limits under § 12 first and second paragraphs. The same applies to a redemption claim that has been sent to the district court, even if the estate has been taken over for private administration or as an undivided estate.
+When the redemption claim has been made, the owner may by written notice to the holder of the redemption right set a time limit of one month for providing adequate security for the settlement by a declaration of guarantee from a bank or insurance company. Disputes about the size of the guarantee sum and about whether interest shall be calculated on a determined redemption sum may be decided by the district court by order.
+@@ 80 § 14
+# On rights and duties
+If the property is by sale to pass to a new owner who has not yet received a deed or taken over the use of the property, the new owner's rights and duties under the agreement pass to the holder of the right of pre-emption from the time when a redemption claim under § 13 third paragraph first sentence has reached the acquirer. The condition is that what the acquirer has paid out in accordance with the agreement is reimbursed by the holder of the right of pre-emption. The provision in § 13 last paragraph applies correspondingly.
+@@ 81 § 15
+# Time limit for giving up the property
+When a redemption claim has been made, the owner is entitled to so long a time limit for giving up the use of the property and the deed that the owner has a reasonable opportunity to make other arrangements. The same applies to a new owner who has already taken over the property.
+@@ 82 § 16
+# Limitation of the right of disposal when a redemption claim has been made
+When a redemption claim has been made, the owner or possessor may not reduce the value of the property by demolishing buildings, by felling in forest beyond the increase in value due to the growth from that time on, or in any other way. Nor may special outlays be made or other changes that create difficulties for carrying out the redemption claim.
+@@ 83 § 17
+# Yield and costs
+The holder of the redemption right is entitled to the yield the property gives from the time the holder of the redemption right takes over the use of the property. From the same time, the holder of the redemption right is liable for the costs of the property.
+@@ 84 § 18
+# Reversal and termination for breach
+An agreement on disposal that triggers a right of pre-emption may be reversed by the transferor with effect for the holder of the right of pre-emption until the holder of the right of pre-emption has received written notice of the disposal of the property (§ 12 second paragraph), or until the transferor has received a redemption claim (§ 13).
+The transferor has the right to terminate the agreement under the ordinary rules on breach of contract also in relation to a holder of a right of pre-emption who has made a redemption claim.
+@@ 85 § 19
+# Redemption sum
+When the redemption sum is to be set at the price for which the property is sold to others and the property has obviously been sold at an undervalue, or changes owner by exchange, gift or inheritance, the redemption sum shall be determined according to the ordinary price.
+The same also applies otherwise when there is no legal basis for determining the redemption sum on another basis.
+When the redemption sum has been set at a fixed sum according to the basis on which the right was created, the holder of the redemption right shall pay for the increase in value from special outlays made on the property after the redemption sum was originally set.
+Life-estate provisions or other benefits in kind that form part of the terms of the takeover may, on demand from one of the parties, be converted into money.
+@@ 86 § 20
+# Adjustment of the redemption sum
+A fixed redemption sum may, on demand from any of the parties, be adjusted when more than 10 years have passed since the sum was set, or before that time when there has been a particularly large change in price conditions.
+In adjusting the redemption sum, the value of the property at the time of adjustment shall be used as the basis. If the redemption sum was originally set lower than the full price, this shall be taken into account.
+@@ 87 § 21
+# Costs
+The holder of the redemption right is liable for the costs in connection with the carrying out of the redemption.
+@@ 88 § 22
+# Judicial appraisal
+Decisions in accordance with §§ 19 to 21 come under judicial appraisal.
+The judicial appraisal is conducted by the land consolidation court.
+@@ 89 § 23
+# Commencement
+The Act enters into force from the day the King determines.
+The Act does not apply to redemption rights where a redemption claim has been made before the Act has entered into force.
+The provisions on the maximum period in § 6 apply in such a way that a redemption right lapses at the earliest 20 years after the Act has entered into force.
+@@ 90 § 24
+# Amendments to other Acts
+From the time the Act enters into force, the following provisions in other Acts shall be amended as follows: – – –

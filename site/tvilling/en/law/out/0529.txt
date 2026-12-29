@@ -1,0 +1,320 @@
+@@ 0 § 59
+# Content of the notification
+(1) The notification shall contain the decision and the grounds for it. If the administrative body omits to give grounds at the same time pursuant to § 56 second paragraph or regulations under § 56 fourth paragraph, the notification shall give information on the right under § 56 third paragraph to demand grounds subsequently.
+(2) The notification shall state how the administrative body can be contacted about the decision. The names of the case officer and of the person responsible for the decision shall be stated, unless weighty reasons indicate otherwise.
+(3) If it may be relevant in the case, the notification shall also contain
+a. information on the right to appeal, the appeals body, the time limit for appeal and the procedure for appealing
+b. an explanation of an automated decision covered by Article 22 of the General Data Protection Regulation and information on the right to demand manual review
+c. information on the right of access to the documents of the case
+d. information on the administrative body's duty to provide guidance
+e. information on the possibility of having case costs covered and the main conditions for this
+f. information on the possibility of requesting that the implementation of the decision be deferred
+g. information on the possibility of applying for free legal aid
+h. information that the right to bring a complaint before the Parliamentary Ombud does not apply to decisions made in the Council of State
+i. information on special conditions for legal proceedings under § 60 or another statutory provision.
+(4) Conditions for legal proceedings as mentioned in letter i apply only if information on them has been given in the notification.
+@@ 1 § 60
+# Conditions for bringing legal proceedings before the courts
+(1) The administrative body may, in a notification under § 58, decide that legal proceedings concerning the validity of the decision or claims for compensation as a result of the decision may only be brought if the party has appealed and the appeal case has been finally decided. Legal proceedings may nevertheless be brought when six months have passed since the appeal was submitted, if it is not due to the appellant that there is no final decision.
+@@ 2 § 61
+# Right of appeal
+(1) An individual decision may be appealed by
+a. a party
+b. others who are affected by the decision to a significant degree
+c. an association or foundation if the decision affects interests which it lies within its purpose and natural sphere of activity to safeguard.
+(2) First paragraph letters b and c nevertheless do not apply if the case affects rights of such a personal nature that it is unreasonable for the case to be appealed by anyone other than a party.
+(3) The decision of the appeals body may not be appealed.
+(4) For particular fields the King may issue regulations on appeal rules that supplement or deviate from the rules in this chapter. Regulations that limit the right of appeal or in another manner depart significantly from the rules in this chapter to the detriment of the interests of parties may only be issued if weighty reasons make it necessary.
+@@ 3 § 62
+# Appeals body
+(1) The appeals body for individual decisions made by a state administrative body is
+a. the immediately superior administrative body
+b. an appeals board if this is laid down in or pursuant to an Act.
+(2) The appeals body for decisions made by a municipality or county authority is the municipal council or the county council. If the municipal council or the county council has so decided, the appeals body is a special appeals committee or the municipal executive board or the county executive board. The Ministry is the appeals body for decisions made by the municipal council or the county council.
+(3) A state administrative body is the appeals body for decisions made by the municipality or the county authority if
+a. this is laid down in or pursuant to the Act that provides the legal basis for the decision
+b. the decision has been made following delegation from the state body.
+(4) The appeals body for decisions made by separate legal entities that have been given authority by the municipality or the county authority is one or more special appeals boards appointed by the highest body of the legal entity. The Ministry is the appeals body for decisions made by the highest body of the legal entity.
+@@ 4 § 63
+# Time limit for appeal
+(1) The time limit for appealing is three weeks from when the notification of the decision has reached the party. When an administrative body has made the notification of the decision available in an electronic information system, the notification is deemed to have arrived when notice has been sent under § 10 third paragraph. If the decision is communicated by public announcement, the time limit for appeal runs from the day on which the decision was first announced.
+(2) For a person who has not received notification of the decision, the time limit for appeal runs from the day on which the person concerned obtained, or should have obtained, knowledge of the decision. If the decision consists in granting someone a right or other advantage, the time limit for appeal for others nevertheless expires no later than three months after the decision was made.
+(3) If a party has demanded grounds under § 56 third paragraph, the time limit for appeal is interrupted. A new time limit for appeal begins to run when the grounds have reached the party, or when the party has otherwise been made aware of them.
+(4) The time limit for appeal is calculated in accordance with the rules in §§ 148 and 149 of the Courts of Justice Act.
+(5) In special cases the body of first instance or the appeals body may extend the time limit for appeal before it has expired.
+@@ 5 § 64
+# Compliance with the time limit for appeal
+(1) The appeal has been submitted in time when it has been sent or delivered to the administrative body that made the decision (the body of first instance) before the time limit for appeal has expired.
+(2) If the appeal does not arrive, the appellant must send or deliver it again no later than one week after he or she became aware, or should have understood, that the appeal had not been received. If the time limit for appeal is shorter than one week, the appellant must send or deliver the appeal again within a time limit that is as long as the original time limit for appeal.
+@@ 6 § 65
+# Failure to meet the time limit for appeal etc.
+(1) Even if the appeal has been submitted too late, it may be considered
+a. if the party or the party's representative cannot be blamed for having failed to meet the time limit or for having delayed appealing afterwards, or
+b. if special reasons make it reasonable that the appeal be reviewed.
+(2) In the assessment of whether the appeal should be considered, weight shall also be given to whether an amendment of the decision may cause harm or inconvenience to others.
+(3) The appeal may not be considered as an appeal case when more than one year has passed since the decision was made.
+@@ 7 § 66
+# Addressee, form and content of the appeal
+(1) An appeal shall
+a. be submitted in writing to the body of first instance
+b. state which decision is being appealed, and if necessary give the information needed to be able to establish whether the appellant has a right of appeal and has complied with the time limit for appeal
+c. state what amendment to the decision the appellant wishes.
+(2) The appellant should give grounds for the appeal.
+(3) If an oral appeal is permitted, the administrative body shall set it down in writing.
+(4) If an appeal does not meet the requirements in the first paragraph, the administrative body shall set a short time limit for correction or supplementation.
+@@ 8 § 67
+# Handling of the appeal case by the body of first instance
+(1) If the conditions for considering the appeal are not met, the body of first instance shall dismiss the appeal, unless it is considered pursuant to § 65.
+(2) The body of first instance shall carry out the investigations for which the appeal gives reason. Any opposing parties shall be notified as soon as possible and given a reasonable time limit for making a statement in accordance with the rules in § 42. The body of first instance may amend or set aside the decision in the appellant's favour or reverse the decision pursuant to § 71.
+(3) If the body of first instance does not make a decision under the first or second paragraph, it shall send the documents of the case to the appeals body as soon as the case has been prepared. If the body of first instance gives a statement on the appeal to the appeals body, it shall send a copy of the statement to the parties, unless the King is the appeals body or the parties do not have a right of access to the statement under the rules on access for parties.
+@@ 9 § 68
+# Handling of the appeal case by the appeals body
+(1) If the conditions for considering the appeal are not met, the appeals body shall dismiss the appeal, unless it is considered pursuant to § 65.
+(2) The appeals body shall ensure that the case has been investigated in accordance with § 44 before it makes a decision. The appeals body may review all aspects of the case and take new circumstances into account. It shall assess the views put forward by the appellant. The appeals body may also take up matters that the appellant has not mentioned, and shall assess whether the decision is lawful. It may order the body of first instance to carry out further investigations etc.
+(3) If a state body is the appeals body for decisions made by a municipality or county authority, the appeals body shall give particularly great weight to the consideration of local self-government when reviewing the exercise of free discretion. It shall be clear from the grounds whether an amendment to the decision is due to changed factual circumstances, errors in the decision or a review of the municipality's free discretion. If the appeals body reviews the exercise of free discretion, the grounds shall also explain how the appeals body has given weight to the consideration of local self-government, and which other considerations have been central to the assessment.
+(4) The decision may not be amended to the detriment of the appellant, unless the appeals body finds that the appellant's interests must yield to the consideration of other public or private interests. Notification that the decision has been amended must have been sent to the appellant within three months after the body of first instance received the appeal. The limitations in the first and second sentences nevertheless do not apply when the decision has also been appealed by another person whose appeal is wholly or partly upheld.
+(5) The appeals body may itself make a new decision in the case. If the appeals body finds reason to do so, it may instead set aside the decision and send the case back to the body of first instance for a wholly or partly new consideration.
+@@ 10 § 69
+# Case costs
+(1) When a decision is amended in favour of a party, the party shall be awarded coverage of significant costs that have been necessary in order to have the decision amended, unless the amendment is due to the party's own conduct or circumstances beyond the control of the party and the public administration, or other special circumstances indicate otherwise.
+(2) A claim for case costs must be submitted no later than three weeks after the notification of the amended decision has reached the party. The rules in § 63 fourth and fifth paragraphs and §§ 64 to 66 apply correspondingly. The claim is decided by the body that made the new decision in the case. The case costs are covered by the body that made the decision that has been amended.
+(3) An individual decision on case costs may be appealed in accordance with the rules in this chapter. The King may issue regulations that supplement or deviate from the appeal rules for particular fields, and to the effect that certain decisions on case costs shall not be open to appeal.
+@@ 11 § 70
+# Correction of errors in decisions
+(1) An administrative body may, on its own initiative or if a party so requests, correct clear clerical or arithmetical errors, omissions and other similar errors in an individual decision that it has made. Inaccurate personal data shall be corrected, cf. Article 16 of the General Data Protection Regulation.
+(2) The administrative body shall send the corrected decision to the parties to the case. It shall be stated in the decision that it has been corrected, and what has been corrected.
+@@ 12 § 71
+# Reversal of own decision
+(1) An administrative body may reverse its own individual decision if
+a. notification of the decision has not reached the party and the decision has not been made publicly known by the administrative body either
+b. the change is not to the detriment of any party
+c. the party breaches conditions in the decision or central assumptions for the decision fail and the reversal is not disproportionate
+d. strong public or private interests in favour of reversal weigh significantly more heavily than the considerations against it.
+@@ 13 § 72
+# Reversal by a superior administrative body
+(1) A superior administrative body may reverse an individual decision if one of the conditions in § 71 is met.
+(2) A superior administrative body may also reverse a decision to the detriment of a party if the consideration of public or private interests weighs more heavily than the consideration of the party. Notice that the decision will be reviewed must in that case be sent to the party no later than three weeks after notification of the decision was sent, and notification that the decision has been reversed must be sent to the party no later than three months after the same point in time. If the reversal concerns a decision in an appeal case, notification that the decision has been reversed must nevertheless be sent within three weeks.
+(3) When it follows from this section or from another Act that a state body may reverse a decision made by a municipality or county authority, the body shall give great weight to the consideration of local self-government when reviewing the exercise of free discretion. The rules in § 68 third paragraph second and third sentences apply correspondingly.
+@@ 14 § 73
+# Procedure in reversal cases
+(1) The rules in chapters 7 and 8 apply to the handling of cases concerning reversal under §§ 71 and 72, except in the case of refusal of requests for reversal.
+(2) The administrative body itself assesses whether it shall consider a request for reversal.
+@@ 15 § 74
+# Invalidity
+(1) An individual decision is invalid to the extent that it lacks the necessary legal basis. In very special exceptional cases, the consideration of a party who in good faith and with due care has acted in reliance on the decision will lead to the decision nevertheless being valid.
+(2) When an error has been made in the handling of the case, the decision is invalid if there is a real possibility that the error may have affected the content of the decision. The decision is nevertheless valid if special reasons so indicate. In the assessment under the second sentence, weight shall be given, among other things, to whether the party has acted in reliance on the decision, whether the party is personally to blame for the error or has been aware of it, whether invalidity is to the benefit or detriment of the party or others, what kind of error has been made, and how serious the error is, and how much time has passed.
+(3) If the administrative body becomes aware that a decision is wholly or partly invalid, it shall set aside or amend the decision to the extent of the invalidity. If the error can be remedied afterwards, the administrative body may instead decide to uphold the original decision. The duty under the first sentence applies only to the extent that there is a real need to set aside or amend the decision.
+(4) The setting aside, amendment or upholding of a decision under the third paragraph may also be decided by a superior administrative body.
+(5) The rules in chapters 7 and 8 apply to the handling of cases under the third paragraph.
+@@ 16 § 75
+# Implementation of individual decisions
+(1) An individual decision may be implemented immediately, unless otherwise follows from the decision or deferred implementation is decided under § 76.
+(2) The implementation shall be carried out with as much consideration as circumstances permit towards those who are affected.
+@@ 17 § 76
+# Deferred implementation
+(1) The body of first instance, the appeals body or another superior body may decide to defer the implementation of an individual decision wholly or partly until
+a. the time limit for appeal has expired or any appeal has been considered
+b. the case has been finally decided by the courts, in cases where legal proceedings have been or will be brought
+c. the Parliamentary Ombud has issued a statement, in cases where a complaint about the decision has been or will be brought before the Ombud.
+(2) If it will be impossible to undo the effect of the decision being implemented, or there is a risk that the implementation may endanger someone's life or health, the implementation shall be deferred until any appeal has been considered or, if legal proceedings are brought, until judgment has been given at first instance. The duty to defer the implementation nevertheless does not apply if the administrative body finds that weighty societal or private considerations indicate otherwise, or if it is obvious that the appeal or the legal proceedings will not succeed.
+(3) A request for deferred implementation shall be decided as soon as possible. Conditions may be set for the deferral. Grounds shall be given for a refusal.
+@@ 18 § 77
+# Coercive fine
+(1) When it is laid down in an Act, an administrative body may make a decision that a party shall be subject to a coercive fine in order to ensure that the party fulfils duties that follow from an Act, regulations or an individual determination.
+(2) The coercive fine may be set as a continuous fine or as an amount that falls due upon each contravention. A coercive fine does not accrue if it becomes impossible to fulfil the duty as a result of circumstances beyond the party's control.
+(3) The administrative body may in special cases waive an accrued coercive fine wholly or partly.
+(4) Coercive fines accrue to the Treasury.
+(5) If the party disagrees that the conditions for imposing the coercive fine have arisen, or disagrees with the extent of the coercive fine, this may be appealed separately. The rules in chapter 8 apply correspondingly.
+@@ 19 § 78
+# Scope of the rules on administrative sanctions
+(1) The rules in this chapter apply to cases concerning administrative sanctions.
+(2) Administrative sanction means a negative reaction that is imposed by an administrative body for contravention of an Act, regulations or an individual determination, and that is regarded as a penalty under the European Convention on Human Rights.
+@@ 20 § 79
+# Administrative fine
+(1) An administrative body may impose an administrative fine when it is laid down in an Act.
+(2) An administrative fine may be imposed according to fixed rates or be determined in the individual case (individual determination of the amount) within an upper limit. Fixed rates and upper limits for the determination must be laid down in or pursuant to an Act. The King may issue regulations on such fixed rates and upper limits.
+(3) In the individual determination of the amount of an administrative fine directed at natural persons, weight may be given, among other things, to the extent and effects of the contravention, what advantages have been or could have been obtained by the contravention, and the offender's culpability and financial capacity. For undertakings, § 81 second paragraph applies.
+(4) Advance notice under § 42 may be omitted if an administrative fine is imposed on the spot.
+(5) The time limit for payment is four weeks from when the decision was made. A longer time limit may be set in the decision or later.
+(6) The administrative fine accrues to the Treasury.
+@@ 21 § 80
+# Administrative loss of rights
+(1) An administrative body may make a decision on administrative loss of rights when it is laid down in an Act. Administrative loss of rights is an administrative sanction that withdraws or limits a public permit.
+(2) Administrative loss of rights may only be imposed to the extent that it is proportionate in view of the nature and seriousness of the contravention and the circumstances otherwise. The decision shall apply for a specified period.
+@@ 22 § 81
+# Administrative sanction against undertakings
+(1) When it is laid down in an Act that an administrative sanction may be imposed on an undertaking, the requirement of culpability is negligence unless otherwise provided. Undertaking means a company, cooperative, association or other body of persons, sole proprietorship, foundation, estate or public enterprise.
+(2) When it is to be decided whether an administrative sanction shall be imposed on an undertaking, and when a sanction is to be determined individually, account may be taken, among other things, of
+a. the preventive effect of the sanction
+b. the seriousness of the contravention and whether anyone acting on behalf of the undertaking has shown culpability
+c. whether the undertaking could have prevented the contravention by guidelines, instruction, training, control or other measures
+d. whether the contravention was committed to promote the interests of the undertaking
+e. whether the undertaking has had or could have obtained any advantage from the contravention
+f. whether the undertaking has committed several contraventions or has previously had reactions imposed on it for similar acts or other acts of significance for the case
+g. the financial capacity of the undertaking
+h. whether other reactions as a result of the contravention are imposed on the undertaking or anyone who has acted on its behalf, including whether an administrative sanction or penalty is imposed on any individual
+i. whether an agreement with a foreign state or international organisation presupposes the use of an administrative sanction against undertakings or a corporate penalty.
+@@ 23 § 82
+# Coordination of sanction cases
+(1) In cases where an administrative body has reason to believe that both a penalty and an administrative sanction may be relevant reactions to the same contravention, the body must, in consultation with the prosecuting authority, clarify whether the matter shall be pursued under criminal law, administratively or both under criminal law and administratively.
+(2) In cases where an administrative body has reason to believe that another body may also come to impose an administrative sanction, the administrative body shall ensure that the handling of the question of sanctions is coordinated.
+@@ 24 § 83
+# Information on the right to remain silent etc.
+(1) In a case concerning an administrative sanction, the administrative body shall make the parties for whom it is relevant aware that they may have a right not to answer questions or hand over documents or objects in cases where an answer or a handover could expose them to an administrative sanction or penalty. The duty to inform does not apply in relation to parties who must be assumed to be aware that they may have such a right.
+@@ 25 § 84
+# Competence of the courts when reviewing decisions on administrative sanctions
+(1) When a court is to review a decision on an administrative sanction, it may review all aspects of the case.
+@@ 26 § 85
+# Scope of the rules on boards
+(1) The rules in §§ 86 to 91 apply to collegiate bodies in the state administration that make individual decisions. The rules do not apply to the Government.
+(2) The King may issue regulations that supplement or deviate from the rules in §§ 86 to 91.
+@@ 27 § 86
+# Appointment of members of boards
+(1) The members and any deputy members of a board are appointed for four years and may be reappointed once.
+(2) The appointing authority designates the chair and any deputy chair of the board.
+@@ 28 § 87
+# Termination of office as a member of a board
+(1) The appointing authority may release a member from office if the member requests it for personal reasons, or if the member has grossly breached duties that come with the office.
+(2) In special cases the appointing authority may release one or more members from office if it is necessary in order for the board to perform its tasks.
+(3) When a member of the board leaves office under the first or second paragraph or dies, the appointing authority decides whether a deputy member shall move up, or whether a new member shall be appointed for the remainder of the term of appointment.
+@@ 29 § 88
+# Delegation in boards
+(1) A board may delegate its authority to make decisions to the chair, one or more members of the board or the secretariat when it is laid down in an Act or regulations.
+@@ 30 § 89
+# How decisions are made in boards
+(1) A board shall consider cases and make decisions in a meeting. The meeting may be held as a remote meeting where the members can see and communicate with each other.
+(2) The chair of the board may decide that decisions shall be made in writing by circulation among the members if
+a. the case is urgent
+b. the case is routine in view of established practice in the board or a decision of principle on corresponding circumstances
+c. the case has been discussed in a meeting and there is only a need for minor clarifications, additions or changes before the decision is made
+d. the decision could have been delegated to the chair of the board, one or more members of the board or the secretariat.
+@@ 31 § 90
+# Quorum, majority requirement and duty to vote
+(1) A board may make decisions when more than half of the members take part in the consideration and cast a vote. In boards that are to be composed of persons with particular expertise or experience, the considerations behind the requirements for the composition of the board must in addition be safeguarded.
+(2) Decisions are made by a simple majority of the votes cast. In the event of a tie, the chair of the board has a casting vote. The decision shall state any dissent.
+(3) The members of the board have a duty to cast a vote. A member may apply to be exempted from taking part in the consideration of a case for weighty personal reasons. The board decides the application without the member taking part. If several members apply for exemption in the same case, § 29 third paragraph applies correspondingly.
+@@ 32 § 91
+# Minutes of meetings
+(1) A board shall keep minutes with information on when decisions were made, what the decision concerns, and how the members of the board voted.
+@@ 33 § 92
+# Independent bodies in the state administration
+(1) When an Act lays down that a state administrative body is independent, other administrative bodies may not instruct the body on the handling of cases or the content of its decisions, either generally or in the individual case. Nor may other bodies reverse the independent body's decisions or make decisions in a case that falls under the independent body.
+(2) For decisions that an independent body makes on the handling of cases, access, case costs or the circumstances of employees, the appeals body is the ministry to which the body is administratively subordinate.
+@@ 34 § 93
+# Special appeals boards in the state administration
+(1) A special appeals board in the state administration that has been established in or pursuant to an Act may not be instructed in individual cases without a legal basis in an Act.
+(2) A special appeals board may not instruct the body of first instance, reverse the decisions of the body of first instance under § 72 or set aside or amend the decisions of the body of first instance under § 74 third paragraph.
+@@ 35 § 94
+# Duty to investigate regulations
+(1) Before an administrative body lays down regulations, it shall ensure that the matter has been properly investigated. The administrative body shall, among other things, investigate the need for the regulations, alternatives to governing the matter by regulations and what effects the regulations will have for public and private interests. The extent of the investigation shall be adapted to the significance of the matter and the need for a rapid decision.
+@@ 36 § 95
+# Consultation on proposals for regulations
+(1) Before regulations are laid down, a consultation shall be carried out. Consultations shall be open to input from everyone. Public and private enterprises and organisations to which regulations are to apply, or which safeguard interests that are affected, shall be informed of the consultation. The same applies to others to the extent necessary to have the matter sufficiently elucidated.
+(2) The administrative body decides how the consultation is carried out, and shall set a time limit for making a statement. The time limit for the consultation shall be adapted to the scope and significance of the regulations and shall be set so that the consultation bodies have a real opportunity to participate. The time limit shall be at least three months unless special reasons indicate a shorter time limit.
+(3) The administrative body may omit consultation if
+a. it is not practically possible because a rapid decision in the matter is necessary
+b. consultation may make the implementation of the regulations difficult or weaken their effectiveness
+c. consultation is obviously unnecessary.
+@@ 37 § 96
+# Formal requirements for regulations
+(1) Regulations shall
+a. be designated as regulations
+b. state the administrative body that has laid down the regulations
+c. refer expressly to the provision or provisions that give the administrative body the legal basis for laying down the regulations.
+(2) If the regulations contain technical rules under the EEA Consultation Act, a reference shall be made in the regulations in accordance with § 12 of the EEA Consultation Act.
+@@ 38 § 97
+# Announcement of regulations
+(1) Regulations shall be announced in the Norwegian Law Gazette (Norsk Lovtidend) as soon as they have been laid down. The King may issue regulations on announcement in another manner in cases where announcement in the Norwegian Law Gazette is not appropriate owing to the nature or content of the regulations.
+(2) Regulations may be applied to the detriment of the individual only if they have been announced under the first paragraph, or if the person concerned knew or should have known of the regulations because they have been made available in another proper manner.
+@@ 39 § 98
+# Possibility of departing from regulations
+(1) An administrative body may only depart from regulations in individual cases if the regulations themselves or the Act that provides the legal basis for the regulations permit it.
+@@ 40 § 99
+# Commencement
+(1) The Act enters into force from the time the King decides. The King may bring the individual provisions into force at different times and issue transitional provisions.
+(2) From the time the Act enters into force, the Act of 10 February 1967 on procedure in cases concerning the public administration is repealed.
+@@ 41 § 100
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts:
+1. In the Act of 22 June 2018 no. 83 on municipalities and county authorities, the following amendments are made:
+§ 11-10 new fifth paragraph shall read:
+The decision on a member's impartiality is made by the elected body itself, without the member taking part. If the body is to assess the impartiality of several members in the same case, none of these members shall take part in the decision on their own or others' impartiality. If it is necessary in order for the body to be quorate, all members attending shall nevertheless take part.
+§ 18-1 new fifth paragraph shall read:
+The Public Administration Act applies to intermunicipal political councils with the special rules that follow from this Act.
+§ 19-1 new fifth paragraph shall read:
+The Public Administration Act applies to municipal task partnerships with the special rules that follow from this Act.
+2. In the Act of 29 January 1999 no. 6 on intermunicipal companies, the following amendments are made:
+§ 15 shall read:
+§ 15. Disqualification
+With regard to the disqualification of the company's employees and members of the company's governing bodies, § 13-3 and § 11-10 of the Local Government Act apply correspondingly.
+New § 15 a shall read:
+§ 15 a. Relationship to the Public Administration Act
+The Public Administration Act applies to intermunicipal companies that are covered by the Freedom of Information Act.
+@@ 42 § kapI
+# I
+In the Act of 22 May 1981 no. 25 on procedure in criminal cases, § 171 second paragraph shall read:
+The same applies to a person who with reasonable cause is suspected of contravention of § 323 of the Penal Code or § 31 second paragraph of the Medicines Act, cf. § 24 first paragraph.
+@@ 43 § kapII
+# II
+In the Act of 4 December 1992 no. 132 on medicines etc., the following amendments are made:
+§ 24 first paragraph shall read:
+It is prohibited without lawful authority to acquire, store or use narcotics and to obtain the opportunity to purchase such goods on the basis of false information, e.g. concerning name, place of residence, illness or signs of illness.
+Chapter X, the heading shall read:
+Chapter X. Penalties, confiscation and securing of evidence.
+§ 31 second and third paragraphs shall read:
+Acquisition and storage of a small quantity of narcotics for own use and use of narcotics are punishable by a fine or imprisonment for up to 6 months. The King may issue regulations to the effect that acquisition and storage of particularly dangerous substances are punishable under § 231 of the Penal Code.
+Acquisition, possession and use of doping agents are punishable by fines or imprisonment for up to 6 months, or both.
+The current third and fourth paragraphs become the fourth and new fifth paragraphs.
+New § 31 a shall read:
+§ 31 a.
+The King may decide that the imposition of fines on the spot or subsequently for offences of a specified nature may take place by simplified penalty writ according to fixed rates of fines. In such a penalty writ, the penal provision and the criminal matter may be described by keywords or in a similar manner.
+The penalty writ may include confiscation in addition to a fine.
+A penalty writ issued on the spot lapses if it is not accepted immediately. For penalty writs issued subsequently, § 256 no. 5 of the Criminal Procedure Act applies correspondingly. Such a penalty writ lapses if it is not accepted within the time limit. The King may issue further rules on the procedure when the penalty writ is issued subsequently.
+The prosecuting authority may set aside an accepted penalty writ in favour of the person charged.
+A police officer who does not otherwise have authority to issue penalty writs may be given authority to issue simplified penalty writs.
+The King issues further rules on the use of simplified penalty writs and sets rates of fines and alternative imprisonment for the various offences that the scheme shall cover.
+New § 33 shall read:
+§ 33.
+A person who with reasonable cause is suspected of contravention of § 31 second paragraph, cf. § 24 first paragraph, may be examined by a police officer for signs and symptoms of use of narcotics, if the examination is assumed to be of significance for the elucidation of the case and does not appear to be a disproportionate intervention.
+A person who with reasonable cause is suspected of contravention of § 31 second paragraph, cf. § 24 first paragraph, may by order of the court be tested for use of narcotics, including by the taking of a saliva sample, urine sample or blood sample, if the examination is assumed to be of substantial significance for the elucidation of the case and does not appear to be a disproportionate intervention.
+If the purpose of the examination could otherwise be defeated, an order from the prosecuting authority may take the place of an order of the court. The order shall be in writing and state the grounds. If there is danger in delay, the decision may be given orally, but it shall then be written down as soon as possible.
+The rules in § 157 fifth paragraph of the Criminal Procedure Act apply correspondingly to examinations under this section.
+@@ 44 § kapIII
+# III
+In the Act of 4 August 1995 no. 53 on the police, new § 9 a shall read:
+§ 9 a. Referral to an advisory unit for drug cases
+The police may refer a person to voluntary attendance at a municipal advisory unit for drug cases when there is reason to believe that the person has used narcotics or acquired or stored a small quantity of narcotics for own use.
+A referral under the first paragraph shall be in writing and state the grounds. Before the referral, the person, and the guardian of persons under 18 years of age, shall be given an opportunity to make a statement. The rules on notification in § 27 first paragraph of the Public Administration Act apply correspondingly.
+@@ 45 § kapIV
+# IV
+In the Act of 14 June 2002 no. 20 on protection against fire, explosion and accidents involving hazardous substances and on the rescue tasks of the fire service, § 17 a fourth paragraph first sentence shall read:
+Contravention of the first paragraph second sentence is punishable under § 31 third paragraph of the Medicines Act.
+@@ 46 § kapV
+# V
+In the Act of 20 May 2005 no. 28 on penalties, the following amendments are made:
+§ 37 first paragraph letter j shall read:
+j. attend up to three times at an advisory unit for drug cases after being summoned during a period of up to three months, provided that the conviction concerns use, acquisition or storage of narcotics for the convicted person's own use under § 231 or § 31 second paragraph of the Medicines Act, cf. § 24 first paragraph, or
+§ 53 fourth paragraph second sentence shall read:
+The same applies when an offender has used, acquired or stored narcotics for own use under § 231 or § 31 second paragraph of the Medicines Act, cf. § 24 first paragraph.
+§ 231 new third paragraph shall read:
+Acquisition and storage of a small quantity of narcotics for own use are punishable under § 31 second paragraph of the Medicines Act, cf. § 24 first paragraph.
+@@ 47 § kapVI
+# VI
+In the Act of 24 June 2011 no. 30 on municipal health and care services etc., § 3-9 c first paragraph new third sentence shall read:
+The unit shall also have responsibility for meeting persons who have been referred to the unit under § 9 a of the Police Act.
+@@ 48 § kapVII
+# VII
+The Act applies from the time the King decides. The King may bring the individual provisions into force at different times.
+@@ 49 § kapI
+# I
+In the Act of 10 April 2015 no. 17 on financial institutions and financial groups, the following amendments are made:
+§ 5-5 third paragraph shall read:
+(3) For cross-border activity in Norway from another EEA state, chapter 1 and the provisions in § 9-1 second and third paragraphs, § 9-2, §§ 9-4 to 9-6, § 12-27, § 13-5 fourth paragraph, §§ 16-5 to 16-9, § 16-11, §§ 16-13 to 16-16, § 20A-3 third paragraph, § 22-1 and § 22-2 apply correspondingly.
+§ 20A-1 second paragraph shall read:
+(2) The guarantee scheme shall contribute to ensuring payment of claims that follow from an agreement on direct non-life insurance, to insured persons and injured third parties when the insurance undertaking that has insured the risk is subject to insolvency proceedings or winding-up as defined in Directive 2009/138/EC Article 268 no. 1 letter d or corresponding procedures.
+§ 20A-3 new third paragraph shall read:
+(3) When an insurance undertaking with its head office in another EEA state carries on direct non-life insurance through cross-border activity in Norway under § 5-5, the insurance undertaking shall be a member of the guarantee scheme.
+The current third paragraph becomes the new fourth paragraph.
+@@ 50 § kapII
+# II
+The Act applies from the time the King decides. The King may bring the individual provisions into force at different times. The Ministry may issue transitional provisions.

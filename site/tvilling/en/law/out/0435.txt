@@ -1,0 +1,261 @@
+@@ 0 § 1
+# Scope of the Act.
+This Act applies to inventions of importance to the defence of the realm when the invention has been made in the realm, or a patent for it has been applied for here, or when someone who is resident here owns the invention in whole or in part or has a right to exploit it.
+@@ 1 § 2
+# Secrecy of inventions important to defence.
+An invention that relates to war materiel or that otherwise is of direct importance to the defence of the realm may not be made known to others than the authorities mentioned in § 3 if the invention is not already generally known. The inventor or holder of the right may not, in any other way than that mentioned in § 3, do anything with the intention of exploiting the invention, or anything that may impede measures under § 6. The King determines what shall be regarded as war materiel in relation to this provision, and which inventions shall be regarded as being of direct importance to the defence of the realm.
+The prohibition ceases to apply to an invention when the King so decides, but not later than 4 months after the matter has been submitted to the authorities in accordance with the rules in § 3, cf. however the third paragraph. If it is considered necessary because of special circumstances, the King may, before the time limit expires, extend it by up to 3 months. The holder of the right shall be notified immediately of such an extension.
+If a measure has been taken under § 6 or a decision on secrecy has been made under § 7, the invention may not be made known as long as the King does not decide otherwise.
+@@ 2 § 3
+# Submission to the authorities.
+If anyone wishes to exploit an invention as mentioned in § 2, the person concerned must submit a complete written description of the invention to the Ministry, or file a patent application with the Norwegian Industrial Property Office in the ordinary way if the person concerned wishes to have industrial property protection for the invention.
+The Ministry may give permission for a holder of the right, notwithstanding the provisions in § 2, first paragraph, to approach others for the preparation of a description or patent application or for experimental development or testing of the invention. The Ministry may give authorisation for the invention to be experimentally developed or tested on the initiative of others than the holder of the right when this is found desirable out of regard for the defence of the realm.
+@@ 3 § 4
+# Duty to provide information.
+If the King assumes that an invention is of importance to the defence of the realm, he may demand complete information about it from anyone who is in possession of such information.
+@@ 4 § 5
+# Participation of the Norwegian Industrial Property Office
+The Norwegian Industrial Property Office shall keep patent applications filed available for inspection by the person whom the King has authorised for this vis-à-vis the Norwegian Industrial Property Office, and draw the attention of the person concerned to patent applications that are considered to be of importance to the defence of the realm.
+@@ 5 § 6
+# Expropriation etc.
+Inventions that the King assumes are of importance to the defence of the realm may, by decision of the King, be required to be surrendered to the public authorities or others, when this is considered desirable in order that the invention may be of the greatest possible benefit to the defence. The same applies to the right to exploit such an invention for a specified period.
+For the same purpose the King may prohibit the holder of the right from disposing of an invention as mentioned in the first paragraph in a specified manner in the realm or abroad, or impose on him specified duties in connection with the exploitation. A prohibition or order under this paragraph applies for the period the King decides.
+Measures under this section may also be taken after the expiry of the time limit mentioned in § 2, second paragraph. A decision that no measures will be taken may be reversed at any time.
+@@ 6 § 7
+# Secret patent etc.
+The King may decide that a patent application for an invention that falls under this Act shall be kept secret and that the patent, if any, shall be granted as secret. Secret patents are not entered in the patent register. They are instead entered in a separate register that is not accessible to the public. Patents Act §§ 19 to 25 do not apply. As long as the patent application or the patent is kept secret, no annual fee is paid under Patents Act §§ 8 and 40. The King may, before the expiry of the patent term, decide that the invention shall be kept secret also for a further specified period after the patent has ceased to be in force.
+The King may revoke a decision made under the first paragraph. The patent application, or the patent, shall thereafter be dealt with under the Patents Act in the ordinary way to the extent that this has not already been done. The documents of the application become available to everyone in accordance with Patents Act § 22. What is laid down here also applies when a secret patent has ceased to be in force without continued secrecy having been decided. An annual fee, corresponding to the fee year concerned, is paid from and including the fee year after the fee year in which notice of the revocation is received by the Norwegian Industrial Property Office. Annual fees do not in any case fall due before two months after the Norwegian Industrial Property Office has notified the applicant or the patent holder that the secrecy has been lifted. The rules on the amount and payment of the grant fee are laid down by the King.
+The King may, subject to reciprocity, enter into an agreement with a foreign state that patent applications for inventions that are of importance to the defence of the state concerned and that are filed in Norway by someone resident in the foreign state shall, at the request in each case of the competent authority in that state, be kept secret, and that the patent, if any, is granted as a secret patent.
+@@ 7 § 8
+# Power to hold court hearings in camera.
+In cases concerning inventions that fall under this Act, the court may decide that the case shall be heard behind closed doors.
+@@ 8 § 9
+# Compensation.
+For measures under § 6 compensation is paid which, in the absence of an amicable agreement, is determined by judicial appraisal. The judicial appraisal is held by Oslo District Court. The compensation may be set as an annual fee or as a lump sum once and for all. The judicial appraisal decides for how many years a fee, if any, shall be paid. The measures may be put into effect before compensation has been determined or paid. The State guarantees that the compensation is paid even if surrender to others is required.
+The compensation is determined by judicial appraisal also to the extent that the holder of the right, under general principles of law, might be entitled to compensation for other measures under this Act.
+@@ 9 § 10
+# Penalties.
+Any person who intentionally or negligently contravenes § 2, first or third paragraph, of this Act, or fails to provide information demanded under § 4, or provides incomplete or incorrect information, or who contravenes provisions issued under § 6, second paragraph, or § 7, first paragraph, is punished by fines or imprisonment for up to 1 year unless the matter is covered by a more severe penal provision. Complicity is not punished.
+@@ 10 § 11
+# Implementing regulations.
+The King may issue further regulations for the implementation of this Act.
+@@ 11 § 12
+# Commencement and transitional provisions.
+This Act enters into force from the day the King decides.
+– – –
+@@ 12 § 1
+A fund is established by means of levies imposed under this Act. The fund shall be used to support composers who live and mainly have their work in Norway, their surviving relatives and other purposes for the promotion of Norwegian creative musical art.
+The Ministry may issue further provisions on the award of support under this Act.
+@@ 13 § 2
+The fund is headed by a board of five members with personal deputies, appointed by the King for 4 years at a time.
+The Ministry issues rules of procedure for the board and lays down further rules on the auditing of the fund's accounts. It determines the remuneration of the members of the board.
+@@ 14 § 3
+A duty to pay a levy to the fund rests on a company or other association which, itself or through an agent, for commercial purposes or on a permanent basis carries on activity in Norway as an intermediary for authors in the collection of remuneration to authors for the sound recording, public performance or transmission to the public of musical works.
+A company or other association that wishes to carry on in Norway such activity as is mentioned in the first paragraph must have a licence from the King, who may require a guarantee that levies to the fund will be paid and for liability that the company or association might incur towards authors for whom it has collected remuneration, and otherwise set other conditions for the permit.
+In this Act, musical works means intellectual works that are protected as musical works, with or without text, under the Copyright Act.
+@@ 15 § 4
+The levy to the fund shall be calculated on the basis of the gross turnover of the party liable to pay the levy. The Ministry sets the amount of the levy within maximum rates adopted by the King. Before rates or levies are set, the board of the fund shall give an opinion.
+The board calculates and assesses the levies.
+Disputes about liability to pay the levy or about the calculation of the levy may be appealed to the Ministry.
+The board may demand from anyone it assumes may be liable to pay the levy under § 3 all information that it finds necessary to decide whether there is liability to pay the levy or for calculation of the amount of the levy.
+The Ministry issues further regulations on the duty to provide information and on payment of the levy. It may reduce or waive a levy imposed when special reasons so indicate.
+The levy is a basis for enforcement by execution lien.
+@@ 16 § 5
+Any person who intentionally or negligently contravenes this Act or provisions issued under it is punished by fines.
+@@ 17 § 1
+The King may issue such regulations on transport prices and on a price scheme for iron and steel as are necessary to implement Article 20 of the agreement of 14 May 1973 between Norway and the European Coal and Steel Community and its member states.
+@@ 18 § 2
+Everyone has a duty to give an administrative body designated by the King the information, and to give access to the recorded accounting information, accounting material and other material, that the body demands in order to check that regulations issued under § 1 are complied with. The information may be required to be given orally or in writing, and orders shall be complied with within a time limit set by the body concerned.
+@@ 19 § 3
+Any person who intentionally or negligently contravenes regulations issued under § 1 is punished by fines. The same punishment applies to any person who fails to provide information demanded under § 2 or who intentionally or negligently presents incorrect information.
+@@ 20 § 4
+This Act enters into force from the time the King decides.
+@@ 21 § 1
+A divorce or separation that has been obtained in a foreign state with binding effect there is valid in the realm if one of the spouses, at the time when the case was brought,
+a. had their residence or domicile in the foreign state, or
+b. was a national of that state.
+A divorce or separation that has been obtained with binding effect in a state other than those mentioned is also valid in this way if it is recognised in a state where one of the spouses had their residence at the time when the case was brought, or has their residence when recognition is sought in the realm.
+If a divorce is based on a separation granted in the same state, the divorce is valid in this country if the conditions mentioned in the first paragraph were met at the time when the separation case was brought.
+@@ 22 § 2
+A foreign divorce or separation is not valid in the realm if this would obviously be offensive to the Norwegian legal order (ordre public).
+@@ 23 § 3
+If a spouse has entered into a new marriage after a divorce obtained in a foreign state, the divorce is valid in this country even if the conditions under §§ 1 and 2 are not met, unless the other spouse proves that the remarried spouse obtained the divorce fraudulently.
+@@ 24 § 4
+The county governor may decide whether a foreign divorce or separation is valid in the realm. Such recognition is required if the divorce is to serve as proof of the dissolution of the marriage in connection with entry into a new marriage.
+A foreign separation that has been recognised may be used as the basis for divorce under Norwegian law.
+The question of recognition may also be decided by the courts under the rules in Marriage Act chapter 5.
+@@ 25 § 5
+If a case concerning divorce or separation is brought in Norway, and a case concerning a corresponding decision between the same parties has already been brought in a foreign state, the authority dealing with the case may stay the proceedings in the realm until the foreign decision is available, if there is reason to assume that this decision will be valid here.
+@@ 26 § 6
+The National Population Register authority shall, notwithstanding any duty of confidentiality, provide the information that is necessary to decide whether a foreign separation or divorce can be recognised in Norway.
+@@ 27 § 7
+The King may issue regulations to supplement the Act.
+The King may in regulations also depart from the provisions of this Act if it is necessary to fulfil Norway's obligations under an agreement with a foreign state.
+Special rules apply to the validity in the realm of certain divorces and separations obtained in another Nordic state.
+@@ 28 § 8
+The Act enters into force from the time the King determines.
+From the same time – – –
+@@ 29 § 1
+# Purpose and scope
+The purpose of this Act is to safeguard place names as linguistic cultural heritage, give them a written form that is practical and that does not obscure the meaning of the name, and contribute to knowledge of and active use of the names.
+The Act shall ensure regard for Norwegian, Sami and Kven place names in accordance with national legislation and international agreements and conventions.
+The Act applies when bodies of the state, county authorities and municipalities are to determine place names or the spelling of them, or use them in their official duties. The Act also applies to the use of place names in companies wholly owned by the public authorities and in teaching materials that are to be used in schools. The Ministry may in particular cases issue regulations providing that the Act shall apply when companies that are not wholly owned by the public authorities are to use place names.
+The Act does not apply to Svalbard, Jan Mayen and the Norwegian dependencies, the Norwegian continental shelf and the economic zone of Norway.
+@@ 30 § 2
+# Definitions
+In this Act the following terms mean:
+a. place name: name of terrain formations such as mountains and lakes, cultural formations such as farm areas, farm holdings, roads and bridges, administrative areas such as municipalities and parishes, reindeer grazing districts, institutions and addresses
+b. farm name: the name of the whole of the farm area to which one or more farm numbers are attached
+c. holding name: name of a farm holding or other property with one or more holding numbers or leasehold numbers under a farm number
+d. inherited place name: place name that has been handed down orally or in writing from earlier generations
+e. inherited local pronunciation: pronunciation that has been handed down from earlier generations, that has been common in the place, and that is still in living use
+f. principles of orthography: general rules for how sounds and combinations of sounds shall be rendered in writing
+@@ 31 § 3
+# Protection of names
+A place name may only be taken into use in a place where it does not traditionally belong if it is not in use as a protected surname, is not a distinctive name and also does not have to be protected for other reasons.
+An inherited place name may only be replaced by another name that is in the same language and that has a tradition as a name of the same named object. Exceptions may be made if special reasons so indicate.
+@@ 32 § 4
+# Rules on spelling
+Unless otherwise laid down in this Act, the inherited local pronunciation shall be taken as the starting point when the spelling of place names is determined. The spelling shall follow the current principles of orthography for Norwegian, Sami and Kven. Forest Finnish place names in Eastern Norway follow Norwegian principles of orthography.
+If the spelling has long been in use, and is well known and established, the current orthography and principles of orthography may be departed from.
+When the same name is used for different named objects in the same place, the spelling that is used for the named object for which the name was originally used shall as a general rule be guiding for the spelling for the other named objects. This does not apply in cases where the original name of the named object is a holding name with a spelling that has been determined by the landowner.
+Two or more written forms of the same name of the same named object may be determined as having equal status if one or more of these conditions are met:
+a. there are several variants of pronunciation of the name because the locality has a large geographical extent, or lies in a dialectal or administrative border area
+b. two or more written forms of the name are well established
+c. there is strong local interest in two or more of the forms
+@@ 33 § 5
+# Special rules on farm names and holding names
+The spelling of farm names and holding names that linguistically and geographically coincide with inherited place names, or with other place names that under the rules in this Act or in other Acts and regulations are to be used by the public authorities, shall be determined under the rules in §§ 4 to 8.
+A decision on the spelling of a farm name shall as a general rule be guiding for the spelling of holding names that are identical to the farm name. The same applies where the farm name forms part of the holding name.
+In cases concerning the spelling of inherited holding names, the owner has the right to determine the spelling if he can document that the desired spelling has been in public use as a holding name.
+The owner or the lessee may, with the limitations that follow from § 3, choose the name and determine the spelling of the name of a newly established holding or a holding that does not have an inherited name himself or herself.
+@@ 34 § 6
+# Initiation of place name cases
+Cases concerning the spelling of place names may be raised by
+a. a public body and others mentioned in § 1 third paragraph
+b. the owner or the lessee in cases concerning the name of their own farm holding or property
+c. a local organisation with a particular connection to a place name
+d. the place name service
+@@ 35 § 7
+# Decisions
+The municipality chooses the names of and decides the spelling of urban settlements, hamlets, municipal streets, roads, squares, city districts, residential areas, municipal facilities and the like and decides the spelling of official addresses.
+The county authority chooses the names of and decides the spelling of names of county authority facilities and the like.
+State bodies choose the names of state facilities. A reindeer grazing district chooses the name of the district. The Norwegian Mapping Authority decides the spelling of farm names, holding names, names of summer mountain farms, nature names, names of reindeer grazing districts, names of state facilities and the like unless otherwise laid down in an Act or regulations.
+A collective decision may be made on the written form of a name element within the same administrative area.
+If there is doubt as to who under these rules is to determine the spelling of a place name, the question may be submitted to the Ministry for decision.
+A name case must be raised simultaneously for parallel names in Norwegian, Sami and Kven.
+Unless otherwise laid down in or under an Act, the rules in Public Administration Act chapters IV, V and VIII do not apply to cases under this Act.
+@@ 36 § 8
+# Announcement and consultation
+When a name case has been raised with the decision-making body, the case shall be made known to those who have the right to express an opinion. The municipalities are responsible for announcing that a name case has been raised.
+In cases concerning the spelling of inherited holding names, where the owner has the right to determine the spelling, cf. § 5 third paragraph, the spelling may be decided without consultation.
+The owner or the lessee has the right to express an opinion in cases concerning the spelling of holding names. The owner or the lessee also has the right to express an opinion in cases concerning farm names, when the spelling of the farm name is to be guiding for the spelling of the holding name.
+The municipalities have the right to express an opinion when the decision is to be made by bodies other than the municipality itself. The county authorities have the right to express an opinion in cases concerning areas that cover more than one municipality. Local organisations have the right to express an opinion in cases concerning place names to which the organisation has a particular connection.
+@@ 37 § 9
+# Recommendation
+Before a decision on the spelling is made, the place name service shall give a recommendation on spelling, naming practice and the giving of names.
+The landowner may ask for a recommendation from the place name service in cases concerning the name of their own farm holding or property.
+@@ 38 § 10
+# Reopening
+A case may be reopened by those mentioned in § 6 letters a to d if new information comes to light. A new decision shall be made under the rules in this Act.
+@@ 39 § 11
+# Use of place names
+When the spelling of a place name has been determined under this Act and entered in the place name register, it shall be used on their own initiative by those mentioned in § 1 third paragraph.
+Sami and Kven place names that are used among people who live permanently in or have a business connection to the place shall ordinarily be used by the public authorities, e.g. on maps, signs, in registers together with any Norwegian name.
+Public bodies and others mentioned in § 1 third paragraph shall continue to use the written forms that are in use by the public authorities when the Act is brought into force, until a decision on a change is made, if any.
+@@ 40 § 12
+# Appeal
+Decisions under this Act may be appealed by those who under § 6 first paragraph letters a to c have the right to raise cases concerning the spelling of place names. The same applies to decisions on the giving of names under another Act, if the decision is contrary to § 3 of this Act. Public bodies have a right of appeal only in cases concerning names they are to use in their official duties. The right of appeal also applies to decisions made by municipalities and county authorities. Reasons shall be given for an appeal. Decisions made by a ministry under delegated authority, or by the King, may not be appealed.
+Appeals against decisions other than those made by a ministry shall be dealt with by an appeals board appointed by the King. In appeal cases that raise matters of principle, the appeals board may give the Language Council of Norway, the Sámediggi and the Ministry the opportunity to express an opinion.
+Incorrect use and lack of use of place names under § 11 may be appealed to the body that is immediately superior to the body to which the appeal relates. The county governor is the appeals body when the appeal concerns municipal or county authority bodies. Failure to make a decision may be appealed to the appeals board.
+A ministry that makes a decision on spelling has a duty to take the case up for a new decision after an appeal. The ministry shall in such cases obtain a recommendation from the appeals board.
+For the preparation of an appeal case the procedural rules in §§ 8 and 9 apply correspondingly. Otherwise the rules in Public Administration Act chapter VI apply.
+@@ 41 § 13
+# The place name service
+The Language Council of Norway is the place name service for Norwegian and Kven place names. The Sámediggi is the place name service for Sami place names.
+The place name service shall give guidance and recommendations on the spelling of place names, naming practice and the giving of names. The service may also express an opinion on the use of place names.
+@@ 42 § 14
+# Place name register
+A central place name register shall be kept.
+All written forms that have been finally determined shall be reported to the place name register by the body that has made the decision.
+The information in the register is public.
+@@ 43 § 15
+# Regulations and exceptions
+The Ministry may issue regulations to supplement and implement the Act.
+When special reasons so indicate, the Ministry may in individual cases make exceptions from the rules in the Act and the regulations.
+@@ 44 § 16
+# Commencement
+This Act applies from the time the King determines.
+From the same time the following amendment is made to the Act of 23 June 1978 no. 70 on the mapping, subdivision and registration of landed property (the Subdivision Act (delingsloven)): – – –
+@@ 45 § 1
+# Exclusive right to layout designs for integrated circuits
+The person who creates a layout design has the exclusive right to dispose of the design on the conditions and with the limitations that follow from this Act.
+If two or more persons have created the layout design together, they acquire the right to the layout design jointly. Each of the holders of the right may take action against infringements of the right.
+The layout design must be a result of the creator's own intellectual effort and must not be commonplace in the industry. If the layout design consists of elements that are commonplace in the industry, it is protected under the Act only if the combination of the elements meets the conditions.
+The protection under this Act does not cover the concepts, processes, systems, techniques or the information that the layout design represents or is based on.
+@@ 46 § 2
+# Scope of the exclusive right
+The exclusive right to a layout design means that the holder of the right has the exclusive right to
+1. reproduce the layout design, including manufacture an integrated circuit by means of the layout design
+2. exploit the layout design – including an integrated circuit manufactured by means of the layout design – commercially by sale, rental or other commercial distribution, or by offering it for such distribution
+3. import the layout design – including an integrated circuit that has been manufactured by means of the layout design – with a view to commercial exploitation.
+@@ 47 § 3
+# Limitation of the exclusive right
+The exclusive right does not cover the making of copies of the layout design for private use or as part of analysis or teaching. Such copies may not be used in any other way.
+The exclusive right does not cover commercial exploitation and import of copies of a layout design that have been put on the market within the European Economic Area by the holder of the right or with the consent of that person.
+@@ 48 § 4
+# Transfer of the exclusive right
+The exclusive right may be transferred to others in whole or in part. Transfer of a copy of the layout design does not entail any transfer of rights to the layout design.
+If the layout design has been created in an employment relationship, the exclusive right to the layout design passes to the employer unless otherwise agreed.
+@@ 49 § 5
+# Term of protection
+The exclusive right to the layout design arises when the layout design is created, and expires ten years after the end of the year in which the layout design was commercially exploited for the first time.
+The exclusive right nevertheless lapses fifteen years after the end of the year in which the layout design was created, if it has not yet been commercially exploited by then.
+Exploitation of the layout design in a confidential context is not regarded as commercial exploitation under this section if there is no further distribution of the layout design to third parties. Confidential exploitation for military purposes and the like as mentioned in the Agreement on the European Economic Area Article 123 is nevertheless regarded as commercial exploitation.
+@@ 50 § 6
+# Remuneration and compensation for infringement
+For intentional or negligent infringement of another person's right under this Act, the infringer shall pay to the holder of the right:
+a. remuneration corresponding to a reasonable licence fee for the exploitation, as well as compensation for damage resulting from the infringement that would not have arisen in the case of licensing,
+b. compensation for damage resulting from the infringement, or
+c. remuneration corresponding to the gain obtained by the infringement.
+Remuneration and compensation are determined on whichever of the bases in letters a to c is most favourable to the holder of the right.
+If the infringer has acted intentionally or with gross negligence, the infringer shall, if the holder of the right so demands, instead of remuneration and compensation determined under the first paragraph, pay remuneration corresponding to double a reasonable licence fee for the exploitation.
+The first and second paragraphs apply correspondingly to complicity.
+For infringement that has taken place in good faith, the infringer shall, to the extent that it does not appear unreasonable, pay remuneration corresponding to a reasonable licence fee for the exploitation or to the gain obtained by the infringement.
+Liability under the first to third paragraphs may be reduced under the Act of 13 June 1969 no. 26 on compensation for damage § 5-2.
+@@ 51 § 7
+# Right to exploit a layout design that constitutes an infringement of a layout design right
+A person who in good faith and with due care has acquired an integrated circuit that constitutes an infringement of a layout design right has the right to import and exploit the integrated circuit commercially. For import or commercial exploitation that takes place after the acquirer is no longer in good faith with due care, appropriate remuneration shall be paid.
+When very special reasons exist, the court may, instead of ordering measures under §§ 5 a and 8, decide that a person who in good faith and with due care has acquired a copy of a layout design that infringes a layout design right shall be permitted to exploit the copy in return for reasonable remuneration and otherwise on appropriate conditions, during the term of validity of the layout design right or part of it.
+@@ 52 § 8
+# Measures to prevent infringement
+In order to prevent infringement, the court may, to the extent found reasonable, order preventive measures for copies of a layout design that constitute an infringement of a layout design right and for materials and aids that have mainly been used, or are intended to be used, to make such copies. Such an order may, among other things, provide that copies of layout designs and materials and aids shall:
+a. be recalled from the market,
+b. be definitively removed from the market,
+c. be destroyed, or
+d. be handed over to the holder of the right.
+The decision on whether measures shall be ordered and the choice between possible measures shall be made on the basis of an assessment of proportionality. Account shall be taken, among other things, of the seriousness of the infringement, the effects of the measures and the interests of third parties.
+The first paragraph applies correspondingly in cases as mentioned in § 5 a second sentence.
+Measures under this section shall not be conditional on the holder of the right paying compensation to the party against whom the measure is directed, and do not affect the right of the holder of the right to remuneration or compensation under § 6. Measures shall be carried out at the expense of the defendant unless special reasons indicate otherwise.
+@@ 53 § 8a
+# Communication of information about a judgment in an infringement case
+In a judgment in an infringement case the court may decide that information about the judgment shall be communicated in an appropriate manner at the expense of the infringer. This applies correspondingly to complicity in infringement and in cases as mentioned in § 5 a second sentence.
+@@ 54 § 9
+# Penalties
+Any person who commits an infringement of a layout design right is punished by fines or imprisonment for up to one year.
+If there are particularly aggravating circumstances, the penalty is fines or imprisonment for up to three years. In the assessment of whether there are particularly aggravating circumstances, particular weight shall be given to the damage caused to the holder of the right, including damage to the commercial reputation of the holder of the right, the gain that the infringer has obtained, and the extent of the infringement otherwise.
+@@ 55 § 10
+# Scope of the Act
+This Act applies to
+1. layout designs that have been created by a person who is a national of or resident in a state in the European Economic Area, unless the exclusive right accrues to or passes directly to the employer or commissioning party,
+2. layout designs that have been created in an employment or commission relationship, when the exclusive right accrues to or passes directly to
+a. a natural person who is a national of or resident in a state in the European Economic Area, or
+b. a legal person that carries on commercial activity within the European Economic Area, and
+3. layout designs otherwise when the layout design is exploited commercially within the European Economic Area before it has been exploited commercially anywhere else, and the party who for the first time exploits it commercially within the European Economic Area is a person or an undertaking as mentioned in no. 2 letters a and b that has been granted the exclusive right to exploit it commercially within the European Economic Area by the party who has the right to dispose of the layout design.
+For the first paragraph no. 3, § 5 third paragraph applies correspondingly.
+The King may by regulations decide that the Act shall apply in whole or in part to layout designs other than those mentioned in the first paragraph.
+@@ 56 § 11
+# Commencement and transitional provisions, amendments to other Acts.
+This Act enters into force from the time the King decides.
+The Act also applies to layout designs that have been created before the Act enters into force.
+From the time the Act enters into force, the following amendments are made to other Acts: – – –

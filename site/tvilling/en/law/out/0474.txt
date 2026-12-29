@@ -1,0 +1,223 @@
+@@ 0 § 5-1
+# Main rule on calculation of top-up tax
+(1) If the effective tax rate of a group in a jurisdiction is lower than 15 per cent for a fiscal year, the group shall calculate top-up tax for the constituent entities in the jurisdiction.
+(2) The top-up tax is calculated in aggregate for each jurisdiction. It constitutes the top-up tax rate multiplied by the excess tax base, plus recalculated top-up tax and less domestic top-up tax. In this calculation:
+a. The top-up tax rate is: The difference between 15 per cent and the effective tax rate calculated under § 5-2 first paragraph,
+b. The excess tax base is: The aggregate profit for the jurisdiction, cf. § 5-2 second paragraph, less the substance-based income exclusion under § 5-3,
+c. Recalculated top-up tax is: Amounts calculated under § 4-1 fifth paragraph and § 5-4, and
+d. Domestic top-up tax is: The tax payable under a qualified domestic top-up tax.
+(3) With the exception of cases as mentioned in § 5-4 third paragraph, the top-up tax for the individual constituent entity shall be set at its proportionate share of the top-up tax for the jurisdiction. The proportionate share of the constituent entity constitutes its adjusted profit divided by the sum of the adjusted profits of all constituent entities in the jurisdiction, multiplied by the top-up tax for the jurisdiction.
+(4) If top-up tax arises because of a new calculation under the rules in § 5-4 first paragraph, and there is no aggregate profit in the jurisdiction in the current fiscal year, the top-up tax shall be allocated between the constituent entities according to the calculation method in the third paragraph, based on the adjusted profits of the constituent entities in the earlier fiscal years to which the new calculation relates.
+(5) If there is an aggregate profit for a fiscal year in a jurisdiction, and the aggregate adjusted tax is negative, the top-up tax rate shall be set at 15 per cent, and an amount corresponding to the negative tax shall reduce the aggregate adjusted tax in the jurisdiction in subsequent years. The reduction shall be made by the same procedure as for excess negative tax expense, cf. § 4-1 fifth paragraph fifth and sixth sentences.
+@@ 1 § 5-2
+# Effective tax rate
+(1) The effective tax rate of a group is calculated for each fiscal year and for each jurisdiction where the group has one or more constituent entities and an aggregate profit. The effective tax rate is set at the sum of the adjusted taxes of each constituent entity divided by the aggregate profit in the jurisdiction, rounded to four decimal places.
+(2) The aggregate profit for a jurisdiction constitutes the positive sum of the adjusted profits of the constituent entities, less the sum of the adjusted losses of the constituent entities.
+(3) The adjusted tax and adjusted results of investment entities and insurance investment entities are not included in the calculation under the first and second paragraphs. Special rules for such entities are given in § 7-4.
+(4) Each stateless constituent entity is treated as a separate constituent entity in a jurisdiction of its own in the application of this chapter.
+@@ 2 § 5-3
+# Substance-based income exclusion
+(1) The substance-based income exclusion constitutes a percentage of the sum of eligible payroll costs and the carrying value of eligible tangible assets of all constituent entities in the jurisdiction, except investment entities. The reporting constituent entity may make a one-year election for a jurisdiction not to claim the exclusion or to claim an exclusion that is based only on a part of one or both of the eligible bases. The exclusion may not be carried forward or back to other fiscal years.
+(2) For a constituent entity that is a permanent establishment, eligible payroll costs and eligible tangible assets that are included in the accounts of the establishment are included, provided that the employees and the assets are located in the same jurisdiction as the establishment. Payroll costs and assets that form the basis for an exclusion in the permanent establishment are not included in the calculation of the exclusion of the main entity. If the permanent establishment has income that has been left out in the calculation of its adjusted profit, the exclusion shall be reduced proportionately.
+(3) Eligible payroll costs of, and eligible tangible assets belonging to, a flow-through entity which have not been allocated under the second paragraph, are allocated as follows:
+a. to the constituent entity that owns the flow-through entity, if the financial accounting result of the latter has been allocated to the former under § 3-5 fourth paragraph. Payroll costs and tangible assets are allocated to the constituent entity in the same proportion as the allocation of income from the flow-through entity, provided that the constituent entity is located in the jurisdiction where the employees and tangible assets are located,
+b. if the flow-through entity is the ultimate parent entity, the payroll costs and the tangible assets are allocated to it, in the same proportion as income is included in the calculation of adjusted profit, cf. § 7-1 first paragraph, and
+c. other payroll costs and tangible assets are left out in the calculation of the substance-based income exclusion for the group.
+@@ 3 § 5-4
+# Recalculated top-up tax
+(1) If the effective tax rate and the top-up tax for earlier fiscal years are calculated anew, a new calculation shall be made under §§ 5-1 to 5-3. If this results in increased top-up tax for earlier fiscal years, the increase shall be regarded as recalculated top-up tax. Recalculated top-up tax is attributed to the fiscal year in which the recalculation is carried out.
+(2) If recalculated top-up tax is attributed to a fiscal year in which there is no aggregate profit in the jurisdiction, the adjusted profit of each constituent entity shall, in the application of § 2-4 second paragraph, be set at the same sum as the recalculated top-up tax constitutes under § 5-1 third and fourth paragraphs, divided by a rate of 15 per cent.
+(3) If there is recalculated top-up tax under § 4-1 fifth paragraph, the adjusted profit of each constituent entity in the jurisdiction under § 2-4 second paragraph shall be regarded as corresponding to the top-up tax allocated to that constituent entity divided by a rate of 15 per cent. The allocation shall be made pro rata for each individual constituent entity, based on the product of the adjusted result of the constituent entity and a rate of 15 per cent, less adjusted taxes. The increased top-up tax shall be allocated only to constituent entities where adjusted taxes are negative and less than the adjusted result multiplied by 15 per cent.
+(4) If recalculated top-up tax is allocated to a constituent entity under this section and § 5-1 third paragraph, the constituent entity shall be regarded as a low-taxed constituent entity under the rules in chapter 2.
+@@ 4 § 5-5
+# Exception for de minimis income and result
+(1) The reporting constituent entity may make a one-year election to set the top-up tax for the constituent entities in a jurisdiction at zero for the individual fiscal year, if:
+a. the average aggregate income in the jurisdiction is less than 10 million euros, and
+b. the average aggregate result in the jurisdiction is less than 1 million euros.
+(2) The average is calculated on the basis of the current and the two preceding fiscal years.
+(3) This section does not apply to stateless constituent entities or investment entities. Income or adjusted result of such constituent entities shall not be included under the first paragraph.
+@@ 5 § 5-6
+# Minority-owned constituent entities
+(1) For constituent entities that are part of a minority-owned subgroup, the effective tax rate and the top-up tax for a jurisdiction shall be calculated as if the subgroup were a separate group in accordance with the rules in chapters 3 to 8. The adjusted taxes and adjusted result of such constituent entities shall be left out in the calculation of the effective tax rate and aggregate profit of the rest of the group under § 5-2 first and second paragraphs.
+(2) For a minority-owned constituent entity that is not part of a minority-owned subgroup and is not an investment entity, the effective tax rate and the top-up tax shall be calculated in isolation for the constituent entity in accordance with the rules in chapters 3 to 8. The adjusted taxes and adjusted result of the constituent entity shall be left out in the calculation of the effective tax rate and aggregate profit of the rest of the group under § 5-2 first and second paragraphs.
+@@ 6 § 5-7
+# Safe Harbour rules
+The Ministry may issue regulations implementing Safe Harbour rules that are approved by the Inclusive Framework.
+@@ 7 § 6-1
+# Constituent entities that become part of or leave a group
+(1) This section applies to target companies in transaction years. Target companies are entities in which ownership interests are directly or indirectly transferred, so that the entity becomes or ceases to be a constituent entity in a group. The transaction year is the fiscal year in which the ownership interests are transferred. The provisions of this section apply to direct or indirect acquisition or disposal of controlling ownership interests that takes place in transition years and subsequent fiscal years.
+(2) If the target company becomes part of or leaves a group, or becomes the ultimate parent entity of a new group, it shall in the transaction year be treated as a part of all groups where any of its assets, liabilities, income, expenses or cash flows are consolidated line by line in the consolidated financial statements of the ultimate parent entity. Each group shall include only the part of the financial accounting result and adjusted taxes of the target company that is included in the consolidated financial statements of the ultimate parent entity.
+(3) In the calculation of the adjusted result and adjusted taxes of the target company, the carrying values of assets and liabilities before the transaction shall be continued.
+(4) In the calculation of the eligible payroll costs of the target company under § 5-3, only costs that are included in the consolidated financial statements of the ultimate parent entity are included.
+(5) In the calculation of the carrying value of the eligible tangible assets of the target company under § 5-3, the value shall be adjusted downwards so that it corresponds proportionately to the period of the fiscal year in which the target company was part of the group.
+(6) The deferred tax assets and deferred tax liabilities of a constituent entity that are transferred between groups shall be included by the acquiring group. This applies to the same extent and in the manner in which the acquiring group would have included them when they arose if it had controlled the constituent entity at that time. This nevertheless does not apply to any deferred tax asset that has arisen following an election as mentioned in § 4-4.
+(7) Deferred tax liabilities that a target company has previously included under § 4-2 shall be treated as reversed by the transferring group in the application of § 4-2 seventh paragraph. In the acquiring group the deferred tax shall be treated as if it arose in the transaction year, but in such a way that any subsequent reduction of covered taxes under § 4-2 seventh paragraph first takes effect in the year to which the adjustment is attributed. Deferred tax liabilities that are not reversed by the end of the fifth fiscal year after the transaction reduce covered taxes in that fiscal year.
+(8) If the target company is a parent entity and an entity in more than one group in the course of the transaction year, it shall apply the rules in §§ 2-1 to 2-5 separately to its shares of top-up tax for low-taxed entities in each individual group.
+(9) Irrespective of the preceding paragraphs of this section, the acquisition or disposal of a controlling ownership interest in a constituent entity shall be regarded as an acquisition or disposal of the assets and liabilities of the constituent entity, if the jurisdiction where the constituent entity is located, or the jurisdiction where the assets of the constituent entity are situated if it is a tax transparent entity:
+a. treats the disposal or acquisition of the controlling ownership interest in the same or a similar way as an acquisition or a disposal of the assets and liabilities of the entity, and
+b. imposes on the disposing party a covered tax that is calculated on the basis of the difference between the tax value of the assets and liabilities on the one hand, and the consideration for or fair value of the assets and liabilities on the other.
+@@ 8 § 6-2
+# Transfers of assets and liabilities
+(1) On the transfer or takeover of assets and liabilities, a transferring constituent entity shall include any gain or loss in the calculation of its adjusted result. In the calculation of the adjusted result of an acquiring constituent entity, that entity shall use as a basis its own carrying value of the assets and liabilities in accordance with the accounting standard that the ultimate parent entity uses in preparing the consolidated financial statements. The arm's length principle in § 3-2 third paragraph applies irrespective of whether the group accounts for transactions between constituent entities at the carrying value of the transferring constituent entity instead of fair value.
+(2) The first paragraph does not apply if the transfer is part of a reorganisation. In reorganisations the transferring constituent entity shall not include gain or loss from the transfer in the calculation of its adjusted result. The acquiring constituent entity shall continue the carrying values of the transferring constituent entity in the calculation of its adjusted result.
+(3) The first and second paragraphs do not apply if the transfer is part of a reorganisation in which the transferring constituent entity includes non-qualifying gain or loss. In such cases the transferring constituent entity shall include the gain or loss in the calculation of its adjusted result to an extent corresponding to the size of the non-qualifying gain or loss. The acquiring constituent entity shall continue the carrying values of assets and liabilities of the transferring constituent entity, adjusted in accordance with local tax rules to take account of the non-qualifying gain or loss.
+(4) If the reporting constituent entity so elects, constituent entities that under domestic law have a right or duty to adjust the value of assets and liabilities upwards to fair value for tax purposes shall make the following adjustments:
+a. include the gain or loss on each asset or liability in their adjusted result. The gain or loss is set at the difference between the carrying value immediately before the event that triggered the adjustment, and the fair value immediately after, plus or less any non-qualifying gain or loss that arose in connection with the triggering event. This amount is included in the adjusted result in its entirety in the same fiscal year, or spread over that and the four subsequent fiscal years,
+b. use the fair value of the asset or liability entered in the accounts as a basis in the calculation of adjusted result in fiscal years that end after the transfer.
+(5) The provisions of this section apply to transfers of assets and liabilities in transition years and subsequent fiscal years.
+@@ 9 § 6-3
+# Jointly controlled enterprise (joint ventures)
+(1) The rules in chapters 3 to 8 apply to a jointly controlled enterprise and its subsidiary entities. Top-up tax shall be calculated for these as if they were constituent entities in a separate group of their own in which the jointly controlled enterprise is the ultimate parent entity of the group. In the calculation of top-up tax for the jointly controlled group, the accounting standard used in preparing the consolidated financial statements of the jointly controlled enterprise shall be used as a basis.
+(2) A parent entity that directly or indirectly has ownership interests in the jointly controlled enterprise or its subsidiary entities shall apply the income inclusion rule to its share of the top-up tax for members of the jointly controlled group in accordance with §§ 2-1 to 2-5.
+(3) The top-up tax of the jointly controlled group shall be reduced by each parent entity's share of the top-up tax from each member of the jointly controlled group that is taxable under a qualified income inclusion rule under the second paragraph. Any remaining amount shall be added to the group's amount for allocation under the undertaxed profits rule under § 2-11 first paragraph.
+@@ 10 § 6-4
+# Combined groups
+(1) This section applies to combined groups.
+(2) The entities and constituent entities in each group are regarded as constituting one single group under the top-up tax rules (the combined group).
+(3) An entity is regarded as a constituent entity when it is consolidated line by line by the combined group, or if it is controlled by other entities in the combined group. This nevertheless does not apply to excluded entities under § 1-3.
+(4) The consolidated financial statements prepared by one or all of the ultimate parent entities are regarded as the consolidated financial statements of the combined group. These shall present the assets, liabilities, income, expenses and cash flows of all the entities in the groups together as if the groups constituted one economic unit. They shall also be subject to financial regulatory requirements for external audit, and be prepared in accordance with an accepted accounting standard. This accepted accounting standard shall be regarded as being the accounting standard of the ultimate parent entity.
+(5) The ultimate parent entities of the groups that together constitute the combined group are also regarded as the ultimate parent entities of the latter. Where reference is made to the ultimate parent entity in this Act, this also includes the ultimate parent entities under this paragraph.
+(6) The parent entities, including the ultimate parent entities, in the combined group that are located in Norway shall apply the income inclusion rule in accordance with §§ 2-1 to 2-5 to their share of the top-up tax for low-taxed entities.
+(7) The constituent entities in the combined group that are located in Norway shall apply the undertaxed profits rule in accordance with §§ 2-10 to 2-14.
+(8) The ultimate parent entities shall submit a return for top-up tax in accordance with the Tax Administration Act § 8-14 second paragraph, unless the return is submitted by the reporting constituent entity, cf. the Tax Administration Act § 8-14 third paragraph. The return shall contain information on all the groups that are part of the combined group.
+@@ 11 § 7-1
+# Ultimate parent entity is a flow-through entity
+(1) If the ultimate parent entity is a flow-through entity, adjusted profit for the fiscal year shall be reduced by the part of the adjusted profit that is attributed to the individual ownership interest, if:
+a. the owner is taxed on its share of the profit in a taxation period that ends no later than twelve months after the end of that fiscal year and,
+1. the owner is taxed on the whole of its share at a nominal rate of at least 15 per cent, where, if graduated rates are used, regard shall be had to the highest rate that would be used on the share if the share were the only income, or
+2. it can be expected that the sum of covered taxes paid by the ultimate parent entity and other entities that are part of the tax transparent structure, and the tax the owner must pay on the share of the profit, is equal to or higher than 15 per cent of the share of the profit, or
+b. the owner is a natural person who
+1. is resident for tax purposes in the same jurisdiction as the ultimate parent entity, and
+2. has a direct ownership interest that gives a right to a maximum of 5 per cent of the profits and assets of the ultimate parent entity, or
+c. the owner is a public entity, an international organisation, a non-profit organisation or a pension fund that,
+1. is resident in the same jurisdiction as the ultimate parent entity, and
+2. has an ownership interest that gives a right to a maximum of 5 per cent of the profits and assets of the ultimate parent entity.
+(2) An entity as mentioned in the first paragraph shall reduce adjusted loss for the fiscal year by the part of the loss that is attributed to the individual owner. The preceding sentence does not apply in so far as the owner does not have a right to make use of the loss in the assessment of taxable income.
+(3) Entities as mentioned in the first paragraph shall reduce covered taxes proportionately to the reduction of adjusted profit under the first paragraph.
+(4) The first to third paragraphs shall also apply to a permanent establishment, when an entity as mentioned in the first paragraph wholly or partly carries on its activity through the permanent establishment, or when a tax transparent entity carries on its activity through the permanent establishment, provided that the entity as mentioned in the first paragraph owns the tax transparent entity directly or through a tax transparent structure.
+@@ 12 § 7-2
+# Ultimate parent entity is subject to rules on deduction for dividends
+(1) If the ultimate parent entity is subject to rules on deduction for dividends, it shall for the fiscal year reduce adjusted profit, to no lower than zero, by deductible dividends that are distributed within twelve months after the end of the fiscal year, if:
+a. the dividend is taxed in the hands of the recipient in a taxation period that ends no later than twelve months after the end of the fiscal year of the ultimate parent entity, and:
+1. the dividend is taxed in the hands of the recipient at a nominal rate of at least 15 per cent,
+2. it can be expected that the sum of covered taxes paid by the ultimate parent entity and taxes paid by the recipient of the dividend constitutes at least 15 per cent of the distributed income, or
+3. the recipient is a natural person, and the dividend is a patronage refund from a purchasing cooperative, or
+b. the recipient is a natural person who is resident for tax purposes in the jurisdiction in which the ultimate parent entity is located, and has an ownership interest that gives a right to a maximum of five per cent of the profits and assets of the ultimate parent entity, or
+c. the recipient is resident in the jurisdiction of the ultimate parent entity and is a public entity, an international organisation, a non-profit organisation or a pension fund that is not a pension entity.
+(2) The ultimate parent entity shall reduce covered taxes, with the exception of taxes on the income from which the dividend has been deducted, proportionately in correspondence with the reduction of adjusted profit under the first paragraph, and shall reduce its adjusted result by the same amount. Tax paid on undistributed profit under the rules on deduction for distributed dividends, including tax based on equity or retained earnings, shall not be deducted.
+(3) If the ultimate parent entity has an ownership interest in another constituent entity that is subject to rules on deduction for dividends, directly or through a chain of such constituent entities, the first and second paragraphs shall apply to all other constituent entities that are located in the same jurisdiction as the ultimate parent entity and that are subject to the rules on deduction for dividends, to the extent that the adjusted profit of the constituent entity is distributed onwards from the ultimate parent entity to recipients who fulfil the conditions in the first paragraph.
+(4) A patronage refund distributed by a purchasing cooperative is treated as taxable for recipients who are not natural persons, to the extent that it reduces a cost or expense that is deductible in the assessment of the taxable income of the recipient.
+@@ 13 § 7-3
+# Rules on tax on distribution
+(1) The reporting constituent entity may elect that a deemed tax, calculated in accordance with the second paragraph, shall be included in the calculation of adjusted tax for the fiscal year for a constituent entity that is subject to a recognised system of tax on distribution. The election is a one-year election and applies to all the constituent entities that are located in the jurisdiction.
+(2) The deemed tax shall correspond to the lesser of:
+a. the increase that is necessary to raise the effective tax rate for the fiscal year, calculated for the jurisdiction under § 5-2 first paragraph, to a rate of 15 per cent, or
+b. the tax that would have accrued under the recognised system of tax on distribution, if the constituent entities that are located in the jurisdiction had in the course of the fiscal year distributed all the income that is subject to the recognised system of tax on distribution.
+(3) An account for recapture of deemed tax shall be established for each fiscal year in which an election under the first paragraph has been made. Deemed tax for the jurisdiction shall be added to the recapture account for the fiscal year in which it was established. At the end of each subsequent fiscal year, outstanding balances on the recapture accounts established for earlier fiscal years shall be reduced in chronological order, to no lower than zero:
+a. first by tax the constituent entities have paid in the fiscal year in connection with actual distributions or dispositions that shall be treated as distributions,
+b. then by 15 per cent of any aggregate adjusted loss for the jurisdiction, and
+c. finally by the amount carried forward that may be applied for the fiscal year under the fourth paragraph.
+(4) An account for the remaining amount of aggregate adjusted loss shall be established when the amount mentioned in the third paragraph letter b exceeds the outstanding balance on the accounts for recapture of deemed tax. The amount carried forward mentioned in the third paragraph letter c shall correspond to the excess amount under the first sentence and shall be taken into account as a reduction of the recapture accounts in subsequent fiscal years. The account for the remaining amount of aggregate adjusted loss shall be reduced by amounts that have been used in accordance with the preceding sentence.
+(5) The outstanding balance on the recapture account on the last day of the fourth fiscal year after the fiscal year when the account was established shall be treated as a reduction of adjusted tax calculated for the fiscal year in which the account was established. The effective tax rate and the top-up tax for that fiscal year shall be calculated anew, in accordance with § 5-4 first paragraph. If a constituent entity has left the group or transferred substantially all of its assets, cf. the seventh paragraph, the recapture account, aggregate profit, adjusted tax and substance exclusion for the jurisdiction for the fiscal year in which the account was established shall, in the calculation under the preceding sentence, be reduced according to the ratio calculated under the seventh paragraph second sentence.
+(6) Taxes that have been paid in the course of the fiscal year in connection with actual distributions or dispositions that shall be treated as distributions shall not be included in adjusted tax to the extent that they reduce a recapture account in accordance with the third and fourth paragraphs.
+(7) If a constituent entity that is covered by an election under the first paragraph leaves the group, or substantially all of its assets are transferred out of the group or out of the jurisdiction, the outstanding balance on the recapture accounts in fiscal years when the accounts were established shall be treated as a reduction of adjusted tax for each of the fiscal years in accordance with § 5-4 first paragraph. Recalculated top-up tax for the constituent entity that leaves the group shall be multiplied by the adjusted profit of the constituent entity divided by the aggregate adjusted profit for the jurisdiction, in order to find the recalculated top-up tax of the jurisdiction, where:
+a. the adjusted profit of the constituent entity is calculated in accordance with chapter 3 for each fiscal year in which the recapture accounts in the jurisdiction have an outstanding balance, and
+b. the aggregate profit for the jurisdiction is calculated in accordance with § 5-2 second paragraph for each fiscal year in which the recapture accounts in the jurisdiction have an outstanding balance.
+@@ 14 § 7-4
+# Calculation of the effective tax rate for investment entities and insurance investment entities
+(1) This section applies to constituent entities that are investment entities or insurance investment entities (hereinafter referred to as entities in this section), unless they are tax transparent entities or subject to an election under §§ 7-5 or 7-6.
+(2) The effective tax rate shall be calculated in isolation from the effective tax rate for the jurisdiction otherwise. The effective tax rate for each entity is equal to the adjusted tax of the entity divided by the group's share of the adjusted result of the entities as calculated under chapter 3. If there is more than one entity located in the jurisdiction, adjusted tax and the group's share of the adjusted result of each entity shall be added together in order to calculate the effective tax rate of all the entities.
+(3) Adjusted tax constitutes the sum calculated under § 4-1 that can be linked to the group's share of the adjusted profit of the entity and covered taxes allocated to it under the rules on allocation of tax between constituent entities. The adjusted tax of the entity does not include covered taxes accrued in the entity that can be linked to income that is not included in the group's share of its adjusted profit.
+(4) The group's share of the adjusted profit of the entity constitutes the share of its adjusted result that would have been calculated for the ultimate parent entity under § 2-4 second paragraph, limited to interests that are not subject to an election under §§ 7-5 or 7-6.
+(5) The top-up tax shall constitute the top-up tax rate of the entity multiplied by its adjusted profit, to the extent that this exceeds the substance-based income exclusion of the entity. The top-up tax rate constitutes 15 per cent, minus the effective tax rate for the jurisdiction. If there are several entities in the jurisdiction, adjusted profits and substance-based income exclusions shall be combined in the calculation of the top-up tax rate for all the entities.
+(6) The substance-based income exclusion is calculated in accordance with the rules in § 5-3, as if the provision covered the entities, based on these entities' own tangible assets and payroll costs.
+@@ 15 § 7-5
+# Right to treat investment entities as tax transparent entities
+(1) The reporting constituent entity may elect to treat a constituent entity that is an investment entity or an insurance investment entity as a tax transparent entity if the owner is taxable in its jurisdiction under a set of rules that links the calculation of taxable income to annual changes in the fair value of the ownership interest, and the tax rate in the taxation of the changes in value is at least 15 per cent.
+(2) If a constituent entity has an ownership interest in an investment entity or an insurance investment entity indirectly through an ownership interest in another investment entity or insurance investment entity, the taxation of the indirect ownership interest is regarded as taking place according to fair value accounting if the ownership interest in the directly owned investment entity or insurance investment entity is taxed under such a model.
+(3) The election in the first paragraph is a five-year election. If the election is revoked, the cost base in the calculation of gain or loss on realisation of an asset or liability owned by the investment entity shall be set at the fair value of the asset or liability on the first day of the fiscal year in which the election is revoked.
+@@ 16 § 7-6
+# Right to apply a taxable distribution method
+(1) The reporting constituent entity may elect that a constituent entity that has an ownership interest in a constituent entity that is an investment entity or insurance investment entity applies a taxable distribution method. The election may be made only if it is reasonable to expect that the constituent entity is taxed on distributions from the investment entity or insurance investment entity at a tax rate that is equal to or higher than 15 per cent, and the constituent entity is not itself an investment entity or insurance investment entity.
+(2) Under the method mentioned in the first paragraph:
+a. distributions, including what shall be regarded as a distribution under local tax rules, shall be included in the calculation of the adjusted profit of the constituent entity that receives the distribution,
+b. covered taxes that accrue in the investment entity or insurance investment entity and that can be credited against the receiving constituent entity's tax on the distribution from the investment entity or insurance investment entity, shall be included in the calculation of adjusted profit and adjusted tax for the constituent entity that receives the distribution,
+c. the constituent entity's proportionate share of the accumulated profit of the investment entity or insurance investment entity from the test year, cf. the third paragraph, shall be counted as adjusted profit of the investment entity or insurance investment entity for the fiscal year. An amount corresponding to 15 per cent of the adjusted profit shall constitute top-up tax for a low-taxed constituent entity for the fiscal year in the application of the provisions of chapter 2, and
+d. the adjusted result of an investment entity or insurance investment entity for the fiscal year and the adjusted tax linked to the adjusted result shall, with the exception of the adjustment mentioned in letter b, be left out of the calculation of the effective tax rate under the provisions of chapter 5 and § 7-4 second to fifth paragraphs.
+(3) In this section, «accumulated profit» means an amount corresponding to the adjusted profit of the investment entity or insurance investment entity for the third year preceding the fiscal year («the test year») reduced, to no lower than zero, by:
+a. the covered taxes of the investment entity or insurance investment entity,
+b. distributions and deemed distributions to holders of interests that are not investment entities or insurance investment entities, in the course of the period that starts on the first day of the third preceding fiscal year and ends on the last day of the fiscal year being reported on, in which the interest was owned («the test period»),
+c. adjusted losses that arose in the test period, and
+d. remaining adjusted loss that has not already reduced the accumulated profit of the investment entity or insurance investment entity for an earlier test year, called the investment loss carried forward.
+(4) The accumulated profit of an investment entity or insurance investment entity shall not be reduced by distributions or deemed distributions that have already reduced the accumulated profit of the investment entity or insurance investment entity for an earlier test year in the application of the third paragraph letter b. Accumulated profit shall not be reduced by adjusted loss that has already reduced the accumulated profit of the investment entity or insurance investment entity for an earlier test year in the application of the third paragraph letter c.
+(5) Under this section, a deemed dividend shall be regarded as arising when a direct or indirect ownership interest in the investment entity or insurance investment entity is transferred to an entity outside the group. The deemed dividend shall correspond to the share of accumulated profit that can be attributed to the ownership interest on the date of transfer, calculated without regard to the deemed dividend.
+(6) The election in the first paragraph is a five-year election. If the election is revoked, the owner's share of the accumulated profit of the investment entity or insurance investment entity for the test year, at the end of the fiscal year before the year in which the election is revoked, shall be treated as adjusted profit of the investment entity or insurance investment entity for the fiscal year. An amount corresponding to 15 per cent of this income shall be treated as top-up tax for a low-taxed constituent entity for the fiscal year in the application of the provisions on tax liability in chapter 2.
+@@ 17 § 8-1
+# Safe Harbour rules
+This chapter applies to Safe Harbour rules. Safe Harbour rules without a time limit are laid down in §§ 8-10 to 8-15. A time-limited Safe Harbour rule is laid down in § 8-20. Safe Harbour rules mean rules that give the reporting constituent entity an option to set top-up tax at zero if the conditions for using the Safe Harbour rule in question are fulfilled. For § 8-14, the top-up tax is set at zero in so far as the top-up tax is due to qualified tax incentives for the fiscal year.
+@@ 18 § 8-10
+# Simplified effective tax rate Safe Harbour
+The Ministry may issue further rules providing that top-up tax may be set at zero by use of the simplified effective tax rate Safe Harbour.
+@@ 19 § 8-11
+# Qualified domestic top-up tax Safe Harbour
+The Ministry may issue further rules providing that top-up tax may be set at zero by use of the qualified domestic top-up tax Safe Harbour.
+@@ 20 § 8-12
+# Side-by-side regime Safe Harbour
+The Ministry may issue further rules providing that top-up tax may be set at zero by use of the side-by-side regime Safe Harbour.
+@@ 21 § 8-13
+# Ultimate parent entity Safe Harbour
+The Ministry may issue further rules providing that top-up tax under a qualified undertaxed profits rule may be set at zero by use of the ultimate parent entity Safe Harbour.
+@@ 22 § 8-14
+# Substance-based tax incentive Safe Harbour
+The Ministry may issue further rules providing that top-up tax may be set at zero by use of the substance-based tax incentive Safe Harbour in so far as the top-up tax is due to qualified tax incentives for the fiscal year.
+@@ 23 § 8-15
+# Simplified calculation method Safe Harbour
+The Ministry may issue further rules providing that top-up tax may be set at zero by use of the simplified calculation method Safe Harbour.
+@@ 24 § 8-20
+# Country-by-country reporting Safe Harbour
+The Ministry may issue further rules providing that top-up tax may be set at zero by use of the country-by-country reporting Safe Harbour.
+@@ 25 heading
+XII
+@@ 26 heading
+XIII
+@@ 27 heading
+VIII
+@@ 28 § kapI
+# I
+The following amendments are made to the Act of 17 July 1998 no. 56 on annual accounts etc.: – – –
+@@ 29 § kapII
+# II
+The following amendments are made to the Act of 20 November 2020 no. 128 on auditing and auditors:
+§ 12-1 first paragraph shall read:
+(1) The EEA Agreement Annex XXII (Regulation (EU) No 537/2014 on specific requirements regarding statutory audit of public-interest entities and repealing Commission Decision 2005/909/EC, with adaptations to the EEA Agreement, as amended by Directive (EU) 2022/2464) (the Audit Regulation) applies as law with the amendments and additions that follow from Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 30 § kapIII
+# III
+The following amendments are made to the Act of 30 August 1991 no. 71 on state-owned enterprises: – – –
+@@ 31 § kapIV
+# IV
+The following amendments are made to the Act of 13 June 1997 no. 44 on limited liability companies: – – –
+@@ 32 § kapV
+# V
+The following amendments are made to the Act of 13 June 1997 no. 45 on public limited liability companies: – – –
+@@ 33 § kapVI
+# VI
+The following amendments are made to the Act of 6 June 2003 no. 38 on housing construction cooperatives: – – –
+@@ 34 § kapVIII
+# VIII
+The following amendments are made to the Act of 29 June 2007 no. 75 on securities trading: – – –
+@@ 35 § kapIX
+# IX
+The following amendments are made to the Act of 29 June 2007 no. 81 on cooperative undertakings: – – –
+@@ 36 § kapX
+# X
+The following amendments are made to the Act of 10 April 2015 no. 17 on financial undertakings and financial groups: – – –
+@@ 37 § kapXI
+# XI
+The following amendment is made to the Act of 8 June 2018 no. 28 on higher vocational education: – – –
+@@ 38 § kapXII
+# XII
+The following amendments are made to the Act of 18 June 2021 no. 99 on enterprises' transparency and work on fundamental human rights and decent working conditions: – – –
+@@ 39 § kapXIII
+# XIII
+1. The Act applies from the time the King decides. The King may bring the individual provisions into force at different times.
+2. The Ministry may lay down transitional rules.

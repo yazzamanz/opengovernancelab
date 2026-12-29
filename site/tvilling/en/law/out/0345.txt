@@ -1,0 +1,165 @@
+@@ 0 heading
+Interbank systems
+@@ 1 heading
+Systems for payment services
+@@ 2 heading
+Legal protection and security for clearing and settlement agreements
+@@ 3 heading
+Access to payment systems
+@@ 4 § 1-1
+# Payment systems
+Payment system means systems for the transfer of funds with formal and standardised arrangements and common rules for the processing, clearing or settlement of payment transactions. A payment system comprises interbank systems or systems for payment services.
+Systems based on common rules for clearing, settlement or transfer of money between credit institutions are regarded as interbank systems.
+Systems based on standard terms for the transfer of money from or between customer accounts in banks or others that may provide payment services under the Financial Institutions Act § 2-3 first paragraph are regarded as systems for payment services when the transfers are based on the use of payment cards, numeric codes or another form of independent user credentials issued to an indeterminate group.
+@@ 5 § 1-2
+# Securities settlement systems
+Systems based on common rules for clearing, settlement or transfer of financial instruments as mentioned in the Securities Trading Act § 2-2 are regarded as securities settlement systems.
+The securities settlement systems shall have an operator that is responsible for establishment and operation, and that is organised as mentioned in § 2-4 first paragraph of this Act.
+@@ 6 § 1-3
+# Other definitions
+Participant means a clearing house, settlement bank, central counterparty, operator of another system and another institution or undertaking that participates in an interbank system or securities settlement system.
+Clearing house means an undertaking that carries out clearing.
+Settlement bank means an account-holding bank for participants in an interbank system or securities settlement system.
+Central counterparty means an institution that enters as a party or in another manner guarantees that other participants fulfil their obligations.
+Clearing means the conversion of orders between two or more participants into a single net obligation or net claim.
+Settlement means the final transfer of money or financial instruments between participants in interbank systems or securities settlement systems.
+Transfer order means a participant's order to transfer payments or financial instruments to another participant in the system.
+Opening of insolvency proceedings means the time of the opening of debt settlement proceedings under the Act of 8 June 1984 no. 58 on debt settlement proceedings and bankruptcy (the Bankruptcy Act) § 4 fourth paragraph, the time of the opening of bankruptcy under the Bankruptcy Act § 74 first paragraph, or the time of a decision on public administration under the Act of 10 April 2015 no. 17 on financial institutions and financial groups § 21-11.
+Payment card means a withdrawal, debit or credit card or similar card for the withdrawal or transfer of money.
+EEA means the European Economic Area.
+Interoperable system means two or more systems whose operators have entered into an agreement with each other on the execution of transfer orders across the systems. An arrangement introduced between interoperable systems does not constitute a system.
+@@ 7 § 2-1
+# Purpose
+The purpose of the provisions of this chapter is to contribute to interbank systems being organised in such a way that the consideration of financial stability is safeguarded. Particular weight shall be given to counteracting risks resulting from failures of liquidity or solvency of participants in such systems.
+@@ 8 § 2-2
+# Scope
+The provisions of this chapter apply to the establishment and operation of interbank systems in Norway.
+The provisions of this chapter do not apply to Norges Bank.
+@@ 9 § 2-3
+# Licence
+An interbank system may not be established or operated without a permit from Norges Bank.
+Norges Bank may make exceptions from the requirement for a permit for systems that are of such limited extent that they are not assumed to be of significance to financial stability.
+@@ 10 § 2-4
+# Conditions for a licence
+An interbank system shall have an operator that is responsible for establishment and operation. The operator may be one of the participating banks, another company, a self-owned institution or an association.
+The general manager of the operator's enterprise shall fulfil necessary requirements as to good repute and experience. The same applies correspondingly to the board members.
+The agreement between the participants in an interbank system shall state which rights and obligations the participants shall have towards each other, and shall state the operator.
+Norges Bank may lay down further requirements for the activity, including capital requirements for and requirements for security towards the operator, settlement bank or central counterparty.
+@@ 11 § 2-5
+# Application for a licence
+The application for a licence shall provide information on:
+a. ownership and participation, and a plan for the organisation and operation of the system, including the division of tasks between banks and other institutions that participate in the system,
+b. the criteria laid down for joining and participating in the system. If participation in the system is conditional on membership or a capital contribution, information on this shall be given,
+c. measures to ensure technical operation, including contingency arrangements for interruptions of operation if the ordinary system does not function,
+d. measures to limit risks in the system resulting from failures of liquidity or solvency of participants in such systems,
+e. principles for the connection of systems for payment services and other transfer of money between customer accounts.
+An agreement as mentioned in § 2-4 third paragraph shall be enclosed with the application.
+@@ 12 § 2-6
+# Amending agreements and new agreements
+The operator shall notify Norges Bank before any change of significance is made as regards ownership, organisational and operational matters etc. as mentioned in §§ 2-4 to 2-5.
+A change may be implemented if Norges Bank has not made another decision within 2 months after the notification was received.
+Norges Bank may lay down further rules on changes covered by this section, including rules on exemption from the duty of notification.
+@@ 13 § 2-7
+# Access to participation in interbank systems
+Credit institutions that are entitled to carry on activity in Norway have the right to become members of interbank systems and to use these in accordance with established tariffs and general terms of business. This does not apply if a licence has been granted and the agreement for the interbank system lays down that special conditions shall apply to connection to or participation in the system.
+@@ 14 § 2-8
+# Suspension of participants
+The operator shall suspend a participant from the system if continued participation would be contrary to § 2-1. Before a decision on suspension is made, the matter shall as far as possible be submitted to Norges Bank.
+@@ 15 § 2-9
+# Supervision etc.
+Norges Bank may require the operator to give the information that Norges Bank considers necessary to ensure that the system is organised and operated in accordance with provisions laid down in or under this Act.
+If Norges Bank finds that the system is not organised or operated in accordance with provisions laid down in or under statute, Norges Bank may give the operator the orders that are necessary to remedy the situation.
+Norges Bank may require that a new operator be designated if the operator is no longer considered suited to be in charge of the activity.
+@@ 16 § 2-10
+# Revocation of a licence
+Norges Bank may revoke the permit under § 2-3 in whole or in part if:
+a. the operator has committed a gross or persistent breach of its obligations laid down in or under statute,
+b. there are otherwise irregularities on the part of the operator or other circumstances that give reason to fear that the system does not function as stated in § 2-1,
+c. the operator no longer carries on active operations connected with the activity subject to a licence.
+@@ 17 § 3-1
+# Purpose
+The purpose of the provisions of this chapter is to contribute to systems for payment services being organised and operated in such a way that the consideration of secure and efficient payment and of rational and coordinated performance of payment services is safeguarded.
+@@ 18 § 3-2
+# Duty of notification
+Notification of the establishment and operation of a system for payment services shall be given to the Financial Supervisory Authority without undue delay.
+The notification shall contain information on:
+a. the agreements between participating institutions on the transfer or withdrawal of means of payment,
+b. the agreements on the connection of points of sale,
+c. the agreements between systems for payment services,
+d. the use of payment cards, numeric codes or another form of independent user credentials that are to be used for payment.
+@@ 19 § 3-3
+# General system requirements
+Systems for payment services shall be organised and operated in accordance with the purpose in § 3-1. The Financial Supervisory Authority may issue further rules on the standardisation of agreements, terms, technical matters etc. for systems for payment services.
+If the Financial Supervisory Authority finds that a system is not organised or operated in accordance with provisions laid down in or under statute, the Financial Supervisory Authority may give the institution that operates the system the orders that are necessary to remedy the situation.
+@@ 20 § 4-1
+# Scope
+The provisions of this chapter apply to interbank systems with a permit under § 2-3, Norges Bank, and to securities settlement systems following specific approval by the Financial Supervisory Authority.
+The provisions of this chapter may, following specific approval, be made applicable to interbank systems and securities settlement systems that are established in another EEA state. Approval shall be given only if the rules of the system are considered appropriate. Approval of interbank systems is given by Norges Bank. Approval of securities settlement systems is given by the Financial Supervisory Authority.
+The provisions of this chapter apply only to systems with at least three participants, in addition to the operator, any settlement bank, any central counterparty and any clearing house, that have agreed that Norwegian legislation shall be applied to the system in accordance with § 4-3 and that have been notified to the EFTA Surveillance Authority in accordance with § 4-5.
+The provisions of §§ 4-2 first and third paragraphs and 4-4 also apply to Norwegian participants in interbank systems or securities settlement systems that have chosen the legislation of another EEA state for the system and that have been notified to the EFTA Surveillance Authority or the European Commission in accordance with Council Directive 98/26/EC on settlement finality in payment and securities settlement systems. The same applies to Norwegian participants in interbank systems or securities settlement systems that have chosen the legislation of a state outside the EEA for the system, that have notified the participation to Norges Bank or the Financial Supervisory Authority, and where the participation has been published on the website of Norges Bank or the Financial Supervisory Authority.
+@@ 21 § 4-2
+# Legal protection of agreements on clearing and settlement
+Agreements on clearing and settlement may be relied on in accordance with their content even if insolvency proceedings are opened against a participant in the system in question, in an interoperable system, or against a system operator of an interoperable system that is not itself a participant, when the transfer order was entered into the system before insolvency proceedings were opened.
+The time when a transfer order is to be regarded as entered into the system shall be agreed between the participants in the system. The same applies to the time when the right to revoke orders has lapsed. Norges Bank may for interbank systems lay down further rules on when transfer orders are to be regarded as entered into the system under the first paragraph. The Financial Supervisory Authority may lay down such rules for securities settlement systems.
+If a transfer order is entered into the system after insolvency proceedings have been opened under the first paragraph, and the transfer order is carried out in the course of the business day on which the insolvency proceedings are opened, the first paragraph applies correspondingly if the operator can prove that the operator neither had nor ought to have had knowledge that the insolvency proceedings had been opened at the time when the right to revoke the order lapsed. The system shall in its rules lay down what is meant by business day, which shall cover settlement both by day and by night and include all events in the course of the cycle of the system.
+The Ministry may in regulations lay down further provisions, including exceptions from the Creditors' Recovery Act, on the use of a participant's available funds to carry out settlement on the settlement day in connection with the opening of insolvency proceedings against the participant.
+@@ 22 § 4-3
+# Choice of law
+The participants may only choose the legislation of another state where at least one of the participants has its head office.
+The legislation of the state that the participants have chosen for the system under the first paragraph determines which rights and obligations an insolvent participant has as a participant in the system.
+@@ 23 § 4-4
+# Security
+Security provided to a central bank within the EEA, an operator, or a participant in an interbank system or securities settlement system may not be set aside under the Creditors' Recovery Act § 5-7. The same applies to security provided to a central bank in connection with participation in interbank systems or securities settlement systems that have chosen the legislation of a state outside the EEA for the system, and that have been notified and published in accordance with § 4-1 fourth paragraph.
+An operator's right to security provided to another operator in connection with an interoperable system shall not be affected by insolvency proceedings against the receiving operator. In insolvency proceedings the operator has the right to have its claim for the return of the security covered before other claims, with the exception of preferential claims against the estate. The right of priority is limited to the part of the security that exceeds the receiving operator's claim against the party concerned. The claim shall be covered without undue delay.
+If financial instruments as mentioned in the Securities Trading Act § 2-2 have been provided as security under the first paragraph, and the right to the financial instruments is registered in a register, an account or in a central securities depository in an EEA state, the legislation of that country shall determine the rights of the holder of the security. For security provided in connection with participation in interbank systems or securities settlement systems that have chosen the legislation of a state outside the EEA for the system, the system must have been notified and published in accordance with § 4-1 fourth paragraph.
+@@ 24 § 4-5
+# Duty of notification
+The operator of interbank systems as mentioned in § 4-1 shall notify Norges Bank of who is a participant in the system, and of changes with regard to the participants. The operator of a securities settlement system as mentioned in § 4-1 shall give corresponding notification to the Financial Supervisory Authority.
+Norges Bank shall notify the EFTA Surveillance Authority of systems and operators of the systems covered by this chapter, and give notification of the opening of insolvency proceedings against a participant in such a system.
+A participant in the system shall inform any third party that has a legitimate interest in the information of which systems the participant is a member of and of the main rules for the activity of the system.
+@@ 25 § 5-1
+# Scope
+The provisions of this chapter apply to the access of payment institutions to participate in payment systems in Norway. The provisions apply correspondingly to other providers of payment services as mentioned in the Financial Institutions Act § 2-3.
+Payment institution means an undertaking with a permit to carry on payment service activity under the rules in or under the Financial Institutions Act § 2-10.
+Payment services means activities as mentioned in the Financial Contracts Act § 1-5 first paragraph, with the exception of services for which an exception has been made under regulations laid down pursuant to the Financial Institutions Act § 2-3 fifth paragraph first sentence.
+@@ 26 § 5-2
+# Conditions for participation in payment systems etc.
+Conditions for participation in payment systems shall be objective, non-discriminatory and proportionate, so that the conditions do not hinder access and participation to a greater extent than is necessary to protect against particular forms of risk, such as settlement risk, operational risk and business risk, and to protect financial and operational stability.
+Payment systems shall not impose on providers of payment services, users of payment services or other payment systems:
+a. restrictive rules concerning effective participation in other payment systems,
+b. rules that discriminate between payment institutions and other providers of payment services as regards the rights, obligations and rights of priority of the participants, or
+c. restrictions on the basis of institutional status.
+@@ 27 § 5-3
+# Exceptions
+The rules in § 5-2 do not apply to
+a. payment systems covered by Council Directive 98/26/EC on settlement finality in payment and securities settlement systems,
+b. payment systems composed exclusively of providers of payment services within a financial group.
+A participant in a payment system covered by Council Directive 98/26/EC on settlement finality in payment and securities settlement systems that gives one payment service provider access to send transactions through the system shall on request give other payment service providers corresponding access in accordance with § 5-2. A participant in the notified system that refuses to give the payment service provider the opportunity to send payment orders through the system shall give the payment service provider reasons for the refusal.
+@@ 28 § 6-1
+# Access to the payment account services of credit institutions
+A credit institution shall give payment institutions access to its payment account services on objective, non-discriminatory and proportionate terms. Such access shall be given to the extent required for the payment institution to be able to offer payment services in an unhindered and efficient manner.
+If a credit institution refuses a payment institution access to the institution's payment account services under the first paragraph, the institution shall report this to the supervisory authorities and give reasons for the refusal.
+@@ 29 § 6-2
+# Regulations
+The Ministry may lay down further rules on:
+a. the participation of Norwegian financial institutions in foreign payment systems and securities settlement systems,
+b. clearing, settlement and transfer of means of payment to and from other countries,
+c. systems for payments that are not linked to customer accounts in banks and finance companies,
+d. If a dispute arises between payees and their providers of payment services about provisions of Regulation (EU) 2015/751, each of the parties may demand to have it considered by a competent body as laid down in regulations by the Ministry. In the regulations the Ministry may lay down further provisions on the activity of the body, including provisions that expenses for the activity of the body shall be apportioned among the undertakings or covered by the parties. As long as the dispute is under consideration by the body, none of the parties may bring the dispute before the courts. A case that has been considered on its merits by the body may be brought directly before the courts.
+e. supplementation and delimitation of the provisions of this Act.
+@@ 30 § 6-3
+# Duty of confidentiality
+Employees and elected officers of an institution covered by this Act have a duty of confidentiality with regard to information they receive about the business or private affairs of others, unless otherwise provided by statute. The same applies correspondingly to others who carry out assignments for the institution.
+The duty of confidentiality does not prevent the board or someone authorised by the board from giving other financial institutions information that has been received in the capacity of operator.
+@@ 31 § 6-4
+# Penal provisions and coercive fine
+Employees or elected officers of institutions covered by this Act who intentionally or negligently contravene the Act or provisions or orders issued pursuant to the Act shall be punished by fines or, in particularly aggravating circumstances, by imprisonment for up to 1 year, if the matter does not fall under a stricter penal provision.
+The limitation period for the right to institute criminal proceedings is 5 years.
+If orders under the Act are not complied with, the Ministry may decide that the persons or the institution that are to comply with the order shall pay a daily running fine until the situation has been remedied. An order to pay a fine is a basis for enforcement by execution.
+@@ 32 § 6-5
+# Application of the Act to Svalbard
+The King issues regulations on the application of this Act to the Norwegian Economic Zone and to Svalbard, Jan Mayen and the dependencies, and may lay down special rules having regard to the conditions there.
+@@ 33 § 7-1
+# Commencement and transitional provisions
+The Act enters into force from the time the King decides. The individual provisions may be brought into force at different times.
+The Ministry may lay down further transitional provisions.

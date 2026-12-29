@@ -1,0 +1,241 @@
+@@ 0 § kapI
+# I
+The following amendments are made to the Act of 29 June 2007 no. 75 on securities trading:
+§ 8-1 first paragraph shall read:
+(1) EEA Agreement Annex IX Regulation (EU) No 600/2014 (on markets in financial instruments (the Markets in Financial Instruments Regulation)) as amended by Regulation (EU) No 1033/2016, Regulation (EU) 2019/2033 and Regulation (EU) 2022/858 applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+§ 9-4 first paragraph no. 4 shall read:
+4. §§ 9-39 to 9-57,
+§ 9-16 first paragraph no. 10 is repealed.
+§ 9-16 fourth paragraph is repealed.
+The current fifth paragraph becomes the fourth paragraph.
+§ 9-36 fourth paragraph shall read:
+(4) The requirement for a permit under the first paragraph does not apply if the Financial Supervisory Authority has made a decision on equivalence pursuant to the eighth paragraph and the undertaking has a permit under Articles 46 to 49 of the Markets in Financial Instruments Regulation. Nor does the requirement for a permit under the first paragraph apply if services are provided directly from a place of business outside the EEA exclusively on the client's own initiative. Such an initiative from a client does not give a right to market new categories of investment products or investment services to the client concerned without a permit. If the third-country undertaking approaches clients or potential clients in Norway, including through an entity acting on its behalf, through an entity that has close links to the undertaking, or a person acting on behalf of such an entity, the service shall not be regarded as provided exclusively on the client's own initiative, subject to intra-group relationships.
+§ 9-36 new sixth paragraph shall read:
+(6) A branch of a third-country undertaking shall report annually on the following to the Financial Supervisory Authority:
+1. the scale and scope of the services provided, and the activities carried on, by the branch in this country,
+2. for third-country undertakings that carry on activities as mentioned in § 2-1 first paragraph no. 3, their monthly minimum, average and maximum exposure to counterparties in the EEA,
+3. for third-country undertakings that provide services as mentioned in § 2-1 first paragraph no. 6, the total value of financial instruments originating from counterparties in the EEA that have been underwritten, or that have been placed on a firm commitment basis, in the last twelve months,
+4. the turnover and the total value of assets relating to services provided, and activities carried on, in this country,
+5. a detailed description of the investor protection arrangements available to the branch's clients, including the clients' rights under the compensation scheme as mentioned in the second paragraph no. 7,
+6. the risk management policy and arrangements applied by the branch in the provision of services and activities in this country,
+7. the governance arrangements, including persons with key functions in the branch's activities,
+8. other information that the Financial Supervisory Authority finds necessary to enable comprehensive monitoring of the branch's activities.
+The current sixth and seventh paragraphs become the seventh and new eighth paragraphs.
+§§ 9-39 to 9-49 are repealed.
+In chapter 9, division VIII shall read:
+VIII Capital etc.
+§ 9-39. The Investment Firms Regulation
+(1) EEA Agreement Annex IX no. 19c Regulation (EU) 2019/2033 (on the prudential requirements of investment firms (the Investment Firms Regulation)) applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) When an Act or regulations refer to the Investment Firms Regulation, this means the Regulation as implemented in the first paragraph.
+(3) Investment firms as mentioned in the Investment Firms Regulation Article 1 no. 2 and 5 shall follow the rules in the Financial Institutions Act chapters 13 to 15, 17, 18 and 22 with regulations, as these apply to credit undertakings. The rules in §§ 9-42 to 9-57 do not apply to such investment firms.
+(4) The Ministry may issue supplementary regulations to this provision and may in regulations make amendments to, including lay down exceptions from, the provisions implemented in the first paragraph for the fulfilment of Norway's obligations under the EEA Agreement.
+§ 9-40. Supervisory regime for large investment firms
+(1) The Financial Supervisory Authority may decide that investment firms which have a permit to provide investment services or carry on investment activities as mentioned in § 2-1 first paragraph no. 3 and 6, and which have total assets of an amount in Norwegian kroner at least equivalent to 5 billion euros, calculated as an average over the last twelve months, shall be subject to Regulation (EU) No 575/2013, as implemented in regulations issued pursuant to the Financial Institutions Act § 1-8, provided that one of the following conditions is met:
+1. the investment firm carries on its activities on such a scale that its failure or payment difficulties may lead to systemic risk,
+2. the investment firm is a clearing member as defined in the Investment Firms Regulation Article 4 no. 1 point 3,
+3. the Financial Supervisory Authority considers it justified and proportionate in light of the size, nature, scale and complexity of the investment firm's activities, taking into account:
+a. the importance of the investment firm for the economy of the EEA or of Norway,
+b. the scale of the investment firm's cross-border activities, or
+c. the extent to which the investment firm is interconnected with the financial system.
+(2) Revocation of a decision under the first paragraph shall be communicated to the investment firm without delay.
+(3) A decision under the first paragraph lapses when the investment firm no longer meets the threshold amount, calculated over a continuous period of twelve months.
+(4) This provision does not apply to commodity and emission allowance dealers, collective investment undertakings or insurance undertakings.
+(5) The Ministry may issue supplementary regulations to this provision.
+§ 9-41. Initial capital
+(1) Investment firms with a permit to provide investment services or carry on investment activities as mentioned in § 2-1 first paragraph no. 3 and 6 shall have an initial capital of an amount in Norwegian kroner at least equivalent to 750,000 euros.
+(2) Investment firms with a permit to provide investment services or carry on investment activities as mentioned in § 2-1 paragraph no. 1, 2, 4, 5 and 7 and which do not have a permit to handle clients' financial instruments or financial assets shall have an initial capital of an amount in Norwegian kroner at least equivalent to 75,000 euros.
+(3) Investment firms with a permit to provide investment services or carry on investment activities as mentioned in § 2-1 first paragraph no. 9 and which deal on own account or have a permit to do so shall have an initial capital of an amount in Norwegian kroner at least equivalent to 750,000 euros.
+(4) Investment firms not covered by the first, second or third paragraph shall have an initial capital of an amount in Norwegian kroner at least equivalent to 150,000 euros.
+(5) The initial capital shall be composed in accordance with the Investment Firms Regulation Article 9.
+§ 9-42. Assessment of total capital and liquidity needs
+(1) An investment firm that does not meet the conditions in the Investment Firms Regulation Article 12 no. 1 shall have sound, effective and comprehensive routines, strategies and procedures for assessing and maintaining on an ongoing basis the amount, type and distribution of internal capital and liquid assets that it considers adequate to cover the nature and extent of the risks which the investment firm may pose to others, and to which it is or may itself be exposed.
+(2) The routines, procedures and strategies under the first paragraph shall be appropriate and proportionate to the nature, scale and complexity of the investment firm's activities and shall be subject to regular internal review.
+(3) The Financial Supervisory Authority may, to the extent considered appropriate, request that the requirements in the first and second paragraphs be applied by an investment firm that meets the conditions in the Investment Firms Regulation Article 12 no. 1.
+§ 9-43. Scope of application of §§ 9-44 to 9-51
+(1) §§ 9-44 to 9-51, except § 9-47 first paragraph no. 1, 3 and 4, do not apply to investment firms that meet the conditions in the Investment Firms Regulation Article 12 no. 1.
+(2) If an investment firm meets the conditions in the Investment Firms Regulation Article 12 no. 1 after first not having done so, the first paragraph applies when the investment firm has met the conditions for six consecutive months and the investment firm has notified the Financial Supervisory Authority of this.
+(3) If an investment firm finds that it no longer meets the conditions in the Investment Firms Regulation Article 12 no. 1, it shall notify the Financial Supervisory Authority of this and apply §§ 9-44 to 9-51 within 12 months from that time. The requirements in § 9-49 shall in any event be applied to remuneration awarded in the financial year following the financial year in which the investment firm found that it no longer meets the said conditions.
+(4) In the case of consolidated supervision under the Investment Firms Regulation Article 7, the requirements in §§ 9-44 to 9-51 apply to the investment firm on an individual and consolidated basis. This nevertheless does not apply to subsidiaries established in a third country if the parent undertaking in the EEA demonstrates that the application of the requirements in §§ 9-44 to 9-51 is not permitted under the legislation of that third country.
+(5) Where the group capital test in the Investment Firms Regulation Article 8 is applied, the requirements in §§ 9-44 to 9-51 apply to the investment firm on an individual basis.
+§ 9-44. Corporate governance
+(1) An investment firm shall have robust governance arrangements, including:
+1. a clear organisational structure with well-defined, transparent and consistent lines of responsibility,
+2. effective procedures for identifying, managing, monitoring and reporting the risks to which the investment firm is or may be exposed, or the risks that it poses or may pose to others,
+3. adequate internal control arrangements, including sound administrative and accounting routines,
+4. a gender-neutral remuneration scheme and practice that is consistent with and promotes sound and effective risk management.
+(2) When the arrangements in the first paragraph are established, account shall be taken of the provisions in §§ 9-46 to 9-50.
+(3) The arrangements in the first paragraph shall be appropriate and proportionate to the nature, scale and complexity of the risks inherent in the investment firm's business model and activities.
+§ 9-45. Country-by-country reporting
+(1) An investment firm that is established in another country through a branch or through a subsidiary that is a financial institution as defined in Regulation (EU) No 575/2013 Article 4 no. 1 point 26 shall for each country publish the following annually:
+1. the names, areas of activity and geographical location of subsidiaries and branches,
+2. turnover,
+3. number of full-time equivalents,
+4. profit or loss before tax,
+5. tax,
+6. public grants/subsidies received.
+(2) The information shall be audited in accordance with the Act of 20 November 2020 no. 128 on auditing and auditors. The information shall, if possible, be published as an annex to the investment firm's annual accounts or, where relevant, the investment firm's consolidated annual accounts.
+§ 9-46. The role of the board in risk management
+(1) The board of an investment firm shall approve and regularly assess strategies and guidelines for the investment firm's risk appetite and for managing, monitoring and controlling risks to which the investment firm is or may be exposed, in light of macroeconomic conditions and the investment firm's activities.
+(2) The board shall set aside sufficient time to ensure a thorough assessment of the matters covered by the first paragraph, and shall allocate sufficient resources to the management of all material risks to which the investment firm is exposed.
+(3) The investment firm shall establish reporting lines to the board for every material risk and for every risk management arrangement that is laid down or amended.
+(4) An investment firm that has on-balance-sheet and off-balance-sheet assets of an amount in Norwegian kroner at least equivalent to 100 million euros, calculated as an average over a four-year period immediately preceding the current financial year, shall have a risk committee.
+(5) The risk committee under the fourth paragraph shall be composed of board members who are not part of the actual management of the investment firm. The members of the risk committee shall have sufficient knowledge, qualifications and experience to fully understand, manage and monitor the investment firm's risk strategy and risk appetite. The risk committee shall advise the board on the investment firm's overall current and future risk appetite and risk strategy and assist the board in monitoring the senior management's implementation of the strategy. The board shall retain the ultimate responsibility for the investment firm's risk strategies and arrangements.
+(6) The board, and the risk committee if one has been established, shall ensure that it has access to information on risk to which the investment firm is or may be exposed.
+§ 9-47. Risk management
+(1) An investment firm shall have robust strategies, guidelines, procedures and systems for identifying, measuring, managing and monitoring the following:
+1. material sources and effects of risk to clients and any material impact on own funds,
+2. material sources and effects of risk to markets and any material impact on own funds,
+3. material sources and effects of risk to the investment firm, in particular those that may deplete the investment firm's available own funds,
+4. liquidity risk over relevant time horizons, including intraday, to ensure that the investment firm maintains an adequate level of liquid resources, including for handling material sources of risk as mentioned in no. 1 to 3.
+(2) The strategies, guidelines, procedures and systems in the first paragraph shall be proportionate to the investment firm's complexity, risk profile and scale of activity and the risk tolerance set by the board, and shall reflect the investment firm's importance in each EEA State in which the investment firm carries on activities.
+(3) The investment firm shall assess the need for liability insurance.
+(4) Material sources of risk to the investment firm include, among other things, material changes in the book value of assets, including claims against tied agents, insolvency of clients or counterparties, positions in financial instruments, foreign currency, foreign goods and obligations under defined benefit pension schemes.
+(5) An investment firm that must wind up or cease its activities shall, by taking into account the viability and sustainability of its business model and strategy, give due consideration to requirements and necessary resources that are realistic with regard to time frame and the maintenance of own funds and liquid assets, throughout the entire process of exiting the market.
+(6) The Ministry may issue supplementary regulations to this provision.
+§ 9-48. Remuneration schemes
+(1) An investment firm's remuneration scheme shall, for employees with duties of material importance to the risk profile of the investment firm or the assets it manages, including senior employees, employees with control functions and employees with remuneration corresponding to that of senior employees, meet the following requirements:
+1. the remuneration scheme shall be clearly documented, be appropriate and be proportionate to the size and internal organisation of the investment firm and the nature, scale and complexity of its activities,
+2. the remuneration scheme shall be consistent with the investment firm's business strategy and objectives and take into account long-term effects of investment decisions taken,
+3. the remuneration scheme shall contain measures to avoid conflicts of interest, encourage responsible business conduct and promote risk awareness and prudent risk-taking,
+4. the board of the investment firm shall adopt and regularly review the remuneration scheme and shall have the ultimate responsibility for monitoring its implementation,
+5. the implementation of the remuneration scheme shall at least annually be subject to a central and independent internal review by a control function,
+6. employees with control responsibilities shall be independent of the business areas they control and have the necessary authority and shall be remunerated in accordance with the achievement of objectives linked to their functions, regardless of the results of the business areas they control,
+7. the remuneration of the senior management in the risk management and control functions shall be subject to direct supervision by the remuneration committee, or by the board if a remuneration committee has not been established,
+8. the remuneration scheme shall distinguish clearly between the criteria for setting fixed and variable remuneration respectively,
+9. there shall be an appropriate ratio between fixed and variable remuneration, and the fixed part of the remuneration shall be sufficiently high for the investment firm to be able to refrain from paying the variable part of the remuneration.
+(2) The Ministry may in regulations lay down supplementary provisions on which employees shall be considered to have duties of material importance to the risk profile of the investment firm or the assets it manages, and may otherwise issue supplementary regulations to this provision.
+§ 9-49. Variable remuneration
+(1) Variable remuneration awarded and paid by an investment firm to employees with duties of material importance to the risk profile of the investment firm or the assets it manages shall meet the requirements in this provision in a manner that is appropriate to the size and internal organisation of the investment firm and the nature, scale and complexity of its activities.
+(2) Variable remuneration that is awarded and paid shall meet the following requirements:
+1. performance-related variable remuneration shall be based on a combination of an assessment of the person concerned, the business unit concerned and the investment firm as a whole,
+2. in the assessment of the employee's performance, account shall be taken of both financial and non-financial criteria,
+3. the assessment of the results under no. 1 shall be based on a multi-year period that takes into account the investment firm's business cycle and business risks,
+4. the variable remuneration shall not impair the investment firm's ability to ensure a sound capital base,
+5. guaranteed variable remuneration may be used only for new hires, limited to the first year, and only where the investment firm has a solid capital base,
+6. severance pay on the termination of employment shall be adapted to the results achieved over time, and designed so that a lack of results is not rewarded,
+7. remuneration agreements concerning compensation or buyout from an employment contract in previous employment shall be adapted to the long-term interests of the investment firm,
+8. when results are measured, account shall be taken of all types of current and future risks and costs relating to the need for capital and liquidity under the Investment Firms Regulation,
+9. the award of variable remuneration components in the investment firm shall take into account all types of current and future risks.
+(3) At least half of annual variable remuneration shall be given in the form of shares or other equity instruments issued by the investment firm or another undertaking in the group to which it belongs, or in the form of contingent capital that reflects the development in value of the investment firm.
+(4) Payment of at least 40 per cent of the variable remuneration shall be deferred over a period of at least three years. If the variable remuneration constitutes a very large amount in light of, among other things, the investment firm's activities and the pay level in the investment firm, payment of at least 60 per cent of the variable remuneration shall be deferred over a period of at least three years. The period shall take into account the investment firm's underlying business cycle, the nature and risk of its activities and the duties of the employee in question.
+(5) Up to 100 per cent of variable remuneration shall be reduced if the development of results in the investment firm or subsequent results so indicate. The investment firm shall lay down specific criteria for deduction and repayment which shall in particular take into account situations where the employee has participated in or been responsible for conduct that has resulted in significant losses for the investment firm, and situations where the employee is no longer considered fit and proper.
+(6) If an employee leaves the investment firm before retirement age, the investment firm shall withhold discretionary pension benefits in the form of instruments mentioned in the third paragraph for a period of five years. When an employee reaches retirement age and retires, the discretionary pension benefits shall be paid in the form of instruments mentioned in the third paragraph, after a period of five years.
+(7) Persons as mentioned in the first paragraph shall not have agreements or insurance that protect against the loss of variable remuneration. The investment firm must also ensure that variable remuneration is not paid through financial arrangements or methods that entail a circumvention of the remuneration rules or the Investment Firms Regulation.
+(8) An investment firm that receives government support measures under the Financial Institutions Act § 20-28 shall not pay variable remuneration to members of the investment firm's management. Variable remuneration to other employees shall be limited to a proportion of net income if variable remuneration would be incompatible with the maintenance of a sound capital base and the investment firm's timely exit from such government support measures.
+(9) The third, fourth and sixth paragraphs do not apply to an investment firm if the value of on-balance-sheet and off-balance-sheet assets is on average below an amount in Norwegian kroner at least equivalent to 100 million euros, calculated as an average over the last four financial years preceding the current financial year. Nor do the third, fourth and sixth paragraphs apply to an employee with an annual variable remuneration of less than an amount in Norwegian kroner at least equivalent to 50,000 euros, and which does not constitute more than one quarter of the employee's total annual remuneration.
+(10) The Ministry may issue supplementary regulations to this provision.
+§ 9-50. Remuneration committee
+(1) An investment firm that has on-balance-sheet and off-balance-sheet assets of an amount in Norwegian kroner at least equivalent to 100 million euros, calculated as an average over a four-year period immediately preceding the current financial year, shall have a remuneration committee. If the investment firm is part of a group, the remuneration committee may be established at group level.
+(2) The remuneration committee shall have a balanced gender composition and shall consist of all or part of the board and at least one representative of the employees.
+(3) The remuneration committee shall exercise a competent and independent judgement of remuneration schemes and practices and the incentives for managing risk, capital and liquidity. The remuneration committee shall prepare all matters concerning the remuneration scheme that are to be decided by the board.
+§ 9-51. Reporting of particularly high remuneration
+Investment firms shall notify the Financial Supervisory Authority of the number of employees who receive annual remuneration of an amount in Norwegian kroner at least equivalent to 1 million euros, divided into pay bands with intervals of 1 million euros and with information for each individual employee on area of responsibility, business area and the main elements of salary, bonus, long-term awards and pension contributions.
+§ 9-52. Supervisory follow-up
+(1) The Financial Supervisory Authority shall see to it that investment firms have appropriate and clear guidelines and routines, in accordance with statute and provisions issued pursuant to statute, for the assessment, management and control of risk and capital needs.
+(2) When determining the frequency and intensity of the supervisory follow-up, the Financial Supervisory Authority shall take into account the size, nature, scale and complexity of the investment firm's activities and the investment firm's importance for the financial system.
+(3) The Financial Supervisory Authority shall at least every three years review the investment firms' use of internal models for the calculation of capital requirements. If the internal models are not accurate or the requirements for the use of internal models are not met, the Financial Supervisory Authority may order measures or withdraw the permit to use internal models.
+(4) The Ministry may issue supplementary regulations to this provision.
+§ 9-53. Rectification and orders
+Investment firms that do not meet the requirements under §§ 9-39 to 9-51 or regulations issued pursuant to these provisions shall immediately implement necessary measures to rectify this. In the event of non-compliance with the requirements, or in connection with supervisory follow-up under § 9-52, the Financial Supervisory Authority may order the undertaking:
+1. to meet a higher capital requirement than that which follows from the Investment Firms Regulation Article 11 in accordance with § 9-54, or adjustments to requirements for own funds and liquid assets in the event of material changes in the investment firm's activities,
+2. to change arrangements, processes, mechanisms and strategies in order to comply with the requirements in §§ 9-42 and 9-44,
+3. to present a plan for restoring compliance, which shall be presented within twelve months at the latest. The Financial Supervisory Authority may set a time limit for the implementation of the plan and issue orders on improvements relating to scope and time limit,
+4. to apply a specific provisioning policy or treat assets in a particular way in connection with the requirements for own funds,
+5. to change or restrict its activities,
+6. to reduce the risk in the undertaking's activities, products and systems, including outsourced activities,
+7. to limit variable remuneration to a percentage of the undertaking's net profit in order to safeguard the capital base of the undertaking,
+8. to use the net profit to strengthen own funds,
+9. not to pay dividends and interest on Tier 1 capital,
+10. to meet additional and more frequent reporting requirements, including on capital and liquidity positions,
+11. to meet specific liquidity requirements in accordance with § 9-55,
+12. to meet additional disclosure requirements.
+§ 9-54. Additional capital requirements
+(1) Additional capital requirements under § 9-53 no. 1 shall be imposed if at least one of the following conditions is met:
+1. the investment firm is exposed to material risks or elements of risk or poses a material risk to others, and these risks are not adequately covered by the requirements for own funds,
+2. the investment firm does not meet the requirements in §§ 9-42 and 9-44, and it is not probable that other supervisory measures will be sufficient to improve the arrangements, processes, mechanisms and strategies within an appropriate time frame,
+3. adjustments to a prudent valuation of the trading book are not sufficient for the investment firm to be able to sell or hedge its positions within a short period without suffering material losses under normal market conditions,
+4. the supervision of the use of internal models shows that non-compliance with the requirements for the use of internal models will probably lead to an inadequate level of capital,
+5. the investment firm has repeatedly failed to increase own funds on the basis of recommendations from the Financial Supervisory Authority.
+(2) Of additional capital requirements imposed under § 9-53 no. 1, at least three quarters shall be met with Tier 1 capital, and at least three quarters of the Tier 1 capital shall be met with Common Equity Tier 1 capital.
+(3) The Ministry may issue supplementary regulations to this provision.
+§ 9-55. Specific liquidity requirements
+(1) Specific liquidity requirements under § 9-53 no. 11 shall be imposed on investment firms that are subject to liquidity requirements under the Investment Firms Regulation Article 43 no. 1, if at least one of the following conditions is met:
+1. the investment firm is exposed to liquidity risk or elements of liquidity risk that are material and not adequately covered by the liquidity requirements in the Investment Firms Regulation Part Five,
+2. the investment firm does not meet the requirements in §§ 9-42 and 9-44, and it is not probable that other supervisory measures will be sufficient to improve the arrangements, processes, mechanisms and strategies within an appropriate time frame.
+(2) The Ministry may issue supplementary regulations to this provision.
+§ 9-56. Disclosure requirements
+(1) The Financial Supervisory Authority may order investment firms as mentioned in the Investment Firms Regulation Article 46 no. 1 and 2 to publish the information mentioned in these provisions more than once a year and may set time limits for such publication. The Financial Supervisory Authority may also issue orders to use particular media and locations, including the investment firm's website, for publications other than the annual accounts.
+(2) The Financial Supervisory Authority may order the parent undertaking in an investment firm group to publish on an annual basis a description of the legal, governance and organisational structure of the group.
+§ 9-57. Investment firms with a parent undertaking in a third country
+When two or more investment firms have a parent undertaking in a third country and the Financial Supervisory Authority would have been the group supervisory authority if the parent undertaking had been established in the EEA, the Financial Supervisory Authority may require that an intermediate holding company be established in an EEA State.
+§ 11-24 first paragraph new second sentence shall read:
+The application of minimum tick sizes shall not prevent the regulated market from matching orders that are large in scale at the midpoint between the current bid and offer prices.
+§ 17-1 first paragraph new letter n shall read:
+n. Regulation (EU) 2022/2554
+§ 20-1 second paragraph shall read:
+(2) The Financial Supervisory Authority may require the information from the investment firms as mentioned in the first paragraph that is considered necessary for reasons of financial stability or in order to check that the rules that apply to the activities in this country are complied with.
+§ 20-2 second paragraph shall read:
+(2) The first paragraph does not prevent the Financial Supervisory Authority from being able to carry out the on-site inspection considered necessary for reasons of financial stability or in order to check that the rules that apply to the activities of the branch or the tied agent in this country are complied with.
+§ 21-5 first paragraph shall read:
+(1) The Financial Supervisory Authority may impose an administrative fine for contravention of provisions in chapter 8, chapter 9 divisions I to VII and chapters 10 to 15, duties that follow from individual decisions made pursuant to any of these provisions, and regulations issued to supplement these provisions.
+New § 21-5 a shall read:
+§ 21-5 a. Contravention of rules on the capital and corporate governance of investment firms
+(1) The Financial Supervisory Authority may impose an administrative fine for contravention of § 9-44, the Investment Firms Regulation Article 9 no. 1 as regards Regulation (EU) No 575/2013 Article 28, 52 or 63 on payments to holders of instruments included in the investment firm's own funds, the Investment Firms Regulation Article 37 on concentration risk, the Investment Firms Regulation Article 43 on liquidity requirements in the event of repeated or persistent breaches, the Investment Firms Regulation Part Six on disclosure of information, the Investment Firms Regulation Article 54 no. 1 letters b and e on reporting of capital requirements and concentration risk and regulations issued to supplement these provisions.
+(2) For undertakings, an administrative fine may be set of up to 50 million kroner or up to 10 per cent of the total annual turnover according to the last approved annual accounts.
+(3) The administrative fine for undertakings may be set at up to twice the profit gained or loss avoided as a result of the contravention, if this gives a higher fine than the assessment under the second paragraph.
+(4) For natural persons, an administrative fine may be set of up to 50 million kroner.
+(5) The Ministry may issue supplementary regulations to this provision.
+§ 21-14 new no. 9 shall read:
+9. any consequences of the contravention for financial stability,
+The current no. 9 becomes new no. 10.
+@@ 1 § kapII
+# II
+The following amendments are made to the Act of 20 June 2014 no. 28 on the management of alternative investment funds:
+§ 2-7 first paragraph letter b shall read:
+b. so that the own funds shall at all times at least correspond to one quarter of the undertaking's fixed overheads in the preceding year, calculated in accordance with Regulation (EU) 2019/2033 Article 13.
+§ 5-2 first paragraph letter b shall read:
+b. investment firms established in an EEA State, with a permit to provide an ancillary service as mentioned in the Securities Trading Act § 2-6 first paragraph no. 1 and which have own funds that at least constitute an amount in Norwegian kroner equivalent to 750,000 euros, or
+@@ 2 § kapIII
+# III
+The following amendments are made to the Act of 10 April 2015 no. 17 on financial institutions and financial groups:
+§ 1-5 fourth paragraph shall read:
+(4) Banks, credit undertakings and undertakings as mentioned in Article 4 no. 1 (1) letter b of Regulation (EU) No 575/2013, as implemented in regulations issued pursuant to § 1-8, are regarded as credit institutions.
+§ 1-8 shall read:
+§ 1-8. Regulations on prudential and capital requirements for credit institutions
+The Ministry may in regulations lay down further rules that implement EEA rules on prudential and capital requirements for credit institutions.
+New § 2-8 a shall read:
+§ 2-8 a. Licence as an undertaking as mentioned in Regulation (EU) No 575/2013 Article 4 no. 1 (1) letter b
+(1) Investment firms that have a permit to provide investment services and carry on investment activities as mentioned in the Securities Trading Act § 2-1 first paragraph no. 3 and 6, and that exceed one of the threshold amounts in the second paragraph letter a or b, must have a permit to carry on activities as a credit institution.
+(2) The investment firm shall apply for a permit under the first paragraph at the latest on the date on which one of the following threshold amounts is exceeded, calculated over a continuous period of twelve months:
+a. the average of total monthly assets constitutes an amount in Norwegian kroner at least equivalent to 30 billion euros,
+b. the undertaking is part of a group with other undertakings that have a permit to provide investment services and carry on investment activities as mentioned in the Securities Trading Act § 2-1 first paragraph no. 3 and 6, the undertakings each have total assets that constitute an amount in Norwegian kroner equivalent to less than 30 million euros, and the total value of the consolidated assets of all the undertakings constitutes an amount in Norwegian kroner at least equivalent to 30 million euros.
+(3) The undertaking may continue to provide investment services and carry on investment activities as mentioned in the Securities Trading Act § 2-1 first paragraph no. 3 and 6 pending the permit to carry on activities as a credit institution.
+(4) The provisions on credit undertakings in statute and regulations issued pursuant to statute apply to undertakings as mentioned in this section.
+(5) The Ministry may in regulations lay down further rules on the processing of licences for undertakings as mentioned in this section and on the calculation of the threshold amounts.
+§ 3-7 first paragraph letter f and new letter g shall read:
+f. the undertaking would constitute a threat to the stability of the payment system or confidence in it, if it continued its payment service activities,
+g. the undertaking carries on only activities as mentioned in § 2-8 a and has for five consecutive years had average total assets below the threshold amounts as mentioned in that section.
+§ 10-6 first paragraph second sentence is repealed.
+§ 20-1 first paragraph letter a shall read:
+a. banks and credit undertakings, as well as investment firms covered by the minimum requirement for initial capital in the Securities Trading Act § 9-41 first paragraph,
+§ 20-1 new fourth paragraph shall read:
+(4) The Ministry may in regulations lay down supplementary rules on requirements for own funds on an individual basis and additional requirements for own funds for investment firms.
+@@ 3 § kapIV
+# IV
+The following amendment is made to the Act of 17 June 2016 no. 30 on EEA financial supervision:
+§ 1 shall read:
+§ 1. EEA rules on the European Banking Authority
+EEA Agreement Annex IX no. 31g (Regulation (EU) No 1093/2010) establishing a European Supervisory Authority (European Banking Authority) as amended by Regulation (EU) No 1022/2013 and Regulation (EU) 2019/2033 applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 4 § kapV
+# V
+1. The Act applies from the time the King decides. The King may bring the individual provisions into force at different times.
+2. The Ministry may issue transitional provisions.
+@@ 5 § kapI
+# I
+The following amendments are made to the Act of 1 June 2018 no. 24 on national security:
+§ 8-9 fourth paragraph shall read:
+The King may issue regulations on authorisation, requirements for self-disclosure on authorisation, the duties of the person responsible for authorisation and the duty of the enterprise to keep the security authority informed of which persons are authorised.
+§ 8-11 shall read:
+§ 8-11. Duty to provide information and to notify of matters that may affect suitability in terms of security
+A person who is to be authorised shall inform the person responsible for authorisation of matters that may be of importance to whether the person is suitable in terms of security.
+A person who has been given security clearance or authorised shall immediately notify the person responsible for authorisation of matters that may be of importance to whether the person is suitable in terms of security.

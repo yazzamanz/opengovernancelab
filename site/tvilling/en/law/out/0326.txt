@@ -1,0 +1,65 @@
+@@ 0 heading
+Chapter I. The authority of the King when the Storting is prevented by war from carrying out its activity.
+@@ 1 heading
+Chapter II. Special powers for the King.
+@@ 2 heading
+Chapter III. The relationship between military and civil authority in a theatre of war.
+@@ 3 heading
+Chapter IV. Special rules on the hearing of criminal cases.
+@@ 4 heading
+Chapter V. Compulsory surrender to the public authorities.
+@@ 5 heading
+Chapter VI. Miscellaneous provisions.
+@@ 6 § 1
+If the Storting is prevented by war from carrying out its activity, it rests with the King to make all the decisions that are required to safeguard the interests of the realm during the war and to prepare the transition to peaceful conditions.
+@@ 7 § 2
+Provisions of a legislative nature issued by the King pursuant to § 1 shall be communicated to the Storting as soon as possible.
+If the provisions have not previously been repealed by the Storting or the King, they lapse at the latest upon the dissolution of the first ordinary Storting that assembles after the provisions have been issued.
+@@ 8 § 3
+When the realm is at war or war threatens or the independence or security of the realm is in danger, and because of these circumstances there is danger in delay, the King may issue provisions of a legislative nature to safeguard the security of the realm, public order, public health and the supplies of the country, to promote and safeguard military measures and measures for the protection of the civilian population and property, and to utilise the resources of the country for the promotion of these purposes. This includes that provisions may be issued on the conscription of labour for military and civil purposes. If necessary, the provisions may depart from the law in force.
+Provisions issued by the King pursuant to this section shall be communicated to the Storting as soon as possible. If the Storting is not assembled when the provisions are issued, it shall be convened immediately. The provisions may be repealed by the King or the Storting.
+If the provisions have not been repealed within 30 days after they were communicated to the Storting, they shall be presented as a bill as soon as possible.
+@@ 9 § 4
+Provisions issued under § 3 are promulgated in the manner found suitable. They enter into force at once unless they themselves provide otherwise.
+If the provisions have not previously been repealed, they lapse upon the dissolution of the first ordinary Storting that assembles after the provisions have been issued.
+@@ 10 § 5
+When circumstances are as mentioned in § 3 and an area is cut off from communication with the Government or it is found necessary for other reasons, the King may give the county governor and other local administrative bodies – including military authorities – power to issue such provisions as are mentioned in § 3. Power may on the same conditions be given to exercise administrative authority that otherwise rests with the King, a ministry or another central administrative body, where it concerns purposes as mentioned in § 3. Power under this paragraph may be given without regard to the administrative division in force.
+If it is absolutely necessary in order to safeguard interests of importance to society, the county governor may exercise such authority as is mentioned in the preceding paragraph, even if power from the King has not yet been given.
+Provisions of a legislative nature made under the first or second paragraph shall be communicated to the King as soon as possible. If they have not previously been repealed, they lapse 1 month after the communication has been received.
+@@ 11 § 6
+In the theatre of war the military authorities may take over the supreme command of the police and may in that case, if necessary, temporarily relieve the senior officials and other officers of the police of their duties. The King may decide that all police, individual police forces or the police in certain districts shall be incorporated into the military forces. To the extent considered necessary to promote and safeguard military measures, the military authorities may also take over the direction of other branches of the civil administration. Civil servants and holders of public office in the state and municipalities shall give the military authorities the assistance that is demanded.
+The King issues further rules on which areas shall be regarded as a theatre of war.
+@@ 12 § 7
+When the realm is at war or war threatens or the independence or security of the realm is in danger, the King may, to the extent that special circumstances make it necessary, decide that the rules in §§ 8-13 or some of them shall apply. Such a decision may be given effect for the whole realm or for particular parts of it.
+@@ 13 § 8
+Arrest under chapter 14 of the Criminal Procedure Act may be made without regard to the severity of the penalty for the act to which the suspicion relates.
+The arrested person shall be brought before a judge or the prosecuting authority as soon as possible, but it is not necessary to observe the time limit under § 183 first paragraph first sentence of the Criminal Procedure Act. The time limit under § 183 first paragraph second sentence shall be 3 days.
+@@ 14 § 9
+If there is danger in delay, the question of indictment need not in any case be submitted to the Director of Public Prosecutions.
+On the same conditions a chief of police may exercise the prosecuting authority that belongs to the public prosecutor, and a junior police prosecutor the prosecuting authority that belongs to the chief of police.
+@@ 15 § 10
+Cases that fall under the jurisdiction of a court of appeal may instead be brought before a district court.
+@@ 16 § 13
+An appeal against an order or a decision does not in any case have suspensive effect unless the court concerned or the appellate court so decides.
+@@ 17 § 14
+When circumstances are as mentioned in § 7 and, because of special circumstances, bringing cases before the Supreme Court will cause disproportionate or harmful delay to the proceedings, the King may, with effect for the whole realm or for parts of it, decide that the court of appeal shall serve as the court of final instance. Such a decision has the effect that the right to appeal against decisions of a court of appeal lapses, and decisions that have already been made become final, even if an appeal has been lodged.
+@@ 18 § 15
+When the realm is at war or war threatens or the independence or security of the realm is in danger, the King may, to the extent necessary to safeguard important interests of society, demand the surrender to the state or a municipality of ownership of or other right of disposal over movable property of any kind, including electric power, as well as the right to use or other particular right of disposal over real property.
+The person against whom the demand is directed is obliged to help ensure that means of transport, goods and the like that are to be surrendered are made available at the stated place as soon as possible. When necessary, the assistance of the police may be required to have the demand carried out.
+The demand for surrender shall be made in writing. When surrender has taken place, a written receipt shall be given.
+@@ 19 § 16
+Compensation is determined, in the absence of an amicable agreement, by assessment by the authority and in the manner that the King decides.
+The King may decide that compensation for certain kinds of performance shall not be determined by assessment, but be paid according to rates that the King determines. Such rates may be determined for the whole realm or for parts of it.
+The surrender may be required to be carried out at once even if the compensation has not been paid or determined.
+@@ 20 § 17
+The King may issue rules on the payment of compensation under §§ 15-16. Such rules may be issued with effect also for surrenders that have already taken place.
+If nothing else is decided, the compensation falls due for payment as soon as possession has been taken of the thing and the compensation has been determined. If compensation for a continuing performance is to be paid as a periodic charge, the first instalment falls due at the time mentioned in the first sentence.
+@@ 21 § 18
+The King may issue further regulations and take other necessary measures for the implementation of the provisions of this Act.
+Authority under the Act may be delegated to others to the extent considered necessary for the purpose of the Act to be achieved.
+@@ 22 § 19
+Any person who fails to comply with a demand for surrender under chapter V, or who opposes or seeks to prevent such surrender being carried out, is punished by fines or by imprisonment for up to 3 years.
+The same penalty applies to any person who contravenes provisions that have been issued pursuant to §§ 3 and 5 of this Act and contain a threat of punishment, if the matter is not covered by a more severe penal provision. If the act has been committed through negligence, the penalty is fines or imprisonment for up to 1 year.
+Any person who intentionally or negligently contravenes provisions issued pursuant to § 18 first paragraph of this Act is punished by fines or imprisonment for up to 3 months, if the matter is not covered by a more severe penal provision.
+@@ 23 § 21
+The King may decide that this Act shall apply in whole or in part to Svalbard.

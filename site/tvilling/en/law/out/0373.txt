@@ -1,0 +1,208 @@
+@@ 0 heading
+Permits and requirements for the cableway enterprise
+@@ 1 heading
+Duty to notify, duty to report and duty of confidentiality
+@@ 2 heading
+Influence of intoxicants, mandatory abstinence and testing for influence of intoxicants
+@@ 3 heading
+Chapter 5 A. The investigation authority
+@@ 4 § 1
+# Purpose of the Act
+The Act shall ensure that cableways are established, built, operated, maintained and removed in such a way that cableways do not lead to harm to persons, property or the environment. The Act shall facilitate continuous improvement of safety and prevention of cableway accidents through systematic, risk-based safety work, including investigations of cableway accidents and cableway incidents.
+@@ 5 § 2
+# Scope
+The Act applies to cableways and all activity connected with cableway operations.
+The Act applies to Svalbard and Jan Mayen unless the King decides otherwise.
+@@ 6 § 3
+# Definitions
+In this Act, the following terms mean
+a. cableway: an installation designed, manufactured, assembled and put into use for the purpose of transporting persons or goods in carriages or by towing devices that are carried by or moved by ropes placed in or along a route
+b. cableway enterprise: an undertaking, sole proprietorship or administrative agency that holds an operating permit for one or more cableways
+c. cableway accident: an undesired or sudden event or a specific series of such events on a cableway that leads to death or serious personal injury, considerable material damage to property or to the environment, and other similar accidents
+d. serious cableway incident: an undesired event on a cableway that under other circumstances could have led to a cableway accident
+e. cableway incident: any undesired event other than an accident on a cableway that is connected with the operation and that affects operational safety.
+@@ 7 § 4
+# Authority under the Act
+The Ministry is the authority under this Act.
+The Ministry may issue regulations on:
+a. provisions on the definition of cableway and cableway enterprise, and full or partial exceptions from the Act
+b. rules of procedure for operating permits, including on the time limit for processing and the legal effects of exceeding the time limit, on conditions for issue and revocation of operating permits, and on removal of cableways
+c. technical and operational requirements, including requirements for staffing, rescue preparedness, magnetic inductive testing, a safety management system and the duty to pay compensation and to hold insurance
+d. approval or accreditation of enterprises that are to perform tasks of significance for safety, and the use of such enterprises
+e. approval or certification of personnel who are to perform tasks of significance for safety, and the use of such personnel
+f. universal design of construction works, installations and ticketing systems
+g. the duty to notify, to report and of confidentiality, including which information is to be covered by the duty to notify and report, and how and to whom this is to be done
+h. processing of personal data
+i. coercive fines and administrative fines, including how they are to be set, calculated and waived
+j. who is covered by the prohibition against influence of intoxicants and by the requirement of mandatory abstinence, and on testing for influence of intoxicants
+k. fees, annual fees and sector levy
+l. requirements for neighbouring properties
+m. implementation of the EEA Agreement in the field of cableways
+n. the tasks and powers of the investigation authority, including notification and reporting to and from the investigation authority, and on cooperation and exchange of information with other countries and international organisations to the extent that this follows from international agreements that Norway has entered into.
+The Ministry's authority under the first paragraph may be delegated to a private institution.
+@@ 8 § 5
+# Duties of the cableway enterprise
+The cableway enterprise shall operate the cableway in a safe manner and ensure that the conditions set for the cableway in or pursuant to this Act are met.
+The cableway enterprise shall stop operations if safety considerations so indicate.
+@@ 9 § 6
+# Requirement of an operating permit
+A cableway shall not be put into use before the Ministry has granted an operating permit.
+For applications for an operating permit under this Act, the time limit for processing shall be four weeks. § 11 second paragraph of the Services Act does not apply to operating permits under this Act.
+@@ 10 § 7
+# Duty to have a safety management system (internal control system)
+The cableway enterprise shall establish a system to ensure and document that the requirements in or pursuant to this Act are met.
+@@ 11 § 8
+# Duty to pay compensation and to hold insurance
+The cableway enterprise is liable, regardless of fault, for damage caused by the cableway.
+The cableway enterprise shall have insurance and security for liability for compensation that may arise because of the enterprise. Lack of security entails revocation of the operating permit.
+The insurance company with which the cableway is insured shall notify the supervisory authority if the security lapses.
+@@ 12 § 9
+# Duty to notify
+The cableway enterprise shall immediately notify the police and the investigation authority of a cableway accident or serious cableway incident.
+The investigation authority shall notify the supervisory authority of a cableway accident or serious cableway incident.
+@@ 13 § 10
+# Duty to report
+The cableway enterprise shall report information on cableway accidents, serious cableway incidents and cableway incidents to the supervisory authority and the investigation authority.
+Cableway accidents and serious cableway incidents shall be reported in writing to the supervisory authority and the investigation authority as soon as possible and no later than within 72 hours. Reporting shall be done on a form set jointly by the supervisory authority and the investigation authority.
+Cableway incidents shall be reported to the supervisory authority within eight days. Reporting shall be done on a form set by the supervisory authority.
+Reporting may be done electronically.
+@@ 14 § 11
+# Duty of confidentiality
+Anyone who performs work or services for the supervisory authority has a duty of confidentiality under the Public Administration Act concerning what they learn in the performance of the work or service. § 13 b first paragraph no. 6 of the Public Administration Act nevertheless does not apply.
+Persons mentioned in the first paragraph have in addition a duty of confidentiality concerning all information reported under § 10, and concerning information that has emerged in statements to the investigation authority under § 23 f and § 23 k as far as appropriate. This does not apply if weighty public considerations indicate that it should be possible to pass the information on, or the information is necessary to explain the cause of a cableway accident or cableway incident.
+The duty of confidentiality under the first and second paragraphs does not prevent the information from being passed on to the extent that the person entitled to confidentiality consents, or if the information is in statistical form or is generally available elsewhere.
+Information that is confidential under the second paragraph may be passed on to foreign and international authorities and organisations when this follows from international agreements that Norway has entered into.
+Information that the supervisory authority receives pursuant to § 10 may not be used as evidence in a later criminal case against the person who gave the information.
+@@ 15 § 11a
+# Duty of confidentiality for the personnel of the enterprise
+Anyone who performs services or work for the operator of a cableway enterprise has a duty of confidentiality as mentioned in §§ 13 et seq. of the Public Administration Act concerning what they learn in connection with investigations and reporting of accidents and incidents under this Act.
+Persons mentioned in the first paragraph have in addition a duty of confidentiality concerning all information reported under § 10, and concerning information that has emerged in statements to the investigation authority under § 23 f and § 23 k. This does not apply if weighty public considerations indicate that it should be possible to pass the information on, or the information is necessary to explain the cause of a cableway accident or cableway incident.
+The duty of confidentiality mentioned in the second paragraph does not prevent the information from being passed on to the extent that the person entitled to confidentiality consents, provided that the information is in statistical form or is generally available elsewhere.
+@@ 16 § 13
+# The supervisory authority's access to the enterprise
+The supervisory authority shall at all times have unimpeded access to any place covered by the Act. A representative of the cableway enterprise has the right to be, and may be ordered to be, present during the supervision. The supervisory authority may nevertheless decide that representatives of the cableway enterprise shall not be present at interviews of employees if their presence cannot take place without significant inconvenience, or if the purpose of the supervision may be jeopardised.
+@@ 17 § 17
+# Revocation of an operating permit
+The supervisory authority may revoke an operating permit in the event of a breach of conditions or requirements set for the cableway.
+The supervisory authority shall revoke the operating permit if the cableway enterprise goes bankrupt.
+Revocation of an operating permit applies until the cableway enterprise, in a new application, can document that the circumstance that caused the revocation has been rectified and that the conditions for an operating permit are otherwise met.
+@@ 18 § 18
+# Coercive fine
+The supervisory authority may set a coercive fine if an order has not been complied with within the time limit set. Notice of the coercive fine may be given in the order. The coercive fine starts when the time limit set has expired, and runs until the order has been complied with.
+The size of the coercive fine shall be calculated on the basis of how important it is that the order is carried out, and what costs it will entail.
+A coercive fine does not accrue if compliance becomes impossible and the cause of this does not lie with the person responsible.
+The supervisory authority may in special cases reduce or waive a coercive fine that has accrued.
+A coercive fine is a basis for enforcement by attachment.
+@@ 19 § 20
+# Penalties
+Any person who intentionally or negligently breaches provisions in or pursuant to this Act shall be punished by fines if the matter does not fall under a stricter penal provision.
+Any person who negligently or intentionally contravenes the prohibition in §§ 21 or 22 shall be punished by fines or imprisonment for up to one year.
+@@ 20 § 21
+# Influence of intoxicants, etc.
+No one may operate or attempt to operate a cableway, or perform or attempt to perform tasks connected with safety at the cableway:
+a. with a blood alcohol concentration greater than 0.2 per mille, or an amount of alcohol in the body that may lead to such a high blood alcohol concentration,
+b. with an alcohol concentration in exhaled air greater than 0.1 milligrams per litre of air,
+c. under the influence of an intoxicating or narcotic substance other than alcohol, or
+d. when illness, medicinal products, fatigue or a similar cause makes the person concerned unfit to perform the service in a satisfactorily safe manner.
+If the concentration in the blood of another intoxicating or narcotic substance exceeds limits set in regulations issued under § 22 sixth paragraph of the Road Traffic Act, or there is an amount of such a substance in the body that may lead to such a high concentration of such a substance in the blood, the person shall in all cases be regarded as under the influence under the first paragraph letter c.
+Use of a medicinal product in line with health requirements and medical requirements set in or under the Road Traffic Act shall not cause a person to be regarded as under the influence.
+A mistake as to the level of the alcohol concentration does not exempt from punishment. The same applies to a mistake as to the level of the concentration of other intoxicating or narcotic substances.
+A person to whom the prohibition in the first paragraph applies may not consume alcohol or take other intoxicating or narcotic substances in the first six hours after the service has ended when the person concerned understands or must understand that there may be a police investigation because of the performance of the service. This prohibition nevertheless does not apply after a blood sample or breath sample has been taken, or the police have decided that such a sample shall not be taken.
+@@ 21 § 22
+# Mandatory abstinence
+Personnel with tasks that may affect safety on the cableway may not use alcohol or other intoxicating or narcotic substances during hours of service.
+The hours of service cover the period from the time when personnel, in accordance with their service duties, begin their work and until it ends. The prohibition also applies for a period of eight hours before the hours of service begin.
+@@ 22 § 23
+# Testing for influence of intoxicants
+The police may carry out an alcohol test (preliminary breath test) and a preliminary test of whether a person is under the influence of another intoxicating or narcotic substance when there is reason to believe that the person has contravened the provisions of § 21 or § 22, or the person, with or without fault, is involved in a cableway accident or cableway incident, or it is required as part of a check of the cableway enterprise.
+If the test result or other circumstances give reason to believe that the provisions of § 21 or § 22 have been contravened, the police may carry out a special examination of whether there are signs or symptoms of influence of intoxicants, and present the person for a breath sample, blood sample, saliva sample and clinical medical examination in order to seek to establish the influence. Such presentation shall as a rule take place when the person refuses to cooperate in an alcohol test or a preliminary test of whether the person is under the influence of another intoxicating or narcotic substance. Breath samples are taken by the police. Blood samples and saliva samples may be taken by a doctor, nurse, medical secretary or biomedical laboratory scientist. A clinical medical examination is carried out when there is suspicion of influence of substances other than alcohol or other special reasons so indicate.
+@@ 23 § 23a
+# Tasks and independence of the investigation authority
+The Ministry determines which body shall be the investigation authority under this Act.
+The investigation authority shall clarify the course of events and causal factors, examine matters of significance for preventing cableway accidents and issue an investigation report as mentioned in § 23 m.
+The investigation authority shall not take a position on fault and liability under civil law or criminal law. The investigation shall take place independently of any other investigation or inquiry that wholly or partly has such a purpose.
+The investigation authority shall each year publish a report on the investigations carried out the year before, including safety recommendations and measures taken in accordance with them.
+@@ 24 § 23b
+# Tasks of the supervisory authority
+The supervisory authority shall assess the reports issued by the investigation authority, in order to be able to identify and implement measures that may improve cableway safety.
+The supervisory authority may issue orders on follow-up of safety recommendations to the operator of a cableway enterprise under this Act.
+@@ 25 § 23c
+# Investigation of cableway accidents and serious cableway incidents
+The investigation authority investigates cableway accidents and serious cableway incidents.
+@@ 26 § 23d
+# Initiation of an investigation and scope of the investigation
+When the investigation authority has received notification of a cableway accident or serious cableway incident under § 9, it shall immediately decide whether there is a need to initiate an immediate investigation. When the investigation authority receives a report under § 10, it shall without undue delay decide whether and when an investigation is to be initiated.
+The investigation authority itself decides the scope of the investigation and how it is to be carried out. In making the decision, the investigation authority shall, among other things, take into account what lessons the investigation is expected to provide with a view to improving safety, the seriousness of the accident or incident, its impact on cableway safety in general and whether it forms part of a series of accidents or incidents.
+The investigation authority may, without regard to earlier decisions, decide to investigate matters relating to one or more cableway accidents or cableway incidents.
+@@ 27 § 23e
+# Prohibition against removing objects, etc. and the need to restore operations
+No one may remove or touch objects or traces from a cableway accident without the consent of the investigation authority and the police, unless it is necessary in order to save or avert danger to life or property or to prevent something that may be of significance for the investigation from being destroyed or disappearing.
+The investigation authority shall complete its investigations at the site of the accident as soon as possible so that the cableway enterprise may be able to restore operations.
+@@ 28 § 23g
+# Measures to obtain information
+The investigation authority has the right to use private land and may demand to examine and take possession of relevant objects, documents and other things to the extent that it needs to do so in order to be able to carry out its task. This includes the right of the investigation authority
+1. to demand a full autopsy of the deceased and to have immediate access to the results of such examinations or tests that have been taken, and
+2. to demand a medical examination of all persons involved in the accident or incident, or request that tests be carried out on samples taken from such persons, and to have immediate access to the result of such examinations or tests.
+If necessary, the investigation authority may demand assistance from the police.
+@@ 29 § 23i
+# Rights of those concerned by the case
+When the investigation authority initiates an investigation, it shall as far as possible inform the operator of the cableway enterprise in question, the victims and their families, owners of damaged things, manufacturers, affected emergency services, representatives of the personnel and of the users, and others concerned by the case, of this. Such information shall be given as soon as possible, and shall state the rights under the second paragraph of this section and under § 23 n first paragraph.
+Before the investigations are completed, those mentioned in the first paragraph shall be given the opportunity to provide information and present their views on the cableway accident or cableway incident and its causal factors. They shall also be informed regularly of the progress of the investigation and be given the opportunity to present their views on the investigation to the extent that this is practically possible. Furthermore, they should also be given the opportunity to be present during the investigation and have the right to acquaint themselves with the documents, to the extent that the investigation authority finds that this can be done without hindering the investigation. The third sentence applies with the limitations that follow from the duty of confidentiality under § 23 k.
+@@ 30 § 23k
+# The investigation authority's duty of confidentiality
+Anyone who performs services or work for the investigation authority has a duty of confidentiality under the Public Administration Act.
+Persons mentioned in the first paragraph also have a duty of confidentiality concerning all information that the investigation authority receives, has prepared or itself prepares as part of the investigation of a cableway accident or serious cableway incident.
+The duty of confidentiality under the first and second paragraphs nevertheless does not prevent
+1. information from being reproduced in an investigation report as mentioned in § 23 m if this is necessary in order to give an adequate account of the causes of a cableway accident or a serious cableway incident for the purpose and within the limits that follow from § 23 a second and third paragraphs. The report shall not reproduce
+a. information that reveals the identity of persons who have given a statement under § 23 f,
+b. information of a particularly sensitive or private nature, including detailed information about a person's health,
+c. information that involves taking a position on anyone's fault or liability under criminal law or civil law, or
+d. information that involves taking a position on whether a person satisfies requirements laid down in rules for holding a permit that is relevant to the investigation.
+The exceptions in letters b to d apply even if the person has been anonymised.
+2. information from being given to the supervisory authority because there will otherwise be a significant and imminent risk of loss of life or injury to persons as a result of personnel with tasks that may affect safety on the cableway having acted in a way that indicates that the person concerned is clearly unfit to hold the task
+3. information from being made known to those whom it directly concerns, or to others to the extent that the investigation authority itself and others entitled to confidentiality consent
+4. the information from being shared with others who are working for the investigation authority on the investigation in question
+5. the information from being passed on in statistical form
+6. the information from being passed on when no legitimate interest indicates that it should be kept secret, for example when it is generally known or generally available elsewhere
+7. information from being passed on to a foreign and international authority and organisation when this follows from international agreements Norway has entered into.
+Nor does the duty of confidentiality under the first and second paragraphs prevent the publication of information in documents that the investigation authority has not itself prepared or had prepared. This nevertheless does not apply to information mentioned in the third paragraph no. 1 letters a to d, information that is subject to a duty of confidentiality under § 13 of the Public Administration Act, and information that is in principle covered by a stricter provision on the duty of confidentiality in special legislation than that which follows from the third paragraph no. 1 letters a to d, or § 13 of the Public Administration Act. Nor may the information be published under the first sentence if the investigation authority considers that publication may be used by others to assess fault or liability under civil law or criminal law, or if the investigation authority has gained access to the document in connection with a statement as mentioned in § 23 f, and the investigation authority regards information in the document as part of the statement.
+@@ 31 § 23l
+# Information to the supervisory authority
+The investigation authority shall keep the supervisory authority continuously informed of matters uncovered in the course of the investigation, and of its own preliminary assessments of them, to the extent that this is considered necessary for cableway safety.
+@@ 32 § 23m
+# Investigation report
+When the investigation authority has investigated a cableway accident or serious cableway incidents, it shall prepare a report that gives an account of the course of events and contains the investigation authority's opinion on the causes. The report shall state the purpose of the investigation, cf. § 23 a. The report shall also, as far as is expedient, contain any recommendations of the investigation authority on measures that should be taken or considered in order to prevent similar accidents or serious incidents in the future.
+The report shall not contain references to the names or addresses of individuals. The investigation authority's decision under this section may not be appealed.
+@@ 33 § 24
+# Fees and levy
+The Ministry may charge fees for processing applications to obtain or maintain permits and the like in or pursuant to the Act and for supervision carried out to ensure that the Act or decisions made pursuant to the Act are complied with. The fees are set so that in total they do not exceed the supervisory authority's costs of the processing or the supervision.
+The Ministry may charge a fee to cover costs connected with approval of enterprises under § 4 second paragraph letter d) and approval or certification of personnel under § 4 second paragraph letter e).
+The fee is a basis for enforcement by attachment.
+The Ministry may set a general sector levy to cover the supervision costs of the supervisory authority if it is not considered appropriate to impose a fee directly on the individual cableway enterprise.
+@@ 34 § 25
+# Conditions of carriage for scheduled cableways, retention, etc.
+The rules in §§ 7 and 7 a of the Railway Act apply in the same way to cableways that carry out ordinary passenger transport and that form part of the public transport services in a county.
+@@ 35 § 26
+# Requirements for neighbouring properties
+It is prohibited to erect a building or other installation, to plant, to excavate or to fill within 20 metres measured from the centre line of the cableway. This does not apply if there is an agreement with the cableway enterprise or something else follows from the zoning plan.
+The cableway enterprise may order the owner of or holder of rights in a neighbouring property to remove trees and other vegetation within the 20-metre limit under the first paragraph if the safety of the cableway or the surroundings so requires. If the order is not complied with, the cableway enterprise may itself remove the vegetation.
+The owner or holder of rights is entitled to compensation determined by appraisal for damage and inconvenience resulting from the measures in the second paragraph, and for any expenses connected with this.
+@@ 36 § 27
+# Removal of cableways
+Cableways that are no longer in operation shall be removed.
+The cableway enterprise that holds or held the last operating permit for the cableway is jointly and severally liable with the owner for the removal.
+The Ministry may remove the cableway at the expense and risk of the cableway enterprise or the owner if it has not been removed within a time limit set. The expenses of removal are a basis for enforcement by attachment.
+@@ 37 § 28
+# Expropriation
+The Ministry may grant permission for expropriation of necessary land and rights for the establishment of a cableway.
+In the case of expropriation of necessary land and rights for the establishment of a cableway, the rules in the Act of 23 October 1959 no. 3 on expropriation of real property and the Act of 6 April 1984 no. 17 on compensation for expropriation of real property apply.
+@@ 38 § 30
+# Commencement
+The Act applies from the date decided by the King.
+@@ 39 § 31
+# Repeal and amendments to other Acts
+From the date on which the Act enters into force, the Act of 14 June 1912 no. 1 on cableways and gravity cable lines is repealed.
+– – –
+@@ 40 § 32
+# Transitional provisions
+Regulations and decisions issued pursuant to provisions of the Act of 14 June 1912 no. 1 on cableways and gravity cable lines apply to the extent that they do not conflict with this Act or regulations issued under statute.

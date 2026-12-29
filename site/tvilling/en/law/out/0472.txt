@@ -1,0 +1,192 @@
+@@ 0 heading
+Delimitation of military police authority
+@@ 1 heading
+Further provisions on who has military police authority
+@@ 2 heading
+Enforcement and exercise of military police authority
+@@ 3 heading
+Investigation
+@@ 4 heading
+Foreign military forces in Norway
+@@ 5 heading
+Regulations, commencement and amendments to other Acts
+@@ 6 § 1
+# Purpose
+The Act shall safeguard the needs of the Armed Forces for security, discipline, peace and order. It shall also facilitate cooperation between the police and personnel with military police authority, and safeguard fundamental requirements for quality in the handling of criminal cases.
+@@ 7 § 2
+# The relationship between the police and personnel with military police authority
+(1) The provisions of this Act do not in any way restrict the responsibilities and tasks of the police.
+(2) In cooperation with civilian police authority, military police authority is subordinate to the civilian police authority, unless otherwise decided under the Emergency Preparedness Act § 6.
+(3) When military police authority is exercised outside a military area, the local police shall be notified of this as far as possible.
+(4) The police and personnel with military police authority have a mutual duty to give each other necessary assistance within the framework of this Act.
+@@ 8 § 3
+# Scope
+(1) The provisions of this Act also apply abroad in relation to military personnel and others who are employed in the Armed Forces, when they are abroad because of their service.
+(2) The Act applies subject to the limitations that are recognised in international law or follow from an agreement with a foreign state.
+@@ 9 § 4
+# Who has military police authority, and where and in relation to whom it applies
+(1) Military police, commanding personnel, officers and military guards have military police authority in relation to anyone who
+a. is in a military area
+b. is in an area that is in the immediate vicinity of a military area, when it is necessary to protect purposes as stated in § 1
+c. is in a prohibited area under the Security Act § 7-5 or in another place where access is prohibited or restricted under the Security Act § 7-5 letters a to c, if the prohibition has been laid down for defence reasons
+d. acts in contravention of a prohibition issued pursuant to the Act of 21 June 2017 no. 88 on information about specifically designated areas, objects requiring protection and seabed conditions, if the prohibition has been laid down for defence reasons.
+(2) Outside the areas that follow from the first paragraph, the military police have military police authority in relation to persons on whom a disciplinary sanction may be imposed under the Defence Act, and in relation to foreign military personnel and persons accompanying the foreign force.
+(3) Outside the areas that follow from the first paragraph, commanding personnel and officers have military police authority in relation to subordinate personnel, but nevertheless so that the authority shall as a general rule be exercised by the superior.
+(4) Outside the areas that follow from the first paragraph, military police, commanding personnel and officers may issue orders for removal, or expel or remove persons who obstruct lawful military activity or endanger such activity.
+@@ 10 § 5
+# Military area and immediate vicinity of a military area
+(1) Military area means
+a. an area which is at the disposal of the Armed Forces and which by public notice, signs, fencing or in another manner is indicated as a military area
+b. an area where, during field exercises or military operations, a camp, bivouac, position, command post, logistics point or the like is established
+c. a military vessel, aircraft, vehicle or other means of transport
+d. a civilian-owned vessel, aircraft, vehicle or other means of transport which is in its entirety at the disposal of the Armed Forces for military purposes
+e. an area that has been declared a temporary military area under the second paragraph
+f. an area or an object that is secured by military forces when the realm is at war or war threatens or the independence or security of the realm is in danger.
+(2) The Ministry may declare a temporary military area under the first paragraph letter e when it is necessary and proportionate in the interests of the security of the realm, emergency preparedness or defence, or in order to facilitate security during military operations and exercises. The Ministry shall lay down in regulations further rules on the declaration of temporary military areas, including exceptions from the Public Administration Act chapter VII on advance notification and public notice.
+(3) A military area shall be delimited by fencing or other physical demarcation, or be indicated by public notice, signs or marking that makes it visible to the general public that the area is military, as far as is practically possible and not considered inadvisable for security reasons.
+(4) Immediate vicinity of a military area includes a road that mainly serves as access to a military area, and other places that lie so near a military area under the first paragraph that activity may disturb security, discipline, peace or order in the military area. In the assessment of what constitutes the immediate vicinity of a military area, weight shall be given, among other things, to the threat level in general, the nature and degree of the possible threat, the density of buildings, topography, control considerations and the possibility of intervention by civilian police.
+(5) Outside permanent military areas, particular consideration shall be given to the civilian population. If military activity substantially displaces civilian activity in the area, the military area shall in peacetime be established by declaration under the second paragraph.
+@@ 11 § 6
+# Military police
+(1) Military personnel who are certified as military police by the Armed Forces have military police authority under this Act when they are on duty as military police.
+(2) The Chief of Defence shall lay down requirements for the training and certification of personnel in the military police and issue instructions for the performance of military police service under this Act.
+@@ 12 § 7
+# Commanding personnel and officers
+(1) Commanding personnel and officers who are on duty have military police authority under this Act.
+(2) Who are commanding personnel and officers follows from the personnel systems in force in the Armed Forces at any given time.
+@@ 13 § 8
+# Military guards
+(1) Military guards have military police authority under this Act when they are performing guard duty. The authority is limited to the object or the area they have been assigned to guard.
+(2) A civilian guard for a military installation may also be regarded as a military guard when the guard is employed in the Armed Forces and has a military commander. The authority is limited to the object or the area the guard has been assigned to guard.
+@@ 14 § 9
+# General rules for the exercise of military police authority
+(1) Personnel with military police authority have, in accordance with what is stated in § 4, a right and a duty to intervene in order to safeguard security, discipline, peace and order and to avert or stop offences.
+(2) Personnel with military police authority shall preferably seek to perform their tasks under this Act through information, advice, warnings, orders or by initiating preventive or regulatory measures.
+(3) Personnel with military police authority shall not employ stronger means unless weaker means have been tried in vain or must be assumed to be insufficient or inappropriate. The means that are used must be necessary and proportionate to the seriousness of the situation, the purpose of the official act and the circumstances otherwise.
+(4) Personnel with military police authority shall act objectively, impartially and with consideration for the integrity of persons, so that the person who is the subject of an intervention is not exposed to strain to a greater extent than the performance of the official act requires.
+(5) Personnel with military police authority may use force in the performance of their duties to the extent that is necessary and justifiable. The use of force must be proportionate to the seriousness of the situation, the purpose of the official act and the circumstances otherwise.
+(6) Outside permanent military areas, personnel exercising military police authority in peacetime shall show particular consideration for civilians.
+(7) On request, personnel with military police authority shall identify themselves with a military service identity card.
+@@ 15 § 10
+# Enforcement of military police authority
+(1) Personnel with military police authority may intervene in a place or in relation to a person or an activity as stated in § 4 in order to
+a. stop disturbances of peace and order or when the circumstances give reason to fear such disturbances
+b. maintain or restore military discipline
+c. safeguard the security of individuals or of the Armed Forces
+d. avert or stop offences.
+(2) In enforcement under the first paragraph, personnel with military police authority may, among other things, regulate traffic, prohibit or restrict presence in specific areas, search persons, baggage or means of transport, render harmless or take into custody dangerous objects, turn away, expel, remove or detain persons, or order that an activity or enterprise be stopped, altered or removed.
+@@ 16 § 11
+# Conditions for the use of firearms in the exercise of military police authority
+(1) Firearms may be used in the exercise of military police authority when it is absolutely necessary and where more lenient means have been tried in vain or obviously will not succeed, in situations where
+a. personnel with military police authority themselves or others are threatened with or exposed to a serious act of violence or another serious violation of integrity, and the use of a weapon appears necessary to prevent loss of human life or serious personal injury
+b. it is considered imperative to arrest or stop a person who is considered particularly dangerous to human life or health, or who seriously threatens the security of the realm, its defence, emergency preparedness or fundamental national interests.
+(2) In situations as mentioned in the first paragraph, firearms may also be used to disturb or distract a perpetrator.
+(3) Firearms may be used in the exercise of military police authority to damage or render unusable a dangerous item or an object that constitutes a danger to security, when weaker means have been tried in vain or must be assumed to be insufficient or inappropriate.
+@@ 17 § 12
+# Duty to comply with orders
+(1) Everyone has a duty to comply with orders from personnel exercising military police authority under the provisions of this Act.
+(2) A public notice, sign or posted notice at the place concerning restrictions on access or a prohibition of access at a military area is equated with an order given by military police authority under the first paragraph.
+@@ 18 § 13
+# Fetching
+A person who unlawfully leaves, stays away from or fails to report to a place where the person concerned has a military duty to be present may be fetched by the police, the military police, an officer or commanding personnel.
+@@ 19 § 14
+# Bringing in
+(1) Personnel with military police authority may bring in to suitable premises a person who
+a. does not comply with an order from personnel with military police authority to leave a place as mentioned in § 4 first paragraph when the circumstances give reasonable grounds to fear disturbance of security, general peace and order or lawful traffic
+b. in a place as mentioned in § 4 first paragraph does not state their name, date of birth, position and place of residence when personnel with military police authority demand it, or who gives such information the correctness of which there is reason to doubt
+c. without lawful access is found in a place subject to access restrictions or a prohibition of access and expulsion is not considered sufficient
+d. is found in or near a place where it must be assumed that an offence has been committed immediately beforehand
+e. disturbs public peace or order outside a military area and its immediate vicinity, if the person concerned is military personnel on duty, travelling to or from duty, or wearing military uniform in a public place.
+(2) Persons brought in who have no connection with the Armed Forces shall be handed over to the police immediately if expulsion is not sufficient.
+(3) The bringing in shall be as considerate as the circumstances permit.
+(4) No one may be held longer than necessary under this section, and not for more than four hours.
+@@ 20 § 15
+# Search
+(1) Personnel with military police authority may carry out a search to establish a person's identity if the person refuses to state their name, date of birth, position and place of residence, or when there is reason to suspect that the information is incorrect and the person concerned is found in an area as stated in § 4 first paragraph. Personnel with military police authority may also carry out a search if there is a need to establish identity in situations covered by §§ 13, 16, 17 and 18.
+(2) Personnel with military police authority may search anyone who is fetched, removed, detained or brought in, in order to look for weapons, ammunition, other dangerous objects or equipment for unlawful gathering of information.
+(3) Persons who are brought in or placed under arrest may be deprived of all objects that are capable of harming the person concerned or others or that are assumed to constitute evidence of an offence. If the condition of the person brought in or the conditions in the place of arrest so indicate, the person concerned may also be deprived of money and other objects so that they are not destroyed or lost.
+(4) Personnel with military police authority may take objects as mentioned in the second and third paragraphs into custody. Unless the objects may be seized on the basis of statute, they shall be returned to the possessor when the purpose of the custody ceases.
+@@ 21 § 16
+# Intervention in relation to intoxicated persons
+(1) Personnel with military police authority may turn away, stop, expel or bring in any person over whom they have police authority and who, because of intoxication caused by alcohol or other intoxicating or narcotic substances, disturbs general peace and order or lawful traffic, constitutes a danger to security, molests others or causes danger to themselves or others.
+(2) Persons brought in who have no connection with the Armed Forces shall immediately be handed over to the police if expulsion is not sufficient.
+(3) A person who is brought in under the first paragraph shall be kept under observation and may be placed under arrest.
+(4) No one may be held under arrest longer than necessary, and in no case longer than until the person concerned has become sober.
+(5) If the person brought in is, because of the intoxication, incapable of taking care of themselves, it shall immediately be considered whether to transfer the person concerned to a hospital, emergency medical service or detoxification unit. If such a transfer does not take place, the person concerned shall be supervised in the place of arrest, preferably by medical personnel.
+(6) When there is reason to believe that the person who has been brought in has a head injury, internal injury or significant bodily injury, or the state of health is otherwise such that a health check is considered necessary, a doctor or other health personnel shall immediately be called.
+(7) Pending transfer to a hospital etc. or the performance of a check by a doctor or a health check, the person who has been brought in shall be under intensified supervision.
+(8) If the person who has been brought in so requests, contact with a doctor or other health personnel shall be arranged.
+@@ 22 § 17
+# Help for sick persons etc.
+(1) Personnel with military police authority shall help or arrange help for persons who are not capable of taking care of themselves, when superiors in the Armed Forces, next of kin or other responsible persons are not present and able to take care of them. In such cases, personnel with military police authority shall immediately call for medical assistance if a person's state of health gives reason to assume that medical help may be necessary.
+(2) When there is obvious reason to fear that a person whom personnel with military police authority must take charge of under the first paragraph may be a danger to themselves or others, the person concerned may be taken into temporary custody until a safe placement has been found or the person has been handed over to the police. The custody shall be as short as possible and not exceed 24 hours.
+@@ 23 § 18
+# Provisional arrest
+(1) A person who is fetched under § 13 may be placed under provisional arrest, unless the person can immediately be handed over to their military superiors. The same applies to a person who will probably attempt to leave the place of service without valid reason, and a person who endangers security in a military area.
+(2) When someone is to be placed under provisional arrest, the nearest superior with disciplinary authority shall be informed as soon as possible.
+(3) Provisional arrest shall be as short as possible and not exceed 24 hours.
+(4) The Ministry shall lay down in regulations further rules on provisional arrest, how it is carried out and requirements for arrest premises.
+@@ 24 § 19
+# Military inspection
+(1) In order to prevent incidents that may threaten security and to maintain peace, order and discipline, personnel with military police authority may, without there being any specific suspicion against individuals of an offence, carry out an inspection of the following:
+a. military quarters and any room in a military area
+b. military means of transport
+c. vehicles, aircraft or vessels on entry to and exit from a military area or that are in a military area
+d. persons on entry and exit or persons who are in a military area
+e. objects, bags and the like that are brought into or out of a military area or that are in a military area.
+(2) Checking of a person may also include a body search that involves an external inspection of a person's body for the purpose of detecting objects that are placed on the outside of the body or are hidden in the clothes.
+(3) Persons who refuse to be checked on entry to a military area may be refused access or expelled.
+(4) If, during the inspection, an object is found that is unwanted in a military area, the owner or possessor of the object shall be ordered to remove it from the military area. If the owner or possessor cannot be identified or will not remove the object, it may be confiscated.
+(5) If the person carrying out the inspection finds an object or uncovers circumstances that may be connected with a presumed offence, the object shall be dealt with under the rules in the Criminal Procedure Act.
+(6) If, during the carrying out of a military inspection, reasonable grounds emerge to assume that a person has committed an offence or an attempted offence, the person may be held, or brought in in accordance with § 14. If the person is a civilian, the person concerned shall be handed over to the police as soon as possible.
+(7) The decision on a military inspection, or the fact that a military inspection has been carried out, shall be recorded in writing, unless the inspection takes place as part of a firmly established practice, for example in connection with access control or daily inspection of quarters or rooms.
+(8) The Chief of Defence shall issue further provisions on who may decide on a military inspection, the requirements for it and how it shall be carried out.
+@@ 25 § 20
+# Provisions relating to traffic
+(1) The military police may carry out traffic checks under the Road Traffic Act § 10 in the areas that appear from § 4 first paragraph.
+(2) The military police may carry out an alcohol test (preliminary breath test) and a preliminary test for other intoxicating or narcotic substances under the Road Traffic Act § 22 a of anyone who drives a motor vehicle in an area that appears from § 4 first paragraph. In the same way, the military police may carry out an alcohol test (preliminary breath test) and a preliminary test for other intoxicating or narcotic substances of the driver and crew of a military vehicle, vessel and aircraft irrespective of place.
+(3) Outside the areas mentioned in § 4 first paragraph, the military police may carry out traffic checks of vehicles that the Armed Forces own or have at their disposal and in relation to the driver and the crew. The same applies correspondingly to a military vessel or aircraft.
+(4) Outside the areas mentioned in § 4 first paragraph, the military police may direct traffic under the Road Traffic Act § 9 when this is necessary for military reasons.
+@@ 26 § 21
+# Military investigators
+Military investigators means investigators in the specialised investigation units of the military police.
+@@ 27 § 22
+# What military investigators may investigate
+(1) Military investigators may investigate
+a. contraventions of this Act, the Military Penal Code and the Defence Act
+b. other offences as determined by the Director of Public Prosecutions if the offence was committed in the service or in connection with the service
+1. in a military area
+2. against military personnel
+3. against or by use of military materiel.
+c. other offences following a decision by the prosecuting authority.
+(2) Military investigators may also take initial investigative steps to prevent evidence from being lost in the case of any other offence that has been committed in a place or by a person as mentioned in § 4 first paragraph.
+(3) In the assessment of whether and to what extent military investigators shall investigate an offence, weight shall be given, among other things, to whether the act has resulted in bodily injury or death, whether the use of military investigators is liable to weaken confidence in impartiality, whether a civilian party is an injured party, and the nature and scope of the case otherwise.
+@@ 28 § 23
+# The relationship between military investigators and the prosecuting authority
+(1) Military investigators are subordinate to the prosecuting authority during an investigation. Unless otherwise determined, this is the local prosecuting authority in the police.
+(2) The prosecuting authority may issue orders to military investigators. In connection with initial inquiries, the securing of evidence and the carrying out of coercive measures, the prosecuting authority may issue orders to all personnel with military police authority, who then have the same access as the police to receive evidence that is subject to a duty of confidentiality.
+@@ 29 § 24
+# Assistance with investigation from commanding personnel and officers
+Commanding personnel and officers may secure evidence and carry out initial inquiries when the prosecuting authority issues an order to do so. They may also assist in an investigation under the professional police direction of a military investigator.
+@@ 30 § 25
+# Penalties
+(1) A person who intentionally or negligently fails to comply with an order from personnel with military police authority under § 12, or intentionally or negligently obstructs or resists lawful fetching under § 13, bringing in under § 14, a search under § 15, intervention in relation to intoxicated persons under § 16, provisional arrest under § 18, a military inspection under § 19 or traffic-related measures under § 20, may be punished by a fine or imprisonment for up to 6 months.
+(2) Attempt or complicity may be punished correspondingly.
+@@ 31 § 26
+# Foreign military forces in Norway
+(1) The Agreement between the Parties to the North Atlantic Treaty regarding the Status of their Forces of 19 June 1951 (NATO SOFA) Articles VI and VII applies as Norwegian law. The same applies correspondingly to the Agreement among the States Parties to the North Atlantic Treaty and the other States participating in the Partnership for Peace regarding the Status of their Forces of 19 June 1995 (NATO PfP SOFA).
+(2) Under NATO SOFA Article VII no. 10, or under NATO PfP SOFA, the military units or formations of a visiting force shall have the right to take necessary and proportionate measures to maintain order and security within all areas of camps, installations and other military areas that they use under an agreement with Norwegian authorities. Such measures may, among other things, involve carrying out checks of identity, access, equipment and conduct, and expelling unauthorised persons.
+(3) Outside areas as mentioned in the second paragraph, such military police authority shall only be used under an agreement with and in cooperation with Norwegian authorities, and only as far as is necessary to maintain discipline and order among the members of the force.
+(4) The following powers may be granted to foreign forces following a decision made by the Ministry of Defence:
+a. Outside a military area and its immediate vicinity, foreign military police may be granted the power to direct traffic as part of a multinational military police force which is led by Norwegian military police and is in a subordinate command relationship to them.
+b. At the request of the police, military police authority may be granted to foreign military police, commanding personnel and military guards in peacetime, in order to be in charge of guarding defined objects under the direction of Norwegian military police.
+c. The military police, commanding personnel and military guards of visiting forces may expel persons who obstruct lawful military visits, operations or exercises.
+@@ 32 § 27
+# Regulations
+(1) The King may in regulations issue further provisions on military police authority.
+(2) When the realm is at war or war threatens or the independence or security of the realm is in danger, the King may issue regulations that depart from provisions laid down in or pursuant to this Act.
+@@ 33 § 28
+# Commencement
+The Act applies from the time the King decides. The individual provisions may be brought into force at different times.
+From the time the Act enters into force, the Act of 20 May 1988 no. 33 on police authority in the armed forces is repealed.
+The King may issue transitional provisions.

@@ -1,0 +1,329 @@
+@@ 0 § 79
+# Transitional rules
+This Act shall have no effect on circumstances where, under the rules previously in force, an opportunity to exercise an allodial right arose before the corresponding new rules entered into force.
+Allodial land that passed to a holder of an allodial right before the new rules in this Act entered into force may not be redeemed by anyone who has a better allodial right than the owner under the new rules, but who ranked behind the owner under the rules that applied before.
+In decisions under §§ 14 and 53 of this Act, account shall also be taken of acquisitions of property from before the Act entered into force.
+For land capable of becoming allodial land which, under the rules hitherto in force, could not become allodial land because the ground lies in an area that was transferred to an urban municipality before the Act of 14 June 1963 no. 5 entered into force (cf. Act of 21 December 1956 no. 3 on changes in the division into municipalities § 9), up to 15 years shall be counted towards the period for acquiring allodial rights by prescription under § 7 of this Act, so that if the conditions for acquiring allodial rights by prescription have otherwise been met for 15 years or more when the Act enters into force, the acquisition by prescription shall be regarded as completed 5 years thereafter. The same rules shall apply to land in Finnmark which the State has allotted or sold with a reservation that allodial rights shall not be capable of being acquired by prescription.
+@@ 1 heading
+Chapter I. Scope of the Act.
+@@ 2 heading
+Chapter II. Sterilisation.
+@@ 3 heading
+Chapter III. Castration.
+@@ 4 heading
+Chapter IV. Miscellaneous provisions.
+@@ 5 § 1
+# (scope of the Act).
+This Act applies to an operation or other intervention that aims to remove a person's reproductive capacity (sterilisation) or sexual drive (castration). The Act does not apply to interventions or treatment that for medical or other reasons are lawful under rules of law outside this Act.
+@@ 6 § 2
+# (general conditions for sterilisation).
+A person who is resident in this country and who has reached the age of 25 may be sterilised when he himself requests it. This does not apply to a person who has a serious mental illness or is intellectually disabled or mentally impaired.
+@@ 7 § 3
+# (special conditions for sterilisation following special permission).
+A person who is resident in this country, but who otherwise does not meet the conditions in § 2, may upon application be given permission for sterilisation, cf. §§ 4-6, when
+a. pregnancy and childbirth for a woman who applies may lead to considerable danger to her life or to her physical or mental health,
+b. care of children may place the applicant in a particularly difficult life situation,
+c. because of the applicant's hereditary disposition there is a considerable danger that any children may have a serious disease or defect,
+d. the applicant, because of mental illness or intellectual disability – or mental impairment, would not be able to provide satisfactory care for any children.
+Sterilisation of a person under 18 years of age must not be permitted unless there are particularly weighty reasons for it.
+@@ 8 § 4
+# (submission of a request or application).
+A request or application for sterilisation is submitted by the person who wishes to be sterilised.
+If the person concerned is under 18 years of age or seriously mentally ill or seriously intellectually disabled or seriously mentally impaired, the consent of the guardian is also required.
+The guardian may submit an application on behalf of a person who has such a serious mental illness or intellectual disability or mental impairment that the person concerned does not have the ability to take a position on the intervention himself or herself, and recovery or substantial improvement cannot be expected.
+If a person is without a guardian in cases as mentioned in the second or third paragraph, the county governor shall, at the request of the doctor concerned or the board (cf. § 6 second paragraph) or the council (cf. § 6 first paragraph), appoint a guardian.
+@@ 9 § 5
+# (consideration of a request or application).
+A request for sterilisation under § 2 is submitted to a doctor. If the doctor does not perform the sterilisation himself, he shall refer the person concerned to another doctor who must be assumed to be able to perform the intervention or to a hospital where the intervention can be performed, cf. § 10.
+An application for sterilisation under § 3 is submitted to a doctor or directly to a board (cf. § 6 second paragraph). The application is decided by the sterilisation board. Where the guardian has submitted an application on behalf of the person concerned under § 4 third paragraph, permission for sterilisation under § 3 letter c or d shall be given only where this appears to be the best alternative for preventing pregnancy for the person concerned. If the board gives permission for sterilisation, it shall refer to a doctor or to a hospital where the intervention can be performed.
+A person who has requested or applied for sterilisation shall be given information by the doctor or the board on the nature, risk and medical effects of the intervention, and, where relevant, other ways of preventing pregnancy. The doctor who performs the intervention shall ascertain in advance that such information has been given.
+The King may in regulations issue further provisions on the form, content and timing of such information.
+@@ 10 § 6
+# (sterilisation council and sterilisation board).
+The King appoints an expert council, the Sterilisation Council, which shall consist of a doctor as chair and 4 other members, of whom one shall be a judge and two doctors. There shall be both women and men on the council. Personal deputies may be appointed for the members. The council has a quorum when 3 or more members take part in the decision, provided that 3 members agree on what the decision is to be.
+In each county there shall be an expert board, the sterilisation board, which shall consist of the county governor – or the person the county governor authorises – as chair, and two other members appointed by the King. There shall be at least one woman among the members. Personal deputies may be appointed for the members. The board has a quorum when 2 or more members take part in the decision, provided that 2 members agree on what the decision is to be.
+@@ 11 § 7
+# (appeal against the board's decision).
+The appeals body for the sterilisation board's decision to refuse sterilisation under § 3 is the Sterilisation Council.
+@@ 12 § 8
+# (conditions for castration and submission of an application).
+A person who is resident in this country may upon application be given permission for castration if, because of an abnormal sexual drive, he must be presumed to be likely to commit sexual offences.
+For an application for castration, the provisions in § 4 apply correspondingly. An application for castration may, in cases as mentioned in § 4 third paragraph, also be submitted by the chief of police in the district where the person concerned is resident or the chief of police in the district where the person concerned is staying.
+The application is sent through the Sterilisation Board (§ 6 second paragraph), which forwards it to the Sterilisation Council (cf. § 6 first paragraph) together with the board's recommendation.
+@@ 13 § 9
+# (consideration of applications and appeals).
+An application for castration is decided by the Sterilisation Council. If the council gives permission for castration, it shall refer to a hospital where the intervention can be performed. Where the guardian or the chief of police has submitted an application on behalf of the person concerned under § 8 second paragraph, cf. § 4 third paragraph, permission for castration shall be given only where less intrusive measures are not considered sufficient, and castration will with a high degree of probability have the desired effect. The appeals body for the council's decisions is a substitute council appointed by the Ministry.
+@@ 14 § 10
+# (where interventions shall be performed).
+Interventions under the provision in this Act shall be performed in a public hospital, or in a private hospital approved for this purpose by the county governor. The county governor may also approve that sterilisation be performed in surgical outpatient clinics or in other ambulatory specialist practice outside hospitals where this is considered to be sound practice.
+@@ 15 § 11
+# (duty of confidentiality).
+The Sterilisation Council and the sterilisation board are entitled, notwithstanding provisions on the duty of confidentiality, to receive information on the applicant's health and social circumstances. A doctor who receives a request under § 2 has the same entitlement.
+Anyone who takes part in the consideration of cases under this Act has a duty to maintain confidentiality about what he or she learns of anyone's personal circumstances.
+Breach of the duty of confidentiality is punished under § 209 of the Penal Code even if the person concerned is not a public official.
+@@ 16 § 12
+# (exemption).
+The Sterilisation Council may permit a request under § 2 or an application under § 3 to be taken up for consideration even if the person concerned is not resident in this country, provided that he has a particular connection to the country.
+@@ 17 § 13
+# (duty to keep records).
+The Sterilisation Council shall take measures to ensure that the Act is practised as uniformly as possible. It shall keep a record of interventions granted and performed, etc. and give the Ministry an overview of developments after the end of each calendar year.
+Doctors and hospitals that perform interventions under this Act shall send a report to the Ministry in accordance with regulations issued pursuant to § 14.
+@@ 18 § 14
+# (regulations for the implementation of the Act).
+The King issues further regulations for the implementation of this Act.
+The King may decide that the Act shall apply in whole or in part to Svalbard and may, in that connection, decide which sterilisation board shall consider cases from there.
+@@ 19 § 15
+# (commencement, transitional provisions, etc.).
+1. This Act enters into force from the date decided by the King.
+2. From the same time, the following are repealed – – –.
+@@ 20 heading
+Chapter 2. Right to dental health care
+@@ 21 heading
+Chapter 3. Police certificate of conduct
+@@ 22 heading
+Chapter 4. The relationship between the county authorities and private dental health services
+@@ 23 heading
+Chapter 5. On the expenses
+@@ 24 heading
+Chapter 6. Miscellaneous provisions
+@@ 25 heading
+Chapter 7. Transitional provisions
+@@ 26 heading
+Chapter 8. Commencement
+@@ 27 § 1-1
+# (The county authority's responsibility for dental health services)
+The county authority shall ensure that dental health services, including specialist services, are to a reasonable extent accessible to everyone who lives or is temporarily staying in the county.
+The county authority is responsible for the Public Dental Health Service.
+The Public Dental Health Service comprises dental health services provided to the groups mentioned in § 1-3 either by the county authority's employees or by a dentist in private practice who has entered into an agreement with the county authority under § 4-1.
+@@ 28 § 1-2
+# (Purpose of the dental health service)
+The county authority shall promote dental health in the population and through its dental health service ensure necessary prevention and treatment. It shall spread information about, and increase interest in, what the individual and the general public can do themselves to promote dental health.
+@@ 29 § 1-3
+# (Extent of the Public Dental Health Service)
+The Public Dental Health Service shall organise preventive measures for the whole population. It shall provide a regular and outreach service to:
+a. Children and young people from birth up to and including the year in which they reach the age of 18.
+b. Intellectually disabled persons in and outside institutions.
+c. Groups of elderly persons, persons with long-term illness and disabled persons in institutions and in home nursing care.
+d. Young adults from the year in which they reach the age of 19 up to and including the year in which they reach the age of 28.
+e. Persons who, because of substance dependence, receive any of the following services:
+- personal assistance pursuant to the Health and Care Services Act § 3-2 first paragraph no. 6 letter b
+- respite measures for next of kin pursuant to the Health and Care Services Act § 3-6 no. 2
+- medication-assisted rehabilitation pursuant to the Specialist Health Services Act § 3-16
+f. Inmates in prisons in the correctional services.
+g. Other groups that the county authority has decided to give priority.
+In addition to the priority tasks, the Public Dental Health Service may provide services to adult patients for payment in accordance with the county authority's provisions. The Ministry may issue regulations providing that the county authority shall ensure that such services are offered in areas of the county where there is no other adequate provision, and on the duration and geographical scope of the duty.
+@@ 30 § 1-3a
+# (Facilitation, etc.)
+The county authority shall plan, organise and facilitate so that the county authority, the dental health service and health personnel are able to fulfil requirements laid down in or pursuant to statute or regulations. The Ministry may in regulations issue further rules on the content of the duty.
+@@ 31 § 1-3b
+# (Registration, etc.)
+The county authority shall receive and register notifications concerning health personnel in the county authority and in the dental health service.
+The Ministry may in regulations issue rules on what information shall be given, when it shall be given and how it shall be registered and passed on to a central register.
+@@ 32 § 1-3c
+# The county authority's responsibility for preventing, uncovering and averting violence and sexual abuse
+The county authority shall pay particular attention to the fact that patients may be exposed to, or may be at risk of being exposed to, violence or sexual abuse. The county authority shall facilitate so that the public dental health service is enabled to prevent, uncover and avert violence and sexual abuse.
+@@ 33 § 1-3d
+# (Responsibility for services to persons with a temporary residence permit)
+The responsibility of the Public Dental Health Service under § 1-3 first paragraph letter d does not apply to persons with a temporary residence permit in Norway who have not lived in the Realm for at least five years, cf. § 2-1 a.
+The first paragraph does not apply to persons who have rights under a reciprocity agreement with another state.
+@@ 34 § 1-4
+# (Coordination of the Public Dental Health Service and the private sector)
+The county authority is responsible for coordination of the Public Dental Health Service and the private sector.
+@@ 35 § 1-4a
+# The county authority's responsibility for cooperation
+The county authority shall ensure that enterprises that provide dental health services as mentioned in §§ 1-1 and 1-3 cooperate with other service providers if cooperation is necessary to give the patient a comprehensive and coordinated range of services, and cooperate with the child coordinator if one has been appointed under the Health and Care Services Act § 7-2 a.
+The county authority shall, in addition to following up individual patients, ensure necessary cooperation between the dental health service within the county authority, with the dental health service in other county authorities and other service providers, so that the county authority dental health service and the other service providers are able to carry out their tasks under statute and regulations.
+Service providers under the first and second paragraphs means municipal, county authority and state service providers, private service providers that provide services on behalf of such service providers, kindergartens that receive grants under the Kindergarten Act § 19 and schools that receive state grants under the Private Schools Act § 6-1.
+@@ 36 § 1-5
+# (Duty to report to the county administration, etc.)
+The county authority may order health personnel who work within the framework of this Act to provide information for use in the planning, management and development of the dental health service in the county authority. Disclosure of information subject to a duty of confidentiality under the first sentence shall take place with the consent of the person to whom the information relates, unless otherwise provided in or pursuant to statute.
+Orders under this provision shall be objectively justified and shall not cover more information than is necessary for the purpose.
+@@ 37 § 1-6
+# On information
+The county authority shall ensure that such information is given as the patient has a right to receive under the Patients' and Users' Rights Act § 3-2. The same applies to information to the patient's closest next of kin under the Patients' and Users' Rights Act § 3-3 third paragraph.
+Enterprises covered by this Act have a duty to answer enquiries on quality and patient safety from patients or the person acting on behalf of the patient. This duty also applies to enquiries on quality and patient safety from the closest next of kin of a deceased patient or from the closest next of kin of a patient over 18 years of age without capacity to give consent. Enquiries on quality and patient safety shall be answered in a suitable manner and shall, among other things, fulfil the requirements for information in the Patients' and Users' Rights Act chapter 3.
+The Ministry may issue regulations on the further content of the duty to provide information under the first paragraph.
+@@ 38 § 2-1
+# (Right to dental health care)
+Everyone mentioned in § 1-3 has a right to necessary dental health care in the county authority where they live or are temporarily staying.
+The Public Dental Health Service shall give a person who seeks or needs dental health care the information the person concerned needs to safeguard his or her right, and see to it that the person is not caused unnecessary expense, loss, waste of time or inconvenience.
+The rules of the Public Administration Act do not apply to decisions under this section.
+@@ 39 § 2-1a
+# (Requirement of a period of residence in the Realm for persons with a temporary residence permit)
+Persons mentioned in § 1-3 first paragraph letter d who have a temporary residence permit in the Realm shall have five years' residence in the Realm in order to have a right to necessary dental health care under § 2-1.
+The requirement of a period of residence in the Realm does not apply to persons who have rights under a reciprocity agreement with another state.
+@@ 40 § 2-2
+# (Payment for dental care in the Public Dental Health Service)
+For care in the Public Dental Health Service, the recipient shall pay a charge when this follows from regulations laid down by the Ministry or the county authority.
+For care to groups as mentioned in § 1-3 first paragraph second sentence letters a, b, c, e and f, no charge may be demanded, with the exception of orthodontic treatment.
+The charge may be set as a user fee or as payment according to a tariff.
+The Ministry sets user fees and tariffs.
+@@ 41 § 2-3
+# (Appeal)
+A person who does not receive the care provided for in this Act and an approved plan may appeal to the body decided by the county authority. If the decision goes against the appellant or the appeal is dismissed, the decision may be appealed to the county governor.
+The time limit for appealing is in all cases three weeks from when the person concerned had the opportunity to appeal. An appeal that arrives after the time limit may nevertheless be taken up for consideration when it is found reasonable that it be examined.
+@@ 42 § 3-1
+# (Police certificate of conduct)
+The county authority shall obtain a police certificate of conduct from health personnel in accordance with the Health Personnel Act § 20 a.
+@@ 43 § 4-1
+# (Private dental health practice)
+If it is to be possible for the patients' expenses for dental care to be reimbursed in whole or in part by the county authority, cf. § 5-1 second paragraph, a dentist in private practice must have a written agreement with the county authority where the person concerned will have his or her office or main practice.
+An agreement as mentioned in this section may not be transferred.
+The chief county dental officer supervises such practice.
+@@ 44 § 4-2
+# (Entering into an agreement with a private dentist)
+If a county authority wishes to enter into an agreement with a dentist in private practice on treatment of priority groups as mentioned in § 1-3 first paragraph letters a to g, it shall announce that those interested may come forward. An agreement shall be entered into with the person who is professionally best qualified.
+The Ministry may issue further regulations on private practice within the Public Dental Health Service, on the announcement of a vacant agreement, on the procedure for selecting among applicants and on the terms of agreements.
+@@ 45 § 5-1
+# (The county authority's responsibility for expenses)
+The county authority shall cover expenses of the Public Dental Health Service.
+The patients' expenses for treatment performed in private practice under an agreement with the county authority shall be covered in whole or in part by the county authority in the same way as if the service had been provided by the county authority's employed dentists.
+The county authority shall cover travel expenses in accordance with regulations laid down by the county authority for patients under § 1-3 who seek dental health care in the Public Dental Health Service.
+To the extent that dental health services as referred to in § 1-3 give a right to benefit under rules laid down in regulations pursuant to the National Insurance Act § 5-24 a, the county authority shall cover expenses for dental health services that residents of the county authority have received in another EEA country. The Ministry may in regulations issue further provisions on the coverage of expenses.
+@@ 46 § 5-2
+# (Grants from the State)
+The State provides an annual block grant to cover part of the county authorities' expenses. The grant is distributed through the income system for the municipalities and the county authorities under rules issued by the King.
+@@ 47 § 5-3
+# (Duty to prepare separate accounts, etc.)
+The Ministry may issue regulations on the keeping of separate accounts, requirements for the allocation of income and expenses, regulation of surpluses, control systems, information and other requirements that are necessary to avoid cross-subsidisation between dental health services that the county authority offers where there is no other adequate provision, and services offered in competition with private service providers.
+@@ 48 § 6-1
+# (Teaching and practical training)
+Every county authority has a duty to contribute to the teaching and practical training of dental health personnel, including further and continuing education.
+The county authority shall ensure that the dental health personnel it employs receive the required further and continuing education.
+Dental health personnel within the Public Dental Health Service have a duty to take part in further and continuing education that is prescribed and that is necessary to maintain their qualifications.
+@@ 49 § 6-2
+# (Supervision and guidance)
+The Norwegian Board of Health Supervision shall supervise that the county authorities promote the purpose of the dental health service in a sound and appropriate manner, and see to it that statutes and regulations for the dental health service are made known and complied with.
+Notwithstanding the duty of confidentiality, the Norwegian Board of Health Supervision or the person it authorises may demand information on the dental health service in the county authority and its patients that is required for overview, control and supervision. Inspections and examinations are carried out, also of patient records and notes, etc.
+The Norwegian Board of Health Supervision may order the chief county dental officer to perform these supervisory tasks on behalf of the Norwegian Board of Health Supervision.
+The Norwegian Board of Health Supervision may submit information obtained to experts for an opinion.
+@@ 50 § 6-3
+# (Cooperation between county authorities)
+The county authorities may enter into agreements on cooperation on the tasks imposed on them under this Act.
+@@ 51 § 6-5
+# (Implementation and supplementation)
+The Ministry may issue further regulations to supplement and implement this Act.
+@@ 52 § 6-6
+# (Svalbard)
+The Act applies to Svalbard to the extent decided by the Ministry.
+@@ 53 § 6-7
+# (Oslo)
+What is laid down for county authorities in this Act also applies to the urban municipality of Oslo.
+@@ 54 § 7-4
+# (Older regulations, by-laws, etc.)
+Regulations, by-laws, instructions and the like issued under the authority of an earlier Act that is repealed or amended when this Act enters into force continue to apply to the extent that they do not conflict with this Act or have not been replaced by regulations, by-laws, instructions or the like issued pursuant to it.
+@@ 55 § 7-5
+# (Financial transitional arrangements)
+The King shall issue further rules on transitional arrangements.
+@@ 56 § 8-1
+# (Anticipated commencement)
+After the Act has been passed, but before it has entered into force, the Ministry may issue regulations, instructions or orders that enter into force at the same time as the Act.
+The Ministry may also issue provisions that the county authority shall appoint a board, committee or tribunal for the dental health service, employ dental health personnel and organise administration so that the Public Dental Health Service can begin to operate from the time this Act enters into force.
+@@ 57 § 8-2
+# (Commencement)
+1. The Act enters into force on 1 January 1984. The King may decide that individual provisions shall enter into force from a later time than the Act otherwise.
+2. From the same time, the following Acts are repealed: – – –
+3. From the same time, amendments are made to – – –
+@@ 58 heading
+Chapter I. Introductory rules
+@@ 59 heading
+Chapter II. Licensing requirement and levies
+@@ 60 heading
+Chapter III. (Repealed)
+@@ 61 heading
+Chapter IV. (Repealed)
+@@ 62 heading
+Chapter V. Criminal sanctions
+@@ 63 heading
+Chapter VI. Implementation of the Act
+@@ 64 § 1
+# Scope and definitions
+This Act applies to the showing and distribution of films and videograms by way of trade. The Act does not apply to broadcasting as defined in the Broadcasting Act.
+Film under this Act means photographic or drawn images that are put together in such a way that they create a living movement.
+Videogram under this Act means an electronic signal for the storage and reproduction of moving images that is recorded on a medium or an information carrier.
+The Ministry may decide that this Act shall apply on Svalbard, Jan Mayen and on installations and facilities on the Norwegian part of the continental shelf. The Ministry may lay down the special rules this requires.
+@@ 65 § 2
+# Municipal licensing scheme
+Showing of films or videograms by way of trade must not take place without a licence from the municipal council or the person the municipal council has authorised.
+The licence may be granted for a period of up to five years. The licence may be refused or revoked if the licence holder breaches rules in this Act or in regulations under this Act, the Penal Code §§ 236, 311 or 317 or breaches conditions set when the licence was granted.
+The municipality and the Norwegian Media Authority have a right to carry out necessary control that the activity subject to a licence is run in accordance with the rules that apply.
+The municipalities may set conditions for a licence to show films and videograms. Conditions may not be set that entail a total ban on the showing of films or videograms in a municipality.
+The Ministry may in regulations make exceptions from the requirement for a licence.
+@@ 66 § 3
+# Levy to the State
+A person who engages in the showing of films and videograms by way of trade shall pay a levy to the State of 2.5 per cent of the gross turnover. Those liable to pay the levy shall keep separate accounts for such showing.
+A person who engages in the distribution of films and videograms by way of trade shall pay a levy to the State per videogram. The Storting sets the rates.
+The Ministry lays down in regulations further guidelines on the basis for the levy, the calculation and collection of levies and the use of the funds, and may make exceptions from the requirement to pay the levy.
+@@ 67 § 13
+# Penalties
+A person who intentionally or negligently breaches this Act or regulations issued under the authority of the Act may be punished by a fine or imprisonment for up to three months or by both. Complicity is not punished.
+@@ 68 § 17
+# Commencement
+The Act enters into force from the time decided by the King.
+@@ 69 § 1
+# Purpose
+The purpose of advance payment of child support is to ensure that children covered by this Act, under further rules, are paid maintenance by the public authorities every month.
+@@ 70 § 2
+# Persons covered
+Advance payment of child support is granted to children under 18 years of age who
+a. are resident in the Realm and are staying here, and
+b. do not live together with both parents.
+The Ministry may issue regulations on the cases in which the conditions in the first paragraph letters a and b shall be regarded as met and on exceptions from the condition in letter a.
+@@ 71 § 3
+# Relationship to maintenance
+It is a condition for having a right to advance payment of child support that maintenance that has been agreed or determined is collected through the Collection Authority.
+When advance payment of child support is granted, or a claim for this has been submitted, the maintenance enforcement officer may on his or her own initiative determine maintenance or change current maintenance under the rules in the Children Act. The maintenance may not thereby be set higher than necessary to cover the National Insurance scheme's claim for reimbursement of advances paid out, and a reduction of current maintenance may be made only if this solely has significance for the claim for reimbursement.
+Advance payment of child support is granted even if maintenance is not determined, when this is due to a lack of financial means on the part of the person liable to pay maintenance. The same applies if paternity has not been established, if the child has been adopted by a single adopter, or if one of the parents is dead and the child does not have a right to a children's pension from the National Insurance scheme or a corresponding benefit from abroad.
+The Ministry may issue regulations on the application of the provisions in the second and third paragraphs of this section.
+@@ 72 § 4
+# Lapse of the right to advance payment of child support
+The right to advance payment of child support lapses from and including the calendar month in which
+a. the child becomes entitled to a children's pension under the National Insurance Act chapter 18. If only one of the parents is dead, an advance may nevertheless be granted if the child does not live together with the surviving parent,
+b. the child becomes entitled to benefits under the National Insurance Act chapter 11, 12, 13, 15 or 17 that have the purpose of securing income.
+c. the child becomes entitled to full support by the public authorities. This nevertheless does not apply to support under the Act on social services in the labour and welfare administration.
+d. a decision has been made that maintenance shall no longer be paid either because the child has its own income or because the child has entered into marriage.
+e. the child becomes entitled to a benefit for subsistence from abroad, corresponding to benefits as mentioned in letters a, b and c.
+Advance payment of child support may be paid out until the time when benefits as mentioned in the first paragraph letters a-c are actually paid out. Reimbursement shall then be claimed from the back payment of the benefits for advances granted in the back payment period.
+The right to an advance lapses if the income of the person who has a right to receive the advance on behalf of the child exceeds 330 times the increased advance payment of child support per child per month under § 5 first paragraph third sentence. The Ministry issues regulations on what shall be regarded as the income of the recipient of the advance.
+@@ 73 § 5
+# Amount of the advance
+The Ministry sets the amount that may be paid out as advance payment of child support per child. The amount may be increased or reduced by one third, depending on the income of the recipient of the advance. An increased advance is granted if the recipient would not have had the ability to pay maintenance under the Children Act § 71 first paragraph second sentence, assessed as a single person without children, with the addition of 10 times the increased advance payment of child support per child per month. A reduced advance is granted if the recipient's income exceeds a limit set by the Ministry.
+For persons who receive an increased advance under the first paragraph third sentence, the advance for each child who has reached the age of 11 shall be increased by a further one third of the advance amount under the first paragraph first sentence.
+A person who submits a claim for an advance or who has been granted an advance shall himself or herself document his or her income to the extent and in the manner decided by the maintenance enforcement officer. If such documentation is not submitted, a claim for an advance may be refused or an advance granted may be stopped.
+The Ministry may issue regulations on what shall be regarded as income under this section and on the income limit for being able to receive an advance at the ordinary rate. The income limit is set with regard to the number of the recipient's own children with whom the recipient of the advance lives and whom the recipient supports, and with regard to whether the person concerned lives alone with the children or also has a spouse or cohabitant.
+@@ 74 § 6
+# To whom the advance is paid out
+The person who has the actual care of the child may submit a claim for an advance, and has a right to receive the advance on behalf of the child. An exception applies if another person is entitled to receive maintenance on behalf of the child.
+If the advance is not used for the upbringing of the child, the maintenance enforcement officer may, in consultation with the social services, decide that it shall be paid out to a person other than the one who has the actual care of the child.
+If the circumstances in the individual case so indicate, children who live alone may themselves submit a claim for an advance and have it paid out to them. An advance may then be granted on maintenance from each of the parents, corresponding to the increased advance under § 5 first and second paragraphs.
+@@ 75 § 7
+# Payment and back payment
+Advance payment of child support is granted from and including the calendar month in which the conditions for an advance were met. An advance is nevertheless not granted for a time further back than 3 months before the month in which the claim for an advance was submitted.
+If the conditions for a right to advance payment of child support were met at an earlier time than mentioned in the first paragraph second sentence, it may be decided that back payment shall be made for up to 3 years if it is clear that the person concerned did not submit a claim earlier because of incorrect or misleading information from the maintenance enforcement officer. If a claim for advance payment of child support has been refused, and this is due to an error that cannot be attributed to the person who submitted the claim, back payment may be made for a longer period than 3 years.
+Advance payment of child support is granted up to and including the calendar month in which the conditions for receiving an advance cease to be met. Lapse of the right to an advance under § 4 first paragraph nevertheless applies from and including the month of lapse, provided that the reason for the lapse is that a current cash benefit from the public authorities is granted.
+In the event of changes in the income of the recipient of the advance or other circumstances that entail a changed rate of advance under § 5, a higher rate of advance is given effect from and including the calendar month in which the change in income took place. A reduced rate of advance is given effect from and including the calendar month after the said month.
+Current advance payment of child support is paid out in advance at the beginning of each month.
+On back payment of an advance under the first or second paragraph, a deduction is made for maintenance that has been paid for the same period and that should have gone to cover the advance in accordance with § 10 first paragraph. Correspondingly, the payment of an advance for the individual month may be limited or lapse if maintenance has been paid in for the same month.
+On back payment of an advance under the second paragraph, compensation may not be claimed under the Compensatory Damages Act or general rules of the law of damages for benefits for periods not covered by the back payment. Nor may compensation be claimed for loss of interest.
+@@ 76 § 8
+# Recovery, etc.
+Advances paid out in excess are recovered under the provisions in the Maintenance Collection Act §§ 26 to 29.
+@@ 77 § 9
+# Case processing
+The general rules of the Public Administration Act on case processing apply to the consideration of cases under this Act, unless otherwise provided by the rules in this section.
+A claim for an advance is submitted to the maintenance enforcement officer in the municipality where the person concerned lives.
+Decisions under this Act are made by the maintenance enforcement officer. Decisions may be appealed within 6 weeks to the nearest superior body or to the body decided by the Directorate of Labour and Welfare.
+A person who submits a claim for or is paid advance payment of child support has a duty to inform the maintenance enforcement officer of all circumstances and changes in circumstances that are of significance for the right to advance payment of child support. The maintenance enforcement officer may obtain necessary information from employers, etc. in accordance with the provisions in the Children Act § 70 seventh paragraph and the National Insurance Act § 21-4 first paragraph.
+@@ 78 § 10
+# Financing
+Expenses for benefits under this Act are covered by the National Insurance scheme. The National Insurance scheme is subrogated to the right to maintenance for the same amount as has been paid out in advance.
+The amount owed to the National Insurance scheme is collected by the Collection Authority.
+@@ 79 § 12
+# Agreement with foreign states
+The King may enter into an agreement with a foreign state on the reciprocal granting of advances on maintenance.
+@@ 80 § 13
+# Commencement and transitional provisions
+This Act enters into force on 1 July 1989. From the same time, the following are repealed – – –
+@@ 81 § 14
+# Amendments to other Acts
+From 1 July 1989 the following amendments are made to other legislation: – – –

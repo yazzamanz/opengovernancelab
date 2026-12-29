@@ -1,0 +1,233 @@
+@@ 0 § 6-2
+# Marketing in other EEA States of alternative investment funds established in the EEA
+(1) A manager authorised under § 2-2 shall notify the Financial Supervisory Authority before the manager starts marketing an alternative investment fund under management that is established in Norway or another EEA State to professional investors in an EEA State other than Norway. The notification shall be in English and contain information as mentioned in § 6-1 first paragraph. In addition, the notification shall contain an indication of the EEA State in which the fund is to be marketed, and information on how the fund is to be marketed. The notification shall also contain the information necessary to be able to collect fees, including an invoicing address.
+(2) The Financial Supervisory Authority shall, within 20 working days after a complete notification has been received, forward the notification to the supervisory authorities of the states where the fund is to be marketed. The Financial Supervisory Authority shall enclose a confirmation that the manager is authorised to manage funds with the investment strategy of the fund. The notification shall be forwarded only if the manager's activities and management of the fund are in accordance with the Act. The Financial Supervisory Authority shall inform the manager that the notification has been forwarded. The manager may start marketing the fund when such information has been received. If the fund is established in another EEA State, the home state authority of the fund shall also be informed of the marketing authorisation
+(3) § 6-1 third paragraph first, second and fourth sentences and fourth paragraph apply correspondingly. If the manager's activities or the management of the fund after the change are in accordance with the Act, the Financial Supervisory Authority shall inform the manager's host state within one month. If the change will mean that the manager's activities or the management of the fund will not be in accordance with national legislation implementing Directive 2011/61/EU of the European Parliament and of the Council, the Financial Supervisory Authority shall within 15 working days inform the manager that the change may not be implemented, and inform the supervisory authority of the host state. If the change is nevertheless carried out, the Financial Supervisory Authority shall implement necessary measures, including, if necessary, prohibiting marketing of the fund, and shall without undue delay inform the host country of the measures.
+@@ 1 § 6-3
+# Marketing in Norway of alternative investment funds established in the EEA that are managed by a manager established in another EEA State
+(1) A manager established in another EEA State may market an alternative investment fund that is established in the EEA and that the manager manages to professional investors in Norway from the time when the supervisory authorities of the manager's home state have informed the manager that notification of marketing has been sent to the Financial Supervisory Authority.
+(2) § 6-1 fourth paragraph applies correspondingly.
+@@ 2 § 6-4
+# Marketing in Norway of alternative investment funds established outside the EEA with a manager established in the EEA
+(1) A manager authorised in Norway or another EEA State that manages an alternative investment fund established outside the EEA, or an alternative investment fund established in an EEA State that is a feeder fund to such a fund, may market the fund in Norway to professional investors subject to authorisation from the Financial Supervisory Authority. Such authorisation may be granted if:
+a. the manager complies with provisions in and pursuant to this Act, with the exception of the rules on depositaries in chapter 5, but such that the manager must document that an undertaking other than the manager itself performs depositary tasks as mentioned in § 5-3 second, third and fourth paragraphs and regulations issued under § 5-3,
+b. the manager does what is necessary to be able, here in the realm, to make payments to the investors, redeem units and provide the information that the manager shall prepare in accordance with the rules of the home state,
+c. satisfactory supervisory cooperation has been established between the supervisory authorities of the home state of the fund and Norway,
+d. the home state of the alternative investment fund is not listed by the Financial Action Task Force on Money Laundering (FATF) as a non-cooperative country.
+(2) The Financial Supervisory Authority may set conditions for authorisation under the first paragraph to ensure the protection of investors in Norway, including conditions on a duty to provide information to investors and authorities and on how the sale of units in Norway shall take place.
+@@ 3 § 6-5
+# Marketing in Norway of alternative investment funds with a manager established outside the EEA
+(1) A manager established outside the EEA that manages an alternative investment fund may market the alternative investment fund in Norway to professional investors subject to authorisation from the Financial Supervisory Authority. Such authorisation may be granted if:
+a. the fund and the management of the fund are subject to adequate supervision in the home state and meet the requirements that apply to carrying on the activity in the home state,
+b. the manager complies with the rules in chapter 4 and provisions issued pursuant to these,
+c. satisfactory supervisory cooperation has been established between the supervisory authorities of the home state of the fund, the home state of the manager and Norway,
+d. requirements as mentioned in § 6-4 first paragraph letters b and d are met.
+(2) § 6-4 second paragraph applies correspondingly.
+@@ 4 § 6-6
+# Authority to issue regulations
+The Ministry may in regulations lay down further rules on marketing of alternative investment funds.
+@@ 5 § 6-6a
+# Pre-marketing
+(1) A manager may carry out pre-marketing in accordance with the rules that follow from this section and § 6-7, without the fund having been notified for marketing under § 6-1 or § 6-2. The manager may use investment firms, tied agents of investment firms, credit institutions, management companies or other managers of alternative investment funds to carry out pre-marketing. The requirements for pre-marketing apply correspondingly to these undertakings.
+(2) Information used in the pre-marketing shall not
+a. be sufficient to enable potential investors to commit themselves to investing in the fund,
+b. constitute a subscription document or the like, not even in the form of a draft, or
+c. constitute a constitutional document, prospectus or offer document of an alternative investment fund that has not been established.
+(3) A draft prospectus and offer document may not be so complete that investors can take an investment decision. Drafts shall clearly state that the documentation does not constitute an offer or invitation to subscribe for units, and that it is incomplete and may be changed.
+(4) The manager shall ensure that investors do not acquire units in the fund in connection with pre-marketing. Investors who have been contacted in connection with pre-marketing may acquire units in the fund only after the fund has been notified for marketing under § 6-1 or § 6-2.
+(5) Any subscription by investors in funds that have been the subject of pre-marketing, or in funds established as a result of the pre-marketing, shall, for up to 18 months after the pre-marketing started, be regarded as a result of marketing, and requires prior notification under the relevant provisions of § 6-1 and § 6-2 of this Act.
+(6) The pre-marketing shall be documented in such a way that the Financial Supervisory Authority can check that the rules on pre-marketing have been followed.
+(7) If an alternative investment fund has previously been marketed in another EEA State under § 6-2, a manager may not carry out pre-marketing for the same fund or funds with similar investment strategies in the state in question until 36 months after notification of cessation of marketing was sent under § 6-9 second paragraph.
+(8) Managers established in third countries may not carry out pre-marketing in Norway. Nor may pre-marketing be carried out in Norway of a fund that either is established or is planned to be established in a third country, or of Norwegian feeder funds to such funds.
+@@ 6 § 6-7
+# Notification of pre-marketing
+(1) The manager shall send the Financial Supervisory Authority notification of pre-marketing within two weeks after it starts. The notification shall state in which Member States and in which period the pre-marketing is to take place. The notification shall contain a brief description of the pre-marketing, including investment strategies or ideas, and, where applicable, a list of the alternative investment funds or unit classes concerned.
+(2) The Financial Supervisory Authority shall without undue delay inform the supervisory authorities of any other EEA States where pre-marketing is to be carried out. The manager shall on request provide further information on the pre-marketing.
+@@ 7 § 6-8
+# Cessation of marketing in Norway of alternative investment funds established in the EEA that are managed by a manager established in another EEA State
+(1) On cessation of marketing of an alternative investment fund established in the EEA that is managed by a manager established in another EEA State, an individual offer of redemption or repurchase of units free of charge shall be made to all investors in Norway whose identity is known, either directly or through third parties. This does not apply to alternative investment funds that do not give the unit holders a right of redemption and European long-term investment funds. The offer must be made and be publicly available for a minimum of 30 working days. Information on the discontinuation of the marketing must be made known in a suitable manner, including by the use of electronic communication.
+(2) Direct and indirect offers to invest in the fund shall cease no later than the time when the Financial Supervisory Authority transmits notification as mentioned in § 6-7 second paragraph. Agreements with third parties on distribution of fund units shall have been amended or terminated no later than the same time.
+(3) Remaining investors in the fund shall receive information as mentioned in chapter 4 of the Act with regulations.
+@@ 8 § 6-9
+# Notification of cessation of marketing of alternative investment funds in other EEA States that are managed by a manager established in Norway
+(1) Cessation of marketing of alternative investment funds marketed in other EEA States shall be notified to the Financial Supervisory Authority. The notification shall contain information showing that requirements corresponding to those that follow from § 6-8 first and second paragraphs have been met.
+(2) The Financial Supervisory Authority shall, within 15 working days from receipt of a complete notification under the first paragraph, transmit the notification to the competent authority of the states where the marketing is to cease. The Financial Supervisory Authority shall without undue delay inform the manager that the marketing has been deregistered and that the notification has been forwarded.
+(3) Direct and indirect offers to invest in the fund shall cease no later than the time when the Financial Supervisory Authority transmits the notification of cessation under the second paragraph. Agreements with third parties on distribution of fund units shall have been amended or terminated no later than the same time.
+(4) The manager shall ensure that any remaining investors in the fund receive information as mentioned in Articles 22 and 23 of Directive 2011/61/EU of the European Parliament and of the Council.
+@@ 9 § 7-1
+# Marketing of alternative investment funds that are not national funds to non-professional investors
+(1) A manager authorised in Norway or another EEA State may market an alternative investment fund that is not a national fund, cf. the Securities Funds Act § 1-2 first paragraph no. 5, and that the manager manages to non-professional investors in Norway subject to authorisation from the Financial Supervisory Authority. An application for authorisation shall contain the following information:
+a. information as mentioned in § 6-1 first paragraph letters a and b,
+b. key information under § 7-2,
+c. confirmation that the fund may be marketed to non-professional investors in the home state,
+d. an account of how marketing and sale are to be carried out, including measures to ensure that marketing to non-professionals takes place in accordance with the requirements for good business practice in § 7-3.
+(2) If the alternative investment fund is established outside the EEA, or the alternative investment fund is a feeder fund to such a fund, requirements as mentioned in § 6-4 first paragraph must be met.
+(3) The manager may start marketing the fund to non-professional investors in Norway from the date on which the manager receives information that the fund may be marketed in Norway.
+(4) § 6-1 third and fourth paragraphs apply correspondingly.
+(5) The Financial Supervisory Authority may set conditions for authorisation under the first paragraph to ensure the protection of investors in Norway, including conditions on a duty to provide information to investors and authorities and on how the sale of units in Norway shall take place.
+(6) The Financial Supervisory Authority may in special cases prohibit a manager from marketing an alternative investment fund to non-professional investors. The Ministry may in regulations lay down further rules on prohibition of marketing to non-professional investors.
+(7) The Ministry may in regulations lay down rules on the handling of complaints, including that the manager shall be affiliated to an out-of-court dispute resolution scheme approved pursuant to statute.
+(8) The Ministry may in regulations lay down further rules on marketing of alternative investment funds to non-professional investors in Norway, including laying down exceptions from provisions of this Act.
+@@ 10 § 7-1a
+# Pre-marketing
+(1) In this chapter, pre-marketing means activity as defined in § 1-2 letter m, carried out in relation to non-professional investors. Pre-marketing may be carried out only if the AIF or the investment strategy for such a fund is intended to be capable of being marketed to non-professional investors.
+(2) A manager authorised in Norway or another EEA State may carry on pre-marketing in Norway if the conditions in this provision are met. The manager may use investment firms, tied agents of investment firms, credit institutions, management companies or other managers of alternative investment funds to carry out pre-marketing on its behalf. The requirements for pre-marketing apply correspondingly to these undertakings.
+(3) The manager shall send the Financial Supervisory Authority notification of pre-marketing within two weeks after it starts. The notification shall contain a brief description of the pre-marketing, including investment strategies or ideas, and, where applicable, a list of the alternative investment funds or unit classes concerned.
+(4) Information used in the pre-marketing shall not
+a. be sufficient to enable potential investors to commit themselves to investing in the fund,
+b. constitute a subscription document or the like, not even in the form of a draft, or
+c. constitute a constitutional document, prospectus or offer document of an alternative investment fund that has not been established.
+(5) A draft prospectus and offer document may not be so complete that investors can take an investment decision. Drafts shall clearly state that the documentation does not constitute an offer or invitation to subscribe for units, and that it is incomplete and may be changed.
+(6) The manager shall ensure that investors do not acquire units in the fund in connection with pre-marketing. Investors who have been contacted in connection with pre-marketing may acquire units in the fund only after marketing of the fund has been authorised under § 7-1.
+(7) Any subscription by investors in funds that have been the subject of pre-marketing, or in funds established as a result of the pre-marketing, shall, for up to 18 months after the pre-marketing started, be regarded as a result of marketing, and requires authorisation under § 7-1.
+(8) If an alternative investment fund has previously been marketed in another EEA State under § 7-1, a manager may not carry out pre-marketing for the same fund or funds with similar investment strategies in the state in question until 36 months after notification of cessation of marketing was sent.
+(9) Managers established in third countries may not carry out pre-marketing in Norway. Nor may pre-marketing be carried out of a fund that either is established or is planned to be established in a third country, or of Norwegian feeder funds to such funds.
+@@ 11 § 7-2
+# Key information
+(1) On marketing or sale of alternative investment funds to a non-professional investor, the rules in the PRIIPs Act with regulations apply.
+(2) The Ministry may in regulations lay down further rules on key information, including content, format and presentation.
+@@ 12 § 7-3
+# Requirements for good business practice
+On marketing of alternative investment funds to non-professional investors, requirements for assessment of suitability as mentioned in the Securities Trading Act § 10-15 first paragraph with associated regulations shall be complied with.
+@@ 13 § 7-4
+# Duty of documentation
+Advice, marketing and pre-marketing relating to alternative investment funds to non-professional investors shall be documented. The documentation shall at least be so thorough that the Financial Supervisory Authority can check whether the rules have been followed. Such documentation shall be kept for at least five years.
+@@ 14 § 7-5
+# Language
+Particulars or information to be given to non-professional investors under this Act or pursuant to this Act shall be given in Norwegian, unless the Ministry in regulations or the Financial Supervisory Authority by individual decision decides otherwise.
+@@ 15 § 7-6
+# Facilities
+(1) On marketing of alternative investment funds to non-professional investors, the manager shall offer facilities that ensure that subscriptions, payments to the unit holders, redemptions and, where applicable, repurchase of units in the fund can be carried out in accordance with the fund documentation. The facilities shall function as a contact point for the Financial Supervisory Authority.
+(2) The manager shall ensure that investors are given information on how subscriptions can be made and how redemption claims, and any claims for repurchase of units, will be paid out. The manager shall further ensure that the investors receive the information that is required in the manager's home country and that follows from being an investor in the fund. Mandatory information under chapter 4 shall be made available to the investors, including by way of copies.
+(3) Services directed at investors in Norway must be provided directly from the head office of the manager, through a representative office in Norway, through a manager of alternative investment funds or through an investment firm entitled to provide the services in question in Norway. If the services are offered by third parties, this shall follow from a written agreement that specifies which services are not performed by the fund, and that ensures that the third party receives all relevant information and documents.
+(4) The services to be offered to the investors under this provision shall be offered in Norwegian and be set out in a durable medium. The service may be offered electronically.
+@@ 16 § 7-7
+# Cessation of marketing in Norway of alternative investment funds established in the EEA that are managed by a manager established in another EEA State
+(1) On cessation of marketing of an alternative investment fund established in the EEA that is managed by a manager established in another EEA State, an individual offer of redemption or repurchase of units free of charge shall be made to all investors in Norway whose identity is known, either directly or through third parties. This does not apply to alternative investment funds that do not give the unit holders a right of redemption and European long-term investment funds. The offer must be made and be publicly available for a minimum of 30 working days. Information on the discontinuation of the marketing must be made known in a suitable manner, including by the use of electronic communication.
+(2) Cessation of marketing shall be notified to the Financial Supervisory Authority. Direct and indirect offers to invest in the fund shall cease no later than the time of such notification. Agreements with third parties on distribution of fund units shall have been amended or terminated no later than the same time.
+(3) Remaining investors in the fund shall receive information as mentioned in chapter 4 of the Act with regulations.
+@@ 17 § 8-1
+# Activities of Norwegian managers in other EEA States
+(1) A manager authorised under § 2-2 first, third or fourth paragraph that wishes to manage an alternative investment fund established in another EEA State, or provide services as mentioned in § 2-2 third and fourth paragraphs in another EEA State, either from Norway or through the establishment of a branch, shall notify the Financial Supervisory Authority of this. The notification shall contain a programme of operations describing which services are to be provided, and in which Member State, and which funds are to be managed.
+(2) The notification of establishment of a branch shall in addition contain the following information:
+a. how the branch is to be organised,
+b. the address in the home state of the fund where documents may be obtained,
+c. the names of and contact information for the persons who constitute the management of the branch.
+(3) The Financial Supervisory Authority shall, within one month after a complete notification as mentioned in the first paragraph, or within two months after a complete notification as mentioned in the second paragraph, has been received, forward the notification to the supervisory authorities of the manager's host state. The Financial Supervisory Authority shall enclose a confirmation that the manager is authorised to carry on activities in accordance with Directive 2011/61/EU of the European Parliament and of the Council. The Financial Supervisory Authority shall immediately inform the manager of the transmission. The manager may start carrying on its activities from the time when such information has been received.
+(4) The manager shall inform the Financial Supervisory Authority in writing of changes in the information as mentioned in the first and second paragraphs at least one month before the change is carried out, or immediately after an unplanned change has taken place. § 6-1 third paragraph third and fourth sentences apply correspondingly. If the change will not affect the manager's compliance with the provisions of the Act, the Financial Supervisory Authority shall without undue delay inform the manager's host state of the change. If the change will mean that the manager's activities or the management of the fund will not be in accordance with national legislation implementing Directive 2011/61/EU of the European Parliament and of the Council, the Financial Supervisory Authority shall within 15 working days inform the manager that the change may not be implemented.
+@@ 18 § 8-2
+# Managers established in another EEA State
+Managers established in another EEA State that are authorised to manage alternative investment funds or provide services as mentioned in § 2-2 third and fourth paragraphs may manage an alternative investment fund established in Norway or provide services as mentioned in § 2-2 third and fourth paragraphs from the time when the supervisory authorities of the manager's home state have informed the manager that notification of activities in Norway has been sent to the Financial Supervisory Authority.
+@@ 19 § 8-3
+# Right of Norwegian managers to manage alternative investment funds established outside the EEA that are not marketed in the EEA
+A manager authorised under § 2-2 may manage an alternative investment fund that is established and marketed only outside the EEA, if satisfactory supervisory cooperation has been established between the supervisory authorities of the home state of the fund and Norway, and the manager complies with provisions laid down in and pursuant to this Act, with the exception of § 4-1 and chapter 5.
+@@ 20 § 8-4
+# Authority to issue regulations
+The Ministry may in regulations lay down further rules on cross-border management of alternative investment funds.
+@@ 21 § 9-1
+# Supervisory authority
+The Financial Supervisory Authority supervises compliance with the provisions of this Act in accordance with the rules in the Financial Supervision Act.
+@@ 22 § 9-2
+# Duty to provide information
+(1) The manager shall give the Financial Supervisory Authority the information required on matters concerning the manager's activities. The same applies to the manager's contractors as mentioned in § 3-5, prime brokers under § 3-4, depositaries and the auditors of these, as far as activities under this Act are concerned. The Financial Supervisory Authority may convene the board of the manager, of the alternative investment fund and of the depositary. The Financial Supervisory Authority may require necessary information from any person connected with the activities of the manager or the alternative investment fund as far as activities under this Act are concerned.
+(2) The depositary shall, at the request of the Financial Supervisory Authority, transmit information that the depositary has obtained in the performance of its duties under this Act.
+(3) If there is a risk that a manager will not be able to meet the capital requirements laid down, or other circumstances occur that may involve a high risk related to the operation of the company, the manager shall immediately notify the Financial Supervisory Authority of this.
+@@ 23 § 9-3
+# Order for rectification and temporary prohibition of carrying on activities
+(1) The Financial Supervisory Authority may give the manager and the depositary an order for rectification or impose a temporary prohibition of carrying on activities, if they have not complied with their duties under provisions in statute or regulations, or have acted contrary to conditions of the authorisation. The same applies if the governing bodies of the company have not complied with the articles of association of the company or the rules of the funds or their own internal guidelines laid down under provisions in statute or regulations. An order may also be given to prevent future non-compliance with duties as mentioned in the first and second sentences.
+(2) The Financial Supervisory Authority may give the manager an order to withdraw as manager of an alternative investment fund if circumstances as mentioned in § 2-8 third paragraph are not rectified even though the Financial Supervisory Authority has given an order for rectification.
+(3) The first and second paragraphs apply correspondingly if the Financial Supervisory Authority is informed by supervisory authorities of another EEA State that a Norwegian manager has contravened rules that apply to the activities in the state concerned. The Financial Supervisory Authority shall inform the authority concerned of the orders that are given.
+(4) If the interests of the investors or of the general public so indicate, the Financial Supervisory Authority may order a manager to suspend the right of subscription and redemption in alternative investment funds that it manages.
+@@ 24 § 9-4
+# Amendment, withdrawal and lapse of authorisation
+(1) The manager's authorisation to carry on activities lapses if the manager becomes subject to bankruptcy proceedings or public composition proceedings.
+(2) The Financial Supervisory Authority may wholly or partly amend, set new conditions for or withdraw the authorisation of the manager, if the manager:
+a. does not make use of the authorisation within twelve months, expressly renounces the authorisation or has not carried on management for more than six months,
+b. has obtained the authorisation by means of incorrect information or other irregularities,
+c. no longer meets the requirements of the Act or the conditions that were set for the authorisation,
+d. commits serious or systematic contraventions of provisions laid down in or pursuant to statute,
+e. is guilty of improper conduct that gives reason to fear that a continuation of the activities may harm the public interest,
+f. does not comply with orders given pursuant to § 9-3, or
+g. being authorised to carry on portfolio management under § 2-2 third paragraph, does not comply with capital requirements under § 2-6 or § 2-7 with associated regulations.
+(3) When the authorisation lapses or is withdrawn, the activities subject to authorisation shall be wound up. The Financial Supervisory Authority exercises supervision during the winding-up period and may give orders on how the winding up is carried out. Transfer of the management to a new manager after notice of withdrawal or withdrawal of the authorisation to carry on management requires consent from the Financial Supervisory Authority. The Financial Supervisory Authority may set conditions on the time of implementation and how the transfer shall be made public. The manager may implement the transfer unless the Financial Supervisory Authority, within one month after having received information, has opposed the transfer or laid down conditions for the transfer. The Financial Supervisory Authority may extend the time limit by up to one month if special circumstances of the case make it necessary. The Financial Supervisory Authority shall inform the manager of the extension of the time limit. The costs of the transfer shall be covered by the manager. The Ministry may lay down supplementary regulations to this provision.
+(4) If the authorisation of a manager that carries on activities in another EEA State lapses or is withdrawn, the Financial Supervisory Authority shall inform the supervisory authorities of the host state.
+@@ 25 § 9-4a
+# Appointment of an administrator
+(1) If the manager does not comply with orders given under § 9-4 third paragraph second sentence, and it is considered necessary in order to safeguard the interests of the investors, the Financial Supervisory Authority may appoint one or more administrators to ensure a proper winding up of the activities subject to authorisation. The same applies if the Financial Supervisory Authority has reason to believe that the undertaking will breach an order given under § 9-4 third paragraph second sentence, and the risk that the clients will suffer substantial losses is considerably greater if the appointment has to wait. The assignment shall apply until the activities subject to authorisation have been wound up, or until the Financial Supervisory Authority brings it to an end. The administrator shall have the necessary qualifications to perform the assignment and shall not have conflicts of interest.
+(2) The tasks and powers of the administrator are determined by the Financial Supervisory Authority in the individual case and may include the tasks of the general manager and the board. It may be laid down that decisions in particular matters may not be made without consent from the administrator or approval from the Financial Supervisory Authority.
+(3) If the administrator is wholly or partly to take over the tasks and powers of the board, the Financial Supervisory Authority shall notify the Register of Business Enterprises that an administrator has been appointed, and who this is. The notification shall also state which of the tasks of the board and which powers the administrator has taken over. The notification shall be published by the Register of Business Enterprises.
+(4) The administrator shall regularly report to the Financial Supervisory Authority on the performance of the assignment. The administrator is not liable for damage caused in the performance of the assignment, unless the damage is due to the administrator's own intent or gross negligence.
+(5) The costs of the administrator shall be covered by the manager.
+(6) The Ministry may lay down supplementary regulations to this provision.
+@@ 26 § 9-5
+# Prohibition of holding a management function
+(1) If board members, contractors or employees of undertakings authorised to carry on activities covered by this Act have contravened or been complicit in contravention of provisions laid down in or pursuant to this Act, the Securities Funds Act, or the SFTR, cf. the Securities Trading Act § 17A-1, Articles 13 and 14, the Financial Supervisory Authority may make a decision that the person concerned may not hold a management function in an undertaking that must have authorisation to carry on activities under this Act or the Securities Funds Act, if the contravention or the complicity in it means that the person concerned must be considered unfit to hold a management function in an undertaking that must have authorisation to carry on activities under this Act or the Securities Funds Act.
+(2) A decision under the first paragraph may be made for a period of up to five years.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 27 § 9-6
+# Administrative fine
+(1) The Financial Supervisory Authority may impose an administrative fine for contravention of:
+a. § 1-4, § 2-1, § 2-2, § 2-5, § 2-8, §§ 3-1 to 3-3, § 3-5, §§ 3-7 to 3-10, chapter 4, §§ 5-1 to 5-3, § 6-1, § 6-2 first and third paragraphs, § 6-4, § 6-5, chapter 7, § 8-1 and regulations issued to supplement these provisions,
+b. the EuVECA Regulation Articles 5 to 7, 12 to 14a and for use of the designation EuVECA in the marketing of funds that are not established in accordance with Article 3 letter b (iii) of the Regulation,
+c. the EuSEF Regulation Articles 5 to 7 and 13 to 15a, and for use of the designation EuSEF in the marketing of funds that are not established in accordance with Article 3 letter b (iii) of the Regulation,
+d. the ELTIF Regulation Articles 4, 13, 15, 23 to 25, 28, 30 and 31,
+e. the Money Market Funds Regulation Articles 6, 9 to 21, 23 to 34 and 36,
+f. Regulation (EU) 2019/1156 on cross-border distribution of funds Article 4,
+g. the SFTR, cf. the Securities Trading Act § 17A-1, Articles 13 and 14, or supplementary regulations to these.
+(2) The Financial Supervisory Authority may also impose an administrative fine if the undertaking has obtained authorisation or been registered by means of incorrect information or other irregularities.
+(3) Complicity in a contravention as mentioned in the first and second paragraphs may be sanctioned in the same way.
+(4) Natural persons may have an administrative fine imposed on them only for intentional or negligent contraventions.
+(5) Undertakings may have an administrative fine imposed on them when the undertaking or someone who has acted on behalf of the undertaking has committed a contravention as mentioned in the first or second paragraph.
+(6) For undertakings, an administrative fine may be set of up to 42 million kroner or up to 10 per cent of the total annual turnover according to the last approved annual accounts. For a parent undertaking or a subsidiary of a parent undertaking that shall prepare consolidated accounts under Directive 2013/34/EU, it is the total annual turnover, or corresponding income under relevant accounting directives, according to the last available consolidated annual accounts approved by the management of the ultimate parent undertaking, that shall be regarded as total annual turnover under the first sentence.
+(7) For natural persons, an administrative fine may be set of up to 42 million kroner.
+(8) The administrative fine may be set at up to twice the profit gained or loss avoided as a result of the contravention, if this gives a higher fine than the assessment under the sixth and seventh paragraphs.
+(9) The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The time limit is interrupted when the Financial Supervisory Authority gives advance notice of or makes a decision on an administrative fine.
+(10) The Ministry may lay down regulations on interest on late payment of an administrative fine.
+@@ 28 § 9-7
+# Factors in imposing an administrative fine
+In deciding whether an administrative fine shall be imposed, and in the assessment of its amount, account may be taken of:
+a. the gravity and duration of the contravention
+b. the degree of fault of the offender
+c. the financial strength of the offender, in particular total turnover or annual income
+d. profit gained or loss avoided
+e. losses caused to third parties as a result of the contravention
+f. willingness to cooperate with the authorities
+g. previous contraventions
+h. circumstances as mentioned in the Public Administration Act § 46 second paragraph
+i. other relevant circumstances.
+@@ 29 § 9-8
+# Duty of confidentiality etc.
+(1) Anyone who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons concerning information that deals with measures and sanctions related to this Act, if publication of the information may create serious disturbance in the financial markets or cause the parties concerned disproportionately great harm.
+(2) Anyone who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons for information exchanged between these authorities and the EFTA Surveillance Authority, the European Banking Authority, the European Securities and Markets Authority, the European Insurance and Occupational Pensions Authority and the European Systemic Risk Board under this Act and associated regulations. The duty of confidentiality under the first sentence nevertheless does not apply when the authority concerned states that the information may be passed on, or when this is necessary in connection with legal proceedings.
+@@ 30 § 10-1
+# Duty to provide information
+(1) The Financial Supervisory Authority may, for statistical use, order a foreign manager that carries on activities under § 6-3, § 6-4, § 6-5, § 7-1 and § 8-2 to submit reports on its activities.
+(2) The Financial Supervisory Authority may require the information from foreign managers that is considered necessary to check that the rules that apply to the activities in this country are complied with.
+@@ 31 § 10-2
+# Order for rectification etc.
+(1) The Financial Supervisory Authority may give a manager that carries on activities, including marketing, under § 6-3, § 6-4, § 6-5, § 6-8, § 7-1, § 7-7 or § 8-2, an order for rectification, including cessation of activities in this country, if the activities are carried on contrary to statute or regulations.
+(2) Before an order is given under the first paragraph, the supervisory authorities of the manager's home state shall be notified and given the opportunity to take measures to bring the unlawful situation to an end.
+(3) If measures under the second paragraph are not sufficient to bring the unlawful situation to an end, the Financial Supervisory Authority may take necessary measures, including to prevent new contraventions. Before a decision is made, the Financial Supervisory Authority shall notify the supervisory authorities of the manager's home state.
+(4) The Financial Supervisory Authority may take necessary measures to ensure financial stability, the integrity of the market or protect investors in Norway, if rules in the manager's home state are not followed. Before measures are taken, the supervisory authorities of the manager's home state shall be notified and given the opportunity to take measures to bring the unlawful situation to an end.
+@@ 32 § 10-3
+# Withdrawal of authorisation to carry on marketing in Norway
+The Financial Supervisory Authority may withdraw authorisation to market alternative investment funds in Norway granted pursuant to § 6-4, § 6-5 or § 7-1 if the requirements in the provisions are no longer met, conditions of the authorisation have been breached or rules laid down pursuant to § 6-6 have been contravened. The Financial Supervisory Authority may moreover in special cases withdraw authorisation under § 7-1 in order to protect non-professional investors.
+@@ 33 § 10-4
+# Supervisory cooperation and exchange of information with other supervisory authorities
+(1) The Financial Supervisory Authority may allow the authorities of other states to carry out supervision in Norway.
+(2) After prior notification to the Financial Supervisory Authority, the competent authorities of the manager's home state may, in cooperation with the Financial Supervisory Authority, carry out on-site inspection of a branch established in accordance with § 8-2.
+(3) The second paragraph does not prevent the Financial Supervisory Authority from carrying out the on-site inspection that is considered necessary to check that the rules that apply to the activities of the branch in this country are complied with.
+(4) The Financial Supervisory Authority may pass on information received in accordance with this Act to supervisory authorities in other EEA States.
+(5) The Ministry may in regulations lay down further rules on supervisory cooperation and exchange of information between authorities.
+@@ 34 § 10-5
+# Restrictions on the management of alternative investment funds etc.
+(1) The Financial Supervisory Authority may:
+a. prohibit marketing of units in an alternative investment fund if the manager does not have authorisation under § 6-5,
+b. impose on a manager established outside the EEA restrictions concerning the management of an alternative investment fund in the event of an excessive cross-border concentration of risk in a particular market,
+c. impose on a manager established outside the EEA restrictions concerning the management of an alternative investment fund if the activity potentially constitutes an important source of counterparty risk to a credit institution or another systemically relevant institution.
+(2) The Financial Supervisory Authority may make decisions as mentioned in the first paragraph only if the measure effectively addresses the threat to the financial markets or financial stability, or significantly increases the possibilities of monitoring the threat. A decision under the first paragraph may not be made if the measure creates a risk of regulatory arbitrage or harms the efficiency of the financial markets, including by reducing liquidity in the markets or creating uncertainty for market participants in a disproportionate manner.
+@@ 35 § 11-1
+# Penalties
+A penalty of fines or imprisonment for up to one year shall be imposed on any person who intentionally or negligently:
+a. contravenes § 2-2, § 3-5, § 4-4, § 4-5, § 5-3, §§ 6-1 to 6-5, §§ 7-1 to 7-3, §§ 8-1 to 8-3, § 9-2, § 9-3, § 10-1 or § 10-2, the SFTR, cf. the Securities Trading Act § 17A-1, Article 14, or rules or authorisations issued pursuant to the said provisions,
+b. grossly or repeatedly contravenes § 3-2 or § 3-3.

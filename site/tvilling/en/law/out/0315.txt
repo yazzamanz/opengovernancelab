@@ -1,0 +1,216 @@
+@@ 0 § 33
+# Information to customers
+Before a customer relationship is established or a transaction is carried out, obliged entities shall give the customer information on the rules on the processing of personal data under this Act and regulations issued pursuant to the Act.
+@@ 1 § 34
+# Processing of information by Økokrim
+(1) Økokrim shall erase information submitted under § 26 no later than five years after the information was registered, unless new information has been registered or steps in an investigation or legal proceedings have been taken against the data subject during this period. The storage period shall in any event not exceed fifteen years.
+(2) Økokrim may pass on information submitted under § 26 to other public authorities working on the prevention of matters covered by §§ 131 to 136 a of the Penal Code. Økokrim may also pass on information submitted under § 26 to the Norwegian Tax Administration and Norwegian Customs for use in their work on tax, excise duties and customs duty.
+(3) The Ministry may in regulations issue further rules on the processing by Økokrim and the police of information received, including on the erasure of information.
+@@ 2 § 35
+# Internal control
+(1) Obliged entities shall, through internal control in the enterprise, ensure that this Act is complied with.
+(2) If a risk assessment of the scope and nature of the enterprise so indicates, obliged entities shall
+a. appoint a compliance officer
+b. carry out suitability assessments of employees
+c. establish an independent control of compliance with the internal procedures of the enterprise
+@@ 3 § 36
+# Training
+(1) Obliged entities shall ensure that employees and others who perform assignments for the undertaking are given training so that they are familiar with the obligations of the enterprise under this Act and are able to recognise matters that may indicate money laundering and terrorist financing.
+(2) The training shall be given regularly so that the knowledge is maintained and updated.
+@@ 4 § 37
+# Protection against negative reactions to reporting. Whistleblowing systems
+(1) Obliged entities shall ensure that a person who reports a suspicion of money laundering or terrorist financing to Økokrim is not subjected to threats and similar reactions as a result of the reporting.
+(2) If a risk assessment of the nature and scope of the enterprise so indicates, obliged entities shall establish an independent system for anonymous whistleblowing about contraventions of the Act or regulations issued pursuant to the Act.
+@@ 5 § 38
+# Electronic monitoring systems
+(1) Obliged entities as mentioned in § 4 first paragraph letters a, b and c shall have electronic monitoring systems to detect matters that may indicate money laundering and terrorist financing.
+(2) The Financial Supervisory Authority may by individual decision make exceptions from the first paragraph.
+(3) The Ministry may in regulations order other obliged entities to have electronic monitoring systems and lay down further rules for electronic monitoring systems.
+@@ 6 § 39
+# Activities of obliged entities abroad
+(1) Obliged entities that carry on activities in another EEA state shall ensure that the activities comply with that state's legislation implementing Directive (EU) 2015/849.
+(2) Obliged entities shall ensure that branches or majority-owned subsidiaries in states outside the EEA (third countries) where the requirements for the prevention and detection of money laundering and terrorist financing are less strict than under this Act follow provisions laid down in or pursuant to this Act, provided that the legislation of the third country so permits.
+(3) If the legislation of the third country does not permit provisions laid down in or pursuant to this Act to be followed, obliged entities shall implement additional measures to detect and prevent money laundering and terrorist financing and notify the supervisory authority of the measures.
+(4) If measures under the third paragraph are not sufficient, the supervisory authority may decide that obliged entities
+a. shall not establish customer relationships
+b. shall terminate customer relationships
+c. shall not carry out transactions
+(5) The Ministry may in regulations issue further rules on measures under the third paragraph.
+@@ 7 § 40
+# National contact point for agents of foreign payment institutions and e-money institutions
+The Ministry may in regulations issue further rules on requirements for a national contact point for agents of foreign payment institutions and e-money institutions, including duties of the contact point.
+@@ 8 § 41
+# Duty to disclose trusteeship of a foreign trust, etc.
+Trustees of foreign trusts or similar legal arrangements have a duty to disclose the trusteeship when obliged entities apply customer due diligence measures as a result of the trustee establishing a customer relationship or carrying out a transaction as trustee.
+@@ 9 § 42
+# Requirement of authorisation for providers of business services. Withdrawal
+(1) Business services may be offered only by natural and legal persons authorised by the Financial Supervisory Authority. Authorisation is granted on application. Authorisation from the Financial Supervisory Authority is nevertheless not necessary for lawyers, state-authorised accountants, accounting firms, state-authorised and registered auditors and approved audit firms.
+(2) Authorisation shall not be granted to natural persons who are considered unfit because the person concerned has been convicted of a criminal offence, and the criminal offence gives reason to assume that the person concerned will not be able to discharge the position or office in a proper manner, or has in a position or in the exercise of other offices displayed such conduct that there is reason to assume that the person concerned will not be able to discharge the position or office in a proper manner.
+(3) For legal persons applying for authorisation to offer business services, requirements for fitness as mentioned in the second paragraph apply correspondingly to beneficial owners, board members, the general manager and other persons in the actual management of the enterprise. In the event of changes in positions as mentioned in the first sentence, written notification shall be given to the Financial Supervisory Authority.
+(4) On application for authorisation and on notification of a change of position, office or function under the third paragraph second sentence, an ordinary police certificate of conduct under § 40 of the Police Databases Act shall be presented.
+(5) The Ministry may in regulations issue further rules on the authorisation scheme.
+(6) If the conditions for authorisation are no longer met, the Financial Supervisory Authority may withdraw the authorisation.
+@@ 10 § 43
+# Supervisory authorities
+(1) The supervisory authorities shall supervise that obliged entities comply with provisions laid down in or pursuant to the Act.
+(2) The supervisory authorities are
+a. the Financial Supervisory Authority for obliged entities under § 4 first paragraph letters a to c, e to o and second paragraph letters a, b, c no. 1 and d to f
+b. the Supervisory Authority for Lawyers for obliged entities under § 4 second paragraph letter c nos. 2 to 5
+c. the Gambling Authority for obliged entities under § 4 second paragraph letter g
+d. the supervisory authority for obliged entities under § 4 second paragraph letters h and i, as determined by the Ministry in regulations. The regulations may contain further rules on the conduct of supervision, including on
+1. the duty to provide information and the handing over of documents regardless of any duty of confidentiality, including on the periodic submission of information and requirements for electronic reporting in specific formats
+2. on-site inspections at obliged entities and associated examination of documents, premises, accounts, records and any other information processing system for use in the obliged entities' compliance with the Anti-Money Laundering Act and its regulations
+3. the supervisory authority's processing of information, including the duty of confidentiality, and cooperation with other authorities, including the sharing of information
+4. the handling of appeals against decisions made by the supervisory authority
+5. the keeping of a register of obliged entities under supervision and access to the register, including a duty of registration
+6. payment of fees to cover the expenses of the supervisory authority.
+(3) Rules on the conduct of supervision by the Financial Supervisory Authority and the Supervisory Authority for Lawyers follow from the Financial Supervision Act and the Lawyers Act.
+@@ 11 § 44
+# Powers of the Gambling Authority
+(1) The Gambling Authority may carry out the investigations considered necessary to conduct supervision under § 43, including conducting supervision at providers of gambling services.
+(2) A provider of gambling services is obliged to provide the information and documents that the Gambling Authority requires.
+@@ 12 § 45
+# The supervisory authority's duty of confidentiality regarding whistleblowing and sanctions, etc.
+(1) Any person who performs work or services for the supervisory authority or the appeals body of the supervisory authority has a duty of confidentiality towards unauthorised persons regarding information concerning measures and sanctions relating to contravention of rules in this Act or regulations pursuant to the Act, for as long as publication of the information may cause serious disturbance in the financial markets or inflict disproportionately great harm on the parties affected. §§ 13, 13 b to 13 e and 13 g of the Public Administration Act do not apply to information as mentioned in the first sentence.
+(2) Any person who performs work or services for the supervisory authority or the appeals body has a duty of confidentiality towards unauthorised persons regarding the identity of persons who have given reports, tip-offs or similar information on contraventions of the Act and associated regulations, and regarding other information that may make the identity known, unless use of the information is necessary as part of further investigations of the contravention or subsequent legal proceedings in the case. The duty of confidentiality under the first sentence also applies towards the parties to the case and their representatives.
+@@ 13 § 46
+# The supervisory authority's duty to report
+If the supervisory authority suspects that there are matters connected with money laundering or terrorist financing, information on this shall be submitted to Økokrim.
+@@ 14 § 47
+# Order to cease unlawful matters. Coercive fine
+(1) The supervisory authority may order obliged entities to bring to an end matters that are contrary to the Act or regulations issued pursuant to the Act. The supervisory authority may set a time limit for compliance with the order.
+(2) If obliged entities do not comply with an order under the first paragraph within the time limit set, the supervisory authority may impose a coercive fine. The Ministry may in regulations issue further rules on the setting of coercive fines, including the size of the fine.
+@@ 15 § 48
+# Prohibition against holding a management function
+(1) If an obliged entity who is a natural person has contravened a provision laid down in or pursuant to this Act and the contravention means that the person concerned is considered unfit to hold a management function in an undertaking that is an obliged entity, the supervisory authority may prohibit the person concerned from holding such management functions.
+(2) If an undertaking that is an obliged entity has contravened a provision laid down in or pursuant to this Act and the contravention means that a person with a management function or another employee of the undertaking who can be held responsible for the contravention is considered unsuitable to hold a management function in an undertaking that is an obliged entity, the supervisory authority may prohibit the person concerned from holding such management functions. The same applies to others who perform assignments on behalf of the undertaking.
+(3) Information on prohibitions imposed may be exchanged between the supervisory authorities.
+@@ 16 § 49
+# Administrative fine
+(1) If obliged entities or someone who has acted on behalf of an undertaking that is an obliged entity have contravened §§ 6 to 8, chapter 4, §§ 25, 26, 27, 28, 30, 35, 36, 39, 42 or 52 or regulations issued pursuant to these provisions, the supervisory authority may impose an administrative fine on the obliged entity. § 46 first paragraph first sentence of the Public Administration Act applies to the imposition of an administrative fine on undertakings that are obliged entities. Obliged entities that are not undertakings must have shown intent or gross negligence.
+(2) When an administrative fine is imposed on an undertaking under the first paragraph, an administrative fine may in addition be imposed on board members or the general manager, or a person in a corresponding position in an undertaking without a board or general manager, if the person concerned has shown intent or gross negligence.
+(3) An administrative fine may be imposed on board members, managers, employees and others who perform assignments on behalf of obliged entities if the person concerned has with intent or gross negligence contravened §§ 26 or 28. An administrative fine under this paragraph may be imposed without a fine being imposed on the undertaking.
+(4) Obliged entities as mentioned in § 4 first paragraph letters d, f, l, m and o, second and fifth paragraphs, may have an administrative fine of up to NOK 9 million imposed on them. The same applies to board members, managers, employees and others who perform assignments on behalf of obliged entities as mentioned in § 4 first paragraph letters d, f, l, m and o, second and fifth paragraphs, if an administrative fine may be imposed on them under the second and third paragraphs. If the gain obtained by the contravention can be calculated, an administrative fine corresponding to up to twice the gain may be imposed instead.
+(5) Obliged entities as mentioned in § 4 first paragraph letters a to c, e, g to k, n and p may have an administrative fine of up to NOK 44 million imposed on them. The same applies to board members, managers, employees and others who perform assignments on behalf of obliged entities as mentioned in § 4 first paragraph letters a to c, e, g to k, n and p, if an administrative fine may be imposed on them under the second and third paragraphs. If the gain obtained by the contravention can be calculated, an administrative fine corresponding to up to twice the gain may be imposed instead. For obliged entities, the administrative fine may be imposed at up to 10 per cent of the turnover in the most recently approved annual accounts, if this amount is higher. If obliged entities are part of a group, the most recently approved consolidated annual accounts shall be used as the basis.
+(6) The Ministry may in regulations issue further rules on the determination of the amount of administrative fines.
+(7) The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The limitation period is interrupted when the supervisory authority sends advance notice of or makes a decision on an administrative fine.
+@@ 17 § 50
+# Factors in the assessment of a prohibition against holding a management function and a decision on an administrative fine
+In assessing whether a prohibition against holding a management function under § 48 shall be issued or an administrative fine under § 49 shall be imposed, account shall be taken of, among other things
+a. the gravity and duration of the contravention
+b. the degree of fault of the offender
+c. the financial capacity of the offender
+d. the obliged entity's risk assessments under § 7 and procedures under § 8
+e. advantages that were obtained or could have been obtained by the contravention
+f. whether third parties have been caused loss
+g. the degree of cooperation with the authorities
+h. any previous contraventions of the Anti-Money Laundering Act or regulations issued under the Act
+The same factors shall be taken into account in determining the amount of an administrative fine.
+@@ 18 § 51
+# Penalties
+(1) Undertakings that are obliged entities and that contravene §§ 9, 12, 13, 17, 18, 24, 25, 26, 28, 30 or 42 or regulations issued pursuant to these provisions shall be punished by fines. When an undertaking may be punished under the first sentence, board members or the general manager, or a person in a corresponding position in an undertaking without a board or general manager, may be punished by fines if the person concerned has shown intent or gross negligence in connection with the contravention. In particularly aggravating circumstances, imprisonment for up to 1 year may be applied.
+(2) Obliged entities who are natural persons and who with intent or gross negligence contravene §§ 9, 12, 13, 17, 18, 24, 25, 26, 28, 30 or 42 or regulations issued pursuant to these provisions shall be punished by fines. In particularly aggravating circumstances, imprisonment for up to 1 year may be applied.
+(3) Board members, managers, employees and others who perform assignments on behalf of the undertaking shall be punished by fines if the person concerned with intent or gross negligence contravenes § 26 or § 28. In particularly aggravating circumstances, imprisonment for up to 1 year may be applied.
+@@ 19 § 52
+# Information accompanying transfers of funds and certain crypto-assets
+(1) EEA Agreement Annex IX no. 23b (Regulation (EU) 2023/1113) on information accompanying transfers of funds and certain crypto-assets (TFR II) applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) The Ministry may in regulations issue rules in line with Regulation (EU) 2023/1113 Article 26 on the storage of personal data beyond five years, but not for more than ten years in total.
+@@ 20 § 53
+# Commencement
+The Act applies from the date decided by the King. The King may bring the individual provisions of the Act into force at different times. The Ministry may issue transitional rules.
+@@ 21 § 54
+# Amendments to other Acts
+From the date on which the Act enters into force, the following amendments are made to other Acts:
+1. Act of 6 March 2009 no. 11 on measures against money laundering and terrorist financing, etc. is repealed. – – –
+@@ 22 § 1
+# Purpose of the Act
+The purpose of the Act is to promote sustainable products and value chains for products that contribute to a resource-efficient and sustainable pattern of production and consumption for products in a circular economy.
+@@ 23 § 2
+# Application of the Act to Svalbard
+The King may issue regulations on the application of the Act to Svalbard and lay down special rules that are necessary in view of the local conditions.
+@@ 24 § 3
+# Ecodesign
+The King may issue regulations to implement legal acts adopted pursuant to Directives 2005/32/EC and 2009/125/EC and incorporated into the EEA Agreement, including on
+a. sustainability requirements relating to the design, composition, content and properties of products, such as content of chemical substances that give cause for concern, content of recycled raw material, energy use and energy efficiency, climate and environmental footprint, durability, reusability, repairability, detachability or recyclability
+b. performance and functional requirements
+c. requirements for documentation of and information on compliance with requirements under letters a and b, and a duty to make documentation and information available.
+@@ 25 § 4
+# Sustainable products and value chains
+The King may issue regulations to implement obligations under EEA law on requirements for sustainability throughout the value chain for batteries, vehicles, packaging, plastics, electrical and electronic products and textiles, including on
+a. duties and responsibility of market operators for sustainability in the value chain
+b. due diligence requirements and due diligence statements on sustainability, including social sustainability
+c. sustainability requirements for the properties of the product, including requirements for the design and shaping of products, such as durability and quality, content of chemical substances that give cause for concern, content of recycled raw material, climate and environmental footprint, energy use and energy efficiency, repairability, detachability, reusability or recoverability
+d. performance and functional requirements for products
+e. documentation of sustainability aspects of products
+f. making information on sustainability aspects available to the market and users
+g. restrictions on and prohibition of the import, export, sale and use of products
+h. reduction of consumption and measures to promote sustainable consumption patterns
+i. extended producer responsibility, including registers of producers
+j. prevention of the generation of waste, waste management, binding targets for the recovery of waste including targets for preparation for reuse and recycling, and waste plans
+k. green public procurement
+l. reporting and control procedures.
+@@ 26 § 4a
+# Sustainability requirements for fuels
+@@ 27 § 5
+# Supervisory authority
+The King determines who is the supervisory authority under this Act.
+The supervisory authority shall have free access to buildings, means of transport, warehouses, installations or areas where products regulated pursuant to this Act are located, or which are used for the business activity. Supervision may also be carried out digitally.
+The supervisory authority may require to have produced to it, and to examine, documents and other material that may be of significance for its tasks under this Act.
+The supervisory authority may examine, take samples of and inspect products and equipment, etc. regulated pursuant to this Act. The supervisory authority may acquire products under a concealed identity in order to detect breaches of provisions laid down pursuant to this Act.
+Unless weighty considerations indicate otherwise, the supervisory authority shall prepare a written report on the result of the inspection.
+@@ 28 § 6
+# Duty to provide information
+The supervisory authority may order any person to provide information that is necessary to perform tasks under this Act. Public authorities are obliged to provide information notwithstanding any duty of confidentiality. The supervisory authority may decide in what form the information shall be provided.
+The supervisory authority may order a person who produces, imports or sells a product to submit samples of the product free of charge, or to arrange for or pay for examinations found necessary to assess a product's properties, content and effects, as well as matters relating to the production of the product and to the supply chain.
+The supervisory authority may decide that the costs of submitting samples or of examinations as mentioned in the second paragraph shall be divided among several producers, importers or sellers, or that they shall be covered wholly or partly by the public authorities. The costs and reimbursement of the costs are enforceable by attachment.
+The King may issue regulations on the duty to provide information, the duty to carry out examinations and the covering of costs as mentioned in the first to third paragraphs. The King may also issue regulations on a duty to store and have available information on matters that are relevant to the implementation of provisions laid down pursuant to this Act, including on the properties and content of products and information on the supply chain.
+@@ 29 § 7
+# Decisions necessary for the implementation of the Act
+The supervisory authority may make individual decisions that are necessary for the implementation of provisions laid down pursuant to §§ 3, 4, 6, 8, 10 and 11, including to
+a. prohibit the production, import, sale, export, use or other handling of products
+b. order the recall or withdrawal of products
+c. order the implementation of measures to bring a product or a case into conformity with provisions laid down pursuant to this Act.
+The King may issue regulations that are necessary to implement provisions laid down pursuant to §§ 3, 4, 6, 8, 10 and 11.
+@@ 30 § 8
+# Temporary prohibition
+The supervisory authority may, when there are special reasons, temporarily prohibit the production, import, sale, use or other handling of products until sufficient information has been submitted in accordance with § 6. The same applies if there is reasonable cause to doubt information submitted.
+When it is required in order to assess the properties of the product and to issue regulations under §§ 3 or 4 or to make a decision under § 7, a temporary prohibition as mentioned in the first paragraph may be extended for up to 6 months from the time when sufficient information is available. When special reasons so indicate, such a prohibition may be extended for a further 6 months.
+The King may issue regulations on a temporary prohibition as mentioned in the first and second paragraphs.
+@@ 31 § 9
+# Risk-reducing measures
+If there is a risk of harm to health or the environment and there are otherwise special reasons, the supervisory authority may order a person who produces, imports, processes, sells, uses or in any other way handles a product to take measures, alone or in cooperation, to reduce the risk, including to
+a. publish warning information or similar to distributors or users of the product
+b. recall or withdraw the product from users or distributors
+c. render the product harmless.
+A decision may further be made to prohibit the export of products that constitute a risk as mentioned in the first paragraph.
+The supervisory authority may itself implement measures under the first or second paragraph and may in such cases claim reimbursement of the costs of the measures from the person who has been or could have been given the order.
+@@ 32 § 10
+# Duty to notify
+The King may issue regulations on a duty to inform the supervisory authority of matters that are relevant to the implementation of this Act, such as knowledge that a product does not meet requirements laid down pursuant to this Act.
+Decisions under the first paragraph shall as a general rule apply to specific products or product groups.
+@@ 33 § 11
+# Internal control
+The King may issue regulations on internal control and internal control systems to ensure that requirements laid down pursuant to this Act are complied with.
+@@ 34 § 12
+# Fees
+The King may issue regulations on fees for the processing of applications for permits and the like under provisions pursuant to this Act, and for control measures carried out to ensure that decisions made pursuant to this Act are followed. The fees are set so that in total they do not exceed the supervisory authority's costs of the case processing or the control scheme.
+The fee is enforceable by attachment.
+@@ 35 § 13
+# Coercive fine
+To ensure that decisions pursuant to this Act are implemented, the supervisory authority may make a decision on a coercive fine payable to the state.
+A coercive fine may be set when a contravention of a decision pursuant to this Act has been discovered. The coercive fine begins to run if the person responsible exceeds the time limit for remedying the matter set by the supervisory authority. A coercive fine may also be set in advance and then runs from the time any contravention begins.
+The coercive fine is imposed on the person responsible for the contravention. If the contravention has taken place on behalf of an undertaking, the coercive fine shall normally be imposed on the undertaking.
+@@ 36 § 14
+# Administrative fine
+The King may issue regulations on the imposition and determination of the amount of an administrative fine on any person who with intent or negligence contravenes
+a. provisions in regulations issued under §§ 3, 4, 6, 7, 8, 10 and 11
+b. duties that follow from individual decisions made under §§ 6 to 9
+c. duties that follow from individual decisions made under regulations pursuant to §§ 3, 4, 6, 8, 10 and 11.
+An undertaking may have an administrative fine imposed on it if the contravention was committed by someone acting on behalf of the undertaking. This applies even if no individual person can have an administrative fine imposed on them for the contravention.
+The right to impose an administrative fine becomes time-barred 2 years after the contravention has ceased. The time limit is interrupted when the supervisory authority gives advance notice of or makes a decision on an administrative fine.
+@@ 37 § 15
+# Penalties
+In regulations under §§ 3, 4, 6, 8, 10 and 11 it may be provided that contravention of the regulations with intent or negligence shall be punished by fines.
+@@ 38 § 16
+# Commencement
+The Act applies from the date decided by the King.

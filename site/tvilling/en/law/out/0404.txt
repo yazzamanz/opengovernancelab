@@ -1,0 +1,320 @@
+@@ 0 heading
+Chapter I. Scope.
+@@ 1 heading
+Chapter II. Recognition and enforcement of decisions on parental responsibility etc. under the European Convention.
+@@ 2 heading
+Chapter III. Return of abducted children under the Hague Convention.
+@@ 3 heading
+Chapter IV. Procedure.
+@@ 4 heading
+Chapter V. Miscellaneous provisions.
+@@ 5 heading
+European Convention of 20 May 1980 on Recognition and Enforcement of Decisions concerning Custody of Children and on Restoration of Custody of Children.
+@@ 6 heading
+Part I. Central authorities.
+@@ 7 heading
+Part II. Recognition and enforcement of decisions and restoration of custody.
+@@ 8 heading
+Part III. Procedure.
+@@ 9 heading
+Part IV. Reservations.
+@@ 10 heading
+Part V. Other instruments.
+@@ 11 heading
+Part VI. Final provisions.
+@@ 12 heading
+Convention of 25 October 1980 on the Civil Aspects of International Child Abduction.
+@@ 13 heading
+Chapter I. Scope of the Convention.
+@@ 14 heading
+Chapter II. Central authorities.
+@@ 15 heading
+Chapter III. Return of children.
+@@ 16 heading
+Chapter IV. Rights of access.
+@@ 17 heading
+Chapter V. General provisions.
+@@ 18 heading
+Chapter VI. Final provisions.
+@@ 19 § 1
+(1) The provisions of §§ 2 to 10, § 13, § 14, §§ 16 to 18 and §§ 20 to 22 apply in relation to the states that are parties to the European Convention of 20 May 1980 on Recognition and Enforcement of Decisions concerning Custody of Children and on Restoration of Custody of Children. In relation to Denmark, Finland, Iceland and Sweden, the provisions do not apply in so far as special provisions apply.
+(2) The provisions of §§ 2 to 5, §§ 11 to 13 and §§ 15 to 19 a and §§ 21 to 22 apply in relation to the states that are parties to the Hague Convention of 25 October 1980 on the Civil Aspects of International Child Abduction.
+@@ 20 § 2
+Subject to reciprocity, the King may decide that the rules in this Act on recognition and enforcement of decisions on parental responsibility or return of children shall also apply in relation to a state that is not a party to the European Convention or the Hague Convention.
+@@ 21 § 3
+In this Act, decision means a judgment, order, ruling or administrative decision made by a court or other public body. The same applies to an agreement that has been approved by a competent public body.
+@@ 22 § 4
+The Act applies to children who have not reached the age of 16.
+@@ 23 § 5
+(1) The central authority shall:
+a. receive and transmit communications under the Conventions
+b. cooperate with the central authorities in the Contracting States
+c. perform the tasks which the Conventions otherwise impose on it.
+(2) The central authority may, notwithstanding the duty of confidentiality, obtain from the National Population Register the information that is necessary for the performance of tasks under this Act. The central authority shall also have access to information in the register for the purpose of studies and the production of statistics.
+(3) The King decides who shall be the central authority under this Act.
+@@ 24 § 6
+(1) A decision on parental responsibility or right of access made in a state that is a party to the European Convention applies in Norway. If the decision can form the basis for enforcement in the state where it was made (the state of origin), enforcement may also be carried out in Norway.
+(2) If there is no decision as mentioned in the first paragraph that can form the basis for enforcement in the state of origin at the time the child was removed across an international border, any later decision made in a Contracting State and declaring the removal wrongful shall have the same effect as a decision under the first paragraph.
+@@ 25 § 7
+Recognition and enforcement of a decision as mentioned in § 6 shall not take place if:
+a. this would be clearly incompatible with the fundamental principles of Norwegian law relating to the family and the legal position of children
+b. the decision, because of changed circumstances, is manifestly no longer in accordance with the best interests of the child. Changed circumstances include the time that has passed since the decision was made, but not merely a change that has occurred in the child's place of residence after the wrongful removal
+c. the child, at the time the case was brought before the court or taken up for consideration by an administrative body in the state of origin, was a national of or was habitually resident in Norway without at the same time having any such connection with the state of origin
+d. the child, at the time the case was brought before the court or taken up for consideration by an administrative body in the state of origin, was a national both of Norway and of the state of origin and was habitually resident in Norway
+e. the child, under the law of the state of which the child is a national or in which the child is habitually resident, has the right to decide for himself or herself where to live, or
+f. the decision is incompatible with a decision made in Norway in a case commenced before the application for recognition or enforcement was submitted, and the refusal is in accordance with the best interests of the child. A decision that was made in a third state and that is enforceable in Norway is treated as equivalent to a decision made in Norway.
+@@ 26 § 8
+A decision in a case under § 6 that was made in the absence of the defendant or the defendant's legal representative shall be recognised or enforced only when the following conditions are met:
+a. The defendant has been served with the writ of summons or an equivalent document in sufficient time to submit a defence. This requirement nevertheless does not apply when the reason for the lack of service or delayed service is that the defendant has kept his or her whereabouts secret from the opposing party.
+b. The authority that made the decision has based its competence either on the habitual residence of the defendant, on the last common habitual residence of the child's parents as long as one of the parents still lives there, or on the habitual residence of the child.
+@@ 27 § 9
+(1) The proceedings in a case on enforcement of a decision as mentioned in § 6 may be stayed if:
+a. the decision is being reviewed by way of an ordinary legal remedy in the state of origin
+b. legal proceedings on parental responsibility or right of access were brought in Norway before proceedings were brought in the state of origin, and have not yet been concluded
+c. the question of recognition or enforcement of another decision on the parental responsibility or the right of access is being considered at the same time in another case.
+(2) A stay is decided by order. The proceedings are resumed by order when the ground for the stay no longer justifies the stay.
+@@ 28 § 10
+In connection with recognition and enforcement of a right of access, cf. § 6, conditions may be set for the exercise of the right of access.
+@@ 29 § 11
+(1) Children who have been wrongfully removed to or are wrongfully retained in Norway shall be returned immediately if the child, immediately before the removal or retention, was habitually resident in a state that is a party to the Hague Convention.
+(2) Removal or retention is wrongful if:
+a. the removal or retention is in breach of a right to parental responsibility held by a person, an institution or another body, either jointly or alone, under the law of the state in which the child was habitually resident immediately before the removal or retention, and
+b. the parental responsibility was actually exercised at the time when the removal or retention took place, or would have been exercised if the removal or retention had not taken place.
+@@ 30 § 12
+Return of a child under § 11 may be refused if:
+a. at the time the petition for return was submitted to the court, at least one year had passed since the wrongful removal or retention took place, and the child has settled into his or her new environment
+b. there is a serious risk that return will expose the child to physical or psychological harm, or in some other way place the child in a situation that cannot be accepted
+c. the child himself or herself objects to the return, and has reached an age and degree of maturity that makes it natural to take account of the child's opinion
+d. the person, institution or body that had the care of the child did not actually exercise the right to parental responsibility at the time when the removal or retention took place, or had consented to or subsequently accepted the removal or retention
+e. it is not compatible with fundamental principles in Norway concerning the protection of human rights to order return.
+@@ 31 § 13
+(1) A petition for enforcement of a decision as mentioned in § 6 is submitted to the district court, which makes its decision by order.
+(2) A petition for return of a child under § 11 is submitted to Oslo District Court, which makes its decision by order. Oslo District Court may conduct any oral hearings in another judicial district where this is considered appropriate.
+(3) The petition shall be written in Norwegian or English or be accompanied by a translation into Norwegian. Annexes and written evidence shall be accompanied by a Norwegian or English translation. The Courts of Justice Act § 136 first paragraph second sentence applies correspondingly.
+@@ 32 § 14
+A petition for enforcement of a decision as mentioned in § 6 shall be accompanied by a copy of the decision and, if it appears that the decision was made in the absence of the defendant in the case, a document showing whether the defendant has been served with, or has in some other proper manner been made aware of, the writ of summons or equivalent document. The petition shall also be accompanied by a document showing that the decision is enforceable in the state of origin, and shall give information on where in Norway the child must be assumed to be and proposals as to how the parental responsibility should be restored.
+@@ 33 § 15
+(1) The petition for return of a child under § 11 shall contain information on the applicants, the child and the person alleged to have removed or retained the child, as well as the child's date of birth. It shall contain a statement of the grounds for the claim for return and information on where in Norway the child must be assumed to be staying.
+(2) If the court so requires, a petition for return of a child under § 11 shall be accompanied by a decision or declaration from a competent authority in the state in which the child was habitually resident immediately before the removal or retention, establishing that the removal or retention is wrongful. This applies only if such a decision or declaration can be obtained in that state.
+@@ 34 § 16
+(1) Cases on enforcement as mentioned in § 6 and cases on return of children under § 11 shall be dealt with without delay.
+(2) If the court has not decided a petition for return under § 11 within six weeks after the petition was submitted, it shall give an account of the reason for the delay if the claimant so requests.
+(3) An order in a case on return of a child under § 11 may be appealed in accordance with the rules in the Dispute Act chapters 29 and 30. The time limit for appealing against the order is two weeks.
+@@ 35 § 17
+(1) Before the court decides a claim for enforcement of a decision as mentioned in § 6 or a petition for return of a child under § 11, a child who has reached the age of 7, and younger children who are capable of forming their own views, shall be informed and given the opportunity to express their views, when this is not impossible. The child's opinion shall be given weight in accordance with the child's age and maturity.
+(2) The judge may hold conversations with the child. The court may appoint an expert to assist it, or let an expert have a conversation with the child alone. Where the child has conveyed his or her opinion, the judge or the person designated by the judge should inform the child of the outcome of the case and how the child's opinion has been taken into account.
+(3) The court may appoint an expert to give an opinion on one or more of the questions raised by the case.
+(4) An expert appointed under the second and third paragraphs has a duty of confidentiality concerning what emerges about personal matters in connection with the assignment. The expert may, notwithstanding the duty of confidentiality, give all information that has emerged to the court.
+(5) The costs of using an expert are covered by the state. An expert appointed under the second and third paragraphs shall be remunerated under the Act of 21 July 1916 no. 2 on the remuneration of witnesses and experts etc.
+@@ 36 § 18
+(1) The provisions of the Children Act of 8 April 1981 no. 7 §§ 60 and 65 apply to cases on enforcement under § 6 and return under § 11. The Children Act § 65 first paragraph also applies to enforcement of a right of access. The provisions of the Enforcement Act apply as far as appropriate to cases on enforcement under § 6 and return under § 11.
+(2) A petition for enforcement of an order on enforcement of a decision as mentioned in § 6 or on return of a child under § 11 may be made when the order is final and binding and any time limit for compliance has been exceeded. If it is considered to be in the best interests of the child, the court may nevertheless decide that a petition for enforcement of an order may be made when the order has been served and any time limit for compliance has expired.
+(3) If it is not advisable for the child to be with one of the parents while a case on enforcement under § 6 or return under § 11 is being dealt with, the court may decide that the child welfare service shall take over the care of the child until the case has been finally decided. If the court decides that the child shall be with one of the parents while a case as mentioned is being dealt with, cf. the Children Act § 60, conditions may be set for the exercise of access.
+@@ 37 § 19
+(1) If, during the hearing of a case on parental responsibility or right of access under the Children Act of 8 April 1981 no. 7, it is established that a petition has been made for the return of the child under § 11 of this Act, the court shall not make a decision in the case before the petition has been finally decided.
+(2) If the court, in a case as mentioned in (1), is notified by the central authority that a child has been wrongfully removed to Norway or is wrongfully retained here, without a petition for return of the child under § 11 having been submitted, the court shall not make a decision in the case until a reasonable time has passed without a petition having been submitted.
+@@ 38 § 19a
+(1) The central authority shall notify the child welfare service in the child's municipality of residence when a child is returned to Norway after a wrongful removal to or wrongful retention in a state that is a party to the Hague Convention. Notification may be given notwithstanding the duty of confidentiality.
+(2) The central authority shall notify the child welfare service in the place where the child is staying when a child has been wrongfully removed to Norway or is wrongfully retained here under the Hague Convention. Notification may be given notwithstanding the duty of confidentiality.
+@@ 39 § 20
+(1) If a child who is habitually resident in Norway has been removed abroad or is retained in another country, the district court in the place where the child last stayed may, on the petition of the person who has parental responsibility, make an order that the act is wrongful. The same applies if the child has been removed or retained by a party who has parental responsibility in cases where the parental responsibility is shared and the other party petitions for it. There is no removal or wrongful retention under the preceding sentence if the stay abroad takes place with the consent of the other party, or if it concerns a short stay and it appears obvious that the child will come back as planned, cf. the Children Act § 40 first paragraph.
+(2) If the defendant's whereabouts are unknown and cannot be established, a case under this section may be decided even if the defendant has not been served with the writ of summons or other documents in the case.
+@@ 40 § 21
+The King may issue regulations to supplement and implement the Act. The King may also, in regulations, depart from provisions of the Act if this is necessary to fulfil Norway's obligations under an agreement with a foreign state.
+@@ 41 § 22
+The Act enters into force from the time decided by the King. The provisions on recognition and enforcement of decisions on parental responsibility and right of access and the provisions on return of children may be brought into force from different times.
+@@ 42 § fak-a1
+For the purposes of this Convention:
+a. child means a person of any nationality, so long as he is under 16 years of age and does not himself have the right to decide where he is to live under the law of the country in which he has his habitual residence, or of which he is a national, or under the internal law of the State addressed;
+b. authority means a judicial or administrative authority;
+c. decision relating to custody means a decision made by an authority, in so far as the decision relates to the care of the person of the child, including the right to decide where the child is to live and the right of access to the child;
+d. improper removal means the removal of a child across an international frontier in breach of a decision relating to custody of the child which has been made and is enforceable in a Contracting State; the following are also regarded as improper removal:
+i. failure to return a child across an international frontier when the period for exercising the right of access to the child has expired, or when the period has expired for any other temporary stay in a territory other than that where the custody is exercised;
+ii. a removal which is subsequently declared unlawful as defined in Article 12.
+@@ 43 § fak-a2
+(1) Each Contracting State shall designate a central authority which shall carry out the functions provided for by this Convention.
+(2) Federal States and States with more than one legal system shall be free to designate more than one central authority and shall determine the competence of these authorities.
+(3) The Secretary General of the Council of Europe shall be notified of all central authorities designated under this Article.
+@@ 44 § fak-a3
+(1) The central authorities of the Contracting States shall cooperate with each other and promote cooperation between the competent authorities in their respective countries. They shall carry out their functions without unnecessary delay.
+(2) In order to facilitate the implementation of this Convention, the central authorities of the Contracting States shall:
+a. ensure that requests for information are forwarded when these requests come from competent authorities and relate to legal or factual matters concerning pending proceedings;
+b. on request, provide each other with information on the law of their own country relating to custody and on changes in that law;
+c. keep each other informed of the difficulties likely to arise in applying the Convention and, as far as possible, remove the obstacle to its application.
+@@ 45 § fak-a4
+(1) Any person who has obtained a decision relating to custody of a child in a Contracting State and who wishes to have the decision recognised or enforced in another Contracting State may submit an application for this to the central authority in any Contracting State.
+(2) The application shall be accompanied by the documents mentioned in Article 13.
+(3) The central authority of the State in which the application is submitted shall, if it is not the central authority of the State addressed, send the documents directly and without delay to the central authority of the State addressed.
+(4) The central authority of the State in which the application is submitted may refuse to forward it if it is entirely clear that the conditions laid down in this Convention are not satisfied,
+(5) The central authority of the State in which the application is submitted shall without delay keep the applicant informed of the progress of the case.
+@@ 46 § fak-a5
+(1) The central authority of the State addressed shall without delay take or cause to be taken all steps which it considers appropriate, if necessary by bringing the case before the competent authorities of the State, in order to:
+a. ascertain where the child is;
+b. avoid, in particular through any necessary provisional measures, the interests of the child or of the applicant being prejudiced;
+c. secure recognition or enforcement of the decision;
+d. secure the delivery of the child to the applicant when enforcement has been granted;
+e. inform the authority sending the application of the measures taken and of their results.
+(2) If the central authority of the State addressed has reason to believe that the child is in the territory of another Contracting State, it shall send the documents directly and without delay to the central authority of that State.
+(3) With the exception of the cost of repatriating the child, all Contracting States shall undertake not to claim any payment for the measures taken by the central authority of the State addressed on behalf of the applicant under paragraph (1) of this Article, including the expenses and costs of legal proceedings and, where applicable, the expenses of legal assistance.
+(4) If recognition or enforcement is refused, and if the central authority of the State addressed considers that it should comply with the applicant's request to bring legal proceedings in the State addressed concerning the substance of the case, the central authority shall use its best endeavours to secure that the applicant in this case is represented on conditions no less favourable than those applying to a person who is resident in or a national of the State. For this purpose, the authority may in particular bring the case before its competent authorities.
+@@ 47 § fak-a6
+(1) Subject to special agreements between the central authorities concerned and to the provisions of paragraph (3) of this Article:
+a. communications to the central authority of the State addressed shall be written in the official language or one of the official languages of the State addressed or be accompanied by a translation into that language;
+b. the central authority of the State addressed shall nevertheless accept communications written in English or French or accompanied by a translation into one of these languages.
+(2) Communications from the central authority of the State addressed, including the results of enquiries carried out, may be written in the official language or one of the official languages of the State addressed or in French or English.
+(3) Any Contracting State may wholly or partly exclude the application of the provisions of paragraph (1) point (b) of this Article. When a Contracting State has made such a reservation, any other Contracting State may also invoke this reservation against that State.
+@@ 48 § fak-a7
+A decision relating to custody made in a Contracting State shall be recognised and, if it is enforceable in the State of origin, shall be enforced in all other Contracting States.
+@@ 49 § fak-a8
+(1) In the case of an improper removal, the central authority of the State addressed shall immediately take steps to restore custody if:
+a. the child and his parents, at the time when the proceedings were instituted in the State where the decision was made, or at the time when the improper removal took place, if this was earlier, were nationals of that State only, and the child had his habitual residence in the territory of that State, and
+b. a request for restoration has been submitted to a central authority within six months from the day on which the improper removal took place.
+(2) If, under the law of the State addressed, the requirements stated in paragraph (1) of this Article cannot be met without the involvement of a judicial authority, none of the grounds for refusing to return the child stated in this Convention may be invoked in the judicial proceedings.
+(3) If there is an agreement, officially confirmed by a competent authority, between the person having custody of the child and another person, giving the other person a right of access, and if the child, having been taken abroad, has not been returned to the person having custody at the expiry of the agreed period, restoration of custody shall be sought in accordance with paragraphs (1) (b) and (2) of this Article. The same shall apply if there is a decision made by a competent authority granting such a right to a person who does not have custody.
+@@ 50 § fak-a9
+(1) In cases of improper removal other than those mentioned in Article 8, recognition and enforcement may, when an application has been received by a central authority within six months from the day on which the improper removal took place, be refused only if:
+a. the decision was made in the absence of the defendant or his legal representative, and the defendant was not duly served with the document which instituted the proceedings, or an equivalent document, in sufficient time to arrange his defence; such a failure to effect service may nevertheless not constitute a ground for refusing recognition or enforcement when service was not effected because the defendant had concealed his whereabouts from the person who instituted the proceedings in the State of origin;
+b. the decision was given in the absence of the defendant and his legal representative, and the authority that issued the decision did not base its competence on:
+i. the habitual residence of the defendant, or
+ii. the last common habitual residence of the child's parents, as long as one of the parents still lives there, or
+iii. the habitual residence of the child;
+c. the decision is incompatible with a decision relating to custody which was enforceable in the State addressed before the removal of the child, unless the child had his habitual residence in the territory of the requesting State for at least one year before the removal took place.
+(2) If no application has been sent to a central authority, the provisions of paragraph (1) of this Article shall apply in the same way when recognition and enforcement are requested within six months from the date on which the improper removal took place.
+(3) In no circumstances may the substance of the foreign decision be reviewed.
+@@ 51 § fak-a10
+(1) In cases other than those mentioned in Articles 8 and 9, recognition and enforcement may be refused not only on the grounds laid down in Article 9 but also on any of the following grounds:
+a. if it is found that the effects of the decision are clearly incompatible with the fundamental principles of the law relating to the family and children in the State addressed;
+b. if it is found that the effects of the original decision are manifestly no longer in accordance with the best interests of the child because of changed circumstances, including the passage of time but not solely the change in the child's place of residence after an improper removal;
+c. if, at the time when the proceedings were instituted in the State of origin, the child:
+i. was a national of the State addressed or had his habitual residence there and had no such connection with the State of origin:
+ii. was a national both of the State of origin and of the State addressed and had his habitual residence in the State addressed:
+d. if the decision is incompatible with a decision made in the State addressed or with a decision enforceable in the State addressed after having been made in a third State, as a result of proceedings instituted before the application for recognition or enforcement was submitted, and the refusal is in accordance with the best interests of the child.
+(2) On the same conditions, proceedings concerning recognition and enforcement may be adjourned on any of the following grounds:
+a. if the original decision has been made the subject of ordinary review;
+b. if legal proceedings concerning custody of the child are pending in the State addressed and these proceedings were instituted before proceedings were instituted in the State of origin;
+c. if another decision concerning custody of the child is the subject of enforcement proceedings or of other proceedings concerning recognition of the decision.
+@@ 52 § fak-a11
+(1) Decisions on rights of access, and provisions of decisions relating to custody which deal with rights of access, shall be recognised and enforced on the same conditions as those applying to other decisions relating to custody.
+(2) The competent authority of the State addressed may nevertheless fix the conditions for the implementation and exercise of the right of access, taking particular account of the undertakings given by the parties in the case.
+(3) When no decision has been made on the right of access, or when recognition or enforcement of the decision relating to custody has been refused, the central authority of the State addressed may apply to its competent authorities for a decision on the right of access if the person claiming a right of access so requests.
+@@ 53 § fak-a12
+If, at the time when the child was removed across an international frontier, there was no decision relating to custody that is enforceable in a Contracting State, the provisions of this Convention shall apply to all later decisions which relate to the custody of that child and which declare the removal unlawful, when these decisions have been made in a Contracting State at the request of a person concerned.
+@@ 54 § fak-a13
+(1) A request for recognition or enforcement in another Contracting State of a decision relating to custody shall be accompanied by:
+a. a document authorising the central authority of the State addressed to act on behalf of the applicant or to designate another representative for this purpose;
+b. a copy of the decision which satisfies the necessary conditions for the document to be regarded as authentic;
+c. when the decision was made in the absence of the defendant or his legal representative, a document showing that the defendant was duly served with the document which instituted the proceedings or an equivalent document;
+d. where applicable, a document showing that the decision is enforceable under the law of the State of origin;
+e. if possible, a statement of where the child is or is likely to be in the State addressed;
+f. proposals as to how the custody of the child should be restored.
+(2) The documents mentioned above shall, where necessary, be accompanied by a translation in accordance with the provisions of Article 6.
+@@ 55 § fak-a14
+Each Contracting State shall apply a simple and expeditious procedure for the recognition and enforcement of decisions relating to custody. For this purpose the State shall ensure that a request for enforcement may be made by simple application.
+@@ 56 § fak-a15
+(1) Before the authority concerned in the State addressed makes a decision under paragraph (1)(b) of Article 10:
+a. it shall ascertain the child's views, when this is not impracticable, in particular because of the child's age and maturity; and
+b. it may require other appropriate enquiries to be carried out.
+(2) The cost of enquiries carried out in a Contracting State shall be met by the State where the enquiries were made.
+(3) Requests for enquiries and the results of these may be sent to the authority concerned through the central authorities.
+@@ 57 § fak-a16
+In the implementation of this Convention, no legalisation or similar formality may be required.
+@@ 58 § fak-a17
+(1) Any Contracting State may make a reservation that, in the cases mentioned in Articles 8 and 9, or in one of these Articles, it may refuse recognition and enforcement of decisions relating to custody on the grounds laid down in Article 10 and which may be specified in the reservation.
+(2) Recognition and enforcement of decisions made in a Contracting State which has made a reservation under paragraph (1) of this Article may be refused in any other Contracting State on all the additional grounds stated in the reservation.
+@@ 59 § fak-a18
+Any Contracting State may make a reservation that it shall not be bound by the provisions of Article 12. The provisions of this Convention shall not apply to decisions mentioned in Article 12 which have been made in a Contracting State that has made such a reservation.
+@@ 60 § fak-a19
+This Convention shall not prevent reliance on another international instrument in force between the State of origin and the State addressed, or on other law of the State addressed not derived from an international instrument, for the purpose of obtaining recognition or enforcement of a decision.
+@@ 61 § fak-a20
+(1) This Convention shall not affect the obligations which a Contracting State may have towards a non-Contracting State under an international instrument dealing with the matters governed by this Convention.
+(2) If two or more Contracting States have enacted uniform laws in relation to custody of children or have established a special system for the recognition and enforcement of decisions in this field, or if they should do so in the future, they shall be free to apply those laws or that system between themselves in place of this Convention or parts of it. When the States avail themselves of this provision, they shall notify the Secretary General of the Council of Europe of their decision. All changes to or revocations of this decision shall also be communicated.
+@@ 62 § fak-a21
+This Convention is open for signature by the member States of the Council of Europe. It shall be ratified, accepted or approved. The instrument of ratification, acceptance or approval shall be deposited with the Secretary General of the Council of Europe.
+@@ 63 § fak-a22
+(1) This Convention enters into force on the first day of the month following the expiry of a period of three months from the day on which three member States of the Council of Europe have consented to be bound by the Convention in accordance with the provisions of Article 21.
+(2) In respect of other member States which later give their consent to be bound by the Convention, it enters into force on the first day of the month following the expiry of a period of three months from the date of deposit of the instrument of ratification, acceptance or approval.
+@@ 64 § fak-a23
+(1) After this Convention has entered into force, the Committee of Ministers of the Council of Europe may invite a State which is not a member of the Council of Europe to accede to the Conventions, by a decision to be taken by the majority provided for in Article 20 d of the Statute and by unanimity among the representatives of the Contracting States entitled to sit on the Committee of Ministers.
+(2) In respect of a State which accedes to the Convention, the Convention enters into force on the first day of the month following the expiry of a period of three months from the date of deposit of the instrument of accession with the Secretary General of the Council of Europe.
+@@ 65 § fak-a24
+(1) Any State may, at the time of signature or when depositing its instrument of ratification, acceptance, approval or accession, specify the territory or territories to which this Convention shall apply.
+(2) Any State may at any later time, by a declaration to the Secretary General of the Council of Europe, extend the application of this Convention to other territories specified in the declaration. In respect of that territory, the Convention enters into force on the first day of the month following the expiry of a period of three months from the day on which the Secretary General received the declaration.
+(3) Any declaration made under the two preceding paragraphs may, in respect of any territory specified in the declaration, be withdrawn by notification to the Secretary General. The withdrawal takes effect on the first day of the month following the expiry of a period of six months from the day on which the Secretary General received the notification.
+@@ 66 § fak-a25
+(1) A State which consists of two or more territorial units with different systems of law in matters relating to custody of children and recognition and enforcement of decisions relating to custody may, at the time of signature or when the State deposits its instrument of ratification, acceptance, approval or accession, declare that this Convention shall apply to all these territorial units or to one or more of them.
+(2) The State may, at any later time, by a declaration to the Secretary General of the Council of Europe, extend the application of this Convention to any other territorial unit specified in the declaration. In respect of such a territorial unit, the Convention enters into force on the first day of the month following the expiry of a period of three months from the day on which the Secretary General received the declaration.
+(3) A declaration made under the two preceding paragraphs may, in respect of any territorial unit specified in the declaration, be withdrawn by notification to the Secretary General. The withdrawal takes effect on the first day of the month following the expiry of a period of six months from the day on which the Secretary General received the notification.
+@@ 67 § fak-a26
+(1) In relation to States which, in matters relating to custody of children, have two or more systems of law of territorial application:
+a. a reference to the law of a person's habitual residence or nationality shall be understood as a reference to the system of law determined by the rules in force in the State or, if there are no such rules, to the system with which the person concerned is most closely connected;
+b. a reference to the State of origin or the State addressed shall be understood, as the case may be, as a reference to the territorial unit where the decision was made, or to the territorial unit where recognition or enforcement of the decision or restoration of custody was requested.
+(2) Paragraph (1) point (a) of this Article shall likewise apply, with the necessary modifications, in relation to States which, in matters relating to custody of children, have two or more systems of law of personal application.
+@@ 68 § fak-a27
+(1) Any State may, at the time of signature or when depositing its instrument of ratification, acceptance, approval or accession, declare that it avails itself of one or more of the reservations mentioned in Article 6 paragraph (3), in Article 17 and in Article 18 of this Convention. No other reservations may be made.
+(2) Any Contracting State which has made a reservation under the preceding paragraph may withdraw it wholly or partly by notification to the Secretary General of the Council of Europe. The withdrawal takes effect from the day on which the Secretary General received the notification.
+@@ 69 § fak-a28
+After the expiry of the third year following the day on which this Convention entered into force, the Secretary General of the Council of Europe shall, on his own initiative, at any time after this date, invite the representatives of the central authorities designated by the Contracting States to meet in order to study and to facilitate the application of the Convention. Any member State of the Council of Europe not being a party to the Convention may be represented by an observer. A report shall be prepared on each of these meetings and shall be sent to the Committee of Ministers of the Council of Europe for information.
+@@ 70 § fak-a29
+(1) A party may denounce this Convention at any time by notification to the Secretary General of the Council of Europe.
+(2) Denunciation takes effect on the first day of the month following the expiry of a period of six months from the day on which the Secretary General received the notification.
+@@ 71 § fak-a30
+(1) The Secretary General of the Council of Europe shall notify the member States of the Council of Europe and all States which have acceded to this Convention of:
+a. signatures:
+b. the deposit of instruments of ratification, acceptance, approval and accession;
+c. the date of entry into force of the Convention in accordance with Articles 22, 23, 24 and 25;
+d. other instruments, notifications or communications relating to the Convention.
+(2) In witness whereof the undersigned, being duly authorised thereto, have signed this Convention. Done at Luxembourg on 20 May 1980 in French and English, both texts being equally authentic, in a single copy – – –
+@@ 72 § bbk-a1
+The objects of this Convention are –
+a. to secure the prompt return of children wrongfully removed to or wrongfully retained in a Contracting State; and
+b. to ensure that rights of custody and rights of access in a Contracting State are effectively respected in other Contracting States.
+@@ 73 § bbk-a2
+The Contracting States shall take all necessary measures to secure that the objects of this Convention are fulfilled within their territories. For this purpose they shall use the procedures that take the shortest time.
+@@ 74 § bbk-a3
+(1) The removal or retention of a child shall be considered wrongful when:
+a. it is in breach of a right of custody attributed to a person, an institution or another body, either jointly or alone, under the law of the State in which the child was habitually resident immediately before the removal or retention; and;
+b. this right was actually exercised, jointly or alone, at the time when the removal or retention took place, or would have been exercised if the removal or retention had not taken place.
+(2) The right of custody mentioned in letter (a) may arise primarily from legislation or from a judicial or administrative decision, but also from an agreement having legal effect under the law of that State.
+@@ 75 § bbk-a4
+The Convention shall apply to all children who were habitually resident in a Contracting State immediately before the right of custody or access was breached. The Convention shall cease to apply when the child has reached the age of 16.
+@@ 76 § bbk-a5
+In this Convention:
+a. "right of custody" shall include the right to the care of the person of the child and, in particular, the right to decide where the child is to live;
+b. "right of access" shall include the right to take the child to a place other than the child's habitual residence for a limited period of time.
+@@ 77 § bbk-a6
+(1) Each Contracting State shall designate a central authority which shall be charged with fulfilling the obligations which this Convention imposes on such central authorities.
+(2) Federal States, States with more than one legal system or States with autonomous territorial organisation shall be free to designate more than one central authority and to specify the territorial powers of these authorities. States which have made use of this option shall designate the central authority that shall receive applications for forwarding to the competent central authority in that State.
+@@ 78 § bbk-a7
+(1) The central authorities shall cooperate with each other and promote cooperation between the competent authorities in their respective States in order to secure the prompt return of children and to achieve the other objects laid down in this Convention.
+(2) In particular, they shall, either directly or through an intermediary, take all necessary measures:
+a. to discover the whereabouts of a child who has been wrongfully removed or retained;
+b. to prevent, by provisional measures, further harm to the child or prejudice to the parties concerned;
+c. to secure the voluntary return of the child or to bring about an amicable resolution;
+d. to exchange information on the child's social background, if this is desirable;
+e. to provide general information on the legislation of their own State relating to the application of the Convention;
+f. to initiate judicial or administrative proceedings, or to promote the initiation of such proceedings, with a view to obtaining the return of the child and, where necessary, to organise or secure the effective exercise of the right of access;
+g. where necessary, to provide for the obtaining of, or to make it easier to obtain, legal aid and advice, including the participation of a lawyer;
+h. to secure, by such administrative measures as may be necessary and appropriate, the safe return of the child;
+i. to keep each other informed of how the Convention operates and, as far as possible, to remove obstacles to the application of the Convention.
+@@ 79 § bbk-a8
+(1) A person, an institution or a body claiming that a child has been removed or retained in breach of the right of custody may apply either to the central authority of the State in which the child is habitually resident or to the central authority of any other Contracting State for assistance in securing the return of the child.
+(2) The application shall contain:
+a. information on the identity of the applicant and of the child and on the identity of the person alleged to have removed or retained the child;
+b. the child's date of birth, if this is available;
+c. the grounds which the applicant invokes for having the child returned;
+d. all available information on the whereabouts of the child and on the identity of the person with whom the child is presumed to be.
+(3) The application may be supplemented with or accompanied by:
+e. a certified copy of all relevant decisions or agreements;
+f. a certificate or declaration, certified by a central authority or other competent authority of the State in which the child is habitually resident or by a competent person, concerning the law of the State in this field;
+g. all other relevant documents.
+@@ 80 § bbk-a9
+If the central authority which has received an application as mentioned in Article 8 has reason to believe that the child is in another Contracting State, it shall directly and without delay send the application to the central authority of that Contracting State and inform the central authority of the requesting State or, where applicable, the applicant, of this.
+@@ 81 § bbk-a10
+The central authority of the State where the child is shall take or cause to be taken all measures suited to obtaining the voluntary return of the child.
+@@ 82 § bbk-a11
+(1) The judicial or administrative authorities of the Contracting States shall act as expeditiously as possible in proceedings for the return of children.
+(2) If the judicial or administrative authority concerned has not reached any decision when six weeks have passed from the date on which the proceedings were commenced, the applicant or the central authority of the requested State, on its own initiative or at the request of the central authority of the requesting State, has the right to demand an explanation of the reasons for the delay. If the central authority of the requested State receives a reply, that authority shall send the reply to the central authority of the requesting State or, where applicable, to the applicant.
+@@ 83 § bbk-a12
+(1) If a child has been wrongfully removed or retained as defined in Article 3, and if, at the time when the proceedings were commenced before the judicial or administrative authority of the Contracting State where the child is, less than one year has passed from the day on which the removal or retention took place, the authority concerned shall order the return of the child immediately.
+(2) Also in cases where proceedings have been commenced after the expiry of the one-year period mentioned in the preceding paragraph, the judicial or administrative authority shall order the return of the child, unless it has been demonstrated that the child has settled into his or her new environment.
+(3) If the judicial or administrative authority of the requested State has reason to believe that the child has been taken to another State, it may stay the proceedings or dismiss the application for the return of the child.

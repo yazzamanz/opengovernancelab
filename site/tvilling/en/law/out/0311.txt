@@ -1,0 +1,499 @@
+@@ 0 heading
+Purpose, scope, definitions, subject matter of cases and connection to the case
+@@ 1 heading
+I. Purpose, scope and definitions
+@@ 2 heading
+II. Subject matter of cases and connection to the case
+@@ 3 heading
+The land consolidation courts
+@@ 4 heading
+I. Organisation of the land consolidation courts
+@@ 5 heading
+II. Composition of the land consolidation court in various kinds of cases. Affirmation by lay land consolidation judges, etc.
+@@ 6 heading
+Land consolidation
+@@ 7 heading
+I. Unsuitable property conditions and use of measures in land consolidation
+@@ 8 heading
+II. Measures
+@@ 9 heading
+III. The basis for the land consolidation solution
+@@ 10 heading
+IV. The land consolidation solution
+@@ 11 heading
+V. Distribution of net increase in value created by planning
+@@ 12 heading
+VI. Danger of natural damage
+@@ 13 heading
+VII. Other rules on land consolidation
+@@ 14 heading
+Clarification of rights and determination of boundaries, etc.
+@@ 15 heading
+Judicial valuations and other rulings under other Acts
+@@ 16 heading
+Rules of procedure
+@@ 17 heading
+I. Relationship to the Dispute Act and the Act on judicial valuation and expropriation cases
+@@ 18 heading
+II. Preparation of the case
+@@ 19 heading
+III. Court hearings
+@@ 20 heading
+IV. General rules
+@@ 21 heading
+V. Proposals for land consolidation rulings and determination of boundaries, rights, etc.
+@@ 22 heading
+VI. Court rulings and court settlements
+@@ 23 heading
+VII. Reporting and registration in the land register
+@@ 24 heading
+Costs of the case and fees
+@@ 25 heading
+I. Costs of the case
+@@ 26 heading
+II. Fees
+@@ 27 heading
+III. Apportionment of the costs of the case
+@@ 28 heading
+IV. Costs of legal assistance and of other expert assistance
+@@ 29 heading
+V. Costs connected with judicial valuations and other rulings in connection with land consolidation, appeals, etc.
+@@ 30 heading
+VI. Other rules
+@@ 31 heading
+Legal remedies, etc.
+@@ 32 heading
+Miscellaneous rules
+@@ 33 § 1-1
+# Purpose of the Act
+The purpose of the Act is to facilitate efficient and rational utilisation of real property and resources for the benefit of the owners, the holders of rights and society. This shall be done by the land consolidation court remedying unsuitable conditions of property and use, clarifying and determining boundaries and rights, and dealing with judicial valuations and other rulings under this Act and other Acts.
+The Act shall also facilitate fair, sound, swift, efficient and confidence-inspiring hearing of the cases through public proceedings before independent and impartial land consolidation courts.
+@@ 34 § 1-2
+# Scope of the Act, etc.
+The Act applies to real property and rights over real property, watercourses and sea throughout the country, unless otherwise provided in this Act or other Acts.
+The King may decide that the Act shall apply wholly or partly to Svalbard or Jan Mayen, and may then lay down special adaptations according to local conditions.
+The Act applies subject to the limitations that follow from international law or from an agreement with a foreign state.
+@@ 35 § 1-3
+# Definitions
+In this Act the following terms mean
+a. the land consolidation area: the geographical delimitation of the land consolidation, cf. § 6-9 first paragraph
+b. project land consolidation: land consolidation as a result of the implementation of public and private projects, cf. § 3-2 first paragraph second sentence
+c. conservation land consolidation: land consolidation as a result of public regulation of the owner's right of disposal, cf. § 3-2 first paragraph third sentence.
+@@ 36 § 1-4
+# What cases may be brought before the land consolidation court
+The land consolidation court may deal with claims for
+a. alteration of property conditions and rights in order to create more suitable conditions, cf. chapter 3
+b. determination of property conditions and rights, cf. § 4-1
+c. determination of boundaries, cf. §§ 4-2 and 4-3
+d. judicial valuations and other rulings under other Acts, as set out in chapter 5 and in the rules of the special Acts.
+@@ 37 § 1-5
+# Who may bring a case
+A claim for a case may be submitted by a person who owns real property, or has a right attached to real property, or by a ground lessee.
+In areas with reindeer husbandry under the Reindeer Husbandry Act, the district board, cf. the Reindeer Husbandry Act § 43, the siida board, cf. the Reindeer Husbandry Act § 52, the leader of a siida share, cf. the Reindeer Husbandry Act § 10, and the leader of an associated recruitment share, cf. the Reindeer Husbandry Act § 12, may demand a case where this follows from the Reindeer Husbandry Act.
+Public authorities and other developers with legal authority to expropriate for projects and installations may demand land consolidation under chapter 3.
+Public authorities with legal authority to regulate the owner's right of disposal may demand land consolidation under chapter 3 and determination of boundaries under § 4-2.
+The right to demand a case may not be waived.
+@@ 38 § 2-1
+# Land consolidation district (venue)
+The King divides the realm into land consolidation districts for the land consolidation courts.
+@@ 39 § 2-2
+# Relationship to the Courts of Justice Act
+The Courts of Justice Act applies to the land consolidation courts unless otherwise provided, cf. the Courts of Justice Act § 2 second paragraph.
+@@ 40 § 2-3
+# Staffing
+The land consolidation court shall have a chief land consolidation judge who is also a land consolidation judge, and as many land consolidation judges as are decided at any time.
+The land consolidation court shall have technical staff. The rules in chapter 6 of the Courts of Justice Act apply to technical staff as far as appropriate. The National Courts Administration may establish a separate unit with professional and technical support functions for the land consolidation courts. The unit may either be independent or be attached to a court.
+The land consolidation court may have at least one deputy land consolidation judge who may perform tasks on behalf of the land consolidation judge. The National Courts Administration may issue regulations on what authority the deputy judge shall have, and on who may give such authority to the deputy judge.
+The Courts of Justice Act § 19 second paragraph applies to the calling in of land consolidation judges.
+@@ 41 § 2-4
+# Educational requirements
+Land consolidation appeal judges, land consolidation judges and deputy land consolidation judges must have an education in land consolidation at master's degree level with a range of subjects determined by the Ministry.
+@@ 42 § 2-5
+# Panel of lay land consolidation judges
+In each land consolidation district there shall be a separate panel of lay land consolidation judges. The members of the panel shall be knowledgeable about the cases that the land consolidation court in the land consolidation district usually has. The chief land consolidation judge determines how many lay land consolidation judges shall be designated, so that each member can be expected to be able to serve in one case during the term of office.
+The panel shall be designated under the rules in the Courts of Justice Act on the election of lay judges. The chief land consolidation judge determines how many there shall be on the panel for each municipality. All municipalities in the land consolidation district shall designate at least one member of each sex to the panel, and always an equal number of each sex. Lay judges and members of judicial valuation panels are not exempt from election to the panel of lay land consolidation judges.
+@@ 43 § 2-6
+# Composition of the land consolidation court
+The land consolidation court shall sit with one land consolidation judge.
+If a party so demands or the land consolidation judge considers it necessary, the court shall sit with two lay land consolidation judges.
+In project and conservation land consolidation the court shall sit with two lay land consolidation judges. If a party so demands or the land consolidation judge considers it necessary, the court shall sit with four lay land consolidation judges.
+In extensive cases the chief land consolidation judge may decide that one or two deputy lay land consolidation judges and one substitute land consolidation judge shall follow the proceedings in order to take a seat in the land consolidation court in the event of absence.
+A ruling on the composition under the second to fourth paragraphs may not be appealed.
+@@ 44 § 2-7
+# Appointment of lay land consolidation judges
+Regardless of district boundaries, the land consolidation judge shall appoint lay land consolidation judges and deputy lay land consolidation judges from the panel mentioned in § 2-5. The land consolidation judge shall appoint lay land consolidation judges who are knowledgeable about what the case mainly concerns. If it is necessary in order to obtain lay land consolidation judges who are particularly knowledgeable in one or more fields, the land consolidation judge may appoint lay land consolidation judges who are not on the panel.
+If an appointed lay land consolidation judge does not attend or is unable to serve, and none of the appointed deputy lay land consolidation judges can attend within a reasonable time either, the land consolidation judge may appoint another lay land consolidation judge for the hearing. Such a lay land consolidation judge need not belong to the panel.
+@@ 45 § 2-8
+# Instruction on duties and affirmation
+The first time a person serves as a lay land consolidation judge, the land consolidation judge shall in a court hearing make the lay land consolidation judge acquainted with the duties of a lay land consolidation judge. The lay land consolidation judge shall affirm that he will perform his duties conscientiously and to the best of his conviction in this case, and in all future cases.
+The National Courts Administration determines the wording of the affirmation.
+@@ 46 § 3-1
+# Measures to remedy unsuitable property conditions
+The land consolidation court may use the measures in §§ 3-4 to 3-10 to remedy unsuitable property conditions as set out in § 3-2. A land consolidation case may comprise one or more of these measures. If the land consolidation court uses measures under §§ 3-4 to 3-10, it may also use the measures in §§ 3-11 and 3-12.
+For land consolidation in rural commons, the Act of 19 June 1992 no. 59 on rural commons § 1-4 applies. For land consolidation in state commons, the Act of 6 June 1975 no. 31 on the utilisation of rights and privileges, etc. in the state commons § 16 and the Act of 19 June 1992 no. 60 on forestry, etc. in the state commons § 4-2 apply. For land consolidation in the Sami reindeer grazing areas, the Act of 15 June 2007 no. 40 on reindeer husbandry § 62 a applies.
+@@ 47 § 3-2
+# Unsuitable property conditions
+The land consolidation court may carry out land consolidation under §§ 3-4 to 3-10 if at least one property or right of use in the land consolidation area is difficult to use in a suitable manner according to the time and circumstances. The same applies if there is reason to expect that at least one property or right of use will become difficult to use in a suitable manner as a result of a public or private project. Public regulation of the owner's right of disposal or an adopted zoning plan with associated special consideration zones shall also be regarded as a public project.
+The land consolidation court may not make other alterations than those that are necessary to remedy the unsuitable property conditions that the parties have raised in the land consolidation.
+@@ 48 § 3-3
+# More suitable property conditions in the land consolidation area
+The land consolidation court may carry out land consolidation under §§ 3-4 to 3-10 only in order to create more suitable property conditions in the land consolidation area.
+@@ 49 § 3-4
+# Reshaping of property and perpetual right of use
+The land consolidation court may reshape property and perpetual rights of use. The right of use must be attached to real property, or have its basis in Sami reindeer husbandry.
+The land consolidation court may order that water pipes, dams, power lines, fences, installations and the like standing on land that is included in an exchange under the first paragraph be transferred to the new owner. The same applies to buildings.
+@@ 50 § 3-5
+# Establishment of joint ownership
+The land consolidation court may establish joint ownership between properties if this remedies the unsuitable property conditions in a better way than giving rules on joint use between properties under § 3-8 would have done.
+@@ 51 § 3-6
+# Dissolution of joint ownership and joint use between properties
+The land consolidation court may dissolve joint ownership and joint use between properties. The dissolution may be partial or complete.
+@@ 52 § 3-7
+# Division of property
+The land consolidation court may divide and shape a property with associated rights of use according to a fixed ratio.
+@@ 53 § 3-8
+# Rules on joint use (arrangement of use)
+The land consolidation court may give or alter rules for existing joint use between properties. The land consolidation court may establish joint use and give rules on joint use where there is no joint use from before, if there are special reasons for doing so. The land consolidation court may arrange the relationship between owner and holder of a right of use and between holders of rights of use. The land consolidation court may, among other things, limit the area for the exercise of a right of use, and give rules on the manner of use.
+The land consolidation court may give both permanent and temporary rules.
+The land consolidation court may give rules on joint use of the outdoor areas of owner-occupied units. The first and second paragraphs apply to the establishment of joint use in the outdoor areas of owner-occupied units.
+The land consolidation court may give rules on the use in the Sami reindeer grazing area where reindeer husbandry is carried on.
+@@ 54 § 3-9
+# Orders for joint measures and orders for joint investments
+The land consolidation court may order joint measures and order joint investments in connection with the use of properties or rights of use.
+The land consolidation court may also order joint measures and joint investments between the reindeer husbandry and landowners or holders of rights of use.
+@@ 55 § 3-10
+# Establishment of associations and determination of articles of association. Operating company
+The land consolidation court may establish associations for operation or maintenance when several persons are to use property or have a right of use. The land consolidation court may also alter existing associations.
+The land consolidation court shall determine articles of association for associations it establishes. In existing associations the articles of association shall be altered to the extent that alterations of rules of use or alterations of the association so warrant.
+Measures that may involve great risk may only be carried out by an operating company. The association decides on implementation by majority decision. Each of the participants has the right to take part in the operating company to the extent corresponding to the share ratio. If anyone who did not vote in favour wishes to take part, notice of this shall be given as soon as possible and no later than three weeks after he has received written notification of the decision with information on this time limit. The operating company shall pay consideration for the right of utilisation to the association, which distributes this to the participants according to their share ratio.
+When the parties agree, measures other than those mentioned in the third paragraph first sentence may be carried out by an operating company. The third paragraph third and fifth sentences apply correspondingly.
+@@ 56 § 3-11
+# Conversion and discharge of a time-limited right of use and a perpetual right of use that is not attached to real property
+The land consolidation court may convert a time-limited right of use or a perpetual right of use that is not attached to real property, if the right of use is an obstacle to a suitable land consolidation solution. If conversion does not succeed, the land consolidation court may discharge the right of use.
+The first paragraph does not apply to ground leases or farm tenancies. Nor does the first paragraph apply to the right that the Sami have to carry on reindeer husbandry under the Reindeer Husbandry Act.
+@@ 57 § 3-12
+# Discharge of a perpetual right of use attached to real property, and of a negative servitude
+The land consolidation court may discharge a perpetual right of use attached to real property, or a right to prohibit certain kinds of activity, use or condition (negative servitudes), if they are an obstacle to a suitable land consolidation solution.
+@@ 58 § 3-13
+# Conditions of ownership and rights of use
+The land consolidation court shall determine the conditions of ownership and the conditions of rights of use as they are.
+If the parties agree on all or parts of the basis for the land consolidation solution, the land consolidation court may rely on this agreement.
+@@ 59 § 3-14
+# What the land consolidation court shall value
+The land consolidation court shall value what is included in the exchange.
+If the land consolidation solution leads to consideration having to be determined in money or otherwise, the land consolidation court shall determine the consideration separately.
+@@ 60 § 3-15
+# How the land consolidation court shall carry out the valuation
+The land consolidation court shall value what is included in the exchange on the basis of foreseeable use.
+When valuing forest, the value of the standing timber may be included in the basis for the land consolidation.
+@@ 61 § 3-16
+# Limitation of the land consolidation solution
+The land consolidation solution shall not go further than necessary to remedy the unsuitable conditions that the parties have raised in the land consolidation.
+@@ 62 § 3-17
+# Provisions and permits
+The land consolidation solution shall not be contrary to binding public provisions on land use.
+Necessary public permits shall be in place when the land consolidation court makes a ruling on the final land consolidation solution. The land consolidation court may apply for the permits needed to implement the land consolidation.
+@@ 63 § 3-18
+# Protection against loss
+The land consolidation solution shall not lead to the costs and disadvantages being greater than the benefit for any property or right of use.
+@@ 64 § 3-19
+# How the land consolidation court allots land and rights of use
+The land consolidation court shall allot land and rights of use under §§ 3-20 to 3-26 in a suitable manner on the basis for the land consolidation.
+The land consolidation court shall, with the exception of § 3-20 second and third paragraphs, § 3-21, § 3-25 or § 3-26, allot land and rights of use in the land consolidation area in such a way that each property receives in return the equivalent of the value that the property loses.
+@@ 65 § 3-20
+# Allotment of land and rights of use
+The land consolidation solution may consist in exchanging land for land, right of use for right of use, land for right of use and right of use for land.
+The land consolidation solution may consist in exchanging land or rights of use for money or other assets if it is not feasible to allot the properties or the rights of use under the first paragraph.
+The land consolidation court may use money to compensate for differing degrees of cultivation or development.
+@@ 66 § 3-21
+# Consideration on transfer of installations for water supply, power transmission and the like
+When the land consolidation court, pursuant to § 3-4 second paragraph, orders the transfer of installations or buildings, the land consolidation solution may be monetary consideration or consideration in other assets.
+@@ 67 § 3-22
+# Allotment of land for special purposes
+If any party needs land for special purposes, he may demand that this be allotted from his share.
+@@ 68 § 3-23
+# Allotment of land and rights of use that may change in value
+If the land consolidation court considers that land and rights of use in the land consolidation area may be put to a use that gives a large change in value, land or rights of use should not change owner unless this is needed for a suitable land consolidation. If land or rights of use change owner, the land consolidation court shall see to it that the change in value mentioned in the first sentence is as equal as possible before and after the land consolidation.
+@@ 69 § 3-24
+# Leased land
+If the land consolidation is of significance to a lessee or another person who has a similar right, the land consolidation court shall arrange the relationship between him and the owner if this is needed. The land consolidation court should take account of leases in the land consolidation area.
+@@ 70 § 3-25
+# Equalisation on transfer of standing timber
+The land consolidation court determines the method of equalisation in connection with the transfer of standing timber. Felling may be used as a method of equalisation for standing timber on land that changes owner, if the trees or the site are properly identified.
+@@ 71 § 3-26
+# Consideration on discharge of rights
+On discharge of a right of use under § 3-11 first paragraph second sentence or § 3-12, the holder of the right shall usually receive land or a right of use in place of the right of use that is discharged. The consideration may be money or other assets if that is more suitable.
+On discharge under § 3-11 first paragraph second sentence or § 3-12, the consideration may not be set lower than what the right is worth to the holder of the right.
+@@ 72 § 3-27
+# Considerations when ordering joint investments under § 3-9
+When assessing what investments may be ordered under § 3-9, the land consolidation court shall attach weight to the future utilisation of the properties and take account of the financial capacity of the parties.
+@@ 73 § 3-28
+# Apportionment of costs
+The court shall apportion the costs of investment measures under § 3-9 according to the benefit each party has from the measure.
+@@ 74 § 3-29
+# Liability for debt
+When the land consolidation court establishes an association under § 3-10, each of the participants in the association is liable to third parties according to the ratio of shares in the association.
+@@ 75 § 3-30
+# Powers of the land consolidation court
+The land consolidation court may distribute net increase in value created by planning between properties that are covered by a zoning plan. The distribution may be made if the planning authority, pursuant to the Planning and Building Act § 12-7 no. 13, has given a provision in the zoning plan that increase in value created by planning shall be distributed. The planning authority must have laid down in the zoning plan the geographical delimitation of the area for distribution.
+@@ 76 § 3-31
+# How the land consolidation court shall carry out the valuation
+The land consolidation court shall value the total net increase in value created by planning in the area for distribution. The land consolidation court shall value the shares that each party shall have of the increase in value. The land consolidation court shall value all the properties on the basis of the characteristics they have for development purposes and irrespective of what is set out in the zoning plan.
+@@ 77 § 3-32
+# How the land consolidation court shall distribute net increase in value created by planning
+The land consolidation court shall distribute net increase in value created by planning so that each owner receives the share of the net increase in value created by planning that follows from § 3-31 second sentence.
+In a distribution under the first paragraph, the land consolidation court shall, as far as possible, allocate to a party development rights on or adjacent to the property the party has. When a party is allocated a development right that is not situated on the property the party has, the right of ownership follows the plot to which the development right applies.
+If net increase in value created by planning amounts to only a part of a development right, the part-owner with the largest share of the development right has the right to demand that the entire development right be allocated to him. If none of the part-owners demands that the development right be allocated to him, the plot to which the development right applies becomes jointly owned by the part-owners. If a part-owner takes over under the first sentence, the other part-owners shall receive settlement in money for net increase in value created by planning.
+@@ 78 § 3-33
+# Danger of river erosion, landslides, sand drift and the like
+Where there is a danger of river erosion, landslides, avalanches, sand drift and the like, the land consolidation court shall, if it is not possible to take account of this in the land consolidation solution itself, determine necessary preventive work or other safety measures and give rules on how the costs of the work and the maintenance shall be apportioned. If account has not been taken of the danger in the land consolidation solution, the land consolidation court shall give rules for the event of damage occurring, and first and foremost on how the damage shall be apportioned.
+When rules have been given under the first paragraph, the injured party may demand the assistance of the land consolidation court in equalising the damage, unless otherwise provided and if the parties do not reach agreement. The rules in chapter 6 apply to such cases as far as appropriate.
+@@ 79 § 3-34
+# Rules for the use of the land consolidation area
+The land consolidation court may lay down rules for the use of the properties in the land consolidation area that shall apply from the time when the case under § 6-19 first paragraph can no longer be withdrawn without the consent of the land consolidation court, and until the land consolidation has been implemented.
+A person who must refrain from use as a result of a ruling under the first paragraph is entitled to consideration. The land consolidation court determines the consideration.
+If the land consolidation court has given rules on use under the first paragraph, those who benefit from the ruling shall bear the costs according to the benefit.
+@@ 80 § 3-35
+# Creation and surveying of new cadastral units
+The land consolidation court may create new cadastral units and merge cadastral units under the Cadastre Act § 10 fifth paragraph, and merge cadastral units in accordance with the Cadastre Act § 18 and regulations issued pursuant to the Cadastre Act.
+The land consolidation court creates and surveys new cadastral units that form part of a case before the land consolidation court, unless the land consolidation court decides otherwise. The rules in the Cadastre Act apply as far as appropriate.
+@@ 81 § 3-36
+# Time limit for implementation of rulings
+The land consolidation court shall, in accordance with § 6-27, set the time limits needed to implement rulings under this chapter.
+@@ 82 § 3-37
+# Bar period for new land consolidation
+What has previously been subject to land consolidation under §§ 3-4 to 3-12 or under an earlier Land Consolidation Act may not be taken up for new land consolidation proceedings until ten years after the previous land consolidation was decided with final and binding effect.
+There is also a time limit of ten years for dealing with a new claim where land consolidation has been refused because the conditions in §§ 3-2, 3-3 or 3-18 were not met. If the conditions are met at a later time, a new claim for land consolidation may be taken up for consideration regardless of the ten-year time limit.
+What has previously been subject to land consolidation may, notwithstanding the time limit in the first paragraph, be included in the land consolidation area when the land consolidation court in a new land consolidation case extends the case under § 6-9 fourth paragraph.
+The first paragraph does not apply when, for example, landslides, avalanches, river erosion, construction of public roads and purchase of additional land mean that it is no longer natural to regard the area as previously consolidated.
+@@ 83 § 4-1
+# Clarification of rights
+The land consolidation court may determine the content of rights and property conditions as a separate case
+a. in joint ownership
+b. in areas where there is joint use between properties or it is unclear whether there is joint use
+c. on registration of unregistered jointly owned land
+d. in areas with reindeer husbandry in the Sami reindeer grazing area
+e. in areas where there is joint use of outdoor areas belonging to owner-occupied units.
+@@ 84 § 4-2
+# Determination of boundaries
+The land consolidation court may determine boundaries for real property and rights as a separate case, including boundaries for
+a. land property, cf. the Cadastre Act § 5 first paragraph letter a
+b. construction property, cf. the Cadastre Act § 5 first paragraph letter b
+c. outdoor area that forms part of an owner-occupied unit, cf. the Cadastre Act § 4 first paragraph last sentence
+d. jointly owned land, cf. the Cadastre Act § 5 first paragraph letter d
+e. leased land, cf. the Cadastre Act § 5 first paragraph letter e
+f. public regulation of the owner's right of disposal
+g. Sami reindeer grazing.
+The land consolidation court shall mark boundaries and fix them by coordinates under § 6-29.
+@@ 85 § 4-3
+# Other rules on determination of boundaries
+In a case under § 4-2 the land consolidation court may make a ruling on the duty to maintain fences for the stretch of boundary that is under consideration. When the court makes such a ruling, § 3-34 applies as far as appropriate.
+The land consolidation court may adjust boundaries under the Cadastre Act § 16.
+For determination of boundaries for a rural common or a state common, the Act of 19 June 1992 no. 59 on rural commons § 1-4 and the Act of 19 June 1992 no. 60 on forestry, etc. in the state commons § 4-2 apply.
+The land consolidation court may determine such boundaries as are mentioned in the Act of 15 March 1940 no. 3 on watercourses §§ 2, 3 and 4.
+The land consolidation court carries out marking of boundaries in the terrain, fixing by coordinates and mapping under the Finnmark Act § 45.
+If a ruling under the first to fourth paragraphs or §§ 4-1 and 4-2 means that new jointly owned land must be registered, or that land property or leased land not entered in the cadastre shall be entered in the cadastre, § 3-35 applies.
+@@ 86 § 4-4
+# Dispute on underlying legal relationships
+If, in a case on clarification of rights or determination of boundaries, there is a dispute on boundaries, right of ownership, right of use or other matters, the land consolidation court shall, at the demand of a party, decide the dispute when this is needed in order to decide the case.
+@@ 87 § 5-1
+# Judicial valuation in connection with project land consolidation and conservation land consolidation
+The land consolidation court conducts judicial valuations in connection with project land consolidation and conservation land consolidation. This does not apply to such land consolidation in watercourses.
+@@ 88 § 5-2
+# Judicial valuation in connection with land consolidation as a result of measures determined by the land consolidation court in watercourses
+The land consolidation court conducts judicial valuations to determine the compensation that properties outside the land consolidation area shall have as a result of measures under § 3-9.
+@@ 89 § 5-3
+# Judicial valuations and other rulings under other Acts in connection with a case before the land consolidation court
+The land consolidation court conducts judicial valuations and makes other rulings in connection with a case before the land consolidation court under
+a. – – –
+b. Act of 28 June 1957 no. 16 on outdoor recreation § 35 fifth paragraph third sentence
+c. Act of 23 October 1959 no. 3 on expropriation of real property §§ 17, 19, 26 and 27
+d. Act of 5 May 1961 on fences between neighbours
+e. Act of 16 June 1961 no. 12 on various grazing matters §§ 7, 9 and 14
+f. Act of 21 June 1963 no. 23 on roads chapter VII
+g. Act of 29 November 1968 on special rights of disposal over another person's property
+h. Act of 9 June 1978 no. 50 on cultural heritage § 11
+i. Act of 9 December 1994 no. 64 on rights of redemption § 22
+j. Act of 24 November 2000 no. 82 on watercourses and groundwater § 31 third paragraph letter c
+k. Act of 6 June 2003 no. 39 on housing cooperatives § 4-18
+l. Act of 4 July 2003 no. 83 on electronic communications § 12-3
+m. Act of 17 June 2005 no. 101 on property registration § 45
+n. Act of 15 June 2007 no. 40 on reindeer husbandry
+o. Act of 27 June 2008 no. 71 on planning and the processing of building applications § 16-12, and
+p. – – –
+@@ 90 § 5-4
+# Judicial valuations and other rulings under other Acts as a separate case
+The land consolidation court conducts judicial valuations and makes other rulings as a separate case under the Acts mentioned in § 5-3.
+@@ 91 § 5-5
+# Judicial valuation by agreement as a separate case
+The land consolidation court may also conduct judicial valuations in cases other than those mentioned in §§ 5-1 to 5-4, if the parties agree to this.
+@@ 92 § 5-6
+# Judicial valuations and other rulings in connection with a case before the land consolidation court separated as a separate case
+The land consolidation court may decide that judicial valuations and other rulings under §§ 5-1 to 5-3 shall be dealt with as a separate case.
+@@ 93 § 5-7
+# Procedure in cases under chapter 5
+Chapters 1, 2, 6 and 8 apply as far as appropriate to judicial valuations and other rulings that the land consolidation court conducts or makes under §§ 5-1 to 5-3. In addition, § 7-1 second paragraph and § 7-10 apply. The rules for judicial valuations presided over by the district court in the Act of 1 June 1917 no. 1 on judicial valuation and expropriation cases apply in so far as chapters 1, 2, 6 and 8 do not have rules on the procedure. In addition, the rules in the Acts mentioned in § 5-3 apply to the procedure.
+Rulings that the land consolidation court makes as a separate case under §§ 5-4 to 5-6 follow the rules for judicial valuations presided over by the district court in the Act of 1 June 1917 no. 1 on judicial valuation and expropriation cases. In addition, the rules in the Acts mentioned in § 5-3 apply to the procedure.
+@@ 94 § 5-8
+# Dispute
+The land consolidation court decides in the course of the proceedings any dispute on the right to and the conditions for pursuing a judicial valuation or other cases under chapter 5, and any dispute on what shall be the subject of a judicial valuation or other ruling.
+The land consolidation court decides in the course of the proceedings any dispute on the right to and the conditions for expropriation and any dispute on what shall be expropriated.
+If, in a judicial valuation under § 5-1 first sentence, there is a dispute on an underlying legal relationship concerning boundaries, right of ownership or other matters within the land consolidation area and on which it is necessary to take a position in order for the case to be decided, the land consolidation court shall, at the demand of a party, decide this. The land consolidation court may, as part of a judicial valuation in connection with conservation land consolidation under § 5-1 first sentence, decide whether compensation shall be paid for the limitation of the right of disposal that follows from the public regulation of the owner's right of disposal.
+@@ 95 § 6-1
+# The procedure and its relationship to the Dispute Act and the Act on judicial valuation and expropriation cases
+The rules of procedure in this chapter apply to land consolidation cases under chapter 3, clarification of rights and determination of boundaries under chapter 4, and judicial valuations and other rulings under §§ 5-1 to 5-3 in connection with a case before the land consolidation court.
+The following parts, chapters and sections of the Dispute Act apply as set out in the sections of this Act, and otherwise as far as appropriate: chapters 2, 3 and 8, § 9-6 first and second paragraphs, third paragraph first and second sentences and fourth paragraph, §§ 9-10 and 9-13 to 9-17, § 10-5 first and second paragraphs, chapter 11, § 12-1 first to third paragraphs, § 13-1 second to sixth paragraphs, §§ 13-3 and 13-4, chapter 13 II, chapter 14, § 15-2 first paragraph letter b, §§ 15-6 to 15-8, chapter 16 I, II and III, § 16-18, chapter 17, §§ 18-1 and 18-2, chapters 19 and 20, Part Five and Part Six.
+The Act of 1 June 1917 no. 1 on judicial valuation and expropriation cases applies to the procedure for judicial valuations and other rulings as a separate case under §§ 5-4 to 5-6, cf. § 5-7 second paragraph.
+@@ 96 § 6-2
+# Claim for a case
+A case may be brought by a written claim to the land consolidation court. The case may be brought orally, and the claim may be drawn up as a pleading in accordance with the Dispute Act § 12-1 second paragraph. The claim shall be signed.
+As far as possible, the claim shall state
+a. which properties the case concerns
+b. the names and addresses of the parties, the representatives and the counsel
+c. whether lay judges are needed, and whether they should have special knowledge, cf. § 2-7
+d. what the party wishes to achieve by the claim, and
+e. what evidence will be presented, and other documentation.
+The claim shall be drawn up in such a way that it provides a basis for sound consideration of the case. The content of the claim must be such that the other parties can take a position on the claim, and prepare the case. The claim shall also give the court a basis for assessing whether it can deal with the case. The claim shall, if possible, show on a map the geographical area it concerns. If the claim concerns land consolidation under chapter 3, the claim shall state which unsuitable property conditions the court is asked to remedy.
+@@ 97 § 6-3
+# Where a claim for a case shall be submitted (venue)
+A claim for a case shall be submitted to the land consolidation court in the land consolidation district where the property is situated. If the property is situated in several districts or it is uncertain in which district the property is situated, the claim may be submitted to a land consolidation court in one of the districts.
+If a claim has been submitted to a court that does not have jurisdiction at the place where the property is situated, the court shall transfer the case to a land consolidation court with such jurisdiction. If several courts have jurisdiction at the place, the person submitting the claim may choose the land consolidation court.
+The Courts of Justice Act § 38 applies to the transfer of a case to another land consolidation court on the application of a party or on the initiative of the court itself.
+@@ 98 § 6-4
+# Ruling on whether the conditions for bringing a case are present
+When the claim is received by the land consolidation court, the court shall examine whether the conditions for dealing with the case are present.
+If the claim has defects that can be remedied, the court shall give guidance and set a time limit for rectification under § 6-16.
+The land consolidation court shall make a ruling on whether or not the conditions for a case are present as soon as there is a basis for doing so.
+The land consolidation court shall enter in the court record that the hearing of a land consolidation case has begun.
+@@ 99 § 6-5
+# Comments on the claim
+The land consolidation court shall serve the claim on the other parties and ask them to present their views. The parties should state their opinion on the claim and give the information they have. They should mention the evidence that will be presented, and refer to the documentation on which they rely. The comments need not go further than is necessary to provide a sufficient basis for the further preparation of the case.
+If any of the parties wishes to have lay judges at the first court hearing in the case, the comments must contain a demand for this.
+The comments shall usually be in writing, but oral comments may be set down in writing by the court in accordance with the Dispute Act § 12-1 second paragraph.
+The time limit for comments shall normally not be shorter than three weeks.
+@@ 100 § 6-6
+# Active case management and planning
+The land consolidation court shall actively and systematically manage the preparation of the case and the case in order to achieve swift, procedurally economical and sound proceedings. The Dispute Act § 11-6 applies as far as appropriate to the duty of the land consolidation court to manage the case actively.
+After discussion with the parties, the court shall draw up a plan for the hearing of the case. The plan shall give the court and the parties an overview of the progress of the case, when important rulings in the case must be made, and when the court envisages that the case can be concluded. The court shall keep the parties informed of any changes to the plan.
+@@ 101 § 6-7
+# Preparatory court hearings
+The land consolidation court may summon the parties to preparatory court hearings at all stages of the case. Such court hearings may be remote hearings, cf. the Dispute Act § 13-1.
+In preparatory court hearings the court may sit with the land consolidation judge as sole judge.
+@@ 102 § 6-8
+# Comments on procedural rulings
+The parties shall be given the opportunity to express their views on matters of significance for procedural rulings. A party must raise objections to procedural steps as soon as he can.
+Otherwise, the Dispute Act § 9-6 applies as far as appropriate to the right of the parties to express their views and raise objections, and to the procedural rulings made by the land consolidation court. The Dispute Act § 9-6 third paragraph last sentence nevertheless does not apply.
+@@ 103 § 6-9
+# Substantive and geographical delimitation of the case
+The land consolidation court shall make a substantive and geographical delimitation of the case in accordance with the claim or claims that are brought, and on which the parties have been able to express themselves.
+The court may set a time limit for the parties to submit claims concerning the substantive or geographical delimitation of the case. Claims submitted after this time limit shall be dismissed if the court does not find good reasons for the claims. Account shall be taken of, among other things, what the other parties think of the claims, and whether the case will be much delayed.
+The court shall make a ruling on the delimitation as soon as there is a basis for doing so.
+If the court considers it necessary in order to remedy the unsuitable property conditions in a land consolidation area, it may on its own initiative go beyond the geographical delimitation in the claims that have been brought, and include remaining parts of the properties that the land consolidation concerns. The land consolidation area may nevertheless not be extended more than is needed to resolve the case as it is substantively delimited according to the claims that have been brought.
+@@ 104 § 6-10
+# Summons to court hearings
+The land consolidation court determines when the case shall be heard. The court shall serve a summons to the first ordinary court hearing on everyone whom the case concerns. The names of the members of the court shall be stated in the summons. The notice period shall be at least two weeks.
+For the other court hearings, the court shall serve a summons on parties who are ordered to attend in person, and serve notice of when it shall be regarded as default in the case if the party does not attend. Otherwise, the parties shall receive such notice as the court finds suitable.
+Parties with a lawyer as counsel shall be summoned through the lawyer. The party shall be notified by a copy of the summons. If the land consolidation court has imposed on a party a duty to attend in person, the summons shall be served on the party personally even if he has a lawyer.
+If it is unclear who is the owner or who has a right, or if the land consolidation court considers it necessary for other reasons, the summons may be given by announcement in one or more local newspapers and by posted notice. At least six weeks shall pass from the announcement until the land consolidation court holds the court hearing.
+The Dispute Act § 13-3 applies to the summoning of witnesses and experts to court hearings.
+@@ 105 § 6-11
+# Duty to attend and to give evidence
+Parties, witnesses and experts who are summoned in accordance with § 6-10 have a duty to attend and give evidence under the further rules in § 6-15.
+The Dispute Act § 13-4 applies to the question of valid absence from court hearings. In the event of absence when a dispute is heard, the Dispute Act § 16-10 applies.
+@@ 106 § 6-12
+# Procedure in court hearings
+The land consolidation court shall ensure that the proceedings in court hearings are conducted in a suitable manner. The proceedings shall take place in a concentrated and sound manner without waste of time for the court, the parties, witnesses and experts. Court hearings may be held as remote hearings under the Dispute Act § 13-1.
+The proceedings in court hearings are oral, and the evidence shall be presented directly before the court.
+Otherwise, the rules on the main hearing in the Dispute Act §§ 9-13 to 9-17 apply to the procedure as far as appropriate when hearing disputes on boundaries, right of ownership, rights and other matters.
+@@ 107 § 6-13
+# Court record
+The land consolidation court shall keep a court record in court hearings. The rules in the Dispute Act chapter 13 II apply as far as appropriate.
+The parties shall have access to the court record.
+@@ 108 § 6-14
+# The basis for the rulings
+The land consolidation court shall make its rulings on the basis of the proceedings in court hearings, the documents in the case, other evidence and comments from the parties under §§ 6-21 and 6-22.
+The court may not base the rulings on factual circumstances on which the parties have not been invited to comment. If the court nevertheless wishes to do so, the court must give the parties guidance under § 6-16, and if necessary continue the proceedings under the Dispute Act § 9-17 second paragraph, in order to obtain a sound basis for its ruling.
+@@ 109 § 6-15
+# Evidence
+The parties shall ensure that the facts of the case are correctly and fully elucidated. They shall give an account of the case and offer the evidence they have. They have a duty to give statements and access to evidence.
+Each party shall also inform of important evidence that the party does not have in its possession, and that the party has no reason to expect that other parties are aware of.
+The duties under the first and second paragraphs apply whether the evidence supports the party itself or the other parties.
+The land consolidation court may arrange for the presentation of evidence if the parties do not oppose this. The court is not bound by the arguments of the parties concerning evidence.
+The court may use expert assistance on particular questions when it considers this necessary.
+The rules in the Dispute Act Part Five (chapters 21 to 28) apply as far as appropriate to the presentation of evidence in the land consolidation court.
+@@ 110 § 6-16
+# Guidance and rectification
+The land consolidation court shall guide the parties on rules and routines for the procedure and other formal matters that they must know in order to safeguard their interests in the case. The court shall seek to prevent errors and shall give guidance so that errors can be rectified.
+The court shall give guidance to the parties so that the case can receive a correct ruling on the basis of the facts and the relevant rules.
+The court shall take particular account of the need for guidance of parties without counsel.
+The court must give the guidance in a way that does not weaken confidence in its impartiality. The court may not give the parties advice on positions on issues in dispute, or on what procedural steps they should take.
+Otherwise, the Dispute Act § 11-5 applies to guidance of the parties.
+The Dispute Act § 16-5 applies to rectification of errors. The court may, among other things, set a time limit for rectification.
+@@ 111 § 6-17
+# Amicable settlement of cases before the land consolidation court
+The land consolidation court shall at every stage of the case consider whether mediation may lead to an amicable settlement.
+Mediation shall take place by the court, in court hearings or through other contact with the parties, seeking to lay the basis for an amicable settlement. During the mediation the court shall not hold meetings with each party separately or receive information that cannot be made known to all parties. The court may not put forward proposals for a solution, advice or views that may weaken confidence in the impartiality of the court.
+@@ 112 § 6-18
+# Judicial mediation
+The Dispute Act chapter 8 II applies as far as appropriate to judicial mediation in disputes on boundaries, right of ownership, rights and other matters before the land consolidation courts.
+If the parties reach agreement, the result of the mediation may be laid down in a court settlement under § 6-26.
+Technical staff as mentioned in § 2-3 second paragraph first sentence may be judicial mediators. If the mediation does not succeed, technical staff may nevertheless take part in the further technical work on the case, unless the parties demand that new staff take over this work.
+The court shall mark, fix by coordinates, report and register in the land register the result of the judicial mediation under §§ 6-29, 6-30 and 6-31.
+@@ 113 § 6-19
+# Withdrawal of claims
+When it has been entered in the court record that the hearing of a land consolidation has begun, the claimant may withdraw a claim for land consolidation only if the court consents.
+A claim for determination of boundaries and clarification of rights may be withdrawn until the court makes a ruling by judgment under § 6-23. The Dispute Act § 18-4 does not apply.
+@@ 114 § 6-20
+# Partial conclusion of the cases
+The court may conclude parts of a case. Each part that is concluded separately shall be regarded as a separate case with regard to completion, review and rehearing.
+@@ 115 § 6-21
+# Proposal for a land consolidation ruling
+When preparing a land consolidation ruling under § 6-23 fourth paragraph letters b), f) and h), the court shall prepare a proposal that shows the result of the land consolidation ruling, and the proposal shall be presented in writing to the parties.
+Before the proposal is prepared, the court shall give the parties the opportunity to express their views. The parties shall also be given the opportunity to express their views on the comments on the proposal that are received.
+The time limit for expressing views shall normally not be shorter than two weeks.
+The proposal shall be dealt with in a court hearing. If the land consolidation court considers it sufficient, and none of the parties opposes it, the proposal may be dealt with in writing.
+@@ 116 § 6-22
+# Proposal for determination of boundaries, rights, etc.
+If there is no dispute between the parties, the land consolidation court shall prepare a proposal that shows the result of the ruling on determination of boundaries, right of ownership, rights or other matters, and the proposal shall be presented in writing to the parties.
+Before the proposal is prepared, the court shall give the parties the opportunity to express their views. The parties shall also be allowed to express their views on the comments on the proposal that are received.
+The proposal shall be based on what the parties agree on.
+The proposal shall be served on the parties.
+The time limit for expressing views shall normally not be shorter than two weeks.
+The proposal shall be dealt with in writing, unless the court or any of the parties considers that consideration in a court hearing is necessary.
+@@ 117 § 6-23
+# Forms of ruling
+By judgment the land consolidation court makes rulings on boundaries, right of ownership, rights and other matters.
+By order the court makes a ruling
+a. when a case shall be dismissed because formal conditions for taking up the case are not met
+b. when a case is for other reasons concluded without a ruling on the merits
+c. in the event of a dispute on evidence
+d. when it is provided by law that the court shall use an order.
+Procedural rulings shall be made as decisions when it is not provided by law that the ruling shall be an order.
+By land consolidation ruling the court makes rulings on
+a. whether or not the conditions for land consolidation in §§ 3-2, 3-3 and 3-18 are met, and the substantive and geographical delimitation of the case under § 6-9
+b. valuation of what is to be included in the exchange in the land consolidation, choice of route for roads and other land consolidation solutions in the course of the case that are not mentioned elsewhere in this paragraph
+c. marking and surveying, also when this work is postponed until after the case has been concluded
+d. judicial valuations and other rulings under other Acts under chapter 5 in connection with a case before the land consolidation court
+e. rules that under § 3-34 shall apply for a certain time
+f. distribution of net increase in value created by planning under § 3-30
+g. costs of the case under § 7-6, and
+h. the final land consolidation solution.
+If a ruling has been made in the wrong form, this has no significance for the legal effects or for review of the ruling. When using legal remedies under chapter 8, the rules for the ruling that the court should have used shall be followed.
+@@ 118 § 6-24
+# Content of the rulings
+The rulings shall state the following: the name of the court, the members of the court, the parties, the case number, what ruling has been made, and the time and place of the pronouncement of the ruling.
+The rulings shall be in writing and signed by the members of the court.
+When there is more than one judge in a case, it shall be stated whether the ruling is unanimous. In the event of dissent, it shall be stated what the dissent concerns, and who has dissented.
+Reasons shall be given for judgments and orders in accordance with the Dispute Act § 19-6 fourth paragraph.
+Land consolidation rulings shall have a statement of reasons that contains
+a. the legal authority for the ruling
+b. an account of what the ruling concerns
+c. an account of the circumstances that have been of most significance for the ruling
+d. any prayers for relief from the parties, with the grounds for them, and
+e. the assessments on which the court has based the ruling.
+Land consolidation rulings shall have a conclusion that shows precisely what the ruling provides. A land consolidation ruling with a final land consolidation solution shall have a conclusion that contains everything needed to implement the alterations that the land consolidation solution entails.
+The rulings shall contain apportionment of the costs under the rules in chapter 7, unless the court considers that the costs shall be apportioned in another ruling later in the case.
+@@ 119 § 6-25
+# Pronouncement of rulings. Notification of rulings
+The Dispute Act § 19-4 applies to the pronouncement of rulings under § 6-23. A land consolidation ruling in the course of the case may nevertheless be reversed until the case is concluded, when special reasons mean that the ruling cannot be allowed to stand.
+The parties shall be notified of rulings in the course of the proceedings. Rulings that are made subject to appeal shall be served. Otherwise, the Dispute Act § 19-5 applies as far as appropriate to notification of rulings.

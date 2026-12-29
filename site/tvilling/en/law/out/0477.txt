@@ -1,0 +1,468 @@
+@@ 0 § kapI
+# I
+The following amendments are made to the Act of 8 June 1984 no. 58 on debt negotiations and bankruptcy:
+The title of the Act shall read:
+Act on reconstruction negotiations and bankruptcy (Bankruptcy Act)
+Part One of the Act shall read:
+Part One. Reconstruction negotiations.
+Chapter I. Opening of reconstruction negotiations.
+§ 1. Conditions for the opening of reconstruction negotiations.
+A debtor who has, or in the foreseeable future will have, serious financial problems may petition for the opening of reconstruction negotiations under the rules in this Act.
+A creditor may petition for the opening of reconstruction negotiations in respect of a debtor who cannot fulfil its obligations as they fall due.
+§ 2. Petition for the opening of reconstruction negotiations.
+A petition for the opening of reconstruction negotiations is submitted in writing to the district court.
+A debtor who petitions for reconstruction negotiations shall give the district court
+1. a brief account of the financial problems, including whether the obligations can be fulfilled as they fall due
+2. a brief account of how the reconstruction is to be carried out
+3. a realistic and specific outline of how it is intended to settle the debt, and of the contact with the creditors about this
+4. an account of how the operation of the enterprise during the reconstruction negotiations is to be financed
+5. a statement of assets and debts, specifying the security that attaches to the debts
+6. a statement of the time when the debt and the security were created, in cases where a creditor has a charge or other corresponding security right in the debtor's assets
+7. an up-to-date tax certificate
+8. an account of how the recording and documentation of accounting information is arranged.
+A creditor who petitions for reconstruction negotiations shall in the petition to the district court
+1. state the circumstances on which the petition is based
+2. show that the creditor's claim against the debtor is probable
+3. show that it is probable that the debtor cannot fulfil its obligations as they fall due
+4. give a brief account of how the reconstruction is to be carried out
+5. give an outline of how it is intended to settle the debt
+6. give an account of how the operation of the enterprise during the reconstruction negotiations is to be financed.
+The district court endorses the petition with the day and time at which it was received by the court. The petition may be withdrawn or altered as long as the court has not made an order on whether reconstruction negotiations shall be opened.
+When the petition has been submitted by a creditor, the court shall present it to the debtor with a short time limit for comments. The court may summon the parties to a court hearing or decide the petition without a court hearing.
+The court may require the debtor and the creditor to give further information about any matter that it considers to be of significance for the question of whether reconstruction negotiations shall be opened.
+The court may, to the extent and in the manner it finds appropriate, obtain information from the debtor's creditors and discuss the petition with them.
+§ 3. Liability for the costs of the reconstruction negotiations. Advance payment and security.
+The court may require that the person who petitions for the opening of reconstruction negotiations shall pay an appropriate advance to cover costs of the reconstruction negotiations that are not covered by fees under the Court Fees Act, or that security be provided for these costs. If the opening of the reconstruction negotiations has been petitioned for by a creditor, the creditor is liable only for the advance paid or the security, to the extent that the debtor's funds cannot cover costs that are included in the advance or the provision of security.
+The Court Fees Act § 3 third and sixth paragraphs and § 5 second paragraph apply correspondingly.
+Costs that the debtor cannot pay, and that are not covered by an advance or the provision of security under the first paragraph, the state has a duty to cover.
+The King may in regulations issue supplementary rules on advances and the provision of security, including on advances and the provision of security for small undertakings.
+§ 4. The district court's ruling. Legal remedies.
+The district court shall refuse the petition if
+1. the conditions under § 1 are not fulfilled
+2. the petition does not satisfy the requirements under § 2, and the defects are not rectified in time
+3. the debtor fails to obtain the further information that the district court requires
+4. the district court, on the basis of the information available, finds it unlikely that the debtor will be able to achieve a successful reconstruction
+5. the information available clearly indicates that the debtor has in a disloyal manner arranged its affairs with a view to achieving reconstruction, or it will obviously appear offensive to open reconstruction negotiations
+6. the debtor opposes reconstruction negotiations when the petition has been submitted by a creditor.
+The court shall make its ruling as soon as possible, normally within three days after the debtor's petition was received by the court, or within two weeks after a creditor's petition was received by the court.
+The court makes its ruling by order. An order granting the petition may not be challenged by appeal.
+If the petition is granted, the reconstruction negotiations are deemed to have been opened from the time when the petition was received by the court.
+§ 5. Notification on the opening of reconstruction negotiations.
+If a petition for the opening of reconstruction negotiations is granted, the court shall give the debtor written notification of the debtor's duties under §§ 14 and 24 and of the consequence of acting contrary to them, cf. § 55 second paragraph.
+When the court has made an order on the opening of reconstruction negotiations in an institution that participates in a system as mentioned in the Act on payment systems etc. § 1-1 first paragraph or § 1-2, it shall immediately notify Norges Bank.
+§ 6. Announcement, registration and public access in reconstruction negotiations.
+When the court has made an order on the opening of reconstruction negotiations, it shall without delay send notification of this to the Register of Bankruptcies, which ensures that the opening is announced in the Brønnøysund Register Centre's electronic announcement publication. The announcement shall state who has been appointed as reconstructor, cf. § 7, and a time limit of five days from the announcement for the creditors to give input on the composition of the creditors' committee.
+The registrar of the Register of Bankruptcies ensures that notification of the opening of reconstruction negotiations is registered or recorded in the Register of Mortgaged Movable Property and the Register of Business Enterprises if the debtor is entered there.
+Notification of the opening of reconstruction negotiations shall, on petition by the reconstructor, also be registered or recorded in
+1. the land register and similar title registers if the debtor owns real property or other registered assets
+2. a central securities depository, if rights are registered there that the reconstructor considers to belong to the debtor.
+Court hearings held during reconstruction negotiations are public unless the court decides that they shall be held in camera under the Courts of Justice Act §§ 125 et seq.
+Chapter II. Reconstructor, creditors' committee and auditor of the estate.
+§ 7. Appointment of reconstructor and creditors' committee. The reconstruction committee.
+Immediately after it has made an order on the opening of reconstruction negotiations, the court shall appoint a reconstructor. The reconstructor shall be an advocate with experience of insolvency proceedings.
+As soon as possible after the reconstruction negotiations have been opened, the debtor shall propose members of a creditors' committee to the reconstructor. The reconstructor shall immediately put this proposal and any proposals from the creditors, cf. § 6 first paragraph second sentence, before the court. The court shall then appoint the creditors' committee as soon as possible. The creditors' committee shall have between one and five members, who shall preferably represent different groups of creditors. To the extent possible, at least one of the members shall have expertise in the industry in which the debtor operates. If a representative of the employees is also to be appointed under § 8, the creditors' committee may have six members.
+The reconstructor and the creditors' committee together constitute the reconstruction committee.
+The reconstructor and the creditors' committee shall assist the debtor during the reconstruction negotiations in accordance with this Act and shall at the same time safeguard the common interests of the creditors. As far as is compatible with these interests, they shall in cooperation with public authorities contribute to ensuring that regard for affected employees and particular interests of society is safeguarded during the reconstruction negotiations.
+If the estate is small or the court for other reasons finds that the tasks of the reconstruction committee can be performed by the reconstructor alone, the court may refrain from appointing a creditors' committee. The tasks of the creditors' committee are then performed by the reconstructor.
+§ 8. Representative of the employees as member of the creditors' committee.
+At the demand of a majority of the employees in the debtor's business, the court shall appoint a representative of the employees as a member of the creditors' committee. The same applies when such a demand is made by a local trade union that organises a majority of the employees in the enterprise, or by several local trade unions that together organise a majority of the employees.
+When the court has made an order on the opening of reconstruction negotiations, it shall as soon as possible notify the employees in the debtor's business of their rights under the first paragraph. § 84 first paragraph second sentence applies correspondingly.
+The court may nevertheless, after an assessment of the position of the estate, the prospects for continued operation and the circumstances otherwise, refrain from appointing a representative of the employees. In that case the court shall in advance obtain an opinion from those members of the creditors' committee who have been appointed at that time.
+The King may in regulations make exceptions from this section. The King may also issue supplementary regulations, among other things on the application of the rules in groups of companies and in group-like relationships.
+§ 9. Decisions of the reconstruction committee etc.
+The reconstruction committee makes decisions by a majority of votes. In the event of a tie, that for which the reconstructor has voted applies.
+The reconstruction committee deals with matters in meetings, unless the reconstructor finds that the matter can be dealt with in writing or in another manner. The manner in which matters are dealt with shall be satisfactory. The reconstructor chairs all out-of-court meetings during the reconstruction negotiations and keeps minutes of the meetings and of the decisions that are made. The minutes are signed for each meeting by all the members of the reconstruction committee who have taken part in the meeting.
+The reconstruction committee may, to the extent it finds appropriate, leave it to the reconstructor to make decisions in matters that are not of material importance. The fact that the reconstructor has acted outside the reconstructor's powers may not be invoked against third parties in good faith.
+The reconstructor's decisions under the Act shall as far as possible be recorded in writing.
+The court may at any time require the reconstructor and the members of the creditors' committee to give full information about the reconstruction negotiations.
+§ 10. Review of the decisions of the reconstructor and the reconstruction committee.
+On petition by the debtor, a creditor, the reconstructor or a member of the creditors' committee, the court may by order set aside or reverse decisions made by the reconstructor or the reconstruction committee, if the decision
+1. is contrary to the right of the debtor, a creditor or a third party
+2. is contrary to statute or regulations, or
+3. is obviously unreasonable.
+A petition under the first paragraph must be submitted without undue delay. The person who has made the decision may set a time limit for bringing it before the court. § 23 third paragraph applies correspondingly.
+§ 11. Appointment of auditor of the estate.
+On the recommendation of the reconstruction committee, the court shall appoint an auditor of the estate to make necessary investigations and assessments of the debtor's accounts and conduct of business, unless the court finds it unobjectionable to leave this to one of the members of the reconstruction committee.
+§ 12. Rules on impartiality for the reconstructor, the members of the creditors' committee and the auditor of the estate.
+The following may not be appointed as reconstructor, member of the creditors' committee or auditor of the estate: a person
+1. who is related to the debtor by blood or marriage in the ascending or descending line or in the collateral line as closely as cousins
+2. who is or has been married to the debtor, lives or has lived together with the debtor in a relationship resembling marriage, is engaged to the debtor or is the debtor's foster parent or foster child
+3. who is a guardian or authorised representative of the debtor or has been so after the opening of the reconstruction negotiations
+4. who is in the debtor's service or has been so in the last two years before the opening of the reconstruction negotiations, or who in the said period has acted as the debtor's regular legal adviser or auditor
+5. who is a member of the debtor's board, supervisory board or corporate assembly or has been so in the last two years before the opening of the reconstruction negotiations, if the debtor is an association or a foundation
+6. who is personally seeking reconstruction, or whose estate has been taken under bankruptcy proceedings, or
+7. who owing to other special circumstances cannot be assumed to be sufficiently impartial.
+The first sentence no. 4 does not apply to the choice of a representative of the employees as a member of the creditors' committee under § 8.
+As a rule, no one whom the debtor has in the last two years before the opening of the reconstruction negotiations primarily used as a legal or business adviser should be appointed as reconstructor, member of the creditors' committee or auditor of the estate.
+The person who is appointed as reconstructor or auditor of the estate shall enjoy general confidence in the community of creditors.
+The reconstructor, a member of the creditors' committee and the auditor of the estate may not take part in the consideration or decision of questions in which the person concerned has a prominent personal or financial special interest.
+§ 13. Revocation of appointment.
+If the reconstructor, a member of the creditors' committee or the auditor of the estate later comes into a position that would have meant that the person concerned could not have been appointed, the court may, on petition by the debtor or a creditor or on its own initiative, revoke the appointment and appoint another person. The same applies if the court finds that the person appointed has not proved suitable or for other reasons should not serve.
+The person concerned shall be given an opportunity to comment before a decision is made to revoke the appointment.
+Chapter III. The effect of the opening of reconstruction negotiations.
+§ 14. The debtor's control and the reconstruction committee's supervision of the debtor.
+During the reconstruction negotiations the debtor retains control of its enterprise and its financial affairs otherwise, but is under the supervision of the reconstruction committee. The reconstruction committee shall be given full access to supervise the debtor's enterprise and financial affairs. The debtor shall comply with the orders that the reconstruction committee gives in that connection. Supervision under the first and second sentences may also be exercised by the reconstructor alone. In matters that are not of material importance, the reconstructor may give orders as mentioned in the third sentence.
+The debtor may not without the permission of the reconstruction committee incur or renew debt, grant charges or dispose of or let its real property, its business premises or any asset of material importance.
+If the debtor carries on a business and the enterprise is to continue operating during the reconstruction negotiations, the debtor shall present an operating budget and a financing plan to the reconstruction committee.
+§ 15. The debtor's apparent authority towards others.
+The validity of the debtor's dispositions is not, in relation to a third party in good faith, conditional on their having been made with the permission of the reconstruction committee.
+If a third party was not in good faith, that party is not entitled to assert any claim against the debtor or to accept payment from the debtor until after the reconstruction negotiations have been concluded and any confirmed reconstruction plan has been fulfilled.
+§ 16. Limitation of the right to open bankruptcy.
+If a bankruptcy petition has been submitted but not granted at the time when the petition for the opening of reconstruction negotiations is filed with the court, consideration of the bankruptcy petition shall be postponed until the petition for the opening of reconstruction negotiations has been withdrawn or refused by a final and enforceable ruling, or until the reconstruction negotiations have been discontinued or concluded with final and enforceable effect. The first sentence does not prevent a court hearing from being held under § 70 second paragraph.
+If a bankruptcy petition is submitted after the petition for the opening of reconstruction negotiations was filed with the court, but before the petition for the opening of reconstruction negotiations has been withdrawn or decided with final and enforceable effect, consideration of the bankruptcy petition shall be postponed until after the last-mentioned times. This nevertheless does not apply when the bankruptcy petition has been submitted by a creditor whose claim dates from the time after the petition for the opening of reconstruction negotiations was filed with the court, and which is not based on an agreement entered into with the consent of the reconstructor.
+If reconstruction negotiations are opened, the debtor's estate may not be taken under bankruptcy proceedings on petition by a creditor whose claim dates from the time before the reconstruction negotiations were opened.
+After the reconstruction negotiations have been discontinued or concluded with final and enforceable effect, a bankruptcy petition may be submitted notwithstanding the first to third paragraphs.
+§ 17. Limitation of the right to levy execution liens and carry out enforced realisation. The relationship to the chargees.
+Unless otherwise provided, no execution lien may be levied on the debtor's assets during the reconstruction negotiations for debt dating from the time before the reconstruction negotiations were opened. § 16 first and second paragraphs apply correspondingly. Consideration of a petition for an execution lien shall nevertheless not be postponed for longer than until the petition for the opening of reconstruction negotiations has been decided with final and enforceable effect.
+After reconstruction negotiations have been opened, and until they have been concluded under § 56, enforced realisation of the debtor's assets under the Enforcement Act chapters 8 to 12 may not be carried out without the consent of the reconstructor. The same applies to enforced realisation of corresponding assets abroad.
+Assets that the debtor acquires after reconstruction negotiations have been opened are not, without the consent of the reconstructor, covered by charges created before the time of opening.
+The debtor may with the consent of the reconstructor dispose of goods from charged stock and operating equipment as mentioned in the Mortgages and Pledges Act §§ 3-4, 3-8, 3-9, 3-10 and 3-11, if this takes place within the scope of the debtor's ordinary business and the chargee's security is not materially impaired. The court may on petition by a chargee prohibit sales that do not fulfil the conditions in the first sentence.
+The reconstructor shall prepare a plan for safeguarding the chargee's interests and may in that connection decide that the chargee shall receive a share of the consideration in the event of sale as mentioned in the fourth paragraph.
+Chapter IV. Review of the debtor's financial affairs etc.
+§ 18. Notification that reconstruction negotiations have been opened.
+The reconstructor shall without delay notify each of the debtor's known creditors that reconstruction negotiations have been opened, and of who has been appointed as reconstructor. At the same time the creditors shall be requested to send the reconstructor an itemised statement of their claims against the debtor within three weeks. The statement shall be accompanied by the documents that serve as evidence of the claims, and information shall be given on the basis of the claims, on any security in the assets of the debtor or of third parties that may attach to them, and on whether there are persons jointly and severally liable with the debtor.
+If the debtor is a company, the board of the company shall without delay ensure that the owners are notified that reconstruction negotiations have been opened in the company, and of who has been appointed as reconstructor.
+When the court has appointed a creditors' committee, cf. § 7 second paragraph third sentence, the creditors shall be notified of who have been appointed as members of the committee.
+§ 19. Initial creditors' meeting.
+Within four weeks from the opening of the reconstruction negotiations, the court shall hold an initial creditors' meeting at which the creditors and the debtor can exchange views on possible solutions in the reconstruction plan. If such a meeting is considered unnecessary, the court may nevertheless, on petition by the reconstructor, decide that the meeting shall not be held.
+The court gives the further information on the conduct of the creditors' meeting to the reconstructor, who notifies the debtor and the creditors of the time of the meeting, of the form of the meeting and of the procedure for taking part in the meeting.
+Meetings under this provision are held electronically, for example by telephone or video meeting or in another satisfactory manner, unless the court decides that a physical meeting shall be held.
+The debtor has a duty to take part in the creditors' meeting unless the debtor has a valid reason for absence or has been given permission by the reconstructor or the court not to take part.
+The creditors' meeting may also express its opinion on whether the members of the creditors' committee shall continue, or whether the court should appoint other representatives of the creditors.
+§ 20. Disputed claims.
+If a submitted claim is disputed in whole or in part, the reconstructor shall without delay notify the creditor and at the same time draw the creditor's attention to the rules in § 39 and § 40.
+§ 21. Review of accounts and conduct of business.
+The reconstructor shall in cooperation with the auditor of the estate as soon as possible review the debtor's accounts and conduct of business and seek to prepare an exhaustive overview of the debtor's assets and obligations. If the debtor's business includes sales to consumers, an overview shall as far as possible be given of obligations in connection with complaints and guarantees in such contractual relationships.
+§ 22. Valuation of the debtor's assets.
+The reconstructor shall value the debtor's assets. As far as possible, the following two values shall be stated:
+1. the value the assets are assumed to have if the reconstruction negotiations succeed
+2. the value the assets are assumed to have if the reconstruction negotiations do not succeed and the debtor is taken under bankruptcy proceedings or, where applicable, if the most probable outcome is not bankruptcy, the value in the alternative probable outcome.
+If the valuation will require special expertise or the reconstructor for other reasons will not carry it out personally, the reconstructor may appoint one or more qualified expert assistants who shall carry out the valuation according to recognised valuation principles. § 12 applies correspondingly to such assistants.
+§ 23. Special rules on the valuation of charged assets.
+When an asset that is to be valued under § 22 is subject to a charge, those who have a charge on the asset shall be given the opportunity to present their own valuations before the reconstructor values the asset. The reconstructor shall send the valuation to those who have a charge on the asset as soon as possible after it is ready.
+A chargee with security outside the assumed value of the asset may, within one week after the valuation of the asset has been received, raise an objection to the reconstructor's valuation. If agreement on the valuation is not reached, one or more valuers on whom the chargee and the debtor agree shall carry out a new valuation within a time limit set by the reconstructor. If the time limit is exceeded, each of the parties may within one week ask the court to determine the value of the asset. The court decides the matter by order as soon as possible and normally within three weeks after the demand under the third sentence was made.
+If the time limit in the second paragraph first or third sentence is exceeded, the court may grant reinstatement on the same conditions as under the Dispute Act § 16-12 second paragraph first sentence and third paragraph. Reinstatement may nevertheless not be granted if this will materially delay the conduct of the reconstruction negotiations. The court makes its ruling on reinstatement by order. The ruling may not be appealed.
+The costs of valuation under the second paragraph second sentence are borne by the chargee if the reconstructor's valuation of the asset is upheld or is changed by less than ten per cent.
+If the reconstruction plan is to the effect that a charged asset is to be sold, the chargee or the debtor may demand that the purchase price be used as the basis for the settlement under the reconstruction plan instead of the value determined under § 22 first paragraph no. 1.
+§ 24. The debtor's duty to provide information.
+The debtor shall assist the district court, the reconstructor, the creditors' committee and the auditor of the estate in obtaining all information of significance for the reconstruction negotiations, including information on the debtor's conduct of business, financial affairs and future prospects.
+The court may, where it finds it necessary, order the debtor to give information as mentioned in the first paragraph even if this means that the debtor must give access to a trade or business secret. In that case the court may decide that the information shall be given only to the court itself, to the reconstructor, to the auditor of the estate or to one or more of the members of the creditors' committee. A person who receives information on trade or business secrets under this section has a duty to prevent others from gaining access to or knowledge of this information.
+§ 25. The duty of the accountant and the auditor to assist.
+The debtor's accountant and auditor have a duty to hand over accounts and accounting material concerning the debtor to the reconstructor, the creditors' committee and the auditor of the estate. This applies even if fees for work performed have not been paid. The claim of the reconstructor, the creditors' committee and the auditor of the estate for handing over is a special basis for enforcement under the Enforcement Act chapter 13. The accountant and auditor also have a duty to assist the reconstructor, the creditors' committee and the auditor of the estate free of charge with information on the debtor's accounting and conduct of business. The duty to assist under this section may be fulfilled notwithstanding any duty of confidentiality.
+§ 26. Avoidance.
+Claims for avoidance of the debtor's dispositions under the Creditors' Recovery Act chapter 5 may be asserted by the reconstruction committee.
+It may be set as a condition in the reconstruction plan that legal action for avoidance of the debtor's dispositions shall be brought or continued at the debtor's expense according to further decision by the reconstructor or the person responsible for supervision.
+§ 27. The reconstructor's report.
+When the reconstruction committee has obtained the necessary overview of the debtor's affairs and finds that the debtor will be able to achieve reconstruction, the reconstructor shall prepare a report. The report shall among other things contain
+1. an overview of the circumstances that have led to the reconstruction negotiations
+2. an overview of the debtor's conduct of business with information on how the recording and documentation of accounting information has been
+3. an overview of the position of the estate, with information among other things on the debtor's obligations as guarantor, the encumbrances on the debtor's assets, and how the assets have been valued
+4. information on the debtor's matrimonial property regime if this is relevant
+5. information on whether the debtor is assumed to have made dispositions that may be set aside in the event of reconstruction or bankruptcy, and on whether enforcement proceedings have been held against the debtor that will in that case be without effect
+6. information on whether the debtor has previously petitioned for the opening of insolvency proceedings, stating what cover, if any, the creditors obtained
+7. information on whether the debtor has previously been guilty of criminal offences in connection with economic activity, and on whether it must now be assumed that there are circumstances that may give grounds for prosecution of the debtor in connection with such activity.
+The overview under the first sentence no. 1 should include the debtor's last two annual accounts and annual reports (balance sheet, operating accounts), and also a statement of the turnover. If the debtor is an association or a foundation, the report under the first sentence no. 7 shall give information on whether there are circumstances as mentioned in respect of the general manager or board members.
+The reconstructor's review under the first paragraph nos. 1 to 7 shall be adapted to the specific circumstances of the debtor. If only a simplified review has been made, this shall be stated specifically in the reconstructor's report.
+The report of the auditor of the estate shall be enclosed if an auditor of the estate has been appointed.
+If the reconstructor finds that there may be grounds for prosecution for circumstances as mentioned in the first paragraph no. 7, the report shall be sent to the prosecuting authority. The reconstructor should to the extent necessary notify the prosecuting authority of possible criminal offences also at an earlier time.
+The reconstructor's report shall be presented to the creditors' committee, which gives an opinion on the report. The report with the opinion of the creditors' committee is then sent to all known creditors and to the court.
+Chapter V. Charge for loans to finance the enterprise during the reconstruction negotiations.
+§ 28. Charge for loans to finance the enterprise during the reconstruction negotiations.
+For loans to finance the operation of the enterprise during the reconstruction negotiations and to finance the reconstruction negotiations themselves, a charge may be created on the debtor's assets with priority ahead of all other charges, including statutory charges. For it to be possible to create such a charge, the following conditions must be fulfilled:
+1. It is probable that a successful reconstruction can be achieved, and the loan is considered necessary to achieve this.
+2. The loan is on market terms.
+3. The loan shall be repaid at the latest on the implementation of the reconstruction plan.
+4. The security of chargees who already have a charge on the charged asset is only to a limited degree impaired.
+5. There is consent under § 29.
+Chargees who already have security for all or part of their claim in the charged asset have the right to provide loans as mentioned in the first paragraph before other offerors. A time limit shall be set for the chargees' offers, which may not be shorter than ten days. If several of the chargees have a charge on the same asset, the court shall follow the order of priority.
+The first paragraph does not cover assets that form part of a financial collateral arrangement under the Act of 26 March 2004 no. 17 on financial collateral arrangements.
+§ 29. Consent from the reconstruction committee.
+An agreement on a loan with security as mentioned in § 28 may be entered into only with the consent of the reconstruction committee. Consent may be given only if the conditions in § 28 are fulfilled, and may in that case be refused only if there are special grounds. As a basis for the reconstruction committee's decision the debtor shall present the following:
+1. the loan offer for which consent is requested, and any other offers submitted
+2. a liquidity budget for the operation showing that the loan is necessary, and which has been checked by the auditor of the estate if an auditor of the estate has been appointed
+3. an outline of a reconstruction plan
+4. a plan for how the loan is to be repaid
+5. the opinions of affected chargees on the significance of the loan for their security
+6. an assessment of whether there are other satisfactory financing possibilities
+7. an assessment of whether the loan fulfils the conditions in § 28 first paragraph.
+Affected chargees shall be notified of the reconstruction committee's consent and may petition the court for the consent to be reversed. The petition must be submitted within one week after the chargee has received the notification. § 23 third paragraph applies correspondingly. In the notification the reconstructor shall give information on the time limit under the second sentence and that the raising of the loan cannot later be reviewed by the court, cf. § 46 no. 3. The court shall reverse the consent if it finds that the conditions for consent are not fulfilled. The ruling is made by order. It shall be made as soon as possible after the petition was submitted. The order may not be appealed.
+Chapter VI. Drawing up of the reconstruction plan.
+§ 30. The debtor's preparation of a proposal for a reconstruction plan.
+The debtor shall prepare a proposal for a reconstruction plan, which shall be discussed with the reconstruction committee. The reconstruction committee may set as a condition for recommending the proposal that certain measures shall be carried out, and that provisions on this be incorporated in the proposal.
+If the reconstruction committee finds that there is no prospect that the debtor will be able to achieve reconstruction, the reconstruction committee shall report to the court on the matter, cf. § 55 first paragraph no. 1. The same applies if the debtor has not within a reasonable time presented a proposal for a reconstruction plan to the reconstruction committee.
+§ 31. The contents of a reconstruction plan.
+A reconstruction plan shall contain
+1. information on the identity of the debtor and the reconstructor
+2. a brief account of the debtor's financial problems, including whether the obligations can be fulfilled as they fall due
+3. a description of employment relationships and the involvement of employees so far
+4. a list of claims that are covered by measures under § 33 first paragraph no. 1, and the information needed to decide whether a claim shall be counted in the vote, including whether a claim is disputed in whole or in part
+5. a list of claims that are not covered by measures under § 33 first paragraph no. 1
+6. the terms of the reconstruction plan, including
+a. what measures the reconstruction plan is to consist of, cf. § 33, and the duration of the measures
+b. whether the reconstruction plan offers different solutions for claims with the same priority or security right, or whether claims that may be covered by the plan under § 32 are to be left unaffected by the plan, and in that case the reasons for this
+c. expected new financing and in that case the reasons why this is considered necessary
+d. any general consequences for employment relationships and arrangements for the involvement of the employees
+7. an account of the division into classes under § 35 and information on the values of the claims and interests in each class
+8. a statement of reasons why the reconstruction plan gives reasonable prospects of averting the debtor's insolvency and ensuring the viability of the enterprise, including an examination of the possibilities for profitable operation if the reconstruction plan presupposes that the debtor's business is to continue operating, and necessary preconditions for the plan to succeed.
+For claims that will obviously not be of significance for the vote, it is sufficient in the list under the first paragraph no. 4 to state the total amount of these claims. The same applies to the list under the first paragraph no. 5 for claims that will receive full cover under § 33 fifth paragraph.
+§ 32. Claims that may be covered by the reconstruction plan.
+The reconstruction plan may cover only claims dating from the time before the opening of the reconstruction negotiations. The reconstruction plan may nevertheless not cover the following claims:
+1. preferential claims under the Creditors' Recovery Act § 9-3
+2. preferential claims under the Creditors' Recovery Act § 9-4 first paragraph no. 2
+3. claims secured by a security right other than a charge on the debtor's assets, to the extent that the claim falls within the assumed value of the security
+4. claims that may be required to be settled by set-off to the extent that they are covered by the counterclaim
+5. claims that shall be given full cover in a debt settlement under the Debt Settlement Act § 4-8 first paragraph second sentence letters d and h, when the debtor is a natural person.
+§ 33. Measures that may be proposed in the reconstruction plan.
+To the extent considered necessary to remedy the debtor's financial difficulties, the reconstruction plan may provide
+1. that changes be made to rights or obligations connected with cover of or security for claims that may be covered by the reconstruction plan under § 32
+2. that as part of the reconstruction a decision be made on a capital increase, a capital reduction or the issue of financial instruments under the Limited Liability Companies Act or the Public Limited Liability Companies Act chapter 10, 11 or 12 without consideration by the general meeting under the rules in § 34.
+Measures under the first paragraph may not be contrary to rules laid down in or pursuant to another Act.
+A claim may not be placed in a poorer position under the reconstruction plan than can be expected in a bankruptcy or in the alternative probable outcome if the reconstruction negotiations do not succeed, unless the creditor consents to this.
+A measure in the reconstruction plan to the effect that claims shall be used as share contributions in an increase of the debtor's share capital may cover only creditors who do not oppose it. If weighty considerations so indicate, the court may nevertheless by order decide that the measure shall cover creditors who have opposed the measure, if they obviously do not have reasonable grounds for doing so.
+To simplify the settlement of claims that amount to small sums, the reconstruction plan may provide that every creditor's total claim shall be covered up to a certain sum. The part of the claims that is covered is not deemed to be covered by the reconstruction negotiations, but nevertheless in such a way that this part too shall be included in the assessment under the third paragraph.
+§ 34. Special rules when the reconstruction plan requires a decision under the Limited Liability Companies Act or the Public Limited Liability Companies Act chapter 10, 11 or 12.
+When the reconstruction plan so provides, cf. § 33 first paragraph no. 2, a decision on a capital increase, a capital reduction or the issue of financial instruments under the Limited Liability Companies Act or the Public Limited Liability Companies Act chapter 10, 11 or 12 is made by the reconstruction plan, if it is confirmed, replacing necessary decisions of the debtor's general meeting. In that case the reconstruction plan shall include such provisions as under the Limited Liability Companies Act or the Public Limited Liability Companies Act shall form part of the decision of the general meeting. The debtor's proposal for a reconstruction plan replaces the rules of the Limited Liability Companies Act and the Public Limited Liability Companies Act on the board's proposal for a decision of the general meeting. The board's statement of reasons for the proposal, which shall be prepared under the said chapters of the Limited Liability Companies Act and the Public Limited Liability Companies Act, and any report under the Limited Liability Companies Act § 10-2 third paragraph or the Public Limited Liability Companies Act § 10-2 third paragraph shall be attached as an annex to the reconstruction plan. In applying the Limited Liability Companies Act and the Public Limited Liability Companies Act § 10-2 third paragraph second sentence, the time of the valuation may at the earliest be four weeks before the time limit for voting under § 37 second paragraph.
+In the case of a capital increase under the Limited Liability Companies Act chapter 10 or the Public Limited Liability Companies Act chapter 10, the shares are deemed to be subscribed for on the court's confirmation of the reconstruction plan, unless it appears from the plan that shares shall be subscribed for at a later time.
+The Limited Liability Companies Act §§ 5-22 to 5-24 and the Public Limited Liability Companies Act §§ 5-22 to 5-24 do not apply when a decision under the Limited Liability Companies Act or the Public Limited Liability Companies Act chapter 10, 11 or 12 is made under the rules in this section.
+With the necessary adaptations that follow from the first and second paragraphs, the provisions of the Limited Liability Companies Act and the Public Limited Liability Companies Act otherwise apply.
+The King may in regulations issue further rules on the application of the Limited Liability Companies Act and the Public Limited Liability Companies Act to decisions under this section. The regulations may make exceptions from the provisions of the Limited Liability Companies Act and the Public Limited Liability Companies Act and from the provisions in this section.
+§ 35. Division into classes.
+In the reconstruction plan, claims that carry the right to vote under § 38 shall be divided into different voting classes if the claims will have a different position in bankruptcy. The same applies if the reconstruction plan consists of measures that mean that the claims are given different solutions. Claims secured by a charge, preferential claims and unsecured claims shall always be divided into different classes.
+If measures under § 33 first paragraph no. 2 are proposed in the reconstruction plan, the debtor's shareholders shall also be placed in a voting class.
+For claims secured by a charge where the charge will not give full cover, the claim shall be divided into a secured and an unsecured part based on the value the charged asset is assumed to have if the reconstruction negotiations succeed, cf. §§ 22 and 23. If a charge has been created on the same charged asset under §§ 28 and 29, that charge shall be disregarded in the assessment of whether or to what extent a claim is secured or unsecured under the first sentence.
+Chapter VII. Voting.
+§ 36. Creditors' meeting before the vote.
+No later than two weeks before the reconstruction plan is sent out for a vote under § 37, the court shall hold a creditors' meeting to discuss the debtor's proposal for a reconstruction plan. The proposal shall be sent to the creditors no later than one week before the meeting. If such a meeting is considered unnecessary, the court may nevertheless, on petition by the reconstructor, decide that the meeting shall not be held. § 19 second to fourth paragraphs apply correspondingly.
+§ 37. Sending out of the reconstruction plan. The vote.
+When the reconstruction plan has been completed, the reconstructor shall send the plan with annexes to parties who are affected by the measures of the plan under § 33 first paragraph. The reconstruction plan may not be sent out before any disputes about the valuation of a charge, cf. § 23 second paragraph, have been decided.
+When sending out the plan, the reconstructor shall state who has the right to vote, and set a time limit for voting of at least two weeks. Information shall also be given that any objections to confirmation of the reconstruction plan must be sent to the reconstructor as soon as possible and no later than the expiry of the time limit for voting. § 23 third paragraph applies correspondingly where the time limit for objections under the second sentence is exceeded. Objections concerning circumstances that the parties did not know of and should not have known of at the time of voting may nevertheless be raised until the court considers the question of confirmation of the reconstruction plan.
+The reconstruction plan shall be accompanied by
+1. the report under § 27 with the opinion of the creditors' committee
+2. the debtor's declaration that everything the debtor owns and owes has been stated
+3. the reconstruction committee's opinion on whether it recommends that the reconstruction plan be adopted, and why, on the prospect of and the security for its being fulfilled by the debtor, on conditions the committee has set for recommending the reconstruction plan, and on what the position of the estate is assumed to be in the event of bankruptcy.
+The vote takes place by those entitled to vote under § 38 sending written notice to the reconstructor of whether they vote for or against the reconstruction plan.
+§ 38. Right to vote.
+In the vote on the reconstruction plan, all known claims that are affected by the measures of the plan under § 33 first paragraph no. 1 carry the right to vote, including claims that have not been notified to the reconstructor. If measures under § 33 first paragraph no. 2 are proposed, the company's shareholders also have the right to vote.
+The following claims nevertheless do not carry the right to vote:
+1. a claim that depends on a condition that has not yet been met
+2. a claim that has been transferred to the creditor after the reconstruction negotiations were opened
+3. a claim that belongs to related parties of the debtor, cf. the Creditors' Recovery Act § 1-5
+4. a claim or part of a claim that is covered under the rules in § 33 fifth paragraph
+5. a subordinated claim.
+A creditor with a claim as mentioned in the second paragraph no. 2 nevertheless has the right to vote for the claim if the creditor at the time of acquisition was unaware that a petition for the opening of reconstruction negotiations had been received by the court, or if the creditor has taken over the claim in accordance with an earlier obligation.
+§ 39. Disputes about the right to vote.
+If there is a dispute or uncertainty about whether or for what amount a claim shall carry the right to vote, the court decides the question as far as is necessary to establish the outcome of the vote. The ruling is made in connection with the ruling on whether the reconstruction plan shall be confirmed, and may be appealed only together with it. The ruling has effect only for the question of the creditor's right to vote.
+The debtor may with the consent of the reconstructor ask the court to decide a dispute or uncertainty about whether or for what amount a claim shall carry the right to vote at an earlier time than the confirmation, if this is necessary for the conduct of the reconstruction negotiations. The ruling is made by order as soon as possible and normally within three weeks after the demand has been made. The ruling may be appealed by the debtor and creditors who are affected by it. The ruling has effect only for the question of the creditor's right to vote.
+Before the court makes a ruling under this section, it may obtain further information.
+§ 40. Setting aside of dividend for disputed claims.
+When the creditor so demands, the court may on confirmation decide that the dividend that falls to a disputed claim, or to the disputed part of a claim, shall be deposited in a bank in a separate account that is at the disposal of the reconstructor. In assessing whether, and for what amount, dividend shall be set aside, the court shall attach importance to the probability that the creditor has a claim, the creditor's need for security for the claim and what burden such setting aside will entail for the debtor. If the court decides that dividend shall be set aside, the court shall at the same time give the creditor a time limit for bringing legal action. If legal action is not brought before the expiry of the time limit, the court shall order the reconstructor to release the amount to the debtor, unless otherwise provided in the reconstruction plan.
+The debtor may with the consent of the reconstructor ask the court to decide whether dividend shall be set aside under the rules in the first paragraph at an earlier time than on confirmation, if this is necessary for the conduct of the reconstruction negotiations. The ruling is made by order as soon as possible and normally within three weeks after the demand has been made.
+The court's ruling under the first or second paragraph may not be appealed.
+§ 41. Majority requirements for acceptance by the classes.
+In a class of claims secured by a charge, the class is deemed to have accepted the reconstruction plan if creditors representing at least two thirds of the total amount in the class concerned have voted for the plan. The same applies if creditors representing at least three quarters of the total amount among the creditors who have taken part in the vote in the class concerned have voted for the plan.
+In other classes of claims, the class is deemed to have accepted the reconstruction plan if creditors representing at least half of the total amount in the class concerned have voted for the plan. The same applies if creditors representing at least two thirds of the total amount among the creditors who have taken part in the vote in the class concerned have voted for the plan.
+In the class of shareholders, the class is deemed to have accepted the plan if at least half of the votes cast and of the share capital that has taken part in the vote have voted for the reconstruction plan. The Limited Liability Companies Act § 5-3 second and third paragraphs apply correspondingly.
+§ 42. New reconstruction plan.
+If the reconstruction plan has not obtained the necessary majority for confirmation under § 45, or the debtor makes changes to the plan before confirmation as a result of objections raised under § 37 second paragraph second sentence, the debtor may present a new plan for a vote if the reconstruction committee finds that it can recommend the new plan.
+The reconstructor shall as soon as possible send the new plan, with the reconstruction committee's recommendation enclosed, to parties who are affected by the measures of the plan under § 33 first paragraph, with a new time limit for voting. The new time limit may not expire later than three weeks after the original time limit for voting.
+The debtor may not make changes to the new reconstruction plan after it has been sent to the said parties.
+Chapter VIII. Confirmation.
+§ 43. Sending of a report on the result of the vote etc.
+Within one week after the time limit for the vote, the reconstructor shall send the district court a report on the result of the vote with an opinion on whether it is assumed that there are circumstances that will prevent confirmation of the reconstruction plan. The report shall be accompanied by
+1. a confirmation that the reconstruction plan has been sent out in accordance with the rules in § 37
+2. minutes of the meetings of the reconstruction committee
+3. to the extent that there are disputed or unclear claims, copies of the notices of claim and relevant documents on this
+4. the reconstruction plan and documentation showing how the parties voted
+5. any objections that have been raised to confirmation of the reconstruction plan, and other documents that may have been presented in connection with the vote.
+At the same time as the material is sent to the court, the reconstructor shall send the report and the documents mentioned in the first paragraph to parties who are affected by the measures of the reconstruction plan under § 33 first paragraph. It shall be stated when they are sent that objections that may be raised under § 37 second paragraph fourth sentence shall be sent to the court as soon as possible.
+§ 44. Court hearing before confirmation.
+The court decides whether a court hearing shall be called to consider the question of confirmation of the reconstruction plan, or whether the question of confirmation shall in whole or in part be decided by written procedure. The court hearing shall in that event be held within three weeks after the court has received the reconstructor's report on the result of the vote.
+The debtor, the reconstructor, the creditors' committee and parties who are affected by the measures of the reconstruction plan under § 33 first paragraph shall be given an opportunity to take part in the consideration of the question of confirmation, either by taking part in a court hearing or by commenting in writing. If a court hearing is to be called, the court may order the reconstructor to arrange for the summons. The debtor has a duty to take part in the hearing unless the debtor has a valid reason for absence or has been given the court's permission not to take part.
+If it proves necessary to obtain further information, the court may postpone the consideration to a later court hearing, which should be held within two weeks.
+The court's ruling under this section may not be appealed.
+§ 45. Requirements for acceptance by the classes for a reconstruction plan to be confirmed.
+All the classes must have accepted the reconstruction plan for the court to be able to confirm it, cf. nevertheless the second paragraph.
+If not all the classes have accepted the reconstruction plan, the court may nevertheless confirm it if all of the following conditions are fulfilled:
+1. The reconstruction plan must have been accepted by more than half of the classes. If the reconstruction plan covers claims that can be expected to receive full or partial cover in a bankruptcy, at least one of these classes must consist of a class of such claims.
+2. Claims secured by a charge in a class that has not accepted the plan must be treated at least as favourably as other claims secured by a charge and be given full cover before claims that are not secured by a charge are given cover or retain any rights. For other claims, claims in classes that have not accepted the plan must be treated at least as favourably as other claims with equal priority and be given full cover before claims with lower priority are given cover or retain any rights.
+3. No class receives or retains more than the full value of its claims or rights.
+The court may confirm the reconstruction plan even if the conditions in the second paragraph no. 2 are not fulfilled, to the extent considered necessary to achieve the aims of the reconstruction plan, and the reconstruction plan does not unreasonably harm the rights or interests of the affected creditors. For claims secured by a charge, an exception may nevertheless not be made from the requirement of full cover before claims that are not secured by a charge are given cover or retain any rights.
+The second paragraph no. 2 does not apply to measures under § 33 fifth paragraph to the effect that every creditor's total claim shall be covered up to a certain sum.
+§ 46. Cases in which the court shall refuse to confirm the reconstruction plan.
+Even if the conditions for confirmation under § 45 are fulfilled, the court shall refuse to confirm the reconstruction plan
+1. if the rules on the procedure in the reconstruction negotiations have not been complied with, and the court finds it probable that the error has had decisive significance for the adoption of the reconstruction plan
+2. if the division into classes does not fulfil the requirements in § 35
+3. if the court, following an objection from a creditor who has voted against the reconstruction plan or did not have the right to vote under § 38 second paragraph, finds that new financing has not been necessary or is unreasonably detrimental to the creditors, nevertheless in such a way that the raising of loans with a charge under § 28 may be reviewed by the court only under the rules in § 29 second paragraph
+4. if loans with a charge under §§ 28 and 29 have been raised, and the reconstruction plan does not in a satisfactory manner lay down how the loan is to be repaid on the implementation of the reconstruction plan
+5. if the court, following an objection from a creditor who has voted against the reconstruction plan or did not have the right to vote under § 38 second paragraph, finds that the creditor will be placed in a poorer position under the reconstruction plan than the creditor can be expected to be placed in by a bankruptcy or by the alternative probable outcome if the reconstruction negotiations do not succeed
+6. if the court, following an objection from a chargee, finds that it is clearly more probable than not that the value of a charged asset, cf. § 23, has changed so much that it will be unreasonable to use this value as a basis in the reconstruction plan
+7. if the court, following an objection from a creditor who has voted against the reconstruction plan or did not have the right to vote under § 38 second paragraph, finds that the amounts of the claims that are to be covered in full under § 33 fifth paragraph are so considerable that this entails unreasonably unequal treatment of the creditors
+8. if the court, following an objection from the reconstructor, the creditors' committee or anyone who is affected by the measures of the plan under § 33 first paragraph no. 1, finds that it will appear offensive to confirm the reconstruction plan, or that it is not reasonable.
+§ 47. Cases in which the court may refuse to confirm the reconstruction plan.
+The court may refuse to confirm the reconstruction plan
+1. if the debtor refuses to give the information the court needs for the ruling, or without valid reason fails to attend court hearings in connection with the reconstruction negotiations
+2. if the court finds it proved that the debtor in the course of the last three years before the opening of the reconstruction negotiations or later has been guilty of criminal offences in connection with economic activity
+3. if it is shown that the reconstruction plan has been brought about by a creditor having been favoured or having been promised favourable treatment, either by the debtor or by a third party
+4. if the reconstruction plan does not give reasonable prospects of averting the debtor's insolvency or ensuring the viability of the enterprise.
+If the debtor is an association or a foundation, confirmation may be refused if the general manager or a board member in the last three years before the opening of the reconstruction negotiations or later has been guilty of criminal offences in connection with economic activity for the benefit of the debtor or on behalf of the debtor.
+§ 48. Condition of supervision of the fulfilment of the reconstruction plan.
+If the court finds reason to do so, it may set as a condition for confirmation that the debtor submits to supervision of the fulfilment of the reconstruction plan.
+Supervision is exercised by the reconstructor or by one or more of the members of the creditors' committee or by one or more other persons appointed by the court. The supervisors shall ensure that the debtor arranges its conduct of business in such a way that the debtor in due time has at its disposal the funds needed to fulfil the reconstruction plan, and that the debtor carries out the measures that the reconstruction committee has set as a condition for recommending the reconstruction plan. The supervisors shall further seek to prevent any creditor from receiving payment to the detriment of others. The debtor has a duty to give full access for supervision of its conduct of business and to comply with the orders the supervisors give in this connection.
+§§ 10, 12 and 13 apply correspondingly to the supervisors.
+§ 49. The order of confirmation.
+The court decides the question of confirmation of the reconstruction plan by order. The order should be made within one week after the court hearing under § 44. If no such court hearing has been held, the order should be made within three weeks after the court has received the reconstructor's report on the result of the vote. If the reconstruction plan means that charges lapse in whole or in part, cf. § 52 third paragraph, the order of confirmation shall contain a precise statement of the extent to which the charges lapse.
+An order confirming the reconstruction plan may be appealed by the debtor, by parties who have voted against the reconstruction plan, and by subordinated creditors who are affected by the reconstruction plan. The time limit for appeal is ten days, cf. § 153 second paragraph fourth sentence. The order shall state the date of expiry of the time limit for appeal. The debtor continues to be under the supervision of the reconstruction committee until the order has become final and enforceable.
+If the district court or the appellate court refuses confirmation, it shall at the same time make the rulings that follow from § 55.
+When the order of confirmation has been made, the court shall immediately ensure that it is served.
+§ 50. Notification of the confirmation.
+If the court confirms the reconstruction plan, the reconstructor shall immediately send notification of this to all who are affected by the measures of the plan under § 33 first paragraph. The notification shall give information on the time limit for appeal, cf. § 49 second paragraph.
+§ 51. Decision on supervision made after the confirmation.
+If a creditor so petitions and the court finds particular reason to do so, it may also after the reconstruction plan has been confirmed decide that the debtor shall be placed under supervision until the reconstruction plan has been fulfilled.
+The court makes its ruling by order after the debtor has been given an opportunity to comment. An order granting the petition may be appealed by the debtor within three days. An order refusing the petition may not be appealed.
+§ 48 second paragraph and §§ 10, 12 and 13 apply correspondingly to the supervisors.
+§ 52. The effect of a confirmed reconstruction plan.
+A confirmed reconstruction plan is, on the terms that follow from the plan, binding on all creditors with claims that are affected by the measures of the plan under § 33 first paragraph no. 1, and on the owners if the plan consists of measures under § 33 first paragraph no. 2. This nevertheless applies only to the extent that the plan is not contrary to rules laid down in or pursuant to another Act.
+A creditor with a claim that was not known at the time of the adoption of the reconstruction plan is entitled to the solution that the plan would probably have provided for this claim if it had been known at the time of adoption.
+When the reconstruction plan has been confirmed, charges that exceed the part of the secured claim that remains under the reconstruction plan lapse.
+§ 53. Effects of incorrect or incomplete information etc.
+If the reconstruction has been brought about by
+1. the debtor having intentionally or negligently given incorrect or incomplete information on its assets or obligations, or
+2. the debtor, or a third party with the debtor's participation, having contrary to the reconstruction plan and its preconditions given or promised one or more creditors special advantages,
+the debtor has a duty to cover the claims of all those creditors who did not know of the matter, as if the reconstruction plan had not been brought about.
+The creditor's claim under the first paragraph becomes time-barred one year from the day on which the creditor learned of the matter. The claim may not in any case be asserted if it has not been acknowledged or asserted by legal action no later than three years after the reconstruction negotiations have ended.
+§ 54. Bankruptcy before the reconstruction plan has been carried out.
+If the debtor goes bankrupt after the confirmation of the reconstruction plan and a creditor has not received full settlement under the plan, bankruptcy dividend shall be calculated on the whole original amount of the claim. The creditor may nevertheless not be paid more than the remaining part of what the creditor should have had covered under the reconstruction plan. The creditor may not demand a distribution from the bankruptcy estate before the other creditors have been paid as many per cent as the settlement the creditor has received under the reconstruction plan.
+The first paragraph first and third sentences apply correspondingly to creditors who are not bound by the reconstruction plan under § 53.
+Chapter IX. Conclusion of the reconstruction negotiations.
+§ 55. Discontinuation of the reconstruction negotiations.
+The court shall discontinue the reconstruction negotiations and open bankruptcy in respect of the debtor's estate if
+1. the court, following a report from the reconstruction committee, finds that there is no prospect that the debtor will be able to achieve reconstruction, or that the debtor has not within a reasonable time presented a proposal for a reconstruction plan, cf. § 30 second paragraph
+2. the reconstruction negotiations have not been concluded within six months from the opening or within a longer time limit that the court has set at the request of the reconstruction committee
+3. the court refuses to confirm the reconstruction plan, cf. § 49.
+The court may on petition by the reconstruction committee discontinue the reconstruction negotiations and open bankruptcy in respect of the debtor's estate if it finds that the debtor has grossly or repeatedly acted contrary to its duties under §§ 14 and 24.
+If the debtor proves that it is solvent, the court shall discontinue the negotiations without opening bankruptcy. The same applies if the debtor petitions for this after the expiry of the time limit in § 18 first paragraph, and there is written consent from all known creditors.
+The court makes the ruling by order. Before the order is made, the court shall present the question to the debtor with a short time limit for comments. An order on discontinuation without bankruptcy being opened may be appealed by the debtor and all known creditors. In the case of an appeal against an order opening bankruptcy, § 72 second paragraph applies.
+The reconstructor shall immediately send notification of the discontinuation to all known creditors and to the owners.
+§ 56. The time of conclusion of the reconstruction negotiations.
+The reconstruction negotiations are deemed to be concluded when
+1. a reconstruction plan has been confirmed by a final and enforceable order, cf. § 49
+2. an order has been made on discontinuation of the reconstruction negotiations under § 55 without bankruptcy being opened at the same time, and the order has become final and enforceable
+3. an order has been made that bankruptcy shall be opened under § 55, and the order has become final and enforceable.
+When the reconstruction negotiations are deemed to be concluded, the court shall send notification of this to the Register of Bankruptcies, which ensures that the conclusion and the ground for the conclusion are announced in the Brønnøysund Register Centre's electronic announcement publication. The registrar of the Register of Bankruptcies ensures that notifications that have been registered or recorded under § 6 second paragraph are deleted. The reconstructor shall at the same time ensure the deletion of notifications under § 6 third paragraph.
+If a confirmed reconstruction plan under § 49 means that charges registered in a register that provides legal protection against third parties lapse in whole or in part, the reconstructor shall, as soon as the confirmation is final and enforceable, ensure that the order is registered. In the case of a possessory pledge or a charge on simple claims, notice of the lapse shall be given to the person who is in possession of the pledged item, or to the debtor of the claim.
+§ 57. The consequences of the debtor's death during the reconstruction negotiations.
+If the debtor dies before an order on the opening of bankruptcy has been made under § 55, or before the reconstruction negotiations are deemed to be concluded under § 56 first paragraph nos. 1 and 2, the reconstruction negotiations shall be discontinued and the debtor's estate dealt with in accordance with the Inheritance Act.
+Chapter X. General provisions on reconstruction negotiations.
+§ 58. Simpler rules for small undertakings.
+The King may in regulations issue special rules for small undertakings with a view to simplified reconstruction negotiations. Such rules may depart from the rules in Part One of this Act. The regulations lay down which undertakings shall be regarded as small undertakings. The King may among other things issue provisions on
+1. the debtor's right to present a proposal for a reconstruction plan together with a petition for reconstruction negotiations
+2. the debtor's right to have an adviser appointed to assist with a proposal for a reconstruction plan, including negotiation on the sale of all or part of the enterprise to a new owner, before a petition for reconstruction negotiations is submitted
+3. simplified review of the debtor's finances and assessment of possible voidable dispositions and criminal offences.
+§ 59. Regulations under the Act.
+The King may in regulations issue special rules on the district court's territorial jurisdiction in cases concerning reconstruction under Part One of this Act. Such rules may depart from § 146.
+The King may in regulations issue further rules on announcements, registrations and deletions under § 6 first to third paragraphs and § 56 second and third paragraphs. The regulations may make exceptions from the said provisions.
+The King may in regulations issue special rules on the service of orders during the reconstruction negotiations, including on whom orders shall be served. The regulations may make exceptions from the rules in the Dispute Act and the Courts of Justice Act.
+The King may in regulations issue rules on insurance for the reconstructor and the members of the creditors' committee, including rules on a duty to take out insurance for the liability they may incur in the reconstruction negotiations.
+§ 65 shall read:
+§ 65. Bankruptcy as a result of the debtor's breach of duty during the fulfilment of reconstruction negotiations.
+If a debtor who has had a reconstruction plan confirmed, and who has been placed under supervision of the fulfilment of the plan, has grossly or repeatedly acted contrary to its duties under §§ 48 or 51, the court shall open bankruptcy in respect of the debtor's estate on petition by the supervisors when it is not clear that the debtor can nevertheless fulfil the reconstruction plan.
+§ 73 third paragraph second sentence shall read:
+The same applies to costs of a bankruptcy opened pursuant to §§ 55 or 65 when these cannot be covered by the funds of the estate.
+§ 75 first paragraph third sentence shall read:
+These rules apply correspondingly when the reconstruction committee has given a report as mentioned in § 55 first paragraph no. 1.
+§ 76 first paragraph first sentence shall read:
+A person who submits or maintains a bankruptcy petition under § 55 second paragraph, § 60 or § 65 without having reasonable grounds to assume that the conditions for the opening of bankruptcy are present has a duty, if the petition is rejected, to compensate the debtor for the loss the debtor may be assumed to have suffered as a result of the petition.
+§ 101 second to fourth paragraphs shall read:
+Otherwise, the rules in § 24 second paragraph apply correspondingly.
+The tax authorities shall at the request of the court or the trustee give information on the debtor's assets and income.
+Regarding the duty of the accountant and the auditor to assist, § 25 applies correspondingly.
+§ 109 second paragraph first sentence shall read:
+If the bankruptcy is opened in direct continuation of reconstruction negotiations, cf. the Act on creditors' right to recovery § 1-4 fifth paragraph, and the claim has been notified to the reconstructor during these negotiations, it is not necessary to notify it again.
+§ 117 third paragraph shall read:
+In the first six months after the reference date, enforced realisation of the debtor's assets under the Enforcement Act chapters 8 to 12 may not be carried out without the consent of the trustee, or of the board of the estate if a creditors' committee has been appointed.
+§ 120 third paragraph shall read:
+If the bankruptcy is opened in direct continuation of reconstruction negotiations, cf. the Creditors' Recovery Act § 1-4 fifth paragraph, and a report in accordance with § 27 has been prepared during these, this report with the necessary additions and changes may be used as the bankruptcy report.
+The current chapters VIII to XIX become new chapters XI to XXII.
+New chapter XVII (current chapter XIV) shall read:
+Chapter XVII. Compulsory composition during bankruptcy.
+§ 123. Proposal for a composition.
+A debtor who is a natural person may put forward a proposal for a compulsory composition after the report mentioned in § 120 has been submitted, and until the estate is taken up for closing.
+The proposal may provide for
+1. deferment of payment (compulsory moratorium)
+2. a percentage reduction of the debt (ordinary compulsory composition)
+3. realisation of the debtor's assets or a more closely defined part of them in return for the debtor being released from the part of the debt that is not covered by the liquidation, nevertheless in such a way that the debtor must guarantee that the cover will amount to at least a certain percentage of the debt (compulsory liquidation composition)
+4. every creditor's total outstanding claim being covered in full up to a certain sum, or
+5. a combination of these arrangements.
+A claim may not be placed in a poorer position than can be expected in a bankruptcy, unless the creditor consents to this.
+A compulsory composition may provide for cover of subordinated claims only when the ordinary creditors have been promised full cover.
+The proposal is put forward in writing to the trustee, or to the board of the estate if a creditors' committee has been appointed, who sends it to the district court with an opinion on whether the proposal is recommended for adoption, on the prospect of and the security that exists for the proposal being fulfilled by the debtor, and on the conditions that the trustee or the board of the estate has set for recommending the proposal. If the proposal presupposes that the debtor's business is to continue operating, the possibilities for profitable operation in the future must to the extent necessary be examined. The trustee or the board of the estate may set as a condition for recommending the proposal that certain measures shall be carried out, and that provisions on this be incorporated in the proposal. If the trustee or the board of the estate concludes that the vote on the proposal should take place at a voting meeting, cf. § 124 a first paragraph, a petition for this shall be sent to the district court at the same time.
+The court decides by order whether the proposal shall be taken up for consideration and at the same time decides on any petition for the vote to take place at a voting meeting. Consideration shall be refused if the court does not find that there is a prospect that the proposal can be adopted and confirmed. An order refusing consideration may be appealed within three days. An order to the effect that the proposal shall be considered may not be appealed.
+§ 124. Sending out of the proposal.
+When it has been decided to take the proposal up for consideration, the trustee shall send it together with the trustee's opinion or that of the board of the estate to all known creditors, stating a time limit of at least two weeks for a written reply to the trustee or the board of the estate. The proposal shall be accompanied by
+1. a corresponding report as mentioned in § 27
+2. a list of the submitted claims
+3. the debtor's declaration that everything the debtor owns and owes has been stated
+4. the opinion of the trustee or the board of the estate on whether it is recommended that the proposal be adopted, on the prospect of and the security that exists for the proposal being fulfilled by the debtor, on the conditions that have been set for recommending the proposal, and on what the position of the estate is assumed to be in the event of bankruptcy.
+The list under no. 2 shall include the information needed to decide whether the claims shall be counted in the vote. If a claim is disputed in whole or in part, this shall be noted on the list. For claims that under the proposal will receive full cover, cf. § 123 second paragraph no. 4, it is sufficient to state the total amount of the claims. The same applies to other groups of claims that will obviously not be of significance for the vote. When anyone in connection with the vote disputes a listed claim or considers that a claim has been entered with too small an amount or has wrongly been omitted, this is noted on the list.
+§ 124 a. Vote on the proposal.
+The court may on petition by the trustee or the board of the estate decide that the vote on the debtor's proposal for a composition shall be held at a voting meeting. If a decision on a voting meeting has been made, the proposal and the annexes mentioned in § 124 shall be sent to the creditors at least two weeks before the meeting, stating the time and place of the meeting.
+Withdrawal of an acceptance must take place by a written declaration that is sent to the trustee or the board of the estate within the time limit set for voting or, where applicable, is delivered at a voting meeting.
+In the vote on the proposal for a composition, all known claims shall be counted, even if they have not been notified to the trustee or the board of the estate. Claims as mentioned in § 38 second paragraph, cf. third paragraph, shall nevertheless be disregarded. The same applies to claims for which the composition will not be binding under § 124 d. If a claim is secured by a charge or other security right in the debtor's assets, the creditor may exercise the right to vote for the part of the claim that the security is assumed not to cover or, if the creditor expressly waives the security right for a larger part of the claim, for that part. A claim with a statutory preferential right carries the right to vote to the extent that the preferential right is expressly waived.
+The proposal is deemed to be adopted when claims representing at least one half of the total amount that carries the right to vote have voted for the proposal.
+§ 124 b. New proposal for a composition.
+If the debtor's proposal for a composition has not obtained the necessary majority in a written vote, the debtor may put forward a new proposal for a composition only if the trustee or the board of the estate finds that it can recommend the proposal. § 42 second and third paragraphs apply correspondingly.
+If the debtor at a voting meeting wishes to make changes to the proposal for a composition, and the trustee or the board of the estate, after having heard the opinion of those present, finds that it can recommend the changed proposal, a new meeting shall be scheduled to consider and vote on the proposal. The meeting shall be held within three weeks. Notice of the meeting shall be sent to the creditors as soon as possible with the proposal and the opinion of the trustee or the board of the estate on it enclosed. At the new voting meeting the debtor may not make any change to the proposal for a composition.
+§ 124 c. Confirmation of the compulsory composition.
+When a vote has been held, the court decides by order whether the compulsory composition shall be confirmed. If the cash holdings of the estate are not sufficient to cover claims against the estate and preferential claims, the composition may be confirmed only if satisfactory security is provided that the shortfall will be paid in the event of confirmation.
+The court shall refuse to confirm the compulsory composition
+1. when the rules on the procedure for the compulsory composition have not been complied with, and the court finds it probable that the error has had decisive significance for the adoption of the compulsory composition
+2. when the proposal for a composition provides for payment of less than what follows from § 123 third paragraph, or has not been adopted by the necessary majority
+3. when the compulsory composition will not give equal rights to all ordinary creditors for whom it will be binding, and who have not consented to rank behind
+4. when the court, following an objection from the trustee, the board of the estate or a creditor, finds that it will appear offensive to confirm the proposal for a composition, or that the proposal is not reasonable.
+Otherwise, § 26, § 39, § 40, § 47 first paragraph nos. 1, 2 and 3, § 48 and § 51 apply correspondingly.
+The court's order may be appealed by the debtor and any creditor who will be bound by the composition.
+§ 124 d. For whom the composition is binding.
+The confirmed composition is binding on all creditors whose claims date from the time before the opening of bankruptcy. The composition is nevertheless not binding for
+1. claims that have a statutory preferential right
+2. claims that are secured by a charge or other security right in the debtor's assets, to the extent that the claim falls within the assumed value of the charged asset
+3. claims that may be required to be settled by set-off in so far as they are covered by the counterclaim
+4. claims that shall be given full cover in a debt settlement under the Debt Settlement Act § 4-8 first paragraph second sentence letters d and h.
+§ 125. Conclusion of the compulsory composition.
+If the composition is confirmed, the administration of the estate shall at the same time be discontinued. When the order has become final and enforceable, an announcement that the composition has been confirmed and the administration of the estate discontinued shall be published in the manner laid down in § 78 third paragraph. § 56 third paragraph applies correspondingly, with the trustee taking the place of the reconstructor.
+When the order on confirmation has become final and enforceable, the trustee shall pay the claims against the estate and the preferential claims, or – in so far as the claims are disputed – deposit in a bank the amounts necessary to cover them, with § 40 first paragraph applying correspondingly.
+§ 126. Compulsory composition after the debtor has died.
+If the debtor dies before the estate has been taken up for closing, the heirs may in the debtor's place put forward a proposal for a compulsory composition or continue the negotiations on a proposal already put forward, provided that they
+1. declare to the court that they assume full and undivided liability for the fulfilment of the composition that may be brought about, and
+2. under the Inheritance Act would otherwise have been entitled to take over the debtor's estate for private administration.
+The rules in § 24 in that case apply correspondingly to the heirs. The heirs have a duty to be present at the voting meeting unless they have a valid reason for absence, but the trustee may make exceptions from the duty to attend.
+The rules in the first and second paragraphs are applied correspondingly to the debtor's spouse or cohabitant if the spouse or cohabitant is entitled under the Inheritance Act to retain the estate undivided and sends notice to the court that he or she wishes to exercise this right on condition that a composition is brought about. A certificate of undivided estate as mentioned in the Inheritance Act § 97 is in that case issued by the court when a final and enforceable order of confirmation exists.
+§ 136 second paragraph second sentence shall read:
+When the order on return has become final and enforceable, the trustee shall pay the claims against the estate or – in so far as the claims are disputed – deposit in a bank the amounts necessary to cover them, with § 40 first paragraph applying correspondingly.
+The heading of Part Three of the Act shall read:
+Part Three. Common rules for reconstruction negotiations and bankruptcy.
+§ 145 shall read:
+§ 145. The district court's subject-matter jurisdiction in cases under the Bankruptcy Act.
+It is for the district court to decide all questions concerning the opening and conduct of reconstruction negotiations and bankruptcy.
+It is for the district court that has dealt with a petition for the opening of bankruptcy under the first paragraph to decide disputes about whether a submitted claim against the estate or bankruptcy claim shall be admitted, and about its size and priority.
+The district court may in addition decide questions of avoidance that do not, under a mandatory rule of venue, belong under another court. This applies even if the estate's opposing party has its ordinary venue abroad.
+The trustee, or the board of the estate if a creditors' committee has been appointed, may with the consent of the district court agree that a dispute as mentioned in the second paragraph shall be decided by legal action before another court that is competent under the usual rules of venue, or by arbitration. In that case the provisions in § 154 apply correspondingly.
+Other claims against a bankruptcy estate may be brought before the district court under the rules in this Act when they do not, under a mandatory rule of venue, belong under another court or have to be dealt with under other rules of procedure.
+The debtor may bring a claim under § 76 before the district court under this Act or by ordinary legal action under the rules of the Dispute Act.
+§ 153 shall read:
+§ 153. Time limits for legal remedies.
+Unless the Act provides otherwise, the following time limits for appeal apply under this Act:
+1. The time limit for appealing against the court's rulings under Part One of the Act is one week.
+2. The time limit for appealing against the court's rulings under Parts Two, Three and Four of the Act is one month.
+The time limits for appeal against a ruling that is not to be served on or communicated to the person concerned are calculated from the day on which the ruling was made. If the ruling is to be communicated to the person concerned, the time limit is calculated from the day on which the communication was sent. For distributions, the time limit is always calculated from the day of distribution. For appeals against orders as mentioned in § 49 second paragraph and § 125 first paragraph, the time limit is calculated from when the order was made.
+After the confirmation of a reconstruction plan or final distribution has become final and enforceable, reinstatement in respect of defaults during the administration of the estate may not be granted and reopening may not be demanded.
+§ 156 first to fourth paragraphs shall read:
+The court may decide that prescribed notification shall be given in another manner than laid down, that notification shall only be given to creditors whose outstanding claim is preferential or exceeds a certain amount, or that notification shall be omitted entirely, if the costs of using the prescribed procedure will be markedly disproportionate to the size of the claims or the cover they can be expected to receive. A decision under this section shall as far as possible be communicated to all who are affected by the decision, unless it seems clearly unobjectionable to omit to give such notice.
+Communication that under this Act shall take place in writing may be conveyed electronically if the sender and the recipient have made arrangements for it and the recipient has accepted it. The same applies when this Act lays down that information shall be sent, reported or communicated, or that notice or notification shall be given. A creditor shall be deemed to have accepted the use of electronic communication under this Act if the creditor has not opted out after having been informed in a satisfactory manner that this will be the consequence of not opting out.
+For communication with the court, the Courts of Justice Act § 197 a applies.
+Notifications and notices etc. under this Act to the debtor's owners shall be communicated in the same manner as applies to the company under company legislation, cf. among other things the Limited Liability Companies Act § 1-7 first paragraph and the Public Limited Liability Companies Act § 1-7 first paragraph. Provisions in this Act that the reconstructor shall send something to the owners do not prevent this from being left to the debtor.
+The current third to sixth paragraphs become the fifth to eighth paragraphs.
+The section heading of § 157 shall read:
+§ 157. Remuneration of the members of the reconstruction committee, the trustee and the members of the creditors' committee.
+§ 157 first and second paragraphs shall read:
+When reconstruction negotiations are to be discontinued or concluded, the reconstruction committee shall put forward a proposal to the district court for remuneration of the members of the reconstruction committee. When bankruptcy proceedings are to be concluded, the trustee, or the board of the estate if a creditors' committee has been appointed, shall put forward a proposal to the court for remuneration of the trustee and the members of the creditors' committee. In connection with the proposal, information shall be given on the commissions, debt collection fees and any other income that the said persons have had in connection with the administration of the estate.
+The proposal shall be presented to the debtor for comments. In bankruptcy the proposal shall be presented to the creditors for comments in connection with the sending out of the final accounts of the estate, cf. § 122. The proposal shall also be presented to the creditors on the discontinuation of reconstruction negotiations and the opening of bankruptcy under § 55.

@@ -1,0 +1,219 @@
+@@ 0 heading
+Chapter 1. On the conclusion of contracts.
+@@ 1 heading
+Chapter 2. On authority.
+@@ 2 heading
+Chapter 3. On invalid declarations of intent.
+@@ 3 heading
+Chapter 4. Special provisions for consumer contracts
+@@ 4 heading
+Chapter 5. Final provisions.
+@@ 5 § 1
+The rules in this chapter apply unless otherwise follows from the legal transaction or from trade usage or other custom.
+@@ 6 § 2
+If the person who has offered to conclude a contract has demanded a reply within a certain time limit (time limit for acceptance), a reply accepting the offer (acceptance) must have reached him before the time limit has expired.
+If the offer is made by letter, the time limit is calculated from the day on which the letter is dated. If the offer is made by telegram, the time limit is calculated from the moment it is handed in to the telegraph station at the place of dispatch.
+@@ 7 § 3
+If the offeror has not fixed any time limit for acceptance, the acceptance must, if the offer is made by letter or telegram, have reached him before the expiry of the time which he, when he made the offer, had to expect would be needed. Unless otherwise appears from the circumstances, the time is calculated on the assumption that the offer arrives without delay, that the other party shall have reasonable time for consideration before he replies, and that the reply is not delayed on the way. If the offer is made by telegram, the acceptance shall be telegraphed, unless it arrives equally early in another manner.
+If the offer is made orally and no time limit for acceptance is granted, it must be accepted immediately.
+@@ 8 § 4
+If the acceptance arrives too late, it is deemed to be a new offer.
+This does not, however, apply if the sender of the acceptance assumes that it has arrived in due time, and the offeror must realise this. In that case he shall, if he does not wish to approve the acceptance, notify the other party of this without undue delay. Otherwise a contract is deemed to be concluded.
+@@ 9 § 5
+If the offer is rejected, it ceases to be binding on the offeror, even if the time limit for acceptance has not expired.
+@@ 10 § 6
+If the reply appears to be an acceptance, but does not correspond with the offer, it is deemed to be a rejection combined with a new offer.
+This does not, however, apply if the sender of the acceptance assumes that it corresponds with the offer, and the offeror must realise this. In that case he shall, if he does not wish to approve the acceptance, notify the other party of this without undue delay. Otherwise a contract is deemed to be concluded with the content of the acceptance.
+@@ 11 § 7
+If an offer or a reply to an offer is revoked, the revocation is effective if it reaches the other party before or at the same time as the offer or the reply comes to his knowledge.
+@@ 12 § 8
+Even if the offeror has declared that he will regard the other party's silence as acceptance, or it otherwise appears from the circumstances that he does not expect an express reply, the other party is nevertheless obliged to give a reply on enquiry if he wishes to accept the offer. If he does not do so, the offeror is free.
+@@ 13 § 9
+If anyone, in a communication which would otherwise have to be regarded as an offer, has inserted the words «without commitment», «without obligation» or the like, the communication is not an offer, but is deemed to be an invitation to make an offer with the content of the communication. If such an offer is received within a reasonable time from someone to whom the communication is addressed, and the recipient must assume that it has been prompted by the communication, he shall without undue delay notify the offeror if he does not wish to accept the offer. Otherwise it is deemed to be accepted.
+@@ 14 § 9a
+Sections 1 to 9 do not apply to the conclusion of contracts of sale which are covered by the Sale of Goods Act chapter XV.
+@@ 15 § 10
+If the agent enters into a legal transaction in the name of the principal and within the limits of the authority, the legal transaction creates rights and obligations directly for the principal.
+If anyone, under an agreement with another, holds a position which by law or custom entails a power for him to act on the other's behalf within certain limits, he is deemed to have authority to enter into legal transactions which fall within these limits.
+@@ 16 § 11
+If the agent has acted contrary to instructions which the principal has given him, and the third party realised this or ought to have realised it, the legal transaction does not become binding on the principal, even if it lies within the authority.
+If the principal has communicated the authority only to the agent (§ 18), the same applies even if the third party was in good faith.
+@@ 17 § 12
+If the principal wishes to revoke an authority which is dealt with in §§ 13-16, he must, even if he has informed the agent that the authority shall no longer apply, do what is prescribed in the said sections for each particular case. If several of these requirements are applicable to the same authority, they must all be observed.
+The third party in relation to whom an authority has been revoked in the manner mentioned in § 13 may not, however, contend that it should also have been revoked in another manner.
+@@ 18 § 13
+If the principal has brought the authority to the knowledge of the third party through a separate declaration to him, it is revoked when a separate declaration that it shall no longer apply has reached the third party.
+@@ 19 § 14
+If the principal has made the authority public through the newspapers or in another manner, it is revoked by a declaration which is made public in the same way.
+If this cannot be done, the declaration is made public in another equally effective manner. The principal may demand that the public authority mentioned in § 17 decide what he must do.
+@@ 20 § 15
+Authority as dealt with in § 10, 2nd paragraph, is revoked by the agent being removed from the position.
+@@ 21 § 16
+If the principal has given the agent a written authority, it is revoked by its being, at the principal's demand, either returned to him or destroyed.
+The agent is obliged to return the written authority when the principal demands it.
+@@ 22 § 17
+If the principal shows it to be probable that it is not possible to revoke a written authority in the manner prescribed in § 16, or that this cannot be done within a reasonable time, the written authority may, on the petition of the principal, be declared void.
+The petition is submitted to the public authority which keeps the Register of Business Enterprises. If this public authority finds that the petition ought to be granted, it issues a declaration that the written authority shall be void when the declaration has been inserted in the electronic announcement publication of the Brønnøysund Register Centre and a specified time thereafter, at most fourteen days, has passed. It may be decided in the declaration that it shall also be made public in another manner before the insertion in the electronic announcement publication.
+If the registration authority refuses to grant the petition, the principal may demand that the question be submitted to the government ministry concerned.
+@@ 23 § 18
+If the authority is communicated only through a declaration from the principal to the agent, it is revoked when a declaration that the authority shall no longer apply has reached the agent.
+@@ 24 § 19
+If the authority has been revoked or declared void, but the principal has particular reason to believe that the agent will nevertheless enter into a legal transaction on his behalf in relation to a specific third party, who he must assume does not know that the authority no longer applies, he must as far as possible notify that party of this. Otherwise the legal transaction becomes binding on the principal if the third party was in good faith.
+@@ 25 § 20
+If the authority has not been revoked or declared void, but the principal has forbidden the agent to use it, or has in another manner made it known that he no longer wishes it to apply, a legal transaction which the agent enters into does not become binding on the principal if the third party knew of the circumstances or ought to have known of them.
+@@ 26 § 21
+If the principal dies, the authority nevertheless applies, in so far as special reasons do not show that it shall lapse. A legal transaction which the agent enters into pursuant to the authority in any case becomes binding on the estate of the principal if the third party did not know, and ought not to have known, of the death and its significance for the authority to enter into the legal transaction. If the principal has communicated the authority only to the agent (§ 18), it is however required, for the legal transaction to be binding, that the agent also did not know of the circumstances, and ought not to have known of them, when he entered into the legal transaction.
+The authority ceases from the time when the estate of the deceased principal is taken under public administration.
+@@ 27 § 22
+If the principal, because of a mental disorder, including dementia, or seriously impaired health, becomes unable to enter into legally binding dispositions, a disposition which the agent thereafter makes has no other effect than it would have had if the principal had made it himself, unless otherwise follows from the rules in the Guardianship Act chapter 10.
+If the principal is deprived of legal capacity under the Guardianship Act § 22, a disposition which the agent thereafter makes has no other effect than it would have had if the principal had made it himself.
+If the principal is placed under guardianship, the guardian may revoke authorities within his or her mandate.
+@@ 28 § 23
+If the principal becomes bankrupt, a legal transaction which the agent thereafter enters into does not become binding on the estate to a greater extent than if it had been entered into by the principal himself. If the legal transaction was entered into pursuant to an authority as mentioned in § 18, the third party may nevertheless not invoke the legal transaction against the estate if the agent knew or ought to have known of the bankruptcy when he entered into it.
+The rules in the first paragraph apply correspondingly when a prohibition on disposal has been imposed on the principal under § 75 of the Act on debt negotiations and bankruptcy.
+@@ 29 § 24
+Even if the principal is in a condition or situation as mentioned in § 22 first or second paragraph, or his estate has come under public administration as the estate of a deceased person or a bankruptcy estate, the agent may nevertheless by virtue of the authority enter into the legal transactions which are necessary to protect the person concerned or the estate against loss, until the guardian or the administrators of the estate can attend to their interests.
+@@ 30 § 25
+A person who acts as agent for another warrants that he has the necessary authority. If he does not prove that he has it, or that the legal transaction has later been approved or for other reasons is binding on the person on whose behalf it was entered into, he shall compensate the damage which the third party suffers because the legal transaction cannot be enforced against the stated principal.
+This rule does not, however, apply if the third party realised or ought to have realised that the person who entered into the legal transaction did not have the necessary authority. Nor does it apply if the person who entered into the legal transaction acted pursuant to an authority which was invalid or ineffective for a reason of which he was unaware, and which the third party could not expect him to know of either.
+@@ 31 § 26
+What is laid down in this chapter on authority to enter into legal transactions applies correspondingly to authority to act for the principal in legal transactions which are entered into in relation to him.
+@@ 32 § 27
+The Business Enterprises Register Act § 4-2 and § 7-1 first paragraph apply to the revocation of a power of procuration which has been notified to the Register of Business Enterprises. If the revocation has been registered and made public in the manner prescribed by law, the principal does not need to revoke the authority in another way as well.
+@@ 33 § 28
+If a declaration of intent has been unlawfully extorted by violence against a person or by threats which cause well-founded fear for anyone's life or health, it does not bind the person who made it.
+If it is a third party who has extorted the declaration of intent, and the other party was in good faith, the person coerced must, if he wishes to invoke the coercion, notify the other party of this without undue delay after the coercion has ceased. Otherwise he is bound by the declaration.
+@@ 34 § 29
+If a declaration of intent has been unlawfully induced by coercion other than that mentioned in § 28, it does not bind the person who made it if the other party either has himself exercised the coercion or knew or ought to have known that the declaration of intent had been unlawfully extorted by a third party.
+@@ 35 § 30
+If a declaration of intent has been induced by fraud on the part of the other party, it does not bind the person who made it. The same applies if a third party has induced it by fraud, and the other party knew or ought to have known of the circumstances.
+If the other party has fraudulently given incorrect information about circumstances which may be assumed to have had significance for the declaration of intent, or if he has fraudulently concealed such circumstances, he is deemed to have induced the declaration thereby, unless the contrary is proved.
+@@ 36 § 31
+If anyone has exploited another's distress, recklessness, weakness of mind, inexperience or the relationship of dependence in which the other stands to him, in order to obtain or stipulate advantages for which no consideration is to be given, or which are manifestly disproportionate to the consideration, the other party is not bound by his declaration of intent.
+The same applies if it is a third party who is guilty of such conduct, and the recipient of the declaration of intent knew or ought to have known of the circumstances.
+If the legal transaction is withdrawn from, both the injured party and the other party are obliged to return what they have received or its value together with – where the legal transaction concerns a loan of money – statutory interest from the time of receipt. The same rules apply in relation to the third party to whom what was received has been transferred, and who knew or ought to have known of the circumstances.
+@@ 37 § 32
+A person who has made a declaration of intent which, through a slip of the pen or other similar mistake on his part, has been given a content other than that intended, is not bound by the content of the declaration if the person to whom the declaration was made realised or ought to have realised that there was a mistake.
+If a declaration of intent has been distorted by an error in telegraphing, the person who made it is not bound by the declaration in the form in which it arrived.
+The same applies if an oral declaration of intent which is sent by messenger is delivered in a distorted form.
+If the distortion has been caused by fault on the part of the sender, he is obliged to compensate the recipient for the loss caused by the error.
+If the sender has become aware of the distortion, and he wishes to invoke it, he shall notify the other party of this without undue delay. If he does not give such notification, the declaration applies as it arrived, unless the other party knew or ought to have known of the distortion.
+@@ 38 § 33
+Even if a declaration of intent would otherwise have to be regarded as valid, it does not bind the person who made it if, because of circumstances which existed when the other party gained knowledge of the declaration, and of which it must be assumed that he knew, it would be contrary to honesty or good faith for him to invoke the declaration.
+@@ 39 § 34
+If a written declaration of intent was made as a sham, and the recipient has transferred rights under it to a third party who was in good faith, it may not be contended against that third party that the declaration was a sham.
+@@ 40 § 35
+If a receipt for a sum of money has been lost to the creditor against his will, the debtor is nevertheless discharged if he, in good faith and after the claim has fallen due, pays the money in return for delivery of the receipt.
+@@ 41 § 36
+A contract may be wholly or partly set aside or amended in so far as it would have an unreasonable effect or be contrary to good business practice to enforce it. The same applies to unilaterally binding dispositions.
+In the decision, regard is had not only to the content of the contract, the position of the parties and the circumstances at the conclusion of the contract, but also to circumstances which have arisen later and to the circumstances otherwise.
+The rules in the first and second paragraphs apply correspondingly when it would have an unreasonable effect to enforce trade usage or other contractual custom.
+@@ 42 § 37
+For terms which are not individually negotiated, and which form part of a contract between a consumer and a trader, the following applies:
+1. In the application of § 36, regard shall be had to circumstances as mentioned in § 36 second paragraph. Circumstances which have arisen later shall nevertheless not be given significance to the detriment of the consumer with the effect that a contract term which would otherwise be regarded as unreasonable is regarded as reasonable.
+2. If one or more contract terms entail a significant imbalance to the detriment of the consumer in the rights and obligations which the parties have under the contract, the consumer may, in the application of § 36, demand that the contract shall otherwise be binding on the parties, if it can continue to exist with unchanged content.
+3. In case of doubt about the interpretation of a contract term, the term shall be interpreted in favour of the consumer.
+4. A trader who claims that a contract term has been individually negotiated must prove this.
+In this provision, consumer means any natural person who is not mainly acting as part of business activity.
+If a contract which has a close connection with the territory of the EEA countries contains a provision that the legislation of a country outside this area shall be applied to the contract, the provision does not apply to questions of unreasonable contract terms between a consumer and a trader if the consumer thereby receives poorer protection against such terms.
+@@ 43 § 38
+If anyone has, for reasons of competition, undertaken not to carry on activity of a certain kind or to take employment in an enterprise of a certain kind, the undertaking is not binding to the extent that it unreasonably restricts the person's access to gainful occupation or must be regarded as extending further than necessary to protect against competition. In deciding whether the undertaking unreasonably restricts access to gainful occupation, regard shall also be had to the significance for the other party of the undertaking being upheld.
+@@ 44 § 38a
+# Scope
+The provisions in this chapter apply to contracts which are concluded between a trader and a consumer, unless otherwise follows from an Act or from provisions issued pursuant to an Act. The provisions may not be derogated from by agreement to the disadvantage of a consumer.
+Consumer means a natural person who is not mainly acting as part of business activity. Trader means a natural or legal person who is acting, including through an agent, as part of business activity.
+@@ 45 § 38b
+# Information requirements in consumer contracts
+Before a contract is concluded, the trader shall give the consumer the following information in a clear and comprehensible manner, provided that the information is not already apparent from the context:
+1. the main characteristics of the goods or service, to the extent that the means of communication and the goods or service are suited to this,
+2. the identity of the trader, such as business name, geographical address and telephone number, email address and any web-based means of communication which give the consumer the opportunity to store all written correspondence on a durable medium, and the identity and geographical address of any trader on whose behalf the trader is acting,
+3. the total price of the goods or service including taxes, or, if the nature of the goods or service means that the price cannot reasonably be calculated in advance, the method for calculating the price, and any additional costs for freight, delivery, postage or other matters, or, if these cannot reasonably be calculated in advance, that such additional costs may be incurred. For contracts without a time limit and for subscription contracts, the total price shall include the total costs per billing period, and, in the case of payment by a fixed amount, also the total monthly costs, and if the total costs cannot be calculated in advance, the method for calculating the price,
+4. the arrangements for payment, delivery, performance and time limit for delivery, and how the trader handles complaints,
+5. the legal obligation to deliver goods, digital content and digital services in conformity with the contract, any after-sales service and any commercial guarantees, and the conditions for these,
+6. the duration of the contract, or, for contracts which are without a time limit or are extended automatically, the conditions for terminating the contract,
+7. where relevant, the functionality, including relevant technical protection measures, of goods with digital elements, digital content and digital services,
+8. where relevant, the compatibility and interoperability of goods with digital elements, digital content and digital services which the trader knows of or can reasonably be expected to know of,
+9. where relevant, that the price is personalised on the basis of automated decisions.
+The provisions in the first paragraph do not apply to
+1. contracts on everyday transactions which are performed immediately on the conclusion of the contract,
+2. contracts on financial services,
+3. contracts on package travel,
+4. contracts which are covered by the Timeshare Act,
+5. contracts on the construction of buildings,
+6. contracts on passenger transport services,
+7. contracts which are concluded with a provider of electronic communications through publicly available payphones for the use of these, or which are concluded for the use of one single telephone, Internet or fax connection established by a consumer,
+8. contracts on the delivery of foodstuffs, drinks or other goods which are intended for current consumption in the household, and which are physically delivered by a trader on frequent and regular rounds to the consumer's home, residence or workplace,
+9. contracts on the sale of goods which are sold at a forced auction or by other compulsory means pursuant to an Act.
+Nor does the first paragraph apply to distance contracts and contracts concluded away from fixed business premises. For such contracts the Right of Withdrawal Act applies.
+@@ 46 § 38c
+# Supervision
+The Norwegian Consumer Authority and the Market Council shall, out of regard for consumers, supervise that traders comply with the provisions laid down in § 38 b. Supervision is carried out in accordance with the rules in the Marketing Control Act §§ 32 to 41, § 42 first paragraph second sentence and §§ 43 to 43 c.
+In the event of an intentional or negligent contravention of § 38 b which is regarded as material or has taken place repeatedly, an administrative fine may be imposed on the person responsible.
+The Ministry may in regulations issue further rules on the determination of the amount of administrative fines.
+@@ 47 § 39
+When under this Act the binding force of a declaration of intent is conditional on it being the case that the other party neither knew nor ought to have known of a certain circumstance, or was otherwise in good faith, the decisive time is that at which the declaration of intent came to his knowledge. However, if special reasons so indicate, regard may be had to the fact that after this time, but before he has yet acted in reliance on the declaration of intent, he has gained or ought to have gained knowledge of the circumstance.
+@@ 48 § 40
+When anyone who under this Act shall «notify» has handed in the notification for conveyance by telegraph or post or has sent it in another proper manner, it is not to his detriment if the notification is delayed or does not arrive.
+@@ 49 § 41
+This Act applies only in the field of the law of property and obligations.
+By this Act are repealed – – –
+@@ 50 heading
+Chapter 1. General provisions.
+@@ 51 heading
+Chapter 2. Special provisions on criminal liability for members of the Council of State and the Storting.
+@@ 52 heading
+Chapter 3. Special provisions on criminal liability for members of the Supreme Court and the Court of Impeachment.
+@@ 53 heading
+Chapter 4. Commencement of the Act.
+@@ 54 § 1
+This Act applies to acts which are prosecuted before the Court of Impeachment.
+In so far as not otherwise follows from this Act, the provisions on punishment and compensation in the legislation otherwise apply alongside this Act when the members of the Council of State, the Supreme Court or the Storting have breached their constitutional duties.
+@@ 55 § 3
+For any criminal offence which is prosecuted before the Court of Impeachment, loss of public office may be imposed instead of or in addition to the punishment which is otherwise laid down.
+In addition to the punishment which is otherwise imposed, loss of the right to vote in public affairs and of eligibility for public office may be imposed for the period which the court decides.
+@@ 56 § 4
+The provisions in chapters 2 and 3 of this Act also apply to an act which is committed through negligence, provided that it is not expressly laid down that only the intentional act is punishable.
+@@ 57 § 5
+The provisions on limitation in the Penal Code chapter 15 apply to acts which are prosecuted before the Court of Impeachment, but in such a way that the limitation period for the right to bring a criminal case or pronounce a criminal judgment is in no case shorter than 15 years.
+The running of the limitation period is interrupted by the decision to bring charges, or by a separate decision of the Storting to initiate investigations, provided that a decision to bring charges is thereafter made within 1 year.
+@@ 58 § 7
+For an act which is prosecuted before the Court of Impeachment, the person responsible may be ordered to pay compensation for the damage which has been caused.
+@@ 59 § 8
+Punishment by fines or imprisonment for up to 5 years applies to a member of the Council of State who by act or omission causes
+a. anything which requires a decision of the Storting to be done without the consent of the Storting;
+b. a decision of the Storting not to be implemented, or an act to be carried out contrary to a decision of the Storting;
+c. records, documents or information which shall be communicated to the Storting to be withheld, or the accounts of the state not to be sent to the State Auditors as laid down in the Constitution § 75 letter k.
+@@ 60 § 9
+If any member of the Council of State, during the consideration of a matter, fails to give information which is of significance for the matter, or if he gives incorrect information, he shall be punished by fines or by imprisonment for up to 5 years.
+A member of the Council of State who breaches his duty to provide information to the Storting shall be punished by fines or by imprisonment for up to 5 years.
+@@ 61 § 10
+Punishment by fines or by imprisonment for up to 2 years applies to a member of the Council of State who causes or contributes to the properties or other assets of the state not being properly used or managed, or who in another manner shows lack of judgement or neglect in his work.
+@@ 62 § 11
+A person who as a member of the Council of State, in a manner other than that mentioned in the other provisions of this Act, by act or omission causes anything which is contrary to the Constitution or the laws of the realm, shall be punished by fines or by imprisonment for up to 10 years.
+The same punishment applies to those members of the Council of State who neglect the duty incumbent on them under the Constitution § 39 with regard to the summoning of the Storting.
+@@ 63 § 12
+A member of the Storting who without valid excuse fails to attend the Storting when it assembles shall be punished by fines. A representative who without valid reason intentionally evades taking part in the proceedings of the Storting or who does not comply with the rules of procedure of the Storting shall be punished in the same manner.
+@@ 64 § 13
+If any member of the Storting fails to give information which he is obliged to communicate to the Storting, or if he gives incorrect information, he shall be punished by fines or by imprisonment for up to 5 years.
+@@ 65 § 14
+If any member of the Council of State or of the Storting is guilty of such an offence as is mentioned in the Penal Code § 209, he shall be punished by fines or by imprisonment for up to 5 years.
+@@ 66 § 15
+A member of the Council of State who does not submit his application to resign in accordance with the Constitution § 15 first paragraph shall be punished by loss of office and fines or imprisonment for up to 10 years.
+A member of the Council of State who, after the Storting has passed a vote of no confidence, exceeds his authority under the Constitution § 15 third paragraph shall be punished in the same manner.
+@@ 67 § 16
+Those members of the Supreme Court who neglect the duty incumbent on them under the Constitution § 46 with regard to the summoning of the Storting shall be punished by fines or by imprisonment for up to 10 years, in so far as no more severe penal provision applies to the offence.
+@@ 68 § 17
+A member of the Supreme Court who
+a. gives any party advice or guidance in a case which is pending before the Supreme Court or may come before the Supreme Court,
+b. or in any opinion or recommendation contributes to anything which is contrary to the Constitution,
+c. or in the performance of his office otherwise by act or omission causes anything which is contrary to the Constitution or legislation,
+shall be punished by fines or by imprisonment for up to 10 years.
+This provision applies correspondingly when a member of the Supreme Court is a member of the Court of Impeachment.
+@@ 69 § 19
+This Act enters into force immediately.
+– – –
+@@ 70 § 1
+On or from the public buildings and properties of the municipalities and municipal institutions, only flags as mentioned in the Act of 10 December 1898 no. 1 on the Flag of Norway § 1 (without swallowtail and tongue), the Sami flag or municipal or county flags may be used. Public buildings and municipal institutions are taken to mean buildings with appurtenant land which the municipality has at its disposal as owner, tenant or the like and which are mainly used in connection with the public functions of the municipality or by municipal institutions. The prohibition in the first sentence does not apply in connection with an event, celebration or commemorative day of general interest. The same applies to free-standing municipal flagpoles in market squares, on bridges, in open spaces or the like which do not appear as an integral part of a municipal building complex or a building complex which is for the most part used by municipal institutions.
+However, the King may issue provisions on permission to use, in special cases, the flag of a foreign country beside the Norwegian flag.
+Contravention of this Act is punishable by fines or imprisonment for up to 3 months.
+The Act applies in Svalbard, and is given corresponding application to the Longyearbyen Community Council as to the municipalities.

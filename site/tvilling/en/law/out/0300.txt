@@ -1,0 +1,328 @@
+@@ 0 heading
+Purpose, scope, etc.
+@@ 1 heading
+Supervision, revocation, sanctions, penalties, etc.
+@@ 2 heading
+The different types of insurance mediation
+@@ 3 heading
+Conditions for carrying on insurance mediation, application, granting, etc.
+@@ 4 heading
+Activities of Norwegian insurance mediation undertakings abroad
+@@ 5 heading
+Activities of foreign insurance mediation undertakings in Norway
+@@ 6 heading
+Qualification requirements and good repute requirements (suitability requirements)
+@@ 7 heading
+Insurance
+@@ 8 heading
+Requirements for the activities of insurance mediation undertakings
+@@ 9 heading
+Good business practice, management and handling of conflicts of interest, etc.
+@@ 10 § 1-1
+# Purpose
+The purpose of the Act is to facilitate the mediation of insurance contracts in a safe, orderly and efficient manner, and to contribute to policyholders entering into insurance contracts in accordance with their insurance needs.
+@@ 11 § 1-2
+# Scope
+The Act applies to insurance mediation in Norway and to the activities of Norwegian insurance mediation undertakings abroad. The Act applies to the mediation of all types of insurance contracts, including reinsurance contracts, unless otherwise provided by or pursuant to statute.
+To foreign insurance intermediaries that carry on or are to carry on activities in the Realm through a branch or by way of cross-border activities, the Act applies to the extent that follows from chapter 5.
+The King may by regulations issue rules on the extent to which the Act shall be made applicable to the Economic Zone of Norway and to Svalbard, Jan Mayen and the dependencies. The King may lay down special rules having regard to local conditions.
+@@ 12 § 1-3
+# Insurance mediation
+Insurance mediation means commercial intermediary activity that consists of pursuing insurance distribution.
+The following are regarded as insurance distribution:
+a. presenting, advising on, proposing or carrying out other preparatory work in connection with the conclusion of insurance contracts, or concluding such contracts, or assisting in the administration or performance of such contracts, in particular in connection with a claim event
+b. providing information on one or more insurance contracts in accordance with criteria chosen by the customer via a website or other media, including the preparation of a ranked list of insurance contracts that includes price and product comparisons or price discounts on an insurance contract, if the customer is able directly or indirectly to conclude an insurance contract by using a website or other media.
+The following are not regarded as insurance distribution:
+a. activity that consists of providing information on isolated occasions as part of other professional activity, if the purpose is not to assist the customer in concluding or performing an insurance contract
+b. activity that consists only of conveying general information about insurance products or establishing contact with insurance undertakings, if the purpose is not to assist the customer in concluding or performing an insurance contract
+c. commercial activity that attends to the administration of an insurance undertaking's claims handling, or loss adjustment and expert appraisal of claims.
+In cases of doubt, the Financial Supervisory Authority decides whether an enterprise carries on insurance mediation.
+@@ 13 § 1-4
+# Exceptions from the Act
+The Act does not apply to insurance mediation pursued by an insurance undertaking, unless otherwise provided by or pursuant to statute.
+The Ministry may in special cases exempt undertakings from one or more of the provisions of the Act and set conditions for such exemptions. The Ministry may by regulations issue rules to the effect that one or more of the provisions of the Act shall not apply to undertakings when mediating specified insurance policies or mediating to particular customer groups.
+@@ 14 § 1-5
+# Regulations
+The Ministry may by regulations issue rules on the implementation, supplementation and delimitation of the Act.
+@@ 15 § 2-1
+# Insurance broking
+Insurance broking means insurance mediation that consists of advising the customer on the basis of an analysis of as large a number as possible of the insurance solutions available on the market, or of presenting the customer with insurance solutions from one or more insurance undertakings, without an express agreement on this having been entered into with the insurance undertakings.
+@@ 16 § 2-2
+# Reinsurance broking
+Reinsurance broking means insurance mediation that consists of advising an insurance undertaking in connection with the conclusion of reinsurance contracts on the basis of an analysis of as large a number as possible of the insurance solutions available on the market, or of presenting insurance undertakings with insurance solutions from one or more reinsurance undertakings, without an express agreement on this having been entered into with reinsurance undertakings.
+@@ 17 § 2-3
+# Insurance agency activity
+Insurance agency activity means insurance mediation on behalf of one or more insurance undertakings, where the insurance agent acts fully and entirely under the responsibility of the insurance undertaking for the insurance policies that are mediated.
+@@ 18 § 2-4
+# Ancillary insurance agency activity
+Ancillary insurance agency activity means insurance mediation that consists of offering insurance contracts on behalf of one or more insurance undertakings, and where the following conditions are met:
+a. The undertaking providing insurance mediation is not a bank, credit institution or investment firm.
+b. The undertaking does not pursue insurance mediation as its principal activity.
+c. The undertaking mediates only insurance contracts that constitute a supplement to goods or a service.
+d. The insurance contracts mentioned in letter c do not cover life or liability insurance, unless this is a supplement to the goods or service that the intermediary offers as its principal occupation.
+The requirement of registration under § 3-1 does not apply to ancillary insurance agency activity that consists of mediating insurance policies where
+a. the contract constitutes a supplement to goods or a service supplied by the intermediary, and covers the risk of breakdown, loss of or damage to the goods or that a service cannot be used, or damage to or loss of baggage and other risks in connection with travel booked with the intermediary
+b. the annual premium amount does not exceed an amount equivalent to 600 euros, or 200 euros if the insurance contract constitutes a supplement to a service as mentioned in letter a and the duration of the service is three months or less.
+@@ 19 § 3-1
+# Right to carry on insurance mediation
+Insurance mediation may be carried on only by undertakings that are licensed to carry on insurance broking or reinsurance broking or are registered as an insurance agency undertaking or ancillary insurance agency undertaking in the Financial Supervisory Authority's register of undertakings, unless otherwise provided by or pursuant to statute.
+@@ 20 § 3-2
+# Application to carry on insurance mediation
+An application to carry on insurance mediation is sent to the Financial Supervisory Authority. The application shall state what is being applied for, and shall contain the information that must be regarded as being of significance for the processing of the application, including
+a. documentation that the undertaking meets the requirements of § 3-4
+b. a description of which insurance policies the undertaking is to mediate
+c. information on natural and legal persons that have ownership interests in the undertaking of more than 10 per cent, and the size of the ownership interests
+d. information on the identity of natural and legal persons that must be regarded as having close links with the undertaking, cf. § 3-3 third paragraph second sentence of the Financial Supervision Act with associated regulations.
+e. information that circumstances as mentioned in letters c and d do not prevent the Financial Supervisory Authority from being able to exercise effective supervision of the activities.
+The application shall be processed within three months after it is received. If the application does not contain the information necessary for the Financial Supervisory Authority's assessment of the application, the time limit is calculated from the time when such information was received by the Financial Supervisory Authority.
+The Ministry may by regulations issue rules supplementing the provisions of this section.
+@@ 21 § 3-3
+# Registration as an insurance agency undertaking or ancillary insurance agency undertaking, verification of conditions, etc.
+For undertakings that have an agreement on the mediation of insurance policies with an insurance undertaking or the insurance undertaking's agents, the insurance undertaking shall ensure that the conditions for registration in § 3-4 are met. If the conditions are met, the insurance undertaking shall give the undertaking a confirmation.
+When applying for registration as an insurance agency undertaking or ancillary insurance agency undertaking, the undertaking shall enclose a confirmation as mentioned in the first paragraph as documentation that the conditions for registration are met. The Financial Supervisory Authority may request supplementary information of significance for the Financial Supervisory Authority's assessment of the application.
+The Ministry may by regulations issue rules on the insurance undertaking's confirmation, termination of the agency agreement and retention of documentation.
+@@ 22 § 3-4
+# Licence, registration, conditions, etc.
+The Financial Supervisory Authority may on application grant an undertaking a licence to carry on insurance broking or reinsurance broking or register an undertaking as an insurance agency undertaking or ancillary insurance agency undertaking. Conditions may be set for the licence or registration. The Financial Supervisory Authority may grant a licence to or register only undertakings that meet the following conditions:
+a. The undertaking is organised as a limited liability company, public limited liability company, general partnership, savings bank, association, cooperative or sole proprietorship.
+b. The undertaking has fully paid-up share capital at the time of application, if the enterprise is organised as a limited liability company or public limited liability company.
+c. The undertaking is not subject to bankruptcy proceedings.
+d. The undertaking meets the insurance requirements of chapter 7.
+e. The board, the general manager and other persons in the actual management of the mediation activities, as well as insurance brokers and insurance agents, meet the suitability requirements of chapter 6.
+The Financial Supervisory Authority may refuse a licence or registration if there are circumstances that are liable to prevent effective supervision of the insurance mediation undertaking.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section.
+@@ 23 § 3-5
+# Commencement of activities
+Insurance mediation may not be commenced until the undertaking is listed in the Financial Supervisory Authority's register of undertakings.
+@@ 24 § 4-1
+# Establishment of a branch in another EEA State
+Before a Norwegian insurance mediation undertaking may establish a branch or other permanent presence in another EEA State, the undertaking shall notify the Financial Supervisory Authority of this.
+The notification shall as a minimum contain
+a. information on the EEA State in which the undertaking intends to establish a branch, and the address of the branch
+b. the names of the persons who constitute the management of the branch
+c. a business plan describing the services the undertaking intends to pursue, and the organisation of the branch.
+The Financial Supervisory Authority shall send notification of the establishment of the branch to the host country within one month after the notification of the establishment of the branch is received, unless there is reason to assume that the organisation or financial situation of the insurance mediation undertaking is not sound in relation to the planned activities.
+The insurance mediation undertaking may commence the activities one month after the host country has received notification from the Financial Supervisory Authority of the establishment of the branch, unless the Financial Supervisory Authority confirms that the activities may be commenced at an earlier time. Such confirmation may be given only if the Financial Supervisory Authority has been informed of which rules shall apply to the activities.
+The insurance mediation undertaking shall notify the Financial Supervisory Authority of any change in circumstances as mentioned in the second paragraph no later than one month before the change is implemented.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section.
+@@ 25 § 4-2
+# Cross-border activities in another EEA State
+Before a Norwegian insurance mediation undertaking may offer cross-border services in another EEA State, the undertaking shall notify the Financial Supervisory Authority of this.
+The notification shall as a minimum contain
+a. information on the EEA State in which the undertaking intends to pursue activities
+b. a business plan describing the services the undertaking intends to pursue.
+The Financial Supervisory Authority shall send the notification to the supervisory authority of the host State within one month after the notification is received. The insurance mediation undertaking may commence the activities when the host country has received notification from the Financial Supervisory Authority. The Financial Supervisory Authority shall at the same time state where the mediation undertaking can find information on rules that will apply to the activities.
+The undertaking shall notify the Financial Supervisory Authority of any change in circumstances as mentioned in the second paragraph no later than one month before the change is implemented.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section.
+@@ 26 § 4-3
+# Activities of Norwegian insurance mediation undertakings outside the EEA
+A Norwegian insurance mediation undertaking that wishes to carry on activities in a State not covered by the EEA Agreement shall notify the Financial Supervisory Authority of this.
+The Financial Supervisory Authority may prohibit the mediation of insurance policies to insurance undertakings with their head office in a State outside the EEA if the insurance has terms or premiums that the Financial Supervisory Authority finds to be unsound or unreasonable.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may in that connection issue rules on what the notification shall contain and the Financial Supervisory Authority's processing of the notification and set requirements for the activities that the insurance mediation undertaking carries on abroad.
+@@ 27 § 5-1
+# Branch of an insurance mediation undertaking registered in another EEA State
+Insurance mediation undertakings that are registered in another EEA State may, through a branch in the Realm, carry on activities that the undertaking may carry on under its licence in the home State. The branch may be established one month after the Financial Supervisory Authority has received the following information from the supervisory authorities of the insurance mediation undertaking's home State:
+a. the undertaking's name, address and, where applicable, registration number
+b. which category of insurance mediation the licence covers and, where relevant, the name of the insurance undertaking on whose behalf the undertaking acts
+c. which classes of insurance the insurance mediation covers
+d. postal address in Norway
+e. the names of the persons who are to be part of the management of the branch.
+The Financial Supervisory Authority shall, within one month after the information is received from the supervisory authority of the insurance mediation undertaking's home State, notify the supervisory authority of the home State that the branch may be established, and at the same time provide an overview of which rules will apply to the activities in the Realm. If the undertaking establishes a branch or equivalent establishment covered by the Business Enterprises Register Act, the undertaking must register it in the Register of Business Enterprises before the activities may be commenced.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may in that connection issue rules on which information the Financial Supervisory Authority shall receive from the supervisory authorities of the insurance mediation undertaking's home State.
+@@ 28 § 5-2
+# Application of rules on establishment of a branch
+The provisions of the Act on establishment of branches in § 5-1 apply to any permanent presence that an insurance mediation undertaking with its head office in another EEA State has in the Realm. Nevertheless, this does not apply if a separate insurance mediation undertaking is established in Norway.
+The Ministry may by regulations issue rules supplementing this section, including on what kind of activities are covered by the rules on establishment of a branch.
+@@ 29 § 5-3
+# Cross-border activities by insurance mediation undertakings registered in another EEA State
+Insurance mediation undertakings that are registered in another EEA State may carry on cross-border activities in the Realm to the extent that the undertaking is licensed in the home State. The undertaking may start the activities in the Realm as soon as the Financial Supervisory Authority has received notification from the supervisory authorities of the undertaking's home State with the following information:
+a. the undertaking's name, address and, where applicable, registration number
+b. which category of insurance mediation the licence covers and, where relevant, the name of the insurance undertaking on whose behalf the undertaking acts
+c. which classes of insurance the insurance contracts to be mediated cover.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section.
+@@ 30 § 5-4
+# Activities of insurance mediation undertakings registered in another EEA State
+To branches that carry on insurance mediation in the Realm under the rules of § 5-1, the provisions laid down in and pursuant to chapter 1, § 8-1 third paragraph, § § 8-4, 8-8, 9-1, 9-3, 9-4, 10-1, 10-2 and 10-4 apply.
+To insurance mediation undertakings that carry on cross-border activities in the Realm under the rules of § 5-3, the provisions laid down in and pursuant to chapter 1, § 8-1 third paragraph, § § 8-4, 8-8, 9-1, 9-3, 9-4, 10-1, 10-2 and 10-4 apply.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may by regulations and by individual decision make exceptions if the undertaking's activities are regulated by corresponding provisions laid down by the authorities of the home State.
+@@ 31 § 5-5
+# Insurance mediation undertakings with their head office outside the EEA
+Insurance mediation undertakings with their head office outside the EEA may, with a special licence from the Financial Supervisory Authority, establish a branch in the Realm. The provisions laid down in and pursuant to this Act apply correspondingly to the branch as far as appropriate.
+A licence under the first paragraph first sentence may cover only activities equivalent to the activities the undertaking is licensed to carry on in the home State, and only if the undertaking is subject to adequate supervision in the home State. Before a foreign insurance mediation undertaking starts its activities in the Realm, satisfactory cooperation on supervision shall have been established between the supervisory authorities of the undertaking's home State and the Financial Supervisory Authority.
+The Ministry may by regulations issue rules supplementing the provisions of this section.
+@@ 32 § 6-1
+# Qualification requirements for the management of insurance broking undertakings and insurance agency undertakings
+Board members, deputy board members, the general manager and other persons in the actual management of the insurance mediation activities shall at all times have the necessary qualifications and necessary professional experience to perform the position or office.
+The general manager and other persons in the actual management of the insurance mediation activities shall each year complete at least 15 hours of continuing education that is relevant to the activities and that is approved by the Financial Supervisory Authority. The continuing education shall be documented.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may in that connection lay down requirements for the knowledge and competence of the management and issue rules on continuing education.
+@@ 33 § 6-2
+# Qualification requirements for insurance brokers
+An insurance broker shall at all times have the knowledge and competence necessary for the activities of the insurance broking undertaking, and shall as a minimum meet the requirements for knowledge and competence in regulations laid down pursuant to the third paragraph.
+The insurance broking undertaking shall ensure that brokers in the undertaking each year complete at least 15 hours of continuing education that is relevant to the activities and that is approved by the Financial Supervisory Authority. The continuing education shall be documented.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may in that connection lay down requirements for knowledge and competence and issue rules on continuing education.
+@@ 34 § 6-3
+# Qualification requirements for insurance agents
+An insurance agent shall at all times have the knowledge and competence necessary for the activities of the insurance agency undertaking, and shall as a minimum meet the requirements for knowledge and competence in regulations laid down pursuant to the third paragraph.
+The insurance agency undertaking shall ensure that agents in the undertaking each year complete at least 15 hours of continuing education that is relevant to the activities and that is approved by the Financial Supervisory Authority. The continuing education shall be documented.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may in that connection lay down requirements for knowledge and competence and issue rules on continuing education.
+@@ 35 § 6-4
+# Qualification requirements for ancillary insurance agency undertakings
+In an ancillary insurance agency undertaking, the general manager and other persons in the actual management who are responsible for the insurance mediation activities shall at all times have the necessary qualifications and necessary professional experience to perform the insurance mediation tasks.
+Other persons who are directly engaged in insurance mediation shall at all times have the knowledge and competence necessary for the activities to be carried on, including as a minimum having completed satisfactory training approved by the insurance undertaking for which the undertaking mediates insurance contracts.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section.
+@@ 36 § 6-5
+# Requirement of good repute
+A person as mentioned in § § 6-1 to 6-4 shall not have been convicted of a criminal offence or, in a position or in the performance of other offices, have displayed conduct that gives reason to assume that the person concerned will not be able to perform the position or office in a sound manner. Nor shall a person as mentioned in § § 6-1 to 6-4 be subject to bankruptcy proceedings, bankruptcy disqualification or debt negotiation proceedings.
+The requirements in the first paragraph shall be documented by the presentation of an ordinary police certificate under § 40 of the Police Databases Act and confirmation from the Brønnøysund Register Centre that the person is not subject to bankruptcy proceedings, bankruptcy disqualification or debt negotiation proceedings.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may in that connection issue rules on limited police certificates.
+@@ 37 § 7-1
+# Duty to insure
+Insurance mediation undertakings shall at all times have insurance in accordance with the provisions of this chapter. The insurance must be taken out with an insurance undertaking in an EEA State.
+The first paragraph does not apply to insurance agency undertakings if the insurance undertaking has, in the agreement with the insurance agency undertaking, assumed full responsibility for the insurance agency undertaking's liability for compensation.
+The Ministry may by regulations issue rules supplementing the provisions of this section.
+@@ 38 § 7-2
+# What the insurance shall cover
+The insurance mediation undertaking's liability to the client, or to others who derive their right from the client, on account of professional negligence shall at all times be covered by liability insurance.
+If the insurance mediation undertaking handles client funds, the undertaking shall, in addition to insurance as mentioned in the first paragraph, have insurance covering embezzlement of client funds committed by employees or others who perform work, assignments or offices of trust for the insurance mediation undertaking.
+The Ministry may by regulations issue rules supplementing this section. The Ministry may in that connection issue rules on minimum requirements for the amount of the insurance cover and lay down different minimum amounts for small and large insurance mediation undertakings.
+@@ 39 § 7-3
+# The insurance cover
+The insurance undertaking with which the insurance mediation undertaking is insured under § 7-2 at the time when the injured party makes a claim for compensation is liable to the injured party.
+A claim for compensation is regarded as made at the earliest of the following times:
+a. the time when the insurance mediation undertaking or the insurance undertaking first received notification of the loss with a claim for compensation
+b. the time when the insurance mediation undertaking or the insurance undertaking first received written notification from the injured party concerning circumstances that may be expected to lead to a claim for compensation being brought against the insurance mediation undertaking.
+Letter b applies correspondingly to notification from the insurance mediation undertaking to the insurance undertaking.
+Termination of the insurance or lapse of the insurance in any other way is not given effect in relation to the injured party until one month after the Financial Supervisory Authority has received notification of the lapse. If new insurance is provided before the expiry of this period, the lapse is given effect from the time when the new insurance is provided.
+The liability insurance shall cover claims made against the insurance mediation undertaking in a period of five years after the activities cease.
+The Ministry may by regulations issue rules supplementing the provisions of this section.
+@@ 40 § 7-4
+# The injured party's claim
+The injured party may claim cover directly from the insurance undertaking without first having directed a claim against the insurance mediation undertaking.
+The insurance undertaking may not invoke against the injured party any objections other than those that the insurance mediation undertaking itself has against the injured party.
+The Ministry may by regulations issue rules supplementing the provisions of this section.
+@@ 41 § 8-1
+# Sound activities
+Insurance mediation undertakings shall be organised and run in a sound manner. The undertaking shall have a clear organisational structure and division of responsibilities, as well as appropriate guidelines and procedures for risk management and internal control.
+The undertaking shall have sufficient and adequate guidelines and procedures to ensure compliance with the undertaking's duties under statute and regulations and shall document that the undertaking complies with its duties under this Act and regulations issued pursuant to this Act. The documentation shall as a minimum be sufficiently complete for the Financial Supervisory Authority to be able to verify whether the rules have been followed. The documentation shall be retained for at least five years.
+To insurance mediation undertakings that manufacture insurance policies, § 16-13 of the Financial Institutions Act and rules issued pursuant to it apply correspondingly. If an insurance mediation undertaking offers or recommends insurance products that it has not itself manufactured, the undertaking shall have suitable procedures and systems for obtaining relevant information on the insurance product and the product's approval process, including information on the identified target market, and for understanding the characteristics of the individual insurance product and the identified target market for the product.
+The Ministry may by regulations issue rules supplementing this section, including laying down further requirements for sound activities and on the duty to document.
+@@ 42 § 8-2
+# Financial requirements
+Insurance mediation undertakings shall
+a. be able to meet their obligations as they fall due
+b. have equity that is sound in view of the risk and scale of the activities of the undertaking
+c. have assets with a value that exceeds the undertaking's total liabilities.
+To insurance mediation undertakings that are organised as sole proprietorships, the first paragraph letters b and c do not apply.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section.
+@@ 43 § 8-3
+# Client account
+Client funds shall immediately be placed in a client account that is separate from the insurance mediation undertaking's own funds.
+The Ministry may by regulations issue rules supplementing this section, including rules on the account agreement and the disposal of client funds.
+@@ 44 § 8-4
+# Special requirements for insurance broking undertakings
+Insurance broking undertakings may not, through agreements with insurance undertakings or in any other way, arrange their affairs in such a way that it may affect the insurance broking undertaking's independence as a broker. Nor may an insurance broking undertaking act in a manner that is liable to create doubt about its position as an independent intermediary.
+Insurance broking undertakings shall exercise due care in the choice of insurer and shall advise the client against using an insurer where there is doubt about, or it is not known, whether the insurer is able to fulfil its duties under the insurance.
+Insurance broking undertakings are not permitted to receive commission or other remuneration for the insurance mediation from the insurer that has taken on the insurance contract to which a mediation assignment relates.
+The third paragraph does not apply to the broking of reinsurance. Nor does the third paragraph apply to the broking of insurance policies from insurance undertakings that are not established in the Realm, provided that the insurance broking undertaking passes on remuneration received to the client. Nor does the third paragraph apply to the broking of insurance connected with
+a. aircraft
+b. ships that are subject to registration in the Norwegian Ordinary Ship Register, the Norwegian International Ship Register or in a foreign ship register
+c. drilling platforms and similar mobile installations
+d. fixed installations for use in connection with the extraction and exploitation of subsea petroleum deposits or the shipment, storage or pipeline transport of extracted oil and gas
+e. installations for use in connection with oil and gas activities at onshore facilities
+f. the construction of ships or installations as mentioned in letters b to e
+g. activities, equipment, accessories, etc. in connection with installations as mentioned in letters c to f
+h. purely international carriage of goods.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section.
+@@ 45 § 8-5
+# Sub-agents
+An insurance agency undertaking may pass on authority to act on behalf of an insurance undertaking to another agency undertaking (a sub-agent) only if that agency undertaking meets the requirements of chapter 3.
+The Ministry may by regulations issue supplementary rules on the insurance agency undertaking's use of sub-agents as mentioned in the first paragraph.
+@@ 46 § 8-6
+# Insurance undertakings that may take on the insurance risk
+Insurance policies may be placed only with insurance undertakings with their head office in an EEA State and with a Norwegian branch of a foreign insurance undertaking licensed under § 5-6 of the Financial Institutions Act. Statutory non-life insurance policies may be placed only with insurance undertakings that meet the requirements that apply under the special regulation of such insurance policies.
+Insurance broking undertakings may nevertheless broke non-life insurance in business activities to insurance undertakings with their head office in a State outside the EEA if the insurance does not concern
+a. statutory occupational injury insurance
+b. statutory motor vehicle liability insurance
+c. statutory liability insurance concerning liability for compensation for damage caused by nuclear damage or by medicinal products.
+The following are regarded as non-life insurance in business activities under the second paragraph:
+a. marine and transport insurance
+b. aviation insurance
+c. insurance connected with exploration for, exploitation, storage or pipeline transport of subsea natural deposits
+d. credit or suretyship when the policyholder pursues commercial or industrial activity or a liberal profession, and the contract applies to that activity
+e. insurance taken out by undertakings with employees equivalent to at least 10 full-time equivalents
+f. insurance taken out by undertakings with an annual turnover of at least NOK 50 million.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may in that connection make exceptions for specified insurance contracts or insurance risks and lay down conditions for such exceptions.
+@@ 47 § 8-7
+# Duty to provide information to the Norwegian Natural Perils Pool
+Insurance mediation undertakings shall inform the Norwegian Natural Perils Pool of fire insurance on property in the Realm that is mediated to insurance undertakings that are not members of the Norwegian Natural Perils Pool.
+@@ 48 § 8-8
+# Duty of confidentiality
+Insurance mediation undertakings, including employees and elected officers, have a duty to prevent unauthorised persons from gaining access to or knowledge of information on the personal or business affairs of customers and others that the undertaking receives in the course of its activities, unless otherwise provided by statute or regulations.
+The Ministry may by regulations issue rules on the duty of confidentiality and the disclosure of information.
+@@ 49 § 9-1
+# Good business practice
+Insurance mediation undertakings shall pursue their activities in accordance with good business practice.
+The Ministry may by regulations issue supplementary rules on good business practice.
+@@ 50 § 9-2
+# Treatment of customers, systems and procedures, etc.
+Insurance mediation undertakings shall have systems and procedures to ensure compliance with rules on the duty to provide information and on the drafting of customer agreements laid down in or pursuant to the Insurance Contracts Act.
+Insurance mediation undertakings shall have procedures to ensure that complaints from customers or other affected parties are dealt with in a sound manner.
+The Ministry may by regulations issue rules supplementing the provisions of this section.
+@@ 51 § 9-3
+# Management and handling of conflicts of interest
+Insurance mediation undertakings shall be structured and organised in such a way that the risk of conflicts of interest between the undertaking and its customers, or between the undertaking's customers, is kept to a minimum.
+Insurance mediation undertakings have a duty to take all suitable measures to identify and to prevent or handle conflicts of interest between the undertaking and the customers and between the customers.
+If the measures do not with reasonable certainty prevent a risk that the customer's interests will be harmed, the undertaking shall, in good time before the insurance contract is concluded, clearly inform the customer of possible conflicts of interest and of the measures that have been taken to reduce this risk.
+The information mentioned in the third paragraph shall be given on a durable medium and be sufficiently detailed for the customer, on the basis of the customer's circumstances, to be able to take a well-founded decision on the service to which the conflict of interest relates.
+The undertaking shall, at the request of the Financial Supervisory Authority, be able to document which possible conflicts of interest have been identified, and which measures the undertaking has implemented.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section.
+@@ 52 § 9-4
+# Pay arrangements and remuneration
+Insurance mediation undertakings may not remunerate employees or evaluate employees' performance in such a way that the ability to ensure that the customer's interests are safeguarded in the best manner is impaired. In that connection, the undertaking shall not use remuneration arrangements, sales targets or other incentives that may influence employees to recommend a particular insurance product over another insurance product that is better suited to the customer.
+Insurance mediation undertakings may receive remuneration from or provide remuneration to persons other than the customer only if the remuneration does not have a negative effect on the quality of the service to the customer and does not impair the undertaking's ability to act honestly, fairly and professionally in accordance with the customer's best interests.
+The Ministry may issue regulations that make exceptions from, delimit or supplement the provisions of this section. The Ministry may in that connection issue rules that in special cases prohibit or set further requirements for the receipt of remuneration from or provision of remuneration to persons other than the customer in connection with the taking out, amendment or renewal of an insurance contract.
+@@ 53 § 9-5
+# Processing of disputes by an appeals body
+Insurance mediation undertakings shall be affiliated to an out-of-court dispute resolution scheme (appeals body) as laid down in regulations by the Ministry. If a dispute arises between an insurance mediation undertaking and a customer, each of the parties may demand to have it dealt with by the appeals body.
+As long as a case is being dealt with by the appeals body, a party may not bring the case before the ordinary courts. A case is regarded as being dealt with from the time when the appeals body received the complaint. A case that has been dealt with by the appeals body may be brought before the district court without prior consideration by the conciliation board.
+The Ministry may by regulations issue rules supplementing this section. The Ministry may in that connection issue rules on organisation, composition and financing, as well as provisions that expenses connected with the activities of the appeals body shall be apportioned among the insurance mediation undertakings or covered by the parties.
+@@ 54 § 10-1
+# Supervision
+The Financial Supervisory Authority supervises compliance with the provisions laid down in or pursuant to this Act. Supervision is exercised in accordance with the provisions of this Act and the Financial Supervision Act.
+@@ 55 § 10-2
+# Orders to rectify
+The Financial Supervisory Authority may order that circumstances contrary to this Act or provisions issued pursuant to the Act shall cease. The Financial Supervisory Authority may set a time limit for the circumstances to be brought into conformity with the order.
+The first paragraph applies correspondingly if the Financial Supervisory Authority is notified by supervisory authorities in another EEA State that a Norwegian insurance mediation undertaking has contravened rules that apply to the undertaking's activities in the State concerned. In that case, the Financial Supervisory Authority shall notify the authority concerned of the order.
+@@ 56 § 10-3
+# Revocation of licence and deletion of registration
+The Financial Supervisory Authority may revoke the licence and delete an insurance mediation undertaking from the Financial Supervisory Authority's register if the undertaking
+a. does not make use of the licence or registration within twelve months, expressly renounces the licence or registration or has ceased to carry on activities for more than six months
+b. no longer meets the conditions for a licence or registration in § 3-4
+c. has obtained the licence or been registered by means of incorrect information or other irregularities
+d. has grossly or repeatedly contravened provisions laid down in or pursuant to statute that apply to the insurance mediation activities, or
+e. does not comply with orders issued by the Financial Supervisory Authority or another supervisory authority.
+The Ministry may by regulations issue rules supplementing the provisions of this section.
+@@ 57 § 10-4
+# Penalties
+Any person who intentionally or negligently contravenes the following is punishable by fines or imprisonment for up to one year:
+a. § 3-1, § 4-1 first paragraph, § 4-2 first paragraph, § 4-3 first paragraph, § 5-5 first paragraph, § 7-1, § 8-3 or § 8-5 to § 8-8, or
+b. a provision in regulations supplementing the provisions mentioned in letter a, when it is laid down in the regulations that such contravention of the provision in question is punishable.
+Gross or repeated breaches of good business practice, cf. § 9-1, and of a provision in regulations supplementing § 9-1, when it is laid down in the regulations that contravention of the provision in question is punishable, are punishable in the same way.
+@@ 58 § 10-5
+# The Financial Supervisory Authority's duty of confidentiality, etc.
+Any person who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons regarding the identity of persons who have given notifications, tip-offs or similar information on contraventions of the Act and associated regulations, and regarding other information that may make the identity known, unless use of the information is necessary as part of further investigations of the contravention or subsequent legal proceedings in the case. The duty of confidentiality under the first sentence also applies to the identity of the natural person to whom the information relates. The duty of confidentiality under the first and second sentences also applies towards the parties to the case and their representatives.
+Any person who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons regarding information that concerns sanctions and other measures connected with contravention of rules in this Act, or regulations pursuant to the Act, if publication of the information may create serious unrest in the financial markets or cause the affected parties disproportionately great harm. § 13 and § § 13 b to 13 e of the Public Administration Act do not apply to information as mentioned in the first sentence.
+The Ministry may by regulations issue rules supplementing the provisions of this section.
+@@ 59 § 10-8
+# Factors in the imposition and determination of the amount of administrative fines
+@@ 60 § 11-2
+# Transitional provisions
+Insurance mediation undertakings that carry on activities covered by this Act when it enters into force must meet the requirements of § 6-1 first paragraph, cf. § 6-5, and § 8-2 within one year after commencement.
+Insurance undertakings that keep their own register of agents must discontinue it within 6 months from the commencement of the Act.
+The Ministry may issue transitional provisions. In the transitional provisions, exceptions may be made from the rules of this section.
+@@ 61 § 11-3
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts:
+1. In the Act of 10 June 2005 no. 44 on insurance activities, § 7-4 is repealed.
+2. The Act of 10 June 2005 no. 41 on insurance mediation is repealed.
+3. In the Act of 10 April 2015 no. 17 on financial undertakings and financial groups, the following amendments are made: – – –

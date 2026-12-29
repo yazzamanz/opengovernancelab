@@ -1,0 +1,388 @@
+@@ 0 § 58
+# Judgment on an invalid decision
+(1) A judgment establishing that a decision of the general meeting is invalid, or altering the decision, has effect for everyone who has the right to bring legal proceedings under § 56.
+(2) The judgment may only provide for alteration of the decision if a claim to that effect has been made, and the court is able to establish what content the decision should have had.
+(3) If the decision has been notified to the Register of Business Enterprises, the judgment shall be notified to and registered there. The undertaking bears the costs.
+@@ 1 § 59
+# Proposal for an investigation
+(1) A member may put forward a proposal for an investigation of the formation or the management of the undertaking, or of specified matters concerning the management or the accounts. The proposal may be put forward at an ordinary general meeting or at a general meeting where it appears from the notice that the matter of such an investigation is to be dealt with.
+(2) If the proposal is supported by at least one tenth of the members attending the general meeting, any member may, within one month after the general meeting, request that the district court decide by order on an investigation.
+@@ 2 § 60
+# Decision by the district court
+(1) The district court shall grant a request under § 59 second paragraph for an investigation if the court considers that there are reasonable grounds for it.
+(2) Before a decision is made, the district court shall give the undertaking and, where relevant, any others whom the investigation will cover, an opportunity to express their views.
+(3) The court shall appoint one or more investigators. The provisions on the auditor's right to make examinations etc. in the Auditors Act § 2-2 and on the auditor's independence and objectivity in the Auditors Act §§ 8-1 to 8-8 apply correspondingly to the investigators. They have a duty of confidentiality under the same rules as an auditor, cf. the Auditors Act § 10-1.
+(4) The court shall fix the remuneration of the investigators. The costs of the investigation shall be borne by the undertaking. The court may decide that the undertaking shall deposit a suitable sum in advance.
+@@ 3 § 61
+# The investigation report
+(1) The investigators shall give a written report on the investigation to the district court.
+(2) The court shall convene the general meeting to consider the investigation report. The report shall be sent to every member with a known address so that it will normally arrive no later than one week before the meeting. If the members are to be represented by delegates, cf. § 37, it is sufficient to send the report to the delegates.
+@@ 4 § 62
+# Council of representatives
+(1) If the articles of association provide that the undertaking shall have a council of representatives, the council of representatives shall be elected by the general meeting. Board members, the general manager and the auditor may not be members of the council of representatives.
+(2) The council of representatives shall supervise that the object of the undertaking is promoted in accordance with statute, the articles of association and decisions of the general meeting, and otherwise perform tasks laid down in the articles of association.
+(3) The articles of association may lay down further rules on the procedure. If the articles of association do not provide otherwise, the rules on the procedure of the board apply as far as appropriate.
+@@ 5 § 63
+# Control committee
+(1) If the articles of association provide that the undertaking shall have a control committee, the control committee shall be elected by the general meeting. Board members, the chair of the council of representatives, the general manager and the auditor may not be members of the control committee.
+(2) The control committee shall supervise the activities of the undertaking and see to it that the undertaking complies with statutes, regulations, conditions, the articles of association and decisions made by the bodies of the undertaking. The control committee may take up for consideration all matters in the undertaking.
+(3) The control committee may always require that the minutes and documents of the undertaking be presented to it, and may require elected representatives and employees to give it the information that the committee considers necessary for it to be able to perform its office.
+(4) If the undertaking is a parent undertaking in a group, cf. § 5, the articles of association may provide that the second and third paragraphs shall also apply in relation to subsidiaries.
+(5) The articles of association may lay down further rules on the procedure. If the articles of association do not provide otherwise, the rules on the procedure of the board apply as far as appropriate.
+@@ 6 § 64
+# The board
+(1) The undertaking shall have a board with at least three members, unless the articles of association provide that there shall be two. Only persons of full age and legal capacity may be board members.
+(2) The board shall elect the chair of the board if the general meeting has not done so, or if it has not been done by a body of the undertaking established by the articles of association which under the articles of association has authority to elect the chair of the board.
+@@ 7 § 65
+# General manager
+(1) The undertaking shall have a general manager unless the articles of association provide otherwise.
+(2) The board shall appoint the general manager unless the articles of association provide that another body established by the articles of association shall do so.
+@@ 8 § 66
+# Election of board members
+(1) The members of the board are elected by the general meeting, which also decides whether deputy members shall be elected. If the board has two members, at least one deputy member shall be elected.
+(2) The first paragraph does not apply to board members whom the employees of the undertaking shall elect under § 67.
+(3) The articles of association may provide that others than the general meeting shall have the right of election under the first paragraph. The general meeting shall nevertheless elect more than half of the board members, unless the right of election is transferred to a body of the undertaking established by the articles of association. The right of election may not be transferred to the board or to a board member.
+@@ 9 § 67
+# Right of employees to elect board members
+(1) In undertakings with more than 30 employees, a majority of the employees may require that one board member and one observer, with deputy members, shall be elected by and from among the employees.
+(2) In undertakings with more than 50 employees, a majority of the employees may require that up to one third and at least two of the board members, with deputy members, shall be elected by and from among the employees.
+(3) In undertakings with more than 200 employees, the employees shall elect one board member with a deputy member or two observers with deputy members, in addition to the representation that follows from the second paragraph.
+(4) Regulations under the Limited Liability Companies Act § 6-4 fourth paragraph apply correspondingly to elections under this section as far as appropriate.
+@@ 10 § 68
+# Right of employees to elect board members in groups and federated cooperatives
+(1) When an undertaking belongs to a group, the group and a majority of the employees, or the group and one or more local trade unions comprising a majority of the employees of the group, may enter into a written agreement that the employees of the group shall be regarded as employees of the undertaking when § 67 is applied.
+(2) When an undertaking belongs to a group and there is no agreement under the first paragraph, the King may, on application from the group, a majority of the employees or one or more local trade unions comprising a majority of the employees of the group, decide that the employees of the group shall be regarded as employees of the undertaking when § 67 is applied.
+(3) The first and second paragraphs apply correspondingly when an undertaking belongs to a group of undertakings linked together through ownership interests or common management, including a federated cooperative.
+(4) The King may decide that this section shall apply only to parts of a group, a federated cooperative or another group as mentioned in the third paragraph.
+@@ 11 § 69
+# Requirements for the gender composition of the board
+(1) The provisions of this section apply to cooperative undertakings which on the balance sheet date of the annual accounts have either:
+1. total operating income and financial income of more than 50 million kroner,
+2. more than 30 employees, who shall be counted in the same way as under § 67, or
+3. more than 500 members.
+(2) If the board has three or more members, the gender composition of the board shall meet the following requirements:
+1. If the board has three or four members, a maximum of two board members may be of the same gender.
+2. If the board has five or six members, a maximum of three board members may be of the same gender.
+3. If the board has seven members, a maximum of four board members may be of the same gender.
+4. If the board has eight members, a maximum of five board members may be of the same gender.
+5. If the board has nine or more members, a maximum of 60 per cent of the board members may be of the same gender.
+(3) The second paragraph applies correspondingly to deputy members.
+(4) If an undertaking becomes obliged to meet the requirements for gender composition, the board shall, no later than one month after the first subsequent ordinary general meeting, meet the requirements for gender composition under the second and third paragraphs.
+(5) For board members whom the employees shall elect under § 67, the requirements for gender composition in § 69 a apply.
+(6) The Ministry may issue regulations with further rules on what shall be regarded as operating income and financial income under the first paragraph no. 1.
+@@ 12 § 69a
+# Requirements for the gender composition of board members elected by and from among the employees
+(1) If two or more board members are to be elected by and from among the employees under § 67, these board members may not all be of the same gender. The same applies to deputy members. The first and second sentences do not apply if more than 80 per cent of the total number of employees in the company are of the same gender.
+(2) In undertakings with more than 200 employees, the gender composition among board members elected by and from among the employees under § 67 shall meet the requirements in § 69 second and third paragraphs, nevertheless so that if two board members are elected under § 67, these may not be of the same gender. The number of employees shall be counted in the same way as under § 67.
+@@ 13 § 70
+# Term of office of board members
+(1) Board members serve for two years. The term of office may be set shorter or longer in the articles of association, but not at more than four years. A shorter term of office may be fixed in by-elections.
+(2) The term of office shall be reckoned from the election unless otherwise decided. It lasts until the end of the ordinary general meeting in the year in which the term of office expires.
+(3) Even if the term of office has expired, the board member has the right to remain in office until a new member has been elected.
+(4) The first and second paragraphs do not apply to a board member elected under § 67, cf. § 68.
+@@ 14 § 71
+# Resignation and removal before the term of office has expired
+(1) A board member has the right to resign before the term of office has expired if there is a particular reason for doing so. The board and whoever elected the board member shall have reasonable prior notice.
+(2) A board member may be removed by whoever elected the board member. This does not apply to a board member elected under § 67, cf. § 68.
+@@ 15 § 72
+# By-elections
+(1) If the office of a board member lapses before the term of office has expired, and there is no deputy member, the rest of the board shall arrange for the election of a new board member for the remainder of the term of office. The same applies if a board member is deprived of legal capacity or is made subject to bankruptcy quarantine under the Bankruptcy Act §§ 142 and 143.
+(2) If the election falls to the general meeting, it may be postponed until the next ordinary general meeting if the board still forms a quorum.
+@@ 16 § 73
+# Deputy members and observers
+The provisions of the Act on board members apply correspondingly to deputy members and observers as far as appropriate.
+@@ 17 § 74
+# Remuneration
+Any remuneration to board members, deputy members and observers shall be fixed by the general meeting. In the event of bankruptcy, the right to remuneration lapses from the commencement of bankruptcy proceedings.
+@@ 18 § 75
+# Requirement of connection
+The general manager and at least half of the board members shall be resident in an EEA state, the United Kingdom of Great Britain and Northern Ireland or the Swiss Confederation. The Ministry may by individual decision make exceptions from the first sentence.
+@@ 19 § 76
+# Management of the undertaking
+(1) The management of the undertaking falls to the board. The board shall ensure proper organisation of the activities.
+(2) The board shall, to the extent necessary, adopt plans and budgets for the activities. The board may also lay down guidelines for the activities.
+(3) The board shall keep itself informed of the financial position of the undertaking and shall see to it that adequate control is exercised over the activities, the accounts and the asset management.
+(4) The board may initiate the examinations it considers necessary to be able to perform its tasks. The board shall initiate such examinations if one or more of the board members so require.
+@@ 20 § 77
+# Supervisory responsibility of the board
+The board shall supervise the day-to-day management and the activities of the undertaking otherwise. The board may lay down instructions for the day-to-day management.
+@@ 21 § 78
+# Day-to-day management
+(1) The general manager shall be in charge of the day-to-day management of the activities of the undertaking and shall follow the guidelines and orders given by the board.
+(2) The day-to-day management does not include matters which, in the circumstances of the undertaking, are of an unusual nature or of great importance.
+(3) The general manager may otherwise decide a matter under authority from the board in each individual case or when it is of substantial disadvantage to the undertaking to wait for a board decision. The board shall be notified of the decision as soon as possible.
+(4) The general manager shall ensure that the accounts of the undertaking are in accordance with statute and regulations, and that the asset management is arranged in an adequate manner.
+@@ 22 § 79
+# Duties of the general manager towards the board
+(1) The general manager shall at least every four months, at a meeting or in writing, give the board notification of the activities of the undertaking, the position of the undertaking and the development of its results.
+(2) The board may at any time require the general manager to give the board a more detailed account of particular matters. Each board member may also require such an account.
+(3) The provision in the first paragraph may be departed from in the articles of association.
+@@ 23 § 80
+# Mutual duty to provide information in groups and federated cooperatives
+(1) The board of a subsidiary shall give the board of the parent undertaking the information necessary to be able to assess the position of the undertaking and the result of the activities of the group.
+(2) The parent undertaking shall notify the board of a subsidiary of matters that may be of importance to the group as a whole. The parent undertaking shall also notify the board of the subsidiary of decisions that may be of importance to the subsidiary, before a final decision is made.
+(3) The provisions of the first and second paragraphs apply correspondingly, as far as appropriate, to undertakings that form part of federated cooperatives.
+@@ 24 § 81
+# Petition for debt settlement and bankruptcy proceedings
+(1) A petition for debt settlement negotiations or bankruptcy proceedings for the undertaking may only be submitted by the board.
+(2) The board represents the undertaking as bankruptcy debtor.
+@@ 25 § 82
+# Procedure of the board
+(1) The board shall consider matters at a meeting unless the chair of the board considers that the matter may be presented in writing or be dealt with in another way. The manner of consideration shall be sound.
+(2) The chair of the board shall ensure that the board members can, as far as possible, take part in a joint consideration of the matters that are dealt with. Each board member and the general manager may require that the matter be considered at a meeting. If the matter is to be considered at a meeting, the chair of the board decides the form of the meeting. More than half of the board members may nevertheless require that the meeting be held as a physical or electronic meeting.
+(3) The chair of the board leads the proceedings. If neither the chair nor the deputy chair of the board is taking part, the board elects a chair for the board proceedings.
+(4) The general manager has a right and a duty to take part in the board's consideration of matters and to express his or her views, unless otherwise decided by the board in each individual matter.
+(5) The provisions of this section may be departed from in the articles of association.
+@@ 26 § 83
+# Requirement of consideration by the board, etc.
+The chair of the board shall ensure that relevant matters falling to the board are considered. The board members and the general manager may require that the board take up particular matters.
+@@ 27 § 84
+# Preparation of matters and notice
+(1) The general manager shall prepare the matters for the board in consultation with the chair of the board. All matters shall be prepared and presented so that the board has a satisfactory basis for its consideration.
+(2) Notice of the board matters shall be given in an appropriate manner and with the necessary time limit.
+@@ 28 § 85
+# Board instructions
+(1) In undertakings where the employees are represented on the board, the board shall lay down board instructions giving further rules on the work and the procedure of the board.
+(2) The instructions shall, among other things, contain rules on which matters shall be considered by the board, and on the tasks and duties of the general manager towards the board. The instructions shall also contain rules on notice of and consideration at meetings.
+(3) The King may issue regulations on board instructions.
+@@ 29 § 86
+# When the board may make decisions
+(1) The board may make decisions when more than half of the members are present or are taking part in the consideration of the matter, unless other requirements are laid down in the articles of association.
+(2) The board may nevertheless not make decisions unless all board members have, as far as possible, been given an opportunity to take part in the consideration of the matter.
+(3) If anyone is unable to attend, and there is a deputy member, the deputy member shall be called in.
+@@ 30 § 87
+# Ordinary majority requirement
+(1) A board decision requires that the majority of the board members taking part in the consideration of a matter have voted in favour. In the event of an equality of votes, that which the chair of the meeting has voted for applies. Those who have voted in favour of a proposal entailing a change must nevertheless always constitute more than one third of all the board members.
+(2) Other requirements for decisions may be laid down in the articles of association.
+@@ 31 § 88
+# Majority requirement for elections and appointments
+(1) In elections and appointments, the person who receives the most votes is elected or appointed. The board may decide in advance that a new vote shall be held if no one obtains a majority of the votes cast.
+(2) In the event of an equality of votes in the election of the chair of the board or the chair of the meeting, the election is decided by drawing lots. In other cases where there is an equality of votes, that which the chair of the meeting has voted for applies.
+(3) Other requirements for decisions may be laid down in the articles of association.
+@@ 32 § 89
+# Disqualification
+(1) A board member may not take part in the consideration or the decision of questions that are of such particular importance to the board member or to related parties that the member must be regarded as having a clear personal or financial special interest in the matter. The same applies to the general manager. In deciding whether someone is a related party under this provision, the Limited Liability Companies Act § 1-5 first paragraph applies correspondingly.
+(2) Nor may a board member or a general manager take part in the consideration of a matter concerning a loan or other credit to himself or herself or concerning the provision of security for his or her own debt.
+@@ 33 § 90
+# Abuse of position in the undertaking, etc.
+(1) The board and others who represent the undertaking under §§ 92 to 94 may not do anything that is liable to give certain members or others an unreasonable advantage to the detriment of other members or the undertaking.
+(2) The board or the general manager may not comply with any decision of the general meeting or another body if the decision is contrary to statute or the articles of association.
+@@ 34 § 91
+# Board minutes
+(1) Minutes shall be kept of the board matters, giving at least information on the time and place, the participants, the manner of consideration and the board decisions. It shall appear that the procedure meets the requirements in § 86.
+(2) If the board decision is not unanimous, it shall be stated who has voted for and against. A board member and a general manager who do not agree with a decision may require that their opinion be entered in the minutes.
+(3) The minutes shall be signed by the board members who have taken part in the board's consideration. If the board has at least five members, and the decision has been made at a meeting, the board may elect two to sign. In that case a copy shall be sent to all the board members with a time limit for comments, which may, where relevant, be required to be included in the minutes.
+@@ 35 § 92
+# Representation
+The board represents the undertaking externally and signs for the undertaking.
+@@ 36 § 93
+# Authority to sign for the undertaking
+(1) The board may give board members, the general manager or named employees the right to sign for the undertaking. Such authority may be laid down in the articles of association, which may also limit the authority of the board to give the right to sign for the undertaking.
+(2) The right to sign for the undertaking may be revoked at any time. The board may revoke an authority laid down in the articles of association when it is not possible to wait for a decision of the general meeting without detriment to the undertaking.
+(3) The provisions on the general manager in § 89 apply correspondingly to an authorised signatory who is not the general manager or a member of the board.
+@@ 37 § 94
+# Representation by the general manager
+The general manager represents the undertaking externally in matters that form part of the day-to-day management.
+@@ 38 § 95
+# Exceeding of authority
+If someone who represents the undertaking under the rules in §§ 92 to 94 has exceeded his or her authority in a transaction on behalf of the undertaking, the transaction is not binding on the undertaking when the undertaking proves that the other contracting party understood or ought to have understood that the authority was being exceeded, and it would be contrary to honesty and good faith to invoke the transaction.
+@@ 39 § 96
+# Defects in the election of a board member or the appointment of a general manager
+After the election of a board member or the appointment of a general manager has been registered in the Register of Business Enterprises, defects in the election or appointment may not be invoked against a third party, unless the undertaking proves that the third party knew of the defect.
+@@ 40 § 97
+# Election of auditor
+(1) In undertakings with an audit obligation under the Auditors Act, the general meeting shall elect one or more auditors and may elect one or more deputy auditors.
+(2) The general meeting shall approve the remuneration of the auditor.
+@@ 41 § 98
+# Termination of the engagement
+(1) The auditor serves until another auditor has been elected.
+(2) If the engagement of the auditor lapses before the term of office has expired, the board shall without delay arrange for the election of a new auditor. The same applies if the auditor no longer fulfils the conditions for being eligible for election as auditor of the undertaking.
+@@ 42 § 99
+# Election of a new auditor
+(1) The general meeting may only elect a new auditor when it is stated in the notice of the meeting that a proposal for a new election will be made. The auditor has the right to explain his or her view of the proposal to the general meeting.
+(2) If the general meeting has rejected a proposal for the election of a new auditor, one tenth of all the members may, within one month after the general meeting, request that the district court by order appoint an auditor in addition to other auditors of the undertaking. The request shall be granted if there are reasonable grounds for it.
+(3) The district court fixes the term of office and the remuneration of an auditor appointed by the court. If the auditor wishes to leave before the term of office has expired, reasonable prior notice shall be given to the district court.
+@@ 43 § 100
+# Auditor's report
+The auditor shall give an auditor's report to the general meeting for each financial year. The auditor's report shall be received by the board no later than two weeks before the ordinary general meeting.
+@@ 44 § 101
+# Attendance of the auditor at the general meeting
+(1) The auditor shall take part in the general meeting when matters are to be considered that make this necessary. Beyond this, the auditor has the right to take part in the general meeting.
+(2) The auditor may take part in the general meeting electronically. If the general meeting is held as a physical meeting, the board may require that the auditor take part physically.
+@@ 45 § 101b
+# Sustainability reporting
+(1) In undertakings that have a duty to prepare sustainability reporting under the Accounting Act § 2-3, the auditor shall attest the sustainability reporting. The general meeting may instead elect another auditor to attest the sustainability reporting or an independent provider of attestation services if this is permitted under the Auditors Act § 1-3. The general meeting shall approve the remuneration.
+(2) Whoever attests the sustainability reporting shall for each financial year give an attestation report on sustainability reporting under the Auditors Act § 9-7 a to the general meeting. The report shall be received by the board no later than two weeks before the ordinary general meeting.
+(3) §§ 98, 99 and 101 apply correspondingly to whoever is elected to attest the sustainability reporting under the first paragraph.
+@@ 46 § 102
+# The concept of merger
+(1) The amalgamation of cooperative undertakings is covered by the rules on merger in this chapter when a cooperative undertaking (transferor undertaking) is to transfer assets, rights and obligations as a whole to another cooperative undertaking (transferee undertaking), and membership of the transferor undertaking is to be exchanged for membership of the transferee undertaking.
+(2) The transferee undertaking may be an existing undertaking or an undertaking that is formed by the merger.
+@@ 47 § 103
+# Decision on merger
+(1) In each cooperative undertaking, a decision on merger is made by the general meeting approving a merger plan, cf. §§ 104 and 105.
+(2) A decision on merger is made by the same majority as for amendment of the articles of association. If the merger entails that the members of a transferor or transferee undertaking become entitled to a larger share of the remaining funds on dissolution, a majority of four fifths of the votes cast in the undertaking concerned is required. A decision under the second sentence may only be made if there are objective grounds for it, and requires approval from the Foundation Authority. Conditions may be set in such an approval.
+(3) The articles of association may lay down stricter requirements for decisions than those that follow from the second paragraph.
+@@ 48 § 104
+# Merger plan
+(1) The boards of the undertakings that are to merge shall prepare and adopt a joint merger plan.
+(2) The merger plan shall at least contain:
+1. the names of the undertakings, the municipalities of their registered offices, addresses and organisation numbers,
+2. from what time transactions in the transferor undertaking shall for accounting purposes be regarded as having been made for the account of the transferee undertaking,
+3. the consideration to be paid to the members of the transferor undertaking or undertakings, including the size of any consideration beyond the membership of the transferee undertaking (cf. § 106),
+4. conditions for the exercise of rights as a member of the transferee undertaking and for entry in the register of members,
+5. what rights members with special rights in the transferor undertaking or undertakings shall have in the transferee undertaking,
+6. special rights or advantages that members of the board or the general manager shall receive on the merger,
+7. a draft opening balance sheet for the transferee undertaking. The opening balance sheet shall be drawn up in accordance with the accounting rules in force. For undertakings that are subject to an audit obligation under the Auditors Act, a state-authorised or registered auditor shall give a statement that the balance sheet has been drawn up in accordance with these rules.
+(3) If the transferee undertaking is an existing undertaking, the merger plan shall contain any proposals for amendments to the articles of association of the transferee undertaking. If the transferee undertaking is formed by the merger, the plan shall instead contain a proposal for a memorandum of association for the transferee undertaking, cf. §§ 8 to 10.
+(4) The merger plan may provide that the transferee undertaking shall take over the management of the transferor undertaking or undertakings as soon as the merger plan has been approved by all the undertakings taking part in the merger. The assets and affairs of the transferor undertaking or undertakings shall in that case be kept separate until the merger is put into effect.
+@@ 49 § 105
+# Annexes to the merger plan
+The following shall be annexed to the merger plan:
+1. the articles of association of the transferor and transferee undertakings,
+2. the latest annual accounts, annual report and auditor's report for the undertakings that are taking part in the merger and that have an accounting obligation and an audit obligation.
+@@ 50 § 106
+# Determination of the claims for consideration
+(1) Each member of the transferor undertaking shall on the merger be allotted a membership of the transferee undertaking, or have any share contribution increased if the person concerned is a member of the transferee undertaking when the general meeting of the transferor undertaking adopts the merger plan. Any consideration beyond this shall be distributed among the members on the basis of their share of the trade with the undertaking in the last five years. The articles of association may lay down another period than five years, but nevertheless not less than one year. Additional consideration as mentioned in the second sentence may also be distributed on the basis of the members' trade with the transferee undertaking during a transitional period which may not be longer than five years.
+(2) The total merger consideration to the members of the transferor undertaking may not be disproportionate to the assets that the transferor undertaking has contributed to the transferee undertaking on the merger.
+@@ 51 § 107
+# Report on the merger
+When the merger plan is completed, the board of each undertaking shall prepare a written report on the merger and what it will mean for the undertaking. The report shall give an account of the reasons for the merger proposal, the main considerations on which the determination of the consideration is based, and what the merger will mean for the employees of the undertaking.
+@@ 52 § 108
+# Statement on the merger plan
+(1) In undertakings that are subject to an audit obligation under the Auditors Act, the board shall ensure that a statement on the merger plan is prepared. In the statement the board must give grounds for and confirm that the merger will not be contrary to the requirement of adequate equity in § 25, and that the merger consideration has been determined in accordance with the provisions of § 106.
+(2) The statement shall be confirmed by a state-authorised or registered auditor. The confirmation must be dated no earlier than eight weeks before the decision of the general meeting on merger.
+@@ 53 § 109
+# Relationship to the employees
+(1) Elected representatives in the undertakings that are to merge shall have information and have a right to discussion in accordance with the rules in the Working Environment Act § 16-5.
+(2) The merger plan with annexes and the report from the board shall always be made known to the employees of the undertakings. This may be done by means of electronic communication, nevertheless so that an employee who so requests shall have access to the documents in paper copy.
+(3) Written statements received from the employees or their representatives shall form part of the case documents in the further consideration of the merger plan in the undertaking.
+@@ 54 § 110
+# Notification to the members
+(1) No later than four weeks before the general meeting is to consider the merger plan, a notification shall be sent to the members with information on the most important consequences a merger will have for them. If members of a transferor undertaking are to receive consideration beyond membership of the transferee undertaking, the notification shall contain an overview of how much each individual member is to receive in consideration.
+(2) In the notification the members shall be made aware that on request they are entitled to be sent the merger plan with annexes, the report and the statement from the board and any statements from the employees or their representatives. If a member asks to be sent these documents, they shall be sent to the member without undue delay.
+@@ 55 § 111
+# Duty to provide information
+The board of a transferor undertaking shall give information to its general meeting and to the boards of other undertakings taking part in the merger on material changes in assets, rights and obligations that have taken place in the period between the signing of the merger plan and the consideration of the merger plan at the general meeting. If the transferee undertaking is an existing undertaking, its board has a corresponding duty to provide information.
+@@ 56 § 112
+# Application to the Foundation Authority
+(1) If a merger decision requires approval by the Foundation Authority (cf. § 103 second paragraph), an application for such approval may be sent at the earliest when the general meetings of all the undertakings taking part in the merger have made their decisions on merger.
+(2) The application must contain the merger plan with annexes and the report from the board. Those who have voted against the merger shall have an opportunity to give a brief account of their main views in an annex to the application.
+@@ 57 § 113
+# Notification to the Register of Business Enterprises
+(1) No later than one month after the merger has been adopted in all the undertakings taking part in the merger, each undertaking shall notify its decisions to the Register of Business Enterprises.
+(2) If a merger decision requires approval by the Foundation Authority (cf. § 103 second paragraph), the undertakings shall not notify their decisions until approval has been given and the time limit for appeal under the Public Administration Act has expired, or the Ministry has made a decision in the appeal case. The time limit for notifying the decision is one month after the time limit for appeal has passed unused, or the Ministry has made a decision in the appeal case. The approval shall be enclosed with the notification to the Register of Business Enterprises.
+(3) If the decision has not been notified to the Register of Business Enterprises within the time limit in the first and second paragraphs, registration may not take place. The decision is then no longer binding. The same applies if registration is refused because of errors that cannot be corrected.
+@@ 58 § 114
+# Notice to creditors
+The Register of Business Enterprises shall announce the decisions on merger in the electronic announcement publication of the Brønnøysund Register Centre and notify the creditors of the undertaking that objections to the merger must be notified to the undertaking concerned within six weeks from the announcement.
+@@ 59 § 115
+# Objection from a creditor
+(1) If a creditor with an undisputed claim that has fallen due makes an objection within the time limit under § 114, the merger may not be carried out until the claim has been paid.
+(2) A creditor with a disputed claim or a claim that has not fallen due may require adequate security for the claim if it is not already so secured. The district court decides disputes as to whether the claim exists, and whether the security is adequate.
+(3) The court may reject a claim for security under the second paragraph when it is clear that the claim does not exist, or that the prospects of satisfaction will not be reduced because of the merger.
+(4) A petition for a decision by the district court must have been submitted within two weeks after the creditor demanded payment or the provision of security.
+@@ 60 § 116
+# Putting the merger into effect
+(1) When the time limit for objections under § 114 has expired for all the undertakings taking part in the merger, and the position of creditors who have made objections under § 115 has been settled, a transferor undertaking shall notify the Register of Business Enterprises that the merger is to be put into effect. If the transferee undertaking is an existing undertaking, that undertaking may instead give notification of the putting into effect.
+(2) Even if the position of creditors who have made objections under § 115 has not been clarified, the district court may, on petition from the undertaking to which the claim relates, decide that the merger may be carried out and notified to the Register of Business Enterprises.
+(3) The merger is put into effect by registration of a notification under the first or second paragraph. The putting into effect has the following effects:
+1. the transferor undertaking or undertakings are dissolved,
+2. the transferee undertaking is formed and registered, or the total share contributions in the undertaking are increased,
+3. the members of the transferor undertaking or undertakings have become members of the transferee undertaking,
+4. the transferor undertaking or undertakings have transferred assets, rights and obligations to the transferee undertaking,
+5. other effects that follow from the merger plan.
+(4) The transferee undertaking shall keep accounting material and books from the transferor undertaking or undertakings in accordance with the Bookkeeping Act § 13 for at least ten years after the merger has been registered. Registered accounting information in the transferor undertaking at the time of the merger shall be capable of being reproduced in accordance with the Bookkeeping Act § 6 for at least ten years after the merger has been registered.
+@@ 61 § 117
+# Invalid merger
+(1) Legal proceedings claiming that a decision of the undertaking on merger shall be declared invalid must be brought before the merger has been registered in the Register of Business Enterprises under § 116. Legal proceedings brought after the time limit has expired shall be dismissed.
+(2) If legal proceedings are brought claiming that the merger is invalid, the district court shall give the undertaking a time limit of three months to rectify the matter on which the proceedings are based.
+(3) A judgment declaring a decision on merger invalid has effect for everyone in the undertaking.
+(4) If the decision on the merger has been notified to the Register of Business Enterprises under § 116, the court shall without delay notify the judgment to the Register of Business Enterprises, which shall announce the judgment at the expense of the undertaking in the electronic announcement publication of the Brønnøysund Register Centre.
+(5) When the decision of the general meeting is declared invalid, the undertaking is jointly and severally liable with the other undertakings taking part in the merger for obligations from the time after the merger should have had effect and until the announcement of the judgment under the fourth paragraph.
+@@ 62 § 118
+# Merger between a cooperative undertaking and a wholly owned subsidiary
+(1) If a cooperative undertaking owns all the shares in a limited liability company or public limited liability company, the boards of the undertakings may adopt a merger plan providing that the subsidiary shall transfer assets, rights and obligations as a whole to the parent undertaking without consideration.
+(2) The Limited Liability Companies Act § 13-23 and the Public Limited Liability Companies Act § 13-24 apply correspondingly to the carrying out of the merger.
+@@ 63 § 119
+# The concept of demerger
+(1) The division of a cooperative undertaking is covered by the rules on demerger in this chapter when the assets, rights and obligations of the undertaking are to be distributed between the undertaking itself (the transferor undertaking) and one or more transferee cooperative undertakings (transferee undertakings), and all or some of the members of the transferor undertaking receive membership of one or more of the transferee undertakings.
+(2) There is also a demerger under this chapter if the transferor cooperative undertaking is to cease to exist on the demerger, and the total assets, rights and obligations of the undertaking are to be distributed between two or more transferee cooperative undertakings in return for the members of the transferor undertaking receiving membership of one or more of these.
+(3) A transferee undertaking may be an existing undertaking or an undertaking that is formed by the demerger.
+@@ 64 § 120
+# Decision on demerger
+(1) A decision on demerger is made by the general meeting approving a demerger plan, cf. § 121.
+(2) A decision on demerger is made by the same majority as for amendment of the articles of association. If the demerger entails that the members of a transferor or transferee undertaking become entitled to a larger share of the remaining funds on dissolution, a majority of four fifths of the votes cast in the undertaking concerned is required. A decision under the second sentence may only be made if there are objective grounds for it, and requires approval from the Foundation Authority. Conditions may be set in such an approval.
+(3) The articles of association may lay down stricter requirements for decisions than those that follow from the second paragraph.
+@@ 65 § 121
+# Demerger plan, etc.
+(1) The board of the undertaking that is to be divided shall prepare and sign a demerger plan which at least contains information on matters as mentioned in § 104 second paragraph. In addition, the demerger plan shall state:
+1. the distribution of assets, rights and obligations between the undertakings taking part in the demerger,
+2. the distribution of membership and any other consideration among the members of the transferor undertaking.
+(2) If a transferee undertaking is an existing undertaking, the demerger plan shall contain any proposals for amendments to the articles of association of the transferee undertaking. If a transferee undertaking is to be formed by the demerger, the plan shall instead contain a proposal for a memorandum of association for the transferee undertaking, cf. §§ 8 to 10.
+(3) In the case of a demerger by transfer to one or more existing cooperative undertakings, the boards of the undertakings taking part shall prepare a joint demerger plan.
+(4) The provisions of §§ 105 to 110 apply correspondingly.
+@@ 66 § 122
+# Duty to provide information
+The board of the undertaking that is to be divided shall give information to its general meeting and to the board of an existing transferee undertaking on material changes in assets, rights and obligations that have taken place in the period between the signing of the demerger plan and the consideration of the demerger plan at the general meeting. The board of an existing transferee undertaking has a corresponding duty to provide information to its general meeting and to the board of other undertakings taking part in the demerger.
+@@ 67 § 123
+# Application to the Foundation Authority, notification to the Register of Business Enterprises, notice to creditors, etc.
+The provisions of §§ 112 to 115 apply correspondingly to demergers.
+@@ 68 § 124
+# Putting into effect, etc.
+(1) The provisions of § 116 apply correspondingly to demergers, with the exception of the provisions of § 116 third paragraph second sentence.
+(2) The putting into effect of the demerger has the following effects:
+1. the transferor undertaking is dissolved or exists for the remaining part,
+2. the transferee undertaking or undertakings are formed and registered, or the total share contributions in an existing undertaking are increased,
+3. all or some of the members of the transferor undertaking are members of one or more transferee undertakings,
+4. the assets, rights and obligations of the transferor undertaking have been wholly or partly transferred to one or more transferee undertakings,
+5. other effects that follow from the demerger plan.
+@@ 69 § 125
+# Invalid demerger
+The rules on invalid merger in § 117 apply correspondingly to demergers.
+@@ 70 § 126
+# Distribution of assets, rights and obligations
+(1) If it is not possible on the basis of the demerger plan to establish which undertaking shall own an asset, it is in co-ownership between the undertakings in proportion to the net assets contributed to the undertakings on the demerger. The same applies to rights other than rights of ownership.
+(2) If it is not possible on the basis of the demerger plan to establish which undertaking shall be liable for an obligation that had arisen before the demerger was put into effect, the undertakings taking part in the demerger are jointly and severally liable for the obligation.
+(3) If the undertaking that is to be liable for an obligation under the demerger plan does not fulfil the obligation, the undertakings taking part in the demerger are jointly and severally liable for the obligation. The liability is nevertheless, for each of the other undertakings, limited to an amount corresponding to the net assets contributed to the undertaking on the demerger.
+@@ 71 § 127
+# Decision on dissolution
+(1) A decision to dissolve the cooperative undertaking is made by the general meeting by the same majority as for amendment of the articles of association. The articles of association may lay down a stricter requirement for the decision.
+(2) If circumstances exist which under the articles of association shall lead to dissolution of the undertaking, or if the undertaking is to be dissolved as a consequence of a statutory provision, the general meeting shall as soon as possible make a decision on dissolution of the undertaking. The decision is made by a majority of the votes cast.
+(3) The general meeting may not make a decision on dissolution after it has been decided by order under § 141 that the undertaking is to be dissolved.
+@@ 72 § 128
+# Winding-up board and other bodies of the undertaking
+(1) When it has been decided that the undertaking is to be dissolved, the general meeting shall elect a winding-up board, which replaces the board and the general manager. The election is for an indefinite period with a period of notice for the members of three months.
+(2) The rules on the board in chapter 6, including the rules on the right of employees to elect board members, apply correspondingly to the winding-up board.
+(3) The rules on the general meeting, the council of representatives and the control committee apply as far as appropriate during the winding-up.
+@@ 73 § 129
+# Notification to the Register of Business Enterprises
+A decision to dissolve the undertaking shall be notified to the Register of Business Enterprises immediately after the winding-up board has been elected. The notification shall contain information on the members of the winding-up board.
+@@ 74 § 130
+# Notice to creditors
+(1) On registration of the notification of dissolution, the Register of Business Enterprises shall announce the decision to dissolve the undertaking in the electronic announcement publication of the Brønnøysund Register Centre. In the announcement, the creditors of the undertaking shall be notified that they must notify their claims to the chair of the winding-up board within six weeks from the announcement. The name and address of the chair of the winding-up board shall appear from the announcement.
+(2) All creditors with a known address shall as far as possible be notified separately by the undertaking.
+@@ 75 § 131
+# Position of the undertaking during the winding-up
+(1) When dissolution has been decided, the undertaking shall add the words «under avvikling» (in the course of winding-up) to its name on letters, announcements and other documents.
+(2) The activities of the undertaking may continue to the extent desirable for an appropriate completion of the winding-up.
+(3) During the winding-up, annual accounts shall be presented, audited and sent to the Register of Company Accounts under the same rules as otherwise.
+@@ 76 § 132
+# Winding-up balance sheet, etc.
+(1) The winding-up board shall make a list of the assets, rights and obligations of the undertaking and draw up a balance sheet with a view to the winding-up. For undertakings that have an audit obligation under the Auditors Act, the balance sheet shall be audited.
+(2) The list and the balance sheet shall be made available at the office of the undertaking for inspection by the members. A copy of the balance sheet, where relevant with a statement from the auditor, shall be sent to all members with a known address or in another sound manner be made available to the members. A member is on request entitled to be sent a copy of the balance sheet with a statement from the auditor.
+@@ 77 § 133
+# Satisfaction of the obligations
+(1) The winding-up board shall ensure that the obligations of the undertaking are satisfied to the extent that the creditor has not waived his or her claim or consents to accepting another as debtor instead.
+(2) If a creditor cannot be found, or a creditor refuses to accept the amount due, the sum shall be deposited with Norges Bank under the rules in the Act of 17 February 1939 no. 2 on deposit in debt matters.
+@@ 78 § 134
+# Conversion of assets and rights into money
+The assets and rights of the undertaking shall be converted into money to the extent this is necessary to satisfy obligations. Beyond this, the assets or rights shall be converted into money unless the members agree otherwise.
+@@ 79 § 135
+# Distribution to the members and other disposal of remaining funds
+(1) Distribution to the members or other disposal of remaining funds may not take place until the obligations of the undertaking have been satisfied and at least two months have passed since the announcement of the notice to creditors in the electronic announcement publication of the Brønnøysund Register Centre under § 130.
+(2) Such payments may nevertheless be made if only uncertain or disputed obligations remain, and a sufficient sum is set aside to satisfy them. Unless otherwise agreed, the sum shall be deposited in a joint account for the undertaking and the creditor concerned, so that withdrawals may not be made without written consent from both parties or a final judgment.
+(3) The members of the undertaking have the right to be paid the share contributions and the balances of member capital accounts if there are funds in the undertaking after the obligations have been satisfied. The members are only entitled to be paid interest on share contributions or member capital accounts if it follows from the articles of association that interest shall be paid. The articles of association may provide that on dissolution the members shall not be entitled to be paid the share contributions or the balances of member capital accounts.
+(4) Remaining funds beyond this shall go to cooperative purposes or purposes of public benefit. In a secondary cooperative the funds shall instead be distributed among those who are members at the time of dissolution, unless otherwise provided by the articles of association. The provisions of the fifth paragraph second and third sentences apply correspondingly in that case.
+(5) The articles of association may provide that the remaining funds shall wholly or partly go to those who are members at the time of dissolution, and where relevant also former members. The distribution of the funds must in that case be made on the basis of their trade with the undertaking in the last five years. The articles of association may lay down another period than five years, but nevertheless not less than one year.
+(6) An amendment to the articles of association entailing that the members receive a larger share of the remaining funds on dissolution requires a majority of four fifths of the votes cast. Such an amendment to the articles of association may only be made if there are objective grounds for it, and requires approval from the Foundation Authority. Conditions may be set in such an approval. The approval shall be enclosed with the notification to the Register of Business Enterprises of the amendment to the articles of association.

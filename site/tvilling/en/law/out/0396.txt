@@ -1,0 +1,274 @@
+@@ 0 § 1
+# Material scope
+A person who has been subjected to an intentional act or an attempt at an intentional act as mentioned in the Penal Code §§ 131, 155 a, 251, 253, 255, 257, 259, 264, 272, 273, 275, 282, 284, 291, 295, 296, 297, 299, 302, 304, 305, 312, 313, 314 or 328 or to a grossly negligent act as mentioned in the Penal Code § 281 or § 294, or that person's surviving dependants, are entitled to compensation from the State.
+@@ 1 § 2
+# Relationship to other compensation schemes
+The Act does not apply to injuries covered by the Automobile Liability Act and heads of loss for which cover may be claimed under the Occupational Injury Insurance Act.
+@@ 2 § 3
+# Geographical scope
+The Act applies to acts that have taken place while the person who caused the injury and the victim of violence were in Norway or in areas under Norwegian jurisdiction, cf. the Penal Code § 4.
+The Act also applies to acts that have taken place abroad if the victim of violence was resident in Norway at the time of the act, cf. the Population Register Act chapter 4, and the criminal case has been heard by a Norwegian court, cf. the Penal Code § 5.
+@@ 3 § 4
+# What may be claimed as compensation from the State
+The victim of violence or the victim's surviving dependants are entitled to receive compensation for personal injury, compensation for permanent injury, compensation for a person's death and redress under the Compensatory Damages Act §§ 3-1, 3-2, 3-4 and 3-5.
+The compensation shall not be reduced under the Compensatory Damages Act § 1-1, § 1-3 or § 5-2 first sentence.
+Compensation that has been paid by the person who caused the injury shall be deducted.
+@@ 4 § 5
+# Upper limit of the compensation
+Compensation shall not be paid in excess of 60 times the National Insurance basic amount, cf. the National Insurance Act § 1-4, per person per case. In special cases, the upper limit may be departed from.
+@@ 5 § 6
+# Payment of compensation awarded by judgment
+A person who by a final and enforceable judgment has been awarded compensation for an act mentioned in § 1 is entitled to have the compensation paid by the State if the matter has been reported to the police. The first sentence does not apply to default judgments.
+A claim for payment under the first paragraph must have been submitted to the Norwegian Criminal Injuries Compensation Authority within six months after the judgment became final and enforceable.
+@@ 6 § 7
+# Payment of compensation not awarded by judgment
+An application for compensation may be submitted to the Norwegian Criminal Injuries Compensation Authority if the matter has been reported to the police and
+a. the criminal case has been concluded without being heard by a court,
+b. a default judgment has been given or an in-court settlement has been entered into concerning the claim for compensation,
+c. the claim for compensation was not heard in the criminal case because it was clearly most appropriate to hear the claim in accordance with the forms of civil procedure, cf. the Criminal Procedure Act § 427 fifth paragraph and § 428 fourth paragraph, or because it was disproportionately inconvenient for the prosecuting authority to pursue the claim in the criminal case, cf. the Criminal Procedure Act § 427 second paragraph second sentence or
+d. it would be disproportionately burdensome for the victim of violence or the victim's surviving dependants to wait to have the claim for compensation considered until the criminal case has been concluded.
+The application must be submitted within one year after a final decision on prosecution has been made or the judgment in the criminal case or the in-court settlement has become final and enforceable. If the case has been dropped because criminal liability is time-barred, the application must in addition have been submitted before the claim against the person who caused the injury is time-barred under the rules of the Limitation Act.
+A person who has been subjected to an act as mentioned in § 1, or that person's surviving dependants, are entitled to compensation from the State when the person who caused the injury is liable under the general rules on compensation. It shall nevertheless not affect the compensation whether the person who caused the injury is dead or unknown, or cannot be held liable for the entire amount of compensation, cf. the Compensatory Damages Act § 1-1, § 1-3 or § 5-2 first sentence. The application may be refused if the victim of violence or the victim's surviving dependants have not assisted in the investigation to a sufficient degree. In addition to what follows from the Compensatory Damages Act § 5-1, the compensation may be reduced if the injury arose in such circumstances that it is unreasonable for the State to pay compensation.
+The person alleged to have caused the injury shall be a party to the case. The Norwegian Criminal Injuries Compensation Authority makes decisions on compensation and pays the compensation when the decision has been finally settled. Unless otherwise provided by this Act, the provisions of the Public Administration Act apply.
+The King may in regulations issue further rules on the case processing under this provision.
+@@ 7 § 8
+# Additional compensation
+Even if the victim of violence or the victim's surviving dependants have been paid compensation in accordance with the judgment against the person who caused the injury pursuant to § 6, additional compensation may, upon application to the Norwegian Criminal Injuries Compensation Authority, be paid if
+a. it is clear that the claim could not have been submitted and heard in the criminal case because the claim was not ripe when the criminal case was heard, and the victim of violence or the victim's surviving dependants are entitled to substantially higher compensation, or if the conditions for a new hearing under the Compensatory Damages Act § 3-8 are met,
+b. the amount of compensation in the judgment was reduced pursuant to the Compensatory Damages Act § 1-1, § 1-3 or § 5-2 first sentence or
+c. the compensation was reduced to 60 times the National Insurance basic amount pursuant to § 5.
+In cases where the victim of violence or the victim's surviving dependants have been paid compensation pursuant to § 7, additional compensation may, upon application to the Norwegian Criminal Injuries Compensation Authority, be paid if it is clear that the claim could not have been submitted when the Norwegian Criminal Injuries Compensation Authority considered the application because the claim was not ripe and the victim of violence or the victim's surviving dependants are entitled to substantially higher compensation, or if the conditions for a new hearing under the Compensatory Damages Act § 3-8 are met.
+The rules in § 7 apply to claims for additional compensation.
+@@ 8 § 9
+# Appeal and judicial review
+Decisions made under §§ 7, 8 or 12 may be appealed to the Norwegian Civil Affairs Authority.
+Legal proceedings concerning the validity of the decision may not be brought unless the party has made use of the right to appeal against the decision, and the appeal has been decided. Legal proceedings must be brought against the State, represented by the Norwegian Civil Affairs Authority, within one year from the time when the notification of the final decision reached the party.
+A person who has not had knowledge of the claim or who for other reasons cannot be blamed for having failed to raise objections to the claim may in special cases bring the case before the courts even if the right of appeal has not been used and the time limit for legal proceedings in the second paragraph has expired.
+@@ 9 § 10
+# Coverage of expenses for a lawyer and a specialist's statement
+If the scope or complexity of the case so indicates, the parties may have expenses for a lawyer covered for the consideration of the compensation case by the authorities responsible for compensation for victims of violence. The expenses are covered at the public legal fee rate, cf. the Legal Fees Regulations § 2. The Public Administration Act § 36 does not apply. The parties' claims for coverage of legal expenses must be submitted before a decision on compensation for victims of violence is made.
+If the Norwegian Criminal Injuries Compensation Authority finds, when considering the application, that a specialist's statement could be of decisive importance for the outcome of the application, the Norwegian Criminal Injuries Compensation Authority may appoint an expert to give a statement. The expenses are covered under the Act on Payment of Witnesses and Experts.
+The King may in regulations issue further rules on the remuneration of lawyers and on the remuneration and appointment of experts under this provision.
+@@ 10 § 11
+# Recourse
+The claim of the victim of violence or the victim's surviving dependants against the person who caused the injury or others who are liable for the injury passes to the State to the extent that compensation is paid under this Act.
+The State shall seek recourse when there is a final and enforceable judgment for the claim for compensation. The same applies when the claim for compensation has been settled with final and enforceable effect by an in-court settlement or an accepted optional penalty writ.
+The King may issue regulations providing that interest on late payment shall not accrue on the State's recourse claim while the person who caused the injury is serving a sentence of imprisonment or preventive detention, on further conditions for when interest on late payment shall not accrue, and on which case processing rules shall apply.
+@@ 11 § 12
+# Repayment
+If the victim of violence or the victim's surviving dependants have given incorrect information or concealed circumstances of importance for the decision, the Norwegian Criminal Injuries Compensation Authority may demand that the compensation be repaid. In special cases, the Norwegian Criminal Injuries Compensation Authority may also demand repayment if the court finds the decision on compensation for victims of violence invalid, and the authorities responsible for compensation for victims of violence, on the basis of the judgment, conclude that the amount of compensation was set too high.
+An appeal against a decision on repayment has suspensive effect.
+@@ 12 § 13
+# Basis for enforcement and enforced recovery
+The State's claims under §§ 11 and 12 constitute a basis for enforcement by attachment and are collected by the Collection Authority.
+@@ 13 § 14
+# Restriction on the right of disposal
+The Compensatory Damages Act § 3-10 applies to restriction on the right of disposal etc.
+@@ 14 § 15
+# Children who have experienced violence against a person close to them
+The King may in regulations provide that children who have experienced violence against a person close to them may be given a right to compensation also when the person who caused the injury is not liable under the general rules on compensation. The regulations shall lay down further conditions for the compensation and which case processing rules shall apply.
+@@ 15 § 16
+# Access to information
+Judgments and in-court settlements may, notwithstanding the duty of confidentiality, be disclosed by the courts or the prosecuting authority to the Norwegian Criminal Injuries Compensation Authority and the Norwegian Civil Affairs Authority when this is necessary for the authorities responsible for compensation for victims of violence to be able to perform their tasks under this Act.
+The Norwegian Criminal Injuries Compensation Authority and the Norwegian Civil Affairs Authority may, notwithstanding the duty of confidentiality, obtain from the Collection Authority and the Population Register the information that is necessary for the performance of tasks under this Act, and necessary information for analysis and the production of statistics.
+@@ 16 § 17
+# Commencement
+The Act applies from the date decided by the King. The King may decide that different provisions shall enter into force at different times.
+From the date on which the Act enters into force, the Act of 20 April 2001 no. 13 on compensation from the State for personal injury caused by a criminal act etc. is repealed.
+@@ 17 § 18
+# Transitional provisions
+The Act applies to acts that have taken place after 1 January 1975 and for which compensation is applied for for the first time after the commencement of the Act.
+A person who has been paid compensation pursuant to the Compensation for Victims of Violent Crime Act or the Compensation for Victims of Violent Crime Regulations may be paid compensation under this Act if the compensation for victims of violent crime was reduced because the upper limit was lower than 60 times the National Insurance basic amount, cf. the National Insurance Act § 1-4, per person per case, and the victim of violence or the victim's surviving dependants have by judgment been awarded higher compensation from the person who caused the injury. The additional compensation shall only be paid to the extent that compensation may be paid under this Act. No time limit for application applies to submitting the claim.
+The King may issue further transitional provisions.
+@@ 18 heading
+Chapter 2 Approval etc.
+@@ 19 heading
+Chapter 3 Qualifications
+@@ 20 heading
+Chapter 4 Organisation of the enterprise. Duty of confidentiality
+@@ 21 heading
+Chapter 5 Accounting engagements
+@@ 22 heading
+Chapter 6 Withdrawal of approval. Penalties
+@@ 23 heading
+Chapter 7 Appeals board
+@@ 24 heading
+Chapter 8 Commencement and transitional provisions. Amendments to other Acts.
+@@ 25 § 1-1
+# Scope
+The Act applies to the right to keep accounts for others by way of business.
+The Act also applies when:
+a. an accounting undertaking, in connection with an accounting engagement, has the right to debit the client's bank account with payments,
+b. an accounting undertaking, in connection with an accounting engagement, holds the client's funds in the accounting undertaking's account (client account),
+c. an accounting undertaking carries out bookkeeping or prepares annual accounts for a client that does not have duties as mentioned in § 1-2 first paragraph,
+d. an accounting undertaking prepares financial reporting that is exempt from being mandatory financial reporting pursuant to the Bookkeeping Act § 3, and
+e. an accounting undertaking or a state-authorised accountant issues a confirmation in accordance with an Act, regulations or a requirement from a public authority.
+The Act does not apply to
+a. the keeping of accounts for another undertaking in the same group or in a group of undertakings where the ownership structure is of substantially the same nature as in a corporate group
+b. the keeping of accounts for another enterprise in a group of cooperating enterprises where joint keeping of accounts is a minor part of a cooperation to safeguard other interests for the participants.
+The Ministry may in regulations issue rules on the implementation, supplementation and delimitation of the Act. The Financial Supervisory Authority may in regulations or by individual decision lay down exceptions from the Act. The Financial Supervisory Authority may in cases of doubt decide whether the Act shall apply.
+The King may issue regulations on the application of the Act to Svalbard and may lay down special rules having regard to the local conditions.
+@@ 26 § 1-2
+# Definitions etc.
+«Keeping of accounts» means the performance of the client's duties under the Bookkeeping Act and the Accounting Act and the preparation of mandatory financial reporting as mentioned in the Bookkeeping Act § 3.
+«Accounting engagement» means an engagement for the keeping of accounts.
+«Accountant» means the accounting undertaking that has accepted an accounting engagement, and the accountant who has been designated as responsible for the engagement.
+«Accounting undertaking» means
+a. an approved accounting company, cf. § 2-2
+b. a state-authorised accountant, cf. § 2-3, who accepts accounting engagements in his or her own name and has registered the sole proprietorship in the Register of Business Enterprises.
+@@ 27 § 2-1
+# Right to carry on the keeping of accounts
+The keeping of accounts for others by way of business may only be carried out by accounting undertakings.
+@@ 28 § 2-2
+# Accounting company
+The Financial Supervisory Authority grants approval as an accounting company to a company or other legal person
+a. that has as its object to keep accounts for others
+b. that is able to meet its obligations as they fall due, and
+c. where board members, owners and those who are in charge of the day-to-day management meet the conditions in § 3-3 on being fit and proper.
+Owners as mentioned in the first paragraph letter c include owners or participants who directly own or represent 10 per cent or more of the capital or the ownership interests in an authorised accounting company.
+The Financial Supervisory Authority may require that an ordinary police certificate under the Police Databases Act § 40 be presented for persons covered by the first paragraph letter c.
+@@ 29 § 2-3
+# State-authorised accountant
+The Financial Supervisory Authority grants approval as a state-authorised accountant to a person who meets the conditions in § 3-1 to § 3-3. Approval as a state-authorised accountant is also granted to a person with professional qualifications from another EEA state or Switzerland who meets the conditions in § 3-3 and in the Professional Qualifications Act § 8 and regulations issued pursuant to the Professional Qualifications Act. Approval is also granted to persons with professional qualifications from the United Kingdom who meet the conditions in § 3-3 and further rules laid down in regulations to the Professional Qualifications Act. The Ministry may in regulations provide that persons from countries other than those mentioned in this paragraph may be granted approval under the second or third sentence.
+The Professional Qualifications Act § 2 third paragraph on professionals with professional qualifications from third countries does not apply to persons from countries other than those covered by the Accountants Act § 2-3 first paragraph second and third sentences.
+The title state-authorised accountant may only be used by a person who has approval under the first paragraph.
+@@ 30 § 2-4
+# Depositing
+The Financial Supervisory Authority shall give the approval as a state-authorised accountant back to a person who has voluntarily relinquished the approval, if the person concerned meets the requirements for fitness and propriety in § 3-3 and for continuing education in § 3-4.
+@@ 31 § 2-5
+# The Register of Accountants
+The Financial Supervisory Authority keeps a public register of state-authorised accountants and accounting undertakings.
+The register shall contain the following information on state-authorised accountants
+a. name and address
+b. national identity number
+c. date of approval.
+The register shall contain the following information on accounting undertakings
+a. name and business address
+b. organisation number
+c. date of approval as an accounting company.
+National identity numbers shall not be public.
+The Ministry may in regulations lay down further rules on the Register of Accountants.
+@@ 32 § 2-6
+# The Services Act
+The case processing time limit mentioned in the Services Act § 11 first paragraph first sentence shall be three months for approval under § 2-2 and § 2-3. The provision in the Services Act § 11 second paragraph that a permit is deemed to have been granted when the case processing time limit has expired does not apply to an application for approval under § 2-2 and § 2-3.
+The Ministry may in regulations lay down supplementary provisions on the temporary provision of services.
+@@ 33 § 3-1
+# Education
+A state-authorised accountant shall have obtained a bachelor's degree in economics and business administration or accounting and auditing, or a master's degree in economics and business administration, accounting and auditing or another similar master's degree.
+The education must, either as part of or in addition to the degree, include courses that together amount to at least 60 credits in subjects that support professional practice as an accountant.
+Education in accordance with the Auditors Act § 3-2 first to third paragraphs meets the education requirement. The same applies to the higher auditing degree programme (HRS) and three-year auditor education in accordance with former legislation on auditors.
+If more than five years have passed since the end of the calendar year in which the requirements in the first to third paragraphs were met, the applicant must meet the requirements in § 3-4 first, second, fourth, fifth and sixth paragraphs.
+The Ministry may in regulations lay down further rules on education requirements for approval as a state-authorised accountant, including requirements for documentation.
+@@ 34 § 3-2
+# Practical experience
+An applicant with a bachelor's degree as mentioned in § 3-1 shall have at least three years' varied practical experience that is relevant to the professional practice. At least two years of the practical experience shall be completed in an accounting undertaking. An applicant with a master's degree as mentioned in § 3-1 shall have at least two years' varied practical experience that is relevant to the professional practice. At least one year of the practical experience shall be completed in an accounting undertaking. At least one year of the practical experience shall be completed after the requirements in § 3-1 first to third paragraphs have been met.
+For auditors who are approved under the Auditors Act, practical experience from an audit firm is treated as equivalent to practical experience from an accounting undertaking under the first paragraph. This does not apply to approved auditors who have deposited their approval under the Auditors Act § 3-8.
+The Ministry may in regulations lay down further rules on practical experience requirements for approval as a state-authorised accountant, including requirements for documentation.
+@@ 35 § 3-3
+# Conditions on being fit and proper
+Approval as a state-authorised accountant shall not be granted to persons who
+a. are not of full legal age and capacity
+b. are not able to meet their obligations as they fall due
+c. have been convicted of a criminal offence that gives reason to assume that the person concerned cannot practise the profession in a sound manner
+d. have displayed conduct that gives reason to assume that the person concerned cannot practise the profession in a sound manner.
+In the assessment under the first paragraph letter d, particular regard shall be had to whether the conduct has
+a. led to the withdrawal of a public approval or to supervisory sanctions
+b. consisted of breaches of rules that have been established by an administrative decision or a court decision
+c. given grounds for the person concerned to have been made subject to bankruptcy disqualification or another prohibition on carrying on business.
+The applicant shall present an ordinary police certificate under the Police Databases Act § 40.
+@@ 36 § 3-4
+# Continuing education
+A state-authorised accountant shall complete at least 80 hours of relevant continuing education in the course of the three preceding calendar years or in the course of the current and the two preceding calendar years. The following is regarded as relevant continuing education
+a. structured training and teaching within the range of subjects for education as mentioned in § 3-1 first paragraph
+b. preparation of teaching programmes, articles and other professional material, participation in technical committee work, marking of examinations and equivalent activity within the same range of subjects, up to 20 hours.
+The continuing education must include sufficient training within the subjects of financial accounting, tax and duty law, company law and the keeping of accounts.
+The requirements for continuing education shall be met with effect from the fourth turn of the year after the accountant was granted approval under § 2-3.
+The continuing education shall be documented. Documentation of structured training shall be prepared by the organiser of the training, and shall contain the name of the organiser and of the person providing the training, the title of the training, a short description of the professional content, the date of completion, the number of hours of participation and the form of training.
+The accountant shall be able to present a complete overview of continuing education that has been completed in each three-year period, with information on the type of training, the number of hours and the distribution between subjects as stated in the second paragraph and other continuing education. For structured training, the overview shall state the organiser, a short description of the content and the time of completion.
+Documentation under the fourth paragraph and an overview as mentioned in the fifth paragraph shall be kept for five years after the end of the calendar year in which the continuing education was completed.
+When parental leave of more than six months is taken, the period in the first paragraph is extended by one year. The Financial Supervisory Authority may, in special cases and for a limited period, allow a lower requirement for continuing education than stated in the first paragraph.
+@@ 37 § 4-1
+# Capacity, competence and quality management
+An accounting undertaking shall have access to capacity and competence such that the undertaking's accounting engagements can be performed in accordance with § 5-4.
+An accounting undertaking shall have sound quality management. The quality management shall include guidelines and procedures to ensure that the undertaking's accounting engagements are performed and documented in accordance with the requirements in chapter 5. The accounting undertaking shall see to it that the quality management worked as intended, and implement measures to remedy any weaknesses. The quality management shall be adapted to the scope and complexity of the enterprise. The accounting undertaking shall be able to show that the quality management is suited to meeting the requirements in chapter 5.
+A state-authorised accountant shall be responsible for the quality management.
+@@ 38 § 4-2
+# The accountant's duty of confidentiality
+An accounting undertaking has a duty to prevent unauthorised persons from gaining access to or knowledge of information received in connection with the undertaking's activity, unless the accountant is pursuant to law given a duty or a right to disclose confidential information.
+An accountant may, notwithstanding the duty of confidentiality
+a. disclose information and give access to documentation with the consent of the person to whom the information relates
+b. provide information and documentation to a new accountant when this accountant requests it and it is of importance for the accounting engagement
+c. disclose information and give access to documentation to a state-authorised accountant who carries out a review of the accountant's engagements
+d. notify the police of circumstances that give reason to suspect a criminal act
+e. give evidence and present documentation concerning accounting engagements or other services to a court, or to the police when an investigation has been opened in a criminal case.
+The person who carries out the review under the second paragraph letter c also has a duty of confidentiality under the first paragraph. The duty of confidentiality under the first paragraph and the exceptions under the second paragraph letters a to e apply correspondingly to elected officers, employees and others who take part in the performance of the accounting undertaking's accounting engagements.
+Confidential information may not be exploited in one's own business or in service or work for others.
+The duties under this section also apply after the engagement has ended.
+@@ 39 § 5-1
+# Preparation of the engagement
+The accounting undertaking shall designate a state-authorised accountant as responsible for each accounting engagement. The person designated must have the necessary competence and capacity to perform the engagement. The person responsible for the engagement shall ensure that the provisions of this chapter are complied with in the performance of the engagement.
+Before an accounting undertaking accepts an accounting engagement, the accounting undertaking shall ask the client's previous accountant to state whether there are circumstances that indicate that a new accountant should not accept the engagement. The duty may be departed from when this can be regarded as good accounting practice. The previous accountant shall, notwithstanding the duty of confidentiality, provide information as mentioned. The information shall be given in writing if the accounting undertaking so requests.
+@@ 40 § 5-2
+# Engagement agreement and authorisations
+The accounting undertaking shall enter into a written engagement agreement with the client for each accounting engagement. The engagement agreement shall specify which tasks are to be performed, and the period for which the engagement is to apply.
+When the accounting undertaking is to act in relation to a third party on behalf of the client, there shall be a written authorisation from the client. For each engagement there shall be an overview of which authorisations the accounting undertaking has, and which natural persons have been given the right to use the authorisation. The accounting undertaking shall ensure that the right to use the authorisation is withdrawn when the person is no longer to have such a right.
+@@ 41 § 5-3
+# Documentation
+The accountant shall document accounting engagements in a manner that is sufficient to show that the engagement has been performed in accordance with the provisions of this chapter.
+The documentation shall be kept for five years after the end of the financial year. When breaches of the law have been raised in writing with the client in accordance with § 5-4 second paragraph, this communication shall be kept for ten years.
+@@ 42 § 5-4
+# Performance of the engagement
+The accountant shall perform the tasks covered by an accounting engagement in accordance with the duties mentioned in § 1-2 first paragraph and good accounting practice.
+The accountant shall assess the client's internal procedures that are central to the performance of the accounting engagement. If the accountant, in performing accounting engagements, uncovers breaches of the duties mentioned in § 1-2 first paragraph, the breaches shall be raised with the client. Material breaches shall be raised in writing.
+@@ 43 § 5-5
+# Duty to resign from the engagement
+If circumstances on the part of the client mean that the accountant is not given the opportunity to perform the engagement in accordance with § 5-4 first paragraph, the accountant has a duty to resign from the engagement.
+@@ 44 § 5-6
+# Regulations on engagements and client accounts
+The Ministry may in regulations lay down further rules on the performance of confirmation engagements, cf. § 1-1 second paragraph letter e, and on the form and registration of authorisations, cf. § 5-2 second paragraph. The Financial Supervisory Authority may in regulations lay down further rules on client accounts in accounting undertakings, cf. § 1-1 second paragraph letter b.
+@@ 45 § 6-1
+# Withdrawal and suspension of approval as a state-authorised accountant
+The Financial Supervisory Authority may withdraw the approval if a state-authorised accountant
+a. no longer meets the conditions in § 3-3 or
+b. is regarded as unfit because the person concerned has breached his or her duties under Acts and regulations and the breach is gross or several breaches taken together are gross.
+The Financial Supervisory Authority may suspend the approval if a state-authorised accountant is charged with an offence that may lead to withdrawal of the approval, until the criminal case has been concluded.
+@@ 46 § 6-2
+# Withdrawal and suspension of the approval as an accounting company
+The Financial Supervisory Authority may withdraw the approval if an accounting company
+a. no longer meets the conditions in § 2-2 or
+b. is regarded as unfit because the accounting company has breached its duties under Acts and regulations and the breach is gross or several breaches taken together are gross.
+The Financial Supervisory Authority may suspend the approval if an accounting company is charged with an offence that may lead to withdrawal, until the criminal case has been concluded.
+@@ 47 § 6-3
+# Administrative fine
+The Financial Supervisory Authority may impose an administrative fine on accounting undertakings and state-authorised accountants that intentionally or negligently breach provisions in chapter 4 and chapter 5.
+For legal persons, an administrative fine may be set of up to 2 per cent of the total annual turnover according to the most recently approved annual accounts, but the administrative fine may in all cases amount to a maximum of 10 million kroner. For natural persons, an administrative fine may be set of up to 1 million kroner.
+@@ 48 § 6-4
+# Factors in decisions on administrative fines
+When deciding whether an administrative fine shall be imposed, and when determining the amount of an administrative fine, regard may be had to, among other things
+a. the gravity and duration of the breach
+b. the degree of fault
+c. financial capacity
+d. the size of the gain obtained, or the size of the loss avoided, by the breach
+e. the extent to which the person in breach has cooperated with the Financial Supervisory Authority
+f. previous breaches.
+@@ 49 § 6-5
+# Limitation etc.
+The right to impose an administrative fine becomes time-barred five years after the breach has ceased. The time limit is interrupted when the Financial Supervisory Authority sends advance notice or makes a decision.
+The Ministry may lay down regulations on interest in the event of late payment of an administrative fine and further provisions on limitation.
+@@ 50 § 6-6
+# Penalties
+A person who intentionally or negligently breaches §§ 2-1, 4-1, 5-3, 5-4 or 5-5 shall be punished by fines or imprisonment for up to one year.
+The limitation period for the right to institute criminal proceedings is five years.
+@@ 51 § 7-1
+# Appeals board
+Appeals against decisions made by the Financial Supervisory Authority under this Act are considered by an appeals board appointed by the Ministry.
+The Public Administration Act applies to the activity of the appeals board. The Ministry may in regulations lay down rules on time limits, the content of the appeal, the reply and oral hearings and on the composition and activity of the appeals board.
+The appeals board's expenses for the consideration of appeals under the first paragraph are covered by the Financial Supervisory Authority. The Ministry sets the members' remuneration.
+A fee may be charged for the consideration of an appeal as stated in the first paragraph. The Ministry may in regulations lay down further rules on when a fee shall be charged, on the size of the fees and on their collection.
+@@ 52 § 8-1
+# Commencement
+The Act enters into force from the date decided by the King. The individual provisions may be brought into force at different times.
+The Act of 18 June 1993 no. 109 on the authorisation of accountants is repealed from the date on which the Act enters into force.
+@@ 53 § 8-2
+# Transitional provisions
+The Ministry may lay down transitional provisions.

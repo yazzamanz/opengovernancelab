@@ -1,0 +1,335 @@
+@@ 0 heading
+Winding up and crisis management
+@@ 1 heading
+Supervision, administrative measures and sanctions, etc.
+@@ 2 heading
+Company form, police certificate, supplementary rules, etc.
+@@ 3 heading
+Entry of financial instruments in a central securities depository, etc.
+@@ 4 heading
+Securities accounts and nominees, etc.
+@@ 5 heading
+Registration of rights to financial instruments that have been entered in the central securities depository
+@@ 6 heading
+Account operators
+@@ 7 heading
+Legal protection and other effects of registration and notification
+@@ 8 heading
+Duty of confidentiality and access
+@@ 9 heading
+Compensation
+@@ 10 § 1-1
+# Implementation of the Central Securities Depositories Regulation
+EEA Agreement Annex IX Regulation (EU) No 909/2014 (on improving securities settlement in the European Union and on central securities depositories and amending Directives 98/26/EC and 2014/65/EU and Regulation (EU) No 236/2012 (the Central Securities Depositories Regulation)) as amended by Regulation (EU) 2022/2554, cf. the Act on digital operational resilience in the financial sector § 1, applies as law with the adaptations that follow from Annex IX to the Agreement, Protocol 1 to the Agreement and the Agreement otherwise.
+For the implementation of Norway's obligations under the EEA Agreement, the Ministry may in regulations lay down rules on central securities depositories and on securities settlement. The regulations may make exceptions from the provisions implemented under the first paragraph.
+The Financial Supervisory Authority may in regulations lay down provisions to the effect that legal and supervisory frameworks in third countries are equivalent.
+Where this Act refers to the Central Securities Depositories Regulation, this means the Regulation as implemented under this provision.
+@@ 11 § 1-2
+# Scope of the Act
+Unless otherwise specifically provided, this Act applies to central securities depositories with Norway as their home state. The King may in regulations decide to what extent the Act shall be made applicable to Svalbard and Jan Mayen.
+The Ministry may in regulations make exceptions from parts of the Act and regulations issued pursuant to the Act for branches established outside Norway by central securities depositories with Norway as their home state.
+@@ 12 § 1-3
+# Regulations for well-functioning and safe securities registration, etc.
+The Ministry may in regulations lay down rules on central securities depositories, securities settlement or registration of rights to financial instruments if this is necessary in the interests of safe and well-functioning central securities depositories, safe, efficient and smooth settlement or a safe, orderly and efficient system for the registration of rights to financial instruments.
+@@ 13 § 2-1
+# Requirements as to company form and police certificate
+A central securities depository shall be organised as a public limited liability company.
+Board members, the general manager and others who take part in the actual management of a central securities depository shall present an ordinary police certificate under the Police Databases Act § 40.
+@@ 14 § 2-2
+# Supplementary rules of central securities depositories, etc.
+A central securities depository shall lay down and publish supplementary rules for its activities, which may, among other things, state:
+1. who shall be regarded as the issuer of a financial instrument
+2. further rules on the entry of financial instruments in the central securities depository and on the procedure where a financial instrument is no longer to be entered
+3. that separate accounts must be opened for particular purposes
+4. requirements as to how the person entitled to registration shall document his or her identity
+5. requirements for notifications of changes and statements of holdings
+6. that account holders and issuers may themselves make registrations in the register and which registrations they may carry out
+7. that registrations on an account may be made by account operators other than the account operator for the account concerned or for the financial instrument
+8. further rules on account operators and their duties, including requirements as to competence, technical systems and capital, the right to outsource tasks, how the account operators shall fulfil the duty to open an account under § 4-2, that confirmations as mentioned in § 4-3 second paragraph shall be obtained by the account operators, withdrawal of authorisation to be an account operator and how the interests of customers shall be safeguarded upon withdrawal
+9. that the provisions of the Central Securities Depositories Regulation Article 37 no. 2 on reconciliation with other entities and Article 34 no. 5 on the duty to provide information to customers about the risks associated with the services, and so forth, shall apply correspondingly to the account operators
+10. how it shall be documented that someone is entitled to access to information under chapter 8.
+The rules and later amendments to the rules shall be approved by the Financial Supervisory Authority. The Financial Supervisory Authority shall decide applications for approval of amendments to the rules no later than three months after a complete application has been received.
+The Financial Supervisory Authority may order the central securities depository to lay down rules on one or more matters as mentioned in the first paragraph.
+@@ 15 § 2-3
+# Right to bring an action before the courts if a decision on authorisation has not been made within six months
+If the Financial Supervisory Authority has not made a decision on whether or not an authorisation under the Central Securities Depositories Regulation shall be granted within six months after a complete application has been submitted, the central securities depository may bring the matter before the courts.
+@@ 16 § 3-1
+# Duty to enter bearer bonds in a central securities depository
+Norwegian bearer bonds shall be entered in a central securities depository with authorisation or recognition under the Central Securities Depositories Regulation also where the bonds are not traded on a trading venue or transferred as a consequence of a financial collateral arrangement.
+The Ministry may in regulations lay down rules that make exceptions from or supplement the duty in the first paragraph.
+@@ 17 § 3-2
+# Requirements for the destruction of physical documents, etc.
+If a document has already been issued that represents a financial instrument in a way that may conflict with what follows from this Act, the financial instrument may be entered in a central securities depository only after the document has been destroyed, placed in safe custody or in another way secured against entering into circulation. Documents representing financial instruments issued under Norwegian law shall be destroyed.
+The Ministry may in regulations lay down further rules on the calling in of documents upon entry in a central securities depository.
+@@ 18 § 3-3
+# Decision on entry in a central securities depository and determination of fees
+Unless otherwise provided in or pursuant to statute, the issuer of financial instruments decides whether the financial instruments shall be entered in a central securities depository.
+The Central Securities Depositories Regulation Article 49 nos. 1 to 4 on the right of issuers to have financial instruments entered in a central securities depository, fees and complaints, and so forth, applies correspondingly to applications for the entry of financial instruments that are not covered by Article 49.
+@@ 19 § 4-1
+# Individual account and nominee account
+Unless otherwise provided in or pursuant to statute, financial instruments may be registered on individual accounts that belong to the individual investor and are in the investor's name, or on nominee accounts that are in the nominee's name.
+@@ 20 § 4-2
+# Right to have an account opened
+A central securities depository has a duty to open an individual account or nominee account for the registration of financial instruments that have been entered in the central securities depository. A central securities depository must not reject a customer unless the Anti-Money Laundering Act or another Act or rules issued pursuant to statute direct that the customer be rejected or there are objective grounds for rejecting the customer.
+@@ 21 § 4-3
+# Requirements for nominees
+Holders of nominee accounts shall be a bank, credit undertaking, investment firm, central securities depository or management company for securities funds. The nominee must be subject to regulation and supervision in its home state and have a duty to comply with rules corresponding to Directive (EU) 2015/849 on measures to prevent the use of the financial system for the purposes of money laundering or terrorist financing.
+Before a central securities depository opens a nominee account for a nominee for the first time, the central securities depository shall obtain a confirmation from the nominee that it is aware of and able to fulfil the duty to provide information in § 4-4 fourth paragraph.
+The Financial Supervisory Authority may in special cases give a central securities depository permission to open a nominee account in the name of a nominee that is not covered by the first paragraph.
+@@ 22 § 4-4
+# Nominee accounts
+It shall be stated in the register that an account is a nominee account, and who manages the account.
+The nominee is authorised to dispose of holdings on the account with binding effect for the investor and otherwise with such legal effects as are provided for in chapter 7.
+Financial instruments that belong to the nominee may not be registered on a nominee account that is managed by that nominee. In the application of the rules in §§ 5-3 and 8-3, the nominee is regarded as the holder of financial instruments on the nominee account.
+The nominee has a duty to provide information about the beneficial owners to the same extent and in the same way as the central securities depository has a duty to provide information under § 8-3 first paragraph or another Act, including ensuring that information about the beneficial owners is obtained where there are several tiers of nominees or other intermediaries.
+The nominee shall lay down rules on when it shall be deemed to have received notice of the creation of a right under § 7-7. The rules shall be approved by the Financial Supervisory Authority.
+The Ministry may in regulations lay down further rules on nominees and nominee accounts, including the nominees' duty to provide information, duty to retain information, duty to pass on information, formats, time limits, fees, etc. and exceptions from the duty of confidentiality. The rules on fees, etc. may include limitations on the right to charge fees and requirements for publication of which fees, etc. the nominee charges.
+@@ 23 § 4-5
+# Intermediary
+In this Act, intermediary means a person that provides services in the form of safekeeping of shares, administration of shares or maintenance of securities accounts on behalf of shareholders or others.
+Intermediaries have a duty to convey information between shareholders and issuers.
+The Ministry may in regulations lay down rules on intermediaries, including on scope, duty of retention, duty of registration, duty to provide and pass on information, duty to facilitate the exercise of shareholder rights, formats, time limits, fees, etc. and exceptions from the duty of confidentiality. The rules on fees, etc. may include limitations on the right to charge fees and requirements for publication of which fees, etc. the intermediary charges.
+@@ 24 § 5-1
+# Persons entitled to registration
+The person entitled to give notice of registration of rights to financial instruments is the person who according to the register appears to be entitled, or the person who proves that the right has passed to him.
+The person entitled to give notice of deletion of a charge or other encumbrance is the person entitled under the encumbrance. Such deletion may also take place if it is proved that the right has lapsed.
+The issuer of a financial instrument is entitled to give notice of deletion of the instrument from the register if it is proved that the financial instrument has ceased to exist because of redemption or other circumstances.
+Also entitled to give notice of registration is anyone who under other legislation has the right or authority to create or transfer rights in or to financial instruments without the consent of the person mentioned in the first paragraph.
+@@ 25 § 5-2
+# Carrying out of registrations
+The central securities depository shall process requests for registration without undue delay and make the registration when all the conditions for registration are met.
+The central securities depository shall notify the person who has made a request for registration of a refusal of the request unless otherwise provided by statute or a provision issued pursuant to statute.
+@@ 26 § 5-3
+# Information that shall be shown in the register
+The register shall contain information about the financial instruments and about holders of rights to them.
+The Ministry may in regulations lay down further requirements as to which information under the first paragraph shall be shown in the register, and how the information shall be compiled.
+@@ 27 § 5-4
+# Correction and deletion of information from the register
+The central securities depository shall correct errors in a registration if it finds that the registration is incorrect.
+The central securities depository may delete information from the register if the information is obviously of no significance.
+Information that has been deleted from the register shall be retained for at least ten years.
+@@ 28 § 5-5
+# Notifications of changes and statements of holdings
+The central securities depository shall send notice to right holders of every change in the register that may be of significance for their rights, unless otherwise agreed. The same applies to others who have given notice of a registration.
+The central securities depository shall once a year send right holders a statement of their holdings of or rights in registered financial instruments. The statement shall also show other information that may be of significance for their rights.
+@@ 29 § 6-1
+# Right to use account operators
+A central securities depository may use account operators to enter financial instruments and registrations in the securities register. If a central securities depository uses account operators, the rules in this Act on the division of tasks and responsibilities, and so forth, between the central securities depository and the account operators apply.
+Account operators means undertakings to which a central securities depository has given authorisation under § 6-2.
+The use of account operators does not prevent the central securities depository from itself carrying out registrations.
+@@ 30 § 6-2
+# Authorisation to be an account operator, etc.
+A central securities depository may give the following undertakings authorisation to be an account operator:
+1. Norges Bank and other central banks
+2. central securities depositories with authorisation or recognition under the Central Securities Depositories Regulation
+3. central counterparties with authorisation under Regulation (EU) No 648/2012
+4. investment firms with authorisation under Directive 2014/65/EU
+5. banks or credit undertakings with authorisation under Directive 2013/36/EU
+6. management companies for securities funds with authorisation under Directive 2009/65/EC.
+The central securities depository may refuse an application for authorisation to become an account operator only if the applicant does not meet the requirements laid down in statute, regulations or the rules of the central securities depository. The central securities depository shall give the applicant written reasons for the refusal.
+The Ministry may in regulations lay down further rules on account operators and their duties, including restricting or extending the range of undertakings that may be given authorisation to be account operators under the first paragraph.
+@@ 31 § 6-3
+# Duties of account operators, etc.
+The account operator is responsible for ensuring that the securities accounts and the financial instruments for which it is account operator at all times meet the requirements that follow from statute, regulations and the rules of the central securities depository. The rules in §§ 5-1 to 5-4 on registration of rights to financial instruments, and so forth, apply correspondingly to account operators that receive requests for registration.
+The account operators shall comply with the following provisions of the Central Securities Depositories Regulation for the accounts and the financial instruments for which they are account operator:
+1. Article 36 on the integrity of securities issues, and so forth
+2. Article 37 no. 3 on the prohibition against creating financial instruments, and so forth
+3. Article 38 no. 5 on the duty to offer different types of account
+4. Article 38 no. 6 on the duty to inform about the levels of protection and the costs of different types of account and to offer these on reasonable commercial terms.
+The account operators shall retain documentation of the basis for registrations in the register for a minimum of ten years.
+The account operators shall have clear and accessible arrangements for handling complaints in connection with their activities as account operator. The account operators shall be able to document the complaints and how they have been handled.
+@@ 32 § 6-4
+# Right of account operators to outsource tasks
+Outsourcing of tasks as account operator is not permitted unless it follows from the rules of the central securities depository, cf. § 2-2.
+If the central securities depository has in its rules given the account operators the right to outsource tasks, the provisions on outsourcing in the Central Securities Depositories Regulation Article 30 no. 1 to no. 3 apply correspondingly.
+The account operators shall in the outsourcing agreement ensure that the outsourcing does not impede the central securities depository's ability to exercise control under § 6-5.
+@@ 33 § 6-5
+# The central securities depository's control of the account operators, etc.
+The central securities depository shall exercise satisfactory control to ensure that the activities of the account operators are carried out in accordance with statutes, regulations and the rules of the central securities depository.
+The central securities depository shall without undue delay inform the Financial Supervisory Authority if an account operator materially or repeatedly contravenes provisions in statute, provisions laid down pursuant to statute or the rules of the central securities depository.
+The account operators shall give the central securities depository the information that the central securities depository needs in order to fulfil its duties laid down in statute, regulations and the rules of the central securities depository.
+@@ 34 § 6-6
+# Withdrawal of authorisation to be an account operator
+The central securities depository may withdraw an account operator's authorisation under § 6-2 in whole or in part if the account operator:
+1. no longer meets the requirements for being an account operator that are laid down in statute, regulations, the rules of the central securities depository or the authorisation
+2. does not make use of the authorisation within 12 months from when it was given, expressly renounces the authorisation or has not carried on activities as account operator for the last six months
+3. has obtained authorisation to be an account operator by means of incorrect or incomplete information of material significance
+4. has materially or repeatedly contravened statute, regulations or the rules of the central securities depository
+5. has been the subject of a decision on dissolution or winding up, is unable to meet its obligations as they fall due, is undergoing debt negotiations, compulsory composition or bankruptcy proceedings or a decision has been made on crisis management of the undertaking
+6. does not give the central securities depository the information it needs in order to perform its tasks under statute or regulations
+7. does not comply with the duty to provide information to, or orders for rectification from, the Financial Supervisory Authority.
+Decisions on withdrawal under the first paragraph shall be dealt with under the rules on the handling of complaints laid down pursuant to the Central Securities Depositories Regulation Article 32 no. 2.
+@@ 35 § 6-7
+# Discontinuation of the account operator arrangement
+If a central securities depository decides to discontinue the account operator arrangement in whole or in part, it shall send written notice to the Financial Supervisory Authority and the account operators affected no later than twelve months before the change enters into force.
+The Financial Supervisory Authority may, within six months from receipt of notice under the first paragraph, set conditions for the carrying out of the discontinuation.
+@@ 36 § 7-1
+# Legal protection and other legal effects of registration on a securities account
+Registration of a right on a securities account in a central securities depository, under § 4-1, gives legal protection and other legal effects as provided in this chapter.
+The central securities depository shall lay down rules on when a right shall be regarded as registered. The rules shall be approved by the Ministry.
+@@ 37 § 7-2
+# Legal effects of registration for financial instruments that have been entered through a link to another central securities depository, etc.
+If a central securities depository enters financial instruments that have already been entered in another central securities depository or in another register, rights to the financial instruments have legal effects under §§ 7-3 and 7-4 when they are registered on a securities account in the first-mentioned central securities depository.
+@@ 38 § 7-3
+# Conflicting rights
+A registered right takes precedence over a right that is not registered or that is registered at a later time.
+An older right takes precedence, irrespective of the first paragraph, over a more recent right if the more recent right was acquired by agreement and the acquirer of the more recent right at the time of registration knew or ought to have known of the older right.
+An older right takes precedence, irrespective of the first paragraph, over a more recent right if the more recent right was acquired by inheritance.
+@@ 39 § 7-4
+# Defects in the transferor's right
+When a right acquired by agreement has been registered under § 7-1, it may not be invoked against the acquirer that the transferor's right was not in accordance with the content of the register. This does not apply if the acquirer was or ought to have been aware of the transferor's lack of right when the right was registered. The first sentence does not apply to conflicts between conflicting rights as mentioned in § 7-3.
+@@ 40 § 7-5
+# The issuer's objections
+When a right acquired by agreement has been registered under § 7-1, the issuer of debt instruments may not invoke against the acquirer objections as mentioned in the Debt Instruments Act § 15. The objection may nevertheless be invoked if the acquirer was or ought to have been aware of it when the right was registered. The Debt Instruments Act § 18 applies correspondingly.
+The issuer may in all cases invoke objections as mentioned in the Debt Instruments Act §§ 16 and 17.
+@@ 41 § 7-6
+# Payment in discharge
+Payment from a debtor to the person who according to the register is entitled to receive payment at the due date in accordance with the content of the register discharges the debtor, even if the recipient did not have the right to accept payment. This does not apply if the debtor was or ought to have been aware of the payee's lack of right when the payment took place.
+@@ 42 § 7-7
+# Legal effects of registration on a nominee account in a central securities depository
+Dispositions over financial instruments that are registered on a nominee account have legal effects under §§ 7-3 and 7-4 when the nominee receives notice of the disposition. Legal effects nevertheless arise only when the nominee meets the requirements in § 4-3.
+Nominees as mentioned in the first paragraph shall lay down rules on when the nominee shall be deemed to have received notice of the creation of a right under the first paragraph. The rules shall be approved by the Financial Supervisory Authority.
+@@ 43 § 7-8
+# Regulations on financial instruments issued under the legislation of another state, etc.
+The Ministry may in regulations lay down that the rules in this chapter shall wholly or partly not apply to financial instruments issued under the legislation of another state if they are subject to legal effects under the legislation of the state where they were issued that are not compatible with the provisions of this chapter.
+The Ministry may in regulations lay down that legal effects as mentioned in § 7-2 shall not arise for financial instruments that have already been entered in another central securities depository or in another register and that are subject to legal effects that are not compatible with § 7-2.
+@@ 44 § 8-1
+# Duty of confidentiality
+Elected officers, employees and the auditor of a central securities depository have a duty to prevent anyone from gaining access to or knowledge of what they in their work come to know about anyone's business or personal affairs, unless otherwise provided by this or another Act. The same applies to account operators and others who carry out work or assignments on behalf of a central securities depository or an account operator.
+The duty of confidentiality also applies after the person concerned has ended the service, assignment or office.
+@@ 45 § 8-2
+# Duty of confidentiality concerning whistleblowing
+Elected officers and employees of central securities depositories and of credit institutions designated under the Central Securities Depositories Regulation Article 54 have a duty of confidentiality towards unauthorised persons regarding the name of and other identifying information about persons who have given reports, tip-offs or similar information about contraventions of the Act and associated regulations, unless use of the information is necessary as part of further investigations of the contravention or subsequent administrative proceedings or court proceedings. The rules in the first sentence also apply to the name of and other identifying information about natural persons who are allegedly responsible for the contravention.
+The rules in the first paragraph apply correspondingly to account operators and others who carry out work or assignments on behalf of a central securities depository or an account operator.
+@@ 46 § 8-3
+# Right of access
+Notwithstanding the duty of confidentiality under § 8-1, the following applies to the right to obtain information from a central securities depository:
+1. An account holder has the right to obtain all information that is registered on the securities account.
+2. A chargee or the holder of another limited right registered on a securities account has the right to obtain all information registered on the account that may be of significance for the right.
+3. The district court and the enforcement officer have the right to be informed of which registered financial instruments belong to a defendant, a debtor or a person who has been deprived of legal capacity, and whether there are other limited rights in these. The keeper of the Register of Bankruptcies, the court, the trustee in bankruptcy and the chair of a debt settlement committee appointed by the court have the right to obtain all information that is registered about a bankruptcy debtor or a debtor who is undergoing debt negotiations, or about a deceased person in the administration of an insolvent estate, including all information about financial instruments that have been entered in the central securities depository. The same applies to the chair of the administration board for financial institutions appointed by the Ministry of Finance or the Financial Supervisory Authority.
+4. Anyone has the right to obtain information that is registered about a financial instrument, unless otherwise provided by statute or regulations.
+5. If anyone pursuant to statute is entitled to information and the information is found in the register of a central securities depository, that person has the right to obtain this information from the central securities depository.
+If anyone pursuant to company legislation or corresponding legislation in another EEA state is entitled to obtain information about owners of and other right holders to financial instruments issued under the legislation of the EEA state concerned, and the information is found in a central securities depository, that person has the right to obtain this information from the central securities depository. For shares and other financial instruments that can be equated with shares and that are issued under the legislation of a state outside the EEA, the issuer has the right to obtain information about who owns the shares, if the issuer is entitled to obtain the information under the company legislation or corresponding legislation of the issuer's country.
+The Ministry may in regulations lay down further rules on the right of access, including extending the right of access under this provision and laying down rules on the right of a central securities depository to give information to another central securities depository to which it has established a link under the Central Securities Depositories Regulation Article 48.
+@@ 47 § 8-4
+# Information for use in research
+The Financial Supervisory Authority may decide that a central securities depository may give information for use in research notwithstanding the duty of confidentiality under § 8-1 when it is found reasonable and does not entail disproportionate inconvenience for other interests.
+Conditions may be attached to decisions as mentioned in the first paragraph concerning, among other things, who shall be responsible for the information and who shall have access to it, the storage and return of material lent, the deletion of copies, whether the researchers shall be allowed to contact or obtain further information about the persons about whom information has been given, and the use of the information otherwise.
+A petition for exemption from the duty of confidentiality pursuant to the first paragraph shall be sent to the central securities depository, which shall give a recommendation in the matter to the Financial Supervisory Authority.
+The Ministry may issue regulations to supplement and implement the provisions of this section.
+@@ 48 § 8-5
+# Researchers' duty of confidentiality
+Anyone who performs service or work in connection with research for which a central securities depository pursuant to § 8-4 first paragraph has given information subject to a duty of confidentiality has a duty to prevent others from gaining access to or knowledge of this information.
+The information may be used only for research and in accordance with the stated purpose and any conditions laid down under § 8-4 second paragraph.
+The duty of confidentiality does not prevent:
+1. the information from being made known to those to whom the information directly relates, or to others to the extent that those who are entitled to confidentiality consent
+2. the information from being used when the need for protection must be regarded as safeguarded by its being given in statistical form, or by identifying characteristics being omitted in another way.
+Before handing over the information, the central securities depository shall make the recipients of the information aware of the duty of confidentiality and the penal provisions in the Penal Code §§ 209 and 210. The central securities depository may require a written declaration that the recipients of the information are aware of the rules and will comply with the duty of confidentiality.
+The Ministry may issue regulations to supplement and implement the provisions of this section.
+@@ 49 § 8-6
+# Access to information in central securities depositories
+The police shall have electronic access to information in central securities depositories. Searches in registers shall be made only on the basis of the police's need for information in connection with the prevention and combating of crime.
+The Financial Supervisory Authority shall have electronic access to information in central securities depositories. Searches in registers shall be made only on the basis of the Financial Supervisory Authority's need for information in connection with supervisory tasks.
+Norges Bank shall have electronic access to information in central securities depositories. Searches in registers shall be made only on the basis of Norges Bank's need for information in connection with tasks under the Central Bank Act or to support the supervision of solvency and financial stability.
+On application from a regulated market, multilateral trading facility or organised trading facility with its head office in an EEA state, the Financial Supervisory Authority may in special cases order a central securities depository to give the applicant electronic access to all or parts of the registered information if this is necessary for effective market surveillance. The central securities depository may require the marketplace to cover the costs of establishing and maintaining such electronic access.
+@@ 50 § 8-7
+# Fees
+The central securities depository may charge a fee for providing information to account holders, right holders and others, including when providing notifications of changes and statements of holdings. This nevertheless does not apply to information to which public authorities are entitled pursuant to statute or regulations.
+The Ministry may in regulations lay down rules on the central securities depository's fees for providing information as mentioned in the first paragraph.
+@@ 51 § 9-1
+# Liability of central securities depositories for compensation
+The central securities depository is liable for direct financial loss that anyone suffers as a consequence of errors that have arisen in connection with the registration activities. The first sentence also applies to errors in the securities register that have arisen as a consequence of settlement services.
+The first paragraph does not apply if the central securities depository proves that the error is due to circumstances beyond the control of the central securities depository which it could not reasonably be expected to avoid or overcome the consequences of. Nor does the first paragraph apply to financial loss that anyone suffers in the capacity of settlement participant or account operator for the central securities depository.
+Liability for compensation as mentioned in the first paragraph covers only direct loss, and such liability is in all cases limited to NOK 500 million for the same error.
+For financial loss other than that mentioned in the first to third paragraphs, the central securities depository is liable if the loss is due to negligence on its part or on the part of anyone for whom the central securities depository is answerable.
+Claims for compensation shall be dealt with under the central securities depository's rules on the handling of complaints laid down pursuant to the Central Securities Depositories Regulation Article 32 no. 2.
+@@ 52 § 9-2
+# Liability of account operators for compensation and joint and several liability of the central securities depository
+If an error under § 9-1 can be attributed to an account operator, the account operator is liable. The provisions in § 9-1 first to fourth paragraphs apply correspondingly to account operators.
+The injured party may in all cases direct the claim against the central securities depository. For loss that can be attributed to an account operator, the central securities depository is jointly and severally liable with the account operator for NOK 50 million per error. Beyond this, the central securities depository is not liable for loss that can be attributed to an account operator.
+Claims for compensation made against an account operator are dealt with under the rules on complaints as mentioned in § 6-3 third paragraph.
+@@ 53 § 9-3
+# Contribution by the injured party
+If the injured party has himself or herself intentionally or negligently caused or contributed to the damage, the compensation may be reduced or lapse.
+@@ 54 § 10-1
+# Decision on dissolution and winding up
+A decision to dissolve or wind up the activities of a central securities depository is made by the general meeting by the majority required for amendment of the articles of association, unless otherwise provided by statute. The decision shall be sent to the Financial Supervisory Authority, which within 30 working days after receipt may ask for further information about the grounds for and the effects of the decision.
+Decisions under the first paragraph shall be approved by the Ministry, which may set conditions for the approval. If the Ministry has not decided otherwise within three months after the Financial Supervisory Authority received the decision and any further information, the decision shall be regarded as approved.
+Approved decisions under the first and second paragraphs shall be published in the Brønnøysund Register Centre's electronic publication for announcements and at least two national newspapers.
+@@ 55 § 10-2
+# Notice to the Financial Supervisory Authority
+The board and the general manager each have a duty to notify the Financial Supervisory Authority if there is reason to fear that the central securities depository will in the near future not be able to:
+1. meet requirements laid down in or pursuant to this Act
+2. perform its core functions
+3. meet its obligations as they fall due, or
+4. maintain its activities, because of a serious loss of confidence, losses that may materially weaken or threaten its solvency, or other circumstances that have arisen.
+If the central securities depository's auditor becomes aware of circumstances mentioned in the first paragraph, the auditor shall give such notice to the Financial Supervisory Authority as mentioned in the first paragraph, unless he or she has received confirmation from the Financial Supervisory Authority that such notice has already been given.
+The notice shall contain all relevant information about the central securities depository's financial and market situation and give an account of the causes of the difficulties.
+@@ 56 § 10-3
+# Prohibition against bankruptcy
+Debt negotiations or bankruptcy proceedings under the Bankruptcy Act may not be opened in central securities depositories with authorisation under this Act.
+@@ 57 § 10-4
+# Crisis management
+For central securities depositories with authorisation to provide ancillary banking services under the Central Securities Depositories Regulation Article 54 no. 2, the rules in the Financial Institutions Act chapter 20 with associated regulations apply.
+The Ministry may in regulations lay down that the rules in the Financial Institutions Act chapter 20 with associated regulations shall wholly or partly apply also to other central securities depositories. The Ministry may in addition lay down rules in regulations that depart from or supplement the rules mentioned in the first sentence.
+@@ 58 § 11-1
+# Competent authority and supervision
+The Financial Supervisory Authority is the competent authority under the Central Securities Depositories Regulation Article 11.
+Unless otherwise specifically provided, the Financial Supervisory Authority supervises compliance with the provisions of this Act.
+@@ 59 § 11-2
+# Duty of confidentiality concerning whistleblowing and sanctions, etc.
+Anyone who performs work or service for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons regarding information concerning measures and sanctions relating to contravention of rules in this Act or regulations pursuant to the Act, for as long as publication of the information may harm the stability of the financial markets or an ongoing investigation or cause the parties affected disproportionately great harm. The Public Administration Act § 13 a applies correspondingly as far as appropriate. The Public Administration Act § 13 first and second paragraphs and § 13 b do not apply to information as mentioned in the first sentence.
+Anyone who performs work or service for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons regarding information as mentioned in § 8-2 first paragraph on whistleblowing, unless use of the information is necessary as part of further investigations of the contravention, subsequent administrative proceedings or court proceedings. The duty of confidentiality under the first sentence also applies towards the parties to the case and their representatives. The Public Administration Act § 13 first and second paragraphs, § 13 a and § 13 b do not apply to information as mentioned in the first sentence.
+@@ 60 § 11-3
+# Duty to provide information to the Financial Supervisory Authority
+Central securities depositories and undertakings in the same group have a duty to give the information that the Financial Supervisory Authority requires about matters concerning the undertaking's activities, and to present and hand over to the Financial Supervisory Authority documentation concerning the activities. The first sentence applies correspondingly to account operators and others who carry out work or assignments on behalf of a central securities depository or an account operator.
+@@ 61 § 11-4
+# Duty to give notice of disposal of a material part of the activities, merger and demerger, etc.
+A central securities depository shall send written notice to the Financial Supervisory Authority of a decision to dispose of a material part of the central securities depository's activities as mentioned in Section A of the Annex to the Central Securities Depositories Regulation and in the event of merger and demerger. The change may be implemented at the earliest three months after the Financial Supervisory Authority has received notice as mentioned in the first sentence.
+A central securities depository shall send written notice to the Financial Supervisory Authority of a decision to establish a subsidiary abroad or a branch in a country outside the EEA before the establishment is carried out.
+@@ 62 § 11-5
+# Order for rectification
+The Financial Supervisory Authority may give a central securities depository an order for rectification if the undertaking acts contrary to statute, provisions issued pursuant to statute, conditions for the authorisation or internal guidelines laid down under provisions in statute or regulations, its own rules or its own terms of business. The same applies to a person who acts on behalf of a central securities depository.
+The Financial Supervisory Authority may give an account operator an order for rectification if the undertaking acts contrary to statute, regulations or the rules of the central securities depository. The same applies to a person who acts on behalf of an account operator.
+The Financial Supervisory Authority may give a nominee or other intermediary an order for rectification if it acts contrary to statute, provisions issued pursuant to statute or conditions for authorisation.
+The Financial Supervisory Authority may give a central securities depository that does not have Norway as its home state an order for rectification in the cases that follow from the Central Securities Depositories Regulation Article 24 no. 5 second subparagraph.
+@@ 63 § 11-6
+# Order that voting rights attached to shares may not be exercised
+If a shareholder who directly or indirectly may exercise influence over the management of a central securities depository under the Central Securities Depositories Regulation Article 27 no. 6 does not meet the requirement of being suitable under the said provision or has not notified the central securities depository or the Financial Supervisory Authority under the Central Securities Depositories Regulation Article 27 no. 7, the Financial Supervisory Authority may order that the voting rights attached to the shares may not be exercised.
+@@ 64 § 11-7
+# Measures in the event of breach of nominees' duties
+If anyone manages a nominee account without meeting the requirements in § 4-3, the Financial Supervisory Authority may require the account to be blocked. Upon blocking, the nominee loses the right to dispose of the financial instruments that are registered on the account, including the right to receive payments connected with the financial instruments with discharging effect for the payer. The blocking does not prevent the carrying out of transactions that have been approved by the Financial Supervisory Authority.
+The first paragraph applies correspondingly if a nominee does not fulfil its duty to provide information under § 4-4 fourth paragraph.
+The Ministry may in regulations lay down further rules on the forced sale of financial instruments registered on nominee accounts in cases where the account is managed by someone who does not meet the requirements in § 4-3, or where the nominee does not fulfil its duty under § 4-4 fourth paragraph.
+@@ 65 § 11-8
+# Prohibition against holding a management function
+If a board member, a general manager or an actual manager of a central securities depository or of a credit institution designated under the Central Securities Depositories Regulation Article 54 has contravened a provision as mentioned in the Central Securities Depositories Regulation Article 63 no. 1 and the contravention means that the person concerned is regarded as unsuitable to hold a management function in the undertaking, the Financial Supervisory Authority may prohibit the person concerned from holding such management functions. The same applies to other natural persons who can be held responsible for the contravention.
+@@ 66 § 11-9
+# Administrative fine
+In the event of contravention of a provision as mentioned in the Central Securities Depositories Regulation Article 63 no. 1, the Financial Supervisory Authority may impose an administrative fine. The same applies in the event of contravention of the duty to notify the central securities depository or the competent authorities of the acquisition or disposal of shares under the Central Securities Depositories Regulation Article 27 no. 7 second subparagraph. The Financial Supervisory Authority may also impose an administrative fine in the event of contravention of § 2-1, § 3-2 first paragraph, § 3-3 second paragraph, § 4-1, § 4-2, § 4-3 first and second paragraphs, § 4-4 first to fifth paragraphs, § 4-5, chapter 5, chapter 6, § 10-1 first paragraph, § 10-2 or §§ 11-3 to 11-5 or regulations issued pursuant to these provisions.
+When an administrative fine may be imposed on an undertaking under the first paragraph, an administrative fine may in addition be imposed on board members, the general manager or an actual manager of the undertaking if the person concerned has shown intent or gross negligence.
+Undertakings may be subject to an administrative fine of up to NOK 167 million or up to 10 per cent of the total annual turnover according to the most recently approved annual accounts. For a parent company or a subsidiary of a parent company that is required to prepare consolidated accounts under Directive 2013/34/EU, the total turnover shall be the total annual turnover or corresponding income under the relevant accounting directives according to the most recently available consolidated annual accounts approved by the board of the parent company. The administrative fine may be set at up to twice the profit gained as a consequence of the contravention if the administrative fine by this calculation is higher than the amount determined under the first and second sentences.
+Natural persons may be subject to an administrative fine of up to NOK 42 million or up to twice the profit gained as a consequence of the contravention if the administrative fine by this calculation is higher.
+In the event of late payment of an administrative fine, interest accrues under the Late Payment Interest Act.
+The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The time limit is interrupted by the Financial Supervisory Authority giving advance notice of or making a decision on an administrative fine.
+The Ministry may in regulations lay down further rules on the determination of the amount of administrative fines.
+@@ 67 § 11-10
+# Factors for assessing prohibition against holding a management function and decision on an administrative fine
+In the assessment of whether a prohibition against holding a management function shall be imposed under § 11-8 or an administrative fine shall be imposed under § 11-9, account may be taken of, among other things:
+1. the gravity and duration of the contravention
+2. the degree of fault on the part of the contravener
+3. the contravener's financial capacity, as shown by, for example, an undertaking's total turnover or a responsible natural person's annual income
+4. advantages gained or losses avoided as a consequence of the contravention
+5. losses of third parties
+6. the degree of cooperation with the authorities
+7. previous contraventions committed by the person who is responsible for the contravention.
+The same factors may be taken into account in determining the amount of an administrative fine.
+@@ 68 § 11-11
+# Penalties
+Any person who grossly or repeatedly, intentionally or negligently contravenes the provisions as mentioned in § 11-9 first paragraph is punishable by fines or imprisonment for up to 1 year.
+Elected officers, employees and the auditor of undertakings that operate a central securities depository who intentionally or negligently contravene the provisions in § 10-2 are punishable by fines and in particularly aggravating circumstances by imprisonment for up to three months.
+@@ 69 § 12-1
+# Commencement and transitional provisions
+The Act applies from the time decided by the King. The various provisions of the Act may be brought into force at different times.
+When the Act enters into force, the Act of 5 July 2002 no. 64 on the registration of financial instruments is repealed. The various provisions of the Act may be repealed at different times.
+The Ministry may issue transitional provisions.

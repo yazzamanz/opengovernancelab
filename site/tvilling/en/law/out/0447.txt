@@ -1,0 +1,342 @@
+@@ 0 heading
+Chapter 10 Enforcement, supervision and administrative sanctions
+@@ 1 heading
+Chapter 11 Final provisions
+@@ 2 heading
+Chapter 2 Rights of rightholders
+@@ 3 heading
+Chapter 3 Membership and right of participation
+@@ 4 heading
+Chapter 4 Governance and internal control
+@@ 5 heading
+Chapter 5 Management of remuneration funds
+@@ 6 heading
+Chapter 6 Management on behalf of other collective management organisations
+@@ 7 heading
+Chapter 7 The organisation's relations with users
+@@ 8 heading
+Chapter 8 Reporting and access
+@@ 9 heading
+Chapter 9 Cross-border licensing of online rights in musical works
+@@ 10 § 1
+# Purpose of the Act
+The purpose of the Act is to ensure that collective management of copyright and related rights is handled in a responsible, efficient and transparent manner in relation to both rightholders and users. The Act shall also ensure the freedom of choice of rightholders in the collective management of rights.
+@@ 11 § 2
+# Scope of the Act
+The Act applies to collective rights management and to collective management organisations.
+The Act applies to organisations and entities that a collective management organisation wholly or partly owns or controls, when the organisation or entity carries on activities that would have been covered by the Act if they had been carried on by a collective management organisation.
+The provisions of chapter 9 apply only to collective management organisations that offer cross-border licences for online rights in musical works.
+The provisions of §§ 26, 32 and 34, 35 letters a, b, c, e, f and g and 49 to 52 also apply to independent management entities.
+The provisions of chapter 5, §§ 25 third paragraph, 32 and 49 to 52 apply to the member organisations of a collective management organisation if the collective management organisation has decided that the member organisations shall distribute and pay out rights revenue. The member organisations shall in that connection ensure that the rightholders are given the opportunity to take part in decisions on the distribution and use of rights revenue.
+The provisions of §§ 36 and 49 to 52 apply to the member organisations of a collective management organisation if the collective management organisation has decided that the member organisations shall prepare a transparency report.
+The Act also applies to Svalbard and Jan Mayen.
+@@ 12 § 3
+# Definitions
+In this Act the following terms mean:
+a. collective management organisation: any organisation which by law or by assignment, licence or other agreement is authorised to manage copyright or related rights on behalf of more than one rightholder for the collective benefit of those rightholders, and which has this as its sole or main purpose, and which is owned or controlled by its members, or which is organised on a not-for-profit basis.
+b. independent management entity: any organisation which by law or by assignment, licence or other agreement is authorised to manage copyright or related rights on behalf of more than one rightholder for the collective benefit of those rightholders, and has this as its sole or main purpose, and which is neither owned nor controlled, directly or indirectly, wholly or partly, by the rightholders, and which is organised on a for-profit basis.
+c. rightholder: any person or entity, with the exception of collective management organisations, that is the holder of copyright or related rights, or that under an agreement on the use of rights or by law is entitled to a share of the income from such rights.
+d. member: a rightholder or an organisation representing a rightholder, including collective management organisations and associations of rightholders, that fulfils the requirements for membership of a collective management organisation and that is a member of it.
+e. articles of association: the articles of association, the rules or the documents on the establishment of a collective management organisation.
+f. the annual general meeting: the body of a collective management organisation in which the members take part and exercise their right to vote, irrespective of the legal form of the organisation.
+g. rights revenue: remuneration collected by a collective management organisation on behalf of the rightholders, irrespective of whether the income results from an exclusive right, a right to remuneration or a right to compensation.
+h. administrative costs: the amounts that a collective management organisation charges, deducts from or offsets against rights revenue or other income from the investment of rights revenue, in order to cover the costs of managing copyright or related rights.
+i. representation agreement: any agreement between collective management organisations by which one collective management organisation authorises another collective management organisation to manage rights that it represents, including agreements made pursuant to §§ 44 to 46.
+j. user: any person or entity that carries out acts requiring the consent of the rightholders, remuneration to the rightholders or payment of compensation to the rightholders, and that is not acting in the capacity of a consumer.
+k. repertoire: works under the Copyright Act § 2 and related rights under the Copyright Act chapter 2, to which a collective management organisation manages the rights.
+l. cross-border licence: permissions for use that cover more than one EEA State.
+m. online rights in musical works: rights under the Copyright Act § 3 that are required in order to be able to offer an online service.
+@@ 13 § 4
+# Prohibition against imposing unnecessary obligations on rightholders
+Collective management organisations shall act in the best interests of the rightholders they represent. The organisations shall not impose on the rightholders obligations that are not necessary for the protection of their rights or interests or for the efficient management of their rights.
+@@ 14 § 5
+# The rightholder's right to choose a collective management organisation
+A rightholder may, at the rightholder's own choice, authorise a collective management organisation to manage the rightholder's rights, categories of rights or types of works or other protected subject matter. The authorisation shall be express and specified.
+Unless the collective management organisation has objective grounds for refusing to undertake the management, it is obliged to manage the rights, categories of rights or types of works or other protected subject matter, provided that such management falls within the organisation's field of activity.
+@@ 15 § 6
+# The rightholder's right to grant permission for use personally
+Even if a management agreement has been entered into under § 5, the rightholder has the right to grant permission for non-commercial use of rights, categories of rights or types of works and other protected subject matter.
+Collective management organisations may in the management agreement require that the rightholder must inform the organisation of non-commercial permissions under the first paragraph.
+@@ 16 § 7
+# The rightholder's right to terminate a management agreement
+A rightholder may terminate an agreement on the management of rights. The termination may cover rights, a category of rights or types of works or other protected subject matter in geographical areas of the rightholder's own choice. The rightholder shall notify the collective management organisation within a reasonable time, and no later than six months before the agreement is to cease to apply. The organisation may decide that the termination shall not take effect until the end of the financial year.
+A collective management organisation may not restrict the right under the first paragraph by requiring as a condition that the management of the rights covered by the termination shall be transferred to another management organisation. This nevertheless does not apply where collective management of rights is mandatory.
+@@ 17 § 8
+# Information on rights and terms
+Before a management agreement is entered into, the collective management organisation shall give the rightholder information on the rights under §§ 4 to 7 and on terms connected with the right to grant permission for use personally under § 6.
+@@ 18 § 9
+# Relationship to the Copyright Act
+The provisions of §§ 5 to 8 do not affect the application of the provisions of the Copyright Act on extended collective licences and on mandatory collective management of rights.
+@@ 19 § 10
+# Rules for membership of collective management organisations
+A collective management organisation shall accept rightholders and organisations representing rightholders as members if they fulfil the requirements for membership, which shall be based on objective, transparent and non-discriminatory criteria. The requirements for membership shall be set out in the collective management organisation's articles of association or membership terms and shall be made publicly available. Reasons shall be given for the rejection of an application for membership.
+The articles of association of a collective management organisation shall ensure that the members are able to take part in decision-making processes in the organisation. If a collective management organisation has different categories of members, these shall be represented in a fair and balanced manner in the decision-making process.
+A collective management organisation shall give its members the opportunity to communicate electronically with the organisation and to exercise their membership rights electronically.
+A collective management organisation shall keep registers of its members and keep the registers up to date.
+@@ 20 § 11
+# Rights of rightholders who are not members of the collective management organisation
+The provisions of § 10 third paragraph, § 34, § 45 first paragraph and § 48 apply to collective management organisations and rightholders who are not members of the organisation but who have a connection with the organisation by law or by assignment, licence or other agreement.
+@@ 21 § 12
+# Annual general meeting
+Collective management organisations shall at least once a year convene and hold an annual general meeting for the members.
+The annual general meeting shall approve amendments to the organisation's articles of association and to the terms of membership if these are not regulated in the articles of association.
+The annual general meeting shall elect or remove board members, assess their general performance and approve their salary, remuneration or other benefits. In a collective management organisation with a board and a supervisory body, the annual general meeting may delegate these tasks to the supervisory body.
+In accordance with the provisions of this chapter, the annual general meeting shall as a minimum make decisions on the following:
+a. general principles for the distribution of remuneration to rightholders
+b. general principles for the use of amounts that cannot be distributed
+c. the general investment strategy for income from rights and any income from the investment of this income
+d. general principles for deductions from income from rights and any income from the investment of this income, including deductions for the use of funds for collective distribution
+e. the use of amounts that cannot be distributed
+f. the risk management strategy
+g. approval of the purchase, sale or mortgaging of real property
+h. approval of mergers and alliances, the establishment of subsidiaries and the purchase of other entities or of shares or rights in other entities
+i. approval of borrowing, lending or loan guarantees
+j. election of an auditor
+k. approval of an annual transparency report.
+The annual general meeting may, by a decision or by provisions in the articles of association, delegate the tasks in the fourth paragraph letters f to i to the body that under § 14 is to exercise the internal control function.
+@@ 22 § 13
+# Members' right to vote
+All members of the collective management organisation shall have the right to take part in and vote at the annual general meeting. A collective management organisation may nevertheless lay down restrictions on the members' right to take part and exercise the right to vote on the basis of one or both of the following criteria, provided that these are laid down and applied in a fair and proportionate manner:
+a. the duration of the membership
+b. the size of the amounts received by or accruing to a member.
+The criteria laid down under the first paragraph letters a and b shall be set out in the collective management organisation's articles of association or membership terms and shall be published in accordance with §§ 33 and 35.
+All members of a collective management organisation may appoint another person or entity as a proxy who may take part and vote at the annual general meeting on their behalf, provided that such appointment does not entail conflicts of interest.
+A collective management organisation may in the articles of association or the membership terms lay down restrictions on the appointment of a proxy and on the exercise of the right to vote of the members they represent. The restrictions must not interfere with the members' opportunity to take part in the decision-making process of a collective management organisation in an appropriate and effective manner.
+Each proxy authorisation is valid for one single annual general meeting only.
+A collective management organisation may in the articles of association decide that the right to vote shall be exercised by an assembly of delegates elected by the members of the collective management organisation at least every four years. This presupposes that the members of the collective management organisation can take part in the decision-making process in an appropriate and effective manner, and that the various categories of members are represented in a fair and balanced manner in the assembly of delegates.
+A collective management organisation whose members consist of organisations representing rightholders may decide that all or some of the tasks of the annual general meeting shall be exercised by an assembly of those rightholders.
+@@ 23 § 14
+# Internal control function
+A collective management organisation shall have a control function that continuously monitors the activities of the organisation's day-to-day management. In organisations where the board is appointed by the annual general meeting, cf. § 12 third paragraph, the board may perform the control function.
+If a collective management organisation has different categories of members, the various categories of members shall be represented in a fair and balanced manner in the body that exercises the control function.
+Persons who exercise the control function shall each year present an individual declaration on conflicts of interest containing the information set out in § 15 third paragraph.
+The body that exercises the control function shall meet regularly. It shall carry out the tasks delegated by the annual general meeting and monitor the activity and the performance of the tasks carried out by the persons mentioned in § 15.
+The body that exercises the control function shall report to the annual general meeting at least once a year.
+@@ 24 § 15
+# Duties of the day-to-day management of collective management organisations
+A collective management organisation shall take all necessary precautions to ensure that the persons who manage the enterprise do so in a sound and appropriate manner through good management of rights, good accounting practice and good control procedures.
+Collective management organisations shall have procedures for avoiding conflicts of interest. If such conflicts cannot be avoided, the collective management organisation shall have procedures for identifying, managing, monitoring and disclosing existing or potential conflicts of interest in order to prevent the conflicts from harming the collective interests of the rightholders the organisation represents.
+The procedures mentioned in the second paragraph shall include an individual annual declaration to the annual general meeting from each of the persons covered by the first paragraph. The declaration shall contain information on:
+a. all interests in the collective management organisation
+b. all remuneration received from the collective management organisation in the preceding financial year, including salary, pension benefits and benefits in kind
+c. all rights revenue received from the collective management organisation in the preceding financial year
+d. existing or potential conflicts between personal interests and the interests of the collective management organisation or between obligations towards the collective management organisation and any obligations towards other persons or entities.
+@@ 25 § 16
+# General requirements
+A collective management organisation shall exercise due care in the collection of rights revenue and the management of remuneration funds. Remuneration funds means rights revenue and income from the investment of rights revenue.
+@@ 26 § 17
+# Separation of remuneration funds in the accounts
+A collective management organisation shall in its accounts keep remuneration funds separate from other income and assets.
+If the remuneration funds accruing to the rightholders cannot be distributed within the time limit in § 21 second paragraph, these amounts shall be entered separately in the accounts.
+@@ 27 § 18
+# Use of remuneration funds
+All remuneration funds shall be distributed to rightholders, with the exception of administrative costs under § 20 second paragraph and funds that it has been decided to use in another way, cf. § 12 fourth paragraph.
+@@ 28 § 19
+# Investment of remuneration funds
+A collective management organisation that invests remuneration funds shall place the funds in a manner that promotes the interests of the rightholders and in accordance with the investment strategy adopted under § 12 fourth paragraph letter c.
+In the event of potential conflicts of interest, the collective management organisation shall ensure that the sole purpose of the investments is to safeguard the interests of the rightholders. Regard for security, liquidity and return shall be safeguarded when remuneration funds are invested, and the investments shall be diversified so that disproportionate dependence and concentration in the portfolio are avoided.
+@@ 29 § 20
+# Deductions
+A collective management organisation shall give a rightholder information on administrative costs and other deductions from remuneration funds before the rightholder authorises the organisation to manage rights.
+Administrative costs shall not exceed the justified and documented costs that the organisation incurs in the rights management.
+Deductions shall be in reasonable proportion to the organisation's services to the rightholders and shall be calculated according to objective criteria.
+If a collective management organisation offers social, cultural or educational services financed by deductions as mentioned in the first paragraph, the services shall be offered to the rightholders on reasonable terms.
+@@ 30 § 21
+# Distribution and payment
+A collective management organisation shall distribute remuneration funds to rightholders in a satisfactory and accurate manner and in accordance with the general distribution principles, cf. § 12 fourth paragraph letter a.
+Remuneration funds shall be distributed and paid out without undue delay, and no later than nine months after the end of the financial year in which the remuneration funds in question were collected, unless there are objective grounds why the time limit cannot be met.
+If the rightholder has not been found within three years after the end of the financial year in which the income was collected, the remuneration funds may be used in accordance with a decision under § 12 fourth paragraph letter b.
+@@ 31 § 22
+# Measures to find rightholders
+A collective management organisation shall implement necessary measures to identify and locate rightholders who are entitled to remuneration funds.
+If a rightholder is unknown or cannot be located, the collective management organisation shall, within three months after the expiry of the time limit stated in § 21 second paragraph, make the information on the works and other protected subject matter in question available to the members that the collective management organisation represents and to other collective management organisations with which a representation agreement has been entered into.
+The information shall as far as possible include the title of the works or subject matter, the name of the rightholder, the publisher and the issuer, and other relevant information that may help to find the rightholder.
+If the rightholder has not been found within one year after the expiry of the time limit under the second paragraph, the information shall be made available to the public.
+@@ 32 § 23
+# Rights managed through representation agreements
+A collective management organisation that manages rights through a representation agreement shall not discriminate against rightholders covered by the agreement.
+@@ 33 § 24
+# Deductions under representation agreements
+A collective management organisation shall not make deductions other than administrative costs from remuneration funds derived from rights that it manages on the basis of a representation agreement, unless the other collective management organisation that is a party to the agreement gives express consent to such deductions.
+@@ 34 § 25
+# Distribution and payment of rights revenue under representation agreements
+A collective management organisation shall regularly distribute and pay out to other collective management organisations the remuneration accruing to them. This shall be done in a satisfactory and accurate manner.
+Payment to the other collective management organisation shall be made without undue delay, and no later than nine months after the end of the financial year in which the remuneration was collected, unless there are objective grounds why the time limit cannot be met.
+The collective management organisation that receives rights revenue under the second paragraph shall distribute and pay out the remuneration without undue delay, and no later than six months after the remuneration was received, unless there are objective grounds why the time limit cannot be met.
+@@ 35 § 26
+# Negotiations on licences
+Collective management organisations and users shall negotiate on the licensing of rights in good faith, and they shall give each other the information that is necessary for the negotiations.
+@@ 36 § 27
+# Offer of a licence
+Collective management organisations shall without undue delay reply to requests from users, including giving information on what information is necessary for the organisation to be able to offer a licence. When the necessary information has been received, the organisation shall without undue delay offer the user a licence or give reasons why the organisation will not offer a licence.
+@@ 37 § 28
+# Licence terms etc.
+The licence terms shall be based on objective and non-discriminatory criteria. The remuneration for permitted use shall be reasonable. In the assessment of whether the remuneration is reasonable, weight shall be given, among other things, to whether the tariffs are in reasonable proportion to the economic trading value of the use, with regard to both the nature and the scope of the use, and to the economic value of the service that the collective management organisation provides. A collective management organisation shall inform users of the criteria used to set the tariffs.
+@@ 38 § 29
+# Licences for new types of services
+If a collective management organisation has granted a licence for a new type of online service that has been available to the public within the EEA for less than three years, the organisation is not obliged to use corresponding terms when licensing other online services.
+@@ 39 § 30
+# Electronic communication
+A collective management organisation shall give the users the opportunity to communicate electronically with the organisation, including for any reporting on the use of the licence.
+@@ 40 § 31
+# The user's duty to report
+When rights are licensed from a collective management organisation, the user is obliged, within the agreed time and in the agreed format, to give the organisation such relevant information as the user has available on the use of the rights. The duty to report applies to the extent necessary for the organisation to be able to collect and distribute remuneration to rightholders. When the reporting format is to be decided, the parties shall as far as possible take voluntary industry standards into account.
+@@ 41 § 31a
+# Dispute resolution concerning the user's duty to report
+@@ 42 § 32
+# Information to rightholders on the management of their rights
+A collective management organisation shall at least once a year make the following information available to rightholders to whom it has allocated or paid out rights revenue during the period:
+a. contact details that the rightholder has authorised the collective management organisation to use in order to be able to identify and locate the rightholder
+b. rights revenue allocated to the rightholder
+c. amounts the collective management organisation has paid out to the rightholder for rights managed, broken down by each category of rights and type of use
+d. the period in which the use took place and for which the rightholder has been allocated rights revenue and received payment, unless there are objective grounds relating to reporting from the users that prevent the collective management organisation from providing information on this
+e. deductions for administrative costs
+f. deductions made for purposes other than administrative costs
+g. rights revenue that has been allocated to the rightholder for a certain period but has not been paid out.
+If a member organisation is responsible for distributing and paying out rights revenue to the rightholders, the collective management organisation shall ensure that the member organisation has the information necessary to fulfil the duty.
+@@ 43 § 32a
+# Information to rightholders on the use of extended collective licences
+@@ 44 § 33
+# Information to other collective management organisations
+A collective management organisation shall at least once a year make the following information electronically available to other collective management organisations for which it has managed rights during the period through a representation agreement:
+a. rights revenue allocated to the other organisation
+b. amounts the collective management organisation has paid out to the other organisation for rights managed through the representation agreement, broken down by each category of rights and type of use
+c. rights revenue that has been allocated to the other organisation for a certain period but has not been paid out
+d. deductions made for administrative costs
+e. deductions made for purposes other than administrative costs in accordance with § 24
+f. licences that have been granted, and licences that have been refused
+g. decisions of the annual general meeting that are relevant to the management of the rights covered by the representation agreement.
+@@ 45 § 34
+# Duty to provide information on the repertoire
+A collective management organisation that receives a reasoned request from another collective management organisation for which it manages rights through a representation agreement, from a rightholder or from a user, is obliged to give information on works and other protected subject matter to which the organisation manages the rights, on the rights that the organisation manages, either directly or through representation agreements, and on the geographical areas covered. The information shall be made available electronically without undue delay after the request for the information was received.
+If, because of the scope of the organisation's activities, it is not possible to identify all works or other protected subject matter as mentioned in the first paragraph, information shall instead be given on the types of works and subject matter that the organisation represents, the rights the organisation manages and the geographical area covered.
+A collective management organisation may require payment for processing a request for information under the first and second paragraphs. The rates of payment shall be set so that the total income does not exceed the actual costs of processing such requests. The Ministry may issue regulations on conditions for payment and rates of payment.
+@@ 46 § 35
+# Publication of information on the organisation's website
+A collective management organisation shall on its website publish and update the following information on the organisation:
+a. the articles of association
+b. the membership terms
+c. standard licence agreements and applicable standard tariffs, including discounts
+d. a list of the persons who constitute the day-to-day management
+e. general principles for the distribution of remuneration to rightholders
+f. general principles for administrative costs
+g. general principles for deductions from rights revenue other than administrative costs
+h. an overview of the representation agreements the organisation has entered into, with the names of the collective management organisations with which the agreements have been entered into
+i. general principles for the use of amounts that cannot be distributed
+j. procedures for complaint handling in accordance with § 48 and procedures for dispute resolution.
+@@ 47 § 36
+# Annual transparency report
+A collective management organisation shall annually issue a report on its activities. The report shall be published on the organisation's website no later than eight months after the end of the financial year and be available to the public for at least five years.
+The report shall contain a sub-report on the use of the deductions that under § 20 fourth paragraph have been made from income from rights in order to fulfil social, cultural and educational purposes.
+The accounting information in the annual report shall be audited by one or more auditors approved under the Auditors Act § 3-1 first paragraph. The entire auditor's report, with any qualifications to it, shall be included in the report.
+The Ministry may in regulations lay down requirements as to what information is to be given in the report in accordance with the annex to Directive 2014/26/EU of the European Parliament and of the Council on collective management of copyright and related rights and multi-territorial licensing of rights in musical works for online use in the internal market.
+Transparency reports prepared by the member organisations shall be published and be available both on the member organisation's website and on the collective management organisation's website for at least five years. The member organisations shall ensure that their members are given the opportunity to approve the transparency report.
+@@ 48 § 37
+# Scope of the chapter
+The provisions of this chapter apply to collective management organisations and other organisations and entities under § 2 second paragraph that offer cross-border licences for online rights in musical works. The provisions nevertheless do not apply to cross-border licensing of
+a. online rights in musical works in the form of sheet music
+b. online rights in musical works that a broadcasting undertaking must have in order to make its radio or television programmes available to the public simultaneously with or after the original broadcast.
+The first paragraph letter b also covers any other online material that is produced by or for the broadcasting undertaking and that is connected with the original broadcast of the radio or television programme, irrespective of when the material is made available to the public.
+@@ 49 § 38
+# Requirements for the organisation's processing capacity
+A collective management organisation that grants cross-border licences for online rights in musical works shall have sufficient capacity to be able to process electronically, in a transparent and efficient manner, information required for the management of such licences.
+The organisation shall, for each EEA State covered by the management, be able to state the musical works that are managed, which rights are managed for the individual musical work, and who the rightholders are.
+The organisation shall use unique identification codes to identify rightholders and musical works, which as far as possible are based on voluntary industry standards.
+The organisation shall have procedures ensuring that the information given under the second paragraph is consistent with corresponding information given by other collective management organisations. Discrepancies that are discovered shall be remedied within a reasonable time.
+@@ 50 § 39
+# Access to repertoire
+A collective management organisation shall, following a reasoned request from a provider of an online service, a rightholder that the organisation represents, or another collective management organisation, hand over up-to-date information on the musical works and the rights that the organisation manages, and the EEA States covered by the management. The information shall be given electronically. The provision in § 34 third paragraph on payment applies correspondingly.
+The organisation may take reasonable measures to ensure that the information given is accurate, and to control the use of the information. The organisation may also take reasonable measures to protect commercially sensitive information.
+@@ 51 § 40
+# Correction of incorrect information etc.
+A collective management organisation shall have arrangements that make it possible for providers of online services, rightholders and other collective management organisations to request correction of incorrect information as mentioned in § 38 second paragraph. If the claim is sufficiently documented, the collective management organisation shall correct the information without undue delay.
+A collective management organisation shall have arrangements ensuring that a rightholder that the organisation represents can submit information electronically on the rightholder's musical works, the rights in those works and the EEA States covered by the management. The arrangements shall as far as possible follow voluntary industry standards in the field for the exchange of information.
+The second paragraph also applies where a collective management organisation manages rights on the basis of a representation agreement with another collective management organisation under §§ 23 to 25, unless the organisations have agreed otherwise between themselves.
+@@ 52 § 41
+# Control and reporting of actual use of rights
+A collective management organisation that has entered into a licence agreement with a provider of an online service on rights in musical works shall monitor the use of the rights covered by the licence.
+The provider of the online service is obliged to report to the organisation on the actual use of the online rights in musical works covered by the agreement. For this purpose the organisation shall make arrangements so that the provider can report electronically in a manner that as far as possible follows voluntary industry standards in the field. The organisation may refuse to receive information reported in formats other than the industry standard offered.
+@@ 53 § 42
+# Invoicing of providers of online services
+A collective management organisation shall invoice the provider of an online service electronically and in a format that as far as possible is in accordance with voluntary industry standards. The invoice shall contain information on the licensed rights and actual use based on information reported under § 41 second paragraph.
+The invoicing shall be accurate and take place without delay after actual use has been reported. The organisation shall have suitable arrangements that make it possible for the provider of the online service to raise objections to the basis for the invoice.
+@@ 54 § 43
+# Distribution and payment of remuneration to the rightholders
+A collective management organisation shall, without delay after having received information as mentioned in § 41 second paragraph, pay out remuneration to the rightholder, unless this is not possible because of circumstances attributable to the provider of the online service.
+In connection with each individual payment, the organisation shall state the following information to the rightholder:
+a. the period in which the use of the rights took place, and the EEA States to which the use relates
+b. rights revenue collected, deductions made, and remuneration distributed for each online right in musical works that the rightholder has authorised the organisation to represent
+c. rights revenue collected, deductions made, and remuneration distributed for each online service with which the organisation has entered into a licence agreement.
+In cases where a collective management organisation has authorised another collective management organisation to represent online rights in musical works that it manages, the organisation that has been given the authorisation shall without delay distribute the remuneration and give the information mentioned in the second paragraph to the other organisation. The collective management organisation that has given the authorisation is responsible for the amount being paid out to the rightholders together with the information as mentioned in the second paragraph, unless otherwise agreed between the organisations.
+@@ 55 § 44
+# Prohibition against entering into representation agreements on an exclusive right to cross-border licensing
+A collective management organisation that enters into a representation agreement with another collective management organisation on the management of online rights in musical works in its own repertoire may not give the other collective management organisation an exclusive right to cross-border licensing of the repertoire.
+@@ 56 § 45
+# Duty to provide information on terms in representation agreements
+A collective management organisation that leaves it to another collective management organisation to manage online rights in musical works in its own repertoire through cross-border licensing shall inform its members of the main terms of the agreement.
+The collective management organisation that has been authorised to represent the rights shall inform the other organisation of the licence agreements that are entered into, and the main terms of the agreements.
+@@ 57 § 46
+# Duty to represent other collective management organisations
+A collective management organisation that manages online rights in musical works in the repertoire of one or more collective management organisations, and that offers them through cross-border licensing, is obliged on request to represent other collective management organisations as well. The obligation applies only if the request concerns the same category of online rights as that covered by the offer of cross-border licences, and the organisation making the request does not itself offer cross-border licences in its own repertoire.
+A request from a collective management organisation as mentioned in the first paragraph shall be answered in writing without undue delay.
+The administrative costs that the organisation charges for the management of the rights must not exceed reasonable costs connected with the management.
+The collective management organisation that sends a request to enter into a representation agreement shall give the other organisation the information on the repertoire that is necessary for the latter to be able to grant cross-border licences for online rights in musical works. If the information is incomplete, the collective management organisation that manages the rights may claim reimbursement of reasonable costs of remedying the deficiencies or exclude from the management the musical works for which the information is incomplete.
+@@ 58 § 47
+# Right to cross-border licensing
+A rightholder who has authorised a collective management organisation to represent online rights in musical works in cross-border licensing may withdraw the authorisation if the organisation does not grant or offer licence agreements and has not left this to another collective management organisation through a representation agreement either. The rightholder may choose to let the collective management organisation retain online rights in musical works for licensing in one single State.
+@@ 59 § 48
+# Procedures for complaint handling
+A collective management organisation shall have effective procedures for handling complaints from members and from other collective management organisations for which it manages rights.
+Complaints shall be answered in writing within a reasonable time. If the complaint is not upheld, reasons shall be given.
+@@ 60 § 49
+# Supervision
+The Norwegian Industrial Property Office supervises compliance with provisions laid down in or pursuant to the Act. The supervision covers organisations and other entities established in Norway, and their activities here and within the EEA.
+Anyone who carries on activity covered by this Act may, notwithstanding any duty of confidentiality, be ordered to present information, documents or other material considered necessary for supervision under the first paragraph. The material may be required to be given within a set time limit and shall otherwise be given within a reasonable time.
+In the event of contravention of the Act or of regulations issued pursuant to the Act, the Norwegian Industrial Property Office may issue an order to rectify the matter. When an order is issued, a time limit for compliance shall be set. At the same time as an order is issued, a coercive fine may be set under § 51.
+The Appeals Board for Media Cases (the Media Appeals Board) is the appeals body for decisions made by the Norwegian Industrial Property Office under this Act. Legal proceedings may be brought only if the right of appeal has been used and the Media Appeals Board has decided the appeal. Legal proceedings must be brought within three months after notification of the decision was received. Information on the time limit for legal proceedings shall be included in the notice of the decision. Reinstatement may be granted for failure to meet the time limit under the rules in the Dispute Act §§ 16-12 to 16-14. The court may review all aspects of the case. Legal proceedings are directed against the State represented by the Appeals Board for Media Cases.
+The Ministry may issue regulations on the organisation, performance and delimitation of the supervisory tasks, the scope and implementation of the duty to provide information and the case processing of the Norwegian Industrial Property Office and the appeals body.
+@@ 61 § 50
+# Administrative fine
+The Norwegian Industrial Property Office may impose on anyone who contravenes §§ 4, 5, 8, 10, 12 and 13, 14 third to fifth paragraphs, 15 second and third paragraphs, 18 to 28, 32 to 36, 39, 42 to 44, 46 and 52 an administrative fine payable to the State calculated under regulations laid down by the Ministry. The same applies to contravention of regulations issued pursuant to the Act, when it is laid down in the regulations that the contravention may entail such a sanction. The Ministry may issue regulations on an increased fine for repeated contravention.
+The Ministry may issue regulations on the implementation of the provisions of this section, including on recovery and on the time limit for payment. It may be laid down in regulations that interest shall be paid on an administrative fine imposed.
+@@ 62 § 51
+# Coercive fine
+To ensure that decisions under § 49 second and third paragraphs are complied with, the Norwegian Industrial Property Office may decide that the party responsible for compliance shall pay a coercive fine.
+The coercive fine may be set as a running fine or as a lump sum. In the case of a running fine, the Norwegian Industrial Property Office may decide that the fine shall be set for each day, week or month that passes after a set time limit for fulfilment of the duty expires without the duty having been fulfilled. In the case of a coercive fine in the form of a lump sum, the Norwegian Industrial Property Office may decide that the fine shall be paid when a set time limit for fulfilment of the duty expires without the duty having been fulfilled.
+The Norwegian Industrial Property Office may in special cases reduce or waive an accrued coercive fine, including interest.
+The Ministry may issue regulations on the imposition of a coercive fine, conditions for a coercive fine, the size of the coercive fine and interest in the event of late payment.
+@@ 63 § 52
+# Duty to register
+Anyone who carries on activity covered by the supervision under § 49 has a duty to register with the Norwegian Industrial Property Office. The register shall be publicly available.
+@@ 64 § 53
+# Disputes about proposed licence terms
+Users may, notwithstanding the Dispute Act § 1-3, bring an action before the courts for review of whether collective management organisations' proposals for licence terms are in accordance with the requirements in § 28.
+@@ 65 § 54
+# Mandatory venue
+Civil proceedings concerning contraventions of the Act and proceedings for review of a decision made by the Media Appeals Board under § 49 fourth paragraph must be brought before Oslo District Court.
+@@ 66 § 55
+# Commencement and transitional rules
+The Act applies from the time decided by the King. The individual provisions may be brought into force at different times.
+The Act does not apply to acts carried out or rights acquired before this Act enters into force. The provisions of chapters 5 and 6 apply only to rights revenue collected at the earliest in the year after the Act enters into force. The King may issue further transitional rules.
+@@ 67 § 1
+# Scope
+The Act applies to:
+1. Financial market participants and financial advisers mentioned in the Disclosure Regulation Article 2(1) and 2(11).
+2. Undertakings mentioned in the Taxonomy Regulation Article 8 no. 1.
+@@ 68 § 2
+# The Disclosure Regulation
+The EEA Agreement Annex IX Regulation (EU) 2019/2088 on sustainability-related disclosures in the financial services sector (the Disclosure Regulation) applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+Where this Act refers to the Disclosure Regulation, this means the Regulation as implemented and amended at any given time under the first paragraph or the fourth paragraph.
+The Disclosure Regulation shall also apply to insurance intermediaries and investment firms, cf. the Disclosure Regulation Article 17 no. 2.
+The Ministry may lay down supplementary regulations to this provision and may in regulations make amendments to, including lay down exemptions from, the provisions implemented under the first paragraph for the implementation of Norway's obligations under the EEA Agreement.
+@@ 69 § 3
+# The Taxonomy Regulation
+The EEA Agreement Annex IX Regulation (EU) 2020/852 establishing the framework for a classification system for various sustainable activities (the Taxonomy Regulation) applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+Where this Act refers to the Taxonomy Regulation, this means the Regulation as implemented and amended at any given time under the first or third paragraph.
+The Ministry may lay down supplementary regulations to this provision and may in regulations make amendments to, including lay down exemptions from, the provisions implemented under the first paragraph for the implementation of Norway's obligations under the EEA Agreement.
+@@ 70 § 4
+# Supervision
+The Financial Supervisory Authority of Norway supervises compliance with the provisions of this Act and of regulations issued under this Act in accordance with the rules in the Financial Supervision Act.
+@@ 71 § 6
+# Amendments to other Acts
+The following amendments are made to the Act of 17 July 1998 no. 56 on annual accounts etc.: – – –

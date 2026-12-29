@@ -1,0 +1,214 @@
+@@ 0 § 48
+# Penalties
+Any person who materially contravenes § 6 fourth paragraph, cf. first paragraph, regulations issued pursuant to § 6 fifth paragraph, § 11, § 12, § 13, § 15, § 16 a first paragraph letter a, cf. § 12 and § 13, § 20 second paragraph, § 26, § 27 or § 30, shall be punished by fines, imprisonment for up to 6 months or both, unless a more severe penal provision applies.
+Negligent material contravention of § 7 or § 8, cf. § 6 fourth paragraph, cf. first paragraph, § 11 first paragraph, § 26 or § 27 shall be punished by fines, imprisonment for up to 6 months or both, unless a more severe penal provision applies.
+In assessing whether a contravention is material, particular weight shall be given to the extent and effects of the contravention and the degree of culpability. If the person or undertaking has previously been subject to a penalty or an administrative fine for contravention of this Act or regulations issued pursuant to the Act, a penalty under the first and second paragraphs may be applied even if the contravention is not material.
+Any person who intentionally or negligently contravenes a decision made pursuant to this Act shall be punished by fines, imprisonment for up to 6 months or both, unless a more severe penal provision applies.
+No penalty shall apply to a contravention committed by a shop assistant, attendant or other similar subordinate when the contravention was mainly occasioned by that person's position of dependence on the trader.
+@@ 1 § 48a
+# Penalties and civil sanctions for unlawful use of geographical indications
+Any person who uses a geographical indication contrary to §§ 25, 26 or 31 shall be punished by fines or imprisonment for up to one year.
+If there are particularly aggravating circumstances, the penalty is fines or imprisonment for up to three years. In assessing whether there are particularly aggravating circumstances, particular weight shall be given to the damage caused to the injured party, including damage to that party's commercial reputation, the gain obtained by the infringer, and the extent of the infringement otherwise.
+The provisions on sanctions against trade mark infringement in the Trade Marks Act chapter 8, except §§ 60, 61 and 61 a, apply correspondingly to the use of geographical indications contrary to §§ 25, 26 or 31.
+@@ 2 § 48b
+# Remuneration and compensation for contravention of certain provisions of chapter 6
+For intentional or negligent contravention of § 30, the contravener shall pay to the injured party:
+a. remuneration corresponding to a reasonable licence fee for the exploitation, as well as compensation for damage resulting from the contravention that would not have arisen in the case of licensing,
+b. compensation for damage resulting from the contravention, or
+c. remuneration corresponding to the gain obtained through the contravention.
+Remuneration and compensation shall be determined on whichever of the bases in letters a to c is most favourable to the injured party.
+The first paragraph applies correspondingly to complicity.
+The first and second paragraphs apply correspondingly to contravention of §§ 25 and 26 that consists of imitation of another party's product, distinguishing marks, advertising material or other creations.
+@@ 3 § 48c
+# Remedies for consumers
+If a trader has acted contrary to the provisions of chapters 1 to 5 or provisions issued pursuant to § 35, and a consumer suffers damage as a result of the contravention, the consumer may be entitled to, among other things, compensation, a price reduction and termination of the contract under the rules of the law of obligations, contract law and the law of damages.
+@@ 4 § 49
+# Rules of criminal procedure
+The prosecuting authority may, in connection with the criminal case, seek judgment for measures to ensure that the unlawful act ceases and to prevent its repetition.
+@@ 5 § 50
+# Commencement, repeal of earlier Act and transitional provisions
+The Act applies from the time decided by the King. From the same time, the Act of 16 June 1972 no. 47 on control of marketing and contract terms (Marketing Control Act) is repealed. The King may bring the individual provisions into force at different times.
+Regulations issued pursuant to the Act of 16 June 1972 no. 47 on control of marketing and contract terms (Marketing Control Act) apply also after this Act has entered into force.
+@@ 6 § art-1
+# Purpose
+This Regulation lays down the conditions under which competent authorities designated by the Member States as responsible for the enforcement of Union law that protects consumers' interests shall cooperate and coordinate actions with each other and with the Commission, in order to enforce that body of rules and ensure that the internal market functions satisfactorily, and in order to give consumers stronger economic protection.
+@@ 7 § art-2
+# Scope
+1. This Regulation applies to intra-Union infringements, widespread infringements and widespread infringements with a Union dimension, even if those infringements have ceased before enforcement starts or is completed.
+2. This Regulation is without prejudice to the Union rules on private international law, and in particular to provisions on jurisdiction and applicable law.
+3. This Regulation is without prejudice to the application in the Member States of measures relating to judicial cooperation in criminal and civil matters, and in particular to the operation of the European Judicial Network.
+4. This Regulation is without prejudice to the fulfilment by the Member States of any additional obligations relating to mutual assistance in connection with the protection of the collective economic interests of consumers, including in criminal matters, which follow from other legal acts, including bilateral or multilateral agreements.
+5. This Regulation is without prejudice to Directive 2009/22/EC of the European Parliament and of the Council
+6. This Regulation is without prejudice to the possibility of carrying out further public or private enforcement measures under national law.
+7. This Regulation is without prejudice to applicable Union law that applies to the protection of natural persons in connection with the processing of personal data.
+8. This Regulation is without prejudice to national law that applies to compensation to consumers for harm resulting from infringements of Union law that protects consumers' interests.
+9. This Regulation is without prejudice to the right of competent authorities to carry out investigation and enforcement measures directed at more than one trader for similar infringements covered by this Regulation.
+10. Chapter III of this Regulation does not apply to intra-Union infringements of Directives 2014/17/EU and 2014/92/EU.
+@@ 8 § art-3
+# Definitions
+For the purposes of this Regulation, the following definitions apply:
+1. "Union law that protects consumers' interests" means the regulations and directives, as incorporated into the national legal order of the Member States, that are listed in the Annex to this Regulation,
+2. "intra-Union infringement" means any act or omission that is contrary to Union law that protects consumers' interests and that has harmed, harms or may harm the collective interests of consumers residing in a Member State other than the Member State in which
+a. the act or omission originated or took place,
+b. the trader responsible for the act or omission is established, or
+c. evidence or assets of the trader that can be linked to the act or omission are found,
+3. "widespread infringement" means
+a. any act or omission that is contrary to Union law that protects consumers' interests and that has harmed, harms or may harm the collective interests of consumers residing in at least two Member States other than the Member State in which
+i. the act or omission originated or took place,
+ii. the trader responsible for the act or omission is established, or
+iii. evidence or assets of the trader that can be linked to the act or omission are found, or
+b. any act or omission that is contrary to Union law that protects consumers' interests and that has harmed, harms or may harm the collective interests of consumers and has common features, including the same unlawful practice and infringement of the same interest, and that is committed concurrently by the same trader in at least three Member States,
+4. "widespread infringement with a Union dimension" means a widespread infringement that has harmed, harms or may harm the collective interests of consumers in at least two thirds of the Member States that together represent at least two thirds of the population of the Union,
+5. "infringements covered by this Regulation" means intra-Union infringements, widespread infringements and widespread infringements with a Union dimension,
+6. "competent authority" means any public authority at national, regional or local level designated by a Member State as responsible for enforcing Union law that protects consumers' interests,
+7. "single liaison office" means the public authority designated by a Member State as responsible for coordinating the application of this Regulation in that Member State,
+8. "designated body" means a body that has a legitimate interest in infringements of Union law that protects consumers' interests being stopped or prohibited, and that is designated by a Member State and instructed by a competent authority to gather necessary information and take the necessary enforcement measures available to that body under national law to stop or prohibit the infringement, and that acts on behalf of that competent authority,
+9. "applicant authority" means the competent authority that requests mutual assistance,
+10. "requested authority" means the competent authority that receives a request for mutual assistance,
+11. "trader" means any natural or legal person, private or public, who acts for purposes relating to that person's trade, business, craft or profession, and anyone who acts in that person's name or on that person's behalf,
+12. "consumer" means any natural person who acts for purposes that fall outside that person's trade, business, craft or profession,
+13. "consumer complaint" means a reasonably substantiated allegation that a trader has committed, is committing or may come to commit an infringement of Union law that protects consumers' interests,
+14. "harm to the collective interests of consumers" means actual or potential harm to the interests of a number of consumers who are affected by intra-Union infringements, by widespread infringements or by widespread infringements with a Union dimension,
+15. "online interface" means any software, including a website, part of a website or an application, that is operated by or on behalf of a trader and that gives consumers access to the trader's goods or services,
+16. "sweeps" means coordinated investigations of consumer markets through simultaneous coordinated control measures to check compliance with, or detect infringements of, Union law that protects consumers' interests.
+@@ 9 § art-4
+# Notification of limitation periods
+Each single liaison office shall notify the Commission of the limitation periods that apply in its own Member State and that relate to the enforcement measures referred to in Article 9 no. 4. The Commission shall summarise the notified limitation periods and make the summary available to competent authorities.
+@@ 10 § art-5
+# Competent authorities and single liaison offices
+1. Each Member State shall designate one or more competent authorities and the single liaison office responsible for the application of this Regulation.
+2. Competent authorities shall fulfil their obligations under this Regulation as if they were acting on behalf of the consumers in their own Member State and on their own account.
+3. In each Member State, the single liaison office shall be responsible for coordinating the investigation and enforcement measures adopted by competent authorities, other public authorities referred to in Article 6 and, where relevant, designated bodies, in connection with infringements covered by this Regulation.
+4. The Member States shall ensure that competent authorities and the single liaison offices have the resources necessary to apply this Regulation, including sufficient budgetary and other resources, expertise, procedures and other arrangements.
+5. If there is more than one competent authority in their territory, the Member States shall ensure that the respective tasks of the competent authorities are clearly defined, and that they cooperate closely in order to perform those tasks effectively.
+@@ 11 § art-6
+# Cooperation for the application of this Regulation within the Member States
+1. With a view to the correct application of this Regulation, each Member State shall ensure that its competent authorities, other public authorities and any designated bodies cooperate effectively with each other.
+2. Other public authorities referred to in no. 1 shall, at the request of a competent authority, take all necessary measures available to them under national law to stop or prohibit infringements covered by this Regulation.
+3. The Member States shall ensure that the other public authorities referred to in no. 1 have the means and the powers necessary to cooperate effectively with competent authorities on the application of this Regulation. Those other public authorities shall regularly inform competent authorities of the measures taken in the application of this Regulation.
+@@ 12 § art-7
+# Role of designated bodies
+1. Where relevant, and in accordance with national law, a competent authority ("the instructing authority") may instruct a designated body to gather necessary information concerning an infringement covered by this Regulation, or to take all necessary enforcement measures available to it under national law to stop or prohibit that infringement. The instructing authority shall instruct a designated body only if both the applicant authority and the requested authority, or all competent authorities concerned, after consulting the applicant authority or the other competent authorities concerned by the infringement covered by this Regulation, agree that the designated body is likely to obtain the necessary information or stop or prohibit the infringement in a manner at least as efficient and effective as the instructing authority would have done.
+2. If the applicant authority or the other competent authorities concerned by an infringement covered by this Regulation consider that the conditions in no. 1 are not met, they shall without delay notify the instructing authority in writing and give reasons for their view. If the instructing authority is of a different view, it may refer the matter to the Commission, which shall without delay issue an opinion on the matter.
+3. The instructing authority shall remain obliged to gather the necessary information or to take the necessary enforcement measures if
+a. the designated body does not obtain the necessary information or does not without delay stop or prohibit the infringement covered by this Regulation, or
+b. competent authorities concerned by an infringement covered by this Regulation do not agree that the designated body may be instructed under no. 1.
+4. The instructing authority shall take all necessary measures to prevent disclosure of information that is subject to the rules on confidentiality and on professional and commercial secrecy laid down in Article 33.
+@@ 13 § art-8
+# Information and lists
+1. Each Member State shall without delay communicate the following information to the Commission, and any changes to it:
+a. The identity and contact details of the competent authorities, of the single liaison office, of the designated bodies and of the entities that issue external alerts under Article 27 no. 1.
+b. Information on the organisation, powers and responsibilities of the competent authorities.
+2. The Commission shall establish and update on its website a publicly available list of competent authorities, single liaison offices, designated bodies and entities that issue external alerts under Article 27 no. 1 or 2.
+@@ 14 § art-9
+# Minimum powers of competent authorities
+1. Each competent authority shall have the minimum investigation and enforcement powers set out in nos. 3, 4, 6 and 7 of this Article that are necessary for the application of this Regulation, and shall exercise those powers in accordance with Article 10.
+2. Notwithstanding no. 1, the Member States may decide not to confer all powers on every competent authority, provided that each of those powers can be exercised effectively and as necessary in connection with any infringements covered by this Regulation in accordance with Article 10.
+3. Competent authorities shall have at least the following investigation powers:
+a. The power to obtain access to all relevant documents, data or information relating to an infringement covered by this Regulation, in any form or format and irrespective of the storage medium or place of storage.
+b. The power to require a public authority, body or agency in their Member State, or a natural or legal person, to provide all relevant information, data or documents, in any form or format and irrespective of the storage medium or place of storage, in order to be able to establish whether an infringement covered by this Regulation has taken place or is taking place, and to obtain further information on such an infringement, including tracing financial flows and data flows, to establish the identity of persons involved in financial flows and data flows, and to establish bank account information and information on owners of websites.
+c. The power to carry out necessary on-site inspections, including the power to gain access to all premises, all land and all means of transport that the trader concerned by the inspection uses for purposes relating to that trader's trade, business, craft or profession, or to request other public authorities to do so, in order to examine, seize, take or obtain copies of information, data or documents, irrespective of the storage medium; the power to seize any information, data or documents for a necessary period of time and to the extent necessary for the inspection; the power to require representatives or employees of the trader concerned by the inspection to give explanations of facts, information, data or documents relating to the subject matter of the inspection, and to record their answers.
+d. The power to purchase goods or services by means of test purchases, if necessary under a cover identity, in order to detect infringements covered by this Regulation, and to obtain evidence, including the power to inspect, observe, study, disassemble or test goods or services.
+4. Competent authorities shall have at least the following enforcement powers:
+a. The power to adopt interim measures to avoid the risk of serious harm to the collective interests of consumers.
+b. The power to seek to obtain or to accept commitments from the trader responsible for the infringement covered by this Regulation to stop that infringement.
+c. The power to receive from the trader, on the trader's initiative, additional remedial commitments for the benefit of the consumers affected by the alleged infringement covered by this Regulation or, where relevant, to seek to obtain a commitment from the trader to offer adequate remedies to the consumers affected by that infringement.
+d. Where relevant, the power to inform, by appropriate means, consumers who claim that they have suffered harm as a result of an infringement covered by this Regulation about how they may seek compensation under national law.
+e. The power to order the trader in writing to stop infringements covered by this Regulation.
+f. The power to stop or prohibit infringements covered by this Regulation.
+g. If no other effective means are available to stop or prohibit the infringement covered by this Regulation, and in order to avoid the risk of serious harm to the collective interests of consumers,
+i. the power to remove content from or restrict access to an online interface, or to require that consumers be shown a clear warning when they access an online interface,
+ii. the power to order a hosting service provider to remove, disable or restrict access to an online interface, or
+iii. the power, where appropriate, to order domain registries or domain registrars to delete a fully qualified domain name and to allow the competent authority concerned to register it,
+including by requesting a third party or another public authority to implement such measures.
+h. The power to impose penalties, for example fines or coercive fines, for infringements covered by this Regulation, and for failure to comply with decisions, orders, interim measures, commitments from traders or other measures adopted under this Regulation.
+The penalties referred to in letter h) shall be effective, proportionate to the infringement and dissuasive, in accordance with the requirements of Union law that protects consumers' interests. In particular, due regard should be given, as relevant, to the nature, gravity and duration of the infringement in question.
+5. The power to impose penalties, for example fines or coercive fines, for infringements covered by this Regulation applies to all infringements of Union law that protects consumers' interests, if the relevant Union legal act listed in the Annex contains provisions on penalties. This is without prejudice to the power of national authorities under national law to impose penalties, for example administrative fines or other fines or coercive fines, in cases where the Union legal acts listed in the Annex do not contain provisions on penalties.
+6. Competent authorities shall have the power to start investigations or proceedings on their own initiative in order to stop or prohibit infringements covered by this Regulation.
+7. Competent authorities may publish final decisions, commitments from traders or orders adopted under this Regulation, including publication of the identity of the trader responsible for an infringement covered by this Regulation.
+8. Where relevant, competent authorities may consult consumer organisations, trade associations, designated bodies or other persons concerned with regard to the effectiveness of the commitments proposed to stop the infringement covered by this Regulation.
+@@ 15 § art-10
+# Exercise of minimum powers
+1. The powers referred to in Article 9 shall be exercised either
+a. directly by competent authorities under their own authority,
+b. where appropriate, with the assistance of other competent authorities or other public authorities,
+c. by instructing designated bodies, where relevant, or
+d. by referring the matter to a court that has jurisdiction to make the necessary decision, including, where relevant, on appeal if the application for the necessary decision is not granted.
+2. The implementation and exercise of powers as referred to in Article 9 in the application of this Regulation shall be proportionate and in accordance with Union law and national law, including with applicable procedural safeguards and with the principles of the Charter of Fundamental Rights of the European Union. Investigation and enforcement measures adopted in the application of this Regulation shall be proportionate to the nature of, and the overall actual or potential harm resulting from, the infringement of Union law that protects consumers' interests.
+@@ 16 § art-11
+# Requests for information
+1. When the applicant authority so requests, a requested authority shall without delay, and in any event within 30 days unless otherwise agreed, provide the applicant authority with all relevant information necessary to establish whether an intra-Union infringement has taken place or is taking place, and to stop that infringement.
+2. The requested authority shall carry out appropriate and necessary investigations or take other necessary or appropriate measures to gather the necessary information. If necessary, those investigations shall be carried out with the assistance of other public authorities or designated bodies.
+3. When the applicant authority so requests, the requested authority may allow officials of the applicant authority to accompany the officials of the requested authority during their investigations.
+@@ 17 § art-12
+# Requests for enforcement measures
+1. When the applicant authority so requests, a requested authority shall take all necessary and proportionate enforcement measures to stop or prohibit an intra-Union infringement by exercising the powers referred to in Article 9 and all other powers conferred on it under national law. The requested authority shall determine which appropriate enforcement measures are necessary to stop or prohibit the intra-Union infringement, and shall take them without delay and no later than six months after the request is received, unless it states special reasons for extending that period. Where appropriate, the requested authority shall impose penalties, for example fines or coercive fines, on the trader responsible for the intra-Union infringement. The requested authority may receive from the trader, on the trader's initiative, additional remedial commitments for the benefit of consumers affected by the alleged intra-Union infringement or, where relevant, may seek to obtain a commitment from the trader to offer adequate remedies to consumers affected by that infringement.
+2. The requested authority shall regularly inform the applicant authority of steps and measures taken and steps and measures it intends to take. The requested authority shall use the electronic database referred to in Article 35 to notify without delay the applicant authority, the competent authorities of other Member States and the Commission of the measures taken and the effect they have had on the intra-Union infringement, including the following:
+a. Whether interim measures have been adopted.
+b. Whether the infringement has ceased.
+c. Which measures have been adopted, and whether those measures have been implemented.
+d. The extent to which consumers affected by the alleged infringement have been offered remedial commitments.
+@@ 18 § art-13
+# Procedure for requests for mutual assistance
+1. When the applicant authority requests mutual assistance, it shall provide the information necessary for the requested authority to be able to comply with that request, including any necessary evidence that can be obtained only in the Member State of the applicant authority.
+2. The applicant authority shall send such requests for mutual assistance to the single liaison office of the Member State of the requested authority, and to the single liaison office of the Member State of the applicant authority for information. The single liaison office of the Member State of the requested authority shall without delay forward the requests to the relevant competent authority.
+3. Requests for mutual assistance and all communication of information linked to them shall be made in writing on standard forms and transmitted electronically via the database referred to in Article 35.
+4. The competent authorities concerned shall agree on the languages to be used in requests for mutual assistance and in all communication linked to them.
+5. If agreement on languages cannot be reached, requests for mutual assistance shall be sent in the official language or one of the official languages of the Member State of the applicant authority, and the replies in the official language or one of the official languages of the Member State of the requested authority. In that case, each competent authority shall be responsible for necessary translations of requests, replies and other documents that it receives from another competent authority.
+6. The requested authority shall reply directly both to the applicant authority and to the single liaison offices of the Member States of the applicant authority and the requested authority.
+@@ 19 § art-14
+# Refusal to comply with a request for mutual assistance
+1. A requested authority may refuse to comply with a request for information under Article 11 if one or more of the following conditions are met:
+a. It appears, after consultation with the applicant authority, that the information requested is not necessary for the applicant authority to be able to determine whether an intra-Union infringement has taken place or is taking place, or to determine whether there is reasonable suspicion that it will take place.
+b. The applicant authority does not agree that the information is subject to the rules on confidentiality and on professional and commercial secrecy laid down in Article 33.
+c. Criminal investigations or court proceedings have already been initiated against the same trader and for the same intra-Union infringement by the judicial authorities of the Member State of the requested authority or of the applicant authority.
+2. A requested authority may refuse to comply with a request for enforcement measures under Article 12 if, after consultation with the applicant authority, it appears that one or more of the following conditions are met:
+a. Criminal investigations or court proceedings have already been initiated by, or there is a judgment, a court settlement or a court order for the same intra-Union infringement and against the same trader from, the judicial authorities of the Member State of the requested authority.
+b. The exercise of the necessary enforcement powers has already been initiated, or an administrative decision has already been made in respect of the same intra-Union infringement and against the same trader in the Member State of the requested authority, with a view to stopping or prohibiting the intra-Union infringement swiftly and effectively.
+c. The requested authority establishes, after an appropriate investigation, that an intra-Union infringement has not taken place.
+d. The requested authority establishes that the applicant authority has not provided the information that is necessary under Article 13 no. 1.
+e. The requested authority has accepted commitments proposed by the trader to stop the intra-Union infringement within a set time limit, and that time limit has not yet expired.
+The requested authority shall, however, comply with the request for enforcement measures under Article 12 if the trader fails to fulfil accepted commitments within the time limit referred to in the first paragraph letter e).
+3. The requested authority shall inform the applicant authority and the Commission of any refusal to comply with a request for mutual assistance, and give reasons for that refusal.
+4. In the event of disagreement between the applicant authority and the requested authority, either the applicant authority or the requested authority may refer the matter to the Commission, which shall without delay issue an opinion on the matter. If the matter has not been referred to the Commission, the Commission may nevertheless issue an opinion on its own initiative. With a view to issuing such an opinion, the Commission may request relevant information and documents exchanged between the applicant authority and the requested authority.
+5. The Commission shall monitor how the mutual assistance mechanism functions, and that competent authorities follow the procedures and comply with the time limits for handling requests for mutual assistance. The Commission shall have access to requests for mutual assistance and to the information and documents exchanged between the applicant authority and the requested authority.
+6. Where appropriate, the Commission may issue guidelines and give advice to the Member States to ensure that the mutual assistance mechanism functions effectively.
+@@ 20 § art-15
+# Procedure for decisions between Member States
+In matters covered by this chapter, the competent authorities concerned shall make decisions by consensus.
+@@ 21 § art-16
+# General principles of cooperation
+1. If there is reasonable suspicion that a widespread infringement or a widespread infringement with a Union dimension is taking place, the competent authorities concerned by the infringement and the Commission shall without delay inform each other and the single liaison offices concerned by the infringement, by issuing alerts under Article 26.
+2. Competent authorities concerned by the widespread infringement or the widespread infringement with a Union dimension shall coordinate the investigation and enforcement measures that they take to deal with those infringements. They shall exchange all necessary evidence and all necessary information, and shall without delay give each other and the Commission all necessary assistance.
+3. Competent authorities concerned by the widespread infringement or the widespread infringement with a Union dimension shall ensure that all necessary evidence and all necessary information are gathered, and that all necessary enforcement measures are taken to stop or prohibit the infringement.
+4. Subject to no. 2, this Regulation is without prejudice to national investigation and enforcement measures carried out by competent authorities in connection with the same infringement committed by the same trader.
+5. Where appropriate, competent authorities shall invite officials of the Commission and other accompanying persons authorised by the Commission to take part in the coordinated investigation and enforcement measures and other measures covered by this chapter.
+@@ 22 § art-17
+# Launch of coordinated actions and designation of a coordinator
+1. If there is reasonable suspicion of a widespread infringement, the competent authorities concerned by that infringement shall launch a coordinated action, which shall be based on an agreement between them. The launch of the coordinated action shall be notified without delay to the single liaison offices concerned by the infringement and to the Commission.
+2. The competent authorities concerned by the suspected widespread infringement shall designate one competent authority that is concerned by the suspected widespread infringement to be coordinator. If those competent authorities are unable to reach agreement on that designation, the Commission shall take on the role of coordinator.
+3. If the Commission has a reasonable suspicion of a widespread infringement with a Union dimension, it shall without delay notify the competent authorities and the single liaison offices concerned by that alleged infringement under Article 26. The Commission shall explain in the notification the grounds justifying a possible coordinated action. The competent authorities concerned by the alleged widespread infringement with a Union dimension shall carry out appropriate investigations on the basis of information that is available to them or that they can easily access. The competent authorities concerned by the alleged widespread infringement with a Union dimension shall communicate the results of such investigations to the other competent authorities concerned, to the single liaison offices concerned by the infringement and to the Commission under Article 26 and within one month from the date of the Commission's notification. If such investigations show that a widespread infringement with a Union dimension may be taking place, the competent authorities concerned by that infringement shall begin the coordinated action and take the measures laid down in Article 19 and, where appropriate, the measures laid down in Articles 20 and 21.
+4. The coordinated actions referred to in no. 3 shall be coordinated by the Commission.
+5. A competent authority shall join the coordinated action if it becomes apparent during the coordinated action that the competent authority is concerned by the widespread infringement or the widespread infringement with a Union dimension.
+@@ 23 § art-18
+# Reasons for declining to take part in coordinated actions
+1. A competent authority may decline to take part in a coordinated action for one of the following reasons:
+a. Criminal investigations or court proceedings have already been initiated, a final judgment has already been delivered or a court settlement has been reached in respect of the same trader for the same infringements in the Member State of the competent authority.
+b. The exercise of the necessary enforcement powers has already been initiated before an alert as referred to in Article 17 no. 3 is issued, or an administrative decision has already been made in respect of the same trader in connection with the same infringement in the Member State of the competent authority, with a view to stopping or prohibiting the widespread infringement or the widespread infringement with a Union dimension swiftly and effectively.
+c. If, after an appropriate investigation, it appears that the actual or potential effect of the alleged widespread infringement or the widespread infringement with a Union dimension in the Member State of that competent authority is negligible, and it is therefore not necessary for the competent authority to adopt enforcement measures.
+d. The relevant widespread infringement or the widespread infringement with a Union dimension has not taken place in the Member State of that competent authority, and it is therefore not necessary for the competent authority to adopt enforcement measures.
+e. The competent authority has accepted commitments proposed by the trader responsible for the widespread infringement or the widespread infringement with a Union dimension to stop the infringement in the Member State of that competent authority, and those commitments have been fulfilled, and it is therefore not necessary for the competent authority to adopt enforcement measures.
+2. If a competent authority declines to take part in the coordinated action, it shall without delay inform the Commission and the other competent authorities and the single liaison offices concerned by the widespread infringement or the widespread infringement with a Union dimension of its decision, state the reasons for the decision and provide all necessary supporting documents.
+@@ 24 § art-19
+# Investigation measures in coordinated actions
+1. The competent authorities concerned by the coordinated action shall ensure that investigations and inspections are carried out in an effective, efficient and coordinated manner. They shall endeavour to carry out investigations and inspections simultaneously and, to the extent that national procedural law so allows, to apply interim measures.
+2. The mutual assistance mechanism under chapter III may be used if there is a particular need to gather necessary evidence and other information from Member States other than the Member States concerned by the coordinated action, or to ensure that the trader concerned does not circumvent enforcement measures.
+3. Where appropriate, the competent authorities concerned by the coordinated action shall set out the outcome of the investigation and the assessment of the widespread infringement or, where relevant, the widespread infringement with a Union dimension, in a common position on which they have agreed.
+4. Unless otherwise agreed between the competent authorities concerned by the coordinated action, the coordinator shall communicate the common position to the trader responsible for the widespread infringement or the widespread infringement with a Union dimension. The trader responsible for the widespread infringement or the widespread infringement with a Union dimension shall be given the opportunity to be heard on the matters forming part of the common position.
+5. Where appropriate, and without prejudice to Article 15 or to the rules on confidentiality and on professional and commercial secrecy as laid down in Article 33, the competent authorities concerned by the coordinated action shall decide to publish the common position or parts of it on their websites, and they may obtain views from consumer organisations, trade associations and other parties concerned. The Commission shall publish the common position or parts of it on its website, with the consent of the competent authorities concerned.
+@@ 25 § art-20
+# Commitments in coordinated actions
+1. On the basis of a common position adopted under Article 19 no. 3, the competent authorities concerned by the coordinated action may invite the trader responsible for the widespread infringement or the widespread infringement with a Union dimension to propose, within a set time limit, commitments to stop that infringement. The trader may also, on its own initiative, propose commitments to stop that infringement or give remedial commitments to consumers affected by that infringement.
+2. Where appropriate, and without prejudice to the rules on confidentiality and on professional and commercial secrecy as laid down in Article 33, the competent authorities concerned by the coordinated action may publish the commitments proposed by the trader responsible for the widespread infringement or the widespread infringement with a Union dimension on their websites or, where appropriate, the Commission may publish the commitments proposed by that trader on its website if the competent authorities concerned so request. The competent authorities and the Commission may obtain views from consumer organisations, trade associations and other parties concerned.
+3. The competent authorities concerned by the coordinated action shall assess the proposed commitments and communicate the outcome of the assessment to the trader responsible for the widespread infringement or the widespread infringement with a Union dimension and, where relevant, if remedial commitments have been offered by the trader, they shall inform consumers who claim that they have suffered harm as a result of that infringement. When commitments are proportionate and sufficient to stop the widespread infringement or the widespread infringement with a Union dimension, the competent authorities shall accept those commitments and set a time limit for the fulfilment of the commitments.
+4. The competent authorities concerned by the coordinated action shall monitor the fulfilment of the commitments. They shall in particular ensure that the trader responsible for the widespread infringement or the widespread infringement with a Union dimension regularly reports to the coordinator on the progress in fulfilling the commitments. The competent authorities concerned by the coordinated action may, where appropriate, obtain views from consumer organisations and experts in order to check whether the measures taken by the trader fulfil the commitments.

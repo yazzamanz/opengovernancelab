@@ -1,0 +1,352 @@
+@@ 0 heading
+Chapter I. – What may be acquired allodially (land eligible for allodial acquisition).
+@@ 1 heading
+Chapter X. – Limitation of allodial rights and rights of redemption.
+@@ 2 heading
+Chapter XI. – On the valuation of allodial property and on encumbrances resting on allodial land.
+@@ 3 heading
+Chapter XII. – The farm succession right.
+@@ 4 heading
+Chapter XIII. – On subsequent settlement and damages.
+@@ 5 heading
+Chapter XIV. – Rules of procedure for allodial redemption.
+@@ 6 heading
+Chapter XV. Commencement and transitional provisions.
+@@ 7 heading
+Chapter II. Conditions for allodial rights relating to the prescription period and kinship
+@@ 8 heading
+Chapter III. – On the order of allodial priority.
+@@ 9 heading
+Chapter IV. – Conditions for allodial rights relating to property acquired allodially by spouses or cohabitants jointly
+@@ 10 heading
+Chapter V. – Special provisions on exchange of property and on allodial rights in co-ownership.
+@@ 11 heading
+Chapter VI. – Against whom allodial rights may be asserted, and general limitations on the right of redemption
+@@ 12 heading
+Chapter VII. – On the residence and farming obligations.
+@@ 13 heading
+Chapter VIII. – Release from allodial rights.
+@@ 14 heading
+Chapter IX. – Protection of the surviving spouse and cohabitant
+@@ 15 § 1
+# What allodial rights may be acquired to by prescription. Definitions
+An allodial right may be acquired by prescription to real property as mentioned in § 2. Such property is called land eligible for allodial acquisition (odlingsjord). The person who owns land eligible for allodial acquisition when the period of allodial prescription expires is called the allodial acquirer (odlar).
+Property that is subject to allodial rights is called allodial land (odelsjord).
+@@ 16 § 2
+# Requirements as to area
+A property is regarded as land eligible for allodial acquisition when the fully cultivated or surface-cultivated land on the property exceeds 35 decares, or the productive forest area on the property exceeds 500 decares.
+The property's share in co-owned land attached to real properties (realsameige) is included in the basis for calculating the area.
+@@ 17 § 3
+# Land for mining, factories and other industrial undertakings
+Allodial rights may not be acquired by prescription to land that has been taken into use for mining, factories and other industrial undertakings, when the land is intended to serve the industrial purpose. Account is also taken here of such future expansion as it is reasonable to expect.
+If an industrial undertaking must, by its nature and size, be regarded as an appurtenance to an agricultural property, it follows the same rules as the property otherwise.
+@@ 18 § 4
+# Lakes, waterfalls, rivers, rights of use and co-ownership shares
+A separate allodial right may not be acquired by prescription to a lake, a waterfall or a river. The same applies to a right of use over another person's property.
+Nor may an allodial right be acquired by prescription to a co-ownership share, unless the share belongs to a separately registered landed property.
+@@ 19 § 5
+# Areas with a zoning plan
+When an area has, by a zoning plan, been designated for development and construction, transport facilities and technical infrastructure or for the armed forces, land in the area may not be acquired allodially.
+The King may decide that this shall also apply to areas which, by a zoning plan, have been designated for purposes other than those mentioned here, except agricultural areas.
+@@ 20 § 6
+# Judicial appraisement to decide whether a property is land eligible for allodial acquisition
+When there may be doubt as to whether a property is land eligible for allodial acquisition, a person who has a legal interest in the matter may have the question decided under the rules on judicial appraisement, cf. Act of 1 June 1917 no. 1 on appraisement and expropriation cases chapter 1. Notice of the appraisement proceedings may be given in accordance with the rules in Act of 18 December 1959 no. 1 on the cancellation of debt instruments etc. § 7 second paragraph.
+@@ 21 § 7
+# Period of allodial prescription
+The allodial acquirer obtains an allodial right when he has been owner with full right of ownership for 20 years.
+The prescription period is calculated from the day on which the person acquiring by prescription becomes owner with full right of ownership. Unless otherwise shown, he is deemed to have become owner when his title was registered.
+If the owner has no other title than prescriptive acquisition of ownership, he acquires the allodial right at the same time as the prescriptive acquisition of ownership is completed.
+@@ 22 § 8
+# Who has an allodial right
+In addition to the allodial acquirer, his descendants also obtain an allodial right if one of their parents has owned the whole property with allodial right, or one of their grandparents is the last owner of the whole property with allodial right. For descendants of a co-owner with an allodial right, it is nevertheless not required that the parents or grandparents who have an allodial right have owned the whole property.
+For a descendant of the allodial acquirer to have an allodial right, he must have been born before the land passed to someone who does not have an allodial right. If the property is redeemed by allodial right, both children of the redeemer and children of holders of allodial rights further down the line obtain an allodial right, even if they were born after the land passed out of the family. If the property returns to the seller before the limitation period has expired, it is regarded as if it had not been out of his ownership.
+@@ 23 § 9
+# Allodial right of children born outside marriage and adopted children
+A child obtains an allodial right through the father and the father's family when paternity has been established in such a way that it gives a basis for a right of inheritance under § 7 first paragraph of the Inheritance Act.
+An adopted child has the same allodial right through the adoptive parents as a child has through his or her parents, cf. nevertheless § 12. An allodial right that a child who is adopted has in his or her own family lapses on the adoption.
+@@ 24 § 10
+# Period of allodial prescription on change of owner during the prescription period
+If the property passes, before the period of allodial prescription has expired, to a new owner who descends in the direct descending line from the previous owner, the periods of ownership may be added together. The same applies correspondingly when an adopted child takes over land eligible for allodial acquisition from the adoptive parents.
+Allodial prescription is not interrupted if an owner returns the property to an earlier owner from whom he descends. The same applies to transfer between siblings or to children of siblings, when the transferor has taken over the property from someone from whom he descends. What is said here also applies to transfer by forced sale or inheritance.
+@@ 25 § 11
+# Registration of freedom from allodial rights before the prescription period has expired
+When an owner of land eligible for allodial acquisition registers a declaration that the property shall be free of allodial rights, the allodial prescription is interrupted. New prescription begins when this or a later owner registers that the declaration shall be deleted as an encumbrance on the property.
+If this concerns property in the course of joint allodial acquisition by spouses or cohabitants (cf. § 15), both of them must sign the declaration and, where relevant, the declaration of deletion.
+@@ 26 § 12
+# Priority of the holders of allodial rights
+Among the descendants of the allodial acquirer, older siblings, themselves and their line, take precedence over younger ones, unless otherwise follows from or is laid down pursuant to this Act. This applies regardless of sex and of when the descendants were born.
+Adopted children enter the ordinary order of allodial priority, but with priority according to the time of adoption. If the adopted child is the child of the spouse or cohabitant from another relationship, the child may nevertheless not be given poorer priority than he or she had before the adoption.
+@@ 27 § 13
+# Priority of spouses and cohabitants when they acquire allodially jointly
+When land has been acquired allodially by spouses or by cohabitants in a marriage-like relationship under § 15 third or fourth paragraph, they obtain equal allodial priority. If they have children together, these obtain a better allodial right than any children from other relationships whom one or both of them may have. Between the children from other relationships, the allodial right follows § 12.
+On division of marital property between spouses, the one to whom jointly acquired allodial land is allotted obtains priority over the other. If they have no joint children, but each of them has children from other relationships, the children of the spouse to whom the land is allotted obtain a better allodial right than the children of the other. If this spouse and his descendants have owned the land for 20 years, the allodial right in the other line lapses.
+The second paragraph applies correspondingly when land acquired allodially jointly under § 15 fourth paragraph is taken over by one of the cohabitants.
+@@ 28 § 14
+# Allodial priority when the allodial land consists of several properties
+Between siblings and their lines, the preferential right to allodial land applies to only one property.
+A person who has taken over from one of his parents, or from relatives otherwise in the direct ascending line, a property that meets the requirements for land eligible for allodial acquisition, does not have a preferential right to further allodial properties as long as younger siblings or their lines have not obtained one each. The same applies when someone has taken over from his own siblings or siblings of his parents a property to which he has an allodial right. This is also the case where any of his descendants has taken over property from relatives in the direct ascending line or from siblings of his.
+Redemption of such property by allodial right or its purchase at a forced sale is regarded as equivalent to taking over as mentioned.
+An allodial right may nevertheless be asserted under the ordinary rules if the right holder offers the younger sibling lines the opportunity to take over the first property at a price determined by judicial appraisement. He has the right to withdraw the offer after the price of both properties has been finally determined.
+If there are several properties after each line has obtained its own, the preferential right follows the order of priority in § 12, cf. § 13, and the rules above in this section.
+@@ 29 § 15
+# Conditions for allodial rights relating to property acquired allodially by spouses or cohabitants jointly
+A spouse does not acquire an allodial right to a property to which the other spouse has an allodial right before the marriage or obtains an inherited allodial right during the marriage, nor to property which one of the spouses owns before the marriage without having an allodial right to it.
+The same applies to property that a spouse receives during the marriage as inheritance or gift, and property that becomes his separate property. It likewise applies to land eligible for allodial acquisition that enters the joint estate after one of the parents of one spouse has begun, but not completed, allodial prescription. Others who under § 10 may add together the periods of ownership are regarded as equivalent to parents.
+Land of which a spouse with community of property otherwise becomes owner during the marriage shall, for the purposes of this Act, be regarded as brought into the estate by both spouses together. When such property belongs to the community property throughout the prescription period, they acquire an allodial right by prescription for themselves and for joint children and children from other relationships, cf. § 13. If one of the spouses dies before the prescription period has expired, joint children and children from other relationships nevertheless obtain an allodial right when the survivor completes the allodial prescription.
+When cohabitants in a marriage-like relationship become owners of a property with equal shares and the co-ownership lasts throughout the prescription period, they acquire an allodial right by prescription for themselves and for joint children and children from other relationships. If one of the co-owners dies before the prescription period has expired, joint children and children from other relationships nevertheless obtain an allodial right when the survivor completes the allodial prescription. A person who meets the conditions in § 2 third paragraph of the Inheritance Act is regarded as a cohabitant under this paragraph.
+@@ 30 § 16
+# Exchange of property and purchase of additional land
+When properties exchange pieces of land or parcels between themselves without any balancing payment, each parcel becomes subject to the allodial right or allodial acquisition on the property to which the parcel comes to belong. The same applies if a balancing payment is made which is relatively so small that the parcels must in reality be regarded as being of equal value.
+What is said here applies correspondingly if a parcel is exchanged for a right of disposal over another property.
+When land is transferred from one property to another by land consolidation, or a right of use is commuted for a piece of land, what is said in the first paragraph applies correspondingly.
+Land that is added to a property as additional land becomes subject to the allodial right or allodial acquisition on the property to which the land is added when the Ministry has approved the purchase because the buyer ought to obtain additional land. For allodial land, the limitation period must in addition have expired.
+@@ 31 § 17
+# Dissolution of co-ownership
+If co-ownership of allodial land is dissolved by division between the co-owners, each of them obtains the allodial right to the piece allotted to him. This applies even if the piece is larger than what should fall to him according to the proportions of the co-ownership, and whether his allodial right previously applied to a share or to the whole property.
+If the co-ownership is dissolved by forced sale, the former co-owners may not redeem the property from the buyer at the forced sale or his successors in title. If the buyer is a co-owner who previously had an allodial right only to a share, he obtains an allodial right to the whole property. An outsider with a better allodial right to the property has the same right of redemption as before.
+@@ 32 § 18
+# Transfer of a co-ownership share
+If a co-ownership share is transferred to another co-owner who has an allodial right to his share, the transferee obtains an allodial right to the share he takes over when the transferred share was previously free of allodial rights or no steps have been taken for redemption within the limitation period.
+@@ 33 § 19
+# Against whom an allodial right may be asserted
+An allodial right may be asserted both against outsiders and against holders of allodial rights further down the order of allodial priority. An allodial right may also be asserted on division of an estate, cf. the Inheritance Act § 108 and the Marriage Act § 66 second paragraph.
+No holder of an allodial right may redeem allodial land from his own mother or his own father before the holder of the allodial right has reached the age of 18.
+A person who has transferred allodial land does not have a right of redemption against the buyer or his successor in title, except where the land has been sold away from the owner by forced sale.
+@@ 34 § 20
+# Purchase offer on sale to a person who does not have the best allodial right, or to a person without an allodial right
+If an owner wishes to transfer allodial land, or parts of the allodial land, to a person who does not have the best allodial right, or to a person who does not have an allodial right, and they have agreed on the terms, he may give one or more of those who have an allodial right an offer to enter into the purchase offer on the agreed terms.
+The owner may give an offer under the first paragraph even if there is no agreement with a named person. If the owner gives an offer as mentioned in the second paragraph first sentence, § 20 a applies correspondingly.
+The owner is not bound to sell to anyone who has declared himself willing to enter into the purchase offer.
+The rules in the first, second and third paragraphs apply correspondingly to the district court or an administrator of an estate under public administration who wishes to give such an offer. For offers made by the district court or an administrator of an estate, the rules in §§ 20 a to 20 c also apply.
+@@ 35 § 20a
+# Time limit and requirements as to form, etc.
+An owner or administrator of an estate who makes a purchase offer as mentioned in § 20 may set a time limit for the person receiving the offer to state whether he will enter into the offer. The time limit may not be set shorter than two months calculated from the time when the offer reached the holder of the allodial right.
+Offers and replies shall be in writing. Offers and replies may nevertheless be made by use of an electronic medium if the owner and the person receiving the offer have agreed on this.
+If there are minors, or persons who wholly or partly lack legal capacity, among those to whom it is relevant to give such an offer, the offer shall also be sent to the county governor.
+@@ 36 § 20b
+# Consequences of not entering into the purchase offer, of not keeping the time limit for the offer and of making a reservation
+Those who decline the purchase offer, or who do not reply within the time limit, may not redeem the allodial land when the land, within two years calculated from the expiry of the time limit for the offer, is transferred on the terms laid down in the offer, and these terms must be regarded as genuine and objectively well founded. If the person who takes over the allodial land has an allodial right, the person who received the offer will rank after the transferee and his line in the order of allodial priority.
+It is not regarded as declining the offer if a reservation is made in the reply that the consideration must be determined in accordance with the rules in the Allodial Rights Act § 49.
+@@ 37 § 20c
+# Costs of valuation
+If the person who has received an offer under the rules in §§ 20 to 20 b has demanded a valuation of the property, cf. § 20 b second paragraph, he bears the costs in accordance with the rules in the Appraisement Act § 42 first and second paragraphs. But if the owner is not willing to sell at the valuation amount, the owner bears the costs where the valuation amount is lower than the offer amount. On a challenge to the valuation, the Appraisement Act § 42 third paragraph applies.
+@@ 38 § 21
+# Refusal of redemption when consent to redemption would be clearly unreasonable
+If a holder of an allodial right wishes to redeem a property by allodial right from a younger brother or sister who has taken it over from their parents, the court may refuse redemption when, in the circumstances, it would be clearly unreasonable if the older sibling were allowed to drive the younger one away. Account may be taken, among other things, of whether the older sibling has been absent for a long time and pursues another occupation for which he has trained through schooling or practice, while the younger one has been at home and helped on the farm and must be regarded as fit to run it.
+Allodial redemption may also in other cases be refused against an owner with or without an allodial right, when it would be clearly unreasonable if the redeemer were allowed to drive the owner away.
+When a holder of an allodial right demands that the property be allotted to him on division of an estate, and such allotment would be clearly unreasonable in relation to another party to the estate with a poorer allodial right, the court may make a different decision on the basis of the considerations mentioned in the first paragraph. In that case the matter shall be dealt with in the form of a civil action.
+@@ 39 § 22
+# Separated plots, zoned areas and co-ownership shares
+A separated plot for a dwelling house, commercial building, industrial undertaking, warehouse, boathouse, garage or the like may not be redeemed by allodial right. The same applies to land that falls under § 5, unless at the time of redemption it is used for agricultural purposes and it must be expected that this will continue for the next 15 years.
+Land that falls under § 4 may be redeemed by allodial right only in connection with redemption of a property from which the land has been separated.
+@@ 40 § 23
+# Right of redemption on a change of circumstances
+Property which, following a change of circumstances, no longer meets the conditions for land eligible for allodial acquisition under § 2 of this Act, may not be redeemed by allodial right.
+@@ 41 § 24
+# Right of redemption to a separately registered smallholding
+A separately registered smallholding which, with the consent of the agricultural authority, has been separated from a larger holding and on which buildings have been erected, may not be redeemed pursuant to an allodial right to the main holding. A new allodial right to the smallholding may be acquired when the conditions for allodial acquisition are met. If the smallholding is separated off to someone who already has an allodial right to the main holding, the allodial right of the transferee and his line remains in force.
+@@ 42 § 25
+# Waiver of allodial rights
+A holder of an allodial right may not transfer his right to another person. But he may bind himself in writing, either towards particular persons or generally, not to assert it.
+@@ 43 § 26
+# Right of redemption of children born after transfer or waiver of allodial rights
+A person who has transferred a property and therefore under the rules in § 19 third paragraph does not have a right of redemption, or who has waived his right of redemption under § 25, does not pass on any greater right than he himself has to children born after the transfer or the waiver.
+@@ 44 § 27
+# Postponement of a case on allodial redemption or public administration of an estate on application for a concession or for exemption from the farming obligation
+When, in connection with allodial redemption or public administration of an estate, an application is made for a concession because the residence obligation is not to be fulfilled, or for exemption from the farming obligation, the court shall postpone the final decision in the case until the question of concession or exemption has been decided.
+@@ 45 § 28
+# Allodial redemption and reclaiming on breach of the residence and farming obligations
+If a holder of an allodial right does not fulfil conditions on the residence obligation under the Concession Act § 5 second paragraph, or the farming obligation under the Land Act § 8, other holders of allodial rights may, within five years after the taking over took place, bring an action to redeem the property by allodial right, notwithstanding that the owner may have a better allodial right.
+If the owner has obtained the property by allodial redemption, the defendant in the redemption case may also bring an action to reclaim the property when conditions on the residence and farming obligations are not fulfilled. The same applies if the owner, before the time limit under the first paragraph has expired, transfers the property to someone who does not have an allodial right. Agricultural tenancy or another similar total right of use is also regarded as transfer. A claim for reclaiming under this paragraph ranks after the right of redemption of the holders of allodial rights under the first paragraph.
+When the allodial redemption or the reclaiming has been completed, the allodial right of the former owner lapses. If the allodial redemption or the reclaiming has been completed by someone who does not belong to the former owner's line, the allodial right also lapses for this line.
+@@ 46 § 30
+# When the State or a municipality has taken over allodial land
+If the State or a municipality has taken over or wishes to take over allodial land, and special reasons indicate that allodial rights ought not to be an obstacle, the King may decide on release from allodial rights.
+It may be set as a condition that the land be taken into use for the intended purpose within a specified time limit, or that preparatory work with a view to this be started within a certain time. If the time limit set expires without the conditions having been met, the land may be redeemed by allodial right, and the ordinary limitation period, cf. § 40, runs from this time. In this case, those who were born after the land passed out of the family are also regarded as having an allodial right, provided that they would otherwise have had it under the rules in §§ 8 and 9.
+@@ 47 § 32
+# Expropriation, cases similar to expropriation and exchange of property
+When a property is expropriated, older allodial rights lapse, with the exception of such special cases where the allodial right can be reconciled with the purpose of the expropriation.
+If someone has voluntarily given up all or some of a piece of allodial land, the King may release such land from older allodial rights when the transferee applies for this, and it must be assumed that a corresponding expropriation would have been carried out if the parties had not reached agreement.
+@@ 48 § 33
+# Case processing
+Before a decision is made on release from allodial rights under §§ 30 or 32, the holders of allodial rights shall, as far as is practicable, be given an opportunity to express their views on the question within a time limit of one month. In respect of a person to whom it is difficult to give individual notice, announcement in Norsk Lysingsblad and in a newspaper that is generally read in the locality is sufficient.
+When steps have been taken for release from allodial rights under §§ 30 or 32, an allodial redemption case that has been or is brought shall be stayed until the question of release from allodial rights has been decided.
+The Ministry may issue regulations on the case processing and on the tasks of the municipality in connection with applications for release from allodial rights under § 30 and § 32 second paragraph.
+@@ 49 § 34
+# Protection of the survivor in relation to children and grandchildren
+If a spouse has died and leaves allodial land in community of property with the survivor, who does not have the best allodial right, joint children or grandchildren may not take the property from the survivor before the latter has been granted a retirement pension or full disability benefit under the National Insurance Act and the child has reached the age of 18. When the child (the grandchild) has reached the age of 25, he or she may also otherwise be given the right to take over the property when, having regard to both parties, it would be clearly unreasonable if the survivor were to continue to use the property.
+These rules also apply if the property was the separate property of the deceased, if such a property regime as mentioned in the Act on marriage §§ 42 third paragraph and 43 applied between the spouses.
+The first paragraph applies correspondingly when the survivor of a marriage-like cohabitation becomes owner of the deceased's allodial land.
+@@ 50 § 35
+# Protection of the survivor in relation to the deceased's children from other relationships
+If a spouse has died and leaves allodial land in community of property with the survivor, who does not have the best allodial right, children from other relationships or their children may not take the land from the survivor before the child has reached the age of 18. The protection may be extended beyond this time when anything else would be clearly unreasonable, having regard to both parties.
+Section 34 second paragraph applies correspondingly.
+The first paragraph applies correspondingly when the survivor of a marriage-like cohabitation becomes owner of the deceased's allodial land.
+@@ 51 § 36
+# Protection of the survivor in relation to other holders of allodial rights
+Holders of allodial rights other than those mentioned in §§ 34 and 35 may not assert an allodial right against the surviving spouse, provided that the property has been in community of property with the deceased for at least five years. This applies as long as the survivor is not entitled to a pension as mentioned in § 34 first paragraph, and it is otherwise a condition that the holder of the allodial right could not have redeemed the property from the deceased spouse. Even before this time, a holder of an allodial right may assert an allodial right to the property when it would be clearly unreasonable if the survivor were to continue to hold it. § 34 second paragraph and § 39 first paragraph second sentence apply correspondingly.
+The first paragraph applies correspondingly when the survivor of a marriage-like cohabitation becomes owner of the deceased's allodial land.
+@@ 52 § 37
+# Several properties in the estate
+If there are several properties in an estate, the surviving spouse may not pursuant to §§ 34-36 claim more than one of them, at his or her own choice.
+@@ 53 § 38
+# The survivor's right to free housing
+When a surviving spouse must give up the property under §§ 34 to 36, he has the right to suitable free housing if this is possible and reasonable having regard to the interests of the transferee. This does not apply when the person concerned has moved from the property for good without a reservation of housing there.
+@@ 54 § 39
+# Residence and farming obligations of the survivor
+For the survivor to have protection as mentioned in §§ 34 to 36, he must, no later than from one year after he became owner, live on the property and use it as his actual residence, cf. the Concession Act § 6, and farm the property in accordance with the Land Act § 8. The authority that may grant a concession under the Concession Act may grant exemption from the residence obligation under the first sentence. The authority that may grant relief from the farming obligation under the Land Act § 8 a may grant exemption from the farming obligation.
+The right of use lapses if the survivor permanently moves from the property or if the property is not run in a proper manner.
+@@ 55 § 39a
+# Procedural rules when a holder of an allodial right claims the property
+When a holder of an allodial right claims the property under §§ 34 to 36, the rules in chapter XIV apply.
+@@ 56 § 40
+# Time limit for asserting the allodial right
+The right to allodial redemption must be asserted within six months from the day on which the document giving the new owner full title is registered. This also applies to transfer by inheritance. On forced sale, the limitation period is calculated from the registration of the deed of forced sale.
+The rules in the first paragraph nevertheless do not apply when an owner with an allodial right does not fulfil the residence obligation under the Concession Act § 5 or the farming obligation under the Land Act § 8. Other holders of allodial rights who had an allodial right when the owner had his title registered may in such a case demand to redeem the property, if the demand is made before the expiry of the period for which the owner has been made subject to the residence obligation or which follows from the Concession Act § 5 second paragraph.
+@@ 57 § 41
+# The family's loss of allodial rights
+If allodial land has, for such time as mentioned in § 40, belonged under registered title to someone who does not have an allodial right, without any of the holders of allodial rights having taken steps for allodial redemption and thereafter redeeming the property, the family loses its allodial right.
+With the exceptions mentioned in § 42 and § 43, those closer in the family also lose their allodial right when they have allowed an owner further down the order of allodial priority to hold allodial land under registered title for such time as mentioned.
+@@ 58 § 42
+# Allodial right and priority on return, inheritance and forced sale
+If an owner conveys the property back to an earlier owner from whom he descends, or the property reverts to the earlier owner by inheritance, or the earlier owner buys the property at a forced sale, the earlier owner's allodial right is not regarded as lost, even if he had the best allodial right and more than six months have passed since the other person had his title registered. The position in this case is the same as if the original transferor had owned the property the whole time.
+The same applies if a son or daughter who has taken over allodial land conveys it onward to one of the older siblings or their lines. The same also applies if one of the older siblings or their lines inherits the property or buys it at a forced sale.
+@@ 59 § 43
+# Right of redemption and priority on sale by an owner with an inherited allodial right
+On voluntary transfer of allodial land by an owner with an inherited allodial right, the older siblings and their lines may also assert an allodial right, even if the owner has owned the land with full title for more than six months. But they have priority after the seller's line. Transfer by inheritance is equivalent to voluntary transfer.
+If allodial land is sold away by forced sale from an owner as mentioned, this also applies to the others who have an allodial right under §§ 8 and 9, but in such a way that they rank after the owner and his line.
+@@ 60 § 44
+# Prescription against allodial rights
+When allodial land has been out of the allodial family for 20 years, the allodial right of this family lapses, even if the new owner does not have registered title, and regardless of whether new allodial prescription has then been completed.
+@@ 61 § 46
+# Division of an estate
+As long as the estate of a deceased person is under public or private administration, no limitation period runs between the joint owners of the estate in respect of allodial property in the estate. During this time, nor does any limitation period run for their descendants in relation to the owners of the estate.
+@@ 62 § 47
+# Spouses and cohabitants
+If a spouse has title to a property to which the other spouse has a better allodial right, no limitation period runs between them. During this time, nor does any limitation period run for holders of allodial rights who could not have redeemed the property if the spouse with the allodial right had owned the property.
+The first paragraph applies correspondingly where one party to a marriage-like cohabitation has title to property to which the other has a better allodial right.
+@@ 63 § 48
+# Cases of protection
+As long as a surviving spouse or cohabitant holds a property with protection against allodial redemption pursuant to §§ 34 to 36, cf. § 39, no limitation period runs for allodial rights to the property. This also applies if the holders of allodial rights allow the surviving spouse or cohabitant to hold the property beyond the time laid down in §§ 34 to 36.
+Nor does any limitation period run where holders of allodial rights may not demand to take over the property because of the provisions in § 19 second paragraph. This also applies where holders of allodial rights allow their mother or father to hold the property beyond the time laid down in § 19 second paragraph.
+@@ 64 § 49
+# Allodial valuation
+The valuation in an allodial valuation shall be made on the basis of the use of the property that is natural and foreseeable according to the conditions in the locality, and that can be reconciled with the property being mainly used for agricultural purposes.
+The rules in the first paragraph apply correspondingly to the valuation of allodial property when someone, on division of an inheritance or division between spouses, takes over property by virtue of an allodial right. When such valuation takes place by a probate valuation, cf. the Inheritance Act § 106, §§ 50 and 71 second paragraph apply correspondingly as far as appropriate.
+@@ 65 § 50
+# Discharge of encumbrances
+The redeemer may demand discharge of encumbrances on the property that are covered by the valuation amount when they were imposed after the limitation period began, cf. § 40. Regarded as such encumbrances are, among other things, purchase contracts, agricultural tenancy, ground leases of plots, positive and negative easements, perpetual charges on land, mortgages and the separation of a plot, also if the plot is sold during the limitation period. What is said here also applies to rights of disposal imposed earlier, if they are particularly burdensome.
+The redeemer may terminate an agreement on agricultural tenancy for a longer time than 5 years and an agreement on lease of land with effect from the first customary moving day (faredag) that comes one year after the notice of termination, and after he has taken over the property. He may terminate an agreement on lease of housing under the rules in Act of 26 March 1999 no. 17 on tenancy agreements § 9-6. Termination under this paragraph – which may be given when a redemption case has been brought – applies even if the agreement does not permit such termination.
+@@ 66 § 51
+# What the farm succession right is
+When the owner of allodial land or land eligible for allodial acquisition dies and the land passes by inheritance to his descendants, one of these has the right, on division of the estate, to have it allotted to him, on conditions that appear from the following sections. This right, which is called the farm succession right (åsetesrett), does not apply to a co-ownership share except where the remainder of the property is owned by the spouse or cohabitant of the deceased and the heir is a descendant of the latter as well.
+Land that does not meet the conditions for land eligible for allodial acquisition at the time when the deceased dies is not subject to the farm succession right.
+The rules on the residence and farming obligations in the Concession Act § 5 second paragraph and the Land Act § 8 first paragraph apply correspondingly when a farm succession heir takes over land.
+@@ 67 § 52
+# The order of farm succession
+Which of the descendants has the best farm succession right is decided under the rules in § 12.
+Adopted children and descendants of adopted children obtain a farm succession right with priority according to the time of adoption.
+Children of a spouse or a cohabitant from another relationship do not have a farm succession right to land which under § 15 is regarded as brought into the estate by the other alone. In the case of land which under § 15 third or fourth paragraph may be acquired allodially jointly, joint children have a better farm succession right than children from other relationships.
+If the person with the best farm succession right does not have the best allodial right among the descendants, the one of them who has the best allodial right takes precedence, with the rights that the farm succession right gives.
+If in special cases it would lead to clearly unreasonable results to follow the ordinary order of farm succession, the court may make a different decision on the basis of the considerations mentioned in § 21. In that case the matter shall be dealt with in the form of a civil action.
+@@ 68 § 53
+# The properties to which the farm succession right applies
+The rules in § 14 apply correspondingly to the farm succession right, and then regardless of whether properties in the estate are allodial land or not.
+If both parents have died and have each left their own properties, the two estate settlements shall be viewed as one for the purposes of these rules, even if they do not take place at the same time.
+@@ 69 § 54
+# Division of property
+If an owner finds that his property is of such size and yield capacity that one household does not need the whole, he may, with the consent of the agricultural authority, divide the property between two or more of the farm succession heirs.
+Division of property as mentioned in the first paragraph may be made while the owner is alive or after he has died. In the latter case the owner must have drawn up a written document on how the division shall take place.
+@@ 70 § 55
+# Allodial land taken over by farm succession right
+If property that has been taken over under §§ 53 or 54 is allodial land, the allodial right remains in the line of the heir to whom the property has been allotted, so that the other farm succession heirs may not assert an allodial right against the transferee or any of his descendants.
+If the transferee's line has died out, the allodial right passes first to the nearest of the lines that did not receive any land in the division. If there is no such line, the allodial right passes to the person with the best right in the lines that first received land.
+@@ 71 § 56
+# Farm succession valuation
+The farm succession heir is entitled to have determined, by judicial appraisement, a takeover price that is reasonable in the circumstances. The valuation shall be made with particular regard to the transferee being able to manage to keep the property. If there is debt in the estate, the valuation shall at least correspond to the debt. The farm succession valuation may not in any case be set higher than the value of the property by allodial valuation, cf. § 49.
+What is said in the first paragraph also applies if there is a surviving spouse among the joint owners of the estate.
+@@ 72 § 57
+# Subsequent settlement
+If someone who has taken over land on division of an estate pursuant to a farm succession right or allodial right or by allodial redemption transfers the land within 10 years with a considerable profit, a subsequent settlement shall take place if this is demanded by a co-heir or by the defendant in the redemption case. The defendant in the redemption case must be a first cousin of the plaintiff or more closely related.
+A subsequent settlement shall also take place in accordance with the rules in the first paragraph where land has been transferred to a descendant of the owner on principles similar to farm succession. The same applies where someone has taken over land by voluntary transfer if it must be assumed that there would otherwise have been allodial redemption.
+A demand for such subsequent settlement must be made within 6 months after the registration of the document of title. The sum that the transferor shall pay is, failing agreement, to be determined by judicial appraisement.
+These rules also apply when parts of the property are transferred at prices considerably above what they must be assumed to have been reckoned at in the farm succession valuation or in the allodial redemption.
+Expropriation of a property or parts of it is, for the purposes of the rules in this section, regarded as equivalent to transfer. The same applies to a ground lease or lease of land when the period of the ground lease or lease is at least 20 years, or the lessee, when the time has expired, has a right of renewal such that the time in total is at least 20 years.
+@@ 73 § 58
+# Damages
+On reclaiming as mentioned in § 28 second paragraph, the person reclaiming may claim damages for loss he has suffered by having been forced to vacate the property. The claim must in that event be asserted in connection with the reclaiming.
+@@ 74 § 59
+# Relationship to the Dispute Act
+The provisions of the Dispute Act apply to allodial redemption cases, in so far as not otherwise laid down in this chapter.
+@@ 75 § 60
+# Writ of summons, defendant and venue
+A person who wishes to redeem a property by allodial right must issue a writ of summons against the owner at the district court in the judicial district where the property is situated. There shall be no mediation in the conciliation board.
+The person who has taken over the property by binding agreement, or who has become owner on another legal basis, is regarded as owner. A writ of summons against the person who has registered title to the property is always sufficient to interrupt the limitation period.
+@@ 76 § 61
+# What the writ of summons must contain, and service
+The provisions of the Dispute Act § 9-2 apply to the writ of summons. The writ of summons shall always state which property the action concerns, and give an account of the circumstances on which the plaintiff bases the claim for redemption. It shall also state the encumbrances that the plaintiff will, where relevant, demand discharged under the rules in § 50, and who are the holders of rights under such encumbrances.
+The writ of summons shall be sent for service on the defendant with a request to give a notice of defence within a time limit set by the court.
+@@ 77 § 62
+# Conveyance back
+After an allodial redemption case has been brought, the parties to a purchase agreement may not, with effect for the plaintiff, reverse the transaction, or agree that the property shall go back to the seller. This also applies if such a right of return had been agreed between the seller and the buyer.
+@@ 78 § 63
+# Restrictions on the owner's right of disposal after the writ of summons has been served
+After a writ of summons in an allodial redemption case has been served, the defendant may not do anything that causes the property to deteriorate.
+After the writ of summons has been served, the defendant may not fell more in the forest than what, according to a calculation by the forestry authority, corresponds to the increase in value due to the growth from that time on.
+At the request of the defendant, the judge shall give the forestry authority an order for a calculation as mentioned in the second paragraph, and set a time limit for when the calculation shall be made.
+The same rules apply to the case processing for decisions made by the forestry authority under this section, and to appeals against such decisions, as to decisions under Act of 27 May 2005 no. 31 on forestry.
+@@ 79 § 64
+# Separate hearing and judgment
+If the defendant asserts in the notice of defence that the plaintiff does not have a right of redemption, or that redemption ought to be refused under § 21, this question may be taken up for separate hearing and decision by judgment, provided that this procedure appears most expedient. In that case the case continues under the ordinary rules in the Dispute Act.
+@@ 80 § 65
+# On court hearing, mediation, judgment in favour of the defendant and allodial valuation
+When the case does not end with a judgment in favour of the defendant under § 64 or with a settlement and discontinuance, and the judge does not find reason for further case preparation with mediation, he sets the time and place for a court hearing to deal with the redemption case. The rules in the Appraisement Act §§ 11 - 17 apply here to the composition of the court.
+The court shall attempt mediation between the parties if this has not been done in an earlier court hearing. If a settlement is reached, the redemption case shall be discontinued. If a settlement is not reached, the court may – after the parties have been allowed to express their views – immediately give judgment in favour of the defendant when it appears beyond doubt that the plaintiff does not have a right of redemption, or the court unanimously finds that redemption ought to be refused under § 21. In other cases the case continues with an allodial valuation.
+The court decides whether a dispute on the right of redemption that has not been decided earlier shall be taken up for hearing and decision in connection with the valuation, or be postponed to the concluding hearing in the case, cf. § 69 and § 72.
+@@ 81 § 66
+# Allodial valuation, notice and party status of other holders of rights
+The rules in the Appraisement Act chapter 1 apply to the allodial valuation itself, in so far as not otherwise follows from this chapter. Sections 9, 10 and 21 do not apply.
+Holders of rights that are demanded discharged, or that it must be expected may lapse (cf. § 71 second paragraph), shall be given notice of the valuation, and have during it the same party status as the owner.
+@@ 82 § 67
+# Discharge and valuation of encumbrances
+Encumbrances that the plaintiff has demanded discharged under § 50 and that are not for a fixed sum of money shall be valued separately. The same applies to encumbrances that must be expected to be only partly covered by the valuation sum. If the court finds that the conditions for discharge are not met, an order to that effect shall be made, unless the demand for discharge is withdrawn.
+@@ 83 § 68
+# Demand for a new allodial valuation
+If the allodial valuation is set aside without being remitted, the party that wishes to have a new valuation must make a demand for this within 4 weeks after the order setting it aside has become final. If the case is decided by the Supreme Court, the time limit shall be calculated from the day on which the order is served.
+@@ 84 § 69
+# Court hearing to conclude the redemption case and objections to the claim for redemption
+When the allodial valuation has become final, and the procedure in § 72 has not been followed, the judge sets the time and place for a court hearing to conclude the redemption case.
+If the defendant does not raise any objection to the claim for redemption, or this has been established earlier by a final and enforceable judgment, cf. § 64, the case ends with an order to vacate.
+If the defendant has objections to the claim for redemption that have not been decided earlier, the proceedings continue under the ordinary rules for civil disputes. If the court is to sit with lay judges, these may be taken by drawing lots from among those who have been members of the appraisement court in the case.
+@@ 85 § 70
+# On deed of conveyance, payment of the redemption sum, taking over the use and security for the redemption sum
+In an order to vacate and in a judgment that finds for the plaintiff on the claim for redemption, the defendant shall be ordered to issue a deed of conveyance to the plaintiff, against payment of the redemption sum determined in the valuation. If the defendant has, in the time between the valuation and the concluding hearing, without reasonable grounds paid debt secured by mortgage within 60 % of the valuation sum, the plaintiff may demand that the settlement with the defendant be based on the mortgage debt not having lapsed, but the mortgage having passed to the defendant.
+The order or the judgment shall in addition include provisions on the time for conveyance, payment of the redemption sum and the taking over of the use of the property, and further – as far as necessary – on the parties' relationship to the property until the time of takeover. This shall as a main rule be set at the next 14 April. At the request of the plaintiff, the court may decide on special limitations on the right of disposal that the defendant shall have over the property in the time until the use is taken over. If the redemption sum is not to be paid immediately, the court shall, at the request of the defendant, order the plaintiff to provide such security for the redemption sum as the court determines. The court shall in that event also set a reasonable time limit for complying with such a demand. If special considerations do not apply, the time limit under the preceding sentence shall be one month.
+@@ 86 § 71
+# Discharge of encumbrances
+The plaintiff must, at the concluding hearing at the latest, state whether he will carry out discharge of encumbrances by which he is not bound under § 50, and which he has demanded discharged. The discharge sum shall in that event be paid to the right holder concerned within a time limit set by the court.
+Encumbrances which, according to their priority, are not covered by the valuation sum lapse when allodial redemption has been carried out. The plaintiff may demand that the order to vacate or the judgment state which encumbrances this applies to.
+If an encumbrance is partly covered by the valuation sum, the right holder may demand cash payment of the covered part, or that the encumbrance remain in place against his paying to the plaintiff the value of the uncovered part. The court may also consent to the encumbrance remaining in place in reduced form in accordance with the valuation, if this arrangement is practically possible.
+Allodial redemption has no effect on encumbrances on the property that do not lapse or are not discharged or terminated during the redemption case.
+@@ 87 § 72
+# Decisions under §§ 70 and 71 in connection with allodial valuation
+When the parties consent or the court unanimously finds that no decisive considerations stand in the way, the questions mentioned in §§ 70-71 may be taken up and decided in connection with the allodial valuation.
+@@ 88 § 73
+# Passing of the right of ownership, the risk of accidental events affecting the property and supplementary valuation
+The right of ownership passes to the plaintiff when he has received the deed of conveyance. From the same time the plaintiff bears the risk of accidental events affecting the property, unless the court has determined otherwise pursuant to § 70 second paragraph.
+If a party claims that after the allodial valuation, but before the conveyance to the plaintiff, something has happened that ought to lead to a change in the valuation, the court may decide on a supplementary valuation when it must be expected that this will give a considerable change in relation to the first valuation. The supplementary valuation shall decide only the changes in the valuation sum to which the new circumstances ought to lead, and shall not review the assessments in the original valuation on other points.
+@@ 89 § 74
+# When the plaintiff dies or loses legal capacity before the redemption case has been concluded
+If the plaintiff dies before the redemption case has been concluded, the other holders of allodial rights have the right to enter the case in his place. Those of the deceased's heirs of the body who would not themselves have been able to bring a redemption case also have the same right. That the time limit for any of the other holders of allodial rights to bring an independent redemption case has expired does not prevent them from making use of the right under this section, but in that case they rank after all the heirs of the body of the deceased.
+The provision in the first paragraph applies correspondingly if the plaintiff loses his legal capacity before the redemption case has been concluded, and the county governor withdraws the case on his behalf.
+When someone has a right as mentioned in the first or second paragraph, the redemption case shall be stayed for the time being. The court shall as far as possible notify the right holders. No later than 6 weeks after notice has been received, a holder of an allodial right who wishes to enter the case must give notification of this to the court. For a person who has not received such notice as mentioned, the time limit is one year calculated from the death. The court shall have the notification served on the defendant, and the case then proceeds. If no one has come forward when the time limit expires, the redemption case shall be discontinued. Reinstatement may not be granted for failure to observe the time limit under this paragraph.
+@@ 90 § 75
+# The plaintiff's loss of allodial right
+If the plaintiff does not carry out the allodial redemption or provide the security ordered for the redemption sum by the time laid down in an order to vacate or a final and enforceable judgment, he loses the allodial right to the property. This nevertheless does not apply when redemption is carried out at a later time than the court has laid down, or security is not provided as ordered by the court, and this is based on an agreement between the parties.
+@@ 91 § 76
+# On a claim for reclaiming
+The provisions in this chapter apply correspondingly to a claim for reclaiming under § 28 second paragraph as far as appropriate.
+@@ 92 § 77
+# Commencement
+This Act enters into force from the time determined by the King, cf. nevertheless § 78.
+The following Acts are amended or repealed from the same time as follows: – – –

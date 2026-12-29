@@ -1,0 +1,112 @@
+@@ 0 § 10-1
+# Commencement
+(1) The Act applies from the time determined by the King. The King may bring the provisions into force at different times.
+(2) From the time the Act begins to apply, the Act of 30 August 1991 no. 71 on state enterprises is repealed.
+@@ 1 § 10-2
+# Transitional provisions
+(1) A state enterprise that was established before the Act begins to apply is regarded as a state enterprise and follows the rules in this Act.
+(2) Regulations issued pursuant to the Act of 30 August 1991 no. 71 on state enterprises apply also after this Act has begun to apply.
+(3) The Ministry may issue further transitional provisions in regulations.
+@@ 2 § 10-3
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments shall be made to other Acts: – – –
+@@ 3 heading
+Overnight accommodation charge
+@@ 4 heading
+Cruise charge
+@@ 5 heading
+Visitor levy for Longyearbyen
+@@ 6 § 1-1
+# Purpose of the Act
+(1) The purpose of the Act is to contribute to financing tourism-related common goods through a visitor levy in the form of a charge in areas under particularly great pressure from tourism.
+(2) Tourism-related common goods that may be financed by a visitor levy are services, nature, cultural environments, infrastructure, buildings, and other elements, where the use of or the need for these increases significantly with the number of visitors.
+(3) Tourism-related common goods that may be financed by a visitor levy for Longyearbyen are public infrastructure and public services that are a prerequisite for tourism activity in Longyearbyen, and other services for the tourism industry.
+@@ 7 § 1-2
+# Application of the Act to Svalbard
+The Act applies to Svalbard with the exception of § 1-1 second paragraph, chapter 2 and chapter 3.
+@@ 8 § 2-1
+# Power to impose a municipal overnight accommodation charge
+(1) The municipality, through the municipal council, may issue regulations on an overnight accommodation charge in order to achieve the purpose in § 1-1.
+(2) The charge shall apply to the whole municipality.
+(3) The municipality, through the municipal council, may issue regulations on which months of the year the overnight accommodation charge shall apply.
+(4) The charge applies to the letting of rooms, flats, cabins, houses, etc. at hotels, hotel ships, hostels and other accommodation enterprises, including private letting outside business activity, where the customer has the use of the place of accommodation between 24.00 and 6.00 and for less than 30 consecutive days.
+(5) The liability to pay the charge arises when the overnight stay begins.
+(6) The charge shall be specified in the sales documentation for the service to which it is linked.
+(7) The Ministry may in regulations lay down exemptions from the charge.
+@@ 9 § 2-2
+# Plan for the use of the revenue from the overnight accommodation charge
+(1) The municipality shall prepare a plan for the use of the revenue from the charge. The plan shall contain a description of the tourism industry in the municipality and the challenges connected with many visitors. In the plan the municipality shall also assess whether it can cooperate with other municipalities on how the revenue from the charge may, where relevant, be used to develop the destination. The plan must give reasons why the introduction of the charge and the use of the revenue are in accordance with the purpose in § 1-1.
+(2) The municipality shall make arrangements for the business sector affected to be able to provide input to the plan.
+(3) The Ministry shall approve that the plan has been prepared in accordance with § 2-2 first and second paragraphs. The plan must be approved before the charge can enter into force.
+@@ 10 § 2-3
+# Basis of calculation
+The municipal overnight accommodation charge shall be calculated as a percentage surcharge of 3 per cent of the consideration paid for the overnight stay, excluding value added tax.
+@@ 11 § 2-4
+# The charge
+(1) A person who for payment supplies the service on which the charge is calculated shall calculate the charge, collect it from the customer and pay it to the municipality where the overnight stay takes place.
+(2) If a provider who is not registered in the Value Added Tax Register uses another person to act as intermediary for the service and collect the consideration on the provider's behalf, the intermediary is liable to the municipality.
+(3) Enterprises that are registered in the Value Added Tax Register shall calculate and pay the charge for the same periods and with the same payment deadlines as apply to the value added tax return.
+(4) Enterprises that are not registered in the Value Added Tax Register shall calculate and pay the overnight accommodation charge for one calendar year. The payment deadline is 10 March of the following year.
+(5) The fourth paragraph applies correspondingly to providers who let a home, secondary home or holiday property outside business activity.
+(6) The Ministry may in regulations lay down further provisions on the liability under the second paragraph.
+@@ 12 § 2-5
+# Collection authority
+The municipality is the collection authority.
+@@ 13 § 2-6
+# Duty to provide information and exceptions from the duty of confidentiality
+(1) The person liable to pay the charge shall on request give the municipality the information that is necessary to check the basis for the calculation, collection and payment of the charge. The municipality may set a deadline for providing information under the first sentence. The deadline shall not be shorter than four weeks.
+(2) The tax authorities' duty of confidentiality under the Tax Administration Act § 3-1 first paragraph does not prevent the municipality, for use in its work on the collection and control of the overnight accommodation charge, from receiving information from the tax authorities on:
+a. which taxpayers have had income from overnight accommodation services in the municipality
+b. the amount of income from such services that has been reported by a taxpayer and an intermediary company that the taxpayer has used
+c. the addresses of each of the taxpayer's let units.
+@@ 14 § 2-7
+# Coercive fine
+(1) If the person liable to pay the charge does not fulfil the duties under § 2-4 or § 2-6 first paragraph, the municipality may impose on that person a daily, continuous coercive fine. A coercive fine may not be set higher than five times the court fee per day.
+(2) The municipality may issue regulations on the level and assessment of the coercive fine.
+@@ 15 § 2-8
+# Appeal and deferral of payment
+(1) Individual decisions on the overnight accommodation charge may be appealed under the rules in the Public Administration Act.
+(2) The overnight accommodation charge shall be paid at the time fixed and in the amounts that follow from the decision, even if the decision has been appealed or legal proceedings have been brought concerning the decision.
+(3) The municipality may in special cases grant deferral of payment.
+@@ 16 § 2-9
+# Overdue charge and late payment interest
+(1) An overdue overnight accommodation charge is a basis for enforcement by execution lien.
+(2) In the event of late payment of the charge to the municipality, the person liable to pay the charge shall pay interest under the Late Payment Interest Act.
+@@ 17 § 2-10
+# Publication
+(1) The municipality shall without undue delay notify the Ministry of the municipal council's decision to adopt regulations on an overnight accommodation charge under § 2-1.
+(2) The Ministry may in regulations lay down further rules on the publication and commencement of the charge.
+@@ 18 § 3-1
+# Charge on cruise activity
+(1) The King may issue regulations on a charge on cruise activity.
+(2) The revenue from the charge may only be used to finance elements as mentioned in § 1-1 second paragraph.
+(3) In regulations under the first paragraph, rules may be laid down on, among other things:
+a. which types of cruise traffic and vessels are covered by the charge
+b. who is responsible for paying the charge
+c. the amount of the charge
+d. how the charge shall be calculated and paid
+e. who has authority to determine and collect the charge, including whether the authority shall be assigned to the municipality
+f. exemption from the liability to pay the charge
+g. duties to provide information for the person liable to pay the charge
+h. exceptions from the duty of confidentiality when tax information is disclosed
+i. coercive fines, basis for enforcement and late payment interest
+j. right of appeal and deferral of payment.
+@@ 19 § 4-1
+# Visitor levy for Longyearbyen
+(1) The King may issue regulations on a visitor levy for Longyearbyen. The visitor levy may be paid as a charge on the supply of overnight accommodation in Longyearbyen, and as a charge for each passenger who disembarks from or embarks on conventional cruise ships and expedition cruise ships in Longyearbyen.
+(2) The visitor levy shall finance public infrastructure and public services that are a prerequisite for tourism activity in Longyearbyen, and other services for the tourism industry.
+(3) In regulations under the first paragraph, rules may be laid down on, among other things:
+a. calculation of the charge and the amount of the charge
+b. collection
+c. coercive fines, basis for enforcement and late payment interest
+d. duty to provide information and exceptions from the duty of confidentiality
+e. appeal and deferral of payment
+f. exemption from the charge.
+@@ 20 § 5-1
+# Commencement
+(1) The Act applies from the time determined by the King. The King may bring the individual provisions into force at different times.
+(2) The Ministry may issue transitional provisions.
+(3) Until the amendment laid down in § 5-2 begins to apply, visitor levies may be collected under the rules for the collection of tax.
+@@ 21 § 5-2
+# Amendments to another Act
+– – –

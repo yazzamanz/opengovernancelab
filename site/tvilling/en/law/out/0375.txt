@@ -1,0 +1,391 @@
+@@ 0 heading
+Chapter 10 The Lawyers Supervisory Authority
+@@ 1 heading
+Chapter 11 The Lawyers Board
+@@ 2 heading
+Chapter 12 Rules on case processing
+@@ 3 heading
+Chapter 13 Judicial review of the validity of individual decisions
+@@ 4 heading
+Chapter 14 Legal assistance from persons other than lawyers
+@@ 5 heading
+Chapter 15 Commencement, transitional provisions and amendments to other Acts
+@@ 6 heading
+Chapter 2 Licence to practise as a lawyer
+@@ 7 heading
+Chapter 3 Legal practice on the basis of a foreign licence to practise as a lawyer
+@@ 8 heading
+Chapter 4 Associate lawyers
+@@ 9 heading
+Chapter 5 Cessation of a licence to practise as a lawyer
+@@ 10 heading
+Chapter 6 Administrative fines and prohibition against carrying on legal practice
+@@ 11 heading
+Chapter 7 Organisation of legal practice
+@@ 12 heading
+Chapter 8 Fundamental requirements for lawyers, etc.
+@@ 13 heading
+Chapter 9 Assistance by lawyers to external clients
+@@ 14 § 1
+# Scope
+(1) The Act applies to lawyers and others who engage in legal practice and legal assistance in Norway. Chapter 5 of the Act also applies to persons with a Norwegian licence to practise as a lawyer who practise in foreign law firms.
+(2) The King may issue regulations on the application of the Act to activity carried on in Svalbard and Jan Mayen.
+@@ 15 § 2
+# Definitions
+In this Act, the following terms mean:
+a. lawyer: a person with a Norwegian licence to practise as a lawyer
+b. client: a natural or legal person whose interests are safeguarded by a lawyer
+c. jurist: a person with a Norwegian law degree (juridisk embetseksamen) or a master's degree in law
+d. legal assistance: advice and other assistance on legal questions provided to others
+e. legal practice: legal assistance in and out of court proceedings that a lawyer provides to a client and other assistance from a lawyer that it is usual for lawyers to provide, or activity that the licence to practise as a lawyer, pursuant to other Acts, gives the lawyer the right to carry on.
+@@ 16 § 3
+# Mandatory nature
+The provisions of the Act may not be derogated from, unless this follows from statute.
+@@ 17 § 4
+# Issue of a licence to practise as a lawyer
+(1) The Lawyers Supervisory Authority issues licences to practise as a lawyer. A licence to practise as a lawyer may be granted to persons over 18 years of age who satisfy the following conditions:
+a. The person has a Norwegian law degree (juridisk embetseksamen), a master's degree in law or a corresponding foreign legal education.
+b. The person has for at least two years worked as an associate lawyer, as a judge or deputy judge, in a position with the prosecuting authority in which the handling of court cases forms a substantial part, or in another approved legal position.
+c. The person has completed and passed the lawyers' course.
+d. The person is of good repute. An extended ordinary police certificate of conduct shall be presented pursuant to the Police Databases Act § 40 and § 41 no. 2.
+e. There are no circumstances that would have caused the licence to practise as a lawyer to lapse or be revoked or suspended pursuant to §§ 14, 15 or 16.
+f. The person has not been made subject to a prohibition against providing legal assistance pursuant to § 70.
+(2) A person who applies for a licence to practise as a lawyer shall substantiate that he or she will fulfil the duty to provide security pursuant to § 5, the duty to have an auditor pursuant to § 42 and the duty to pay contributions pursuant to § 60.
+(3) The Ministry issues regulations on
+a. the issue of licences to practise as a lawyer, including on issue on the basis of a foreign legal education, practice or licence to practise as a lawyer
+b. the practice requirement, including on whether other legal work may be approved pursuant to the first paragraph letter b
+c. experience of conducting court cases as a condition for counting practice as an associate lawyer
+d. the content and conduct of the lawyers' course.
+@@ 18 § 5
+# Duty of lawyers to provide security
+(1) A lawyer who is to engage in legal practice shall provide security for liability in damages that the lawyer may incur in the course of the legal practice. The security shall not cover liability for which the lawyer has provided other security pursuant to provisions laid down in or pursuant to statute.
+(2) The Ministry may issue regulations on the provision of security, including on exemption from the duty to provide security, the duty of the provider of the security to provide information to the Lawyers Supervisory Authority, and the provision of security for persons with a foreign licence to practise as a lawyer who are to appear as counsel or defence counsel in Norway.
+@@ 19 § 6
+# Application for a new licence to practise as a lawyer
+(1) If a person who has previously held a licence to practise as a lawyer applies for a new licence, the conditions in § 4 first paragraph letters d, e and f and § 4 second paragraph apply.
+(2) A person who applies for a new licence to practise as a lawyer after the licence has lapsed pursuant to § 14 letter c, d or e, or after a decision on revocation pursuant to § 15, must in addition substantiate that there are no longer circumstances that provide grounds for lapse or revocation. If the licence has lapsed pursuant to § 14 letter e, the bankruptcy does not provide grounds for refusing a new licence if the Lawyers Supervisory Authority finds it unobjectionable that the person concerned engages in legal practice despite the bankruptcy.
+(3) A person whose licence to practise as a lawyer has been revoked pursuant to § 15 first paragraph may apply for a new licence to practise as a lawyer no earlier than two years after the licence was suspended or revoked, unless otherwise stated in the decision on revocation. If the application is refused, a new waiting period of one year applies.
+(4) The Ministry may issue regulations on simplified case processing for applications for a new licence to practise as a lawyer after notification of cessation of legal practice pursuant to § 14 letter b.
+@@ 20 § 7
+# Use of the title of lawyer
+(1) Only persons with a Norwegian licence to practise as a lawyer have the right to use the title of lawyer (advokat).
+(2) Persons with a foreign licence to practise as a lawyer who engage in legal practice in Norway pursuant to §§ 8 or 9 may use their foreign lawyer's title. The title shall be stated in the language of the country where the licence was issued, and it shall be clearly stated that the licence is not Norwegian.
+(3) Visiting lawyers as mentioned in § 9 shall in addition state the professional organisation to which the person concerned belongs, or the court before which the person concerned has a right of audience under the legislation of the country where the licence was issued.
+@@ 21 § 8
+# Legal practice on a permanent basis on the basis of a foreign licence to practise as a lawyer
+(1) Persons with a licence to practise as a lawyer from an EEA State or Switzerland who wish to engage in legal practice in Norway on a permanent basis shall register with the Lawyers Supervisory Authority. The Lawyers Supervisory Authority may grant other persons with a foreign licence to practise as a lawyer a permit to engage in legal practice in Norway on a permanent basis. Persons who engage in legal practice in Norway pursuant to this provision have the same rights and duties as persons with a Norwegian licence to practise as a lawyer, unless otherwise provided by or pursuant to statute.
+(2) The Ministry issues regulations on the right of persons with a foreign licence to practise as a lawyer to engage in legal practice in Norway on a permanent basis and on the case processing of the Lawyers Supervisory Authority when handling cases pursuant to the first paragraph.
+@@ 22 § 9
+# Visiting lawyers
+The Ministry issues regulations on the right of persons with a foreign licence to practise as a lawyer to engage in legal practice in Norway on a non-permanent basis, and on the rights and duties of such persons. Persons who engage in legal practice as mentioned in the first sentence are called visiting lawyers.
+@@ 23 § 10
+# Lapse, revocation, suspension and prohibition against engaging in legal practice
+(1) A permit to engage in legal practice on a permanent basis in Norway on the basis of a foreign licence to practise as a lawyer lapses if circumstances as mentioned in § 14 letters a to e arise.
+(2) The Lawyers Supervisory Authority may revoke the permit if the conditions in § 15 first paragraph or second paragraph are satisfied. § 15 third to fifth paragraphs apply correspondingly.
+(3) The Lawyers Supervisory Authority may suspend the permit if the conditions in § 16 first paragraph first or second sentence are satisfied.
+(4) The Lawyers Supervisory Authority may prohibit visiting lawyers and persons with a licence to practise as a lawyer from an EEA State or Switzerland from engaging in legal practice in Norway for a specified period of up to two years if the conditions for revocation pursuant to the second paragraph or the conditions for suspension pursuant to the third paragraph are satisfied. A person who engages in legal practice in contravention of such a prohibition shall be punished by a fine or imprisonment for up to six months.
+(5) The Ministry may issue regulations on revocation of, suspension of and prohibition against the right to engage in legal practice in Norway on the basis of a foreign licence to practise as a lawyer.
+@@ 24 § 11
+# Authorisation of associate lawyers
+(1) Every lawyer has the right to let an authorised associate appear on his or her behalf. Authorisation of associate lawyers is granted by the Lawyers Supervisory Authority. The associate lawyer shall be over 18 years of age and satisfy the following conditions:
+a. The person has a Norwegian law degree (juridisk embetseksamen), a master's degree in law or a corresponding approved foreign education.
+b. The person is of good repute. An extended ordinary police certificate of conduct shall be presented pursuant to the Police Databases Act § 40 and § 41 no. 2.
+c. There are no circumstances that would have led to the authorisation lapsing pursuant to § 14 letter c or d, being revoked pursuant to § 15 first paragraph or second paragraph letter a or e, or being suspended pursuant to § 16 first paragraph first sentence.
+d. The person has not been made subject to a prohibition against providing legal assistance pursuant to § 70.
+(2) The Ministry may issue regulations on the approval of foreign education.
+@@ 25 § 12
+# Follow-up of the associate lawyer
+(1) A lawyer shall be designated to supervise the associate lawyer and ensure that the associate lawyer is given proper guidance.
+(2) An associate lawyer may only provide assistance on behalf of a principal. The principal is responsible for the work the associate lawyer does in the individual case.
+(3) The associate lawyer shall comply with the rules that apply to the conduct of lawyers.
+(4) The Ministry may issue regulations on the requirements to be met by the lawyer designated pursuant to the first paragraph and by the principal.
+@@ 26 § 13
+# Cessation of authorisation as an associate lawyer
+(1) An authorisation as an associate lawyer lapses if circumstances as mentioned in § 14 letters a to d arise.
+(2) The Lawyers Supervisory Authority may revoke the authorisation if the conditions in § 15 first paragraph or second paragraph letter a, d or e are satisfied.
+(3) The Lawyers Supervisory Authority may suspend the authorisation pursuant to § 16 first paragraph first sentence.
+@@ 27 § 14
+# Lapse of a licence to practise as a lawyer
+A licence to practise as a lawyer lapses if
+a. the lawyer dies
+b. the lawyer notifies the Lawyers Supervisory Authority of the cessation of legal practice
+c. the lawyer is deprived by judgment of the right to engage in legal practice pursuant to the Penal Code § 56
+d. a guardian is appointed for the lawyer pursuant to the Guardianship Act chapter 4
+e. bankruptcy proceedings are opened in respect of the lawyer's estate.
+@@ 28 § 15
+# Revocation of a licence to practise as a lawyer
+(1) The Lawyers Supervisory Authority may revoke a licence to practise as a lawyer if the lawyer is considered unfit to engage in legal practice as a result of criminal offences, lack of financial control, gross or repeated breaches of duties laid down in or pursuant to statute or other correspondingly serious circumstances.
+(2) If one or more of the following circumstances exist, the Lawyers Supervisory Authority may issue a written order with a reasonable time limit for rectifying the matter:
+a. The lawyer does not satisfy the requirements in § 19.
+b. The lawyer is in breach of the duty pursuant to § 5 to provide security or the duty pursuant to § 60 to pay contributions to the Lawyers Supervisory Authority or the Lawyers Board.
+c. The lawyer neglects his or her duties pursuant to §§ 42 or 62. This also includes giving access for inspection pursuant to § 45.
+d. The lawyer is asked to give an explanation to the Lawyers Supervisory Authority or the Lawyers Board about matters relating to the legal practice, but does not give a satisfactory explanation.
+e. The lawyer carries on professional activity in contravention of § 27 second paragraph.
+If the lawyer does not rectify the matter within the time limit, the Lawyers Supervisory Authority may revoke the licence to practise as a lawyer.
+(3) A person whose licence to practise as a lawyer is revoked pursuant to the first or second paragraph may not take up a position as an associate lawyer, unless the decision provides otherwise.
+(4) If the conditions in § 70 are satisfied, the Lawyers Supervisory Authority may at the same time prohibit the person concerned from providing legal assistance pursuant to § 70. § 70 first paragraph second sentence does not apply.
+(5) The Lawyers Supervisory Authority may not decide that a lawyer whose licence is revoked shall appeal against the decision to the Lawyers Board before legal proceedings may be brought concerning the validity of the decision.
+@@ 29 § 16
+# Suspension of a licence to practise as a lawyer
+(1) The Lawyers Supervisory Authority may suspend a licence to practise as a lawyer if a lawyer is charged with a criminal offence, and it must be assumed that the licence will be revoked pursuant to § 15 first paragraph if the lawyer is found guilty. A licence may also be suspended if strong reasons indicate that suspension is necessary pending a final decision on revocation pursuant to § 15. In the assessment pursuant to the second sentence, great weight shall be attached to the interests of the clients. § 15 second paragraph second sentence, third paragraph and fourth paragraph apply correspondingly to suspension.
+(2) The Lawyers Supervisory Authority shall always consider suspension when a lawyer is charged with a criminal offence, and it must be assumed that the licence to practise as a lawyer will be revoked if the lawyer is found guilty.
+(3) If a licence to practise as a lawyer is suspended and the conditions for revocation are satisfied, the Lawyers Supervisory Authority shall make a decision on revocation as soon as the circumstances that gave grounds for the suspension have been clarified.
+(4) A decision on suspension pursuant to the first paragraph first sentence lapses upon a final and enforceable judgment of acquittal.
+@@ 30 § 17
+# Administrative fines
+(1) If a lawyer, a law firm or an organisation or entity with organisation lawyers has materially or repeatedly contravened §§ 20, 21, 22, 24, 25 or 36, the Lawyers Supervisory Authority may impose an administrative fine of up to ten times the National Insurance basic amount.
+(2) Administrative fines may be imposed on natural persons only for intentional or negligent contraventions. Administrative fines may be imposed on law firms or organisations or entities with organisation lawyers pursuant to the Public Administration Act § 46 first paragraph.
+(3) The Ministry may issue regulations on administrative fines pursuant to this Act, including on administrative fines for contraventions of regulations issued pursuant to the Act, which considerations may or shall be given weight in the assessment of whether an administrative fine shall be imposed, the determination and collection of the administrative fine, and interest and an additional charge if the administrative fine is not paid when due.
+(4) The right of the Lawyers Supervisory Authority to impose administrative fines becomes time-barred after two years. The limitation period is calculated from when the contravention ceased. The period is interrupted when the Lawyers Supervisory Authority gives advance notice of or makes a decision on an administrative fine. The Ministry may issue regulations on limitation, including divergent rules on the limitation period and interruption of the period for particular types of contraventions.
+@@ 31 § 18
+# Prohibition against carrying on legal practice
+In the event of material breaches of the rules for legal practice, the Lawyers Supervisory Authority may prohibit an organisation or an entity with organisation lawyers from carrying on legal practice.
+@@ 32 § 19
+# Organisation of legal practice
+(1) Legal practice may only be organised in accordance with §§ 20 to 25.
+(2) The Ministry may issue regulations providing that legal practice carried on by insurance undertakings offering legal expenses insurance may be organised in a manner other than that which follows from the first paragraph.
+@@ 33 § 20
+# Law firms
+(1) Law firms that carry on legal practice may, in addition to legal practice, only carry on activity that has a natural connection with the legal practice and that is not liable to weaken confidence in the independence of the firm.
+(2) Legal practice on behalf of a law firm may only be carried on by lawyers or by an associate lawyer on behalf of a lawyer.
+(3) Legal assistance pursuant to § 66 may not be provided on behalf of a law firm.
+(4) The law firm is responsible for carrying on its activity in accordance with the rules in or pursuant to this Act.
+@@ 34 § 21
+# Organisation of law firms
+(1) Law firms shall be organised as undertakings or as sole proprietorships owned by a lawyer. The name of a law firm shall contain the word advokat (lawyer).
+(2) Only persons who carry on a substantial part of their professional activity in a law firm may be owners of the firm. A holding company may nevertheless own shares in a law firm if the holding company is owned by persons who carry on a substantial part of their professional activity in the owned firm, and the holding company complies with the conditions in this section and in §§ 20 and 22.
+(3) If the law firm has a board, lawyers who carry on a substantial part of their professional activity in the firm shall at all times constitute the majority of the board. Persons who are associated with another law firm, clients and other persons who have a connection, position or the like that means that the law firm is not independent, may not be members of the board.
+(4) In law firms run as cooperative undertakings, only persons who carry on substantial professional activity in the undertaking, and legal persons organised under the rules for holding companies in the second paragraph, may be members. Otherwise, the second paragraph and § 22 apply correspondingly.
+(5) The Ministry may issue regulations on
+a. business names for law firms established by persons with a foreign licence to practise as a lawyer
+b. the right to carry on legal practice in Norway from undertakings with their head office in another State.
+@@ 35 § 22
+# Requirements for owners and the management of law firms
+(1) Owners, members of the board, the general manager and others who take part in the management of a law firm shall be of good repute and not be considered unfit as a result of criminal offences, lack of financial control, gross or repeated breaches of duties laid down in or pursuant to statute or other correspondingly serious circumstances. An extended ordinary police certificate of conduct shall be presented pursuant to the Police Databases Act § 40 and § 41 no. 2.
+(2) If a person as mentioned in the first paragraph no longer satisfies the conditions, the person concerned shall resign from the position, role or office without undue delay. Owners shall dispose of the ownership interest as soon as possible and at the latest within one year after it has been established that the requirements in the first paragraph are not satisfied.
+(3) The Ministry may issue regulations on which persons are covered by the requirements in the first paragraph, the law firm's duty to report on changes in ownership or management, and the disposal of ownership interests.
+@@ 36 § 23
+# Partner liability in general partnerships
+In general partnerships, it may be agreed that the partners shall not have partner liability for claims for damages that the partnership incurs in the course of the legal practice, if at least one of the partnership's lawyers is jointly and severally liable with the partnership. The Partnerships Act § 2-4 third paragraph applies correspondingly.
+@@ 37 § 24
+# In-house lawyers
+(1) An in-house lawyer is an employed lawyer who provides assistance as a lawyer to the employer. In-house lawyers employed in private undertakings may in addition provide assistance as a lawyer to enterprises that form part of a group with the employer. In-house lawyers who are employed in a central government body, a county authority or a municipality may in addition provide assistance as a lawyer to public enterprises that cooperate with the employer. In-house lawyers may also provide assistance as a lawyer to others in a community of interest with the employer. In-house lawyers may not provide assistance as a lawyer to others as part of the employer's business concept.
+(2) When an in-house lawyer acts externally, it shall be stated in which enterprise the lawyer is employed. In-house lawyers shall be placed in the enterprise in such a way that the lawyer's independence is safeguarded.
+(3) In-house lawyers shall not perform tasks for their employer that may impair their independence.
+(4) The second and third paragraphs apply correspondingly to associate lawyers who are employed under an in-house lawyer.
+@@ 38 § 25
+# Organisation lawyers
+(1) An organisation lawyer is a lawyer who is employed in an organisation or other entity and who provides assistance as a lawyer to the members or others. The organisation or entity shall not have any financial purpose in the legal practice.
+(2) When an organisation lawyer acts externally, it shall be stated in which organisation or entity the lawyer is employed.
+(3) The employer may set reasonable financial limits and other limits for assistance by lawyers to members or other clients.
+(4) The organisation or entity as mentioned in the first paragraph shall ensure that the rules for legal practice are complied with.
+(5) The second to fourth paragraphs apply correspondingly to associate lawyers who are employed under an organisation lawyer.
+@@ 39 § 26
+# Independence
+Lawyers shall be independent.
+@@ 40 § 27
+# Right to combine legal practice with other activity
+(1) Lawyers may not carry on activity other than legal practice if this may impair the lawyer's independence.
+(2) Lawyers may not hold positions in adjudicative activity or the prosecuting authority.
+@@ 41 § 28
+# Prohibition against instructions
+(1) No one may instruct a lawyer responsible for an assignment on the professional performance of the work.
+(2) An organisation lawyer may nevertheless be ordered to terminate an assignment when this is necessary in order not to come into conflict with the non-profit interests that it is the employer's purpose to promote.
+(3) Only a superior lawyer may instruct an in-house lawyer on the professional performance of the work.
+@@ 42 § 29
+# Loyalty
+Lawyers shall act with loyalty to the clients and to the community governed by law and promote the interests of their clients within the limits set by statute and the rules of good professional conduct for lawyers.
+@@ 43 § 30
+# Professional competence
+Lawyers shall act with professional competence and shall have good knowledge of the areas of law on which they give advice.
+@@ 44 § 31
+# Continuing education
+The Ministry issues regulations providing that lawyers shall complete continuing education and on the content and conduct of the continuing education.
+@@ 45 § 32
+# Duty of confidentiality of lawyers
+(1) Lawyers have a duty of confidentiality concerning all information that they gain access to, prepare or on behalf of clients communicate in connection with assignments or possible assignments in the legal practice, and that is not generally known or generally available.
+(2) The duty of confidentiality does not apply to the extent that the person entitled to confidentiality consents.
+(3) The duty of confidentiality does not prevent the lawyer from using the information to the extent necessary for the fulfilment of statutory requirements for the legal practice, the running of the legal practice and ordinary office administration.
+(4) The duty of confidentiality does not prevent the lawyer from using the information, to the extent necessary, to recover outstanding claims against clients or payers or to safeguard his or her own interests if clients raise objections or bring claims against the lawyer.
+(5) The duty of confidentiality applies correspondingly to lawyers' staff and other assistants. The lawyer shall inform the assistants of the duty of confidentiality.
+@@ 46 § 33
+# Exceptions from the duty of confidentiality of lawyers
+(1) Lawyers may share information as mentioned in the Criminal Procedure Act § 119 first paragraph and the Dispute Act § 22-5 first paragraph when this is expressly laid down or clearly presupposed in or pursuant to statute. A person who gains access to the information may only use the information for the purpose that the exception is intended to safeguard, unless it is expressly laid down or clearly presupposed in or pursuant to statute that the information may also be used to safeguard other purposes. The second sentence also applies when the information is shared further.
+(2) The duty of confidentiality pursuant to § 32 does not prevent the sharing of information other than that mentioned in the first paragraph when it follows from or pursuant to statute that the information may be shared irrespective of a statutory duty of confidentiality.
+(3) When an exception from the duty of confidentiality has been made in or pursuant to statute, the person who gains access to the information has a duty of confidentiality concerning information as mentioned in § 32 first paragraph. The duty of confidentiality concerning information pursuant to the Lawyers Act § 32 first paragraph lapses after 100 years.
+@@ 47 § 34
+# Information security
+The Ministry may issue regulations on information security in legal practice.
+@@ 48 § 35
+# Personal data
+The Ministry may issue regulations on the processing of personal data in legal practice.
+@@ 49 § 36
+# Keeping of archives
+(1) Lawyers shall keep a proper archive of physical and electronic documents that they have received or produced in connection with assignments as a lawyer. The documents shall be kept for ten years or longer if the nature of the assignment or the content of the documents so indicates.
+(2) The Ministry may issue regulations on the keeping of archives and limitations on the duty to keep archives.
+@@ 50 § 37
+# Good professional conduct for lawyers
+(1) Lawyers shall act in accordance with good professional conduct for lawyers.
+(2) The Norwegian Bar Association may draw up more detailed rules on what shall be considered good professional conduct for lawyers. The rules may be approved by the Ministry and in that case have effect as regulations. The Ministry may approve or reject the Norwegian Bar Association's proposals for regulations. The same applies to amendments to the regulations.
+@@ 51 § 38
+# Scope of the chapter
+The provisions of this chapter apply to assistance by lawyers to external clients.
+@@ 52 § 39
+# Lawyer responsible for the assignment
+For each assignment there shall be one lawyer who is responsible for the assignment or specific lawyers who are responsible for specific parts of the assignment. The client shall be informed of which lawyer is responsible for the assignment. If a client has approached a particular lawyer, that lawyer is regarded as responsible for the assignment, unless the client is informed otherwise.
+@@ 53 § 40
+# Liability in damages
+(1) The lawyer responsible for the assignment is jointly and severally liable with the law firm or the enterprise in which the lawyer is employed for liability in damages that the law firm or enterprise incurs in connection with the assignment. In addition to the lawyer responsible for the assignment, other lawyers who have independently caused the law firm or enterprise to incur liability in damages in connection with the assignment are jointly and severally liable with the law firm or enterprise.
+(2) If the client has not been informed of who is responsible for the assignment, and this is not clearly apparent from the circumstances otherwise either, the lawyer who has actually carried out the assignment is jointly and severally liable with the law firm or enterprise.
+(3) When an associate lawyer causes the law firm or enterprise to incur liability in damages, the client has not been informed of who is the lawyer responsible for the assignment, and it is not clearly apparent from the circumstances otherwise either on behalf of which lawyer the associate has acted, the lawyers for whom the associate is authorised are jointly and severally liable with the law firm or enterprise.
+@@ 54 § 41
+# Handling of client funds
+(1) A lawyer is responsible for the handling of client funds and has a duty to keep these separate from his or her own funds and other funds that do not belong to clients.
+(2) Client funds means money, securities and valuables that the lawyer receives for safekeeping or management, and the return on these.
+(3) In-house lawyers are not permitted to handle client funds.
+(4) The Ministry may issue regulations on the handling of client funds.
+@@ 55 § 42
+# Accounting and auditing obligations
+(1) Law firms have an accounting obligation pursuant to the Accounting Act and have a duty to have an auditor and to ensure that the annual accounts and annual report are audited in accordance with the Auditors Act.
+(2) Every lawyer is responsible for the fulfilment of the accounting and auditing obligations. This does not apply to in-house lawyers.
+(3) The Ministry may issue regulations on the duty to report, the accounting obligation and the conduct of audits, and on exemption from the obligations.
+@@ 56 § 43
+# Organisation of the Lawyers Supervisory Authority
+(1) The Lawyers Supervisory Authority is an independent administrative body and may not be instructed in the exercise of its authority.
+(2) The Lawyers Supervisory Authority shall be headed by a board of five members with personal deputy members. Two members and two deputy members shall be lawyers appointed by the Norwegian Bar Association, of whom one shall be elected as chair. One member and one deputy member shall be judges appointed by the Norwegian Association of Judges, one member and one deputy member shall be state-authorised public accountants appointed by the Norwegian Institute of Public Accountants, and one member and one deputy member shall be appointed by the Ministry as representatives of the general public.
+(3) The members and deputy members are appointed for a period of four years with the possibility of reappointment for one period. At the first appointment, two members and two deputy members may be appointed for a period of two years. The appointment may be withdrawn if the prerequisites for the appointment are no longer present, or the member is unable or unwilling to perform the office in a proper manner.
+(4) The Lawyers Supervisory Authority shall have an administration with its own employees and a head who is accountable to the board of the Lawyers Supervisory Authority. The head is employed for a fixed term of up to seven years. The board has the authority to make appointments to the positions of the Lawyers Supervisory Authority. The board may delegate the making of appointments to the head of the administration.
+(5) The board of the Lawyers Supervisory Authority lays down instructions for the case processing in the Lawyers Supervisory Authority, including on which cases shall be submitted to or decided by the full board.
+(6) The Lawyers Supervisory Authority may engage state-authorised public accountants and other experts to carry out assignments for the Lawyers Supervisory Authority.
+(7) The King may issue regulations on the appointment and composition of the board and on the activities and administration of the Lawyers Supervisory Authority.
+@@ 57 § 44
+# Confirmation of the right to take the test for the Supreme Court
+The Lawyers Supervisory Authority shall upon application issue confirmations that lawyers satisfy the conditions in the Courts of Justice Act § 218 first paragraph nos. 1 and 2 and may take the test for the Supreme Court.
+@@ 58 § 45
+# Supervisory activities
+(1) The Lawyers Supervisory Authority shall supervise that lawyers, associate lawyers, persons with a foreign licence to practise as a lawyer who engage in legal practice on a permanent basis in Norway, law firms and organisations or entities with organisation lawyers act in accordance with rules laid down in or pursuant to statute. Supervision may also be carried out of activity that branches of foreign law firms carry on in Norway.
+(2) The Lawyers Supervisory Authority may carry out visits to the premises and inspections of the accounts of lawyers and require production of the lawyer's accounts with vouchers, contracts, correspondence and other documents of significance for the inspection. The right of access to premises and documents applies as far as is necessary for the Authority to be able to perform its tasks laid down in or pursuant to statute. The Lawyers Supervisory Authority may require the lawyer or the law firm to cover the costs of the inspection of the accounts if the supervision reveals breaches of rules laid down in or pursuant to statute. A claim for reimbursement constitutes a basis for enforcement by attachment.
+(3) The Ministry may issue regulations on the content and conduct of the supervision, including on the tasks and competence of auditors.
+(4) The Lawyers Supervisory Authority may issue orders for the rectification of circumstances in contravention of rules laid down in or pursuant to statute.
+@@ 59 § 46
+# On administration and the administrator scheme for legal practice
+(1) If it is necessary to avert damage or loss for clients, the Lawyers Supervisory Authority may appoint another lawyer as administrator of a lawyer's practice in the following cases:
+a. The licence to practise as a lawyer has lapsed pursuant to § 14 letter a, c, d or e.
+b. The licence to practise as a lawyer has been revoked pursuant to § 15 first paragraph.
+c. The licence to practise as a lawyer is suspended pursuant to § 16 first paragraph.
+d. The legal practice is for other reasons not attended to in a proper manner.
+This does not apply to legal practice carried on by in-house lawyers pursuant to § 24.
+(2) The costs of the administration or the winding-up are covered by the Lawyers Supervisory Authority. The Lawyers Supervisory Authority may claim reimbursement from the lawyer or the estate of which the practice forms part. A claim for reimbursement constitutes a basis for enforcement by attachment.
+(3) The Ministry may issue regulations on the administrator scheme, including on the administrator's tasks, provision of security, duty to report, remuneration and reimbursement.
+@@ 60 § 47
+# On the administrator
+(1) The administrator shall administer the practice in such a way that damage and loss for the clients are averted to the greatest possible extent. If it is necessary to avert damage or loss for a client, the administrator may act on behalf of the client to the same extent as the lawyer could.
+(2) When the lawyer has been placed under administration pursuant to § 46 first paragraph letter a or b, the administrator shall in addition wind up the practice by returning ongoing cases and entrusted funds to the clients. When the lawyer has been placed under administration pursuant to § 46 first paragraph letter c or d, the administrator shall only return ongoing cases and entrusted funds to the clients to the extent necessary to avert damage or loss. If the practice forms part of an estate that is insolvent, and the insolvency prevents the administrator from performing his or her tasks, an administrator appointed pursuant to § 46 first paragraph letter a or b may petition for the estate to be taken under administration as a bankruptcy estate or insolvent estate of a deceased person.
+(3) If the lawyer, alongside legal practice, has carried on other activity with a natural connection with the legal practice, the first and second paragraphs, § 46 second paragraph and § 48 first paragraph apply correspondingly to this activity.
+@@ 61 § 48
+# Lawyers who are under administration
+(1) When a lawyer is under administration, the lawyer or the lawyer's heirs may not dispose of the practice's assets and documents, etc. if this will prevent or impede the administrator's performance of his or her tasks.
+(2) The lawyer has a duty to assist the administrator. The lawyer's duty of confidentiality does not apply in relation to the administrator.
+@@ 62 § 49
+# Storage of client archives for lawyers under administration or who have wound up their practice
+(1) When an administrator is appointed pursuant to § 46, or the client archive is not stored in a secure manner after a lawyer has wound up his or her practice, the Lawyers Supervisory Authority shall ensure secure storage of the client archive for ten years. The documents shall be stored for longer if the nature of the assignment or the content of the documents so indicates.
+(2) The Ministry may issue regulations on the storage of the lawyer's client archive, including on the covering of costs and reimbursement.
+@@ 63 § 50
+# Register of lawyers
+(1) The Lawyers Supervisory Authority shall keep a register of all lawyers. The register shall contain information on the lawyers' names and places of work, the date on which they were granted a licence, and lapse, revocation and suspension of licences to practise as a lawyer.
+(2) The register shall be publicly available and searchable.
+(3) If more than one disciplinary sanction has been imposed on a lawyer pursuant to § 57 first paragraph, these shall be recorded in the register of lawyers. Each entry shall be deleted after three years.
+(4) The Ministry may issue regulations on the keeping of the register.
+@@ 64 § 51
+# Register of associate lawyers
+(1) The Lawyers Supervisory Authority shall keep a register of associate lawyers. The register shall contain information on the associate lawyers' names, the names of the firms, the date of authorisation and lapse, revocation and suspension of authorisation. § 50 second paragraph applies correspondingly.
+(2) If more than one disciplinary sanction has been imposed on an associate lawyer pursuant to § 57 first paragraph, these shall be recorded in the register of associate lawyers. Each entry shall be deleted after three years.
+(3) Upon entry in the register of lawyers, the person concerned shall be deleted from the register of associate lawyers.
+(4) The Ministry may issue regulations on the keeping of the register.
+@@ 65 § 52
+# Cooperation with foreign supervisory and disciplinary authorities
+The Ministry may issue regulations on the cooperation of the Lawyers Supervisory Authority and the Lawyers Board with foreign supervisory and disciplinary authorities and reporting on lawyers with a Norwegian licence to practise as a lawyer who engage in legal practice abroad, and persons with a foreign licence to practise as a lawyer who engage in legal practice in Norway, including on the right to share confidential information.
+@@ 66 § 53
+# Organisation of the Lawyers Board
+(1) The Lawyers Board is an independent administrative body and may not be instructed in the exercise of its authority.
+(2) The Lawyers Board shall have 15 members and 11 deputy members. Five members and three deputy members shall be lawyers appointed by the Norwegian Bar Association, and five members and three deputy members shall be judges appointed by the Norwegian Association of Judges. The Ministry shall appoint two members and two personal deputy members as representatives of the general public, one member and one personal deputy member as representatives of consumer interests, and two members and two personal deputy members who represent other user interests. The Board shall itself elect a chair and deputy chair from among the members appointed by the Norwegian Association of Judges.
+(3) The members and deputy members are appointed for a period of four years with the possibility of reappointment for one period. At the first appointment, seven members and five deputy members may be appointed for a period of two years. The appointment may be withdrawn if the prerequisites for the appointment are no longer present, or the member or deputy member is unable or unwilling to perform the office in a proper manner.
+(4) The Lawyers Board shall have a secretariat.
+(5) The King may issue regulations on the appointment and composition of the Lawyers Board and on the activities and secretariat of the Lawyers Board, including on the right to delegate tasks to the Board's chair and secretariat.
+@@ 67 § 54
+# Tasks of the Lawyers Board
+(1) The Lawyers Board shall decide disciplinary cases pursuant to § 57.
+(2) The Lawyers Board shall consider appeals against the decisions of the Lawyers Supervisory Authority. This also applies to appeals against decisions on access pursuant to the Freedom of Information Act, the Environmental Information Act and the Public Administration Act. The Ministry may issue regulations on the consideration of the appeals.
+(3) The decisions of the Lawyers Board may not be appealed against.
+@@ 68 § 55
+# Composition of the Lawyers Board in the individual case
+(1) In the consideration of the individual case, the Lawyers Board is chaired by one judge member. In addition, one lawyer member and one member representing the general public or user interests shall take part in the consideration.
+(2) The chair of the Lawyers Board may decide that the Board shall sit with all the members.
+(3) The Ministry may issue regulations on the composition in the individual case.
+@@ 69 § 56
+# Requirements for disciplinary complaints
+(1) A complaint against lawyers and associate lawyers may be brought before the Lawyers Board by a client or others who are affected by a lawyer or associate lawyer, in the performance of an assignment, having contravened rules laid down in or pursuant to this Act. Complaints may also be brought before the Lawyers Board concerning contraventions committed by a law firm or organisations or entities with organisation lawyers.
+(2) The disciplinary complaint shall be in writing and contain a brief description of what the complaint concerns. The Ministry may issue regulations on how disciplinary complaints shall be submitted, and what the complaint shall contain.
+(3) Disciplinary complaints must be submitted no later than six months after the complainant was made aware of the matter to which the complaint relates. Complaints submitted later may be considered if there are special reasons. Complaints submitted later than three years after the lawyer's assignment was concluded shall be dismissed.
+(4) A disciplinary complaint may be dismissed if it is manifestly unfounded, or it does not satisfy the requirements for written form and content, and this is not rectified following a request from the Lawyers Board.
+@@ 70 § 57
+# Consideration of disciplinary complaints
+(1) If the Lawyers Board finds it probable that a lawyer, an associate lawyer, a law firm or an organisation or entity with organisation lawyers against whom or which a complaint has been brought has contravened rules laid down in or pursuant to this Act, the Board may issue disciplinary criticism.
+(2) If the Lawyers Board finds that a lawyer has charged too high a fee, it shall determine what is a reasonable and necessary fee. The Board shall order a lawyer who has received too high a fee to repay the excess.
+(3) If a complaint pursuant to the first or second paragraph succeeds, the Board may order the lawyer to compensate the complainant's necessary costs of the case before the Board.
+(4) The second and third paragraphs also apply to law firms and organisations or entities with organisation lawyers. This applies even if a lawyer cannot be held responsible for the contravention. Orders pursuant to the second and third paragraphs constitute a basis for enforcement by attachment.
+(5) The parties shall provide the information necessary for the Lawyers Board's consideration of the case. The Public Administration Act § 17 first paragraph first sentence does not apply.
+(6) The Ministry may issue regulations on the consideration of disciplinary cases and on the transmission of disciplinary decisions to the Lawyers Supervisory Authority.
+@@ 71 § 58
+# Reopening of disciplinary cases
+The Lawyers Board may reopen a case if there is new information that was unknown when the case was decided, and that clearly indicates that the decision would have been different if it had been known. The Ministry may issue regulations on the reopening of disciplinary cases.
+@@ 72 § 59
+# Fees for disciplinary complaints and appeals against the decisions of the Lawyers Supervisory Authority
+The Ministry may issue regulations on fees for disciplinary complaints and appeals against the decisions of the Lawyers Supervisory Authority, including on the collection of such fees.
+@@ 73 § 60
+# Financing
+(1) All lawyers have a duty to pay an annual contribution to the Lawyers Supervisory Authority and the Lawyers Board.
+(2) The Lawyers Supervisory Authority may impose a charge of up to ten times the court fee for late payment of the annual contribution. Contributions and charges owed constitute a basis for enforcement by attachment.
+(3) The Ministry may issue regulations on the contribution, including on the size and collection of the contribution.
+@@ 74 § 61
+# Relationship to the Archives Act
+The rules in the Archives Act on public archives apply to the activities of the Lawyers Supervisory Authority and the Lawyers Board.
+@@ 75 § 62
+# Access to information subject to a duty of confidentiality
+(1) Any person may, notwithstanding a statutory duty of confidentiality, provide information to the Lawyers Supervisory Authority and the Lawyers Board that is necessary for these bodies to perform tasks that follow from or pursuant to statute.
+(2) The Lawyers Supervisory Authority and the Lawyers Board may, notwithstanding a duty of confidentiality, obtain from the National Population Register information necessary for the performance of tasks that follow from or pursuant to statute or for studies and the production of statistics.
+(3) Lawyers and others who are subject to supervision pursuant to § 45 have a duty, notwithstanding a duty of confidentiality, to provide information to the Lawyers Supervisory Authority and the Lawyers Board when access to the information is necessary to perform tasks that follow from or pursuant to statute.
+(4) The access of the Lawyers Supervisory Authority and the Lawyers Board to information pursuant to the first and third paragraphs also applies to information as mentioned in the Dispute Act § 22-5 first paragraph and the Criminal Procedure Act § 119 first paragraph.
+@@ 76 § 63
+# Duty of confidentiality of the Lawyers Supervisory Authority and the Lawyers Board
+(1) The Public Administration Act §§ 13 to 13 f apply to the Lawyers Supervisory Authority and the Lawyers Board, with the special rules that follow from this provision.
+(2) When persons who perform services or work for the Lawyers Supervisory Authority or the Lawyers Board gain access to information covered by § 32, § 33 first and third paragraphs apply.
+(3) The Ministry may issue regulations on the right of the Lawyers Supervisory Authority and the Lawyers Board to share confidential information.
+@@ 77 § 64
+# Case processing for applications to the Lawyers Supervisory Authority
+(1) Applications for a licence to practise as a lawyer, authorisation as an associate lawyer and the right to engage in legal practice on the basis of a foreign licence to practise as a lawyer shall be processed within one month, unless there are special circumstances, or special investigations or assessments are required in order to decide whether the conditions are satisfied. The application shall nevertheless be processed within four months at the latest.
+(2) If an application for a Norwegian licence to practise as a lawyer from a person with a foreign licence to practise as a lawyer has not been processed within four months, this may be appealed against.
+(3) When processing applications for a licence to practise as a lawyer, authorisation as an associate lawyer or the right to engage in legal practice on the basis of a foreign licence to practise as a lawyer, the Lawyers Supervisory Authority shall, as quickly as possible after having received the application with the necessary documentation, give the applicant a provisional reply. The provisional reply shall provide information on the time limit for case processing pursuant to the first paragraph and on the right of appeal. If necessary documentation is missing, the applicant shall as soon as possible be requested to provide complete documentation and be informed that the time limit for case processing does not begin to run until the documentation has been received.
+(4) The Services Act § 11 second paragraph, providing that a permit is deemed to have been granted when the case processing time has expired, does not apply to permits as mentioned in the first paragraph.
+(5) The Ministry may issue regulations on the case processing for applications to the Lawyers Supervisory Authority.
+@@ 78 § 65
+# Judicial review
+(1) The court may review all aspects of cases concerning the following decisions:
+a. revocation and suspension of a licence to practise as a lawyer
+b. revocation and suspension of an authorisation as an associate lawyer
+c. revocation and suspension of a permit for persons with a foreign licence to practise as a lawyer to engage in legal practice on a permanent basis in Norway
+d. prohibition against providing legal assistance
+e. prohibition against engaging in legal practice on a permanent basis in Norway for persons with a licence to practise as a lawyer from an EEA State or Switzerland and prohibition against visiting lawyers engaging in legal practice
+f. prohibition against organisations or entities with organisation lawyers carrying on legal practice
+g. impositions of administrative fines.
+(2) Legal proceedings concerning the validity of a decision made by the Lawyers Supervisory Authority or the Lawyers Board must be brought within six months after the parties were notified of the decision. The proceedings are brought against the State represented by the body that made the decision.
+@@ 79 § 66
+# Right to provide legal assistance
+(1) Any person may provide legal assistance, unless otherwise provided by statute, or a prohibition against providing legal assistance has been imposed pursuant to § 15 fourth paragraph or § 70 first paragraph.
+(2) When legal assistance is provided as part of other activity or as part of the practice of another profession or another occupation, rules laid down in or pursuant to statute that otherwise apply to the activity, profession or occupation shall take precedence over the provisions of this chapter.
+@@ 80 § 67
+# Use of the title of jurist
+(1) A person who has a Norwegian law degree (juridisk embetseksamen) or a master's degree in law may use the title of jurist.
+(2) Persons with professional qualifications from another EEA State or Switzerland may apply for recognition of their professional qualifications under the rules in the Professional Qualifications Act and use the title of jurist when the person concerned has been approved by the Lawyers Supervisory Authority.
+(3) Persons with a legal education from a State outside the EEA may state their foreign title. It shall be stated that the title is not Norwegian.
+(4) The Ministry may issue regulations on the right to use the title of jurist on the basis of a legal education from another State.

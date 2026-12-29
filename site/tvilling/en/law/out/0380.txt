@@ -1,0 +1,148 @@
+@@ 0 heading
+Requirements for business names. Registration
+@@ 1 heading
+Protection of business names. Administrative review
+@@ 2 heading
+Transfer etc. of business names and secondary business identifiers
+@@ 3 heading
+Use of business names contrary to the Act. Right to bring legal proceedings etc.
+@@ 4 heading
+Penalties and compensation etc.
+@@ 5 heading
+Chapter VIII. Commencement and transitional provisions
+@@ 6 § 1-1
+A trader may obtain an exclusive right to a business name and any other business identifiers under the provisions of this Act.
+Business name means the official name of a legal person carrying on business and the identifier of a sole proprietorship. In legal proceedings and in dealings with public authorities, a legal person shall be designated by its business name. For sole proprietorships, the personal name of the proprietor is used. The right to the business name is obtained by its being taken into use in Norway as the name of the undertaking or being registered, cf. § 3-1.
+Business name of a Norwegian-registered foreign undertaking, cf. the Business Enterprises Register Act § 2-1 second paragraph, means a name as mentioned in § 2-2 fifteenth paragraph of this Act. The rules in § 2-1 and §§ 2-3 to 2-6 of this Act do not apply to Norwegian-registered foreign undertakings.
+For its activity, an undertaking carrying on business may also use another identifier (secondary business identifier). The right to a secondary business identifier is obtained by the identifier becoming established by use. It is deemed to be established by use when, and for as long as, it is well known within the relevant circle of trade in Norway as a distinctive identifier of an undertaking. The provisions of this Act, except § 2-2, § 3-1 and chapter 4, apply correspondingly to secondary business identifiers.
+@@ 7 § 2-1
+A business name must not be identical to a business name that is, or will be, registered following a notification already received by the Register of Business Enterprises, unless the relevant right holder has given consent. A business name must as a minimum consist of a combination of three letters from the Norwegian alphabet.
+Names of countries, counties or municipalities may not be used as business names.
+@@ 8 § 2-2
+The business name of a sole proprietorship shall contain the surname of the proprietor.
+The business name of a general partnership shall contain the words ansvarlig selskap or the abbreviation ANS. If the partners in the general partnership have divided liability for the obligations of the partnership, the business name shall contain the words selskap med delt ansvar or the abbreviation DA.
+The business name of a limited partnership shall contain the word kommandittselskap or the abbreviation KS.
+The business name of a limited liability company shall contain the word aksjeselskap or the abbreviation AS.
+The business name of a public limited liability company shall contain the words allmennaksjeselskap or the abbreviation ASA.
+The business name of a European company shall contain the words europeisk selskap or the abbreviation SE.
+The business name of other companies with limited liability for the participants and of associations with an economic purpose shall, unless otherwise provided in special legislation, contain the words selskap med begrenset ansvar or the abbreviation BA.
+The business name of a cooperative undertaking shall contain the word samvirkeforetak or the abbreviation SA.
+The business name of a European cooperative society shall contain the words europeisk samvirkeforetak or the abbreviation SCE. If the members of a European cooperative society have limited liability for the obligations of the undertaking, the business name shall end with the words med begrenset ansvar.
+The business name of a commercial foundation shall contain the word stiftelse or the abbreviation STI.
+The business name of a state enterprise shall contain the word statsforetak or SF.
+The business name of an inter-municipal company shall contain the words interkommunalt selskap or IKS.
+The business name of a municipal undertaking shall contain the words kommunalt foretak or the abbreviation KF, and the business name of a county authority undertaking shall contain the words fylkeskommunalt foretak or the abbreviation FKF. Business names mentioned in the first sentence shall also contain an indication of which municipality or county authority the undertaking is part of.
+The business name of a regional health authority shall contain the words regionalt helseforetak or the abbreviation RHF. The business name of a health trust shall contain the words helseforetak or HF.
+The business name of a Norwegian-registered foreign undertaking shall be the same as the official name of the main undertaking in its home state, and shall in addition contain the designation NUF.
+A business name must not contain any designation of form of undertaking other than the one that indicates the undertaking's own form of organisation. The designation of form of undertaking shall stand last in the business name. The King may issue further rules on the composition of business names.
+@@ 9 § 2-3
+A business name must not be liable to mislead.
+@@ 10 § 2-4
+The business name of a sole proprietorship or general partnership must not contain any personal name other than the name of the proprietor or of a partner.
+If a partner with full liability withdraws from a general partnership or limited partnership, or if a business name is transferred together with the undertaking, cf. § 4-1, the name of the former partner or owner may be kept in the business name provided that the relevant right holder consents to this and it is not liable to mislead.
+@@ 11 § 2-5
+A business name must not be contrary to law, public order or morality.
+@@ 12 § 2-6
+Unless the relevant right holder has given consent, a business name must not:
+1. contain anything liable to be perceived as another person's name, stage name or the like, unless it obviously refers to a person long since deceased;
+2. contain anything liable to be perceived as the generally known name of a foundation, non-profit association or similar organisation;
+3. contain anything liable to be perceived as the distinctive title of another person's protected intellectual work, or as a specially created name in such a work, if the name has become generally known;
+4. infringe another person's right in Norway to a trade mark, business name or secondary business identifier;
+5. contain a distinctive name of another person's real property, or anything that may be confused with it.
+Registration of a business name must not be applied for in bad faith.
+@@ 13 § 2-7
+A business name may not be registered in the Register of Business Enterprises if it is contrary to §§ 2-1, 2-2, 2-3, 2-4 or 2-5 of this Act. The registrar does not examine whether the business name for which registration is applied for infringes rights under § 2-6.
+The provisions of the Business Enterprises Register Act apply to the registrar's handling of cases.
+@@ 14 § 3-1
+The right to a business name is acquired from the day the business name is taken into use in Norway, or from the day the notification for registration is received by the Register of Business Enterprises, provided that the business name is taken into use in Norway within one year.
+The right to a business name under the first paragraph has the effect that no one may take into use or register an identical business name.
+The right to a business name ceases from the day actual use ceases. For registered undertakings, the right to the business name always ceases when the undertaking is deleted, unless the business name and the activity are taken over by others, cf. § 4-1, or the undertaking is registered again within 6 months after it was deleted under the Business Enterprises Register Act § 8-3 second paragraph.
+@@ 15 § 3-2
+For a business name to have protection against similar business names or trade marks, the business name must satisfy the requirements for distinctiveness that apply under the Trade Marks Act § 14.
+The right to a business name under the first paragraph gives an exclusive right, which has the effect that no one may, without the consent of the holder, use in the course of trade a business name or trade mark that is identical to or similar to the business name (similarity of marks) for activity of the same or a similar kind (similarity of trade), provided that there is a risk of confusion.
+For a business name that is well known in Norway, the exclusive right under the first paragraph means that no one may, without the consent of the holder, use in the course of trade a business name or trade mark that is identical to or similar to the business name for activity of the same or another kind, if the use without reasonable cause would entail an unreasonable exploitation of or damage to the distinctiveness or reputation (goodwill) of the well-known business name.
+@@ 16 § 3-3
+The right to a business name under § 3-2 does not give independent protection for parts of the name that do not satisfy the requirements for distinctiveness that apply under the Trade Marks Act § 14.
+The right does not prevent anyone from using, in accordance with good business practice:
+1. their name or their address,
+2. indications of the kind of the activity or indications concerning the kind, quality, quantity, purpose, value, geographical origin or other properties of goods or services offered in the activity, or the time when the goods were produced or the service was performed,
+3. a commonly used place name.
+@@ 17 § 3-4
+If several parties each claim an exclusive right to the same business name, the party with the oldest legal basis for its claim shall have priority, unless otherwise provided by the provision in § 3-5.
+@@ 18 § 3-5
+A later business name may, notwithstanding the provisions of this chapter, coexist with a business name that has an earlier right, if the holder of the earlier right has not within a reasonable time taken steps to prevent the use of the later business name, or if it follows from § 3-6 a or § 5-1 second to fifth paragraphs that the later name may coexist with the earlier one.
+To avoid a risk of confusion in cases mentioned in the first paragraph, the court may decide that one or both business names may in future only be used in a particular manner, such as with the addition of a place name or with another clarifying addition.
+@@ 19 § 3-6
+Anyone with a legal interest who considers that a registered business name is contrary to §§ 2-3, 2-5 or 2-6 may demand that the registration be revoked by administrative review. The demand must be made within 3 years after the registration decision was made.
+A demand for administrative review shall be submitted in writing to the Norwegian Industrial Property Office and contain
+1. the name and address of the person making the demand,
+2. the business name for which review is demanded (with organisation number),
+3. the grounds on which the demand is based,
+4. necessary documentation of circumstances relied on in support of the demand.
+The prescribed fee shall be paid; otherwise the demand for administrative review is deemed not to have been received.
+If the demand for administrative review does not satisfy the conditions in the second paragraph, the Norwegian Industrial Property Office shall set a reasonable time limit for a statement and, if possible, rectification of the deficiencies. If the deficiencies are not rectified before the time limit expires, the demand shall be dismissed without consideration of its merits unless the Norwegian Industrial Property Office finds that a new time limit for rectification should be set.
+The Norwegian Industrial Property Office shall notify the holder of the registered business name against which the demand is directed of the demand, with a reasonable time limit for a statement.
+If two or more demands for administrative review of the same registration have been submitted, the Norwegian Industrial Property Office may join the cases into one case unless an objection to this is made on reasonable grounds.
+The Norwegian Industrial Property Office may take into account circumstances not referred to in the demand for administrative review.
+Anyone may demand access to the documents in an administrative review case. Information on trade secrets may be excepted if the party concerned so demands. When such a demand has been submitted, the information does not become public until the demand has been finally refused. Documents that the Norwegian Industrial Property Office has drawn up for its internal preparation of the case may be excepted from public access.
+If the Norwegian Industrial Property Office finds that a business name has been registered contrary to §§ 2-3, 2-5 or 2-6, and the obstacle to registration still exists, it shall make a decision to revoke the registration of the business name, unless the registration may stand under § 3-6 a. The Business Enterprises Register Act § 8-1 first paragraph and third paragraph first and second sentences on the correction of errors apply correspondingly.
+If the demand for administrative review is granted, this shall be registered in the Register of Business Enterprises as soon as the right to appeal against the decision under § 3-7 has been exhausted or the time limit for appeal has expired.
+@@ 20 § 3-6a
+If a demand for administrative review is based on an earlier registered trade mark or business name, the holder of the earlier mark shall, if the holder of the later business name so demands, prove that during the five-year period preceding the making of the demand the earlier mark has been in genuine use for the goods or services or the activity for which it is registered and which are relied on as the basis for the demand, or that there are reasonable grounds for the lack of use. The first sentence applies only if, when the demand for review was made, at least five years had passed since the final decision on registration of the earlier trade mark or business name.
+If, on the day the notification for registration of the later business name was received, at least five years had passed since the final decision on registration of the earlier trade mark or business name, the holder of the earlier mark shall in addition prove that genuine use was made of it during the five-year period preceding the said day of receipt, or that there were reasonable grounds for the lack of use.
+If the holder of the earlier trade mark or business name cannot prove that the mark has been in use as stated in the first and second paragraphs, the registration of the later business name shall not be revoked on the basis of infringement of the right to the earlier trade mark or business name.
+If an earlier trade mark or business name has been in genuine use only for some of the goods or services or part of the activity for which it is registered, it is deemed, in the consideration of the demand, to be registered only for those goods or services or that part of the activity.
+@@ 21 § 3-7
+Decisions under § 3-6, including in cases concerning access under § 3-6 eighth paragraph, may be appealed to the Norwegian Board of Appeal for Industrial Property Rights (the Board of Appeal) by the party against whom the decision has gone. An appeal must be submitted in writing to the Norwegian Industrial Property Office within two months after the day on which notice of the decision was sent to the party concerned. The appeal shall contain
+1. the appellant's name and address,
+2. the decision appealed against,
+3. the change sought in the decision,
+4. the grounds on which the appellant relies.
+The prescribed appeal fee shall be paid; otherwise the appeal will not be taken up for consideration.
+Other parties to the case shall be notified of the appeal as soon as possible, with a reasonable time limit for a statement.
+If the conditions for considering the appeal are satisfied, the Norwegian Industrial Property Office may set aside or alter the decision if it finds it clear that the appeal is well founded. If no such decision is made, the documents in the case shall be sent to the Board of Appeal. If the Norwegian Industrial Property Office gives a statement to the Board of Appeal, a copy shall be sent to the parties.
+If the conditions for considering the appeal are not satisfied, the appellant shall be given a reasonable time limit for a statement and, if possible, rectification of the deficiencies. If the deficiencies are not rectified before the time limit expires, the appeal shall be dismissed without consideration of its merits unless the Board of Appeal finds that a new time limit for rectification should be set.
+If the appeal is taken up for consideration, the Board of Appeal shall make the inquiries to which the appeal gives cause. It may take into account circumstances not referred to in the appeal.
+The provisions on access to the documents in § 3-6 eighth paragraph apply correspondingly to the documents in the appeal case.
+@@ 22 § 3-8
+If legal proceedings have been brought under § 5-1, the Norwegian Industrial Property Office shall postpone consideration of a review case until the proceedings have been decided by a final and binding ruling.
+A person who has made a demand for administrative review may not bring legal proceedings under § 5-1 while the case is pending before the Norwegian Industrial Property Office.
+A decision by the Norwegian Industrial Property Office to dismiss without consideration of its merits or to refuse a demand for administrative review, or an appeal against such a decision, may not be brought before the courts.
+A decision by the Norwegian Industrial Property Office to revoke the registration of a business name on the basis of § 3-6 may be brought before the court by the right holder if the right of appeal under § 3-7 has been used and the Board of Appeal has decided the appeal. Legal proceedings must be brought within two months after the day on which notice of the decision was sent to the right holder. Reinstatement may not be granted for failure to meet the time limit for bringing legal proceedings, which shall be mentioned in the notice of the decision. Legal proceedings are brought against the State represented by the Board of Appeal.
+@@ 23 § 4-1
+A business name may be transferred together with the activity that the undertaking carries on or with the most substantial part of it.
+On transfer of the activity or the most substantial part of it, the right to the business name passes to the new owner unless otherwise agreed. If the business name contains the name of the transferor, the right to the business name nevertheless passes to the new owner of the activity only if this has been specifically agreed.
+@@ 24 § 4-2
+The right to a business name may not be the subject of an execution lien or other separate enforcement proceedings.
+In the event of bankruptcy, the right to the business name passes to the bankruptcy estate. If the business name contains a personal name, this applies only to the remaining part of the business name unless the person concerned is dead, or the business name is strongly established by use or the person concerned has no reasonable grounds for opposing the estate's having control of the whole business name. A business name that does not belong to the bankruptcy estate may nevertheless be used for the time that the activity continues for the account of the estate.
+@@ 25 § 4-3
+The right to a secondary business identifier may be transferred with or without connection to the activity to which the identifier is linked.
+The provisions in § 4-1 second paragraph and § 4-2 first paragraph apply correspondingly to secondary business identifiers. In the event of bankruptcy, the right to secondary business identifiers passes to the bankruptcy estate. If the identifier contains a personal name, this applies only to the remaining part of the identifier, unless the identifier is a trade mark that is registered or established by use, or the person concerned is dead or has no reasonable grounds for opposing the estate's having control of the whole identifier. An identifier that under these provisions does not belong to the bankruptcy estate may nevertheless be used for the time that the activity continues for the account of the estate.
+A holder of a secondary business identifier may give another person the right to use the identifier in the course of trade (licence). The licensee may not transfer its right further, unless the agreement with the holder gives the right to do so.
+The holder of a secondary business identifier may invoke its right to the identifier against a licensee who breaches the provisions of the licence agreement on the duration of the licence, the form in which the identifier may be used, the kinds of activity for which it may be used, the geographical area in which it may be used or the quality of the goods or services the licensee offers.
+If a secondary business identifier is misleading, or is used by the holder or by someone else with the holder's consent in a manner liable to mislead, the court may by judgment prohibit use of the identifier or such forms of use as are misleading, and otherwise issue the orders found necessary. Legal proceedings under the preceding sentence may be brought by anyone who has a legal interest in doing so.
+@@ 26 § 5-1
+If a business name is used or registered in the Register of Business Enterprises contrary to this Act, anyone with a legal interest, and also the Ministry, may bring legal proceedings to have the name declared unlawful. Such proceedings may also be brought if the use of the name was originally lawful but has later become misleading or liable to cause offence.
+If the claim to have the name declared unlawful is based on an earlier registered trade mark or business name, the holder of the earlier mark shall, if the holder of the business name so demands, prove that during the five-year period preceding the date of the legal proceedings the earlier mark has been in genuine use for the goods or services or the activity for which it is registered and which are relied on as the basis for the claim to have the business name declared unlawful, or that there are reasonable grounds for the lack of use. This applies only if, when the legal proceedings were brought, at least five years had passed since the final decision on registration of the earlier trade mark or business name was made.
+If, on the day the notification for registration of the later business name was received, at least five years had passed since the final decision on registration of the earlier trade mark or business name, the holder of the earlier trade mark or business name shall in addition prove that genuine use was made of the mark during the five-year period preceding the said day of receipt, or that there were reasonable grounds for the lack of use.
+If the holder of the earlier trade mark or business name cannot prove that the mark has been in use as mentioned in the first and second paragraphs, the claim to have the business name declared unlawful shall not be granted on the basis of infringement of the right to the earlier trade mark or business name.
+If an earlier trade mark or business name has been in genuine use only for some of the goods or services or part of the activity for which it is registered, it is deemed, in the consideration of the claim, to be registered only for those goods or services or that part of the activity.
+@@ 27 § 5-2
+The court may, in connection with legal proceedings under §§ 5-1, 6-2 or 6-3, or following separate legal proceedings, take such measures as prevent continued use of the business name in unaltered form. Thus it may be decided that signs, advertising material and the like shall be altered, destroyed or, if the injured party so claims, handed over to that party without or against payment at the discretion of the court.
+@@ 28 § 6-1
+Anyone who uses a business name that is protected under §§ 3-2 and 3-3 contrary to another person's right is punishable by fines or imprisonment for up to one year.
+If there are particularly aggravating circumstances, the penalty is fines or imprisonment for up to three years. In assessing whether there are particularly aggravating circumstances, particular weight shall be given to the damage caused to the right holder, including damage to the right holder's commercial reputation, the gain obtained by the infringer and the extent of the infringement otherwise.
+The provisions on sanctions against trade mark infringement in the Trade Marks Act chapter 8, except § 61, apply correspondingly to use of business names that are protected under §§ 3-2 and 3-3 contrary to another person's right.
+For use of business names other than those protected under §§ 3-2 and 3-3 contrary to this Act or another person's right, §§ 5-2, 6-2 and 6-3 apply.
+@@ 29 § 6-2
+Anyone who uses a business name contrary to this Act is punishable by fines or imprisonment for up to three months, in so far as no stricter penal provision applies. Complicity is not punishable.
+@@ 30 § 6-3
+Anyone who has intentionally or negligently used a business name contrary to another person's right has a duty to compensate for the damage. The compensation may be reduced or lapse entirely when the person who caused the damage is only slightly to blame.
+If the use took place in good faith, the court may, to the extent found reasonable, order the user to compensate for the damage, but not beyond the gain that must be assumed to have been obtained.
+@@ 31 § 7-1
+Indication of a party by business name in documents shall be made by the full business name being written in clearly legible letters, stamped or the like, and by the person or persons authorised to sign writing their name in their own hand.
+If a legal person goes into liquidation, or debt settlement proceedings or bankruptcy proceedings are opened in respect of the holder of a business name, the business name shall, when signing for the business name, be given an addition indicating this, cf. the Business Enterprises Register Act § 7-2.
+@@ 32 § 8-1
+The Act applies from the time the King decides.
+@@ 33 § 8-2
+With the exception of the provisions in § 2-2, the Act applies to business names taken into use before the commencement of the Act. §§ 6-1 and 6-2 apply only to use of business names after the commencement of the Act.

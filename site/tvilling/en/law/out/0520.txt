@@ -1,0 +1,275 @@
+@@ 0 § kapI
+# I
+The following amendments are made to the Act of 17 July 1998 no. 56 on annual accounts etc.:
+§ 1-5 shall read:
+§ 1-5. Categories of undertakings and groups
+(1) Entities with a duty to keep accounts which on the balance sheet date exceed one or none of the following three thresholds are regarded as small undertakings:
+1. balance sheet total: NOK 84 million
+2. sales revenue: NOK 168 million
+3. average number of employees in the financial year: 50 full-time equivalents
+(2) Groups which on the balance sheet date meet the conditions for small undertakings in the first paragraph, calculated under the rules in the eighth paragraph, are regarded as small groups. Unless otherwise provided, small groups shall follow the rules for small undertakings.
+(3) The provisions of §§ 2-3 to 2-8 apply to entities with a duty to keep accounts which on the balance sheet date exceed the following thresholds:
+1. sales revenue: NOK 5,000 million
+2. average number of employees in the financial year: 1,000 full-time equivalents
+(4) The provisions of §§ 2-3 to 2-8 apply to parent companies in groups which on the balance sheet date meet the conditions in the third paragraph, calculated under the rules in the eighth paragraph.
+(5) When an entity with a duty to keep accounts or a group on the balance sheet date exceeds or no longer exceeds the limits for two of the thresholds for balance sheet total, sales revenue and average number of employees in the first and third paragraphs, this circumstance shall have effect for the size category to which the entity or the group belongs only for the second of two consecutive financial years in which the circumstance has occurred.
+(6) The income from the main activities of the entity with a duty to keep accounts shall be regarded as sales revenue when assessing whether the threshold values in the first and third paragraphs are exceeded.
+(7) The balance sheet total is the sum of all the asset items, cf. § 6-2 A and B.
+(8) In groups, the balance sheet total, sales revenue and average number of employees shall be calculated either for the group seen as a single unit (consolidated basis) or in aggregate for the group without any form of elimination of intra-group transactions and balances. If the calculation is made in aggregate for the group without eliminations, the limits for balance sheet total and sales revenue are increased by 20 per cent.
+(9) The Ministry may by regulations lay down rules on the calculation of the balance sheet total and sales revenue for certain entities with a duty to keep accounts and on the accounting treatment on transition from one category of undertaking to another.
+§ 1-6 first paragraph shall read:
+(1) The following are regarded as public-interest undertakings:
+1. listed undertakings
+2. banks
+3. credit undertakings
+4. insurance undertakings
+§ 1-6 third paragraph shall read:
+(3) The Act's exceptions for small undertakings do not apply to public-interest undertakings.
+The fourth paragraph is repealed.
+A new § 1-12 shall read:
+§ 1-12. Financial holding companies
+An undertaking is regarded as a financial holding company if its sole object is to acquire ownership interests in other undertakings and to manage those ownership interests so that they yield a return, without directly or indirectly taking part in the administration or management of those undertakings, with the exception of the rights as shareholder.
+§ 2-1 first paragraph shall read:
+(1) Entities with a duty to keep accounts which are not small undertakings shall for each financial year prepare an annual report in accordance with the provisions of this Act.
+§ 2-1 third paragraph shall read:
+(3) The annual report shall be adopted at the same time as the annual accounts and no later than six months after the end of the financial year.
+§ 2-2 seventh paragraph first sentence shall read:
+(7) Entities with a duty to keep accounts as mentioned in § 1-5 third paragraph shall provide information on key intangible resources.
+§ 2-3 first to fourth paragraphs shall read:
+(1) Undertakings which meet the conditions in § 1-5 third paragraph shall include sustainability reporting for the undertaking in the annual report in accordance with §§ 2-4 and 2-4 a.
+(2) Parent companies which meet the conditions in § 1-5 fourth paragraph shall include consolidated sustainability reporting for the group in the annual report in accordance with §§ 2-4 a and 2-5. Nevertheless, this does not apply to a parent company in a group which is a financial holding company under § 1-12 where the company's subsidiaries have business models and activities that are independent of one another. The Ministry may by regulations lay down supplementary provisions on the scope of the exception in this provision.
+(3) A parent company which prepares consolidated sustainability reporting for the group in accordance with §§ 2-4 a and 2-5 shall be regarded as having fulfilled the duty under the first paragraph.
+(4) A subsidiary is exempt from the duty to prepare sustainability reporting under the first paragraph if the subsidiary with its subsidiaries is included in the annual report of a parent company, and the parent company's annual report has been prepared in accordance with § 2-1 second paragraph, § 2-2, § 2-4 a and § 2-5, and an attestation statement is issued in accordance with § 9-7 a of the Auditors Act. A parent company which is itself a subsidiary is on the same conditions exempt from the duty to prepare consolidated sustainability reporting for the group under the second paragraph.
+§ 2-3 eighth paragraph is repealed. The current ninth paragraph becomes the eighth paragraph.
+§ 2-4 third paragraph shall read:
+(3) Where appropriate, the sustainability reporting shall contain references to other information in the annual report and amounts reported in the annual accounts, with further explanations.
+§ 2-4 fourth paragraph shall read:
+(4) The following information mentioned in the first and second paragraphs may be omitted from the sustainability reporting:
+1. Information which, if made public, would be seriously prejudicial to the commercial position of the undertaking, provided that the following conditions are met:
+a. The absence of the information does not prevent a fair and balanced understanding of the undertaking's development, performance and position or of material risks for the undertaking and its material impact on sustainability matters.
+b. The undertaking has established that it is not possible to make the information public in a manner that makes it possible to fulfil the purpose of the disclosure requirement without significant harm to the undertaking's commercial position.
+c. The undertaking states that it has made use of this exception.
+d. The undertaking has made a new assessment of whether the information may still be omitted, if the information was omitted from the annual report for the preceding financial year.
+2. Intangible assets, intellectual property rights, know-how, technological information or results of innovation which qualify as a trade secret as defined in Directive (EU) 2016/943 Article 2 first paragraph point 1, provided that the following conditions are met:
+a. The undertaking states that it has made use of this exception.
+b. The undertaking has made a new assessment of whether the information may still be omitted, if the information was omitted from the annual report for the preceding financial year.
+3. Classified information as defined in Regulation (EU) 2023/2418 Article 2 first paragraph point 7, provided that the following conditions are met:
+a. The undertaking states that it has made use of this exception.
+b. The undertaking has made a new assessment of whether the information may still be omitted, if the information was omitted from the annual report for the preceding financial year.
+4. Other information which under an Act or regulations shall be protected against unauthorised access or disclosure, or which shall be protected in order to safeguard the privacy or security of a natural person or the security of a legal person, provided that the following conditions are met:
+a. The undertaking states that it has made use of this exception.
+b. The undertaking has made a new assessment of whether the information may still be omitted, if the information was omitted from the annual report for the preceding financial year.
+The current sixth to eighth paragraphs are repealed.
+The current ninth to twelfth paragraphs become the sixth to ninth paragraphs, and the seventh paragraph shall read:
+(7) Entities with a duty to keep accounts which prepare sustainability reporting in accordance with the first to sixth paragraphs and § 2-4 a shall be regarded as having fulfilled the disclosure requirements in § 2-2 third paragraph on including financial and non-financial key performance indicators in the annual report, § 2-2 tenth paragraph on the working environment and § 2-2 eleventh paragraph on the impact on environmental matters.
+A new § 2-4 a shall read:
+§ 2-4 a. Value chain information
+(1) Where relevant, the sustainability reporting under § 2-4 shall contain information about the undertaking's own activities and value chain, including the undertaking's products and services, its business relationships and supply chain.
+(2) In the third to seventh paragraphs, reporting undertaking shall be understood as an undertaking with a duty to prepare sustainability reporting under § 2-3 first or second paragraph of the Accounting Act.
+(3) In the fourth to seventh paragraphs, protected undertaking shall be understood as an undertaking which
+1. on the balance sheet date has on average not had more than 1,000 full-time equivalents in the preceding financial year, and
+2. is in the value chain of a reporting undertaking.
+(4) A reporting undertaking may rely on a written self-declaration from undertakings in its value chains that the undertaking is a protected undertaking. Reporting undertakings do not have to verify whether undertakings in the value chain are protected undertakings.
+(5) Protected undertakings have no duty to provide information beyond what follows from rules in regulations on standards for voluntary sustainability reporting laid down under § 2-6 no. 2. When agreements are entered into and other arrangements are established for the purpose of meeting requirements for sustainability reporting under the first paragraph and § 2-4, reporting undertakings shall not require protected undertakings to provide information beyond what is covered by rules as mentioned in the first sentence. Contract terms that are contrary to the second sentence are not binding on the protected undertaking, without this affecting whether the other provisions of the agreement are binding.
+(6) When a reporting undertaking, directly or indirectly, requests information from protected undertakings for the purpose of preparing sustainability reporting under the first paragraph and § 2-4, and some or all of the information requested is more extensive than what follows from the rules in regulations mentioned in the fifth paragraph, the reporting undertaking shall ensure that the protected undertaking is informed of
+1. which information is more extensive than what follows from the rules in regulations mentioned in the fifth paragraph, and
+2. the right of protected undertakings under the fifth paragraph to refuse to provide the information.
+(7) Reporting undertakings which report on the value chain without information from protected undertakings that is more extensive than what follows from rules in regulations laid down under § 2-6 no. 2 shall be regarded as having fulfilled the requirement in the first paragraph to provide information on the value chain.
+(8) The Ministry may by regulations lay down rules on the self-declaration mentioned in the fourth paragraph.
+§ 2-5 first paragraph first sentence shall read:
+The consolidated sustainability reporting in the annual report, cf. § 2-3 second paragraph, shall be prepared in accordance with the provisions of § 2-4 first to fifth paragraphs and § 2-4 a.
+§ 2-5 fourth paragraph shall read:
+(4) The parent company may refrain from including information under the first paragraph about a subsidiary if
+1. the subsidiary is part of the group as a result of a merger or acquisition during the financial year, or
+2. the subsidiary is no longer part of the group on the balance sheet date.
+The parent company shall nevertheless include information on material events which have affected the subsidiary mentioned in the first sentence during the financial year and which are of significance for the group's impact, risks and opportunities related to sustainability matters.
+The current fourth to sixth paragraphs become the fifth to new seventh paragraphs, and the sixth paragraph shall read:
+(6) Parent companies which prepare sustainability reporting in accordance with the first to fifth paragraphs shall be regarded as having fulfilled the disclosure requirements in § 2-2 third paragraph on including financial and non-financial key performance indicators in the annual report, tenth paragraph on the working environment and eleventh paragraph on the impact on environmental matters.
+§ 2-6 no. 2 shall read:
+2. Article 29ca on standards for voluntary sustainability reporting,
+§ 2-8 first and second paragraphs shall read:
+(1) A subsidiary which is part of a group where the ultimate parent is a parent company established outside the EEA shall publish a sustainability report covering the group of which the subsidiary is part. The duty applies only if the subsidiary had sales revenue equivalent to EUR 200 million in the preceding financial year and the group of which the subsidiary is part has had sales revenue of more than EUR 450 million within the EEA in each of the last two financial years. The duty nevertheless does not apply if the parent company is a financial holding company where the subsidiaries have business models and activities that are independent of one another.
+(2) A Norwegian branch of an undertaking established outside the EEA shall, if the branch had sales revenue equivalent to EUR 200 million or more in the preceding financial year, publish a sustainability report covering the group of which the branch is part. If the undertaking of which the branch is part is not part of a group, the sustainability report shall cover that undertaking. The duty applies only if the undertaking of which the branch is part
+1. has a company form equivalent to a limited liability company or a public limited liability company,
+2. either is not part of a group or is part of a group where the ultimate parent is a parent company established outside the EEA, and
+3. is part of a group which has had sales revenue of more than EUR 450 million within the EEA in each of the last two financial years, or has itself had such sales revenue.
+The duty nevertheless does not apply if the undertaking of which the branch is part has a subsidiary covered by the first paragraph, or by equivalent rules in another EEA State, or is a financial holding company where the subsidiaries have business models and activities that are independent of one another. Branch means an entity with a duty to keep accounts under § 1-2 first paragraph no. 13 which has a fixed place of business in Norway.
+§ 3-1 second paragraph shall read:
+(2) The annual accounts shall be adopted no later than six months after the end of the financial year.
+§ 3-2 first and second paragraphs shall read:
+(1) The annual accounts shall contain a profit and loss account, a balance sheet and notes. Undertakings which are not small undertakings shall prepare a cash flow statement. The annual accounts may in addition contain a statement of changes in equity.
+(2) For parent companies, the annual accounts consist of company accounts and consolidated accounts. The consolidated accounts shall cover the parent company and all the subsidiaries. The consolidated accounts shall show these undertakings as a single unit (consolidation). Transactions between consolidated undertakings shall not be recognised in the consolidated accounts.
+§ 3-2 fourth paragraph shall read:
+(4) A parent company may refrain from preparing consolidated accounts if all the company's subsidiaries, both individually and together, are of immaterial importance, or all the undertaking's subsidiaries may be excluded from consolidation under § 3-8.
+§ 3-4 third paragraph shall read:
+(3) The annual accounts shall be in Norwegian. The Ministry may by regulations or individual decision determine that the annual accounts may be in another language.
+§ 3-9 fifth paragraph shall read:
+(5) The Ministry may issue regulations on simplified application of international accounting standards under regulations laid down pursuant to the second paragraph. The regulations may make exceptions from disclosure requirements in the international accounting standards. The regulations may in special cases permit departures from provisions in the international accounting standards on recognition and measurement, and if necessary lay down alternative accounting treatment. The exception in § 3-1 third paragraph from chapter 6 does not apply, unless otherwise provided by regulations. The regulations may provide that other exceptions under § 3-1 third paragraph shall not apply either.
+§ 7-1 first paragraph shall read:
+(1) The notes to the annual accounts shall provide information as mentioned in § 7-1 b and in §§ 7-2 to 7-34. Small undertakings may instead provide information as mentioned in §§ 7-35 to 7-46, but must nevertheless provide information as mentioned in § 7-1 b.
+A new § 7-1 b shall read:
+§ 7-1 b. Gross presentation
+Information shall be provided on gross amounts for assets and liabilities, and for income and expenses, which are presented net in the profit and loss account or balance sheet.
+§ 7-7 a is repealed.
+§ 7-38 shall read:
+§ 7-38. Specification of the profit and loss account
+Items in the layout for the profit and loss account which have been combined under § 6-3 second paragraph shall be specified. Payroll costs shall be specified as wages and salaries, national insurance contributions, pension costs and other benefits. § 6-6 second paragraph on comparative figures applies correspondingly.
+§ 9-2 first paragraph shall read:
+(1) An entity with a duty to keep accounts which under § 3-9 third or fourth paragraph prepares company accounts in accordance with international accounting standards laid down pursuant to § 3-9 second paragraph shall prepare a separate profit and loss account and balance sheet outside the annual accounts in accordance with chapter 6 and, where applicable, a specification of the operating expenses in accordance with § 7-8 b. The same applies to entities with a duty to keep accounts which prepare company accounts under simplified IFRS and which use a profit and loss account and balance sheet other than those that follow from chapter 6 and a specification of the operating expenses in accordance with § 7-8 b.
+@@ 1 § kapII
+# II
+In the Act of 13 June 1997 no. 44 on limited liability companies, § 7-5 a first paragraph first sentence shall read:
+The board of companies which are not small undertakings under the Accounting Act shall each year hold a meeting with the auditor without the general manager or others from the day-to-day management being present.
+@@ 2 § kapIII
+# III
+In the Act of 13 June 1997 no. 45 on public limited liability companies, § 7-5 a first paragraph first sentence shall read:
+The board of companies which are not small undertakings under the Accounting Act shall each year hold a meeting with the auditor without the general manager or others from the day-to-day management being present.
+@@ 3 § kapIV
+# IV
+In the Act of 29 June 2007 no. 75 on securities trading, § 5-5 third paragraph first sentence shall read:
+If the issuer is required to prepare consolidated accounts under § 3-2 second paragraph of the Accounting Act or the legislation of an EEA State, the audited annual accounts shall consist of consolidated accounts prepared in accordance with Regulation (EC) no. 1606/2002, cf. § 3-9 first and second paragraphs of the Accounting Act.
+@@ 4 § kapV
+# V
+The following amendments are made to the Act of 16 June 2017 no. 50 on the Equality and Anti-Discrimination Ombud and the Anti-Discrimination Tribunal:
+§ 1 third paragraph is repealed. The current fourth and fifth paragraphs become the third and fourth paragraphs.
+In the following provisions, "fourth paragraph" shall be amended to "third paragraph":
+1. § 2a first paragraph letters a and f and third paragraph letters a, b and c
+2. § 3 first paragraph first sentence
+3. § 7 first paragraph
+4. § 10 third paragraph first sentence
+5. § 11 first paragraph first and second sentences, and second paragraph first sentence
+6. § 12 second paragraph
+7. § 14 first paragraph first sentence and second paragraph first sentence
+8. § 15 second paragraph first and second sentences.
+§ 5 fourth paragraph first and second sentences shall read:
+The Ombud shall follow up the duty to take active steps and the duty to issue a statement under §§ 24, 25, 26 and 26 a of the Equality and Anti-Discrimination Act. The Ombud's follow-up may, among other things, involve the Ombud and the employer preparing a common approach to how the duty to take active steps is followed up in the enterprise.
+@@ 5 § kapVI
+# VI
+The following amendments are made to the Act of 16 June 2017 no. 51 on equality and a prohibition against discrimination:
+§ 26 b second paragraph shall read:
+The information may be provided only to the extent that it is necessary in order to investigate whether the employer has complied with its duty to take active steps and its duty of documentation under § 26.
+§ 26 c first paragraph shall read:
+The board of limited liability companies and public limited liability companies shall ensure that the duty to carry out active equality work and the duty to give an account of it are fulfilled in accordance with §§ 26 and 26 a.
+@@ 6 § kapVII
+# VII
+In the Act of 8 June 2018 no. 28 on higher vocational education, § 33 first paragraph second sentence shall read:
+The exceptions for small undertakings in the Accounting Act do not apply to private vocational colleges.
+@@ 7 § kapVIII
+# VIII
+The following amendments are made to the Act of 20 November 2020 no. 128 on auditing and auditors:
+§ 9-2 second paragraph first sentence shall read:
+Before an audit firm accepts or continues a statutory audit of an undertaking which is not a small undertaking under § 1-5 of the Accounting Act, or accepts or continues attestation of mandatory sustainability reporting under § 2-3 of the Accounting Act, it shall be assessed whether the audit firm has the necessary access to competent persons, time and resources to perform the engagement and whether the auditor responsible for the engagement has the necessary approval.
+§ 9-7 a third paragraph letter c shall read:
+c. express an opinion, on the basis of an attestation engagement which shall provide limited assurance, on whether
+1. the sustainability reporting is in accordance with the requirements in chapter 2 of the Accounting Act, including the standards for sustainability reporting, and in accordance with the reporting requirements in Article 8 of the Taxonomy Regulation,
+2. the process carried out by the undertaking to identify the information reported under the standards, and
+3. compliance with the requirement to mark up the sustainability reporting in accordance with the requirements for an electronic reporting format under § 2-7 of the Accounting Act.
+§ 9-7 a fourth paragraph shall read:
+(4) The auditor shall take into account the right of undertakings in the value chain of the audited entity with fewer than 1,000 full-time equivalents not to provide information under the rules in § 2-4 a fifth paragraph of the Accounting Act.
+The current § 9-7 a fourth and fifth paragraphs become the fifth and new sixth paragraphs.
+§ 12-6 seventh paragraph shall read:
+(7) The Ministry may issue regulations on the registration and supervision of registered audit firms and may in the regulations make exceptions from the first to sixth paragraphs.
+@@ 8 § kapIX
+# IX
+In the Act of 8 March 2024 no. 9 on universities and university colleges, § 6-6 first paragraph first sentence shall read:
+The exceptions for small undertakings in the Accounting Act do not apply to private universities and university colleges.
+@@ 9 § kapX
+# X
+1. The Act applies from such time as the King determines. The King may bring the individual provisions into force at different times.
+2. The Ministry may lay down transitional provisions.
+@@ 10 heading
+First Book. On the Court and the Persons of the Court.
+@@ 11 heading
+Chapter 21. On Suretyship and Guarantees.
+@@ 12 heading
+Fifth Book. On Title, Property and Debt.
+@@ 13 heading
+Chapter 1. On Contracts and Obligations.
+@@ 14 heading
+Chapter 8. On Loans, Hire and Entrusted Property.
+@@ 15 § b1-k21-a15
+A surety has the power to sue the principal debtor, for whom he is surety, for the debt when he has lawfully given him notice terminating his guarantee and the debtor does not pay the creditor; yet he cannot be free of his guarantee to the creditor until he has satisfied him and redeemed his letter of guarantee.
+@@ 16 § b5-k1-a1
+Everyone is bound to perform what he has promised and entered into by mouth, hand and seal.
+@@ 17 § b5-k1-a2
+All contracts made voluntarily by those who are of full legal capacity and have reached the age of majority, be they purchase, sale, gift, exchange of property, charge, loan, hire, obligations, guarantees and others by whatever name they may be called, which are not contrary to the law or decency, shall be kept in all their words and points as they have been entered into.
+@@ 18 § b5-k8-a1
+A thing lent may not be lost, but shall be returned without defect and as good as it was when received, be it cattle, clothing, weapons or other property. If it is lost, so that it cannot be recovered, its value ought to be paid in full.
+@@ 19 § b5-k8-a17
+If anyone receives another man's property into his custody and for safekeeping, he ought to keep it as his own property. If fire breaks out in his house and burns it, or thieves steal it, or it is lost through other misfortune together with his own property, he shall be free of liability. If his own property is saved, and it is proved that he had time and opportunity to save the entrusted property with his own, he shall make good what he had received into custody.
+@@ 20 § 1
+The new Norwegian Lapp taxes imposed since the year 1742 and during the time of this Border Commission on the exclusively Swedish Lapps in certain places in Nordland County, and the summer-land permits thereby introduced, and transfers to the said Swedish Lapps for an annual tax, ought, as being contrary to some of the Articles agreed below and contributing to new irregularities in Lapp affairs, to be abolished and to cease, and in their place such arrangements as are set out below in their proper places shall be put into effect.
+@@ 21 § 2
+No Lapp may hereafter own tax land or leased land in more than one Realm, so that all occasion for community of subjects and land may hereafter be avoided.
+@@ 22 § 3
+For guidance for the present time it is agreed that, since from Børge-Field to Bonnæs-Field, which is at the beginning of Nordland County and along the Bailiwick of Helgeland on the Norwegian side, but along the Lapp Districts of Angermanland and Uma on the Swedish side, the mountain ridge has been fixed as the border, and both sides thus thereby lose the old tax lands and subjects which they have hitherto had across the mountain ridge, those Lapps with their families who at the present time have tax land there on the Swedish side of the border shall be regarded as Swedish subjects and belong to that side, regardless of from which side they have previously leased the same tax lands and to which side they have paid tax for them; just as those Lapps with their families who at the present time have old leased land on the Norwegian side of the border there shall belong to Norway.
+@@ 23 § 4
+If any Lapp is at the present time found to have an old Norwegian or Swedish summer tax land situated on both sides of the border, that is, such a land for which tax had been paid to Norway or Sweden before 1742, he shall have freedom to choose which side's subject he will hereafter be, provided that he has no winter tax land on either of the sides.
+If he has winter tax land on either of the sides, Norwegian or Swedish, he shall belong to the side in whose territory he has such winter tax land.
+@@ 24 § 5
+If any Lapp on the stretch between Bonnæs-Field and Halde, where the borders of Koutokeino begin, that is, on the Norwegian side along the whole of the Bailiwicks of Salten and Senja and part of that of Troms in Nordland County, but on the Swedish side along the whole of the Pita and Lulla Lapp Districts and part of that of Torne, is found to have such summer tax land on the Norwegian side of the border for which tax had been paid to Norway before 1742, but on the other hand to own winter tax land on the Swedish side of the border, he shall have freedom to choose whether he will hereafter be a Norwegian or a Swedish subject, in which case he shall continue permanently to keep the tax land he has on that same side of the border, but lose the tax land he has had on the other side of the border.
+@@ 25 § 6
+So that it may be known who are Norwegian or Swedish subjects, the free choice of the Lapps referred to in the preceding 4th and 5th §§ shall be made in the presence of the Commissioners at the setting up of the boundary cairns, as soon as possible, without any hindrance, enticement or incitement, the giving of presents and gifts, or the promise of a more tolerable tax, or in whatever other way it may be, and which might be attempted by private landowners or others on either of the sides; but they must have an entirely free and unforced choice.
+@@ 26 § 7
+Those Lapps who hereafter, once this Convention has been put into effect, are thus found to have both summer and winter tax land, or only one of the two, namely either summer or winter tax land, on the Swedish side of the border, shall with their family, that is, children or those who are in the place of children, such as foster children and relatives in one and the same household, and likewise servants and cottagers, be regarded as Swedish subjects. The same is also to be understood of those Lapps with their families who have old leased land on the Norwegian side of the border. By this it can hereafter be distinguished which side's subject he is, since no Lapp shall be allowed to have tax land or leased land on both sides, nor may obtain it otherwise than as is prescribed in this Convention.
+@@ 27 § 8
+If any Swedish Lapp marries a Norwegian Lapp wife who has her own tax land in Norway or more reindeer than he, he shall have freedom, without any hindrance or levy on his property, to become a Norwegian Lapp, when he notifies the Swedish bailiff of it and proves that such is the case, whereupon the bailiff shall give him a written permit to move over and enter it in the revenue book, and also strike him off the Swedish tax; the same shall be done vice versa with a Norwegian Lapp in a like case. In other circumstances the wife shall follow the husband.
+@@ 28 § 9
+If a Lapp wishes to leave his land and become the subject of another Realm, he shall be dealt with as other Norwegian and Swedish subjects in a like case, namely by paying the 6th and 10th penny of all his property to the side from which he wishes to move, and bringing proof with him to the side to which he moves that he has paid his levy and obtained permission to move over.
+@@ 29 § 10
+Since the Lapps need the land of both Realms, they shall, in accordance with ancient custom, be permitted in autumn and spring to move with their reindeer herds across the border into the other Realm. And hereafter as before they shall, equally with the subjects of the country, except in such places as are stated below, be permitted to make use of land and shore for the maintenance of their animals and themselves, and they shall be received in a friendly manner, protected and helped to their rights, even in times of war, which shall make no change whatsoever in Lapp affairs; and least of all shall the foreign Lapps be exposed to plundering or any kind of coercion and violence that times of war bring with them, but they shall always be regarded and upheld as own subjects, on whichever side they are then staying as foreigners.
+@@ 30 § 11
+No Lapp who needs to move with his animals across the border may in times of war commit any hostile act. If he is caught doing so, he shall not be dealt with according to the usage of war, but shall be punished as if his misdeed had been committed in time of peace.
+@@ 31 § 12
+Where there are protected sealing grounds and bird colonies on the Norwegian side, for which certain subjects pay annual tax, the Swedish Lapps shall, under such penalty as Norwegian law provides for Norwegian subjects, be forbidden to engage in any shooting there or to do harm in any other way. In all other places this, and all other shooting and fishing, shall be permitted to them equally with Norwegian subjects; just as the Norwegian Lapps also have the same freedom in the Lapp District on the Swedish side.
+@@ 32 § 13
+The Swedish Lapps who move with their animals across the border onto Norwegian ground, but do not come to the sea or the fjords and there engage in any fishing or seal shooting, shall pay in rent for every 20th animal in their company, large and small, of both sexes, except the calves born in the same spring, which are not counted, one Danish skilling or one Swedish styver in copper coin, no more. If they engage in fishing or seal shooting in the sea or the fjords on the Norwegian side, they shall pay for every 20th animal twice as much as is stated above, that is 2 Danish skilling or 2 Swedish styver in copper coin. All this in such a way that the spring calves of the same year are not counted. More may not be taken from the Swedish Lapps, under whatever name or pretext it may be, nor may any personal labour or service be imposed on them.
+@@ 33 § 14
+The Norwegian Lapps who in autumn move with their animals across the border onto the Swedish side shall pay for every 20th animal in their company, large and small, of both sexes, the spring calves of the same year included, two Danish skilling or two Swedish styver in copper coin, since the said Lapps remain there for the longest time of the year, and the spring calves at that time need the same maintenance as the other animals. If they also wish to engage in fishing and shooting in the Lapp District, they shall pay twice as much, that is 4 Danish skilling or 4 styver in copper coin. More may not be taken from the Norwegian Lapps, under whatever name or pretext it may be called, nor may any personal service or labour be imposed on them.
+@@ 34 § 15
+In every district where there are Lapps moving over, a Lapp sheriff and 2 lay judges shall be appointed, who shall pay nothing for their own crossings.
+@@ 35 § 16
+The Lapp sheriffs and the lay judges shall reciprocally ensure that the Lapps moving over enjoy sufficient maintenance for their animals, yet in such a way that the Lapp himself who pays tax for the land is not displaced by the foreign Lapps and does not suffer want. To this end the Lapp sheriffs and the lay judges shall know well the condition of the tax lands on their side, and also know the number of animals owned by the Lapp who pays tax for the land, so that the foreign Lapps may, if it is necessary and requested, be directed to suitable places. And on both sides the foreign Lapps shall take careful heed that in their migration they do not do the country's own inhabitants any damage, either in winter or summer, to forest, field or meadow, cloudberries or cloudberry bogs or anything else, under penalty according to the law; and the damage ought to be compensated at once according to the finding of impartial men.
+@@ 36 § 17
+Before any Lapp, Norwegian or Swedish, moves with his animals across the border, he shall declare to his own Lapp sheriff and lay judges the number of the animals in his company, that is, both his own and those of his children, servants and cottagers, and deliver the rent to the said sheriff against proof, both of the declaration and of the rent. Likewise he shall then also declare whether he wishes to engage in fishing and shooting, according to which the rent shall be proportioned and paid, and noted on the declaration and the proof. With this above-mentioned proof he shall afterwards pass back and forth without hindrance or further claim.
+@@ 37 § 18
+Before the Lapp sheriffs move with their Lapps across the border, they shall send to the Lapp sheriff of the other side a detailed list, signed by them and the lay judges, of the tax-paying Lapps and animals of their district which will move across the border in the same year, and at the same time deliver the rent to the said foreign Lapp sheriffs, against proof of the said list and payment. In the absence of a Lapp sheriff who can receive the said list and payment on the foreign side, the person or persons to whom the rent is due shall appoint an agent, who shall stay in as suitable a place as possible, namely in the nearest Lapp parish situated up to the border on the Swedish side, and on the Norwegian side in one of the nearest fjord arms and on the mainland.
+@@ 38 § 19
+The Lapps shall, if it is requested, once and for all each year, and not more often, in the territory of the side to which the rent belongs, be obliged to present to the said side's Lapp sheriff, or to whomever the owner of the rent commissions in writing for the purpose, all the animals in their company, and to let them be counted as proof of the correctness of their declaration. If they refuse this, or treat the said persons badly by word or deed, a Swedish Lapp shall pay a fine, for his defiance alone, the first time, of 12 daler in silver coin, and a Norwegian Lapp of 4 Danish rigsdaler, one half to the said wronged persons and the other half to the King. For each time such a breach of the law occurs, the penalty is doubled. If the Lapp assaults the said persons further than can be counted as simple defiance, he shall in addition be punished for it according to the law.
+@@ 39 § 20
+If any Lapp, Norwegian or Swedish, is found to have falsely declared the number of his animals, so that he has 20 animals or more beyond what has been notified, he shall pay for every 20th animal in the whole herd 2 times as much as is stated above. If he is caught a second time in such an irregularity, he shall pay twice as much as the first time, and so on, so that the penalty is doubled each time, all of it in equal parts to the informer and the person to whom the rent belongs. In the absence of another informer, the owner of the rent shall keep it all.
+@@ 40 § 21
+If the Lapp sheriffs or the lay judges are found to have colluded with the Lapps in their incorrect declarations, or to have falsified their own list, and to have withheld any of the rent which they have collected, they shall the first time pay 3 times as much as those concerned have been or could have been defrauded of thereby, one half to the informer and the other half to the person or persons to whom the rent belongs. The second time they shall be removed from their office and punished as thieves.
+@@ 41 § 22
+When any dispute arises between Lapps from one and the same side, concerning either their crossings and the place where they claim to stay during the time of their crossing, or lost reindeer, fights, small debt cases not exceeding 12 daler in silver coin or 4 Danish rigsdaler, all divisions of the estates of the deceased, or other small cases concerning Lapp affairs in particular and the customs of the Lapps, such cases may, when they cannot be settled amicably, be decided at once by the same side's Lapp sheriff and his 2 lay judges, and, provided that those concerned do not wish to appeal to the rural court, be enforced there, regardless of in which territory the act took place or the case is brought. But if such cases are between parties of different nations, or a Norwegian and a Swedish Lapp, it falls, without regard to jus territorii, to the plaintiff's sheriff and lay judges to give judgment in them at once and, when there is no appeal, to enforce the judgment, yet in such a way that the court is also composed with 2 lay judges from the defendant's side, and that the defendant's Lapp sheriff, as his defence, shall be entitled to be present, if it is requested, all without payment for the said officials in both cases. When one of the parties is dissatisfied with this proceeding of the Lapp court and wishes to take the case further, the appeal shall be made to the rural or hundred court in whose territory the act was committed or, if it concerns divisions of inheritance, where the deceased belonged in his lifetime.
+@@ 42 § 23
+All other cases between Lapps, either of one and the same nation or of different nations, belong to the ordinary rural and hundred courts, and shall be brought, judged and, if they are not summoned to a higher court, enforced there, all in the territory where the act took place, with only the difference stated in the immediately preceding §, namely that when one of the parties is a foreign subject, or the act has been committed against a foreign subject or foreign property, 2 lay judges from the foreign side shall be taken into the court, who shall in every way have the same standing, right and authority as the other lay judges. And the foreign Lapp sheriff shall be entitled to be present as defence and agent for those concerned from the same side. When it can be proved that the said 2 foreign lay judges have been lawfully notified to sit in such a court, and yet do not appear, 2 other sensible and honest Lapps from the same side may be taken in their place; if such cannot be obtained, the ordinary court shall stand. And the judgment shall then be pronounced on the spot, and the record given in writing, without payment, to those concerned who are present from the foreign side, either the Lapp sheriff or the lay judges, in the sight of witnesses or against their receipt, so that it may be known on that side how justice is administered. If any judge offends against any of the particulars prescribed in this Convention, he shall have forfeited his office.
+@@ 43 § 24
+Those concerned from the foreign side, both parties and witnesses, shall, when they have been lawfully summoned, be obliged to appear before this combined court and to answer in the case or to give their testimony. If the defendant does not appear, or does not have his unavoidable absence and hindrance notified and proved before the court at the time for which he is summoned, and it is nevertheless provably found that he has been lawfully summoned, the case shall proceed all the same as if he were actually present, and judgment shall be given and enforced according to the complaint or the summons and the evidence present. If the defendant can at the next session prove his lawful absence, both that he could not come himself and that he could not have this made known to the court on the day he ought to have appeared before the court, the case must be taken up again and judged. But if the witnesses fail to appear at the first session, it shall be postponed to the next session, if the case cannot be clarified without them, and the witness shall pay a fine of one Danish rigsdaler or 3 daler in silver coin for the failure to appear, to the Crown whose subject the witness is.
+@@ 44 § 25
+No execution or distraint, except under the ruling of the Lapp court referred to in § 22, may be carried out in the dwelling of any foreign Lapp, except under a written judgment and against proof of the payment, which shall be delivered at once on the spot to the Lapp in whose dwelling the execution or distraint is carried out. If anyone offends against this, he shall be punished as for an act of violence.
+@@ 45 § 26
+If any Lapp flees, on account of a capital crime, across the border of the Realm where the act was committed, he shall be dealt with as other Norwegian or Swedish subjects in a like case.
+@@ 46 § 27
+All Lapp cases shall be dealt with and recorded on plain and unstamped paper when a foreign Lapp has an interest in the case.
+@@ 47 § 28
+The inhabitants of Utziocki, who now by the settlement of the border have become exclusively Swedish subjects, shall in every way as regards trade, both with the products of the country and with the goods brought to the country, be treated equally with the Royal Norwegian subjects in that country, and equally with them enjoy the benefit of both the present charter and any charter issued hereafter and other arrangements for trade; so that what they bring to the Norwegian merchants shall be paid to them according to the charter, and likewise what they wish to buy shall be made over to them at the price in the charter. Yet the Company shall not be bound to give these Swedish subjects the credit which in certain cases, according to the charter, it must give the Norwegians.
+@@ 48 § 29
+All Royal officials concerned on both sides, in particular the provincial governors and the county governors, shall diligently inquire how the foreign Lapps are treated, and faithfully ensure that they receive what is right and what they ought to enjoy under this Convention. Likewise they shall, when they travel through the country and visit it on behalf of their office, have the same foreign Lapps notified in good time of the time and place at which they are to be found in the vicinity, so that the Lapps, in case they have anything to complain of, may appear before them in person and present their needs.
+@@ 49 § 30
+Finally, it is found necessary hereby to declare that these crossings stipulated above, with the further arrangements depending on them, are in no way to be understood as meaning that any jurisdiction or other right, of whatever name it may be, across the border in the other Realm is thereby granted to the Kingdoms of Norway or Sweden, but solely as a tolerance and reciprocal accommodation which cannot well be avoided if the Lapps on both sides are otherwise to be maintained and in politicis kept in due order. Thus the border line named and fixed in the Border Treaty remains entirely in its full force, both as regards the Lapps and their districts and otherwise as concerns the other Norwegian and Swedish subjects and their districts, so that neither the passage of time, the neglect, collusion and encroachments of the officials and subjects concerned, nor any prescription and use across the same border (however old it may be, and of whatever kind and nature) can or shall make any change in this. But each Realm shall hereafter on its side of the said border alone and without curtailment be entitled to exercise and use all regalia and jura majestatis, in both ecclesiastical and secular matters.
+This Codicil or Supplement to the Border Treaty shall in all its points be of the same force as the above-mentioned Border Treaty itself, entirely as if it were inserted in it word for word. For further certainty 2 copies of this have been drawn up, which have been signed by the authorised Commissioners of Their Royal Majesties and confirmed with their usual signets; which was done at Strømstad in the year after the birth of Christ One Thousand, Seven Hundred and Fifty-One, on 21 September/2 October.
+@@ 50 § 6
+The benefits which have hitherto been held in common by whole rural communities or by the common people in general, be they fishing in the sea and the large rivers, and landing places and the like, shall continue to remain for such general use.
+@@ 51 § 1
+If, in connection with the laying or repair of a cable or pipeline, a break in or damage to another cable or pipeline is caused, the owner of the first-mentioned cable or pipeline shall bear the necessary repair costs.
+@@ 52 § 2
+When a vessel engaged in the repair of a telegraph cable shows the signals prescribed for such vessels, other vessels and the gear or nets of fishermen shall be kept at a distance of at least one nautical mile (1/60 of a degree of latitude) from that vessel. If anyone who has seen or ought to have seen the signals offends against this, he shall be punished by fines or imprisonment. Fishing boats nevertheless have, for compliance with this provision, a time limit of at most 24 hours, during which no hindrance may be placed in the way of their manoeuvres. The work of the telegraph ship ought to be completed in the shortest possible time.
+@@ 53 § 3
+Vessels and the gear or nets of fishermen shall be kept at a distance of at least one quarter of a nautical mile from anchor buoys intended to indicate the position of telegraph cables in the event of laying, faults or breaks. If anyone who has seen or ought to have seen the anchor buoys offends against this, he shall be punished by fines or imprisonment.
+@@ 54 § 4
+An owner of a ship or vessel who can prove having sacrificed an anchor, net or other fishing gear in order to avoid damaging a submarine telecommunications cable shall be indemnified by the owner of the telecommunications cable. Nevertheless, this applies only if the owner of the ship or vessel has taken all reasonable precautions in advance to avoid the damage. In order to be entitled to such compensation, the person concerned must, as far as possible, immediately after the event, in order to establish it, have drawn up a written statement supported by the testimony of the ship's crew. This statement shall be entered in the log of the vessel concerned, where there is one.
+@@ 55 § 5
+§ 4 first and second sentences apply correspondingly if an anchor, net or other fishing gear has been sacrificed in order to avoid damaging a submarine pipeline or high-voltage cable.
+@@ 56 § 6
+The provisions of this Act apply only with regard to cables and pipelines outside the maritime territory of any State.

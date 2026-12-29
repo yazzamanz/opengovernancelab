@@ -1,0 +1,307 @@
+@@ 0 heading
+On appeals, right to bring legal proceedings and suspension
+@@ 1 heading
+Coercive fine
+@@ 2 heading
+The State's liability for errors
+@@ 3 heading
+Duty to use information from the Central Coordinating Register for Legal Entities
+@@ 4 heading
+Duty to register and right to register in the Central Coordinating Register for Legal Entities
+@@ 5 heading
+Information that shall be registered in the Central Coordinating Register for Legal Entities
+@@ 6 heading
+Notifications to the Central Coordinating Register for Legal Entities
+@@ 7 heading
+Verification of notifications and registration
+@@ 8 heading
+Effects of registration in relation to third parties, etc.
+@@ 9 heading
+Correction of errors and changes without notification
+@@ 10 heading
+Disclosure and exchange of information from the Central Coordinating Register for Legal Entities
+@@ 11 § 1-1
+# Purpose of the Act
+(1) The purpose of the Act is to facilitate the efficient use and coordination of basic data on legal persons, sole proprietorships and other registration entities through a nationwide register of entities. The Act shall ensure that the general public and public authorities have access to basic data registered in the Central Coordinating Register for Legal Entities.
+(2) The Act shall contribute to basic data registered in the Central Coordinating Register for Legal Entities being used for the tasks of authorities and public administration, and it shall be possible to use the data for research, statistics and to safeguard fundamental needs of society.
+@@ 12 § 1-2
+# Organisation of the Central Coordinating Register for Legal Entities
+(1) The State is responsible for the organisation and operation of the Central Coordinating Register for Legal Entities. The Central Coordinating Register for Legal Entities is kept by a registrar appointed by the King.
+(2) The registrar may delegate his or her authority under this Act to other employees of the register in accordance with further rules issued by the Ministry.
+(3) The Ministry issues further rules on the organisation, location and administration of the register and on the keeping of the register.
+@@ 13 § 1-3
+# Compilation, profiling and automated decisions
+(1) The registrar may compile personal data that have been obtained when this is necessary for the registrar's work, including for control, guidance, analysis and statistical purposes. The registrar may use personal data that have been obtained for profiling for the same purposes when the profiling is necessary in order to target measures that promote compliance with the Act. The degree of personal identification shall not be greater than is necessary for the purpose.
+(2) The registrar may make decisions based solely on automated processing of personal data, including personal data as mentioned in Regulation (EU) 2016/679 (the General Data Protection Regulation) Articles 9 and 10, cf. the Personal Data Act § 1. The processing must ensure the party's right to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.
+(3) The registrar shall document and publish the legal content of automated case processing systems that the Central Coordinating Register for Legal Entities uses in its case processing. The Ministry may issue regulations with further rules on documentation and publication of the content of the systems.
+(4) The Ministry may issue regulations with further rules on compilation, profiling and automated decisions, including on the purpose of the processing, which personal data may be processed, and about whom personal data may be processed.
+@@ 14 § 1-4
+# Definitions
+(1) In this Act, registration entity means an entity that has a duty to register or a right to register in the Central Coordinating Register for Legal Entities.
+(2) In this Act, affiliated register means:
+a. The employer part of the Register of Employers and Employees
+b. The Register of Business Enterprises
+c. The Register of Foundations
+d. The Value Added Tax Register
+e. Statistics Norway's Register of Establishments and Enterprises
+f. The Directorate of Taxes' register of non-personal taxpayers
+g. The Register of Bankruptcies
+@@ 15 § 1-5
+# Application of the Act to Svalbard and Jan Mayen
+The King may issue regulations on the application of the Act to Svalbard and Jan Mayen and may lay down special rules having regard to local conditions.
+@@ 16 § 1-6
+# Relationship to other Acts
+The provisions of the Act apply when not otherwise provided by or pursuant to an Act.
+@@ 17 § 1-7
+# Calculation of time limits
+In the calculation of time limits under this Act, the Courts of Justice Act § 148 first and second paragraphs and § 149 first paragraph apply.
+@@ 18 § 2-1
+# Duty to use information registered in the Central Coordinating Register for Legal Entities
+(1) An entity may not be finally registered in an affiliated register until the entity has been registered in the Central Coordinating Register for Legal Entities and assigned an organisation number.
+(2) When an entity is registered in an affiliated register, the entity's organisation number shall be registered.
+(3) An affiliated register shall use information registered in the Central Coordinating Register for Legal Entities in its activities. An affiliated register shall be kept up to date in accordance with information registered in the Central Coordinating Register for Legal Entities.
+(4) Public bodies and registers that are not affiliated registers shall use information registered in the Central Coordinating Register for Legal Entities in their activities.
+@@ 19 § 3-1
+# Duty to register in the Central Coordinating Register for Legal Entities
+(1) The following entities shall be registered in the Central Coordinating Register for Legal Entities if they are registered in an affiliated register:
+a. legal persons, including companies, cooperative undertakings, associations, foundations, securities funds, estates, the State, county authorities and municipalities
+b. sole proprietorships
+c. co-ownerships under property law that act as such externally
+d. foreign undertakings
+e. entities other than those mentioned in letters a to d which by or pursuant to an Act shall be registered in an affiliated register
+(2) The duty to register under the first paragraph letter a does not apply to estates of deceased persons and jointly owned matrimonial estates that are identified by a national identity number, or to undisclosed partnerships.
+(3) Entities other than those mentioned in the first paragraph shall be registered in the Central Coordinating Register for Legal Entities if this is laid down in or pursuant to an Act.
+@@ 20 § 3-2
+# Right to register in the Central Coordinating Register for Legal Entities
+(1) Entities as mentioned in § 3-1 first paragraph letters a to d that are not required to be registered in an affiliated register have the right to be registered in the Central Coordinating Register for Legal Entities.
+(2) The Ministry may in regulations lay down that entities other than those mentioned in the first paragraph have the right to be registered in the Central Coordinating Register for Legal Entities.
+@@ 21 § 3-3
+# Requirement of simultaneous registration in the Central Coordinating Register for Legal Entities and the Register of Business Enterprises
+(1) Entities that have a duty to register in the Register of Business Enterprises, cf. the Business Enterprises Register Act § 2-1, may only be registered in the Central Coordinating Register for Legal Entities if they are simultaneously registered in the Register of Business Enterprises.
+(2) Associations as mentioned in the Business Enterprises Register Act § 2-1 first paragraph letter p may be registered in the Central Coordinating Register for Legal Entities without simultaneous registration in the Register of Business Enterprises if the association has a duty to be registered in an affiliated register other than the Register of Business Enterprises and this duty arises before the association is registered in the Register of Business Enterprises.
+(3) The second paragraph applies correspondingly to legal persons as mentioned in the Business Enterprises Register Act § 2-1 first paragraph letter w and foreign undertakings as mentioned in the Business Enterprises Register Act § 2-1 second paragraph.
+@@ 22 § 4-1
+# Information about the entity, etc.
+(1) The following information about the entity shall be registered:
+a. business name or name
+b. form of organisation
+c. address
+d. the activity that the entity is to carry on
+e. electronic notification address
+f. liable capital if it is required by or pursuant to an Act that the entity shall have liable capital
+(2) The following information about the entity shall be registered if it exists:
+a. date of formation
+b. Norwegian representative of a foreign undertaking
+(3) The registrar shall also register the following information about the entity:
+a. number of employees
+b. industry code
+c. institutional sector code
+(4) Information about the entity's telephone number and other electronic addresses may be registered.
+(5) The Ministry may issue regulations with further rules on the registration and use of information as mentioned in the first to fourth paragraphs, including on the procedure for submitting notification of an electronic notification address as mentioned in the first paragraph letter e and on the use of the notification address.
+(6) The Ministry may issue regulations on the registration in the Central Coordinating Register for Legal Entities of information about the entity's status and information about the entity of an administrative nature.
+@@ 23 § 4-2
+# Information about the entity's management
+(1) The following information about the entity's management shall be registered if it exists:
+a. board members and who is the chair of the board
+b. deputy members of the board
+c. general manager
+d. business manager
+e. participants with unlimited liability for a company's obligations
+f. the natural person who owns a sole proprietorship (proprietor)
+g. the board or general manager of the Norwegian part of the activities of a foreign undertaking
+(2) If no one is registered for the entity with a role as mentioned in the first paragraph or as trustee in bankruptcy, cf. § 4-6, a natural person shall be registered as contact person for the entity. The same applies if the entity has only legal persons registered with roles as mentioned in the first paragraph.
+@@ 24 § 4-3
+# Information about signatory rights and procuration
+(1) If signatory rights have been granted, it shall be registered who has been granted such authority (authorised signatory).
+(2) If procuration has been granted, cf. Act of 21 June 1985 no. 80 on procuration, it shall be registered who has been granted such authority (holder of procuration).
+(3) If signatory rights or procuration may only be exercised by several persons jointly, this shall be registered.
+@@ 25 § 4-4
+# What shall be registered about the individual role holder
+For persons registered with roles as mentioned in § 4-2 and § 4-3, the name or business name, national identity number or D number or organisation number, and address shall be registered. The same information shall be registered about the Norwegian representative of a foreign undertaking.
+@@ 26 § 4-5
+# Information about auditor and accountant
+(1) If the entity has an auditor who is to audit the entity's annual accounts, the audit firm's business name, organisation number and business address shall be registered.
+(2) If the entity uses an external accountant to perform accounting under the Accountants Act § 1-2 first paragraph, the accounting firm's business name, organisation number and business address shall be registered.
+@@ 27 § 4-6
+# Information about trustee in bankruptcy
+If a trustee in bankruptcy is appointed for the entity under the Bankruptcy Act § 77, the trustee's name, national identity number or D number and business address shall be registered.
+@@ 28 § 4-7
+# Information about sub-entities
+(1) Entities carrying on business and public administration shall be registered with one or more sub-entities. One sub-entity shall be registered for each separate activity that the entity carries on. Entities that neither carry on business nor are public administration shall have one sub-entity if the entity has employees.
+(2) Each sub-entity shall be assigned its own organisation number.
+(3) The Ministry may issue regulations with further rules on the registration of sub-entities, including on
+a. what is regarded as a separate activity under the first paragraph second sentence
+b. which information shall be registered about sub-entities
+c. registration of sub-entities in cases other than those mentioned in the first paragraph.
+@@ 29 § 4-8
+# Special information about the State, county authorities and municipalities
+The Ministry may issue regulations on which information shall be registered about the State, county authorities and municipalities, and on the assignment and registration of an organisation number for a delimited part of State, county authority and municipal activities.
+@@ 30 § 4-9
+# Information about groups
+(1) If a Norwegian legal person is part of a group, this shall be registered. In that case, information about the ownership shall also be registered.
+(2) The Ministry may issue regulations with further rules on the registration of information about groups, including on what shall be regarded as a group under the first paragraph, and which information shall be registered about entities that are part of a group.
+@@ 31 § 5-1
+# Notification of new registration
+(1) Entities subject to a duty to register shall be notified to and registered in the Central Coordinating Register for Legal Entities no later than at the same time as the entity is registered in an affiliated register.
+(2) Notification of new registration in the Central Coordinating Register for Legal Entities may be sent to the Central Coordinating Register for Legal Entities or to an affiliated register where the entity has a duty to register.
+(3) Notification of new registration shall contain information as mentioned in chapter 4.
+(4) If the Central Coordinating Register for Legal Entities receives a notification of new registration containing information that an affiliated register is responsible for verifying, the Central Coordinating Register for Legal Entities shall forward the notification to that register.
+(5) If an affiliated register receives notification of new registration, cf. the second paragraph, or is sent such notification by the Central Coordinating Register for Legal Entities, cf. the fourth paragraph, the affiliated register shall send information as mentioned in chapter 4 to the Central Coordinating Register for Legal Entities immediately once the affiliated register has verified the information and found it to be in order.
+(6) Notification of new registration of a foreign undertaking shall be processed by the Central Coordinating Register for Legal Entities within ten working days after the notification was received by the register. If the time limit in the first sentence cannot be met, the Central Coordinating Register for Legal Entities shall immediately inform the submitter of the delay and the reason for it.
+@@ 32 § 5-2
+# Notifications of changes from the entity
+(1) If changes occur in matters that are registered or shall be registered in the Central Coordinating Register for Legal Entities, this shall without undue delay be notified to the Central Coordinating Register for Legal Entities or to the affiliated register where the information is registered. A changed name or address of a person registered with a role in a registered entity shall not be notified if this information is registered in the National Population Register or the Central Coordinating Register for Legal Entities.
+(2) If the Central Coordinating Register for Legal Entities receives a notification of change containing information that an affiliated register is responsible for verifying, the Central Coordinating Register for Legal Entities shall forward the notification to the affiliated register.
+(3) If an affiliated register registers information as mentioned in chapter 4 or changes what is registered about such matters in the affiliated register concerned, without this being based on information registered in the Central Coordinating Register for Legal Entities, the affiliated register shall immediately send notification of the registration to the Central Coordinating Register for Legal Entities.
+@@ 33 § 5-3
+# Who has a duty to notify
+Those who have a duty to send notification under § 5-1 and § 5-2 are
+a. for sole proprietorships: the proprietor
+b. for all other entities: each individual board member, general manager, business manager or contact person.
+@@ 34 § 5-4
+# Documentation of notified information
+(1) The following documentation shall be included in the notification if it is relevant to the information notified:
+a. formation document. If no formation document exists, other documentation that the entity has been lawfully formed shall be included in the notification instead. If there are no formal requirements for the formation of the entity, other documentation showing that the entity exists shall be included in the notification.
+b. articles of association or corresponding governing rules if such exist
+c. documentation of the decision that forms the basis for notified information about the board, general manager, signatory rights and procuration, and that the decision has been made by a competent body
+d. signed confirmation from a board member, deputy member, general manager, auditor and accountant that he or she has accepted the role. The requirement of confirmation may be met by the person who is to give the confirmation signing the notification.
+(2) In the case of notification of deletion from the Central Coordinating Register for Legal Entities as a result of the entity ceasing to exist, documentation of the decision on cessation and that the decision has been made by a competent body shall be included in the notification. The first sentence applies only if there are formal requirements for such a decision.
+(3) The registrar may decide that the first paragraph shall not apply to entities domiciled abroad which, on registration in the Central Coordinating Register for Legal Entities, present confirmation from a public registration authority in the home state showing that the entity has been formed or established in accordance with the laws of the home state. If the confirmation contains information as mentioned in chapter 4, the registrar may rely on it as documentation for registration of the information.
+(4) The submitter may redact information in documentation as mentioned in the first and second paragraphs if it is not relevant to whether information that has been notified can be registered in the Central Coordinating Register for Legal Entities.
+(5) The Ministry may issue regulations with further rules on documentation under this section, including rules on
+a. which documentation shall be included in the notification under the first paragraph letter a second and third sentences and letter c, including that the requirement of documentation may be met by giving a confirmation or declaration
+b. requirements for the data format and file format of the documentation
+c. requirements for the content of confirmations
+d. requirements for signatures on confirmations.
+@@ 35 § 5-5
+# Order to submit notification
+(1) If an entity subject to a duty to register is not registered, the registrar may order the entity to send notification of new registration to the Central Coordinating Register for Legal Entities within a specified time limit. The same applies if the duty to send notification of change under § 5-2 has not been fulfilled.
+(2) The registrar may order a registered entity to submit information in order to verify that information registered about the entity in the Central Coordinating Register for Legal Entities is correct. The order shall set a reasonable time limit for submitting such information. If the entity does not comply with the order, the registrar may register an annotation to this effect in the Central Coordinating Register for Legal Entities.
+@@ 36 § 5-6
+# Notifications of changes from others
+(1) For entities other than sole proprietorships and registered individuals, a role holder who has left the entity may himself or herself notify the Central Coordinating Register for Legal Entities of this.
+(2) A person who has obtained a judgment concerning matters that have been or should have been notified to the Central Coordinating Register for Legal Entities may require that information registered in the Central Coordinating Register for Legal Entities be changed in accordance with the operative part of the judgment.
+(3) The courts and other public bodies shall notify the Central Coordinating Register for Legal Entities of matters concerning registered entities if this is laid down in or pursuant to an Act.
+(4) On the basis of a judgment, order or other judicial decision, the courts may require that information about registered entities be registered in the Central Coordinating Register for Legal Entities.
+@@ 37 § 5-7
+# Further requirements for notifications, etc.
+(1) The Ministry may issue regulations with further rules on notifications to the Central Coordinating Register for Legal Entities under this chapter, including rules on the procedure for submitting notifications, who shall sign notifications, and requirements for the language of notifications.
+(2) The Ministry may issue regulations on the registrar's right to close for the receipt and registration of notifications.
+@@ 38 § 5-8
+# Fee for registration
+(1) A fee shall be paid for new registration in the Central Coordinating Register for Legal Entities. A fee may also be charged for other notifications that are to be registered. Fees under the first and second sentences shall cover the costs of registering notifications and a proportionate share of the operating and maintenance costs of the Central Coordinating Register for Legal Entities. The Ministry may issue regulations on the size of the fees and the method of collection.
+(2) The Ministry may in regulations make exceptions from the first paragraph first and second sentences.
+@@ 39 § 5-9
+# Electronic means of identification
+The Ministry may issue regulations on
+a. the use of electronic means of identification in connection with electronic signing of notifications to the Central Coordinating Register for Legal Entities
+b. the use of electronic means of identification from other EEA states for notification to the Central Coordinating Register for Legal Entities and on publication of which means of identification may be used.
+@@ 40 § 6-1
+# Verification of notifications to the Central Coordinating Register for Legal Entities
+(1) When the Central Coordinating Register for Legal Entities receives a notification as mentioned in chapter 5, the registrar shall verify
+a. that the notification and the notified information meet requirements laid down in or pursuant to this Act, including requirements for documentation or confirmation of the notified information and requirements as to who shall sign the notification
+b. that the entity meets requirements laid down in or pursuant to an Act for being registered as the notified form of organisation
+c. that the entity's business name or name is not contrary to an Act. This does not, however, include verification against the Business Names Act. The registrar shall verify that the business name of a sole proprietorship contains the proprietor's surname and does not contain any personal name other than the proprietor's, cf. the Business Names Act § 2-2 first paragraph and § 2-4 first paragraph.
+d. that a natural or legal person who is notified as having a role in the entity meets requirements laid down in or pursuant to an Act for holding the role
+e. that a natural person who is notified as having a role in the entity has not been made subject to bankruptcy disqualification, sentenced to loss of rights or deprived by judgment of legal capacity in a way that prevents the person concerned from holding the role
+f. that a decision forming the basis for notified information about the board, general manager, signatory rights and procuration has been made by a competent body
+g. that statutory requirements for the gender composition of the board are met.
+(2) The registrar may require the entity to present the information that the registrar finds necessary to carry out the verification under the first paragraph.
+@@ 41 § 6-2
+# Assignment and registration of organisation number
+On new registration in the Central Coordinating Register for Legal Entities, the registrar shall assign and register an organisation number for the entity.
+@@ 42 § 6-3
+# Registration of information in the Central Coordinating Register for Legal Entities
+When notified information has been verified and found to be in order, the registrar shall immediately register the information in the Central Coordinating Register for Legal Entities.
+@@ 43 § 6-4
+# Refusal of registration
+(1) The registrar shall refuse to register the notified information if the notification or notified information does not meet the requirements in § 6-1 first paragraph. The registrar shall also refuse registration if notified information or the basis for it is so indistinct or so unclear that it is not possible to determine how the information is to be understood.
+(2) If documentation that shall be included in the notification under § 5-4 has not been submitted, the registrar shall notify the submitter of the notification and set a reasonable time limit for rectifying the matter. The notice shall also be sent to the entity. The notice shall state that registration of the notified information will be refused if the matter is not rectified within the time limit.
+@@ 44 § 6-5
+# Notice of the decision
+(1) The registrar shall immediately send notice of the decision to the submitter of the notification and the entity.
+(2) When changes are registered in the board or in who is general manager, the registrar shall immediately send notice of the decision to the person who is no longer registered as board member, deputy member or general manager as a result of the registration.
+(3) When information about an entity is registered, the registrar shall immediately send an overview of what has been registered to the submitter of the notification and the entity, or state where the overview is available. This applies correspondingly to those who shall receive notice of the decision under the second paragraph.
+(4) The Ministry may issue regulations with further rules on the content of the overview mentioned in the third paragraph.
+@@ 45 § 6-6
+# Special rules where verification is carried out by an affiliated register
+(1) Information that an affiliated register has verified and notified to the Central Coordinating Register for Legal Entities under the provisions of § 5-1 fifth paragraph and § 5-2 third paragraph may be registered in the Central Coordinating Register for Legal Entities without further verification.
+(2) If an affiliated register is responsible for verifying notified information and it is not a notification of new registration, the requirements for notice in § 6-5 do not apply.
+@@ 46 § 7-1
+# Effects of registration in relation to third parties
+(1) When it follows from rules of law that it is decisive for a third party's legal position whether or not the third party knew of a matter, what is registered in the Central Coordinating Register for Legal Entities shall be deemed to have come to the third party's knowledge.
+(2) Matters subject to a duty to notify that have not been notified, and that conflict with what is registered, may not be invoked against a third party, unless the third party knew or should have known of the matter.
+@@ 47 § 7-2
+# Requirement to identify the entity on documents, etc.
+An entity's websites, letters and business documents shall, irrespective of the medium in which they exist, contain the entity's organisation number and business name or name. The first sentence does not apply to individuals who are not the proprietor of a sole proprietorship. For entities registered in the Value Added Tax Register, sales documents shall in addition contain the letters MVA placed after the organisation number.
+@@ 48 § 8-1
+# Correction of errors in registered information
+(1) If the registrar discovers that registered information is incorrect, the registrar shall ensure that the error is corrected. The registrar shall immediately notify the entity of the error, how it will be corrected, and that the error will be corrected if the registrar does not receive objections within a specified time limit.
+(2) The registrar may correct errors without notifying the entity if there are no grounds for concern in doing so.
+(3) If it is unclear what the correct information is, or the error otherwise cannot be corrected without a new notification from the entity, the registrar may register an annotation about the error. The entity shall at the same time be ordered to submit a new notification within a specified time limit. If an annotation has been registered under the first sentence, the annotation shall be removed when the circumstance that justified the annotation no longer applies.
+(4) If the error concerns information that an affiliated register is responsible for verifying, the affiliated register shall ensure that the error is corrected.
+@@ 49 § 8-2
+# Annotations
+(1) The registrar may register an annotation if there are circumstances relating to registered information about the entity of which third parties should be made aware. The first sentence applies correspondingly if the duty to submit notification under § 5-1 or § 5-2 has not been fulfilled. If an annotation has been registered under the first or second sentence, the annotation shall be removed when the circumstance that justified the annotation no longer applies.
+(2) The registrar shall register an annotation that a person has been deregistered from a role if the person has
+a. given notification of his or her own resignation from the role, cf. § 5-6 first paragraph
+b. been made subject to bankruptcy disqualification or been sentenced to loss of rights that prevents the person concerned from holding the role
+c. been deprived of legal capacity by judgment or been temporarily deprived of legal capacity under the Guardianship Act § 61, which prevents the person concerned from holding the role.
+(3) If a person registered with a role in the Central Coordinating Register for Legal Entities is registered as deceased in the National Population Register, the registrar shall register an annotation to this effect in the Central Coordinating Register for Legal Entities.
+@@ 50 § 8-3
+# Deletion of entities that have ceased to exist
+(1) If the registrar has reason to believe that a registered entity has ceased to exist, the registrar shall notify the entity and those who have a duty to notify under § 5-3 that the entity may be deleted from the Central Coordinating Register for Legal Entities. The notice shall set a reasonable time limit for providing information that shows it to be probable that the entity still exists. If the registrar does not receive such information within the time limit, the notice shall be repeated with a new time limit by announcement in the Brønnøysund Register Centre's electronic announcement publication. If the registrar does not receive information within the time limit in the announcement, the entity shall be deleted from the Central Coordinating Register for Legal Entities.
+(2) If the Central Coordinating Register for Legal Entities has received notification under the Bankruptcy Act § 138 that the administration of the estate has been concluded pursuant to the Bankruptcy Act § 128 or § 135 in a registered undertaking with unlimited liability, the registrar shall notify those who have a duty to notify under § 5-3 that the entity will be deleted from the Central Coordinating Register for Legal Entities if they do not within one year provide information that the entity still exists. If such information is not provided within the time limit, the entity shall be deleted from the Central Coordinating Register for Legal Entities.
+(3) The provisions of the first and second paragraphs do not apply if an affiliated register is responsible under special legislation for the deletion of entities that have ceased to exist.
+(4) If the Central Coordinating Register for Legal Entities has received notice under the Bankruptcy Act § 138, the registered bankruptcy estate shall be deleted from the Central Coordinating Register for Legal Entities.
+(5) The Ministry may issue regulations with further rules on deletion under this section.
+@@ 51 § 9-1
+# Disclosure of information from the Central Coordinating Register for Legal Entities
+(1) Everyone has the right to have access to information and documents registered in the Central Coordinating Register for Legal Entities. This does not apply to national identity numbers, D numbers and electronic notification addresses.
+(2) Affiliated registers, public authorities and enterprises, private enterprises that perform statutory tasks or tasks on behalf of the public sector, credit information enterprises and financial undertakings may have national identity numbers and D numbers disclosed to them from the Central Coordinating Register for Legal Entities for use in their activities. Electronic notification addresses registered in the Central Coordinating Register for Legal Entities shall be available only to public authorities.
+(3) A compilation of information about a person may only be provided when it concerns the person's registered connection to business activity.
+(4) The Ministry may issue regulations with further rules on how registered information and documents shall be made available, and may decide that a fee shall be paid for the services. The Ministry may issue regulations with further rules on the disclosure of information about the number of employees as mentioned in § 4-1 third paragraph letter a.
+@@ 52 § 9-2
+# Collection and registration of information from other registers
+(1) The Central Coordinating Register for Legal Entities may collect and register information as mentioned in chapter 4 from an affiliated register.
+(2) Information registered in public registers other than affiliated registers may be collected and registered in the Central Coordinating Register for Legal Entities if there are no grounds for concern in doing so.
+(3) The Ministry may issue regulations with further rules providing that information registered in registers not kept by public authorities may be collected and registered in the Central Coordinating Register for Legal Entities. Such regulations must state from which registers information may be collected. Rules may also be issued on how the collection shall take place.
+@@ 53 § 9-3
+# Transfer of information from the Central Coordinating Register for Legal Entities to other public registers
+(1) Information registered in the Central Coordinating Register for Legal Entities shall immediately be communicated to an affiliated register that needs the information. The Ministry may issue regulations with further rules on how the information shall be communicated.
+(2) The Ministry may issue regulations with further rules providing that information registered in the Central Coordinating Register for Legal Entities may be transferred to public registers other than affiliated registers, including on how such transfer shall take place.
+@@ 54 § 9-4
+# Exchange and making available of information through the system of interconnection of registers (BRIS)
+(1) The Central Coordinating Register for Legal Entities may exchange information with foreign business registers in accordance with Directive (EU) 2017/1132. Disclosure of information by the Central Coordinating Register for Legal Entities under the first sentence shall be free of charge. The Ministry may issue regulations with further rules on the exchange of information under the first sentence and on the use and registration of such information.
+(2) The Ministry may issue regulations with further rules providing that the Central Coordinating Register for Legal Entities shall make certain information available to everyone through the system of interconnection of registers, including which information shall be made available, on payment of a fee for access and which information shall be available free of charge.
+@@ 55 § 9-5
+# Notification of public authorities and financial undertakings
+(1) The registrar may, notwithstanding a duty of confidentiality, provide information to other public authorities and financial undertakings when they may have use for the information in their activities.
+(2) The Ministry may issue regulations with further rules on the disclosure of information under the first paragraph, including on how disclosure shall take place.
+@@ 56 § 10-1
+# Appeal against the registrar's decision
+The registrar's decisions may be appealed under the rules in the Public Administration Act. Decisions on registration in the Central Coordinating Register for Legal Entities, cf. § 6-3, may nevertheless not be appealed when more than three months have passed since the decision was made.
+@@ 57 § 10-2
+# Conditions for bringing a case before the courts concerning the decision
+A person who has received notice of the decision under § 6-5 first or second paragraph may only bring legal proceedings concerning the registrar's decision if the person concerned has appealed against the decision and the appeal has been finally decided. The Public Administration Act § 27 third paragraph third and fourth sentences and § 27 b second sentence apply correspondingly.
+@@ 58 § 10-3
+# Suspension of the processing of a notification or appeal
+The registrar may suspend the processing of a notification if legal proceedings have been brought concerning underlying matters that may be of significance for the registrar's verification under § 6-1 first paragraph. A decision on suspension may apply until the legal proceedings have been finally decided. The first and second sentences apply correspondingly to the registrar and the appeals body in the processing of an appeal against a decision on registration or refusal.
+@@ 59 § 11-1
+# Coercive fine
+(1) If an entity does not comply with an order as mentioned in § 5-5 first or second paragraph or § 8-1 third paragraph second sentence, the registrar may impose on the entity and those with a duty to notify under § 5-3 a continuous coercive fine until the notification has been submitted.
+(2) If an entity's documents, etc. do not contain information as mentioned in § 7-2, the registrar may impose on the entity and those with a duty to notify under § 5-3 a continuous coercive fine until the documents, etc. are in accordance with § 7-2.
+(3) A decision on a coercive fine constitutes grounds for enforcement by execution against assets.
+(4) The Ministry may issue regulations with further rules on coercive fines, including on the determination and calculation of coercive fines and on the remission of fines imposed.
+@@ 60 § 12-1
+# The State's liability for errors
+If the Central Coordinating Register for Legal Entities gives incorrect information in a printout or in another documentable manner, a person who through no fault of his or her own suffers a loss is entitled to compensation from the State if the loss is due to
+a. the information not corresponding to what is registered in the Central Coordinating Register for Legal Entities, or to the notification that is the basis for the registration.
+b. the information registered in the Central Coordinating Register for Legal Entities having been wrongly corrected or changed under the provisions of § 8-1 or § 9-2 without the entity being in any way to blame in that connection.
+@@ 61 § 13-1
+# Commencement
+(1) The Act enters into force from the time the King decides. The King may bring the individual provisions into force at different times.
+(2) From the time the Act enters into force, Act of 3 June 1994 no. 15 on the Central Coordinating Register for Legal Entities is repealed.
+@@ 62 § 13-2
+# Transitional provisions
+The Ministry may issue transitional provisions.

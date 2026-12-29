@@ -1,0 +1,342 @@
+@@ 0 heading
+Chapter 1 Scope and definitions
+@@ 1 heading
+Chapter 10 Duty of confidentiality and duty to provide information
+@@ 2 heading
+Chapter 11 Liability for compensation
+@@ 3 heading
+Chapter 12 Special duties when auditing public-interest entities
+@@ 4 heading
+Chapter 13 Quality assurance reviews etc.
+@@ 5 heading
+Chapter 14 Administrative measures, administrative fines and penalties
+@@ 6 heading
+Chapter 15 Appeals board
+@@ 7 heading
+Chapter 16 Commencement and transitional provisions. Amendments to other Acts
+@@ 8 heading
+Chapter 2 Audit obligation etc.
+@@ 9 heading
+Chapter 3 Approval as an auditor
+@@ 10 heading
+Chapter 4 Approval of audit companies. Right of foreign audit companies to carry on activities in Norway
+@@ 11 heading
+Chapter 5 Continuing education
+@@ 12 heading
+Chapter 6 Register of auditors etc.
+@@ 13 heading
+Chapter 7 Organisation and quality management
+@@ 14 heading
+Chapter 8 Independence and objectivity
+@@ 15 heading
+Chapter 9 Duties of the auditor in statutory audits, assurance of mandatory sustainability reporting and auditor's confirmations
+@@ 16 § 1-1
+# Scope
+(1) The Act applies to the audit obligation, approval of auditors, statutory audits, assurance of mandatory sustainability reporting and auditor's confirmations.
+(2) The King lays down rules on the application of the Act to Norway's economic zone and to Svalbard, Jan Mayen and the dependencies.
+@@ 17 § 1-2
+# Definitions
+(1) Auditor means the audit company that has been elected as auditor for the audit of the annual accounts or the assurance of mandatory sustainability reporting, and the state-authorised public accountant who has been designated as the auditor responsible for the engagement in engagements for statutory audit or assurance of mandatory sustainability reporting. If the engagement is performed by a state-authorised public accountant in his or her own name, it means the state-authorised public accountant who has been elected as auditor for the audit of the annual accounts or the assurance of mandatory sustainability reporting.
+(2) Audit undertaking means an audit company and a state-authorised public accountant who performs statutory audits or assurance of mandatory sustainability reporting in his or her own name.
+(3) Statutory audit means:
+a. audit of the annual accounts of entities subject to the audit obligation
+b. audit of the annual accounts of someone who is not subject to the audit obligation, if an audit company or a state-authorised public accountant expresses in an auditor's report or in another manner that the accounts have been audited.
+(4) Auditor's confirmation means a confirmation or corresponding statement issued by an audit company or a state-authorised public accountant pursuant to
+a. an Act or regulations
+b. a requirement from a public authority
+c. an agreement, when the statement is intended for use in relation to persons other than the client
+d. an agreement, when the statement is intended only for use by the client and it does not appear from the statement that the Auditors Act does not apply to the engagement.
+(5) The auditor's network means undertakings that have an agreement with the auditor on the use of a similar name, profit or cost sharing, common ownership, control or management, or the sharing of significant professional or business resources, and the network appears as a community.
+(6) Public-interest entities means:
+a. undertakings that have issued transferable securities that are admitted to trading on a regulated market in an EEA state
+b. banks
+c. credit institutions
+d. insurance undertakings.
+@@ 18 § 1-3
+# Independent assurance services providers for sustainability reporting
+The Ministry may in regulations issue further rules on independent assurance services providers for sustainability reporting that are accredited under the EEA Goods Act §§ 2 and 3. The regulations may contain further rules on the application of this Act, including requirements for, among other things:
+a. theoretical and practical training and examinations that ensure that independent assurance services providers acquire the necessary knowledge of sustainability reporting and assurance of sustainability reporting,
+b. continuing education,
+c. quality management systems,
+d. professional ethics, independence, objectivity, confidentiality and duty of confidentiality,
+e. election and removal of the auditor,
+f. supervision and sanctions,
+g. the organisation of the work of the independent assurance services provider, in particular with regard to sufficient resources and personnel and engagement documentation, and
+h. reporting of irregularities.
+@@ 19 § 2-1
+# Audit obligation and the right to terminate the auditor's engagement
+(1) Entities subject to the audit obligation shall ensure that the annual accounts are audited by one or more audit undertakings.
+(2) The following undertakings are subject to the audit obligation:
+a. limited liability companies, except for limited liability companies that in accordance with the Limited Liability Companies Act § 7-6 do not have their annual accounts audited
+b. public limited liability companies
+c. foundations
+d. undertakings etc. that are supervised under the Financial Supervision Act § 1-2
+e. other entities with an accounting obligation if the operating income of the overall activity or the undertaking's balance sheet total is equal to or above the threshold values laid down pursuant to the Limited Liability Companies Act § 7-6, or the average number of employees amounts to ten full-time equivalents or more
+f. others that are subject to an audit obligation under another Act or regulations.
+(3) The threshold values in the second paragraph letter e shall be based on the annual accounts for the last financial year. If annual accounts show operating income, a balance sheet total or full-time equivalents equal to or above the threshold values, the annual accounts for the following financial year shall be audited. For parent undertakings, the threshold values apply to the group viewed as one unit.
+(4) The entity subject to the audit obligation may not remove the auditor without just cause. This also applies to any independent assurance services provider as mentioned in § 1-3. Disagreement about accounting treatment or audit procedures is not regarded as just cause for removal. Nor is disagreement about mandatory sustainability reporting or assurance procedures. The entity subject to the audit obligation shall without undue delay notify the Register of Business Enterprises that the auditor's engagement has ended. If an audit engagement for a public-interest entity, cf. §§ 1-2 or 12-1, is ended before the expiry of the term of office, the entity subject to the audit obligation shall in addition send the reasons for this to the Financial Supervisory Authority. The Ministry may in regulations lay down rules that notification of the reasons for ending an audit engagement under the provision in the fourth sentence shall also apply to other undertakings subject to the audit obligation.
+@@ 20 § 2-2
+# Duty to facilitate the audit
+The audited entity shall give the auditor the opportunity to make the examinations, and shall give the information, that the auditor finds necessary for the performance of his or her engagement.
+@@ 21 § 2-3
+# Prohibition of restrictions on the free choice of auditor
+An entity subject to the audit obligation, or an undertaking that has a duty to prepare sustainability reporting under the Accounting Act § 2-3, may not by agreement or articles of association be required to choose a particular audit undertaking or an audit undertaking from a list or similar.
+@@ 22 § 2-4
+# Transfer of audit engagements on merger and reorganisation
+(1) On a merger of audit companies, the merged audit company continues the audit engagements that the companies had before the merger. The same applies on company-law reorganisations of an audit company without real changes in the ownership, and when a sole proprietorship as mentioned in § 6-3 is absorbed into an audit company.
+(2) Transfer of audit engagements under the first paragraph entails no restrictions on the audited entity's right to change auditor.
+(3) Audit undertakings that carry out a change as mentioned in the first paragraph shall without undue delay give written notice of the change to the audited entities and the Financial Supervisory Authority.
+@@ 23 § 3-1
+# Approval as an auditor
+(1) The Financial Supervisory Authority grants approval as a state-authorised public accountant to persons who meet the requirements in §§ 3-2 to 3-6.
+(2) The Financial Supervisory Authority grants additional approval as a sustainability auditor to a state-authorised public accountant who meets the requirements in § 3-3 a. Additional approval may be granted at the same time as approval under the first paragraph.
+@@ 24 § 3-2
+# Education
+(1) A state-authorised public accountant shall have obtained a master's degree in accounting and auditing or a corresponding foreign master's degree.
+(2) The education shall ensure the necessary theoretical knowledge that is relevant to statutory audit in Norway.
+(3) If more than five years have passed since the end of the calendar year in which the requirements in the first paragraph were met, the applicant must meet the requirements in § 5-1 first and second paragraphs. The documentation requirement in § 5-1 fourth to sixth paragraphs applies.
+(4) The Ministry may in regulations lay down further rules on educational requirements for approval as a state-authorised public accountant, including requirements for grades and documentation.
+@@ 25 § 3-3
+# Practical training
+(1) A state-authorised public accountant shall have at least three years' varied practical training in the audit of annual accounts or corresponding financial reporting, including for groups. At least one year of the training shall be completed after the requirements in § 3-2 first to third paragraphs have been met.
+(2) At least two years of the training shall be completed in an audit undertaking. Up to one of these years may instead consist of practice from the Office of the Auditor General, municipal or county authority auditing or tax auditing under the guidance of a state-authorised public accountant. The Financial Supervisory Authority may in special cases approve that both years consist of practice from municipal or county authority auditing under the guidance of a state-authorised public accountant.
+(3) A state-authorised public accountant shall have passed an examination that tests the auditor's ability to apply theoretical knowledge in practice and documents that the person concerned is suited to being responsible for statutory audit engagements. In order to sit the examination, education under § 3-2 and at least two years of the practical training must have been completed.
+(4) The Ministry may in regulations lay down rules on practical training for approval as a state-authorised public accountant, including making exceptions from the requirements in this section. The Ministry may also issue rules on the examination under the third paragraph and on documentation of the practical training.
+@@ 26 § 3-3a
+# Sustainability auditor
+(1) A person who is to carry out assurance of mandatory sustainability reporting must have approval as a state-authorised public accountant and in addition have approval as a sustainability auditor.
+(2) A sustainability auditor shall have at least eight months' practical training in assurance of sustainability reporting or other sustainability-related services. The period of practice may be included in the requirement of three years' practical training under § 3-3.
+(3) A sustainability auditor shall have passed an examination that tests the auditor's ability to apply in practice theoretical knowledge that is relevant to assurance of mandatory sustainability reporting and documents that the person concerned is suited to being responsible for assurance of mandatory sustainability reporting.
+(4) The Ministry may in regulations lay down rules on practical training for approval as a sustainability auditor. The Ministry may also issue rules on the examination under the third paragraph and on documentation of the practical training.
+@@ 27 § 3-4
+# Conditions regarding suitability
+(1) Approval as a state-authorised public accountant shall not be granted to persons who
+a. are not of full legal age and capacity
+b. are not able to meet their obligations as they fall due
+c. have been convicted of a criminal offence that gives reason to assume that the person concerned cannot practise the profession in a proper manner
+d. have displayed conduct that gives reason to assume that the person concerned cannot practise the profession in a proper manner.
+(2) In the assessment under the first paragraph letter d, particular regard shall be had to whether the conduct has led to withdrawal of a public approval or supervisory sanctions, consisted of breaches of rules that have been established by an administrative decision or court decision, or provided grounds for the person concerned having been made subject to bankruptcy disqualification or another prohibition on carrying on activities.
+(3) The applicant shall present an ordinary police certificate under the Police Databases Act § 40.
+@@ 28 § 3-5
+# Approval of auditors from other EEA states and Switzerland
+(1) Approval as a state-authorised public accountant is granted to a person with an auditor's approval from an EEA state or Switzerland in accordance with the Audit Directive (Directive 2006/43/EC with later amendments), the Professional Qualifications Act § 8 and regulations issued pursuant to the Act.
+(2) Approval as a sustainability auditor is granted to a person with an auditor's approval from an EEA state or Switzerland that gives the right to issue assurance opinions on sustainability reporting in accordance with the Audit Directive, the Professional Qualifications Act § 8 and regulations issued pursuant to the Act.
+@@ 29 § 3-6
+# Approval of auditors from countries outside the EEA
+(1) The Financial Supervisory Authority grants approval as a state-authorised public accountant to auditors with an auditor's approval from countries other than an EEA state or Switzerland if
+a. the person concerned passes an aptitude test as specified in § 3-5,
+b. the requirements for education and practice that the person concerned had to meet in order to be approved as an auditor in the home country, the passed aptitude test and the professional experience that the person concerned can document, taken together, entail qualifications at at least the same level as under § 3-2 and § 3-3, and
+c. the person concerned meets the conditions in § 3-4.
+(2) Approval under the first paragraph may only be granted if state-authorised public accountants have a corresponding right to approval in the country in question.
+@@ 30 § 3-7
+# Auditor titles
+(1) The title state-authorised public accountant may only be used by approved auditors. The title sustainability auditor may only be used by a state-authorised public accountant with additional approval under § 3-1 second paragraph.
+(2) The designation auditor or corresponding foreign designations may not be used by persons other than approved auditors in a manner that unduly gives the impression that accounts, sustainability reporting or other information have been confirmed pursuant to the rules in this Act.
+@@ 31 § 3-8
+# Deposit of approval
+The Financial Supervisory Authority shall give the approval as a state-authorised public accountant and, where applicable, as a sustainability auditor back to a person who has voluntarily relinquished the approval, if the person concerned meets the requirements for continuing education in § 5-1 first and second paragraphs and the requirements for suitability in § 3-4. The documentation requirement in § 5-1 fourth to sixth paragraphs applies.
+@@ 32 § 4-1
+# Approval of audit companies
+(1) The Financial Supervisory Authority grants approval as an audit company to undertakings
+a. that are organised as a general partnership, limited partnership, limited liability company, public limited liability company or cooperative undertaking,
+b. that have a board where a majority of both the members and the deputy members of the board are auditors who are approved under this Act, by the authorities in another EEA state or by a country with which Norway has entered into an agreement on mutual approval of auditors,
+c. where approved auditors or approved audit companies hold more than half of the votes in the company's highest body,
+d. that are able to meet their obligations as they fall due.
+(2) In an audit company where the employees have the right to elect board members, the majority requirement in the first paragraph letter b shall also be met among the board members who are not elected by the employees.
+@@ 33 § 4-2
+# Right of audit companies from other EEA states to carry on activities in Norway
+(1) An audit company that is approved in another EEA state may perform statutory audits and engagements for auditor's confirmations if the audit company designates state-authorised public accountants as the auditor responsible for the engagement for statutory audit engagements and is registered in the Register of Auditors.
+(2) The Financial Supervisory Authority shall register the audit company in the Register of Auditors when it has been substantiated that the audit company is approved in the home country. Confirmation from the responsible authority in the home country shall not be more than three months old. The Financial Supervisory Authority shall inform the responsible authority in the home country of the registration.
+(3) Documentation concerning audited entities that are domiciled in Norway shall be kept in accordance with § 9-9 seventh paragraph.
+@@ 34 § 5-1
+# Requirements for continuing education
+(1) A state-authorised public accountant shall have completed at least 120 hours of relevant continuing education during the three preceding calendar years or during the current and the two preceding calendar years. The continuing education shall be within the range of subjects for a master's degree in accounting and auditing, cf. § 3-2 first paragraph. The following is regarded as relevant continuing education
+a. structured training and teaching
+b. preparation of teaching programmes, articles and other professional material, participation in technical professional committee work, marking of examinations and equivalent activity, by up to 30 hours.
+(2) The continuing education under the first paragraph letter a) shall be sufficient and must at least cover the subject areas financial accounting, auditing, valuation and analysis, tax and duty law and business law.
+(3) The requirements for continuing education shall be met from and including the fourth turn of the year after the auditor was granted approval under § 3-1.
+(4) The continuing education shall be documented. Documentation of structured training shall be prepared by the person arranging the training and shall contain the name of the organiser and of the person providing the training, the title of the training, a brief description of the professional content, the date of completion, the number of hours of participation and the form of training.
+(5) The auditor shall be able to present an overall chronological overview of continuing education completed in each three-year period, with information on the number of hours and the distribution among subjects as specified in the second paragraph. For structured training, the overview shall state the organiser, the title of the training and the date of completion.
+(6) Documentation under the fourth paragraph and the overview as mentioned in the fifth paragraph shall be kept for five years after the end of the calendar year in which the continuing education was completed.
+(7) Where parental leave of more than six months is taken, the period in the first paragraph is extended by one year. The Financial Supervisory Authority may in special cases and for a limited period allow a lower requirement for continuing education than specified in the first paragraph.
+(8) The rules in the first to seventh paragraphs apply correspondingly to sustainability auditors, cf. § 3-3 a. In addition to the subject areas mentioned in the second paragraph, the continuing education shall also cover sustainability reporting and assurance of sustainability reporting.
+@@ 35 § 6-1
+# Register of Auditors and Assurance Providers
+(1) The Financial Supervisory Authority shall keep a public register of state-authorised public accountants and audit companies. The register shall also contain information on independent assurance services providers, cf. § 1-3.
+(2) State-authorised public accountants and audit companies shall without undue delay notify the Financial Supervisory Authority of changes in registered information.
+(3) The Ministry may issue regulations supplementing the provisions in this chapter.
+@@ 36 § 6-2
+# Information on state-authorised public accountants
+The Register of Auditors and Assurance Providers shall contain the following information on state-authorised public accountants:
+a. name, address and auditor register number assigned by the Financial Supervisory Authority
+b. name, address, website address and organisation number of audit undertakings with which the auditor is associated as a partner, employee or in another manner
+c. whether the auditor is approved as a sustainability auditor
+d. whether the auditor is registered in another country, whether the registration covers audit of annual accounts, assurance of mandatory sustainability reporting or both, the name of the supervisory authority and the auditor register number assigned in the country.
+@@ 37 § 6-3
+# Duty to register a sole proprietorship
+A state-authorised public accountant who performs statutory audits in his or her own name shall register the sole proprietorship in the Register of Business Enterprises.
+@@ 38 § 6-4
+# Information on audit undertakings
+The Register of Auditors and Assurance Providers shall contain the following information on audit undertakings:
+a. name, office address, postal address and organisation number
+b. auditor register number assigned by the Financial Supervisory Authority
+c. name and register number of state-authorised public accountants who are associated with the audit undertaking as owner, partner, employee or in another manner. It shall be stated which state-authorised public accountants have approval as a sustainability auditor
+d. name of the contact person and the audit undertaking's website address
+e. name and address of each branch office in Norway
+f. name and address of the other undertakings in the auditor's network or information on where such information is publicly available
+g. whether the audit undertaking is registered in other countries, the name of the supervisory authority, the auditor register number and organisation number in the country, and whether the registration covers audit of annual accounts, assurance of mandatory sustainability reporting or both
+h. name and address of members and deputy members of the board and of the general manager
+i. name and address of shareholders or partners in an audit company.
+@@ 39 § 7-1
+# Organisation of the activities and quality management
+(1) Audit undertakings shall have proper procedures for administration, accounting and information security, as well as quality management that ensures that guidelines, procedures and decisions are followed throughout the organisation.
+(2) The quality management shall include a system for ensuring the quality of statutory audits, assurance of mandatory sustainability reporting and engagements for auditor's confirmations. The system shall at least include guidelines and procedures for the performance of statutory audits, assurance of mandatory sustainability reporting and engagements for auditor's confirmations, guidance, control and review of the work of the staff on such engagements, and engagement documentation. In an audit company, a state-authorised public accountant shall be responsible for the quality management system. The system shall be evaluated annually. Findings from the evaluation and proposals for changes to the system shall be documented.
+(3) The quality management shall include guidelines and procedures to ensure that
+a. the shareholders or partners in an audit company, as well as members of the board of the company or of a company that is linked to the audit company through common ownership, control or management, do not intervene in the performance of a statutory audit or assurance of mandatory sustainability reporting in a manner that may create doubt about the independence and objectivity of the auditor responsible for the engagement
+b. staff and others who take part in statutory audits, assurance of mandatory sustainability reporting or engagements for auditor's confirmations have the necessary knowledge and experience to perform their tasks
+c. outsourcing of functions does not weaken the quality management or the possibility of supervising the activities
+d. circumstances that may threaten the auditor's independence are handled properly
+e. the use of systems and procedures as well as access to resources provide continuous and timely performance of engagements for statutory audit and assurance of mandatory sustainability reporting
+f. incidents that have or may have serious consequences for statutory audits or assurance of mandatory sustainability reporting are handled and documented.
+(4) Audit companies shall have guidelines for the determination of pay, other remuneration and profit sharing that are sufficient to ensure quality in the performance of statutory audits and assurance of mandatory sustainability reporting. Fees from the audited undertaking for services other than audit or assurance of mandatory sustainability reporting shall not form a basis for determining the remuneration of anyone who takes part in or may influence the outcome of the audit or the assurance of mandatory sustainability reporting.
+(5) Audit undertakings shall see to it that the systems, procedures and guidelines established under this section and the Audit Regulation work as intended and implement measures to remedy any weaknesses. The audit undertaking shall document the systems, procedures and guidelines and inform the staff about them.
+(6) Fulfilment of the requirements in this chapter shall be adapted to the scope and complexity of the activities. The audit undertaking shall be able to show that the guidelines, procedures and systems that have been established are suited to meeting the requirements.
+@@ 40 § 7-2
+# Client register
+(1) Audit undertakings shall register the following information on clients for which they perform statutory audits or assurance of mandatory sustainability reporting:
+a. name
+b. address
+c. auditor responsible for the engagement
+d. fees for statutory audit for each financial year
+e. fees for assurance of mandatory sustainability reporting for each financial year and
+f. fees for other services for each financial year.
+(2) In the case of group audits and assurance of mandatory consolidated sustainability reporting, the audit undertaking that is the group auditor shall also register information on the auditors responsible for the engagement for significant subsidiary undertakings where the same audit undertaking has been elected as auditor or provides assurance of the sustainability reporting.
+@@ 41 § 7-3
+# Registration of contraventions and written complaints
+(1) Audit undertakings shall register contraventions of provisions in this Act or the Audit Regulation that concern engagements for statutory audit or assurance of mandatory sustainability reporting, as well as measures implemented in that connection. It is not necessary to register minor contraventions. The audit undertaking shall prepare an annual report that provides an overview of measures as mentioned and make it known internally.
+(2) Audit undertakings shall register written complaints about the performance of engagements for statutory audit and assurance of mandatory sustainability reporting.
+(3) The provisions in this section do not apply to the audit of small undertakings under the Accounting Act.
+(4) Registered information shall be kept for five years.
+@@ 42 § 8-1
+# General requirements for independence
+(1) The auditor shall be independent of the audited entity throughout the engagement period.
+(2) The auditor shall not perform a statutory audit if there is a connection between the auditor and the audited entity that constitutes a risk of self-review, self-interest, advocacy, familiarity or intimidation that is liable to weaken confidence in the auditor's independence. Nor shall the auditor perform a statutory audit if an undertaking in the auditor's network or anyone who takes part in or may influence the outcome of the audit has such a connection to the audited entity.
+(3) The auditor shall not perform a statutory audit if the auditor has carried out the internal audit function in the preceding financial year.
+@@ 43 § 8-1a
+# Independence in assurance of mandatory sustainability reporting
+(1) The provisions in this chapter apply correspondingly to assurance of mandatory sustainability reporting.
+(2) § 8-8 applies correspondingly to persons with the same role in an engagement for assurance of mandatory sustainability reporting.
+@@ 44 § 8-2
+# Financial connections to the audited entity
+(1) The auditor may not have a material and direct ownership or return interest in financial instruments issued or guaranteed by the audited entity or actively trade in such instruments, except for financial instruments owned through diversified collective investment schemes. The same applies to
+a. undertakings in the auditor's network
+b. auditors responsible for engagements in the same audit company
+c. anyone who takes part in or may influence the outcome of the audit.
+(2) The first paragraph also applies to the auditor's close associates or close associates of those mentioned in the first paragraph letters a to c. Close associates means
+a. a spouse and a person with whom the person concerned lives in a relationship resembling marriage
+b. minor children of the person concerned and of a person as mentioned in letter a, with whom the person concerned lives
+c. relatives with whom the person concerned lives and has lived for at least one year
+d. undertakings over which the person concerned or anyone mentioned in letters a to c has a controlling influence or with which they have coinciding financial interests.
+(3) The auditor may not own financial instruments issued by an undertaking in the same group as the audited entity or an undertaking with a similar connection, if the ownership may entail or be perceived to entail a conflict of interest, except for financial instruments owned through diversified collective investment schemes. The same applies to those mentioned in the first paragraph letters a and c.
+@@ 45 § 8-3
+# Gifts
+Persons or undertakings as mentioned in § 8-2 shall not receive gifts or other advantages from the audited entity that are liable to weaken confidence in the auditor's independence. The same applies to gifts or other advantages from undertakings in the same group as the audited entity and undertakings with a similar connection.
+@@ 46 § 8-4
+# Participation in decision-making. Conflicts of interest
+(1) The auditor or anyone who takes part in or may influence the outcome of the audit shall not take part in the audited entity's decision-making.
+(2) The auditor, an undertaking in the auditor's network, or anyone who takes part in or may influence the outcome of the audit, may not have an employment relationship, business relationship or other connection to the audited entity that may entail or be perceived to entail a conflict of interest.
+@@ 47 § 8-5
+# Assessment of independence and measures to ensure independence
+(1) Before an audit undertaking accepts or continues a statutory audit engagement, the auditor shall assess his or her independence. A renewed assessment shall be made when the auditor becomes aware of new circumstances or new information that so indicates. If there are circumstances that may raise doubt about the auditor's independence, the auditor shall implement the necessary measures to ensure the independence.
+(2) An assessment under the first paragraph shall also be made if the audited entity is taken over by, merges with or takes over another undertaking. The provision of services other than audit shall be assessed separately. The auditor shall as soon as possible and within three months after the merger at the latest bring to an end circumstances contrary to the provisions in this chapter.
+@@ 48 § 8-6
+# Prohibition of influence
+Audit undertakings shall ensure that owners, board members and senior employees of the audit undertaking or of an audit undertaking in the auditor's network do not intervene in the performance of a statutory audit in a manner that may raise doubt about the independence and objectivity of the auditor responsible for the engagement.
+@@ 49 § 8-7
+# Fees
+The auditor may not agree on a contingent fee. Nor may the fee be wholly or partly determined or influenced by the provision of services other than audit.
+@@ 50 § 8-8
+# Cooling-off period for the right to take up a leading position with the audited entity
+(1) Persons who have been the auditor responsible for the engagement or the elected auditor for the audited entity may not take up a leading position with the audited entity for a period of one year after the person concerned ended his or her engagement. In the case of group audits, this also applies to persons who have been the auditor responsible for the engagement in significant subsidiaries where the same audit company is the auditor.
+(2) Other state-authorised public accountants who have been directly involved in a statutory audit engagement may not take a position as mentioned in the first paragraph with the audited entity for a period of at least one year after the person concerned was directly involved in the engagement.
+@@ 51 § 9-1
+# Purpose of statutory audit and assurance of mandatory sustainability reporting
+(1) The purpose of statutory audit is to create confidence that the annual accounts meet applicable statutory requirements and do not contain material misstatements, and thereby, among other things, to contribute to preventing and uncovering economic crime.
+(2) The purpose of assurance of mandatory sustainability reporting is to create confidence that the sustainability reporting meets applicable statutory requirements and does not contain material misstatements.
+(3) The auditor is the public's trusted representative when performing statutory audits and assurance of mandatory sustainability reporting. The auditor shall carry on the activity with integrity, objectivity and due care.
+@@ 52 § 9-2
+# Preparation and continuation of the audit engagement
+(1) Before an audit undertaking accepts an engagement for statutory audit or assurance of mandatory sustainability reporting, the audit undertaking shall ask the audited entity's previous auditor to state whether there are circumstances indicating that a new auditor should not accept the engagement. The previous auditor shall, notwithstanding the duty of confidentiality, give information as mentioned and state the reasons for his or her resignation. The information shall be given in writing if the audit undertaking so requests. These provisions apply in the same way if assurance of the sustainability reporting was previously provided by an independent assurance services provider, cf. § 1-3.
+(2) Before an audit undertaking accepts or continues a statutory audit of an undertaking that is a medium-sized or large undertaking under the Accounting Act § 1-5, or accepts or continues assurance of mandatory sustainability reporting under the Accounting Act § 2-3, it shall be assessed whether the audit undertaking has the necessary access to competent persons, time and resources to perform the engagement and whether the auditor responsible for the engagement has the necessary approval. In statutory audits of public-interest entities, the auditor shall in addition assess the matters specified in the Audit Regulation Article 6.
+@@ 53 § 9-3
+# Auditor responsible for the engagement
+(1) An audit company shall designate one state-authorised public accountant as the auditor responsible for the engagement for each statutory audit engagement. An audit company shall designate one sustainability auditor as the auditor responsible for the engagement for each engagement for assurance of mandatory sustainability reporting. Ensuring engagement quality, independence and competence shall be the most important criteria for the designation. The audit company shall ensure that the auditor responsible for the engagement has access to sufficient resources and persons with the necessary competence to perform his or her tasks in a proper manner, including competence regarding applicable statutory requirements for the enterprise.
+(2) The auditor responsible for the engagement shall be actively involved in the performance of the engagement and set aside sufficient time and resources to perform his or her tasks in a proper manner. This also applies to a state-authorised public accountant who performs statutory audits or assurance of mandatory sustainability reporting in his or her own name.
+@@ 54 § 9-4
+# Duties of the auditor when performing statutory audits
+(1) The auditor shall assess whether the annual accounts have been prepared in accordance with applicable statutory requirements.
+(2) The auditor shall assess whether the directors' report includes the information that shall be given pursuant to applicable statutory requirements, with the exception of the sustainability reporting given in the directors' report pursuant to the Accounting Act §§ 2-3 to 2-7. The auditor shall also assess whether the directors' report is consistent with the annual accounts, and whether the auditor, based on the knowledge acquired through the audit of the annual accounts, has uncovered material misstatements in the directors' report.
+(3) The auditor shall perform statutory audits in accordance with good auditing practice. This entails, among other things, that the auditor shall
+a. acquire an understanding of the enterprise, the internal control and other matters that may be of significance for the audit, including applicable statutory requirements for the enterprise
+b. assess whether the management has fulfilled its duty to ensure that the undertaking's bookkeeping is in accordance with applicable statutory requirements
+c. identify the risks of material misstatements in the accounts, whether they are due to fraud or unintentional errors, including as a result of breaches of applicable statutory requirements
+d. design and carry out audit procedures to address the identified risks
+e. obtain sufficient and appropriate audit evidence as a basis for his or her opinion in the auditor's report.
+(4) The auditor shall perform the audit with professional scepticism, including being alert to the possibility of material misstatements in the annual accounts due to fraud or unintentional errors. The auditor shall in particular exercise professional scepticism when assessing accounting estimates relating to fair values, impairment of assets, provisions, transactions with related parties and future cash flows of significance for the undertaking's ability to continue as a going concern.
+(5) Outsourcing of tasks has no bearing on the auditor's responsibility and duties.
+(6) The Ministry may in regulations lay down requirements for the performance of statutory audits if this is necessary for the implementation of international obligations.
+@@ 55 § 9-4a
+# Duties of the auditor when performing assurance of mandatory sustainability reporting
+(1) The auditor shall assess whether the sustainability reporting has been prepared in accordance with applicable statutory requirements.
+(2) The auditor shall perform assurance of mandatory sustainability reporting in accordance with good auditing practice for assurance of mandatory sustainability reporting. This entails, among other things, that the auditor shall
+a. acquire an understanding of the enterprise, the internal control and other matters that may be of significance for the assurance of the sustainability reporting,
+b. identify the risks of material misstatements in the sustainability reporting, whether due to fraud or unintentional errors,
+c. design and carry out assurance procedures to address the identified risks,
+d. obtain sufficient and appropriate evidence for his or her assurance opinion on the sustainability reporting.
+(3) The auditor shall perform the assurance of the sustainability reporting with professional scepticism, including being alert to the possibility of material misstatements due to fraud or unintentional errors.
+(4) Outsourcing of tasks has no bearing on the auditor's responsibility and duties.
+(5) The Ministry may in regulations lay down requirements for the performance of assurance of mandatory sustainability reporting if this is necessary for the implementation of international obligations.
+@@ 56 § 9-5
+# Communication with the board
+(1) The auditor shall communicate in writing to the board all matters that have emerged in the audit or in the assurance of mandatory sustainability reporting and of which the board should be made aware in order to be able to fulfil its responsibility and tasks, including material deficiencies in the undertaking's internal control, breaches of the bookkeeping rules and other statutory requirements, and uncovered fraud. The auditor shall state what the matter concerns and what consequences it will have for the audit if the matter is not followed up. The auditor shall check that the communicated matters have been considered by the board. It shall appear from the written communication that it is given under this section. In undertakings that do not have a board, the communication shall be made to another relevant management body.
+(2) The auditor shall number his or her written documentation issued under this section.
+@@ 57 § 9-6
+# Right and duty to resign as auditor
+The auditor has a duty to resign from an engagement for statutory audit or assurance of mandatory sustainability reporting when the auditor in the course of his or her work has pointed out material breaches of applicable statutory requirements and the audited entity does not implement measures to rectify the matters. The auditor otherwise only has a right to resign from the engagement if the auditor is not given the opportunity to fulfil his or her duties under this Act or there are other special reasons. The auditor shall notify the audited entity or the undertaking that has prepared the sustainability reporting within a reasonable time before the auditor resigns. An auditor who has resigned shall without undue delay notify the Register of Business Enterprises.
+@@ 58 § 9-7
+# Auditor's report
+(1) The auditor shall issue an auditor's report that shows the result of the statutory audit. The auditor's report shall be in writing, dated, signed by the auditor responsible for the engagement and state where the auditor is established. The auditor's report shall be in Norwegian or the same language as the audited entity's annual accounts. The auditor's report shall be issued without undue delay after the annual accounts have been prepared.
+(2) In the auditor's report the auditor shall
+a. name the audited entity, which annual accounts have been audited, and which financial reporting framework has been applied in the preparation of the annual accounts
+b. give a description of what the audit has covered, in which it shall at least be stated which auditing standards have been applied
+c. state whether the annual accounts in the auditor's opinion give a true and fair view in accordance with the financial reporting framework that has been used and whether they meet applicable statutory requirements. The auditor's conclusion shall be either unqualified, qualified or adverse. If the auditor has no basis for reaching a conclusion, it shall be stated that the auditor is unable to express an opinion
+d. by use of an emphasis of matter, refer to matters in the annual accounts that the auditor considers should be highlighted without making a qualification
+e. state other matters of which the auditor on the basis of the audit considers that the users of the auditor's report should be made aware, including whether there are circumstances that may lead to liability for a member of the board, the corporate assembly, the supervisory council or the general manager
+f. state whether the directors' report in the auditor's opinion is consistent with the annual accounts and, based on the knowledge acquired through the audit of the annual accounts, state whether material misstatements in the directors' report have been uncovered and give information on the nature of such misstatements
+g. state whether the directors' report contains the information that shall be given pursuant to applicable statutory requirements. This does not apply to sustainability reporting given in the directors' report pursuant to the Accounting Act §§ 2-3 to 2-7.
+h. make a statement if there is material uncertainty relating to events or circumstances that may give grounds for significant doubt about the audited entity's ability to continue as a going concern.
+(3) The second paragraph letters f and g apply in the same way to information that is published separately and referred to in the directors' report pursuant to the Accounting Act § 2-9 on the statement on corporate governance and, where applicable, § 2-10 on reporting on payments to governments etc.
+(4) Where the audit has been performed by more than one auditor, the auditors shall agree on the result of the audit and issue a joint auditor's report. If the auditors do not agree, the auditors shall express their opinions on the annual accounts in separate paragraphs of the auditor's report and state the reason for the disagreement.
+@@ 59 § 9-7a
+# Assurance opinion on sustainability reporting
+(1) If the audited entity has a duty to prepare sustainability reporting under the Accounting Act § 2-3, the auditor shall issue an assurance opinion that shows the result of the assurance of the sustainability reporting. The assurance opinion may instead be issued by another audit undertaking or an independent assurance services provider, cf. § 1-3, that has been elected by the audited entity to provide assurance of the sustainability reporting.
+(2) The assurance opinion shall be in writing, dated, signed by the sustainability auditor responsible for the engagement and state where the auditor is established. The assurance opinion shall be in Norwegian or the same language as the sustainability reporting.
+(3) In the assurance opinion the auditor shall
+a. name the undertaking that has prepared the sustainability reporting, and state which sustainability reporting has been subject to assurance and which framework has been applied in the preparation of the sustainability reporting,
+b. give a description of what the assurance has covered, in which it shall at least be stated which assurance standards have been applied,
+c. express an opinion, on the basis of an assurance engagement that shall provide limited or reasonable assurance, on
+i. whether the sustainability reporting is in accordance with the requirements in the Accounting Act chapter 2, including the sustainability reporting standards, and in accordance with the reporting requirements in the Taxonomy Regulation Article 8,
+ii. the process that the undertaking has carried out to identify the information reported pursuant to the standards, and
+iii. compliance with the requirement to mark up the sustainability reporting in accordance with the requirements for the electronic reporting format under the Accounting Act § 2-7.
+(4) The assurance opinion may be included in the auditor's report or given as a separate statement.
+(5) Where the assurance has been performed by more than one auditor, the auditors shall agree on the result of the assurance of the sustainability reporting and issue a joint assurance opinion. If the auditors do not agree, the auditors shall express an opinion on the sustainability reporting in separate paragraphs of the assurance opinion and state the reason for the disagreement.
+@@ 60 § 9-8
+# Special requirements for the audit of consolidated accounts and assurance of mandatory consolidated sustainability reporting etc.
+(1) The group auditor is responsible for ensuring that the auditor's report of a parent undertaking also covers the consolidated accounts.
+(2) The group auditor shall review and assess audits performed by other auditors that are necessary for the group audit. In order to be able to rely on audits performed by other auditors, the group auditor must if necessary obtain consent to the transfer of relevant engagement documentation. If the group auditor is not able to review and assess audits performed by other auditors, or the group auditor's assessment is that the audit performed cannot be relied on, the group auditor shall ensure that further audit procedures are carried out.
+(3) If the group auditor is not able to review and assess audits performed by other auditors in accordance with the second paragraph, the group auditor shall inform the Financial Supervisory Authority.
+(4) If a subsidiary undertaking is audited by an auditor or an audit company from a country outside the EEA that does not have a mutual cooperation agreement on supervision, the group auditor shall keep a copy of the engagement documentation of the subsidiary undertaking's auditor that is relevant to the group audit. The duty to keep documentation does not apply if satisfactory access to the documentation is secured by agreement with the subsidiary undertaking's auditor or in another way.
+(5) The group auditor shall on request present engagement documentation as mentioned in the second paragraph to the Financial Supervisory Authority. The same applies to engagement documentation as mentioned in the fourth paragraph, unless the group auditor can point to circumstances beyond the group auditor's control that meant that the documentation could not be presented.
+(6) The second to fifth paragraphs apply correspondingly to an auditor who provides assurance of the consolidated sustainability reporting given in the group's directors' report pursuant to the Accounting Act § 2-5.
+(7) If an auditor who audits the annual accounts or provides assurance of the sustainability reporting of a parent undertaking so requests, an auditor of a subsidiary undertaking has a duty to give relevant information.
+(8) An auditor who audits the annual accounts or provides assurance of the sustainability reporting of a subsidiary undertaking, an associated undertaking or a jointly controlled enterprise may, notwithstanding the duty of confidentiality, give relevant information and hand over relevant documentation to an auditor who audits the annual accounts or provides assurance of the sustainability reporting of a parent undertaking or an undertaking with investments in an associated undertaking or jointly controlled enterprise. This also applies where such an undertaking is domiciled in another country, provided that information and documentation are transferred in accordance with the rules in the General Data Protection Regulation. The auditor who receives the information has a duty of confidentiality under § 10-1 first and second paragraphs.

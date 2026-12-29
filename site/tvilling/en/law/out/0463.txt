@@ -1,0 +1,291 @@
+@@ 0 § kapI
+# I
+The following amendments are made to the Act of 17 December 2004 no. 99 on the duty to surrender allowances and trading in allowances for greenhouse gas emissions:
+New § 21 a shall read:
+§ 21 a. (operating ban for aviation activities)
+The King may, on a petition from the pollution control authorities, make a decision on an operating ban within the EEA if an aircraft operator contravenes the provisions on the surrender of allowances in § 13, on reporting in § 16 or on a monitoring and reporting plan laid down in regulations under this Act.
+The King may in regulations issue further provisions on the conditions for petitioning for an operating ban and on requirements for the case processing.
+@@ 1 § kapII
+# II
+The Act enters into force immediately, with the following exceptions:
+For aviation activities, § 4 applies from 1 January 2012 and § 13 first paragraph from 1 January 2013.
+§ 21 a applies from the time the King decides.
+@@ 2 § kapV
+# V
+On the entry into force of the repeal of § 6-83, the following transitional provision applies:
+Transitional provision on the phasing out of the special deduction for large expenses due to illness
+A taxpayer who has been given a special deduction for large expenses due to illness under the Taxation Act § 6-83 for the income years 2010 and 2011 shall be given a special deduction for large expenses due to illness on corresponding conditions from and including the income year 2012. The Ministry may in regulations issue rules on limitation of the right to a deduction under the first sentence.
+@@ 3 heading
+General provisions
+@@ 4 heading
+Conditions for surrender from Norway on the basis of a Nordic-European arrest warrant
+@@ 5 heading
+Processing of Nordic-European arrest warrants
+@@ 6 heading
+Conditions for surrender on the basis of a Nordic arrest warrant
+@@ 7 heading
+Processing of Nordic arrest warrants
+@@ 8 heading
+Common rules for Nordic-European and Nordic arrest warrants
+@@ 9 heading
+Surrender to Norway
+@@ 10 heading
+Other provisions in connection with surrender
+@@ 11 § 1
+# Scope
+The Act applies to the surrender of persons between Norway and Member States of the European Union and between Norway and other Nordic states for criminal offences on the basis of an arrest warrant. Persons who are wanted through an arrest warrant, and who are staying in Norway, shall be arrested and surrendered to the state that has issued the arrest warrant in accordance with the provisions of this Act.
+In order to have persons arrested and surrendered to Norway for prosecution or execution of a sentence here, an arrest warrant may be issued in accordance with the rules in this Act.
+@@ 12 § 2
+# Significance of international law for the application of the Act
+The Act applies with the limitations that are recognised in international law or that follow from an agreement with a foreign state.
+@@ 13 § 3
+# Relationship to the Criminal Procedure Act
+Unless otherwise provided in the Act, the rules of the Criminal Procedure Act apply as far as they are appropriate.
+@@ 14 § 4
+# Definitions
+In the Act, these terms mean:
+a. arrest warrant: a decision made by a competent authority in a Member State of the European Union, Iceland or Norway that another of the said states shall arrest and surrender a requested person for prosecution or execution of a custodial sentence or another sanction involving deprivation of liberty. In chapters 1, 6, 7 and 8 used as a common term for Nordic-European and Nordic arrest warrants.
+b. Nordic-European arrest warrant: an arrest warrant issued in accordance with the agreement of 28 June 2006 between the European Union and the Republic of Iceland and the Kingdom of Norway on the surrender procedure between the Member States of the European Union and Iceland and Norway. An arrest warrant issued in accordance with the Council of the European Union's framework decision of 13 June 2002 on the European arrest warrant and the surrender procedures between Member States (European arrest warrant) shall also be regarded as a Nordic-European arrest warrant.
+c. Nordic arrest warrant: an arrest warrant issued in accordance with the convention on surrender for criminal offences between the Nordic countries of 15 December 2005. An arrest warrant as mentioned in letter b that is issued by a Nordic country shall also be regarded as a Nordic arrest warrant in the application of this Act.
+d. extradition: extradition of persons for criminal offences under the Extradition Act or corresponding rules in a foreign state.
+@@ 15 § 5
+# Requirements for the form of an arrest warrant
+An arrest warrant shall be entered on a form as specified in regulations under the Act, and shall contain
+a. the name, address, telephone and fax number and e-mail address of the authority that has issued the arrest warrant
+b. the personal particulars and nationality of the requested person
+c. information on the final and enforceable judgment, arrest decision or another decision with the same legal force on which the arrest warrant is based
+d. an account of the nature of the offence with an indication of the penal provision that presumably applies to the act
+e. an account of the circumstances surrounding the offence, including the time, place and extent of the requested person's participation
+f. the sentence imposed or the range of penalties laid down for the offence in the state that has issued the arrest warrant
+g. as far as possible, other consequences of the offence.
+If the arrest warrant has material defects, it does not constitute an arrest warrant, and the prosecuting authority may, after first having given the issuing authority a reasonable time limit for rectification, refuse it.
+@@ 16 § 6
+# Requirements as to the maximum penalty or sentence imposed
+Surrender of persons to a Member State of the European Union on the basis of a Nordic-European arrest warrant takes place in accordance with the rules in this Act for
+a. prosecution for offences that may entail a custodial sentence or another sanction involving deprivation of liberty for 1 year or more in the state that has issued the arrest warrant
+b. execution of an imposed custodial sentence or other sanction involving deprivation of liberty of at least four months.
+Surrender for several criminal offences may take place even if the conditions in the first paragraph are met for only one of the offences, provided that the other offences are punishable under Norwegian law.
+@@ 17 § 7
+# Double criminality
+Surrender on the basis of a Nordic-European arrest warrant may only take place when the act on which the arrest warrant is based, or a corresponding act, is also punishable under Norwegian law.
+This nevertheless does not apply if the arrest warrant concerns acts carried out by a person who has contributed to a group of persons acting with a common purpose carrying out
+a. a terrorist act or terrorism-related act as mentioned in articles 1 and 2 of the European Convention on the Suppression of Terrorism and articles 1, 2, 3 and 4 of the EU framework decision of 13 June 2002 on combating terrorism
+b. illicit trafficking in narcotic drugs and psychotropic substances
+c. homicide
+d. grievous bodily injury
+e. kidnapping, unlawful deprivation of liberty or hostage-taking
+f. rape,
+provided that an act as mentioned in letters a to f may entail a custodial sentence or another sanction involving deprivation of liberty for 1 year or more in the state that has issued the arrest warrant. The acts must have been carried out with the purpose of furthering the group's aims and with knowledge that the participation will contribute to the carrying out of offences that lie within the group's criminal purposes.
+Nor does the condition of double criminality in the first paragraph apply if the offence is regarded in the issuing state as one of the acts mentioned in regulations under the Act, and is punishable in the issuing state by imprisonment or another sanction involving deprivation of liberty for at least three years, unless the issuing state itself requires double criminality for surrender to Norway for prosecution or execution of an imposed sentence for corresponding offences. The Ministry issues regulations on which acts the requirement of double criminality shall not apply to on conditions as mentioned in the first sentence of this paragraph.
+@@ 18 § 8
+# Mandatory grounds for refusal
+A Nordic-European arrest warrant shall be refused for offences
+a. for which a Norwegian amnesty has been granted
+b. for which the requested person, owing to his or her age, may not be held criminally responsible in Norway
+c. for which there is a final and enforceable Norwegian judgment, and the penalty, in the event of a conviction, has been executed, is being executed or can no longer be executed
+d. for which there is a final and enforceable Norwegian judgment on transfer to compulsory mental health care or compulsory care, and the judgment has been executed, is being executed or can no longer be executed
+e. for which there is a final and enforceable Norwegian optional penalty writ, and the optional penalty writ has been executed, is being executed or can no longer be executed
+f. for which there is an approved Norwegian agreement from mediation by a mediation board, and the agreement has not been materially breached
+g. for which Norwegian prosecution has been discontinued after the requested person had first been charged with the offence, cf. the Criminal Procedure Act § 82, unless there are circumstances as mentioned in the Criminal Procedure Act § 74 first, fifth or sixth paragraph
+h. for which a Norwegian waiver of prosecution has been given, unless there are circumstances as mentioned in the Criminal Procedure Act § 74 second, third, fourth or sixth paragraph
+i. for which the competent authority is aware that there is, in a Member State of the European Union or a state associated with the Schengen cooperation, a final and enforceable judgment or another final decision that precludes further prosecution, and, if a sanction has been imposed, that this sanction has been executed, is being executed or can no longer be executed
+j. for which proceedings or a final and enforceable judgment or other final decision in an international or supranational court precludes further prosecution, and, if a sanction has been imposed, that this sanction has been executed, is being executed or can no longer be executed
+k. that have been committed wholly or partly in Norway, including on Svalbard, Jan Mayen or in the Norwegian dependencies, or other areas under Norwegian jurisdiction, and the offence either is not punishable or the criminal liability or the possibility of prosecution or execution of a sentence would have been time-barred under Norwegian legislation.
+An arrest warrant as mentioned in the first paragraph shall also be refused if surrender would be contrary to the European Convention on Human Rights with amendments or the additional protocols that apply as Norwegian law.
+@@ 19 § 9
+# Political offences
+A Nordic-European arrest warrant may not be refused for political offences.
+Such an arrest warrant may nevertheless be refused for offences as mentioned in the first paragraph if it is issued by a state that does not itself surrender requested persons to Norway for political offences.
+In the cases mentioned in the second paragraph, the district court decides whether an offence on which the arrest warrant is based is to be regarded as a political offence in the order on whether the conditions for surrender are met, cf. § 14 first paragraph second sentence. If the court finds that the offence is a political offence, the case shall be sent via the Director of Public Prosecutions to the Ministry for decision.
+@@ 20 § 10
+# Norwegian nationals
+The rules on surrender also apply to arrest warrants concerning Norwegian nationals.
+If a Nordic-European arrest warrant concerning a Norwegian national is issued by a state that does not surrender its own nationals to Norway, it may nevertheless be refused. In such cases, the case shall be sent via the Director of Public Prosecutions to the Ministry for decision.
+@@ 21 § 11
+# Judgment pronounced without the requested person present. Life sentence
+If a Nordic-European arrest warrant concerns surrender for execution of a custodial sentence or other sanction involving deprivation of liberty imposed without the requested person present, and without the requested person having been informed of the time and place of the court proceedings, it shall be refused unless the issuing state gives an assurance that the requested person may demand that the case be heard again and will then have the opportunity to be present.
+If the offences on which the arrest warrant is based are punishable by deprivation of liberty for life, the arrest warrant shall be refused unless the issuing state gives an assurance that consideration will be given to reversing a sentence as mentioned or refraining from executing it, either on request or at the latest after 20 years.
+An assurance as mentioned in the first and second paragraphs shall be available before the court decides whether the conditions for surrender are met.
+@@ 22 § 12
+# Circumstances that may give grounds for refusal
+Surrender for prosecution on the basis of a Nordic-European arrest warrant may be refused for offences
+a. for which Norwegian prosecution has been started against the requested person
+b. for which the Norwegian prosecuting authority is aware that there is, in a state other than an EU Member State or a state associated with the Schengen cooperation, a final and enforceable judgment, and the penalty, in the event of a conviction, has been executed, is being executed or can no longer be executed under the rules of this state.
+Surrender for execution of a sentence may be refused if the requested person is resident in Norway, or is a Norwegian national, and Norwegian authorities undertake to execute the judgment.
+The requested person shall be given the opportunity to make a statement before an arrest warrant is refused on the basis of a circumstance mentioned in the first and second paragraphs. Before an arrest warrant is refused under the second paragraph, the correctional service shall also be given the opportunity to make a statement.
+@@ 23 § 13
+# Arrest, remand in custody and other use of coercive measures
+A person who is wanted under a Nordic-European arrest warrant shall be arrested as soon as possible unless it is clear that surrender must be refused. If the requested person is under 18 years of age, arrest shall only be carried out if it is especially necessary. The Criminal Procedure Act § 170 a applies correspondingly.
+On arrest, the requested person shall immediately be informed of the arrest warrant. The requested person shall also be informed of the possibility of consenting to surrender. Defence counsel shall be appointed.
+If the prosecuting authority wishes to detain the arrested person in order to carry out the surrender, he or she shall be brought before the district court with an application for remand in custody. The Criminal Procedure Act § 183 applies correspondingly. The court shall make a decision on remand in custody if the conditions for arrest are met, cf. the first paragraph, unless there is no reason to fear that the arrested person will evade or obstruct surrender, or the purpose of remand in custody can be achieved by measures under the Criminal Procedure Act § 188. In assessing whether to make a decision on remand in custody, the court shall rely on the information in the arrest warrant, unless it is manifestly incorrect.
+If the court makes a decision on remand in custody, a time limit of up to 4 weeks shall be set. It may be extended by up to 4 weeks at a time. If the arrested person is under 18 years of age, the time limit shall nevertheless not exceed 2 weeks or be extended by more than 2 weeks at a time. The total time in custody may not exceed 12 weeks, unless there are special reasons. The fourth sentence nevertheless does not apply if there is a competing request for extradition, cf. § 29 second paragraph, or if the person whose surrender is requested has previously been surrendered or extradited.
+Other coercive measures under criminal procedure may be used to the same extent as in cases concerning corresponding offences in this country. The third paragraph fourth sentence of this section applies correspondingly.
+@@ 24 § 14
+# Decision on a Nordic-European arrest warrant
+After receipt of the arrest warrant, the prosecuting authority shall immediately send the case to the district court. The district court decides by order whether the conditions for surrender are met.
+The requested person shall be asked in court whether he or she consents to surrender. If so, the requested person shall also be asked to give his or her consent to prosecution for other offences committed prior to the surrender, and be informed of the legal consequences of consent. Any consent shall be given in writing at the court hearing. If the requested person consents to surrender, the court makes its decision immediately and within one week at the latest.
+The information in the arrest warrant shall be relied on for the court's decision, unless it is manifestly incorrect. The order may be appealed against in accordance with the rules in the Criminal Procedure Act chapter 26. The time limit for appeal is nevertheless three days. An appeal has suspensive effect. A final and enforceable order shall if possible be available no later than 45 days after the arrest of the requested person, but within one week if the requested person has consented to surrender. The final and enforceable order is immediately sent to the prosecuting authority, which within three working days decides whether or not the arrest warrant shall be complied with.
+Time limits as mentioned in the first and third paragraphs start to run when the prosecuting authority has received sufficient information to process the case. If the requested person has immunity or privilege in Norway for the criminal act to which the arrest warrant relates, the time limit does not start to run until the immunity or privilege has been waived. If the requested person has previously been extradited or surrendered to Norway and onward surrender requires consent from the state that extradited or surrendered the person concerned, the time limit does not start to run until the state concerned has given consent.
+If the time limits cannot be met, the prosecuting authority shall immediately notify the party that has issued the arrest warrant of this.
+The requested person may appeal against the prosecuting authority's decision. The question of whether the conditions for surrender are met may not be appealed. The Criminal Procedure Act § 59 a applies correspondingly. The time limit for appealing is nevertheless three days, and the appeal has suspensive effect. The appeals body makes a decision immediately and as far as possible within three working days after the appeal was received.
+When a final decision on surrender has been made, the prosecuting authority shall immediately notify the party that has issued the arrest warrant. Reasons shall be given for refusal of the arrest warrant.
+The Ministry may issue regulations on consent as mentioned in the second paragraph.
+@@ 25 § 15
+# Conditions for surrender of Norwegian nationals and persons resident here
+It shall be set as a condition for surrender of a Norwegian national that onward surrender, for offences committed prior to the surrender, to a state that does not itself surrender its own nationals to Norway does not take place without consent from the Ministry, cf. § 10 second paragraph. It shall also be set as a condition that onward extradition for offences as mentioned in the first sentence shall not take place, cf. the Extradition Act § 2.
+If an arrest warrant concerns surrender for prosecution of a Norwegian national or a person resident here, it may be set as a condition for the surrender that the person concerned is sent back to serve any sentence here. The requested person and the correctional service shall be given the opportunity to make a statement before such a condition is set.
+@@ 26 § 16
+# Consent to prosecution etc. for other criminal offences and to onward surrender and extradition
+A Member State of the European Union to which a person has been surrendered from Norway on the basis of a Nordic-European arrest warrant may, when this is requested, be given consent to
+a. prosecute or execute a sentence against the person concerned for offences committed prior to the surrender other than those for which he or she was surrendered
+b. surrender the person onward to another Member State or Iceland for offences committed prior to the surrender
+c. extradite the person onward to a state outside the Nordic region and the European Union for offences committed prior to surrender, if the person concerned is not a Norwegian national.
+A request for consent to prosecution or execution of a sentence as mentioned in the first paragraph letter a and to onward surrender as mentioned in the first paragraph letter b) shall be drawn up in accordance with §§ 5 and 26 and transmitted as specified in § 25. Consent shall be given if the conditions for surrender are met for the criminal act to which the request for consent relates, and on the conditions that follow from or are set under this Act. The decision shall be available within 30 days after the request was received. § 14 applies correspondingly as far as it is appropriate. The question of consent shall nevertheless be dealt with in writing, unless the court decides on an oral hearing. The prosecuting authority sends the request to the district court that decided the question of surrender. Defence counsel shall be appointed for the surrendered person.
+A request for consent to onward extradition as mentioned in the first paragraph letter c shall be sent to the Ministry and dealt with in accordance with the rules in the Extradition Act.
+@@ 27 § 17
+# Requirements as to the maximum penalty or sentence imposed
+Surrender of persons to another Nordic state on the basis of a Nordic arrest warrant takes place in accordance with the rules in this Act for
+a. prosecution for offences that may entail a custodial sentence or another sanction involving deprivation of liberty in the state that has issued the arrest warrant
+b. execution of an imposed custodial sentence as mentioned in letter a.
+If the arrest warrant concerns several criminal offences, it shall be complied with and put into effect even if the conditions in the first paragraph are met for only one of the offences.
+@@ 28 § 18
+# Mandatory grounds for refusal
+A Nordic arrest warrant shall be refused for offences for which there is a ground for refusal as mentioned in § 8 first paragraph letters a to j and second paragraph.
+@@ 29 § 19
+# Circumstances that may give grounds for refusal
+A Nordic arrest warrant may be refused if
+a. there are circumstances as mentioned in § 12 first and second paragraphs
+b. the offence has been committed wholly or partly in Norway, including on Svalbard, Jan Mayen or in the Norwegian dependencies, or other areas under Norwegian jurisdiction, and it is not punishable under Norwegian legislation.
+§ 12 third paragraph applies correspondingly.
+@@ 30 § 20
+# Arrest, remand in custody and other use of coercive measures
+A person who is wanted under a Nordic arrest warrant shall be arrested as soon as possible unless it is clear that surrender must be refused. Arrest may also take place in accordance with the rules in the Criminal Procedure Act chapter 14 when the police or prosecuting authority in another Nordic state request it before the person is wanted as mentioned in the first sentence, to the same extent as in cases concerning corresponding offences in this country. If the requested person is under 18 years of age, arrest shall only take place if it is especially necessary. The Criminal Procedure Act § 170 a applies correspondingly.
+On arrest, the requested person shall immediately be informed of the arrest warrant. The requested person shall also be informed of the right to consent to surrender and of the legal consequences of such consent. Defence counsel shall be appointed.
+If the prosecuting authority wishes to detain the arrested person in order to carry out the surrender, the person concerned shall be brought before the district court with an application for remand in custody. The Criminal Procedure Act § 183 applies correspondingly. The court shall make a decision on remand in custody if the conditions for arrest are met, cf. the first paragraph, unless there is no reason to fear that the arrested person will evade or obstruct surrender, or the purpose of remand in custody can be achieved by measures under the Criminal Procedure Act § 188. In assessing whether to make a decision on remand in custody, the court shall rely on the information in the arrest warrant, unless it is manifestly incorrect.
+The requested person is nevertheless not brought before the district court with an application for remand in custody if he or she is over 18 years of age and consents to surrender, unless the requested person demands the court's review of the conditions for remand in custody under the third paragraph third sentence or unless surrender presumably cannot take place within one week from the arrest. The time limit for bringing the person before the court is in that case calculated from when the demand for the court's review is made or from when the consent to surrender is withdrawn, or from the time it is clear that surrender will not take place within the time limit mentioned in the first sentence.
+If the court makes a decision on remand in custody, a time limit shall be set which must not exceed 4 weeks, but 2 weeks if the arrested person is under 18 years of age. It may be extended by up to 2 weeks at a time. The total time in custody may not exceed 6 weeks, unless there are special reasons. The time limits mentioned do not apply if there is a competing request for extradition, cf. § 29 second paragraph, or the person whose surrender is requested has previously been surrendered from a state outside the Nordic region or extradited.
+Other coercive measures under criminal procedure may be used to the same extent as in cases concerning corresponding offences in this country. The third paragraph fourth sentence applies correspondingly.
+@@ 31 § 21
+# Decision on a Nordic arrest warrant
+If the requested person consents to surrender, the prosecuting authority shall immediately, and no later than three working days after the consent is given, decide whether or not the Nordic arrest warrant shall be complied with. Consent shall be given in writing to the prosecuting authority after the requested person has been informed of the effect of giving consent. Consent may be withdrawn.
+If the prosecuting authority wishes to comply with the arrest warrant, and the requested person does not consent to surrender or withdraws the consent before the surrender has been carried out, the case is immediately sent to the district court. The district court decides by order whether the conditions for surrender are met. The information in the arrest warrant shall be relied on for the decision, unless it is manifestly incorrect.
+The order may be appealed against in accordance with the rules in the Criminal Procedure Act chapter 26. The time limit for appeal is nevertheless three days. An appeal has suspensive effect. A final and enforceable order shall if possible be available no later than 3 weeks after the arrest of the requested person. The final and enforceable order is immediately sent to the prosecuting authority, which within three working days decides whether or not the arrest warrant shall be complied with.
+Time limits as mentioned in the second and fourth paragraphs do not start to run until the prosecuting authority has received sufficient information to make a decision. If the requested person has immunity or privilege in Norway for the criminal act to which the arrest warrant relates, the time limit does not start to run until the immunity or privilege has been waived. If the requested person has previously been extradited or surrendered to Norway and onward surrender requires consent from the state that extradited or surrendered the person concerned, the time limit does not start to run until the state concerned has given consent.
+§ 14 fifth to eighth paragraphs apply correspondingly.
+@@ 32 § 22
+# Conditions for surrender of Norwegian nationals and persons resident here
+It shall be set as a condition for surrender of a Norwegian national that onward surrender, for offences committed prior to the surrender, to a state that does not itself surrender its own nationals to Norway does not take place without the Ministry's consent, cf. § 10 second paragraph. It shall also be set as a condition that onward extradition for offences as mentioned in the first sentence shall not take place, cf. the Extradition Act § 2.
+If an arrest warrant concerns surrender for prosecution of a Norwegian national or a person resident here, it may be set as a condition for the surrender that the person concerned shall be sent back to serve any sentence here. The requested person and the correctional service shall be given the opportunity to make a statement before such a condition is set.
+@@ 33 § 23
+# Consent to prosecution or execution of a sentence for other criminal acts
+If surrender has taken place to another Nordic state on the basis of a Nordic arrest warrant and the state to which the person has been surrendered requests consent to prosecute or execute a sentence for other offences committed prior to those covered by the arrest warrant, consent shall be given unless there are circumstances as mentioned in § 18, cf. § 8. Consent may nevertheless be refused if there are circumstances as mentioned in § 19 first paragraph letter b.
+A request for consent shall meet the requirements in §§ 5 and 26 and be transmitted as specified in § 25. § 21 applies correspondingly as far as it is appropriate. The question of consent shall nevertheless be dealt with in writing, unless the court makes a decision on an oral hearing. In cases as mentioned in § 21 second paragraph, the request shall be sent to the district court that decided the question of surrender. Defence counsel shall be appointed for the surrendered person.
+@@ 34 § 24
+# Consent to onward surrender or extradition
+Consent may be given for a person who has been surrendered to a Nordic country on the basis of a Nordic arrest warrant to be surrendered onward to a Member State of the European Union outside the Nordic region for an offence committed prior to the surrender. Consent shall be given if an arrest warrant for surrender to the state concerned for the offence would have been complied with under the rules that apply to Nordic-European arrest warrants. § 23 second paragraph applies correspondingly.
+A request for consent to onward extradition to a state outside the Nordic region and the European Union is dealt with and decided in accordance with the rules in the Extradition Act.
+@@ 35 § 25
+# Transmission and receipt of arrest warrants for surrender from Norway
+The arrest warrant is sent through the Schengen Information System or another system for alerts on persons suspected of criminal offences, or it is sent to Kripos. If the whereabouts of the requested person are known, the arrest warrant may be sent directly to the chief of police at the place where the requested person is staying.
+If it is sent to the wrong recipient, the party that receives the arrest warrant shall immediately send it on to the competent prosecuting authority and notify the party that has issued the arrest warrant.
+An alert registered in the Schengen Information System or in another system for alerts on persons and which concerns surrender within the scope of the Act, cf. § 1, shall be treated as equivalent to an arrest warrant until the arrest warrant is received, even if the alert does not contain all the information mentioned in § 5 first paragraph.
+@@ 36 § 26
+# Language
+An arrest warrant issued to Norway shall be written in Norwegian, Swedish, Danish or English or be accompanied by a translation into one of the said languages.
+@@ 37 § 27
+# Immunity and privilege
+If the requested person has immunity or a privilege with regard to prosecution or execution in Norway that may be waived by a Norwegian authority, the prosecuting authority shall immediately request the proper authority to waive the immunity or privilege. If waiver of the immunity or privilege is based on a decision made by authorities in a foreign state or by bodies of an international organisation, the prosecuting authority shall immediately notify the issuing state that the arrest warrant cannot be complied with until the immunity or privilege has been waived.
+The Ministry may issue further provisions on the case processing in cases as mentioned in the first paragraph first sentence, including on which Norwegian authority decides questions of waiver of immunity or privilege.
+@@ 38 § 28
+# Arrest warrants concerning requested persons who have previously been surrendered or extradited to Norway
+A person who has been surrendered to Norway on the basis of a Nordic arrest warrant may be surrendered onward to another Nordic state on account of a Nordic arrest warrant concerning a criminal offence that the person concerned committed prior to the surrender to Norway. Onward surrender to a Member State of the European Union outside the Nordic region may take place in cases as mentioned in the second paragraph letters a, c, d and e.
+A person who has been surrendered to Norway on the basis of a Nordic-European arrest warrant shall not be surrendered onward to another Member State of the European Union or Iceland for an offence committed prior to the surrender. Onward surrender for offences as mentioned may nevertheless take place if
+a. the requested person consents in writing in court to onward surrender or to prosecution for the offence
+b. the requested person consented to being surrendered to Norway and in that connection also consented to being prosecuted or having a sentence executed against him or her for offences committed prior to the surrender
+c. the requested person has failed to leave the country, despite having been free to leave it unhindered for 45 days
+d. the requested person has voluntarily returned to the country after first having left it, or
+e. the state that surrendered the requested person to Norway consents to onward surrender.
+If onward surrender may not take place without consent from the state that has previously surrendered the person concerned, cf. the second paragraph letter e, the prosecuting authority shall ensure that a request for consent to the surrender is sent to the state concerned. The request shall be drawn up in accordance with § 32 and shall be sent to the competent authority in the state that surrendered the person concerned.
+Onward surrender shall not take place contrary to special conditions set for the surrender.
+If the requested person has been extradited to Norway from a state outside the Nordic region and the European Union, the person concerned shall not be surrendered contrary to the conditions set for the extradition. If onward surrender requires consent from the state from which the person concerned has been extradited, the competent authority shall ensure that a request for such consent is sent immediately.
+@@ 39 § 29
+# Decision on surrender when there are competing requests
+If there are several arrest warrants concerning the same person, the prosecuting authority decides which arrest warrant shall be complied with.
+If, in addition to one or more arrest warrants, there is a request for extradition from a state outside the Nordic region and the EU, the Ministry makes the decision.
+In the assessment of which arrest warrant or extradition request shall be complied with, weight shall be given to, among other things, the place and nature of the criminal acts, when the competing arrest warrants/extradition requests were issued, and whether they concern prosecution or execution of a judgment.
+@@ 40 § 30
+# Time limit for surrender
+The requested person shall be surrendered as soon as possible and no later than ten days after there is a final decision on surrender, but no later than five days if surrender is to take place on the basis of a Nordic arrest warrant. If special circumstances make it impossible to surrender the requested person within the time limit, the prosecuting authority shall immediately contact the party that has issued the arrest warrant in order to agree on a new time limit.
+Surrender may be postponed if there are weighty humanitarian reasons. As soon as these reasons no longer exist, the prosecuting authority agrees on a new time for surrender with the party that has issued the arrest warrant. Surrender shall take place within ten days calculated from the time mentioned in the second sentence.
+A requested person who is held in custody on the basis of the arrest warrant shall be released when the time limits for surrender in the first and second paragraphs have expired.
+@@ 41 § 31
+# Postponed and temporary surrender on account of prosecution in Norway
+The prosecuting authority may make a decision to postpone the surrender in order to prosecute the requested person in Norway for another criminal offence. The same applies if the requested person is to serve a sentence for another criminal offence.
+Instead of postponing the surrender, surrender may be made temporarily on conditions agreed in writing between the prosecuting authority and the party that has issued the arrest warrant.
+If the requested person is deprived of liberty, the correctional service shall be given the opportunity to make a statement before a decision is made under the first paragraph second sentence and the second paragraph.
+@@ 42 § 32
+# Issue of a Nordic-European arrest warrant
+The prosecuting authority may issue an arrest warrant to a Member State of the European Union for prosecution if there is a decision on arrest made by the court for an act that may entail imprisonment for at least 1 year. The prosecuting authority may issue an arrest warrant for execution of a sentence if there is a final and enforceable judgment imposing imprisonment or other deprivation of liberty of at least four months.
+If delay entails risk, a written arrest decision made by the prosecuting authority may take the place of a decision by the court for the issue of arrest warrants as mentioned in the first paragraph first sentence. The prosecuting authority's decision shall as soon as possible be submitted to the court for approval.
+The arrest warrant may also cover offences that do not meet the requirements in the first paragraph, if one of the offences meets the conditions. In that case, it is sufficient for the issue of an arrest warrant for prosecution that there is an arrest decision made by the court for one of the offences.
+The arrest warrant is drawn up in accordance with § 5 first paragraph. If the act is punishable by imprisonment for at least 3 years and may be regarded as an act mentioned in regulations under § 7 third paragraph, information on this shall be given. The same applies if the arrest warrant concerns contribution to joint criminal activity as mentioned in § 7 second paragraph.
+The arrest warrant shall be written in or be translated into the language or one of the languages used by the executing state, or into another language the executing state has accepted.
+@@ 43 § 33
+# Issue of a Nordic arrest warrant
+The prosecuting authority may issue an arrest warrant to another Nordic state for prosecution if the requested person may with just cause be suspected of having committed a criminal act that may entail imprisonment. The prosecuting authority may issue an arrest warrant for execution of a sentence if there is a final and enforceable judgment imposing imprisonment or other deprivation of liberty.
+The arrest warrant is drawn up in accordance with § 5 first paragraph and written in Norwegian, Swedish, Danish or English.
+§ 32 third paragraph first sentence applies correspondingly.
+@@ 44 § 34
+# Transmission of arrest warrants
+The arrest warrant is registered in the Schengen Information System or in another system for alerts on persons suspected of criminal offences. Information mentioned in § 5 first paragraph that cannot be registered in the Schengen Information System shall be forwarded as soon as possible to the authority in the state where the requested person is found that is competent under the legislation there to receive the arrest warrant.
+If it is known where the requested person is staying, the arrest warrant may in addition be sent to the authority in the state of residence that is competent under the legislation there to receive the arrest warrant.
+@@ 45 § 35
+# Deduction for time spent in custody
+When a requested person has been surrendered for execution of a judgment in this country, a deduction shall be made from the sentence for the time he or she has been deprived of liberty in the executing state in connection with the case. The same applies when the requested person has been surrendered for prosecution, if the requested person is sentenced to imprisonment in this country on the basis of the criminal offence to which the arrest warrant relates.
+@@ 46 § 36
+# Prosecution of surrendered persons for other criminal offences
+A person who has been surrendered to Norway from a Member State of the European Union on the basis of a Nordic-European arrest warrant may not be prosecuted, and a sentence may not be executed against the person concerned, for criminal offences committed prior to the surrender other than those covered by the arrest warrant.
+The prohibition in the first paragraph nevertheless does not apply if
+a. the person concerned, after the surrender, consents to prosecution or execution of a sentence for specific criminal offences committed before the surrender. The consent shall be given in court and shall be entered in the court record and adopted
+b. the person concerned consented to being surrendered to Norway and in that connection also consented to being prosecuted or having a sentence executed against him or her for offences committed prior to the surrender
+c. the requested person has failed to leave the country, even though he or she has had the opportunity to do so for 45 days
+d. the requested person has voluntarily returned to the country after first having left it
+e. the offence committed prior to the surrender is punishable only by a fine, or
+f. the state that surrendered the requested person to Norway consents.
+A person who has been surrendered to Norway from a Nordic state on the basis of a Nordic arrest warrant may be prosecuted, and a sentence may be executed against the person concerned, for criminal offences committed prior to the surrender unless
+a. in the state that surrendered the person concerned there are circumstances as mentioned in § 8 first paragraph letters a to h or there are circumstances as mentioned in § 8 first paragraph letter i or j, or
+b. the offence has been committed wholly or partly on the territory of the state that surrendered the person concerned, or a place that is treated as equivalent to this, and the offence is not punishable under the legislation of this state, unless this state consents to prosecution.
+Even if the conditions in the third paragraph letter b are not met, the person concerned may be prosecuted for offences committed prior to the surrender in cases as mentioned in the second paragraph letters c and d or if the person concerned has, before or after the surrender, consented to prosecution for other offences.
+A request for consent as mentioned in the second paragraph letter f and third paragraph letter b shall be sent to the competent authority in the state that surrendered the person concerned in accordance with §§ 32 or 33.
+@@ 47 § 37
+# Onward extradition
+A person who has been surrendered to Norway on the basis of a Nordic-European arrest warrant shall not be extradited onward to a state outside the Nordic region and the European Union for an offence committed prior to the surrender here without consent from the state from which the person concerned has been surrendered, unless otherwise follows from the surrender decision.
+A person who has been surrendered to Norway on the basis of a Nordic arrest warrant may only be extradited onward to a state outside the Nordic region and the European Union for an offence committed prior to the surrender here if the person concerned consents or in cases as mentioned in § 36 second paragraph letters c, d and f.
+A decision on onward extradition is made by the Ministry in accordance with the provisions of the Extradition Act.
+@@ 48 § 38
+# Return of persons who have been surrendered to Norway
+If a requested person has been surrendered to Norway for prosecution on condition that the surrendered person is returned to the issuing state after the prosecution has been completed, the prosecuting authority shall see to it that the person is returned.
+If the person who is to be returned is not already in custody, the person concerned may be arrested and remanded in custody if this is considered necessary in order to carry out the return. A decision on remand in custody shall not apply for longer than ten days, but five days if the return is to be to a Nordic country. If special circumstances make it impossible to return the person concerned within the time limit mentioned in the second sentence, the remand in custody may be extended by up to ten days, but up to five days if the return is to be to a Nordic country.
+@@ 49 § 39
+# Seizure and handing over of objects
+The prosecuting authority shall seize and hand over objects that are presumed to be of significance as evidence in the case to which the arrest warrant relates, or that are proceeds of this criminal offence. The same applies to other objects and proceeds that may be confiscated under the Penal Code §§ 67 to 73, if the state that has issued the arrest warrant requests it, and confiscation would have been possible under the legislation of the state that has issued the arrest warrant.
+The duty in the first paragraph applies even if the requested person is dead or has disappeared.
+The prosecuting authority may retain or temporarily hand over objects as mentioned in the first paragraph when they are presumed to be of significance as evidence in an ongoing prosecution in this country.
+The handing over has no significance for existing rights in the objects. Conditions may be set for the handing over if this is necessary in order to protect such rights.
+@@ 50 § 40
+# Temporary transfer
+If there is an arrest warrant for the arrest and surrender of a requested person for prosecution, the prosecuting authority may on request consent to temporary transfer of the requested person for questioning in the state that has issued the arrest warrant.
+Consent shall not be given if it is clear that the arrest warrant will be refused or if it is considered necessary that the requested person stays in this country for the sake of a criminal case or the processing of the arrest warrant. In assessing whether consent shall be given, account shall be taken of whether the transfer will prolong the requested person's deprivation of liberty. The requested person shall be given the opportunity to make a statement before the decision is made.
+The prosecuting authority sets the time for the transfer and sets the conditions it finds necessary.
+@@ 51 § 41
+# Transit
+A person who is being surrendered from Sweden, Denmark, Finland or Iceland to one of these states may be conveyed across Norwegian territory without special consent.
+In other cases of surrender on the basis of an arrest warrant from a Member State of the European Union to another Member State or to Iceland, the Ministry shall give approval for the person to be conveyed across Norwegian territory if Norwegian authorities have received information on the identity and nationality of the requested person, what kind of criminal act has taken place and its legal classification, and the circumstances surrounding the act, including time and place. If the surrender is to be to a state that does not surrender its own nationals to Norway, transit may nevertheless be refused if the requested person is a Norwegian national, cf. § 10 second paragraph. In other cases where the requested person is a Norwegian national, conditions may be set for the approval.
+The second paragraph applies correspondingly to transit of a person who is to be extradited from a state outside the Nordic region and the European Union to a Member State of the European Union or Iceland on the basis of an extradition request.
+@@ 52 § 42
+# Commencement etc.
+The Act enters into force from the time the King determines. The King may decide that the Act shall enter into force between certain of the Nordic states, or for only Nordic or Nordic-European arrest warrants. From the time the Act enters into force for Nordic arrest warrants, the Act of 3 March 1961 no. 1 on the extradition of offenders to Denmark, Finland, Iceland and Sweden and the Act of 19 September 2008 no. 77 on a Nordic arrest warrant are repealed.
+The Act applies to arrest warrants received after the Act has entered into force. Extradition requests received before the Act has entered into force are dealt with under the Act of 3 March 1961 no. 1 on the extradition of offenders to Denmark, Finland, Iceland and Sweden or under the Act of 13 June 1975 no. 39 on the extradition of offenders etc.
+@@ 53 § 43
+# Amendments to other Acts
+From the time the King determines, the following amendments are made to other legislation: – – –

@@ -1,0 +1,301 @@
+@@ 0 § ctt-a20
+# Consent to registration
+1. An international interest, a prospective international interest or an assignment or prospective assignment of an international interest may be registered, and one of the parties may, with the consent in writing of the other party, amend or extend the registration before it expires.
+2. When an international interest is subordinated to another international interest, this may be registered by the person whose interest has been subordinated, or with that person's consent in writing, which may be given at any time.
+3. A registration may be discharged by the party in whose favour it was made, or with that party's consent in writing.
+4. When an international interest has been acquired through legal or contractual subrogation, this may be registered by the subrogee.
+5. A registrable non-consensual right or interest may be registered by its holder.
+6. A notice of a national interest may be registered by its holder.
+@@ 1 § ctt-a21
+# Validity of the registration
+The registration of an international interest is valid until it is discharged, or until the period specified in the registration expires.
+@@ 2 § ctt-a22
+# Searches
+1. Any person may, in the manner laid down in the Protocol and in the regulations, make or request an electronic search of the International Registry concerning interests or prospective international interests registered there.
+2. The Registrar shall, in the manner laid down in the Protocol and the regulations, when it receives a request for a search, issue an electronic search certificate
+a. stating all registered information relating to the object, together with the date and time of registration of the information, or
+b. stating that there is no information relating to the object in the International Registry.
+3. A search certificate issued in accordance with the preceding paragraph shall indicate that the creditor named in the registration information has acquired or intends to acquire an international interest in the object, but it shall not indicate whether the registration relates to an international interest or a prospective international interest, even if it is possible to ascertain this from the information given at registration.
+@@ 3 § ctt-a23
+# List of declarations and non-consensual rights or interests
+The Registrar shall maintain a list of declarations, withdrawn declarations and categories of non-consensual rights or interests which the Depositary has communicated to the Registrar after the Contracting States have made declarations to that effect in accordance with Articles 39 and 40, stating the date of each declaration or withdrawal of a declaration. The list shall be recorded and be searchable by the name of the State that has made the declaration, and shall be made available as laid down in the Protocol and in the regulations to all who so wish.
+@@ 4 § ctt-a24
+# Evidentiary value of the certificate
+A document which satisfies the formal requirements of the regulations and purports to be a certificate issued by the International Registry is prima facie evidence:
+a. that it has been issued by the International Registry, and
+b. of the content of the document, including the date and time of the registration.
+@@ 5 § ctt-a25
+# Discharge of registration
+1. On the discharge of obligations secured by a registered security interest or obligations under a registered non-consensual right or interest, or on fulfilment of the conditions for transfer of title under a registered title reservation agreement, the holder of such an interest shall without undue delay ensure that the registration is discharged, following a written request from the debtor delivered to or received at the address stated in the registration.
+2. When a prospective international interest or a prospective assignment of an international interest has been registered, the prospective creditor or the prospective assignee shall without undue delay ensure that the registration is discharged, following a written request from the prospective debtor or assignor delivered to or received at the address stated in the registration, before the prospective creditor or assignee has made an advance or undertaken to make an advance.
+3. On the discharge of obligations secured by a national interest and specified in a registered notice of a national interest, the holder of this interest shall without undue delay ensure that the registration is discharged, following a written request from the debtor delivered to or received at the address stated in the registration.
+4. When a registration ought not to have been made or is incorrect, the person in whose favour it was made shall without undue delay ensure that it is discharged or amended, following a written request from the debtor delivered to or received at the address stated in the registration.
+@@ 6 § ctt-a26
+# Access to the international registration service
+No one shall be denied access to the registration and search service of the International Registry on any ground other than that the person concerned fails to comply with the procedures laid down in this chapter.
+@@ 7 § ctt-a27
+# Status as a legal person, immunity
+1. The Supervisory Authority shall have the status of an international legal person if this is not already the case.
+2. The Supervisory Authority and its officers and employees shall enjoy immunity from legal or administrative process as specified in the Protocol.
+3. a. The Supervisory Authority shall enjoy exemption from taxes and other privileges by agreement with the host State.
+b. In this paragraph, «host State» means the State in which the Supervisory Authority is situated.
+4. The assets, documents, databases and archives of the International Registry shall be inviolable and be immune from seizure or other legal or administrative process.
+5. Any person who brings a claim against the Registrar in accordance with Article 28 no. 1 or Article 44 shall be entitled to access to such information and documents as are necessary to enable the claim to be brought.
+6. The Supervisory Authority may waive the inviolability and immunity referred to in no. 4.
+@@ 8 § ctt-a28
+# Liability and financial assurances
+1. The Registrar shall pay compensation when a person has suffered loss as a direct result of an error or omission of which the Registrar and its officers and employees are guilty, or a malfunction of the international registration system, unless the malfunction is caused by an event which is unavoidable and irresistible, and which normal, recommended practice for the design and operation of electronic registers, including back-up and security and network systems, could not have prevented.
+2. The Registrar shall not be liable under the preceding paragraph for factual errors in registration information which it has received or transmitted in the form in which it was received; nor shall the Registrar be liable for acts or circumstances for which neither it nor its officers or employees are responsible, and which took place before the registration information was received at the International Registry.
+3. Compensation under no. 1 may be reduced to the extent that the person who suffered the damage has caused or contributed to the damage.
+4. The Registrar shall take out insurance or provide a financial guarantee covering the liability mentioned in this Article, as determined by the Supervisory Authority and in accordance with the Protocol.
+@@ 9 § ctt-a29
+# Priority of competing interests
+1. A registered interest has priority over any other interest registered at a later time, and over an unregistered interest.
+2. The priority of the first-mentioned interest under the preceding paragraph applies
+a. even if the other interest was known when the first-mentioned interest was acquired or registered, and
+b. even as regards any advance which the holder of the first-mentioned interest has paid with knowledge of the other interest.
+3. The buyer acquires its interest in the object
+a. subject to an interest which was registered at the time when the interest was acquired, and
+b. free from an unregistered interest, even if such an interest is known to the buyer.
+4. A conditional buyer or a lessee acquires its interest in the object
+a. subject to an interest which was registered before the international interest held by the conditional seller or lessor, and
+b. free from an interest which was not registered in this way at that time, even if such an interest is known to the buyer.
+5. The priority of competing interests or rights under this Article may be varied by agreement between the holders of these interests, but an assignee of a subordinated interest is not bound by an agreement to subordinate that interest, unless the subordination following from such an agreement was registered at the time of the assignment.
+6. Any priority of an interest in an object under this Article applies correspondingly to insurance or other compensation proceeds.
+7. This Convention
+a. does not affect the rights of a person in an item which is not an object, and which that person held before it was installed on an object, if these rights continue to exist after the installation under the applicable law, and
+b. does not prevent the creation of rights in an item which is not an object, and which has previously been installed on an object, when these rights are created under the applicable law.
+@@ 10 § ctt-a30
+# Effects of insolvency
+1. In insolvency proceedings against the debtor, an international interest may be enforced if it was registered in accordance with this Convention before the insolvency proceedings were commenced.
+2. No provision in this Article limits the possibility of enforcing an international interest in insolvency proceedings when this interest may be enforced under the applicable law.
+3. No provision in this Article affects:
+a. rules of law applicable in insolvency proceedings relating to the avoidance of a transaction, either because it gives a preference, or because it constitutes a fraudulent transfer of the creditor's rights, or
+b. rules of procedure relating to the enforcement of rights to property which is under the control or supervision of the insolvency administrator.
+@@ 11 § ctt-a31
+# Effects of assignment
+1. Unless the parties agree otherwise, an assignment of associated rights carried out in accordance with Article 32 shall also entail the transfer to the assignee of:
+a. the related international interest, and
+b. all the interests and priorities of the assignor under this Convention.
+2. No provision in this Convention shall prevent a partial assignment of the assignor's associated rights. In the case of such a partial assignment, the assignor and the assignee may agree on their respective rights concerning the related international interest assigned under the preceding paragraph, but in such a way that the position of the debtor is not weakened without its consent.
+3. Subject to no. 4, the applicable law shall determine the defences available to the debtor and its rights of set-off against the assignee.
+4. The debtor may at any time by agreement in writing waive, wholly or in part, the defences and rights of set-off mentioned in the preceding paragraph, with the exception of defences arising from fraudulent acts on the part of the assignee.
+5. When associated rights are assigned as security, they shall be transferred back to the assignor, to the extent that they still exist, when the obligations secured by the assignment have been discharged.
+@@ 12 § ctt-a32
+# Formal requirements of assignment
+1. An assignment of associated rights entails the transfer of the related international interest only if the assignment
+a. is agreed in writing,
+b. enables the agreement underlying the associated rights to be identified, and
+c. when the associated rights are assigned as security, makes it possible to determine which obligations are secured by the assignment, in accordance with the Protocol, but without the need to state a sum or a maximum sum secured.
+2. An assignment of an international interest created or provided for by a security agreement is not valid unless some or all of the associated rights are also assigned.
+3. This Convention does not apply to an assignment of associated rights which does not entail the transfer of the related international interest.
+@@ 13 § ctt-a33
+# Obligations of the debtor towards the assignee
+1. To the extent that associated rights and the related international interest have been transferred in accordance with Articles 31 and 32, the debtor in relation to these rights and this interest is bound by the assignment and has a duty to make payment or give other performance to the assignee, if but only if:
+a. the debtor has been given notice of the assignment in writing by the assignor, or with the assignor's authority, and
+b. the associated rights are identified in the notice.
+2. Payment or performance by the debtor has the effect of discharging the obligation if it takes place in accordance with the preceding paragraph, without this affecting other forms of payment or performance which also have the effect of discharging the obligation.
+3. No provision in this Article affects the order of priority of competing assignments.
+@@ 14 § ctt-a34
+# Default remedies in connection with assignment as security
+If the assignor defaults on its obligations under an assignment of associated rights and the related international interest provided as security, Article 8, Article 9 and Articles 11-14 shall apply in the relations between the assignor and the assignee (and, in relation to associated rights, shall apply to the extent that these provisions can be applied to intangible property) as if:
+a. references to the secured obligation and the security interest were references to the obligation secured by the assignment of the associated rights and the related international interest, and to the security interest created by the assignment,
+b. references to the chargee or creditor and the chargor or debtor were references to the assignee and the assignor,
+c. references to the holder of the international interest were references to the assignee, and
+d. references to the object were references to the assigned associated rights and the related international interest.
+@@ 15 § ctt-a35
+# Priority of competing assignments
+1. In the case of competing assignments of associated rights, where at least one of the assignments includes the related international interest and is registered, the provisions of Article 29 shall apply as if references to a registered interest were references to an assignment of the associated rights and the related registered interest, and as if references to a registered or unregistered interest were references to a registered or unregistered assignment.
+2. Article 30 shall apply to an assignment of associated rights as if references to an international interest were references to an assignment of the associated rights and the related international interest.
+@@ 16 § ctt-a36
+# Priority of the assignee with respect to associated rights
+1. An assignee of associated rights and the related international interest whose assignment is registered has priority in accordance with Article 35 no. 1 over another assignee of the associated rights only
+a. if the agreement underlying the associated rights states that they are secured by or associated with the object, and
+b. to the extent that the associated rights relate to an object.
+2. For the purposes of letter b) of the preceding paragraph, associated rights relate to an object only to the extent that they consist of rights to payment or performance concerning:
+a. a sum advanced and used to purchase the object,
+b. a sum advanced and used to purchase another object in which the assignor holds another international interest, if the assignor has transferred this interest to the assignee and the assignment is registered,
+c. the price payable for the object,
+d. the rental payable for the object, or
+e. other obligations arising as a result of a transaction mentioned in letters a)-d).
+3. In all other cases, the priority of competing assignments of associated rights shall be determined under the applicable law.
+@@ 17 § ctt-a37
+# Effects of the assignor's insolvency
+The provisions of Article 30 shall apply to insolvency proceedings against the assignor as if references to the debtor were references to the assignor.
+@@ 18 § ctt-a38
+# Subrogation
+1. Subject to no. 2, no provision in this Convention shall affect the acquisition of associated rights and the related international interest by legal or contractual subrogation under the applicable law.
+2. The holders of a right referred to in the preceding paragraph and a competing right may by agreement in writing vary the respective priorities, but an assignee of a subordinated interest is not bound by an agreement to subordinate that interest, unless the subordination following from such an agreement was registered at the time of the assignment.
+@@ 19 § ctt-a39
+# Rights having priority without registration
+1. A Contracting State may at any time, in a declaration deposited with the Depositary of the Protocol, on a general or specific basis specify:
+a. which categories of non-consensual rights or interests (other than rights or interests covered by Article 40) have priority under the law of that State over an interest in an object equivalent to the right of the holder of a registered international interest, and shall have priority over a registered international interest, whether in connection with insolvency proceedings or not, and
+b. that no provision in this Convention shall affect the right of a State or a State entity, an intergovernmental organisation or another private provider of public services to seize or detain an object under the law of that State in connection with the payment of amounts which are owed to the entity, organisation or provider, and which are directly connected with services performed in respect of that or another object.
+2. A declaration made under the preceding paragraph may specify categories that are created after the declaration has been deposited.
+3. A non-consensual right or interest has priority over an international interest if and only if the non-consensual right or interest belongs to a category referred to in a declaration deposited before the international interest was registered.
+4. Notwithstanding the preceding paragraph, a Contracting State may, at the time of ratification, acceptance or approval of, or accession to, the Protocol, declare that a right or interest belonging to a category referred to in a declaration made under no. 1 letter a) shall have priority over an international interest registered before the time of this ratification, acceptance, approval or accession.
+@@ 20 § ctt-a40
+# Registrable non-consensual rights or interests
+A Contracting State may at any time and for all categories of objects, in a declaration deposited with the Depositary of the Protocol, list categories of non-consensual rights or interests which are registrable under this Convention, as if these rights or interests were international interests, and they shall be treated accordingly. Such a declaration may be amended at any time.
+@@ 21 § ctt-a41
+# Sale and prospective sale
+This Convention shall apply to the sale or prospective sale of an object, as provided for in the Protocol, with any modifications.
+@@ 22 § ctt-a42
+# Choice of forum
+1. Subject to Articles 43 and 44, the courts of a Contracting State chosen by the parties to a transaction have jurisdiction in respect of any claim brought under this Convention, whether or not the chosen forum has a connection with the parties or the transaction. Such jurisdiction is exclusive, unless the parties agree otherwise.
+2. Such an agreement shall be in writing or be concluded in accordance with the formal requirements of the law of the chosen forum.
+@@ 23 § ctt-a43
+# Jurisdiction in accordance with Article 13
+1. The courts of a Contracting State chosen by the parties, and the courts of the Contracting State on whose territory the object is situated, have jurisdiction to order the measures referred to in Article 13 no. 1 letters a)-c) and in Article 13 no. 4 in respect of that object.
+2. Jurisdiction to order the measures referred to in Article 13 no. 1 letter d) or other interim measures under Article 13 no. 4 may be exercised by:
+a. the courts chosen by the parties, or
+b. the courts of the Contracting State on whose territory the debtor is situated, but the measure may, under the terms of the order, be implemented only on the territory of that Contracting State.
+3. A court has jurisdiction under the preceding paragraphs even if the final determination of the case as mentioned in Article 13 no. 1 shall or may be made by a court in another Contracting State, or by arbitration.
+@@ 24 § ctt-a44
+# Jurisdiction to order measures against the Registrar
+1. The courts of the place where the Registrar has its centre of administration shall have exclusive jurisdiction to hear actions for compensation against the Registrar or order measures against it.
+2. When a person fails to respond to a request made in accordance with Article 25, and that person no longer exists or cannot be traced, so that the person cannot be ordered to ensure that the registration is discharged, the courts mentioned in the preceding paragraph shall have exclusive jurisdiction, at the request of the debtor or prospective debtor, to order the Registrar to discharge the registration.
+3. When a person fails to comply with an order made by a court having jurisdiction under this Convention or, in the case of a national interest, an order made by a competent court, which directs that person to ensure that a registration is amended or discharged, the courts mentioned in no. 1 may order the Registrar to take the measures necessary to comply with the order.
+4. Unless otherwise provided in the preceding paragraphs, no court may make a decision or give a judgment or order against the Registrar.
+@@ 25 § ctt-a45
+# Jurisdiction in connection with insolvency proceedings
+The provisions of this chapter do not apply to insolvency proceedings.
+@@ 26 § ctt-a45a
+# Relationship with the United Nations Convention on the Assignment of Receivables in International Trade
+This Convention shall prevail over the United Nations Convention on the Assignment of Receivables in International Trade, which was opened for signature in New York on 12 December 2001, to the extent that it applies to the assignment of receivables which constitute associated rights related to international interests in aircraft objects, railway rolling stock and space assets.
+@@ 27 § ctt-a46
+# Relationship with the UNIDROIT Convention on International Financial Leasing
+The Protocol may determine the relationship between this Convention and the UNIDROIT Convention on International Financial Leasing, which was signed in Ottawa on 28 May 1988.
+@@ 28 § ctt-a47
+# Signature, ratification, acceptance, approval or accession
+1. This Convention shall be open for signature in Cape Town on 16 November 2001 by the States participating in the Diplomatic Conference to Adopt a Mobile Equipment Convention and an Aircraft Protocol held in Cape Town from 29 October to 16 November 2001. After 16 November 2001 the Convention shall be open for signature by all States at the headquarters of UNIDROIT (the International Institute for the Unification of Private Law) in Rome, until it enters into force in accordance with Article 49.
+2. This Convention shall be ratified, accepted or approved by the signatory States.
+3. Any State which does not sign this Convention may accede to it at any time.
+4. Ratification, acceptance, approval or accession shall be effected by the deposit of the formal instrument with the Depositary.
+@@ 29 § ctt-a48
+# Regional organisations for economic integration
+1. A regional organisation for economic integration which is constituted by sovereign States and has competence over certain matters governed by this Convention may also sign, accept, approve or accede to this Convention. The regional organisation for economic integration shall in such a case have the rights and obligations of a Contracting State, to the extent that that organisation has competence over matters governed by this Convention. When the number of Contracting States is relevant in this Convention, the regional organisation for economic integration shall not count as a Contracting State in addition to those of its member States which are Contracting States.
+2. The regional organisation for economic integration shall at the time of signature, acceptance, approval or accession make a declaration to the Depositary specifying the matters governed by this Convention in respect of which competence has been transferred to the organisation by its member States. The regional organisation for economic integration shall without delay notify the Depositary of any change in the distribution of competence, including new transfers of competence, in a declaration under this paragraph.
+3. When reference is made to «Contracting State» or «Contracting States» or «State Party» or «States Parties» in this Convention, this also means a regional organisation for economic integration where the context so requires.
+@@ 30 § ctt-a49
+# Commencement
+1. This Convention enters into force on the first day of the month following the expiry of a period of three months from the date on which the third instrument of ratification, acceptance, approval or accession is deposited, but in respect of a category of objects to which a protocol applies, only
+a. from the date on which the protocol enters into force,
+b. subject to the provisions of the protocol, and
+c. between the States that are parties to this Convention and to the protocol.
+2. For other States this Convention enters into force on the first day of the month following the expiry of a period of three months from the date on which their instrument of ratification, acceptance, approval or accession is deposited, but only in respect of a category of objects to which a protocol applies, and subject to the conditions in no. 1 letters a)-c) in respect of such a protocol.
+@@ 31 § ctt-a50
+# Internal transactions
+1. A Contracting State may, at the time of ratification, acceptance or approval of, or accession to, the Protocol, declare that this Convention shall not apply to a transaction which is internal in relation to that State, with regard to all or some categories of objects.
+2. Notwithstanding the preceding paragraph, the provisions of Article 8 no. 4, Article 9 no. 1, Article 16, Chapter V, Article 29, and all provisions of this Convention relating to registered interests, shall apply to an internal transaction.
+3. When a notice of a national interest has been registered in the International Registry, the priority of the holder of this interest in accordance with Article 29 shall not be affected by the fact that the interest has passed to another person by assignment or subrogation under the applicable law.
+@@ 32 § ctt-a51
+# Future protocols
+1. The Depositary may, in cooperation with such relevant non-governmental organisations as the Depositary considers appropriate, establish working groups to determine whether the application of this Convention can be extended, by one or more protocols, to include objects belonging to any category of mobile equipment of high value, beyond the categories mentioned in Article 2 no. 3, where each item is individually identifiable, and associated rights related to such objects.
+2. The Depositary shall communicate all the working group's preliminary draft protocols on a category of objects to all States that are parties to this Convention, to all member States of the Depositary, to those member States of the United Nations which are not members of the Depositary, and to relevant intergovernmental organisations, and shall invite these States and organisations to participate in intergovernmental negotiations on the completion of a draft protocol on the basis of such a preliminary draft.
+3. The Depositary shall also communicate all the working group's preliminary draft protocols to such relevant non-governmental organisations as the Depositary considers appropriate. These non-governmental organisations shall be invited to submit without delay their comments on the preliminary draft protocol to the Depositary, and to participate as observers in the work of preparing a draft protocol.
+4. When the competent bodies of the Depositary consider that the draft protocol is ready for adoption, the Depositary shall convene a diplomatic conference for the adoption of the draft.
+5. When such a protocol has been adopted, this Convention shall, subject to no. 6, apply to the category of objects covered by the protocol.
+6. Article 45 a of this Convention shall apply to such a protocol only if this is expressly provided for in the protocol.
+@@ 33 § ctt-a52
+# Territorial units
+1. If a Contracting State has territorial units with different systems of law which are applied to matters governed by this Convention, it may at the time of ratification, acceptance, approval or accession declare that this Convention shall apply to all its territorial units or to only one or some of them, and may at any time amend its declaration by making a new one.
+2. Such a declaration shall expressly state the territorial units to which this Convention shall apply.
+3. If a Contracting State has not made a declaration under no. 1, this Convention shall apply to all the territorial units of that State.
+4. When a Contracting State declares that this Convention shall extend to one or more of its territorial units, declarations under this Convention may be made for each individual territorial unit, and declarations made for one territorial unit may differ from declarations made for another territorial unit.
+5. If this Convention, in accordance with a declaration made under no. 1, extends to one or more territorial units of a Contracting State,
+a. the debtor shall be considered to be situated in a Contracting State only if it is incorporated or formed under the law applicable in a territorial unit to which this Convention applies, or if it has its registered office or statutory seat, its centre of administration, its place of business or its habitual residence in a territorial unit to which this Convention applies,
+b. any reference to the object being situated in a Contracting State shall also be understood as meaning that the object is situated in a territorial unit to which this Convention applies, and
+c. any reference to the administrative authorities in that Contracting State shall also be considered to refer to the competent administrative authorities in a territorial unit to which this Convention applies.
+@@ 34 § ctt-a53
+# Designation of courts
+A Contracting State may, at the time of ratification, acceptance or approval of, or accession to, the Protocol, declare what is the relevant «court» or «courts» for the purposes of Article 1 and Chapter XII of this Convention.
+@@ 35 § ctt-a54
+# Declarations regarding remedies
+1. A Contracting State may, at the time of ratification, acceptance or approval of, or accession to, the Protocol, declare that the chargee shall not lease out a charged object on its territory as long as the object is situated on or controlled from that territory.
+2. A Contracting State shall, at the time of ratification, acceptance or approval of, or accession to, the Protocol, declare whether a remedy which the creditor may exercise under a provision of this Convention, and whose exercise under these provisions does not require an application to the court, may be exercised only with the leave of the court.
+@@ 36 § ctt-a55
+# Declarations regarding relief pending final determination
+A Contracting State may, at the time of ratification, acceptance or approval of, or accession to, the Protocol, declare that it will, wholly or in part, refrain from applying the provisions of Article 13 and/or Article 43. The declaration shall state under which conditions the relevant Article will be applied if it will be applied only in part, or which other interim measures will be applied.
+@@ 37 § ctt-a56
+# Reservations and declarations
+1. No reservations may be made to this Convention, but declarations referred to in Articles 39, 40, 50, 52, 53, 54, 55, 57, 58 and 60 may be made in accordance with these provisions.
+2. Any declaration or subsequent declaration, or any withdrawal of a declaration made under this Convention, shall be notified in writing to the Depositary.
+@@ 38 § ctt-a57
+# Subsequent declarations
+1. A State Party may make a subsequent declaration, with the exception of declarations made in accordance with Article 60, at any time after this Convention has entered into force for that State, by notifying the Depositary to that effect.
+2. Any subsequent declaration shall take effect on the first day of the month following the expiry of a period of six months from the date on which the Depositary receives the notification. When it is stated in the notification that the declaration shall take effect only after a longer period, it shall take effect after the expiry of such longer period reckoned from the Depositary's receipt of the notification.
+3. Notwithstanding the preceding paragraphs, this Convention shall continue to apply as if no subsequent declarations had been made, in respect of all rights and interests arising before the subsequent declaration takes effect.
+@@ 39 § ctt-a58
+# Withdrawal of declarations
+1. A State Party which has made a declaration under this Convention, with the exception of a declaration made in accordance with Article 60, may at any time withdraw the declaration by notifying the Depositary to that effect. The withdrawal shall take effect on the first day of the month following the expiry of a period of six months from the date on which the Depositary receives the notification.
+2. Notwithstanding the preceding paragraph, this Convention shall continue to apply as if no declaration had been withdrawn, in respect of all rights and interests arising before the withdrawal takes effect.
+@@ 40 § ctt-a59
+# Denunciation
+1. Any State Party may denounce this Convention by notice in writing to the Depositary.
+2. The denunciation shall take effect on the first day of the month following the expiry of a period of twelve months from the date on which the Depositary receives the notice.
+3. Notwithstanding the preceding paragraphs, this Convention shall continue to apply as if no denunciation had taken place, in respect of all rights and interests arising before the denunciation takes effect.
+@@ 41 § ctt-a60
+# Transitional provisions
+1. Unless a Contracting State at any time declares otherwise, the Convention shall not apply to a pre-existing right or interest, which retains the priority it has under the applicable law before the date on which this Convention takes effect.
+2. For the purposes of Article 1 letter v) and of determining priority under this Convention
+a. «the date on which this Convention takes effect» means: in relation to a debtor, the time when this Convention enters into force or the time when the State in which the debtor is situated becomes a Contracting State, whichever is the later, and
+b. the debtor is considered to be situated in the State where it has its centre of administration or, if it has no centre of administration, its place of business or, if it has more than one place of business, its principal place of business or, if it has no place of business, its habitual residence.
+3. A Contracting State may in its declaration under no. 1 specify a date, which is at least three years after the date on which the declaration takes effect, when this Convention and the Protocol shall begin to apply in respect of the determination of priority, including the protection of any existing priority, to pre-existing rights or interests created under an agreement concluded at a time when the debtor was situated in a State as mentioned in letter b) of the preceding paragraph, but only to the extent and in the manner specified in the declaration.
+@@ 42 § ctt-a61
+# Review conferences, amendments and other related matters
+1. The Depositary shall every year, or at other suitable intervals, prepare a report for the States Parties on how the international regime established by this Convention has operated in practice. In its work on the reports the Depositary shall take into account the reports of the Supervisory Authority on how the international registration system operates.
+2. At the request of at least twenty-five per cent of the States Parties, the Depositary shall from time to time and in consultation with the Supervisory Authority convene a review conference of the parties to consider:
+a. how this Convention is applied in practice, and whether it actually facilitates asset-based financing and leasing of the objects covered by its provisions,
+b. the judicial interpretation and application of the provisions of this Convention and of the regulations,
+c. how the international registration system operates, how the Registrar conducts its activities, and how the Supervisory Authority carries out its oversight of the Registrar, on the basis of the reports from the Supervisory Authority, and
+d. whether it is desirable to amend this Convention or the provisions relating to the International Registry.
+3. Subject to no. 4, any amendment of this Convention shall be approved by at least a two-thirds majority of the States Parties participating in the conference mentioned in the preceding paragraph, and shall then enter into force for the States which have ratified, accepted or approved the amendment, when it has been ratified, accepted or approved by three States in accordance with the provisions of Article 49 relating to the entry into force of the Convention.
+4. When the proposed amendment of this Convention is intended to apply to more than one category of equipment, it shall also be approved by at least a two-thirds majority of the States that are parties to each protocol and are participating in the conference mentioned in no. 2.
+@@ 43 § ctt-a62
+# The Depositary and its functions
+1. The instruments of ratification, acceptance, approval or accession shall be deposited with the International Institute for the Unification of Private Law (UNIDROIT), hereinafter called the Depositary.
+2. The Depositary shall:
+a. inform all Contracting States of:
+i. each new signature or deposit of an instrument of ratification, acceptance, approval or accession, stating the date,
+ii. the date of entry into force of this Convention,
+iii. all declarations made in accordance with this Convention, stating the date,
+iv. the withdrawal or amendment of declarations, stating the date, and
+v. notices of denunciation of this Convention, stating the date of denunciation and the date on which the denunciation takes effect,
+b. transmit certified copies of this Convention to all Contracting States,
+c. ensure that the Supervisory Authority and the Registrar receive a copy of all instruments of ratification, acceptance, approval or accession, stating the date of deposit, of any declaration or withdrawal or amendment of a declaration, and of any notice of denunciation, stating the date of denunciation, so that all information is fully and easily available, and
+d. perform the other functions that are usually assigned to a depositary.
+IN WITNESS WHEREOF the undersigned plenipotentiaries have signed this Convention.
+DONE at Cape Town, this sixteenth day of November, two thousand and one, in a single original in the English, Arabic, Chinese, French, Russian and Spanish languages, all texts being equally authentic, after the secretariat of the conference, under the authority of the presidency of the conference, has within ninety days of the date of this document verified that the texts are consistent with one another.
+@@ 44 § ctt-aI
+# Defined terms
+1. In this Protocol, except where the context otherwise requires, terms used in it have the meanings set out in the Convention.
+2. In this Protocol the following terms are employed with the meanings set out below:
+a. «aircraft» means aircraft as defined for the purposes of the Chicago Convention which are either airframes with aircraft engines installed thereon or helicopters;
+b. «aircraft engines» means aircraft engines (other than those used in military, customs or police services) powered by jet propulsion or turbine or piston technology and:
+i. in the case of jet propulsion aircraft engines, have at least 1750 lb of thrust or its equivalent; and
+ii. in the case of turbine-powered or piston-powered aircraft engines, have at least 550 rated take-off shaft horsepower or its equivalent, together with all modules and other installed, incorporated or attached accessories, parts and equipment and all data, manuals and records relating thereto;
+c. «aircraft objects» means airframes, aircraft engines and helicopters;
+d. «aircraft register» means a register maintained by a State or a common mark registering authority for the purposes of the Chicago Convention;
+e. «airframes» means airframes (other than those used in military, customs or police services) that, when appropriate aircraft engines are installed thereon, are type certified by the competent aviation authority to transport:
+i. at least eight (8) persons including crew; or
+ii. goods in excess of 2750 kilograms, together with all installed, incorporated or attached accessories, parts and equipment (other than aircraft engines), and all data, manuals and records relating thereto;
+f. «authorised party» means the party referred to in Article XIII(3);
+g. «Chicago Convention» means the Convention on International Civil Aviation, signed at Chicago on 7 December 1944, as amended, and its Annexes;
+h. «common mark registering authority» means the authority maintaining a register in accordance with Article 77 of the Chicago Convention as implemented by the Resolution adopted on 14 December 1967 by the Council of the International Civil Aviation Organization on nationality and registration of aircraft operated by international operating agencies;
+i. «de-registration of the aircraft» means deletion or removal of the registration of the aircraft from its aircraft register in accordance with the Chicago Convention;
+j. «guarantee contract» means a contract entered into by a person as guarantor;
+k. «guarantor» means a person who, for the purpose of assuring performance of any obligations in favour of a creditor secured by a security agreement or under an agreement, gives or issues a suretyship or demand guarantee or a standby letter of credit or any other form of credit insurance;
+l. «helicopters» means heavier-than-air machines (other than those used in military, customs or police services) supported in flight chiefly by the reactions of the air on one or more power-driven rotors on substantially vertical axes and which are type certified by the competent aviation authority to transport:
+i. at least five (5) persons including crew; or
+ii. goods in excess of 450 kilograms, together with all installed, incorporated or attached accessories, parts and equipment (including rotors), and all data, manuals and records relating thereto;
+m. «insolvency-related event» means:
+i. the commencement of the insolvency proceedings; or
+ii. the declared intention to suspend or actual suspension of payments by the debtor where the creditor's right to institute insolvency proceedings against the debtor or to exercise remedies under the Convention is prevented or suspended by law or State action;
+n. «primary insolvency jurisdiction» means the Contracting State in which the centre of the debtor's main interests is situated, which for this purpose shall be deemed to be the place of the debtor's statutory seat or, if there is none, the place where the debtor is incorporated or formed, unless proved otherwise;
+o. «registry authority» means the national authority or the common mark registering authority, maintaining an aircraft register in a Contracting State and responsible for the registration and de-registration of an aircraft in accordance with the Chicago Convention; and
+p. «State of registry» means, in respect of an aircraft, the State on the national register of which an aircraft is entered or the State of location of the common mark registering authority maintaining the aircraft register.
+@@ 45 § ctt-aII
+# Application of Convention as regards aircraft objects
+1. The Convention shall apply in relation to aircraft objects as provided by the terms of this Protocol.
+2. The Convention and this Protocol shall be known as the Convention on International Interests in Mobile Equipment as applied to aircraft objects.

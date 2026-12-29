@@ -1,0 +1,416 @@
+@@ 0 heading
+Requirements for providers of essential services
+@@ 1 heading
+Requirements for providers of digital services
+@@ 2 heading
+Supervision and administrative sanctions
+@@ 3 heading
+Supplementary rules, etc.
+@@ 4 heading
+Security certification
+@@ 5 § 1
+# Purpose
+The Act shall contribute to ensuring fundamental requirements for digital security in enterprises of particular importance to society by preventing, detecting and countering undesirable incidents in network and information systems used to provide essential services and digital services. The Act shall also facilitate security in ICT products, ICT services and ICT processes.
+@@ 6 § 2
+# Material scope
+The Act applies to
+a. providers of essential services under § 6 in the sectors energy, transport, health, water supply, banking, financial market infrastructure and digital infrastructure
+b. providers of digital services under § 9.
+The Act does not apply to enterprises that are covered by the Act on Electronic Trust Services.
+The King may issue regulations with further provisions on and exceptions from the scope of the Act.
+@@ 7 § 3
+# Geographical scope
+The Act applies to
+a. providers of essential services that are established in Norway
+b. providers of digital services that have their head office in Norway, or that have or are required to have a representative in Norway under § 12.
+The King may issue regulations on the application of the Act to Svalbard, Jan Mayen and the dependencies and lay down special rules that are necessary in view of local conditions.
+@@ 8 § 4
+# Definitions
+In this Act, the following terms mean:
+1. network and information systems:
+a. electronic communications networks as mentioned in the Electronic Communications Act § 1-5 no. 2
+b. a device or a group of interconnected or related devices that process digital data automatically by means of a program
+c. digital data that are stored, processed, retrieved or transmitted by means of elements as mentioned in letter a or b in order that the data can be operated, safeguarded, protected or maintained.
+2. the security of network and information systems: the ability of networks or information systems to withstand, at a given level of confidence, any action that compromises the availability, authenticity, integrity or confidentiality of stored, transmitted or processed data or related services that are offered by or accessible via such network and information systems
+3. incident: any incident having an adverse effect on the security of network and information systems.
+@@ 9 § 5
+# Relationship to other Acts that lay down requirements for security and notification
+The requirements for security and notification in §§ 7, 8, 10 and 11 apply in so far as corresponding or stricter requirements are not laid down in or pursuant to another Act.
+@@ 10 § 6
+# Providers of essential services
+Enterprises are regarded as providers of an essential service if they
+a. provide a service that is important for maintaining critical societal or economic activities
+b. are dependent on network and information systems to provide the service, and
+c. may have the provision of the service significantly disrupted by an incident.
+In the assessment of whether an incident may significantly disrupt the provision of a service, particular weight shall be given to
+a. the number of users who are dependent on the service
+b. the degree to which other sectors of society mentioned in § 2 are dependent on the service
+c. the effect an incident may have, in terms of extent and duration, on economic and societal activities or public security
+d. the market share of the enterprise
+e. the size of the geographical area that may be affected by an incident
+f. the importance of the enterprise concerned for there being sufficient access to the service, taking into account the alternatives that exist
+g. particular sector-specific circumstances.
+The King may issue regulations on which enterprises shall be regarded as providers of essential services.
+@@ 11 § 7
+# Security requirements for providers of essential services
+A provider of an essential service shall carry out a risk assessment of network and information systems that are used to provide the service.
+The provider shall implement appropriate and proportionate technical and organisational security measures that together shall ensure a level of security adapted to the risk. In the assessment of what is an adequate level of security, regard shall be had, among other things, to technological developments.
+The provider shall implement proportionate measures to prevent, detect and reduce the consequences of incidents, so that the provision of the service can be maintained.
+@@ 12 § 8
+# Notification requirements for providers of essential services
+A provider of an essential service shall, without undue delay and notwithstanding any duty of confidentiality, notify the body designated by the King of incidents that have a significant impact on the provision of the service. In the assessment of whether the impact is significant, weight shall be given, among other things, to the number of users affected, the duration of the incident and the size of the geographical area affected.
+@@ 13 § 9
+# Providers of digital services
+Enterprises are regarded as providers of a digital service if they offer services as defined in the E-Commerce Act § 1 second paragraph letters a and b in the form of online marketplaces, online search engines or cloud services.
+Online marketplace means a service that makes it possible for consumers and traders to enter into online sales or service contracts with traders, either on the website of the online marketplace or on the website of a trader that uses computing services provided by the online marketplace.
+Online search engine means a service that makes it possible for users to carry out searches of, in principle, all websites or websites in a particular language, on the basis of a keyword, a sentence or other input, and which shows links where it is possible to find information about the requested content.
+Cloud service means a service that gives access to a scalable and flexible pool of shareable computing resources.
+The King may issue regulations on which enterprises shall be regarded as providers of digital services.
+@@ 14 § 10
+# Security requirements for providers of digital services
+A provider of a digital service shall carry out a risk assessment of network and information systems that are used to provide the service.
+The provider shall implement appropriate and proportionate technical and organisational security measures that together shall ensure a level of security adapted to the risk. In the assessment of what is an adequate level of security, regard shall be had, among other things, to technological developments, and account shall be taken of
+a. the security of systems, equipment and facilities
+b. incident handling
+c. management of the continuity of the provision of the service
+d. monitoring, auditing and testing
+e. recognised international standards.
+The provider shall implement proportionate measures to prevent, detect and reduce the consequences of incidents, so that the provision of the service can be maintained.
+@@ 15 § 11
+# Notification requirements for providers of digital services
+A provider of a digital service shall, without undue delay and notwithstanding any duty of confidentiality, notify the body designated by the King of incidents that have a significant impact on the provision of the service. In the assessment of whether the impact is significant, weight shall be given to the number of users affected, the duration of the incident, the size of the geographical area affected, the extent of the functional failure of the service and the extent of the impact on economic and societal activity.
+@@ 16 § 12
+# Duty to designate a representative in Norway
+A provider of digital services that does not have its head office in Norway or another EEA state, and that offers digital services in Norway, shall designate a representative in Norway, unless the provider has designated a representative in another EEA state where the services are offered.
+@@ 17 § 13
+# Supervision
+The King designates one or more supervisory authorities that shall supervise providers covered by the Act.
+@@ 18 § 14
+# Duty to provide information and access to premises and equipment
+Providers and those acting on behalf of a provider have a duty to provide the information that the supervisory authority requires in order to perform its tasks, and to give the supervisory authority access to the premises and equipment of the enterprise and render necessary assistance in the investigations of the supervisory authority.
+The first paragraph applies notwithstanding any statutory duty of confidentiality.
+@@ 19 § 15
+# Orders to rectify
+In the event of contravention of provisions laid down in or pursuant to this Act, the supervisory authority may order providers to bring the matter into order. When an order is issued, a time limit for compliance shall be set.
+@@ 20 § 16
+# Coercive fine
+The supervisory authority may make a decision on a coercive fine to ensure that orders under § 15 are complied with. The coercive fine may be set as a continuous fine or as a lump sum.
+The supervisory authority may in special cases waive a coercive fine that has accrued.
+@@ 21 § 17
+# Administrative fine
+The supervisory authority may impose an administrative fine if a provider or someone acting on its behalf intentionally or negligently contravenes §§ 7, 8, 10, 11 or 14.
+If the party liable for the administrative fine is an undertaking that forms part of a group, the parent company of the undertaking and the parent company of the group of which the company is part are secondarily liable for the amount.
+The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The limitation period is interrupted when the authority gives advance notice of or makes a decision on an administrative fine.
+@@ 22 § 18
+# Regulations
+The King may issue regulations on
+a. requirements for security and notification in accordance with §§ 7, 8, 10 and 11, including what is regarded as corresponding requirements under § 5
+b. the conduct of supervision of providers subject to the Act
+c. the duty to provide information and access to premises and equipment under § 14
+d. the imposition and assessment of coercive fines and administrative fines
+e. that a person who intentionally or negligently contravenes regulations issued pursuant to letter a may have an administrative fine imposed on them
+f. the implementation of obligations that follow from the EEA Agreement and other international agreements, and that support the rules or purpose of the Act
+g. the processing of personal data, among other things on the purpose of the processing, controllership, which personal data may be processed, further processing, disclosure and erasure
+h. a national point of contact for the security of network and information systems.
+@@ 23 § 19
+# Security certification of information and communications technology
+The King may issue regulations on security certification of ICT products, ICT services and ICT processes in order to implement obligations under the EEA Agreement. This also covers
+a. designation of a certification authority
+b. supervision of certification bodies that offer security certification of ICT products, ICT services and ICT processes
+c. orders to rectify, coercive fines and administrative fines for contravention of requirements for security certification.
+@@ 24 § 20
+# Commencement
+The Act enters into force from the time the King decides. The individual provisions may be brought into force at different times.
+@@ 25 § 1
+# Scope
+The Act applies to marketing, directed at retail investors, of packaged and insurance-based investment products as specified in the PRIIPs Regulation, and applies in addition to requirements in other rules on the marketing and sale of such products. The Ministry may in regulations lay down that the Act shall apply in whole or in part also to other investment products with characteristics corresponding to those of packaged or insurance-based investment products.
+The Act applies to activity in Norway and to the activity of Norwegian undertakings outside Norway. The King may in regulations lay down rules on the extent to which the Act shall be made applicable to Norway's economic zone and to Svalbard, Jan Mayen and the dependencies. The Financial Supervisory Authority may in regulations make exceptions from the Act for the activity of Norwegian undertakings outside Norway and the activity of foreign undertakings in Norway.
+@@ 26 § 2
+# Implementation of the PRIIPs Regulation
+The EEA Agreement Annex IX no. 31bg Regulation (EU) No 1286/2014 on key information documents for packaged retail and insurance-based investment products (the PRIIPs Regulation), as amended by Regulation (EU) 2016/2340, Regulation (EU) 2019/1156 and Regulation (EU) 2021/2259, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+The Ministry may in regulations lay down further rules to supplement the Act, including on the preparation of key information, on the duty to make key information available and on complaint and dispute resolution schemes.
+The Ministry may in regulations make amendments to, including lay down exceptions from, the provisions implemented in the first paragraph in order to implement Norway's obligations under the EEA Agreement.
+@@ 27 § 3
+# Definitions
+In this Act, the following terms mean:
+a. retail investor: a natural or legal person who shall be regarded as a customer under the Financial Contracts Act, the Insurance Contracts Act, the Financial Institutions Act, the Securities Trading Act, the Securities Funds Act, the AIF Act, the Insurance Distribution Act or other relevant rules, and who may not be regarded as, or shall not be treated as, a professional client under the rules in the Securities Trading Act § 10-7.
+b. durable medium: an instrument as specified in the Securities Funds Act § 1-2 first paragraph no. 10.
+@@ 28 § 4
+# Language
+Key information documents distributed in Norway shall be in Norwegian. The Ministry may make exceptions from the requirement in the first sentence by regulations.
+@@ 29 § 5
+# Supervision
+The Financial Supervisory Authority supervises compliance with the provisions laid down in or pursuant to this Act. The Financial Supervision Act applies.
+@@ 30 § 6
+# Administrative measures
+The Financial Supervisory Authority may suspend or prohibit the marketing of an investment product if the provisions specified in § 7 first paragraph have been contravened.
+The Financial Supervisory Authority may also prohibit key information from being made available to retail investors if the document is not in accordance with the provisions in the PRIIPs Regulation Article 6, 7, 8 or 10, cf. § 2 first paragraph, and order the publication of a new version of the key information document.
+The Financial Supervisory Authority may order the manufacturer, adviser or seller of an investment product to inform retail investors of an order or sanction imposed by the Financial Supervisory Authority, and of how the investor may lodge a complaint against the undertaking, including to which complaints board any claim against the undertaking may be directed.
+@@ 31 § 7
+# Administrative fine
+The Financial Supervisory Authority may impose an administrative fine on natural or legal persons if the person concerned, or someone who has acted on behalf of the legal person concerned, has intentionally or negligently contravened the PRIIPs Regulation Article 5 no. 1, Article 6, Article 7, Article 8 nos. 1 to 3, Article 9, Article 10 no. 1, Article 13 nos. 1, 3 and 4, Article 14 or Article 19. An administrative fine may also be imposed on a person who does not comply with an order from the Financial Supervisory Authority. In regulations issued pursuant to the Act, it may be laid down that a person who intentionally or negligently contravenes the regulations may have an administrative fine imposed on them.
+Complicity in contravention of the provisions mentioned in the first paragraph may be sanctioned in the same way.
+The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The limitation period is interrupted when the Financial Supervisory Authority gives advance notice of or makes a decision on an administrative fine.
+The Ministry lays down the upper limits for administrative fines for natural and legal persons in regulations. The Ministry may in regulations lay down rules supplementing the provisions in this section, including rules on a qualified requirement of fault as a condition for imposing an administrative fine, further rules on limitation and rules on interest on late payment of an administrative fine.
+@@ 32 § 8
+# Penalties
+A person who intentionally or negligently contravenes provisions as specified in § 7 first paragraph is punishable by fines or imprisonment for up to one year.
+@@ 33 § 9
+# Duty of confidentiality
+Any person who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons concerning the identity of persons who have given notifications, tip-offs or similar information about contraventions of the Act and associated regulations, and concerning other information that may make the identity known, unless use of the information is necessary as part of further investigations of the contravention or subsequent legal proceedings in the case. The duty of confidentiality under the first sentence also applies to the identity of the natural person whom the information concerns. The duty of confidentiality also applies towards the parties to the case and their representatives.
+Any person who performs work or services for the Financial Supervisory Authority or the Ministry has a duty of confidentiality towards unauthorised persons concerning information that deals with sanctions and other measures relating to contravention of rules in this Act, or regulations pursuant to the Act, if publication of the information may create serious disturbance in the financial markets or cause the parties concerned disproportionately great harm. The Public Administration Act § 13, §§ 13 b to 13 e and § 13 g do not apply to information as mentioned in the first sentence.
+The Ministry may in regulations lay down rules that supplement the rules in the first and second paragraphs.
+@@ 34 § 10
+# Commencement and transitional provisions
+The Act applies from the time the King decides. The King may bring the individual provisions into force at different times. The Ministry may issue transitional provisions.
+@@ 35 § 11
+# Amendments to other Acts
+From the time the King decides, the following amendments are made to other Acts: – – –
+@@ 36 § 1
+# Purpose
+The purpose of this Act is to regulate transitional matters in connection with the conversion of Opplysningsvesenets fond to a limited liability company and the division of the fund's assets with the Church of Norway.
+@@ 37 § 2
+# Conversion of Opplysningsvesenets fond
+Opplysningsvesenets fond is converted to a limited liability company by the fund's assets, rights and obligations being transferred in their entirety to a limited liability company in return for the state subscribing for all the shares in the company. The Limited Liability Companies Act applies unless otherwise provided by this Act.
+The conversion enters into force from the time the King decides.
+@@ 38 § 3
+# Transfer of assets, rights and obligations in the conversion
+Concessions and other public rights and permits that apply to Opplysningsvesenets fond are transferred to the limited liability company at the time of conversion. The same applies on later transfer of assets, rights and obligations to wholly owned subsidiaries of the limited liability company.
+Creditors and other holders of rights may not oppose the transfer under § 2 or assert that it constitutes a ground for the lapse of the legal relationship.
+Properties and rights transferred under § 2 are exempt from the duty to obtain a concession under the Concession Act §§ 2 and 3. The same applies on later transfer of assets and rights to wholly owned subsidiaries of the limited liability company.
+The conversion does not trigger a duty to obtain a concession under the Waterfall Rights Act.
+@@ 39 § 4
+# Transfer of properties with special title circumstances
+At the time of conversion, the limited liability company takes over the right of ownership to real property with special title circumstances that is managed by Opplysningsvesenets fond at the time of conversion.
+The Act on Compensation for Expropriation of Real Property applies to real property that is transferred under the first paragraph and of which Opplysningsvesenets fond was not the sole owner at the time of conversion. Judicial appraisal to determine compensation under the first sentence is held in accordance with the rules in the Act on Judicial Appraisal and Expropriation Cases and may be initiated by the person who states that they are the previous holder of the right. If the court establishes that, for a party, an expropriation has taken place under the first paragraph, that party is entitled to compensation from the state for necessary expenses in connection with the case.
+@@ 40 § 5
+# Re-registrations
+Re-registration of assets, rights and encumbrances in the land register and other public registers in connection with the conversion and on subsequent transfer to wholly owned subsidiaries takes place by change of name.
+@@ 41 § 6
+# Commencement
+The Act enters into force immediately, with the exception of § 7 no. 1, which applies from the time the King decides.
+@@ 42 § 7
+# Amendment to other Acts
+From the time that follows from § 6, the following amendments are made to other Acts:
+1. Act of 18 June 2021 no. 98 on Opplysningsvesenets fond is repealed.
+2. In Act of 24 April 2020 no. 31 on religious and life stance communities, § 14 new eighth paragraph shall read: – – –
+@@ 43 § 1
+# Purpose
+The purpose of the establishment of the State Fund in Tromsø is to contribute to building asset management communities in Northern Norway.
+@@ 44 § 2
+# Objective of the fund investments
+The objective of the investments of the assets in the State Fund in Tromsø shall be to achieve the highest possible return at an acceptable risk. The Fund shall be managed responsibly.
+@@ 45 § 3
+# Ownership, etc.
+The assets in the State Fund in Tromsø are owned by the state. The State Fund in Tromsø may not itself have rights or obligations in relation to private parties or public authorities, and may not sue or be sued.
+@@ 46 § 4
+# Responsibility for the management and the fund capital
+The State Fund in Tromsø is managed by the Ministry.
+The capital of the State Fund in Tromsø is determined by decision of the Storting.
+The State Fund in Tromsø is placed as a capital deposit in Folketrygdfondet. The countervalue is managed in accordance with further provisions laid down by the Ministry, cf. § 8.
+@@ 47 § 5
+# Income of the State Fund in Tromsø
+The income of the State Fund in Tromsø is the return on the assets under management less the management costs.
+@@ 48 § 6
+# Withdrawal of assets from the State Fund in Tromsø
+The assets in the State Fund in Tromsø may only be used for a transfer of an amount to the central government budget by decision of the Storting.
+@@ 49 § 7
+# Evaluation of the management
+The Ministry shall regularly evaluate the management of the State Fund in Tromsø and report on this to the Storting.
+@@ 50 § 8
+# Supplementary provisions
+The Ministry may issue supplementary provisions for the implementation of the Act.
+@@ 51 § 9
+# Commencement and transitional provisions
+The Act applies from the time the King decides. The Ministry may issue transitional provisions.
+@@ 52 § 1
+# The Regulation on digital operational resilience for the financial sector
+(1) The EEA Agreement Annex IX no. 31q (Regulation (EU) 2022/2554) on digital operational resilience for the financial sector applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) When this Act refers to the DORA Regulation, this means the Regulation as implemented and amended at any given time under the first or fourth paragraph.
+(3) The Ministry may lay down regulations supplementing the provisions in the first paragraph.
+(4) The Ministry may in regulations make amendments to, including lay down exceptions from, the provisions in the first paragraph in order to implement Norway's obligations under the EEA Agreement.
+@@ 53 § 2
+# Application of the Regulation to other undertakings
+(1) The Ministry may in regulations lay down that the provisions in § 1 shall apply in whole or in part to:
+a. undertakings mentioned in the DORA Regulation Article 2 no. 3,
+b. financing undertakings,
+c. loan intermediation undertakings,
+d. debt collection undertakings,
+e. estate agency undertakings,
+f. parent companies in financial groups,
+g. the Norwegian Natural Perils Pool.
+(2) The Ministry may in regulations lay down simplified requirements for undertakings mentioned in the first paragraph in accordance with relevant provisions in the DORA Regulation.
+@@ 54 § 3
+# Supervision, etc.
+(1) The Financial Supervisory Authority is the national supervisory authority under the DORA Regulation and supervises compliance with provisions laid down in or pursuant to this Act.
+(2) The Ministry may in regulations lay down supplementary requirements for reporting, a register of ICT service agreements and other information that undertakings covered by §§ 1 or 2 shall give the Financial Supervisory Authority about concluded and planned agreements on the use of services from ICT providers.
+(3) The Ministry may in regulations lay down provisions on the reporting of incidents and the sharing of information to recipients of notifications other than the Financial Supervisory Authority.
+(4) The Ministry may in regulations lay down provisions on threat-led penetration testing (TLPT), including on the allocation of tasks and responsibility between Norwegian government bodies in accordance with the DORA Regulation Article 26. The Ministry may in regulations also lay down provisions on the allocation of the expenses of government bodies relating to TLPT between undertakings that are ordered to carry out such testing, including provisions on the collection and payment of such contributions to cover costs. Contributions imposed are a basis for enforcement by execution lien.
+@@ 55 § 4
+# Administrative fine
+(1) The Financial Supervisory Authority may impose on natural persons or undertakings an administrative fine of up to NOK 50 million for contravention of the following provisions in the DORA Regulation:
+a. Article 5 on governance and organisation,
+b. Article 6 on the ICT risk management framework,
+c. Article 8 on identification of ICT-related functions and dependencies,
+d. Article 9 no. 4 on policies for security, etc. as part of the ICT risk management framework, cf. Article 6,
+e. Article 11 on response and recovery,
+f. Article 12 on policies and procedures for backup and recovery,
+g. Article 14 on crisis communication plans,
+h. Article 16 nos. 1 and 2 on the simplified ICT risk management framework,
+i. Article 17 on the process for handling ICT-related incidents,
+j. Article 19 nos. 1, 3 and 4 on reporting of major ICT-related incidents,
+k. Article 24 on general requirements for the performance of digital operational resilience testing,
+l. Article 25 no. 2 on vulnerability assessments before the use of new systems in central securities depositories and central counterparties,
+m. Article 28 on general principles for sound management of ICT third-party risk,
+n. Article 42 no. 3 second subparagraph on taking into account risks identified at ICT providers.
+The first sentence applies correspondingly to contravention of regulations that implement regulatory technical standards laid down under the DORA Regulation Article 15 and Article 16 no. 3.
+(2) Complicity in contravention as mentioned in the first paragraph may be sanctioned in the same way.
+(3) An administrative fine may be imposed on natural persons for intentional or negligent contraventions. An administrative fine may be imposed on undertakings when the undertaking or someone who has acted on behalf of the undertaking has intentionally or negligently committed a contravention as mentioned in the first or second paragraph.
+(4) The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The limitation period is interrupted when the Financial Supervisory Authority gives advance notice of or makes a decision on an administrative fine.
+(5) The Ministry may in regulations lay down provisions to supplement and delimit this section, and on interest on late payment of the administrative fine. The Ministry may in regulations lay down that a person who intentionally or negligently contravenes provisions in regulations issued pursuant to the Act may have an administrative fine imposed on them.
+@@ 56 § 5
+# Commencement and transitional provisions
+(1) The Act applies from the time the King decides. The King may bring the individual provisions into force at different times.
+(2) The Ministry may lay down transitional provisions.
+@@ 57 § 6
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts:
+1. In Act of 29 June 2007 no. 75 on securities trading, the following amendments are made:
+– – –
+§ 17-1 first paragraph shall read:
+(1) The EEA Agreement Annex IX no. 31bc (Regulation (EU) No 648/2012) on OTC derivatives, central counterparties and trade repositories (EMIR), as amended by Directive (EU) 2015/849 and Regulation (EU) 2022/2554, cf. the Act on digital operational resilience for the financial sector § 1, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+– – –
+@@ 58 heading
+Chapter 1 Purpose and scope
+@@ 59 heading
+Chapter 2 Approval and state grants
+@@ 60 heading
+Chapter 3 Organisation, management and staff
+@@ 61 heading
+Chapter 4 Courses, the living and learning environment, admission, school rules and sanctions for breach of the school rules, etc.
+@@ 62 heading
+Chapter 5 Miscellaneous provisions
+@@ 63 § 1
+# Purpose
+The purpose of the Act is to contribute to enabling folk high schools to be established and run in Norway.
+The folk high school shall promote general education, popular enlightenment, active citizenship and human dignity. The folk high school shall contribute to diversity and be open to all. The individual folk high school is responsible for determining its own foundation of values within this framework.
+@@ 64 § 2
+# Application of the Act to Svalbard
+The Act also applies to Svalbard.
+@@ 65 § 3
+# Approval of folk high schools
+The Ministry may approve a school for grants.
+The host municipality and the host county must support an application for approval of a school before the Ministry may make a decision on approval. The first sentence does not apply to an application for approval of a municipal or county school.
+If operation under the Act is discontinued, the approval lapses.
+The Ministry may issue regulations on time limits in connection with applications for approval.
+@@ 66 § 4
+# Grant model
+The grant model shall consist of a basic grant, a grant per pupil and a grant for the payment of interest.
+The Ministry shall issue regulations on public grants to approved folk high schools. The grant is adjusted annually in step with the development in costs.
+@@ 67 § 5
+# Requirements for the use of public grants and pupil payments
+All public grants and pupil payments shall benefit the pupils. This means, among other things, that the school may not
+a. distribute dividends or in any other way transfer profits to the owners or their related parties, either while the school is in operation or if operation is discontinued
+b. incur costs in the form of rental expenses for property or premises belonging to the school's owners or their related parties, or in any other way incur costs that may mean that not all public grants or pupil payments benefit the pupils.
+On cessation of the operation of the school, the Ministry may require the return of remaining funds that derive from the public grant.
+@@ 68 § 6
+# Number of pupils
+The school shall have at least 35 pupils annually on average over four years.
+@@ 69 § 7
+# Organisation of the folk high school
+Folk high school (folkehøgskole) shall be included in the name of the school, and only schools approved under § 3 may use the name folk high school.
+Schools shall be registered with their own organisation number in the Central Coordinating Register for Legal Entities.
+Schools approved under § 3 shall be limited liability companies under the Limited Liability Companies Act or foundations under the Foundations Act.
+The second and third paragraphs do not apply to municipal and county schools.
+@@ 70 § 8
+# The board
+The folk high school shall have a board, which is the highest responsible body. The owner of the school determines the composition of the board.
+Pupils and employees shall be ensured representation on the board and shall themselves elect their representatives. The representatives shall have the right to speak, make proposals and vote at board meetings.
+A minority of the board may appeal against decisions of the board. In cases concerning the school's foundation of values, the owner of the school is the appeals body, and in administrative cases the Ministry is the appeals body. The rules in the Public Administration Act chapters IV, V and VI apply to the processing of appeals.
+@@ 71 § 9
+# Responsibility of the board
+The board is responsible for the school being run in accordance with Acts and regulations.
+The board shall
+a. ensure that the pupils receive the courses that are presupposed as a basis for the approval
+b. ensure that conditions for public grants are met
+c. lay down admission rules and school rules
+d. establish a body for processing cases concerning breach of the school rules
+e. establish and ensure the implementation of systematic control measures to ensure that requirements laid down in or pursuant to this Act are met (internal control)
+f. ensure that there is a system for quality assurance and quality development and that this system is adequate and adapted to the distinctive character and activities of the school
+g. appoint the principal and ensure that the school's employees have the right competence
+h. ensure that the school has a pupils' council, and beyond this determine which councils and bodies are necessary to ensure democratic rights and proper operation
+i. be open about its work
+j. before the start of the school year, make a decision that it is justifiable to start a new school year, and make the decision publicly available
+k. determine the size of the pupil payment.
+The second paragraph letter e does not apply to municipal and county schools.
+@@ 72 § 10
+# Principal
+The school shall have a principal who is the pedagogically and administratively responsible leader.
+@@ 73 § 11
+# Ombud for pupils
+The pupils shall have access to a national ombud for pupils.
+The ombud for pupils shall give pupils advice and guidance in cases relating to their situation as pupils. The ombud for pupils may not be instructed in the performance of their work.
+The Ministry appoints the ombud for pupils for a fixed term of four to six years. No one may be appointed for a fixed term under this provision for a continuous period of more than twelve years.
+The rules of the Public Administration Act on the duty of confidentiality apply to the ombud for pupils, cf. the Public Administration Act §§ 13 to 13 e and 13 g.
+@@ 74 § 12
+# Police certificate and prohibition of appointment
+A person who is to be appointed permanently or temporarily at a folk high school shall present a police certificate as mentioned in the Police Databases Act § 39 first paragraph. Persons who have been convicted of sexual abuse of minors shall not be appointed permanently or temporarily at such schools. In other cases, the consequences of entries on the police certificate must be assessed specifically.
+@@ 75 § 13
+# Quality assurance and reporting
+The folk high school shall prepare a procedure for self-evaluation and quality development. The school shall prepare an annual self-evaluation report, which shall be publicly available. Employees and pupils shall participate in the work on quality assurance.
+The school shall prepare an annual report, which shall be publicly available. The first sentence does not apply to municipal or county schools. The Ministry may issue regulations on the annual report, among other things on requirements for the content of the report and how it shall be designed.
+@@ 76 § 14
+# Courses
+The folk high school shall be free of examinations. Schools may nevertheless make arrangements for pupils to take upper secondary education in subjects as part of the course programme.
+The school shall have a boarding facility as an integral part of the learning programme. The Ministry may issue regulations on how large a proportion of the pupils shall live at the boarding facility.
+The school shall have courses that last a minimum of 16.5 weeks. The school shall prepare a course plan for each course, which shall contain a description of the course in relation to the purpose of folk high schools, cf. § 1 second paragraph. The course plan shall be publicly available. The Ministry may issue regulations on course arrangements.
+Study trips with overnight stays that are carried out as part of a course shall be placed in a pedagogical context. Preparatory and follow-up work for a study trip shall be carried out at the school. The Ministry may issue regulations on the length of study trips.
+The school shall prepare documentation of the pupils' learning programme and participation. The documentation shall be designed so that it provides a basis for an assessment of non-formal and informal learning in relation to the education system and working life. The Ministry may issue regulations on documentation.
+@@ 77 § 15
+# Living and learning environment
+The folk high school shall ensure that the living and learning environment is satisfactory on the basis of an overall assessment of the pupils' health, safety and welfare. The school shall cooperate with the pupils' council on the living and learning environment.
+The Labour Inspection Authority supervises compliance with the requirements in the first paragraph. The Working Environment Act chapter 18 on supervision applies correspondingly as far as appropriate.
+The Ministry may issue regulations on the living and learning environment.
+@@ 78 § 16
+# Admission of pupils
+The folk high school shall lay down admission rules that show the prioritisation of applicants if there are more applicants than capacity at the school. The admission rules shall be publicly available. The admission rules shall provide rules for the prioritisation of applicants on the basis of objective considerations.
+The school decides in accordance with the admission rules which applicants are offered a school place.
+The Ministry may issue regulations with further rules on admission, among other things on the application deadline and the date of offers.
+Decisions on admission are individual decisions, and the rules in the Public Administration Act apply.
+@@ 79 § 17
+# School rules
+The folk high school shall lay down school rules with the rights and duties of the pupils. The school rules shall regulate order and conduct, which measures may be used against pupils who break the rules, and how such cases shall be processed.
+The school rules shall be publicly available.
+@@ 80 § 18
+# Prohibition of the use of garments that wholly or partly cover the face
+Pupils shall not use garments that wholly or partly cover the face during teaching and on trips under the auspices of the school, unless the use of such garments is justified by climatic, pedagogical, health-related or safety-related circumstances.
+The board determines which sanctions shall apply for breach of the first paragraph. The sanctions shall be made known to the pupils in advance. The sanctions may not involve physical punishment or other degrading treatment.
+Those who teach at the school shall not use garments that wholly or partly cover the face when they are teaching the pupils, unless the use of such garments is justified by climatic, pedagogical, health-related or safety-related circumstances. If anyone uses garments in contravention of the prohibition, the board shall order the person to remove the garment. Repeated breaches of the prohibition may be grounds for dismissal.
+@@ 81 § 19
+# Suspension and expulsion
+The board may lay down in the school rules that pupils who seriously or repeatedly break the rules may be suspended from teaching or from the school's premises.
+The board may lay down in the school rules that pupils who break the rules in a particularly serious manner may be expelled for the remainder of the course.
+Before a decision on suspension or expulsion is made, other measures shall have been considered. Decisions under the first and second paragraphs are made by the body for processing cases concerning breach of the school rules, and the principal shall take part in the processing.
+Decisions on suspension and expulsion are individual decisions, and the rules in the Public Administration Act apply. The board of the school is the appeals body.
+@@ 82 § 20
+# Pilot projects
+On application from a folk high school, the Ministry may approve a time-limited exception from the Act or regulations issued pursuant to the Act if this is necessary to carry out a pedagogical or organisational pilot project. The Ministry may also on its own initiative decide on pilot projects at one or more schools.
+The pilot projects shall be ethically sound and have a good professional basis. The pilot projects shall be evaluated and reported on. The pilot projects shall not weaken the pupils' fundamental rights under the Act.
+@@ 83 § 21
+# Supervision
+The Ministry supervises schools approved under this Act and shall in that connection have access to school facilities and documentation. When the school's owners and their related parties trade with the school, the Ministry shall, in conducting supervision, have access to documentation from the owner of the school or related parties of the owner when this is necessary in order to supervise whether the school meets the requirements in the Act. The Ministry's right to documentation applies notwithstanding any duty of confidentiality.
+The Ministry may issue regulations on control of public grants, accounts and auditing.
+@@ 84 § 22
+# Possible forms of sanction
+If circumstances are discovered that are in contravention of the Act, regulations issued pursuant to the Act or conditions in the decision on approval, the Ministry may issue an order to rectify the circumstances.
+The Ministry may withhold the grant or withdraw the approval if the conditions in the Act, regulations issued pursuant to the Act or the decision on approval are not met.
+The Ministry may require repayment of grants paid in excess and grants that have been used in contravention of the Act, regulations issued pursuant to the Act or conditions in the decision on approval.
+The first to third paragraphs also apply if circumstances are discovered that are in contravention of other Acts and regulations and the circumstance weakens confidence in the school.
+In the application of the rules in the first to third paragraphs, weight shall be given to the values that follow from § 1.
+@@ 85 § 23
+# Qualification requirements for teaching staff
+The Ministry may issue regulations on qualification requirements for teaching staff.
+@@ 86 § 24
+# Commencement, repeal and transitional provisions
+The Act applies from the time the King decides. From the time the Act enters into force, Act of 6 December 2002 no. 72 on folk high schools (folkehøyskoleloven) is repealed. The King may bring the individual provisions into force at different times.
+Exemptions granted pursuant to Act of 8 June 1984 no. 64 on folk high schools § 3 third paragraph continue to apply.

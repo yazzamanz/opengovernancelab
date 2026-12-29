@@ -1,0 +1,316 @@
+@@ 0 § 51
+# Processing of an appeal
+Other parties to the case shall be notified of the appeal as soon as possible and given a reasonable time limit for making a statement.
+If the conditions for considering the appeal are met, the Norwegian Industrial Property Office may set aside or alter the decision if it finds it clear that the appeal will succeed. If no such decision is made, the case shall be submitted to the Board of Appeal. If the Norwegian Industrial Property Office gives a statement to the Board of Appeal, a copy shall be sent to the parties.
+If the conditions for considering the appeal are not met, the appellant shall be given a reasonable time limit for making a statement and, if possible, remedying the defects. If the defects are not remedied before the time limit expires, the appeal shall be dismissed without consideration of its merits unless the Board of Appeal finds that a new time limit for remedying them ought to be given.
+If the appeal is taken up for consideration, the Board of Appeal shall make the investigations that the appeal gives reason for. It may take into account matters that are not touched on in the appeal. If the appeal has been withdrawn, the Board of Appeal may continue its consideration of the case if there are special reasons for doing so. In the case of an appeal against a decision on an opposition or a request for administrative review, the Board of Appeal may nevertheless only take into account matters that are touched on in the opposition or the request. In the case of administrative review, consideration of the appeal may not continue if the appeal has been withdrawn.
+Any person may demand access to the documents in appeal cases. The provisions of § 25 second and third paragraphs apply correspondingly.
+@@ 1 § 52
+# Judicial review of decisions of the Norwegian Board of Appeal for Industrial Property Rights
+A decision of the Norwegian Industrial Property Office may only be brought before the courts if the right of appeal under § 49 has been used and the Norwegian Board of Appeal for Industrial Property Rights (the Board of Appeal) has decided the appeal. The first sentence does not affect the right to bring legal proceedings concerning invalidity or cancellation under §§ 35 to 37 or concerning the right to the trade mark.
+The decision of the Board of Appeal in an appeal case may be brought before the courts by the party against whom the decision has gone, unless otherwise provided by the third paragraph. Legal proceedings must be brought within two months of the day on which notification of the decision was sent to the party concerned. Information on the time limit for bringing legal proceedings shall be included in the notification of the decision. Legal proceedings are brought against the State represented by the Board of Appeal.
+The decision of the Board of Appeal in a case concerning the transfer of an application or registration may not be brought before the courts. The same applies to a decision in which the Board of Appeal dismisses without consideration of its merits or rejects an opposition, dismisses without consideration of its merits or refuses a request for administrative review under § 40, or upholds a decision made by the Norwegian Industrial Property Office on such dismissal, rejection or refusal.
+@@ 2 § 53
+# Assignment
+A trade mark right or a right to an application for trade mark registration may be assigned in whole or in part, with or without connection to the enterprise to which the trade mark is linked.
+When an enterprise is transferred, the right to trade marks linked to the enterprise passes to the acquirer unless otherwise agreed or clearly apparent from the circumstances.
+@@ 3 § 54
+# Licence
+A proprietor of a trade mark or a holder of an application for trade mark registration may give another person the right to use the trade mark in the course of trade (licence). The licensee may not assign the right further unless otherwise agreed. The licence may be exclusive or non-exclusive, and may apply to all or only some of the goods or services for which the mark is protected, and to the whole or parts of the Realm.
+The proprietor of the trade mark may invoke the provisions of chapter 8 against a licensee who contravenes the provisions of the licence agreement on the duration of the licence, the form in which the mark may be used, the goods or services for which it may be used, the geographical area in which the mark may be used, or the quality of the goods or services for which the mark may be used.
+@@ 4 § 55
+# Prohibition of execution liens, etc. on a trade mark established by use
+A trade mark right that is protected solely by having become established by use, cf. § 3 third paragraph, may not be the subject of an execution lien or other separate enforcement proceedings by the creditors.
+@@ 5 § 56
+# Entry of assignments and licences in the Trade Mark Register, etc.
+Legal proceedings concerning a registered trade mark may always be brought against the person who is entered as proprietor in the Trade Mark Register, and notifications that the Norwegian Industrial Property Office shall give to the proprietor may always be sent to that person.
+If the right to a trade mark that is registered or for which registration has been applied for has been assigned to another person, this shall be entered in the Trade Mark Register and published if one of the parties so requests. § 78 applies correspondingly.
+A licence for a trade mark that is registered or for which registration has been applied for shall be entered in the Trade Mark Register and published if one of the parties so requests. The same applies if a registered licence has been assigned or has ceased.
+@@ 6 § 56a
+# Entry of charges and execution liens in the Trade Mark Register
+A charge on a trade mark as mentioned in § 4-11 of the Mortgages and Pledges Act shall, on the request of the chargee or of the holder of the application or right to which the charge relates, be noted in the Trade Mark Register. The same applies to the assignment and sub-charging of such a charge. Documentation of the creation of the charge or of the assignment shall accompany a request for a note. The Norwegian Industrial Property Office shall proceed on the basis that the person entered as holder of an application or right in the Trade Mark Register has the right to consent to the creation of the charge, unless there are clear indications that another person is the holder. The same applies to a person who has assigned or sub-charged a charge. When the charge has ceased, a note shall be made of this.
+The noting in the Trade Mark Register of execution liens and arrests in registered trade marks and trade mark applications is governed by § 7-19 ninth paragraph of the Enforcement Act, cf. § 33-7 second paragraph of the Dispute Act.
+The parties may appeal to the Board of Appeal against the refusal of the Norwegian Industrial Property Office to make a note under this section. The appeal must have been received by the Norwegian Industrial Property Office within two months of the day on which notification of the refusal was sent to the party concerned. The prescribed fee shall be paid; otherwise the appeal is not taken up for consideration. If the conditions for considering the appeal are met, the Norwegian Industrial Property Office may alter the decision if it finds that the appeal is well founded. If no such decision is made, the case shall be sent to the Board of Appeal. The chair of the Board of Appeal may always decide appeals under this paragraph alone.
+@@ 7 § 56b
+# Conflict between acquisitions of rights, etc.
+In the event of a conflict between acquisitions of rights consisting of the voluntary assignment of a registered trade mark, including a trade mark application, the grant of an agreed licence, the assignment of an agreed licence, the charging of a trade mark as mentioned in § 4-11 of the Mortgages and Pledges Act, including the assignment and sub-charging of such a charge, and execution liens and arrests, acquisitions of rights for which a request for a note in the Trade Mark Register has been received by the Norwegian Industrial Property Office take priority over acquisitions of rights that have not been received on the same day or earlier.
+Acquisitions of rights received for noting on the same day rank equally. Execution liens and arrests nevertheless take priority over other acquisitions of rights. If several execution lien proceedings and arrest proceedings have been received for noting on the same day, the oldest takes priority.
+An earlier right takes priority over a later one irrespective of the first and second paragraphs if the later right is based on a voluntary acquisition of rights and the acquirer knew or ought to have known of the earlier right when the request for a note was received by the Norwegian Industrial Property Office.
+The provisions of §§ 23 to 26 and §§ 30 to 32 a of the Land Registration Act apply correspondingly as far as appropriate.
+In the event of a conflict between acquisitions of rights as mentioned in the first paragraph and a charge on operating equipment under §§ 3-4 or 5-4 of the Mortgages and Pledges Act that covers a right to a trade mark application, a registered trade mark or a licence relating to such rights, acquisitions of rights that have been received for noting by the Norwegian Industrial Property Office take priority over a charge on operating equipment that has not been received for noting by the Register of Mortgaged Movable Property on the same day or earlier. The second paragraph applies correspondingly. An earlier charge on operating equipment that has not been received for noting in the Register of Mortgaged Movable Property nevertheless takes priority over a later acquisition of rights as mentioned in the first paragraph if the later right is based on a voluntary acquisition of rights and the acquirer knew or ought to have known of the charge on operating equipment when the request for a note was received by the Norwegian Industrial Property Office.
+@@ 8 § 57
+# Prohibition of infringement
+A person who has infringed another person's right under this Act, or been an accessory to doing so, may by judgment be prohibited from repeating the act. A person who has taken substantial preparatory steps with a view to carrying out an act that will constitute an infringement, or has otherwise acted in such a way that there is particular reason to fear that the person will commit an infringement, may by judgment be prohibited from carrying out the act.
+A prohibition may nevertheless not be imposed if the conditions under § 37 for cancelling the registration of the claimant's trade mark were met when the infringement action was brought. If, when the infringement action was brought, more than five years had passed since the final decision on registration of the mark, and the defendant so demands, the claimant shall prove that during the five-year period preceding the action the trade mark has been in genuine use as specified in § 37 for the goods or services for which it is registered and to which the action relates, or that there are reasonable grounds for the lack of use.
+@@ 9 § 58
+# Remuneration and compensation for trade mark infringement
+For an intentional or negligent trade mark infringement, the infringer shall pay to the right holder:
+a. remuneration corresponding to a reasonable licence fee for the exploitation, and compensation for damage resulting from the infringement that would not have arisen in the case of licensing,
+b. compensation for damage resulting from the infringement, or
+c. remuneration corresponding to the gain obtained by the infringement.
+Remuneration and compensation are determined on whichever of the bases in letters a to c is most favourable to the right holder.
+If the infringer has acted with intent or gross negligence, the infringer shall, if the right holder so demands, instead of remuneration and compensation determined under the first paragraph, pay remuneration corresponding to double a reasonable licence fee for the exploitation.
+The first and second paragraphs apply correspondingly to accessories.
+For an infringement committed in good faith, the infringer shall, to the extent that this does not appear unreasonable, pay remuneration corresponding to a reasonable licence fee for the exploitation or to the gain obtained by the infringement.
+Liability under the first to third paragraphs may be reduced under § 5-2 of the Act of 13 June 1969 no. 26 on compensation in tort.
+The proprietor of a collective mark or a guarantee or certification mark may claim compensation also for damage caused to others who have the right to use the mark.
+@@ 10 § 59
+# Measures to prevent infringement
+In order to prevent infringement, the court may, to the extent it finds reasonable, order preventive measures in respect of products that constitute an infringement of a trade mark right and in respect of materials and implements that have mainly been used, or are mainly intended to be used, to produce such products. Such an order may, among other things, require that products and materials and implements shall:
+a. be recalled from the channels of commerce,
+b. be definitively removed from the channels of commerce,
+c. be destroyed, or
+d. be surrendered to the right holder.
+The decision on whether measures shall be ordered and the choice between possible measures shall be made on the basis of an assessment of proportionality. Account shall be taken of, among other things, the seriousness of the infringement, the effects of the measures and the interests of third parties.
+The first paragraph applies correspondingly in cases as mentioned in § 57 second sentence.
+Measures under this section shall not be conditional on the right holder providing compensation to the person against whom the measure is directed, and do not affect the right holder's right to remuneration or compensation under § 58. Measures shall be carried out at the defendant's expense unless special reasons weigh against this.
+@@ 11 § 59a
+# Communication of information on a judgment in an infringement case
+In a judgment in an infringement case, the court may decide that information on the judgment shall be communicated in an appropriate manner at the infringer's expense. This applies correspondingly to being an accessory to infringement and in cases as mentioned in § 57 second sentence.
+@@ 12 § 60
+# Grounds for finding for the defendant in civil cases
+In civil cases concerning infringement of a registered trade mark, reliance may only be placed on the registration being invalid, being liable to cancellation under the provisions of §§ 35 to 37 or being open to a demand for transfer if judgment has first been given for invalidity, cancellation or transfer, or if the Norwegian Industrial Property Office has made a final decision on this.
+@@ 13 § 61
+# Penalties
+A person who commits a trade mark infringement is punished with fines or imprisonment for up to one year.
+If there are especially aggravating circumstances, the penalty is fines or imprisonment for up to three years. In assessing whether there are especially aggravating circumstances, particular weight shall be given to the damage caused to the right holder, including damage to the right holder's commercial reputation, the gain obtained by the infringer, and the extent of the infringement otherwise.
+In the case of infringement of the right to a collective mark or a guarantee or certification mark, only the proprietor of the mark is regarded as the aggrieved party.
+@@ 14 § 61a
+# Exploitation before publication of the registration
+If a person, without the consent of the applicant, exploits a trade mark for which registration has been applied for in the period between the filing of the application and the publication of the registration, § 57, § 58 first to third and fifth and sixth paragraphs, and §§ 59 and 59 a apply correspondingly to the extent that the application leads to registration.
+The limitation period for claims under this section does not begin to run until the trade mark has been registered.
+@@ 15 § 62
+# Mandatory venue
+The following legal proceedings must be brought before Oslo District Court:
+a. proceedings for review of a decision made by the Board of Appeal as referred to in § 52
+b. proceedings concerning invalidity or cancellation of a trade mark registration under §§ 35 to 37
+c. civil proceedings concerning infringement of a registered trade mark.
+Oslo District Court is the venue for applicants and proprietors of trade marks who are not domiciled in Norway.
+@@ 16 § 63
+# Right to bring legal proceedings, etc.
+If a licence has been granted for the use of a trade mark, the licensee may only bring legal proceedings concerning trade mark infringement if the proprietor of the mark consents, unless otherwise agreed. The holder of an exclusive licence may nevertheless bring such proceedings if the proprietor of the mark, after having been given notice of the proceedings, does not itself bring infringement proceedings within a reasonable time.
+The licensee may join as a party in proceedings concerning trade mark infringement brought by the proprietor of the mark and put forward claims under § 58 for the part of the infringement that affects the licensee.
+The first and second paragraphs apply correspondingly to a person who has the right to use a collective mark. In the case of infringement of the right to a guarantee or certification mark, only the proprietor of the mark may bring legal proceedings.
+@@ 17 § 64
+# Notification of legal proceedings
+A person who brings legal proceedings concerning invalidity or cancellation of a trade mark registration under §§ 35 to 37 shall at the same time give notification of this to the Norwegian Industrial Property Office, and by registered letter to every licensee and chargee who is entered in the Trade Mark Register with an address. A licensee, chargee or user of a collective mark who brings legal proceedings concerning trade mark infringement shall give notification of this to the proprietor of the mark by registered letter.
+If the claimant does not document that the necessary notifications have been given, the court may set a time limit for giving the notifications. If the time limit is not met, the case shall be dismissed without consideration of its merits.
+@@ 18 § 65
+# Transmission of judgments
+The court shall send the Norwegian Industrial Property Office a transcript of judgments in civil cases concerning trade mark registrations or applications.
+@@ 19 § 66
+# Definitions
+An international trade mark registration is a registration of a trade mark made by the International Bureau of the World Intellectual Property Organization (WIPO) under the Protocol of 27 June 1989 relating to the Agreement of 14 April 1891 concerning the international registration of marks (the Madrid Protocol).
+The Norwegian Industrial Property Office is the trade mark authority in Norway in cases concerning international trade mark registration.
+@@ 20 § 67
+# Application for international trade mark registration
+A person who is a Norwegian national or is resident or carries on an enterprise in Norway and holds a trade mark registration or has filed an application for such registration in this Realm may apply for international registration of the trade mark by filing an application for this with the Norwegian Industrial Property Office.
+The application shall be in writing, be drawn up in English and state:
+a. the applicant's name and address
+b. the number and date of the Norwegian trade mark registration or registrations or application or applications on which the international registration is to be based
+c. a reproduction of the mark
+d. a list of the goods or services for which registration of the mark is sought
+e. a list of the countries or intergovernmental organisation for which the registration is desired to have effect.
+The application shall in addition meet the requirements laid down by the King in regulations. The prescribed fee shall be paid; otherwise the application is regarded as not received.
+@@ 21 § 68
+# Processing of the application by the Norwegian Industrial Property Office
+The Norwegian Industrial Property Office shall ensure that the conditions in § 67 are met, and that the information in the application is in accordance with the information given in the Norwegian trade mark registration or registrations or application or applications on which the international application is based.
+If the application meets the requirements mentioned in the first paragraph, the Norwegian Industrial Property Office shall transmit the application to the International Bureau.
+If the application does not meet the requirements mentioned in the first paragraph, the Norwegian Industrial Property Office shall notify the applicant of this and give information on the effects the defects may have. The applicant shall be given a reasonable time limit for making a statement and, if possible, remedying the defects. If the applicant has not made a statement or remedied the defects before the time limit expires, the application shall be dismissed without consideration of its merits.
+@@ 22 § 69
+# Request that the registration shall have effect in further countries, etc.
+A person who is a Norwegian national or is resident or carries on an enterprise in Norway and who holds an international registration based on a Norwegian registration or application, and who wishes the international registration to have effect in further countries or in intergovernmental organisations, may file an application for this with the International Bureau or with the Norwegian Industrial Property Office.
+An application filed with the Norwegian Industrial Property Office must be in writing, be drawn up in English and state:
+a. the applicant's name and address
+b. the number of the international registration
+c. the further country or countries or intergovernmental organisations for which the registration is desired to have effect
+d. whether the application relates to all or only certain specified goods or services covered by the international registration.
+@@ 23 § 70
+# Request that an international trade mark registration shall have effect in Norway
+When the Norwegian Industrial Property Office receives notification from the International Bureau of a request from the holder that an international trade mark registration shall have effect in Norway, the Norwegian Industrial Property Office shall examine whether the conditions for registration in §§ 14 to 16 are met.
+If the conditions for registration are met, the Norwegian Industrial Property Office shall enter the international trade mark registration in the Trade Mark Register and publish that it has effect in Norway.
+If the conditions for registration are not met, the Norwegian Industrial Property Office shall refuse, in whole or in part, to give the international registration effect in Norway. A refusal must be notified to the International Bureau within 18 months of the Norwegian Industrial Property Office receiving notification as mentioned in the first paragraph.
+In the event of a refusal, the holder of the international registration may, on the conditions laid down in regulations, demand that the Norwegian Industrial Property Office make a renewed assessment of the question of whether the international registration shall have effect in Norway.
+§ 23 applies correspondingly to the processing by the Norwegian Industrial Property Office of a request that an international trade mark registration shall have effect in Norway. If the holder of the international registration has claimed priority, § 19 applies.
+@@ 24 § 71
+# Opposition
+Any person may, within three months of the date of publication, file an opposition to the international trade mark registration having effect in Norway. § 26 applies correspondingly to the filing and publication of oppositions. §§ 27, 27 a and 28 apply correspondingly to the processing of oppositions.
+If a condition for registration under §§ 14 to 16 is not met, the Norwegian Industrial Property Office shall decide that the international registration shall not, in whole or in part, have effect in Norway if the time limit under § 70 third paragraph second sentence has not expired, or if the Norwegian Industrial Property Office, before the expiry of the said time limit, has notified the International Bureau that an opposition may be filed after the expiry of the time limit and notification of the opposition has been transmitted within one month of the expiry of the time limit for opposition. § 29 first paragraph second and third sentences and § 29 a apply correspondingly.
+If the conditions for registration are met, the Norwegian Industrial Property Office shall reject the opposition.
+The holder of the international registration and the opponent shall be notified of the decision of the Norwegian Industrial Property Office in opposition cases. When the case has been finally decided, the outcome shall be entered in the Trade Mark Register and published.
+@@ 25 § 72
+# Effects of an international trade mark registration
+An entry in the Trade Mark Register that an international trade mark registration has effect in Norway has the same effect as if the trade mark had been registered in this Realm. The entry has effect from the day on which the registration at the International Bureau is regarded as having taken place or from the day of a subsequent designation of Norway. Until the international registration has been entered in the Trade Mark Register and published under § 70 second paragraph, the registration or a subsequent designation of Norway has the same effect as an application for trade mark registration in Norway. If a person exploits the trade mark without the consent of the international proprietor of the trade mark, and the exploitation takes place after the registration at the International Bureau or a subsequent designation of Norway, § 57, § 58 first to third and fifth and sixth paragraphs, § 59 and § 59 a apply correspondingly if the registration is later entered in the Trade Mark Register. The limitation period for claims under the fourth sentence does not begin to run until the registration has been entered in the Trade Mark Register.
+The registration is valid for ten years from the day on which the registration at the International Bureau is regarded as having taken place. It may be renewed for ten years at a time under the rules of the Madrid Protocol. When the Norwegian Industrial Property Office receives notification from the International Bureau of the renewal of an international registration, this shall be entered in the Trade Mark Register and published.
+An entry in the Trade Mark Register that an international registration has effect in Norway may be set aside under §§ 30 and 45, and declared invalid or cancelled under the provisions of chapter 5. Setting aside under §§ 30 and 45 must take place within the time limit in § 70 third paragraph second sentence.
+Assignment and licensing of the right to international trade mark registrations are notified to the International Bureau. Legal proceedings concerning the trade mark may always be brought against the person who is entered as holder in the international register.
+@@ 26 § 73
+# Relationship between a national and an international trade mark registration
+If a person holds both an international registration with effect in Norway and a Norwegian registration of the same trade mark, the international registration replaces the Norwegian one if the international registration has effect in this Realm from a later date than the Norwegian one, and all goods or services covered by the Norwegian registration are included in the list of goods or services covered by the international registration as it applies to Norway. This entails no restrictions of rights already acquired on the basis of the Norwegian registration.
+On the request of the proprietor of the mark, the Norwegian Industrial Property Office shall enter in the Trade Mark Register and publish that the international registration has replaced the Norwegian one.
+@@ 27 § 74
+# Effect of an international trade mark registration ceasing
+If an international registration ceases to apply in whole or in part, its effect in Norway ceases at the same time to a corresponding extent. This shall be entered in the Trade Mark Register and published.
+@@ 28 § 75
+# Conversion into a national trade mark registration
+If an international registration that has effect in Norway ceases to apply in whole or in part as a result of the lapse of the national registration or application on which it is based, and the holder thereafter, by application to the Norwegian Industrial Property Office, requests registration of the trade mark in this Realm, such registration shall have effect from the day on which the international registration took effect in Norway, provided that the application is filed within three months of the day on which the international registration ceased, and the goods or services specified in the application were covered by the international registration as it applied in Norway.
+If an international registration that has effect in Norway ceases to apply in whole or in part as a result of a denunciation of the Madrid Protocol, and the holder thereafter, by application to the Norwegian Industrial Property Office, requests registration of the trade mark in this Realm, such registration shall be made with effect from the day on which the international registration took effect in Norway, if the application is filed within two years of the day on which the denunciation took effect, and the goods or services specified in the application were covered by the international registration as it applied in Norway.
+@@ 29 § 76
+# Access to documents
+Any person may demand access to documents held by the Norwegian Industrial Property Office in cases under this chapter. § 25 second and third paragraphs apply correspondingly.
+@@ 30 § 77
+# Address for correspondence
+Communications from the Norwegian Industrial Property Office or the Board of Appeal to an applicant, holder of a registration, opponent or person who has requested administrative review under § 40 are always regarded as given when they have been sent to the address most recently stated by the person concerned to the Norwegian Industrial Property Office or the Board of Appeal. The address is entered in the Trade Mark Register. For applicants and holders of registrations who have an agent, communications may be sent to the agent.
+If the registered address proves to be wrong, the communication or a summary is included in Norsk Varemerketidende (the Norwegian Trade Marks Gazette), with information that the document may be obtained from the Norwegian Industrial Property Office or the Board of Appeal.
+If service or another procedural communication cannot be effected at the registered address or on the agent, the second paragraph applies correspondingly to the court. The document is in that case regarded as served or communicated four weeks after the issue of Norsk Varemerketidende.
+If an applicant or holder of a registration has otherwise appointed an agent to represent them in matters concerning the application or the registration, the agent's name and address shall be entered in the Trade Mark Register. The same applies if an opponent or a person who has requested administrative review has appointed an agent to represent them in matters concerning the opposition or the request for review.
+@@ 31 § 78
+# Proof of registration in the home country
+A person who applies for registration of a trade mark without carrying on an enterprise in this Realm, and who is not resident in a state that is party to the Paris Convention of 20 March 1883 for the protection of industrial property or the Agreement of 15 April 1994 establishing the World Trade Organization (the WTO Agreement), must prove that the trade mark is registered for the person concerned in the home country for the goods or services to which the application relates.
+The first paragraph does not apply if the applicant's home country does not require corresponding proof for trade marks for which registration is sought there by the holder of an enterprise in Norway.
+@@ 32 § 79
+# Right to registration as in the home country
+The King may in regulations decide that a trade mark registered in a foreign state shall, on further specified conditions, be capable of being registered in this Realm as it is registered in the foreign state.
+If a trade mark that could not otherwise have obtained protection by registration in this Realm is registered under the first paragraph, the protection by registration does not apply to a wider extent or for a longer time than in the foreign state.
+@@ 33 § 80
+# Effect of failure to meet a time limit
+A person who, in relation to the Norwegian Industrial Property Office, has failed to meet a time limit laid down in or pursuant to the provisions of chapter 2, 4, 6 or § 68 third paragraph, and who as a result has suffered a loss of rights, shall, when the person concerned so demands, nevertheless have a case taken up for consideration if it is proved that the failure to meet the time limit was unintentional. The request must be filed in writing with the Norwegian Industrial Property Office within two months of the cessation of the obstacle that led to the failure to meet the time limit, and at the latest six months after the expiry of the time limit. Within the same time limit the omitted act shall have been carried out. The prescribed fee shall be paid; otherwise the request is regarded as not received.
+The first paragraph does not apply to time limits under § 19 on priority, the time limit for appealing against decisions as mentioned in § 49 second and third paragraphs or the time limit for bringing legal proceedings under § 52 second paragraph second sentence.
+@@ 34 § 81
+# On the Trade Mark Register, etc.
+The Norwegian Industrial Property Office keeps the Trade Mark Register and issues a gazette in which registrations, etc. are published.
+Any person has the right to see the Trade Mark Register and to obtain a certified extract from it. The prescribed fee shall be paid for extracts.
+The prescribed fee shall be paid for copies of documents that are public under this Act. The fee rates for extracts and copies under this paragraph shall be set so that the total income does not exceed the actual costs of communicating the information, with the addition of a reasonable profit.
+@@ 35 § 82
+# Regulations under the Act (charges and fees, etc.)
+The King may in regulations lay down further provisions to supplement and implement this Act. The King may, among other things, lay down provisions on:
+a. the filing and processing of applications and oppositions, including on the right to use a language other than Norwegian in correspondence with the Norwegian Industrial Property Office
+b. international applications and registrations
+c. the division and merging of applications and registrations and on fees for this
+d. the length of time limits under the Act
+e. the keeping of and access to the Trade Mark Register, including on requests for notes in the register and the processing of them
+f. publications under the Act
+g. the gazette issued by the Norwegian Industrial Property Office
+h. rates for charges and fees, and payment of these.
+@@ 36 § 83
+# Commencement and transitional provisions
+The Act applies from the time the King decides. From the same time as the Act is brought into force, the Act of 3 March 1961 no. 4 on trade marks and the Act of 3 March 1961 no. 5 on collective marks are repealed.
+§ 32 first sentence applies only to applications filed after this Act has entered into force.
+Applications for registration of trade marks and collective marks filed before the Act enters into force shall be regarded as meeting the requirements for the content of the application if the provisions on this in the Act of 3 March 1961 no. 4 on trade marks and the Act of 3 March 1961 no. 5 on collective marks, with regulations, are met.
+Registration of a trade mark or collective mark made before the Act enters into force may only be set aside following an opposition or set aside as invalid to the extent that there would have been grounds for this under the Act of 3 March 1961 no. 4 on trade marks and the Act of 3 March 1961 no. 5 on collective marks. The rules on cancellation in §§ 36, 37, 42 and 43 nevertheless also apply to registrations made before the Act enters into force. Otherwise the Act also applies to registrations made before the commencement.
+@@ 37 heading
+Provisions of regulations
+@@ 38 heading
+Decisions on special measures
+@@ 39 heading
+Role of local and regional authorities. State supervision
+@@ 40 heading
+Common provisions
+@@ 41 § 1
+# Purpose of the Act
+The purpose of the Act is to remedy the supply-related consequences of crises by strengthening access to goods and services and ensuring the necessary prioritisation and redistribution of goods and services through cooperation between public authorities and persons carrying on business.
+@@ 42 § 2
+# Material scope of the Act
+The Act regulates the relationship between public authorities and persons carrying on business in the preparation for and implementation of cooperation routines and special measures for crises with significant consequences for access to goods and services in Norway in war, when war is threatening and in circumstances resembling war, and in peacetime.
+@@ 43 § 3
+# Territorial scope of the Act
+The Act applies to Norwegian territory and on the continental shelf. For Svalbard, Jan Mayen and the dependencies, the Act applies to the extent and with the local adaptations the King decides.
+@@ 44 § 4
+# Terms used in the Act
+In this Act the following terms mean:
+a. demand shock: demand increases so strongly that business and industry encounter capacity constraints that quickly lead to increased market prices and that lead to insufficient access to goods and services
+b. supply failure: scarcity of goods and services that may quickly lead to increased market prices and that leads to insufficient access to goods and services
+c. logistics breakdown: a sudden interruption in normal logistics and infrastructure that leads to insufficient access to goods and services
+d. special measures: individual decisions in preparedness preparations and crisis management
+@@ 45 § 5
+# Responsibility of public authorities in crisis management (the principle of responsibility)
+In crises covered by § 6, public authorities have, to a reasonable extent, responsibility for the necessary preparedness preparations, financing and crisis management in their areas of responsibility.
+@@ 46 § 6
+# Regulations
+When, because of a risk of demand shock, supply failure or logistics breakdown, it is necessary in order to ensure that the needs of the population, the needs of the military defence, the needs of allied military forces in Norway or international obligations relating to goods and services are met, the King may lay down further provisions on
+a. the prioritisation, redistribution, storage and surrender of goods, the performance of services, and preparations for and assistance with this, including provisions on the import, export and distribution of goods and trade in goods and services, including measures regulating trade
+b. a duty for persons carrying on business to supply or produce goods or provide services for particular purposes or particular recipients
+c. a duty for persons carrying on business to surrender movable and real property for temporary use
+d. a duty for persons carrying on business to give, and as far as possible document, information, including information on stocks of goods, stock rotation, production, trade, transport and storage, logistics, accounts, etc.
+e. a duty for persons carrying on business to cooperate with public authorities on finding effective solutions for dealing with a lack of access to goods and services
+f. a duty for persons carrying on business to carry out or contribute to the carrying out of analyses and studies relating to security of supply
+g. a duty for persons carrying on business, a business organisation or a business association to take part in special bodies that have been or are being established to contribute to securing access to goods and services in crises
+h. a duty for persons carrying on business to plan or take part in the planning and carrying out of exercises and other training in crisis management
+i. a duty for persons carrying on business to give notice of circumstances that may provide grounds for special measures
+j. a duty for persons carrying on business to plan, prepare and implement, or contribute to the planning, preparation and implementation of, special measures
+@@ 47 § 7
+# Time-limited regulations
+When there are special reasons, the Ministry may issue time-limited regulations, cf. § 6, that apply for up to one month at a time, for a maximum of 3 months.
+@@ 48 § 8
+# Decisions on special measures
+When, because of a risk of supply failure, demand shock or logistics breakdown, it is necessary in order to ensure that the needs of the population, the needs of the military defence, the needs of allied military forces in Norway or international obligations relating to goods and services are met, the King may make decisions on special measures or decisions on preparations for special measures.
+The King may in regulations lay down further provisions on the authority to make, and the conditions for making, decisions on special measures.
+@@ 49 § 9
+# Limitations on the power to make decisions
+A decision on special measures may not be made if the purpose can be achieved in time in another way. The limitation does not apply if this clearly entails disproportionate costs.
+@@ 50 § 10
+# Immediate implementation of special measures
+When it is necessary for crisis management, orders on special measures may be required to be carried out immediately. If compensation under § 17 has not been determined, the responsible authority shall obtain the information necessary for determining the compensation.
+@@ 51 § 11
+# Tasks of local and regional authorities
+In order that persons carrying on business shall be able to carry out preparedness tasks, municipalities and county authorities shall assist with the planning, preparation and implementation of the preparedness tasks. The King may issue regulations on a duty for municipalities, to a reasonable extent and without compensation, to prepare or implement special measures when goods and services are needed, when these measures are set out in the municipality's preparedness plans, cf. § 15 of the Civil Protection Act.
+@@ 52 § 12
+# State supervision of the municipality and the county authority
+The county governor supervises the fulfilment by the municipality and the county authority of duties imposed under § 11 first paragraph and in regulations issued under § 11 second paragraph. The rules in chapter 30 of the Local Government Act apply to such supervision.
+@@ 53 § 13
+# Relationship to the Public Administration Act and the Competition Act
+The King may make exceptions from the provisions of the Public Administration Act when it is necessary for the sake of the implementation of special measures. The King may make exceptions from the provisions of the Competition Act when it is necessary for the sake of the implementation of special measures.
+@@ 54 § 14
+# Delegation
+The King may give municipalities and county authorities authority to issue provisions in regulations and authority to make decisions on special measures. When there are special reasons, the King may also delegate such authority to business organisations and similar associations.
+@@ 55 § 15
+# Duty to provide information
+Persons carrying on business have a duty to provide information for preparedness purposes. The King may lay down provisions that information necessary for preparedness purposes may be obtained from
+a. tax authorities, customs authorities and other authorities responsible for the regulation and control of imports and exports,
+b. other authorities responsible for the regulation of business activity,
+c. the Brønnøysund Register Centre and other register owners,
+d. other authorities with information of importance for preparedness planning or crisis management under this Act.
+The duty to provide information applies irrespective of a duty of confidentiality.
+@@ 56 § 16
+# Treatment of operational and business secrets
+Operational and business secrets provided under this Act shall be used only for preparedness purposes. The body that receives the information shall ensure that as few people as possible have access to the information.
+@@ 57 § 17
+# Compensation to persons carrying on business
+Additional financial costs or losses incurred by persons carrying on business in the preparation for and implementation of special measures shall be compensated under provisions laid down by the King. The authority responsible for the preparation for or implementation of the measure shall pay the compensation as soon as possible.
+@@ 58 § 18
+# Appraisal
+The parties may demand that compensation under § 17 shall be determined by appraisal under the rules in the Appraisal Procedure Act.
+@@ 59 § 19
+# Coercive fine
+In order to ensure that provisions in or issued pursuant to the Act, or in decisions made pursuant to the Act, are complied with, the King may make a decision on a coercive fine, which accrues to the Treasury.
+The coercive fine may be set when a contravention of the Act or of regulations issued pursuant to the Act or of a decision pursuant to the Act or regulations issued pursuant to the Act has been discovered. The coercive fine begins to run if the person responsible fails to meet the time limit for remedying the matter. If special reasons so indicate, a coercive fine may be set in advance, and then runs from the time any contravention begins. It may be decided that the coercive fine shall run for as long as the unlawful situation lasts, or that it falls due for each contravention. A coercive fine nevertheless does not run if the lack of compliance is due to circumstances outside the control of the person responsible.
+A coercive fine is imposed on the person responsible for the contravention. If the contravention has been committed on behalf of a company or body or another association, the coercive fine shall as a general rule be imposed on these. If a coercive fine has been imposed on a company that is part of a group, an accrued coercive fine may also be recovered from the parent company. If several persons are responsible under a decision on a coercive fine, they are jointly and severally liable for payment of the coercive fine.
+The King may in regulations lay down further provisions on coercive fines, including on the size and duration of the coercive fine, the setting of a coercive fine and the waiver of an accrued coercive fine. An order for a coercive fine is grounds for enforcement of an execution lien.
+@@ 60 § 20
+# Administrative fine
+The King may order a person who has contravened provisions in or decisions made pursuant to §§ 6 to 9 of this Act to pay an administrative fine to the Treasury.
+Natural persons may only have an administrative fine imposed on them for intentional or negligent contraventions. An undertaking or other association or bodies may not have an administrative fine imposed on them if the contravention is due to circumstances outside their control.
+In assessing whether an administrative fine shall be imposed, and in determining its amount, weight shall be given to, among other things,
+a. how seriously the contravention has harmed the interests protected by the Act,
+b. the degree of fault,
+c. whether the offender could have prevented the contravention by guidelines, instruction, training, control or other measures,
+d. whether the contravention was committed to promote the offender's interests,
+e. whether the offender has had or could have obtained any advantage from the contravention,
+f. whether there is repetition, and
+g. whether other sanctions as a result of the contravention are imposed on the offender or someone who has acted on the offender's behalf, including whether a penalty is imposed on any individual.
+A decision on an administrative fine is grounds for enforcement of an execution lien.
+The King may in regulations lay down further provisions on administrative fines, including on the conditions for imposing an administrative fine, on the size of the administrative fine, on interest and an additional fee if the administrative fine is not paid when due, and on the waiver of an administrative fine that has been imposed.
+§ 19 sixth paragraph applies correspondingly to the recovery of an administrative fine.
+An administrative fine may also be imposed for acts of complicity.
+@@ 61 § 21
+# Penalties
+A person who contravenes provisions in or issued pursuant to §§ 6 to 9 is punished with fines or with imprisonment for up to 1 year or with both. The same applies to contravention of or failure to comply with a decision on special measures made under provisions in or pursuant to §§ 6 to 9.
+If a contravention as mentioned in the first paragraph has led to considerable harm to life or health occurring or to a danger of such harm being caused, imprisonment for up to 3 years may be applied. A person who by gross negligence contravenes a provision or decision as mentioned in the first paragraph is punished with fines.
+An attempted contravention is only punishable when the contravention, if it had been completed, would have led to circumstances as mentioned in the second paragraph first sentence.
+Participation in the implementation of special measures under this Act is regarded as public service in relation to the rules in chapter 19 of the Penal Code.
+@@ 62 § 22
+# Sanctions against municipalities and county authorities
+The provisions in chapter 30 of the Local Government Act apply to the enforcement of sanctions against municipalities and county authorities. §§ 19 and 20 of this Act apply in addition.
+@@ 63 § 24
+# Amendment of other Acts
+When the Act enters into force, the following amendments are made to other Acts: – – –

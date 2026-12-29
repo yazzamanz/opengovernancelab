@@ -1,0 +1,367 @@
+@@ 0 § 11-1
+# The constituencies at parliamentary elections
+At elections to the Storting, representatives and deputy representatives are elected from the following 19 constituencies:
+a. Østfold constituency, which consists of the municipalities of Aremark, Fredrikstad, Halden, Hvaler, Indre Østfold, Marker, Moss, Rakkestad, Råde, Sarpsborg, Skiptvet and Våler (Østfold)
+b. Akershus constituency, which consists of the municipalities of Asker, Aurskog-Høland, Bærum, Eidsvoll, Enebakk, Frogn, Gjerdrum, Hurdal, Jevnaker, Lillestrøm, Lunner, Lørenskog, Nannestad, Nes, Nesodden, Nittedal, Nordre Follo, Rælingen, Ullensaker, Vestby and Ås
+c. Oslo constituency, which consists of the municipality of Oslo
+d. Hedmark constituency, which consists of the municipalities of Alvdal, Eidskog, Elverum, Engerdal, Folldal, Grue, Hamar, Kongsvinger, Løten, Nord-Odal, Os, Rendalen, Ringsaker, Stange, Stor-Elvdal, Sør-Odal, Tolga, Trysil, Tynset, Våler (Innlandet), Åmot and Åsnes
+e. Oppland constituency, which consists of the municipalities of Dovre, Etnedal, Gausdal, Gjøvik, Gran, Lesja, Lillehammer, Lom, Nord-Aurdal, Nord-Fron, Nordre Land, Ringebu, Sel, Skjåk, Søndre Land, Sør-Aurdal, Sør-Fron, Vang, Vestre Slidre, Vestre Toten, Vågå, Østre Toten, Øyer and Øystre Slidre
+f. Buskerud constituency, which consists of the municipalities of Drammen, Flesberg, Flå, Gol, Hemsedal, Hol, Hole, Kongsberg, Krødsherad, Lier, Modum, Nesbyen, Nore og Uvdal, Ringerike, Rollag, Sigdal, Øvre Eiker and Ål
+g. Vestfold constituency, which consists of the municipalities of Færder, Holmestrand, Horten, Larvik, Sandefjord and Tønsberg
+h. Telemark constituency, which consists of the municipalities of Bamble, Drangedal, Fyresdal, Hjartdal, Kragerø, Kviteseid, Midt-Telemark, Nissedal, Nome, Notodden, Porsgrunn, Seljord, Siljan, Skien, Tinn, Tokke and Vinje
+i. Aust-Agder constituency, which consists of the municipalities of Arendal, Birkenes, Bygland, Bykle, Evje og Hornnes, Froland, Gjerstad, Grimstad, Iveland, Lillesand, Risør, Tvedestrand, Valle, Vegårshei and Åmli
+j. Vest-Agder constituency, which consists of the municipalities of Farsund, Flekkefjord, Hægebostad, Kristiansand, Kvinesdal, Lindesnes, Lyngdal, Sirdal, Vennesla and Åseral
+k. Rogaland constituency, which consists of the municipalities of Bjerkreim, Bokn, Eigersund, Gjesdal, Haugesund, Hjelmeland, Hå, Karmøy, Klepp, Kvitsøy, Lund, Randaberg, Sandnes, Sauda, Sokndal, Sola, Stavanger, Strand, Suldal, Time, Tysvær, Utsira and Vindafjord
+l. Hordaland constituency, which consists of the municipalities of Alver, Askøy, Austevoll, Austrheim, Bergen, Bjørnafjorden, Bømlo, Eidfjord, Etne, Fedje, Fitjar, Kvam, Kvinnherad, Masfjorden, Modalen, Osterøy, Samnanger, Stord, Sveio, Tysnes, Ullensvang, Ulvik, Vaksdal, Voss and Øygarden
+m. Sogn og Fjordane constituency, which consists of the municipalities of Askvoll, Aurland, Bremanger, Fjaler, Gloppen, Gulen, Hyllestad, Høyanger, Kinn, Luster, Lærdal, Sogndal, Solund, Stad, Stryn, Sunnfjord, Vik and Årdal
+n. Møre og Romsdal constituency, which consists of the municipalities of Aukra, Aure, Averøy, Fjord, Giske, Gjemnes, Haram, Hareid, Herøy (Møre og Romsdal), Hustadvika, Kristiansund, Molde, Rauma, Sande, Smøla, Stranda, Sula, Sunndal, Surnadal, Sykkylven, Tingvoll, Ulstein, Vanylven, Vestnes, Volda, Ørsta and Ålesund
+o. Sør-Trøndelag constituency, which consists of the municipalities of Frøya, Heim, Hitra, Holtålen, Indre Fosen, Malvik, Melhus, Midtre Gauldal, Oppdal, Orkland, Osen, Rennebu, Rindal, Røros, Selbu, Skaun, Trondheim, Tydal, Ørland and Åfjord
+p. Nord-Trøndelag constituency, which consists of the municipalities of Flatanger, Frosta, Grong, Høylandet, Inderøy, Leka, Levanger, Lierne, Meråker, Namsos, Namsskogan, Nærøysund, Overhalla, Røyrvik, Snåsa, Steinkjer, Stjørdal and Verdal
+q. Nordland constituency, which consists of the municipalities of Alstahaug, Andøy, Beiarn, Bindal, Bodø, Brønnøy, Bø, Dønna, Evenes, Fauske, Flakstad, Gildeskål, Grane, Hadsel, Hamarøy, Hattfjelldal, Hemnes, Herøy (Nordland), Leirfjord, Lurøy, Lødingen, Meløy, Moskenes, Narvik, Nesna, Rana, Rødøy, Røst, Saltdal, Sortland, Steigen, Sømna, Sørfold, Træna, Vefsn, Vega, Vestvågøy, Vevelstad, Værøy, Vågan and Øksnes
+r. Troms constituency, which consists of the municipalities of Balsfjord, Bardu, Dyrøy, Gratangen, Harstad, Ibestad, Karlsøy, Kvæfjord, Kvænangen, Kåfjord, Lavangen, Lyngen, Målselv, Nordreisa, Salangen, Senja, Skjervøy, Storfjord, Sørreisa, Tjeldsund and Tromsø
+s. Finnmark constituency, which consists of the municipalities of Alta, Berlevåg, Båtsfjord, Gamvik, Hammerfest, Hasvik, Karasjok, Kautokeino, Lebesby, Loppa, Måsøy, Nesseby, Nordkapp, Porsanger, Sør-Varanger, Tana, Vadsø and Vardø.
+@@ 1 § 11-2
+# The number of representatives in the Storting
+(1) 169 representatives shall be elected to the Storting.
+(2) From each constituency, one representative is elected through the compensatory seat system. The other representatives are elected directly in the constituencies.
+@@ 2 § 11-3
+# The number of seats in the Storting from each constituency
+(1) The seats in the Storting shall be distributed among the constituencies before each parliamentary election. All the constituencies shall have at least four seats.
+(2) The seats in the Storting shall be distributed among the constituencies on the basis of the population and area of the constituencies at the second-to-last turn of the year before the parliamentary election. A distribution figure shall be calculated by adding the number of inhabitants to the number of square kilometres in the constituency. In the calculation, each inhabitant gives 1 point and each square kilometre 1.8 points.
+(3) In the distribution, the Sainte-Laguë method shall be used with 1 as the first divisor. The distribution figure of each constituency shall be divided by 1-3-5-7 etc. The constituency that has the largest quotient shall receive the first seat. The constituency that has the second largest quotient shall receive the next seat, etc.
+(4) If several constituencies have the same quotient, the seat goes to the constituency with the highest population. If the constituencies also have the same population, it shall be decided by drawing lots which constituency receives the seat.
+(5) A constituency that receives fewer than four seats under the distribution of seats in the second, third and fourth paragraphs shall nevertheless have four seats. The distribution of seats shall then be carried out again without the constituency and the constituency's seats.
+(6) The Ministry shall distribute the seats among the constituencies, inform the Storting of the outcome and publish the distribution.
+@@ 3 § 11-4
+# Distribution of the directly elected seats at parliamentary elections
+(1) The District Electoral Committee shall distribute the constituency's directly elected seats among the lists.
+(2) The seats shall be distributed on the basis of the number of votes for the lists in the constituency. In the distribution, the Sainte-Laguë method shall be used with 1.4 as the first divisor. This means that the number of votes each list has received is divided by 1.4-3-5-7 etc. The number of votes shall be divided as many times as there are seats in the constituency. The list that has the largest quotient receives the first seat. The list that has the second largest quotient receives the next seat, etc.
+(3) If several lists have the same quotient, the seat goes to the list that has received the most votes. If the lists have also received the same number of votes, it shall be decided by drawing lots which list shall receive the seat.
+@@ 4 § 11-5
+# Declaration of the directly elected representatives at parliamentary elections
+(1) When it has been decided how many directly elected seats a list shall have, the District Electoral Committee shall declare the representatives elected in the order in which they are entered on the electoral list. Candidates who are not eligible for election shall be disregarded.
+(2) As far as possible, each list shall be allotted three more deputy representatives than the number of representatives it receives. The deputy representatives shall be declared elected in the same way as the representatives.
+@@ 5 § 11-6
+# Publication and transmission of records at parliamentary elections
+The District Electoral Committee shall publish the records under § 10-15 third paragraph as quickly as possible after the election settlement and send a copy of the records to the Storting.
+@@ 6 § 11-7
+# Distribution of the compensatory seats among the parties at parliamentary elections
+(1) The Norwegian Directorate of Elections shall calculate how many compensatory seats each party shall have, on the basis of the election settlements of the District Electoral Committees.
+(2) The compensatory seats shall be distributed among the registered political parties that have put forward a list in all the constituencies and have received at least four per cent of the approved votes distributed by party in the whole country.
+(3) The compensatory seats shall be distributed on the basis of a calculation in which all the seats in the Storting are distributed among the parties. Votes and seats for lists that do not meet the requirements in the second paragraph shall be left out. The calculation shall be based on the parties' total number of votes for the whole country and be carried out by means of the Sainte-Laguë method with 1.4 as the first divisor.
+(4) The result of the calculation shall be compared with the number of direct seats the parties have received. Compensatory seats shall go to the parties that have received fewer directly elected seats than follows from the calculation.
+(5) If a party has received more direct seats than follows from the national distribution, a new national distribution shall be carried out in which the party's votes and seats are left out.
+@@ 7 § 11-8
+# Distribution of the compensatory seats among the constituencies at parliamentary elections
+(1) Each constituency shall have one compensatory seat. The Norwegian Directorate of Elections shall calculate in which constituencies the parties receive compensatory seats.
+(2) For each party that shall receive a compensatory seat, a weighted quotient shall be calculated for each constituency. The weighted quotient is calculated as follows:
+a. The party's number of votes in the constituency shall be divided by a number that is 1 greater than twice the number of directly elected seats the party has received in the constituency.
+b. These quotients shall be weighted by dividing them by the average number of votes per directly elected seat in the constituency.
+(3) The first compensatory seat shall be allotted to the party and the constituency that have the largest weighted quotient. The next compensatory seat shall be allotted to the party and the constituency that have the second largest weighted quotient, etc. If two quotients are equal, the number of votes in the constituency shall be decisive. If the parties have also received the same number of votes, the order shall be decided by drawing lots.
+(4) The calculation shall continue until all parties have received the number of compensatory seats they shall have, and each constituency has received one compensatory seat.
+@@ 8 § 11-9
+# Publication of the calculation of the compensatory seats at parliamentary elections
+(1) When it has been decided which parties receive compensatory seats, and in which constituencies the parties receive their compensatory seats, the Norwegian Directorate of Elections shall notify the District Electoral Committees of this.
+(2) The Norwegian Directorate of Elections shall as quickly as possible publish how the compensatory seats have been calculated among parties and constituencies and send the calculation to the Storting.
+@@ 9 § 11-10
+# Declaration of the compensatory seats at parliamentary elections
+(1) The District Electoral Committee shall declare elected the representative who receives the compensatory seat in the constituency under the rules in § 11-5.
+(2) The District Electoral Committee shall also declare elected deputy representatives in the constituency for the party that shall have the compensatory seat under the rules in § 11-5.
+(3) The District Electoral Committee shall disregard candidates who have already been elected as directly elected representatives, or who are not eligible for election.
+@@ 10 § 11-11
+# Information to the elected representatives to the Storting
+(1) The District Electoral Committee shall inform the elected representatives and deputy representatives of their election.
+(2) Candidates who have been elected as representatives or deputy representatives for several constituencies decide which election they will accept. The candidates shall, within three days after they have received information about their election, give the District Electoral Committees written notice of which election they accept. If a candidate does not give such notice, the election is regarded as accepted in the constituency where the candidate has the right to vote. If the candidate does not have the right to vote in any of the constituencies, the election is regarded as accepted in the constituency that comes first in alphabetical order. If the election the candidate has accepted is declared invalid, he or she may give notice of acceptance of another election.
+@@ 11 § 11-12
+# Credentials for the elected representatives to the Storting
+The District Electoral Committee shall issue credentials to all elected representatives and deputy representatives to the Storting from the constituency and send the credentials to the Storting.
+@@ 12 § 12-1
+# Distribution of the seats at county council elections
+(1) The County Electoral Committee shall carry out the election settlement at county council elections.
+(2) The seats shall be distributed on the basis of the number of votes for the lists in the county by means of the Sainte-Laguë method with 1.4 as the first divisor, cf. § 11-4.
+@@ 13 § 12-2
+# Declaration of the elected representatives at county council elections
+(1) When it has been decided how many seats a list shall have, the County Electoral Committee declares the representatives elected. Candidates who are not eligible for election shall be disregarded.
+(2) Candidates who have received personal votes from at least eight per cent of the list's voters shall be declared elected in order according to the number of personal votes received. If several candidates have received the same number of personal votes, they shall be declared elected according to their order on the list. Other candidates shall be declared elected according to their order on the list.
+(3) As far as possible, each list shall be allotted three more deputy representatives than the number of representatives it receives. The deputy representatives shall be declared elected in the same way as the representatives.
+(4) If a list receives more seats than there are eligible candidates on the list, the excess number of seats shall be distributed among the other lists under § 12-1.
+@@ 14 § 12-3
+# Information to the elected county council representatives
+The County Electoral Committee shall inform the elected representatives and deputy representatives of their election.
+@@ 15 § 12-4
+# Publication and transmission of records at county council elections
+(1) The County Electoral Committee shall publish the records under § 10-15 fourth paragraph as quickly as possible after the election settlement.
+(2) The County Electoral Committee shall send a copy of the records to the county council. The transmission shall be accompanied by an overview of complaints received and how they have been dealt with by the County Electoral Committee and the National Electoral Committee.
+@@ 16 § 13-1
+# Distribution of the seats at municipal council elections
+(1) The Electoral Committee shall carry out the election settlement at municipal council elections.
+(2) The seats shall be distributed on the basis of the lists' number of list votes in the municipality by means of the Sainte-Laguë method with 1.4 as the first divisor, cf. § 11-4.
+(3) Each vote a list has received shall count as the same number of list votes as there are members to be elected to the municipal council. The figure shall be adjusted for personal votes given to candidates on other lists (cross-list votes). One cross-list vote shall correspond to one list vote.
+@@ 17 § 13-2
+# Declaration of the elected representatives at municipal council elections
+(1) When it has been decided how many seats a list shall have, the Electoral Committee shall declare the representatives elected. Candidates who are not eligible for election shall be disregarded.
+(2) The candidates shall be given the number of personal votes they have received from the voters. Candidates who have been given additional votes shall in addition be given the number of personal votes to which they are entitled under § 5-3. The representatives for each list are then declared elected in order according to the number of personal votes they have received. If several candidates have received the same number of personal votes, the order on the list is decisive.
+(3) As far as possible, each list shall be allotted three more deputy representatives than the number of representatives it receives. The deputy representatives shall be declared elected in the same way as the representatives.
+(4) If a list receives more seats than there are eligible candidates on the list, the excess number of seats shall be distributed among the other lists under § 13-1.
+@@ 18 § 13-3
+# Information to the elected municipal council representatives
+The Electoral Committee shall inform the elected representatives and deputy representatives of their election.
+@@ 19 § 13-4
+# Publication and transmission of records at municipal council elections
+(1) The Electoral Committee shall publish the records under § 10-15 second paragraph as quickly as possible after the election settlement.
+(2) The Electoral Committee shall send a copy of the election settlement to the municipal council. The transmission shall be accompanied by an overview of complaints received and how they have been dealt with by the Electoral Committee and the National Electoral Committee.
+@@ 20 § 14-1
+# When a majority election shall be held
+(1) The municipal council election shall be held as a majority election if no list proposal, or only one, has been approved.
+(2) The Electoral Committee shall publish the fact that the election is being held as a majority election, and provide information on which rules apply to the election.
+@@ 21 § 14-2
+# How the voters may vote
+(1) At majority elections, the voters shall use the same ballot paper to vote for representatives and deputy representatives.
+(2) The ballot paper may contain at most as many names as there are representatives to be elected to the municipal council, and the same number of deputy representatives.
+(3) A name may be entered only once on each ballot paper.
+@@ 22 § 14-3
+# Election settlement at majority elections
+(1) In the election settlement, the votes for representatives shall be counted first. If no distinction has been made on the ballot paper between representatives and deputy representatives, those entered first are deemed to be representatives up to the permitted number, and those following to be deputy representatives up to the permitted number. If the ballot paper contains more names of representatives or deputy representatives than is permitted, the names that come last in the order shall not be counted.
+(2) Those who receive the most votes as representatives are elected, up to the number of representatives to be elected to the municipal council.
+(3) Those who receive the most votes when votes as representatives and votes as deputy representatives are counted together are elected as deputy representatives in the order shown by the number of votes, and up to the number that corresponds to the number of representatives.
+(4) If several candidates receive the same number of votes, it shall be decided by drawing lots which candidate is elected.
+@@ 23 § 15-1
+# Approval of the parliamentary election
+(1) The newly elected Storting decides whether the parliamentary election is valid. The Storting shall publish the decision on the validity of the election as quickly as possible after the decision has been made.
+(2) The Storting shall ensure that errors are corrected as far as possible. If correction of errors is not possible, the election shall be declared invalid
+a. when provisions of the Constitution, Acts or regulations on how elections shall be prepared and conducted have been breached, and it is more probable than not that this has affected the overall distribution of the seats among the lists
+b. when an act has taken place that meets the objective description of the offence in the Penal Code §§ 151, 152, 153 or 154, and it is more probable than not that this has affected the overall distribution of the seats among the lists
+c. when it is more probable than not that circumstances mentioned in letters a and b have together affected the overall distribution of the seats among the lists.
+(3) The election may be declared invalid only in the municipalities where it is more probable than not that the circumstances mentioned in the second paragraph have affected the distribution of votes for the various lists.
+(4) If the Storting declares the election in one or more municipalities invalid, a new election shall be held in these municipalities.
+(5) The decisions of the National Electoral Committee in complaint cases shall be known to the Storting before the Storting decides whether the election is valid. If the National Electoral Committee has not finished dealing with complaints when the Storting decides whether the election is valid, the credentials of the representatives to the Storting may be approved only provisionally.
+@@ 24 § 15-2
+# Approval of the county council election
+(1) The newly elected county council decides whether the county council election is valid. The county authority shall publish the decision on the validity of the election as quickly as possible after the decision has been made.
+(2) The county council may not make a decision on whether the election is valid before it is clear that no circumstances concerning the election are the subject of a complaint, or that the National Electoral Committee, after it has finished dealing with complaints, has not made a decision that the election is invalid.
+(3) The county council shall ensure that errors are corrected as far as possible. If correction of errors is not possible, the election shall be declared invalid
+a. when provisions of Acts or regulations on how elections shall be prepared and conducted have been breached, and it is more probable than not that this has affected the distribution of the seats among the lists
+b. when an act has taken place that meets the objective description of the offence in the Penal Code §§ 151, 152, 153 or 154, and it is more probable than not that this has affected the distribution of the seats among the lists
+c. when it is more probable than not that circumstances mentioned in letters a and b have together affected the distribution of the seats among the lists.
+(4) The county council may not declare the election invalid on the basis of circumstances that the National Electoral Committee has rejected as a ground for invalidity.
+(5) The election may be declared invalid only in the municipalities where it is more probable than not that the circumstances mentioned in the third paragraph have affected the distribution of votes for the various lists.
+(6) The county authority shall notify the National Electoral Committee if the county council declares the election in one or more municipalities invalid.
+@@ 25 § 15-3
+# Approval of the municipal council election
+(1) The newly elected municipal council decides whether the municipal council election is valid. The municipality shall publish the decision on the validity of the election as quickly as possible after the decision has been made.
+(2) The municipal council may not make a decision on whether the election is valid before it is clear that no circumstances concerning the election are the subject of a complaint, or that the National Electoral Committee, after it has finished dealing with complaints, has not made a decision that the election is invalid.
+(3) The municipal council shall ensure that errors are corrected as far as possible. If correction of errors is not possible, the election shall be declared invalid when there are circumstances as mentioned in § 15-2 third paragraph second sentence.
+(4) The municipal council may not declare the election invalid on the basis of circumstances that the National Electoral Committee has rejected as a ground for invalidity.
+(5) The municipality shall notify the National Electoral Committee if the municipal council declares the election invalid.
+@@ 26 § 16-1
+# What complaints may be made about
+Complaints may be made about
+a. breaches of the provisions of the Constitution, Acts and regulations on how elections shall be prepared and conducted
+b. the fact that an act has taken place that meets the objective description of the offence in the Penal Code §§ 151, 152, 153 or 154
+c. the Ministry's distribution of the seats in the Storting among the constituencies
+d. the election settlement of the District Electoral Committee, the County Electoral Committee and the Electoral Committee
+e. the calculation by the Norwegian Directorate of Elections of compensatory seats for parties and constituencies, and the District Electoral Committee's declaration of the representatives who receive compensatory seats at parliamentary elections
+f. the Storting's decision on whether the parliamentary election is valid
+g. the county council's decision on whether the county council election is valid
+h. the municipal council's decision on whether the municipal council election is valid.
+@@ 27 § 16-2
+# Who may complain about errors in the preparation and conduct of parliamentary elections, etc.
+(1) Everyone with the right to vote at parliamentary elections may complain about circumstances mentioned in § 16-1 letters a to d in the constituency where they are entered in the electoral register. Those who are not entered in the electoral register may complain if the complaint concerns the right to vote or access to voting.
+(2) Those who have voted in advance or attempted to vote in advance outside the constituency in which they are entered in the electoral register may complain about the conduct of the advance voting in the municipality where they voted in advance or attempted to vote in advance.
+(3) All who have put forward a list may complain about circumstances mentioned in § 16-1 letters a to d in the constituency where they put forward the list. The committee of representatives of the list has authority to complain on behalf of the list.
+(4) Registered political parties that at parliamentary elections have put forward a list in all the country's constituencies may complain about circumstances mentioned in § 16-1 letter e.
+(5) Registered political parties may complain about the District Electoral Committee's decision to approve a list proposal if the ground given for the complaint is that the exclusive right to the party name has been infringed.
+@@ 28 § 16-3
+# Who may complain about errors in the preparation and conduct of county council elections, etc.
+(1) Everyone with the right to vote at county council elections may complain about circumstances mentioned in § 16-1 letters a, b and d in the county where they are entered in the electoral register. Those who are not entered in the electoral register may complain if the complaint concerns the right to vote or access to voting.
+(2) Those who have voted in advance or attempted to vote in advance outside the county in which they are entered in the electoral register may complain about the conduct of the advance voting in the municipality where they voted in advance or attempted to vote in advance.
+(3) All who have put forward a list may complain about circumstances mentioned in § 16-1 letters a, b and d in the county where they put forward the list. The committee of representatives of the list has authority to complain on behalf of the list.
+(4) Registered political parties may complain about the County Electoral Committee's decision to approve a list proposal if the ground given for the complaint is that the exclusive right to the party name has been infringed.
+@@ 29 § 16-4
+# Who may complain about errors in the preparation and conduct of municipal council elections, etc.
+(1) Everyone with the right to vote at municipal council elections may complain about circumstances mentioned in § 16-1 letters a, b and d in the municipality where they are entered in the electoral register. Those who are not entered in the electoral register may complain if the complaint concerns the right to vote or access to voting.
+(2) Those who have voted in advance or attempted to vote in advance outside the municipality in which they are entered in the electoral register may complain about the conduct of the advance voting in the municipality where they voted in advance or attempted to vote in advance.
+(3) All who have put forward a list may complain about circumstances mentioned in § 16-1 letters a, b and d in the municipality where they put forward the list. The committee of representatives of the list has authority to complain on behalf of the list.
+(4) Registered political parties may complain about the Electoral Committee's decision to approve a list proposal if the ground given for the complaint is that the exclusive right to the party name has been infringed.
+@@ 30 § 16-5
+# Who may complain about the approval of elections
+(1) All who have put forward a list at the parliamentary election may complain about the Storting's decision on whether the election is valid. Candidates who believe that the list should have had more seats may also complain.
+(2) All who have put forward a list at the county council election may complain about the county council's decision on whether the election is valid. Candidates who believe that the list should have had more seats may also complain.
+(3) All who have put forward a list at the municipal council election may complain about the municipal council's decision on whether the election is valid. Candidates who believe that the list should have had more seats may also complain.
+(4) The right to complain for all who have put forward a list applies only when they claim that the alleged errors have affected their list. The right to complain for candidates applies only when they claim that the alleged errors have affected their seat.
+(5) The committee of representatives of the list has authority to complain on behalf of the list.
+@@ 31 § 16-6
+# Time limits for complaints
+(1) The time limit for complaints is four days after election day unless otherwise provided by this section.
+(2) The time limit for complaining about the Ministry's distribution of the seats in the Storting among the constituencies is seven days after the distribution has been published.
+(3) The time limit for complaining about the decision of the District Electoral Committee, the County Electoral Committee or the Electoral Committee to approve or reject a list proposal is seven days after the headings of the approved electoral lists have been published.
+(4) The time limit for complaining about a decision on correction of the electoral register is seven days from when notice of the decision on the electoral register reached the complainant.
+(5) The time limit for complaining about the election settlement of the District Electoral Committee, the County Electoral Committee or the Electoral Committee is four days after the records with the election settlement have been published.
+(6) The time limit for complaining about the calculation of compensatory seats by the Norwegian Directorate of Elections is four days after the calculation has been published.
+(7) The time limit for complaining about the decision of the Storting, the county council and the municipal council on whether the election is valid is seven days after the decision has been published.
+@@ 32 § 16-7
+# Requirements for the complaint
+(1) A complaint shall be in writing and state the factual circumstances on which it is based.
+(2) The complaint shall be submitted to the Electoral Committee in the municipality where the circumstance complained of occurred.
+(3) If the complaint concerns a decision, it shall be submitted to the body that made the decision.
+(4) If the complaint concerns a ground for complaint that is of significance for both county council elections and municipal council elections, it shall be deemed to concern both elections.
+(5) A complaint has been submitted in time if it has been received by the municipality, the body that made the decision complained of, the appeals body, the Ministry or the Norwegian Directorate of Elections before the time limit for complaints has expired. A complaint about the parliamentary election has also been submitted in time if it has been received by the Storting before the time limit for complaints has expired.
+(6) A complaint about the Storting's decision on whether the parliamentary election is valid shall be submitted to the Supreme Court by way of legal action against the Storting, cf. the Dispute Act § 9-2.
+@@ 33 § 16-8
+# Procedure in the body to which the complaint is submitted
+(1) If the body that made the decision agrees with the complaint, it shall alter the decision. If the body does not agree with the complaint, the complaint shall be sent to the National Electoral Committee together with a statement of the body's view of the complaint.
+(2) If the complaint concerns something other than a decision, and the Electoral Committee agrees with the complaint, the circumstance shall be corrected as far as possible. If the circumstance cannot be corrected, or the Electoral Committee does not agree with the complaint, the complaint shall be sent to the National Electoral Committee together with a statement of the Electoral Committee's view of the complaint.
+(3) The Public Administration Act § 33 second paragraph third sentence does not apply. The complaint shall instead be sent to the National Electoral Committee together with a statement of why the complaint should be dismissed.
+(4) Complaints shall be dealt with without undue delay.
+(5) If the complaint is submitted under § 16-2 second paragraph, 16-3 second paragraph or 16-4 second paragraph, the municipality in which the complainant is entered in the electoral register shall be informed.
+(6) This section does not apply to complaints about the Storting's decision on whether the election is valid.
+@@ 34 § 16-9
+# Consideration of complaints by the National Electoral Committee
+(1) The National Electoral Committee decides complaints under § 16-1 letters a to e, g and h. The complaints are decided at a meeting after written consideration. The National Electoral Committee may decide that the meeting shall be held in public and consent to an oral hearing if there are special grounds for this. Oral hearings shall normally be held in public.
+(2) The National Electoral Committee shall give the complainant an opportunity to comment on statements given under § 16-8 first, second and third paragraphs.
+(3) Complaints shall be dealt with without undue delay. The National Electoral Committee may review all aspects of the case and take new circumstances into account.
+(4) The National Electoral Committee must have all its members present in order to be able to make a decision. The decisions of the National Electoral Committee are final and may not be brought before the courts. Reasons shall be given for the decisions under the rules for individual decisions in the Public Administration Act.
+(5) The Public Administration Act and the Freedom of Information Act apply to the National Electoral Committee as far as they are appropriate.
+(6) Public bodies and individuals who have taken part in the election have a duty, notwithstanding any duty of confidentiality, to provide information and statements that the National Electoral Committee asks for.
+(7) The decisions of the National Electoral Committee shall be published. When all complaints have been finally dealt with, the decisions of the National Electoral Committee that concern the parliamentary election shall be communicated to the Presidium of the Storting.
+@@ 35 § 16-10
+# The power of the National Electoral Committee to dismiss complaints and issue orders, etc.
+(1) The National Electoral Committee shall dismiss a complaint if the conditions for considering it are not met, or the same ground for complaint has already been considered. The chair of the National Electoral Committee may dismiss complaints that have been submitted after the Storting, the county council or the municipal council has convened.
+(2) If the National Electoral Committee concludes that errors have occurred, but that the conditions for invalidity under § 16-11 are not met, or if the complaint is considered before the election result is clear, the complaint shall be upheld to the extent that errors have occurred.
+(3) The National Electoral Committee shall order the electoral bodies to correct errors as far as possible.
+@@ 36 § 16-11
+# The power of the National Electoral Committee to declare elections invalid
+(1) If correction of errors is not possible, the National Electoral Committee shall declare the election invalid
+a. when provisions of the Constitution, Acts or regulations on how elections shall be prepared and conducted have been breached, and it is more probable than not that this has affected the overall distribution of the seats among the lists
+b. when an act has taken place that meets the objective description of the offence in the Penal Code §§ 151, 152, 153 or 154, and it is more probable than not that this has affected the overall distribution of the seats among the lists
+c. when it is more probable than not that circumstances mentioned in letters a and b have together affected the overall distribution of the seats among the lists.
+(2) When the National Electoral Committee has considered all the complaints, it shall decide whether it is more probable than not that circumstances mentioned in the first paragraph, taken together, have affected the overall distribution of the seats among the lists. In this assessment, the National Electoral Committee may also take into account circumstances about which no complaint has been made.
+(3) The election may be declared invalid only in the municipalities where it is more probable than not that circumstances mentioned in the first paragraph have affected the distribution of votes for the various lists.
+(4) If the county council or the municipal council has decided that an election is invalid, the National Electoral Committee shall declare the election valid if the conditions for invalidity are not met.
+@@ 37 § 16-12
+# Consideration by the Supreme Court
+(1) The Supreme Court decides complaints about the Storting's decision on whether the parliamentary election is valid, cf. § 16-1 letter f.
+(2) If the conditions for hearing a legal action against the Storting's decision are not met, the Appeals Selection Committee of the Supreme Court shall dismiss the action by order.
+(3) If the Appeals Selection Committee unanimously finds it clear that the action cannot succeed, the Appeals Selection Committee may reject the action by order. Otherwise the Appeals Selection Committee refers the action for hearing by the Supreme Court in plenary session.
+(4) If the Storting has declared the election invalid, the Supreme Court in plenary session shall by judgment declare the parliamentary election valid if the conditions for invalidity are not met.
+(5) The Supreme Court in plenary session shall by judgment declare the parliamentary election invalid when there are circumstances as mentioned in § 16-11 first paragraph.
+(6) The election may be declared invalid only in the municipalities where it is more probable than not that circumstances mentioned in § 16-11 first paragraph have affected the distribution of votes for the various lists.
+(7) If the Supreme Court in plenary session concludes that the conditions in § 16-11 first paragraph are met, but it is possible to correct the circumstance, judgment shall be given for correction.
+(8) The Dispute Act chapter 20 does not apply. Otherwise the rules in the Dispute Act apply as far as they are appropriate.
+@@ 38 § 17-1
+# When and how a new election shall be conducted
+(1) A new election shall be held if the Storting, the Supreme Court or the National Electoral Committee declares an election invalid.
+(2) If the county council or the municipal council declares an election invalid, the National Electoral Committee decides whether a new election shall be conducted. A new election shall be conducted only if the National Electoral Committee, after a full review, concludes that the election is invalid.
+(3) At a new election, the electoral register from the original election shall be used. Persons who have died or lost the right to vote before the new election shall be deleted from the electoral register. Persons who were wrongly entered in or omitted from the original electoral register shall be deleted from or entered in the electoral register.
+(4) At a new election, the electoral lists from the original election shall be used. Candidates who have died or are no longer eligible for election shall be deleted from the electoral lists. § 5-11 second paragraph applies correspondingly.
+@@ 39 § 17-2
+# Who serves as representatives to the Storting in the event of a new election
+If a new election is to be held, the newly elected representatives shall remain in office until the new election has been finally approved.
+@@ 40 § 17-3
+# Who serves as county council members or municipal council members in the event of a new election
+(1) If the National Electoral Committee declares the county council election or the municipal council election invalid before the constituent meeting of the new county council or municipal council, the term of office of the sitting county council members or municipal council members shall be extended until the new election has been finally approved.
+(2) If the newly elected county council or municipal council declares the election invalid, and the National Electoral Committee then decides that a new election shall be held, the newly elected county council members or municipal council members shall remain in office until the new election has been finally approved.
+@@ 41 § 17-4
+# Regulations
+The Ministry may issue regulations on exceptions from the provisions of this Act on time limits and on the opportunity to vote in advance, if this is necessary for the practical conduct of the new election.
+@@ 42 § 18-1
+# Extended or postponed polling or a new election at parliamentary elections
+(1) If something extraordinary has happened that is likely to prevent a substantial proportion of the voters from voting, the Storting may, with the votes of two thirds of its members, extend the polling by up to one day or postpone the polling. A decision to extend or postpone the polling may be made only as far as is necessary to ensure that the voters have an opportunity to vote.
+(2) The polling shall be concluded within one month after the day that the King in Council has set as election day.
+(3) If the Storting cannot assemble, the King in Council may extend the polling by up to one day or postpone the polling for up to seven days. The conditions mentioned in the first and second paragraphs then apply correspondingly.
+(4) If something extraordinary has happened that has prevented a substantial proportion of the voters from voting, the sitting Storting may, with the votes of two thirds of the members of the Storting, decide that a new election shall be held. A decision to hold a new election may be made only as far as is necessary to ensure that the voters have an opportunity to vote.
+@@ 43 § 18-2
+# Extended or postponed polling or a new election at county council elections and municipal council elections
+(1) If something extraordinary has happened that is likely to prevent a substantial proportion of the voters from voting, the King in Council may extend the polling by up to one day or postpone the polling. A decision to extend or postpone the polling may be made only as far as is necessary to ensure that the voters have an opportunity to vote.
+(2) The polling shall be concluded within one month after the day that the King in Council has set as election day.
+(3) If something extraordinary has happened that has prevented a substantial proportion of the voters from voting, the King in Council may decide that a new election shall be held. A decision to hold a new election may be made only as far as is necessary to ensure that the voters have an opportunity to vote.
+@@ 44 § 18-3
+# New election
+In the event of a new election under §§ 18-1 or 18-2, § 17-1 third and fourth paragraphs and § 17-4 apply correspondingly. In the event of a new election under § 18-1, § 17-2 also applies correspondingly.
+@@ 45 § 18-4
+# First count of ballot papers cast in advance
+(1) If the polling is extended or postponed, the counting of ballot papers cast in advance may start at the earliest on the day before the extended or postponed polling is concluded.
+(2) If the counting has started, it shall be stopped. The counting may continue on the day before the polling is concluded.
+@@ 46 § 18-5
+# Publication of election results in the event of extended polling
+If the polling is extended until after 21:00 on election day, § 21-8 applies correspondingly.
+@@ 47 § 18-6
+# Who serves as county council members or municipal council members in the event of a new election
+(1) If the King in Council has decided that a new election shall be held under § 18-2 third paragraph before the new county council or municipal council has constituted itself, the term of office of the sitting county council members or municipal council members shall be extended until the new election has been finally approved.
+(2) If the King in Council has decided that a new election shall be held under § 18-2 third paragraph after the constituent meeting of the newly elected county council or municipal council, the newly elected county council members or municipal council members shall remain in office until the new election has been finally approved.
+@@ 48 § 19-1
+# New election settlement for the Storting
+(1) The Storting shall notify the District Electoral Committee if the seat of a representative or deputy representative in the Storting becomes vacant. The District Electoral Committee shall then carry out a new election settlement.
+(2) The District Electoral Committee shall issue credentials to the new representative or deputy representative. The credentials shall show which number in the order of representatives or deputy representatives the person elected shall have. If the credentials concern a deputy representative, they shall also state which representative he or she shall replace. The credentials shall be sent to the Storting.
+(3) The District Electoral Committee shall inform the new representative or deputy representative of the election.
+@@ 49 § 19-2
+# New election settlement for the county council or the municipal council
+(1) The chair of the county council shall notify the County Electoral Committee if the seat of a representative in the county council becomes vacant. The mayor shall notify the Electoral Committee if the seat of a representative in the municipal council becomes vacant. The County Electoral Committee or the Electoral Committee then carries out a new election settlement.
+(2) If the chair of the county council or the mayor considers it necessary, the County Electoral Committee or the Electoral Committee shall carry out a new election settlement also when the seat of a deputy representative has become vacant.
+(3) The County Electoral Committee or the Electoral Committee shall inform the new representative or deputy representative of the election.
+(4) If the seat of a deputy representative has become vacant and cannot be filled through a new election settlement, the group that has a vacant deputy representative seat may propose who shall fill the seat. The group then informs the County Electoral Committee or the Electoral Committee, which elects the proposed person if he or she is eligible for election and has consented to being elected. If the municipal council election was held as a majority election, the municipal council shall propose a person for the vacant seat. The fourth paragraph second sentence applies correspondingly.
+@@ 50 § 20-1
+# Electronic election administration system
+(1) The Ministry shall make available an electronic election administration system which the municipalities and the county authorities shall use.
+(2) If the municipalities or the county authorities count the ballot papers by machine, the system shall be used.
+@@ 51 § 20-2
+# Regulations
+The Ministry may issue regulations on requirements for use of the electronic election administration system.
+@@ 52 § 21-1
+# Trials in connection with elections
+(1) The King in Council may approve trials
+a. in which elections are conducted in a way that departs from the provisions of this Act
+b. with direct election of popularly elected bodies other than those to which this Act applies.
+(2) The King in Council lays down conditions for trials and decides which provisions may be departed from.
+@@ 53 § 21-2
+# Access to the electoral register and the other material
+(1) Access to the electoral register may be given only to
+a. public employees who need such access in order to be able to carry out their work duties
+b. researchers for scientific purposes with the consent of the population register authority
+c. others when this follows from this Act.
+(2) Access to the other election material may be given only to researchers for scientific purposes with the consent of the proper authority.
+@@ 54 § 21-3
+# Duty of confidentiality
+Persons who, through tasks in connection with the election, gain knowledge of how a voter has voted have a duty of confidentiality about this.
+@@ 55 § 21-4
+# Calculation of time limits
+(1) If a date that is the starting point for a time limit falls on a Saturday or a public holiday, the time limit begins to run on the next following working day.
+(2) If a time limit ends on a Saturday or a public holiday, the time limit is extended to the next following working day.
+(3) If a date that is the earliest time for an act under this Act falls on a Saturday or a public holiday, the act may not be carried out until the next following working day.
+(4) If a date that is the latest time for an act under this Act falls on a Saturday or public holiday, the act may also be carried out on the next following working day.
+@@ 56 § 21-5
+# Failure to meet time limits
+If a notice or complaint is given after the expiry of a time limit under this Act, it may be considered only if the failure to meet the time limit is due to obstacles that were outside the control of the person giving the notice or the complainant, and that it was disproportionately burdensome to overcome.
+@@ 57 § 21-6
+# Information for election statistics
+The District Electoral Committees, the County Electoral Committees and the Electoral Committees have a duty to give the Ministry and Statistics Norway the information that the Ministry or Statistics Norway considers necessary in order to be able to publish election results or produce official election statistics.
+@@ 58 § 21-7
+# Election observation
+(1) The Ministry may accredit national and international election observers from institutions or organisations to observe the conduct of elections to the Storting, county councils or municipal councils.
+(2) The municipalities and the county authorities have a duty to receive accredited election observers and to facilitate election observation.
+@@ 59 § 21-8
+# Publication of election results and forecasts on election day
+Before 21:00 on election day it is not permitted to
+a. give out information about or publish election results
+b. publish forecasts made on the basis of surveys on election day or the day before.
+@@ 60 § 21-9
+# Administrative fine
+(1) An undertaking or an individual that intentionally or negligently contravenes § 18-5 or § 21-8 may be ordered by the Norwegian Media Authority to pay an administrative fine of up to 28 times the National Insurance basic amount. Undertaking here means a company, cooperative undertaking, association or other body of persons, sole proprietorship, foundation, estate or public enterprise.
+(2) In setting the amount of the fine, particular weight shall be given to
+a. how serious the contravention is
+b. whether the contravention was committed to promote the interests of the undertaking or the person
+c. whether the undertaking or the person has had or could have obtained any advantage from the contravention
+d. whether the undertaking or the person has previously breached the prohibition in § 18-5 or § 21-8
+e. the financial capacity of the undertaking or the person.
+If the contravention was committed by an undertaking, weight shall also be given to whether the undertaking could have prevented the contravention by guidelines, instruction, training, control or other measures.
+(3) The administrative fine accrues to the Treasury and is a ground for enforcement by execution against assets.
+@@ 61 § 21-10
+# Appeal against a decision on an administrative fine, etc.
+(1) A decision on an administrative fine may be appealed to an independent appeals board appointed by the King. The board shall have three members. The King decides who shall be the chair of the board.
+(2) The appeals board may not alter the decision of the Norwegian Media Authority on its own initiative.
+(3) No general instructions may be given on the enforcement by the Norwegian Media Authority or the appeals board of the provisions on administrative fines in this Act, nor may orders be given on their exercise of authority in individual cases. Their decisions may not be altered.
+(4) The Ministry may issue regulations on the appointment and composition of the appeals board and on the implementation of decisions on administrative fines, including on the collection of and time limit for payment of fines.
+@@ 62 § 22-1
+# Commencement
+(1) The Act applies from the time the King decides. From the same time, the Act of 28 June 2002 no. 57 on elections to the Storting, county councils and municipal councils is repealed.
+(2) The King may bring into force and repeal the individual provisions at different times.

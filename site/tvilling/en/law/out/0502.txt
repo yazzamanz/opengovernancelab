@@ -1,0 +1,245 @@
+@@ 0 § ctt-aIX
+# Modification of the provisions on default remedies
+1. In addition to the remedies specified in Chapter III of the Convention, the creditor may, to the extent that the debtor has at any time consented, and in the cases dealt with in that Chapter:
+a. procure the de-registration of the aircraft, and
+b. procure the export and physical transfer of the aircraft object from the territory in which it is situated.
+2. The creditor shall not exercise the remedies specified in the preceding paragraph unless there is prior consent in writing from the holder of any registered interest ranking in priority to that of the creditor.
+3. Article 8 no. 3 of the Convention shall not apply to aircraft objects. All remedies listed in the Convention in relation to an aircraft object shall be exercised in a commercially reasonable manner. A remedy shall be deemed to be exercised in a commercially reasonable manner where it is exercised in accordance with a provision of the agreement, except where such a provision is manifestly unreasonable.
+4. A chargee that gives interested persons ten or more working days' prior written notice of a proposed sale or a proposed lease shall be deemed to satisfy the requirement to give “reasonable prior notice in writing” specified in Article 8 no. 4 of the Convention. The preceding paragraph shall not, however, prevent a chargee and a chargor or a guarantor from agreeing to a longer period of notice.
+5. The registry authority in a Contracting State shall, subject to applicable laws and regulations on aviation safety, honour a request for de-registration and export if:
+a. the request is properly submitted by the authorised party under a registered, irrevocable authorisation to request de-registration and export, and
+b. the authorised party certifies to the registry authority, if required by that authority, that all registered interests ranking in priority to that held by the authorised creditor have been discharged, or that the holders of those interests have given their consent to the de-registration and export.
+6. A chargee proposing that an aircraft be de-registered and exported under no. 1 otherwise than pursuant to a court order shall give reasonable prior notice in writing of the proposed de-registration and export to:
+a. interested persons as specified in Article 1 letter m) i) and ii) of the Convention, and
+b. interested persons as specified in Article 1 letter m) iii) of the Convention who have given notice of their rights to the chargee within a reasonable time prior to the de-registration and export.
+@@ 1 § ctt-aX
+# Modification of the provisions on relief pending final determination
+1. This Article shall not apply unless a Contracting State has made a declaration under Article XXX no. 2, and only to the extent stated in the declaration.
+2. For the purposes of Article 13 no. 1 of the Convention, “speedy”, in the context of the creditor obtaining an order for relief, shall mean within such number of working days from the date of filing of the application as is specified in the declaration made by the Contracting State in which the application is made.
+3. In Article 13 no. 1 of the Convention the following shall be added immediately after letter d):
+“e. if at any time the debtor and the creditor specifically so agree, sale and application of the proceeds of the sale”,
+and in Article 43 no. 2 the words “letter d)” shall be replaced by the words “letters d) and e)”.
+4. The debtor's ownership or any other interest passing on a sale under the preceding paragraph is free from any other right or interest over which the creditor's international interest has priority under the provisions of Article 29 of the Convention.
+5. The creditor and the debtor or any other interested person may agree in writing that Article 13 no. 2 of the Convention shall not apply.
+6. With regard to the remedies mentioned in Article IX no. 1,
+a. they shall be made available by the registry authority and other administrative authorities, as applicable, in a Contracting State within five working days from the date on which the creditor notifies those authorities that the remedy specified in Article IX no. 1 has been granted or, where the remedy is granted by a foreign court, that it has been recognised by a court of that Contracting State, and that the creditor is entitled to procure those remedies in accordance with the Convention, and
+b. the competent authorities shall immediately give the creditor support and assistance in connection with the exercise of the remedies, in accordance with applicable laws and regulations on aviation safety.
+7. Nos. 2 and 6 shall not affect laws and regulations on aviation safety.
+@@ 2 § ctt-aXI
+# Remedies on insolvency
+1. This Article shall not apply unless a Contracting State that is the primary insolvency jurisdiction has made a declaration pursuant to Article XXX no. 3.
+Alternative A
+2. Upon the occurrence of an insolvency-related event, the insolvency administrator or the debtor, as applicable, shall, subject to no. 7, give possession of the aircraft object to the creditor no later than the earlier of the following two dates:
+a. when the waiting period has expired, and
+b. the date on which the creditor would have been entitled to take possession of the aircraft object if this Article did not apply.
+3. In this Article, the “waiting period” shall be the period specified in a declaration of the Contracting State that is the primary insolvency jurisdiction.
+4. References in this Article to the “insolvency administrator” are to that person in an official, not in a personal, capacity.
+5. Until the creditor has been given the opportunity to take possession of the aircraft object pursuant to no. 2,
+a. the insolvency administrator or the debtor, as applicable, shall preserve and maintain the aircraft object and maintain its value in accordance with the agreement, and
+b. the creditor shall be entitled to apply for any other interim relief available under the applicable law.
+6. Letter a) of the preceding paragraph shall not prevent the aircraft object from being used under arrangements entered into with a view to preserving and maintaining the aircraft object and maintaining its value.
+7. The insolvency administrator or the debtor, as applicable, may retain possession of the aircraft object where, by the time specified in no. 2, it has cured all defaults other than those due to the opening of the insolvency proceedings and has undertaken to perform all future obligations under the agreement. No new waiting period shall be granted in the event of default in the performance of future obligations.
+8. With regard to the remedies dealt with in Article IX no. 1,
+a. they shall be made available in a Contracting State by the registry authority and the administrative authorities, as applicable, within five working days from the date on which the creditor notifies those authorities that it is entitled to procure those remedies in accordance with the Convention, and
+b. the competent authorities shall immediately give the creditor support and assistance in connection with the exercise of those remedies, in accordance with applicable laws and regulations on aviation safety.
+9. After the date specified in no. 2 it is prohibited to prevent or delay the exercise of remedies permitted under the Convention or this Protocol.
+10. The debtor's obligations under the agreement may not be modified without the consent of the creditor.
+11. No provision in the preceding paragraph shall be construed so as to affect any authority the insolvency administrator may have under the applicable law to terminate the agreement.
+12. No rights or interests, except for non-consensual rights or interests belonging to a category covered by a declaration pursuant to Article 39 no. 1, shall have priority over registered interests in the insolvency proceedings.
+13. The Convention, as modified by Article IX of this Protocol, shall apply to the exercise of all remedies under this Article.
+Alternative B
+2. Upon the occurrence of an insolvency-related event, the insolvency administrator or the debtor, as applicable, shall, upon the request of the creditor and within the period specified in a declaration of a Contracting State pursuant to Article XXX no. 3, give notice to the creditor whether it will:
+a. cure all defaults other than those due to the opening of the insolvency proceedings, and undertake to perform all future obligations under the agreement and related documents, or
+b. give the creditor the opportunity to take possession of the aircraft object in accordance with the applicable law.
+3. The applicable law referred to in letter b) may permit the court to require that additional steps be taken or additional security be provided.
+4. The creditor shall be able to provide evidence of its claims and show that its international interest has been registered.
+5. If the insolvency administrator or the debtor, as applicable, does not give notice in accordance with no. 2, or when the insolvency administrator or the debtor has declared that it will give the creditor the opportunity to take possession of the aircraft object but fails to do so, the court may permit the creditor to take possession of the aircraft object upon such terms as the court may order, and may require that additional steps be taken or additional security be provided.
+6. The aircraft object shall not be sold as long as a court has not made a decision regarding the claim and the international interest.
+@@ 3 § ctt-aXII
+# Insolvency assistance
+1. This Article shall not apply unless a Contracting State has made a declaration pursuant to Article XXX no. 1.
+2. The courts of a Contracting State in which an aircraft object is situated shall, in accordance with the law of the Contracting State, co-operate to the maximum extent possible with foreign courts and foreign insolvency administrators in carrying out the provisions of Article XI.
+@@ 4 § ctt-aXIII
+# Authorisation to request de-registration and export permission
+1. This Article shall not apply unless a Contracting State has made a declaration pursuant to Article XXX no. 1.
+2. Where the debtor has issued an irrevocable authorisation to request de-registration and export permission substantially in the form annexed to this Protocol, and has submitted the authorisation to the registry authority for recordation, the authorisation shall be recorded in such form.
+3. The person to whom the authorisation has been issued (the “authorised party”), or the person designated by that person, shall be the sole person entitled to exercise the remedies specified in Article IX no. 1, and may do so only in accordance with the authorisation and applicable laws and regulations on aviation safety. The authorisation may not be revoked by the debtor without the consent in writing of the authorised party. The registry authority shall, at the request of the authorised party, remove an authorisation that has been entered in the registry.
+4. The registry authority and other administrative authorities in the Contracting States shall immediately give the authorised party support and assistance in connection with the exercise of the remedies specified in Article IX.
+@@ 5 § ctt-aXIV
+# Modification of the provisions on priority
+1. A buyer of an aircraft object under a registered sale acquires its interest in the aircraft object free from an interest registered at a later time and from an unregistered interest, even if the unregistered interest is known to the buyer.
+2. A buyer of an aircraft object acquires its interest in the aircraft object subject to an interest registered at the time of the purchase.
+3. Ownership of or another right or interest in an aircraft engine shall not be affected by the fact that the engine has been installed on or removed from an aircraft.
+4. Article 29 no. 7 of the Convention shall apply to an object that is not an aircraft object and that is installed on an airframe, an aircraft engine or a helicopter.
+@@ 6 § ctt-aXV
+# Modification of the provisions on assignment
+In Article 33 no. 1 of the Convention the following shall be added immediately after letter b):
+“and c) the debtor has consented in writing, whether or not the consent is given in advance of the assignment or identifies the assignee.”
+@@ 7 § ctt-aXVI
+# Provisions concerning the debtor
+1. In the absence of a default as defined in Article 11 of the Convention, the debtor shall be entitled to the quiet possession and use of the aircraft object in accordance with the agreement as against:
+a. the creditor and the holder of any interest from which the debtor takes free pursuant to Article 29 no. 4 of the Convention or, in the capacity of buyer, pursuant to Article XIV no. 1 of this Protocol, unless and to the extent that the debtor has otherwise agreed, and
+b. the holder of any interest to which the debtor's right is subject pursuant to Article 29 no. 4 of the Convention or, in the capacity of buyer, pursuant to Article XIV no. 2 of this Protocol, but only to the extent that the holder has agreed.
+2. No provision in the Convention or this Protocol affects the liability of the creditor for breach of the agreement under the applicable law, in so far as the agreement relates to an aircraft object.
+@@ 8 § ctt-aXVII
+# The Supervisory Authority and the Registrar
+1. The Supervisory Authority shall be the international entity designated by a resolution at the Diplomatic Conference to Adopt a Mobile Equipment Convention and an Aircraft Protocol.
+2. Where the international entity referred to in the preceding paragraph is neither able nor willing to act as Supervisory Authority, a conference of Signatory and Contracting States shall be convened to designate another Supervisory Authority.
+3. The Supervisory Authority and its officers and employees shall enjoy immunity from legal and administrative process, in accordance with the rules applicable to them as an international entity, or on another basis.
+4. The Supervisory Authority may establish a commission of experts whose members are chosen from among persons nominated by the Signatory and Contracting States and having the necessary qualifications and experience, and entrust the commission with the task of assisting the Supervisory Authority in its work.
+5. The first Registrar shall operate the International Registry for five years from the date on which this Protocol enters into force. Thereafter, the Registrar shall be appointed or have its mandate renewed by the Supervisory Authority every five years.
+@@ 9 § ctt-aXVIII
+# The first regulations
+The first regulations shall be made by the Supervisory Authority and take effect when this Protocol enters into force.
+@@ 10 § ctt-aXIX
+# Designated entry points
+1. Subject to no. 2, a Contracting State may at any time designate one or more entities in its territory as an entry point which shall or may transmit necessary registration information to the International Registry, with the exception of registration of a notice of a national interest or a right or interest under Article 40 arising under the law of another State.
+2. A designation under the preceding paragraph may permit, but not compel, use of one or more designated entry points for the information necessary to make a registration in respect of aircraft engines.
+@@ 11 § ctt-aXX
+# Additional modifications of the provisions on the Registry
+1. For the purposes of Article 19 no. 6 of the Convention, the search criteria for an aircraft object shall be the manufacturer's serial number, the name of the manufacturer and the model designation, together with such information as is additionally necessary for the object to be individually identifiable. Such supplementary information shall be as specified in the regulations.
+2. For the purposes of Article 25 no. 2 of the Convention and in the circumstances specified there, the holder of a registered prospective international interest or a registered prospective assignment of an international interest, or the person in whose favour a prospective sale has been registered, shall take such steps as are within that person's power to have the registration discharged within five working days after the request dealt with in the same paragraph is received.
+3. The fees referred to in Article 17 no. 2 letter h) of the Convention shall be determined so as to cover the reasonable costs of establishing, operating and regulating the International Registry, and the reasonable costs associated with the Supervisory Authority performing its functions, exercising its powers and discharging its duties as dealt with in Article 17 no. 2 of the Convention.
+4. The Registrar shall perform and administer the centralised functions of the International Registry on a twenty-four hour basis. The various entry points shall as a minimum be kept open during ordinary working hours in their respective territories.
+5. The insurance or financial guarantee referred to in Article 28 no. 4 of the Convention shall, in respect of each event, cover an amount that is not less than the maximum value of the aircraft object as determined by the Supervisory Authority.
+6. No provision in the Convention shall prevent the Registrar from taking out insurance or procuring a financial guarantee covering events for which the Registrar is not liable under Article 28 of the Convention.
+@@ 12 § ctt-aXXI
+# Modification of the provisions on jurisdiction
+For the purposes of Article 43 of the Convention and subject to Article 42 of the Convention, a court of a Contracting State shall also have jurisdiction where the aircraft object is a helicopter, or an airframe pertaining to an aircraft, that is registered in that State.
+@@ 13 § ctt-aXXII
+# Waiver of sovereign immunity
+1. Subject to no. 2, a waiver of sovereign immunity from legal proceedings before the courts specified in Article 42 or Article 43 of the Convention, or in respect of enforcement of rights and interests in an aircraft object under the Convention, shall be binding, and the waiver shall confer jurisdiction and permit enforcement, as the case may be, if the other conditions for conferring such jurisdiction or authority for enforcement are satisfied.
+2. A waiver under the preceding paragraph shall be in writing and contain a description of the aircraft object.
+@@ 14 § ctt-aXXIII
+# Relationship with the Convention on the International Recognition of Rights in Aircraft
+The Convention shall, for a Contracting State that is a party to the Convention on the International Recognition of Rights in Aircraft, signed at Geneva on 19 June 1948, take precedence over that convention in so far as it applies to aircraft as defined in this Protocol and to aircraft objects. With respect to rights or interests not covered or affected by this Convention, however, it shall not take precedence over the Geneva Convention.
+@@ 15 § ctt-aXXIV
+# Relationship with the Convention for the Unification of Certain Rules Relating to the Precautionary Attachment of Aircraft
+1. The Convention shall, for a Contracting State that is a party to the Convention for the Unification of Certain Rules Relating to the Precautionary Attachment of Aircraft, signed at Rome on 29 May 1933, take precedence over that convention in so far as it applies to aircraft as defined in this Protocol.
+2. A Contracting State that is a party to that convention may, at the time of ratification, acceptance, approval of or accession to this Protocol, declare that it will not apply this Article.
+@@ 16 § ctt-aXXV
+# Relationship with the UNIDROIT Convention on International Financial Leasing
+The Convention shall take precedence over the UNIDROIT Convention on International Financial Leasing, signed at Ottawa on 28 May 1988, in so far as it applies to aircraft objects.
+@@ 17 § ctt-aXXVI
+# Signature, ratification, acceptance, approval or accession
+1. This Protocol shall be open for signature in Cape Town on 16 November 2001 by the States participating in the Diplomatic Conference to Adopt a Mobile Equipment Convention and an Aircraft Protocol held at Cape Town from 29 October to 16 November 2001. After 16 November 2001, this Protocol shall be open for signature by all States at the headquarters of UNIDROIT (the International Institute for the Unification of Private Law) in Rome, until it enters into force in accordance with Article XXVIII.
+2. This Protocol shall be ratified, accepted or approved by the Signatory States.
+3. Any State that does not sign this Protocol may accede to it at any time.
+4. Ratification, acceptance, approval or accession shall take place by the deposit of a formal instrument to that effect with the Depositary.
+5. A State may not become a party to this Protocol unless it is or becomes also a party to the Convention.
+@@ 18 § ctt-aXXVII
+# Regional Economic Integration Organisations
+1. A Regional Economic Integration Organisation that is constituted by sovereign States and has competence over certain matters governed by this Protocol may also sign, accept, approve or accede to this Protocol. The Regional Economic Integration Organisation shall in that case have the rights and obligations of a Contracting State, to the extent that that Organisation has competence over matters governed by this Protocol. Where the number of Contracting States is relevant in this Protocol, the Regional Economic Integration Organisation shall not count as a Contracting State in addition to those of its Member States that are Contracting States.
+2. The Regional Economic Integration Organisation shall, at the time of signature, acceptance, approval or accession, make a declaration to the Depositary specifying the matters governed by this Protocol in respect of which competence has been transferred to the Organisation by its Member States. The Regional Economic Integration Organisation shall without delay notify the Depositary of any change in the distribution of competence, including new transfers of competence, in a declaration pursuant to this paragraph.
+3. Any reference to a “Contracting State” or “Contracting States” or “State Party” or “States Parties” in this Protocol applies also to a Regional Economic Integration Organisation where the context so requires.
+@@ 19 § ctt-aXXVIII
+# Entry into force
+1. This Protocol enters into force on the first day of the month following the expiration of a period of three months from the date of the deposit of the eighth instrument of ratification, acceptance, approval or accession, between the States that have deposited such instruments.
+2. For other States this Protocol enters into force on the first day of the month following the expiration of a period of three months from the date of the deposit of their instrument of ratification, acceptance, approval or accession.
+@@ 20 § ctt-aXXIX
+# Territorial units
+1. If a Contracting State has territorial units with different systems of law applicable to matters governed by this Protocol, it may, at the time of ratification, acceptance, approval or accession, declare that this Protocol shall extend to all its territorial units or only to one or some of them, and may at any time modify its declaration by making a new one.
+2. Such a declaration shall state expressly the territorial units to which this Protocol shall apply.
+3. If a Contracting State has not made a declaration under no. 1, this Protocol shall apply to all territorial units of that State.
+4. Where a Contracting State declares that this Convention shall extend to one or more of its territorial units, declarations under this Protocol may be made in respect of each territorial unit, and declarations made in respect of one territorial unit may be different from declarations made in respect of another territorial unit.
+5. If this Protocol, in accordance with a declaration made under no. 1, extends to one or more territorial units of a Contracting State,
+a. the debtor shall be considered to be situated in a Contracting State only if it is incorporated or formed under a law in force in a territorial unit to which the Convention and this Protocol apply, or if it has its registered office or statutory seat, its centre of administration, its place of business or its habitual residence in a territorial unit to which the Convention and this Protocol apply,
+b. any reference to the aircraft object being situated in a Contracting State shall be understood as referring to the aircraft object being situated in a territorial unit to which the Convention and this Protocol apply, and
+c. any reference to the administrative authorities in that Contracting State shall also be construed as referring to the competent administrative authorities in a territorial unit to which the Convention and this Protocol apply, and any reference to the national register or the registry authority in that Contracting State shall also be construed as referring to the aircraft register or the competent registry authority in the territorial unit or units to which the Convention and this Protocol apply.
+@@ 21 § ctt-aXXX
+# Declarations relating to certain provisions
+1. A Contracting State may, at the time of ratification, acceptance, approval of or accession to this Protocol, declare that it will apply one or more of Articles VIII, XII and XIII of this Protocol.
+2. A Contracting State may, at the time of ratification, acceptance, approval of or accession to this Protocol, declare that it will apply Article X of this Protocol wholly or in part. If it makes such a declaration with respect to Article X no. 2, it shall specify the number of working days dealt with there.
+3. A Contracting State may, at the time of ratification, acceptance, approval of or accession to this Protocol, declare that it will apply Alternative A or Alternative B of Article XI in its entirety, and shall in that case specify the types of insolvency proceedings, if any, to which it will apply Alternative A and the types of insolvency proceedings, if any, to which it will apply Alternative B. A Contracting State making a declaration pursuant to this paragraph shall specify the period dealt with in Article XI.
+4. The courts of the Contracting States shall apply Article XI in accordance with the declaration made by the Contracting State that is the primary insolvency jurisdiction.
+5. A Contracting State may, at the time of ratification, acceptance, approval of or accession to this Protocol, declare that it will not apply the provisions of Article XXI, wholly or in part. The declaration shall specify under which conditions the relevant Article will be applied, if it will be applied only in part, or which other forms of interim relief will be applied.
+@@ 22 § ctt-aXXXI
+# Declarations under the Convention
+Declarations made under the Convention, including declarations made under Articles 39, 40, 50, 53, 54, 55, 57, 58 and 60 of the Convention, shall be deemed to have also been made under this Protocol, unless otherwise stated.
+@@ 23 § ctt-aXXXII
+# Reservations and declarations
+1. No reservations may be made to this Protocol, but declarations dealt with in Articles XXIV, XXIX, XXX, XXXI, XXXIII and XXXIV may be made in accordance with those provisions.
+2. Any declaration or subsequent declaration, or any withdrawal of a declaration, made under this Protocol shall be notified in writing to the Depositary.
+@@ 24 § ctt-aXXXIII
+# Subsequent declarations
+1. A State Party may make a subsequent declaration, other than declarations made in accordance with Article XXXI under Article 60 of the Convention, at any time after this Protocol has entered into force for that State, by notifying the Depositary to that effect.
+2. Any subsequent declaration shall take effect on the first day of the month following the expiration of a period of six months from the date on which the Depositary receives the notification. Where it is specified in the notification that the declaration shall take effect only after a longer period, it shall take effect upon the expiration of such longer period from the receipt of the notification by the Depositary.
+3. Notwithstanding the preceding paragraphs, this Convention shall continue to apply as if no subsequent declarations had been made, in respect of all rights and interests arising before the subsequent declaration takes effect.
+@@ 25 § ctt-aXXXIV
+# Withdrawal of declarations
+1. A State Party that has made a declaration under this Convention, other than a declaration made in accordance with Article XXXI under Article 60 of the Convention, may withdraw the declaration at any time by notifying the Depositary to that effect. The withdrawal shall take effect on the first day of the month following the expiration of a period of six months from the date on which the Depositary receives the notification.
+2. Notwithstanding the preceding paragraph, this Protocol shall continue to apply as if no declaration had been withdrawn, in respect of all rights and interests arising before the withdrawal takes effect.
+@@ 26 § ctt-aXXXV
+# Denunciation
+1. Any State Party may denounce this Convention by notification in writing to the Depositary.
+2. The denunciation shall take effect on the first day of the month following the expiration of a period of twelve months from the date on which the Depositary receives the notification.
+3. Notwithstanding the preceding paragraphs, this Protocol shall continue to apply as if no denunciation had been made, in respect of all rights and interests arising before the denunciation takes effect.
+@@ 27 § ctt-aXXXVI
+# Review Conferences, amendments and other related matters
+1. The Depositary shall every year, or at other appropriate intervals, in consultation with the Supervisory Authority, prepare a report for the States Parties on how the international regime established by the Convention, as amended by this Protocol, has operated in practice. In its work on the reports, the Depositary shall take into account the reports of the Supervisory Authority on how the international registration system functions.
+2. At the request of not less than twenty-five per cent of the States Parties, the Depositary shall from time to time and in consultation with the Supervisory Authority convene a Review Conference of the Parties to consider:
+a. how the Convention, as amended by this Protocol, is applied in practice, and whether it actually facilitates the asset-based financing and leasing of aircraft objects covered by its provisions,
+b. the judicial interpretation and the application of the provisions of this Protocol and of the regulations,
+c. how the international registration system functions, how the Registrar carries out its activities, and how the Supervisory Authority carries out its oversight of the Registrar, on the basis of the reports from the Supervisory Authority, and
+d. whether it is desirable to amend this Protocol or the provisions on the International Registry.
+3. Any amendment to this Protocol shall be approved by at least a two-thirds majority of the States Parties participating in the conference referred to in the preceding paragraph, and shall then enter into force for the States that have ratified, accepted or approved the amendment, when it has been ratified, accepted or approved by eight States in accordance with the provisions of Article XXVIII on the entry into force of the Protocol.
+@@ 28 § ctt-aXXXVII
+# The Depositary and its functions
+1. The instruments of ratification, acceptance, approval or accession shall be deposited with the International Institute for the Unification of Private Law (UNIDROIT), hereinafter called the Depositary.
+2. The Depositary shall:
+a. inform all Contracting States of:
+i. each new signature or deposit of an instrument of ratification, acceptance, approval or accession, with a statement of the date,
+ii. the date of entry into force of this Protocol,
+iii. all declarations made in accordance with this Protocol, with a statement of the date,
+iv. the withdrawal or amendment of declarations, with a statement of the date, and
+v. notifications of denunciation of this Protocol, with a statement of the date of the denunciation and the date on which the denunciation takes effect,
+b. transmit certified copies of this Protocol to all Contracting States,
+c. ensure that the Supervisory Authority and the Registrar are provided with a copy of all instruments of ratification, acceptance, approval or accession, with a statement of the date of deposit, of any declaration or withdrawal or amendment of a declaration, and of any notification of denunciation, with a statement of the date of the denunciation, so that all information is fully and easily available, and
+d. perform the other functions customarily assigned to a depositary.
+IN WITNESS WHEREOF the undersigned plenipotentiaries have signed this Convention.
+DONE at Cape Town, this sixteenth day of November, two thousand and one, in a single original in the English, Arabic, Chinese, French, Russian and Spanish languages, all texts being equally authentic, after the secretariat of the conference, under the authority of the presidency of the conference, has verified within ninety days of the date of this document that the texts are consistent with one another.
+@@ 29 heading
+XIII. Commencement and transitional provisions
+@@ 30 § kapIV
+# IV
+The following amendments are made to the Act of 22 May 1981 no. 25 on procedure in criminal cases: – – –
+§ 186 second paragraph new third and fourth sentences shall read:
+– – –. The provision on the right to receive visits in the Execution of Sentences Act § 31 eighth paragraph applies correspondingly.
+§ 186 current second paragraph third and fourth sentences become the new third paragraph.
+@@ 31 § kapIX
+# IX
+The following amendments are made to the Act of 18 May 2001 no. 21 on the execution of sentences etc.:
+§ 37 shall read: – – –
+§ 40 new tenth paragraph shall read:
+The sanctions in the second paragraph and in the fourth paragraph second and third sentences may not be used against inmates under 18 years of age. The Ministry may issue regulations with supplementary provisions on less intrusive sanctions for breaches of the execution of the sentence for this group of inmates.
+@@ 32 § kapXIII
+# XIII. Commencement and transitional provisions
+1. The Act applies from the date decided by the King. The King may bring the individual provisions into force at different times.
+2. The King may issue further transitional provisions.
+@@ 33 § 1
+# National Wages Board
+The National Wages Board has its seat in Oslo.
+@@ 34 § 2
+# Cases dealt with by the National Wages Board
+(1) If a dispute of interests under the Labour Disputes Act § 1 letter j is not resolved by mediation, the parties may jointly bring the dispute before the National Wages Board.
+(2) A decision of the National Wages Board has the same effect as a collective agreement.
+@@ 35 § 3
+# Composition of the National Wages Board
+(1) The National Wages Board shall have a chair and eight other members.
+(2) The chair of the National Wages Board and four members with personal deputy members are appointed by the King for three years. One of the members shall represent employee interests, and one employer interests.
+(3) The parties to the individual dispute each designate two members in addition.
+(4) In cases under the Public Service Labour Disputes Act § 26 and § 26 a, the Board sits with a chair and six other members. The parties to the individual dispute each designate one member.
+(5) If a party does not designate its members within the time limit set by the chair, the members are appointed by the Ministry.
+(6) With the consent of the parties, the chair of the National Wages Board may decide that the Board shall sit with three members in a dispute. The parties to the dispute each designate one member. The Board is chaired by the chair or one of the other permanent members who do not represent the interests of a party.
+(7) Members who do not represent employee or employer interests must satisfy the requirements in the Labour Disputes Act § 36 first paragraph and § 40.
+@@ 36 § 4
+# Voting
+(1) The decisions of the National Wages Board are made by a majority of votes.
+(2) The permanent members of the Board who do not represent the interests of a party have the right to vote.
+(3) In addition, one of the members designated by each of the parties to the individual dispute has the right to vote. The parties shall state who this is when making the designation. This member may, with the consent of the permanent member for the party interest concerned, transfer his or her right to vote to that member.
+@@ 37 § 5
+# Procedure
+The Labour Disputes Act chapters 4 and 5 apply correspondingly as far as appropriate.
+@@ 38 § 6
+# Commencement
+The Act enters into force from the date decided by the King. From the date on which the Act enters into force, the Act of 19 December 1952 no. 7 on wages boards in labour disputes is repealed.

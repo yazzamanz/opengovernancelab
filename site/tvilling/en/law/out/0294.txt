@@ -1,0 +1,265 @@
+@@ 0 heading
+General provisions.
+@@ 1 heading
+The Sami Parliament.
+@@ 2 heading
+Sami languages
+@@ 3 heading
+Chapter 4 Consultations
+@@ 4 heading
+Transitional provisions and commencement.
+@@ 5 § 1-1
+# Purpose of the Act. Relationship to international law
+The purpose of the Act is to facilitate that the Sami people in Norway can safeguard and develop their language, their culture and their community life.
+The Act applies subject to the limitations that follow from ILO Convention no. 169 concerning indigenous and tribal peoples in independent countries. The Act shall be applied in accordance with the rules of international law concerning indigenous peoples and minorities.
+@@ 6 § 1-2
+# The Sami Parliament.
+The Sami people shall have their own nationwide Sami Parliament elected by and among the Sami.
+@@ 7 § 1-3
+# Annual report of the Sami Parliament.
+The annual report of the Sami Parliament is sent to the King.
+@@ 8 § 1-4
+# Financial responsibility of the State.
+The special expenses incurred by county authorities and municipalities in connection with elections to the Sami Parliament are covered by the State.
+The King issues regulations on the implementation of the first paragraph.
+@@ 9 § 1-5
+# Sami languages
+The Sami languages and Norwegian are languages of equal worth. South Sami, Lule Sami and North Sami shall have equal status with Norwegian pursuant to the provisions of chapter 3.
+@@ 10 § 1-6
+# The Sami flag
+The Sami flag is the flag approved by the 13th Nordic Sami Conference on 15 August 1986.
+The Sami Parliament may by regulations lay down further provisions on the use of the Sami flag.
+@@ 11 § 2-1
+# The Sami Parliament's field of work and authority.
+The Sami Parliament's field of work is all matters which in the opinion of the Parliament particularly affect the Sami people.
+The Sami Parliament may on its own initiative raise and issue statements on all matters within its field of work. It may also on its own initiative submit matters to public authorities and private institutions, etc.
+The Sami Parliament may be delegated authority to administer the appropriations granted for Sami purposes in the annual national budget. The Ministry lays down rules for the financial management of the Sami Parliament. The Sami Parliament may issue regulations on the allocation and use of grants.
+The Sami Parliament has decision-making authority when this follows from other provisions of the Act or is laid down in another manner.
+@@ 12 § 2-2
+# Obtaining a statement from the Sami Parliament.
+Other public bodies should give the Sami Parliament the opportunity to express an opinion before they make a decision in matters within the Sami Parliament's field of work.
+@@ 13 § 2-3
+# Method of election, time of election and electoral term.
+Elections to the Sami Parliament are held as direct elections.
+The election is held by proportional representation when more than one proposed electoral list is approved in a constituency. In other cases the election is held by majority vote.
+The election is held on the same day as the election to the Storting. In municipalities with fewer than 30 persons registered in the electoral roll, it is only possible to vote in advance in the election to the Sami Parliament.
+The Sami Parliament is elected for a period of four years. The electoral term is counted from the first of October in the election year.
+@@ 14 § 2-4
+# Constituencies and distribution of seats.
+In elections to the Sami Parliament, members and deputy members are elected from the following constituencies:
+1. Østre constituency/Nuortaguovllu válgabiire: the municipalities of Sør-Varanger, Nesseby, Vadsø, Vardø, Båtsfjord, Tana, Berlevåg, Lebesby and Gamvik in Finnmark county
+2. Ávjovári constituency/Ávjovári válgabiire: the municipalities of Karasjok, Kautokeino and Porsanger in Finnmark county
+3. Nordre constituency/Davveguovllu válgabiire: the municipalities of Nordkapp, Måsøy, Hammerfest, Alta, Hasvik and Loppa in Finnmark county and the municipalities of Skjervøy, Kvænangen and Nordreisa in Troms county
+4. Gáisi constituency/Gáiseguovllu válgabiire: the municipalities of Kåfjord, Storfjord, Lyngen, Karlsøy, Tromsø, Balsfjord, Målselv, Bardu, Senja and Sørreisa in Troms county
+5. Vesthavet constituency/Viestarmera válggabijrra/Viesttarmeara válgabiire: the municipalities of Dyrøy, Salangen, Lavangen, Gratangen, Tjeldsund, Ibestad, Harstad and Kvæfjord in Troms county and the municipalities from and including Saltdal, Beiarn and Meløy northwards in Nordland county
+6. South Sami constituency/Åarjel-Saepmie veeljemegievlie: the municipalities from and including Rana and Rødøy southwards in Nordland county, Trøndelag county, the municipalities of Surnadal and Sunndal in Møre og Romsdal county and the municipalities of Engerdal, Rendalen, Os, Tolga, Tynset and Folldal in Innlandet county
+7. Southern Norway constituency/Lulli-Norgga válgabiire: the municipalities in Møre og Romsdal and Innlandet counties that do not belong to constituency 6, and the counties of Vestland, Rogaland, Agder, Telemark, Buskerud, Vestfold, Akershus, Østfold and Oslo.
+39 representatives shall be elected to the Sami Parliament. The constituencies are first allocated two seats each. The remaining 25 seats are then distributed proportionally among the constituencies on the basis of the number of persons registered in the electoral roll, according to the method of distribution laid down in the Election Act § 11-3 third and fourth paragraphs. The Southern Norway constituency shall nevertheless not be allocated more seats than the constituency would have received if all 39 seats had been distributed proportionally among the constituencies.
+The King issues regulations with supplementary provisions on the distribution of seats and the return of candidates.
+@@ 15 § 2-5
+# Right to vote.
+The right to vote in elections to the Sami Parliament is held by all persons who have the right to vote in municipal council elections in the constituency, and who on election day are entered in the Sami Parliament's electoral roll in the constituency (cf. § 2-6).
+@@ 16 § 2-6
+# The Sami Parliament's electoral roll.
+All persons who make a declaration that they consider themselves to be Sami, and who either
+a. have Sami as their home language, or
+b. have or have had a parent, grandparent or great-grandparent with Sami as their home language, or
+c. are the child of a person who is or has been entered in the Sami Parliament's electoral roll, may demand to be entered in the Sami Parliament's electoral roll.
+A petition for entry in the Sami Parliament's electoral roll is addressed to the Sami Parliament.
+The Sami Parliament's electoral roll is prepared by the Sami Parliament on the basis of the National Population Register, the electoral roll at the last election to the Sami Parliament and the demands for entry or deletion received during the electoral term. The Sami Parliament's electoral roll shall be kept by municipality.
+When a person has been entered in the Sami Parliament's electoral roll, this may be registered in the National Population Register. This registration shall be available only to the authority responsible for conducting elections to the Sami Parliament, or with the consent of the Sami Parliament.
+The Sami Parliament's electoral roll may be kept by means of electronic data processing.
+@@ 17 § 2-7
+# Eligibility and right to propose candidates.
+All persons entered in the Sami Parliament's electoral roll in the constituency are eligible for election to the Sami Parliament. Those who are to be elected must also be registered in the National Population Register as resident in the constituency on election day. Staff of the Sami Parliament's administration are nevertheless not eligible.
+The right to propose candidates in the constituencies is held by all persons entered in the Sami Parliament's electoral roll in the constituency. A proposed electoral list must be signed by at least 30 Sami with the right to propose candidates.
+A group, party or similar association may apply to the Sami Parliament to be registered under a particular party name. A petition for registration shall be accompanied by signatures from at least 200 persons who have the right to vote and to propose candidates in elections to the Sami Parliament. Decisions on registration may not be appealed. The King may issue further provisions on the conditions and procedure for registration.
+@@ 18 § 2-8
+# Duty to accept election, grounds for exemption and duty to attend meetings.
+All persons who have the right to stand for election to the Sami Parliament have a duty to accept election unless they are exempted pursuant to the rules in the second paragraph.
+The right to demand exemption from election is held by all persons who
+a. have reached the age of sixty by the end of the election year, or
+b. have served as a member of the Sami Parliament for the last four years, or
+c. satisfy the election committee of the Sami Parliament that they will not be able to perform their duties as a member of the Sami Parliament without disproportionate difficulty.
+A person who is elected as a member of the Sami Parliament or of a body appointed by the Sami Parliament has a duty to take part in the meetings of the Sami Parliament or of the respective body unless there is a valid reason for absence.
+An employee is entitled to time off from work to the extent necessary because of the duties in the Sami Parliament or in the body of which the person concerned is appointed a member.
+@@ 19 § 2-9
+# Exemption and withdrawal during the electoral term.
+Members of the Sami Parliament who cannot perform the duties of their office without disproportionate difficulty may, on application, be exempted from office by the Sami Parliament for a specified time or for the remainder of the electoral term.
+Members who are employed in the Sami Parliament's administration withdraw from the Sami Parliament for the remainder of the electoral term.
+@@ 20 § 2-10
+# Electoral authority.
+The Sami Parliament is the highest electoral authority in elections to the Sami Parliament.
+@@ 21 § 2-11
+# Supplementary provisions on the election.
+The King issues supplementary provisions on elections to the Sami Parliament.
+@@ 22 § 2-12
+# The Sami Parliament's administration, organisation and case processing.
+The Sami Parliament shall have its own administration. The staff of the administration are appointed by the Sami Parliament.
+The employed staff of the Sami Parliament shall be subject to the legislation that applies to civil servants of the State as far as appropriate.
+The Sami Parliament may establish such boards, councils or committees as the Sami Parliament finds expedient and, provided that nothing else is indicated, delegate authority to these.
+Decision-making authority pursuant to §§ 2-9, 2-10 and 2-14 may not be delegated.
+Individual decisions made by a board, council or committee appointed by the Sami Parliament may, in accordance with the provisions of the Public Administration Act, be appealed to the Sami Parliament or to a special appeals board appointed by the Sami Parliament.
+@@ 23 § 2-13
+# Language of proceedings.
+During meetings of the Sami Parliament everyone has the right to speak Sami or Norwegian as they wish.
+@@ 24 § 2-14
+# Rules of procedure.
+The Sami Parliament issues provisions on the convening and working arrangements of the Sami Parliament.
+@@ 25 § 2-15
+# Pension scheme
+Members of the Sami Parliament who hold their office on a full-time basis are entitled to a pension under a separate pension scheme. The King may in regulations decide that other members of the Sami Parliament shall also be entitled to a pension.
+The King issues further regulations on the calculation of the pension rights and on the implementation of the pension scheme.
+@@ 26 § 3-1
+# Definitions
+In this chapter the following terms mean:
+a. the administrative area for Sami languages: municipalities divided into the categories language development municipalities, language revitalisation municipalities and language stimulation municipalities, and county authorities, which the King in regulations has laid down shall be included in the administrative area for Sami languages,
+b. public body: any body of the State or a municipality that has an area of service which wholly or partly includes one of the municipalities in the administrative area for Sami languages, and county authorities which the King in regulations has laid down shall be included in the administrative area for Sami languages.
+@@ 27 § 3-2
+# Translation of rules. Announcements and forms
+Acts and regulations of particular interest to all or parts of the Sami population shall be translated into Sami languages by the ministry responsible for the Act or the regulations. The municipalities and the county authorities are responsible for translating local regulations of particular interest to all or parts of the Sami population into Sami languages.
+Announcements from public bodies that are particularly directed at all or parts of the population in the administrative area for Sami languages shall be made in both Sami and Norwegian. The responsibility lies with the body that publishes the announcement.
+Paper-based and digital forms for use in dealings with a public body in the administrative area for Sami languages shall be available in both Sami and Norwegian. This nevertheless does not apply to nationwide bodies. The responsibility lies with the body that prepares the form.
+The public body shall assess which language or languages the translation shall be made into. In the assessment, account shall be taken of whom the information is directed at and what the information concerns.
+@@ 28 § 3-3
+# Right to a reply in Sami
+Anyone who makes a written enquiry in Sami to a language development municipality, a language revitalisation municipality or a county authority in the administrative area for Sami languages has the right to a written reply in Sami. The same applies to written enquiries to a state body that has a language development municipality or a language revitalisation municipality in its area of service.
+Anyone who makes an oral enquiry in Sami to a language development municipality has the right to an oral reply in Sami at the same time. The same applies to oral enquiries in Sami to a county authority dental clinic or to a local state body which has an area of service in a language development municipality. The right nevertheless does not apply to oral enquiries to public employees who are carrying out assignments outside the office of the body.
+Anyone who makes an oral enquiry in Sami to a language revitalisation municipality has the right to an oral reply in Sami. The same applies to oral enquiries in Sami to a county authority dental clinic or to a local state body which has an area of service in a language revitalisation municipality. The right nevertheless does not apply to oral enquiries to public employees who are carrying out assignments outside the office of the body.
+The individual has the right to a reply in Sami in the Sami language or languages that are in use and that have a traditional geographical connection to the public body's area of service.
+The right to a reply in Sami does not apply in relation to public bodies that are nationwide, unless otherwise provided by regulations laid down by the King.
+@@ 29 § 3-3a
+# Information on language rights
+Public bodies that are covered by the provisions of §§ 3-3, 3-4, 3-4 a, 3-4 b and 3-5 shall actively provide information on the right to use Sami.
+@@ 30 § 3-4
+# Courts
+For courts with a judicial district that wholly or partly includes the administrative area for Sami languages, the following rules on the use of Sami also apply:
+1. Everyone has the right to submit pleadings with annexes, written evidence or other written communications in Sami. If the court is to pass the communication on to an opposing party, it shall arrange for translation into Norwegian. Translation may be omitted if the opposing party consents.
+2. Everyone has the right to address the court orally in Sami if the procedural legislation allows oral instead of written communication. If the court has a duty to write down the communication, the person making the communication may demand that it be written down in Sami. Such a demand does not interrupt any time limit. No. 1 second and third sentences apply correspondingly.
+3. Everyone has the right to speak Sami in court hearings. If a person who does not know Sami is to take part in the proceedings, an interpreter appointed or approved by the court is used.
+4. When a party petitions for it, the presiding judge may decide that the language of the proceedings shall be Sami. No. 3 second sentence applies correspondingly.
+5. If the language of the proceedings is Sami, the presiding judge may decide that the court record shall also be kept in Sami. The court shall arrange for translation into Norwegian.
+6. The court shall arrange for court records written in Norwegian to be translated into Sami when a party demands it. Such a demand does not interrupt any time limit.
+@@ 31 § 3-4a
+# The Rent Disputes Tribunal
+The rules in § 3-4 first paragraph no. 1 and no. 2 also apply in the Rent Disputes Tribunal. The rules in § 3-4 first paragraph no. 3 and no. 4 apply as far as appropriate to cases that are the subject of oral proceedings or mediation in the Rent Disputes Tribunal. The Rent Disputes Tribunal shall ensure that decisions or settlements written in Norwegian are translated into Sami when a party demands it. The Court Fees Act § 2 second paragraph third sentence applies to the costs of translations.
+@@ 32 § 3-4b
+# Police and prosecuting authority
+For the police and prosecuting authority with an area of service that wholly or partly includes the administrative area for Sami languages, the following rules on the use of Sami also apply:
+1. Everyone has the right to speak Sami in interviews at the office of the body.
+2. Everyone has the right to use Sami when orally reporting an offence and when orally giving notice of appeal.
+@@ 33 § 3-4c
+# The correctional services
+For the institutions of the correctional services in Troms and Finnmark, the following rules on the use of Sami also apply:
+1. Inmates have the right to use Sami when orally giving notice of appeal to the prison authority.
+2. Inmates have the right to use Sami with each other and with their next of kin.
+3. § 3-5 applies correspondingly to inmates.
+@@ 34 § 3-5
+# Extended right to use Sami in health and care institutions
+Anyone who wishes to use Sami to safeguard their own interests in relation to public health and care institutions and child welfare institutions in language development municipalities and in language revitalisation municipalities has the right to be served in Sami.
+The right does not apply in relation to nationwide public health and care institutions and child welfare institutions, unless this follows from regulations laid down by the King.
+@@ 35 § 3-6
+# Individual church services
+Everyone has the right to individual church services in Sami in the Church of Norway's parishes in language development municipalities and language revitalisation municipalities.
+@@ 36 § 3-7
+# Right to educational leave
+Employees of public bodies have the right to leave with pay in order to acquire knowledge of Sami if the body needs such competence. The right may be made conditional on the employee undertaking to work for the body for a certain time after the education.
+@@ 37 § 3-8
+# Right to instruction in Sami
+Everyone has the right to instruction in Sami. The King may issue further rules on the implementation of this provision.
+For instruction in and through the medium of Sami, the rules in and pursuant to the Act on primary and lower secondary education and upper secondary education (the Education Act) apply.
+@@ 38 § 3-9
+# Sami in municipal administration and elected bodies
+In language development municipalities Sami shall have equal status with Norwegian internally in the municipal administration and in the municipal council. The municipal council may itself decide that Sami shall have equal status with Norwegian in other elected bodies, with the exception of directly elected municipal district committees and intermunicipal elected bodies.
+In other municipalities the municipal council may itself decide that Sami shall have equal status with Norwegian in all or parts of the internal municipal administration, and in elected bodies with the exception of directly elected municipal district committees and intermunicipal elected bodies.
+@@ 39 § 3-10
+# Sami language and cultural provision
+Language stimulation municipalities shall ensure Sami language and cultural provision for children, young people and the elderly.
+@@ 40 § 3-11
+# Complaints
+If a public body does not comply with the provisions of this chapter, the person whom the matter directly concerns may complain to the body that is immediately superior to the body the complaint concerns. The county governor is the appeals body when the complaint concerns municipal or county authority bodies.
+Nationwide Sami organisations and nationwide public bodies with tasks of particular significance for all or parts of the Sami population also have a right of complaint in such matters. The same applies in matters where no individual person is particularly affected.
+@@ 41 § 3-12
+# Organisation of Sami language work
+The Sami Parliament shall work for the protection and further development of Sami languages in Norway.
+The Sami Parliament allocates funds to municipalities and county authorities for the implementation of the rules in this chapter.
+@@ 42 § 3-13
+# Municipal and county authority planning
+County authorities and municipalities in the administrative area for Sami languages shall discuss challenges for the Sami language in the regional planning strategy and the municipal planning strategy, cf. the Planning and Building Act §§ 7-1 and 10-1. Overall goals for strengthening the Sami language shall be laid down in a regional plan pursuant to the Planning and Building Act § 8-1. The municipality shall lay down its goals for strengthening the Sami language as a thematic municipal sub-plan or in the social element of the municipal master plan, cf. the Planning and Building Act § 11-1 third paragraph and § 11-2.
+@@ 43 § 3-14
+# Recruitment of employees with Sami language competence
+Municipalities, county authorities and state public bodies that need employees with knowledge of the Sami language in order to be able to perform their tasks may ask for knowledge of the Sami language as a desired or necessary qualification when positions are advertised.
+@@ 44 § 3-15
+# Legal bases for regulations
+The King issues regulations on which municipalities and county authorities shall be included in the administrative area for Sami languages, and which municipalities shall be regarded as language development municipalities, language revitalisation municipalities and language stimulation municipalities.
+The King may issue regulations providing that the provisions of this chapter shall also apply wholly or partly to other state public bodies, county authority units or to a private legal person when it makes individual decisions or issues regulations on behalf of the State, a county authority or a municipality.
+@@ 45 § 4-1
+# Matters that are the subject of consultations
+The provisions of this chapter apply to legislation, regulations and other decisions or measures that may affect Sami interests directly. The provisions do not apply to matters concerning the national budget.
+The provisions of this chapter do not apply to matters of a general nature that must be assumed to affect the whole of society in the same way.
+In matters connected with the natural basis for Sami culture, the provisions of this chapter apply to measures and decisions that are planned to be implemented in traditional Sami areas, or that may have an effect on Sami material cultural practice in traditional Sami areas.
+The provisions of this chapter do not apply to the Sami Parliament in matters where the Sami Parliament has the right to raise objections pursuant to the Planning and Building Act § 5-4.
+@@ 46 § 4-2
+# Right to be consulted
+In matters mentioned in § 4-1, the Sami Parliament and other representatives of affected Sami interests have the right to be consulted.
+@@ 47 § 4-3
+# Duty to consult
+The duty to consult pursuant to the provisions of this chapter applies to
+a. the Government, ministries, directorates and other subordinate agencies,
+b. state enterprises and private legal persons when they exercise authority on behalf of the State.
+@@ 48 § 4-4
+# Duty of consultation for county authorities and municipalities
+County authorities and municipalities have a duty to consult representatives of affected Sami interests in matters concerning local regulations and other decisions or measures that may affect Sami interests directly.
+The provisions of this chapter otherwise apply as far as appropriate.
+@@ 49 § 4-5
+# Notification of matters that may become the subject of consultations
+Anyone who has a duty of consultation shall notify the Sami Parliament and others with a right of consultation of matters that may become the subject of consultations, cf. § 4-1. If notification has not been given, the Sami Parliament may on its own initiative request consultations in such matters.
+The Sami Parliament and others with a right of consultation shall within a reasonable time reply as to whether they wish consultations in the matter in question. The Sami Parliament may also give its assessment of whether others than the Sami Parliament should be consulted in the matter.
+@@ 50 § 4-6
+# Content and purpose of the consultations
+The consultations shall be conducted in good faith and with the purpose of achieving agreement. The body that has a duty of consultation shall give full information on relevant circumstances at all stages of the consideration of the matter.
+The consultations shall begin so early that the parties have a real opportunity to achieve agreement on the decision.
+The consultations shall not be concluded as long as the parties assume that it is possible to achieve agreement on the matter.
+@@ 51 § 4-7
+# Minutes
+Minutes shall be kept of the consultations. The minutes shall give an account of what the matter concerns, the assessments and positions of the parties and the conclusions in the matter. It shall be clearly stated whether agreement has been achieved.
+The assessments of the Sami party in the matter shall accompany the matter until the final decision.
+@@ 52 § 4-8
+# Regulations
+The King may issue regulations with further provisions on who has the right and duty to consultations, and on the conduct of consultations for bodies and legal persons as mentioned in § 4-3.
+@@ 53 § 4-9
+# Effect of breach of consultation rules
+Breach of the rules on consultations in this chapter may give grounds for invalidity in accordance with general principles of administrative law.
+@@ 54 § 4-10
+# Relationship to the Public Administration Act and other legislation
+The rules on consultations in this Act apply alongside the case processing rules in the Public Administration Act and rules on Sami interests in other Acts, with the exceptions that follow from § 4-1 fourth paragraph.
+@@ 55 § 5-1
+# Transitional provisions.
+The Sami Parliament is a continuation of the Norwegian Sami Council. The Sami Parliament takes over all functions, rights and duties of the Norwegian Sami Council.
+The King issues rules on the convening and working arrangements of the Sami Parliament. These rules apply until the Sami Parliament lays down rules of procedure pursuant to § 2-14.
+@@ 56 § 5-2
+# Commencement.
+The Act enters into force from the time decided by the King.
+@@ 57 § 1
+The King may, subject to the limitations that follow from an agreement with a foreign state or international organisation, issue regulations on a prohibition against or a requirement of a special licence for the import or export of goods, including live plants and animals. Special conditions may be laid down for such a licence.
+The regulations in the first paragraph also apply to import from and export to Svalbard, Jan Mayen and territories subject to Norway. The regulations on export also apply to all delivery abroad of goods obtained by fishing or by whaling, sealing or other catching from Norwegian vessels.
+@@ 58 § 2
+Everyone has a duty to give the ministry concerned the information it demands in order to implement the provisions of the Act. If it is demanded, the person concerned has a duty to produce accounting material, business papers and other documents which the Ministry considers to be of importance to the matter. If necessary, the Ministry may have the police examine such material.
+When the Ministry has so decided, public authorities that assess or collect tax, duty or customs duty may be given permission to acquaint themselves with the information given pursuant to this Act.
+In so far as official duty does not prevent it, everyone shall keep silent about what they learn in their occupation pursuant to this Act. The Public Administration Act §§ 13 to 13 e and 13 g do not apply here.
+@@ 59 § 3
+The King or the person authorised by him may issue further provisions to supplement and implement the Act.
+@@ 60 § 4
+If anyone has
+1. imported or exported, or attempted to import or export, goods, including live plants and animals, in contravention of this Act or provisions issued pursuant to the Act, or
+2. breached or attempted to breach conditions set pursuant to this Act, or
+3. sold imported goods, including live animals and plants, without disclosing that conditions set pursuant to § 1, first paragraph, restricted the right of disposal over the object of sale, or
+4. given incorrect information, orally or in writing,
+a. in a statement given for use by a public authority or a representative of the authority in an import or export matter or an application for an import or export licence,
+b. in a statement intended to enable another person to give such a statement as mentioned under letter a,
+about circumstances of significance for the right to import or export goods, or
+5. in any other way breached or attempted to breach a provision that the Act lays down or that is issued pursuant to it,
+that person shall be punished by a fine or imprisonment for up to 6 months or by both of these penalties, unless the conduct falls under a stricter penal provision.
+If anyone has negligently committed such breaches as mentioned in the first paragraph, that person shall be punished by a fine or imprisonment for up to 3 months.
+@@ 61 § 5
+This Act enters into force immediately. Act of 13 December 1946 no. 29 on a temporary import prohibition and Act of 13 December 1946 no. 30 on a temporary export prohibition lapse from the same time. Provisions issued and decisions made pursuant to the said Acts shall apply until they are set aside or replaced by provisions or decisions made pursuant to this Act. § 4 applies correspondingly to punishment for breach of such provisions.

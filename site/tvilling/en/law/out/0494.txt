@@ -1,0 +1,334 @@
+@@ 0 heading
+Regulation (EEC) no. 2137/85
+@@ 1 heading
+EEA Agreement Annex XXII no. 10 (Council Regulation (EEC) no. 2137/85 of 25 July 1985 on the European Economic Interest Grouping (EEIG)) – with the amendments that follow from Annex XXII, Protocol 1 to the Agreement and the Agreement otherwise
+@@ 2 § 1
+EEA Agreement Annex XXII no. 10 (Council Regulation (EEC) no. 2137/85) on European Economic Interest Groupings applies as law with the adaptation that follows from Annex XXII, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 3 § 2
+For groupings with an official address in Norway, the Partnerships Act chapters 1 and 2 apply as far as appropriate.
+The same applies to other rules that apply to general partnerships, including the Accounting Act and the Bankruptcy Act.
+@@ 4 § 3
+No one may be a manager of a grouping when the person concerned is a minor or has been deprived of legal capacity, or when an impediment as mentioned in the Bankruptcy Act § 142 arises for the person concerned.
+@@ 5 § 4
+The district court shall by order decide that the grouping is dissolved:
+1. when the grouping has no manager,
+2. when a manager no longer fulfils the conditions in § 3 or the person concerned has been sentenced to loss of rights, cf. the Penal Code § 56 first paragraph letter b,
+3. when an impediment as mentioned in the Bankruptcy Act § 142 arises for a member, or a member is sentenced to loss of rights, cf. the Penal Code § 56 first paragraph letter b, and the person concerned does not withdraw from the grouping.
+The Register of Business Enterprises shall notify the district court when there are circumstances as mentioned in the first paragraph.
+When it has been decided under the first paragraph that the company is dissolved, the district court takes the place of the company meeting. The court appoints a liquidation board in cases where it finds this necessary.
+@@ 6 § 5
+This Act enters into force immediately.
+@@ 7 § 6
+Undertakings that are registered in, or have submitted a first-time notification to, the Register of Business Enterprises when this Act enters into force shall, within 2 years after the commencement, notify the Register of Business Enterprises of the information mentioned in the Business Enterprises Register Act § 3-6.
+@@ 8 § 7
+From the time the Act enters into force, the following amendments are made to the Act of 21 June 1985 no. 78 on registration of undertakings: – – –
+@@ 9 § v22-a1
+1. European Economic Interest Groupings shall be formed on the conditions, according to the rules and with the effects laid down in this Regulation. Parties who intend to form a grouping shall therefore conclude a contract and carry out registration as laid down in Article 6.
+2. A grouping formed in this way may, from the time of the registration laid down in Article 6, in its own name have rights and obligations of all kinds, make contracts or carry out other legal acts, and be a party to legal proceedings.
+3. The EEA States shall determine whether a grouping registered at their registries in accordance with Article 6 shall be a legal person in its own right.
+@@ 10 § v22-a2
+1. Subject to the provisions of this Regulation, the contract of formation is governed by the internal law of the State in which the grouping has its official address according to the contract of formation, except for questions of the capacity of natural persons to have rights and their legal capacity to act, the capacity of legal persons to have rights, and questions of the internal organisation of the grouping.
+2. If a State comprises several territorial units, each of which has its own rules of law that are applicable to matters as mentioned in no. 1, each territorial unit shall be regarded as a State when determining which legislation is applicable under this Article.
+@@ 11 § v22-a3
+1. The purpose of the grouping shall be to facilitate or develop the economic activities of its members and to improve or increase the results of such activities; its purpose is not to make an economic profit for the grouping itself. The activity of the grouping shall be connected to the economic activities of its members and shall be only of an ancillary character in relation to those activities.
+2. A grouping may therefore not:
+a. directly or indirectly have management or supervisory functions in the members' own activities or in the activities of another undertaking, in particular not in questions connected with personnel, finance and investment,
+b. on any basis whatsoever, directly or indirectly, own shares or holdings of any kind in an undertaking that is a member of the grouping; owning shares or holdings in another undertaking is possible only to the extent that it is necessary to fulfil the purpose of the grouping and if it is done on behalf of the members,
+c. have more than 500 employees,
+d. be used by a company to make a loan to a member of the company's management or another person connected with him, if such loans are subject to restrictions or supervision under the company legislation of the EEA States. Nor may a grouping be used for the transfer of property between a company and a member of the management or another person connected with him, except to the extent this is permitted under the company legislation of the EEA States. In this provision, loan includes any transaction with a corresponding effect, and property may be movable or immovable,
+e. be a member of another European Economic Interest Grouping.
+@@ 12 § v22-a4
+1. The grouping may consist only of:
+a. companies within the meaning of Article 58 second paragraph of the Treaty, and other legal persons under public or private law that have been formed in accordance with the legislation of an EEC State and that have their registered office or statutory seat and their central administration in the EEA; if a company or another legal person under the legislation of an EEC State is not obliged to have a registered office or statutory seat, it shall be sufficient that such a company or other legal person has its central administration in the EEA,
+b. natural persons who carry on industrial, commercial, craft or agricultural activity or a liberal profession or who provide other services in the EEA.
+2. A grouping shall consist of at least:
+a. two companies or other legal persons within the meaning of no. 1 that have their central administrations in different EEA States, or
+b. two natural persons within the meaning of no. 1 who carry on their principal activities in different EEA States, or
+c. a company or another legal person within the meaning of no. 1 and a natural person, where the former has its central administration in one EEA State and the latter carries on his or her principal activity in another EEA State.
+3. The EEA State may determine that groupings registered at their registries in accordance with Article 6 may not have more than 20 members. For this purpose the EEA State may determine that each member of a legal person formed under the legislation of the EEA State, with the exception of registered companies, shall under that legislation be treated as a separate member of the grouping.
+4. Any EEA State may, on grounds of public interest, determine that membership of a grouping shall be excluded or restricted for certain categories of natural persons, companies or other legal persons.
+@@ 13 § v22-a5
+The grouping's contract of formation shall contain at least the following information:
+a. the name of the grouping, with the words «European Economic Interest Grouping» or the initials «EEIG» either before or after the name, unless these words or initials are already part of the name,
+b. the official address of the grouping,
+c. the purpose for which the grouping is formed,
+d. the name, business name, legal form, place of residence or registered office, and, where applicable, the registration number and place of registration of each member of the grouping,
+e. the duration of the grouping, unless it is indefinite.
+@@ 14 § v22-a6
+A grouping shall be registered in the State in which it has its official address, at the registry designated under Article 39 no. 1.
+@@ 15 § v22-a7
+The grouping's contract of formation shall be submitted to the registry mentioned in Article 6.
+The following documents and information shall also be submitted to the registry:
+a. any amendment to the grouping's contract of formation, including any change in the composition of the grouping,
+b. the setting up and closing of any establishment of the grouping;
+c. Court decisions establishing or deciding, in accordance with Article 15, that a grouping is invalid,
+d. the appointment of the manager or managers of the grouping, their names and all other personal data required under the law of the EEA State in which the registry is kept, a statement of whether they may act alone or must act jointly, and the departure of any manager,
+e. full or partial transfer of a member's participation in the grouping, in accordance with Article 22 no. 1,
+f. a decision made by the members declaring or establishing, in accordance with Article 31, that the grouping is dissolved, or a court decision deciding that the grouping is dissolved in accordance with Article 31 or 32,
+g. notification of the appointment of the person or persons who shall carry out the liquidation of a grouping as mentioned in Article 35, their names and all other personal data required under the law of the EEA State in which the registry is kept, and their departure,
+h. the conclusion of the liquidation of a grouping, as mentioned in Article 35 no. 2,
+i. a proposal to transfer the official address, as mentioned in Article 14 no. 1,
+j. a clause exempting a new member from payment of debts incurred before the person concerned joined the grouping, in accordance with Article 26 no. 2.
+@@ 16 § v22-a8
+The following information shall be published as laid down in Article 39, in the gazette mentioned in no. 1 of that Article:
+a. the information that under Article 5 shall be included in the grouping's contract of formation, and changes to that information;
+b. the number, date and place of registration, and notice of deletion from the registry,
+c. the documents and information mentioned in Article 7 letters b) to j).
+The information mentioned in letters a) and b) shall be published in full. The documents and information mentioned in letter c) may be published either in full or in extract, or by a reference to their being kept at the registry, in accordance with the national legislation in force.
+@@ 17 § v22-a9
+1. The grouping may rely on the documents and information that shall be published under this Regulation as against third parties on the conditions laid down in the national legislation in force in accordance with Article 3 no. 5 and no. 7 of Council Directive 68/151/EEC of 9 March 1968, with a view to the coordination required of the EEA States in respect of companies in order to make the safeguards mutually equivalent, as defined in Article 34 second paragraph of the EEA Agreement, to protect the interests of both members and third parties.
+2. If acts have been carried out in the name of a grouping before it is registered in accordance with Article 6 and the grouping does not, after registration, assume the obligations that follow from those acts, the natural persons, companies or other legal persons that carried out the acts have unlimited joint and several liability for them.
+@@ 18 § v22-a10
+When the grouping has an establishment in a State other than the State in which it has its official address, the establishment shall be registered in the State concerned. In connection with this registration, the grouping shall submit to the competent registry in that EEA State copies of the documents that shall be submitted to the registry in the EEA State in which the grouping has its official address, if necessary together with a translation made in accordance with the practice of the registry at which the establishment is registered.
+@@ 19 § v22-a11
+Notice that a grouping has been formed or that the liquidation of a grouping has been concluded, with the number, date and place of registration, and the date and place of publication and the name of the gazette, shall be given in the EEA Section of the Official Journal of the European Communities after publication in the gazette mentioned in Article 39 no. 1.
+@@ 20 § v22-a12
+The official address stated in the grouping's contract of formation shall be within the EEA.
+This official address shall be either:
+a. where the grouping has its central administration, or
+b. where one of the members of the grouping has its central administration or, in the case of a natural person, his or her principal activity, provided that the grouping carries on a genuine activity there.
+@@ 21 § v22-a13
+The official address of a grouping may be transferred within the EEA.
+When such a transfer does not result in other legislation becoming applicable under Article 2, the decision on transfer shall be made in accordance with the conditions in the grouping's contract of formation.
+@@ 22 § v22-a14
+1. When the transfer of the official address results in other legislation becoming applicable under Article 2, a proposal for transfer shall be drawn up, submitted and published in accordance with the conditions in Articles 7 and 8. The decision on transfer may not be made until two months after the proposal has been published. The decision is made by the members unanimously. The transfer shall enter into force on the day the grouping, in accordance with Article 6, is registered at the registry for the new official address. Registration may not be carried out until it has been documented that the proposal to transfer the official address has been published.
+2. The grouping may not be deleted from the registry for the previous official address until it has been documented that the grouping is registered at the registry for the new official address.
+3. When the grouping's new registration has been published, the new official address may be relied on as against third parties in accordance with the conditions in Article 9 no. 1; as long as the deletion of the grouping from the registry for the previous official address has not been published, third parties may nevertheless rely on the previous official address, unless the grouping proves that the third party had knowledge of the new official address.
+4. The legislation of an EEA State may lay down that, when the transfer of the official address of a grouping registered in the EEA State in accordance with Article 6 results in other legislation becoming applicable, the transfer shall not take effect if the competent authority in the EEA State objects to it during the period of two months mentioned in no. 1. Such an objection may be made only on grounds of public interest. It shall be possible to have the objection reviewed by the courts.
+@@ 23 § v22-a15
+1. When a grouping is invalid under the legislation applicable under Article 2, the invalidity shall be established or decided by the court. The court hearing the case shall nevertheless give the grouping a time limit to put the matter in order if this is possible.
+2. When a grouping is invalid, it shall be liquidated on the conditions laid down in Article 35.
+3. A decision establishing or deciding that a grouping is invalid may be relied on as against third parties in accordance with the conditions in Article 9 no. 1. Such a decision shall not in itself affect the validity of obligations entered into by or towards the grouping before the time when the decision may be relied on as against third parties, in accordance with the conditions in the preceding paragraph.
+@@ 24 § v22-a16
+1. The organs of the grouping shall consist of the members acting jointly and the manager or managers. The grouping's contract of formation may contain provisions on other organs; in that case it shall lay down their powers.
+2. The members of the grouping may, when acting as an organ, make any decision with a view to fulfilling the purpose of the grouping.
+@@ 25 § v22-a17
+1. Each member shall have one vote. The grouping's contract of formation may nevertheless give certain members more than one vote, provided that no member obtains a majority of the votes.
+2. Unanimity shall be required for decisions:
+a. to change the purpose of the grouping,
+b. to change the number of votes allotted to each member,
+c. to change the conditions for making decisions,
+d. to extend the duration of the grouping beyond the period laid down in the contract of formation,
+e. to change the contribution of each member or of individual members to the financing of the grouping,
+f. to change any other obligation incumbent on a member, unless otherwise laid down in the grouping's contract of formation,
+g. to make other amendments to the grouping's contract of formation that are not covered by this no., unless otherwise laid down in the contract.
+3. In all cases where this Regulation does not lay down that decisions shall be unanimous, the grouping's contract of formation may lay down the conditions for the quorum and for the majority of votes required for a decision, or certain decisions, to be made. Unless otherwise laid down in the contract, a decision shall be unanimous.
+4. On the initiative of the manager or at the request of a member, the manager or managers shall ensure that the members are consulted, so that they can make a decision.
+@@ 26 § v22-a18
+Each member shall have the right to obtain information from the managers about the business of the grouping, and the right of access to the books and business documents of the grouping.
+@@ 27 § v22-a19
+1. A grouping shall be managed by one or more natural persons appointed in the grouping's contract of formation or by a decision made by the members. No one may be a manager of a grouping if the person concerned:
+- under the legislation applicable to the person concerned, or
+- under the national legislation of the State in which the grouping has its official address, or
+- as a consequence of a court decision or an administrative decision made or recognised in an EEA State,
+may not be a member of the administrative or management body of a company, may not be a manager of an undertaking or may not act as a manager of a European Economic Interest Grouping.
+2. An EEA State may, for the groupings registered at its registries under Article 6, determine that a legal person may be a manager provided that it designates one or more natural persons as representative or representatives, who shall be covered by the provisions of Article 7 letter d). If an EEA State makes use of this possibility, it shall determine that the representative or representatives shall have the same liability as if they themselves were managers of the grouping. The restrictions in no. 1 shall also apply to these representatives.
+3. The conditions for the appointment and removal of the manager or managers, and the powers they shall have, shall be laid down in the contract of formation or, if this is not laid down in the contract, by a unanimous decision made by the members.
+@@ 28 § v22-a20
+1. Only the manager, or each individual manager if there are several, shall represent the grouping towards third parties. When a manager acts on behalf of the grouping, he binds it towards third parties, even when the acts of the person concerned do not fall within the purpose of the grouping, unless the grouping proves that the third party knew, or under the circumstances could not have been unaware, that the act did not fall within the purpose of the grouping; publication of the information mentioned in Article 5 letter c) shall not in itself be sufficient as proof. Limitations on the powers of the manager or managers that follow from the grouping's contract of formation or from a decision made by the members may not be relied on as against third parties, even if they have been published.
+2. The grouping's contract of formation may lay down that the grouping shall be legally bound only if two or more managers act jointly. Such a provision may be relied on as against third parties in accordance with the conditions mentioned in Article 9 no. 1 only if it has been published in accordance with Article 8.
+@@ 29 § v22-a21
+1. The profits resulting from the activities of the grouping shall be regarded as the profits of the members and shall be distributed among them in the proportion laid down in the grouping's contract of formation or, in the absence of such a provision, in equal shares.
+2. The members of the grouping shall contribute to covering the difference when expenditure exceeds income, in the proportion laid down in the grouping's contract of formation or, in the absence of such a provision, in equal shares.
+@@ 30 § v22-a22
+1. A member of the grouping may transfer its participation in the grouping, or a part of it, to another member or to a third party; the transfer may take place only with the unanimous consent of the other members.
+2. A member of the grouping may provide its participation in the grouping as security if the other members have given their unanimous consent, unless otherwise determined in the grouping's contract of formation. The holder of the security may not at any time become a member of the grouping on the basis of that security.
+@@ 31 § v22-a23
+The grouping may not publicly invite investment.
+@@ 32 § v22-a24
+1. The members of the grouping shall have unlimited joint and several liability for every obligation. National legislation shall govern the consequences of such liability.
+2. Until the liquidation of a grouping has been concluded, the creditors of the grouping may not pursue claims against a member for payment of debts in accordance with the conditions in no. 1, unless they have first requested the grouping to pay and payment has not been made within a reasonable time limit.
+@@ 33 § v22-a25
+Letters, order forms and similar documents shall clearly state:
+a. the name of the grouping, with the words «European Economic Interest Grouping» or the initials «EEIG» either before or after the name, unless these words or initials are already part of the name,
+b. the location of the registry mentioned in Article 6 at which the grouping is registered, and the registration number of the grouping,
+c. the official address of the grouping,
+d. where applicable, that the managers shall act jointly,
+e. where applicable, that the grouping is in liquidation under Article 15, 31, 32 or 36.
+Every establishment of a grouping shall, when it is registered in accordance with Article 10, state the above information together with information on its own registration on the documents mentioned in the first paragraph that are used by the establishment.
+@@ 34 § v22-a26
+1. A decision to admit new members shall be made unanimously by the members of the grouping.
+2. Each new member shall be liable for the debts of the grouping in accordance with the conditions in Article 24, including debts resulting from the activities of the grouping before the person concerned was admitted as a member. The member may nevertheless, by a provision in the grouping's contract of formation or in the instrument of admission, be exempted from payment of debts incurred before the person concerned was admitted as a member. Such a clause may be relied on as against third parties on the conditions mentioned in Article 9 no. 1 only when it has been published in accordance with Article 8.
+@@ 35 § v22-a27
+1. A member of the grouping may withdraw from the grouping in accordance with the conditions in the grouping's contract of formation or, in the absence of such conditions, with the unanimous consent of the other members. Any member may in addition withdraw from the grouping when there are weighty grounds for doing so.
+2. Any member may be expelled from the grouping on the grounds stated in the grouping's contract of formation, and in all circumstances if the person concerned seriously fails to fulfil its obligations, or if the person concerned causes or threatens to cause serious difficulties for the activities of the grouping. Such expulsion may take place only by a court decision made following a joint request from a majority of the other members, unless otherwise determined in the grouping's contract of formation.
+@@ 36 § v22-a28
+1. Membership of the grouping shall cease when the member dies or when the person concerned no longer fulfils the conditions in Article 4 no. 1. In addition, an EEA State may, for the purposes of its legislation on liquidation, dissolution, insolvency and cessation of payments, determine that a member shall cease to be a member at a time laid down in that legislation.
+2. If a natural person who is a member of the grouping dies, the place of the deceased in the grouping may be taken over only on the conditions laid down in the grouping's contract of formation or, in the absence of such conditions, if the remaining members unanimously consent.
+@@ 37 § v22-a29
+As soon as a member of the grouping ceases to be a member, the manager or managers shall inform the other members of this; they shall also carry out the necessary duties stated in Articles 7 and 8. In addition, any person concerned may carry out these duties.
+@@ 38 § v22-a30
+Unless otherwise determined in the grouping's contract of formation, and without prejudice to rights acquired under Article 22 no. 1 and Article 28 no. 2, a grouping shall continue to exist for the remaining members after a member of the grouping has ceased to be a member, in accordance with the conditions laid down in the grouping's contract of formation or determined by a unanimous decision made by the members in question.
+@@ 39 § v22-a31
+1. A grouping may be dissolved by the members making a decision that the grouping shall be dissolved. The decision shall be unanimous, unless otherwise laid down in the grouping's contract of formation.
+2. A grouping shall be dissolved by a decision made by the members establishing that:
+a. the period laid down in the grouping's contract of formation has expired, or that there are other grounds for dissolution laid down in the contract, or
+b. the purpose of the grouping has been achieved or that it is impossible to pursue it any longer.
+If the members, within three months after one of the situations mentioned in the first paragraph has arisen, have not made a decision on dissolution of the grouping, any member may request the court to decide that the grouping is dissolved.
+3. A grouping shall also be dissolved by a decision made by the members or the remaining member when the conditions in Article 4 no. 2 are no longer fulfilled.
+4. After a grouping has been dissolved by a decision made by the members, the manager or managers shall carry out the necessary duties stated in Articles 7 and 8. In addition, any person concerned may carry out these duties.
+@@ 40 § v22-a32
+1. At the request of any person concerned or of the competent authority, the court shall, in the event of infringement of Article 3, or 12, or Article 31 no. 3, decide that the grouping is dissolved, unless it is possible to put its affairs in order before the court has decided the merits of the case.
+2. At the request of a member, the court may decide that a grouping is dissolved when there are weighty grounds for doing so.
+3. An EEA State may determine that the court, at the request of the competent authority, may decide that a grouping that has its official address in the State to which the authority belongs is dissolved when the grouping through its activities acts contrary to the public interest in the State concerned, if the legislation of the State allows this in respect of registered companies or other legal persons covered by that legislation.
+@@ 41 § v22-a33
+When a member of the grouping ceases to be a member for a reason other than the member transferring its rights in accordance with the conditions in Article 22 no. 1, the value of the rights and obligations of the person concerned shall be determined on the basis of the assets and liabilities of the grouping as they stand at the time the membership ceases.
+The value of the rights and obligations of a member who withdraws from the grouping may not be fixed in advance.
+@@ 42 § v22-a34
+Subject to Article 37 no. 1, any member of the grouping who ceases to be a member shall remain liable, in accordance with the conditions in Article 24, for debts incurred in connection with the activities of the grouping before the person concerned ceased to be a member.
+@@ 43 § v22-a35
+1. The dissolution of a grouping shall entail its liquidation.
+2. The liquidation of a grouping and the conclusion of the liquidation shall be governed by national legislation.
+3. A grouping shall retain its legal capacity under Article 1 no. 2 until the liquidation has been concluded.
+4. The person or persons in charge of the liquidation shall carry out the necessary duties stated in Articles 7 and 8.
+@@ 44 § v22-a36
+European Economic Interest Groupings shall be subject to national legislation on insolvency and cessation of payments. If legal proceedings are brought against a grouping because of the insolvency or cessation of payments of the grouping, this shall not in itself entail that such legal proceedings are brought against its members.
+@@ 45 § v22-a37
+1. Any longer limitation period in national legislation shall be replaced by a limitation period of five years after publication in accordance with Article 8 of the fact that a member ceases to be a member, in respect of legal actions against the member concerned for debts incurred as a result of the activities of the grouping before the person concerned ceased to be a member.
+2. Any longer limitation period in national legislation shall be replaced by a limitation period of five years after publication in accordance with Article 8 of the conclusion of the liquidation of a grouping, in respect of legal actions against a member for debts incurred as a result of the activities of the grouping.
+@@ 46 § v22-a38
+When a grouping in an EEA State carries on activity that is contrary to the public interest, the competent authority in the EEA State may prohibit the activity. It shall be possible to have the decision of the competent authority reviewed by the courts.
+@@ 47 § v22-a39
+1. The EEA States shall designate the registry or registries that shall carry out the registration mentioned in Articles 6 and 10, and lay down the rules that shall apply to the registration. They shall lay down conditions for submission of the documents mentioned in Articles 7 and 10. They shall ensure that the documents and information mentioned in Article 8 are published in the appropriate gazette in the EEA State in which the grouping has its official address, and, where applicable, lay down how the documents and information mentioned in Article 8 letter c) shall be published. The EEA States shall also ensure that everyone can have access to the documents mentioned in Article 7 at the registry that under Article 6 or, where applicable, Article 10 shall carry out the registration, and obtain full or partial copies of these documents, if necessary by post. The EEA States may determine that a fee shall be paid for the tasks mentioned in the preceding paragraph, but the fees may not exceed the administrative costs.
+2. The EFTA States shall ensure that the information that shall be published in the EEA Section of the Official Journal of the European Communities under Article 11 is forwarded to the Office for Official Publications of the European Communities within one month after publication in the official gazette mentioned in no. 1.
+3. The EEA States shall lay down appropriate sanctions for infringement of the provisions on publicity in Articles 7, 8 and 10 and for infringement of Article 25.
+@@ 48 § v22-a40
+The results deriving from the activities of the grouping may be taxed only in the hands of the members.
+@@ 49 § v22-a41
+[1. The Member States shall by 1 July 1989 take the measures required under Article 39. They shall immediately inform the Commission of this. ]
+2. The EFTA States shall, for information, inform the Standing Committee of the EFTA States of the categories of natural persons, companies and other legal persons that they exclude from membership of a grouping under Article 4 no. 4. The Standing Committee of the EFTA States shall inform the other EEA States of this.
+@@ 50 § v22-a42
+1. When this Regulation has been adopted, a Contact Committee shall be set up under the Commission, which shall have the task of:
+a. without prejudice to Articles 169 and 170 of the Treaty, facilitating the implementation of this Regulation through regular consultation, in particular on practical problems in connection with the implementation,
+b. if necessary, advising the Commission on supplementary provisions or amendments to this Regulation.
+2. The Contact Committee shall consist of representatives of the Member States and representatives of the Commission. The chair shall be a representative of the Commission. The secretariat functions shall be performed by the Commission.
+3. The Contact Committee shall be convened by the chair, either on the chair's own initiative or at the request of one of the members ]
+@@ 51 § v22-a43
+This Regulation enters into force..... ]
+@@ 52 § 1
+If there is a danger of concentrations of growth that threaten economic stability and that may lead to serious social problems, the King may by regulations issue further provisions on the regulation of building and construction activity. It may, among other things, be laid down that new building or conversion of buildings, installations etc. may not be commenced without the consent of the King. Conditions may be set for consent.
+The regulations may lay down minimum limits for what comes under the Act. The minimum limits may be laid down as a minimum area, capital invested or number of persons employed during the construction period, or as a combination of these.
+@@ 53 § 2
+It may be laid down in regulations that the regulation shall apply only in specified municipalities. Stricter rules may be laid down in some municipalities.
+@@ 54 § 3
+The King may in regulations assign tasks under this Act to the county authorities and the municipalities.
+@@ 55 § 4
+Anyone who contravenes this Act or regulations issued under the Act is punished by fines.
+@@ 56 § 5
+The King determines when the Act shall enter into force.
+@@ 57 § 1
+# Permission to board vessels and use coercive measures etc.
+The prosecuting authority may give permission for foreign authorities to board a Norwegian vessel and use coercive measures etc. in accordance with the Council of Europe Agreement of 31 January 1995 on illicit traffic in narcotic drugs and psychotropic substances by sea Art. 6 and Art. 4 cf. Art. 7-12 or the UN Convention of 20 December 1988 against illicit traffic in narcotic drugs and psychotropic substances Art. 17. Permission should normally not be given if the relevant provisions on the use of coercive measures in the State concerned provide significantly weaker safeguards than the corresponding Norwegian provisions. Conditions may be set for the permission.
+The prosecuting authority also decides whether preferential jurisdiction shall be asserted under the Council of Europe Agreement Art. 14 cf. Art. 17, and assesses whether Norway shall act as intervening State under the Agreement Art. 6 and as requested State under the Agreement Art. 4 or under the UN Convention Art. 17.
+The King determines who shall be regarded as the prosecuting authority under this provision and may issue further rules on the work and tasks of the competent authority.
+@@ 58 § 2
+# Return of arrested persons
+When Norway acts as intervening State under the Council of Europe Agreement Art. 6 or as requested State under Art. 4, and the flag State asserts preferential jurisdiction under the Council of Europe Agreement Art. 14, arrested persons shall be returned to the flag State without ordinary extradition procedures being applied.
+@@ 59 § 3
+# Assistance function of the Coast Guard
+The Coast Guard may, at the request of the police and the prosecuting authority, assist during operations under the Council of Europe Agreement and the UN Convention Art. 17.
+@@ 60 § 4
+# Jurisdiction
+Norwegian criminal law applies to acts as mentioned in the Council of Europe Agreement Art. 1 letter c, committed on board a vessel that has the nationality of another of the parties to the Council of Europe Agreement or on a stateless vessel, if the act is among those covered by the Penal Code §§ 231, 232, § 332 on handling of proceeds of crime to the extent that the proceeds are connected with drug activity, or the Act of 4 December 1992 no. 132 on medicinal products etc. § 31, cf. §§ 22-24.
+@@ 61 § 5
+# Compensation
+Damage that occurs in connection with an operation carried out by Norwegian authorities on board a foreign vessel under the Council of Europe Agreement shall be compensated by Norwegian authorities if:
+a. Norwegian authorities have acted negligently when taking measures under the Agreement Art. 9 and 10,
+b. measures have been carried out in a manner that is not authorised by the Agreement, or
+c. the suspicion of drug trafficking proves to be unfounded, provided that the vessel, the shipowner or the crew has not done anything that gives grounds for the suspicion.
+If foreign authorities have requested Norway's assistance to prevent drug trafficking on the vessel of the State in accordance with the Council of Europe Agreement Art. 4, Norwegian authorities are liable to pay compensation for damage caused negligently.
+@@ 62 § 6
+# Commencement
+The Act enters into force when the King determines.
+@@ 63 § 1
+It is prohibited to use, develop, produce, acquire, stockpile or transfer anti-personnel mines in contravention of the Convention of 18 September 1997 on the prohibition of the use, stockpiling, production and transfer of anti-personnel mines and on the destruction of such mines.
+The King may issue further rules to fulfil Norway's obligations under the Convention.
+@@ 64 § 2
+The persons who under the Convention shall have immunity and privileges are, notwithstanding Norwegian law, granted immunity and privileges in accordance with the provisions of this Convention.
+The King may issue further rules on how the provisions on immunity and privileges shall be implemented.
+@@ 65 § 3
+Inspections of areas and installations may be carried out as far as is necessary to fulfil Norway's obligations under the Convention.
+The King may issue further rules on the conduct of such on-site inspections.
+@@ 66 § 4
+This Act also applies to Svalbard, Jan Mayen and the Norwegian dependencies.
+@@ 67 § 5
+Anyone who contravenes this Act or regulations issued under the Act is punished by fines or imprisonment for up to 2 years. Negligent acts are punished by fines or imprisonment for up to 6 months.
+The King may in special cases issue further rules on exceptions from criminal prosecution under this Act and the Military Penal Code of 22 May 1902, § 107.
+@@ 68 § 6
+The Act enters into force at the time the Convention enters into force for Norway.
+@@ 69 § 7
+From the time this Act enters into force, the following amendment is made to the Act of 22 May 1902 no. 10: – – –
+@@ 70 § 1
+# Scope
+This Act applies to spouses who accompany posted employees of the foreign service. The Act also applies to cohabitants who accompany posted employees of the foreign service, when the couple live together and have, or have had, children together or have previously been married to each other.
+@@ 71 § 2
+# Duration
+The pension is paid from the 1st of the month in which the pension applicant fulfils the conditions for such a pension. The pension runs to the end of the month of death.
+@@ 72 § 3
+# Conditions and basis for calculation
+An accompanying partner who has accompanied a posted employee of the foreign service during the employee's service at Norwegian foreign service missions for at least 10 years is entitled to a pension as dealt with in this Act, with the limitations that follow from § 5.
+When an accompanying partner has had a position of his or her own at the foreign service mission as the main occupation and with an income that for the individual income year exceeds the average of the National Insurance basic amount for that year, this period of service shall not be counted in the qualifying period for the pension.
+If the accompanying partner, during a period of service abroad, has taken up temporary residence in Norway or another country for a continuous period of more than three months and the residence is not connected with the service, medical treatment of the family or other weighty welfare grounds, this time shall not be counted.
+The amount of the pension is set at 30 per cent of the National Insurance basic amount multiplied by the number five. A full pension is granted to an accompanying partner who has accompanied a posted employee of the foreign service abroad as mentioned in the first paragraph for a total of at least 20 years. If the qualifying period is shorter than 20 years, the pension is to be reduced proportionately.
+The right to a pension arises on reaching the age of 67.
+A pension under this Act shall not be coordinated with the National Insurance scheme. No membership contribution shall be paid.
+Pensions in payment are adjusted annually from 1 May in accordance with an average of wage and price growth. At the first adjustment date after the pension is drawn in the months June to April, the deduction is reduced proportionately on the basis of when in the period the pension was drawn. For the adjustment, the adjustment factors laid down by the King under the National Insurance Act § 19-14 eighth paragraph are used.
+@@ 73 § 3a
+# Processing of personal data
+The provisions of the Act on the Norwegian Public Service Pension Fund § 45 b on processing of personal data apply correspondingly.
+@@ 74 § 4
+# Administration
+The pension scheme is administered by the Norwegian Public Service Pension Fund.
+The pension is paid in arrears each month. The instalment is rounded to the nearest whole krone.
+@@ 75 § 5
+# Transitional provisions and commencement
+This Act enters into force immediately.
+An accompanying partner who fulfils the conditions in § 3 and who has not reached the age of 70 at the time the scheme enters into force is entitled to a pension under the Act.
+For spouses, time as an accompanying partner accrued before the Act enters into force is also counted when calculating the pension. A qualifying threshold of 15 years nevertheless applies at the commencement of the scheme, so that in order to be entitled to a pension the spouse must then have at least 15 years as an accompanying partner abroad. This threshold is reduced by one year per year from the commencement of the scheme, until a qualifying period of 10 years is reached, cf. § 3.
+@@ 76 heading
+EEA Agreement Annex IV no. 5 (Council Regulation (EC) no. 2964/95 of 20 December 1995 on registration of imports and deliveries of crude oil in the Community)
+@@ 77 § 1
+EEA Agreement Annex IV no. 5 (Regulation (EC) no. 2964/95 of 20 December 1995) on registration of imports and deliveries of crude oil in the European Economic Area applies as law with the adaptations that follow from Annex IV, Protocol 1 to the Agreement and the Agreement otherwise.
+@@ 78 § 2
+The following amendments are made to the Act of 29 November 1996 no. 72 on petroleum activities: – – –
+@@ 79 § 3
+The Act enters into force immediately, with the exception of the amendments to the Petroleum Act, which enter into force from the time the King determines.
+@@ 80 § v4-a1
+All persons or undertakings that import crude oil from third countries or that receive deliveries of crude oil from a Contracting Party shall be obliged to send information on the characteristics of the import or the deliveries to the Contracting Party in which they are established.
+@@ 81 § v4-a2
+On the basis of the information mentioned in Article 1, the EFTA States shall regularly send the EFTA Surveillance Authority information that can give a true picture of the development of the conditions under which the imports or deliveries have taken place.
+This information shall be passed on to the EFTA States.
+@@ 82 § v4-a3
+The information that is collected and passed on under this Regulation shall be confidential.
+This requirement shall not prevent publication of general information or summary information that does not contain information on individual undertakings.
+@@ 83 § v4-a4
+1. The information that persons or undertakings are obliged to send to the Contracting Party in which they are established shall concern all imports or all deliveries of crude oil at a fixed price.
+2. «Import» means each consignment of crude oil that is brought into the customs territory of the European Economic Area for purposes other than transit. «Delivery» means each consignment of crude oil that comes from another Contracting Party for purposes other than transit. Imports or deliveries that take place for the own account of a company that is established outside the importing State, and that are intended for refining or contract and are then exported in their entirety in the form of refined products, are not included.
+3. The bringing into the customs territory of the European Economic Area of oil extracted from a seabed over which a Contracting Party exercises exclusive rights of exploitation shall not be regarded as import as defined in no. 2.
+@@ 84 § v4-a5
+In relation to Article 1, the characteristics of each consignment of crude oil that is imported or delivered to a Contracting Party shall include
+- the designation of the crude oil, including the API gravity,
+- the volume stated in barrels,
+- the price cif per barrel,
+- the sulphur content in per cent.
+@@ 85 § v4-a6
+The information mentioned in Articles 4 and 5 shall be sent to the Contracting Parties concerned for each period, which must not be longer than one month.
+@@ 86 § v4-a7
+The information that the EFTA States shall give to the EFTA Surveillance Authority under Article 2 shall be sent no later than one month after the end of each month as mentioned in Article 6. This information shall, for each type of crude oil, contain a summary of the information that the EFTA States obtain from persons and undertakings. For each type of crude oil, the following shall be stated:
+- the designation of the crude oil, including the average API gravity,
+- the volume stated in barrels,
+- the average price cif per barrel,
+- the number of companies reporting,
+- the sulphur content in per cent.
+@@ 87 § v4-a8
+1. The EFTA Surveillance Authority shall analyse the information submitted under Article 7 and pass it on to the EFTA States each month.
+2. The EFTA States and the EFTA Surveillance Authority shall consult each other at regular intervals, either at the request of an EFTA State or on the initiative of the EFTA Surveillance Authority. Such consultations shall in particular concern the communications from the EFTA Surveillance Authority mentioned in no. 1. Consultations may be held with international organisations and third States that have established similar reporting systems.
+@@ 88 § v4-a9
+1. The information sent under Article 4 and the information that follows from Article 7 shall be confidential. This shall nevertheless not prevent information from being passed on in such a way that detailed information on individual undertakings is not disclosed, that is to say that the information must cover at least three undertakings.
+2. The information sent to the EFTA Surveillance Authority on the basis of Article 7, and the communications mentioned in Article 8 no. 1, may be used only for the purpose mentioned in Article 8 no. 2.
+3. If the EFTA Surveillance Authority, in the information sent to it by the EFTA States under Article 7, finds discrepancies or inconsistencies that prevent a true picture from being given of the conditions under which the imports or deliveries have taken place, it may ask the EFTA States for access to relevant individual information from the undertakings, and to the methods of calculation or assessment that were used to summarise the information.
+@@ 89 § v4-a10
+The EFTA Surveillance Authority shall, in consultation with the EFTA States, adopt implementing rules for this Regulation.
+@@ 90 § v4-a11
+This Regulation shall enter into force on the day it is published in the Official Journal of the European Communities.
+This Regulation is binding in its entirety and applies directly in all Contracting Parties.

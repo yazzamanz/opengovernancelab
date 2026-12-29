@@ -1,0 +1,204 @@
+@@ 0 § 6-26
+# In-court settlement
+The parties may enter into an in-court settlement before the land consolidation court only on such matters as the court may otherwise decide by judgment under § 6-23 first paragraph.
+An in-court settlement shall be entered in the court record. The parties and the land consolidation court shall sign the in-court settlement.
+The court shall see to it that the settlement accurately shows what the parties have agreed on. If the settlement is to be enforceable, the court must set a time limit for performance. Before the parties enter into a settlement, they shall be informed of the effect of an in-court settlement, cf. the Dispute Act § 19-11 third paragraph.
+If the in-court settlement does not say anything about the apportionment of case costs, the court shall decide the apportionment when the parties so request.
+Otherwise, the rules in the Dispute Act §§ 19-11 and 19-12 apply as far as appropriate.
+@@ 1 § 6-27
+# Time limit for implementation of the final land consolidation solution
+The final land consolidation solution under § 6-23 fourth paragraph letter h shall contain a time limit for the transition to new property conditions and other time limits needed to implement the changes in the land consolidation. Without the consent of everyone affected by the changes, a time limit shorter than one month counted from service may not be set. The time limit shall not be longer than is needed to implement a ruling. Only in special cases may a time limit be set at more than five years. A time limit may never be longer than ten years.
+On application, the land consolidation court may grant a postponement of the carrying out of measures if it is proved that it is impossible to carry out the measure by the time set, and the person concerned is not to blame for this and has no control over it. If the postponement will be to the detriment of any of the other parties, the land consolidation court shall determine compensation for the detriment.
+The land consolidation court may on application extend time limits for the carrying out of joint measures, even if the conditions in the second paragraph first sentence are not met.
+@@ 2 § 6-28
+# Enforceability and legal force
+The rules in the Dispute Act §§ 19-13 to 19-16 apply as far as appropriate to the legal force and enforcement of the rulings made by the land consolidation court.
+@@ 3 § 6-29
+# Marking and determination of coordinates of boundaries
+The land consolidation court shall as far as possible mark and determine the coordinates of boundaries that are fixed in land consolidation. The same applies to boundaries that are fixed by judgment.
+The court may postpone permanent marking until the case is concluded and all rulings have become final and binding, if the court considers that special reasons so indicate. The court shall determine how the costs of the final boundary work are to be covered.
+The Ministry may issue regulations on the design of boundary markers.
+@@ 4 § 6-30
+# Reporting to the cadastral authority
+The land consolidation court shall report to the cadastral authority that a request for a case has been submitted, and on the outcome of the case.
+@@ 5 § 6-31
+# Registration in the land register
+As soon as all rulings have become final and binding, the land consolidation judge shall ensure that an extract of the court record is registered in the land register. Everything of lasting value shall be included in the extract.
+Before the case has been decided with final and binding effect, and if the land consolidation judge finds reason to do so, notice of rules under § 3-34, a ruling under § 8-2 third paragraph and a ruling on other matters concerning the legal position in the land consolidation area may be registered in the land register on the properties concerned. The same applies when a concluded land consolidation does not become final and binding because of an appeal.
+@@ 6 § 7-1
+# Case costs
+For a case under chapters 3 and 4, the parties shall pay
+a. fees under §§ 7-2 to 7-5
+b. remuneration to lay land consolidation judges under the Courts of Justice Act § 105 a
+c. costs of boundary markers
+d. remuneration for extra assistance with valuation under § 3-14 and with surveying and marking of boundaries under §§ 4-2 and 6-29
+e. remuneration to court interpreters and to experts appointed by the court under the Act of 21 July 1916 no. 2 on the remuneration of witnesses and experts
+f. costs of transcripts or copies of registered documents or documents from the state archives which the land consolidation court obtains on behalf of the parties
+g. incidental expenses under the Court Fees Act § 2 second paragraph.
+For appraisals and other rulings in connection with land consolidation, the rules on case costs in the Act of 1 June 1917 no. 1 on appraisals and expropriation cases apply.
+The Act of 17 December 1982 no. 86 on court fees applies as set out in this Act, or as far as it is appropriate.
+@@ 7 § 7-2
+# Initial fee
+The person who requests a case shall pay five times the court fee for a request for a case under chapter 3 or 4. The same applies to a request for extension of a case after the land consolidation court has delimited the case in substance and geographically, cf. § 6-9.
+If the request is dismissed or withdrawn before it is considered on its merits, the initial fee shall be reduced to two times the court fee.
+@@ 8 § 7-3
+# Boundary length fee
+The parties shall pay a fee for marking and determination of coordinates of new boundaries and for determination of coordinates of existing boundaries. The Ministry shall set the fees by regulations.
+@@ 9 § 7-4
+# Party fee
+The parties shall pay two times the court fee for each party in a case under chapters 3 and 4.
+@@ 10 § 7-5
+# Total fees and working time
+The land consolidation court may change the total fees under §§ 7-2 to 7-4 if the working time in a case under chapters 3 and 4 differs appreciably from what is usual.
+@@ 11 § 7-6
+# Apportionment of case costs
+In cases under chapters 3 and 4, the land consolidation court shall apportion the case costs between the parties according to the benefit they have from the case, with the exceptions set out in the second and third paragraphs and § 7-7.
+The developer shall pay the case costs in project-related land consolidation. In conservation-related land consolidation, the conservation authority shall pay the case costs. The land consolidation court may impose case costs on parties who obtain a net benefit.
+The conservation authority shall pay the case costs in the determination of boundaries under § 4-2 first paragraph letter f.
+@@ 12 § 7-7
+# Case costs resulting from withdrawal of a case, dismissal, etc.
+The land consolidation court shall impose case costs connected with the withdrawal of a case, the dismissal of a case when the conditions for the case are not met, or late requests or information, on those who have caused the costs.
+An expense caused by consideration for only certain properties or only one party may be imposed on the one concerned alone.
+@@ 13 § 7-8
+# Costs of legal assistance and other expert assistance
+With the exceptions set out in § 7-9, each party shall bear its own costs of legal assistance and other expert assistance in a case under chapters 3 and 4.
+@@ 14 § 7-9
+# Compensation for costs of legal assistance and other expert assistance
+If judgment is given in a dispute, the Dispute Act chapter 20 applies to compensation for costs directly connected with the hearing of the dispute. If the amount in dispute is below NOK 250,000, the Dispute Act § 10-5 first and second paragraphs applies.
+When a case is withdrawn or is dismissed because formal conditions for hearing the case are not met, the Dispute Act chapter 20 applies. The Dispute Act chapter 20 also applies to the withdrawal of a request for a changed substantive and geographical delimitation of the case and to the dismissal of a request for change.
+@@ 15 § 7-10
+# Costs of appraisals and other rulings under §§ 5-2 and 5-3
+The Act of 1 June 1917 no. 1 on appraisals and expropriation cases § 54 applies to costs of appraisals and other rulings under §§ 5-2 and 5-3 that affect property not included in the land consolidation area.
+Costs under the first paragraph shall be divided under § 3-28 between the parties connected with the investment measure.
+@@ 16 § 7-11
+# Costs of an appeal against a land consolidation ruling
+A person who appeals against a land consolidation ruling shall pay a fee for the hearing in the court of appeal under the Act of 17 December 1982 no. 86 on court fees § 8. The appellant shall bear the costs of the appeal proceedings. If several rulings under § 6-23 are appealed against at the same time, and the senior presiding judge of the court of appeal determines that the appeals shall be heard as one case, only one fee shall be paid. In such cases the fee shall be divided proportionately between those who have appealed. If the appeal proceedings lead to a significant change in the land consolidation, the court of appeal shall apportion the costs of the appeal proceedings according to the benefit each party obtains from the new land consolidation.
+If a land consolidation ruling is set aside under § 8-10 third paragraph, the appellant shall pay the costs of the appeal proceedings in advance. The advanced costs of the appeal proceedings shall be regarded as part of the costs of the new land consolidation ruling.
+In the hearing of an appeal against a land consolidation ruling, each party shall bear its own costs of legal assistance and other expert assistance before the court of appeal. If the court of appeal gives judgment in a dispute that has not been heard by the land consolidation court, § 7-9 first paragraph applies. On withdrawal of an appeal against a land consolidation ruling and on dismissal of an appeal against a land consolidation ruling, § 7-9 second paragraph applies.
+In the case of an appeal against a land consolidation ruling on the assessment of compensation in project-related land consolidation and in conservation-related land consolidation, the Act of 1 June 1917 no. 1 on appraisals and expropriation cases §§ 54 a and 54 b applies.
+@@ 17 § 7-12
+# Costs of reopening
+The rules in this chapter apply to reopening with the exceptions set out in the second and third paragraphs.
+A person who requests reopening shall pay six times the court fee. The fee shall be reduced to two times the court fee if the request for reopening is dismissed or is withdrawn before it is considered on its merits. The fee under the first sentence replaces the initial fee under § 7-2 if the request for reopening is granted.
+The land consolidation court shall apportion the case costs between the parties according to the benefit they have from the whole case if the request for reopening is granted. Account shall be taken of the apportionment of costs in the earlier case.
+@@ 18 § 7-13
+# Advance payment
+The land consolidation court may require an advance payment from the party requesting a case under chapters 3 and 4 for case costs under § 7-1. When it has been entered in the court record that the hearing of a land consolidation has begun, the court may require an advance payment from all parties to cover case costs under § 7-1. For advance payments under the first and second sentences, the Act of 17 December 1982 no. 86 on court fees § 3 applies.
+The land consolidation court may determine that interest shall be calculated on advance payments made.
+@@ 19 § 7-14
+# Time limit for payment
+Advance payments and case costs imposed fall due for payment 14 days after the person against whom the claim is directed has been notified of the order to pay. The land consolidation court may set another time limit.
+If the person who requests the case does not meet the time limit for payment of the initial fee under § 7-2, of the fee under § 7-12 second paragraph first sentence or of the advance payment under § 7-13 first paragraph first sentence, this shall be regarded as equivalent to withdrawal of the request for a case.
+@@ 20 § 7-15
+# The State's liability for compensation
+A party who has incurred case costs because of errors in the land consolidation court's procedure may claim compensation from the State under the Dispute Act § 20-12.
+@@ 21 § 7-16
+# Charge for a cost or contribution imposed
+On registration in the land register of an extract of the court record under § 6-31 first paragraph in a case under chapters 3 and 4, a cost or contribution which the land consolidation court imposes on a party is secured by a charge on the party's cadastral unit. The effect of the registration lapses after 10 years.
+@@ 22 § 8-1
+# Legal remedies and which procedural rules apply when legal remedies are used
+A ruling made by the land consolidation court may be reviewed by appeal to the court of appeal.
+In the case of an appeal against a judgment, order or decision, the rules in the Dispute Act apply.
+In the case of an appeal against a land consolidation ruling under § 6-23, the rules in chapter 6 apply as far as appropriate. In addition, the Dispute Act applies as set out in the sections of this chapter.
+In the case of an appeal against appraisals or other rulings made under §§ 5-1 to 5-3, the rules in the third paragraph apply.
+Appraisals or other rulings made by the land consolidation court in a separate case under §§ 5-4 to 5-6 may be reviewed by a request for a reappraisal to the court of appeal under the Act of 1 June 1917 no. 1 on appraisals and expropriation cases.
+If several rulings under § 6-23 are appealed against at the same time in the same case, the appeal may be heard as one case before the court of appeal. The senior presiding judge of the court of appeal shall decide whether the appeal is to be heard as one case. The ruling may not be appealed against.
+A ruling under this Act may be reopened under § 8-14.
+@@ 23 § 8-2
+# When a ruling may be appealed against, and postponed implementation of the land consolidation
+With the exceptions mentioned in this section, an appeal may be used only when the land consolidation court has decided the whole case.
+An order may be appealed against when it has been made.
+The land consolidation court may make a decision that an appeal may be brought before the whole case has been decided. When a judgment concerns property or a right of use for a person who is not recognised as an owner or holder of a right of use in the land consolidation area, it shall be possible to appeal against such a ruling before the whole case has been decided. The same applies to a neighbour of the land consolidation area. The Dispute Act § 29-3 third paragraph applies to a decision to allow an appeal before the whole case has been decided.
+If a legal remedy has been used against a ruling, implementation of the land consolidation must be postponed until the case has been decided with final and binding effect.
+@@ 24 § 8-3
+# Time limit for appeal
+The time limit for appeal is ordinarily one month, and otherwise follows the Dispute Act § 29-5.
+@@ 25 § 8-4
+# Waiver of the right to appeal
+The right to appeal may be waived under the Dispute Act § 29-6. This applies to all rulings made under the rules in this Act.
+@@ 26 § 8-5
+# The notice of appeal
+In the case of an appeal against a judgment, order or decision, the notice of appeal shall meet the requirements in the Dispute Act § 29-9.
+An appeal against a land consolidation ruling shall be submitted either in writing or orally under the rules in the Dispute Act § 12-1 to the land consolidation court that has had the case. The appeal shall state
+a. the name of the appeal court
+b. the case number and which ruling the appeal concerns
+c. whether the appeal concerns the whole ruling or only certain parts of it, and
+d. the grounds of appeal, which shall state why the appeal is made and what the appellant wants to achieve by the appeal.
+When the appeal concerns a land consolidation ruling and there are no special reasons, all those who were parties to the land consolidation case shall also be parties to the appeal case.
+@@ 27 § 8-6
+# Preparation of the case in the land consolidation court
+In the case of an appeal against a judgment, order or decision, the land consolidation court shall prepare the hearing of the appeal under the Dispute Act § 29-10.
+In the case of an appeal against a land consolidation ruling, the land consolidation court shall, if it sees that there are defects in the appeal or that the time limit may have expired, give the appellant an opportunity to correct the error under the Dispute Act §§ 16-5 and 16-6. A ruling on dismissal or reinstatement shall be made by the court of appeal under the Dispute Act § 29-10.
+An appeal against a land consolidation ruling shall as soon as possible be served on the parties concerned, with a time limit for commenting on the appeal. After the time limit for comments, the case shall be sent to the court of appeal without undue delay.
+@@ 28 § 8-7
+# Composition of the court of appeal
+In the review of a judgment, order or decision of the land consolidation court, the court of appeal shall sit with three judges. The senior presiding judge of the court of appeal may decide that one of the three judges may be a land consolidation appeal judge.
+In the review of a land consolidation ruling, the court of appeal shall sit with one land consolidation appeal judge and two appointed lay land consolidation judges from the panel mentioned in § 2-5. If a party so requests, the senior presiding judge of the court of appeal shall decide whether the court of appeal is to sit with four appointed lay land consolidation judges. The senior presiding judge of the court of appeal shall decide whether the court of appeal is to sit with one land consolidation appeal judge, one court of appeal judge and one or three appointed lay land consolidation judges. For the appointment of lay land consolidation judges, § 2-7 applies.
+If different rulings in the same case have been appealed against, and the hearing of the case under § 8-1 sixth paragraph is combined in one case before the court of appeal, the senior presiding judge of the court of appeal shall determine the composition of the court. If one of the rulings appealed against is a land consolidation ruling, the land consolidation appeal judge shall always take part in the hearing.
+The senior presiding judge of the court of appeal shall decide who is to be the preparatory judge and the president of the court.
+The ruling made by the senior presiding judge of the court of appeal under this section may not be appealed against.
+@@ 29 § 8-8
+# Refusal or dismissal of the appeal
+The appeal may be dismissed, the appeal case may be discontinued and a ruling appealed against may be set aside during the preparation of the case in the court of appeal under the Dispute Act § 29-12 first paragraph.
+In the case of an appeal against a judgment, the Dispute Act § 29-13 applies.
+In the case of an appeal against a land consolidation ruling, the court of appeal may refuse to take the appeal up for hearing if the court finds that there is a clear preponderance of probability that the appeal will not succeed. The Dispute Act § 29-13 second paragraph applies in such cases.
+The preparatory judge may make a ruling as a single judge under the third paragraph of this section, after the parties have been given an opportunity to comment.
+The Dispute Act § 29-13 fifth paragraph applies as far as appropriate to a ruling under the third and fourth paragraphs.
+@@ 30 § 8-9
+# Withdrawal of an appeal, new time limits
+If the appeal is withdrawn, the Dispute Act § 29-19 applies.
+If the appeal is withdrawn, the court of appeal shall change time limits for implementation under §§ 3-36 and 6-27 if needed.
+@@ 31 § 8-10
+# Review of a land consolidation ruling
+The court of appeal may review all aspects of the land consolidation ruling.
+If an appeal against a land consolidation ruling does not lead to a change, the appeal shall be rejected under the Dispute Act § 29-23 second paragraph.
+If an appeal against a land consolidation ruling leads to a change, the court of appeal shall make a new land consolidation ruling or set aside the ruling under the Dispute Act §§ 29-23 third and fourth paragraphs and 29-24.
+When the court of appeal is to make a new land consolidation ruling, the court of appeal may also bring in those parts of the land consolidation court's land consolidation ruling that have not been appealed against, and go as far as is necessary to meet the conditions in §§ 3-2, 3-3 and 3-18.
+If a dispute arises about boundaries, ownership, rights or other matters that the land consolidation court has not finally decided, the court of appeal may decide the dispute if this is needed for the sake of the land consolidation.
+The Dispute Act § 29-3 second paragraph applies to a ruling to refer a case back to the land consolidation court.
+@@ 32 § 8-11
+# Assistance with technical work
+The land consolidation court shall provide technical assistance when the court of appeal asks for it in cases under this Act.
+The court of appeal may determine that the land consolidation court shall mark out the new boundaries that follow from the appeal proceedings.
+@@ 33 § 8-12
+# Time limit for implementing the land consolidation
+The court of appeal shall set new time limits for implementing the land consolidation. If a new time limit is not given in the appeal ruling, and a party so requests, the senior presiding judge of the court of appeal may set new time limits.
+@@ 34 § 8-13
+# Appeal to the Supreme Court
+The Supreme Court is the appellate court for rulings made by the court of appeal under the rules in this Act. The Dispute Act chapter 30 applies to the appeal. A ruling as mentioned in § 8-1 third and fourth paragraphs may be appealed against only on the ground of errors in the application of law or in the procedure on which the ruling is based.
+@@ 35 § 8-14
+# Reopening
+A case decided by the land consolidation court or the court of appeal under this Act may be reopened under the Dispute Act chapter 31.
+@@ 36 § 8-15
+# Special conditions for reopening a land consolidation ruling
+A case in which a land consolidation ruling has been made may be reopened on the conditions set out in the Dispute Act chapter 31, and also when the assumptions on which the ruling was based change in such a way that decisive measures in the land consolidation solution cannot be carried out and it is beyond doubt that §§ 3-2, 3-3 and 3-18 are not met for at least one party.
+Such reopening may not be requested if the time limit under §§ 3-36 and 6-27 for carrying out the measure has expired.
+@@ 37 § 8-16
+# Further provisions on the hearing of a case on reopening
+A request for reopening of a case decided by the land consolidation court shall be addressed to a land consolidation court whose judicial district borders on that of the court that made the ruling.
+The reopening court shall make the changes needed to correct the disparity. If the change concerns boundaries and the like where the costs will not be in reasonable proportion to what is achieved, changes may be settled wholly or partly in money, forest or other assets.
+Otherwise, the rules on reopening in the Dispute Act chapter 31 apply as far as appropriate.
+@@ 38 § 9-1
+# Payment of monetary compensation
+Monetary compensation for property or a right that is subject to an encumbrance, or that has been seized, may not be paid to the owner or the holder of the right without the consent of those who have such an encumbrance or seizure.
+The Act of 17 February 1939 no. 2 on deposit in debt matters applies correspondingly to the deposit of monetary compensation that cannot be paid under the first paragraph.
+@@ 39 § 9-2
+# Obligations attached to property included in land consolidation
+An obligation resting on a property for works carried out with public grants, such as forest planting, lowering, drainage or protective works, shall follow the piece of land with which the obligation is connected, if this can be done without decisive inconvenience to the purpose of the land consolidation. The same applies to an obligation to maintain other works such as burial grounds.
+@@ 40 § 9-3
+# Duty to notify under the Cultural Heritage Act
+While the land consolidation is being held, the land consolidation judge has a duty to notify under the Act of 9 June 1978 no. 50 on cultural heritage, in addition to the owner and user.
+@@ 41 § 9-4
+# Division of forest trust fund
+The land consolidation court may divide the balance of forest trust fund monies on the reshaping of property under § 3-4, on the dissolution of joint ownership under § 3-6 and on the division of property under § 3-7. The division shall be submitted to the forestry authority for comment.
+The forestry authority shall give the land consolidation court access to the balance of the forest trust fund account for the parties concerned.
+@@ 42 § 9-5
+# Commencement
+The Act applies from the time determined by the King. At the same time, the Act of 21 December 1979 no. 77 on land consolidation ceases to apply.
+@@ 43 § 9-6
+# Transitional provisions
+Cases that are being heard by the land consolidation courts when this Act begins to apply shall be completed under the Act of 21 December 1979 no. 77 on land consolidation.
+An appeal that was submitted before this Act begins to apply, but that has not been fully heard and decided, shall be heard by the court of appeal, and with the court of appeal composed under § 8-7. The court of appeal shall apply the Act of 21 December 1979 no. 77 on land consolidation as the basis for review of procedure and substantive matters.
+@@ 44 § 9-7
+# Amendments to other Acts
+When the Act begins to apply, the following amendments shall be made to other Acts: – – –

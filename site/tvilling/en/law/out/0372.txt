@@ -1,0 +1,258 @@
+@@ 0 § 1
+# Tasks and purpose of the Norwegian Industrial Property Office
+The Norwegian Industrial Property Office shall process cases concerning industrial property rights as laid down in the Patents Act, the Business Names Act, the Designs Act, the Trade Marks Act and the Precious Metals Act. The Norwegian Industrial Property Office shall also supervise collective management organisations under the Act on Collective Management of Copyright etc. and process cases concerning approval of organisations under the Copyright Act § 63. The Norwegian Industrial Property Office may perform information services and shall otherwise facilitate innovation and value creation by being a centre of expertise for intellectual property rights.
+@@ 1 § 2
+# Organisation of the Norwegian Industrial Property Office
+The Norwegian Industrial Property Office is an administrative body administratively subordinate to the Ministry. The Norwegian Industrial Property Office is independent when processing cases under the Acts mentioned in § 1 and may not be instructed with regard to the general interpretation of law, decisions in individual cases or the handling of legal actions against decisions in such cases. Nor may the King or the Ministry reverse the decisions the Norwegian Industrial Property Office makes in such cases.
+The Norwegian Industrial Property Office is headed by a director who is appointed by the King in Council.
+The King may in regulations issue further provisions on the organisation of and the case processing in the Norwegian Industrial Property Office, and on the information services of the Norwegian Industrial Property Office, including payment for these services.
+@@ 2 § 3
+# The Norwegian Board of Appeal for Industrial Property Rights
+The Norwegian Board of Appeal for Industrial Property Rights (the Board of Appeal) is the appeals body for cases as laid down in the Patents Act, the Business Names Act, the Designs Act, the Trade Marks Act, the Precious Metals Act and the Plant Breeders' Rights Act.
+The Board of Appeal is an independent administrative body administratively subordinate to the Ministry. § 2 first paragraph second and third sentences apply correspondingly to the Board of Appeal when processing appeals under the Acts mentioned in the first paragraph of this section and in legal actions against decisions of the Board in such cases.
+The Board of Appeal shall have a chair, a deputy chair and as many members as necessary to perform the tasks assigned to the Board. The chair and deputy chair of the Board must satisfy the requirements for judges. The Board shall otherwise have members with the expertise necessary for proper case processing.
+The chair and the deputy chair are appointed by the King in Council. The other members of the Board of Appeal are appointed by the Ministry for a period of up to five years, with the possibility of reappointment. Employees of the Norwegian Industrial Property Office may not be members of the Board of Appeal.
+@@ 3 § 4
+# Case processing in the Board of Appeal
+The decisions of the Board of Appeal shall be made by a panel of three members. The chair determines the composition of the panel for each individual case. The chair may decide that a case shall be decided by a panel of five members. The chair may decide an appeal alone when the case does not raise questions of doubt and it is obvious what the outcome of the decision must be.
+The Board of Appeal may take into account facts of the case that did not exist when the Norwegian Industrial Property Office made its decision.
+The King may in regulations issue further provisions on the organisation of and the case processing in the Board of Appeal.
+@@ 4 § 5
+# Relationship to the Public Administration Act
+The Public Administration Act chapter VI on appeal and reversal does not apply to the Norwegian Industrial Property Office and the Board of Appeal in cases under the legislation on the protection of industrial property.
+@@ 5 § 6
+# Impartiality
+The Courts of Justice Act §§ 106 to 108 apply correspondingly to the employees of the Norwegian Industrial Property Office and the employees and members of the Board of Appeal when processing cases under the legislation on the protection of industrial property. The same applies to the processing of cases in the Norwegian Industrial Property Office under the Act on Collective Management of Copyright etc. and under the Copyright Act § 63.
+An employee of the Norwegian Industrial Property Office or an employee or a member of the Board of Appeal may not take part in the processing of a request for administrative review when the review case concerns an industrial property right that the person concerned has been involved in processing in an earlier case. This nevertheless does not apply if the review case only concerns questions that were not at issue in the earlier case.
+@@ 6 § 7
+# Oral hearings and meetings
+The Norwegian Industrial Property Office and the Board of Appeal shall at all stages of the case processing consider on their own initiative whether it is appropriate to hold a meeting with a party or to have oral hearings with the parties. If a party who has an objective reason for it demands that a meeting or oral hearings be held, the Norwegian Industrial Property Office or the Board of Appeal shall comply with the demand to the extent that the proper performance of its duties permits, cf. the Public Administration Act § 11 d. In a case where there is a dispute between parties, all parties whom the points of dispute to be discussed concern must be summoned to oral hearings.
+@@ 7 § 8
+# Experts
+The Norwegian Industrial Property Office and the Board of Appeal may use experts. A person who would have been disqualified from making a decision in the case may not be used as an expert. A person who has been an expert during the processing of an application in the Norwegian Industrial Property Office may nevertheless be used as an expert in appeal proceedings, administrative patent limitation and administrative review. Experts may be summoned to meetings or oral hearings in the case. They may also take part in deliberations, but not in voting.
+@@ 8 § 9
+# Costs in cases concerning administrative review
+In a case concerning administrative review, a party who has succeeded in full or in the main may be awarded necessary costs from the opposing party. Weight shall be given, among other things, to whether there was good reason to have the case tried because it was doubtful, and whether it is reasonable, in view of the type of case and the circumstances of the opposing party, to impose liability for costs. In administrative review under the Designs Act and the Business Names Act, costs may be awarded only in appeal cases.
+A claim for costs must be submitted before the case is decided. The Norwegian Industrial Property Office or the Board of Appeal shall decide the question at the same time as the merits of the case.
+If an appeal succeeds in whole or in part, the Board of Appeal may also alter the decision of the Norwegian Industrial Property Office with regard to costs. The decision on costs in the Norwegian Industrial Property Office may be appealed separately to the Board of Appeal. Such an appeal is decided by the chair of the Board of Appeal alone.
+Costs awarded may be recovered by enforcement under the rules for judgments.
+@@ 9 § 10
+# Commencement and transitional rules
+The Act applies from the time decided by the King. From the same time as the Act enters into force, the Act of 2 July 1910 no. 7 on the Board for the Protection of Industrial Property is repealed.
+§§ 7 and 9 apply only to cases where the application, the opposition or the request for administrative review or administrative patent limitation etc. was filed after this Act began to apply. The King may issue further transitional rules.
+@@ 10 § 11
+# Amendments to other Acts
+From the same time as the Act enters into force, the following amendments are made to other Acts: – – –
+@@ 11 heading
+Chapter I. Housing allowance
+@@ 12 heading
+Chapter II. Municipal grants for establishment in one's own home and for adaptation of homes
+@@ 13 heading
+Chapter III – Commencement
+@@ 14 § 1
+# Purpose
+The purpose of the state housing allowance is to secure a suitable home for persons with low incomes and high housing costs.
+@@ 15 § 2
+# Scope
+The Act applies to persons who are registered in the National Population Register and lawfully resident in Norway.
+@@ 16 § 3
+# Conditions for the right to housing allowance
+Applicants have a right to housing allowance if they
+a. are over 18 years of age or have children of their own living in the home,
+b. are responsible for housing costs in a home that satisfies the conditions in § 5, and
+c. live in the home themselves.
+@@ 17 § 4
+# Exceptions for certain persons
+Those who are performing initial military service in the Armed Forces or civilian national service do not have a right to housing allowance.
+Students who do not have children in the household do not have a right to housing allowance. All those who have a right to benefits from the Norwegian State Educational Loan Fund are regarded as students. Those who study within a public programme for work qualification nevertheless have a right to housing allowance.
+Those who live together with a person who does not have a right to housing allowance under the first and second paragraphs do not have a right to housing allowance. Parents who live together with children of their own who are students nevertheless have a right to housing allowance.
+Residents of an institution where payment for the stay may be charged on the basis of income do not have a right to housing allowance.
+@@ 18 § 5
+# Requirements for the home
+It is a condition for having a right to housing allowance that the home
+a. is approved as a home
+b. is a self-contained home with its own entrance
+c. has its own bathroom and toilet and allows for the preparation of food, and
+d. allows for rest.
+Persons who for health-related or social reasons live in shared housing without belonging to the same household may receive housing allowance on an individual basis if the municipality approves that the home is suitable. In assessing whether the home is suitable, the municipality may make exceptions from the quality requirement in the first paragraph letter b. The municipality may also make exceptions from the requirements in letter c if the functions mentioned there are part of the shared housing otherwise.
+@@ 19 § 6
+# Calculation of housing allowance
+The housing allowance to be paid is calculated as a fixed percentage of the difference between approved housing costs and a personal share. The personal share is determined on the basis of the income and wealth of the household.
+The Ministry may in regulations issue rules on rates and on the calculation and payment of housing allowance.
+@@ 20 § 7
+# Financing and organisation
+The State covers the expenditure on housing allowance.
+The Norwegian State Housing Bank and the municipalities administer the housing allowance scheme. The municipalities cover their own expenditure on administration.
+The Ministry may in regulations issue rules on the administration and processing of housing allowance.
+@@ 21 § 8
+# Collection and processing of personal data
+The Norwegian State Housing Bank and the municipalities may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, when this is necessary to perform tasks under this Act. The authority to process data under this provision also applies to necessary data about other household members.
+The Norwegian State Housing Bank and the municipalities may, notwithstanding any duty of confidentiality, order public authorities, lenders, landlords, housing cooperatives, condominiums and providers of postal services to provide information that is necessary to check whether the conditions for receiving housing allowance are satisfied or have been satisfied in past periods. The Norwegian State Housing Bank and the municipalities may collect such information directly from the bodies mentioned in the first sentence, and use it in the case processing without the consent of the person concerned. A person who is ordered to provide information pursuant to this section may not demand remuneration. The duty to provide information in the General Data Protection Regulation Article 14 applies. The rules on exemption from the duty to give evidence in the Dispute Act §§ 22-8 and 22-9 apply correspondingly.
+The Norwegian State Housing Bank may make decisions that are based solely on automated processing of personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10. The processing must satisfy the requirements otherwise made of case processing, and be in accordance with the right to protection of personal data. The data subject has a right to manual review of the decision.
+The Ministry may issue regulations on the processing of personal data, including which types of data the Norwegian State Housing Bank may process, which persons the Norwegian State Housing Bank may process data about, the use of automated decisions, and the collection, disclosure and other processing of personal data from sources other than the state housing allowance.
+@@ 22 § 8a
+# Bulk collection of information for control purposes
+The Norwegian State Housing Bank may, notwithstanding any duty of confidentiality, collect registered information about a larger number of named recipients of housing allowance for electronic comparison with information in another register (bulk collection). Information about the household members of the recipients may be collected in the same way. The Norwegian State Housing Bank may also collect information about homes and about who lives or has lived in homes that are part of a case concerning housing allowance. The purpose of the collection must be to check whether the conditions for receiving housing allowance are or have been satisfied.
+Bulk collection may take place from registers held by other public authorities, providers of postal services or from the Norwegian State Housing Bank's and the municipalities' own registers.
+Bulk collection may concern information about income or other financial circumstances, occupation (student/unemployed/conscript), home or address, lawful permission to stay in the Realm and whom the recipient lives with. Information as mentioned in the General Data Protection Regulation Articles 9 and 10 may not be collected in bulk.
+The Ministry may in regulations issue supplementary rules on the implementation of bulk collection. The Ministry may also in regulations issue rules to the effect that the bulk collection may include information other than that mentioned in the third paragraph, if the information is of a corresponding nature and does not lead to substantial violations of privacy. It may also be laid down in regulations which registers information may be collected from.
+@@ 23 § 8b
+# Implementation of bulk collection
+Bulk collection shall be carried out by a specially designated unit. The unit may collect, register, compile and store information as far as necessary to decide whether housing allowance is being or has been paid in breach of the conditions for receiving the allowance.
+Information about the individual recipient of housing allowance may be passed on with a view to correcting or stopping erroneous payments, claiming repayment of amounts overpaid, and criminal prosecution. Otherwise, information may be passed on when this follows from an Act or rules issued pursuant to an Act.
+Information that has been collected by bulk collection shall be erased as soon as considerations of control and follow-up permit.
+The bulk collection shall be implemented in such a way that information that does not affect the right to housing allowance is not included or disclosed. Nor shall the collection lead to the disclosure of information about persons other than those whom the control gives reason to follow up. If such information should nevertheless be disclosed, it shall be erased immediately.
+Public authorities or providers of postal services shall make arrangements so that the information they have is, on request, made electronically available to specially designated units in the Norwegian State Housing Bank. No remuneration may be demanded for making information available and disclosing it in this way.
+A person who is ordered to provide information pursuant to this section is obliged to do so without remuneration.
+The duty to provide information in the General Data Protection Regulation Article 14 applies.
+@@ 24 § 8c
+# Collection of information from third parties
+The municipality, the Norwegian State Housing Bank or specially designated units may order anyone who may have information that is suited to shed light on the case to provide information that is necessary to uncover or limit wrongful payment of housing allowance. The condition is that there is reasonable ground for suspicion that wrongful payment of housing allowance has occurred or will occur. Information may also be demanded about persons other than the recipient of housing allowance.
+The duty to provide information in the General Data Protection Regulation Article 14 applies to information that has been collected under this section, but the data subject is not entitled to information until the control has been completed. A person who is ordered to provide information or access to documents etc. pursuant to this section shall do so notwithstanding any duty of confidentiality. Health information that is subject to a duty of confidentiality under the Health Personnel Act may not be collected under this provision. A person who is ordered to provide information or access to documents is obliged to do so without remuneration. The rules on exemption from the duty to give evidence in the Dispute Act §§ 22-8 and 22-9 apply correspondingly.
+@@ 25 § 8d
+# Processing of personal data for research, statistics and analyses
+The Norwegian State Housing Bank may, notwithstanding any duty of confidentiality, process information that has been collected pursuant to this Act, including personal data as mentioned in the General Data Protection Regulation Article 9, when it is necessary for research, statistics and analyses for the purposes in the State Housing Bank Act § 1. The Norwegian State Housing Bank may store this information for later use in research. The processing shall be subject to safeguards as mentioned in the General Data Protection Regulation Article 89 no. 1.
+The Ministry may issue regulations on the disclosure, collection, compilation and other processing of personal data from the state housing allowance and other sources for research, statistics and analyses.
+@@ 26 § 8e
+# Processing of personal data for testing, operation and development
+The Norwegian State Housing Bank may process the personal data mentioned in § 8 d when it is necessary to test, operate and develop the IT systems of the Norwegian State Housing Bank, but only if it is impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
+The Ministry may issue regulations on the processing of personal data in connection with testing, operation and development.
+@@ 27 § 9
+# Transfer of claims for housing allowance
+Claims for housing allowance that have not fallen due may be transferred to municipalities that give an advance to cover housing costs or instalments and interest on home loans for the same period. The recipient of housing allowance must in advance have given in writing a voluntary, explicit and informed consent to the claim being transferred.
+@@ 28 § 10
+# Right to reclaim overpaid housing allowance
+The Norwegian State Housing Bank may reclaim the housing allowance if
+a. the recipient knew or ought to have known that he or she was not entitled to the allowance,
+b. the recipient, or someone who has acted on behalf of the recipient, has negligently given incorrect or incomplete information,
+c. the Norwegian State Housing Bank or the municipality has made a mistake and the recipient ought to have realised this, or
+d. the household, in the period for which housing allowance has been received, has had income or wealth that afterwards proves to exceed the income or wealth that was used as a basis when the allowance was determined. This applies regardless of who is to blame for the overpayment. Overpaid allowance may also be set off against later payments of housing allowance.
+The Ministry may in regulations issue rules on the repayment of housing allowance.
+@@ 29 § 11
+# Basis for enforcement and special enforcement authority
+A decision on a claim for repayment of housing allowance is a basis for enforcement by attachment of assets. The claim may be recovered by the Norwegian State Housing Bank or transferred to the Norwegian Collection Authority.
+@@ 30 § 13
+# Appeal against decisions on housing allowance
+The Ministry may in regulations issue rules on a special appeals board for individual decisions under this Act.
+@@ 31 § 14
+# Grants for establishment in one's own home for persons disadvantaged in the housing market
+The municipality may on application give grants to finance homes for persons disadvantaged in the housing market.
+Grants may be given to persons with low income who are not able to establish themselves in a home of their own. The grant may also be used for re-establishment for disadvantaged persons who need a better adapted home. Persons with long-term financial problems shall be given priority.
+Grants may be given to buy, build or refinance one's own home. The municipality may also give grants to improve a newly purchased used home.
+@@ 32 § 15
+# Grants for adaptation of homes for persons who need an adapted home
+The municipality may on application give grants that may contribute to enabling persons who need an adapted home now or in the future to finance necessary adaptation.
+Grants may be given to households where individual persons need an adapted home. The grant may also be given to elderly persons who need to adapt their home in order to be able to continue living at home in the event of a future need for an adapted home. The grant may be subject to a financial means test.
+Grants for adaptation may be given for simple measures, for major alterations, and to finance professional design and assessment assistance where adaptation is needed.
+@@ 33 § 16
+# Commencement and transitional rules
+The Act applies from the time decided by the King.
+The Ministry may issue regulations on transitional arrangements for recipients who received housing allowance in the same home in June 2009.
+@@ 34 § 17
+# Amendments to other Acts
+From the time this Act begins to apply, the Act of 29 May 2009 no. 30 on the Norwegian State Housing Bank shall be amended as follows: – – –
+@@ 35 § 1
+# Right to a national ID card
+Norwegian nationals who satisfy the conditions in the Act have, on application, a right to obtain a national ID card that functions as a valid travel document in the EEA (right to travel).
+Norwegian nationals who do not want or cannot obtain a national ID card with a right to travel, but who satisfy the other conditions of the Act, have, on application, a right to obtain a national ID card without a right to travel.
+@@ 36 § 2
+# Responsible authority
+The police are the authority responsible for the issue of national ID cards (ID card authority).
+@@ 37 § 3
+# Application for a national ID card
+An application for a national ID card is submitted by appearing in person unless special reasons make attendance difficult.
+The applicant is obliged to substantiate his or her identity and nationality, among other things by giving information and presenting documents that the ID card authority considers necessary. Biometric personal information in the form of a facial photograph and fingerprints may be collected for use in later verification of the card holder's identity.
+A previous national ID card shall be handed in for destruction before a new one is handed over.
+The King issues regulations with further rules on the application, substantiation of identity and nationality and collection of biometric personal information.
+@@ 38 § 4
+# National ID cards for minors and persons who have been deprived of legal capacity
+For the issue of a national ID card with a right to travel to minors under 18 years of age, consent is required from the person or persons who have parental responsibility. If the parents have joint parental responsibility for the minor, both must consent, unless the Children Act allows one of the parents to travel out of the country with the child without the consent of the other. In cases covered by the Child Welfare Act § 5-6 on prohibition against taking the child out of Norway, consent shall be obtained only from the child welfare service.
+Consent from the person or persons who have parental responsibility is also required for the issue of a national ID card without a right to travel to minors under 13 years of age. If the parents have joint parental responsibility, both must consent.
+For the issue of a national ID card with a right to travel to persons who have been deprived of legal capacity, where the deprivation includes the right to be issued with a national ID card with a right to travel, consent is required from the guardian.
+A national ID card with a right to travel may in special cases be issued to a person as mentioned in the first and third paragraphs without consent if it is obviously unobjectionable.
+@@ 39 § 5
+# Obstacles to obtaining a national ID card with a right to travel
+A national ID card with a right to travel shall not be issued
+a. when the applicant is wanted with a view to arrest, is the subject of a decision on arrest or remand in custody, or has consented to surrender of passport under the Criminal Procedure Act chapter 14
+b. when a prohibition on leaving the country follows from the Dispute Act § 33-11, the Bankruptcy Act § 102 or the Child Welfare Act §§ 4-6 or 5-13
+c. when there is a decision by a public authority, authorised by law, which means that leaving the country would be unlawful
+d. if the applicant cannot travel out of the country because this follows from restrictions imposed pursuant to the Penal Code §§ 45 and 46 or the Execution of Sentences Act § 43.
+The issue of a national ID card with a right to travel may be refused when the applicant cannot travel out of the Realm because this follows from
+a. a judgment, order or other decision by a public authority, authorised by law, that imposes deprivation of liberty
+b. restrictions imposed pursuant to the Penal Code §§ 34, 39, 48, 52 and 62 (cf. the Mental Health Care Act § 5-3) or the Criminal Procedure Act § 69 third paragraph.
+The issue of a national ID card with a right to travel may also be refused when
+a. there is a decision on refusal of a passport or revocation of a passport under the Passport Act § 5 third paragraph, cf. § 7 first paragraph letter b
+b. the circumstances give reasonable grounds to believe that the purpose of the journey is unlawful activity
+c. the applicant has previously forged or used a false national ID card with a right to travel, has unlawfully handed the card over to a third party or has misused it in another way
+d. there is reason to believe that the purpose of the journey is to commit an act covered by the provisions of the Penal Code §§ 101 to 107 on genocide, crimes against humanity and war crimes or the Penal Code §§ 131 to 145 on terrorist acts and terrorism-related acts
+e. the applicant is a minor, and there is reason to believe that the applicant will be subjected to criminal offences abroad or to circumstances there that may entail danger to life or health.
+A national ID card with a right to travel may not be refused unless weighty considerations speak in favour of it. In making the decision, account shall be taken of the significance the card will have for the applicant. Under the second paragraph, it shall be assessed whether the applicant will evade implementation of the obligation authorised by law.
+@@ 40 § 6
+# Contents of the national ID card
+The national ID card shall contain only information that is necessary to verify the authenticity of the card and confirm the identity of the holder. Biometric personal data collected under § 3 second paragraph are stored in the national ID card in such a way that the authenticity, integrity and confidentiality of the information are safeguarded.
+The entry of personal data in the individual national ID cards shall be done in Norway.
+The King issues regulations with further rules on the contents of the national ID card, including on how biometric personal data may be stored and which information shall appear on the card.
+@@ 41 § 7
+# Safekeeping and loss
+The national ID card shall be kept in a secure manner. The card holder shall immediately, in writing or by appearing in person, report loss of the card to the ID card authority.
+A card that has been reported lost may not be put into use again.
+@@ 42 § 8
+# Revocation, surrender and seizure
+A national ID card with a right to travel may be revoked when
+a. there is an obstacle as mentioned in § 5
+b. the card has been issued with, or on the basis of, information that was not, or no longer is, correct
+c. the appearance or contents of the card have been altered
+d. the card is damaged or worn or for other reasons is not serviceable as proof of identity
+e. the card is in the possession of an unauthorised person.
+The first paragraph letters b, c, d and e apply to all national ID cards.
+When a decision has been made to revoke a national ID card under the first paragraph, the card shall be surrendered. When the card is not surrendered voluntarily, the police may take it from the person in possession of it.
+The police may seize a national ID card with a right to travel that is presented at border control for up to 3 weeks when the conditions under the first paragraph are assumed to be satisfied. The card shall be returned if the ID card authority has not made a decision on revocation within 3 weeks. The Criminal Procedure Act § 208 applies correspondingly.
+@@ 43 § 8a
+# Duty to notify the municipality's child welfare service
+The ID card authority shall immediately notify the municipality's child welfare service of a decision on refusal or revocation of a national ID card with a right to travel under § 5 third paragraph letter e, cf. § 8 first paragraph letter a.
+@@ 44 § 9
+# National ID card register
+A national ID card register shall be established. The register may be linked to the passport register.
+The national ID card register may contain information that is necessary for the administration of the register and the issue of national ID cards, including the applicant's name, signature, national identity number, biometric facial photograph, height, eye colour, hair colour, serial number or other unique reference for the associated eID, and information about loss and revocation of the card. In the event of a change of name or other information, and on the issue of a new national ID card, earlier data may also be kept in the register. On application for a national ID card for minors and persons without legal capacity, a biometric facial photograph of the parents or guardian may be entered in the register.
+The King issues regulations with further rules on
+a. which information may be registered
+b. who is the controller
+c. access, restriction of processing, rectification and erasure of information.
+@@ 45 § 10
+# Access (right to search)
+The ID card authority, the passport authority, the National Police Directorate, Kripos and employees of Norwegian border control may be given access to the information in the national ID card register, or the information may be made available to them in another way, when there is an official need for the information for the issue, administration, surrender or seizure of passports and national ID cards or for the performance of border control.
+@@ 46 § 11
+# Disclosure of information
+Information from the national ID card register may be disclosed when it is necessary to verify a national ID card or the identity of the holder. Information about issued ID cards may be disclosed to the registration authority for the National Population Register. Facial photographs may be disclosed to the immigration authorities when it is necessary in connection with the taking and registration of facial photographs under the Immigration Act § 100.
+Disclosure of information under the first paragraph may take place by direct search that returns a hit or no hit.
+@@ 47 § 12
+# Disclosure of information for other purposes
+Information from the national ID card register may be disclosed to the police for use
+a. in work to find a missing person or to identify a dead person or a person whom it is among the tasks of the police to help
+b. in work to identify a person who may be brought in or who is to be arrested or placed in police custody
+c. in the prevention or investigation of an act that by law may carry a penalty more severe than imprisonment for six months
+d. in work under the Immigration Act to clarify the identity of a person who has a duty to provide information about his or her own identity
+e. in the checking of information that is to be entered in the central register of criminal sanctions
+f. when the person to whom the information relates has given an explicit consent that is voluntary and informed
+g. for the performance of tasks under the Passport Act.
+Disclosure of information under the first paragraph may take place by direct search.
+Information that has been obtained from the national ID card register under this provision shall not be stored beyond what is necessary to fulfil the purpose of the processing of the information or to document the processing of the case for which the information has been obtained.
+For tasks mentioned in the first paragraph, information from the national ID card register may be disclosed to foreign cooperating police authorities and security services when the disclosure is not considered disproportionate. The disclosure shall be decided by the person designated by the National Police Directorate. The first and second sentences entail no limitation on the authority to disclose information on another basis.
+@@ 48 § 13
+# Appeal
+Decisions on national ID cards under this Act may be appealed to the National Police Directorate.
+@@ 49 § 14
+# Regulations
+The King issues regulations with further rules on
+a. the period of validity of national ID cards, including on limited or extended validity
+b. the setting and payment of fees for applications for national ID cards.
+The King may issue regulations with further rules on
+a. the assignment and use of an associated eID on the issue of national ID cards, including on age limits, validity, certificate issuer, security level, revocation and appeal
+b. the right of foreign nationals to obtain a national ID card, including on special conditions concerning connection to Norway
+c. who may have information from the national ID card register disclosed to them
+d. implementation of the Act, including on the processing of applications and appeals
+e. access to obtaining a national ID card at a Norwegian diplomatic or consular mission
+f. access to obtaining a temporary ID document on loss of a national ID card with a right to travel.
+@@ 50 § 17
+# Amendment to other Acts
+In the Act of 19 June 1997 no. 82 on passports, § 8 fourth paragraph shall read: – – –
