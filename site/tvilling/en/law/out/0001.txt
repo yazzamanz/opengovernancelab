@@ -129,7 +129,7 @@ The King may in regulations impose on producers and importers an environmental l
 The King may in regulations order those who place seeds, plants and parts of plants on the market to pay a levy for the promotion of plant breeding and the administration and control that this activity requires.
 The King may issue further provisions on the calculation, collection and payment of the levies and fees.
 In the event of late payment of levies and fees, interest shall be paid in accordance with the Act of 17 December 1976 no. 100 on interest on late payment.
-Levies and fees constitute grounds for enforcement by attachment.
+Levies and fees constitute basis for enforcement by execution lien.
 @@ 28 § 22
 # Compensation for ordered measures against diseases, infectious agents and pests in animals and plants
 The owner shall receive compensation for domestic animals that are put down following an order, cf. § 23, die before such an order has been given, or die as a result of ordered treatment. It is a condition for the right to compensation that the owner or another person responsible for the animals, etc., has not himself or herself caused the disease, the outlay or the loss intentionally or by gross negligence, and that he or she has fulfilled the duty of notification, cf. § 6, and has followed decisions made in or pursuant to this Act. No compensation is paid for dogs, cats and pet animals.
@@ -138,7 +138,7 @@ The King may issue regulations on compensation for other losses or expenses resu
 @@ 29 § 23
 # Supervision and decisions
 The Norwegian Food Safety Authority conducts supervision and may make necessary decisions for the implementation of the provisions laid down in or pursuant to this Act, including prohibiting import, export and placing on the market or ordering withdrawal from the market, isolation, putting down, destruction, condemnation, restrictions on disposal, labelling or special treatment. The King may delegate authority to other public or private legal persons and issue provisions on who is the appeals body in such cases.
-If the orders are not complied with, it is not known who is responsible, or it is necessary to have measures carried out quickly, the supervisory authority may itself carry out measures as mentioned in the first paragraph. Measures may be carried out at the expense of the person responsible. Amounts owed constitute grounds for enforcement by attachment.
+If the orders are not complied with, it is not known who is responsible, or it is necessary to have measures carried out quickly, the supervisory authority may itself carry out measures as mentioned in the first paragraph. Measures may be carried out at the expense of the person responsible. Amounts owed constitute basis for enforcement by execution lien.
 The Norwegian Food Safety Authority may, in view of Norway's international obligations, lay down, amend and repeal regulations of limited duration without prior consultation, and promulgate regulations in a special manner.
 Public authorities are obliged, at the request of the supervisory authority, to provide necessary information notwithstanding any duty of confidentiality. The police, the customs service, the coast guard and municipalities shall on request assist the supervisory authority.
 @@ 30 § 24
@@ -150,12 +150,12 @@ Dead animals or articles carrying infection may, when it is necessary to avoid i
 # Closure and suspension of activities
 When circumstances have arisen or may arise that may entail a danger of foodstuffs harmful to health, a danger to the health of animals or plants or a danger of environmental harm, the enterprise may be ordered to close one or more activities. The same applies if the enterprise operates without the necessary approval.
 An enterprise that fails to comply with significant orders or grossly contravenes provisions laid down in or pursuant to this Act may be ordered to close one or more activities for a specified limited period of up to 6 months. The person responsible in an enterprise as mentioned in the first sentence may be refused permission to start up or carry out one or more activities for a correspondingly limited period as mentioned in the first sentence.
-If an order of closure is not complied with, it is not known who is responsible, or it is necessary to have measures carried out quickly, the supervisory authority may itself carry out the closure. Closure may be carried out at the expense of the person responsible. Amounts owed constitute grounds for enforcement by attachment.
+If an order of closure is not complied with, it is not known who is responsible, or it is necessary to have measures carried out quickly, the supervisory authority may itself carry out the closure. Closure may be carried out at the expense of the person responsible. Amounts owed constitute basis for enforcement by execution lien.
 @@ 32 § 26
 # Coercive fine
 An enterprise that fails to comply with an individual decision within the time limit set may be subjected to a coercive fine in the form of a single fine or a continuous daily fine. The amount of the coercive fine is set having regard to how important it is that the order is carried out and what costs this is assumed to entail.
 A coercive fine may be set already in connection with the giving of the order when it is necessary that the time limit is observed.
-An order to pay a coercive fine constitutes grounds for enforcement by attachment. The supervisory authority may waive a coercive fine that has accrued.
+An order to pay a coercive fine constitutes basis for enforcement by execution lien. The supervisory authority may waive a coercive fine that has accrued.
 The King may issue further regulations on the setting and calculation of coercive fines.
 @@ 33 § 26a
 # Administrative fine
@@ -172,11 +172,11 @@ When the Norwegian Food Safety Authority assists the health authorities in clari
 @@ 36 § 28
 # Penalties
 Intentional or negligent contravention of provisions laid down in or pursuant to this Act or of decisions made pursuant to the Act is punishable by fines or imprisonment for up to 1 year or both, provided that the matter is not covered by a more severe penal provision. In particularly aggravating circumstances, imprisonment for up to 2 years may be imposed.
-The King may in regulations decide that fines, on the spot or subsequently, for contraventions of a specified kind may be imposed by a simplified penalty notice according to fixed rates of fines. In such a penalty notice, the penal provision and the criminal act may be indicated by keywords or in a similar manner.
-A penalty notice issued on the spot lapses if it is not accepted immediately. If the person charged is under 18 years of age, a short time limit may be given for acceptance of the penalty notice. For a penalty notice issued subsequently, the Criminal Procedure Act § 256 no. 5 applies correspondingly. Such a penalty notice lapses if it is not accepted within the time limit. The King may issue further regulations on the procedure when the penalty notice is issued subsequently.
-The prosecuting authority may, in favour of the person charged, set aside an accepted penalty notice.
-Police officers who do not otherwise have authority to issue penalty notices may be given authority to issue simplified penalty notices.
-The King issues further rules on the use of simplified penalty notices under this section and sets rates of fines and alternative terms of imprisonment in default of payment for the contraventions that the scheme shall cover.
+The King may in regulations decide that fines, on the spot or subsequently, for contraventions of a specified kind may be imposed by a simplified penalty writ according to fixed rates of fines. In such an optional penalty writ, the penal provision and the criminal act may be indicated by keywords or in a similar manner.
+An optional penalty writ issued on the spot lapses if it is not accepted immediately. If the person charged is under 18 years of age, a short time limit may be given for acceptance of the optional penalty writ. For an optional penalty writ issued subsequently, the Criminal Procedure Act § 256 no. 5 applies correspondingly. Such an optional penalty writ lapses if it is not accepted within the time limit. The King may issue further regulations on the procedure when the optional penalty writ is issued subsequently.
+The prosecuting authority may, in favour of the person charged, set aside an accepted optional penalty writ.
+Police officers who do not otherwise have authority to issue optional penalty writs may be given authority to issue simplified penalty writs.
+The King issues further rules on the use of simplified penalty writs under this section and sets rates of fines and alternative terms of imprisonment in default of payment for the contraventions that the scheme shall cover.
 @@ 37 § 29
 # Establishment of registers
 The supervisory authority may establish or connect to data registers when this is necessary having regard to the purpose of the Act, or when it is necessary to fulfil international agreements that Norway has entered into.

@@ -193,7 +193,7 @@ The supervisory authorities may order an enterprise within the health and care s
 # Coercive fine
 In orders under § 7 fourth paragraph, § 8 and the Health Personnel Act § 57 a, the Norwegian Board of Health Supervision may set a running coercive fine for each day, week or month that passes after the expiry of the deadline set for compliance with the order, until the order has been complied with. A coercive fine may only be imposed on enterprises that provide specialist health services, cf. the Specialist Health Services Act § 1-2, and on formerly authorised health personnel who do not comply with a prohibition under the Health Personnel Act § 57 a.
 A coercive fine may be set as a one-off fine. A coercive fine may be set after the deadline for complying with the order has expired. The supervisory authority may reduce or waive an accrued coercive fine.
-A final decision on a coercive fine is a basis for enforcement by attachment. The coercive fine accrues to the Treasury.
+A final decision on a coercive fine is a basis for enforcement by execution lien. The coercive fine accrues to the Treasury.
 @@ 38 § 10
 # Administrative sanctions against health personnel
 The supervisory authorities impose administrative sanctions under the rules in the Health Personnel Act chapter 11.

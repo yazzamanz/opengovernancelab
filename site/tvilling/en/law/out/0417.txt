@@ -1,0 +1,172 @@
+@@ 0 heading
+Chapter 1 Contractual pension for members born in 1962 or earlier (old scheme)
+@@ 1 heading
+Chapter 2 Contractual pension for members born in 1963 or later (new scheme)
+@@ 2 heading
+Chapter 3 Miscellaneous provisions
+@@ 3 heading
+Chapter 4 Commencement
+@@ 4 § 1
+# Scope
+This chapter applies to contractual pension (AFP) for employees in positions that give a right to membership of the Norwegian Public Service Pension Fund, which is paid for a specified period until the employee, on reaching the age of 65, can receive a retirement pension under the Act on the Norwegian Public Service Pension Fund § 21 fourth paragraph. The provisions apply to employees born in 1962 or earlier.
+@@ 5 § 2
+# Conditions for the right to contractual pension
+An employee who leaves his or her position after reaching the age of 62 has a right to contractual pension when this is laid down in a collective agreement to which the State is a party, or in an agreement with the Norwegian Public Service Pension Fund on a corresponding contractual pension, and the employee
+a. is in paid work at the time of drawing the pension,
+b. has a pensionable income at the time of drawing the pension which, converted to annual income, exceeds the current National Insurance basic amount, and had a pensionable income above the average basic amount in the year before the year of drawing the pension,
+c. has been credited with pension points in the National Insurance scheme for at least 10 years in the period from and including the year in which the person concerned reached the age of 50 up to and including the year before the year of drawing the pension, or has at least 10 years' membership of the Norwegian Public Service Pension Fund after reaching the age of 50. It may be laid down in a collective agreement that membership of another public occupational pension scheme is equivalent to membership of the Norwegian Public Service Pension Fund, and
+d. has had an average pensionable income of at least twice the National Insurance basic amount in the 10 best income years after 1966. The average basic amount in the individual income year shall be used as the basis.
+@@ 6 § 3
+# Design of the contractual pension
+The pension is calculated in accordance with a collective agreement to which the State is a party. Otherwise the following applies:
+a. The pension consists of a basic pension, a supplementary pension and/or a special supplement.
+b. A full pension corresponds to the ungraded disability pension that the pensioner would have had calculated under the rules in the National Insurance Act chapter 3, as they read before the Act of 16 December 2011 no. 59 on amendments to the National Insurance Act entered into force, but such that the basic pension is determined under the rules in the National Insurance Act § 3-2 and the special supplement is determined under the rules in the National Insurance Act § 3-3. No point supplement is granted under § 7-3 no. 3 of the former Act of 17 June 1966 no. 12 on national insurance. Nor shall account be taken of a deceased spouse's earned pension points or period of insurance. A separate AFP supplement is granted if this follows from a collective agreement.
+c. Pension under letters a and b shall not exceed 70 per cent of previous income.
+d. If the pensioner has income from work, the pension, with any AFP supplement, shall be reduced by the same percentage as the income from work constitutes of previous income. If the pensioner has been paid too little or too much, a subsequent settlement shall be made.
+e. Contractual pension is not paid for periods for which work assessment allowance, disability benefit or pension, or transitional benefit or adjustment allowance for a surviving spouse, is paid from the National Insurance scheme. Nor may contractual pension be drawn at the same time as a retirement pension from the National Insurance scheme. If a retirement pension from the National Insurance scheme has been drawn, it must be stopped before contractual pension is granted. Nor may contractual pension under this chapter be paid to a person who receives a corresponding contractual pension from another pension scheme or who receives or has received contractual pension for which a state grant is given under the AFP Grants Act.
+f. Contractual pension is paid abroad under the rules in the National Insurance Act § 19-3.
+@@ 7 § 4
+# Adjustment of the pension
+The pension is adjusted in accordance with a collective agreement to which the State is a party. The adjustment is made annually with effect from 1 May. The pension, except for the AFP supplement, is adjusted in accordance with an average of wage and price growth. The adjustment factor under the National Insurance Act § 19-14 second paragraph is used as the basis. At the first time of adjustment after the pension has been drawn in the months of June to April, the pension, except for the AFP supplement, is adjusted by a factor consisting of wage growth and of average wage and price growth, weighted according to when in this period the pension was drawn.
+@@ 8 § 5
+# Administration and decision-making authority
+The pension scheme is administered by the Labour and Welfare Administration as regards the granting, calculation and payment of pensions. Otherwise the pension scheme is administered by the Norwegian Public Service Pension Fund.
+The Labour and Welfare Administration has the right to obtain from employers and former employers the information on the employee's or pensioner's employment and income situation that is necessary to administer and calculate contractual pension. The power to obtain information also covers information on a present and former spouse, a person who is equated with a spouse under the National Insurance Act § 1-5, and a person with whom the employee or pensioner has lived for 12 of the last 18 months. Those who are ordered to provide information have a duty to do so without remuneration and notwithstanding any duty of confidentiality.
+The employee has a duty to provide the information that is necessary for the Norwegian Public Service Pension Fund and the Labour and Welfare Administration to be able to assess whether the person concerned has a right to contractual pension and the size of the pension.
+Decisions made by the Labour and Welfare Administration or the Norwegian Public Service Pension Fund may be appealed to the National Insurance Court.
+@@ 9 § 6
+# Regulations
+The Ministry may issue regulations supplementing the conditions in §§ 1 to 5, including the determination of previous income, the lower income limit for reduction of the pension, the conversion of pension upon a change in marital status, etc. and on subsequent settlement upon changes in income.
+@@ 10 § 7
+# Scope
+This chapter applies to contractual pension for employees in positions that give a right to membership of the Norwegian Public Service Pension Fund, when this is laid down in a collective agreement to which the State is a party, or in an agreement with the Norwegian Public Service Pension Fund on a corresponding contractual pension. The provisions apply to employees born in 1963 or later. The second paragraph of this section also applies to employees born in 1963 or later who have been covered by agreements other than the state agreement that give a right to public contractual pension.
+An employee who was born in the period from 1963 up to and including 1965, and who is attached to an enterprise with contractual pension for which a state grant is paid under the AFP Grants Act, has a right to contractual pension under this chapter if the conditions for private AFP are not met, and the employee has been attached to the scheme under the AFP Grants Act for the last three years before the time of drawing the pension and otherwise meets the conditions under this chapter. The condition of attachment to the scheme under the AFP Grants Act for the last three years before the time of drawing the pension does not apply if the employee, in the period in question, is employed in a position that is transferred from the public to the private sector through a transfer of undertaking, cf. the Working Environment Act chapter 16.
+@@ 11 § 8
+# Conditions that must be met on reaching the age of 62 for the right to contractual pension
+An employee may be granted contractual pension if the following conditions are met on reaching the age of 62:
+a. The person concerned has been an employee for at least 7 of the last 9 years with an employer with a collective agreement to which the State is a party or a corresponding agreement on contractual pension. This period also includes time in which the employee has been covered by a contractual pension scheme for which a state grant is given under the AFP Grants Act if this means that the seniority requirement is met. The position must be the main employment of the person concerned, and the percentage of full-time employment must be at least 20 per cent of a full-time position. In the case of concurrent employment relationships, the percentages of the positions may be added together.
+b. The person concerned has not, in the same 7 of the last 9 years, had other income that exceeds pensionable income from employers covered by letter a.
+c. The person concerned has not, in the last 3 years before reaching the age of 62, received a pension or other benefit without a corresponding duty to work from an employment relationship where the annual value of the benefits corresponds to 1.5 times the National Insurance basic amount or more. The first sentence does not cover disability benefit from the National Insurance scheme and disability pension from a private or public occupational pension scheme.
+An employee who was born in 1963, and who does not meet the seniority requirement in the first paragraph letters a and b, may nevertheless be granted contractual pension if the person concerned, at the time of drawing the contractual pension, has a total of ten years' pensionable service in the Norwegian Public Service Pension Fund or a pension scheme with which the Norwegian Public Service Pension Fund has entered into a transfer agreement and the person concerned has been employed in an enterprise covered by public contractual pension for at least 3 of the last 5 years on reaching the age of 62. For employees born in the years 1964 to 1966, the same applies correspondingly, but such that the figures «3» and «5» increase by one year for each year the employee was born after 1963. The other conditions under the first paragraph apply correspondingly in the period in question.
+Contractual pension is not granted to employees who have received disability benefit from the National Insurance scheme after reaching the age of 62.
+The Ministry may lay down supplementary provisions in regulations.
+@@ 12 § 9
+# Conditions that must be met at the time of drawing the pension for the right to contractual pension
+An employee may be granted contractual pension if the following conditions are met at the time of drawing the pension:
+a. The person concerned has, for the last three years before the time of drawing the pension, continuously been employed by and a genuine employee of an employer with a collective agreement to which the State is a party or with a corresponding agreement on contractual pension. The percentage of full-time employment must be at least 20 per cent of a full-time position. In the case of concurrent employment relationships, the percentages of the positions may be added together.
+b. The person concerned has a pensionable income which, converted to annual income, exceeds the National Insurance basic amount at the time of drawing the pension, and had in the preceding income year a pensionable income that exceeded the average basic amount for that year.
+c. The person concerned neither is nor has been a recipient of contractual pension for which a state grant is given under the AFP Grants Act, contractual pension as an early retirement scheme, disability benefit from the National Insurance scheme after reaching the age of 62, conditional occupational pension under the Act on the Norwegian Public Service Pension Fund or a corresponding pension from another public occupational pension scheme, retirement pension under the Act on the Norwegian Public Service Pension Fund § 20 a second paragraph as it read before 1 January 2026, or early retirement pension under chapter 5 b or a corresponding pension from another public occupational pension scheme.
+As an exception to the requirement in the first paragraph letter a, up to 26 weeks without being employed and a genuine employee are permitted, provided that the employee is employed and a genuine employee at the time of drawing the pension and that the employee is employed three years before the time of drawing the pension. In addition, up to 78 weeks without being a genuine employee are permitted when receiving sickness benefit, work assessment allowance or disability benefit from the National Insurance scheme, regardless of when in the three-year period the absence occurs, provided that the employee is employed at the time of drawing the pension and three years before this.
+If the employee is laid off at the time of drawing the pension or has been laid off during the last three years before the time of drawing the pension, the conditions in this section shall be regarded as met if the employee would have met the conditions had the layoff not been put into effect, and the layoff does not exceed the limits in the Layoff Pay Act. The same applies to leave of absence when the right to leave follows from an Act or a collective agreement.
+Employees born in the period from 1963 up to and including 1965 who would have met the requirements in the first paragraph if a position attached to contractual pension for which a state grant is given under the AFP Grants Act had been included, may receive contractual pension if, in the period in question, they are employed in a position that has been transferred from the private to the public sector through a transfer of undertaking, cf. the Working Environment Act chapter 16. This also applies to those covered by collective agreement areas other than that of the State that give a right to public contractual pension.
+The Ministry may issue regulations on further conditions for the right to contractual pension.
+@@ 13 § 10
+# The basis for calculating contractual pension
+The basis for calculating contractual pension shall be the pension capital calculated under the National Insurance Act § 20-4, converted to a capital for contractual pension with an accrual rate of 4.21 per cent. Pension accrual up to and including the calendar year in which the employee reached the age of 61 is added to the pension capital.
+The Ministry may issue regulations on the determination of the basis for contractual pension, including rules on the time from which income in the year in which the employee reaches the age of 61 shall be included in the basis.
+@@ 14 § 11
+# Drawing of contractual pension
+Contractual pension may be paid at the earliest from and including the month after the age of 62 is reached, and at the earliest from and including the month after the month in which the claim was made. The annual pension is arrived at by dividing the accrual calculated under § 10 by the National Insurance scheme's divisor at the time of drawing the pension. Pension accrual that is added to the pension capital after the pension is drawn is converted to pension in the same way as under the National Insurance Act § 20-17. If the pension is drawn after the age of 70 is reached, the divisor on reaching the age of 70 is used.
+The pension may not be drawn in part.
+The pension may be freely combined with income from work without reduction.
+The employee must personally make a claim for contractual pension. A claim for pension may be made at the earliest four months before the desired date of drawing the pension. It is not possible to apply to draw contractual pension with retroactive effect.
+The pension is paid abroad without restrictions.
+Contractual pension is paid up to and including the month in which the pensioner dies. The pension may be stopped if the pensioner so requests, but it may then not be resumed.
+@@ 15 § 12
+# Adjustment of contractual pension
+Adjustment of contractual pension in payment is made annually with effect from 1 May. The pension is adjusted in accordance with an average of wage and price growth. The adjustment factor under the National Insurance Act § 20-18 second paragraph shall be used as the basis. At the first adjustment after the drawing of the pension began, the pension shall be adjusted according to when in the year the pension is drawn.
+@@ 16 § 13
+# Rules on case processing
+The Norwegian Public Service Pension Fund administers the contractual pension scheme. Applications for contractual pension are submitted to the Norwegian Public Service Pension Fund, which shall make a decision on and calculate the pension. The Labour and Welfare Administration pays the pension.
+The Labour and Welfare Administration shall supply the total pension capital calculated under the National Insurance Act § 20-4 and other information that is necessary for the calculation of premiums, the calculation of future pension, the examination of conditions and the calculation of contractual pension. The duty of confidentiality under the Labour and Welfare Administration Act § 7 does not prevent the exchange of information between the Labour and Welfare Administration and the Norwegian Public Service Pension Fund to the extent that this is necessary to further tasks under this Act.
+The Norwegian Public Service Pension Fund may, notwithstanding any duty of confidentiality, obtain necessary pay information that has been provided under the Tax Administration Act § 7-2, and information on pensionable income from the tax authorities for use in the work on contractual pension under this Act.
+The Norwegian Public Service Pension Fund has the right to obtain from present or former employers information on the employee's or pensioner's employment and income situation that is necessary to administer and calculate contractual pension. Those who are ordered to provide information have a duty to do so without remuneration and notwithstanding any duty of confidentiality.
+When applying for contractual pension, the applicant has a duty to provide the information that is necessary for the Norwegian Public Service Pension Fund to be able to assess whether the person concerned has a right to contractual pension. Recipients of contractual pension have a duty to inform the Norwegian Public Service Pension Fund of changes that may be of significance for the size of the pension or for whether the person concerned still has a right to the pension.
+Decisions made by the Norwegian Public Service Pension Fund may be appealed to the National Insurance Court.
+The Norwegian Public Service Pension Fund may enter into an agreement with other pension providers on the distribution of costs for contractual pension. The agreement must be approved by the Ministry. All enterprises with public AFP shall be attached to the agreement on the distribution of costs.
+@@ 17 § 14
+# Regulations
+The Ministry may issue regulations supplementing the provisions in this chapter.
+@@ 18 § 15
+# State guarantee
+Benefits under this Act are guaranteed by the State.
+@@ 19 § 16
+# Recovery of incorrect payments, etc.
+On recovery of incorrectly paid contractual pension, the rules in the National Insurance Act § 22-15 apply correspondingly to contractual pension under chapter 1, and the Act on the Norwegian Public Service Pension Fund § 44 sixth to ninth paragraphs to contractual pension under chapter 2.
+@@ 20 § 17
+# Commencement and transitional provisions
+This Act enters into force on 1 January 2011.
+The Act of 11 June 1993 no. 64 on contractual pension for public servants and others is repealed on 1 January 2011.
+The provisions in this Act also apply to contractual pension that has been drawn or is drawn with effect from a time before 1 January 2011 pursuant to the Act of 11 June 1993 no. 64 on contractual pension for public servants and others.
+@@ 21 § 1
+# Purpose
+The purpose of this Act is to ensure confidence in the trade in articles of precious metal and to contribute to the efficient use of society's resources and the safeguarding of interests worthy of protection.
+@@ 22 § 2
+# Scope
+This Act applies to the manufacture, marketing and sale of articles of precious metal and articles composed of precious metal and other material.
+The King may issue regulations on the application of this Act to Svalbard, and may lay down special rules having regard to the local conditions.
+@@ 23 § 3
+# Requirements for articles of gold, silver and platinum, etc.
+Articles may only be marketed or sold as gold, silver or platinum when in each individual part they contain at least 375 thousandths of gold, 800 thousandths of silver or 850 thousandths of platinum respectively. The requirement does not apply to articles that are imported from another EEA state and that are lawfully sold as articles of precious metal there.
+The Ministry may issue regulations on
+a. designations of articles composed of two or more precious metals and articles composed of precious metal and other material
+b. control of the content of precious metal, methods of analysis, etc.
+c. use of solder, etc.
+@@ 24 § 4
+# Requirements for a fineness mark, etc.
+Articles that are marketed or sold as articles of precious metal shall have a fineness mark stating the fineness of the article by the number of units of weight of pure gold, silver or platinum found in a thousand units of weight of alloy. The Ministry may issue regulations on which finenesses may be applied.
+A fineness mark may only be applied to articles that satisfy the requirements in § 3 first paragraph. A fineness mark may nevertheless be applied to articles with parts of other material if the part is visible on an external inspection and does not have an appearance that may lead to confusion with precious metal. Articles to which a fineness mark may not be applied shall also not be marked in ways that may be confused with a fineness mark.
+The Ministry may issue regulations on:
+a. marking of articles of precious metal
+b. marking, etc. of articles composed of two or more precious metals and articles composed of such metal and other material
+c. exceptions from the rules on marking for certain groups of articles.
+@@ 25 § 5
+# Requirements for a responsibility mark
+Articles of precious metal to which a fineness mark is applied shall at the same time have a responsibility mark applied, unless this is impossible in practice. The responsibility mark shall identify the person who is responsible for the fineness of the article being in accordance with the fineness mark applied. Articles to which a fineness mark may not be applied shall not be marked in any way that is likely to be confused with a responsibility mark.
+The responsibility mark shall be registered with the Norwegian Industrial Property Office.
+The requirement in the second paragraph does not apply to articles of precious metal that are imported from an EEA state and that are marked in accordance with the legislation there, when the Norwegian Metrology Service receives notification of the marking before the articles are marketed and
+a. the mark is not likely to be confused with a Norwegian responsibility mark,
+b. the manufacturer of the article can be identified, and
+c. it is documented that the mark has been lawfully applied to the article.
+The Ministry may issue regulations on responsibility marks, including the processing of applications, registration, transfer, cessation and renewal of registrations. The Ministry may issue regulations on charges and fees for the Norwegian Industrial Property Office's registration of a responsibility mark and renewal of registration.
+@@ 26 § 6
+# Regulations on the Convention on the Control and Marking of Articles of Precious Metals
+The Ministry may issue regulations on
+a. exceptions from § 5 second paragraph for articles that are marked with the Common Control Mark (CCM) under the Vienna Convention of 15 November 1972 on the Control and Marking of Articles of Precious Metals
+b. marking with the CCM and on conditions for such marking
+c. control of articles that are marked with the CCM.
+@@ 27 § 7
+# Supervision
+The Norwegian Metrology Service supervises that requirements laid down in or pursuant to this Act are met. The Norwegian Metrology Service may on request carry out fineness control and marking. The Norwegian Metrology Service may delegate to others with sufficient competence and independence the carrying out of fineness control and marking.
+The Norwegian Metrology Service may require manufacturers, importers, dealers, their employees and others acting on their behalf to present information that is of significance for the supervision. The Norwegian Metrology Service shall have unimpeded access to places and facilities when this is necessary to carry out supervision.
+@@ 28 § 8
+# Rectification, prohibition of sale and withdrawal
+If articles of precious metal do not satisfy requirements laid down in or pursuant to this Act, the Norwegian Metrology Service may make a decision on
+a. rectification within a set time limit
+b. prohibition of sale
+c. withdrawal from the market of articles that have already been put on sale or offered for another type of disposal.
+Rectification, prohibition of sale and orders for withdrawal may be decided for individual products or for specified consignments, production series and the like.
+@@ 29 § 9
+# Coercive fine
+To ensure that requirements laid down in this Act or pursuant to this Act are met, the Norwegian Metrology Service may make a decision on a coercive fine, which accrues to the Treasury.
+The coercive fine may be set when a contravention of this Act or of a decision made pursuant to this Act has been discovered. The coercive fine begins to run if the person responsible fails to meet the time limit for rectification of the matter. It may be laid down that the coercive fine runs for as long as the unlawful situation lasts, or that it falls due for each contravention. A coercive fine nevertheless does not run if the failure to comply is due to circumstances beyond the control of the person responsible. A coercive fine may be set as a running fine or a single fine.
+A coercive fine is imposed on the person responsible for the contravention. If the contravention was committed on behalf of a company or another association, the coercive fine shall as a general rule be imposed on that body. If a coercive fine has been imposed on a company that is part of a group, an accrued coercive fine may also be collected from the parent company. If several are responsible under a decision on a coercive fine, they are jointly and severally liable for payment of the coercive fine.
+The Norwegian Metrology Service may in special cases reduce or waive an accrued coercive fine.
+The Ministry may issue regulations on coercive fines, including on the size and duration of the coercive fine, the setting of a coercive fine and the waiver of an accrued coercive fine.
+@@ 30 § 10
+# Administrative fine
+The Norwegian Metrology Service may order a person who has contravened provisions laid down in or pursuant to this Act to pay a sum of money to the Treasury (administrative fine). An administrative fine may only be imposed on natural persons for intentional or negligent contraventions. An administrative fine may not be imposed on an undertaking if the contravention is due to circumstances beyond the undertaking's control.
+In the assessment of whether an administrative fine shall be imposed and in setting its amount, weight shall be given to, among other things, how serious the contravention is and the degree of fault.
+A decision on an administrative fine is a basis for enforcement by execution lien.
+The Ministry may issue regulations on administrative fines, including on conditions for imposing an administrative fine, on the size of the administrative fine, on interest and an additional fee if the administrative fine is not paid when due and on the waiver of an administrative fine that has been imposed.
+@@ 31 § 11
+# Fees
+The Ministry may in regulations order enterprises to pay a fee to cover the costs of supervision and control.
+The Ministry may issue regulations on the setting, collection and payment of fees.
+In the event of late payment, interest shall be paid in accordance with the Act of 17 December 1976 no. 100 on interest on overdue payments, etc.
+@@ 32 § 12
+# Commencement and transitional provision
+This Act applies from the time decided by the King. From the same time the following are repealed
+- Act of 6 June 1891 no. 2 on the fineness and marking of gold, silver and platinum articles, etc.
+- Act of 22 May 1902 no. 10, the General Civil Penal Code, § 375.
+Articles that were marked under earlier rules before the commencement may still be sold.

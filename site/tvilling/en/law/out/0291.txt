@@ -126,7 +126,7 @@ b. fails to comply with orders on proof of insurance, issued pursuant to § 17 f
 @@ 26 § 21
 # (administrative sanctions).
 The King designates one or more bodies which shall see to it that insurance companies, claims representatives, the information centre and the compensation body fulfil their duties under Acts and regulations that implement Directive 2009/103/EC.
-The body shall have the power to issue orders for rectification in the event of breaches of Acts and regulations mentioned in the first paragraph. If an order under the first sentence is not complied with, the body may decide that the persons or the institution that shall comply with the order shall pay a daily running fine until the matter has been rectified. The order imposing the fine is a basis for enforcement by attachment. The King may lay down further provisions in regulations.
+The body shall have the power to issue orders for rectification in the event of breaches of Acts and regulations mentioned in the first paragraph. If an order under the first sentence is not complied with, the body may decide that the persons or the institution that shall comply with the order shall pay a daily running fine until the matter has been rectified. The order imposing the fine is a basis for enforcement by execution lien. The King may lay down further provisions in regulations.
 @@ 27 § 22
 # (when the Act enters into force).
 The King decides when the Act shall enter into force.

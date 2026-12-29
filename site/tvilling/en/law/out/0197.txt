@@ -321,7 +321,7 @@ The King may impose an administrative fine on anyone who intentionally or neglig
 Undertakings may be subject to an administrative fine for contraventions of the provisions mentioned in the first to third paragraphs when the contravention has been committed intentionally or negligently by someone who has acted on behalf of the undertaking.
 The King may issue regulations on the assessment of administrative fines.
 The right to impose an administrative fine becomes time-barred two years after the contravention has ceased. The time limit is interrupted when advance notice is given or a decision on an administrative fine is made.
-A decision on an administrative fine is a basis for enforcement by execution against property.
+A decision on an administrative fine is a basis for enforcement by execution lien against property.
 @@ 68 § 59
 # Administrative loss of rights
 The King may withdraw or restrict a permit or authorisation if the offender intentionally or negligently contravenes provisions in regulations issued under the authority of § 14 second paragraph, § 50 second paragraph, § 54 first paragraph, § 56 and § 57.

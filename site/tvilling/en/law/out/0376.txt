@@ -1,7 +1,7 @@
 @@ 0 § 68
 # Duty of jurists to provide security and pay contributions
 (1) A jurist who provides legal assistance in the course of business activity shall provide security for any liability in damages the person concerned may incur when such legal assistance is provided. The security shall not cover liability for which the jurist has provided other security under a provision laid down in or pursuant to statute.
-(2) Jurists who have a duty to provide security under the first paragraph shall pay an annual contribution to the Supervisory Authority for Lawyers. The Supervisory Authority for Lawyers may impose a charge of up to five times the court fee for late payment of contributions. Contributions and charges owed constitute grounds for enforcement by execution.
+(2) Jurists who have a duty to provide security under the first paragraph shall pay an annual contribution to the Supervisory Authority for Lawyers. The Supervisory Authority for Lawyers may impose a charge of up to five times the court fee for late payment of contributions. Contributions and charges owed constitute basis for enforcement by execution lien.
 (3) The Ministry may issue regulations on
 a. the provision of security for jurists, including on exemption from the duty to provide security
 b. the duty to provide information for the party providing the security
@@ -65,8 +65,8 @@ The municipality may waive all or part of the charge for properties on which the
 # Limits for municipal water and sewerage charges
 The Ministry shall issue regulations on the limits for the charges and the main rules on their calculation and collection.
 @@ 11 § 6
-# Statutory charge and grounds for enforcement by execution
-A claim for an annual charge under this Act that has fallen due is secured by a statutory charge on the property under the Mortgages and Pledges Act § 6-1. Both annual charges and one-off charges for connection to a municipal water or sewer pipe constitute grounds for enforcement by execution. The charges may be collected by the municipal treasurer under the rules for the collection of tax.
+# Statutory charge and basis for enforcement by execution lien
+A claim for an annual charge under this Act that has fallen due is secured by a statutory charge on the property under the Mortgages and Pledges Act § 6-1. Both annual charges and one-off charges for connection to a municipal water or sewer pipe constitute basis for enforcement by execution lien. The charges may be collected by the municipal treasurer under the rules for the collection of tax.
 @@ 12 § 7
 # Requirements for the supply and use of municipal water services
 The municipality has a duty to supply drinking water to properties that are connected to a municipal water system.
@@ -113,7 +113,7 @@ The municipality may require the expenses of measures under the first paragraph 
 # Coercive fine
 To ensure that the provisions of this Act or decisions pursuant to the Act are complied with, the municipality may make a decision on a coercive fine payable to the municipality. The decision shall set a time limit for rectification of the matter. The coercive fine begins to apply only if the matter has not been rectified within the time limit.
 The municipality may not make a decision on a coercive fine for matters contrary to §§ 7 or 8 unless an individual decision has first been made under § 7 third paragraph or § 8 second paragraph or an order for rectification of the matter has first been issued pursuant to § 14.
-A decision on a coercive fine constitutes grounds for enforcement by execution.
+A decision on a coercive fine constitutes basis for enforcement by execution lien.
 @@ 22 § 17
 # When claims shall be directed at the ground lessee
 Unless otherwise agreed, claims and requirements that under §§ 4, 7, 8, 11, 12, 14, 15 and 16 are directed at the owner of the property shall instead be directed at the ground lessee when

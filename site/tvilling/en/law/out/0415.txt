@@ -1,0 +1,266 @@
+@@ 0 § v22c-a33
+# Effects of merger
+1. A merger carried out in accordance with Article 19 first paragraph first indent shall ipso jure have the following legal effects, which occur simultaneously:
+a. all assets and liabilities of each cooperative being acquired are transferred as a whole to the acquiring legal person,
+b. the members of each cooperative being acquired become members of the acquiring legal person,
+c. the cooperatives being acquired cease to exist,
+d. the acquiring legal person takes the form of an SCE.
+2. A merger carried out in accordance with Article 19 first paragraph second indent shall ipso jure have the following legal effects, which occur simultaneously:
+a. all assets and liabilities of the merging cooperatives are transferred as a whole to the SCE,
+b. the members of the merging cooperatives become members of the SCE,
+c. the merging cooperatives cease to exist.
+3. If the legislation of a Member State [EEA State] requires, in the case of a merger of cooperatives, that special formalities be completed before the transfer of certain assets, rights and obligations by the merging cooperatives takes effect in relation to third parties, those formalities shall apply and shall be carried out either by the merging cooperatives or by the SCE after registration.
+4. With regard to individual and collective terms and conditions of employment that follow from legislation, practice and individual employment contracts or employment relationships at national level and that exist on the date of registration, the rights and obligations of the participating cooperatives shall be transferred to the SCE when it is registered. The first paragraph shall not apply to the right of employees' representatives to take part in the general meeting or in sector or section meetings pursuant to Article 59 no. 4.
+5. When the merger has been registered, the SCE shall immediately inform the members of the cooperative being transferred of the fact that they are entered in the register of members and of the number of their shares.
+@@ 1 § v22c-a34
+# Legality of the merger
+1. A merger pursuant to Article 2 no. 1 fourth indent may not be declared invalid once the SCE has been registered.
+2. The absence of scrutiny of the legality of the merger pursuant to Articles 29 and 30 shall constitute one of the grounds for winding up the SCE, in accordance with the provisions of Article 74.
+@@ 2 § v22c-a35
+# Procedures for formation by conversion
+1. Without prejudice to Article 11, the conversion of a cooperative into an SCE shall not result in the cooperative being wound up or in the creation of a new legal person.
+2. The registered office may not be transferred from one Member State [EEA State] to another pursuant to Article 7 at the same time as the conversion is carried out.
+3. The administrative or management organ of the cooperative in question shall draw up a conversion plan and a report which explains and justifies the legal and economic aspects of the conversion and its consequences for employment, and which states what consequences the adoption of the form of an SCE will have for the members and the employees.
+4. The conversion plan shall be made public in the manner laid down in the legislation of each Member State [EEA State], at least one month before the date of the general meeting that is to decide on the conversion.
+5. Before the general meeting mentioned in no. 6, one or more independent experts appointed or approved, in accordance with national provisions, by a judicial or administrative authority in the Member State [EEA State] to which the cooperative being converted into an SCE is subject, shall correspondingly certify that the provisions of Article 22 no. 1 letter b) have been complied with.
+6. The general meeting of the cooperative in question shall approve the conversion plan together with the statutes of the SCE.
+7. The Member States [EEA States] may make it a condition for conversion that the supervisory organ of the cooperative to be converted, within which employee involvement is organised, has given its approval by a qualified majority or unanimously.
+8. The rights and obligations of the cooperative to be converted shall, with regard to individual and collective terms and conditions of employment that follow from legislation, practice and individual employment contracts or employment relationships at national level and that exist on the date of registration, be transferred to the SCE when it is registered.
+@@ 3 § v22c-a36
+# Structure of the organs
+On the conditions laid down in this Regulation, an SCE shall comprise:
+a. a general meeting, and
+b. either a supervisory organ and a management organ (two-tier system) or an administrative organ (one-tier system), depending on the form chosen in the statutes.
+@@ 4 § v22c-a37
+# Functions of the management organ and appointment of members
+1. The management organ shall be responsible for the management of the SCE and shall represent it in relation to third parties and in legal proceedings. A Member State [EEA State] may provide that a managing director shall be responsible for the day-to-day management on the same conditions as for cooperatives that have their registered office in the territory of the Member State [EEA State].
+2. The member or members of the management organ shall be appointed and removed by the supervisory organ. A Member State [EEA State] may nevertheless require or permit the statutes to provide that the member or members of the management organ shall be appointed and removed by the general meeting on the same conditions as for cooperatives that have their registered office in the territory of the State.
+3. No one may at the same time be a member of both the management organ and the supervisory organ of the same SCE. The supervisory organ may nevertheless appoint one of its members to act as a member of the management organ in the event of a vacancy. During such periods, the functions of the person concerned as a member of the supervisory organ shall cease. A Member State [EEA State] may provide that such periods shall be limited in time.
+4. The number of members of the management organ or the rules for determining the number shall be laid down in the statutes of the SCE. A Member State [EEA State] may nevertheless lay down a minimum and/or a maximum number.
+5. If there are no provisions on a two-tier system for cooperatives with a registered office in the territory of a Member State [EEA State], the State may adopt appropriate measures concerning SCEs.
+@@ 5 § v22c-a38
+# Chair and convening of meetings of the management organ
+1. The management organ shall elect a chair from among its members, in accordance with the statutes.
+2. The chair shall convene a meeting of the management organ on the conditions laid down in the statutes, either on his or her own initiative or at the request of a member. Such a request shall state the reasons for convening the meeting. If such a request is not met within 15 days, the member or members who made the request may convene a meeting of the management organ.
+@@ 6 § v22c-a39
+# Functions of the supervisory organ and appointment of members
+1. The supervisory organ shall supervise the work of the management organ. It may not itself exercise the management of the SCE. The supervisory organ may not represent the SCE in relation to third parties. It shall represent the SCE in relation to the management organ, or its members, in disputes or when contracts are concluded.
+2. The members of the supervisory organ shall be appointed and removed by the general meeting. The members of the first supervisory organ may nevertheless be appointed in the statutes. This shall apply without prejudice to any arrangements for employee involvement laid down pursuant to Directive 2003/72/EC.
+3. Of the members of the supervisory organ, only one quarter may be non-user members.
+4. The number of members of the supervisory organ or the rules for determining the number shall be laid down in the statutes. A Member State [EEA State] may nevertheless lay down the number of members or the composition of the supervisory organ for SCEs that have their registered office in its territory, or a minimum and/or a maximum number.
+@@ 7 § v22c-a40
+# Access to information
+1. The management organ shall report to the supervisory organ at least once every three months on the situation and foreseeable development of the SCE's activities, taking account of any information relating to undertakings controlled by the SCE that may have a significant effect on the situation of the SCE's activities.
+2. In addition to the regular information mentioned in no. 1, the management organ shall without delay give the supervisory organ all information on events that could have an appreciable effect on the SCE.
+3. The supervisory organ may require the management organ to provide information of any kind that it needs in order to exercise supervision in accordance with Article 39 no. 1. A Member State [EEA State] may provide that each member of the supervisory organ shall also have this possibility.
+4. The supervisory organ may carry out, or arrange for the carrying out of, investigations that are necessary for the performance of its tasks.
+5. Each member of the supervisory organ shall have the right to examine all information submitted to the organ.
+@@ 8 § v22c-a41
+# Chair and convening of meetings of the supervisory organ
+1. The supervisory organ shall elect a chair from among the members. If half of the members have been appointed by the employees, only a member appointed by the general meeting may be elected chair.
+2. The chair shall convene a meeting of the supervisory organ on the conditions laid down in the statutes, either on his or her own initiative, or at the request of at least one third of the members, or at the request of the management organ. The request shall state the reason for convening the meeting. If such a request is not met within 15 days, those who made the request may convene a meeting of the supervisory organ.
+@@ 9 § v22c-a42
+# Functions of the administrative organ and appointment of members
+1. The administrative organ shall be responsible for the management of the SCE and shall represent it in relation to third parties and in legal proceedings. A Member State [EEA State] may provide that a managing director shall be responsible for the day-to-day management on the same conditions as for cooperatives that have their registered office in the territory of the Member State [EEA State].
+2. The number of members of the administrative organ or the rules for determining the number shall be laid down in the statutes of the SCE. A Member State [EEA State] may nevertheless lay down a minimum number and, where appropriate, a maximum number of members. Of the members of the administrative organ, only one quarter may be non-user members. The administrative organ shall nevertheless consist of at least three members if employee involvement is regulated in accordance with Directive 2003/72/EC.
+3. The members of the administrative organ and, where the statutes so provide, their alternate members, shall be appointed by the general meeting. The members of the first administrative organ may nevertheless be appointed in the statutes. This shall apply without prejudice to any arrangements for employee involvement laid down pursuant to Directive 2003/72/EC.
+4. If there are no provisions on a one-tier system for cooperatives with a registered office in the territory of a Member State [EEA State], the State may adopt appropriate measures concerning SCEs.
+@@ 10 § v22c-a43
+# Intervals between meetings and access to information
+1. The administrative organ shall meet at least once every three months, as laid down in the statutes, to discuss the situation and foreseeable development of the SCE's activities, taking account of any information relating to undertakings controlled by the SCE that may have a significant effect on the situation of the SCE's activities.
+2. Each member of the administrative organ shall have the right to examine all reports, documents and information submitted to the organ.
+@@ 11 § v22c-a44
+# Chair and convening of meetings of the administrative organ
+1. The administrative organ shall elect a chair from among the members. If half of the members have been appointed by the employees, only a member appointed by the general meeting may be elected chair.
+2. The chair shall convene a meeting of the administrative organ on the conditions laid down in the statutes, either on his or her own initiative or at the request of at least one third of the members. Such a request shall state the reason for convening the meeting. If such a request is not met within 15 days, those who made the request may convene a meeting of the administrative organ.
+@@ 12 § v22c-a45
+# Term of office
+1. Members of the organs of the SCE shall be appointed for a period that is laid down in the statutes and does not exceed six years.
+2. Subject to any restrictions laid down in the statutes, the members may be reappointed once or several times for the period determined in accordance with no. 1.
+@@ 13 § v22c-a46
+# Conditions of membership
+1. The statutes of an SCE may permit a company within the meaning of Article 58 of the Treaty to be a member of one of its organs, provided that the legislation on cooperatives in the Member State [EEA State] in which the SCE's registered office is situated does not provide otherwise. That company shall appoint a natural person as its representative to exercise its functions in the organ concerned. The representative shall be subject to the same conditions and obligations as personal members of the organ.
+2. No one may be a member of an organ of an SCE or a representative of a member within the meaning of no. 1 if the person concerned:
+- under the legislation of the Member State [EEA State] in which the SCE's registered office is situated, cannot be a member of the corresponding organ of a cooperative subject to the legislation of the Member State [EEA State], or
+- cannot be a member of the corresponding organ of a cooperative subject to the legislation of a Member State [EEA State] owing to a judicial decision or an administrative decision made in a Member State.
+3. The statutes of an SCE may, in accordance with the legislation on cooperatives in the Member State [EEA State], lay down special conditions of eligibility for members who are to represent the administrative organ.
+@@ 14 § v22c-a47
+# Power of representation and liability of the SCE
+1. If two or more members of the SCE have been given authority to represent it in relation to third parties, in accordance with Article 37 no. 1 and Article 42 no. 1, those members shall exercise the authority jointly, unless the legislation of the Member State [EEA State] in which the SCE has its registered office permits the statutes to provide otherwise, in which case it shall be possible to rely on such a provision against third parties when it has been made public in accordance with Article 11 no. 5 and Article 12.
+2. Acts performed by the organs of an SCE shall be binding on the SCE in relation to third parties, even when the acts in question are not in accordance with the objects of the SCE, provided that they do not exceed the powers conferred on them under the legislation of the Member State [EEA State] in which the SCE has its registered office or which that legislation permits to be conferred on them. Member States [EEA States] may nevertheless provide that the SCE shall not be bound when such acts lie outside the objects of the SCE, if it is proved that the third party knew that the act lay outside those objects or in view of the circumstances could not have been unaware of it; publication of the statutes shall not in itself constitute sufficient proof of this.
+3. The limitations on the powers of the organs of the SCE that follow from the statutes or from a decision made by the organs concerned may never be relied on against third parties, even if they have been made public.
+4. A Member State [EEA State] may provide that the statutes may confer authority to represent the SCE on a single person or on several persons acting jointly. Such legislation may provide that this provision of the statutes may be relied on against third parties, provided that it concerns the general power of representation. The question whether such a provision may be relied on against third parties is governed by Article 12.
+@@ 15 § v22c-a48
+# Transactions requiring authorisation
+1. The statutes of an SCE shall contain a list of categories of transactions that require:
+- in the two-tier system, authorisation from the supervisory organ or the general meeting to the management organ,
+- in the one-tier system, an express decision made by the administrative organ or authorisation from the general meeting.
+2. No. 1 shall not affect Article 47.
+3. A Member State [EEA State] may nevertheless determine which categories of transactions, and which organ that may give authorisation, must as a minimum be listed in the statutes of SCEs with a registered office in the territory of the State, and/or provide that the supervisory organ, in the two-tier system, may itself determine which categories of transactions shall require authorisation.
+@@ 16 § v22c-a49
+# Confidentiality
+The members of the organs of an SCE have a duty, even after they no longer hold their offices, not to pass on any information they have about the SCE that may harm the interests of the cooperative or of members if it is passed on, except where such passing on is required or permitted under provisions of national law on cooperatives or companies or is in the public interest.
+@@ 17 § v22c-a50
+# Decisions of the organs
+1. Unless otherwise provided in this Regulation or in the statutes, the internal rules on quorum and decision-making in the organs of SCEs shall be as follows:
+a. quorum: at least half of the members must be present or represented,
+b. decision-making: takes place by a majority of the members present or represented.
+Members who are not present may take part in decisions by authorising another member of the organ, or the alternate members who were appointed at the same time, to represent them.
+2. If there is no relevant provision in the statutes, the chair of each organ shall have the casting vote in the event of a tie. There shall nevertheless be no provision to the contrary in the statutes if half of the supervisory organ consists of employees' representatives.
+3. If employee involvement is determined in accordance with Directive 2003/72/EC, a Member State [EEA State] may provide that the quorum and decision-making of the supervisory organ shall, by way of exception from the provisions mentioned in nos. 1 and 2, be subject to the rules that apply on the same conditions to cooperatives subject to the legislation of the Member State [EEA State] in question.
+@@ 18 § v22c-a51
+# Liability for damages
+The members of management, supervisory and administrative organs shall, in accordance with the provisions that apply to cooperatives in the Member State [EEA State] in which the SCE's registered office is situated, be liable for loss or damage caused to the SCE which is due to the members' breach of legal, statutory or other obligations that follow from their functions.
+@@ 19 § v22c-a52
+# Competence
+The general meeting shall make decisions in matters in which it has been given special competence pursuant to:
+a. this Regulation, or
+b. the legislation of the Member State [EEA State] in which the SCE's registered office is situated, adopted pursuant to Directive 2003/72/EC.
+Furthermore, the general meeting shall make decisions in matters in which competence has been given to the general meeting of a cooperative subject to the legislation of the Member State [EEA State] in which the SCE's registered office is situated, either pursuant to the legislation of that Member State [EEA State] or pursuant to the statutes of the SCE in accordance with the same legislation.
+@@ 20 § v22c-a53
+# Conduct of general meetings
+Without prejudice to the rules laid down in this section, the organisation and conduct of general meetings and voting procedures shall be governed by the legislation on cooperatives in the Member State [EEA State] in which the SCE's registered office is situated.
+@@ 21 § v22c-a54
+# Convening of general meetings
+1. An SCE shall hold a general meeting at least once every calendar year, within six months of the end of the financial year, unless the legislation of the Member State [EEA State] in which the SCE's registered office is situated that applies to cooperatives carrying on the same type of activity as the SCE provides for more frequent meetings. A Member State [EEA State] may nevertheless provide that the first general meeting may be held at any time during the 18 months after the SCE has been formed.
+2. A general meeting may be convened at any time by the management organ, the administrative organ, the supervisory organ or another organ or competent authority in accordance with national legislation on cooperatives in the Member State [EEA State] in which the SCE's registered office is situated. The management organ shall have a duty to convene a general meeting at the request of the supervisory organ.
+3. The agenda for the general meeting held after the end of the financial year shall include at least the approval of the annual accounts and the distribution of profits.
+4. The general meeting may in the course of the meeting decide that a new meeting shall be convened and set the date and agenda.
+@@ 22 § v22c-a55
+# General meeting convened by a minority of the members
+Members of an SCE who together number more than 5,000, or who have at least 10 % of the total number of votes, may require the SCE to convene a general meeting and may draw up the agenda for it. A lower percentage may be laid down in the statutes.
+@@ 23 § v22c-a56
+# Form and time limit of the notice of meeting
+1. A general meeting shall be convened by a written notice in any form to all persons entitled to take part in the SCE's general meeting in accordance with Article 58 nos. 1 and 2 and the provisions of the statutes. The notice may be published in the official internal publication of the SCE.
+2. The notice of a general meeting shall contain at least the following information:
+- the business name and registered office of the SCE,
+- the place, date and time of the general meeting,
+- where appropriate, the type of general meeting,
+- the agenda, stating the matters to be considered and proposals for decisions.
+3. The period between the date of dispatch of the notice mentioned in no. 1 and the date of the opening of the general meeting shall be at least 30 days. In urgent cases it may nevertheless be reduced to 15 days. If the provisions of Article 61 no. 4 on quorum requirements are applied, the period between the notice of a first and a second meeting to consider the same agenda may be reduced in accordance with the legislation of the Member State [EEA State] in which the SCE has its registered office.
+@@ 24 § v22c-a57
+# Additions to the agenda
+Members of the SCE who together number more than 5,000, or who have at least 10 % of the total number of votes, may require one or more additional items to be placed on the agenda of a general meeting. A lower percentage may be laid down in the statutes.
+@@ 25 § v22c-a58
+# Attendance and proxies
+1. All members shall have the right to speak and vote at the general meeting on the matters on the agenda.
+2. Members of the organs of the SCE and holders of securities other than shares and of bonds within the meaning of Article 64 and, if the statutes permit, any other person entitled to do so under the legislation of the State in which the SCE has its registered office, may attend a general meeting without the right to vote.
+3. A person with the right to vote shall be able to appoint a proxy to represent him/her at a general meeting in accordance with procedures laid down in the statutes. The statutes shall lay down the maximum number of persons on whose behalf a proxy holder may act.
+4. The statutes may permit voting by post or electronically, and shall in that case lay down the necessary procedures.
+@@ 26 § v22c-a59
+# Right to vote
+1. Each member of an SCE shall have one vote, regardless of the number of shares he or she holds.
+2. If the legislation of the Member State [EEA State] in which the SCE has its registered office so permits, the statutes may provide that a member may have a certain number of votes on the basis of his/her participation in the activities of the undertaking other than through his/her capital contribution. This number of votes shall not exceed five votes per member or 30 % of the total number of votes, whichever is the lower. If the legislation of the Member State [EEA State] in which the SCE has its registered office so permits, SCEs that take part in financial activities or insurance activities may provide in the statutes that the number of votes shall be determined on the basis of the members' participation in the activities of the undertaking, including participation in the capital of the SCE. This number of votes shall not exceed five votes per member or 20 % of the total number of votes, whichever is the lower. In SCEs in which the majority of the members are cooperatives, the statutes may, if permitted under the legislation of the Member State [EEA State] in which the SCE has its registered office, determine the number of votes on the basis of the members' participation in the activities of the cooperative, including participation in the capital of the SCE, and/or according to the number of members in each constituent entity.
+3. With regard to voting rights that the statutes may grant to non-user (investor) members, the SCE shall be governed by the legislation of the Member State [EEA State] in which the SCE has its registered office. Non-user (investor) members may nevertheless not together have voting rights exceeding 25 % of the total number of votes.
+4. If the legislation of the Member State [EEA State] in which an SCE has its registered office so permits when this Regulation enters into force, the statutes of that SCE may provide that employees' representatives may take part in general meetings or in section or sector meetings, provided that the employees' representatives together do not control more than 15 % of the total number of votes. Such rights shall cease when the SCE's registered office is transferred to a Member State [EEA State] whose legislation does not permit such participation.
+@@ 27 § v22c-a60
+# Access to information
+1. Any member who so requests at a general meeting shall have the right to obtain information from the management or administrative organ on those of the SCE's forms of activity that concern matters on which the general meeting may make decisions pursuant to Article 61 no. 1. To the extent possible, the information shall be given at the general meeting in question.
+2. The management or administrative organ may refuse to give such information only if:
+- it is probable that it would be of significant harm to the SCE,
+- it would be incompatible with a statutory duty of confidentiality.
+3. A member who is refused information may require his/her request and the grounds for the refusal to be entered in the minutes of the general meeting.
+4. In the 10 days preceding the general meeting that is to decide on the end of the financial year, the members may examine the balance sheet, the profit and loss account and the related notes, the annual report, the conclusions of the audit of the accounts carried out by the person responsible and, in the case of a parent company within the meaning of Directive 83/349/EEC, the consolidated accounts.
+@@ 28 § v22c-a61
+# Decision-making
+1. A general meeting may make decisions on matters on its agenda. A general meeting may also discuss and make decisions on matters placed on the agenda of the general meeting by a minority of the members in accordance with Article 57.
+2. A general meeting shall make decisions by a majority of the votes validly cast by members present or represented.
+3. The statutes shall lay down the quorum and majority requirements that apply to general meetings. Where the statutes permit an SCE to have investor members (non-user members), or to allocate votes on the basis of capital contributions in SCEs that take part in financial activities or insurance activities, the statutes shall also lay down special quorum requirements for members who are not investor members (non-user members) or members who have voting rights on the basis of capital contributions in SCEs that take part in financial activities or insurance activities. The Member States [EEA States] shall be able to lay down a minimum level for such special quorum requirements for the SCEs that have their registered office in their territory.
+4. A general meeting may amend the statutes the first time it is convened only if the members present or represented make up at least half of the total number of members on the date of the notice, and the second time it is convened with the same agenda, no quorum requirements shall apply. In the cases mentioned in the first paragraph, at least two thirds of the votes validly cast must be in favour of the amendment, unless the legislation that applies to cooperatives in the Member State [EEA State] in which the SCE has its registered office requires a larger majority.
+@@ 29 § v22c-a62
+# Minutes
+1. Minutes shall be kept of each general meeting. The minutes shall include at least the following information:
+- the place and date of the general meeting,
+- the decisions made,
+- the result of the voting.
+2. The list of attendance, the documents relating to the convening of the general meeting and the reports the members receive on the matters on the agenda shall be annexed to the minutes.
+3. The minutes and the annexed documents shall be kept for at least five years. Any member may, on request and on payment of the administrative costs, obtain a copy of the minutes and the annexed documents.
+4. The minutes shall be signed by the chair of the general meeting.
+@@ 30 § v22c-a63
+# Sector or section meetings
+1. If the SCE carries on various forms of activity or activities in more than one territorial unit, or has several established places of business or more than 500 members, the statutes may provide that sector or section meetings may be held if this is permitted under the legislation of the Member State [EEA State] concerned. The statutes shall lay down provisions on the division into sectors or sections and the number of delegates in them.
+2. The sector or section meetings shall elect their delegates for a period of no more than four years, unless they are recalled earlier. Delegates elected in this way shall constitute the general meeting of the SCE and shall at that meeting represent their sector or section, to which they shall report back on the outcome of the general meeting. The provisions of Chapter III Section 4 apply to the work of the sector and section meetings.
+@@ 31 § v22c-a64
+# Securities other than shares, and bonds, conferring special advantages
+1. The statutes of an SCE may provide that securities other than shares, or bonds that do not give the holders the right to vote, may be issued. These may be subscribed for both by members and by outsiders. Such acquisition does not confer the status of member. The statutes shall also lay down the procedure for redemption.
+2. Holders of securities or bonds mentioned in no. 1 may be given special advantages in accordance with the statutes or the conditions laid down when they are issued.
+3. The total nominal value of securities or bonds mentioned in no. 1 may not exceed the value laid down in the statutes.
+4. Without prejudice to the right to attend the general meeting as laid down in Article 58 no. 2, the statutes may permit special meetings for holders of securities or bonds as mentioned in no. 1. Before the general meeting makes a decision on the rights and interests of such holders, a special meeting may give an opinion, which shall be communicated to the general meeting by the representatives appointed by the special meeting. The opinion mentioned in the first paragraph shall be entered in the minutes of the general meeting.
+@@ 32 § v22c-a65
+# Reserve fund
+1. Without prejudice to mandatory provisions of national law, the statutes shall lay down rules for the distribution of the profits for each financial year.
+2. Where there are such profits, the statutes shall provide for the establishment of a reserve fund, drawn from the profits, before any other distribution. Until the reserve fund is equal to the capital mentioned in Article 3 no. 2, the amount transferred to it may not be less than 15 % of the profits for the financial year after deduction of any losses carried over.
+3. Members who leave the SCE may not assert any claim to amounts allocated to the reserve fund.
+@@ 33 § v22c-a66
+# Dividend
+The statutes may provide that a dividend shall be paid to members on the basis of their business with the SCE, or services they have performed for it.
+@@ 34 § v22c-a67
+# Distribution of available profits
+1. The disposable profits after deduction of the allocation to the reserve fund, any payment of dividends and any losses carried over, with the addition of any profits carried over and any amounts drawn from the reserves, shall constitute the profits available for distribution.
+2. The general meeting that decides on the annual accounts may distribute the profits in the order and proportions laid down in the statutes, and in particular:
+- carry them over to the next financial year,
+- allocate them to any reserve funds required by law or by the statutes,
+- give a return on paid-up capital and capital treated as equivalent, in the form of cash or shares.
+3. The statutes may also prohibit distribution.
+@@ 35 § v22c-a68
+# Preparation of annual accounts and consolidated accounts
+1. With regard to the preparation of annual accounts and any consolidated accounts, including the associated annual report and the auditing and publication of the accounts, an SCE shall be subject to the statutory provisions adopted in the Member State [EEA State] in which it has its registered office pursuant to Directives 78/660/EEC and 83/349/EEC. The Member States [EEA States] may nevertheless lay down amendments to the national provisions implementing those Directives in order to take account of the special nature of cooperatives.
+2. If an SCE is not, under the legislation of the Member State [EEA State] in which the SCE has its registered office, subject to requirements for publication of accounts as laid down in Article 3 of Directive 68/151/EEC, the SCE shall at least make the documents relating to the annual accounts available to the public at its registered office. Copies of those documents shall be provided on request. The price of such a copy must not exceed the administrative costs.
+3. An SCE shall prepare its annual accounts and any consolidated accounts in the national currency. An SCE that has its registered office outside the euro area may also prepare its annual accounts, and any consolidated accounts, in euros. In that case, the basis for conversion into euros of the items originally expressed in another currency shall be stated in the notes to the accounts.
+@@ 36 § v22c-a69
+# Accounts of SCEs carrying on credit or financial activities
+1. An SCE that is a credit or financial institution shall, with regard to the preparation of annual accounts and any consolidated accounts, including the associated annual report and the auditing and publication of those accounts, be subject to the rules laid down in the national legislation of the Member State [EEA State] in which the registered office is situated pursuant to the directives on access to taking up and pursuing activities as a credit institution.
+2. An SCE that is an insurance undertaking shall, with regard to the preparation of annual accounts and any consolidated accounts, including the associated annual report and the auditing and publication of those accounts, be subject to the rules laid down in the national legislation of the Member State [EEA State] in which the registered office is situated pursuant to directives.
+@@ 37 § v22c-a70
+# Auditing
+The statutory audit of an SCE's annual accounts and any consolidated accounts shall be carried out by one or more persons authorised to do so in the Member State [EEA State] in which the SCE has its registered office in accordance with the measures taken in the State concerned pursuant to Directives 84/253/EEC and 89/48/EEC.
+@@ 38 § v22c-a71
+# System of auditing
+If the legislation of a Member State [EEA State] requires all or certain forms of cooperatives subject to the legislation of the State concerned to be affiliated to an external body authorised for this purpose under the law and to apply a special system of auditing used by that body, the provisions shall automatically apply to an SCE with a registered office in the Member State [EEA State] concerned, provided that this body meets the requirements of Directive 84/253/EEC.
+@@ 39 § v22c-a72
+# Winding-up, insolvency and similar proceedings
+With regard to winding-up, liquidation, insolvency, suspension of payments and similar proceedings, an SCE shall be subject to the statutory provisions that would apply to a cooperative formed under the legislation of the Member State [EEA State] in which the registered office is situated, including provisions on decision-making at the general meeting.
+@@ 40 § v22c-a73
+# Winding-up ordered by a court or other competent authority in the Member State [EEA State] in which the SCE has its registered office
+1. On the petition of a person with a legitimate interest or of a competent authority, the court or the competent administrative authority in the Member State [EEA State] in which the SCE has its registered office shall declare the SCE wound up if it finds an infringement of Article 2 no. 1 and/or Article 3 no. 2, and in cases covered by Article 34. The court or the competent administrative authority may give the SCE a time limit for regularising the situation. If it does not manage to do so before the time limit expires, the court or the competent administrative authority shall declare it wound up.
+2. When an SCE no longer meets the requirement laid down in Article 6, the Member State [EEA State] in which the SCE's registered office is situated shall take appropriate measures to order the SCE to regularise the situation within a specified time limit, either:
+- by re-establishing its head office in the Member State [EEA State] in which the registered office is situated, or
+- by transferring the registered office by means of the procedure laid down in Article 7.
+3. The Member State [EEA State] in which the SCE's registered office is situated shall take the measures necessary to ensure that an SCE that fails to regularise its situation pursuant to no. 2 is liquidated.
+4. The Member State [EEA State] in which the SCE's registered office is situated shall provide for a right of appeal or another appropriate legal remedy with regard to any established infringement of Article 6. Such an appeal shall have suspensive effect on the procedures laid down in nos. 2 and 3.
+5. If it is established, on the initiative of either the authorities or an interested party, that an SCE has its head office in the territory of a Member State [EEA State] in breach of Article 6, the authorities of that Member State [EEA State] shall immediately inform the Member State [EEA State] in which the SCE's registered office is situated.
+@@ 41 § v22c-a74
+# Publication of liquidation
+Without prejudice to provisions of national law requiring additional publication measures, the opening of proceedings for liquidation, including for voluntary liquidation, winding-up, insolvency or suspension of payments, and a decision to continue the activities, shall be made public in accordance with Article 12.
+@@ 42 § v22c-a75
+# Distribution of assets
+Net assets shall be distributed on the basis of the principle of disinterested distribution or, where permitted by the legislation of the Member State [EEA State] in which the SCE has its registered office, in accordance with an alternative arrangement laid down in the statutes of the SCE. In this Article, net assets shall comprise the residual assets after payment of all amounts due to creditors and repayment of members' capital contributions.
+@@ 43 § v22c-a76
+# Conversion into a cooperative
+1. An SCE may be converted into a cooperative subject to the legislation of the Member State [EEA State] in which the registered office is situated. No decision on conversion may be made before two years have passed since registration or before the first two annual accounts have been approved.
+2. The conversion of an SCE into a cooperative shall not result in winding-up or the creation of a new legal person.
+3. The management or administrative organ of the SCE shall draw up a plan for the conversion and a report which explains and justifies the legal and economic aspects of the conversion and states what consequences the adoption of the form of a cooperative will have for members and holders of shares mentioned in Article 14 and for employees.
+4. The conversion plan shall be made public in the manner laid down in the legislation of each individual Member State [EEA State], at least one month before the general meeting convened to decide on the conversion.
+5. Before the general meeting mentioned in no. 6, one or more independent experts appointed or approved, in accordance with national provisions, by a judicial or administrative authority in the Member State [EEA State] to which the SCE being converted into a cooperative is subject, shall certify that the assets of the cooperative are at least equal to its capital.
+6. The general meeting of the SCE shall approve the conversion plan together with the statutes of the cooperative. The decision of the general meeting shall be made pursuant to provisions of national law.
+@@ 44 § v22c-a77
+# Economic and Monetary Union
+1. If and for as long as the third stage of Economic and Monetary Union (EMU) does not apply to a Member State [EEA State], the State may make SCEs with a registered office in its territory subject to the same provisions as apply to cooperatives or public limited liability companies covered by its legislation with regard to how their capital is expressed. An SCE may in any case express its capital in euros as well. In such cases, the conversion rate between the national currency and the euro shall be the rate on the last day of the month preceding the formation of the SCE.
+2. If and for as long as the third stage of EMU does not apply to the Member State [EEA State] in which an SCE has its registered office, the SCE may nevertheless prepare and publish its annual accounts and any consolidated accounts in euros. The Member State [EEA State] may require the SCE's annual accounts and any consolidated accounts to be prepared and published in the national currency on the same conditions as are laid down for cooperatives and public limited liability companies in the legislation of the Member State [EEA State]. This does not affect the additional possibility for SCEs to publish their annual accounts and any consolidated accounts in euros in accordance with Directive 90/604/EEC of 8 November 1990 amending Directive 78/660/EEC on annual accounts and Directive 83/349/EEC on consolidated accounts with regard to exemptions for small and medium-sized companies and the publication of accounts in ecus.
+@@ 45 § v22c-a78
+# National implementing provisions
+1. The Member States [EEA States] shall take all appropriate measures to ensure the effective implementation of this Regulation.
+2. Each Member State [EEA State] shall designate the competent authorities pursuant to Articles 7, 21, 29, 30, 54 and 73. It shall inform the Commission and the other Member States [EEA States] of this.
+@@ 46 § v22c-a79
+# Review of the Regulation
+No later than five years after this Regulation has entered into force, the Commission shall send the European Parliament and the Council a report on the application of the Regulation and any proposals for amendments. The report shall in particular examine:
+a. whether it should be permitted for an SCE's head office and registered office to be located in different Member States [EEA Member States],
+b. whether it should be permitted for a Member State [EEA State], in the legislation it adopts in accordance with powers conferred by this Regulation or to ensure the effective application of this Regulation, to permit an SCE to include in its statutes provisions that deviate from or supplement that legislation, even if such provisions would not be permitted in the statutes of a cooperative with a registered office in the Member State [EEA State],
+c. whether provisions should be permitted that make it possible to divide an SCE into two or more national cooperatives,
+d. whether a special right of appeal should be permitted in the event of fraud or error in the registration of an SCE established by merger.
+@@ 47 § v22c-a80
+# Commencement
+This Regulation enters into force on the third day after it has been published in the Official Journal of the European Union.
+It shall apply from 18 August 2006.
+This Regulation is binding in its entirety and directly applicable in all Member States [EEA Member States].
+Done at Brussels, 22 July 2003.

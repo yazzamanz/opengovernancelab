@@ -198,7 +198,7 @@ A written agreement between two parties that the parties' obligations under agre
 # Coercive fine
 (1) In the case of orders under this Act, the Financial Supervisory Authority of Norway may set a coercive fine that runs for each day that passes after the expiry of the time limit set for compliance with the order, until the order has been complied with.
 (2) In the case of orders under § 19-4 and § 19-7 tenth paragraph, the takeover supervisory authority may set a coercive fine that runs for each day that passes after the expiry of the time limit set for compliance with the order, until the order has been complied with.
-(3) The Ministry may in regulations lay down further provisions on coercive fines, including on the size and duration of the fine, waiver of accrued coercive fines, whether the fine shall be a basis for enforcement by attachment, and other provisions on collection.
+(3) The Ministry may in regulations lay down further provisions on coercive fines, including on the size and duration of the fine, waiver of accrued coercive fines, whether the fine shall be a basis for enforcement by execution lien, and other provisions on collection.
 @@ 31 § 19-11
 # Administrative confiscation
 (1) The Financial Supervisory Authority of Norway may wholly or partly confiscate gains obtained by breach of:
@@ -214,7 +214,7 @@ A written agreement between two parties that the parties' obligations under agre
 (7) If the decision on administrative confiscation is not accepted, the Financial Supervisory Authority of Norway may, within three months after the expiry of the time limit for acceptance, bring an action against the person concerned in the judicial district where that person may be sued. The case shall follow the Dispute Act. Mediation in the conciliation board is not necessary.
 (8) A deduction shall be made from the claim for administrative confiscation for amounts that the person liable is obliged under a judgment to repay to the injured party. The same applies if the person concerned has made such repayment in advance and establishes that repayment has taken place. If a judgment as mentioned in the first sentence is delivered after a gain has been confiscated, and the person liable does not have the means to cover the claim, the confiscated gain shall be returned to the injured party to the extent necessary to pay the amount set in the judgment.
 (9) The right of the Financial Supervisory Authority of Norway to make a decision on administrative confiscation becomes time-barred ten years after the breach has ceased. The time limit is interrupted when the Financial Supervisory Authority of Norway gives advance notice or makes a decision on administrative confiscation.
-(10) An accepted decision on administrative confiscation is a basis for enforcement by attachment.
+(10) An accepted decision on administrative confiscation is a basis for enforcement by execution lien.
 (11) The Ministry may in regulations lay down further provisions on administrative confiscation under this provision.
 @@ 32 § 20-1
 # Duty to provide information
@@ -243,7 +243,7 @@ The Financial Supervisory Authority of Norway shall supervise branches of undert
 (2) For natural persons, an administrative fine may be set of up to NOK 43 million for breach of the Market Abuse Regulation Article 14 letter c, Article 15 and § 3-7, NOK 9 million for breach of Article 16 and Article 17 and up to NOK 5 million for breach of Article 18, Article 19 and Article 20.
 (3) For legal persons, an administrative fine may be set of up to NOK 127 million, or up to 15 per cent of the total annual turnover according to the last approved annual accounts, for breach of the Market Abuse Regulation Article 14 letter c, Article 15 and § 3-7 and up to NOK 22 million, or up to 2 per cent of the total annual turnover according to the last approved annual accounts, for breach of Article 16 and Article 17. For breach of Article 18, Article 19 and Article 20, an administrative fine of up to NOK 9 million may be set.
 (4) The administrative fine may be set at up to three times the profit obtained or loss avoided as a result of the breach if this gives a higher fine than the calculation under the second and third paragraphs.
-(5) The Ministry may lay down supplementary regulations to this provision, including provisions on the size of the fine, limitation, to whom the fine shall accrue, whether it shall be a basis for enforcement by attachment and other rules on collection.
+(5) The Ministry may lay down supplementary regulations to this provision, including provisions on the size of the fine, limitation, to whom the fine shall accrue, whether it shall be a basis for enforcement by execution lien and other rules on collection.
 @@ 38 § 21-2
 # Breach of the Short Selling Regulation
 (1) The Financial Supervisory Authority of Norway may impose an administrative fine for breach of the Short Selling Regulation, cf. § 3-5, Articles 5 to 10 on reporting, Articles 12 to 15 on uncovered short selling and regulations issued to supplement these provisions.

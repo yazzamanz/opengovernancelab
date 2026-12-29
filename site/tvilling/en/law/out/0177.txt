@@ -108,7 +108,7 @@ The Ministry may issue regulations on which provisions of regulations may entail
 @@ 19 § 15-13
 # Determination of the amount of administrative fines, etc.
 When setting the size of the administrative fine, particular weight shall be given to the gravity of the contravention, the duration of the contravention, the culpability shown and the turnover of the undertaking.
-An administrative fine falls due for payment four weeks after the decision was made. A longer time limit may be set in the decision or later. A decision on an administrative fine is a basis for enforcement by attachment. If legal action is brought against the State to have the decision reviewed, enforceability is suspended. The court may review all aspects of the case.
+An administrative fine falls due for payment four weeks after the decision was made. A longer time limit may be set in the decision or later. A decision on an administrative fine is a basis for enforcement by execution lien. If legal action is brought against the State to have the decision reviewed, enforceability is suspended. The court may review all aspects of the case.
 The power to impose an administrative fine becomes time-barred after five years. The limitation period is interrupted when the Ministry notifies a natural person or an undertaking that the person or undertaking concerned is suspected of contravention of the Act or of decisions made pursuant to the Act.
 The Ministry may issue regulations on the setting and implementation, including the determination of the amount and collection, of administrative fines.
 @@ 20 § 15-14
@@ -148,7 +148,7 @@ An arbitral award does not prevent the Ministry from imposing obligations or mak
 The User Complaints Board shall deal with complaints from consumers or micro-enterprises concerning the supply of publicly available number-based interpersonal communications services, internet access services, the supply of TV services, universal services and disputes under § 4-16. The Board shall deal with such complaints both when the contract concerns single services and bundled sales. Such disputes may among other things concern the conclusion and performance of a subscription contract, quality, invoicing and compensation. The Board shall not deal with disputes on the limits of the universal service obligation, complaints about broadcasting content, the composition of channel packages or the supply of subscription packages over the internet.
 An end-user under the first paragraph may require any dispute where the Board is competent to be dealt with by the Board, provided that the end-user has a legal interest in obtaining the Board's opinion in the case. A provider of electronic communications services covered by the complaints scheme has a duty to let the Board deal with disputes with end-users. The Ministry may exempt a provider or group of providers from the complaints scheme. As long as a dispute is being dealt with by the Board, a party may not bring the dispute before the ordinary courts.
 The User Complaints Board shall ensure reasonable, fair and rapid treatment of disputes that fall under the Board. The organisation and composition of the Board shall maintain the balance between business and consumer interests.
-The activities of the User Complaints Board shall be financed by the providers of the services covered by the complaints scheme. Contributions owed are a basis for enforcement by attachment.
+The activities of the User Complaints Board shall be financed by the providers of the services covered by the complaints scheme. Contributions owed are a basis for enforcement by execution lien.
 The Ministry may in individual decisions or regulations lay down further provisions on the User Complaints Board, including further provisions on financing and on which services shall be covered by the complaints scheme, and may in regulations specify and limit the competence of the Board.
 @@ 26 § 16-6
 # The Appeals Board for Electronic Communications
@@ -177,14 +177,14 @@ When the time limit for legal action has expired without legal action having bee
 The Norwegian Communications Authority or another authority under the Act, cf. § 1-4, may charge a sector levy and fees to cover costs relating to administrative tasks under this Act, and to cover costs relating to administrative tasks as sector authority for electronic communications and data centres under the Security Act.
 Sector levy and fees may be imposed on providers of electronic communications networks and services and operators that offer equipment for electronic communications. The same applies to those who are given access to frequency, number, name and address resources, data centre operators and others regulated in or pursuant to this Act or the Security Act, cf. the first paragraph.
 Orders to pay sector levy and fees shall cover relevant costs for the Norwegian Communications Authority and another authority under the Act, cf. § 1-4. The expenditure and revenue sides of the Norwegian Communications Authority's budget shall be published annually.
-Orders on sector levy and fees are a basis for enforcement by attachment.
+Orders on sector levy and fees are a basis for enforcement by execution lien.
 Authority to collect or impose sector levies and fees may be delegated to private parties, cf. § 1-4.
 The Ministry may issue regulations on sector levy and fees, including on exemptions from the duty to pay sector levy and fees.
 @@ 31 § 17-2
 # Consideration
 In order to promote efficient use of resources, consideration may be charged for access to frequency, number, name and address resources. The consideration may be set by decision or by the resources being assigned following an auction or other competition.
 Claims for consideration for access to frequency resources may among other things be set upon the assignment, extension or renewal of frequency permits, cf. §§ 11-2 to 11-4, 11-8 and 11-9. In setting the consideration, account shall be taken among other things of the value of the resources, costs relating to conditions for use of the resources, and that consideration for the frequency resources should not be collected until the frequencies can be taken into use.
-Claims for consideration are a basis for enforcement by attachment.
+Claims for consideration are a basis for enforcement by execution lien.
 The Ministry may issue regulations on consideration, including on the collection and the manner in which the consideration shall be collected.
 @@ 32 § 18-1
 # Commencement

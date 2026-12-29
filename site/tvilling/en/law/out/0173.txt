@@ -111,7 +111,7 @@ The order shall be in writing and contain a time limit for when it shall have be
 @@ 22 § 15
 # Coercive fine
 If a time limit for complying with an order to rectify conditions under § 14 is exceeded, the municipality may impose on the addressee of the order a coercive fine in the form of a single fine or a continuous daily fine. The coercive fine must have been set either at the same time as the order or in connection with the setting of a new time limit for complying with the order. The size of the coercive fine is set having regard to how important it is that the order is carried out and what costs it is assumed to entail. The coercive fine accrues to the Treasury.
-The coercive fine is a basis for enforcement by attachment.
+The coercive fine is a basis for enforcement by execution lien.
 The Ministry may issue further provisions on the setting and calculation of coercive fines.
 @@ 23 § 16
 # Stopping of activities
@@ -120,7 +120,7 @@ If conditions arise at an enterprise or property that entail an imminent danger 
 # Administrative fine
 The Ministry may in regulations lay down that the municipality may impose an administrative fine on a person who intentionally or negligently contravenes the provisions in §§ 10 to 14 and § 16. The same applies to contravention of regulations issued pursuant to §§ 8 and 10 when it is laid down in the regulations that contravention may lead to such a sanction.
 In regulations under the first paragraph, the Ministry may lay down further provisions on which contraventions mentioned in the first paragraph may lead to an administrative fine. Furthermore, the regulations shall lay down further provisions on the determination of the amount and payment of the fine, and rules may be laid down on interest and an additional charge if an administrative fine is not paid when due. The fine accrues to the Treasury.
-A final decision on an administrative fine is a basis for enforcement by attachment.
+A final decision on an administrative fine is a basis for enforcement by execution lien.
 An administrative fine may be imposed on undertakings in accordance with the first to third paragraphs when the contravention has been committed by someone who has acted on behalf of the undertaking. This applies even if no individual person can be made subject to an administrative fine.
 @@ 25 § 18
 # Penalties

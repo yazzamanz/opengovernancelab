@@ -1,0 +1,288 @@
+@@ 0 heading
+Chapter I. General provisions on the activities of the mediation service
+@@ 1 heading
+Chapter II. Case processing in the mediation service
+@@ 2 heading
+Chapter III. Special provisions on mediation by the mediation service
+@@ 3 heading
+Chapter IV. Content and implementation of youth sentences and youth follow-up
+@@ 4 heading
+Chapter V. Follow-up by the mediation service
+@@ 5 § 1
+# Purpose and tasks of the mediation service
+The mediation service shall arrange meetings between parties in conflicts that arise because one or more persons have inflicted harm, a loss or another violation on others.
+The mediation service implements the criminal sanctions mediation by the mediation service, follow-up by the mediation service, youth follow-up and youth sentence.
+The mediation service deals with civil cases brought by the parties or public agencies, if the case is suitable for processing by the mediation service.
+A meeting in the mediation service may be a mediation meeting, a large group meeting, a facilitated meeting, a youth plan meeting, a follow-up meeting or other meetings under the auspices of the mediation service.
+The activities of the mediation service shall be based on a restorative process that enables the parties and others affected by an offence or a conflict to decide jointly how the effects are to be dealt with.
+The parties shall not pay a fee for meetings in the mediation service.
+The Ministry may issue regulations with supplementary provisions on the organisation of the mediation service.
+@@ 6 § 2
+# Scope
+The Act also applies to Svalbard. The Ministry may issue regulations on the application of the Act on Svalbard and may lay down special rules according to local conditions.
+@@ 7 § 2a
+# Definitions
+In this Act, a civil case means a case brought before the mediation service by the parties themselves or by public agencies other than the prosecuting authority. Criminal cases that have been dropped may be brought as a civil case.
+Mediation by the mediation service means a sanction
+a. transferred from the prosecuting authority to mediation by the mediation service under the Criminal Procedure Act § 71 a first paragraph, or
+b. where the court has set mediation by the mediation service as a special condition for suspension of execution of sentence under the Penal Code § 37 first paragraph letter i.
+Youth sentence means a sanction imposed by the court under the Penal Code §§ 52 a to 52 b.
+Youth follow-up means a sanction transferred from the prosecuting authority under the Criminal Procedure Act § 71 a second paragraph.
+The young person means the person who has been convicted and who is serving a youth sentence, or the person who has been charged and who is undergoing youth follow-up. In §§ 22 b and 22 c the term shall also include a person who is suspected of a criminal act that may lead to a youth sentence or youth follow-up.
+Follow-up by the mediation service means a sanction
+a. transferred from the prosecuting authority to follow-up by the mediation service under the Criminal Procedure Act § 71 a first paragraph, or
+b. where the court has set follow-up by the mediation service as a special condition for suspension of execution of sentence under the Penal Code § 37 first paragraph letter i.
+@@ 8 § 3
+# Head of the mediation service, youth coordinator and mediators
+Each mediation service shall have a head of the mediation service and one or more youth coordinators. The youth coordinator is responsible for implementing youth follow-up and youth sentences under chapter IV.
+In each mediation service, one or more mediators shall be appointed for each municipality that the mediation service covers. The mediation service may make exceptions from this requirement if special circumstances so indicate.
+@@ 9 § 4
+# Appointment of mediators
+The office of mediator is voluntary. The composition of the mediators shall be diverse, so that the population is represented as well as possible.
+Mediators are appointed by the head of the mediation service.
+The head of the mediation service acquires the powers of a mediator on being employed.
+The appointment applies for a period of four years. The period is not limited in time for the head of the mediation service and employees of the mediation service who have been appointed as mediators.
+The head of the mediation service shall remove mediators from office if they no longer meet the requirements of §§ 5, 6 or 7.
+@@ 10 § 5
+# General requirements for heads of the mediation service, youth coordinators, employees in other positions that involve processing individual cases, and mediators
+Heads of the mediation service, youth coordinators, employees in other positions that involve processing individual cases, and mediators must be
+1. over 18 years of age
+2. a national of Norway or another Nordic country, or have been registered in the National Population Register as resident in the realm for the last three years before employment or appointment
+3. personally suitable
+Mediators must also be resident in the municipality where the office is sought.
+@@ 11 § 6
+# Exclusion on grounds of conduct
+The following are excluded from employment as head of the mediation service, as youth coordinator or in other positions that involve processing individual cases, and from appointment as mediator:
+1. a person who has been charged with, indicted for, has accepted an optional penalty writ for or has been convicted of sexual abuse of children
+2. a person who has been sentenced to preventive detention
+3. a person who has been sentenced to transfer to compulsory mental health care or compulsory care
+4. a person who has been sentenced to unconditional imprisonment for more than three years
+5. a person who has been sentenced to unconditional imprisonment for one to three years, where at the time of employment or appointment less than 15 years have passed since the judgment became final and enforceable
+6. a person who has been sentenced to unconditional imprisonment for less than one year, where at the time of employment or appointment less than 10 years have passed since the judgment became final and enforceable
+7. a person who has been given a youth sentence, where at the time of employment or appointment less than 10 years have passed since the judgment became final and enforceable
+8. a person who has been given a suspended sentence of imprisonment, where at the time of appointment or employment less than five years have passed since the judgment became final and enforceable
+9. a person who has been given a conditional waiver of prosecution or deferment of sentencing for an offence that by law may lead to imprisonment for more than one year, where at the time of employment or appointment less than two years have passed since the decision became final
+10. a person on whom the sanction of transfer to the mediation service has been imposed for an offence that by law may lead to imprisonment for more than one year, where at the time of employment or appointment less than two years have passed since the decision on transfer became final
+11. a person who has been sentenced to or has accepted a fine for an offence that by law may lead to imprisonment for more than one year, where at the time of employment or appointment less than two years have passed since the acceptance, or since the judgment became final and enforceable
+A community sentence leads to exclusion under the first paragraph, depending on the length of the alternative prison sentence. In the case of a partly suspended sentence of imprisonment, each part is assessed separately under the first paragraph.
+On employment and appointment, heads of the mediation service, youth coordinators, employees in other positions that involve processing individual cases, and mediators shall submit an exhaustive and extended police certificate of conduct, cf. the Police Databases Act § 41, to the mediation service. Exclusion under the first and second paragraphs may only take place for matters that appear in the police certificate of conduct. Youth coordinators, employees in other positions that involve processing individual cases, and mediators have a duty to notify the mediation service if they no longer meet the requirements for satisfactory conduct. Heads of the mediation service have a corresponding duty to notify the Secretariat for the Mediation Services.
+The mediation service may make exceptions from exclusion as mentioned in the first paragraph nos. 5 to 11 if it is obvious that the person concerned is nevertheless personally suitable and that the absence of exclusion will not be capable of causing offence or undermining general confidence.
+@@ 12 § 7
+# Exclusion on grounds of position
+Employees of the prosecuting authority with prosecution powers, employees of the police with police authority and police university college students in their year of practical training may not be appointed as mediators.
+Exclusion under the first paragraph does not apply during leave from the position.
+@@ 13 § 8
+# The Public Administration Act
+The Public Administration Act applies to the activities of the mediation services with the special rules laid down in or pursuant to this Act.
+When the mediation service dismisses a case or refuses to approve an agreement, grounds shall be given for this under the rules in the Public Administration Act §§ 24 and 25.
+@@ 14 § 9
+# Duty of confidentiality
+Unless otherwise laid down in or pursuant to an Act, mediators and others who perform services or work for the mediation service are obliged to keep confidential what they learn in connection with the service or work about any person's personal circumstances or other matters as mentioned in the Public Administration Act § 13 first paragraph. The names, place of birth, date of birth, personal identity number, nationality, marital status, occupation, residence and place of work of the parties are also regarded as personal circumstances.
+The duty to maintain confidentiality under the first paragraph applies to everyone who is present at the meeting in the mediation service. Otherwise, the rules in the Public Administration Act §§ 13 to 13 e and 13 g apply as far as appropriate.
+Breach of the duty of confidentiality under the first and second paragraphs may be punished under the Penal Code § 209. The mediation service is obliged to inform the participants in the meeting of this.
+The court may not receive testimony that a witness cannot give without breaching the duty of confidentiality under the first and second paragraphs, unless the court, after weighing the consideration of the duty of confidentiality against the consideration of clarifying the case, decides by order that the witness shall nevertheless testify. Unless both parties consent, the witness may not testify about what the parties have admitted or offered during the mediation.
+@@ 15 § 9a
+# Access to information in the National Population Register
+The mediation services and the Secretariat for the Mediation Services may, notwithstanding a duty of confidentiality, obtain from the National Population Register the information that is necessary for the performance of tasks under this Act. The mediation services and the Secretariat for the Mediation Services shall also have access to information in the register for studies and the production of statistics.
+@@ 16 § 10
+# Assessment of suitability and prompt processing
+In civil cases, the head of the mediation service decides whether the case is suitable for processing by the mediation service.
+The mediation service shall process the case as soon as possible.
+@@ 17 § 11
+# Consent and guardian
+Processing by the mediation service requires the consent of the parties unless otherwise laid down in or pursuant to this Act. The consent shall be genuine and informed. The parties shall in the main agree on the facts to which the conflict relates. In a case with several aggrieved or injured parties, all of them must consent to processing by the mediation service.
+If a party is under 18 years of age, the party's guardians must also consent to a case being processed by the mediation service. The guardians shall be notified of the meeting in the mediation service and have a right to be present at the meeting. If the guardian is unable or unwilling to safeguard the party's interests in the case, or the best interests of the child so indicate, a temporary guardian shall be appointed under the rules of the Guardianship Act.
+For aggrieved parties who are minors in criminal cases, the Criminal Procedure Act § 93 g second paragraph applies. In civil cases, consent and notification under the second paragraph may be omitted if the minor has reached the age of 15 and the mediation service or the mediator finds no reason for concern.
+For youth follow-up, only the consent of the young person and his or her guardians is required. For a youth sentence, it shall instead of consent be assessed whether the sanction is suitable for the young person.
+@@ 18 § 12
+# Attendance in person
+The parties must attend in person and may not be represented by an agent at the meeting in the mediation service unless otherwise laid down in or pursuant to this Act.
+The mediation service may allow indirect mediation between the parties. Indirect mediation may be mediation by telephone or video link, or the mediator acting as a messenger between the parties.
+In a criminal case where no individual has suffered harm, a loss or another violation, cf. § 1 first paragraph, processing by the mediation service may nevertheless be carried out if someone who is affected attends. In such cases no agreement may be made on financial compensation.
+When an undertaking has suffered harm, a loss or another violation, cf. § 1 first paragraph, the mediation service may allow a person who is affected to attend on behalf of the undertaking.
+Permission under the second to fourth paragraphs shall only be given when the purpose of the mediation service scheme is safeguarded. In addition, the advantages of carrying out mediation must, on an overall assessment, be greater than the disadvantages.
+@@ 19 § 13
+# Choice of mediation service
+Civil cases shall be processed by the mediation service for the municipality where the complainant or aggrieved party lives or is staying. When the mediation service finds it expedient, a civil case may be transferred to another mediation service. Weight shall be given to the views of the parties when deciding which mediation service is to process the case.
+In the case of mediation by the mediation service, the prosecuting authority decides which mediation service is to process the case. The mediation service may agree with the prosecuting authority that the case is to be transferred to another mediation service. The parties shall be given an opportunity in advance to comment on such a transfer.
+Cases concerning youth sentences, youth follow-up and follow-up by the mediation service are processed by the mediation service where the young person, the person charged or the convicted person lives. If a meeting is to be held with an aggrieved party who lives elsewhere, the mediation service decides where the meeting is to be held. The mediation service may decide to transfer a case to another mediation service. The prosecuting authority, as well as the young person and his or her guardians, the person charged or the convicted person shall be given an opportunity in advance to comment. The prosecuting authority shall be informed immediately of a decision on transfer.
+If the mediation services disagree on where the case is to be processed, the Secretariat for the Mediation Services decides which mediation service is to process the case.
+@@ 20 § 14
+# Mediators
+The mediation service decides how many mediators are to mediate in the individual case. In cases with more than one mediator, a principal mediator shall be designated.
+@@ 21 § 15
+# Support person
+The mediation service may allow the parties to bring one or more support persons to the meeting.
+The parties' lawyer or legal adviser may not be allowed to take part as a support person, with the exception of the cases mentioned in chapter IV.
+@@ 22 § 16
+# Interpreter
+The parties have a right to be assisted by a qualified interpreter under further rules laid down by the Ministry in regulations.
+@@ 23 § 17
+# The agreement
+In the case of mediation by the mediation service and of a restorative meeting with the aggrieved party during a youth sentence, youth follow-up and follow-up by the mediation service, any agreement shall be drawn up in writing and signed by the parties. If a party lacks legal capacity, the agreement must also be approved by the guardians. Approval from the guardians may be omitted for minors who have reached the age of 15 and who exercise the rights as aggrieved party or bereaved person under the Criminal Procedure Act § 93 g second paragraph, if the minor has a right to enter into the agreement on his or her own and the mediator finds no reason for concern. The mediator decides whether the agreement the parties reach can be approved. The agreement shall be approved in writing. In a restorative meeting with the aggrieved party during a youth sentence and youth follow-up, no agreement may be made on financial compensation.
+In civil cases and other restorative processes during the implementation of a youth sentence, youth follow-up and follow-up by the mediation service, any agreement shall be drawn up in writing and signed by the parties if the parties agree on this. If a party lacks legal capacity, the agreement must also be approved by the guardians. Approval from the guardians may be omitted if the minor has a right to enter into the agreement on his or her own, and the mediator finds no reason for concern. The mediator decides whether the agreement the parties reach can be approved. The parties shall be made aware that the mediator's approval has no independent legal effect.
+The mediator shall not approve an agreement that unreasonably favours one party, or that is unfortunate for other weighty reasons. In cases with several mediators, all the mediators must agree if the agreement is to be regarded as approved.
+An agreement that presupposes performance to the injured party shall specify the extent of the performance and the due date. It shall also be specified whether the agreement represents the final settlement between the parties.
+An agreement in the mediation service precludes neither the right of the aggrieved party to apply for compensation under the Compensation for Victims of Violence Act nor the right of the state to seek recourse against the person who caused the damage.
+@@ 24 § 18
+# The parties' right to withdraw from an agreement entered into
+In the case of mediation by the mediation service, each of the parties may withdraw from an agreement by notifying the mediation service within two weeks after the agreement has been approved by the mediator. This nevertheless does not apply to an agreement that has been fulfilled. The parties shall be informed in writing of the right to withdraw from the agreement and of the consequences of doing so.
+In civil cases, and in the case of a youth sentence, youth follow-up and follow-up by the mediation service, the parties shall be informed that a time limit for withdrawing from the agreement may be agreed.
+@@ 25 § 19
+# Authority to issue regulations
+The Ministry may issue regulations with supplementary provisions on case processing and the conduct of meetings in the mediation service.
+@@ 26 § 20
+# The mediation service's processing of cases concerning mediation by the mediation service
+The mediation service has a duty to process cases that concern mediation by the mediation service. Processing shall be commenced as soon as possible after the case has been received. If postponement of the case is required, the prosecuting authority shall be notified of when the case is expected to be processed.
+When a meeting in the mediation service has been concluded, the mediation service shall send the documents in the case to the prosecuting authority with information on whether an approved agreement has been made between the parties.
+When the agreement has been fulfilled, the mediation service shall immediately send confirmation of this to the prosecuting authority.
+@@ 27 § 21
+# Breach in the processing
+In cases that have been transferred to mediation by the mediation service under the Criminal Procedure Act § 71 a first paragraph, and the meeting is not held or an agreement is not reached, the mediation service shall immediately send the case to the prosecuting authority. If the person charged breaches an agreement entered into, the prosecuting authority shall be notified. The prosecuting authority may reopen the prosecution if the meeting is not held, an agreement is not reached or the person charged materially breaches the agreement.
+In cases where mediation by the mediation service has been set as a condition of a suspended sentence under the Penal Code § 37 first paragraph letter i, and the meeting is not held, the mediation service shall immediately send the case to the prosecuting authority. If the convicted person breaches an agreement entered into, the prosecuting authority shall be notified. The prosecuting authority decides whether the case is to be brought before the court for the setting of new conditions or execution of the sentence, cf. the Penal Code § 39.
+@@ 28 § 22
+# Content of the sanctions
+The sanctions youth sentence and youth follow-up consist of the holding of a youth plan meeting, the preparation of an individually adapted youth plan, follow-up of the plan and regular meetings with the young person's follow-up team. In addition, the mediation service shall facilitate the holding of a restorative meeting with the aggrieved party and other restorative processes and relationship building as part of the sanctions.
+If the court has initiated a youth sentence by setting special conditions, cf. the Penal Code § 52 b second paragraph first sentence, §§ 27, 29 and 31 apply correspondingly to the follow-up of the special conditions. Other rules on youth sentences will otherwise apply as far as appropriate.
+@@ 29 § 22a
+# Cooperation between administrative bodies
+The mediation service shall cooperate with public bodies and other service providers in order to give the young person a comprehensive and coordinated range of services during the execution of the sentence.
+The mediation service shall in addition cooperate with public bodies and other service providers so that the mediation service and the other bodies and service providers can perform their tasks under Acts and regulations.
+Service provider means municipal, county authority and state service providers, private service providers that perform tasks on behalf of such service providers, and schools that receive state grants under the Private Schools Act § 6-1.
+@@ 30 § 22b
+# The young person's right to participation
+The young person has a right to participate in all matters that concern the young person, both before and during the implementation of the youth sentence or youth follow-up. The young person shall receive sufficient and adapted information and has a right to express his or her opinions freely. The young person shall be listened to, and weight shall be given to the young person's opinions.
+@@ 31 § 22c
+# Sharing of information
+When the young person and his or her guardians consent, the mediation service, other public bodies, service providers, including health personnel, and other actors may share personal data about the young person. The young person and his or her guardians shall be informed of what the information may be used for, and with whom it may be relevant to share the information.
+@@ 32 § 22d
+# The coordination group
+When a youth sentence or youth follow-up is presumed to be a suitable sanction, the prosecuting authority may refer a case to the mediation service for discussion in the coordination group. The coordination group shall discuss whether the case is suitable for a youth sentence or youth follow-up, and which measures may be relevant and expedient in a possible youth plan.
+If there is a need for an interdisciplinary discussion of a specific issue during the execution of the sentence, the youth coordinator may refer the case for discussion in the coordination group.
+The coordination group shall consist of permanent participants from the mediation service, the police, the prosecuting authority and the Correctional Service. The composition of the coordination group may otherwise vary according to how the support system and the range of services are organised in the individual municipality. In addition, the mediation service may call in public bodies, other service providers or actors who are presumed to have knowledge or information of importance for the coordination group's discussion of a specific case.
+The mediation service convenes and writes minutes of meetings of the coordination group. If the coordination group considers a youth sentence or youth follow-up to be suitable sanctions, the youth coordinator shall also draw up an outline of a youth plan. The minutes and the outline are sent to the prosecuting authority.
+The information in the minutes of the meeting of the coordination group and any outline shall only be communicated to the court and the parties at a sitting in camera and under an order of confidentiality.
+@@ 33 § 22e
+# Decisions and appeals
+During the implementation of a youth sentence and youth follow-up, the following decisions shall be regarded as individual decisions under the Public Administration Act:
+a. a decision on the content of the youth plan and changes to the youth plan under § 25
+b. a decision following an application for a stay abroad under § 27 second paragraph letter b
+c. the imposition of a prohibition on the use of alcohol or other intoxicating or narcotic substances under § 28
+d. a decision on postponement of the implementation under the Criminal Procedure Act § 459 or interruption of the implementation under § 30
+e. the setting of new conditions in the event of a breach during the implementation of a youth sentence pursuant to § 31 second paragraph
+f. the setting of new conditions in the event of a breach during the implementation of youth follow-up pursuant to § 33 second paragraph.
+Decisions made under these provisions may be appealed against by the young person and the young person's guardians. The Secretariat for the Mediation Services is the appeals body. An appeal is submitted in writing or orally to the mediation service that made the decision.
+In an appeal case, the young person has a right to free legal advice without means testing under the Legal Aid Act § 11.
+@@ 34 § 23
+# Implementation period
+In the case of a youth sentence, the court sets the implementation period. The implementation period may be from 120 days to two years. If the prison sentence that would have been imposed without a youth sentence is clearly longer than two years, an implementation period of up to three years may be set.
+In the case of youth follow-up, the prosecuting authority sets the implementation period. The implementation period may be from 120 days to one year.
+The implementation period runs from the youth plan meeting. If the court has set special conditions under the Penal Code § 52 b second paragraph first sentence, the implementation period runs from the time set by the court.
+@@ 35 § 24
+# Youth plan meeting
+The youth plan shall be drawn up at the youth plan meeting. The youth plan meeting shall be held without undue delay after the case has been transferred from the court or the prosecuting authority.
+The youth plan meeting is led by a youth coordinator, who shall ensure that relevant actors are represented. These may be representatives of the Correctional Service, the school, the child welfare service, the health and care service or others who can contribute during the execution of the sentence.
+In the implementation of a youth sentence, the young person, his or her guardians and representatives of the Correctional Service and the police shall be present at the youth plan meeting. Defence counsel appointed under the Criminal Procedure Act § 100 second paragraph has a right to be present.
+In the implementation of youth follow-up, the young person and his or her guardians shall be present at the youth plan meeting. A representative of the police shall take part if the mediation service finds it expedient. Defence counsel appointed under the Criminal Procedure Act § 100 second paragraph has a right to be present.
+@@ 36 § 24a
+# Restorative process and relationship building
+After the case has been transferred from the court or the prosecuting authority, the mediation service shall immediately start the preparations to facilitate the holding of a restorative meeting with the aggrieved party and other restorative processes and relationship building.
+The restorative meeting with the aggrieved party shall preferably be between the young person and his or her guardians and the aggrieved party and his or her guardians. In addition to one or more mediators, the youth coordinator may take part. If the mediation service finds it expedient, a representative of the police shall take part. In the case of a youth sentence, the same also applies to a representative of the Correctional Service.
+Otherwise, § 11 first paragraph, second paragraph and third paragraph first sentence and § 12 apply correspondingly to the restorative meeting with the aggrieved party. Correspondingly, § 11 first paragraph, second paragraph and third paragraph second sentence and § 12 apply to other restorative processes during the execution of the sentence.
+@@ 37 § 25
+# Youth plan
+The youth plan shall be adapted to the young person's specific and individual needs for measures that can contribute to preventing new crime. The youth plan may provide that the young person shall
+a. provide non-financial compensation to the person who has suffered harm, a loss or another violation
+b. take part in crime prevention programmes or other corresponding measures or undergo treatment
+c. comply with conditions on education or an agreement on work or tasks of benefit to society
+d. attend an interview with the police, the Correctional Service or another actor in the follow-up team
+e. comply with conditions on a duty to report to the police, the Correctional Service or the mediation service
+f. abstain from using alcohol and other intoxicating or narcotic substances and provide necessary drug and alcohol tests under § 29
+g. comply with conditions on a curfew
+h. comply with conditions on place of residence
+i. avoid contact with specific persons
+j. carry out other expedient measures that are suitable for meeting the young person's needs and counteracting new crime.
+The youth plan shall be approved by the youth coordinator. In the drawing up of the youth plan, the young person has a right to participate, cf. § 22 b. The young person's guardians have a right to comment.
+The youth coordinator is responsible for the implementation of the youth plan.
+In cases where a youth sentence has been imposed and a youth plan is not put in place, the case is transferred to the regional level of the Correctional Service or the prosecuting authority, with a recommendation that the case be brought before the court with a petition as mentioned in the National Mediation Service Act § 31 third paragraph letter b or c.
+In the case of youth follow-up, the case is sent back to the prosecuting authority if a youth plan is not put in place. The prosecuting authority decides whether the prosecution is to be reopened.
+The youth coordinator may change measures that have been set, provided that the new measure is better suited to meeting the young person's needs, and that the youth plan after the change is of corresponding or lesser extent and intensity. The second paragraph applies correspondingly to changes to the youth plan.
+@@ 38 § 26
+# Follow-up team
+The follow-up team is responsible for implementing the measures set in the youth plan. The follow-up team is led by the youth coordinator and otherwise consists of the young person and his or her guardians and others who have tasks in connection with the implementation of the youth plan. The youth coordinator may also request others with a connection to the young person or the case to take part.
+In the case of a youth sentence, representatives of the Correctional Service and the police are obligatory participants in the follow-up team.
+@@ 39 § 27
+# General orders to the young person
+During the youth plan meeting, at meetings with the follow-up team and at other meetings or appointments that appear in the youth plan, the young person shall
+a. attend at the appointed time and place
+b. be unaffected by alcohol or other intoxicating or narcotic substances.
+The young person shall not
+a. display behaviour that may threaten the safety of persons who take part during the implementation or affect the environment in a negative way
+b. stay abroad during the implementation period unless the youth coordinator gives permission.
+The young person shall not commit new criminal acts before the expiry of the implementation period.
+@@ 40 § 28
+# Prohibition on the use of alcohol or other intoxicating or narcotic substances
+If it appears necessary in order to counteract a new criminal act directed against any person's life, health or liberty, the youth coordinator may at any time during the implementation period prohibit the young person from using alcohol or other intoxicating or narcotic substances and order the young person to provide necessary drug and alcohol tests under § 29.
+The youth coordinator shall lift the prohibition when it no longer appears necessary.
+@@ 41 § 29
+# Drug and alcohol testing
+If the young person has been ordered to abstain from using alcohol and other intoxicating or narcotic substances and to provide necessary drug and alcohol tests under § 25 first paragraph letter f, § 28 first paragraph, § 31 second paragraph letter c or § 33 second paragraph letter c, the mediation service shall examine whether the order is being complied with.
+The examination may involve unannounced visits to the home. When drug and alcohol testing is to be carried out, the mediation service may order the young person to provide a urine sample, breath sample or blood sample or to cooperate in another examination that can take place without danger or particular discomfort. The provision in the Penal Code § 37 first paragraph letter d cf. third paragraph applies correspondingly where a drug and alcohol test is to be provided.
+If there is reason to believe that the young person attends under the influence of alcohol or other intoxicating or narcotic substances, the mediation service shall examine the matter as soon as possible. The young person may be ordered to provide a urine sample, breath sample or blood sample or to cooperate in another examination that can take place without danger or particular discomfort. The provision in the Penal Code § 37 first paragraph letter d cf. third paragraph applies correspondingly where a drug and alcohol test is to be provided.
+Measures that are part of an examination under the third paragraph or under § 28 first paragraph, § 31 second paragraph letter c or § 33 second paragraph letter c are not part of the youth plan.
+@@ 42 § 30
+# Interruption of implementation that has begun
+The youth coordinator may interrupt the implementation of the youth sentence or youth follow-up if the young person's state of health so indicates or there are otherwise particularly weighty reasons that cannot be remedied in another way.
+When it appears necessary for the interruption to be justifiable in terms of security, the youth coordinator shall set such conditions for the interruption as are mentioned in § 31 second paragraph or § 33 second paragraph.
+If the consideration of expedient and proper implementation so indicates, the youth coordinator may interrupt the implementation in connection with an appeal case under § 22 e.
+@@ 43 § 31
+# Breach during the implementation of the youth sentence
+If the young person intentionally or negligently breaches conditions or orders under § 25 first paragraph, § 27 first and second paragraphs or § 28 first paragraph, the youth coordinator may order the young person to attend an interview in order to counteract new breaches. During the interview, the young person shall be made aware of the consequences of repeated breaches.
+If it appears necessary in order to counteract new breaches, the youth coordinator shall set conditions that the young person shall
+a. comply with conditions on place of residence
+b. avoid contact with specific persons
+c. abstain from using alcohol or other intoxicating or narcotic substances and provide necessary drug and alcohol tests under § 29
+d. attend an interview with the police, the Correctional Service or another actor in the follow-up team
+e. comply with conditions on a duty to report to the police, the Correctional Service or the mediation service.
+The young person has a right to participate, cf. § 22 b. The young person's guardians have a right to comment.
+If the young person, after the youth coordinator has ordered the young person to attend an interview as mentioned in the first paragraph or set conditions under the second paragraph, again breaches the requirements or conditions set under the second paragraph letters a to e, the youth coordinator may, with the consent of the police and the Correctional Service, convene a new youth plan meeting, or transfer the case to the regional level of the Correctional Service or the prosecuting authority with a recommendation that the case be brought before the court with a petition for
+a. the setting of conditions with electronic monitoring under the Penal Code § 52 c fourth paragraph
+b. the alternative prison sentence to be executed in whole or in part under the Penal Code § 52 c first paragraph letter a, or
+c. the alternative prison sentence to be converted in whole or in part to a community sentence or suspended imprisonment under the Penal Code § 52 c first paragraph letter a.
+When the youth coordinator has transferred the case to the regional level of the Correctional Service or the prosecuting authority with a recommendation to bring the case before the court, the implementation of the sentence is interrupted from the time when the petition has been sent to the court. The execution of the sentence is not interrupted in the case of a petition under the third paragraph letter a.
+If the young person fails to attend a breach interview under the first paragraph, the youth coordinator may decide to interrupt the implementation of the sentence. The same applies where the young person, after the breach interview has been held, again breaches the requirements.
+The youth coordinator may request the police to fetch the young person under the Criminal Procedure Act § 461 third paragraph if this is necessary in order to hold an interview under the first paragraph.
+@@ 44 § 32
+# New criminal act during the implementation of the youth sentence
+If the young person commits a new criminal act before the implementation period expires, the prosecuting authority may bring the case before the court with a petition for the alternative prison sentence to be executed in whole or in part or converted to a community sentence or suspended imprisonment under the Penal Code § 52 c first paragraph letter b. The youth coordinator may, with the consent of the police and the Correctional Service, request the prosecuting authority to bring the case before the court. When the prosecuting authority decides to bring the case before the court, the implementation of the sentence is interrupted from the time of a new final and enforceable decision.
+If the young person is charged with a criminal act that may lead to execution or conversion of the alternative prison sentence under the Penal Code § 52 c first paragraph letter b, the prosecuting authority may decide that the implementation of the youth sentence is to be interrupted.
+@@ 45 § 33
+# Breach during the implementation of youth follow-up
+If the young person intentionally or negligently breaches conditions or orders under § 25 first paragraph, § 27 first and second paragraphs or § 28 first paragraph, the youth coordinator may order the young person to attend an interview in order to counteract new breaches. During the interview, the young person shall be made aware of the consequences of repeated breaches.
+If it appears necessary in order to counteract new breaches, the youth coordinator shall set conditions that the young person shall
+a. comply with conditions on place of residence
+b. avoid contact with specific persons
+c. abstain from using alcohol or other intoxicating or narcotic substances and provide necessary drug and alcohol tests under § 29
+d. attend an interview with the police, the Correctional Service or another actor in the follow-up team
+e. comply with conditions on a duty to report to the police, the Correctional Service or the mediation service.
+The young person has a right to participate, cf. § 22 b. The young person's guardians have a right to comment.
+If the young person, after the youth coordinator has ordered the young person to attend an interview as mentioned in the first paragraph or set conditions under the second paragraph, again breaches the requirements or conditions set under the second paragraph letters a to e, the youth coordinator may convene a new youth plan meeting, or transfer the case to the prosecuting authority. The prosecuting authority assesses whether the prosecution is to be resumed. The implementation of the sanction is interrupted from the time when the prosecuting authority decides that the prosecution is to be resumed.
+If the young person fails to attend a breach interview under the first paragraph, the youth coordinator may decide to interrupt the implementation of the sanction. The same applies where the young person, after the breach interview has been held, again breaches the requirements.
+@@ 46 § 34
+# New criminal act during the implementation of youth follow-up
+If the young person commits a new criminal act before the implementation period expires, the prosecuting authority decides whether the prosecution is to be resumed. The implementation of the sanction is interrupted from the time of a final decision on prosecution or a new final and enforceable decision.
+If the young person is charged with a criminal act that may lead to the prosecuting authority resuming the prosecution, the prosecuting authority may decide that the implementation of the youth follow-up is to be interrupted.
+@@ 47 § 35
+# Authority to issue regulations
+The Ministry may issue regulations with supplementary provisions on the holding of youth plan meetings, restorative meetings with the aggrieved party and other restorative processes and relationship building and on the handling of breaches.
+@@ 48 § 36
+# Content and implementation of the sanction follow-up by the mediation service
+The sanction follow-up by the mediation service consists of the holding of a meeting in the mediation service, the preparation of an individually adapted plan and follow-up of the plan. The plan is drawn up at the meeting and shall be approved by the mediation service and the person charged or the convicted person. The mediation service is responsible for the implementation of the plan.
+If the person charged or the convicted person intentionally or negligently breaches conditions set in the plan, general orders under § 27 or other conditions set pursuant to this Act, the rules for handling breaches in § 33 apply correspondingly as far as appropriate.
+The rules in §§ 22 e, 27, 30 and 34 apply correspondingly as far as appropriate.
+The Ministry may issue regulations with provisions on the content and implementation of the sanction follow-up by the mediation service, including further provisions on meetings in the mediation service, the drawing up and content of a plan, responsibility for follow-up, prohibition on the use of intoxicants, drug and alcohol testing and the handling of breaches. The provisions shall not be more intrusive for the person charged or the convicted person than what follows from chapter IV.
+@@ 49 § 37
+# Commencement and transitional provisions
+The Act applies from the time decided by the King.
+From the time when the Act enters into force, the Act of 15 March 1991 no. 3 on mediation by the mediation service is repealed.
+The King may issue further transitional provisions.

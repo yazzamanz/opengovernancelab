@@ -214,7 +214,7 @@ The Ministry may issue further regulations on supervision of the placing on the 
 # (Coercive fine)
 In orders from the supervisory authority, a running coercive fine may be set for each day that passes after the expiry of the time limit set for compliance with the order, and until the order has been complied with. The supervisory authority may waive a coercive fine that has accrued.
 The amount of the coercive fine is set with regard to how important it is that the order is carried out and what costs it is assumed to entail.
-A coercive fine is a basis for enforcement by execution.
+A coercive fine is a basis for enforcement by execution lien.
 The Ministry may issue further regulations on the setting and calculation of coercive fines and on the waiver of fines imposed.
 @@ 43 § 13a
 # (Administrative fine)
@@ -225,7 +225,7 @@ The Ministry may by regulations issue further provisions on the calculation of a
 The Ministry may require fees for processing applications under this Act or regulations laid down pursuant to the Act and for supervision carried out to ensure that the Act or decisions pursuant to the Act are complied with.
 The rates for fees under the first paragraph are set by the Ministry in regulations. The fees shall not in total exceed the costs of the processing of applications and the supervision. The Ministry may by regulations also issue supplementary rules on what triggers a duty to pay a fee, and on collection and control.
 The fees accrue to the Treasury.
-The fee is a basis for enforcement by execution.
+The fee is a basis for enforcement by execution lien.
 The Ministry may set a general charge to cover the supervision costs of the supervisory authority if it is not considered appropriate to impose a fee directly on the individual enterprise. The second to fifth paragraphs apply correspondingly to this charge.
 @@ 45 § 15
 # (Delegation of authority)

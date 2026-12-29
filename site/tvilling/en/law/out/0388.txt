@@ -282,7 +282,7 @@ c. the extent and fulfilment of the storage obligation
 d. the use of volumes that are to be held in emergency storage, and
 e. rules on reporting and supervision of the emergency storage.
 @@ 59 § 2
-The Ministry may impose an administrative fine on undertakings for breach of the Act if someone who has acted on behalf of the undertaking has breached provisions issued pursuant to this Act. The administrative fine may not exceed 10 million kroner per decision. A final decision on an administrative fine is a basis for enforcement by execution. If the undertaking brings an action against the State to have the decision reviewed, the court may review all aspects of the case.
+The Ministry may impose an administrative fine on undertakings for breach of the Act if someone who has acted on behalf of the undertaking has breached provisions issued pursuant to this Act. The administrative fine may not exceed 10 million kroner per decision. A final decision on an administrative fine is a basis for enforcement by execution lien. If the undertaking brings an action against the State to have the decision reviewed, the court may review all aspects of the case.
 The Ministry may issue regulations with more detailed rules on the determination and implementation of decisions on administrative fines. The regulations may contain rules on the time limit for compliance with decisions on administrative fines, interest and an additional charge if the fine is not paid when due, and in special cases the right to refrain from collecting fines that have been imposed.
 @@ 60 § 3
 This Act enters into force immediately.

@@ -364,7 +364,7 @@ Information in the register shall be erased no later than five years after the e
 @@ 77 § 8
 # Sanctions
 The Financial Supervisory Authority may order entities subject to the reporting obligation to bring to an end circumstances that are contrary to this Act or regulations issued pursuant to the Act. The Financial Supervisory Authority may set a time limit for bringing the circumstances into conformity with the order.
-The Financial Supervisory Authority may impose on anyone who does not comply with an order under the first paragraph a coercive fine payable to the State in the form of a one-off fine or a continuous fine. An order to pay a fine constitutes grounds for enforcement by execution.
+The Financial Supervisory Authority may impose on anyone who does not comply with an order under the first paragraph a coercive fine payable to the State in the form of a one-off fine or a continuous fine. An order to pay a fine constitutes basis for enforcement by execution lien.
 @@ 78 § 9
 # Regulations
 The Ministry may by regulations lay down rules supplementing and implementing the provisions of the Act. The Ministry may by regulations also lay down exceptions from one or more of the provisions of the Act.

@@ -132,7 +132,7 @@ The King may in regulations issue further provisions on the exchange of informat
 # Catch sold in contravention of the Act
 A catch or the value of a catch accrues to the sales organisation concerned when the catch has been harvested or sold first-hand in contravention of provisions laid down in or under this Act.
 The Ministry may in regulations lay down rules on the handling of such cases, how the value of the catch shall be determined, whether remuneration may be given for costs of landing and what the fish sales organisations may use such funds for.
-A final decision is a basis for enforcement by execution against assets, and the value of the catch may be recovered by set-off in the settlement for catches.
+A final decision is a basis for enforcement by execution lien against assets, and the value of the catch may be recovered by set-off in the settlement for catches.
 The Ministry may issue regulations on the temporary withholding of the value of a catch.
 @@ 31 § 22
 # Criminal liability

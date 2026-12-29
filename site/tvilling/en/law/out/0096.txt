@@ -225,7 +225,7 @@ A Norwegian ship with a greatest length of less than 15 metres may, at the reque
 Registered rights created in a ship that is entered in the Ship Register may not be challenged on the ground that the ship did not fulfil, or no longer fulfils, the conditions for entry.
 Except in cases as mentioned in § 14 fifth paragraph, a ship may not be entered in the Ship Register until it is delivered from the building yard or put into service for the yard's own account.
 For registration or annotation in the Ship Register, a fee shall be paid as laid down by the King. The same applies to a certificate of encumbrances concerning the Ship Register.
-Claims for registration fees and fees for transcripts etc. connected with ships are grounds for enforcement of an execution lien.
+Claims for registration fees and fees for transcripts etc. connected with ships are basis for enforcement by execution lien.
 @@ 88 § 12
 # Entry in the Ship Register, etc.
 Entry in the Ship Register is made following notice from the owner of the ship to the registrar. For ships subject to compulsory registration, notice must be sent within 30 days after delivery from the yard in the case of a newly built ship, and otherwise within 30 days after the day on which the ship became regarded as Norwegian.

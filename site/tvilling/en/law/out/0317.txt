@@ -322,7 +322,7 @@ The Norwegian Nature Inspectorate checks that provisions issued in or pursuant t
 @@ 71 § 12b
 # (administrative fine)
 The Norwegian Nature Inspectorate may impose an administrative fine on the driver of a motor vehicle or the operator of a motor vessel if the driver or operator does not comply with provisions issued in or pursuant to this Act. An administrative fine may also be imposed for breach of duties under the Nature Inspectorate Act § 3 fourth paragraph, cf. second paragraph, in checks under this Act.
-The administrative fine falls due for payment 2 months from when the decision is made. A final decision on an administrative fine is a basis for enforcement of attachment. If the driver or operator brings an action against the State to have the decision reviewed, its enforceability is suspended.
+The administrative fine falls due for payment 2 months from when the decision is made. A final decision on an administrative fine is a basis for enforcement by execution lien. If the driver or operator brings an action against the State to have the decision reviewed, its enforceability is suspended.
 The power to impose an administrative fine becomes time-barred 2 years after the contravention has ceased. The time limit is interrupted when the supervisory authority gives advance notice or makes a decision on an administrative fine.
 The Ministry in regulations issues more detailed rules on the size of the administrative fine and the case processing.
 @@ 72 § 13

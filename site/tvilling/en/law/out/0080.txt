@@ -59,7 +59,7 @@ If a facility or measures in connection with the placing of a facility cause dam
 # Commission etc.
 Claims made pursuant to this chapter shall be considered by a commission. The King issues regulations on the composition and procedure of the commission and rules on the handling of appeals.
 The decision of the appeals body may, within two months after the party in question has received notification of the decision, be brought directly before the district court by writ of summons.
-Claims fixed by the commission or by the appeals body are a basis for enforcement by attachment after the time limit for appeal or the time limit mentioned in the second paragraph has expired.
+Claims fixed by the commission or by the appeals body are a basis for enforcement by execution lien after the time limit for appeal or the time limit mentioned in the second paragraph has expired.
 If the time limit in the second paragraph is exceeded, the appeals body may, pursuant to the rules of § 31 of the Public Administration Act, decide that the district court is to hear the case. A decision concerning the exceeding of the time limit may be appealed to the district court.
 @@ 11 § 9-1
 # Safety
@@ -160,10 +160,10 @@ Revocation of a permit, surrender of rights or lapse of rights for other reasons
 The King may, notwithstanding Norwegian law, grant officials of another state immunity and special privileges in connection with measures to prevent and intervene against unlawful acts that entail a security threat to the petroleum activities.
 @@ 33 § 10-16
 # Coercive measures
-When an order has been issued in or pursuant to this Act, the authority that has issued the order may impose a running coercive fine for each day that passes after the expiry of a time limit set for carrying out the order until it has been complied with. Notice of a coercive fine is given by registered letter or in another equally reliable manner. An order to pay such a fine is a basis for enforcement by attachment.
+When an order has been issued in or pursuant to this Act, the authority that has issued the order may impose a running coercive fine for each day that passes after the expiry of a time limit set for carrying out the order until it has been complied with. Notice of a coercive fine is given by registered letter or in another equally reliable manner. An order to pay such a fine is a basis for enforcement by execution lien.
 The King may waive a coercive fine that has been imposed when this is considered reasonable.
 In the event of a serious contravention or repeated contraventions of Acts and regulations, conditions set or orders issued, the Ministry may order a temporary suspension of the activities.
-The Ministry may take necessary measures at the licensee's expense and risk if an order is not complied with. Expenses for such measures are a basis for enforcement by attachment.
+The Ministry may take necessary measures at the licensee's expense and risk if an order is not complied with. Expenses for such measures are a basis for enforcement by execution lien.
 Vessels or aircraft that contravene provisions or orders issued in or pursuant to this Act may be directed, turned away or brought into a Norwegian port.
 @@ 34 § 10-17
 # Penal provisions

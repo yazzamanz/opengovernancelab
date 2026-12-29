@@ -306,7 +306,7 @@ In the event of intentional or negligent contravention of the provisions in § 4
 # Coercive fine
 (1) If an undertaking does not comply with an order as mentioned in § 4-5 first or second paragraph or § 8-1 third paragraph second sentence, the registrar may impose on the undertaking and those with a duty to notify under § 4-3 a running coercive fine until the notification has been submitted.
 (2) If an undertaking's documents, etc. do not contain information as mentioned in § 7-2, the registrar may impose on the undertaking and those with a duty to notify under § 4-3 a running coercive fine until the documents, etc. are in accordance with § 7-2.
-(3) A decision on a coercive fine is a basis for enforcement by attachment.
+(3) A decision on a coercive fine is a basis for enforcement by execution lien.
 (4) The Ministry may issue regulations with further rules on coercive fines, including on the setting and calculation of coercive fines and on the remission of a fine that has been imposed.
 @@ 49 § 12-1
 # The State's liability for compensation for errors

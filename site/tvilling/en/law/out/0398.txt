@@ -209,7 +209,7 @@ h. the municipal council's decision on whether the municipal council election is
 (6) A complaint about the Storting's decision on whether the parliamentary election is valid shall be submitted to the Supreme Court by way of legal action against the Storting, cf. the Dispute Act § 9-2.
 @@ 33 § 16-8
 # Procedure in the body to which the complaint is submitted
-(1) If the body that made the decision agrees with the complaint, it shall alter the decision. If the body does not agree with the complaint, the complaint shall be sent to the National Electoral Committee together with a statement of the body's view of the complaint.
+(1) If the body that made the decision agrees with the complaint, it shall reverse the decision. If the body does not agree with the complaint, the complaint shall be sent to the National Electoral Committee together with a statement of the body's view of the complaint.
 (2) If the complaint concerns something other than a decision, and the Electoral Committee agrees with the complaint, the circumstance shall be corrected as far as possible. If the circumstance cannot be corrected, or the Electoral Committee does not agree with the complaint, the complaint shall be sent to the National Electoral Committee together with a statement of the Electoral Committee's view of the complaint.
 (3) The Public Administration Act § 33 second paragraph third sentence does not apply. The complaint shall instead be sent to the National Electoral Committee together with a statement of why the complaint should be dismissed.
 (4) Complaints shall be dealt with without undue delay.
@@ -354,12 +354,12 @@ c. whether the undertaking or the person has had or could have obtained any adva
 d. whether the undertaking or the person has previously breached the prohibition in § 18-5 or § 21-8
 e. the financial capacity of the undertaking or the person.
 If the contravention was committed by an undertaking, weight shall also be given to whether the undertaking could have prevented the contravention by guidelines, instruction, training, control or other measures.
-(3) The administrative fine accrues to the Treasury and is a ground for enforcement by execution against assets.
+(3) The administrative fine accrues to the Treasury and is a basis for enforcement by execution lien.
 @@ 61 § 21-10
 # Appeal against a decision on an administrative fine, etc.
 (1) A decision on an administrative fine may be appealed to an independent appeals board appointed by the King. The board shall have three members. The King decides who shall be the chair of the board.
-(2) The appeals board may not alter the decision of the Norwegian Media Authority on its own initiative.
-(3) No general instructions may be given on the enforcement by the Norwegian Media Authority or the appeals board of the provisions on administrative fines in this Act, nor may orders be given on their exercise of authority in individual cases. Their decisions may not be altered.
+(2) The appeals board may not reverse the decision of the Norwegian Media Authority on its own initiative.
+(3) No general instructions may be given on the enforcement by the Norwegian Media Authority or the appeals board of the provisions on administrative fines in this Act, nor may orders be given on their exercise of authority in individual cases. Their decisions may not be reversed.
 (4) The Ministry may issue regulations on the appointment and composition of the appeals board and on the implementation of decisions on administrative fines, including on the collection of and time limit for payment of fines.
 @@ 62 § 22-1
 # Commencement

@@ -289,7 +289,7 @@ With the exception of chapter 8, the Consumer Authority and the Market Council s
 # Administrative fine
 In the event of an intentional or negligent contravention of §§ 9 to 13, § 14 second paragraph, § 15 or § 39 which is regarded as significant or has occurred repeatedly, an administrative fine may be imposed, to be paid by the person at whom the decision is directed.
 When the amount of the fine is set, weight shall be given to the gravity, extent and effects of the contravention.
-The administrative fine falls due for payment four weeks after the decision was made. A final decision on an administrative fine is a basis for enforcement by execution against assets.
+The administrative fine falls due for payment four weeks after the decision was made. A final decision on an administrative fine is a basis for enforcement by execution lien against assets.
 The Ministry may by regulations lay down further provisions on the setting of the amount of administrative fines.
 @@ 60 § 53
 # Penalties

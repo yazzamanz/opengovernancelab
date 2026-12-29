@@ -326,7 +326,7 @@ The Norwegian Communications Authority may charge providers of postal services f
 The authority may issue regulations on fees and a sector levy to the Norwegian Communications Authority, including that providers with a small turnover may be exempted from the duty to pay the sector levy.
 @@ 60 § 54
 # Collection of coercive fines, administrative fines, fees etc.
-A final decision on fees set under § 53, a coercive fine under § 50 or an administrative fine under § 49 is a basis for enforcement by attachment.
+A final decision on fees set under § 53, a coercive fine under § 50 or an administrative fine under § 49 is a basis for enforcement by execution lien.
 The collection of claims as mentioned in the first paragraph may be assigned to the Norwegian National Collection Agency.
 @@ 61 § 56
 # Commencement

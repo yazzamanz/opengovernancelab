@@ -122,7 +122,7 @@ The authority under the Act may order the person responsible to carry out, withi
 @@ 22 § 71
 # (direct implementation)
 If an order containing requirements as mentioned in § 69 first paragraph or § 70 second paragraph is not complied with by the person responsible, the authority under the Act may arrange for the measures to be implemented. The authority under the Act may also arrange for the measures to be implemented if they are urgent out of consideration for biological, geological and landscape diversity, or if no person responsible can be identified.
-Expenses for measures under the first paragraph may be claimed from the person responsible. The claim is a basis for enforcement by attachment.
+Expenses for measures under the first paragraph may be claimed from the person responsible. The claim is a basis for enforcement by execution lien.
 @@ 23 § 72
 # (use of another person's property in the implementation of measures)
 If it is necessary for the implementation of measures under §§ 69, 70 or 71, use may be made of the property of the person responsible or – if necessary – the real property of others.
@@ -136,7 +136,7 @@ The King may issue regulations with further rules on the determination and imple
 # (administrative confiscation)
 When something has been imported, exported, traded or released into the environment contrary to provisions made pursuant to § 26 or in chapter IV, the authority under the Act may make a decision on confiscation. Confiscation may take place even if the offender has not acted intentionally or negligently. Confiscation is carried out against the offender, the person on whose behalf the offender has acted or against the owner. For things of substantial value, confiscation under the Penal Code, not the Nature Diversity Act, shall as a main rule be used.
 The authority under the Act may decide that what has been confiscated shall be destroyed, killed, accrue to the Treasury or be returned to the authorities of the country of export. If the offender has acted intentionally or negligently, the authority under the Act may make a decision that the offender shall cover expenses in connection with confiscation. When assessing whether a decision on the covering of expenses shall be made, weight shall be given, among other things, to whether the decision will have an unreasonably burdensome effect.
-A final decision on the covering of expenses in connection with confiscation is a basis for enforcement by attachment. A final decision on confiscation of things is a basis for enforcement under chapter 13 of the Enforcement Act.
+A final decision on the covering of expenses in connection with confiscation is a basis for enforcement by execution lien. A final decision on confiscation of things is a basis for enforcement under chapter 13 of the Enforcement Act.
 The King may issue regulations with further rules on the determination and implementation of confiscation.
 @@ 26 § 73
 # (coercive fine)

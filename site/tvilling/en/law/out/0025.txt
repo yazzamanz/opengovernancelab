@@ -395,7 +395,7 @@ The company shall also report on other matters that it is important for the supe
 The Ministry may issue regulations on the duty to notify and report under this section.
 @@ 59 § 48
 # Fees
-The supervisory authority's expenses for supervision, issue of certificates, measurement and the like may be required to be covered by the company or by the person who requests the service concerned, by means of a fee. A fee laid down under the authority of the first paragraph is a basis for enforcement by execution against assets.
+The supervisory authority's expenses for supervision, issue of certificates, measurement and the like may be required to be covered by the company or by the person who requests the service concerned, by means of a fee. A fee laid down under the authority of the first paragraph is a basis for enforcement by execution lien against assets.
 The Ministry may issue further regulations on fees and the collection of these.
 @@ 60 § 49
 # Orders to take measures
@@ -454,7 +454,7 @@ The company is also jointly and severally liable for administrative fines impose
 The Ministry may issue regulations on administrative fines against the company or the employer under the first to third paragraphs and on the joint and several liability under the fourth paragraph.
 @@ 68 § 57
 # Recovery of administrative fines
-A decision on an administrative fine is a basis for enforcement by execution against assets.
+A decision on an administrative fine is a basis for enforcement by execution lien against assets.
 To secure payment of an administrative fine under §§ 55 and 56 that has been, or is presumed will be, imposed on the company, the employer, the master or others who work on board, the supervisory authority may prohibit the ship from leaving port, order it to proceed to port or lay down other necessary measures until the administrative fine has been paid, or sufficient security has been provided for the amount. The supervisory authority may require that, before measures under the first sentence are ended, the company shall provide sufficient security for or pay the expenses of the measure.
 @@ 69 § 58
 # Breach of the company's duties with regard to safety management systems

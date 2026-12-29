@@ -340,7 +340,7 @@ The King may by regulations or individual decision grant full or partial exempti
 # Charge for and recovery of fees, etc.
 Broadcasting fees and additional fees that are due are secured by a charge on the broadcasting receiver and accessories or parts for it. The charge takes priority over all other rights in the item even if it is transferred to a new owner, but such that the Act of 2 June 1978 no. 37 on the good faith acquisition of movable property applies. If the charge lapses pursuant to the Act on the good faith acquisition of movable property, the charge is transferred to a new receiver, etc. that the debtor acquires. This charge nevertheless ranks behind a valid vendor's charge.
 In addition to being a basis for enforcement by forced sale under the Enforcement Act chapter 8, a secured claim that is due is a basis for enforcement by delivery under the Enforcement Act chapter 13. The receiver, etc. may in that case be sold to cover the secured claim in the manner decided in regulations issued by the King.
-Broadcasting fees and additional fees are otherwise a basis for enforcement by attachment.
+Broadcasting fees and additional fees are otherwise a basis for enforcement by execution lien.
 Claims as mentioned in the third paragraph are collected by the Norwegian Collection Authority unless the Ministry decides otherwise.
 @@ 73 § 8-5
 # Information on customer relationships
@@ -369,4 +369,4 @@ When provisions or conditions laid down in or pursuant to this Act have been con
 # Administrative fine.
 In the event of contravention of the provisions of §§ 2-1 to 2-11, §§ 2-13 to 2-19, chapter 3, §§ 5 A-2, 5 A-5, 6-4, 8-1 and 8-2 or regulations or individual decisions laid down pursuant to these provisions, the supervisory authority may impose on the party responsible for the contravention an administrative fine calculated under rules laid down by the King.
 The King may issue regulations on an increased fine for repeated contravention. The Norwegian Media Authority may waive an administrative fine that has been imposed if special reasons connected with its imposition so warrant.
-An administrative fine that has been imposed is a basis for enforcement by attachment. The King may issue further rules on the implementation of the provisions of this section, including on recovery and on the time limit for payment. It may be laid down that interest shall be paid on an administrative fine that has been imposed.
+An administrative fine that has been imposed is a basis for enforcement by execution lien. The King may issue further rules on the implementation of the provisions of this section, including on recovery and on the time limit for payment. It may be laid down that interest shall be paid on an administrative fine that has been imposed.

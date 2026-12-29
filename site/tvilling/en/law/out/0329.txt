@@ -82,7 +82,7 @@ The provisions on the enforcement of criminal sanctions in the Transfer Conventi
 @@ 37 § 9
 Decisions on criminal sanctions covered by the Validity Convention, cf. Part C of the Act, may be enforced under the rules of the Convention. The decision on whether or not enforcement shall take place is made by judgment. A decision under Article 39 no. 2 first sentence of the Validity Convention is made by order, which may be appealed against under the rules on appeals against judgments.
 @@ 38 § 10
-A penalty notice may be issued in all cases where the foreign judgment or similar decision imposes a fine or confiscation.
+An optional penalty writ may be issued in all cases where the foreign judgment or similar decision imposes a fine or confiscation.
 @@ 39 § 11
 The provisions on the enforcement of criminal sanctions in the Validity Convention apply to decisions made after the Convention has entered into force between Norway and the State concerned. The King may nevertheless, on the basis of an agreement with the State concerned, decide that the provisions shall also apply to earlier decisions.
 @@ 40 § 12
@@ -98,7 +98,7 @@ Cases to be decided by a Norwegian court are dealt with under the rules of the C
 @@ 43 § 15
 The cases shall at first instance always be heard by a district court, and without an indictment being issued. Lay judges are summoned only if the person charged so requests. The provisions of the first paragraph nevertheless do not apply to cases covered by Article 25 no. 1 or 26 no. 1 of the Validity Convention. The operative part of the judgment shall state that the foreign judgment or similar decision is to be enforced by the person charged being sentenced to a specified penalty, in accordance with this Act and the relevant Norwegian penal provision (which applies to the act or would have applied to it if it had taken place in Norway).
 @@ 44 § 16
-A public defence counsel is appointed in all cases where a penalty notice has not been issued under § 10. If a penalty notice has been issued, the rules of the Criminal Procedure Act on the appointment of defence counsel apply.
+A public defence counsel is appointed in all cases where an optional penalty writ has not been issued under § 10. If an optional penalty writ has been issued, the rules of the Criminal Procedure Act on the appointment of defence counsel apply.
 @@ 45 § 17
 If the case concerns the enforcement of a foreign decision imposing a custodial sentence or another criminal-law consequence involving deprivation of liberty, remand in custody may be effected pursuant to Article 11 no. 2 and Article 16 no. 5 of the Transfer Convention, Article 2 no. 2 of the Additional Protocol to the Transfer Convention, Article 13 and Article 32 of the Validity Convention or an agreement as mentioned in § 12, and otherwise pursuant to the provisions of the Criminal Procedure Act. §§ 181 and 184, cf. § 188, of the Criminal Procedure Act apply correspondingly.
 @@ 46 § 18

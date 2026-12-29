@@ -1,0 +1,191 @@
+@@ 0 § 46
+# Disputes concerning voting rights. Provision for disputed claims
+(1) If there is a dispute or uncertainty as to whether, or for what amount, a claim shall carry voting rights, the court shall decide the question to the extent necessary to establish the outcome of the vote. Before the court takes a position, it may decide to obtain further information. The decision shall be made in connection with the decision on the question of confirmation and may only be appealed together with the latter. The decision has effect only for the question of the creditor's voting rights.
+(2) When the creditor so requires, the court may decide that the dividend falling on a disputed claim, or on the disputed part of a claim, shall be deposited in a bank in a separate account at the disposal of the restructuring administrator. The court shall in that case at the same time set the creditor a time limit for bringing legal proceedings. If legal proceedings are not brought before the expiry of the time limit, the court shall order the restructuring administrator to release the amount to the debtor unless otherwise provided by the composition.
+@@ 1 § 47
+# Cases where confirmation shall be refused
+The court shall refuse to confirm the restructuring proposal
+1. when the rules on the procedure for the restructuring negotiations have not been complied with and the court finds it probable that the error has been of decisive importance for the adoption of the restructuring proposal,
+2. when the restructuring proposal has not been adopted by the necessary majority, cf. §§ 34 and 42, or
+3. when it proves that there are circumstances as mentioned in § 49 no. 1 or 2 which were not communicated to the creditors before the vote, if the matter may be assumed to have had a decisive influence on the outcome of the vote.
+@@ 2 § 48
+# Cases where confirmation may be refused
+(1) The court may refuse to confirm the restructuring proposal
+1. when it would be offensive to confirm the restructuring proposal put forward by the debtor, or the court finds that the restructuring proposal is not reasonable and fair to the creditors,
+2. when the debtor refuses to give the information the court needs for the decision, or without valid reason fails to attend court hearings in connection with the restructuring proceedings, or
+3. when the court finds it proven that the debtor, in the last three years before the opening of the restructuring negotiations or later, has been guilty of criminal offences in connection with economic activity.
+(2) If the debtor is an association or a foundation, confirmation may be refused if the general manager or a board member, in the last three years before the opening of the restructuring negotiations or later, has been guilty of such criminal offences as mentioned in the first paragraph no. 3 for the benefit of the debtor or on behalf of the debtor.
+@@ 3 § 49
+# Cases where confirmation may be refused on petition
+On petition by the restructuring administrator, the creditors' committee or a creditor who would be bound by the composition, the court may refuse confirmation
+1. when it is shown that the composition has been brought about by a creditor having been favoured or having been promised favourable treatment, either by the debtor or by a third party, or
+2. when it is shown that the restructuring proposal and the composition are not consistent with the common interests of the creditors, among other things because
+a. the dividend offered is materially disproportionate to the debtor's ability to pay and in particular to the coverage that may be expected in a bankruptcy,
+b. the amounts of the claims to be covered in full under the composition proposal, cf. § 34 second paragraph, are so considerable that this entails unreasonably unequal treatment of the creditors, or
+c. there is no reasonable prospect that the composition will be fulfilled.
+@@ 4 § 50
+# Supervision of the fulfilment of the composition
+(1) If the court finds reason to do so, it may set as a condition for confirmation that the debtor submits to supervision of the fulfilment of the restructuring plan with compulsory composition.
+(2) Supervision shall be exercised by the restructuring administrator or one or more of the members of the creditors' committee or by one or more other persons appointed by the court. The supervisors shall ensure that the debtor arranges its conduct of business so that the debtor in due time has at its disposal the funds needed to fulfil the restructuring plan with compulsory composition, and that the debtor carries out the measures that the restructuring committee has set as conditions for recommending the restructuring plan. The supervisors shall further seek to prevent any creditor from obtaining coverage to the detriment of others. The debtor has a duty to give full access for supervision of its conduct of business and to comply with the orders the supervisors give in this connection.
+(3) The provisions of §§ 11, 13 and 14 apply correspondingly to the supervisors.
+@@ 5 § 51
+# The confirmation order. Appeal
+(1) The court shall decide the question of confirmation by order, which should be made within one week after the confirmation hearing under § 45 or, in the case of written proceedings, within three weeks after the court has received the restructuring administrator's account of the result of the vote. If the restructuring plan with compulsory composition entails that charges lapse in whole or in part, cf. § 36, the confirmation order shall contain a precise statement of the extent to which the charges lapse.
+(2) An order confirming the restructuring plan with compulsory composition may be appealed by the debtor, by any creditor who will be bound by the composition and who has voted against the proposal, and by subordinated creditors who are affected by the proposal. The debtor shall continue to be under the supervision of the restructuring committee until the order has become final and enforceable.
+(3) If the district court or the appellate court refuses confirmation, it shall at the same time make the decisions mentioned in §§ 57 and 58.
+@@ 6 § 52
+# Notification and announcement of the confirmed restructuring plan with compulsory composition
+(1) If the court confirms the restructuring plan with compulsory composition, the restructuring administrator shall immediately send notification of this to all known creditors who have not been promised full coverage.
+(2) When the confirmation order has become final and enforceable, the restructuring administrator shall announce the composition in accordance with the rules in § 7 first paragraph. The restructuring administrator shall also ensure that notifications under § 7 third paragraph nos. 1, 2 and 3 are deleted, and that notification of the conclusion of the restructuring negotiations is registered in the Register of Business Enterprises if the debtor is entered there.
+(3) If the composition entails that charges registered in a register providing legal protection lapse in whole or in part, the restructuring administrator shall, as soon as the confirmation is final and enforceable, ensure that the order is registered. In the case of a possessory pledge or a charge on ordinary claims, notification of the lapse shall be given to the person in possession of the pledged asset, or to the debtor of the claim.
+@@ 7 § 53
+# Decision on supervision made after the confirmation
+(1) If a creditor petitions for it, and the court finds special reason to do so, the court may also after the composition has been confirmed decide that the debtor shall be subject to supervision until the composition has been fulfilled.
+(2) The court shall make its decision by order after the debtor has been given the opportunity to comment. An order granting the petition may be appealed by the debtor within three days. An order refusing the petition may not be appealed.
+(3) § 50 second and third paragraphs apply correspondingly.
+@@ 8 § 54
+# For whom the composition is binding
+(1) The confirmed composition is binding on all creditors with claims originating from the time before the opening of the restructuring negotiations. The composition is nevertheless not binding for
+1. claims that have statutory priority
+2. claims that are secured by a charge or other security interest in the debtor's assets, to the extent that the claim falls within the presumed value of the charged asset
+3. claims that may be required to be settled by set-off, to the extent that they are covered by the counterclaim.
+(2) §§ 32 and 33 apply correspondingly to compulsory composition.
+@@ 9 § 55
+# Earlier default
+A contracting party may not, after a confirmed restructuring, invoke any default by the debtor in the time before restructuring proceedings were commenced.
+@@ 10 § 56
+# Discontinuance of the restructuring negotiations with the consent of the creditors
+(1) The court shall discontinue the restructuring negotiations by order when, after the expiry of the time limit under § 23, the debtor petitions for this and there is written consent from a majority of the known creditors, except creditors with claims that are secured, or are offered security, by a satisfactory guarantee as for the guarantor's own debt, a charge or another corresponding security interest.
+(2) § 52 applies correspondingly.
+@@ 11 § 57
+# Discontinuance with return to the debtor
+If the debtor proves to the court that it is solvent, cf. the Bankruptcy Act § 61, the court shall conclude the restructuring negotiations without bankruptcy being opened.
+@@ 12 § 58
+# Discontinuance of unsuccessful restructuring negotiations and opening of bankruptcy
+(1) The court shall discontinue the restructuring negotiations and open bankruptcy in the debtor's estate when
+1. the court, following a report from the restructuring committee, finds that there is no prospect that the debtor will be able to achieve a voluntary restructuring or a restructuring with compulsory composition, or that the debtor has not within a reasonable time put forward a proposal for a voluntary restructuring or compulsory composition, cf. § 26 second paragraph,
+2. the court refuses to confirm a restructuring proposal with compulsory composition, cf. § 51, or
+3. the restructuring negotiations have not been concluded within six months from the opening or within a longer time limit set by the court at the request of the restructuring committee.
+(2) The court may, on petition by the restructuring committee, discontinue the restructuring negotiations and open bankruptcy in the debtor's estate when the court finds that the debtor has grossly or repeatedly acted contrary to its duties under §§ 15 and 20.
+(3) The court shall make its decision by order. Before an order is made, the court shall put the question to the debtor with a short time limit for comments. In the case of an appeal against the order, the Bankruptcy Act § 72 second paragraph applies correspondingly.
+@@ 13 § 59
+# Time of conclusion of the restructuring negotiations
+The restructuring negotiations are deemed to be concluded when
+1. the court receives notification that the debtor has obtained a voluntary restructuring, cf. § 31,
+2. the debtor has obtained a restructuring with compulsory composition which has been confirmed by a final and enforceable order, cf. § 51.
+3. an order has been made to discontinue the restructuring negotiations under § 56 or § 57, and the order has become final and enforceable, or
+4. an order has been made to discontinue the restructuring negotiations under § 58 without bankruptcy having been opened, and the order has become final and enforceable.
+@@ 14 § 60
+# Consequences of the debtor's death during the restructuring negotiations
+If the debtor dies before an order opening bankruptcy has been made pursuant to § 58, or before the restructuring negotiations are deemed to be concluded, cf. § 59, the restructuring negotiations shall be discontinued and the debtor's estate dealt with in accordance with the Inheritance Act.
+@@ 15 § 61
+# Regulations to the Act. Simpler rules for small undertakings. Local jurisdiction of the district court
+(1) The King may by regulations issue further provisions to supplement and implement this Act.
+(2) The King may also issue regulations on special rules for small undertakings with a view to simplified restructuring negotiations. Such rules may depart from the rules in this Act. The regulations shall lay down which undertakings are to be regarded as small undertakings under this Act. The King may, among other things, issue provisions on
+1. the debtor's right to present a proposal for restructuring and compulsory composition of the debt together with a petition for restructuring negotiations
+2. the debtor's right to have an advocate appointed to assist with a proposal for a restructuring plan, including negotiation on the sale of all or parts of the enterprise to a new owner, before a petition for restructuring negotiations is submitted
+3. the court's right to refrain from appointing an estate auditor and a creditors' committee, and from holding a meeting of creditors
+4. the court's right to refrain from appointing a creditors' committee if the provisions ensure that the employees are heard in another way
+5. simplified review of the debtor's finances and assessment of possible voidable transactions and criminal offences.
+(3) The King may also issue regulations on special rules for the local jurisdiction of the district court in cases concerning restructuring under this Act. Such rules may depart from the Bankruptcy Act § 146.
+@@ 16 § 62
+# Relationship to other Acts dealing with debt settlement negotiations
+When this Act applies, mention in other Acts and regulations of debt settlement negotiations under the first part of the Bankruptcy Act shall be understood as restructuring under this Act, and references in other Acts and regulations to terms and provisions in the first part of the Bankruptcy Act on debt settlement negotiations shall be understood as references to corresponding terms and provisions in this Act.
+@@ 17 § 63
+# Relationship to the Creditors' Recovery Act
+(1) When bankruptcy has been opened on the basis of a bankruptcy petition received by the court no later than three weeks after a petition from a creditor for the opening of restructuring negotiations under this Act was rejected because the debtor opposed restructuring negotiations, the reference date under the Creditors' Recovery Act § 1-2 is the day on which the petition for the opening of restructuring negotiations was received by the court. This nevertheless does not apply if the rules in the Creditors' Recovery Act § 1-2 second paragraph result in an earlier reference date.
+(2) In the application of the Creditors' Recovery Act § 7-3 a, it applies to restructuring under this Act that termination for breach which has been invoked in the last four weeks before the reference date because of the debtor's delay in payment may not be invoked during restructuring negotiations unless the other party has acted in reliance on the termination.
+(3) In the application of the Creditors' Recovery Act § 7-5 second paragraph, it applies to restructuring under this Act that, for the provision of security or advance payment during restructuring negotiations, the debtor may require that each period shall not be longer than two weeks at a time.
+@@ 18 § 64
+# Commencement and time of repeal of the Act
+(1) The Act applies from the time decided by the King. The King may bring the various provisions into force at different times.
+@@ 19 § 65
+# Transitional provisions
+(1) A petition for the opening of debt settlement negotiations under the first part of the Bankruptcy Act which has been submitted, but not decided by the court, when this Act enters into force, shall be regarded as a petition for negotiations on restructuring under this Act.
+(2) If debt settlement negotiations have been opened under the first part of the Bankruptcy Act after 1 March 2020, the case may be dealt with under the rules in this Act if the debtor petitions for it and no position has been taken on a proposal for a voluntary debt settlement and no vote has been held on a proposal for compulsory composition. Announcement under § 7 of this Act may in that case be omitted if the opening of debt settlement negotiations has already been announced under the Bankruptcy Act §§ 6 or 35, and the court finds that a new announcement is therefore not necessary.
+(3) For proposals for compulsory composition put forward under chapter XIV of the Bankruptcy Act, the first part of the Bankruptcy Act applies when bankruptcy has been opened before this Act enters into force. If all known creditors consent to it, the debtor may instead put forward a proposal for restructuring with compulsory composition under chapter 7 of this Act. If bankruptcy is opened after the commencement of this Act, the rules in this Act apply to the proposal for compulsory composition. The references in the Bankruptcy Act chapter XIV to provisions in the first part of the Bankruptcy Act shall be understood as references to the corresponding provisions in this Act as far as appropriate.
+(4) Regulations to the Bankruptcy Act apply to this Act as far as appropriate.
+(5) The Ministry may issue transitional provisions. The transitional provisions may make exceptions from the rules in this section.
+@@ 20 § 1
+# Scope
+The Act applies to publicly accessible charging points for electric vehicles and to energy stations. The Act applies to enterprises that establish or operate such installations that are publicly accessible.
+Charging point means an interface where one electric vehicle at a time can be charged or have its battery exchanged.
+A charging point or a filling station is publicly accessible if access for the general public is not restricted. Charging points reserved for defined users in housing cooperatives, jointly owned properties etc. are not publicly accessible.
+@@ 21 § 2
+# Agreements on charging
+The price for charging an electrically powered vehicle at a charging point that is accessible to the general public shall be objective and non-discriminatory.
+Publicly accessible charging points shall give users of electric vehicles the opportunity to charge without having to enter into an agreement in advance with the operator. The operator is the party responsible for the operation of the charging point.
+@@ 22 § 3
+# Regulations on payment solutions and technical requirements etc.
+The Ministry may by regulations issue further rules on
+a. payment solutions for charging electrically powered vehicles
+b. requirements for information at energy stations, at charging points, on vehicles and at car dealers.
+The Ministry may also issue regulations on technical specifications for installations for the transfer of alternative fuel to vehicles. Alternative fuel means fuels or energy sources which wholly or partly serve as a substitute for fossil oil sources in the energy supply to transport, and which potentially can contribute to decarbonisation and improve the environmental performance of the transport sector. This includes, among other things, electricity, hydrogen, biofuels, synthetic and paraffinic fuels, natural gas, including biomethane, in gaseous form (compressed natural gas (CNG) and liquefied form (liquefied natural gas (LNG)) and liquefied petroleum gas (LPG).
+@@ 23 § 4
+# Supervision and control
+The Ministry may designate the authority responsible for supervising and controlling compliance with the Act and regulations issued pursuant to the Act.
+@@ 24 § 5
+# Administrative fine
+The Ministry may issue further regulations on administrative fines, including provisions on the determination and calculation of the fine. Otherwise, the Public Administration Act §§ 44 and 46 apply.
+@@ 25 § 6
+# Transitional provision
+The Act does not apply to charging points and energy stations established before the Act enters into force.
+@@ 26 § 1
+# Purpose of the Act
+The purpose of the Act is to establish a temporary scheme for grants to undertakings with a large loss of turnover as a result of the coronavirus pandemic.
+@@ 27 § 2
+# Scope
+(1) The Act applies in Norwegian territory, including in Svalbard. The Ministry shall lay down by regulations special conditions for undertakings in Svalbard to come under the scheme.
+(2) The grant scheme applies to the period from 1 September 2020 up to and including 28 February 2022.
+@@ 28 § 3
+# Administration of the scheme and relationship to the Public Administration Act
+(1) The Public Administration Act applies to the processing of cases under the Act.
+(2) The Brønnøysund Register Centre is the grant authority, and the Ministry is the appeals body.
+(3) The Ministry may issue regulations on the processing of cases under the Act, including supplementing and departing from the provisions of the Public Administration Act.
+@@ 29 § 4
+# Application for grants, confirmation and duty to provide information
+(1) Grants under this Act are given on application.
+(2) Anyone who applies for a grant under this Act shall give correct and complete information. The applicant shall act with due care and in good faith, and shall notify the grant authority of any errors.
+(3) The Ministry shall issue regulations on requirements for the application, including on how information shall be given, further conditions for the method of delivery and format, what information the application shall contain, on time limits, on requirements for documentation for applicants, on confirmation of information by an auditor or accountant and on the duty to provide information for those who have received grants.
+@@ 30 § 5
+# Conditions for grants
+(1) Undertakings that fulfil the following conditions may receive grants:
+- The undertaking must be registered in the Register of Business Enterprises pursuant to the Business Enterprises Register Act § 2-1, and sole proprietorships registered in the Central Coordinating Register for Legal Entities.
+- The undertaking must be liable to tax to Norway, cf. the Taxation Act § 2-2 first paragraph, or the participants in the undertaking must be liable to tax to Norway for the company's income, cf. the Taxation Act § 2-2 third paragraph. The scheme also covers cases where the undertaking or the owner of the undertaking is taxed in Norway for activity here under the Taxation Act § 2-3 first paragraph letter b.
+- The undertaking has employees. This condition does not apply to sole proprietorships and general partnerships where the undertaking's income is the main income of the proprietor or of at least one of the participants.
+- The undertaking has, in the period for which the grant is applied for, had a large loss of turnover.
+- The undertaking carries on lawful activity.
+- The undertaking is not in bankruptcy proceedings, and no decision has been made to wind it up or to dissolve it compulsorily under the rules in chapter 16 of the Limited Liability Companies Act or the Public Limited Liability Companies Act.
+- The undertaking carries on business activity that is covered by the scheme.
+- No circumstances have occurred which entail that the undertaking has a duty to make repayment under rules issued pursuant to § 6a.
+(2) The Ministry shall issue regulations to supplement this section and lay down further conditions for grants, including rules on the calculation of turnover and the size of the loss of turnover, and on which types of business activity are covered by the scheme.
+@@ 31 § 6
+# Size of the grant
+(1) Grants for September 2020 up to and including June 2021 are calculated by multiplying the undertaking's fixed, unavoidable costs by the undertaking's loss of turnover in per cent and an adjustment factor. Grants for periods after June 2021 are calculated by multiplying the undertaking's fixed, unavoidable costs by an adjustment factor and the undertaking's loss of turnover in per cent less a specified percentage figure. Grants in the form of compensation for stock that is lost because of the authorities' infection control measures may be calculated on the basis of acquisition cost.
+(2) The Ministry shall issue regulations to supplement and implement this section, including rules on the calculation of the grant, the determination of the percentage figure and adjustment factor, which costs are covered, upper limits for grants that may apply to the individual undertaking or to a group as a whole, and special rules for intra-group costs and turnover.
+@@ 32 § 6a
+# Claims for repayment as a result of special circumstances
+(1) The Ministry may by regulations issue rules to the effect that undertakings which are paid grants shall repay the grant in whole or in part as a result of circumstances occurring from and including the grant period and up to and including 31 December 2023. For grant periods from and including November 2021, such a requirement shall be imposed in connection with the undertaking making a profit or making distributions.
+(2) Claims for repayment of grants are a basis for enforcement by execution lien.
+@@ 33 § 7
+# Obtaining information
+(1) The grant authority may order public authorities or private legal persons, notwithstanding any duty of confidentiality, to give information that is necessary for the determination of grants under this Act, the control of this, or the control of whether the undertaking shall repay the grant in whole or in part.
+(2) The Ministry may issue regulations on the obtaining of information under the first paragraph, including on whom the grant authority may obtain information from, the format for transfer and what information may be obtained.
+@@ 34 § 8
+# Decisions on grants and payment
+(1) The grant authority shall make decisions on the determination of grants under this Act. The grant authority may make decisions based on fully automated case processing.
+(2) The Ministry may issue regulations on the payment of grants under this Act.
+@@ 35 § 9
+# Publication of information
+(1) The grant authority may, notwithstanding any duty of confidentiality, make information on grants, including the basis for calculation and the size of the grant, available on the internet for public inspection. The information shall be given in searchable form as decided by the grant authority.
+(2) The Ministry may issue regulations on the publication of information under the first paragraph and to the effect that exceptions may be made from access to documents in cases concerning grant applications under this Act.
+@@ 36 § 10
+# Administrative fine
+(1) An administrative fine shall be imposed on a grant recipient who intentionally or with gross negligence gives the grant authority incorrect or incomplete information, or fails to give information that there is a duty to give, when the person concerned understands or ought to understand that this may lead to unjustified financial advantages.
+(2) The time limit for imposing an administrative fine is five years after the expiry of the period to which the decision on the grant applies.
+(3) Administrative fines are calculated, depending on the degree of seriousness of the contravention, at 30 or 60 per cent of the grant that the grant recipient has received without entitlement.
+(4) The Ministry may by regulations issue further rules on administrative fines, including their assessment.
+@@ 37 § 11
+# Repayment and collection
+(1) The Ministry may issue regulations on claims for repayment and collection of grants paid and on interest and administrative sanctions. The Ministry may also issue regulations on who is the claims authority.
+(2) Claims for repayment of grants are a basis for enforcement by execution lien.

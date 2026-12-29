@@ -202,7 +202,7 @@ f. visitor levy and coercive fines under the Visitor Levy Act.
 If the municipality has a basis for enforcement for a claim as mentioned in § 2-14, the municipality may collect the claim with interest, fees and legal costs by deciding on attachment for the claim. Attachment is made by creating a charge for the claim (execution lien). In wage claims and other monetary claims as mentioned in the Creditors' Recovery Act § 2-7, attachment is made in the form of attachment of earnings.
 Before the municipality makes a decision as mentioned in the first paragraph, the debtor shall be notified in accordance with the provisions of § 7-6. If a decision on attachment has not been made within the time limit in § 7-10 first paragraph, the debtor must be notified again before attachment is decided on. If the municipality ends the collection without deciding on attachment, the debtor is informed.
 For the municipality's exercise of enforcement authority, chapter 1, § 2-7, chapter 3, chapter 4 with the exception of §§ 4-18 and 4-19, chapter 5 with the exception of §§ 5-1 to 5-5, 5-13 and 5-18, and chapter 7 with the exception of § 7-2 letter f, §§ 7-3 to 7-8, § 7-9 first and third paragraphs, § 7-20, § 7-21 third paragraph and §§ 7-23 and 7-27 apply
-The King may by regulations set fees that the municipality may charge the debtor when it sends notice of attachment or makes a decision on attachment. Fees under the regulations are a basis for enforcement by attachment.
+The King may by regulations set fees that the municipality may charge the debtor when it sends notice of attachment or makes a decision on attachment. Fees under the regulations are a basis for enforcement by execution lien.
 @@ 69 § 2-16
 # Implementation of decisions to create an execution lien
 If the municipality decides on an execution lien for the claim, the attachment is implemented as laid down in §§ 7-17 to 7-19.
@@ -250,7 +250,7 @@ Enforcement of a claim may only be petitioned for when there is a general or a s
 The general bases for enforcement are:
 a. a judgment or order of a Norwegian court, and other decisions of a Norwegian court that have the effect of a judgment or order, or that determine claims for compensation for legal costs,
 b. a decision of another Norwegian authority that has the effect of a judgment,
-c. an accepted penalty notice under the Criminal Procedure Act chapter 20,
+c. an accepted optional penalty writ under the Criminal Procedure Act chapter 20,
 d. an arbitral award under the Arbitration Act and decisions that are otherwise enforceable under the Arbitration Act § 39,
 e. an in-court settlement before a Norwegian court and a confirmed settlement under the Arbitration Act § 35,
 f. a decision of a foreign court or other foreign authority, a foreign public settlement and an arbitral award which, under statute or an agreement with a foreign state, will be binding and shall be capable of enforcement in Norway,
@@ -309,7 +309,7 @@ A petition for enforcement of an order may be made when it has been served and a
 If an order is for the payment of money, attachment may nevertheless not be petitioned for before the order is final and enforceable, if the defendant provides security.
 @@ 89 § 4-14
 # Penalty notice in a criminal case
-A petition for enforcement of a penalty notice may be made as soon as it has been accepted.
+A petition for enforcement of an optional penalty writ may be made as soon as it has been accepted.
 If the acceptance is appealed against before the expiry of the time limit for appeal, enforcement may nevertheless not take place before the case has been decided.
 @@ 90 § 4-15
 # Arbitral award

@@ -150,7 +150,7 @@ f. issue other orders or prohibitions concerning the dog keeping or the securing
 g. if necessary, take dogs into short-term custody
 If the dog keeper fails to comply with orders or prohibitions, the police may at the dog keeper's expense ensure that what is necessary is done to safeguard the considerations mentioned in the first paragraph.
 The decisions of the police have effect immediately, unless otherwise determined.
-If the dog keeper fails to comply with an individual decision within the time limit set, a coercive fine may be imposed in the form of a single fine or a continuous daily fine. The size of the coercive fine is set having regard to how important it is that the order in question is carried out, and what costs this is assumed to entail. The coercive fine may be set already in connection with the issue of the order, when it is necessary that the time limit is observed. A decision on a coercive fine is an enforceable basis for execution. The police may waive an accrued coercive fine.
+If the dog keeper fails to comply with an individual decision within the time limit set, a coercive fine may be imposed in the form of a single fine or a continuous daily fine. The size of the coercive fine is set having regard to how important it is that the order in question is carried out, and what costs this is assumed to entail. The coercive fine may be set already in connection with the issue of the order, when it is necessary that the time limit is observed. A decision on a coercive fine is an enforceable basis for enforcement by execution lien. The police may waive an accrued coercive fine.
 The King may issue further regulations on the use of coercive fines under the fifth paragraph.
 If a dog keeper repeatedly fails to comply with decisions made by the police, or contravenes provisions on the securing of dogs in a way that may entail high risk, the police may order the dog keeper to reduce the number of dogs or to cease the dog keeping within a given time limit. If the dog keeper does not comply with the order of the police, the police may carry out the measure at the dog keeper's expense. As far as it is considered practically possible and justifiable, the police should seek to rehome or sell the dog rather than put it down.
 If the dog is sold, the proceeds of sale shall be paid to the owner with a deduction for the costs of custody of the animal and of carrying out the sale.
@@ -237,7 +237,7 @@ If the police have taken charge of the dog on the authority of this Act, it may 
 The King may in regulations issue further provisions on an administrative fine for intentional or negligent breach of the Act's provisions on leash requirements in § 6 first paragraph, for intentional or negligent breach of regulations on leash requirements issued on the authority of § 6 second paragraph and § 7, or for intentional or negligent breach of provisions issued on the authority of §§ 11, 12 and 13.
 The regulations shall lay down further provisions on the calculation of administrative fines.
 The King may in regulations also issue further provisions that public authorities other than the police, including the municipalities, may supervise compliance with and issue fines for contravention of the provisions mentioned in the first paragraph.
-A decision on an administrative fine is an enforceable basis for execution.
+A decision on an administrative fine is an enforceable basis for enforcement by execution lien.
 @@ 36 § 25
 # Case processing, review and implementation of decisions
 The decisions of the police under the Act are individual decisions under the Public Administration Act. Decisions may be appealed to the National Police Directorate, cf. the Public Administration Act chapter V. If the decision is brought before the courts, the court may review all aspects of the case.
@@ -247,7 +247,7 @@ The police ensure that putting down is carried out. It shall take place accordin
 # Liability for costs
 Measures under the Dog Act may be carried out at the dog keeper's expense.
 Where a decision on putting down is held invalid by the court, the state shall bear 70 per cent of the boarding costs connected with custody.
-The claim of the police under the rules in the first paragraph is an enforceable basis for execution.
+The claim of the police under the rules in the first paragraph is an enforceable basis for enforcement by execution lien.
 The King may issue regulations on liability for costs.
 @@ 38 § 27
 # Liability for compensation
@@ -307,7 +307,7 @@ The Collection Authority shall always collect the total maintenance when the Nat
 Collection of maintenance for children may not be initiated before paternity has been established under the rules in the Children Act. Maintenance that is collected before a judgment is final and legally binding, or after a paternity case has been reopened or proceedings have been brought to change the paternity, shall be set aside and settled only when the case has been finally decided.
 @@ 50 § 7
 # Basis for enforcement
-Maintenance claims etc. as mentioned in § 2 first and second paragraphs, repayment claims under § 26 and orders under § 27 are an enforceable basis for execution. Claims for maintenance that have a basis for enforcement when collected by the Collection Authority retain the basis for enforcement if the collection is ended pursuant to the Debt Collection by the State Act § 3 fourth paragraph.
+Maintenance claims etc. as mentioned in § 2 first and second paragraphs, repayment claims under § 26 and orders under § 27 are an enforceable basis for enforcement by execution lien. Claims for maintenance that have a basis for enforcement when collected by the Collection Authority retain the basis for enforcement if the collection is ended pursuant to the Debt Collection by the State Act § 3 fourth paragraph.
 @@ 51 § 8
 # Initiation of collection
 The maintenance enforcement officer shall immediately transfer the case for collection when a request for this has been received and it is clear that there are grounds for collection, cf. § 5 and the Children Act § 78.

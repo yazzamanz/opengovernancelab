@@ -314,12 +314,12 @@ h. was carried out in the course of business or concerns goods that were intende
 # Grossly negligent contravention
 A grossly negligent contravention as mentioned in §§ 12-5 to 12-7 shall be punished by a fine or imprisonment for up to six months or both.
 @@ 51 § 12-11
-# Simplified penalty notice
-(1) The customs authorities may impose a penalty by simplified penalty notice for less serious contraventions. A simplified penalty notice is issued according to fixed rates, on the spot or subsequently. In a simplified penalty notice, the penal provision and the criminal offence may be described by keywords or in a similar manner.
-(2) The penalty notice shall include confiscation of the goods that have been the subject of the contravention, or of an amount corresponding to the value of the goods.
-(3) A penalty notice issued on the spot lapses if it is not accepted immediately. If the person charged is under 18 years of age, a short time limit for acceptance of the penalty notice may be given. For penalty notices issued subsequently, § 256 first paragraph no. 5 of the Criminal Procedure Act applies correspondingly. Such a penalty notice lapses if it is not accepted within the time limit.
-(4) The prosecuting authority may set aside an accepted penalty notice in favour of the person charged.
-(5) The Ministry may issue regulations on the use of simplified penalty notices, including on which contraventions are covered, rates of fines, alternative imprisonment in default of payment, confiscation and the procedure when the penalty notice is issued subsequently.
+# Simplified optional penalty writ
+(1) The customs authorities may impose a penalty by simplified penalty writ for less serious contraventions. A simplified penalty writ is issued according to fixed rates, on the spot or subsequently. In a simplified penalty writ, the penal provision and the criminal offence may be described by keywords or in a similar manner.
+(2) The optional penalty writ shall include confiscation of the goods that have been the subject of the contravention, or of an amount corresponding to the value of the goods.
+(3) An optional penalty writ issued on the spot lapses if it is not accepted immediately. If the person charged is under 18 years of age, a short time limit for acceptance of the optional penalty writ may be given. For optional penalty writs issued subsequently, § 256 first paragraph no. 5 of the Criminal Procedure Act applies correspondingly. Such an optional penalty writ lapses if it is not accepted within the time limit.
+(4) The prosecuting authority may set aside an accepted optional penalty writ in favour of the person charged.
+(5) The Ministry may issue regulations on the use of simplified penalty writs, including on which contraventions are covered, rates of fines, alternative imprisonment in default of payment, confiscation and the procedure when the optional penalty writ is issued subsequently.
 @@ 52 § 13-1
 # Duty to provide information in trade measure cases
 (1) If consideration is being given to implementing trade measures against certain types of goods under this chapter or to extending measures already implemented, the Ministry or the authority decided by the Ministry may obtain or cause to be obtained further information on prices, production, sales, profits and other matters concerning such or similar types of goods, foreign as well as domestic.

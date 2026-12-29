@@ -193,7 +193,7 @@ Acquisitions that require a concession under this Act may not be registered in t
 If an application for a concession has been refused, and the refusal is wholly or partly based on the agreed price being too high, the agreement on transfer may not be invoked between the parties or against public authorities. The same applies when the acquirer is an independent legal entity as mentioned in § 9 third paragraph first sentence, and the refusal is wholly or partly based on the form of ownership.
 @@ 30 § 16
 # (breach of concession conditions)
-For breach of conditions set for a concession pursuant to this Act, the King may determine a coercive fine which accrues until the matter has been put in order, or which falls due for each breach. An order to pay a fine is a basis for enforcement by execution.
+For breach of conditions set for a concession pursuant to this Act, the King may determine a coercive fine which accrues until the matter has been put in order, or which falls due for each breach. An order to pay a fine is a basis for enforcement by execution lien.
 If a concession has been granted on the basis of incorrect or incomplete information about matters of material importance, or the acquirer breaches set conditions of material importance, the concession may be withdrawn.
 If the concession is withdrawn, a time limit shall be set for the holder to ensure that the property is transferred to someone who may lawfully acquire it. If the time limit is exceeded, § 19 applies correspondingly.
 @@ 31 § 17

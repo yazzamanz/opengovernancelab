@@ -8,7 +8,7 @@ The King shall arrange for public supervision of electrical installations and el
 @@ 3 § 4
 For the supervision by the authorities, a fee is payable to the state under regulations laid down by the King. The regulations shall include a provision on when and by whom this fee shall be paid.
 With regard to the duty to pay interest on late payment of the fee, the rules in the Act of 6 June 1975 no. 29 on property tax to the municipalities § 26 apply correspondingly.
-The fee is a basis for enforcement by execution against assets.
+The fee is a basis for enforcement by execution lien against assets.
 @@ 4 § 5
 The supervisory authority shall at all times have unimpeded access to installations and activities under the Act.
 The supervisory personnel shall identify themselves in accordance with the Public Administration Act § 15 and, if possible, contact the owner of or the person responsible for the installation/enterprise or a representative of that person.
@@ -46,7 +46,7 @@ The further rules for the implementation of these provisions are laid down by th
 @@ 12 § 11
 The King issues rules on the inspection of electrical equipment.
 The King may decide that the local electrical supervision body (cf. § 8) may be ordered to inspect electrical equipment that is offered for sale or sold within the supply area of the installation concerned.
-The supervisory authority may require that a person who offers for sale, sells, manufactures, imports or markets a product present a representative sample of the product or initiate such examinations as are found necessary to assess the properties or effects of the product. The supervisory authority may itself initiate such examinations or carry out the necessary sampling and inspection of products. The costs are borne by the manufacturer or importer concerned, unless the Ministry decides that the costs shall be covered wholly or partly by the public authorities. A claim for reimbursement of the costs is a basis for enforcement by execution against assets.
+The supervisory authority may require that a person who offers for sale, sells, manufactures, imports or markets a product present a representative sample of the product or initiate such examinations as are found necessary to assess the properties or effects of the product. The supervisory authority may itself initiate such examinations or carry out the necessary sampling and inspection of products. The costs are borne by the manufacturer or importer concerned, unless the Ministry decides that the costs shall be covered wholly or partly by the public authorities. A claim for reimbursement of the costs is a basis for enforcement by execution lien against assets.
 @@ 13 § 12
 The King may issue regulations on qualification requirements for persons who are to be professionally responsible for, or independently perform, work connected with electrical installations and electrical equipment.
 The Ministry may issue regulations on fees for the processing of cases concerning the approval and prior checking of professional qualifications for occupations as mentioned in the first paragraph, including fees for the processing of each individual occupational category covered by the case, the payment of fees and the effects of non-payment. The fee shall be reasonable and not exceed the costs of processing the case.
@@ -59,7 +59,7 @@ A coercive fine may also be set if an owner on whom local electrical supervision
 @@ 15 § 13a
 In the event of an intentional or negligent contravention of the provisions of § 8 and § 9, the central supervisory authority may impose an administrative fine.
 The same applies to a contravention of provisions laid down pursuant to the Act when the regulations state that contravention of the provision in question may result in an administrative fine.
-An administrative fine is a basis for enforcement by execution against assets.
+An administrative fine is a basis for enforcement by execution lien against assets.
 The supervisory authority may waive an administrative fine that has been imposed if special reasons connected with its imposition so indicate.
 The King may issue regulations with further rules on the setting and enforcement of administrative fines.
 @@ 16 § 14

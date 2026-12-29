@@ -139,7 +139,7 @@ The party subject to the electricity certificate obligation shall keep documenta
 @@ 24 § 21
 # Charge for failure to cancel electricity certificates
 If a sufficient number of electricity certificates is not cancelled under § 20 for the party subject to the electricity certificate obligation, the Ministry imposes a charge for each electricity certificate that is lacking to fulfil the electricity certificate obligation. The charge falls due for payment three weeks after the decision on the charge has been sent. On a charge that has not been settled by the due date, interest shall be paid at the rate of interest in force at any time laid down in regulations issued pursuant to the Late Payment Interest Act § 3 first paragraph first sentence, calculated from the due date until the charge is paid.
-A final decision imposing a charge is a basis for enforcement by attachment. The Ministry lays down in regulations further rules on how the charge for failure to fulfil the electricity certificate obligation shall be calculated, imposed and collected.
+A final decision imposing a charge is a basis for enforcement by execution lien. The Ministry lays down in regulations further rules on how the charge for failure to fulfil the electricity certificate obligation shall be calculated, imposed and collected.
 @@ 25 § 22
 # Information to end users
 The party subject to the electricity certificate obligation shall give end users itemised information on the costs resulting from the electricity certificate obligation, and general information on the electricity certificate obligation, including on the electricity certificate quota for the individual year.
@@ -176,7 +176,7 @@ Anyone who intentionally or negligently contravenes provisions or individual dec
 @@ 32 § 28
 # Fees
 The Ministry may in regulations lay down further rules on fees for case processing under the Act, including registration and account-keeping in the electricity certificate register, processing of applications for approval of installations, and supervision.
-The fees are a basis for enforcement by attachment.
+The fees are a basis for enforcement by execution lien.
 @@ 33 § 29
 # Compensation
 The registrar is liable for financial loss that anyone suffers as a result of errors that have arisen in connection with the registration activity. This does not apply if the registrar proves that the error is due to circumstances beyond the registrar's control which the registrar could not reasonably have been expected to avoid or to overcome the consequences of.

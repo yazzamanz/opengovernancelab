@@ -286,7 +286,7 @@ It may be required that the vessel's owner, shipping company or agent ensures th
 Vessels for which a charge due under §§ 34 and 35 has not been paid may be refused the permits or services to which the charge relates, unless security is also provided for payment of the charge due and any interest accrued on late payment.
 @@ 47 § 41
 # Recovery of fees and charges
-Fees and charges owed that are laid down pursuant to §§ 33, 34, 35 and 36 are grounds for enforcement by execution.
+Fees and charges owed that are laid down pursuant to §§ 33, 34, 35 and 36 are basis for enforcement by execution lien.
 Claims under §§ 34, 35 and 36 are secured by a lien on ship and cargo. The provisions of the Maritime Code on maritime liens apply correspondingly.
 On late payment of fees and charges pursuant to §§ 33, 34, 35 and 36, interest on late payment is payable under the Late Payment Interest Act.
 The Ministry may issue regulations on the issuing, control and collection of charges under this Act.
@@ -357,7 +357,7 @@ Even if no individual person has shown fault, an administrative fine may be impo
 Administrative fines are set in the individual case within an upper limit laid down by the Ministry in regulations. Otherwise, the Public Administration Act §§ 44 and 46 apply.
 @@ 57 § 51
 # Penalties
-A person who intentionally or negligently contravenes individual decisions or regulations issued pursuant to § 7 and § 8 first paragraph is punished by a fine. The fine may be imposed by a simplified penalty notice according to fixed rates of fines. The King may issue regulations on the use of simplified penalty notices, the setting of rates of fines and alternative imprisonment in default of payment. The prosecuting authority may set aside accepted simplified penalty notices in favour of the person charged.
+A person who intentionally or negligently contravenes individual decisions or regulations issued pursuant to § 7 and § 8 first paragraph is punished by a fine. The fine may be imposed by a simplified penalty writ according to fixed rates of fines. The King may issue regulations on the use of simplified penalty writs, the setting of rates of fines and alternative imprisonment in default of payment. The prosecuting authority may set aside accepted simplified penalty writs in favour of the person charged.
 A person who contravenes provisions as mentioned in § 50 first paragraph in such a way that considerable harm to life or health, the environment or material assets occurs or a danger of such harm arises is punished by a fine or imprisonment for up to two years. Contravention of provisions laid down in or pursuant to regulations is nevertheless punished only when the regulations lay down that contravention of the provision in question is punishable.
 Grossly negligent contravention of the second paragraph is punished by a fine or imprisonment for up to one year.
 @@ 58 § 52

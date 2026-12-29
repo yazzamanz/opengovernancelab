@@ -51,14 +51,14 @@ The Ministry issues further provisions on the implementation and supplementing o
 The Ministry may initiate special legal aid measures for groups with special needs.
 @@ 13 § 8
 # Reimbursement of the public authorities' expenses. Power to withdraw a grant of free legal aid.
-If a person's financial position is substantially improved through assistance given under this Act, the public body that has granted free legal aid shall demand reimbursement of the public authorities' expenses in connection with the legal aid, unless special circumstances make this unreasonable. If a lawyer or legal aid provider has granted free legal aid, the Ministry shall demand reimbursement. The claim is a basis for enforcement by attachment.
+If a person's financial position is substantially improved through assistance given under this Act, the public body that has granted free legal aid shall demand reimbursement of the public authorities' expenses in connection with the legal aid, unless special circumstances make this unreasonable. If a lawyer or legal aid provider has granted free legal aid, the Ministry shall demand reimbursement. The claim is a basis for enforcement by execution lien.
 Claims as mentioned in the first paragraph are collected by the Collection Authority unless the Ministry decides otherwise.
 A grant of assistance under this Act that is made after a means test may be withdrawn if incomplete or incorrect information has been given about the applicant's financial situation, or if the applicant's financial situation is substantially improved before the legal aid is concluded.
-Fees paid out that are demanded reimbursed following a decision pursuant to this section are a basis for enforcement by attachment. § 8 second paragraph applies correspondingly.
+Fees paid out that are demanded reimbursed following a decision pursuant to this section are a basis for enforcement by execution lien. § 8 second paragraph applies correspondingly.
 @@ 14 § 9
 # Payment of own contribution
 A recipient of free legal aid in means-tested cases shall pay an own contribution towards the expenses of assistance under this Act. The expenses towards which the own contribution is to be paid shall include the lawyer's fee and remuneration for the lawyer's necessary travel expenses and absence due to travel. The own contribution is calculated according to the public fee rate and shall increase with the total lawyer's expenses in the case. The own contribution is set on the basis of the applicant's ability to pay under § 11 second and third paragraphs and § 16 second and third paragraphs. Persons whose ability to pay does not exceed one times the National Insurance basic amount shall not pay an own contribution.
-The own contribution shall be collected by the State. The State's claim for payment of the own contribution is a basis for enforcement by attachment.
+The own contribution shall be collected by the State. The State's claim for payment of the own contribution is a basis for enforcement by execution lien.
 The Ministry issues regulations on the calculation of the own contribution. In this connection the Ministry may also issue rules on the collection of the own contribution.
 @@ 15 § 10
 # Scope of the rules.
@@ -148,7 +148,7 @@ The Ministry may in regulations assign the power of decision in cases as mention
 The Ministry may issue regulations on the processing of personal data in connection with the processing of applications for free legal representation, including that applications for free legal representation may be decided by automated processing.
 @@ 25 § 20
 # Appointment of counsel in matrimonial and family cases.
-In matrimonial and family cases under § 16 second paragraph, cf. § 11 second paragraph no. 1, the court may, if it finds it necessary, appoint counsel for a defendant who has failed to appear or has not submitted a defence during the preparation of the case, or has failed to appear at the main hearing. Appointment may take place even if the defendant does not meet the financial conditions in § 16. The defendant has a duty to reimburse the public authorities' outlay for counsel. The amount is a basis for enforcement by attachment.
+In matrimonial and family cases under § 16 second paragraph, cf. § 11 second paragraph no. 1, the court may, if it finds it necessary, appoint counsel for a defendant who has failed to appear or has not submitted a defence during the preparation of the case, or has failed to appear at the main hearing. Appointment may take place even if the defendant does not meet the financial conditions in § 16. The defendant has a duty to reimburse the public authorities' outlay for counsel. The amount is a basis for enforcement by execution lien.
 @@ 26 § 21
 # Appointment of counsel.
 In accordance with a grant of free legal representation, the court or administrative body concerned appoints counsel for the party. In the appointment of counsel, the party's wish shall be decisive.
@@ -224,7 +224,7 @@ The King may by regulations make such exceptions from the rules in this section 
 @@ 48 § 3
 Fees and incidental expenses that are not covered by the fee are paid in advance unless otherwise decided. If the amount cannot be determined beforehand, an advance is paid that is as large as the official concerned finds sufficient.
 The Ministry may by regulations decide that payment for certain proceedings or payment from certain groups of requesting parties may be taken in arrears.
-Claims for payment from others than the State, a county authority or a municipality are a basis for enforcement by attachment.
+Claims for payment from others than the State, a county authority or a municipality are a basis for enforcement by execution lien.
 Claims as mentioned in the first paragraph are collected by the Collection Authority unless the Ministry decides otherwise.
 The provision in § 2 fourth paragraph applies correspondingly.
 If a sufficient advance has not been paid when a declaration of a procedural step is submitted, the court shall set a short time limit for the payment. If payment is not made before the expiry of this time limit, the declaration shall be dismissed unless the rules in § 5 apply. If payment is made before the expiry of the time limit, the fact that payment took place only afterwards has no bearing on the assessment of the question of when the declaration was submitted.

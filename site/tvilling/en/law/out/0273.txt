@@ -165,7 +165,7 @@ The Ministry may issue regulations on documentation, for example set requirement
 # Supervision and decisions
 The supervisory body carries out supervision and may make necessary decisions to prohibit the development, production, import, processing, distribution, export and placing on the market of products, and on seizure, destruction and closure of the enterprise.
 The supervisory body may order the person responsible for the enterprise to cover actual costs in connection with seizure, destruction and closure of the enterprise.
-If the orders are not complied with, if it is not known who is responsible, or if it is necessary to have measures carried out quickly, the supervisory body may itself carry out measures mentioned in the first paragraph. Measures may be carried out at the expense of the person responsible. Amounts owed are grounds for enforcement of an execution lien.
+If the orders are not complied with, if it is not known who is responsible, or if it is necessary to have measures carried out quickly, the supervisory body may itself carry out measures mentioned in the first paragraph. Measures may be carried out at the expense of the person responsible. Amounts owed are basis for enforcement by execution lien.
 The supervisory body may, if important public interests so indicate, or out of regard for Norway's international obligations, lay down, amend or repeal time-limited regulations without prior consultation and promulgate regulations in a special manner.
 Public authorities have a duty, on request from the supervisory body, to give necessary information notwithstanding the duty of confidentiality. The police, the customs service, the coast guard and municipalities shall on request provide assistance to the supervisory body.
 The Ministry decides which administrative body shall be the supervisory body pursuant to the Act.
@@ -188,7 +188,7 @@ The Ministry may in regulations order enterprises to pay fees to cover costs of 
 The Ministry may in regulations order enterprises to pay a levy to cover costs of supervision and control pursuant to this Act that are not covered by fees pursuant to the first paragraph.
 The Ministry may issue further provisions on the calculation, collection and payment of the levies and fees.
 In the event of late payment of fees, interest shall be paid in accordance with the Act of 17 December 1976 no. 100 on interest on late payment, etc.
-Fees are grounds for enforcement of an execution lien.
+Fees are basis for enforcement by execution lien.
 @@ 42 § 19
 # Exemption
 The Ministry may in special cases grant exemption from the provisions laid down in or pursuant to this Act, provided that this does not conflict with Norway's international obligations.
@@ -196,7 +196,7 @@ The Ministry may in special cases grant exemption from the provisions laid down 
 # Coercive fine
 An enterprise that does not meet the time limit for complying with an order issued pursuant to this Act may be ordered by the supervisory body to pay a coercive fine in the form of a single fine or a continuous daily fine.
 A coercive fine may be laid down already in connection with the issue of the order, when it is necessary that the time limit be met.
-An order to pay a coercive fine is grounds for enforcement of an execution lien.
+An order to pay a coercive fine is basis for enforcement by execution lien.
 The Ministry may issue further provisions on the setting and calculation of coercive fines.
 @@ 44 § 21
 # Penalties

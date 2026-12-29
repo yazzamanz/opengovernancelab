@@ -1,0 +1,375 @@
+@@ 0 heading
+Return of the premises on termination of the tenancy
+@@ 1 heading
+Special rules for certain tenancies of dwellings
+@@ 2 heading
+Procedural provisions
+@@ 3 heading
+Commencement and transitional provisions. Amendments to other Acts
+@@ 4 heading
+Handover and requirements for the premises
+@@ 5 heading
+Rent and other payments
+@@ 6 heading
+Rent protection
+@@ 7 heading
+The duties of the parties during the tenancy
+@@ 8 heading
+Representation of residents in certain tenancies of dwellings
+@@ 9 heading
+Admission to the household and subletting
+@@ 10 heading
+Change of parties
+@@ 11 heading
+Duration of the tenancy – termination
+@@ 12 § 1-1
+# Scope of the Act, etc.
+The Act applies to agreements on the right to use premises in return for consideration.
+The Act applies even if the right to use a dwelling is based on an employment contract. Otherwise, the Act does not apply where something other than the right to use premises is the essential element of the contractual relationship.
+The Act applies even if the consideration is wholly or partly set as something other than money.
+The Act does not apply to agreements between hotels, guest houses and similar places of overnight accommodation and their guests. Nor does the Act apply to agreements on the renting of premises for holiday and leisure use.
+In this Act, a dwelling means premises which are to be used for habitation in full or as to a not entirely insignificant part. In this Act, non-residential premises means premises other than a dwelling.
+@@ 13 § 1-2
+# Mandatory nature of the Act
+Terms that are less favourable to the tenant than those that follow from the provisions of this Act may not be agreed or invoked.
+In the case of a lease of non-residential premises, the Act may be departed from by agreement, with the exception of §§ 1-1 to 1-4, 4-1, 4-4, 4-6, 9-7, 9-8, 9-10, 12-3 and 12-4 and chapter 13.
+@@ 14 § 1-3
+# Standard terms
+If the tenancy agreement has been entered into on the basis of or with reference to standard terms drawn up following negotiations between organisations for tenants and landlords, information on any departures from the standard terms shall be given in writing no later than when the agreement is entered into. If this has not been done, the standard terms apply.
+The provision in the first paragraph does not prevent the tenant of a dwelling from invoking an agreement that places the tenant in a more favourable position than that which follows from the standard terms.
+@@ 15 § 1-4
+# Form of agreement
+An agreement on the letting of premises may be made in writing or orally. If the agreement is oral, it shall be drawn up in writing if one of the parties so requires.
+@@ 16 § 1-5
+# The risk in sending notices
+If a party gives notice in accordance with the Act and sends it in a manner that is proper in the circumstances, and nothing else is apparent, the sender may assert that the notice has been given in time even if it is delayed or does not arrive correctly.
+@@ 17 § 1-6
+# Calculation of time limits
+In the calculation of time limits under this Act, the rules in §§ 146, 148 and 149 of the Courts of Justice Act apply correspondingly.
+@@ 18 § 1-7
+# Liability in damages for personal injury, etc.
+Loss resulting from personal injury falls outside the provisions on liability in damages in this Act. For such loss, and for loss that does not result from breach of contract, the general rules on compensation apply.
+@@ 19 § 1-8
+# Prohibition of discrimination
+When premises are let, no account may be taken of gender, pregnancy, ethnicity, religion, belief, disability, sexual orientation, gender identity, gender expression or age. Such circumstances may not be regarded as objective grounds for refusing admission to the household, subletting or a change of parties, or be given weight on termination of the tenancy. In the event of discrimination, the Equality and Anti-Discrimination Act applies.
+@@ 20 § 2-1
+# Time of handover
+The landlord shall place the premises with accessories at the tenant's disposal at the agreed time.
+Unless otherwise agreed, handover is regarded as having taken place when the tenant has received keys and otherwise has unhindered access to the premises. The tenant may refuse to take over the premises if they are in a substantially poorer condition than the tenant may require under the agreement and the provisions of this chapter, and in that case handover shall not be regarded as having taken place.
+If the time of handover is not laid down in the agreement, the tenant may require to take over the use of the premises at the third turn of the month after the agreement became binding.
+@@ 21 § 2-2
+# General requirements for condition
+At handover the premises shall be in accordance with the requirements that follow from the tenancy agreement. Unless otherwise agreed, the premises with accessories shall at handover be cleared, cleaned and in ordinary good condition.
+Unless otherwise agreed, the premises moreover have a defect if they are not
+a. fit for the purposes for which corresponding premises are ordinarily used, or
+b. fit for the particular purposes for which the tenant under the agreement was to use the premises, unless the circumstances show that the tenant did not in that respect rely on the landlord's expertise or judgement or did not have reasonable grounds for doing so.
+@@ 22 § 2-3
+# Incorrect information about the premises
+There is a defect if the premises are not in accordance with information given by the landlord or on the landlord's behalf. Nevertheless, this applies only if it may be assumed that the information has influenced the agreement, and it has not been corrected in time in a clear manner.
+@@ 23 § 2-4
+# Lack of information about the premises
+There is a defect if the tenant has not been informed of circumstances relating to the premises which the landlord knew or must have known of, and of which the tenant had reason to expect to be informed. Nevertheless, this applies only when it may be assumed that the omission has influenced the agreement.
+@@ 24 § 2-5
+# Premises rented “as is” or the like
+Even if the premises are rented “as is” or with a similar general reservation, they have a defect if the landlord or someone for whom the landlord is answerable has disregarded their duties under §§ 2-3 or 2-4. The premises also have a defect if they are in a substantially poorer condition than the tenant had reason to expect in view of the amount of the rent and the circumstances otherwise.
+@@ 25 § 2-6
+# Prior inspection, etc.
+That which the tenant knew or must have known of when the agreement was entered into may not be invoked as a defect.
+If, before the agreement was entered into, the tenant has inspected the premises or without reasonable grounds has failed to comply with the landlord's request to inspect them, the tenant may not invoke as a defect anything that ought to have been discovered on the inspection. Nevertheless, this does not apply if the landlord has acted with gross negligence or contrary to honesty and good faith.
+The provisions in the first and second paragraphs do not restrict § 2-4 on lack of information about the premises.
+@@ 26 § 2-7
+# Time for the assessment of defects
+Whether the premises have a defect shall be assessed on the basis of the circumstances at the time of handover, cf. § 2-1.
+If handover takes place later than agreed, and this is due to circumstances on the part of the tenant, the assessment shall be made on the basis of the circumstances at the time when the tenant could have taken over the use of the premises.
+@@ 27 § 2-8
+# Notice of defects
+The tenant loses the right to invoke a defect if the landlord has not been given notice that the defect is invoked, within a reasonable time after the tenant ought to have discovered it. Nevertheless, this does not apply if the landlord has acted with gross negligence or contrary to honesty and good faith.
+@@ 28 § 2-9
+# The tenant's right to maintain the agreement in the event of delay
+If the premises are not placed at the tenant's disposal at the right time, the tenant may maintain the agreement and require performance if this can be done without causing the landlord unreasonable cost or inconvenience. The tenant loses the right to require performance if the tenant waits an unreasonably long time before making the claim.
+@@ 29 § 2-10
+# Claim for rectification of a defect
+The tenant may require the landlord, at the landlord's own expense, to rectify a defect in the premises or the accessories if this can be done without unreasonable cost or inconvenience to the landlord.
+If the tenant wishes to invoke a defect, the landlord is entitled to rectify the defect if rectification can be carried out without substantial inconvenience to the tenant, and the tenant does not otherwise have particular reason to oppose rectification.
+Rectification shall be carried out within a reasonable time after a claim for it has been made.
+If the landlord does not fulfil the duty to rectify the defect, the tenant may claim reimbursement of the tenant's justifiable expenses in having the defect rectified. If the rectification involves work, the tenant may claim reasonable remuneration for it.
+@@ 30 § 2-11
+# Reduction in rent
+If the premises are not placed at the tenant's disposal at the right time, the tenant is not obliged to pay rent for the period for which the delay lasts. If the delay concerns only part of the premises, the tenant may claim, for the period for which the delay lasts, a reduction in rent corresponding to the ratio between the rental value of the premises and that of the delayed part.
+For the period in which the premises suffer from a defect, the tenant may claim a reduction in the rent such that the ratio between the reduced and the agreed rent corresponds to the ratio between the rental value of the premises in defective condition and in the condition required by the contract. Nevertheless, this does not apply for the period after the tenant has declined an offer of rectification that the tenant had a duty to accept.
+@@ 31 § 2-12
+# Termination of the tenancy agreement for breach
+The tenant may terminate the tenancy agreement for breach if the delay or the defect entails a material breach.
+If it is clear that a breach will occur that gives the tenant the right to terminate for breach, the tenant may terminate even before the time of handover. Termination may be averted if the landlord immediately provides satisfactory security that the agreement will be fulfilled.
+The tenant may not terminate the tenancy agreement on account of delay after the premises have been taken over, or on account of defects when these have been rectified under the provisions in § 2-10.
+@@ 32 § 2-13
+# Compensation
+The tenant may claim compensation for loss resulting from delay or defect. Nevertheless, this does not apply in so far as the landlord proves that the delay or the defect is due to an impediment beyond the landlord's control which the landlord could not reasonably be expected to have taken into account at the time of the agreement or to have avoided or overcome the consequences of.
+If the delay or the defect is due to a third person whom the landlord has engaged to fulfil the tenancy agreement wholly or in part, the landlord is free of liability only if the third person would also be exempt under the rule in the first paragraph.
+The exemption from liability applies for as long as the impediment has effect. If the impediment ceases, liability may be invoked if the landlord then has a duty to perform but does not do so.
+The rules in the first to third paragraphs do not cover such indirect loss as is mentioned in § 2-14 second paragraph.
+The tenant may in all cases claim compensation if
+a. the delay, the defect or the loss is due to fault or neglect on the part of the landlord, or
+b. the premises, already at the time of the agreement, departed from what has been warranted by the landlord.
+@@ 33 § 2-14
+# Extent of the liability in damages
+The compensation shall correspond to the financial loss the tenant has suffered as a result of the delay or the defect. Nevertheless, this applies only to loss which the landlord could reasonably have foreseen as a possible consequence of the breach.
+The following are regarded as indirect loss:
+a. loss resulting from reduced or lost production or turnover (business interruption),
+b. lost profit resulting from a contract with a third party falling through, in so far as the tenant without reasonable grounds fails to rent other premises or take other measures to avoid or reduce the loss, and
+c. loss resulting from damage to property.
+The rules in the second paragraph do not apply to costs of ordinary measures that compensate for the premises being taken over late or having defects, or to measures that limit loss other than that covered by the second paragraph.
+If the tenant neglects to limit the loss through reasonable measures, the tenant must bear the corresponding part of the loss.
+The liability may be reduced if it would have an unreasonable effect for the landlord in view of the size of the loss in relation to the loss that ordinarily arises in similar cases, and of the circumstances otherwise.
+It may be agreed that no compensation shall be paid for indirect loss falling under the second paragraph.
+@@ 34 § 2-15
+# Right to withhold rent
+The tenant may withhold as much of the rent as will secure the claims the tenant has against the landlord as a result of defect or delay.
+@@ 35 § 2-16
+# Defects in title
+The provisions on defects apply correspondingly if a third party's right in the premises prevents the agreed use.
+The tenant may always claim compensation for loss resulting from a defect in title which existed when the agreement was entered into, and which the tenant did not know of and ought not to have known of.
+If a third party claims to have a right in the premises that prevents the agreed use, and this is disputed, the rules in the first and second paragraphs apply correspondingly when the claim is not clearly unfounded. Termination for breach may be averted if the landlord immediately provides satisfactory security that the agreement will be fulfilled.
+@@ 36 § 2-17
+# Restrictions on use under public law
+The provisions on defects apply correspondingly if the agreed use is prevented by provisions in legislation or by a public decision made pursuant to statute.
+@@ 37 § 3-1
+# The rent
+The rent shall be set at a specific amount. It may nevertheless be agreed that the landlord's expenses for the consumption of electricity and fuel shall be divided proportionately between the users of the property, cf. § 3-4. The same applies to the landlord's expenses for water and sewerage when these expenses are to be paid according to metered consumption.
+If the amount of the rent has not been agreed, the landlord may claim a rent corresponding to that ordinarily obtained at the time of the agreement on a new letting of similar premises on similar contractual terms. If the parties do not agree on the amount of the rent, each of them may require it to be determined under the provisions in § 12-2.
+@@ 38 § 3-2
+# Due date
+Unless otherwise agreed, the landlord may require the rent to be paid in advance for each month or other agreed payment period. Advance payment may not be agreed for a period longer than one month.
+If the rent falls due on a Saturday or Sunday, a public holiday, or on 1 or 17 May, the due date is postponed to the next following working day.
+The due date is also postponed for as long as payment is prevented by a stoppage in communications or payment services or by other circumstances beyond the tenant's control and which the tenant cannot overcome.
+@@ 39 § 3-3
+# Method of payment
+The landlord may give instructions on the method of transferring the rent if this does not entail additional expense or substantial inconvenience for the tenant. The tenant nevertheless always has the right to pay rent through a financial institution that is entitled to offer such a service in Norway. The tenant has no duty to transfer rent abroad.
+If the tenant pays through a financial institution, payment shall, in relation to the rules on due dates, be regarded as having been made when
+a. the amount has been received by a financial institution in Norway, or
+b. a payment order has been received by a financial institution in Norway, provided that there are sufficient funds to cover the order.
+@@ 40 § 3-4
+# Payment for electricity and fuel, etc.
+If it has been agreed that the tenant shall contribute separately to the landlord's expenses for the consumption of electricity or fuel in the property, the tenant may require the landlord each year to present accounts showing the amount of the costs and their division among the premises in the property. The same applies if the tenant is to contribute separately to the landlord's expenses for the consumption of water and sewerage in the property.
+In a property with a shared installation for the supply of heating or hot water, a majority of two thirds of the tenants may require that apparatus be installed for metering the consumption of each individual. The same majority of the tenants may require that apparatus be installed for metering each individual's consumption of water and sewerage. In that case the landlord may, over a period of one year, apportion the costs of such installations among all the tenants in the property.
+In relation to the rules in chapter 13 of the Enforcement Act, claims as mentioned in the first and second paragraphs are regarded as rent.
+@@ 41 § 3-5
+# Deposit
+It may be agreed that the tenant, as security for rent owed, damage to the premises, expenses of eviction and other claims arising from the tenancy agreement, shall deposit an amount limited upwards to the sum of six months' rent. It may be agreed that the deposit shall be changed in step with changes in the rent.
+The deposited amount shall be placed in a separate account in the tenant's name on ordinary interest terms in a financial institution that is entitled to offer such a service in Norway.
+For as long as the tenancy lasts, neither of the parties may dispose of the amount on their own. The tenant may nevertheless require accrued interest to be paid out by the financial institution.
+After termination of the tenancy, the financial institution shall, at the request of the landlord and with discharging effect, pay out rent owed from the account if:
+a. the parties have agreed in writing that the rent shall be credited to another account in the same financial institution,
+b. the landlord has documented rent owed, and
+c. the tenant does not document having brought legal action within five weeks after the notice under the fifth paragraph was sent.
+If the landlord requests payment under the fourth paragraph, the financial institution shall notify the tenant of the claim and state that the amount will be paid to the landlord if the tenant does not, within five weeks after the notice was sent, document having brought legal action. The notice shall be sent to the address stated by the tenant and to any electronic mail address stated.
+Each of the parties may require payment of the deposited amount in accordance with the written consent of the other party, a final and enforceable judgment or another ruling that has the effect of a final and enforceable judgment. If the tenant requests payment of the deposit beyond accrued interest, the financial institution shall notify the landlord in writing of the claim and state that the amount will be paid to the tenant if the landlord does not, within five weeks after the notice was sent, make a claim under the provisions in the fourth paragraph or document having brought legal action. If the financial institution does not receive such a claim or documentation within the time limit, and the tenant has not withdrawn the claim, the financial institution shall, with discharging effect, pay the amount to the tenant.
+The landlord covers the costs of opening a deposit account. The landlord may designate the financial institution in which the deposit account shall be opened, provided that this is not to the substantial inconvenience of the tenant. The tenant has no duty to open a deposit account abroad.
+The Ministry may by regulations make exceptions from the provisions in this section.
+@@ 42 § 3-6
+# Guarantee
+It may be agreed that the tenant, as security for claims for rent owed, damage to the premises, expenses of eviction and other claims arising from the tenancy agreement, shall provide a guarantee. The guaranteed amount may not, together with a deposit under § 3-5, exceed the sum of six months' rent. It may not be agreed, with effect for the tenant's liability in recourse, that the guarantor shall have the right to pay out the guarantee without regard to the tenant's objections to the landlord's claim.
+@@ 43 § 3-7
+# Prohibition of other payments in the letting of dwellings
+It may not be agreed that the tenant of a dwelling shall pay sums of money other than or greater than those stated in §§ 3-1 and 3-4 to 3-6.
+A person who has paid an amount contrary to the first paragraph may always claim repayment or compensation of the amount from the landlord. The agreement is otherwise binding even if repayment or compensation is claimed.
+The claim under the second paragraph bears interest under § 3 of the Act of 17 December 1976 no. 100 on interest on overdue payments, etc. from the day on which the amount was paid, unless the payer must be regarded as jointly responsible to a substantial degree for the contravention.
+@@ 44 § 3-8
+# Deposit of disputed rent
+If the parties disagree on what rent is to be paid, notice of termination of the agreement may not be given and the agreement may not be terminated for breach on account of non-payment of rent if the tenant deposits the disputed part of the rent in accordance with the second paragraph. The same applies if the tenant wishes to set off claims arising from the tenancy agreement, and the landlord does not accept the set-off. The tenant shall give the landlord notice of the grounds for the deposit and give the landlord a time limit of fourteen days to assist in making the deposit. The time limit is calculated from when the notice was sent.
+A deposit under the first paragraph is made by paying the amount into an account in a financial institution that is entitled to offer such a service in Norway. The amount, including interest, shall be at the disposal only of the tenant and the landlord jointly. The financial institution shall nevertheless be able to pay out the amount in accordance with a final and enforceable judgment or another ruling that has the effect of a final and enforceable judgment.
+If the landlord's failure to assist is the only reason why a deposit under the second paragraph cannot be made, notice of termination of the agreement may not be given and the agreement may not be terminated for breach on account of non-payment of rent if the tenant pays the amount into the tenant's own account separate from the tenant's other funds. If the landlord at a later time is willing to assist in making a deposit under the second paragraph, the tenant has a duty within a reasonable time to transfer the amount to an account as mentioned in the second paragraph.
+@@ 45 § 4-1
+# The general rent protection
+A rent may not be agreed that is unreasonable in relation to that ordinarily obtained at the time of the agreement on a new letting of similar premises on similar contractual terms.
+@@ 46 § 4-2
+# Index adjustment
+Each of the parties may require the rent to be changed without notice of termination of the tenancy, with the following limitations:
+a. the change must not correspond to more than the change in the consumer price index in the period after the last setting of the rent,
+b. the change may be put into effect at the earliest one year after the last setting of the rent was put into effect, and
+c. the other party must be given written notice of at least one month before the change may be put into effect.
+@@ 47 § 4-3
+# Adjustment to the current rent level
+If the tenancy has lasted for at least two years and six months without any change in the rent other than that which may be required under § 4-2, both parties may, without notice of termination, demand that the rent be set at the current rent level at the time of implementation for the letting of similar premises on similar contractual terms. When the rent is set under the first sentence, a deduction shall be made for that part of the rental value which is due to the tenant's improvements and efforts.
+Adjustment of the rent under the first paragraph may be put into effect at the earliest six months after a written demand for it has been made, and at the earliest one year after an earlier change in the rent was put into effect.
+If the parties do not agree on what is the current rent level, each of them may require it to be determined under the provisions in § 12-2.
+@@ 48 § 4-4
+# Repayment of unlawful rent
+A person who has paid a higher rent than is lawful may claim repayment of the difference between what has been paid and the lawful consideration, unless the payer must be regarded as jointly responsible to a substantial degree for the contravention. The agreement is otherwise binding even if repayment is claimed.
+The claim under the first paragraph bears interest under § 3 of the Act of 17 December 1976 no. 100 on interest on overdue payments, etc. from the day on which the amount was paid.
+@@ 49 § 4-5
+# Exceptions from the rent protection
+The provision in § 4-2 does not apply to separate payment of a proportionate share of the expenses for the consumption of electricity, fuel, water or sewerage in the property, cf. § 3-4. This consideration may be adjusted so that the landlord has the necessary costs of the services covered.
+The provisions in §§ 4-2 and 4-3 do not apply to that part of the rent which has been agreed in a specific proportion to the turnover in or the result of the tenant's business.
+@@ 50 § 4-6
+# Regulations
+If circumstances make it necessary, the King may, for specific periods, specific areas or specific tenancies, lay down a rent freeze and maximum rates for rent. The King may also issue regulations on what shall be regarded as the current rent level.
+@@ 51 § 5-1
+# The tenant's use, etc.
+During the tenancy the landlord has a duty to place the premises at the tenant's disposal in accordance with the agreement.
+The tenant has a duty to treat the premises with due care and otherwise in accordance with the tenancy agreement.
+The tenant may not use the premises for a purpose other than that agreed. The tenant of non-residential premises may nevertheless carry on other related activity, provided that this is not to the substantial inconvenience of the landlord or the other users of the property.
+The tenant of non-residential premises for a shop or a place serving food or drink has a duty to keep the business open and in ordinary daily operation except when temporary closure is necessary.
+@@ 52 § 5-2
+# Peace and order
+Unless otherwise agreed, the landlord has a duty during the tenancy to maintain ordinary peace and order in the property.
+The tenant has a duty to follow ordinary rules of conduct and reasonable directions that the landlord has laid down to ensure good order in the building. Even if the landlord has laid down a prohibition on keeping animals in the property, the tenant may keep animals if there are good reasons for doing so and the keeping of animals is not to the inconvenience of the landlord or the other users of the property.
+@@ 53 § 5-3
+# Maintenance
+Unless otherwise agreed, the landlord has a duty during the tenancy to keep the let premises and the property otherwise in the condition to which the tenant is entitled under the rules in chapter 2 of the Act.
+Unless otherwise agreed, the tenant has a duty to maintain door locks, taps, water closets, electrical sockets and switches, hot water tanks, and fixtures and equipment in the premises that are not part of the real property. The tenant also has a duty to carry out necessary function checks, cleaning, battery replacement, testing and the like of smoke alarms and fire-extinguishing equipment. If items belonging to the landlord must be replaced, this is the responsibility of the landlord unless otherwise agreed.
+Repair of accidental damage is not regarded as maintenance under the second paragraph.
+@@ 54 § 5-4
+# Alterations to the premises and to the property otherwise
+The tenant must accept alterations to the premises if the work can be carried out without appreciable inconvenience to the tenant, and the alteration does not reduce the value of the premises to the tenant. Other alterations may be carried out only with the tenant's consent.
+The tenant may not without the landlord's consent make alterations to the premises or to the property otherwise.
+The tenant of a dwelling may, with the landlord's approval, carry out measures on the property that are necessary because of the reduced functional ability of the tenant or members of the household. The tenant of non-residential premises may, with the landlord's approval, put up ordinary signs, awnings and the like. Approval under the first and second sentences may not be refused without objective grounds.
+As regards the tenant's duty to restore the premises to their original condition, § 10-2 applies.
+@@ 55 § 5-5
+# Damage to the premises
+If the tenant discovers damage to the premises that must be repaired without delay, the tenant has a duty immediately to send notice of it to the landlord. The tenant has a duty to send notice within a reasonable time of other damage to the premises that is discovered.
+The tenant has a duty to do what may reasonably be required to avert financial loss to the landlord resulting from damage as mentioned in the first paragraph first sentence. If the tenant is not liable for the damage, the tenant may claim reimbursement of the tenant's justifiable expenses for the measure and reasonable remuneration for work carried out.
+@@ 56 § 5-6
+# The landlord's access to the premises
+The tenant has a duty, to the extent necessary, to give the landlord or the landlord's representative access to the premises for inspection.
+The tenant has a duty to give the landlord or others access to the premises to the extent needed to carry out obligatory maintenance, lawful alterations or other work that must be carried out to prevent damage to the premises or the property otherwise. If the work entails inconvenience for the tenant, the tenant may claim a reduction in the rent under § 2-11 second paragraph, provided that the inconvenience is not insignificant. The provision in the preceding sentence does not apply if the defect is due to circumstances on the part of the tenant.
+The tenant shall have notice within a reasonable time before inspection or maintenance work is carried out. Before work as mentioned in § 5-4 is begun, the tenant shall have notice of the length mentioned in § 9-6 first paragraph. The provisions in the first sentence do not apply if measures are necessary to prevent damage to the premises or the property otherwise, and it is not possible to notify the tenant.
+@@ 57 § 5-7
+# The tenant's claims on account of defects arising during the tenancy
+If the landlord does not fulfil the landlord's duties under §§ 5-1 to 5-6 and the defect is not due to circumstances on the part of the tenant, the tenant may require rectification under § 2-10, claim a reduction in the rent under § 2-11 second paragraph provided that the defect is not insignificant, terminate the tenancy agreement for breach under § 2-12, claim compensation under §§ 2-13 and 2-14, and withhold rent under § 2-15.
+Even if the defect is due to circumstances on the part of the tenant, the landlord has a duty to rectify the defect under § 2-10. If the tenant is liable for financial loss resulting from the damage, cf. § 5-8, the landlord may make it a condition for rectification that the tenant first compensates the loss.
+The provisions in the first paragraph apply correspondingly if a third party's right in the premises or provisions in legislation or a public decision made pursuant to statute prevent the agreed use.
+As regards the head tenant's liability to the subtenant on cessation of the head tenancy agreement, the provisions in § 7-7 apply.
+@@ 58 § 5-8
+# The tenant's liability in damages
+The landlord may claim compensation for loss resulting from the tenant's failure to fulfil the tenant's duties under §§ 5-1 to 5-6. Nevertheless, this does not apply in so far as the tenant proves that the breach is due to an impediment beyond the tenant's control which the tenant could not reasonably be expected to have taken into account at the time of the agreement or to have avoided or overcome the consequences of.
+If the breach is due to a third party whom the tenant has engaged to fulfil the tenancy agreement wholly or in part, the tenant is free of liability only if the third party would also be exempt under the rule in the first paragraph.
+The exemption from liability applies for as long as the impediment has effect. If the impediment ceases, liability may be invoked if the tenant then has a duty to perform but does not do so.
+The rules in the first paragraph do not cover such indirect loss as is mentioned in § 2-14 second paragraph, but loss resulting from damage to the premises with accessories is nevertheless regarded as direct loss.
+The landlord may in all cases claim compensation if the breach or the loss is due to fault or neglect on the part of the tenant. For the assessment of the compensation, the provisions in § 2-14 first, fourth, fifth and sixth paragraphs apply correspondingly.
+@@ 59 § 6-1
+# Joint representation
+In buildings where the landlord has let more than four dwellings, the tenants of the dwellings may, at a meeting and by an ordinary majority of the votes cast, elect a tenants' representative to represent them in relation to the landlord. The tenants' representative shall immediately send the landlord notice of the arrangement adopted and of who has been elected.
+The tenants' representative is elected for one year at a time. The office of tenants' representative ceases only when a new tenants' representative has been elected, even if the term of office has expired.
+When there are special grounds, the tenants' representative has the right to resign before the end of the term of office.
+It may be decided at a meeting, by an ordinary majority of the votes cast, to remove the tenants' representative. The arrangement of joint representation may be discontinued in the same way.
+@@ 60 § 6-2
+# The duties of the tenants' representative
+The tenants' representative shall safeguard the interests of the tenants of the dwellings in relation to the landlord, and may require to discuss with the landlord all questions of importance to the tenants of the dwellings in the building.
+The tenants' representative shall at least once a year call all the tenants of the dwellings, including subtenants, to a meeting in an appropriate manner.
+The tenants' representative is bound by decisions made at a meeting by an ordinary majority of the votes cast. In votes, each tenancy of a dwelling has one vote. Subtenants do not have the right to vote.
+@@ 61 § 6-3
+# Information to the tenants' representative, etc.
+The landlord has a duty to inform the tenants' representative of major maintenance work and other measures that affect the tenants of the dwellings to a substantial degree. Measures as mentioned in the first sentence may be put into effect at the earliest one month after the landlord has sent notification to the tenants' representative. The provision in the second sentence nevertheless does not apply if the measure cannot wait without exposing the property to substantial damage.
+The landlord shall immediately send notification to the tenants' representative if the property is transferred.
+@@ 62 § 7-1
+# Admission to the household
+The tenant has the right to admit to the tenant's household the tenant's spouse or cohabitant, the tenant's own relatives or those of the spouse or cohabitant in the direct ascending or descending line, and foster children. Admission of other persons to the household requires approval from the landlord. Approval may be refused only if the circumstances of the person concerned give objective grounds for it or the premises will clearly be overcrowded.
+@@ 63 § 7-2
+# The general rule on subletting
+The tenant is not permitted to sublet or in any other way leave the tenant's right of use to others without the consent of the landlord, unless otherwise provided by agreement or statutory provision.
+@@ 64 § 7-3
+# Subletting of part of a dwelling
+The tenant of a dwelling who is to live in the dwelling personally may sublet part of the dwelling with the approval of the landlord. Approval may be refused only if the circumstances of the subtenant give objective grounds for it or the premises will clearly be overcrowded.
+@@ 65 § 7-4
+# Subletting of a dwelling during temporary absence
+The tenant of a dwelling may, with the approval of the landlord, sublet for up to two years during temporary absence because of work, education, military service, illness or other weighty reasons. Approval may be refused only if the circumstances of the subtenant give objective grounds for it or the premises will clearly be overcrowded.
+@@ 66 § 7-5
+# Subletting under fixed-term tenancy agreements
+If the tenancy agreement has been entered into for a fixed term, the tenant may sublet for the rest of the tenancy period with the approval of the landlord. If approval is refused without the circumstances of the subtenant giving objective grounds for it or the premises clearly becoming overcrowded, the tenant may give notice of termination of the length mentioned in § 9-6.
+@@ 67 § 7-6
+# Approval by failure to respond
+If the landlord does not reply to a written application for approval under the provisions in §§ 7-1 to 7-5 within one month after the application was received, this shall be regarded as approval.
+@@ 68 § 7-7
+# The position of the subtenant on termination of the head tenancy agreement
+If the landlord gives notice of termination of the head tenancy agreement, the head tenant has a duty towards the subtenant to object under § 9-8. The head tenant nevertheless has no duty to object if the head tenant informs the subtenant of the notice of termination no later than 15 days before the time limit for objecting under the rules in § 9-8 expires.
+The subtenant has an independent right to object to the notice of termination under § 9-8, within the time limit that applies to the head tenant. If the landlord has approved the subtenant, the landlord shall at the same time send a copy of the notice of termination to the subtenant. The notice of termination shall state that the subtenant may object to it within one month after the head tenant has received it. If the subtenant has objected within the time limit, any legal action shall also be directed against the head tenant. If the rules in the second and third sentences have not been followed, the notice of termination is invalid.
+The subtenant may claim compensation from the head tenant for the financial loss that results from the cessation of the head tenancy agreement. Nevertheless, this does not apply in so far as the head tenant proves that the cessation or the loss is due to circumstances beyond the head tenant's control, which the head tenant could not reasonably be expected to have taken into account when the subletting agreement was entered into, or to avoid or overcome the consequences of. The provisions in §§ 2-13 second to fifth paragraphs and 2-14 apply correspondingly.
+@@ 69 § 8-1
+# The general rule on transfer
+The tenant is not permitted to transfer the tenant's rights or duties under the tenancy agreement to others without the consent of the landlord, unless otherwise provided by agreement or statutory provision.
+@@ 70 § 8-2
+# Death of the tenant
+If the tenant of a dwelling dies, the following persons have the right to enter into the tenancy agreement:
+a. a spouse who lives in the dwelling,
+b. the tenant's relatives in the direct descending line who shared a household with the tenant during the last six months before the death, and
+c. others who at the time of the death shared a household with the tenant, provided that they satisfy the conditions in § 1 of the Act of 4 July 1991 no. 45 on the right to the joint dwelling and household goods when a shared household ceases.
+A surviving spouse has a preferential right to enter into the agreement. The other entitled persons have an equal right among themselves to enter into it.
+If the landlord gives notice of termination of the tenancy agreement after the death, those who wish to exercise their right under the first paragraph must send written notice of this to the landlord within one month calculated from the day on which they received written notification of the termination, with information on the time limit for asserting the right and on the requirement that notice of entry into the agreement shall be in writing. If the entitled person sends such notice, it is regarded as an objection to the notice of termination under the provisions in § 9-8. The landlord has no duty to send notification to members of the household as mentioned in the first paragraph letter c unless the landlord has approved them under the rules in § 7-1.
+If the estate of the deceased gives notice of termination of the tenancy agreement, those who wish to exercise their right under the first paragraph must send notice of this to the landlord within one month calculated from the day on which the landlord received the estate's notice of termination.
+@@ 71 § 8-3
+# Breakdown of cohabitation, separation, divorce and cessation of a shared household
+If the tenant leaves the spouses' joint dwelling, the other spouse has the right to enter into the tenancy agreement.
+The arrangement of the right to use the spouses' joint dwelling that is determined or agreed on separation or divorce is binding on the landlord.
+A member of the household has the right to enter into the tenancy agreement if the conditions in § 3 first paragraph no. 1, cf. § 1, of the Act of 4 July 1991 no. 45 on the right to the joint dwelling and household goods when a shared household ceases, are satisfied. The spouses' relatives in the direct descending line have the same right to enter into the tenancy agreement as a member of the household, if both spouses leave the joint dwelling.
+@@ 72 § 8-4
+# Transfer of the tenancy right to non-residential premises
+The tenant of non-residential premises may, with the landlord's approval, transfer the tenancy right in connection with a transfer of the business carried on in the premises.
+If a deceased tenant was a partner in a general partnership, the remaining partners in the partnership have, with the landlord's approval, the right to enter into the tenancy right to the premises where the business of the partnership is carried on.
+Approval under the first and second paragraphs may be refused only if the circumstances of the new tenant give objective grounds for it. If the landlord does not reply to an application for approval under the first and second paragraphs within one month after the application was received, this shall be regarded as approval of the transfer.
+@@ 73 § 8-5
+# Implementation of a change of tenant
+If the change of tenant requires approval from the landlord, the tenancy right is transferred in relation to the landlord from the time when notice of approval reaches the tenant, unless a later time is stated in the application. If the change of tenant has been approved by the landlord's failure to respond, the tenancy right is transferred in relation to the landlord on expiry of the time limit for reply under § 8-4 third paragraph second sentence, unless a later time is stated in the application. If the change of tenant may be implemented without the landlord's approval, the right of use is transferred in relation to the landlord from the time when notice of the change of tenant reached the landlord, unless a later time is stated in the notice.
+For claims falling due after the time stated in the first paragraph, only the new tenant is liable. If the transfer requires approval from the landlord, the landlord may make it a condition for approval that the new tenant assumes personal liability for claims that have fallen due in the last six months, calculated from the time stated in the first paragraph. The amount of the claim shall be stated.
+The fact that the former tenant has breached duties under statute or agreement does not give the landlord the right to exercise remedies for breach against the new tenant. After an application for approval of a transfer has reached the landlord, termination on the ground that the tenancy agreement was breached before this time may take place only if approval of the transfer may be refused.
+@@ 74 § 8-6
+# Change of ownership
+On a change of ownership, the landlord may transfer to the acquirer rights and obligations under the tenancy agreement.
+If the circumstances of the acquirer give objective grounds for it, the tenant may require that the transferor be liable together with the acquirer for the proper fulfilment of the obligations under the agreement, unless satisfactory security is provided. The tenant's demand that the transferor be liable for the fulfilment must be made to the transferor within six months after the tenant became or ought to have become aware of the change of ownership.
+@@ 75 § 9-1
+# Fixed-term and open-ended tenancy agreements
+A tenancy agreement may be entered into for a fixed term or for an indefinite period. If the time of termination is not laid down in the tenancy agreement, it is open-ended.
+@@ 76 § 9-2
+# Fixed-term tenancy agreements
+A tenancy agreement entered into for a fixed term ends without notice of termination on expiry of the agreed tenancy period. When letting a dwelling, the landlord must state in writing that notice of termination of the tenancy agreement cannot be given during the agreed tenancy period.
+Notice of termination of a fixed-term tenancy agreement may be given during the tenancy period in accordance with the provisions in §§ 9-4 to 9-8, if this has been agreed, or if the landlord has neglected the duty to provide information under the first paragraph second sentence.
+If the tenancy continues for more than three months after expiry of the agreed tenancy period without the landlord having called on the tenant in writing to move out, the tenancy agreement has become open-ended.
+@@ 77 § 9-3
+# The right to enter into a fixed-term tenancy agreement for a dwelling
+It is not permitted to enter into a fixed-term tenancy agreement for a dwelling for a period shorter than three years. The minimum period may nevertheless be set at one year if the agreement concerns a loft or basement dwelling in a detached house or a dwelling in a two-dwelling house, and the landlord lives in the same building. The provisions in the first and second sentences do not apply if:
+a. the premises are to be used as a dwelling by the landlord personally or someone belonging to the household, or
+b. the landlord has other objective grounds for the limitation in time.
+The landlord may invoke the exceptions in the first paragraph letters a and b only if the tenant, no later than when the agreement was entered into, was informed in writing of the ground for the limitation in time, and the premises on expiry of the agreed tenancy period are to be used in accordance with the stated ground. If the time when the premises are to be used in accordance with the stated ground is postponed, the tenancy agreement may be extended until that time if the postponement is due to an unforeseen circumstance that has occurred after the agreement was entered into.
+If a fixed-term tenancy agreement for a dwelling has been entered into contrary to the provisions in this section, the agreement shall be regarded as open-ended.
+@@ 78 § 9-3a
+# Temporary exception for the letting of a holiday home as a dwelling
+For a building for which an exception has been granted for a time-limited change of use from holiday home to dwelling under §§ 20-9 and 20-10 of the Planning and Building Act, a fixed-term tenancy agreement may be entered into with a minimum period of down to one year.
+@@ 79 § 9-4
+# The tenant's notice of termination of an open-ended tenancy agreement
+Unless otherwise agreed, notice of termination of an open-ended tenancy agreement may be given by the tenant.
+@@ 80 § 9-5
+# The landlord's notice of termination of an open-ended tenancy agreement
+Unless otherwise agreed or otherwise provided by this Act, notice of termination of an open-ended tenancy agreement may be given by the landlord.
+Notice of termination of an open-ended tenancy agreement for a dwelling may be given by the landlord only if:
+a. the premises are to be used as a dwelling by the landlord personally or someone belonging to the household,
+b. demolition or conversion of the property means that the premises must be vacated,
+c. the tenant has breached the tenancy agreement, or
+d. there are other objective grounds for giving notice of termination of the tenancy agreement.
+Notice of termination of an open-ended tenancy agreement for a single room for habitation where the tenant under the tenancy agreement has access to another person's dwelling may be given by the landlord notwithstanding the provisions in the second paragraph.
+@@ 81 § 9-6
+# Period of notice
+The period of notice shall be three months, ending on expiry of a calendar month.
+For a tenancy agreement for a single room for habitation where the tenant under the agreement has access to another person's dwelling, the period of notice shall be one month. The same applies to the separate renting of a garage or storage room.
+For a tenancy agreement for non-residential premises where the rent is agreed per day, the period of notice shall be one day.
+The provisions in this section may be departed from by agreement.
+@@ 82 § 9-7
+# Formal requirements for the landlord's notice of termination
+Notice of termination from the landlord shall be in writing.
+Grounds shall be given for the notice of termination. The notice of termination shall also state that the tenant may object in writing to the landlord within one month after the notice of termination was received. The notice of termination shall moreover state that if the tenant does not object within the time limit, the tenant loses the right to assert that the notice of termination is contrary to the Act, cf. § 9-8 first paragraph second sentence, and that the landlord may in that case petition for eviction under § 13-2 third paragraph letter c of the Enforcement Act.
+A notice of termination that does not satisfy the requirements in the first and second paragraphs is invalid. If the tenant has moved out in accordance with the notice of termination, it is regarded as accepted.
+The provisions in the second and third paragraphs do not apply to notice of termination of an open-ended tenancy agreement for a single room for habitation where the tenant under the tenancy agreement has access to another person's dwelling. The same applies to the renting of non-residential premises where the rent is agreed per day and to the separate renting of a garage or storage room.
+@@ 83 § 9-8
+# Setting aside of notice of termination
+The tenant may, within one month after the notice of termination was received, object to it in writing to the landlord. If the tenant has not objected to the notice of termination in accordance with the first sentence, the tenant may not assert that the notice of termination is contrary to this Act. If the tenant has objected in accordance with the first sentence, the notice of termination lapses unless the landlord has brought legal action against the tenant within three months after the tenant's time limit expired.
+The court shall examine whether the notice of termination is lawful, and whether it should be set aside. The notice of termination shall be set aside if the court, on the basis of an assessment of the circumstances of both parties, finds that it would have an unreasonable effect. The court may nevertheless not set the notice of termination aside if it concludes that the notice of termination is due to a material breach on the part of the tenant, cf. § 9-9 first paragraph second sentence.
+The provisions in the first and second paragraphs do not apply to notice of termination of an open-ended tenancy agreement for a single room for habitation where the tenant under the tenancy agreement has access to another person's dwelling. The same applies to the renting of non-residential premises where the rent is agreed per day, and the separate renting of a garage or storage room.
+@@ 84 § 9-9
+# The landlord's right to terminate for breach
+The landlord may terminate the tenancy agreement on account of a material breach on the part of the tenant. There is a material breach if:
+a. the tenant materially breaches the duty to pay rent or satisfy other claims arising from the tenancy agreement,
+b. the tenant, despite a written warning from the landlord, neglects the duty of maintenance to a substantial degree or continues to behave in a manner that causes serious damage or nuisance to the landlord, the property or other users,
+c. the tenant, without having the right to do so, wholly or partly leaves the use of the premises to others and, despite a written warning from the landlord, does not bring the situation to an end,
+d. the tenant, without having the right to do so, uses the premises in another manner or for purposes other than those agreed and, despite a written warning from the landlord, does not bring the situation to an end, or
+e. the tenant otherwise breaches the tenant's duties in a manner that makes it necessary to bring the tenancy agreement to an end.
+A declaration that the landlord is terminating the tenancy agreement for breach shall be in writing. It may order the tenant to move out immediately and hand back the premises. The declaration shall state the ground for terminating the tenancy agreement.
+If the tenancy agreement is terminated for breach, the tenant is liable for outlays, lost rent and the like under the provisions in § 5-8.

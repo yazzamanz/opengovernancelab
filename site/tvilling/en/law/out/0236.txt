@@ -25,7 +25,7 @@ The Ministry may by regulations decide that penalties for negligent contraventio
 @@ 5 § 44a
 # Charge for smoking in private vehicles with children present
 A charge for breach of the smoking prohibition in § 28 second paragraph letter c may be imposed by the police. A charge may be imposed on both the driver of the vehicle and the person smoking, if the person concerned has reached the age of 18.
-If a charge imposed is not paid within three weeks after its imposition, the charge shall be increased by 50 per cent. This applies even if an appeal has been made against the charge. A charge imposed pursuant to this provision constitutes grounds for enforcement by attachment.
+If a charge imposed is not paid within three weeks after its imposition, the charge shall be increased by 50 per cent. This applies even if an appeal has been made against the charge. A charge imposed pursuant to this provision constitutes basis for enforcement by execution lien.
 The imposition of a charge may be brought before the district court by way of complaint within three weeks. If a complaint is submitted after the expiry of the time limit, it shall be dismissed unless the court finds that the person on whom the charge was imposed cannot be blamed for exceeding the time limit and the complaint was submitted as soon as possible. The court may set aside a charge imposed if it finds that the conditions for imposing it were not met. The decision shall be made by order and may be appealed. The imposition of a charge may not be reviewed during enforced recovery of the charge.
 The King may by regulations set the amount of the charge and more detailed rules on imposition and recovery, the time limit for payment and the handling of complaints.
 @@ 6 § 45
@@ -34,7 +34,7 @@ The Ministry may issue transitional provisions and other regulations for the imp
 @@ 7 heading
 Chapter 1. General rules.
 @@ 8 heading
-Chapter 10. Penalties, penalty notices and enforcement.
+Chapter 10. Penalties, optional penalty writs and enforcement.
 @@ 9 heading
 Chapter 11. Transitional provisions, commencement, repeal and amendment of other Acts.
 @@ 10 heading
@@ -89,7 +89,7 @@ The Ministry may by regulations decide that machines, apparatus, containers or o
 Products subject to a requirement of approval under §§ 3 or 4 which have been produced and checked in accordance with rules which Norway is obliged to follow by international agreement are regarded as approved under the Act.
 @@ 23 § 5
 # Examination of explosive goods, obtaining of samples, etc.
-The Directorate for Fire and Explosion Prevention may require that any person who owns, manufactures, imports or markets explosive goods or devices or the like as mentioned in § 3 and § 4 present a representative sample of the goods or device or initiate examinations which are found necessary to assess the properties or effects of the goods or device. The same applies to goods other than those mentioned in § 2 first paragraph when this is necessary to decide whether they shall be brought within the Act. The Directorate for Fire and Explosion Prevention may itself initiate such examinations or carry out necessary sampling and checks. The costs shall be borne by the person to whom the requirement of examinations, sampling and checks is directed. The Ministry may nevertheless decide that the costs shall be divided among several owners, manufacturers, importers or marketers or that they shall be wholly or partly covered by public funds. Claims for reimbursement of the costs constitute grounds for enforcement by attachment.
+The Directorate for Fire and Explosion Prevention may require that any person who owns, manufactures, imports or markets explosive goods or devices or the like as mentioned in § 3 and § 4 present a representative sample of the goods or device or initiate examinations which are found necessary to assess the properties or effects of the goods or device. The same applies to goods other than those mentioned in § 2 first paragraph when this is necessary to decide whether they shall be brought within the Act. The Directorate for Fire and Explosion Prevention may itself initiate such examinations or carry out necessary sampling and checks. The costs shall be borne by the person to whom the requirement of examinations, sampling and checks is directed. The Ministry may nevertheless decide that the costs shall be divided among several owners, manufacturers, importers or marketers or that they shall be wholly or partly covered by public funds. Claims for reimbursement of the costs constitute basis for enforcement by execution lien.
 @@ 24 § 6
 # Special conditions or prohibitions.
 When a permit or approval is given under this Act or regulations pursuant to the Act, special conditions may, with the limitations that follow from § 4a, be laid down in the permit or approval to prevent danger of fire or explosion or of the goods going astray or falling into the wrong hands.
@@ -106,7 +106,7 @@ c. if there arises reason to fear that explosive goods may be misused by the hol
 d. when the conditions at the place that are of significance for safety have changed on any material point after the permit was given,
 e. when the safety requirements that were set when the permit was given are on any material point no longer considered to correspond to the requirements that ought to be set.
 An approval may be revoked on the same conditions as mentioned in the fourth paragraph. Type approval under §§ 3 and 4 may moreover be revoked if the type-approved product is not made in accordance with the approval.
-When an approval is revoked, the Directorate for Fire and Explosion Prevention may require that the person who manufactures or markets the goods or device recall these from the user or distributor. The Directorate for Fire and Explosion Prevention may itself initiate such measures and require the costs to be covered by the person who could have been ordered to take such measures. Claims for reimbursement of the costs constitute grounds for enforcement by attachment.
+When an approval is revoked, the Directorate for Fire and Explosion Prevention may require that the person who manufactures or markets the goods or device recall these from the user or distributor. The Directorate for Fire and Explosion Prevention may itself initiate such measures and require the costs to be covered by the person who could have been ordered to take such measures. Claims for reimbursement of the costs constitute basis for enforcement by execution lien.
 If the holder of a permit has died or gone bankrupt, the estate of the deceased or the bankruptcy estate may carry on the activity for up to one year from the death or the opening of the bankruptcy, if no shorter duration has been specifically laid down. The estate shall send the supervisory authority concerned notification that it will continue the activity within one month from the death or the opening of the bankruptcy and is obliged to follow the rules that apply to the activity.
 @@ 26 § 8
 # Notification that an activity may begin.

@@ -291,7 +291,7 @@ The registrar may suspend the processing of a notification if legal proceedings 
 # Coercive fine
 (1) If an entity does not comply with an order as mentioned in § 5-5 first or second paragraph or § 8-1 third paragraph second sentence, the registrar may impose on the entity and those with a duty to notify under § 5-3 a continuous coercive fine until the notification has been submitted.
 (2) If an entity's documents, etc. do not contain information as mentioned in § 7-2, the registrar may impose on the entity and those with a duty to notify under § 5-3 a continuous coercive fine until the documents, etc. are in accordance with § 7-2.
-(3) A decision on a coercive fine constitutes grounds for enforcement by execution against assets.
+(3) A decision on a coercive fine constitutes basis for enforcement by execution lien against assets.
 (4) The Ministry may issue regulations with further rules on coercive fines, including on the determination and calculation of coercive fines and on the remission of fines imposed.
 @@ 60 § 12-1
 # The State's liability for errors

@@ -275,7 +275,7 @@ a. the right to apply for free legal advice,
 b. the administrative agencies' duty to provide guidance under § 11 and regulations issued pursuant to it, and
 c. the right to be awarded case costs under § 36.
 @@ 52 § 27a
-Unless otherwise provided, the King may issue regulations on payment for the processing of applications for licences, permits, authorisations and the like that are granted by administrative agencies. A certificate or attestation of an earlier decision is given without payment. A claim for payment under this provision is a basis for enforcement by execution.
+Unless otherwise provided, the King may issue regulations on payment for the processing of applications for licences, permits, authorisations and the like that are granted by administrative agencies. A certificate or attestation of an earlier decision is given without payment. A claim for payment under this provision is a basis for enforcement by execution lien.
 @@ 53 § 27b
 # (conditions for bringing a case before the courts concerning the decision).
 The administrative agency that has made the decision may decide that legal action concerning the validity of the administrative decision or a claim for compensation as a consequence of the decision shall not be capable of being brought unless the party concerned has used his right to appeal against the decision, and the appeal has been determined by the highest appeals body available. It shall nevertheless in all cases be possible to bring legal action when 6 months have passed since an appeal was first made, and it is not due to neglect on the part of the appellant that the determination of the appeals body is not available.

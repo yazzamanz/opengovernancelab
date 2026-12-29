@@ -184,7 +184,7 @@ The public health and care service is regarded as comprising the activities of t
 # Duty of a person providing health care outside the public health and care service to give notice and pay contributions to the Norwegian System of Patient Injury Compensation
 Any person who outside the public health and care service provides health care as mentioned in § 1 shall give notice and pay contributions to the Norwegian System of Patient Injury Compensation to cover compensation for patient injuries caused outside the public health and care service, as well as contributions to its operation.
 Further provisions on the duty to give notice and pay contributions, on registration of the notices and on the contribution scheme are laid down by the King in regulations, and these may include exemption from the duty under the first paragraph.
-The Norwegian System of Patient Injury Compensation may make decisions on the duty to pay contributions. A decision on the duty to pay contributions is a basis for enforcement by attachment. The claim is collected by the Collection Authority.
+The Norwegian System of Patient Injury Compensation may make decisions on the duty to pay contributions. A decision on the duty to pay contributions is a basis for enforcement by execution lien. The claim is collected by the Collection Authority.
 Any person who fails to fulfil the duty to give notice or the duty to pay contributions to the Norwegian System of Patient Injury Compensation is punished by fines or imprisonment for up to 3 months. The same applies to any person who gives incorrect information in the notice so that too low a contribution is paid. Complicity is not punished.
 @@ 39 § 8a
 # Regulations on insurance of liability for patient injury

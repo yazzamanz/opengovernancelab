@@ -37,7 +37,7 @@ The prohibition in the first paragraph does not apply to ships in the Norwegian 
 @@ 9 § 5
 # Fees.
 For registration or annotation in the Norwegian International Ship Register, a fee is payable as laid down by the King. The same applies to certificates of encumbrances relating to the Norwegian International Ship Register.
-Claims for registration fees and fees for transcripts, etc. connected with ships registered in the Norwegian International Ship Register constitute grounds for enforcement by attachment.
+Claims for registration fees and fees for transcripts, etc. connected with ships registered in the Norwegian International Ship Register constitute basis for enforcement by execution lien.
 @@ 10 § 6
 # Pay and working conditions.
 Working and pay conditions and other employment matters on ships in this register are laid down in a collective agreement that expressly states that it applies to such service. A collective agreement without such a statement does not apply to service on ships in this register.

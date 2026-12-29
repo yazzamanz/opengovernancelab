@@ -54,7 +54,7 @@ In the assessment of the compensation, the Compensatory Damages Act §§ 4-1, 5-
 @@ 9 § 68
 # Against whom a claim for compensation may be made
 A claim for compensation may be made against the person who is liable for the damage under § 67 first paragraph. If the party liable is the siida or the reindeer grazing district, the claim may be made against the board or contact person of the siida, or the district board represented by the chair of the board, respectively.
-If the siida or the reindeer grazing district is liable to pay compensation, the annual meeting shall apportion the compensation among the reindeer owners of the siida or the district according to the number of reindeer of each reindeer owner. Reindeer owners who prove that their reindeer did not contribute to the damage may not be ordered to cover any part of the compensation. The apportioned amount of compensation is a basis for enforcement by attachment.
+If the siida or the reindeer grazing district is liable to pay compensation, the annual meeting shall apportion the compensation among the reindeer owners of the siida or the district according to the number of reindeer of each reindeer owner. Reindeer owners who prove that their reindeer did not contribute to the damage may not be ordered to cover any part of the compensation. The apportioned amount of compensation is a basis for enforcement by execution lien.
 If it is proved that it is reindeer from another siida or another district that caused or contributed to the damage, recourse may be claimed against these in accordance with the rules in this section.
 @@ 10 § 70
 # Damage caused by reindeer
@@ -89,11 +89,11 @@ If activity is carried on in contravention of provisions laid down in or pursuan
 # Coercive fine
 In orders under § 75, the Reindeer Husbandry Board or the county governor may set a continuous coercive fine for each day, week or month that passes after the expiry of the time limit set for compliance with the order, until the order has been complied with. The King may issue further rules on the use and size of coercive fines.
 The Reindeer Husbandry Board and the county governor may wholly or partly waive a coercive fine that has accrued when strong reasons so indicate.
-An order imposing a fine is a basis for enforcement by attachment.
+An order imposing a fine is a basis for enforcement by execution lien.
 @@ 18 § 77
 # Charge for breach of rules of use
 The Reindeer Husbandry Board or the county governor may, according to further provisions laid down by the King, impose a charge on the leader of the siida share for breach of rules of use laid down pursuant to § 57. Such a charge shall accrue to the fund concerned, cf. § 47.
-A decision on a charge is a basis for enforcement by attachment.
+A decision on a charge is a basis for enforcement by execution lien.
 @@ 19 § 78
 # Penalty writ
 The Reindeer Husbandry Board or the county governor may issue a penalty writ against a person who fails within a set time limit to comply with an order under § 75. If more than 6 months have passed since the order was given, the person against whom the writ is directed shall be given the opportunity to make a statement before the writ is issued. The writ shall give information on the provisions in the second paragraph and shall as far as possible be served on the person against whom it is directed.
@@ -108,7 +108,7 @@ The Reindeer Husbandry Board or the county governor may, if an order under § 75
 4. demolition of unlawfully erected huts, fences or installations.
 The Reindeer Husbandry Board may delegate its authority to make decisions on coercive measures under the first paragraph nos. 1 and 2 to the Norwegian Agriculture Agency.
 Decisions under the first paragraph are a basis for enforcement under the Enforcement Act chapter 13. The decisions are enforced under the Enforcement Act § 13-14. The Reindeer Husbandry Board and the county governor may petition for enforcement. Decisions under the first paragraph no. 1 may be implemented without it being necessary to bring the case before the enforcement authorities.
-Expenses for measures under this section shall be borne by the reindeer owner and are a basis for enforcement by attachment.
+Expenses for measures under this section shall be borne by the reindeer owner and are a basis for enforcement by execution lien.
 @@ 21 § 80
 # Criminal liability
 Contravention of this Act or of regulations, orders, prohibitions or other provisions issued or upheld pursuant to the Act is punishable by fines, provided that the matter is not covered by any stricter penal provision. Negligent contravention is also punishable.
@@ -122,7 +122,7 @@ The Ministry may lay down further regulations for the implementation of this Act
 @@ 24 § 82a
 # Regulations on grants
 In accordance with guidelines laid down by the Storting, the Ministry may lay down regulations on the distribution of, conditions for payment of and repayment of grants under the Reindeer Husbandry Agreement or similar grants, including the correction of wrongly paid grants, the reduction and withholding of grants, and interest on claims for repayment.
-If a grant has been given pursuant to regulations under the first paragraph, and a final decision has been made on repayment of the grant, the decision is a basis for enforcement by attachment.
+If a grant has been given pursuant to regulations under the first paragraph, and a final decision has been made on repayment of the grant, the decision is a basis for enforcement by execution lien.
 @@ 25 § 83
 # Commencement
 The Act enters into force from the time the King decides. From the same time, the Act of 9 June 1978 no. 49 on reindeer husbandry is repealed.

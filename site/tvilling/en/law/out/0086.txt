@@ -277,7 +277,7 @@ The Ministry may issue regulations on requirements for warning labelling and oth
 The Ministry may issue regulations on charges and fees to cover the expenses associated with carrying out the tasks of the supervisory authorities under this Act.
 The municipal council itself may lay down local regulations on fees for carrying out chimney sweeping and supervision of heating installations.
 As regards the duty to pay interest on late payment of a charge or fee imposed pursuant to regulations under the first and second paragraphs, the Act of 6 June 1975 no. 29 on property tax to the municipalities § 26 applies correspondingly.
-A claim for a charge or fee under this section is a basis for enforcement by execution against property.
+A claim for a charge or fee under this section is a basis for enforcement by execution lien against property.
 @@ 51 § 29
 # Compensation for participation in the rescue and firefighting work of the fire service
 The municipality shall pay
@@ -320,7 +320,7 @@ The owner, user, employer or a representative of these has the right to be, and 
 # The supervisory authority's right to obtain samples
 The supervisory authority may require that the person who owns, manufactures, imports or markets a product shall present a representative sample of the product or initiate the examinations found necessary to assess the product's properties, effects or suitability. The same applies when it is necessary in order to decide whether a product falls within the Act. The supervisory authority may itself initiate such examinations or undertake necessary sampling and inspection of the product.
 The first paragraph applies correspondingly in relation to the sender, recipient or carrier of dangerous goods.
-The costs are borne by the person at whom the requirement for examinations, sampling and inspection is directed. The Ministry may nevertheless decide that the costs shall be divided among several owners, manufacturers, importers or marketers, or that they shall be wholly or partly covered by the public authorities. A claim for reimbursement of the costs is a basis for enforcement by execution against property.
+The costs are borne by the person at whom the requirement for examinations, sampling and inspection is directed. The Ministry may nevertheless decide that the costs shall be divided among several owners, manufacturers, importers or marketers, or that they shall be wholly or partly covered by the public authorities. A claim for reimbursement of the costs is a basis for enforcement by execution lien against property.
 @@ 59 § 36
 # The supervisory authority's duty to submit a report after supervision
 The supervisory authority shall give a written report to the person responsible for the object of supervision on the result of the inspection unless weighty considerations indicate otherwise. After supervision in an enterprise where there is a requirement for a safety representative, the senior safety representative shall have a copy of the report.

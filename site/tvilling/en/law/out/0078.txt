@@ -72,7 +72,7 @@ The supervisory authority may make individual decisions that are necessary for t
 # Duty to provide information.
 Every person has a duty, when so ordered by the King, to provide the information that is necessary for the performance of tasks under the Act. Public authorities have a duty to provide information notwithstanding any duty of confidentiality. The King may determine the form in which the information shall be provided.
 The King may require that any person who produces, imports or markets a product submit a representative sample of the product free of charge, or carry out or pay for investigations that are found necessary to assess the properties and effects of a product.
-The King may determine that the costs of submitting a representative sample or of investigations as mentioned in the second paragraph shall be divided among several producers, importers or marketers, or that they shall be wholly or partly covered by the public authorities. The costs and reimbursement of the costs constitute grounds for enforcement by attachment.
+The King may determine that the costs of submitting a representative sample or of investigations as mentioned in the second paragraph shall be divided among several producers, importers or marketers, or that they shall be wholly or partly covered by the public authorities. The costs and reimbursement of the costs constitute basis for enforcement by execution lien.
 @@ 11 § 5a
 # Retention of documents for tracing consumer products
 Any person who distributes consumer products shall have available the information necessary to be able to specify and trace the origin of the products. The information shall be kept available for inspection for 5 years from the end of the year in which it is received.
@@ -110,7 +110,7 @@ The King may issue regulations on internal control and internal control systems 
 @@ 17 § 8a
 # Fees.
 The King may issue regulations on fees for the processing of applications for permits and the like under this Act or regulations laid down pursuant to the Act, and for control measures carried out to ensure that the Act or decisions made pursuant to the Act are complied with. The fees shall be set so that in total they do not exceed the costs of the product control authorities for the case processing or the control scheme.
-The fee constitutes grounds for enforcement by attachment.
+The fee constitutes basis for enforcement by execution lien.
 @@ 18 § 9
 # Right to information on products held by a public body
 Every person has the right to obtain information from a public body on products that have or may have an effect as mentioned in § 1, provided that the information is held by the body concerned and no exemption has been made from the right to information under this Act. Public body means a body as defined in the Environmental Information Act § 5 first paragraph.
@@ -165,7 +165,7 @@ The King may issue regulations on the determination of the amount of administrat
 The right to impose an administrative fine becomes time-barred 2 years after the contravention has ceased. The time limit is interrupted by the giving of advance notice of, or the making of a decision on, an administrative fine.
 @@ 23 § 13
 # Coercive fine.
-In the event of contravention of conditions, orders or prohibitions issued under the authority of this Act, the King may impose a coercive fine. An order to pay a coercive fine constitutes grounds for enforcement by attachment.
+In the event of contravention of conditions, orders or prohibitions issued under the authority of this Act, the King may impose a coercive fine. An order to pay a coercive fine constitutes basis for enforcement by execution lien.
 @@ 24 § 14
 # Territorial scope of the Act.
 This Act applies in the realm, including Svalbard and Jan Mayen, on board Norwegian ships or aircraft in areas that are not subject to the sovereignty of any state, and on installations and facilities on the Norwegian continental shelf. The King may by individual decision or regulations make exemptions from the first sentence and issue supplementary provisions on the reach of the Act.

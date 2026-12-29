@@ -264,7 +264,7 @@ The Lawyers Supervisory Authority shall upon application issue confirmations tha
 @@ 58 § 45
 # Supervisory activities
 (1) The Lawyers Supervisory Authority shall supervise that lawyers, associate lawyers, persons with a foreign licence to practise as a lawyer who engage in legal practice on a permanent basis in Norway, law firms and organisations or entities with organisation lawyers act in accordance with rules laid down in or pursuant to statute. Supervision may also be carried out of activity that branches of foreign law firms carry on in Norway.
-(2) The Lawyers Supervisory Authority may carry out visits to the premises and inspections of the accounts of lawyers and require production of the lawyer's accounts with vouchers, contracts, correspondence and other documents of significance for the inspection. The right of access to premises and documents applies as far as is necessary for the Authority to be able to perform its tasks laid down in or pursuant to statute. The Lawyers Supervisory Authority may require the lawyer or the law firm to cover the costs of the inspection of the accounts if the supervision reveals breaches of rules laid down in or pursuant to statute. A claim for reimbursement constitutes a basis for enforcement by attachment.
+(2) The Lawyers Supervisory Authority may carry out visits to the premises and inspections of the accounts of lawyers and require production of the lawyer's accounts with vouchers, contracts, correspondence and other documents of significance for the inspection. The right of access to premises and documents applies as far as is necessary for the Authority to be able to perform its tasks laid down in or pursuant to statute. The Lawyers Supervisory Authority may require the lawyer or the law firm to cover the costs of the inspection of the accounts if the supervision reveals breaches of rules laid down in or pursuant to statute. A claim for reimbursement constitutes a basis for enforcement by execution lien.
 (3) The Ministry may issue regulations on the content and conduct of the supervision, including on the tasks and competence of auditors.
 (4) The Lawyers Supervisory Authority may issue orders for the rectification of circumstances in contravention of rules laid down in or pursuant to statute.
 @@ 59 § 46
@@ -275,7 +275,7 @@ b. The licence to practise as a lawyer has been revoked pursuant to § 15 first 
 c. The licence to practise as a lawyer is suspended pursuant to § 16 first paragraph.
 d. The legal practice is for other reasons not attended to in a proper manner.
 This does not apply to legal practice carried on by in-house lawyers pursuant to § 24.
-(2) The costs of the administration or the winding-up are covered by the Lawyers Supervisory Authority. The Lawyers Supervisory Authority may claim reimbursement from the lawyer or the estate of which the practice forms part. A claim for reimbursement constitutes a basis for enforcement by attachment.
+(2) The costs of the administration or the winding-up are covered by the Lawyers Supervisory Authority. The Lawyers Supervisory Authority may claim reimbursement from the lawyer or the estate of which the practice forms part. A claim for reimbursement constitutes a basis for enforcement by execution lien.
 (3) The Ministry may issue regulations on the administrator scheme, including on the administrator's tasks, provision of security, duty to report, remuneration and reimbursement.
 @@ 60 § 47
 # On the administrator
@@ -333,7 +333,7 @@ The Ministry may issue regulations on the cooperation of the Lawyers Supervisory
 (1) If the Lawyers Board finds it probable that a lawyer, an associate lawyer, a law firm or an organisation or entity with organisation lawyers against whom or which a complaint has been brought has contravened rules laid down in or pursuant to this Act, the Board may issue disciplinary criticism.
 (2) If the Lawyers Board finds that a lawyer has charged too high a fee, it shall determine what is a reasonable and necessary fee. The Board shall order a lawyer who has received too high a fee to repay the excess.
 (3) If a complaint pursuant to the first or second paragraph succeeds, the Board may order the lawyer to compensate the complainant's necessary costs of the case before the Board.
-(4) The second and third paragraphs also apply to law firms and organisations or entities with organisation lawyers. This applies even if a lawyer cannot be held responsible for the contravention. Orders pursuant to the second and third paragraphs constitute a basis for enforcement by attachment.
+(4) The second and third paragraphs also apply to law firms and organisations or entities with organisation lawyers. This applies even if a lawyer cannot be held responsible for the contravention. Orders pursuant to the second and third paragraphs constitute a basis for enforcement by execution lien.
 (5) The parties shall provide the information necessary for the Lawyers Board's consideration of the case. The Public Administration Act § 17 first paragraph first sentence does not apply.
 (6) The Ministry may issue regulations on the consideration of disciplinary cases and on the transmission of disciplinary decisions to the Lawyers Supervisory Authority.
 @@ 71 § 58
@@ -345,7 +345,7 @@ The Ministry may issue regulations on fees for disciplinary complaints and appea
 @@ 73 § 60
 # Financing
 (1) All lawyers have a duty to pay an annual contribution to the Lawyers Supervisory Authority and the Lawyers Board.
-(2) The Lawyers Supervisory Authority may impose a charge of up to ten times the court fee for late payment of the annual contribution. Contributions and charges owed constitute a basis for enforcement by attachment.
+(2) The Lawyers Supervisory Authority may impose a charge of up to ten times the court fee for late payment of the annual contribution. Contributions and charges owed constitute a basis for enforcement by execution lien.
 (3) The Ministry may issue regulations on the contribution, including on the size and collection of the contribution.
 @@ 74 § 61
 # Relationship to the Archives Act

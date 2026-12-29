@@ -100,7 +100,7 @@ The King issues regulations on which maximum and minimum rates shall apply. In l
 The fee to the State shall contribute to the financing of research, development, training and information in the field of energy and watercourses. The fee to the State may in extraordinary cases cover expenses for preventing, compensating for and mitigating damage as a consequence of or in connection with power developments or regulations of watercourses.
 The fee to the county authorities and the municipalities is distributed among them as decided by the King. If changes occur in regulations of watercourses, water transfers, municipal boundaries or other matters that may significantly affect the result of the distribution, a new distribution may be made. The fee is set aside separately for each municipality in a fund, which is used as decided by the county council or the municipal council. The money in the fund shall preferably be used for the development of business and industry in the district.
 The fee shall be paid by the individual waterfall owners or plant owners who utilise the regulated flow of water. The duty to pay the fee arises as the regulated flow of water is taken into use.
-If the fee is not paid when due, interest is payable as laid down under the Late Payment Interest Act § 3 first paragraph. The fee is a basis for enforcement by attachment.
+If the fee is not paid when due, interest is payable as laid down under the Late Payment Interest Act § 3 first paragraph. The fee is a basis for enforcement by execution lien.
 Further provisions on the payment of fees and control of water consumption are laid down by the Ministry if this has not been laid down by the King.
 If the annual fee to the State or municipalities amounts to less than the minimum amount the King decides, and both those entitled to the fee and those liable to pay it consent, the Ministry may decide that the annual fee is to be redeemed by a lump sum under regulations laid down by the King. In special circumstances the King, or the Storting if the licence has been submitted to it, may reduce or waive the fee for a specified period.
 @@ 23 § 15
@@ -195,7 +195,7 @@ All encumbrances on the installation lapse when it passes to the State in accord
 # The State as the party carrying out regulation
 When the State carries out watercourse regulations under this Act, the owners of the waterfalls and plants that will use the operating water gained by the regulation are bound by the conditions the King lays down.
 The same applies when a regulation installation or share in a regulation installation under § 28 first paragraph passes to the State in accordance with a regulation licence issued.
-Fees imposed for the use of operating water gained under the first and second paragraphs bear interest from the due date at the rate laid down under the Late Payment Interest Act § 3 first paragraph, and are a basis for enforcement by attachment.
+Fees imposed for the use of operating water gained under the first and second paragraphs bear interest from the due date at the rate laid down under the Late Payment Interest Act § 3 first paragraph, and are a basis for enforcement by execution lien.
 The provisions in § 3 third paragraph, §§ 4, 5, 7, 8, 9, chapter 3, chapter 4, §§ 21, 22, 30, 31, 32 and 33 apply correspondingly to watercourse regulations carried out on behalf of the State.
 @@ 38 § 29a
 # Requirement for a strategy to contribute to security of supply
@@ -217,7 +217,7 @@ The fifth to eighth paragraphs do not apply to measures requiring a licence unde
 # Supervision and control
 The licensee must tolerate the control of compliance with the terms laid down in the licence or under it that the Ministry finds necessary. To cover the costs of supervision and control work, a fee or sector levy is collected.
 The Ministry may issue regulations on a fee or sector levy and on the reporting of information necessary for calculating the fee or the sector levy.
-The fee or the sector levy is a basis for enforcement by attachment. If the sector levy or the fee is not paid when due, interest is thereafter payable as laid down under the Act of 17 December 1976 no. 100 on interest on late payment, etc. § 3 first paragraph.
+The fee or the sector levy is a basis for enforcement by execution lien. If the sector levy or the fee is not paid when due, interest is thereafter payable as laid down under the Act of 17 December 1976 no. 100 on interest on late payment, etc. § 3 first paragraph.
 @@ 41 § 32
 # Orders to rectify
 The Ministry may require the licensee to rectify matters that are contrary to the Act or decisions made under the Act.
@@ -243,7 +243,7 @@ The Ministry may issue regulations on the setting of the amount of administrativ
 # Administrative confiscation of proceeds
 The Ministry may wholly or partly confiscate proceeds from contravention of provisions or individual decisions mentioned in § 35 first paragraph nos. 1 to 3, regardless of whether the offender has shown fault. The same applies to contravention of regulations, when this is specifically provided in the regulations. Confiscation is made from the offender, unless the offender shows it to be probable that the proceeds have passed to another. Confiscation may be made in so far as it will not be clearly unreasonable.
 Instead of the proceeds, all or parts of the value of the proceeds may be confiscated. Assets that take the place of proceeds, and the return on and other advantages from proceeds, are also regarded as proceeds. It is the net proceeds that may be confiscated. If the size of the net proceeds cannot be established, the amount is set by discretion.
-The time limit for performance is four weeks from when the decision was made. A longer time limit may be set in the decision or later. A final decision on confiscation of proceeds is a basis for enforcement by attachment.
+The time limit for performance is four weeks from when the decision was made. A longer time limit may be set in the decision or later. A final decision on confiscation of proceeds is a basis for enforcement by execution lien.
 The Ministry may in regulations give further provisions on confiscation of proceeds, including on standardised or discretionary setting of the amount and deductions for expenses.
 @@ 46 § 35b
 # Limitation

@@ -307,7 +307,7 @@ If an installation, or measures in connection with the placing of an installatio
 # (Board)
 Claims made pursuant to this chapter shall be decided by a board. The Ministry may issue further regulations on the composition of the board and on procedure, and rules on the handling of appeals.
 Decisions of the appeals body may, within two months after the party concerned was notified of the decision, be brought directly before the district court by writ of summons.
-Claims determined by the board or by the appeals body are a basis for enforcement by execution after the time limit for appeal or the time limit mentioned in the second paragraph has expired.
+Claims determined by the board or by the appeals body are a basis for enforcement by execution lien after the time limit for appeal or the time limit mentioned in the second paragraph has expired.
 If the time limit in the second paragraph is exceeded, the appeals body may, under the rules in the Act of 10 February 1967 on procedure in cases concerning the public administration (Public Administration Act) § 31, decide that the district court shall take the case up for consideration. Decisions on the exceeding of the time limit may be appealed to the district court.
 @@ 69 § 10-1
 # (Processing fee)
@@ -316,7 +316,7 @@ A fee may be charged for the processing of applications, approvals and control u
 # (Area fee)
 For the use of areas for renewable energy production, a licensee may, on the granting of a licence or later, be ordered to pay an area fee to the state.
 The Ministry may issue regulations on the payment of the area fee, including on the amount of and basis for the fee.
-Claims for the fee with the addition of interest and costs are a basis for enforcement by execution.
+Claims for the fee with the addition of interest and costs are a basis for enforcement by execution lien.
 @@ 71 § 10-3
 # (Security)
 The Ministry may, on the granting of a licence or later, decide that the licensee shall provide such security as the Ministry approves for the fulfilment of the obligations the licensee has undertaken, and for possible liability in connection with energy installations under this Act.
@@ -356,7 +356,7 @@ The Ministry may issue regulations on the determination of the amount of adminis
 # (Administrative confiscation of proceeds)
 The Ministry may wholly or partly confiscate proceeds from a breach of a provision or individual decision mentioned in § 10-9 first paragraph no. 1 to 3, regardless of whether fault has been shown. The same applies to a breach of regulations, when specially laid down in regulations. Confiscation is effected against the person responsible for the breach, unless this person shows on the balance of probabilities that the proceeds have gone to another. Confiscation may take place only as long as it would not be clearly unreasonable.
 Instead of the proceeds, the whole or parts of the value of the proceeds may be confiscated. Proceeds are also taken to include assets that replace the proceeds, and the return on and other advantages from the proceeds. It is the net proceeds that may be confiscated. If the amount of the net proceeds is not substantiated, the amount may be determined by discretion.
-The time limit for performance is four weeks from when the decision was made. A longer time limit may be set in the decision or later. A final decision on confiscation of proceeds is a basis for enforcement by execution.
+The time limit for performance is four weeks from when the decision was made. A longer time limit may be set in the decision or later. A final decision on confiscation of proceeds is a basis for enforcement by execution lien.
 The Ministry may issue regulations on the confiscation of proceeds, including standardised determination of proceeds or determination by discretion and deduction of expenses.
 @@ 79 § 10-11
 # (Limitation)

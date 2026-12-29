@@ -142,7 +142,7 @@ A vessel that is to be used for commercial fishing or hunting may not be registe
 A vessel that is to be used for commercial fishing or hunting shall be marked as the Ministry decides.
 @@ 33 § 25
 # Fee
-The Ministry may decide that a fee shall be paid on entry in the register of fishing vessel marks and an annual charge for as long as the vessel is in the register of fishing vessel marks. The fee and the charge are grounds for enforcement of an attachment.
+The Ministry may decide that a fee shall be paid on entry in the register of fishing vessel marks and an annual charge for as long as the vessel is in the register of fishing vessel marks. The fee and the charge are basis for enforcement by execution lien.
 @@ 34 § 26
 # Deletion from the register of fishing vessel marks
 A vessel shall be deleted from the register of fishing vessel marks on permanent or temporary revocation or lapse of the commercial permit.
@@ -157,7 +157,7 @@ In the event of intentional or negligent contravention of provisions issued in o
 If someone acting on behalf of an undertaking has contravened a provision issued in or pursuant to this Act, an administrative fine may be imposed on the undertaking. This applies even if no individual person can have an administrative fine imposed on them.
 The administrative fine may be imposed at fixed rates or be assessed in each individual case. When the fine is determined, account may be taken, among other things, of the profit or the potential profit that the person responsible has had from the contravention, how serious the contravention is and extra costs that control measures and the handling of the case have entailed.
 The King may in regulations issue further rules on the determination of administrative fines and provisions on interest and an additional fee if the administrative fine is not paid when due.
-A final decision on an administrative fine is grounds for enforcement of an attachment. An administrative fine may also be collected through the fish sales organisation by set-off in the settlement for the catch. The courts may review the size of the fine.
+A final decision on an administrative fine is basis for enforcement by execution lien. An administrative fine may also be collected through the fish sales organisation by set-off in the settlement for the catch. The courts may review the size of the fine.
 @@ 37 § 29
 # Coercive fine
 In order to ensure that the rules issued in or pursuant to this Act, or a duty laid down pursuant to this Act, are complied with, a coercive fine may be imposed.

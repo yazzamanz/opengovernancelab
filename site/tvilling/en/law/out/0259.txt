@@ -59,7 +59,7 @@ The contribution basis may not be set higher than the corresponding basis in the
 @@ 12 § 28
 Contributions are paid for the time during which the nurse receives pay for the position or receives sickness benefit, pregnancy benefit or parental benefit under the Act on national insurance.
 During the time when the nurse, due to leave of absence, reduced working hours or other circumstances of the service – including partial incapacity for work that does not give a right to sickness benefit – receives only part of the pay, contributions are paid only on this part.
-Contributions due are grounds for enforcement by execution.
+Contributions due are basis for enforcement by execution lien.
 The provisions of this section apply correspondingly to the employer's contribution, cf. § 31.
 @@ 13 § 29
 The party that pays the wages (the employer) is responsible for ensuring that the compulsory contributions are deducted before the wages are paid out.
@@ -121,7 +121,7 @@ The Master Craftsman Certificate Board may impose an administrative fine on anyo
 The King may issue regulations with further rules on the determination and imposition of administrative fines. The regulations may contain provisions on interest and additional payment if the administrative fine is not paid when due, and on others than the person on whom the administrative fine has been imposed also being liable for its payment.
 Anyone who persistently, repeatedly, intentionally or with gross negligence contravenes this section or provisions laid down in regulations under the Act may be punished by fines. Complicity is not punished.
 @@ 25 § 1a
-An administrative fine under § 1 fourth, cf. fifth paragraph is grounds for enforcement by execution.
+An administrative fine under § 1 fourth, cf. fifth paragraph is basis for enforcement by execution lien.
 @@ 26 § 2
 The King awards, on application, a master craftsman certificate to anyone who fulfils the qualification requirements set pursuant to this Act.
 @@ 27 § 3
@@ -261,7 +261,7 @@ The Act of 10 February 1967 on procedure in cases concerning the public administ
 @@ 61 § 6-4
 # Legal effects of not complying with orders under the Act
 If an order under this Act for which the State is not to pay the expenses under § 6-1 is not complied with within a reasonable time limit that has been set, what the order requires may be carried out at the owner's expense.
-A claim for reimbursement of expenses is grounds for enforcement by execution.
+A claim for reimbursement of expenses is basis for enforcement by execution lien.
 @@ 62 § 6-5
 # Penalties
 Anyone who intentionally or negligently contravenes this Act or regulations or orders issued pursuant to the Act is punished by fines or imprisonment for up to 6 months, if the matter is not covered by a stricter penal provision.

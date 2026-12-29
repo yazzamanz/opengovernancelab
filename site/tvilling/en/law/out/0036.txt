@@ -77,7 +77,7 @@ The Ministry may impose an administrative fine on enterprises that intentionally
 a. use the designation tertiary vocational college or tertiary vocational education without the necessary accreditation being in place
 b. market a school or programme in a way that gives an incorrect impression that there is an accreditation as a tertiary vocational college or tertiary vocational education
 c. breach a prohibition as mentioned in the second paragraph against the use of designations or names.
-The Ministry may issue regulations on administrative fines. A final decision on an administrative fine is a basis for enforcement by execution.
+The Ministry may issue regulations on administrative fines. A final decision on an administrative fine is a basis for enforcement by execution lien.
 @@ 18 § 7
 # General recognition of foreign tertiary vocational education
 A person who has education from a foreign tertiary vocational college or another vocational education from abroad at a corresponding level may apply to the Ministry for general recognition of the education. Such recognition means that the education is recognised in level and scope as equal to accredited tertiary vocational education.
@@ -304,7 +304,7 @@ The Ministry may issue regulations on requirements for the accounts, documentati
 If the Ministry uncovers breaches of provisions laid down in or pursuant to this Act or in the basis for the grant, the Ministry may order the tertiary vocational college to rectify this within a given time limit.
 @@ 53 § 35
 # Claim for repayment of grants
-If public grants are disposed of in breach of provisions laid down in or pursuant to this Act or in the basis for the grant, the Ministry may claim repayment of the grant. A decision on repayment of public grants is a basis for enforcement by execution.
+If public grants are disposed of in breach of provisions laid down in or pursuant to this Act or in the basis for the grant, the Ministry may claim repayment of the grant. A decision on repayment of public grants is a basis for enforcement by execution lien.
 @@ 54 § 36
 # Coercive fine
 To ensure that orders issued under § 34 are complied with, the Ministry may decide that the party to whom the order is directed shall pay a coercive fine to the state. The coercive fine is set as a running daily fine from the expiry of the time limit set in the order, and until the matter has been rectified.
@@ -312,7 +312,7 @@ The Ministry may issue regulations on coercive fines, among other things on impo
 @@ 55 § 37
 # Administrative fine
 The Ministry may impose an administrative fine on private tertiary vocational colleges if the tertiary vocational college or someone acting on behalf of the tertiary vocational college intentionally or negligently contravenes rules laid down in or pursuant to this Act.
-The amount of the administrative fine is set in each individual case. A final decision on an administrative fine is a basis for enforcement by execution.
+The amount of the administrative fine is set in each individual case. A final decision on an administrative fine is a basis for enforcement by execution lien.
 The Ministry may issue regulations on administrative fines, among other things on imposition, the amount of a fine that has been set, due date, appeal against a decision on an administrative fine and remission.
 @@ 56 § 38
 # Withdrawal of accreditation

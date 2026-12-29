@@ -248,7 +248,7 @@ b. In the case of settlement after early assessment, interest compensation under
 @@ 42 § 16-1
 # Enforced collection of liability claims
 (1) The rules in this chapter apply when tax and duty claims have not been paid by the person liable to tax and duty when due. The liability also covers interest, costs, additional tax and additional duty. The other rules of the Act apply correspondingly to the liability claim as far as they are appropriate.
-(2) The liability claims are grounds for enforcement by attachment and are collected under the rules in the Debt Collection by the State Act.
+(2) The liability claims are basis for enforcement by execution lien and are collected under the rules in the Debt Collection by the State Act.
 (3) A person who pays tax and duty claims as a result of liability under §§ 16-11 to 16-13 may demand the amount back from the person liable to tax and duty.
 @@ 43 § 16-10
 # Liability of parents

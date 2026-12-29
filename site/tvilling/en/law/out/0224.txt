@@ -159,7 +159,7 @@ The supervisory authority may issue an order for the immediate stopping of activ
 @@ 31 § 21
 # Duty to avert and limit damage
 When genetically modified organisms have entered the environment in contravention of the Act or decisions made pursuant to the Act, the person responsible for the activities shall take reasonable measures to avert or limit damage and nuisance. The same applies if genetically modified organisms have been released into the environment in accordance with a decision under the Act, and it proves that the use entails a greater risk to the environment or health than was assumed when the use was approved. The supervisory authority may order the person responsible, within a fixed time limit, to carry out the collection of the organisms or take other measures to combat them, including measures to restore the former state of the environment as far as possible. Measures under this provision may also be carried out on the property of another person.
-If an order under the first paragraph is not complied with within the time limit, the supervisory authority may arrange for the measures to be implemented at the expense of the person responsible. The same applies if an order under the first paragraph may cause the implementation of the required measures to be delayed. The expenses of the supervisory authority are grounds for enforcement by execution.
+If an order under the first paragraph is not complied with within the time limit, the supervisory authority may arrange for the measures to be implemented at the expense of the person responsible. The same applies if an order under the first paragraph may cause the implementation of the required measures to be delayed. The expenses of the supervisory authority are basis for enforcement by execution lien.
 Claims under this section become time-barred 5 years after the day on which the measures were carried out. If the person responsible was not known when the measures were carried out, the claim becomes time-barred 5 years after the day on which the supervisory authority obtained or should have obtained the necessary knowledge of the person responsible. If the supervisory authority has made a decision on a claim for reimbursement, the time limit runs from the time when the final decision was made. The claim nevertheless becomes time-barred no later than 30 years after the measures were carried out. The rules in the Limitation Act otherwise apply as far as appropriate.
 @@ 32 § 21a
 # (Request for measures to be carried out)
@@ -167,14 +167,14 @@ Anyone may request the supervisory authority to issue orders or take measures un
 The decision of the supervisory authority on the basis of a request as mentioned in the first paragraph second sentence is an individual decision even if no order is issued.
 @@ 33 § 22
 # Fees
-The King may issue regulations on fees for the processing of applications for approval under this Act or regulations issued pursuant to the Act, and for control measures carried out to ensure that the Act or decisions made pursuant to the Act are complied with. Fees are grounds for enforcement by execution.
+The King may issue regulations on fees for the processing of applications for approval under this Act or regulations issued pursuant to the Act, and for control measures carried out to ensure that the Act or decisions made pursuant to the Act are complied with. Fees are basis for enforcement by execution lien.
 @@ 34 § 23
 # Compensation
 A person who is responsible for activities under this Act is liable to pay compensation regardless of any fault on that person's part, when the activities cause damage, nuisance or loss through the deliberate release or discharge into the environment of genetically modified organisms.
 The rules in the Pollution Control Act chapter 8 on compensation for pollution damage otherwise apply as far as appropriate. The supervisory authorities under this Act take the place of the pollution control authorities in the Pollution Control Act § 58. The body that has authority to grant an approval under this Act takes the place of the pollution control authority in the Pollution Control Act § 63 second and third paragraphs.
 @@ 35 § 24
 # Coercive fine
-In the event of contravention of conditions, orders or prohibitions issued under this Act, the King may impose a coercive fine that accrues for as long as the contravention continues. The coercive fine is grounds for enforcement by execution.
+In the event of contravention of conditions, orders or prohibitions issued under this Act, the King may impose a coercive fine that accrues for as long as the contravention continues. The coercive fine is basis for enforcement by execution lien.
 @@ 36 § 25
 # Penalties
 Any person who intentionally or negligently contravenes provisions laid down in or pursuant to this Act, or decisions made under these provisions, shall be punished by fines or imprisonment for up to 1 year.

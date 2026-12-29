@@ -192,7 +192,7 @@ The National Courts Administration shall appoint one or more special panels of l
 @@ 32 § 18-3
 # Fees
 (1) An enterprise covered by this Act may be ordered to pay to the Treasury an annual supervision fee or fees to cover expenses for inspection, approval, certification or for investigations or tests that have been ordered, including a sector levy to cover expenses for other follow-up tasks directed at all or parts of the petroleum activities.
-(2) The Ministry may in regulations lay down further rules on such fees and the sector levy. The fees and the sector levy are enforceable grounds for execution against assets.
+(2) The Ministry may in regulations lay down further rules on such fees and the sector levy. The fees and the sector levy are enforceable basis for enforcement by execution lien against assets.
 (3) The Ministry may in regulations grant the Labour Inspection Authority the right to claim reimbursement of expenses for investigations and tests that the employer has a duty under the Act to carry out.
 @@ 33 § 18-4
 # The Labour Inspection Authority's access to the enterprise
@@ -244,7 +244,7 @@ f. whether the contravention was committed to promote the interests of the enter
 g. whether other sanctions as a consequence of the contravention are imposed on the enterprise or any person who has acted on its behalf,
 h. the financial capacity of the enterprise, and
 i. the preventive effect.
-(3) When nothing else is laid down in an individual decision, the time limit for payment is four weeks from the date on which the decision on the administrative fine was made. A final decision on an administrative fine is enforceable grounds for execution against assets. If the enterprise institutes legal proceedings against the state to have the decision reviewed, its enforceability is suspended. The court may review all aspects of the case. An administrative fine may be imposed on the spot for clearly ascertainable contraventions. The second paragraph does not apply to such imposition of an administrative fine. Advance notice pursuant to the Public Administration Act § 16 may be omitted when an administrative fine is imposed on the spot.
+(3) When nothing else is laid down in an individual decision, the time limit for payment is four weeks from the date on which the decision on the administrative fine was made. A final decision on an administrative fine is enforceable basis for enforcement by execution lien against assets. If the enterprise institutes legal proceedings against the state to have the decision reviewed, its enforceability is suspended. The court may review all aspects of the case. An administrative fine may be imposed on the spot for clearly ascertainable contraventions. The second paragraph does not apply to such imposition of an administrative fine. Advance notice pursuant to the Public Administration Act § 16 may be omitted when an administrative fine is imposed on the spot.
 (4) The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The limitation period is interrupted by the Labour Inspection Authority having given advance notice of a decision on an administrative fine, cf. the Public Administration Act § 16.
 @@ 40 § 18-10a
 # Administrative fines for natural persons

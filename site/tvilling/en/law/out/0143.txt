@@ -193,7 +193,7 @@ b. determine or approve methods for determining conditions as mentioned in lette
 # (Restructuring of energy use and energy production)
 The Ministry may decide that a trading licensee that charges tariffs for network services shall add a surcharge to the tariff for the withdrawal of electrical energy for final consumption in the network, which shall be paid as a contribution to an energy fund.
 The resources of the fund shall be used for measures aimed at the restructuring of energy use and energy production in accordance with statutes laid down by the Ministry.
-A contribution owed constitutes grounds for enforcement by attachment. If the contribution is not paid by the due date, interest is payable as laid down pursuant to the Act of 17 December 1976 no. 100 on interest on overdue payments, etc.
+A contribution owed constitutes basis for enforcement by execution lien. If the contribution is not paid by the due date, interest is payable as laid down pursuant to the Act of 17 December 1976 no. 100 on interest on overdue payments, etc.
 The Ministry issues regulations on the design and implementation of the scheme, including on the size of the surcharge, the basis, calculation of the contribution, payments to the fund, interest, collection and control, etc.
 The Act of 10 February 1967 on procedure in cases concerning the public administration (Public Administration Act) chapters IV, V and VI does not apply when the manager of the Energy Fund makes individual decisions on behalf of the State on the allocation of resources from the Energy Fund.
 @@ 37 § 4-5

@@ -137,7 +137,7 @@ If the supervisory authority has reasonable grounds to suspect that a product is
 If the supervisory authority finds that a product does not satisfy the conditions for approval, supervision or marking, it may give an order to rectify non-conformities, and an order to stop the marketing of the product. The same applies to a product which, even if it is declared to be in accordance with the requirements, may entail danger to life, health or the environment.
 The supervisory authority may also prohibit the use of such products and give orders to recall them from the market, or take other measures to ensure that the product is brought into conformity with the requirements, if the product has already been marketed.
 The supervisory authority shall be given access to the product, room, area or other place that is necessary to be able to carry out the supervision. Everyone has a duty, at the demand of the supervisory authority, to give the information that is necessary for the supervisory authority's performance of tasks under this provision. Public authorities have a duty to give the assistance and the information, notwithstanding any duty of confidentiality, that is necessary to check that the provisions laid down in or pursuant to this Act are complied with.
-The Ministry may issue regulations on fees for the work of supervision to ensure that provisions and decisions laid down in or pursuant to this section are complied with. The fee is a basis for enforcement by attachment.
+The Ministry may issue regulations on fees for the work of supervision to ensure that provisions and decisions laid down in or pursuant to this section are complied with. The fee is a basis for enforcement by execution lien.
 @@ 30 § 29-7b
 # Coercive fine
 In the event of matters contrary to provisions laid down in or pursuant to this Act, the supervisory authority may set a coercive fine in order to have orders given carried out within a specially stated time limit.
@@ -147,7 +147,7 @@ It may be decided that the coercive fine runs for as long as the illegal matter 
 # Administrative fine
 The supervisory authority may impose an administrative fine on anyone who intentionally or negligently contravenes or is an accessory to a contravention of the provisions in § 29-7 first paragraph. The same applies to contravention of provisions laid down pursuant to the Act when it is laid down in the regulations that contravention of the provision in question may entail an administrative fine.
 When a contravention that may entail an administrative fine has been committed by someone who has acted on behalf of an undertaking, the administrative fine may be imposed on the undertaking. This applies even if an administrative fine cannot be applied against any individual person.
-When an administrative fine is imposed, the person responsible shall be given written advance notice before the administrative fine is decided, and be given the opportunity to make a statement within a time limit of at least 3 weeks. The administrative fine accrues to the state. The time limit for payment is 4 weeks from when the decision was made, unless otherwise laid down in the decision. A final decision on an administrative fine is a basis for enforcement by attachment.
+When an administrative fine is imposed, the person responsible shall be given written advance notice before the administrative fine is decided, and be given the opportunity to make a statement within a time limit of at least 3 weeks. The administrative fine accrues to the state. The time limit for payment is 4 weeks from when the decision was made, unless otherwise laid down in the decision. A final decision on an administrative fine is a basis for enforcement by execution lien.
 The Ministry shall issue regulations with further rules on administrative fines, including on their assessment, interest and the registration of administrative fines imposed. A maximum amount shall be set for the administrative fine.
 @@ 32 § 29-8
 # Waste management
@@ -245,7 +245,7 @@ If construction works or an installation constitute an immediate danger of injur
 # The right of the planning and building authorities to carry out immediate safeguarding
 If the owner or the person responsible does not comply with the order under § 31-8, the planning and building authorities may themselves ensure that the order is carried out.
 If no owner or person responsible can be identified, the planning and building authorities may arrange for immediate safeguarding without advance notice and an order.
-If an owner or person responsible can be identified, the planning and building authorities may require that the owner or the person responsible covers the expenses of immediate safeguarding. The claim is a basis for enforcement by attachment.
+If an owner or person responsible can be identified, the planning and building authorities may require that the owner or the person responsible covers the expenses of immediate safeguarding. The claim is a basis for enforcement by execution lien.
 @@ 52 § 31-10
 # Orders for demolition and removal
 The planning and building authorities may give the owner or the person responsible an order to demolish and remove construction works or installations that are in such a condition that there is danger of injury or damage to or material inconvenience to persons, property or the environment, and the condition of the construction works requires major reconstruction or the condition of the installation requires replacement.
@@ -315,7 +315,7 @@ The person responsible shall be specially notified before an administrative fine
 An administrative fine is imposed on the person responsible by the planning and building authorities. The administrative fine accrues to the municipality. The time limit for payment is 4 weeks from when the decision was made, unless otherwise laid down in the decision.
 When a contravention that may entail an administrative fine has been committed by someone who has acted on behalf of an undertaking, the administrative fine may be imposed on the undertaking. This applies even if an administrative fine cannot be applied against any individual person.
 The Ministry issues regulations with further rules on the implementation of this provision, including when an administrative fine may be imposed, assessment, interest and the registration of administrative fines imposed. A maximum amount shall be set for the administrative fine.
-A final decision on an administrative fine is a basis for enforcement by attachment.
+A final decision on an administrative fine is a basis for enforcement by execution lien.
 @@ 65 § 32-8a
 # Administrative fine for breach of the rules on impact assessments
 Anyone who submits a proposal for a zoning plan or for projects and plans under other legislation may have an administrative fine imposed on them if they intentionally or negligently:

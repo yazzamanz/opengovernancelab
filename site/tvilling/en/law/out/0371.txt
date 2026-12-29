@@ -285,7 +285,7 @@ The parties may demand that compensation under § 17 shall be determined by appr
 In order to ensure that provisions in or issued pursuant to the Act, or in decisions made pursuant to the Act, are complied with, the King may make a decision on a coercive fine, which accrues to the Treasury.
 The coercive fine may be set when a contravention of the Act or of regulations issued pursuant to the Act or of a decision pursuant to the Act or regulations issued pursuant to the Act has been discovered. The coercive fine begins to run if the person responsible fails to meet the time limit for remedying the matter. If special reasons so indicate, a coercive fine may be set in advance, and then runs from the time any contravention begins. It may be decided that the coercive fine shall run for as long as the unlawful situation lasts, or that it falls due for each contravention. A coercive fine nevertheless does not run if the lack of compliance is due to circumstances outside the control of the person responsible.
 A coercive fine is imposed on the person responsible for the contravention. If the contravention has been committed on behalf of a company or body or another association, the coercive fine shall as a general rule be imposed on these. If a coercive fine has been imposed on a company that is part of a group, an accrued coercive fine may also be recovered from the parent company. If several persons are responsible under a decision on a coercive fine, they are jointly and severally liable for payment of the coercive fine.
-The King may in regulations lay down further provisions on coercive fines, including on the size and duration of the coercive fine, the setting of a coercive fine and the waiver of an accrued coercive fine. An order for a coercive fine is grounds for enforcement of an execution lien.
+The King may in regulations lay down further provisions on coercive fines, including on the size and duration of the coercive fine, the setting of a coercive fine and the waiver of an accrued coercive fine. An order for a coercive fine is basis for enforcement by execution lien.
 @@ 60 § 20
 # Administrative fine
 The King may order a person who has contravened provisions in or decisions made pursuant to §§ 6 to 9 of this Act to pay an administrative fine to the Treasury.
@@ -298,7 +298,7 @@ d. whether the contravention was committed to promote the offender's interests,
 e. whether the offender has had or could have obtained any advantage from the contravention,
 f. whether there is repetition, and
 g. whether other sanctions as a result of the contravention are imposed on the offender or someone who has acted on the offender's behalf, including whether a penalty is imposed on any individual.
-A decision on an administrative fine is grounds for enforcement of an execution lien.
+A decision on an administrative fine is basis for enforcement by execution lien.
 The King may in regulations lay down further provisions on administrative fines, including on the conditions for imposing an administrative fine, on the size of the administrative fine, on interest and an additional fee if the administrative fine is not paid when due, and on the waiver of an administrative fine that has been imposed.
 § 19 sixth paragraph applies correspondingly to the recovery of an administrative fine.
 An administrative fine may also be imposed for acts of complicity.

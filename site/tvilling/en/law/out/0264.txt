@@ -223,7 +223,7 @@ The Financial Supervisory Authority shall decide in cases of doubt whether an un
 @@ 47 § 9-1
 # Criminal liability
 Officers or employees of institutions that are subject to this Act who intentionally or negligently contravene the Act or a provision or order issued under the Act, or who contravene rules otherwise in force for the activity, shall be punished by fines, or in particularly aggravating circumstances by imprisonment for up to 1 year, if the matter does not come under any stricter penal provision.
-If an order from the supervisory authority is not complied with, the ministry concerned may decide that the persons and/or the institution, the institution's parent company or the parent company of the group of which the institution is a part, who are to comply with the order, shall pay a daily running fine until the matter has been rectified. An order to pay such a fine is a basis for enforcement by execution.
+If an order from the supervisory authority is not complied with, the ministry concerned may decide that the persons and/or the institution, the institution's parent company or the parent company of the group of which the institution is a part, who are to comply with the order, shall pay a daily running fine until the matter has been rectified. An order to pay such a fine is a basis for enforcement by execution lien.
 @@ 48 § 10-1
 # Commencement
 The Act applies from the time the King decides. The King may bring the individual provisions into force at different times.

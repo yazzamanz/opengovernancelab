@@ -281,7 +281,7 @@ Prohibitions may be imposed and mandatory orders issued to ensure compliance wit
 To ensure compliance with decisions under § 40 or confirmations under § 36 second paragraph, a coercive fine shall be set which must be paid if the decision or the confirmation is not complied with. The setting of a coercive fine may be omitted if special reasons so warrant.
 The coercive fine may be set as a continuous fine or as a lump sum. In setting the coercive fine, weight shall be given to the consideration that it shall not be profitable to contravene the decision.
 To ensure that orders under § 34 first paragraph are complied with, a coercive fine may be set which shall be paid if the order is not complied with. The second paragraph first sentence applies correspondingly.
-A final decision on payment of a coercive fine is grounds for enforcement of an execution lien.
+A final decision on payment of a coercive fine is basis for enforcement by execution lien.
 The Ministry may by regulations lay down further rules on the imposition of coercive fines.
 @@ 62 § 42
 # Decisions on administrative fines

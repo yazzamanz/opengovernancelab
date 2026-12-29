@@ -96,7 +96,7 @@ The Ministry may in regulations decide that all or parts of the Act shall apply 
 (2) The first paragraph applies correspondingly when the claim is directed at a chargee or the person to whom the claim has been assigned. The claim may also be directed at the taxpayer under the rules in the first paragraph.
 @@ 37 § 1-4
 # Basis for enforcement by execution
-Tax and duty claims are a basis for enforcement by execution against assets.
+Tax and duty claims are a basis for enforcement by execution lien against assets.
 @@ 38 § 2-1
 # Tax and duty claims, etc.
 (1) The Ministry may decide that the Collection Authority shall exercise the authority assigned to the tax office in this Act.

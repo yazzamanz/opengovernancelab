@@ -155,7 +155,7 @@ The duty of confidentiality does not prevent the board or someone authorised by 
 # Penal provisions and coercive fine
 Employees or elected officers of institutions covered by this Act who intentionally or negligently contravene the Act or provisions or orders issued pursuant to the Act shall be punished by fines or, in particularly aggravating circumstances, by imprisonment for up to 1 year, if the matter does not fall under a stricter penal provision.
 The limitation period for the right to institute criminal proceedings is 5 years.
-If orders under the Act are not complied with, the Ministry may decide that the persons or the institution that are to comply with the order shall pay a daily running fine until the situation has been remedied. An order to pay a fine is a basis for enforcement by execution.
+If orders under the Act are not complied with, the Ministry may decide that the persons or the institution that are to comply with the order shall pay a daily running fine until the situation has been remedied. An order to pay a fine is a basis for enforcement by execution lien.
 @@ 32 § 6-5
 # Application of the Act to Svalbard
 The King issues regulations on the application of this Act to the Norwegian Economic Zone and to Svalbard, Jan Mayen and the dependencies, and may lay down special rules having regard to the conditions there.

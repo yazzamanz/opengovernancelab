@@ -100,7 +100,7 @@ When extraction takes place from a petroleum deposit that extends across the med
 The CO2 tax may not be deducted in the calculation of the production fee under the Petroleum Act § 4-10.
 @@ 24 § 4
 The duty to pay CO2 tax rests jointly on the licensees under the production licence or the licence for construction and operation of installations for the transport and utilisation of petroleum that applies to the installation where petroleum is burned or natural gas is emitted. The operator has direct responsibility for the calculation, reporting and payment of the total tax amount to the Norwegian Offshore Directorate on behalf of all the licensees.
-Tax for the period 1 January to 30 June shall be paid by 1 October and for the period 1 July to 31 December by 1 April of the following year. Documentation of petroleum metering and calculation of the tax shall be sent to the Norwegian Offshore Directorate no later than one month after the end of each period. If the tax is not paid by the due date, interest shall be calculated on the tax amount in accordance with the Act of 17 December 1976 no. 100 on interest on late payment etc. Tax claims are grounds for enforcement by attachment.
+Tax for the period 1 January to 30 June shall be paid by 1 October and for the period 1 July to 31 December by 1 April of the following year. Documentation of petroleum metering and calculation of the tax shall be sent to the Norwegian Offshore Directorate no later than one month after the end of each period. If the tax is not paid by the due date, interest shall be calculated on the tax amount in accordance with the Act of 17 December 1976 no. 100 on interest on late payment etc. Tax claims are basis for enforcement by execution lien.
 @@ 25 § 5
 The Ministry may lay down further provisions on the basis for the tax and on what requirements shall be set for metering equipment, metering methods and the documentation submitted.
 If doubt arises about the extent of the tax liability, the question is decided by the Ministry.
@@ -126,7 +126,7 @@ The expenses shall be paid by those who own or hold a ground lease of property w
 The reimbursement liability for the individual property liable for reimbursement is limited to the increase in value that the measure has brought about for the property.
 In calculating the increase in value, account shall be taken of whether the measure has brought about increased possibilities for development, cultivation of land, afforestation etc.
 The municipality fixes the reimbursement amount for each individual property on the basis of accounts for the measure with the necessary supporting documents.
-The person who owns or holds a ground lease of the property when the reimbursement amount is finally fixed has a duty to pay the amount five weeks thereafter. A finally fixed reimbursement claim is secured by a charge on the property. The claim is grounds for enforcement by attachment.
+The person who owns or holds a ground lease of the property when the reimbursement amount is finally fixed has a duty to pay the amount five weeks thereafter. A finally fixed reimbursement claim is secured by a charge on the property. The claim is basis for enforcement by execution lien.
 Otherwise, chapter 18 of the Planning and Building Act, with the exception of § 18-10 second paragraph, applies correspondingly.
 @@ 33 § 26
 From the time the Act enters into force, the following amendments are made to other Acts: – – –

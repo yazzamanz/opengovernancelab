@@ -55,7 +55,7 @@ This Act applies to the storage, handling and transport, including loading and u
 Exempt from the Act are flammable goods on board ships that come under the Act on ship safety (the Ship Safety and Security Act) or under regulations laid down pursuant to the said Act. The Act nevertheless applies to the loading and unloading of ships and to the stationary storage of flammable goods on ships.
 In so far as it is necessary out of consideration for the Armed Forces or the preparedness of the country, the King may decide that the Act shall wholly or partly not apply, or that rules other than those laid down in or pursuant to the Act shall apply.
 The Ministry may lay down that flammable gas that is stored, handled or transported under pressure not exceeding one kilopond per square centimetre overpressure shall be wholly or partly exempt from this Act.
-The King may decide that activities mentioned in the first paragraph involving liquids and gases under pressure that are not flammable goods shall also be covered by this Act. The Ministry may lay down regulations for such activities, including provisions that depart from those laid down in or pursuant to the Act. The regulations may lay down that a special charge shall be paid to the Treasury to cover expenses connected with supervision laid down pursuant to this provision. The charge is a basis for enforcement by execution.
+The King may decide that activities mentioned in the first paragraph involving liquids and gases under pressure that are not flammable goods shall also be covered by this Act. The Ministry may lay down regulations for such activities, including provisions that depart from those laid down in or pursuant to the Act. The regulations may lay down that a special charge shall be paid to the Treasury to cover expenses connected with supervision laid down pursuant to this provision. The charge is a basis for enforcement by execution lien.
 For Svalbard the Act applies with the limitations laid down by the King.
 @@ 13 § 2
 # Flammable goods.
@@ -88,7 +88,7 @@ Products that are produced and inspected in conformity with rules that Norway is
 @@ 18 § 7
 # Examination of flammable goods, obtaining of samples and the like.
 The Directorate for Fire and Explosion Prevention may require any person who owns, manufactures, imports or markets flammable goods or a device or the like as mentioned in § 6 to submit a representative sample of the goods or device, or to initiate examinations found necessary to assess the properties or effects of the goods or device. The same applies to goods other than those mentioned in § 2 first paragraph letters a) and b) when this is necessary to decide whether they shall be brought under the Act. The Directorate for Fire and Explosion Prevention may itself initiate such examinations or carry out necessary sampling and inspection.
-The costs under the first paragraph are borne by the person against whom the requirement for examinations, sampling and inspection is directed. The Ministry may nevertheless decide that the costs shall be divided among several owners, manufacturers, importers or marketers or that they shall be wholly or partly covered by the public authorities. A claim for reimbursement of the costs is a basis for enforcement by execution.
+The costs under the first paragraph are borne by the person against whom the requirement for examinations, sampling and inspection is directed. The Ministry may nevertheless decide that the costs shall be divided among several owners, manufacturers, importers or marketers or that they shall be wholly or partly covered by the public authorities. A claim for reimbursement of the costs is a basis for enforcement by execution lien.
 @@ 19 § 8
 # Duration of permits and approvals.
 Permits and approvals under this Act shall be given in writing and apply until further notice if the duration is not specially laid down.
@@ -101,7 +101,7 @@ c. when it is used in a manner that is contrary to this Act or to decisions made
 d. when conditions at the place of significance for safety have changed on any material point after the permit was given,
 e. when the safety requirements that were set when the permit was given are on any material point no longer considered to correspond to the requirements that should be set.
 An approval may be revoked on the same conditions as mentioned in the fourth paragraph. Type approval under § 6 may moreover be revoked if a type-approved device is not constructed in accordance with the approval.
-When an approval is revoked, the Directorate for Fire and Explosion Prevention may require the person who manufactures or markets the device to recall it from users or distributors. The Directorate for Fire and Explosion Prevention may itself initiate such measures and require the costs to be covered by the person who could have been ordered to take such measures. A claim for reimbursement of the costs is a basis for enforcement by execution.
+When an approval is revoked, the Directorate for Fire and Explosion Prevention may require the person who manufactures or markets the device to recall it from users or distributors. The Directorate for Fire and Explosion Prevention may itself initiate such measures and require the costs to be covered by the person who could have been ordered to take such measures. A claim for reimbursement of the costs is a basis for enforcement by execution lien.
 If the holder of a permit or approval has died or gone bankrupt, the estate of the deceased or the bankruptcy estate may carry on the activity for up to one year from the death or the opening of the bankruptcy, if a shorter duration is not specially laid down. The estate shall send the supervisory authority concerned notification that it will continue the activity within one month from the death or the opening of the bankruptcy and is obliged to follow the rules that apply to the activity.
 @@ 20 § 9
 # Notification that devices etc. for flammable goods may be taken into use.
@@ -255,7 +255,7 @@ A member of a municipal council may not take part in examinations or supervisory
 # Duty to pay charges.
 The King may decide that businesses that are subject to supervision under this Act shall pay a charge to cover the expenses of the Directorate for Fire and Explosion Prevention.
 Further regulations on charges under the first paragraph are laid down by the King.
-The charges are a basis for enforcement by execution.
+The charges are a basis for enforcement by execution lien.
 @@ 54 § 44
 # Criminal liability.
 Any person who intentionally or negligently contravenes this Act or regulations, orders, prohibitions or other provisions issued or maintained pursuant to the Act shall be punished by fines or by imprisonment for up to three months, in so far as the matter is not covered by a stricter penal provision.

@@ -29,7 +29,7 @@ The pollution control authority may by regulations or individual decision lay do
 @@ 5 § 52a
 # (fees)
 The pollution control authority may issue regulations on fees for the processing of permits under this Act, or regulations laid down under the Act, and for control measures that are carried out to ensure that the Act or decisions under the Act are complied with. The fees are set so that in total they do not exceed the pollution control authority's costs of the case processing or the control scheme.
-The fee constitutes grounds for enforcement by attachment.
+The fee constitutes basis for enforcement by execution lien.
 @@ 6 § 52b
 # Internal control
 The pollution control authority may issue regulations on internal control and internal control systems to ensure that requirements laid down in or under this Act are complied with.
@@ -104,7 +104,7 @@ Legal action for compensation or claims that concern real property may be brough
 To ensure that the provisions of this Act or decisions under the Act are implemented, the pollution control authority may make a decision on a coercive fine payable to the state.
 A coercive fine may be fixed when a contravention of the Act or of decisions under the Act has been discovered. The coercive fine begins to run if the person responsible exceeds the time limit for rectifying the matter that the pollution control authority has set. A coercive fine may also be fixed in advance and then runs from the time when any contravention begins. It may be laid down that the coercive fine runs for as long as the unlawful situation lasts, or that it falls due for each contravention. A coercive fine is fixed as a running fine or a single fine. It may be laid down that the coercive fine runs for as long as the unlawful situation lasts, or that it falls due for each contravention.
 A coercive fine is imposed on the person responsible for the contravention. If the contravention has taken place on behalf of a company or another association, a foundation, a municipality, a county authority or another public institution, the coercive fine shall usually be imposed on the enterprise as such. If the contravention has taken place on behalf of an emergency response organisation established under § 42, the coercive fine may be imposed on the participating companies.
-A decision on a coercive fine constitutes grounds for enforcement by attachment.
+A decision on a coercive fine constitutes basis for enforcement by execution lien.
 @@ 21 § 74
 # (immediate implementation by the pollution control authority)
 If the pollution control authority has issued an order under § 7 fourth paragraph or § 37 first or second paragraph that is not complied with by the person responsible, the pollution control authority may arrange for the measures to be put into effect.

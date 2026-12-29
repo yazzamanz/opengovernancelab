@@ -2,7 +2,7 @@
 # (direct implementation by the watercourse authority)
 If the watercourse authority has issued an order on measures under this Act with which the responsible party does not comply, the watercourse authority may arrange for implementation of the measure.
 The watercourse authority may implement the measures without a prior order if this is necessary to avert an imminent danger, or if in the circumstances it would be unreasonably burdensome to identify the responsible party.
-It may be determined by individual decision that the costs of the implementation shall be covered by the responsible party. The decision is a basis for enforcement by attachment.
+It may be determined by individual decision that the costs of the implementation shall be covered by the responsible party. The decision is a basis for enforcement by execution lien.
 If the watercourse authority has made a decision with a claim for reimbursement under the third paragraph, the limitation period for the claim runs from the time when the final decision was made. The watercourse authority's claims for coverage of costs connected with significant environmental damage as mentioned in § 59 third paragraph, or connected with imminent danger of such damage, become time-barred 5 years after the time of the final decision, but nevertheless no later than 30 years after the measures were carried out. Other claims under the third paragraph become time-barred no later than 10 years after the measures were carried out. Otherwise, the rules of the Limitation Act apply as far as appropriate.
 @@ 1 § 62
 # (use of the property of others in implementation)
@@ -76,7 +76,7 @@ The municipality may order the forest owner to carry out forest registrations an
 # Regeneration and tending of forest
 The forest owner shall ensure satisfactory regeneration after felling, and see to it that there is a connection between the form of felling and the method of regeneration. Necessary measures to facilitate regeneration shall be started within 3 years after the felling has taken place.
 The time limit for regeneration may be extended to 5 years where this is justifiable on the basis of climatic and local conditions.
-If the forest owner does not comply with this, the municipality decides whether the forest owner shall be ordered to implement measures to ensure that the area is regenerated. The measure must be implemented within a time limit that may be a maximum of 2 years. If the measures are not carried out within the time limit, the municipality shall ensure that the measures are carried out at the forest owner's expense. The municipality's costs in this connection may be claimed covered from funds set aside in the forest fund. The costs are a basis for enforcement by attachment.
+If the forest owner does not comply with this, the municipality decides whether the forest owner shall be ordered to implement measures to ensure that the area is regenerated. The measure must be implemented within a time limit that may be a maximum of 2 years. If the measures are not carried out within the time limit, the municipality shall ensure that the measures are carried out at the forest owner's expense. The municipality's costs in this connection may be claimed covered from funds set aside in the forest fund. The costs are a basis for enforcement by execution lien.
 If the municipality finds it necessary in order to prevent major negative effects on the environmental values, including pollution of important water bodies, the municipality may refuse to allow forest owners to plant in areas without forest, to change tree species, or to drain, fertilise or use plant protection products. The municipality may also set conditions in such cases.
 The Ministry may lay down further regulations on regeneration and tending of forest, including requirements for satisfactory regeneration, change of tree species, use of foreign tree species, drainage in forest, fertilisation of forest, use of plant protection products in forest and the supply of seeds and plants in forestry.
 @@ 19 § 7
@@ -91,11 +91,11 @@ If a felling is planned or takes place in conflict with this Act, substantially 
 Unless otherwise laid down by the Ministry, the buyer and seller shall ensure that all forest timber that is felled for processing, sale or export is measured. The Ministry may issue further regulations on registration and the duty to submit returns in connection with such measurement.
 @@ 21 § 9
 # Preventive measures
-When there is a danger that larger forest areas may be damaged by insect or fungal attack, the municipality shall implement the preventive measures that are necessary. These may among other things be orders to forest owners. This also applies to forest and trees in areas that are outside the scope in § 2. The Ministry may lay down further regulations on such measures, and on how the expenses shall be covered. The municipality's costs in this connection are a basis for enforcement by attachment.
+When there is a danger that larger forest areas may be damaged by insect or fungal attack, the municipality shall implement the preventive measures that are necessary. These may among other things be orders to forest owners. This also applies to forest and trees in areas that are outside the scope in § 2. The Ministry may lay down further regulations on such measures, and on how the expenses shall be covered. The municipality's costs in this connection are a basis for enforcement by execution lien.
 Where browsing by deer game leads to substantial damage to forest that is under regeneration, or where the browsing is a substantial obstacle to complying with the duty to regenerate forest under § 6 of this Act, the municipality as wildlife body shall assess whether there is a need to regulate the population of deer game so that the browsing pressure is reduced.
 @@ 22 § 10
 # Measures after damage to forest
-When the forest is damaged as a result of unfortunate forest treatment, rot, fire, windthrow, landslide or avalanche, disease, attack by fungi, small rodents, deer game or insects, or other circumstances that substantially reduce forest production, the municipality may order the forest owner to implement the measures that are necessary to repair the damage. The municipality shall set a time limit for such measures. The time limit shall not be longer than 2 years. If the measures are not carried out within the time limit, the municipality shall ensure that the measures are carried out at the forest owner's expense. The municipality's costs in this connection are a basis for enforcement by attachment.
+When the forest is damaged as a result of unfortunate forest treatment, rot, fire, windthrow, landslide or avalanche, disease, attack by fungi, small rodents, deer game or insects, or other circumstances that substantially reduce forest production, the municipality may order the forest owner to implement the measures that are necessary to repair the damage. The municipality shall set a time limit for such measures. The time limit shall not be longer than 2 years. If the measures are not carried out within the time limit, the municipality shall ensure that the measures are carried out at the forest owner's expense. The municipality's costs in this connection are a basis for enforcement by execution lien.
 @@ 23 § 11
 # Duty to notify
 When it is necessary in order to check that the Act is being complied with, the municipality or another forestry authority may make a decision that forest owners shall have a duty to notify plans for felling and measures connected with regeneration and tending of forest. This duty to notify may apply to one or more forest owners in all or parts of the municipality.
@@ -116,7 +116,7 @@ The forest owner shall set aside funds for the forest fund upon sale, expropriat
 The county governor may exempt a forest owner from the duty to pay into the forest fund under the first paragraph if it is unreasonable to require such payment, and the forest owner can show that investment work is being carried out in the forest that at least corresponds to the payment that is obligatory.
 Forest fund money standing to credit follows the property upon transfer to a new owner, and money standing to credit may not be separated from the property by charging, enforcement or in any other way.
 The Ministry may issue regulations on the forest fund scheme, and determines how large the fund allocation shall be. The allocation shall not be lower than 2 per cent of the gross value of the timber.
-In the event of failure to pay into the forest fund, a claim from the municipality is a basis for enforcement by attachment.
+In the event of failure to pay into the forest fund, a claim from the municipality is a basis for enforcement by execution lien.
 @@ 27 § 15
 # Use of the forest fund
 The forest fund shall be used for long-term investments for the benefit of the forest from which the timber comes, or for the benefit of other forest that the forest owner has in the same municipality. With approval from the municipality, money in the forest fund may also be transferred to other forest that the forest owner has.
@@ -153,7 +153,7 @@ Penalties under the first and second paragraphs may only be applied when the con
 @@ 35 § 23
 # Coercive fine
 To ensure that the provisions of the Act and decisions made pursuant to the Act are carried out, the municipality may impose a coercive fine on the forest owner. The coercive fine may be collected from the time limit the municipality has set for rectification of the matter. The coercive fine may also be set in advance. It may be determined that the coercive fine increases for as long as the unlawful situation continues.
-The coercive fine is a basis for enforcement by attachment.
+The coercive fine is a basis for enforcement by execution lien.
 @@ 36 § 24
 # Commencement
 The Act enters into force from the time the King determines.

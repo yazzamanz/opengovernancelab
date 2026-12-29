@@ -92,7 +92,7 @@ The supervisory authority may set a coercive fine if an order has not been compl
 The size of the coercive fine shall be calculated on the basis of how important it is that the order is carried out, and what costs it will entail.
 A coercive fine does not accrue if compliance becomes impossible and the cause of this does not lie with the person responsible.
 The supervisory authority may in special cases reduce or waive a coercive fine that has accrued.
-A coercive fine is a basis for enforcement by attachment.
+A coercive fine is a basis for enforcement by execution lien.
 @@ 19 § 20
 # Penalties
 Any person who intentionally or negligently breaches provisions in or pursuant to this Act shall be punished by fines if the matter does not fall under a stricter penal provision.
@@ -177,7 +177,7 @@ The report shall not contain references to the names or addresses of individuals
 # Fees and levy
 The Ministry may charge fees for processing applications to obtain or maintain permits and the like in or pursuant to the Act and for supervision carried out to ensure that the Act or decisions made pursuant to the Act are complied with. The fees are set so that in total they do not exceed the supervisory authority's costs of the processing or the supervision.
 The Ministry may charge a fee to cover costs connected with approval of enterprises under § 4 second paragraph letter d) and approval or certification of personnel under § 4 second paragraph letter e).
-The fee is a basis for enforcement by attachment.
+The fee is a basis for enforcement by execution lien.
 The Ministry may set a general sector levy to cover the supervision costs of the supervisory authority if it is not considered appropriate to impose a fee directly on the individual cableway enterprise.
 @@ 34 § 25
 # Conditions of carriage for scheduled cableways, retention, etc.
@@ -191,7 +191,7 @@ The owner or holder of rights is entitled to compensation determined by appraisa
 # Removal of cableways
 Cableways that are no longer in operation shall be removed.
 The cableway enterprise that holds or held the last operating permit for the cableway is jointly and severally liable with the owner for the removal.
-The Ministry may remove the cableway at the expense and risk of the cableway enterprise or the owner if it has not been removed within a time limit set. The expenses of removal are a basis for enforcement by attachment.
+The Ministry may remove the cableway at the expense and risk of the cableway enterprise or the owner if it has not been removed within a time limit set. The expenses of removal are a basis for enforcement by execution lien.
 @@ 37 § 28
 # Expropriation
 The Ministry may grant permission for expropriation of necessary land and rights for the establishment of a cableway.

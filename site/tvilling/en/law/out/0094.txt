@@ -163,7 +163,7 @@ The King may by regulations order enterprises covered by the Act of 19 December 
 The King may by regulations order producers or importers to pay a levy on feed for animals that are not used for the production of foodstuffs. The levy shall cover costs of supervision and control under this Act of the keeping and use of animals that are not used in the production of foodstuffs and where the costs are not covered by fees under the first paragraph.
 The King may issue further regulations on the calculation of the fees and levies, and on the collection and payment of these.
 In the event of late payment of levies and fees, interest shall be paid in accordance with the Act of 17 December 1976 no. 100 on interest on late payment.
-Levies and fees are grounds for enforcement by attachment.
+Levies and fees are basis for enforcement by execution lien.
 @@ 34 § 30
 # Supervision and decisions
 The Norwegian Food Safety Authority carries out supervision and may make the individual decisions necessary to achieve compliance with provisions issued in or pursuant to this Act.
@@ -183,7 +183,7 @@ In the case of intrusive decisions on grazing restrictions due to predators unde
 If an order from the supervisory authority is not complied with, it is unknown who is responsible, or it is necessary to have measures carried out quickly, the supervisory authority may itself implement necessary measures.
 The supervisory authority or the police may, following a decision, take animals into temporary custody or in another way ensure that the animal receives the necessary supervision and care. A decision made by the police lapses if it is not confirmed by the supervisory authority within 7 days. Responsibility for animals covered by the decision of the police is transferred to the supervisory authority when the decision is confirmed.
 Temporary custody of animals shall not last longer than necessary. If the supervisory authority finds that it is not justifiable to return an animal that has been taken into temporary custody, the supervisory authority may make a decision on sale, rehoming or killing of the animal.
-The supervisory authority may decide that the animal keeper or other responsible persons shall cover the costs of measures under the first and second paragraphs and decisions on killing under the third paragraph. Amounts owed are grounds for enforcement by attachment. If the animal is sold, the proceeds of the sale shall be paid to the owner less the costs of the custody of the animal and of carrying out the sale.
+The supervisory authority may decide that the animal keeper or other responsible persons shall cover the costs of measures under the first and second paragraphs and decisions on killing under the third paragraph. Amounts owed are basis for enforcement by execution lien. If the animal is sold, the proceeds of the sale shall be paid to the owner less the costs of the custody of the animal and of carrying out the sale.
 The police shall assist in the implementation of supervision and decisions when the supervisory authority requests it.
 The King may issue further regulations on the implementation of orders and temporary custody of animals.
 @@ 38 § 33
@@ -193,14 +193,14 @@ The court may in connection with a criminal case impose a prohibition as mention
 @@ 39 § 34
 # Administrative fine
 Anyone who with intent or through negligence contravenes provisions issued in or pursuant to this Act may be subjected to an administrative fine by the supervisory authority. The fine shall be proportionate to the seriousness of the contravention. Account may further be taken of profit that the responsible person has had from the contravention and the supervisory authority's costs in connection with control measures and processing of the case.
-A decision on an administrative fine is grounds for enforcement by attachment.
+A decision on an administrative fine is basis for enforcement by execution lien.
 The King may issue further regulations on administrative fines, including provisions on the setting and calculation of the fine.
 @@ 40 § 35
 # Coercive fine
 The supervisory authority may impose a coercive fine in the form of a single fine or a continuous daily fine on anyone who fails to comply with an individual decision within the time limit set.
 The size of the coercive fine is set taking into account how important it is that the decision is implemented, and what costs this is assumed to entail.
 A coercive fine may be set already in connection with a decision being made when it is considered necessary that the time limit is observed.
-A decision on a coercive fine is grounds for enforcement by attachment. The supervisory authority may waive an accrued coercive fine.
+A decision on a coercive fine is basis for enforcement by execution lien. The supervisory authority may waive an accrued coercive fine.
 The King may issue further regulations on the setting and calculation of coercive fines.
 @@ 41 § 36
 # Establishment of data registers
@@ -254,7 +254,7 @@ In the event of contravention, with intent or through negligence, of provisions 
 If someone acting on behalf of an undertaking has contravened a provision issued in or pursuant to this Act, an administrative fine may be imposed on the undertaking. This applies even if no individual can be subjected to an administrative fine.
 The administrative fine may be imposed according to fixed rates or be assessed in each individual case. In setting the fine, account may be taken of, among other things, the profit or the potential profit that the responsible person has had from the contravention, how serious the contravention is and extra costs that control measures and processing of the case have entailed.
 The King may by regulations issue further rules on the setting of administrative fines and provisions on interest and additional charges if the administrative fine is not paid when due.
-A final decision on an administrative fine is grounds for enforcement by attachment. An administrative fine may also be collected through the fish sales organisation by set-off in the settlement for the catch. The courts may review the size of the fine.
+A final decision on an administrative fine is basis for enforcement by execution lien. An administrative fine may also be collected through the fish sales organisation by set-off in the settlement for the catch. The courts may review the size of the fine.
 @@ 54 § 7b
 To ensure that provisions issued in or pursuant to this Act, or a duty laid down pursuant to this Act, are fulfilled, a coercive fine may be imposed.
 The coercive fine is a continuous fine that runs from a specially set time limit for compliance with an order, if this time limit has expired without the order having been complied with. The Ministry may in special cases reduce or waive an accrued fine.
@@ -263,7 +263,7 @@ A coercive fine may be collected through the fish sales organisation by set-off 
 @@ 55 § 8
 Anyone who with intent or through negligence contravenes provisions issued in or pursuant to this Act is punishable by fines.
 An attempt is punishable in the same way as a completed contravention.
-The master of the vessel may accept a penalty notice on behalf of the principal. The principal may also be sentenced to a penalty in a case brought against the master of the vessel.
+The master of the vessel may accept an optional penalty writ on behalf of the principal. The principal may also be sentenced to a penalty in a case brought against the master of the vessel.
 When criminal liability can be invoked against the master of the vessel for an act that one of the crew of a vessel has committed, the subordinate may be punished only for contravention with intent. In deciding whether the subordinate shall be punished, particular account shall be taken of the preventive effect of the penalty, how gross the contravention is, and whether the person concerned has had or could have obtained an advantage from the contravention.
 @@ 56 § 9
 In the event of contravention of provisions issued in or pursuant to this Act, a vessel that has been used in the contravention, and accessories, catch and gear that are on board, may be confiscated, regardless of who is the owner. Instead of the object, the value may wholly or partly be confiscated from the guilty person or from the person on whose behalf he has acted, or from the owner. It may be decided that charges and other rights in objects that are confiscated wholly or partly lapse. The provisions of the Penal Code § 74 apply correspondingly. When lawful and unlawful catch are mixed together, the whole catch may be confiscated.

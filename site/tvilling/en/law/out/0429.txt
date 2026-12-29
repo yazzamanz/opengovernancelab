@@ -1,0 +1,415 @@
+@@ 0 heading
+Fees, remuneration and judicial appraisal
+@@ 1 heading
+Administrative measures and administrative sanctions
+@@ 2 heading
+Commencement and transitional provisions
+@@ 3 heading
+Requirements for mineral activities
+@@ 4 heading
+Prospecting
+@@ 5 heading
+Exploration and test extraction
+@@ 6 heading
+Extraction rights to minerals
+@@ 7 heading
+Operation of mineral extraction sites
+@@ 8 heading
+Reporting and management of information and material
+@@ 9 heading
+Internal control and supervision
+@@ 10 § 1-1
+# Purpose of the Act
+The Act shall ensure sustainable mineral activities and management of mineral resources that facilitate the highest possible overall value creation, and safeguard society's need for minerals.
+Mineral activities and the management of mineral resources shall take place in a long-term perspective and shall safeguard the interests of climate and the environment, other business activity, the local community otherwise and the natural basis for Sami culture, economic activity and community life.
+@@ 11 § 1-2
+# Substantive scope of the Act
+The Act applies to mineral activities and the management of mineral resources.
+For extraction of minerals that takes place mainly as part of preparing the land from which the materials are extracted for another use, only §§ 2-1, 2-2 and 7-4 apply. In the assessment of whether extraction takes place mainly as part of preparing the land from which the materials are extracted for another use, weight shall be given to
+a. how specific the plan for future use of the area is
+b. how important the commercial aspect of the extraction is
+c. how long the extraction will go on, and how far ahead in time the alternative use of the land lies.
+The Act does not cover petroleum resources (hydrocarbons).
+The Directorate of Mining with the Commissioner of Mines at Svalbard may make individual decisions on which activities or which extraction of minerals are covered by the first and second paragraphs.
+@@ 12 § 1-3
+# Geographical scope of the Act
+The Act applies in the Realm with the exception of Svalbard and Jan Mayen.
+The Act does not apply beyond the limit of private property rights in the sea, unless the purpose of the activity is to extract mineral deposits from an entry point on land and the deposits are located both inside and outside the limit of private property rights in the sea.
+@@ 13 § 1-4
+# Relationship to other rules, private rights, etc.
+Mineral activities may only be carried out within the limits set in this Act and other legislation.
+Permits under this Act do not replace requirements for land-use clarification or necessary permits under other legislation, unless otherwise provided by the Act.
+Permits under this Act do not interfere with and do not entail any decision on private legal relationships between the party that is granted the permit and others, unless otherwise provided by the Act.
+@@ 14 § 1-6
+# The right to deposits
+In this Act, the State's minerals means:
+a. metals with a specific gravity of 5 grams/cm3 or higher, including chromium, manganese, molybdenum, niobium, vanadium, iron, nickel, copper, zinc, silver, gold, cobalt, lead, platinum, tin, zinc, zirconium, tungsten, uranium, cadmium and thorium, and ores of such metals. This nevertheless does not apply to alluvial gold,
+b. the metals titanium and arsenic, and ores of these,
+c. pyrrhotite and pyrite.
+In this Act, the landowner's minerals means all minerals that are not the State's minerals under the first paragraph. This nevertheless does not apply to petroleum under the Act of 4 May 1973 no. 21 on exploration for and extraction of petroleum in the ground beneath Norwegian land territory.
+@@ 15 § 1-7
+# Definitions
+In this Act, the following definitions apply
+a. mineral activities: prospecting for, exploration of and extraction of minerals from naturally occurring mineral deposits and materials left behind from earlier mineral extraction
+b. prospecting: less intrusive work in and sampling from the surface of the ground and geophysical measurements and other measurements of the ground in order to identify possible mineral deposits in the ground
+c. exploration: activity that is necessary to be able to assess whether there is a mineral deposit with a richness, size and qualities that mean that the deposit can be assumed to be commercially viable or to become commercially viable within a reasonable time
+d. test extraction: extraction from a mineral deposit in order to assess the properties and commercial viability of the deposit
+e. extraction: taking out minerals where the purpose is to make use of the minerals
+f. operation: extraction as well as crushing and other processing directly connected with the extraction, and transport of materials within the extraction area
+g. operator: a natural or legal person that applies to carry out or carries out mineral activities, with the exception of the Geological Survey of Norway
+h. construction raw materials: minerals used for building and civil engineering purposes, with the exception of natural stone
+i. natural stone: rocks that are processed and sorted into walling stone, slabs and blanks for use in outdoor areas, worktops, buildings, monuments and the like
+j. industrial minerals: minerals that are used in industrial processes without being raw material for metals or construction raw materials
+k. light metals: metals with a specific gravity below 5 g/cm3 that are not the State's minerals, cf. § 1-6 first paragraph.
+@@ 16 § 1-8
+# Requirement for coordination of case processing
+The authorities shall ensure that processes for considering plans and applications for permits required for mineral activities are coordinated in an efficient and appropriate manner.
+The Directorate of Mining with the Commissioner of Mines at Svalbard may hold a dialogue meeting to plan the consideration of an application for a permit for mineral activities. The operator, the municipality concerned and other relevant authorities affected by the case in question shall take part.
+The Ministry may issue regulations on the implementation of the coordination mentioned in this provision.
+@@ 17 § 1-9
+# National security considerations
+The King may issue regulations on measures that are necessary to safeguard national security interests in connection with mineral activities and the management of mineral resources.
+@@ 18 § 2-1
+# Requirement for responsible mineral activities
+Mineral activities shall be carried out in a responsible manner and in accordance with the applicable rules, and shall safeguard the interests of responsible resource management and safety for personnel, the environment and the surroundings. Mineral activities shall be planned and carried out in such a way that encroachments on the ground, biodiversity and cultural heritage and inconvenience to the local environment and its users are limited as far as possible within what is practically and financially proportionate. The mineral activities must not prevent or impede other business activity without reasonable grounds or impede it to an unreasonable degree.
+The requirement for responsible mineral activities also applies to mineral extraction covered by the reporting duty in § 7-4.
+@@ 19 § 2-2
+# Requirement for competence
+The operator shall ensure that the mineral activities are carried out with the competence necessary to ensure that the requirements for responsible mineral activities are met, and that the activities are carried out in accordance with provisions laid down in or pursuant to the Act.
+The requirement for necessary competence also applies to extraction covered by the reporting duty in § 7-4.
+@@ 20 § 2-3
+# Duty to inform and invite to dialogue
+The operator shall invite to dialogue and inform landowners, neighbours, holders of rights of use who are affected and the municipality about ongoing and planned mineral activities.
+For larger mineral extraction sites and for exploration work of a larger scale or in areas with significant and conflicting interests, the operator shall hold annual meetings.
+@@ 21 § 2-4
+# Duty to secure
+The operator shall implement and maintain safety measures so that the mineral activities do not entail a danger of harm to people, livestock, domesticated reindeer or property.
+The duty to secure under the first paragraph also applies to securing against danger that has arisen from earlier activities within the area where the operator has an operating licence or extracts minerals that do not require an operating licence. The duty to secure in respect of earlier activities also applies for the time after the operator's operation has ceased.
+When the mineral activities cease, the operator shall carry out necessary measures for permanent securing against such danger as is mentioned in the first paragraph.
+@@ 22 § 2-5
+# Duty to clean up and restore
+The operator shall ensure responsible clean-up and restoration within the area covered by the right while the mineral activities are in progress. When the activities cease, the ground and biodiversity shall, as far as possible, be restored in a manner that takes account of further use and of nature's capacity for regeneration.
+The Directorate of Mining with the Commissioner of Mines at Svalbard may set a time limit for when clean-up and restoration shall be completed.
+@@ 23 § 2-6
+# Security to cover costs of securing, clean-up and restoration
+The Directorate of Mining with the Commissioner of Mines at Svalbard may order operators that carry out exploration under § 4-3 to provide financial security for the implementation of safety measures under § 2-4 and clean-up and restoration measures under § 2-5.
+The Directorate shall order operators carrying out test extraction or operation subject to a licence to provide financial security for the implementation of safety measures under § 2-4 and clean-up and restoration measures under § 2-5. The Directorate may also make a decision on the provision of financial security for extraction that does not require an operating licence. In special cases, the Directorate may grant full or partial exemption from the requirement to provide financial security.
+The Directorate may order operators to provide security to the State for safety measures and clean-up and restoration needs that may arise after the mineral activities have ended.
+@@ 24 § 2-7
+# Weight given to the effects of the project on the natural basis for Sami culture, etc.
+In the assessment of whether a permit shall be granted for mineral activities as mentioned in §§ 4-3, 4-13, 5-2 or 6-3 or a permit for expropriation under § 9-1 in traditional Sami areas, substantial weight shall be given to the effect the planned project will have on the natural basis for Sami culture, economic activity and community life.
+In the assessment under the first paragraph, the effects of the project shall be viewed in the context of other implemented or planned projects in the area. Weight shall also be given to factors of significance for the natural basis for Sami culture, economic activity and community life that emerge in consultations carried out under § 2-8.
+If an application for a permit as mentioned in the first paragraph is granted, conditions may be set to safeguard the interests of Sami culture, economic activity and community life.
+@@ 25 § 2-8
+# Conduct and coordination of consultations in traditional Sami areas
+Consultations under this Act shall be conducted in accordance with the rules in the Sami Act chapter 4.
+If consultations are to be conducted on several decisions under this Act in the same case, the authorities shall, as far as possible, coordinate the consultations.
+@@ 26 § 2-9
+# Regulations on requirements for mineral activities
+The Ministry may issue regulations on requirements for mineral activities, including on
+a. requirements for responsible mineral activities and necessary competence, cf. § 2-1 and § 2-2
+b. the detailed content of the duty to inform, cf. § 2-3
+c. the duty to secure, clean up and restore, cf. § 2-4 and § 2-5
+d. security to cover costs of securing, clean-up and restoration, cf. § 2-6.
+@@ 27 § 3-1
+# Right to prospect
+Anyone may prospect for mineral deposits on another person's land.
+Consent from the landowner and affected holders of rights of use to the land is required if prospecting is to take place in areas where the public does not have a right of passage under the Outdoor Recreation Act.
+Consent from the responsible authority is required if prospecting is to take place in areas that belong to a military installation or training area, or in closed mining areas, including deposit sites.
+The right to prospect applies subject to the limitations that follow from this Act and from other rules and decisions on area protection under the Nature Diversity Act and the Cultural Heritage Act. The prospecting shall not hinder the exploration or operation of others under this Act.
+The area limitations under this provision do not apply to airborne measurements.
+@@ 28 § 3-2
+# Duty to give notice and to notify when prospecting
+The prospector shall give notice to the landowner and affected holders of rights of use no later than two weeks before the prospecting begins. In the case of measurements from the air in traditional Sami areas, the prospector shall also give notice to the Sámediggi, the county governor and the district board for reindeer husbandry. Where it would involve unreasonable inconvenience to give each landowner or holder of rights of use individual notice orally or in writing, notice may be given in another suitable manner. The notice shall contain an indication of the area where prospecting is to take place, which activities are to be carried out, the period in which prospecting is to take place, and contact information for the prospector.
+A person who is to carry out geophysical measurements and other measurements of the ground under § 3-1, cf. § 1-7 letter b, shall also notify the Directorate of Mining with the Commissioner of Mines at Svalbard no later than two weeks before the work begins. The notification shall be in writing and state which measurements are to be made, the area where the measurements are to be made, and when the measurements are to take place.
+@@ 29 § 3-3
+# Compensation for damage, inconvenience or additional work
+The prospector has a duty, regardless of fault, to compensate financial loss resulting from damage, inconvenience or additional work that the prospecting causes to the landowner or affected holders of rights of use in the area.
+Disputes about claims for compensation are decided by judicial appraisal, cf. § 10-9.
+@@ 30 § 4-1
+# Exploration of mineral deposits
+The provisions in § 3-1 second to fourth paragraphs apply correspondingly to exploration. In areas with installations for purposes of public benefit and areas located less than 20 metres from such installations, exploration may not take place without consent from the responsible authority. In areas located less than 50 metres from a building used for residential purposes, exploration may not take place without specific consent from landowners and affected holders of rights of use.
+The provision in § 3-3 applies correspondingly.
+@@ 31 § 4-2
+# Right to explore for construction raw materials, natural stone, etc.
+The right to explore for the landowner's minerals that are not industrial minerals and light metals is established by agreement with the landowner. If no agreement is reached, an application may be made for expropriation under § 9-1.
+@@ 32 § 4-3
+# Permit to explore for the State's minerals, industrial minerals and light metals
+Exploration for the State's minerals, industrial minerals and light metals requires a permit from the Directorate of Mining with the Commissioner of Mines at Svalbard. The same applies to exploration of materials left behind from earlier mineral activities.
+The Directorate may grant an exploration permit if
+a. the exploration, as planned, meets the requirements for responsible mineral activities in § 2-1 and the operator meets the requirements for competence in § 2-2
+b. the exploration plan meets the requirements in § 4-6
+c. the applicant is an undertaking registered in the Register of Business Enterprises
+d. there are no special circumstances relating to the exploration area applied for that indicate that an exploration permit should not be granted, including that before the commencement of the Act an agreement was entered into with the landowner on future extraction in the area that is a reasonable reserve for existing operation, and
+e. no others have reserved the area under § 4-5 second paragraph or have an exploration permit, extraction right or operating licence for the State's minerals, industrial minerals or light metals in the exploration area.
+The application for an exploration permit may be refused if the applicant has previously committed serious or repeated infringements of provisions laid down in or pursuant to this Act or earlier minerals legislation.
+The Directorate may set conditions for the permit and lay down any limitations on activities and times for exploration.
+The Directorate shall determine the exploration area. The area must be delimited in an appropriate manner and have a size and shape that can be explored within the rules on the duration of the exploration permit under § 4-8.
+@@ 33 § 4-4
+# Content of the exploration permit
+An exploration permit under § 4-3 gives a right to necessary access to and use of the land in order to carry out the exploration. Physical encroachments on the surface of the property require consent from the landowner.
+@@ 34 § 4-5
+# Requirements for the content of an application for an exploration permit, case processing, etc.
+An application for an exploration permit under § 4-3 shall contain the information that is necessary to assess whether a permit should be granted and which conditions shall be set, including
+a. the applicant's business name and contact information
+b. an indication of the geographical area to which the application applies
+c. documentation of consent from landowners and affected holders of rights of use if exploration is to take place in areas mentioned in § 3-1 second paragraph and § 4-1 first paragraph third sentence
+d. a proposed exploration plan, cf. § 4-6.
+The applicant has the area applied for reserved from the time the application is received by the Directorate of Mining with the Commissioner of Mines at Svalbard and until the application has been considered. The proposed exploration plan and documentation as mentioned in the first paragraph letter c may be submitted subsequently, no later than three months after the application for an exploration permit was submitted.
+The application and the exploration plan shall be made available for public inspection and sent for consultation to the municipality, the county authority, the county governor, landowners and affected holders of rights of use. An application for exploration in traditional Sami areas shall also be sent for consultation to the Sámediggi. The applicant shall notify affected neighbours of the application and the exploration plan.
+@@ 35 § 4-6
+# Exploration plan
+The exploration plan shall give necessary information on
+a. which exploration is planned
+b. which minerals the exploration aims to discover deposits of
+c. where the exploration is to be carried out
+d. the planned period for when the exploration is to be carried out
+e. the existing use of the area
+f. the planning status of the area under the Planning and Building Act
+g. the effect of the project in the area to which the application applies, and on the surroundings, including the cultural environment, other industries, the natural environment in the area and the natural basis for the practice of Sami culture
+h. planned costs and investments.
+If other exploration is planned in the event of an extension of the exploration permit, the exploration plan shall give a general description of this. The Directorate of Mining with the Commissioner of Mines at Svalbard may require the exploration plan to give other relevant information.
+In areas where the operator has a permit for test extraction under § 4-13, the requirement for an exploration plan does not apply.
+If significant changes are made to the exploration plan, a revised exploration plan shall be sent to the Directorate for approval.
+@@ 36 § 4-7
+# Duty to give notice and to notify before the start of exploration for the State's minerals, industrial minerals and light metals
+An operator under § 4-3 shall give notice to landowners and affected holders of rights of use and notify the Directorate of Mining with the Commissioner of Mines at Svalbard of the start of exploration work at least four weeks before it begins. The notice and the notification shall contain necessary information on the exploration that is to take place. If the work is interrupted for more than one year, new notice must be sent at least four weeks before the work is resumed.
+@@ 37 § 4-8
+# Duration of the exploration permit
+A permit for exploration under § 4-3 has a duration of three years from the date of the decision.
+The Directorate of Mining with the Commissioner of Mines at Svalbard may, on application, extend the exploration permit by up to three years at a time provided that
+a. further exploration is necessary to clarify whether there is a commercially viable deposit of the State's minerals, industrial minerals or light metals
+b. the operator has fulfilled duties laid down in or pursuant to this Act
+c. the work included in the exploration plan, cf. § 4-6, has been carried out in a satisfactory manner, or that failure to carry it out is due to special circumstances and the operator can show it to be probable that the area will be explored if the exploration permit is extended.
+The application must have been received by the Directorate no later than three months before the exploration permit expires. The exploration permit applies until an application for extension of the exploration permit or an application for an extraction right under § 5-2 has been finally decided by the public administration.
+On extension of the exploration permit under the second paragraph, the operator shall update the exploration plan, cf. § 4-6. The operator may reduce the exploration area on extension. If the updated exploration plan entails significant changes, the plan shall be made available for public inspection and sent for consultation as laid down in § 4-5 third paragraph.
+The exploration permit may last for a maximum of 15 years.
+@@ 38 § 4-9
+# Transfer of an exploration permit
+An exploration permit under § 4-3 may be transferred following approval from the Directorate of Mining with the Commissioner of Mines at Svalbard. An application for approval must contain necessary information on the transferee.
+The Directorate shall refuse an application for transfer if the transferee does not meet the requirement in § 4-3 second paragraph letter c. § 4-3 third paragraph applies correspondingly.
+It may be set as a condition for transfer that orders issued by the Directorate pursuant to the Act have been complied with before the transfer takes place.
+On transfer of an exploration permit, the transferee assumes all the transferor's rights and duties under or pursuant to this Act and the exploration permit.
+@@ 39 § 4-10
+# Quarantine period after the expiry of an exploration permit, etc.
+In areas where a permit for exploration under § 4-3 expires without an extraction right having been granted, no new exploration permit may be granted during a quarantine period of six months from the time the permit expires.
+The Directorate of Mining with the Commissioner of Mines at Svalbard may not consider applications for an exploration permit during the quarantine period. On expiry of the quarantine period, the rules in § 4-3 apply.
+Before the expiry of the quarantine period, the Directorate may decide that the area shall be specially advertised. The Directorate shall set a time limit for applying for an exploration permit. The conditions for the award of an exploration permit under § 4-3 second and third paragraphs apply correspondingly. The Directorate may lay down relevant and objective criteria to be used when choosing between several applicants for the advertised area.
+@@ 40 § 4-11
+# Regulations on exploration permits
+The Ministry may issue regulations on exploration permits for the State's minerals, industrial minerals and light metals, including on
+a. requirements for an application for an exploration permit, cf. § 4-5
+b. the case processing, including consultation and public inspection, cf. § 4-5
+c. the exploration plan, cf. § 4-6
+d. the exploration area, cf. § 4-3 fifth paragraph
+e. requirements for an application for transfer, cf. § 4-9.
+@@ 41 § 4-12
+# Exploration for and mapping of minerals carried out by the Geological Survey of Norway
+The Geological Survey of Norway may carry out exploration for and mapping of minerals without a requirement for an exploration right under § 4-2 or an exploration permit under § 4-3. Encroachments that may cause significant damage to the property may only be made with consent to this from landowners and affected holders of rights of use.
+Activities under this provision shall meet the requirements in §§ 2-1 to 2-5.
+In areas where an exploration permit or extraction right has been granted for the State's minerals, industrial minerals and light metals, or an operating licence has been granted, the Geological Survey of Norway may only carry out exploration and mapping with consent from the party that holds such a permit.
+The Directorate of Mining with the Commissioner of Mines at Svalbard, landowners and affected holders of rights of use shall be given notice of the start of mapping and exploration under this provision at least four weeks before the activities begin. The notice shall contain necessary information on the activities that are to take place.
+The provision in § 3-3 applies correspondingly.
+@@ 42 § 4-13
+# Permit for test extraction
+The Directorate of Mining with the Commissioner of Mines at Svalbard may grant a time-limited permit for test extraction to an operator under §§ 4-2, 4-3, 5-1 or 5-2. A permit for test extraction may only be granted for the quantity that is necessary to assess the properties and commercial viability of the deposit. The Directorate may set conditions for the permit.
+The Directorate may grant a permit for test extraction if
+a. the applicant has obtained consent from the landowner and affected holders of rights of use to carry out the test extraction or has obtained such a right by expropriation under § 9-1
+b. the test extraction, as planned, meets the requirements for responsible mineral activities in § 2-1 and the operator meets the requirements for competence in § 2-2
+c. the test extraction plan meets the requirements in § 4-15
+d. the applicant is an undertaking registered in the Register of Business Enterprises.
+The application for a permit for test extraction may be refused if the applicant has previously committed serious or repeated infringements of provisions laid down in or pursuant to this Act or earlier minerals legislation.
+@@ 43 § 4-14
+# Application for a permit for test extraction
+An application for a permit for test extraction shall contain the information that is necessary to assess whether a permit should be granted and which conditions shall be set, including
+a. documentation that the applicant has an exploration right, exploration permit or extraction right to the mineral deposit
+b. documentation of consent or an expropriation decision as mentioned in § 4-13 letter a
+c. a proposed test extraction plan, cf. § 4-15
+d. a proposal for the provision of financial security for securing, clean-up and restoration of the test extraction area.
+The application shall be made available for public inspection and sent for consultation to the municipality, the county authority, the county governor, the landowner and affected holders of rights of use. An application for test extraction in traditional Sami areas shall also be sent for consultation to the Sámediggi. The applicant shall notify affected neighbours of the application.
+@@ 44 § 4-15
+# Test extraction plan
+The test extraction plan shall give necessary information on
+a. the purpose and size of the test extraction
+b. the area where the test extraction is to take place, and a map showing the location of the extraction
+c. the planned period for when the test extraction is to be carried out
+d. planned access to the test extraction area
+e. the existing use of the area
+f. the effect of the project in the area to which the application applies, and on the surroundings, including the cultural environment, other industries, the natural environment in the area and the natural basis for the practice of Sami culture
+g. how the test extraction is to be carried out and ended in a manner that safeguards the safety of personnel, the environment and the surroundings
+h. planned handling of materials from the test extraction.
+@@ 45 § 4-16
+# Transfer of a permit for test extraction
+A permit for test extraction may be transferred together with an exploration permit or exploration right. The provision in § 4-9 applies correspondingly.
+@@ 46 § 4-17
+# Regulations on test extraction
+The Ministry may issue regulations on test extraction, including on requirements for an application for a permit for test extraction, cf. § 4-14, and the test extraction plan, cf. § 4-15.
+@@ 47 § 5-1
+# Extraction right to construction raw materials, natural stone, etc.
+Extraction of the landowner's minerals that are not industrial minerals and light metals requires an agreement with the landowner. If no agreement is reached, the operator may apply for expropriation of land and rights under § 9-1 first paragraph letter e. The operator becomes the owner of the minerals when they have been extracted from the ground, unless another time has been agreed with the landowner.
+@@ 48 § 5-2
+# Extraction right to the State's minerals, industrial minerals and light metals
+A party that has an exploration permit under § 4-3 or a right to carry out exploration under § 5-3 fourth paragraph may apply to the Directorate of Mining with the Commissioner of Mines at Svalbard for an extraction right to deposits of the State's minerals, industrial minerals and light metals.
+If the applicant can show it to be probable that there are one or more deposits of the minerals mentioned in the first paragraph in the exploration area that have such a richness, size and quality that they can be assumed to be commercially viable or to become commercially viable within a reasonable time, the applicant is entitled to an extraction right to the commercially viable deposits. In the assessment of commercial viability under this paragraph, it is the value of the minerals at the time the Directorate considers the application that shall be used as the basis.
+An extraction right to commercially viable deposits of industrial minerals and light metals requires an agreement with the landowner in addition to an extraction right under the first paragraph. If no agreement is reached, a party that has an exploration permit under § 4-3 may apply for expropriation of land and rights under § 9-1 first paragraph letter e.
+The award of an extraction right to the State's minerals, industrial minerals or light metals from materials left behind from earlier mineral extraction does not presuppose an exploration permit in the area. An extraction right may not be granted if a party other than the applicant has an exploration permit, extraction right or operating licence in the area.
+The Ministry may issue regulations on requirements for applications for extraction rights and on the case processing in connection with the award of extraction rights under this provision.
+@@ 49 § 5-3
+# Content of an extraction right to the State's minerals, industrial minerals and light metals
+A party that has an extraction right to the State's minerals may
+a. extract and make use of all deposits of the State's minerals in the extraction area
+b. extract deposits of the landowner's minerals as far as is necessary to extract the deposit of the State's minerals
+c. make use of deposits of the landowner's minerals that are not commercially viable and that have been extracted pursuant to the first paragraph letter b, against remuneration under § 10-3.
+The extractor acquires ownership of the minerals when they have been extracted from the ground.
+A party that has an extraction right to industrial minerals and light metals may
+a. extract and make use of all deposits of industrial minerals and light metals in the extraction area
+b. extract and make use of deposits of the State's minerals that are not commercially viable as far as is necessary to extract the deposit of industrial minerals and light metals, against remuneration under § 10-3.
+The extractor acquires ownership of the minerals when they have been extracted from the ground, unless another time has been agreed.
+In the assessment of commercial viability under the first and second paragraphs, it is the value of the minerals at the time the Directorate of Mining with the Commissioner of Mines at Svalbard considers an application for an operating licence under § 6-3 that shall be used as the basis.
+The extraction right gives a right to carry out exploration in the area covered by the right. The provisions on access to and use of the land in § 4-4 first paragraph apply correspondingly. If exploration is to be carried out, an exploration plan shall be prepared, cf. § 4-6. Before the exploration starts, the exploration plan shall be approved by the Directorate, which may decide that the exploration right shall be limited in time. The duty to give notice and to notify in § 4-7 applies correspondingly.
+@@ 50 § 5-4
+# Coordinated extraction
+Where different holders of rights have rights to different parts of the same mineral deposit, and it is clearly rational, for reasons of good resource management, costs or the environment, to coordinate the extraction of the deposit, the Directorate of Mining with the Commissioner of Mines at Svalbard may order the holders of rights to prepare a plan for coordinated extraction. The same applies where coordinated extraction of several mineral deposits would be clearly rational.
+@@ 51 § 5-5
+# Area for an extraction right to the State's minerals, industrial minerals and light metals
+An extraction right under § 5-2 shall be granted for specified geographical areas. The area must be delimited in an appropriate manner and have an appropriate size and shape.
+The Ministry may issue regulations on the extraction area for the State's minerals, industrial minerals and light metals, including on size and shape.
+@@ 52 § 5-6
+# Expiry of an extraction right to the State's minerals, industrial minerals and light metals
+An extraction right to the State's minerals, industrial minerals and light metals expires when
+a. the extraction falls under the Act's requirement for an operating licence and an application for an operating licence under § 6-3 has not been sent to the Directorate of Mining with the Commissioner of Mines at Svalbard within ten years from the day the extraction right was granted
+b. the extraction does not fall under the Act's requirement for an operating licence and more than ten years have passed from the day the extraction right was granted without operation having started
+c. one year has passed since the operating licence lapsed.
+The time limit under the first paragraph letters a and b may be extended under § 5-7. If an application for an operating licence under § 6-3 or an application for extension under § 5-7 is refused, the extraction right expires at the earliest 30 days after the refusal. Applications that have not been received within the time limits that follow from letters a to c will not be considered. The operator retains its right to the part of the extraction area that is not covered by the application for an operating licence until the time limit under the first paragraph letter a or an extended time limit under § 5-7 has expired.
+@@ 53 § 5-7
+# Extension of an extraction right
+The Directorate of Mining with the Commissioner of Mines at Svalbard may extend the time limits under § 5-6 first paragraph letters a and b by up to ten years at a time. Extension of the time limits should normally be granted if the deposit must be considered to be a reasonable reserve for the applicant's operation. An application for extension must have been received by the Directorate within the time limits in § 5-6 first paragraph letters a to c.
+@@ 54 § 5-8
+# Transfer of an extraction right to minerals
+The provision in § 4-9 applies correspondingly to the transfer of an extraction right under § 5-2.
+@@ 55 § 5-9
+# Registration
+An extraction right to the State's minerals shall be registered in the land register.
+Transfer of an extraction right obtains legal protection against third parties by registration in the land register. The same applies to other legal rights created in the extraction right unless otherwise provided in regulations.
+The Ministry may issue regulations on the registration of extraction rights and of legal rights created in the extraction right under the first and second paragraphs.
+@@ 56 § 6-1
+# Extraction subject to notification
+Planned total extraction of mineral deposits of more than 500 m 3 and up to 10,000 m 3 shall be notified to the Directorate of Mining with the Commissioner of Mines at Svalbard at least four weeks before the operation is started.
+@@ 57 § 6-2
+# Mineral extraction that requires an operating licence
+Planned total extraction of mineral deposits of more than 10,000 m 3 requires a licence from the Directorate of Mining with the Commissioner of Mines at Svalbard. Test extraction under § 4-13 does not require an operating licence.
+If special circumstances so indicate, the Directorate may decide that an operating licence shall be required for total extraction below the limit under the first paragraph. The Directorate may depart from individual requirements for the content of an application laid down in § 6-4 first paragraph.
+@@ 58 § 6-3
+# Award of an operating licence
+The Directorate of Mining with the Commissioner of Mines at Svalbard may grant an operating licence if
+a. the activities, as planned, meet the requirements for responsible mineral activities in § 2-1 and the operator meets the requirements for competence in § 2-2
+b. the operating plan meets the requirements in § 6-5
+c. the operator has an extraction right in the area for which an operating licence is applied for
+d. the operator is an undertaking registered in the Register of Business Enterprises
+e. the operator has not previously committed serious or repeated infringements of provisions laid down in or pursuant to this Act or earlier minerals legislation.
+The licence area shall be determined in the operating licence. Conditions may be set for the licence. The operating licence may be limited in time.
+Before a decision on an operating licence may be made, the licence area shall have been clarified in a decision under the Planning and Building Act.
+@@ 59 § 6-4
+# Application for an operating licence
+An application for an operating licence shall contain all information that is necessary to decide whether the conditions in § 6-3 are met, including
+a. an indication of the area to which the application applies
+b. documentation of an extraction right when a permit is applied for to extract the landowner's minerals
+c. information on the status of the area under the Planning and Building Act
+d. a description of the effect of the project on the area to which the application applies, and on the surroundings, including the cultural environment, other industries, the natural environment in the area and the natural basis for the practice of Sami culture, and the operator's assessment and handling of risk elements
+e. an operating plan
+f. a description of the finances of the project and the operator's financial capacity
+g. a proposal for the provision of financial security for securing, clean-up and restoration under §§ 2-4 and 2-5.
+The application shall be made available for public inspection and sent for consultation to the municipality, the county authority, the county governor, landowners, affected holders of rights of use and others who may be directly affected by the planned operation. An application for operation in traditional Sami areas shall also be sent for consultation to the Sámediggi.
+@@ 60 § 6-5
+# Operating plan
+The operating plan shall describe how the extraction is to be carried out throughout the period of operation, and how the extraction is to be ended.
+The plan shall be based on the use of the best available operating methods and technologies. In the assessment of which operating methods and which technology are to be used, the cost to the operator shall be weighed against the effect of the measure.
+@@ 61 § 6-6
+# Notification of the start and stoppage of operation subject to a licence
+A party that has an operating licence shall notify the Directorate of Mining with the Commissioner of Mines at Svalbard before operation
+a. is started
+b. is stopped temporarily for more than four months in a manner that departs from the approved operating plan
+c. is resumed after a temporary stoppage
+d. is ended.
+@@ 62 § 6-7
+# Revision of the operating licence and operating plan
+The Directorate of Mining with the Commissioner of Mines at Svalbard may require the conditions in the operating licence to be revised when ten years have passed since the licence was granted or revised. The same applies to the operating plan when five years have passed since the operating plan was last approved.
+If significant changes are made to the operation or the operating plan, the operator shall on its own initiative send a revised operating plan to the Directorate for approval.
+@@ 63 § 6-8
+# Lapse of the operating licence
+The operating licence lapses if
+a. the operation has not started within five years after the operating licence was awarded
+b. the operation is stopped for more than two years
+c. the extraction right to the landowner's minerals lapses
+d. the extraction right to the State's minerals lapses
+e. judicial appraisal has not been requested within one year after an expropriation permit was granted under § 9-1 first paragraph letter d.
+In cases mentioned in the first paragraph letters a to c, the Directorate of Mining with the Commissioner of Mines at Svalbard may, on application, extend the operating licence by up to three years at a time from the time when the lapse would otherwise have occurred. Conditions may be set for the extension.
+@@ 64 § 6-9
+# Transfer of an operating licence
+An operating licence under this Act and the Act of 19 June 2009 no. 101 on the acquisition and extraction of mineral resources may be transferred. Transfer requires approval from the Directorate of Mining with the Commissioner of Mines at Svalbard.
+The Directorate shall refuse an application for transfer if the party applying to take over the operating licence does not meet the conditions for being granted an operating licence. It may be set as a condition for transfer that orders issued by the Directorate pursuant to the Act have been complied with before the transfer takes place.
+Documentation of the agreement on transfer of the operating licence and documentation of the extraction right shall be enclosed with the application.
+On transfer of an operating licence, the transferee assumes all the transferor's rights and duties under or pursuant to this Act and the decision on the operating licence.
+@@ 65 § 6-10
+# Closure inspection
+On the ending of operation that requires an operating licence under § 6-2, the Directorate of Mining with the Commissioner of Mines at Svalbard shall carry out a closure inspection to check that the operator has ended the operation in accordance with the operating plan.
+@@ 66 § 6-11
+# Regulations on operation
+The Ministry may issue regulations on operation, including on
+a. requirements for the notification of extraction subject to notification, cf. § 6-1
+b. exemptions from the requirement for an operating licence under § 6-2 and requirements that extraction that is exempt from the requirement for an operating licence shall be covered by the requirement for an operating plan
+c. requirements for the application for an operating licence, the operating plan and transfer of an operating licence, cf. §§ 6-4, 6-5 and 6-9
+d. the conduct of a closure inspection on the ending of operation subject to a licence, cf. § 6-10.
+@@ 67 § 7-1
+# Reporting from measurements of the ground
+Operators that carry out geophysical measurements and other measurements of the ground in order to identify possible mineral deposits in the ground, cf. § 1-7 letter b, shall report on the measurements and the results of the measurements to the Directorate of Mining with the Commissioner of Mines at Svalbard after they have been carried out.
+@@ 68 § 7-2
+# Reporting from exploration
+Operators with the following permits shall report annually on the scope and results of their exploration to the Directorate of Mining with the Commissioner of Mines at Svalbard:
+a. exploration permit under § 4-3
+b. extraction right under § 5-2
+c. permit for test extraction under § 4-13.
+When a permit or right as mentioned in the first paragraph expires, the operator shall submit a final report to the Directorate within three months. In addition, the operator shall hand over, free of charge, a representative selection of the sample material. If the operator obtains other rights to the area under this Act, the sample material may not be required to be handed over before the rights expire. The Directorate may extend the time limit by up to six months if there are special reasons for doing so.
+The Directorate may order a party that ends exploration of or operation on the landowner's minerals that are not industrial minerals and light metals to submit a final report as under the second paragraph.
+@@ 69 § 7-3
+# Reporting from operation
+Operators of extraction subject to notification under § 6-1 and operators that have an operating licence under § 6-3 shall report annually on the operation to the Directorate of Mining with the Commissioner of Mines at Svalbard.
+When the operation is ended or an operating licence under § 6-3 expires, the operator shall submit a final report to the Directorate within three months. The final report shall contain the information that is necessary for the Directorate to be able to check that the operation has been ended in accordance with the operating plan and requirements laid down in or pursuant to this Act. In addition, the Directorate may require the operator to hand over, free of charge, a representative selection of the sample material. The Directorate may extend the time limit by up to six months if there are special reasons for doing so. The reporting duty under this paragraph applies correspondingly when an operating licence lapses under § 6-8.
+@@ 70 § 7-4
+# Reporting on extraction of minerals that takes place mainly as part of preparing the land for another use
+The party responsible for extraction that takes place mainly as part of preparing the land from which the materials are extracted for another use, cf. § 1-2 second paragraph, shall report on the extraction to the Directorate of Mining with the Commissioner of Mines at Svalbard if the extraction exceeds 5,000 m 3.
+@@ 71 § 7-5
+# Regulations on reporting
+The Ministry may issue regulations on the reporting duty under §§ 7-1 to 7-4, including on the content and format of the reports and exemptions from the reporting duties.
+@@ 72 § 7-6
+# Order to hand over material and information
+The Directorate of Mining with the Commissioner of Mines at Svalbard may, where necessary, order that material and information that the operator has or prepares on the planning and carrying out of mineral activities under this Act shall be handed over free of charge to the Directorate or to the party designated by the Ministry. The material and information shall be handed over in the manner and in the form decided by the Directorate, as far as is reasonable. The Directorate may also require such material and such information to be available in Norway. The Directorate may also issue orders under this provision to a party that carries out work for the operator.
+@@ 73 § 7-7
+# Duty of confidentiality regarding geological conditions
+Anyone who performs services or work for the Directorate of Mining with the Commissioner of Mines at Svalbard or other administrative bodies has a duty to prevent information on geological conditions that has been reported under §§ 7-1 and 7-2 from being made available to others without consent from the operator.
+The duty of confidentiality under the first paragraph ceases when the holder of rights no longer has an exploration right or extraction right in the area.
+The duty of confidentiality under the first paragraph does not prevent the Directorate from exchanging information on geological conditions with the Geological Survey of Norway.
+@@ 74 § 7-8
+# Management of information
+The operator shall ensure responsible storage of material and information that shall be reported under this chapter.
+@@ 75 § 8-1
+# Internal control
+The operator shall establish and carry out systematic control measures to ensure that the mineral activities are carried out responsibly and in accordance with permits under this Act, and that provisions laid down in or pursuant to the Act are complied with.
+@@ 76 § 8-2
+# Supervision of mineral activities
+The Directorate of Mining with the Commissioner of Mines at Svalbard is the supervisory authority under the Act and supervises that the operator complies with provisions and decisions laid down or made in or pursuant to the Act.
+@@ 77 § 8-3
+# Duty to provide information, etc. in connection with supervision
+The Directorate of Mining with the Commissioner of Mines at Svalbard may order the operator, free of charge, to provide information, hand over documents and other material and carry out reasonable measures that are necessary for the Directorate to be able to perform its tasks under the Act.
+When special reasons so indicate, the Directorate may order parties other than the operator to provide information and hand over documents and other material under the first paragraph.
+@@ 78 § 8-4
+# Duty to give access to areas and necessary assistance in connection with supervision
+The operator shall give the Directorate of Mining with the Commissioner of Mines at Svalbard unimpeded access to areas, installations and equipment connected with the mineral activities, so that the Directorate can carry out the supervision.
+The operator shall, free of charge, give necessary assistance in the conduct of the supervision.
+@@ 79 § 8-5
+# Regulations on internal control and supervision
+The Ministry may issue regulations on internal control and supervision, including on
+a. internal control, cf. § 8-1
+b. the content, conduct and reporting of supervision, cf. § 8-2
+c. the duty to provide information and documentation and to carry out measures in connection with supervision, cf. § 8-3
+d. the duty to give access to areas, installations and equipment, cf. § 8-4

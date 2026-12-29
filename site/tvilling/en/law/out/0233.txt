@@ -335,7 +335,7 @@ In such cases the board calls itself the Pharmacy Appeals Board. Otherwise, §§
 The Ministry may issue regulations on fees for processing applications for a pharmacy licence under chapter 2 and an operating licence under chapter 3.
 @@ 74 § 9-3
 # Coercive fine
-To ensure that conditions set under § 2-8, duties under § 5-4 third paragraph and § 5-5 and orders issued under § 8-3 are fulfilled, the supervisory authority may decide that the pharmacy shall pay a continuous coercive fine for each day that passes after expiry of the time limit set for fulfilment, until fulfilment has taken place. A decision on a coercive fine is a basis for enforcement by attachment.
+To ensure that conditions set under § 2-8, duties under § 5-4 third paragraph and § 5-5 and orders issued under § 8-3 are fulfilled, the supervisory authority may decide that the pharmacy shall pay a continuous coercive fine for each day that passes after expiry of the time limit set for fulfilment, until fulfilment has taken place. A decision on a coercive fine is a basis for enforcement by execution lien.
 @@ 75 § 9-5
 # Penalties
 Anyone who intentionally or negligently contravenes §§ 1-4, 1-5, 2-10, 3-7, 5-5, 6-5 second sentence, 6-9, 6-11, 7-2 first paragraph and 8-2 shall be punished by fines or imprisonment for up to 6 months.

@@ -114,7 +114,7 @@ If conditions are set for the exemption that make the work more expensive, the o
 @@ 22 § 16
 # Orders for repair after damage to a protected structure or installation
 If the owner or user begins work in contravention of the protection or causes damage to a protected structure or installation, he may be ordered to return the cultural monument to its former condition within a reasonable time limit. The same applies when someone else causes damage to a protected structure or installation and the owner or user knew of this without seeking to prevent the damage.
-If the order is not complied with, the competent authority may have the work carried out at the expense of the owner or user. The claim is a basis for enforcement by execution.
+If the order is not complied with, the competent authority may have the work carried out at the expense of the owner or user. The claim is a basis for enforcement by execution lien.
 @@ 23 § 17
 # Maintenance of protected structures, etc.
 If the competent authority becomes aware that a protected structure is falling into decay for lack of maintenance, the structure may be inspected. If there is a danger of it falling into decay, the owner or user may – with the consent of the Ministry – be ordered to carry out measures to counteract this within a reasonable time limit. If the order is not followed, § 16 shall apply correspondingly, unless the owner or user shows that he is unable to manage the restoration for financial reasons.

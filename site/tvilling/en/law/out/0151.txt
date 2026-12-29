@@ -83,7 +83,7 @@ The duty of remediation and restoration does not apply to the extent that it wou
 Within the limits of this section, the Governor of Svalbard or the party authorised by the Ministry may issue orders on which remedial and restoration measures shall be carried out, including on the killing of living organisms to which the contravention relates, or on the return of living organisms or cultural heritage objects to their place of origin.
 @@ 19 § 94
 # (ownership of flora and fauna handled in contravention of the Act, etc.)
-Flora and fauna that have been collected, captured or killed in contravention of this Act, or killed under the authority of §§ 33 first paragraph and 34, are taken charge of by the Governor of Svalbard. The same applies to wildlife found dead, parts of wildlife found dead and animals killed for reasons of animal welfare, and fauna killed in connection with research. The arrangement under the first and second sentences may be enforced by a penalty notice or judgment under the rules of the Criminal Procedure Act on confiscation.
+Flora and fauna that have been collected, captured or killed in contravention of this Act, or killed under the authority of §§ 33 first paragraph and 34, are taken charge of by the Governor of Svalbard. The same applies to wildlife found dead, parts of wildlife found dead and animals killed for reasons of animal welfare, and fauna killed in connection with research. The arrangement under the first and second sentences may be enforced by an optional penalty writ or judgment under the rules of the Criminal Procedure Act on confiscation.
 The Governor of Svalbard decides how such flora and fauna shall be disposed of. The value of flora and fauna as mentioned in the first paragraph accrues to the Svalbard Environmental Protection Fund. The Governor may claim compensation for the value if the Governor is not given access to flora and fauna under this paragraph.
 @@ 20 § 95
 # (compensation)
@@ -114,7 +114,7 @@ Administrative fines are paid to the Svalbard Environmental Protection Fund. The
 # (direct implementation)
 If duties that follow from the Act or decisions pursuant to the Act are not complied with, the Governor of Svalbard or the party authorised by the Ministry may themselves arrange for necessary measures to have the duty complied with. Before this happens, the responsible party shall be given notice with a short time limit for carrying out the measures themselves. Notice may be omitted if the measures are urgent out of consideration for the environment, or if it is uncertain who is responsible.
 When implementing measures under the first paragraph, the Governor of Svalbard or the party authorised by the Ministry may make use of and, if necessary, cause damage to the responsible party's property. The Governor or the party authorised by the Ministry may if necessary decide that, in return for payment, the property of others may also be used or damaged. The State guarantees the payment.
-Expenses for measures under the first paragraph may be claimed from the responsible party. The claim is a basis for enforcement by execution.
+Expenses for measures under the first paragraph may be claimed from the responsible party. The claim is a basis for enforcement by execution lien.
 @@ 24 § 98
 # (the Svalbard Environmental Protection Fund)
 The Svalbard Environmental Protection Fund consists of funds collected pursuant to §§ 32 second paragraph, 78, 94, 95 third paragraph, 96 and 96 a.

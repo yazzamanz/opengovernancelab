@@ -163,7 +163,7 @@ In a case concerning compensation or redress following a criminal prosecution th
 As regards costs of the case in proceedings before the court, the rules in chapter 20 of the Dispute Act apply, but in such a way that the claimant may be ordered to compensate the State's costs of the case only if the action was groundless.
 @@ 38 § 451
 The Ministry may demand repayment of compensation that has been paid to the person charged under the rules in this chapter, if the prosecution against the person charged is later resumed and the person charged is convicted, and it follows from the content of the judgment that compensation should not have been paid.
-A decision under the first paragraph is a basis for enforcement by attachment. In the event of an appeal or an action concerning the attachment under the rules in the Enforcement Act, the court may fully try the size of the repayment claim.
+A decision under the first paragraph is a basis for enforcement by execution lien. In the event of an appeal or an action concerning the attachment under the rules in the Enforcement Act, the court may fully try the size of the repayment claim.
 @@ 39 § 452
 A judgment shall be executed as soon as it is final and enforceable, when not otherwise specifically provided. The same applies to an order that imposes a penalty or costs of the case or other compensation to the State.
 If a final and enforceable judgment is challenged by appeal, or if a petition for reopening has been granted, the court that is to hear the case may by order decide that execution shall be wholly or partly deferred.

@@ -205,7 +205,7 @@ The Ministry may lay down regulations on the towing and net enclosure of catches
 # Prohibition of leaving objects in the sea
 It is prohibited to throw away, or unnecessarily leave, gear, moorings and other objects in the sea or on the seabed that may harm marine life, impede the conduct of harvesting, damage harvesting gear or put vessels in danger.
 A person who acts in contravention of the prohibition in the first paragraph is obliged to clear up after himself or remove the objects. The Directorate of Fisheries may issue orders on clearing up or removal.
-If an order under the second paragraph is not complied with, the Directorate of Fisheries may implement necessary measures at the expense and risk of the responsible party. Expenses for such measures are grounds for enforcement by attachment.
+If an order under the second paragraph is not complied with, the Directorate of Fisheries may implement necessary measures at the expense and risk of the responsible party. Expenses for such measures are basis for enforcement by execution lien.
 @@ 49 § 29
 # Salvage of gear and catches
 A person who salvages gear, light boats and other equipment that have drifted away, been lost or been left behind shall notify the owner of this as soon as possible. The Ministry may lay down regulations on reporting in the event of salvage of gear that has drifted away, been lost or been left behind, including on what has been salvaged and where it was found.
@@ -301,7 +301,7 @@ a. the tasks of the observer
 b. which vessel groups and how many vessels shall have an inspector or observer on board, and how the vessels shall be selected
 c. that the costs of inspector and observer arrangements, including the pay and transport costs, shall be distributed among all participating vessels in a specified vessel group or in special cases be borne wholly or partly by individual vessels
 d. that vessels that have not paid imposed inspector or observer costs may be refused participation in the harvesting activity concerned.
-Claims under decisions under the second paragraph letter c are grounds for enforcement by attachment.
+Claims under decisions under the second paragraph letter c are basis for enforcement by execution lien.
 @@ 68 § 48
 # The control tasks of the sales organisations
 Fish sales organisations under the Fish Sales Organisations Act shall control that provisions laid down in or pursuant to the Act are complied with. The control shall be limited to information that naturally follows from the sales organisation's activity under the Fish Sales Organisations Act, in particular control that catch removals and landed catches are in accordance with provisions laid down in or pursuant to this Act. The Ministry may order the sales organisations to control information on catches that do not fall within the sales organisation's right to first-hand sale.
@@ -350,12 +350,12 @@ c. how the value of catches under the first paragraph shall be determined
 d. whether payment may be made for costs of landing catches under the first paragraph
 e. what the sales organisations may use funds as mentioned in the first paragraph for
 f. that breach of certain provisions under the first paragraph shall nevertheless not entail confiscation of the catch.
-A final decision is grounds for enforcement by attachment, and the value of the catch may be collected by set-off in the catch settlement. The Ministry may issue regulations on temporary withholding of the catch value.
+A final decision is basis for enforcement by execution lien, and the value of the catch may be collected by set-off in the catch settlement. The Ministry may issue regulations on temporary withholding of the catch value.
 @@ 76 § 55
 # Control fee and fee for fisheries research and monitoring
 The Ministry may lay down regulations on a control fee and a fee for fisheries research and monitoring.
 Such regulations may contain provisions on a duty to pay the fee, how it shall be collected and on a duty to provide information for the person who delivers and the person who receives the catch when this is decisive for the extent of the duty to pay the fee.
-Fees owed are grounds for enforcement by attachment.
+Fees owed are basis for enforcement by execution lien.
 @@ 77 § 56
 # Registers
 The Directorate of Fisheries may establish registers for the recording, storage and use of information collected under orders laid down in or pursuant to the Act.
@@ -376,7 +376,7 @@ A person who with intent or through negligence breaches provisions laid down in 
 If someone acting on behalf of an undertaking breaches provisions laid down in or pursuant to the Act, the undertaking may be ordered to pay an administrative fine. This applies even if no individual person may be ordered to pay an administrative fine.
 Administrative fines may be imposed at fixed rates or determined in each individual case. In setting the fine, account may be taken of, among other things, the profit or potential profit that the responsible party has had from the breach, how serious the breach is, and extra costs that control measures and processing of the case have entailed.
 The Ministry may by regulations issue further provisions on the setting of administrative fines and provisions on interest and an additional charge if the administrative fine is not paid when due.
-A final decision on an administrative fine is grounds for enforcement by attachment. Administrative fines may also be collected through the sales organisation by set-off in the catch settlement. The courts may review the size of the fine.
+A final decision on an administrative fine is basis for enforcement by execution lien. Administrative fines may also be collected through the sales organisation by set-off in the catch settlement. The courts may review the size of the fine.
 An administrative fine and a penalty under chapter 12 may not be applied to the same breach.
 @@ 81 § 60
 # Breach of provisions on regulatory measures

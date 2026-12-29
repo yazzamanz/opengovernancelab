@@ -1,0 +1,389 @@
+@@ 0 heading
+Chapter 1 Basic provisions on copyright in intellectual works
+@@ 1 heading
+Chapter 10 Final provisions
+@@ 2 heading
+Chapter 2 Rights of performers and producers etc. (related rights)
+@@ 3 heading
+Chapter 3 Limitation of copyright and management of rights by extended collective licence etc.
+@@ 4 heading
+I General provisions
+@@ 5 heading
+II Use of computer programs and databases
+@@ 6 heading
+III Use of works in educational activities
+@@ 7 heading
+IV Use of works in enterprises, archives, libraries, museums etc.
+@@ 8 heading
+V Use of orphan works in cultural heritage institutions etc.
+@@ 9 heading
+VI Use of works for persons with disabilities
+@@ 10 heading
+VII Use of works in the audiovisual field etc.
+@@ 11 heading
+VIII Resale right on the resale of works of art
+@@ 12 heading
+IX Common provisions on compulsory licences, extended collective licences, tribunals etc.
+@@ 13 heading
+Chapter 4 Transfer of copyright etc.
+@@ 14 heading
+Chapter 5 Penalties and compensation etc.
+@@ 15 heading
+Chapter 6 Special measures in the event of infringement of copyright etc. on the Internet
+@@ 16 heading
+I Processing of personal data and access to subscription information
+@@ 17 heading
+II Measures directed at websites
+@@ 18 heading
+Chapter 7 Provisions for the protection of technological protection systems and electronic rights management information
+@@ 19 heading
+Chapter 8 Miscellaneous provisions
+@@ 20 heading
+Chapter 9 Scope of the Act
+@@ 21 § 1
+# Purpose of the Act
+The purpose of the Act is to
+a. grant rights to those who create, perform or invest in intellectual works or related performances and productions, and thereby also provide an incentive for cultural production
+b. limit the rights with a view to safeguarding a reasonable balance between the interests of the rightholders on the one hand and the interests of users and the general public on the other hand, so that intellectual works and related performances and productions can be used where this is reasonable out of consideration for society, such as use within the private sphere and out of consideration for freedom of information and expression
+c. facilitate simple ways of agreeing on the use of intellectual works and related performances and productions.
+@@ 22 § 2
+# Copyright in intellectual works
+A person who creates an intellectual work has copyright in the work, and is referred to as the author.
+In this Act, intellectual works means literary or artistic works of any kind that are an expression of original and individual creative intellectual effort, such as
+a. texts of all kinds, including fiction and non-fiction
+b. oral lectures
+c. stage works, whether dramatic, dramatico-musical or choreographic works, pantomimes and radio plays
+d. musical works, with or without words
+e. cinematographic works
+f. photographic works
+g. paintings, drawings, graphic art and similar pictorial art
+h. sculpture of all kinds
+i. architecture, both drawings and models, and the structure itself
+j. pictorial tapestries and articles of artistic handicraft and applied art, both the original design and the work itself
+k. maps, as well as drawings and graphic and three-dimensional representations of a scientific or technical nature
+l. computer programs
+m. translations and other adaptations of works mentioned above.
+§ 23 applies to photographic pictures that are not intellectual works.
+@@ 23 § 3
+# Content of copyright
+Copyright confers the exclusive right to dispose of the intellectual work by
+a. producing permanent or temporary copies of the intellectual work, regardless of the manner and form in which this is done
+b. making the work available to the public.
+The work is made available to the public when
+a. copies of the work are offered for sale, rental or lending or are otherwise distributed to the public
+b. copies of the work are displayed publicly without the use of technical aids
+c. the work is performed publicly
+d. the work is communicated to the public, by wire or wireless means, including when the work is broadcast or made available in such a way that the individual can choose the time and place of access to the work.
+It is not permitted to stream or otherwise use intellectual works that, manifestly in contravention of this Act, have been made available to the public on the Internet or another electronic communications network when use from the unlawful source is liable to harm the financial interests of the author to a material extent. Remuneration and compensation under § 81 may be imposed only in the case of intentional contravention of the provision in this paragraph.
+The exclusive right under the first paragraph covers the intellectual work in its original or altered form, in translation or other adaptation, in another literary or artistic form or in another technique.
+@@ 24 § 4
+# Certain temporary copies
+When the incidental or transient production of temporary copies constitutes an integral and essential part of a technical process and has as its sole purpose to enable
+a. lawful use of a work, or
+b. a transmission in a network by an intermediary on behalf of third parties,
+such production of copies is not covered by the exclusive right under § 3, unless it has independent economic significance.
+The provision in the first paragraph does not apply to computer programs and databases.
+@@ 25 § 5
+# Right to be named and protection against derogatory use (moral rights)
+When copies of an intellectual work are produced and when the work is made available to the public, the author is entitled to be named in the manner required by proper usage, provided that naming is practically possible.
+A work may not be altered or made available to the public in a manner or in a context that is prejudicial to the reputation or individuality of the author or of the work.
+The author may not waive the right under the first and second paragraphs, unless this concerns a use of the work that is limited in nature and extent.
+If a work is made available in such a prejudicial manner or in a context as mentioned in the second paragraph, the author has, even if consent has been given to the use, the right to demand that this is not done under the author's name or that it is indicated in a satisfactory manner that the alterations do not originate from the author. The author may not waive this right.
+@@ 26 § 6
+# Adaptations etc.
+A person who translates or otherwise adapts an intellectual work or converts it into another literary or artistic form has copyright in the work in this form, but may not dispose of it in contravention of the copyright in the original work.
+Copyright does not prevent new and independent works from being created by making use of existing works. In that case, the copyright in the new work is not dependent on the copyright in the original work.
+@@ 27 § 7
+# Composite works
+A person who, by combining several intellectual works or parts of intellectual works, creates a composite work has copyright in the composite work, but this right does not limit the copyright in the individual works of which the composite work consists.
+@@ 28 § 8
+# Joint works
+If an intellectual work has been created by the joint creative intellectual effort of several authors and the contributions of the individuals cannot be distinguished as independent works, they acquire copyright in the work jointly.
+The first making public of the work requires consent from all the authors, if they have not expressly or tacitly consented in advance. The same applies to making the work public in another manner or in another form than previously. Each of the authors may, however, demand or consent to the work being made public again in the same manner.
+Each of the authors may bring legal proceedings concerning infringement of the rights, and each of them is regarded as an aggrieved party.
+@@ 29 § 9
+# Unknown author
+If a work has lawfully been made available to the public without the author being named or being identifiable in another way, the editor may act on behalf of the author until the identity of the author becomes known. If the editor is not named either, the publisher, or another person with a corresponding function, may act on behalf of the author.
+@@ 30 § 10
+# Making public and publication
+An intellectual work has been made public when it has lawfully been made available to the public.
+An intellectual work has been published when a reasonable number of copies of the work have, with the consent of the author, been placed on the market or otherwise distributed among the public. An intellectual work has also been published when, with the consent of the author, it has been made available to the public on the Internet, in another electronic communications network or in a database, in such a way that the user can produce copies of the work and can choose the time and place of access to the work.
+@@ 31 § 11
+# Term of protection of copyright
+The term of protection of copyright lasts for the lifetime of the author and 70 years after
+a. the end of the year of the author's death, for works with one author
+b. the end of the year of death of the last surviving author, for joint works under § 8
+c. the end of the year of death of the last survivor of the principal director, the author of the screenplay, the author of the dialogue and the composer of music created for the purposes of the film recording, for cinematographic works
+d. the end of the year of death of the last survivor of the author of the lyrics and the composer, for musical works where both lyrics and music were created for the purposes of the work.
+@@ 32 § 12
+# Term of protection of anonymous intellectual works
+When a work has been made public without the author being named or being identifiable in another way, the copyright lasts for 70 years after the end of the year in which the work was first made public. If the work consists of several parts, the term of protection is calculated separately for each individual part. The copyright in works by an unknown author lasts for 70 years after the end of the year in which the work was created, if the work is not made public during this period.
+If, during this period, the author is named or identified in another way, or if it is disclosed that the author died before the work was made public, the term of protection is determined under § 11.
+@@ 33 § 13
+# Term of protection of works not previously made public
+A person who for the first time lawfully makes available to the public an intellectual work that has not been made public before the expiry of the term of protection under §§ 11 and 12 acquires the same right as an author under § 3. This right lasts for 25 years after the end of the year in which the work was first made available to the public.
+@@ 34 § 14
+# Intellectual works without copyright protection
+Acts, regulations, court decisions and other decisions of public authorities are without protection under this Act. The same applies to proposals, reports, statements and the like that concern the exercise of public authority, and have been issued by a public authority or a publicly appointed council or committee, or published by the public authorities. Correspondingly, official translations of such texts are without protection under this Act.
+Intellectual works that have not been created specifically for use in documents as mentioned in the first paragraph, and that are quoted from or reproduced in a separate annex, are not covered by this provision. Nor does the first paragraph apply to poetry, musical works or works of art.
+@@ 35 § 15
+# Relationship to protection under other legislation
+Registration of an intellectual work as a design does not affect the protection of the work under this Act.
+Layout designs of integrated circuits are not covered by this Act, but are regulated by the Act of 15 June 1990 no. 27 on the protection of layout designs of integrated circuits.
+@@ 36 § 16
+# Exclusive right of performers
+A performer has the exclusive right to dispose of his or her performance of a work or expression of tradition by
+a. making a permanent or temporary recording of the performance
+b. producing permanent or temporary copies of a recording of the performance
+c. making the performance or a recording of it available to the public. For public performance and communication to the public of sound recordings, the provisions in § 21 nevertheless apply, unless the communication takes place in such a way that the individual can choose the time and place of access to the recording.
+The protection under this provision lasts for 50 years after the end of the year in which the performance took place. If a film is published or made public during the period mentioned in the first sentence of this paragraph, the protection lasts for 50 years after the end of the year in which the recording was first published or made public. If a sound recording is published or made public during the period mentioned in the first sentence of this paragraph, the protection lasts for 70 years after the end of the year in which the recording was first published or made public.
+When a copy of a recording that reproduces a performer's performance of a work or expression of tradition has, with the consent of the performer, been sold or otherwise transferred within the EEA, the copy may be further distributed in ways other than by rental.
+Unless otherwise agreed, an agreement on the recording on film of a performer's performance also includes the right to rent out copies of the film.
+The provisions in § 3 first to third paragraphs, §§ 4, 5, 8 to 10, 25, 26, 29, 30, 33 to 36, 40, 43 to 55, 56 a, 57, 58, 62 to 70 and 75 to 77 apply correspondingly.
+@@ 37 § 17
+# Termination of an agreement on rights to sound recordings
+A performer who has transferred rights to a sound recording to a producer may terminate the agreement when 50 years have passed after the end of the year in which the sound recording was first published, or if publication has not taken place, after the end of the year in which the sound recording was otherwise made public, if the producer does not
+a. offer a sufficient number of copies of the sound recording for sale, and
+b. make the sound recording available in such a way that the public can choose the time and place of access to the recording.
+The performer must notify the producer that the right of termination under this section will be exercised. If the producer does not carry out the acts mentioned in the first paragraph letters a and b within one year after having received notice, the agreement may be terminated.
+If several performers contribute to a sound recording, all must agree if the agreement is to be terminated. When several have contributed to a sound recording, the producer shall, if a performer so requests, provide information on who has rights to the recording.
+If an agreement is terminated under this provision, the producer's rights under § 20 and § 21 to the sound recording to which the agreement applies cease.
+The right to terminate the agreement under this section may not be waived.
+@@ 38 § 18
+# Performer's right to supplementary remuneration
+A performer who has transferred rights to a sound recording to a producer and has agreed on a one-off remuneration is entitled to a supplementary remuneration from the producer for each full year that follows when 50 years have passed after the end of the year in which the sound recording was first published, or if publication has not taken place, after the end of the year in which the sound recording was otherwise made public.
+For each sound recording, the total annual supplementary remuneration shall correspond to 20 per cent of the producer's income from the production of copies and making available of the sound recording in the year preceding the year for which the remuneration is to be paid. Income from rental, compensation for the production of copies for private use under § 26 fourth paragraph and remuneration for public performance and communication to the public under § 21 are not included in the calculation of the remuneration.
+In relation to those liable to pay remuneration, the remuneration must be claimed through a collection and distribution organisation that has been approved by the Ministry on the basis that it represents a substantial number of performers who contribute to sound recordings used in Norway, and is suited to manage the rights in the field. The Ministry may in regulations lay down further rules on approval of a collection and distribution organisation and administration of the scheme.
+At the request of a performer or an approved collection and distribution organisation, a producer of sound recordings shall hand over any information that is necessary to ensure that the annual supplementary remuneration is paid.
+The right to supplementary remuneration under this section may not be waived.
+@@ 39 § 19
+# Agreement on recurring remuneration
+If a performer has transferred rights to a sound recording to a producer and agreed on recurring remuneration, neither advance payments nor contractual deductions shall be deducted from the recurring remuneration for the time that follows when 50 years have passed after the end of the year in which the sound recording was first published, or if publication has not taken place, after the end of the year in which the sound recording was otherwise made public. Deductions may nevertheless be made if the performer has expressly approved this.
+@@ 40 § 20
+# Exclusive right of producers
+A producer of sound recordings and films has the exclusive right to dispose of the recording by producing permanent or temporary copies of it and making the recording available to the public. For public performance and communication to the public of sound recordings, the provisions in § 21 nevertheless apply, unless the communication takes place in such a way that the individual can choose the time and place of access to the recording.
+The protection under this provision lasts for 50 years after the end of the year in which the recording took place. If a film is published or made public during the period mentioned in the first sentence of this paragraph, the protection lasts for 50 years after the end of the year in which the recording was first published or made public. If a sound recording is published during the period mentioned in the first sentence of this paragraph, the protection lasts for 70 years after the end of the year in which the recording was first published. For sound recordings that are not published, but that are otherwise made public during the same period, the protection lasts for 70 years after the end of the year in which the recording was first made public.
+When a copy of a sound recording or a film has, with the consent of the producer, been sold or otherwise transferred within the EEA, the copy may be further distributed in ways other than by rental.
+The provisions in § 3 first to third paragraphs, §§ 4, 9, 10, 26, 29, 30, 33 to 36, 40, 43 to 55, 56 a, 57, 58 and 62 to 66 apply correspondingly.
+@@ 41 § 21
+# Remuneration for public performance and communication to the public of sound recordings
+Sound recordings of performers' performances may, against remuneration, be made available to the public by public performance and communication to the public. This does not apply to communication in such a way that the individual can choose the time and place of access to the recording.
+Both the producer of the recording and the performers whose performance is reproduced are entitled to remuneration. If two or more performers have collaborated in the performance, they must assert the claim for remuneration jointly. In relation to those liable to pay remuneration, the claim for remuneration must be asserted through a collection and distribution organisation that has been approved by the Ministry. The Ministry may in regulations lay down further rules on the collection and distribution of remuneration. The amount of the remuneration shall be determined independently of the liability to pay a levy under § 3 of the Act of 14 December 1956 no. 4 on a levy on the public performance of performers' performances etc.
+Rightholders who are not members of an organisation approved under the second paragraph must themselves submit a claim for remuneration to the organisation. The claim must be submitted within three years after the end of the year in which the recording was performed or communicated. Remuneration for retransmission may in any event be distributed according to the principles in § 64.
+The provisions in §§ 5, 29, 30, 36, 40 and 43, cf. §§ 25, and 75 fourth paragraph apply correspondingly.
+The provisions of this section do not apply to sound recordings that are included in films, if the use of the sound recording that would otherwise be subject to remuneration has already been cleared upon the transfer to the film. For public performance and communication to the public of sound recordings that are not protected under this Act, the Act of 14 December 1956 no. 4 on a levy on the public performance of performers' performances etc. applies.
+The duty to pay remuneration under this section applies for 70 years after the end of the year in which the recording was first published or made public.
+@@ 42 § 22
+# Rights of broadcasting undertakings
+A broadcast or parts of it may not, without the consent of the broadcasting undertaking,
+a. be recorded on a device that can reproduce it
+b. be transmitted wirelessly or retransmitted to the public by wire
+c. be made available to the public in another way for commercial purposes.
+If a broadcast has been recorded on a device as mentioned in the first paragraph, it may not, without the consent of the broadcasting undertaking, be transferred to another device until 50 years have passed after the end of the year in which the first broadcast took place.
+The Ministry may in regulations lay down conditions for the transmission of a broadcast directly within a business or other enterprise through a radio or television receiver.
+Notwithstanding this provision, a television company that is established within the EEA may in its general news broadcasts, free of charge, broadcast short extracts from events of great interest to the public which another television company has exclusive rights to broadcast. Short extracts from such an event shall not be longer than warranted by the news purpose, and may in any event not exceed 90 seconds. Extracts may be reproduced only for as long as the event is of news interest. The source of the extract shall be stated unless this is impossible for practical reasons, and the character of the original broadcast may not be altered or impaired. After the television company has broadcast extracts in a broadcast, the company may make the same news broadcast in which the extract is included available as an on-demand audiovisual service.
+The provisions in §§ 4, 9, 10, 26, 29, 30, 33 to 36, § 40 first paragraph letter a, §§ 43 to 45, 48, 49, 54, 55, 56 a, 58, 62 and § 65 first to third paragraphs apply correspondingly.
+@@ 43 § 23
+# The exclusive right to photographic pictures
+A person who makes a photographic picture has the exclusive right to produce copies of it, whether by photography, printing, drawing or in another way, and to make it available to the public. A photographic picture means a picture that has been produced by using a camera or by another technique that can be equated with photography.
+The exclusive right to a photographic picture lasts for the lifetime of the photographer and 15 years after the end of the year of the photographer's death, but nevertheless at least 50 years from the end of the year in which the picture was made. If two or more persons hold the exclusive right together, the term of protection runs from the end of the year of death of the last survivor.
+The term of protection of a photographic picture by an unknown photographer lasts for 50 years from the end of the year in which the picture was made. If the photographer is named or identified in another way during this period, the term of protection is determined under the second paragraph.
+The provisions in §§ 3 first and second paragraphs, 4, 5, 8 to 10, 14, 25 to 38, 40, 43 to 58, 62 to 70, 72 to 75, 77 and 105 apply correspondingly to photographic pictures to the same extent as they apply to photographic works.
+If a photograph is subject to copyright, that right may also be asserted.
+@@ 44 § 24
+# The exclusive right to databases
+A person who produces a database, such as a form, a catalogue, a table, a program or similar production, where the collection, verification or presentation of the contents involves a substantial investment, has the exclusive right to dispose of the whole or substantial parts of the contents of the database by extraction from or re-utilisation of the database.
+The exclusive right under the first paragraph applies correspondingly to repeated and systematic extraction or re-utilisation of insubstantial parts of the database, if this constitutes acts that harm the normal use of the database or unreasonably disregard the legitimate interests of the producer.
+The exclusive right to a database as mentioned in the first paragraph lasts for 15 years after the end of the year in which the database was produced. If the database is made public during this period, the protection lasts for 15 years after the end of the year in which the database was first made public.
+If the database as mentioned above is wholly or partly subject to copyright, that right may also be asserted.
+The provisions in §§ 3 third paragraph, 4, 8 to 10, 14, 26 to 29, 33 to 36, 40, 41 fourth and fifth paragraphs, 43 to 58 and 62 to 66 apply correspondingly.
+An agreement that extends the producer's right under the first paragraph to a database that has been made public may not be asserted.
+@@ 45 § 24a
+# The exclusive right to press publications
+@@ 46 § 25
+# General provisions on the use of intellectual works under this chapter
+When intellectual works are used pursuant to the provisions in this chapter, the author retains his or her moral rights under § 5, with the limitation that follows from § 39.
+When a work is reproduced publicly under the rules in this chapter, this may be done to the extent and in the form that the purpose requires. The character of the work may not be altered or impaired. The source shall always be stated in the manner required by proper usage.
+@@ 47 § 26
+# Copying for private use
+When it is not done for commercial purposes or on the basis of a work that has been reproduced in contravention of this Act, single copies of a work that has been made public may be produced for private use. Such copies may not be used for any other purpose.
+The provision in the first paragraph does not confer a right to
+a. imitate architecture through the erection of structures
+b. produce digital copies of computer programs
+c. produce digital copies of databases in digital form
+d. produce copies of works of art by photocopying, casting, impression or a corresponding method when the copy may be perceived as an original.
+The provision in the first paragraph does not confer a right to have the production carried out with the help of others in the case of
+a. musical works
+b. cinematographic works
+c. sculpture, pictorial tapestries and articles of artistic handicraft and applied art
+d. artistic reproduction of other works of art.
+Persons with disabilities may, notwithstanding the preceding sentence, have the production of musical and cinematographic works carried out with the help of others who do not take part for commercial purposes, when this is necessary because of the disability. The help of others means assistance from an outside person, either in the actual production of copies or by production equipment being made available.
+For the production of copies under the first paragraph, authors are given reasonable compensation through annual appropriations in the national budget. The Ministry may in regulations lay down further rules on the distribution of the compensation.
+The production of copies on the basis of a work that has been reproduced in contravention of this Act, cf. the first paragraph, may be sanctioned with remuneration and compensation under § 81 only if the contravention is intentional.
+@@ 48 § 27
+# Distribution of copies (exhaustion)
+If a copy of a work has been sold or otherwise transferred with the consent of the author, the copy may be further distributed among the public. The provisions apply only where the copy has been transferred within the EEA. If the copy has been transferred outside this area, the provision in the second sentence does not prevent the copy from being acquired by a person for private use or being further distributed by lending or rental.
+The provision in the first paragraph does not, with the exception of structures and articles of everyday use, permit rental. Nor does the provision permit the lending of machine-readable copies of computer programs. Exchange carried on as an organised activity is equated with rental.
+@@ 49 § 28
+# Display of copies (exhaustion)
+If a work has been published, or if the author has transferred copies of a work of art or a photographic work, the copies may be displayed publicly. Copies of a work of art that has been made public and of a photographic work that has been made public may be displayed publicly in connection with teaching.
+@@ 50 § 29
+# Quotation
+It is permitted to quote from a work that has been made public, in accordance with proper usage and to the extent required by the purpose.
+@@ 51 § 30
+# Incidental or subordinate inclusion of a work
+A work that has been made public may be included in a work or other material where it forms part of the background or in a corresponding way plays an incidental or subordinate role in the context.
+@@ 52 § 31
+# Reproduction of works located in public spaces
+A work may be depicted when it is permanently located in or near a public square or road or a corresponding publicly accessible place. This nevertheless does not apply when the work is clearly the main subject, and the reproduction is used commercially.
+Structures may be freely depicted.
+@@ 53 § 32
+# Public proceedings etc.
+Any person may, without the consent of the author, make available to the public proceedings in public assemblies, boards, councils and the like, in meetings of elected public authorities, in court cases and at open meetings held to discuss matters of general interest, with the limitations that follow from § 34. An author nevertheless has the exclusive right to publish collections of his or her own contributions.
+@@ 54 § 33
+# Access to documents etc.
+Protection under this Act does not prevent access to documents under the Public Administration Act and the Freedom of Information Act or other legislation.
+Nor does the Act prevent works from being used in connection with the police's fight against crime, as evidence, or in case processing under the Patents Act, the Designs Act and the Trade Marks Act, or prevent works from being made available and used in accordance with the Planning and Building Act § 2-4.
+@@ 55 § 34
+# Limitations on further use of documents and the right to quote from documents that have not been made public
+Documents that have been relied on as evidence or as an expert opinion or the like in proceedings as mentioned in § 32, and documents to which access has been given as mentioned in § 33, may not be used in contravention of this Act.
+It is nevertheless permitted to quote from such documents in accordance with proper usage and to the extent necessary for an account of the proceedings or of the case for which the document is of significance, even if the work has not been made public.
+@@ 56 § 35
+# Public reproduction of debate programmes
+Debate programmes that are broadcast and in which matters of general interest are discussed may be reproduced publicly by any person in accordance with proper usage and to the extent required by the purpose. An author nevertheless has the exclusive right to publish collections of his or her own contributions.
+@@ 57 § 36
+# Reproduction of works in media coverage of current events
+A work that forms part of a current event may, in media coverage of the current event, be reproduced in accordance with proper usage and to the extent required by the purpose.
+A work of art that has been made public, a photographic work that has been made public or a cinematographic work that has been made public and that is connected with the current event without forming part of it may also, on the same conditions as in the first paragraph, be reproduced against remuneration. This does not apply to works that have been created in the course of commercial activity with a view to reproduction in the media.
+When a television company, pursuant to § 22 fourth paragraph, reproduces short extracts from events of great interest to the public, the company may reproduce works that form part of the extract.
+@@ 58 § 37
+# Reproduction of works of art and photographic works in critical and scientific presentations and biographies
+A work of art that has been made public and a photographic work that has been made public may be reproduced in connection with the text in a critical or scientific presentation that is not of a generally informative character, when this is done in accordance with proper usage and to the extent required by the purpose.
+With the same limitation, a photographic work that has been made public may, against remuneration, also be reproduced in a critical or scientific presentation of a generally informative character and in connection with texts intended for use in education.
+A portrait of a person that has been made public in the form of a photographic work may, against remuneration, be reproduced in a text with biographical content.
+The provisions in this section do not confer a right to reproduction in digital form, unless this concerns a non-commercial reproduction under the first paragraph.
+@@ 59 § 38
+# Reproduction of works of art and photographic works in catalogues etc.
+Works of art and photographic works that form part of a collection or that are exhibited or offered for sale may be depicted in a catalogue of the collection, in a catalogue of works that are exhibited or offered for sale, and in a notice of the exhibition or sale. A catalogue may be produced only by printing, photocopying or a similar method.
+@@ 60 § 39
+# Alteration of structures and articles of everyday use
+Structures and articles of everyday use may be altered without the consent of the author when this is done for technical reasons or out of consideration for their use.
+@@ 61 § 40
+# Free use at ceremonies, youth gatherings and other events
+A published work may be performed publicly and communicated to the public at
+a. a religious ceremony or a ceremony based on non-religious beliefs
+b. youth gatherings and other events where the performance or communication of intellectual works is not the essential element, if the listeners or spectators are admitted without payment, and the event does not even indirectly take place for commercial purposes.
+This section does not apply to cinematographic works, stage performance of stage works, or performance and communication by broadcasting.
+@@ 62 § 41
+# Right to make changes to computer programs and databases
+A person who has the right to use a computer program may produce copies of, alter and adapt the program to the extent necessary to use the program in accordance with its purpose, including also to correct errors in the program.
+A person who has the right to use a computer program may produce a back-up copy to the extent necessary for the use of the program.
+A person who has the right to use a copy of a computer program may, in connection with such reading, display on screen, running, transmission or storage of the program as the user is entitled to carry out, observe, study or test how the program works in order to determine the ideas and principles that underlie the individual parts of the program.
+A person who has the right to use a database may carry out such acts as are necessary for access to the contents of the database and normal use of it.
+The provisions in the second, third and fourth paragraphs may not be departed from by agreement.
+@@ 63 § 42
+# Reverse engineering of computer programs
+It is permitted to produce copies of the code of a computer program and to translate the form of the code when this is a prerequisite for obtaining the information that is necessary to achieve functional interoperability between an independently developed computer program and other programs, if
+a. the acts are carried out by a person who has the right to use a copy of a computer program, or on that person's behalf by a person who has permission to do so
+b. the information that is necessary to achieve functional interoperability has not previously been readily available to the persons mentioned in letter a, and
+c. the acts are limited to the parts of the original program that are necessary to achieve functional interoperability.
+The information that has been obtained by application of the provision in the first paragraph may not
+a. be used for purposes other than to enable functional interoperability with the independently developed computer program
+b. be passed on to others, except when this is necessary to enable functional interoperability with the independently developed computer program
+c. be used for the development, production or marketing of a computer program that is substantially similar to the original in its design, or for any other act that infringes the copyright in the program.
+The provisions in this section may not be departed from by agreement.
+@@ 64 § 43
+# Free use of works in educational activities
+A published work may be performed publicly and communicated to the public in teaching. If the author has transferred copies of a work of art or photographic work or if such works have been made public, the work may be performed publicly and communicated to the public in teaching.
+The first paragraph does not apply to
+a. cinematographic works
+b. stage performance of stage works
+c. communication by broadcasting
+d. performance and communication within the framework of organised concert activities.
+In the case of commercial teaching, this section also does not apply to
+a. performance and communication of databases, or
+b. other communication to the public by wire or wireless means.
+Performance and communication in ordinary classroom teaching are regarded as taking place within the private sphere.
+For use in their own teaching, teachers and pupils may make recordings of their own performance of works. Such recordings may not be used for other purposes.
+The Ministry may in regulations decide that schools and other educational institutions may, free of charge, make recordings of broadcasts for time-shifted use.
+@@ 65 § 44
+# Compulsory licence for composite works for use in teaching etc.
+In composite works intended for use in teaching, a religious ceremony or a ceremony based on non-religious beliefs, compiled from works by a large number of authors, minor parts of literary works and musical works or such works of small extent may be reproduced when five years have passed after the end of the year in which the work was published. In connection with the text, works of art and photographic works may also be reproduced when five years have passed after the end of the year in which the work was made public. Works that have been prepared for use in teaching may not be reproduced in a composite work with the same purpose. The provisions in this section do not confer a right to reproduction in digital form.
+The author is entitled to remuneration.
+@@ 66 § 45
+# Compulsory licence for use of works in public examinations
+Copies of a published work may be produced for use in public examinations. The author is entitled to remuneration.
+@@ 67 § 46
+# Extended collective licence for use of works in educational activities
+For use in one's own educational activities, copies of a published work may be produced when the conditions for an extended collective licence under § 63 first paragraph are met or the production of copies takes place under permission granted by a tribunal under the provisions in § 65 fourth paragraph. Recordings of broadcasts may also be made when the conditions for an extended collective licence under § 63 first paragraph are met. This nevertheless does not apply where the broadcast consists of a cinematographic work that must be perceived as also intended for use other than performance and communication through television, unless only minor parts of the work are used in the broadcast.
+A recording centre that has been approved by the Ministry may, for use in educational activities, make recordings as mentioned in the first paragraph when it meets the conditions for an extended collective licence under § 63 first paragraph.
+Copies produced pursuant to the first and second paragraphs may be used only within the educational activities that are covered by the agreement under § 63.
+The Ministry may issue regulations on the storage and use of recordings under the first and second paragraphs.
+@@ 68 § 47
+# Extended collective licence for use of works in institutions, commercial enterprises etc.
+Public and private institutions, organisations and commercial enterprises may, for use within their activities, produce copies of a published work when they meet the conditions for an extended collective licence under § 63 first paragraph. On the same conditions, recordings of broadcasts may be made. This nevertheless does not apply where the broadcast consists of a cinematographic work that must be perceived as also intended for use other than performance and communication through television, unless only minor parts of the work are used in the broadcast.
+Copies produced pursuant to the first paragraph may be used only within the activities that are covered by the agreement under § 63.
+@@ 69 § 48
+# Recordings for use in certain residential institutions
+For time-shifted use in their own institution, residential institutions within the health, social or correctional services may, free of charge, make recordings of works that are included in broadcasts. Such recordings may be made only when it is difficult for the residents of the institution to follow the broadcast at the time it is broadcast, and must be deleted within one week after they were made.
+@@ 70 § 49
+# Use of works in archives, libraries, museums etc.
+The Ministry may in regulations lay down rules on a right for archives, libraries, museums and educational and research institutions to produce copies of works for conservation and safeguarding purposes, research purposes and other special purposes. The provision does not apply to commercial use.
+The Ministry may lay down rules providing that archives, libraries, museums and educational institutions may, by means of terminals on their own premises, make works in the collections available to individuals when this is done for research purposes or private study purposes.
+@@ 71 § 49a
+# Use of works that are included in the collections of cultural heritage institutions, but are not available in commerce
+@@ 72 § 50
+# Extended collective licence for use of works in archives, libraries and museums
+Archives, libraries and museums may produce copies of published works in the collections and make such works available to the public when the conditions for an extended collective licence under § 63 first paragraph are met. The same applies to a work of art that has been made public and a photographic work that has been made public.
+@@ 73 § 50a
+# Extended collective licence for use of works that are included in the collections of cultural heritage institutions, but are not available in commerce
+@@ 74 § 50b
+# Exception from the extended collective licence for use of sets of works that are included in the collections of cultural heritage institutions, but are not available in commerce
+@@ 75 § 50c
+# Registration of information on the use of works that are no longer available in commerce etc.
+@@ 76 § 50d
+# Definition of text and data mining
+@@ 77 § 50e
+# Production of copies for text and data mining purposes
+@@ 78 § 50f
+# Text and data mining for research purposes
+@@ 79 § 51
+# Cultural heritage institutions covered by the rules on orphan works
+The following institutions with a public-interest purpose are covered by the rules on the use of orphan works under §§ 52 to 54:
+a. publicly accessible libraries, educational institutions and museums
+b. archives and film and audio heritage institutions
+c. public service broadcasting undertakings.
+@@ 80 § 52
+# Definition of orphan works
+Literary works, sound recordings and cinematographic works shall be regarded as orphan works if it is not possible to find the rightholder after an institution under § 51 has carried out and documented a diligent search under § 54.
+Where works or sound recordings as mentioned in the first paragraph have several rightholders and only some of them have been found after a diligent search has been carried out, the work or sound recording shall be regarded as an orphan work in respect of the part of the rights that belongs to the unknown rightholders. Such works or sound recordings may be used as orphan works under § 53 only if the known rightholders have given consent under § 8.
+If a rightholder comes forward to an institution as mentioned in § 51, the work or sound recording shall no longer be regarded as an orphan work. If the work or sound recording has been put to use as an orphan work under § 53, the use must cease. A rightholder to a work or sound recording that has been used as an orphan work is entitled to reasonable compensation from the person who has used the work or sound recording.
+Works or sound recordings that under the legislation of a country in the EEA are regarded as orphan works shall also be regarded as orphan works in Norway.
+@@ 81 § 53
+# Use of orphan works
+An institution under § 51 may, for its public-interest purposes,
+a. produce copies of orphan works in the collections in order to digitise, index, catalogue, preserve, restore or make available to the public under letter b
+b. make orphan works in the collections available to the public in such a way that the individual can choose the time and place of access to the work.
+Use of orphan works under the first paragraph may take place where the following conditions are met:
+a. the orphan work is connected with a country in the EEA in that the work either was published or was broadcast on radio or television for the first time in a country in the EEA, or with the consent of the rightholder was made available to the public in a country in the EEA by an institution under § 51, and there is no reason to believe that the rightholder would have opposed the use
+b. the institution is established in an EEA country
+c. income from the use of orphan works shall cover only expenses for the production of copies and the making available to the public of orphan works under this section
+d. known rightholders are named.
+For public service broadcasting undertakings, the rules apply only to the use of orphan works in the form of sound recordings and cinematographic works in their own collections that the undertaking has produced or has had produced by others before 1 January 2003.
+An institution under § 51 may, on the same conditions as in the first and second paragraphs, use works that are included in an orphan work under § 52 with such a connection with an EEA country as follows from the second paragraph letter a.
+@@ 82 § 54
+# Diligent search for rightholders etc.
+Before a literary work, sound recording or cinematographic work can be given the status of an orphan work under § 52, a diligent search in good faith for the rightholders to the work or sound recording shall be carried out and documented. Documentation of the search shall be passed on to the National Library.
+The diligent search is carried out in the sources that are relevant to the type of work in question or the sound recording.
+The search shall be carried out in the country within the EEA where the work or sound recording was first published or broadcast. If the work or sound recording has not been published or broadcast, but has been made available to the public with the consent of the rightholder by an institution under § 51, the search shall be carried out in the EEA country where the institution is established.
+For cinematographic works where the producer has its registered office or place of residence in an EEA country, the search shall be carried out in that country.
+If there are indications that relevant information about the rightholder is available in countries other than that which follows from the first to fourth paragraphs, sources of information from there shall also be examined.
+The Ministry may in regulations lay down further rules on the conduct and documentation of diligent searches and the use of orphan works, including on search sources and the passing on of documentation to the National Library.
+@@ 83 § 55
+# Free use for persons with disabilities
+Copies of a published literary work or musical work may be produced in a form other than a sound recording for use by persons with disabilities who cannot access the work in the ordinary way. For pure sound recordings, the provisions in §§ 56 and 56 a apply.
+A published literary work may be reproduced on film, with or without sound, intended for use by persons with hearing and speech impairments.
+The provisions in the first and second paragraphs do not apply to commercial use, nor do they confer a right to copy copies that others have produced under the first paragraph.
+@@ 84 § 56
+# Compulsory licence for the production and use of recordings for persons with disabilities
+The Ministry may by individual decision or in regulations decide that a specified organisation or library shall, for use free of charge by persons with disabilities, have the right, on specified conditions, to produce copies of a published literary work by recording on a device that can reproduce it. In connection with the text, a work of art that has been made public and a photographic work that has been made public may be reproduced on the recording. The author is entitled to remuneration, which is paid by the state. The provision does not apply to commercial use.

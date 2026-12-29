@@ -172,7 +172,7 @@ The Ministry may issue regulations on the right to separate off smaller areas wi
 @@ 37 § 18
 # Provisions on grants
 In accordance with guidelines laid down by the Storting, the Ministry may lay down provisions on the distribution of and conditions for payment and administration of grants under the Agricultural Agreement or similar grants, including withholding and reduction of grants, exclusion from a scheme, and interest on claims for repayment.
-If a grant has been given under the authority of provisions under the first paragraph, and a final decision has been made to repay the grant, the decision is a basis for enforcement by attachment.
+If a grant has been given under the authority of provisions under the first paragraph, and a final decision has been made to repay the grant, the decision is a basis for enforcement by execution lien.
 @@ 38 § 19
 # Supervision
 The municipality and the county governor shall supervise that the provisions issued in or pursuant to §§ 8 to 12 are complied with.
@@ -180,7 +180,7 @@ The municipality and the county governor shall supervise that the provisions iss
 # Coercive fine
 To ensure that the provisions in §§ 8 to 12 are complied with, or that decisions under these sections are implemented, the Ministry may impose a coercive fine on the person responsible.
 A coercive fine may be set when a breach of the Act itself or of a decision under the Act has been discovered. The coercive fine may be collected from the time limit the Ministry has set for rectification of the situation. A coercive fine may also be set in advance. It may be laid down that a coercive fine increases as long as the unlawful situation continues, or that it falls due for each breach.
-The coercive fine is a basis for enforcement by attachment.
+The coercive fine is a basis for enforcement by execution lien.
 @@ 40 § 21
 # Penalty
 Any person who intentionally breaches the prohibition of conversion in § 9, or the order to restore the areas in § 10, shall be punished by fines. Complicity is not punished.

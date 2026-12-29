@@ -108,7 +108,7 @@ The supervisory authority may set a coercive fine if an order has not been compl
 The amount of the coercive fine shall be calculated on the basis of how important it is that the order is carried out and what costs it will entail.
 A coercive fine does not accrue if compliance becomes impossible and the cause of this does not lie with the person responsible.
 The supervisory authority may in special cases reduce or waive a coercive fine that has accrued.
-A coercive fine constitutes grounds for enforcement by attachment.
+A coercive fine constitutes basis for enforcement by execution lien.
 @@ 25 § 19
 # Administrative fine
 The supervisory authority may impose an administrative fine on an enterprise that contravenes provisions laid down in or pursuant to this Act.
@@ -211,13 +211,13 @@ Information that the investigation authority receives under §§ 10 and 23 f may
 # Fees and levy
 The Ministry may charge fees for processing applications to obtain or maintain permits and the like in or pursuant to this Act, and for supervision carried out to ensure that the Act or decisions pursuant to the Act are complied with. The fees are set so that in total they do not exceed the supervisory authority's costs of the case processing or the supervision.
 The Ministry may charge a fee to cover costs connected with the approval of enterprises under § 4 second paragraph letter d) and the approval or certification of personnel under § 4 second paragraph letter e).
-The fee constitutes grounds for enforcement by attachment.
+The fee constitutes basis for enforcement by execution lien.
 The Ministry may set a general sector levy to cover the supervisory authority's supervision costs if it is not considered expedient to impose a fee directly on the individual enterprise.
 @@ 46 § 24
 # Removal of amusement devices
 Amusement devices that are no longer in operation shall be removed.
 The enterprise that holds or held the last operating permit for the amusement device is responsible for the removal.
-The Ministry may remove the amusement device at the enterprise's expense and risk if it has not been removed within a time limit set. The expenses of removal constitute grounds for enforcement by attachment.
+The Ministry may remove the amusement device at the enterprise's expense and risk if it has not been removed within a time limit set. The expenses of removal constitute basis for enforcement by execution lien.
 @@ 47 § 25
 # Prohibition against sanctions by the employer
 An employee who submits a report under § 10 or gives a statement under § 23 f shall not as a result of this be subjected to any form of sanctions on the part of the employer. The first sentence does not apply to measures that the employer implements with the main purpose of improving the employee's qualifications.

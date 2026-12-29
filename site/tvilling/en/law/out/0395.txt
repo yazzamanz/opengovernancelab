@@ -334,7 +334,7 @@ The aid grantor shall demand that State aid awarded in contravention of § 5 be 
 On a demand under the first paragraph, the aid recipient shall pay back the aid. The duty lapses if ESA decides that the aid is compatible with the EEA Agreement. The same applies if recovery of the aid would be contrary to general principles of EEA law.
 The aid grantor's duty to demand recovery under the first paragraph second sentence is deferred if the EFTA Court decides that the implementation of ESA's decision shall be deferred until the EFTA Court makes its decision.
 A demand for recovery of State aid under the first paragraph falls due for payment two months after the decision on recovery has been received by the aid recipient. The aid grantor may extend the time limit if there are strong reasons for doing so. If ESA has made a decision on recovery, an extension of the time limit may only be given if ESA consents to it.
-A decision on recovery under this section is a basis for enforcement by attachment.
+A decision on recovery under this section is a basis for enforcement by execution lien.
 Interest shall be paid on the amount to be paid back under the first paragraph. The interest is calculated from the day on which the aid was placed at the recipient's disposal until recovery takes place. The interest rate is the rate set by ESA.
 The Ministry may issue regulations on the conditions for and implementation of the recovery of unlawful aid.
 @@ 76 § 13

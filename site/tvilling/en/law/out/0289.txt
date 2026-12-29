@@ -139,7 +139,7 @@ The Ministry may issue regulations on repayment of support or price hedging amou
 In the event of a breach of this Act or of provisions or orders issued pursuant to the Act, the Norwegian Energy Regulatory Authority may impose a coercive fine under the rules in the Public Administration Act § 51 for breaches of provisions concerning the securing of the electricity price and electricity support.
 In the event of a breach of this Act or of provisions or orders issued pursuant to the Act, the Norwegian Water Resources and Energy Directorate may impose a coercive fine under the rules in the Public Administration Act § 51 for breaches of provisions concerning the securing of the district heating price and electricity support for district heating.
 A coercive fine may be imposed when a breach of the Act or of a decision pursuant to the Act has been discovered. The coercive fine begins to run if the person responsible fails to meet the time limit set for rectifying the matter.
-A coercive fine constitutes grounds for enforcement by attachment.
+A coercive fine constitutes basis for enforcement by execution lien.
 @@ 30 § 27
 # Regulations
 The Ministry may issue regulations supplementing this Act.
