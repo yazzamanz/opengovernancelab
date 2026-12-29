@@ -254,3 +254,24 @@ def test_every_full_prototype_says_what_it_is_and_uses_services_that_are_on_the_
         used = set(re.findall(r'ruleOf\(\s*"\w+",\s*"([\w-]+)"', code)) | set(re.findall(r'\bR\(\s*"\w+",\s*"([\w-]+)"', code))
         assert len(used) >= 12 and used <= set(slugs), (name, used - set(slugs))
     assert "kib(FP.how, LDAY)" in (SRC / "liv-full.js").read_text("utf-8")
+
+
+def test_there_are_two_ways_into_the_house():
+    """The owner, 29 December 2026: a press on the building opens the Constitution, and a press on one of the people leads in as that person, with what is around them."""
+    house, room, river, life = ((SRC / f).read_text("utf-8") for f in ("reise-hus.js", "reise-rom.js", "liv-elv.js", "liv.js"))
+    assert 'startsWith("1814-05-17")' in house and 'onclick: () => ride("d" + CONST())' in room
+    assert "Gå inn i Stortinget. Grunnloven åpnes" in room and 'RV.style !== "rom" || CONST() < 0' in room, "no button to a law the build does not have"
+    assert 'title: "Et tenkt menneske: " + n + ", " + a + " år. Gå inn her"' in river and 'onclick: () => ride("q" + k)' in river
+    # one person for each part of life, in the same order as the groups they stand in front of
+    ages = [int(a) for a in re.findall(r'^    \["[A-Z][a-z]+", (\d+), "', life[life.index("const PERS = ["):], re.M)]
+    segs = re.search(r"SEG = \[(.*?)\n  ?\]", "".join((SRC / f).read_text("utf-8") for f in ("reise-folk.js", "senere.js", "folk.js", "reise.js")), re.S)[1]
+    parts = [(int(a), int(b)) for a, b in re.findall(r'", (\d+), (\d+), ', segs)]
+    assert len(ages) == len(parts) == 7 and all(lo <= age <= hi for age, (lo, hi) in zip(ages, parts))
+
+
+def test_what_is_around_a_person_is_said_as_what_may_come():
+    life = (SRC / "liv.js").read_text("utf-8")
+    here = life[life.index('  if (id[0] === "q") {'):life.index('  if (id[0] === "g") {')]
+    assert '"kan komme de neste årene"' in here and '"snart"' not in here
+    for kind in ('add("s" + s', 'add("d" + d', 'add("n" + j', 'add("g" + k'):
+        assert kind in here

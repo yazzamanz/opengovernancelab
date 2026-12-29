@@ -204,7 +204,26 @@ function drawHouse(now) {
     }
     lion(s * 14.6, -10, s);
   }
+  RV.grp = [];
   if (hasFolk()) square(e);
+  wayIn(e);
+}
+/* ---- The two ways in. The house itself leads to the Constitution, and each of the seven people, who stand with those of the same age, to the hall with all that is around them.
+   They are buttons over the drawing, so they are found by the keys and by those who cannot see it. ---- */
+const CONST = () => DATA.docs.findIndex((d) => d[1] === 0 && String(d[4]).startsWith("1814-05-17"));
+function wayIn(e) {
+  const B = $("rin"),
+    [x0, y1] = px3(eye(-26, 0, HOUSE.Z)),
+    [x1, y0] = px3(eye(26, 19, HOUSE.Z)),
+    door = px3(eye(0, small() ? 5 : 1.4, HOUSE.Z - HOUSE.R))[1] - (rH < 480 ? 12 : 0);
+  Object.assign(B.style, {
+    left: x0.toFixed(1) + "px",
+    top: y0.toFixed(1) + "px",
+    width: (x1 - x0).toFixed(1) + "px",
+    height: (Math.max(y1, door + 14) - y0).toFixed(1) + "px",
+    opacity: clamp(e * 2 - 1, 0, 1).toFixed(2),
+  });
+  if (hasLife()) faces();
 }
 /* The flag, in its own measures: 22 by 16, and moving a little in the wind */
 function flagOn(now) {
@@ -396,6 +415,7 @@ function square(e) {
     rg.font = (word ? "650 14.5px" : W < 380 ? "600 9.5px" : "600 10.5px") + " Inter,Arial,Helvetica,sans-serif";
     rg.fillStyle = "#fff";
     rg.fillText(about(segN(k, yNow(), "")), mid, bottom + (word ? 37 : 16));
+    RV.grp.push([cx + mid * zoom, y0, Math.max(half * 2, w[k]) * zoom, (bottom + foot) * zoom]);
     x += w[k] + gap;
   });
   rg.restore();

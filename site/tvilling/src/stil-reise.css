@@ -772,6 +772,76 @@
   background: color-mix(in srgb, var(--c) 45%, #0a1730);
   outline: none;
 }
+.rfc {
+  display: contents;
+}
+/* In front of the house: the group is the button, and the name stands over it */
+.front .rfb {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+  border-color: transparent;
+  border-radius: 14px;
+  background: none;
+}
+.front .rfc {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  width: max-content;
+  padding: 1px 9px 1px 1px;
+  border: 1.5px solid var(--c);
+  border-radius: 99px;
+  color: #fff;
+  background: #0a1730;
+}
+.front .rfa {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+.front .thin .rfc {
+  padding: 1px;
+}
+.front .thin .rfc > span {
+  display: none;
+}
+.front .rfb:is(:hover, :focus-visible) {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+/* The house: a press leads in through the door */
+#rin {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+}
+#rin[hidden] {
+  display: none;
+}
+#rin span {
+  padding: 3px 14px;
+  border: 1.5px solid #ffe2a6;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #fff;
+  background: rgb(10 23 48 / 0.88);
+}
+#rin:is(:hover, :focus-visible) {
+  outline: none;
+  background: radial-gradient(closest-side, rgb(255 226 166 / 0.2), transparent);
+}
+#rin:is(:hover, :focus-visible) span {
+  color: #0a1730;
+  background: #ffe2a6;
+}
 .rfa {
   display: grid;
   place-items: center;
@@ -981,11 +1051,11 @@
   max-height: calc(100% - 290px);
   top: calc(50% - 44px);
 }
-#reise.low .rfb span,
+#reise.low #rper:not(.front) .rfc > span,
 #reise.nar #rwk dl div:nth-child(3) {
   display: none;
 }
-#reise.low .rfb {
+#reise.low #rper:not(.front) .rfb {
   padding: 1px;
 }
 #rwk > button {
@@ -1706,10 +1776,10 @@
     top: 118px;
     max-height: calc(100% - 352px);
   }
-  .rfb span {
+  #rper:not(.front) .rfc > span {
     display: none;
   }
-  .rfb {
+  #rper:not(.front) .rfb {
     padding: 1px;
   }
   #rwk {
