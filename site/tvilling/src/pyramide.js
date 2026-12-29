@@ -1916,7 +1916,7 @@ const FITD = new Map(),
   dots = (c) => FITD.get(c) || [Math.round(c.clientWidth * DPR), Math.round(c.clientHeight * DPR)];
 const fit = new ResizeObserver((E) => {
   const was = DPR;
-  DPR = Math.min(4, devicePixelRatio || 1);
+  DPR = Math.min(innerWidth < 761 ? 2 : 4, devicePixelRatio || 1);
   for (const e of E) {
     const b = e.devicePixelContentBoxSize?.[0];
     if (b && Math.abs(b.inlineSize - e.target.clientWidth * DPR) < 2) FITD.set(e.target, [b.inlineSize, b.blockSize]);

@@ -824,7 +824,7 @@ function runners(now) {
 /* The ports themselves: the sign of the type and how many there are */
 function portsAt(at) {
   const B = $("rpo"),
-    d = Math.min(4, devicePixelRatio || 1),
+    d = Math.min(innerWidth < 761 ? 2 : 4, devicePixelRatio || 1),
     t = $("rtl");
   if (t.width !== Math.round(rW * d) || t.height !== Math.round(rH * d)) {
     t.width = Math.round(rW * d);
@@ -919,7 +919,7 @@ function rdraw(now) {
   if (!B || B.hidden || !rg) return;
   const dt = Math.min(0.05, (now - (RV.tick || now)) / 1000);
   RV.tick = now;
-  const d = Math.min(4, devicePixelRatio || 1),
+  const d = Math.min(innerWidth < 761 ? 2 : 4, devicePixelRatio || 1),
     q = $("rc");
   if (B.clientWidth !== rW || B.clientHeight !== rH || q.width !== Math.round(rW * d)) {
     rW = B.clientWidth;
