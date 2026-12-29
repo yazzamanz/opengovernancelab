@@ -712,7 +712,7 @@ function drawBills() {
     g.fillRect(X(t), top - 4, 1, end - top + 8);
     g.globalAlpha = 1;
     write(M[q.getUTCMonth()].slice(0, 3) + (q.getUTCMonth() === 0 ? " " + q.getUTCFullYear() : ""), X(t) + 4, end + 20, {
-      z: 12.5,
+      z: 12,
       soft: 1,
     });
   }
@@ -766,12 +766,12 @@ function drawBills() {
     if (sm)
       (write(billN(r.name), 14, y - 9, { z: 12, b: on, w: W - 96 }),
         write(say(r.due).replace(/ \d{4}$/, ""), W - 14, y - 9, { z: 12, al: "right", soft: 1 }));
-    else write(billN(r.name), x0 - 16, y + 4.5, { al: "right", z: rh > 26 ? 13.5 : 12.5, b: on, w: x0 - 30 });
+    else write(billN(r.name), x0 - 16, y + 4.5, { al: "right", z: rh > 26 ? 13 : 12, b: on, w: x0 - 30 });
     const lx = (r.due != null ? b : X(TODAY)) + 12;
     if (!sm) {
-      g.font = "400 12.5px system-ui,sans-serif";
+      g.font = "400 12px system-ui,sans-serif";
       const tw = g.measureText(w).width;
-      write(w, Math.min(lx, W - tw - 6), y + 4.5, { z: 12.5, soft: r.due == null, halo: C.stage });
+      write(w, Math.min(lx, W - tw - 6), y + 4.5, { z: 12, soft: r.due == null, halo: C.stage });
     }
     hitsX.push([6, y - rh / 2 - (sm ? 6 : 0), W - 12, rh, r]);
   });
@@ -780,7 +780,7 @@ function drawBills() {
   g.globalAlpha = 0.75;
   g.fillRect(tx, top - 6, 1.5, end - top + 10);
   g.globalAlpha = 1;
-  write("I dag", tx, top - 11, { al: "center", z: 12.5, b: 1, halo: C.stage });
+  write("I dag", tx, top - 11, { al: "center", z: 12, b: 1, halo: C.stage });
   if (!sm) {
     let x = W - ($("views").offsetWidth || 170) - 430;
     if (x > x0 - 60)
@@ -793,7 +793,7 @@ function drawBills() {
         g.beginPath();
         g.arc(x, 30, 5, 0, 7);
         g.fill();
-        write(w, x + 10, 34.5, { z: 12.5, soft: 1 });
+        write(w, x + 10, 34.5, { z: 12, soft: 1 });
         x += w.length * 6.6 + 34;
       }
   }

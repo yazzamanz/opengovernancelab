@@ -497,7 +497,7 @@ function lagPaint(c, rect, key, s, taken) {
         const w = (o.net > 0 ? "+" : "−") + nf(Math.abs(o.net), 1) + " TWh";
         taken.push([x, y, w.length * 4.5, 22]);
         write(o.name, x, y - 6, { al: "center", z: 13, b: 1 });
-        write(w, x, y + 12, { al: "center", z: 15, b: 1 });
+        write(w, x, y + 12, { al: "center", z: 14, b: 1 });
       }
       continue;
     }
@@ -576,7 +576,7 @@ function lagPaint(c, rect, key, s, taken) {
     for (const o of big.sort((a, b) => b.v - a.v).slice(0, 70)) {
       const x = X(o.x),
         y = Y(o.y) + o.q + 13;
-      if (free(taken, x, y - 4, o.name.length * 3.5 + 4, 8)) write(o.name, x, y, { al: "center", z: 12.5 });
+      if (free(taken, x, y - 4, o.name.length * 3.5 + 4, 8)) write(o.name, x, y, { al: "center", z: 12 });
     }
   }
   if (A.id === "min" && checked.size)

@@ -298,7 +298,7 @@ function drawLiv(now, dt) {
   });
   // Where they come in, and where they leave
   const note = (t, x, y, c, al = "left") => {
-    rg.font = "12.5px Arial,Helvetica,sans-serif";
+    rg.font = "12px Arial,Helvetica,sans-serif";
     rg.textAlign = al;
     const m = rg.measureText(t).width + 12;
     rg.fillStyle = "rgba(6,14,30,.8)";

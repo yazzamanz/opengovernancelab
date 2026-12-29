@@ -343,8 +343,8 @@ function moneyBar(x, y, w, h, side, f, col, parts) {
     g.fillRect(dir < 0 ? x - a - l : x + a, y, Math.max(0.6, l - (parts.length > 1 ? 1.5 : 0)), h);
     g.globalAlpha = 1;
     if (n) {
-      g.font = "600 12.5px system-ui,sans-serif";
-      if (g.measureText(n).width + 12 < l && h > 17) write(n, x + a + 6, y + h / 2 + 4.5, { b: 1, z: 12.5, halo: rgba(C.stage, 0.55) });
+      g.font = "600 12px system-ui,sans-serif";
+      if (g.measureText(n).width + 12 < l && h > 17) write(n, x + a + 6, y + h / 2 + 4.5, { b: 1, z: 12, halo: rgba(C.stage, 0.55) });
     }
     a += l;
   }
@@ -373,7 +373,7 @@ function drawRooms(f) {
   const hd = sm ? 12 : co < 235 ? 13.5 : 15,
     hy = top0 - (sm ? 10 : 14);
   if (!sm)
-    write(late ? nf(add(F)) + " mennesker der det var 1000 i " + first.y : "Tusen mennesker", x0, hy, { b: 1, z: 15, halo: C.stage });
+    write(late ? nf(add(F)) + " mennesker der det var 1000 i " + first.y : "Tusen mennesker", x0, hy, { b: 1, z: 14, halo: C.stage });
   write(sm ? "Skatt " + money(add(now.tax)) : "Betaler " + money(add(now.tax)) + " i skatt", xi - 8, hy, {
     al: "right",
     b: 1,
@@ -402,17 +402,17 @@ function drawRooms(f) {
     g.globalAlpha = 1;
     g.fillRect(0, b.y, 4, b.h);
     if (sm) {
-      write(nf(N) + " " + n, 10, b.y + 16, { ...o, b: 1, z: 14 });
+      write(nf(N) + " " + n, 10, b.y + 16, { ...o, b: 1, z: 13 });
       write(ages + (since ? ", " + since : ""), 10 + g.measureText(nf(N) + " " + n).width + 10, b.y + 16, { ...o, z: 12, soft: 1 });
     } else if (b.h > 92) {
       const m = b.y + b.h / 2;
-      write(nf(N), 16, m - 14, { ...o, b: 1, z: 27 });
-      write(n, 16, m + 6, { ...o, b: 1, z: 14 });
-      write(ages, 16, m + 23, { ...o, z: 12.5, soft: 1 });
-      if (since) write(since, 16, m + 39, { ...o, z: 12.5, soft: 1 });
+      write(nf(N), 16, m - 14, { ...o, b: 1, z: 26 });
+      write(n, 16, m + 6, { ...o, b: 1, z: 13 });
+      write(ages, 16, m + 23, { ...o, z: 12, soft: 1 });
+      if (since) write(since, 16, m + 39, { ...o, z: 12, soft: 1 });
     } else {
       const m = b.y + b.h / 2;
-      write(nf(N), 16, m - 6, { ...o, b: 1, z: 21 });
+      write(nf(N), 16, m - 6, { ...o, b: 1, z: 20 });
       write(n, 16, m + 10, { ...o, b: 1, z: 13 });
       write(ages + (late ? " (" + (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d) + ")" : ""), 16, m + 25, { ...o, z: 12, soft: 1 });
     }
@@ -461,7 +461,7 @@ function drawRooms(f) {
           .join(", ") + unit1,
         xo + 5,
         y + bh + 16,
-        { ...o, z: 12.5, soft: 1, w: co },
+        { ...o, z: 12, soft: 1, w: co },
       );
     const cmp = (a, q) => (late ? " (" + first.y + ": " + money(q) + ")" : "");
     folkHits.push([
@@ -534,7 +534,7 @@ function drawRooms(f) {
     const a = at[i],
       d = F[i] - F0[i];
     write(n, a.x, a.y - 19, { b: 1, z: 13, halo: C.stage });
-    write(ofK(now, i) + (d ? " (" + (d > 0 ? "+" : "−") + Math.abs(d) + ")" : ""), a.x, a.y - 5, { z: 12.5, soft: 1, halo: C.stage });
+    write(ofK(now, i) + (d ? " (" + (d > 0 ? "+" : "−") + Math.abs(d) + ")" : ""), a.x, a.y - 5, { z: 12, soft: 1, halo: C.stage });
     folkHits.push([a.x, a.y - 32, a.w, a.h + 32, () => roomFacts(i, f)]);
   });
   const seat = ROOM.map(() => 0),
@@ -583,7 +583,7 @@ function drawLand(f) {
     }
     return now.b[j];
   });
-  write("Kroner i året for én person", 10, top - 10, { z: 12.5, soft: 1, halo: C.stage });
+  write("Kroner i året for én person", 10, top - 10, { z: 12, soft: 1, halo: C.stage });
   for (const v of [1e5, 2e5, 3e5])
     if (v * tall < foot - top) {
       g.fillStyle = C.line;
@@ -617,9 +617,9 @@ function drawLand(f) {
     }
     g.globalAlpha = 1;
     for (const [v, o] of seen) {
-      g.font = "600 12.5px system-ui,sans-serif";
+      g.font = "600 12px system-ui,sans-serif";
       const w = v.n.replace(" for voksne", "");
-      if (g.measureText(w).width + 10 < o.x2 - o.x) write(w, o.x + 5, o.y, { b: 1, z: 12.5, halo: C.stage });
+      if (g.measureText(w).width + 10 < o.x2 - o.x) write(w, o.x + 5, o.y, { b: 1, z: 12, halo: C.stage });
     }
     g.setLineDash([4, 3]);
     g.lineWidth = 1.6;
@@ -641,11 +641,11 @@ function drawLand(f) {
       p = (load / l0 - 1) * 100,
       L = [
         [sm ? ages.replace(" og eldre", "+") : n, { b: 1, z: 13 }],
-        ...(sm ? [] : [[ages, { z: 12.5, soft: 1 }]]),
-        [money(load), { z: 12.5, soft: 1 }],
+        ...(sm ? [] : [[ages, { z: 12, soft: 1 }]]),
+        [money(load), { z: 12, soft: 1 }],
         [
           now.y > first.y ? (Math.abs(p) > 1e-9 ? (p > 0 ? "+" : "−") + nf(Math.abs(p)) + " %" : "som i " + first.y) : "",
-          { z: 12.5, soft: 1 },
+          { z: 12, soft: 1 },
         ],
       ],
       wide = Math.max(
@@ -803,7 +803,7 @@ function layout(jump) {
           z: 13,
           w: W / inRow - 8,
         },
-        { t: nf(q.w) + (A.unit || ""), x: cx, y: top + Math.floor(i / cols) * ch + ch - 3, al: "center", z: 12.5, soft: 1 },
+        { t: nf(q.w) + (A.unit || ""), x: cx, y: top + Math.floor(i / cols) * ch + ch - 3, al: "center", z: 12, soft: 1 },
       );
     });
   } else if (mode === "calendar") {
@@ -891,8 +891,8 @@ function layout(jump) {
           ),
         );
       labels.push(
-        { t: q.k, x: lw - 10, y: y + bh * 0.55, al: "right", z: 13.5, w: lw - 20 },
-        { t: nf(q.w) + (A.unit || ""), x: lw + w + 10, y: y + bh * 0.55, al: "left", z: 13.5, b: 1 },
+        { t: q.k, x: lw - 10, y: y + bh * 0.55, al: "right", z: 13, w: lw - 20 },
+        { t: nf(q.w) + (A.unit || ""), x: lw + w + 10, y: y + bh * 0.55, al: "left", z: 13, b: 1 },
       );
     });
   } else if (mode === "map") {
@@ -925,9 +925,9 @@ function layout(jump) {
       if (y % 10 === 0 || i === Y.length - 1) labels.push({ t: y, x: x0 + (i + 0.5) * bw, y: H - 16, al: "center", z: 13, soft: 1 });
     });
     for (let v = 0; v <= mx; v += mx > 150 ? 50 : mx > 40 ? 20 : mx > 10 ? 5 : 1)
-      labels.push({ t: nf(v), x: x0 - 8, y: top + h - (v / mx) * h + 4, al: "right", z: 12.5, soft: 1 });
+      labels.push({ t: nf(v), x: x0 - 8, y: top + h - (v / mx) * h + 4, al: "right", z: 12, soft: 1 });
     labels.push(
-      { t: "Mill. Sm³ oljeekvivalenter", x: x0, y: top + 4, z: 12.5, soft: 1 },
+      { t: "Mill. Sm³ oljeekvivalenter", x: x0, y: top + 4, z: 12, soft: 1 },
       { t: "Olje", x: x0 + 190, y: top + 4, z: 13, b: 1, c: "oil" },
       { t: "Gass", x: x0 + 240, y: top + 4, z: 13, b: 1, c: "gas" },
       { t: "Annet", x: x0 + 296, y: top + 4, z: 13, b: 1, c: "form" },
@@ -954,7 +954,7 @@ function layout(jump) {
         }
         done.push([x, y, rad]);
         put(r, x, clamp(y, top + rad, H - 40 - rad), rad);
-        if (r === sel || r.id === HOME) labels.push({ t: r.name + " " + A.fmt(v), x, y: y - rad - 7, al: "center", b: 1, z: 14 });
+        if (r === sel || r.id === HOME) labels.push({ t: r.name + " " + A.fmt(v), x, y: y - rad - 7, al: "center", b: 1, z: 13 });
       }
       for (let i = 0; i < 5; i++) {
         const v = lo + ((hi - lo) * i) / 4;
@@ -1009,9 +1009,9 @@ const sign = (x, y, h) => {
   g.restore();
 };
 const write = (t, x, y, o) => {
-  g.font = (o.b ? "600 " : "400 ") + (o.z || 14) + "px system-ui,sans-serif";
+  g.font = (o.b ? "600 " : "400 ") + (o.z || 13) + "px system-ui,sans-serif";
   if (o.ki) sign(o.al === "right" ? x - g.measureText(t).width - 31 : x - 31, y - 14, 18);
-  g.font = (o.b ? "600 " : "400 ") + (o.z || 14) + "px system-ui,sans-serif";
+  g.font = (o.b ? "600 " : "400 ") + (o.z || 13) + "px system-ui,sans-serif";
   g.textAlign = o.al || "left";
   if (o.w) {
     let s = t;
@@ -1039,60 +1039,66 @@ const SPR = new Map(),
       const x = c.getContext("2d");
       x.scale(DPR, DPR);
       f(x);
-      if (SPR.size > 600) SPR.clear();
+      if (SPR.size > 4000) SPR.clear();
       SPR.set(k, c);
     }
     return c;
   };
+/* A sign is put down on whole points of the screen, so that nothing smooths it. What is left of the place, in quarters of a point, is drawn into the sign itself: it moves
+   evenly and stays sharp. (x, y) is its middle, and f draws it around 0, 0. */
+const stamp4 = (k, x, y, w, h, f) => {
+  const a = (x - w / 2) * DPR,
+    b = (y - h / 2) * DPR,
+    i = Math.floor(a),
+    j = Math.floor(b),
+    u = Math.floor((a - i) * 4),
+    v = Math.floor((b - j) * 4),
+    c = sprite(k + "@" + DPR + "." + u + v, w + 1 / DPR, h + 1 / DPR, (q) => {
+      q.translate(w / 2 + u / 4 / DPR, h / 2 + v / 4 / DPR);
+      f(q);
+    });
+  g.drawImage(c, i / DPR, j / DPR, c.width / DPR, c.height / DPR);
+};
 const parSign = (x, y, h, col) => {
   h = Math.max(4, Math.round(h * 2) / 2);
-  const w = h * 0.8,
-    c = sprite("p" + col + h + "@" + DPR, w, h + 2, (q) => {
-      q.font = "700 " + h * 1.02 + "px Arial,Helvetica,sans-serif";
-      const m = q.measureText("§"),
-        a = m.actualBoundingBoxAscent,
-        b = m.actualBoundingBoxDescent,
-        z = h / (a + b);
-      q.translate(w / 2, 1);
-      q.scale(z, z);
-      q.fillStyle = col;
-      q.textAlign = "center";
-      q.fillText("§", 0, a);
-    });
-  g.drawImage(c, x - w / 2, y - h / 2 - 1, w, h + 2);
+  stamp4("p" + col + h, x, y, h * 0.8, h + 2, (q) => {
+    q.font = "700 " + h * 1.02 + "px Arial,Helvetica,sans-serif";
+    const m = q.measureText("§"),
+      a = m.actualBoundingBoxAscent,
+      z = h / (a + m.actualBoundingBoxDescent);
+    q.scale(z, z);
+    q.fillStyle = col;
+    q.textAlign = "center";
+    q.fillText("§", 0, a - h / z / 2);
+  });
 };
+/* Flat gold with one clean edge. It turns by getting narrower, and is drawn that way, not squeezed */
 const coinSign = (x, y, R, turn = 1) => {
   R = Math.max(1.6, Math.round(R * 2) / 2);
-  const w = R * 2 + 2,
-    c = sprite("c" + R + "@" + DPR, w, w, (q) => {
-      const m = w / 2,
-        f = q.createRadialGradient(m - R * 0.35, m - R * 0.4, R * 0.1, m, m, R);
-      f.addColorStop(0, "#fff6c8");
-      f.addColorStop(0.4, "#ffd24a");
-      f.addColorStop(1, "#c98a10");
-      q.fillStyle = f;
+  const t = Math.max(1, Math.round(Math.abs(turn) * 8)) / 8,
+    e = Math.max(1 / DPR, R * 0.12),
+    w = R * 2 + 2;
+  stamp4("c" + R + "/" + t, x, y, w, w, (q) => {
+    const oval = (r, c) => {
+      q.fillStyle = c;
       q.beginPath();
-      q.arc(m, m, R, 0, 7);
+      q.ellipse(0, 0, Math.max(0.5, r * t), r, 0, 0, 7);
       q.fill();
-      q.strokeStyle = "#8a5a06";
-      q.lineWidth = Math.max(0.5, R * 0.1);
-      q.stroke();
-      if (R > 3) {
-        q.strokeStyle = "#fff0a8";
-        q.lineWidth = Math.max(0.5, R * 0.1);
-        q.beginPath();
-        q.arc(m, m, R * 0.74, 0, 7);
-        q.stroke();
-      }
-      if (R >= 5.5) {
-        q.fillStyle = "#7a4e04";
-        q.font = "700 " + R * 0.86 + "px Arial,Helvetica,sans-serif";
-        q.textAlign = "center";
-        q.fillText("kr", m, m + R * 0.27);
-      }
-    });
-  const t = Math.max(0.16, Math.abs(turn));
-  g.drawImage(c, x - (w / 2) * t, y - w / 2, w * t, w);
+    };
+    oval(R, "#a96b00");
+    if (R > 2.4) oval(R - e, "#ffc93c");
+    else oval(R, "#f5b81f");
+    if (R >= 7 && t > 0.6) {
+      q.scale(t, 1);
+      q.fillStyle = "#7a4e04";
+      q.font = "700 " + Math.round(R) + "px Arial,Helvetica,sans-serif";
+      q.textAlign = "center";
+      q.fillText("kr", 0, R * 0.34);
+    } else if (R >= 4 && t > 0.3) {
+      q.fillStyle = "#a96b00";
+      q.fillRect(-e / 2, -R * 0.45, e, R * 0.9);
+    }
+  });
 };
 const signOf = (r) => {
   A.sgn ||= A.kinds.map((k) =>
@@ -1290,10 +1296,7 @@ function draw(now) {
   }
   for (const [c, L] of glow) {
     g.fillStyle = C[c];
-    for (const [k, o] of [
-      [3.1, 0.07],
-      [2.05, 0.12],
-    ]) {
+    for (const [k, o] of [[1.7, 0.2]]) {
       g.globalAlpha = o;
       g.beginPath();
       for (const p of L) {
@@ -1321,19 +1324,6 @@ function draw(now) {
     }
     g.fill();
   }
-  g.globalAlpha = 0.38;
-  g.fillStyle = "#fff";
-  g.beginPath();
-  let shine = 0;
-  for (const p of pos.values())
-    if (p.r > 3.4 && p.a > 0.7 && p.z > 0 && p.row && !signOf(p.row)) {
-      const w = p.r * 0.34;
-      g.moveTo(p.x - p.r * 0.3 + w, p.y - p.r * 0.34);
-      g.arc(p.x - p.r * 0.3, p.y - p.r * 0.34, w, 0, 7);
-      shine = 1;
-    }
-  if (shine) g.fill();
-  g.globalAlpha = 1;
   for (const r of checked.size ? vis : [])
     if (checked.has(r.id)) {
       const p = pos.get(r.id);
@@ -1358,7 +1348,7 @@ function draw(now) {
       g.setLineDash([]);
     }
     if (!l.al && !cone) {
-      g.font = (l.b ? "600 " : "400 ") + (l.z || 14) + "px system-ui,sans-serif";
+      g.font = (l.b ? "600 " : "400 ") + (l.z || 13) + "px system-ui,sans-serif";
       const w = l.w ? 0 : g.measureText(l.t).width;
       if (l.x + w > W - 6) l.x = Math.max(6, W - 6 - w);
     }

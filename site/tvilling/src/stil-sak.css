@@ -28,7 +28,7 @@
   list-style: none;
 }
 #case .soft {
-  font-size: 13.5px;
+  font-size: var(--t2);
   color: #b9cbe6;
 }
 #case header {
@@ -53,7 +53,7 @@
   min-width: 0;
   padding-top: 7px;
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: var(--t1);
   color: #8ea6c8;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -112,23 +112,23 @@
   order: 2;
 }
 #case h3 {
-  font-size: 25px;
+  font-size: var(--t6);
   line-height: 1.2;
 }
 #case h4 {
-  font-size: 15px;
+  font-size: var(--t3);
   color: #9fd2ff;
 }
 #case h5 {
-  font-size: 13.5px;
+  font-size: var(--t2);
   color: #b9cbe6;
 }
 #case .cc > p {
-  font-size: 15.5px;
+  font-size: var(--t3);
   line-height: 1.5;
 }
 #case .cc > small {
-  font-size: 13px;
+  font-size: var(--t2);
   color: #b9cbe6;
 }
 #case .acts {
@@ -163,7 +163,7 @@
   stroke-width: 3;
 }
 #case .gl {
-  font-size: 14px;
+  font-size: var(--t2);
   fill: #dbe8fb;
   paint-order: stroke;
   stroke: #0b1d3a;
@@ -180,7 +180,7 @@
   transform-origin: 330px 235px;
 }
 #case .cw {
-  font-size: 21px;
+  font-size: var(--t5);
   font-weight: 700;
   fill: #fff;
 }
@@ -218,10 +218,10 @@
   box-shadow: inset 0 0 0 1px #5fe0b0;
 }
 #case article > b {
-  font-size: 16px;
+  font-size: var(--t4);
 }
 #case article p {
-  font-size: 14px;
+  font-size: var(--t2);
   line-height: 1.45;
   color: #d3e1f6;
 }
@@ -232,7 +232,7 @@
 #case article ul {
   display: grid;
   gap: 5px;
-  font-size: 13.5px;
+  font-size: var(--t2);
   line-height: 1.4;
 }
 #case article li {
@@ -298,7 +298,7 @@
   grid-template-columns: minmax(74px, max-content) 1fr 82px;
   gap: 10px;
   align-items: center;
-  font-size: 14px;
+  font-size: var(--t2);
 }
 #case .cbars.w li {
   grid-template-columns: 110px 1fr 82px;
@@ -324,7 +324,7 @@
   grid-template-columns: 22px 1fr;
   gap: 10px;
   align-items: start;
-  font-size: 15px;
+  font-size: var(--t3);
   line-height: 1.45;
   cursor: pointer;
 }
@@ -343,7 +343,7 @@
 #case .cq {
   display: grid;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--t2);
   line-height: 1.4;
 }
 #case .cq li {
@@ -398,7 +398,7 @@
     flex: 3;
   }
   #case .gl {
-    font-size: 20px;
+    font-size: var(--t5);
   }
 }
 #case .cleg {
@@ -412,7 +412,7 @@
   align-items: center;
   padding: 4px 11px;
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--t2);
   color: inherit;
   cursor: pointer;
   border: 1px solid #ffffff24;

@@ -153,15 +153,15 @@ function drawCalc() {
     ["Hvor mange", x[0]],
     ["× én koster", x[1]],
     ["=" + unit1 + " kr", x[2]],
-  ].forEach(([w, a]) => write(w, a, top - 12, { b: 1, z: 13.5, halo: C.stage }));
+  ].forEach(([w, a]) => write(w, a, top - 12, { b: 1, z: 13, halo: C.stage }));
   L.forEach((q, i) => {
     const f = F.find((o) => o.v === q.v),
       y = top + i * rh + (sm ? 17 : (rh - bh) / 2),
       grow = Math.max(q.n, f.n) * 1.06,
       full = wa * Math.min(1, (0.62 * q.n) / f.n),
       w0 = wa * 0.62;
-    if (sm) write(sn(q.v), x[0], y - 5, { b: 1, z: 12.5, halo: C.stage });
-    else write(sn(q.v), x[0] - 12, y + bh * 0.68, { b: 1, z: 14, al: "right", halo: C.stage });
+    if (sm) write(sn(q.v), x[0], y - 5, { b: 1, z: 12, halo: C.stage });
+    else write(sn(q.v), x[0] - 12, y + bh * 0.68, { b: 1, z: 13, al: "right", halo: C.stage });
     let a = x[0];
     const W1 = toward("cw" + q.v.id, full);
     q.by.forEach((n, k) => {
@@ -178,14 +178,14 @@ function drawCalc() {
     );
     const wo = Math.max(4, wb * Math.sqrt(q.v.one / dear));
     tile2(x[1], y, wo, bh, C.mute, 0.55, 3);
-    write(krn(q.v.one), x[1] + (sm ? 4 : 8), y + bh * 0.68, { b: 1, z: sm ? 11.5 : 13, halo: rgba(C.stage, 0.6) });
+    write(krn(q.v.one), x[1] + (sm ? 4 : 8), y + bh * 0.68, { b: 1, z: sm ? 12 : 13, halo: rgba(C.stage, 0.6) });
     const v = q.n * q.v.one,
       vc = toward("cv" + q.v.id, (wc * v) / mk);
     tile2(x[2], y, vc, bh, C.accent, 0.85, 3);
     dash(() => g.roundRect(x[2] - 1.5, y - 2.5, (wc * f.n * f.v.one) / mk + 3, bh + 5, 4));
     write(sum1(v), Math.max(x[2] + vc, x[2] + (wc * f.n * f.v.one) / mk) + 9, y + bh * 0.7, {
       b: 1,
-      z: 14.5,
+      z: 14,
       halo: C.stage,
     });
     hitsX.push([
@@ -236,7 +236,7 @@ function drawCross() {
       a += ww;
     });
     if (h > 13) {
-      write(sn(q.v), x0 - 12, y + h / 2 + 4.5, { al: "right", b: 1, z: sm ? 12 : 13.5, halo: C.stage });
+      write(sn(q.v), x0 - 12, y + h / 2 + 4.5, { al: "right", b: 1, z: sm ? 12 : 13, halo: C.stage });
       if (!sm) write(krn((q.n * q.v.one) / now.layers[2]), x0 + w + 12, y + h / 2 + 4.5, { z: 13, soft: 1, halo: C.stage });
     }
     hitsX.push([
@@ -252,7 +252,7 @@ function drawCross() {
     g.moveTo(x0 - 10, y0);
     g.lineTo(x0 + w + 10, y0);
   });
-  write(first.y + ": " + krn(sum(first)), x0 + w + 8, y0 - 8, { al: "right", b: 1, z: 13.5, halo: C.stage });
+  write(first.y + ": " + krn(sum(first)), x0 + w + 8, y0 - 8, { al: "right", b: 1, z: 13, halo: C.stage });
   const share = Math.round((now.layers[2] / add(now.layers)) * 100),
     st = w / 50;
   for (let i = 0; i < 50; i++) person(x0 + (i + 0.5) * st, foot + 20, Math.min(5, st * 0.36), i < share / 2 ? C.law : rgba(C.mute, 0.5));
@@ -287,7 +287,7 @@ function drawWeave() {
     ),
   );
   [["Hvem trenger det", X[0]], ["Tjenesten", X[1]], ["Loven", X[2]], ...(wide ? [["Departementet", X[3]]] : [])].forEach(([w, x], i) =>
-    write(w, x + (i === 0 && !sm ? bw : 0), top - 14, { b: 1, z: 13.5, al: i === 0 && !sm ? "right" : "left", halo: C.stage }),
+    write(w, x + (i === 0 && !sm ? bw : 0), top - 14, { b: 1, z: 13, al: i === 0 && !sm ? "right" : "left", halo: C.stage }),
   );
   let y = top;
   const ay = age.map((v, k) => {
@@ -337,7 +337,7 @@ function drawWeave() {
     HOLDS[o.q.v.id].forEach((id) => {
       const t = ly.find((z) => z.r.i === docOf("l" + id)),
         on = !hot || hot.id === "f" + o.q.v.id || hot.id === "w" + id,
-        x5 = ((g.font = "600 " + (sm ? 11.5 : 13.5) + "px system-ui,sans-serif"), X[1] + bw + 13 + g.measureText(sn(o.q.v)).width),
+        x5 = ((g.font = "600 " + (sm ? 12 : 13) + "px system-ui,sans-serif"), X[1] + bw + 13 + g.measureText(sn(o.q.v)).width),
         y5 = o.y + o.h / 2 + (sm || o.h < 24 ? 0 : -6),
         m = (x5 + X[2]) / 2;
       if (!t) return;
@@ -356,7 +356,7 @@ function drawWeave() {
   dps.forEach((d, i) => {
     const y = dy[i];
     ly.filter((q) => q.r.dep === d).forEach((q) => {
-      g.font = "600 14px system-ui,sans-serif";
+      g.font = "600 13px system-ui,sans-serif";
       const xa = X[2] + 22 + Math.min(g.measureText(q.r.name.split(" – ")[0]).width, X[3] - X[2] - 70),
         m = (xa + X[3]) / 2,
         on = !hot || hot.id === "w" + DATA.docs[q.r.i][4] || hot.id === "d" + d;
@@ -375,8 +375,8 @@ function drawWeave() {
     g.beginPath();
     g.arc(X[3], y, 8, 0, 7);
     g.fill();
-    const w = lines2(depName(d), W - X[3] - 30, "600 13.5px system-ui,sans-serif").slice(0, 3);
-    w.forEach((t, j) => write(t, X[3] + 21, y + 5 + (j - (w.length - 1) / 2) * 17, { b: 1, z: 13.5, halo: C.stage }));
+    const w = lines2(depName(d), W - X[3] - 30, "600 13px system-ui,sans-serif").slice(0, 3);
+    w.forEach((t, j) => write(t, X[3] + 21, y + 5 + (j - (w.length - 1) / 2) * 17, { b: 1, z: 13, halo: C.stage }));
     hitsX.push([
       X[3] - 16,
       y - 34,
@@ -394,10 +394,10 @@ function drawWeave() {
       dw = (d > 0 ? "+" : d < 0 ? "−" : "") + nf(Math.abs(d)) + " %";
     if (sm) write(t, X[0] + bw + 5, o.y + Math.max(12, o.h / 2), { b: 1, z: 12, halo: C.stage });
     else {
-      write(t, X[0] - 10, o.y + o.h / 2 - 2, { al: "right", b: 1, z: 14, halo: C.stage });
+      write(t, X[0] - 10, o.y + o.h / 2 - 2, { al: "right", b: 1, z: 13, halo: C.stage });
       write(n + (d ? " (" + dw + ")" : ""), X[0] - 10, o.y + o.h / 2 + 14, {
         al: "right",
-        z: 12.5,
+        z: 12,
         soft: 1,
         halo: C.stage,
       });
@@ -427,7 +427,7 @@ function drawWeave() {
   });
   sy.forEach((o) => {
     tile2(X[1], o.y, bw, Math.max(2, o.h), C.svc, 1, 3);
-    write(sn(o.q.v), X[1] + bw + 7, o.y + o.h / 2 + (sm || o.h < 24 ? 4 : -2), { b: 1, z: sm ? 11.5 : 13.5, halo: C.stage });
+    write(sn(o.q.v), X[1] + bw + 7, o.y + o.h / 2 + (sm || o.h < 24 ? 4 : -2), { b: 1, z: sm ? 12 : 13, halo: C.stage });
     if (!sm && o.h >= 24) write(money(o.q.n * o.q.v.one), X[1] + bw + 7, o.y + o.h / 2 + 14, { z: 12, soft: 1, halo: C.stage });
     hitsX.push([
       X[1] - 4,
@@ -458,13 +458,13 @@ function drawWeave() {
     g.fill();
     write(r.name.split(" – ")[0], X[2] + 14, y + (sm ? 4 : 1), {
       b: 1,
-      z: sm ? 11 : 14,
+      z: sm ? 11 : 13,
       halo: C.stage,
       w: (wide ? X[3] - 40 : W) - X[2] - 20,
     });
     if (!sm)
       write(nf(r.size) + " bygger på den" + (n ? ", endret " + n + (n === 1 ? " dag" : " dager") + " siste år" : ""), X[2] + 14, y + 17, {
-        z: 12.5,
+        z: 12,
         soft: 1,
         halo: C.stage,
         w: (wide ? X[3] - 40 : W) - X[2] - 20,
@@ -691,8 +691,8 @@ function drawWork() {
       mid = Y(acc + v / 2);
     acc += v;
     if (Math.abs(Y(0) - Y(v)) > 13) {
-      if (sm) write(n, x0 + 6, mid + 4, { b: 1, z: 12.5, halo: rgba(C.stage, 0.7) });
-      else write(n + " " + nf(v, 1), x1 + 12, mid + 4, { b: 1, z: 13.5, halo: C.stage });
+      if (sm) write(n, x0 + 6, mid + 4, { b: 1, z: 12, halo: rgba(C.stage, 0.7) });
+      else write(n + " " + nf(v, 1), x1 + 12, mid + 4, { b: 1, z: 13, halo: C.stage });
     }
     hitsX.push([
       x0,
@@ -810,14 +810,14 @@ function drawIlls() {
     g.lineWidth = 1;
     g.stroke();
     const pill = o.from === null ? ["Løst", C.guide] : o.from <= yi + 1 ? ["Nå", C.dep] : ["Fra " + (y0 + o.from), C.form];
-    write(o.n, x + 16, y + (sm ? 20 : 26), { b: 1, z: sm ? 13 : 15.5, halo: C.panel, w: w - 110 });
-    g.font = "600 12.5px system-ui,sans-serif";
+    write(o.n, x + 16, y + (sm ? 20 : 26), { b: 1, z: sm ? 13 : 14, halo: C.panel, w: w - 110 });
+    g.font = "600 12px system-ui,sans-serif";
     const pw = g.measureText(pill[0]).width + 20;
     g.fillStyle = rgba(pill[1], 0.2);
     g.beginPath();
     g.roundRect(x + w - pw - 12, y + (sm ? 6 : 11), pw, 22, 11);
     g.fill();
-    write(pill[0], x + w - 12 - pw / 2, y + (sm ? 21 : 26.5), { al: "center", b: 1, z: 12.5, halo: "transparent" });
+    write(pill[0], x + w - 12 - pw / 2, y + (sm ? 21 : 26.5), { al: "center", b: 1, z: 12, halo: "transparent" });
     area(o.a, C.guide, 0.6);
     g.globalAlpha = 1;
     area(o.b, C.dep, 0.95);
@@ -832,7 +832,7 @@ function drawIlls() {
       less = e0 > o.least ? Math.round((1 - e / e0) * 100) : 0;
     if (!sm) {
       write(y0 + yi + ": " + (now > 1e-9 ? nf(now, o.d) + " " + o.u : "ikke et problem"), x + 16, y + h - 12, {
-        z: 12.5,
+        z: 12,
         soft: 1,
         halo: C.panel,
         w: w * 0.62,
@@ -840,7 +840,7 @@ function drawIlls() {
       if (less)
         write((less > 0 ? "▼ " : "▲ ") + Math.abs(less) + " % i " + (y0 + end), x + w - 14, y + h - 12, {
           al: "right",
-          z: 12.5,
+          z: 12,
           b: 1,
           c: less > 0 ? "guide" : "dep",
           halo: C.panel,
@@ -1032,7 +1032,7 @@ function drawStream() {
   }
   const step = Math.ceil(n / Math.max(4, (x1 - x0) / 64));
   labs.forEach((w, i) => {
-    if (i % step === 0) write(w, X(i), H - 14, { al: i ? "center" : "left", z: 12.5, soft: 1 });
+    if (i % step === 0) write(w, X(i), H - 14, { al: i ? "center" : "left", z: 12, soft: 1 });
   });
   g.fillStyle = C.ink;
   g.fillRect(xn - 1, top - 8, 2, foot - top + 14);
@@ -1107,7 +1107,7 @@ function drawMoneyBars() {
     const x = sm ? 8 : 14 + q * (cw + 16),
       y0 = top + (sm && q ? (I.length + 1) * rh : 0),
       lw = sm ? 136 : Math.min(210, cw * 0.42);
-    write(t + ": " + nf(add(L, (r) => r.a[k] || 0)), x, y0 - 10, { b: 1, z: 15, halo: C.stage });
+    write(t + ": " + nf(add(L, (r) => r.a[k] || 0)), x, y0 - 10, { b: 1, z: 14, halo: C.stage });
     [...L]
       .sort((a, b) => (b.a[k] || 0) - (a.a[k] || 0))
       .forEach((r, i) => {
@@ -1115,7 +1115,7 @@ function drawMoneyBars() {
           h = Math.min(26, rh * 0.72),
           w = toward("mw" + r.id, ((r.a[k] || 0) / mx) * (cw - lw - 60)),
           p = before(r, k);
-        write(r.name, x + lw - 10, y + h * 0.7, { al: "right", z: sm ? 12 : 13.5, b: sel === r, w: lw - 12, halo: C.stage });
+        write(r.name, x + lw - 10, y + h * 0.7, { al: "right", z: sm ? 12 : 13, b: sel === r, w: lw - 12, halo: C.stage });
         tile2(x + lw, y, Math.max(2, w), h, C[c], hot?.id === r.id || sel === r ? 1 : 0.82, 5);
         if (p != null) {
           g.fillStyle = C.ink;
@@ -1123,7 +1123,7 @@ function drawMoneyBars() {
         }
         write(nf(r.a[k] || 0, (r.a[k] || 0) < 20 ? 1 : 0), x + lw + Math.max(w, ((p || 0) / mx) * (cw - lw - 60)) + 8, y + h * 0.7, {
           b: 1,
-          z: 13.5,
+          z: 13,
           halo: C.stage,
         });
         hitsX.push([x, y, cw, rh, r]);

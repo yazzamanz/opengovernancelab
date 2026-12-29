@@ -566,10 +566,10 @@ function drawKabel(c, rect, now, taken) {
           : clamp(x, rect[0] + tw / 2, rect[0] + rect[2] - tw / 2);
     y = clamp(y, rect[1] + 96, rect[1] + rect[3] - 70);
     taken.push([x + sd * 46, y + 6, 56, 20]);
-    write(l.land, x, y, { al, z: 13.5, b: 1, halo: C.stage });
+    write(l.land, x, y, { al, z: 13, b: 1, halo: C.stage });
     write(z ? z.w : "Ikke i drift", x, y + 16, {
       al,
-      z: 12.5,
+      z: 12,
       b: 1,
       halo: C.stage,
       c: z && Math.abs(v) >= 1 ? (v > 0 ? "accent" : "svc") : undefined,
@@ -978,8 +978,12 @@ function setDay() {
   if (store.tid) openTime(true);
   $("app").classList.remove("norail");
   paint();
-  fit.observe(pic);
-  fit.observe(ln);
+  for (const c of [pic, ln])
+    try {
+      fit.observe(c, { box: "device-pixel-content-box" });
+    } catch {
+      fit.observe(c); // Safari does not have it
+    }
   await route();
   $("load").remove();
   if (lost) toast("Noe av innholdet kom ikke fram. Last siden på nytt.");

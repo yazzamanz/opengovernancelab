@@ -182,15 +182,16 @@ function rspr(t, s, col) {
     const q = c.getContext("2d");
     q.scale(d, d);
     if (t === "mon") {
-      const m = s / 2,
-        f = q.createRadialGradient(m * 0.7, m * 0.6, 0, m, m, m);
-      f.addColorStop(0, "#fff6c8");
-      f.addColorStop(0.45, "#ffd24a");
-      f.addColorStop(1, "#b97b0c");
-      q.fillStyle = f;
-      q.beginPath();
-      q.arc(m, m, m - 0.5, 0, 7);
-      q.fill();
+      const m = s / 2;
+      for (const [r, c] of [
+        [m - 0.5, "#a96b00"],
+        [m - 0.5 - Math.max(1 / d, m * 0.12), "#ffc93c"],
+      ]) {
+        q.fillStyle = c;
+        q.beginPath();
+        q.arc(m, m, Math.max(0.5, r), 0, 7);
+        q.fill();
+      }
       if (s > 13) {
         q.fillStyle = "#7a4e04";
         q.font = "700 " + s * 0.4 + "px Arial,Helvetica,sans-serif";
@@ -406,7 +407,7 @@ function milkyWay() {
 function r_names(D, e) {
   if (e < 0.3) return;
   rg.globalAlpha = clamp((e - 0.3) * 2, 0, 0.9);
-  rg.font = "600 14px Arial,Helvetica,sans-serif";
+  rg.font = "600 13px Arial,Helvetica,sans-serif";
   rg.textAlign = "center";
   FLOOR.forEach((w, f) => {
     if (!D.n[f]) return;
@@ -826,7 +827,7 @@ function runners(now) {
 /* The ports themselves: the sign of the type and how many there are */
 function portsAt(at) {
   const B = $("rpo"),
-    d = Math.min(2, devicePixelRatio || 1),
+    d = Math.min(4, devicePixelRatio || 1),
     t = $("rtl");
   if (t.width !== Math.round(rW * d) || t.height !== Math.round(rH * d)) {
     t.width = Math.round(rW * d);
@@ -921,7 +922,7 @@ function rdraw(now) {
   if (!B || B.hidden || !rg) return;
   const dt = Math.min(0.05, (now - (RV.tick || now)) / 1000);
   RV.tick = now;
-  const d = Math.min(2, devicePixelRatio || 1),
+  const d = Math.min(4, devicePixelRatio || 1),
     q = $("rc");
   if (B.clientWidth !== rW || B.clientHeight !== rH || q.width !== Math.round(rW * d)) {
     rW = B.clientWidth;

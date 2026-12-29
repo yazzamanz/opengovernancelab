@@ -30,7 +30,7 @@
 }
 #bench h3 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--t5);
 }
 #bench .bcs {
   flex: 1;
@@ -53,7 +53,7 @@
 }
 #bench h4 {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--t3);
 }
 #bench h4 small {
   font-weight: 400;
@@ -61,7 +61,7 @@
 }
 #bench .bc > p {
   margin: -6px 0 2px;
-  font-size: 13px;
+  font-size: var(--t2);
   color: var(--soft);
 }
 #bench .ic1 {
@@ -88,7 +88,7 @@
 }
 #bench .ic1 small,
 #bench .ic1 .im {
-  font-size: 12.5px;
+  font-size: var(--t1);
   color: var(--soft);
 }
 #bench .ic1 small {
@@ -97,7 +97,7 @@
   justify-content: space-between;
 }
 #bench .ic1 b {
-  font-size: 14px;
+  font-size: var(--t2);
   line-height: 1.3;
   font-weight: 600;
   overflow-wrap: break-word;
@@ -130,7 +130,7 @@
 }
 #gal h3 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--t5);
 }
 #gal > p {
   margin: -6px 18px 10px;
@@ -174,18 +174,18 @@
   fill: currentColor;
 }
 #gal small {
-  font-size: 13px;
+  font-size: var(--t2);
   color: var(--soft);
 }
 #gal .gm > b {
-  font-size: 16px;
+  font-size: var(--t4);
   line-height: 1.3;
 }
 #gal .gn {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 12px;
-  font-size: 13.5px;
+  font-size: var(--t2);
   color: var(--soft);
 }
 #gal .gn b {

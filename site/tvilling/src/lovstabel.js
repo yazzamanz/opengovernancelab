@@ -194,8 +194,8 @@ function stack() {
       cn = nf(s.n) + (s.n === 1 ? " endring" : " endringer");
     if (two) {
       write(nm, x0, ly, { al: "right", z: 13, b: on, w: x0 - 22 });
-      write(cn, x0, ly + 14, { al: "right", z: 11.5, soft: 1 });
-    } else write(sm ? nm : nm + "  " + nf(s.n), x0, ly + 4, { al: "right", z: sm ? 11 : 12.5, b: on, w: x0 - (sm ? 16 : 22) });
+      write(cn, x0, ly + 14, { al: "right", z: 12, soft: 1 });
+    } else write(sm ? nm : nm + "  " + nf(s.n), x0, ly + 4, { al: "right", z: sm ? 11 : 12, b: on, w: x0 - (sm ? 16 : 22) });
     LN2.labs.push([4, ly - sp / 2, x0 + lane - 14, sp, s]);
   });
   if (foc && !hd && foc[4]?.path) {
@@ -318,11 +318,11 @@ function stack() {
     nb = X.born.length;
   $("say").style.maxWidth = sm ? "" : Math.max(220, Math.min(420, sx - 150)) + "px";
   const src = (x, w, draw, line, c, soft) => {
-      g.font = "600 15px system-ui,sans-serif";
+      g.font = "600 14px system-ui,sans-serif";
       const tw = g.measureText(w).width;
-      write(w, x + 11, ty, { al: "center", b: 1, z: 15 });
+      write(w, x + 11, ty, { al: "center", b: 1, z: 14 });
       draw(x + 11 - tw / 2 - 24, ty - 15);
-      line.forEach((t, i) => write(t, x, ty + 17 + i * 15, { al: "center", z: 12.5, soft, c }));
+      line.forEach((t, i) => write(t, x, ty + 17 + i * 15, { al: "center", z: 12, soft, c }));
       const y1 = ty + (line.length > 1 ? 38 : 23),
         y2 = top2 - 7;
       if (y2 > y1 + 8) {
@@ -425,7 +425,7 @@ function streams(X, cx, ty, go) {
       z = clamp(9 + Math.sqrt(n) * 2.2, 10, 24);
     g.globalAlpha = Math.min(1, p * 5, 1);
     parSign(x, y, z, reg ? C.reg : C.law);
-    if (n > 9) write(nf(n), x, y - z / 2 - 3, { al: "center", z: 11.5, b: 1 });
+    if (n > 9) write(nf(n), x, y - z / 2 - 3, { al: "center", z: 12, b: 1 });
     g.globalAlpha = 1;
   }
   const W2 = (S.to - S.from) * 0.08;
@@ -450,7 +450,7 @@ function streams(X, cx, ty, go) {
       xx = cx + (LN2.cx - cx) * e + (q % 2 ? 1 : -1) * Math.ceil(q / 2) * 16 * Math.sin(p * Math.PI);
     g.globalAlpha = Math.min(1, p * 5);
     parSign(xx, yy, 17, C.guide);
-    if (!q && Math.abs(yy - named) > 20 && (named = yy)) write(lawN2(DATA.docs[i][0]), xx + 14, yy + 4, { z: 12.5, b: 1, w: 210 });
+    if (!q && Math.abs(yy - named) > 20 && (named = yy)) write(lawN2(DATA.docs[i][0]), xx + 14, yy + 4, { z: 12, b: 1, w: 210 });
     g.globalAlpha = 1;
   }
 }

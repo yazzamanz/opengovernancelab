@@ -155,7 +155,7 @@ function drawTree() {
     });
     const yy = y + z + 6 + N.length * (z + 3);
     if (yy < y + h - 3) {
-      g.font = (big ? 14 : 12) + "px system-ui,sans-serif";
+      g.font = (big ? 13 : 12) + "px system-ui,sans-serif";
       g.fillStyle = C.ink;
       g.fillText(t ? bn2(t[1]) + (w > 130 ? (t[0] ? "  " + sg(p, Math.abs(p) < 10 ? 1 : 0) + " %" : "  nytt") : "") : b.o.w, x + 8, yy);
     }
@@ -169,7 +169,7 @@ function drawTree() {
         g.globalAlpha = 0.5;
         g.fillRect(lx + i * 88, 22, 12, 12);
         g.globalAlpha = 1;
-        write(w, lx + 17 + i * 88, 33, { z: 12.5, soft: 1, halo: C.stage });
+        write(w, lx + 17 + i * 88, 33, { z: 12, soft: 1, halo: C.stage });
       },
     );
 }
@@ -201,7 +201,7 @@ function drawLines() {
     g.roundRect(x - 4, y, cw - 8, ch - 6, 8);
     g.fill();
     g.globalAlpha = 1;
-    write(n, x + 4, y + 18, { b: 1, z: sm ? 12.5 : 13.5, halo: C.panel, w: w - 6 });
+    write(n, x + 4, y + 18, { b: 1, z: sm ? 12 : 13, halo: C.panel, w: w - 6 });
     g.save();
     write(nf(v, d), x + 4, y + 40, { b: 1, z: 18, halo: C.panel });
     const wv = g.measureText(nf(v, d)).width;
@@ -272,7 +272,7 @@ function drawMoney() {
       lw = sm ? 130 : 190,
       L = K.map((k) => [k, b[k] || 0]).filter((o) => o[1] > 0 || (b0[o[0]] || 0) > 0),
       sum = K.reduce((n, k) => n + (b[k] || 0), 0);
-    write(t + ": " + nf(sum) + " milliarder", x + 4, y0 + 8, { b: 1, z: 15 });
+    write(t + ": " + nf(sum) + " milliarder", x + 4, y0 + 8, { b: 1, z: 14 });
     L.forEach(([k, v], i) => {
       const y = y0 + 18 + i * rh,
         h = Math.min(26, rh * 0.66),
@@ -321,7 +321,7 @@ function drawGoals() {
     const y = top + i * rh,
       v = toward("g" + k, goals[k]),
       h = Math.min(26, rh * 0.42);
-    write(n, lw - 12, y + rh * 0.4 + 4, { al: "right", b: 1, z: 14, w: lw - 18 });
+    write(n, lw - 12, y + rh * 0.4 + 4, { al: "right", b: 1, z: 13, w: lw - 18 });
     g.fillStyle = C.accent;
     g.globalAlpha = 0.65;
     g.fillRect(lw, y + rh * 0.4 - h / 2, (v / 100) * w, h);
@@ -334,7 +334,7 @@ function drawGoals() {
       g.arc(X(q[k]), y + rh * 0.4 + h / 2 + 9, 4, 0, 7);
       g.fill();
     }
-    write(nf(goals[k]), X(Math.max(v, bg[k])) + 10, y + rh * 0.4 + 5, { b: 1, z: 15 });
+    write(nf(goals[k]), X(Math.max(v, bg[k])) + 10, y + rh * 0.4 + 5, { b: 1, z: 14 });
     hitsX.push([
       0,
       y,
@@ -347,7 +347,7 @@ function drawGoals() {
       },
     ]);
   });
-  write("Strek: dagens kurs.   Prikker: planer laget av KI.", sm ? 12 : lw, top + rh * 5 + 12, { z: 12.5, soft: 1 });
+  write("Strek: dagens kurs.   Prikker: planer laget av KI.", sm ? 12 : lw, top + rh * 5 + 12, { z: 12, soft: 1 });
 }
 /* ---- Lovlab: the words of today beside a draft the reader can change ---- */
 function drawLab() {

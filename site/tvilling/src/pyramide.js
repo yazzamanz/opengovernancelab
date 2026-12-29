@@ -232,22 +232,22 @@ function coneMoney(cx, half, top, sm, y0, y1) {
           nm = (yy4 < 2023 && THEN[x.name]) || x.name;
         if (side === "in" && room > 56)
           labels.push(
-            { t: nm, x: X, y: m - 13, al, b: 1, z: 15 },
-            { t: t2, x: X, y: m + 5, al, z: 14 },
+            { t: nm, x: X, y: m - 13, al, b: 1, z: 14 },
+            { t: t2, x: X, y: m + 5, al, z: 13 },
             { t: pc, x: X, y: m + 22, al, z: 13, soft: 1 },
           );
         else if (slot >= 28) {
-          labels.push({ t: nm, x: X, y: m - 1.5, al, b: 1, z: 14, w: lw - 10 }, { t: t2, x: X, y: m + 13, al, z: 12.5 });
-          g.font = "400 12.5px system-ui,sans-serif";
+          labels.push({ t: nm, x: X, y: m - 1.5, al, b: 1, z: 13, w: lw - 10 }, { t: t2, x: X, y: m + 13, al, z: 12 });
+          g.font = "400 12px system-ui,sans-serif";
           const tw = g.measureText(t2).width;
-          if (side === "out" && tw + 90 < lw) labels.push({ t: pc, x: X + tw + 10, y: m + 13, al, z: 12.5, soft: 1 });
+          if (side === "out" && tw + 90 < lw) labels.push({ t: pc, x: X + tw + 10, y: m + 13, al, z: 12, soft: 1 });
         } else {
           const s2 = b4 ? now + pctW(b4, x.a[k]) : now;
           g.font = "400 13px system-ui,sans-serif";
           const tw = g.measureText(s2).width + 8;
           labels.push(
             { t: s2, x: side === "in" ? X : X + lw - 12, y: m + 4.5, al: "right", z: 13, soft: 1 },
-            { t: nm, x: side === "in" ? X - tw : X, y: m + 4.5, al, b: 1, z: 13.5, w: lw - tw - 14 },
+            { t: nm, x: side === "in" ? X - tw : X, y: m + 4.5, al, b: 1, z: 13, w: lw - tw - 14 },
           );
         }
       } else if (h > 32)
@@ -275,7 +275,7 @@ function coneMoney(cx, half, top, sm, y0, y1) {
       x: sm ? (side === "in" ? 12 : W - 12) : side === "in" ? xo - 2 : xo + 20 + 31,
       y: sm ? top + 10 : top - 14,
       al: sm ? (side === "in" ? "left" : "right") : side === "in" ? "right" : "left",
-      z: sm ? 12.5 : 15,
+      z: sm ? 12 : 14,
       b: 1,
       ki: side === "out",
     });
@@ -285,7 +285,7 @@ function coneMoney(cx, half, top, sm, y0, y1) {
         x: side === "in" ? xo - 2 : xo + 20,
         y: top - 32,
         al: side === "in" ? "right" : "left",
-        z: 12.5,
+        z: 12,
         soft: 1,
       });
   }
@@ -511,15 +511,15 @@ function coneFront(e) {
       g.globalAlpha = 1;
       write(q.name, q.x, q.y + q.R + 20, { al: "center", b: 1, z: Z });
       if (isE) {
-        write(nf(eu.n) + " i bruk", q.x, q.y + q.R + 38, { al: "center", z: 14, b: 1, c: "guide" });
+        write(nf(eu.n) + " i bruk", q.x, q.y + q.R + 38, { al: "center", z: 13, b: 1, c: "guide" });
         write(early ? "venter: sjekket fra " + euFrom() : nf(n) + " venter", q.x, q.y + q.R + 55, {
           al: "center",
-          z: early ? 12 : 14,
+          z: early ? 12 : 13,
           b: !early,
           c: early ? null : "dep",
           soft: early,
         });
-      } else write(nf(n) + " venter", q.x, q.y + q.R + 38, { al: "center", z: 14, b: 1, c: "dep" });
+      } else write(nf(n) + " venter", q.x, q.y + q.R + 38, { al: "center", z: 13, b: 1, c: "dep" });
       if (q.none) write(nf(q.none) + " uten dato", q.x, q.y + q.R + (isE ? 71 : 54), { al: "center", z: 12, soft: 1 });
       cone.hits.push([
         q.x - q.R,
@@ -1943,24 +1943,31 @@ function paint() {
     wake();
   }
 }
-const fit = new ResizeObserver(() => {
-  DPR = Math.min(2, devicePixelRatio || 1);
+/* A drawing has as many points as the screen has where it stands, so that the browser never stretches it: a screen at 125 % too */
+const FITD = new Map(),
+  dots = (c) => FITD.get(c) || [Math.round(c.clientWidth * DPR), Math.round(c.clientHeight * DPR)];
+const fit = new ResizeObserver((E) => {
+  const was = DPR;
+  DPR = Math.min(4, devicePixelRatio || 1);
+  for (const e of E) {
+    const b = e.devicePixelContentBoxSize?.[0];
+    if (b && Math.abs(b.inlineSize - e.target.clientWidth * DPR) < 2) FITD.set(e.target, [b.inlineSize, b.blockSize]);
+    else FITD.delete(e.target);
+  }
   const a = pic.clientWidth,
     b = pic.clientHeight,
     c = ln.clientWidth,
     d = ln.clientHeight;
-  if (c !== LW || d !== LH) {
+  if (c !== LW || d !== LH || was !== DPR) {
     LW = c;
     LH = d;
-    ln.width = c * DPR;
-    ln.height = d * DPR;
+    [ln.width, ln.height] = dots(ln);
     if (A) hist();
   }
-  if (a !== W || b !== H) {
+  if (a !== W || b !== H || was !== DPR) {
     W = a;
     H = b;
-    pic.width = a * DPR;
-    pic.height = b * DPR;
+    [pic.width, pic.height] = dots(pic);
     if (A) layout(true);
   }
 });

@@ -389,7 +389,7 @@ function square(e) {
     }
     rg.textAlign = "center";
     if (word) {
-      rg.font = "500 12.5px Inter,Arial,Helvetica,sans-serif";
+      rg.font = "500 12px Inter,Arial,Helvetica,sans-serif";
       rg.fillStyle = "#c4d6ef";
       rg.fillText(SEG[k][0], mid, bottom + 20);
     }

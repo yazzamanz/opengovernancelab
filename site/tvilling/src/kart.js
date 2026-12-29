@@ -351,7 +351,7 @@ function offshore(c, rect, taken, lev, s) {
       (s > 1.3 || r.left > 85) &&
       free(taken, X, Y + (s < 9 ? oilR(r, s) + 9 : -9), r.name.length * 3.6 + 4, 8)
     )
-      write(r.name, X, Y + (s < 9 ? oilR(r, s) + 13 : -6), { al: "center", z: 12.5, halo: C.sea });
+      write(r.name, X, Y + (s < 9 ? oilR(r, s) + 13 : -6), { al: "center", z: 12, halo: C.sea });
   }
 }
 const GLYPHS = [
@@ -772,7 +772,7 @@ function glyphs(c, rect, taken, lev) {
           const w = GEO()
             .fmt(v)
             .replace(/ (kr|mill\. kr|innbyggere)$/, "");
-          g.font = "600 12.5px system-ui,sans-serif";
+          g.font = "600 12px system-ui,sans-serif";
           g.textAlign = "center";
           g.lineWidth = 3.5;
           g.strokeStyle = C.panel;
@@ -809,7 +809,7 @@ function glyphs(c, rect, taken, lev) {
         g.arc(x, Yy, ih, 0, 7);
         g.fill();
         g.fillStyle = C.ink;
-        g.font = "600 " + (r > 27 ? 12.5 : 10.5) + "px system-ui,sans-serif";
+        g.font = "600 " + (r > 27 ? 12 : 10.5) + "px system-ui,sans-serif";
         g.textAlign = "center";
         g.fillText(Math.round((P[3] / T) * 100) + "%", x, Yy + 4);
       }
@@ -888,7 +888,7 @@ function glyphs(c, rect, taken, lev) {
             .replace(/ (kr|mill\. kr|innbyggere)$/, ""),
           x,
           Yy - 14,
-          { al: "center", z: 11.5, b: 1 },
+          { al: "center", z: 12, b: 1 },
         );
       }
     }
@@ -896,7 +896,7 @@ function glyphs(c, rect, taken, lev) {
       late.push(() =>
         write(u.name, x, Yy + r + (kind === "soyler" || ys.length < 2 ? 12 : kind === "trend" ? 1 : 15), {
           al: "center",
-          z: wide ? 13 : 12.5,
+          z: wide ? 13 : 12,
           b: wide,
         }),
       );
@@ -1073,7 +1073,7 @@ function drawMap(now) {
           x = X(MAP.s[r.id].at[0]),
           y = Y(MAP.s[r.id].at[1]);
         if (w > 44 && free(taken, x, y - 4, Math.min(w * 0.6, r.name.length * 3.5 + 4), 8))
-          write(r.name, x, y, { al: "center", z: 12.5, b: 1, w: w * 1.2 });
+          write(r.name, x, y, { al: "center", z: 12, b: 1, w: w * 1.2 });
       });
     if (!rect[4] && (colour || s > 1.45 || (s <= 1.45 && false))) names(c, rect, taken);
     if (pin && !rect[4]) {
@@ -1158,7 +1158,7 @@ function drawMap(now) {
     g.lineTo(18 + w, y);
     g.lineTo(18 + w, y - 4);
     g.stroke();
-    write(km + " km", 24 + w, y + 3, { z: 12.5, soft: 1, halo: C.panel });
+    write(km + " km", 24 + w, y + 3, { z: 12, soft: 1, halo: C.panel });
   }
   const code = gs() && (gs().level === "b" ? gs().code.slice(0, 4) : gs().code),
     inZ = code && hz ? MAP.in.filter((p) => p[3] === code).length : 0;
