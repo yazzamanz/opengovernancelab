@@ -127,3 +127,12 @@ def test_every_file_of_drafts_says_itself_that_ai_made_it(tmp_path):
 
 def test_the_drafts_that_are_here_carry_their_marks():
     english.read_laws(SITE)
+
+
+def test_the_warning_is_in_sight_while_a_law_is_read():
+    """An open window covered the line on a phone: it begins under it, and what lies behind is dimmed, but not the line."""
+    style, code = (SITE / "src" / "stil-sprak.css").read_text("utf-8"), (SITE / "src" / "sprak.js").read_text("utf-8")
+    assert 'setProperty("--un", $("unoff").offsetHeight + "px")' in code
+    assert re.search(r'dialog::backdrop \{\s*inset: var\(--un, 26px\) 0 0;', style) and "margin-top: calc(var(--un, 26px) + 6px);" in style
+    phone = style[style.index("@media (max-width: 760px)"):]
+    assert re.search(r"#unoff \{[^}]*position: sticky;", phone), "it does not scroll away"

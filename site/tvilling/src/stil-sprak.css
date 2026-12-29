@@ -42,9 +42,18 @@
     height: auto;
     padding: 4px 12px;
     white-space: normal;
+    position: sticky;
+    top: 0;
+    z-index: 4;
   }
   #unoff ~ #app {
     height: auto;
+  }
+  #unoff ~ #app.full {
+    height: calc(100dvh - var(--un, 60px));
+  }
+  #unoff ~ #app #time {
+    top: var(--un, 60px);
   }
   #top .lang {
     padding: 0 6px;
@@ -60,13 +69,11 @@ html[lang="en"] #rail #qs.qn {
   padding-left: 12px;
   border-left: 3px solid var(--line);
 }
-/* A window over the page does not dim the one line that says who translated it */
-@media (min-width: 761px) {
-  html[lang="en"] dialog::backdrop {
-    inset: 26px 0 0;
-  }
-  html[lang="en"] dialog.big[open] {
-    margin-top: 34px;
-    max-height: calc(100dvh - 44px);
-  }
+/* A window over the page neither covers nor dims the one line that says who translated it */
+html[lang="en"] dialog::backdrop {
+  inset: var(--un, 26px) 0 0;
+}
+html[lang="en"] dialog.big[open] {
+  margin-top: calc(var(--un, 26px) + 6px);
+  max-height: calc(100dvh - var(--un, 26px) - 14px);
 }

@@ -34,6 +34,8 @@ if (EN) {
       " (Claude Opus 5.6, December 2026). Not validated, and some texts are still in Norwegian. The Norwegian text applies.",
     ),
   );
+  // An open window begins under the line, however many lines of text it takes on this screen
+  new ResizeObserver(() => document.documentElement.style.setProperty("--un", $("unoff").offsetHeight + "px")).observe($("unoff"));
   // What comes from the data is changed when it is put on the page. A text that is not in the list stands as it is.
   const AT = ["title", "aria-label", "placeholder", "label"],
     put = (n) => {
