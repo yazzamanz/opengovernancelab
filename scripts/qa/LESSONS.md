@@ -637,3 +637,8 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - #1213 waited about 25 minutes. QA's local full suite crawled at 2% while ten testers shared the machine.
 - When a PR's head already contains main, the merge commit's tree is the head's tree. GitHub's full suites on that head (packaged and editable) are then the gate on the exact merged tree.
 - **Check:** `git merge-base --is-ancestor origin/main HEAD` and green suites on the head are enough to merge one PR. Keep the local stacked run for batches, where the tree is new.
+
+## 29 Dec 2026: a batch with a fork PR waits silently for its approval
+- What happened: P29k (#1233, #1228, #1247, #1154, #1248) sat in queue.sh's `green()` for 15 minutes. The two fork PRs, #1228 and #1154, had no pytest run, because their runs were `action_required`.
+- Check: before starting a batch, list `actions/runs?status=action_required` and approve the runs of every fork PR in it (owner's standing yes, after reading the diff).
+- Also: a pipe through `grep -v warn` drops pytest's summary line, because it contains "warnings". Use `tail -1` instead.
