@@ -627,3 +627,8 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - #1213 puts site/tvilling/src/page.html on main, and that turns on check_export's marks check for /tvilling/.
 - The builder's runs passed on the older release e3e0d05c. Over the live build b91180969, two AI-marked fields added since then had no place in tvilling/marks.py: ministry facts[].retold (#1103) and form_links repeal (#1014). Merged as it was, #1213 would have stopped every publish at check_export.
 - **Check:** when a PR first adds a page or step that turns on a check, run check_export over the newest live portal-data release, not over the data the builder used.
+
+## 29 Dec: the live data release can be behind main's code
+- `ogl_publish export` from main failed over portal-data-0da5af… and 19a693c4…: `no such column: x.at_once_names_effect` (#1182 merged 05:41). A tester must export over the release made from the same main, or add the column as NULL in a scratch copy and say so.
+- **Check:** before a tester exports, compare `portal_data.py key` on the tree with the release's key, and name the release used in the review.
+- A build without Regel-IDE input always fails «every service is in one field»: rusmiddelproblemer gets its field only via `part_of` from Regel-IDE's `covers` (servicesources.py:125). portal-data has Regel-IDE, so it passes there. Testers' partial builds must say when they leave Regel-IDE out.
